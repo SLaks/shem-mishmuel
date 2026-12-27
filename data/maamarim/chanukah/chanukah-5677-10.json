@@ -321,13 +321,25 @@
             "checksum_3cons": "ישל"
           },
           "role_marginals": {
-            "opening": 0.3259,
-            "kushya": 0.2588,
-            "mashal": 0.0548,
-            "yesod": 0.2858,
-            "tirutz": 0.0491,
-            "avodah": 0.0256
-          }
+            "opening": 0.3305,
+            "kushya": 0.205,
+            "mashal": 0.0641,
+            "yesod": 0.3182,
+            "tirutz": 0.0528,
+            "avodah": 0.0293
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5677-08-01",
+            "par-chanukah-5677-10-02",
+            "par-pp-chanukah-5677-10-s01-maor-vashemesh-igulim"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5677-08-s03-03",
+            "cit-chanukah-5677-08-s03-02"
+          ],
+          "sugya_dossier_ids": [
+            "dos-355fe422d9"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -352,13 +364,23 @@
             "checksum_3cons": "ונר"
           },
           "role_marginals": {
-            "opening": 0.0027,
-            "kushya": 0.6319,
-            "mashal": 0.0449,
-            "yesod": 0.2903,
-            "tirutz": 0.0217,
-            "avodah": 0.0086
-          }
+            "opening": 0.0034,
+            "kushya": 0.556,
+            "mashal": 0.0543,
+            "yesod": 0.3478,
+            "tirutz": 0.0272,
+            "avodah": 0.0112
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5677-10-03"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5677-08-s03-04",
+            "cit-cue-chanukah-5677-10-s01-045"
+          ],
+          "sugya_dossier_ids": [
+            "dos-355fe422d9"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -384,13 +406,16 @@
           },
           "role_marginals": {
             "opening": 0.0018,
-            "kushya": 0.0344,
-            "mashal": 0.0702,
-            "yesod": 0.779,
-            "tirutz": 0.1057,
-            "avodah": 0.009
+            "kushya": 0.0346,
+            "mashal": 0.0701,
+            "yesod": 0.77,
+            "tirutz": 0.1131,
+            "avodah": 0.0104
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-cue-chanukah-5677-10-s01-046"
+          ]
         },
         {
           "step_id": "p1-m4",
@@ -416,13 +441,39 @@
           },
           "role_marginals": {
             "opening": 0.0005,
-            "kushya": 0.0136,
-            "mashal": 0.0328,
-            "yesod": 0.5673,
-            "tirutz": 0.3671,
-            "avodah": 0.0187
+            "kushya": 0.0137,
+            "mashal": 0.0327,
+            "yesod": 0.5675,
+            "tirutz": 0.3667,
+            "avodah": 0.019
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_parallel_ids": [
+            "par-chanukah-5677-10-05"
+          ],
+          "sugya_dossier_ids": [
+            "dos-355fe422d9"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5677-10-s01-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (התכללות)",
+          "explanation_he": "השתלבות של כוחות או מדות מנוגדות זו בזו (כגון חסד בגבורה או פרט בכלל) כך שכל צד משלים ומעדן את חברו.",
+          "root_ref": "Zohar 3:216a",
+          "root_display_he": "זוהר ח״ג רטז ע״א",
+          "musag_id": "hitkalelut"
+        },
+        {
+          "note_id": "bn-chanukah-5677-10-s01-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (דעת)",
+          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
+          "root_ref": "Tanya, Likutei Amarim 3",
+          "root_display_he": "תניא ליקוטי אמרים פרק ג",
+          "musag_id": "daat"
         }
       ]
     },
@@ -523,10 +574,29 @@
             "kushya": 0.0131,
             "mashal": 0.0129,
             "yesod": 0.02,
-            "tirutz": 0.7825,
+            "tirutz": 0.7824,
             "avodah": 0.1701
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_parallel_ids": [
+            "par-chanukah-5677-10-04"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5677-08-s04-01",
+            "cit-chanukah-5677-08-s04-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5677-10-s02-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5677-10-s02-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: לשון זאת ככוח הכללי המקבל והממוצע להמשכת השפעת הנשיאים",
+          "target_seg_index": 1
         }
       ]
     }
@@ -973,7 +1043,14 @@
       "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_23.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_23.1",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-355fe422d9"
     },
     {
       "parallel_id": "par-chanukah-5677-10-02",
@@ -1010,7 +1087,14 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_1.10",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_1.10",
-      "guiding_question_he": "כיצד מרחיב השם משמואל את פירוש קוצק וגור למילת זאת כהיותה הכל לכלי קבלה כולל המגשר בין מדרגות עליונות למטה?"
+      "guiding_question_he": "כיצד מרחיב השם משמואל את פירוש קוצק וגור למילת זאת כהיותה הכל לכלי קבלה כולל המגשר בין מדרגות עליונות למטה?",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-355fe422d9"
     },
     {
       "parallel_id": "par-chanukah-5677-10-03",
@@ -1047,7 +1131,14 @@
       "source_license_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Festivals,_Zot_Chanukah_1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Festivals,_Zot_Chanukah_1",
-      "one_line_note_he": "התפארת שלמה מזהה את כינוי זאת שבפסוק זאת חנוכת המזבח עם השכינה ומדת המלכות המקבלת את השפעת החסדים מחכמה ובינה בשמונת ימי החנוכה."
+      "one_line_note_he": "התפארת שלמה מזהה את כינוי זאת שבפסוק זאת חנוכת המזבח עם השכינה ומדת המלכות המקבלת את השפעת החסדים מחכמה ובינה בשמונת ימי החנוכה.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ],
+      "sugya_dossier_id": "dos-355fe422d9"
     },
     {
       "parallel_id": "par-chanukah-5677-10-04",
@@ -1085,7 +1176,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_17",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_17",
-      "guiding_question_he": "כיצד מבוארת סגולת היום השמיני של זאת חנוכה כמאסף וממשיך האור במאמרי השם משמואל על פי סידור האריז״ל ודברי הרמב״ן?"
+      "guiding_question_he": "כיצד מבוארת סגולת היום השמיני של זאת חנוכה כמאסף וממשיך האור במאמרי השם משמואל על פי סידור האריז״ל ודברי הרמב״ן?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5677-10-05",
@@ -1123,8 +1221,141 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_2.13",
       "one_line_note_he": "הקבלה של השם משמואל על השראת הברכה בעת הפיכת הפרטים לכלל אחד",
-      "target_maamar_id": "miketz-5672-06"
+      "target_maamar_id": "miketz-5672-06",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m4"
+      ],
+      "sugya_dossier_id": "dos-355fe422d9"
+    },
+    {
+      "parallel_id": "par-pp-chanukah-5677-10-s01-maor-vashemesh-igulim",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "יש לפרש בענין מה שקורין",
+      "target_work": {
+        "sefer_he": "מאור ושמש",
+        "author_he": "רבי קלונימוס קלמן אפשטיין מקרקא",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית",
+        "reliability": "primary",
+        "court_id": "galicia_hungary"
+      },
+      "display_ref_he": "מאור ושמש, פרשת בשלח ד״ה אז ישיר (בעניין עיגולים ויושר ומחול לצדיקים)",
+      "sefaria_ref": "Maor VaShemesh, Beshalach 3",
+      "sefaria_url": "https://www.sefaria.org/Maor_VaShemesh,_Beshalach",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "בחינת יושר יש בה מעלה ומטה משפיע ומקבל, מה שאין כן בבחינת עיגולים שהנקודה האמצעית קרובה לכל היקף העיגול בשוה, וזהו עתיד הקדוש ברוך הוא לעשות מחול לצדיקים.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "beshtian_chabad_general",
+      "scope": "segment",
+      "footnote_he": "המאור ושמש פורש את היסוד הקבלי של עיגולים ויושר כביאור למאמר חז״ל 'לעשות מחול לצדיקים': בעולם הזה שולטת הדרגתיות של יושר (משפיע ומקבל), ואילו לעתיד מתגלה אור העיגול שבו כל נקודה קרובה למרכז האלוקי בשווה.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-chanukah-5677-10-s01-maor-vashemesh-igulim",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "ביאור המאור ושמש ליסוד עיגולים ויושר והשוואת המדרגות במחול לצדיקים."
+      },
+      "guiding_question_he": "כיצד מבאר המאור ושמש את ההבדל בין הנהגת היושר בעולם הזה להנהגת העיגול במחול לצדיקים?",
+      "one_line_note_he": "ביאור המאור ושמש ליסוד עיגולים ויושר והשוואת המדרגות במחול לצדיקים.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-355fe422d9"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-chanukah-5677-10-s02-0",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 42:3",
+      "target_maamar_id": "chanukah-5677-10",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.42.3-4",
+      "target_excerpt_he": "יש לפרש בענין מה שקורין לשמיני של חנוכה זאת חנוכה, דבודאי אין זה בשביל שקורין בו זאת חנוכת המזבח, דהרי אנו קורין גם פ' בהעלותך דהוא יותר מענינא דחנוכה, ועוד מה טעם לקרות שם היום על",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "לשון זאת ככוח הכללי המקבל והממוצע להמשכת השפעת הנשיאים",
+      "target_summary_he": "לשון זאת ככוח הכללי המקבל והממוצע להמשכת השפעת הנשיאים"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5677-10-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "יש לפרש בענין מה שקורין",
+      "title_he": "לשון זאת ככוח הכללי המקבל והממוצע להמשכת השפעת הנשיאים",
+      "synthesis_he": "תפארת שלמה, על הזמנים ומועדים, לזאת חנוכה א׳: התפארת שלמה מזהה את כינוי זאת שבפסוק זאת חנוכת המזבח עם השכינה ומדת המלכות המקבלת את השפעת · מאור ושמש, פרשת בשלח ד״ה אז ישיר (בעניין עיגולים ויושר ומחול לצדיקים): ביאור המאור ושמש ליסוד עיגולים ויושר והשוואת המדרגות במחול לצדיקים. · פרי צדיק, חנוכה כ״ג:א׳: הקבלה ישירה ומאלפת מצויה במאמר ה'פרי צדיק' הפותח אף הוא בשאלה מדוע קוראים העולם לשמיני של חנוכה · שפת אמת, בראשית, לחנוכה תרל\"א: השפת אמת מביא בשם זקנו מקוצק והחידושי הרי״ם שכינויו של יום השמיני זאת חנוכה מבטא את בחינת מלכות",
+      "steps": [
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "תפארת שלמה, על הזמנים ומועדים, לזאת חנוכה א׳",
+          "sefaria_ref": "Tiferet Shlomo, on Festivals, Zot Chanukah 1",
+          "source_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Festivals,_Zot_Chanukah_1",
+          "excerpt_he": "...... ...הנה קדמונינו ז\"ל רמזו בפסוק הזה. זאת חנוכת המזבח כי הוא רמוז על ח' ימי חנוכה. והענין הוא כי ח' ימי חנוכה האלו הם מכוונים למדות העליונים. בני בינה",
+          "note_he": "התפארת שלמה מזהה את כינוי זאת שבפסוק זאת חנוכת המזבח עם השכינה ומדת המלכות המקבלת את השפעת החסדים מחכמה ובינה בשמונת ימי החנוכה."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "מאור ושמש, פרשת בשלח ד״ה אז ישיר (בעניין עיגולים ויושר ומחול לצדיקים)",
+          "sefaria_ref": "Maor VaShemesh, Beshalach 3",
+          "source_url": "https://www.sefaria.org/Maor_VaShemesh,_Beshalach",
+          "excerpt_he": "בחינת יושר יש בה מעלה ומטה משפיע ומקבל, מה שאין כן בבחינת עיגולים שהנקודה האמצעית קרובה לכל היקף העיגול בשוה, וזהו עתיד הקדוש ברוך הוא לעשות מחול לצדיקים.",
+          "note_he": "ביאור המאור ושמש ליסוד עיגולים ויושר והשוואת המדרגות במחול לצדיקים."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "פרי צדיק, חנוכה כ״ג:א׳",
+          "sefaria_ref": "Peri Tzadik, Chanukah 23:1",
+          "source_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_23.1",
+          "excerpt_he": "ח' דחנוכה קורין זאת חנוכה ואף שלא נזכר שם זה בראשונים מ\"מ כיון שנקרא כן בפי רוב ישראל בודאי י\"ל מקום בד\"ת. וגדולה מזו מצינו שזכרו בגמ' היינו דאמרו אינשי",
+          "note_he": "הקבלה ישירה ומאלפת מצויה במאמר ה'פרי צדיק' הפותח אף הוא בשאלה מדוע קוראים העולם לשמיני של חנוכה 'זאת חנוכה' (ומדוע לא קראו בתורה רק ב'בהעלותך'), ועומד על כך שבמדרש נתבאר"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "שפת אמת, בראשית, לחנוכה תרל\"א",
+          "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 1:10",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_1.10",
+          "excerpt_he": "...כי מלכות שמים נק' זאת ע\"ש כי היא הכל. ודפח\"ח. כי הנקודה המחיה כל נק' זאת והיא החיות שיש בכל דבר. ובחנוכה ג\"כ רק לברר זה כי הכל מהש\"י. וכתיב ויעש כן אהרן",
+          "note_he": "השפת אמת מביא בשם זקנו מקוצק והחידושי הרי״ם שכינויו של יום השמיני זאת חנוכה מבטא את בחינת מלכות שמים הנקראת זאת משום שהיא הכל והנקודה המחיה כל דבר. השם משמואל ממשיך קו זה"
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, מקץ תרע\"ב",
+          "sefaria_ref": "Shem MiShmuel, Miketz 2:13",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_2.13",
+          "excerpt_he": "...השלמה מאיר ובא ברכה ושירה על דבר הנשלם כמ\"ש בשבת ויכל אלקים ביום השביעי וגו' ויברך וגו' וכבר אמרנו שלשון ויכלו הוא שנעשה מכל הפרטים כלל אחד, וכן במלאכת",
+          "note_he": "הקבלה של השם משמואל על השראת הברכה בעת הפיכת הפרטים לכלל אחד"
+        }
+      ],
+      "sugya_dossier_id": "dos-355fe422d9",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: חנוכה תרע\"ג אות ב׳"
+    }
+  ]
 }

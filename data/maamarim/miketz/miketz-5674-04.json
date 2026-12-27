@@ -120,7 +120,15 @@
             "yesod": 0.0513,
             "tirutz": 0.12,
             "avodah": 0.0513
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5674-04-01"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5674-04-01",
+            "cit-miketz-5674-04-04",
+            "cit-mem-miketz-5674-04-s01-01"
+          ]
         }
       ]
     }
@@ -181,7 +189,8 @@
           91
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וַיִּשְׁבֹּ֣ר לְמִצְרַ֔יִם וַיֶּחֱזַ֥ק הָֽרָעָ֖ב בְּאֶ֥רֶץ מִצְרָֽיִם׃"
     },
     {
       "citation_id": "cit-miketz-5674-04-04",
@@ -340,7 +349,14 @@
       "shared_anchors": [
         "Genesis 41:56"
       ],
-      "guiding_question_he": "כיצד מיישב הכתב והקבלה את התמיהה מדוע נפתחו כל האוצרות בבת אחת בראשית הרעב?"
+      "guiding_question_he": "כיצד מיישב הכתב והקבלה את התמיהה מדוע נפתחו כל האוצרות בבת אחת בראשית הרעב?",
+      "scope": "source",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Genesis 41:56",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
   "theme_memberships": []

@@ -215,13 +215,24 @@
             "checksum_3cons": "עני"
           },
           "role_marginals": {
-            "opening": 0.1786,
-            "kushya": 0.4905,
-            "mashal": 0.0668,
-            "yesod": 0.16,
-            "tirutz": 0.0612,
-            "avodah": 0.0429
-          }
+            "opening": 0.1482,
+            "kushya": 0.5773,
+            "mashal": 0.0554,
+            "yesod": 0.1327,
+            "tirutz": 0.0508,
+            "avodah": 0.0356
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5681-10-02"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5681-09-s02-01",
+            "cit-qc-chanukah-5681-10-s02-01",
+            "cit-chanukah-5681-09-s02-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-chanukah-5681-10-s02-189"
+          ]
         }
       ]
     },
@@ -330,13 +341,18 @@
             "checksum_3cons": "אךכ"
           },
           "role_marginals": {
-            "opening": 0.0074,
-            "kushya": 0.4234,
-            "mashal": 0.1468,
-            "yesod": 0.301,
-            "tirutz": 0.0859,
-            "avodah": 0.0356
-          }
+            "opening": 0.007,
+            "kushya": 0.4159,
+            "mashal": 0.151,
+            "yesod": 0.3109,
+            "tirutz": 0.0839,
+            "avodah": 0.0313
+          },
+          "linked_citation_ids": [
+            "cit-mem-chanukah-5681-10-s03-01",
+            "cit-chanukah-5681-09-s03-01",
+            "cit-chanukah-5681-09-s03-02"
+          ]
         }
       ]
     },
@@ -525,13 +541,17 @@
           },
           "role_marginals": {
             "opening": 0.0027,
-            "kushya": 0.0784,
-            "mashal": 0.1135,
-            "yesod": 0.396,
-            "tirutz": 0.3779,
-            "avodah": 0.0315
+            "kushya": 0.0781,
+            "mashal": 0.1132,
+            "yesod": 0.3952,
+            "tirutz": 0.3798,
+            "avodah": 0.0311
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5681-09-01",
+            "par-chanukah-5681-10-03"
+          ]
         },
         {
           "step_id": "p4-m2",
@@ -559,8 +579,8 @@
             "opening": 0.0011,
             "kushya": 0.0306,
             "mashal": 0.0587,
-            "yesod": 0.2272,
-            "tirutz": 0.6366,
+            "yesod": 0.2271,
+            "tirutz": 0.6367,
             "avodah": 0.0458
           },
           "resolves_step_id": "p2-m1"
@@ -627,7 +647,11 @@
             "tirutz": 0.7575,
             "avodah": 0.1766
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5681-09-s04-02",
+            "cit-chanukah-5681-09-s04-03"
+          ]
         }
       ]
     }
@@ -740,7 +764,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Niddah.43a.4",
       "angle_id": "ang-749752f7",
-      "angle_label_he": "קטרוג הערלה וגזירות יוון כעונש מדה במדה על פגם הברית"
+      "angle_label_he": "קטרוג הערלה וגזירות יוון כעונש מדה במדה על פגם הברית",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5681-09-s02-02",
@@ -797,7 +822,8 @@
           311
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "עַד שֶׁרִחֵם עֲלֵיהֶם אֱלֹהֵי אֲבוֹתֵינוּ וְהוֹשִׁיעָם מִיָּדָם וְהִצִּילָם וְגָבְרוּ בְּנֵי חַשְׁמוֹנַאי"
     },
     {
       "citation_id": "cit-mem-chanukah-5681-10-s03-01",
@@ -1115,7 +1141,13 @@
       "source_license_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_12",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_12",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5681-10-02",
@@ -1153,7 +1185,14 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_4.1-7",
       "guiding_question_he": "כיצד מסביר מאמר מקץ תרע\"ג את השתלשלות גזירות יוון וטומאת השמנים מדה במדה מחטא הנשים הנכריות בבבל?",
-      "target_maamar_id": "miketz-5673-01"
+      "target_maamar_id": "miketz-5673-01",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5681-10-03",
@@ -1191,7 +1230,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_16.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_16.3",
-      "guiding_question_he": "במה מבדל מאמר חנוכה תרע\"ג את מהות השמיני שבשמונת ימי חנוכה משמיני של מילה המושווים זה לזה במאמרנו?"
+      "guiding_question_he": "במה מבדל מאמר חנוכה תרע\"ג את מהות השמיני שבשמונת ימי חנוכה משמיני של מילה המושווים זה לזה במאמרנו?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ]
     }
   ],
   "theme_memberships": [
@@ -1235,6 +1281,36 @@
           "target_he": "ההלכה שברית מילה חלה ביום השמיני וחותמה אינו פוקע מדאורייתא לעולם (אף במשוך) מתורגמת למהותו של יום השמיני דחנוכה (\"זאת חנוכה\"), שבו מתקבצים כל ימי ה\"מוסיף והולך\" לקניין נצחי של",
           "seg_index": 4,
           "anchor_text_he": "רמב\"ם הלכות חנוכה ג׳:א׳; משנה אהלות א׳:ח׳; יבמות ע״ב ע״א"
+        }
+      ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5681-10-s04",
+      "seg_index": 4,
+      "blueprint_step_id": "p4-m1",
+      "dibur_hamatchil_he": "ונעשה להם נס זה שמונה",
+      "title_he": "זאת חנוכה כחותם היום השמיני למילה המקיים את האורות לעולם",
+      "synthesis_he": "נר מצוה, חלק ב׳ י״ב: המהר\"ל ב'נר מצוה' מייסד את ההקבלה שבין נס שמונת ימי החנוכה למצוות המילה ביום השמיני: הנהגת עולם · שם משמואל, חנוכה תרע\"ג: בעוד שבמאמרנו מוקבל נס שמונת הימים של חנוכה לשמונת ימי המילה כהגבהה למעלה מטבע שבעת ימי הבריאה",
+      "steps": [
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "נר מצוה, חלק ב׳ י״ב",
+          "sefaria_ref": "Ner Mitzvah, Volume II 12",
+          "source_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_12",
+          "excerpt_he": "ולא היה בו להדליק אלא יום אחד, ונעשה נס להדליק בו ח' ימים (שבת כא:). כי אלו ח' ימים שנעשה נס באור, דבר זה בא ממעלת קודש הקדשים, ששם לא שלטו היונים במעלתו",
+          "note_he": "המהר\"ל ב'נר מצוה' מייסד את ההקבלה שבין נס שמונת ימי החנוכה למצוות המילה ביום השמיני: הנהגת עולם הטבע נתונה תחת מספר שבעה כשבעת ימי בראשית, ולפי הטבע נולד האדם ערל, ואילו"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, חנוכה תרע\"ג",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 16:3",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_16.3",
+          "excerpt_he": "...הַמַּבְדִּיל כָּעִנְיָן שֶׁכָּתוּב כִּי נָסַךְ ה' עֲלֵיכֶם רוּחַ תַּרְדֵּמָה וַיְעַצֵּם אֶת עֵינֵיכֶם וְכִבְמִדְרַשׁ פ' בְּהַעֲלוֹתְךָ בְּנֵרוֹת",
+          "note_he": "בעוד שבמאמרנו מוקבל נס שמונת הימים של חנוכה לשמונת ימי המילה כהגבהה למעלה מטבע שבעת ימי הבריאה וכרצוי קטרוג הערלה, במאמר חנוכה תרע\"ג מדייק המחבר כי בשונה משמיני של מילה"
         }
       ]
     }

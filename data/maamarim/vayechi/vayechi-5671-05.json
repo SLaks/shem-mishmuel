@@ -176,13 +176,23 @@
             "checksum_3cons": "ואל"
           },
           "role_marginals": {
-            "opening": 0.079,
-            "kushya": 0.6785,
-            "mashal": 0.0443,
-            "yesod": 0.0627,
-            "tirutz": 0.1106,
-            "avodah": 0.0248
-          }
+            "opening": 0.1295,
+            "kushya": 0.6413,
+            "mashal": 0.0419,
+            "yesod": 0.0593,
+            "tirutz": 0.1046,
+            "avodah": 0.0235
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5671-05-02"
+          ],
+          "linked_citation_ids": [
+            "cit-iv-vayechi-5671-05-s01-01",
+            "cit-cue-vayechi-5671-05-s01-015",
+            "cit-cue-vayechi-5671-05-s01-014",
+            "cit-mem-vayechi-5671-05-s01-01",
+            "cit-mem-vayechi-5671-05-s01-02"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -207,12 +217,12 @@
             "checksum_3cons": "כפל"
           },
           "role_marginals": {
-            "opening": 0.0022,
-            "kushya": 0.3795,
-            "mashal": 0.0185,
-            "yesod": 0.0289,
-            "tirutz": 0.5479,
-            "avodah": 0.0232
+            "opening": 0.0024,
+            "kushya": 0.4043,
+            "mashal": 0.0183,
+            "yesod": 0.0283,
+            "tirutz": 0.5244,
+            "avodah": 0.0223
           },
           "hinge_span": {
             "word_range": [
@@ -221,7 +231,11 @@
             ],
             "checksum_3cons": "ואי"
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-vayechi-5671-05-01",
+            "par-vayechi-5671-05-03"
+          ]
         }
       ]
     }
@@ -283,7 +297,8 @@
         ]
       ],
       "angle_id": "ang-93d0186d",
-      "angle_label_he": "ביאור לשון הגאולה הכפולה והקבלתה לפרנסת ישראל ממקור רוחני"
+      "angle_label_he": "ביאור לשון הגאולה הכפולה והקבלתה לפרנסת ישראל ממקור רוחני",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5671-05-s01-015",
@@ -551,7 +566,13 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayechi_12.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayechi_12.4",
-      "guiding_question_he": "כיצד מקשר שפת אמת ויחי תרמ״ב בין התחדשות הפרנסה שבכל יום לבין עניין הגאולה?"
+      "guiding_question_he": "כיצד מקשר שפת אמת ויחי תרמ״ב בין התחדשות הפרנסה שבכל יום לבין עניין הגאולה?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ]
     },
     {
       "parallel_id": "par-vayechi-5671-05-02",
@@ -589,7 +610,13 @@
       "source_license_url": "https://github.com/Otzaria/otzaria-library",
       "source_version_title": "Otzaria Open Jewish Library",
       "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A1%D7%A4%D7%A8%D7%99%20%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA%20%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D/%D7%90%D7%9E%D7%AA%20%D7%95%D7%90%D7%9E%D7%95%D7%A0%D7%94.txt",
-      "guiding_question_he": "מדוע דווקא גואל של אמת מסוגל לבוא בלשון פקוד יפקוד ולהשיב את לב ישראל?"
+      "guiding_question_he": "מדוע דווקא גואל של אמת מסוגל לבוא בלשון פקוד יפקוד ולהשיב את לב ישראל?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayechi-5671-05-03",
@@ -629,8 +656,56 @@
       "shared_anchors": [
         "Shemot Rabbah 3:8"
       ],
-      "guiding_question_he": "כיצד מיישב הצפנת פענח את לשון הריבוי והכפל בפקידה רוחנית לאור דברי הרמב״ם?"
+      "guiding_question_he": "כיצד מיישב הצפנת פענח את לשון הריבוי והכפל בפקידה רוחנית לאור דברי הרמב״ם?",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Shemot Rabbah 3:8",
+      "shared_kushya_he": "מהי כפילות הגאולה ומדוע הוקשה אליה פרנסת ישראל כפליים?",
+      "divergent_terutz_he": "הצפנת פענח עומד על שאלת כפל הפקידה כסימן הגואל, ומבאר שברוחניים שייך מספר רק מצד עילה ועלול או שני קווים נגדיים.",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayechi-5671-05-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "ואלקים פקוד יפקוד במדרש סימן",
+      "title_he": "ביאור לשון הגאולה הכפולה והקבלתה לפרנסת ישראל ממקור רוחני",
+      "synthesis_he": "צפנת פענח, פקודי א׳:ו׳: הצפנת פענח עומד על שאלת כפל הפקידה כסימן הגואל, ומבאר שברוחניים שייך מספר רק מצד עילה ועלול או · שפת אמת, בראשית, ויחי תרמ\"ב: שפת אמת ויחי תרמ״ב מבאר על פי המדרש שהקיש פרנסה לגאולה, כי בשתיהן מתגלה התחדשות פלאית תוך הטבע · אמת ואמונה, שעה: בספר אמת ואמונה מוסבר שלשון פקידה מבטא שליחות של געגועים, שרק גואל אמתי יכול לעורר בלב ישראל",
+      "steps": [
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "צפנת פענח, פקודי א׳:ו׳",
+          "sefaria_ref": "Tzofnat Paneach, Pekudei 1:6",
+          "source_url": "https://www.sefaria.org/Tzofnat_Paneach%2C_Pekudei_1.6",
+          "excerpt_he": "...והקשו המפרשים למה כפל הפקידה יהי' סימן אל גואל האמתי וכו'. ועוד, למה לשון פקידה דוקא, ולא זכירה או גאולה. ונראה לי, דכתב הרמב\"ם (מו\"נ ח\"א פע\"ד דרך ז)",
+          "note_he": "הצפנת פענח עומד על שאלת כפל הפקידה כסימן הגואל, ומבאר שברוחניים שייך מספר רק מצד עילה ועלול או שני קווים נגדיים."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, ויחי תרמ\"ב",
+          "sefaria_ref": "Sefat Emet, Genesis, Vayechi 12:4",
+          "source_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayechi_12.4",
+          "excerpt_he": "במדרש על פסוק הרועה אותי הגואל אותי הקיש פרנסה לגאולה מה פרנסה בכל יום כן גאולה. ומה גאולה פלאים כן פרנסה פלאים. כנראה שזה יסוד הגאולה לידע כי יש התחדשות",
+          "note_he": "שפת אמת ויחי תרמ״ב מבאר על פי המדרש שהקיש פרנסה לגאולה, כי בשתיהן מתגלה התחדשות פלאית תוך הטבע ובלבבות ישראל."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "אמת ואמונה, שעה",
+          "sefaria_ref": "Otzaria:אמת ואמונה#122",
+          "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A1%D7%A4%D7%A8%D7%99%20%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA%20%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D/%D7%90%D7%9E%D7%AA%20%D7%95%D7%90%D7%9E%D7%95%D7%A0%D7%94.txt",
+          "excerpt_he": "'ותתצב אחותו מרחוק לדעת מה יעשה לו', דעה קנית, אם חושב אדם שקנה דעה אז מה, מדת ענוה חסרת. אחותי רומז לחכמה אמור לחכמה אחותי את. ואם אדם מביט לדעת שהוא רחוק",
+          "note_he": "בספר אמת ואמונה מוסבר שלשון פקידה מבטא שליחות של געגועים, שרק גואל אמתי יכול לעורר בלב ישראל לאביהם שבשמים."
+        }
+      ]
+    }
+  ]
 }

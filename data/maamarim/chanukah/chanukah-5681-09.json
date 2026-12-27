@@ -285,7 +285,17 @@
             "yesod": 0.3147,
             "tirutz": 0.0471,
             "avodah": 0.0357
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5681-09-03",
+            "par-chanukah-5681-09-06"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5681-08-s04-01",
+            "cit-iv-chanukah-5681-09-s01-01",
+            "cit-chanukah-5681-08-s04-02",
+            "cit-chanukah-5681-08-s04-03"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -317,7 +327,12 @@
             "tirutz": 0.042,
             "avodah": 0.0193
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5681-08-s04-04",
+            "cit-chanukah-5681-08-s04-05",
+            "cit-mem-chanukah-5681-09-s01-01"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -349,7 +364,22 @@
             "tirutz": 0.1744,
             "avodah": 0.0164
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5681-08-s04-06",
+            "cit-chanukah-5681-08-s04-07"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5681-09-s01-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
         }
       ]
     },
@@ -473,7 +503,28 @@
             "tirutz": 0.7305,
             "avodah": 0.0561
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5681-09-04",
+            "par-chanukah-5681-09-05",
+            "par-chanukah-5681-09-07"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5681-08-s05-01",
+            "cit-chanukah-5681-08-s05-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5681-09-s02-641"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5681-09-s02-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: חושך היונים כהסתרת חובת הנפש מול ההתלהבות שבפך כהן גדול",
+          "target_seg_index": 1
         }
       ]
     },
@@ -572,9 +623,28 @@
             "kushya": 0.0155,
             "mashal": 0.0131,
             "yesod": 0.0218,
-            "tirutz": 0.3259,
-            "avodah": 0.622
-          }
+            "tirutz": 0.3258,
+            "avodah": 0.6221
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5681-08-s06-01",
+            "cit-chanukah-5681-08-s06-02",
+            "cit-cue-chanukah-5681-09-s03-044",
+            "cit-chanukah-5681-08-s06-04"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5681-09-s03-0",
+            "sref-chanukah-5681-09-s03-188"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5681-09-s03-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: חושך היונים כהסתרת חובת הנפש מול ההתלהבות שבפך כהן גדול",
+          "target_seg_index": 1
         }
       ]
     }
@@ -1490,7 +1560,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_44",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_44",
-      "guiding_question_he": "כיצד מתקשרת אמירת מאמרנו שחושך יון הסתיר מהאדם את מצבו עם קביעת חנוכה תרע\"ח שהיוונים גרמו שכל דרך איש ישר בעיניו?"
+      "guiding_question_he": "כיצד מתקשרת אמירת מאמרנו שחושך יון הסתיר מהאדם את מצבו עם קביעת חנוכה תרע\"ח שהיוונים גרמו שכל דרך איש ישר בעיניו?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5681-09-04",
@@ -1527,7 +1604,13 @@
       "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A1%D7%A4%D7%A8%20%D7%A2%D7%91%D7%95%D7%93%D7%AA%20%D7%99%D7%A9%D7%A8%D7%90%D7%9C%20%D7%9E%D7%94%D7%9E%D7%92%D7%99%D7%93%20%D7%9E%D7%A7%D7%90%D7%96%D7%A0%D7%99%D7%A5.txt",
       "source_license_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A1%D7%A4%D7%A8%20%D7%A2%D7%91%D7%95%D7%93%D7%AA%20%D7%99%D7%A9%D7%A8%D7%90%D7%9C%20%D7%9E%D7%94%D7%9E%D7%92%D7%99%D7%93%20%D7%9E%D7%A7%D7%90%D7%96%D7%A0%D7%99%D7%A5.txt",
       "one_line_note_he": "שני המאמרים דורשים את שם חנוכה מפסוק חנוך לנער על פי דרכו",
-      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A1%D7%A4%D7%A8%20%D7%A2%D7%91%D7%95%D7%93%D7%AA%20%D7%99%D7%A9%D7%A8%D7%90%D7%9C%20%D7%9E%D7%94%D7%9E%D7%92%D7%99%D7%93%20%D7%9E%D7%A7%D7%90%D7%96%D7%A0%D7%99%D7%A5.txt"
+      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A1%D7%A4%D7%A8%20%D7%A2%D7%91%D7%95%D7%93%D7%AA%20%D7%99%D7%A9%D7%A8%D7%90%D7%9C%20%D7%9E%D7%94%D7%9E%D7%92%D7%99%D7%93%20%D7%9E%D7%A7%D7%90%D7%96%D7%A0%D7%99%D7%A5.txt",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5681-09-05",
@@ -1564,7 +1647,13 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_22.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_22.4",
-      "guiding_question_he": "כיצד קושר השפת אמת את חינוך הנער להארה בתוך חסרון הדעת שבגלות, ואיך זה משתלב עם משמעות החינוך במאמרנו?"
+      "guiding_question_he": "כיצד קושר השפת אמת את חינוך הנער להארה בתוך חסרון הדעת שבגלות, ואיך זה משתלב עם משמעות החינוך במאמרנו?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5681-09-06",
@@ -1600,7 +1689,13 @@
       "source_license_url": "https://www.sefaria.org/Pesikta_Rabbati_8.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Pesikta_Rabbati_8.1",
-      "one_line_note_he": "המקור בפסיקתא רבתי המדמה את בדיקת ירושלים בנרות לבדיקת חמץ לבער יצר הרע."
+      "one_line_note_he": "המקור בפסיקתא רבתי המדמה את בדיקת ירושלים בנרות לבדיקת חמץ לבער יצר הרע.",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5681-09-07",
@@ -1638,11 +1733,60 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_3.1-2",
       "one_line_note_he": "ראו בשם משמואל מקץ תרע\"ב הקושר את חינוך לנער ואת סכנת מצות אנשים מלומדה להלכת בית הלל מוסיף והולך.",
-      "target_maamar_id": "miketz-5672-07"
+      "target_maamar_id": "miketz-5672-07",
+      "scope": "maamar",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "internal_cross_parsha",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
   "theme_memberships": [],
   "self_refs": [
+    {
+      "self_ref_id": "sref-knal-chanukah-5681-09-s02-641",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 641,
+        "char_end": 645,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 70:4",
+      "target_maamar_id": "chanukah-5681-09",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.70.4-6",
+      "target_excerpt_he": "בפסיקתא דחנוכה לעתיד יהי' מה שכתוב אחפש את ירושלים בנרות, ונראה לפרש דהנה היוונים החשיכו עיניהם של ישראל בגזירתם, ובודאי כחם בגשמיות הי' מפני שהכניסו החושך ברוחניות בלבב ישראל, וענין",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.847,
+      "target_step_he": "חושך היונים כהסתרת חובת הנפש מול ההתלהבות שבפך כהן גדול",
+      "target_summary_he": "חושך היונים כהסתרת חובת הנפש מול ההתלהבות שבפך כהן גדול"
+    },
+    {
+      "self_ref_id": "sref-knal-chanukah-5681-09-s03-0",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 70:4",
+      "target_maamar_id": "chanukah-5681-09",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.70.4-6",
+      "target_excerpt_he": "בפסיקתא דחנוכה לעתיד יהי' מה שכתוב אחפש את ירושלים בנרות, ונראה לפרש דהנה היוונים החשיכו עיניהם של ישראל בגזירתם, ובודאי כחם בגשמיות הי' מפני שהכניסו החושך ברוחניות בלבב ישראל, וענין",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "חושך היונים כהסתרת חובת הנפש מול ההתלהבות שבפך כהן גדול",
+      "target_summary_he": "חושך היונים כהסתרת חובת הנפש מול ההתלהבות שבפך כהן גדול"
+    },
     {
       "self_ref_id": "sref-chanukah-5681-09-s03-188",
       "seg_index": 3,
@@ -1660,6 +1804,90 @@
       "confidence": 0.85,
       "target_maamar_id": "chanukah-5681-09",
       "target_seg_index": 2
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5681-09-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "בפסיקתא דחנוכה לעתיד יהי' מה",
+      "title_he": "חושך היונים כהסתרת חובת הנפש מול ההתלהבות שבפך כהן גדול",
+      "synthesis_he": "בראשית רבה ב׳:ד׳: חושך היונים כהסתרת חובת הנפש מול ההתלהבות שבפך כהן גדול · עץ יוסף: המפרש מבאר מדוע דרש ריש לקיש את תוהו ובוהו וחושך כרמז לגלויות ולתכלית ימות המשיח · פסיקתא רבתי ח׳:א׳: המקור בפסיקתא רבתי המדמה את בדיקת ירושלים בנרות לבדיקת חמץ לבער יצר הרע. · שם משמואל, חנוכה תרע\"ח: שני המאמרים מפרשים את החשכת עיניהם של ישראל כחושך פנימי המשבש את ההכרה העצמית: כאן מוגדר החושך",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה ב׳:ד׳",
+          "sefaria_ref": "Bereshit Rabbah 2:4",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
+          "excerpt_he": "...לְהָבִיא אֶת הָמָן. וְחשֶׁךְ, זֶה גָּלוּת יָוָן, שֶׁהֶחֱשִׁיכָה עֵינֵיהֶם שֶׁל יִשְׂרָאֵל בִּגְזֵרוֹתֵיהֶן, שֶׁהָיְתָה אוֹמֶרֶת לָהֶם, כִּתְבוּ עַל",
+          "note_he": "חושך היונים כהסתרת חובת הנפש מול ההתלהבות שבפך כהן גדול"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף",
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 2:4:1",
+          "excerpt_he": "רשב\"ל פתר קריא בגליות כו' שתהו ובהו וחשך על פני תהום שהיה בתחלת הבריאה לא היו אלא לסימן על העתיד. ולכן אמר שד' דברים הללו יצאו לפועל אח\"כ",
+          "note_he": "המפרש מבאר מדוע דרש ריש לקיש את תוהו ובוהו וחושך כרמז לגלויות ולתכלית ימות המשיח"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "פסיקתא רבתי ח׳:א׳",
+          "sefaria_ref": "Pesikta Rabbati 8:1",
+          "source_url": "https://www.sefaria.org/Pesikta_Rabbati_8.1",
+          "excerpt_he": "...... ...ד\"א והיה בעת ההיא [וגו'] בנרות אתה מחפש ולא לאור הלבנה ולא לאור החמה שאינם מבערים את החמץ בפסח לא לאור הלבנה ולא לאור החמה אלא מדליק נרות ומפשפש",
+          "note_he": "המקור בפסיקתא רבתי המדמה את בדיקת ירושלים בנרות לבדיקת חמץ לבער יצר הרע."
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, חנוכה תרע\"ח",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 44",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_44",
+          "excerpt_he": "...והנה עם מה שהיונים החשיכו עיניהם של ישראל גרמו עוד שכל דרך איש הי' ישר בעיניו ולא ראו את מומי ונגעי עצמם, כי כך היא המדה שכל איש שהוא יותר שפל נדמה לו",
+          "note_he": "שני המאמרים מפרשים את החשכת עיניהם של ישראל כחושך פנימי המשבש את ההכרה העצמית: כאן מוגדר החושך כהסתר המונע מהאדם להכיר את מעמדו וחובתו, ובמאמר חנוכה תרע\"ח מפרט המחבר"
+        }
+      ]
+    },
+    {
+      "thread_id": "thr-chanukah-5681-09-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "ובזה י\"ל הענין חנוכה שעשו,",
+      "title_he": "פירוש חנוך לנער כשמירת התלהבות החינוך בהוספה והתחדשות מתמדת בחנוכה",
+      "synthesis_he": "עבודת ישראל, לחנוכה: שני המאמרים דורשים את שם חנוכה מפסוק חנוך לנער על פי דרכו · שפת אמת, בראשית, לחנוכה תרנ\"ד: השפת אמת מקביל אף הוא את שם חנוכה לחנוך לנער על פי דרכו וקושר זאת לחסרון הדעת שאפשר ליונים · שם משמואל, מקץ תרע\"ב: ראו בשם משמואל מקץ תרע\"ב הקושר את חינוך לנער ואת סכנת מצות אנשים מלומדה להלכת בית הלל מוסיף",
+      "steps": [
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עבודת ישראל, לחנוכה",
+          "sefaria_ref": "Otzaria:ספר עבודת ישראל מהמגיד מקאזניץ#200",
+          "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A1%D7%A4%D7%A8%20%D7%A2%D7%91%D7%95%D7%93%D7%AA%20%D7%99%D7%A9%D7%A8%D7%90%D7%9C%20%D7%9E%D7%94%D7%9E%D7%92%D7%99%D7%93%20%D7%9E%D7%A7%D7%90%D7%96%D7%A0%D7%99%D7%A5.txt",
+          "excerpt_he": "וענין חנוכה הוא על שם הכתוב משלי כב, ו חנוך לנער על פי דרכו, דהיינו שבחנוכה מחמת גודל הארה יוכל גם האדם שבמדרגת נער לחנך אותו לעבודת ה' ולהכין נתיבות יושר",
+          "note_he": "שני המאמרים דורשים את שם חנוכה מפסוק חנוך לנער על פי דרכו"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, לחנוכה תרנ\"ד",
+          "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 22:4",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_22.4",
+          "excerpt_he": "שם חנוכה על שם חנוך לנער על פי דרכו. וזהו ענין מזוזה מימין ונ\"ח משמאל. ומה שתקנו בהלל והודאה. כי באמת התורה שנתן לנו הקב\"ה משמים היא העיקר ואם היו בני",
+          "note_he": "השפת אמת מקביל אף הוא את שם חנוכה לחנוך לנער על פי דרכו וקושר זאת לחסרון הדעת שאפשר ליונים להחשיך את עינינו בגלות, כך שנס חנוכה הוא חסד לפנים משורת הדין המחנך אותנו מתוך"
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "שם משמואל, מקץ תרע\"ב",
+          "sefaria_ref": "Shem MiShmuel, Miketz 3:1-2",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_3.1-2",
+          "excerpt_he": "...לנער עפ\"י דרכו גם כי יזקין לא יסיר ממנה היינו שלא יסיר מענין חינוך שבכל יום יהי' לו חינוך והתחלה מחדש, וזה ענין חנוכה שאחר שפטרו מעליהם עול היוונים",
+          "note_he": "ראו בשם משמואל מקץ תרע\"ב הקושר את חינוך לנער ואת סכנת מצות אנשים מלומדה להלכת בית הלל מוסיף והולך."
+        }
+      ]
     }
   ]
 }

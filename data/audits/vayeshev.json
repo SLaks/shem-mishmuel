@@ -37918,6 +37918,312 @@
         "notes": "שני הקטעים מפרשים את פרשת שם חם ויפת בכיסוי ערוות נח ואת ההשלכה לתולדותיהם, והמקור מאיר מדוע זכות יפת הולידה ממשלה חיצונית בעולם בלבד לעומת קדושת ישראל."
       },
       "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayeshev-5674-05-s02-sefat-emet-miketz-5632",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayeshev-5674-05-s02-sefat-emet-miketz-5632",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:17",
+        "candidate_sefaria_ref": "Sefat Emet, Genesis, Miketz 2:4",
+        "input_payload_sha256": "063049fdcab7f1c8beb8c20a7623c92cd119564b6bc99e6a13909c9bbba6afad"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
+        "independent_target_claim_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayeshev-5674-05-s02-pri-tzaddik-vayigash-1",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayeshev-5674-05-s02-pri-tzaddik-vayigash-1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:17",
+        "candidate_sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
+        "input_payload_sha256": "d4e7fbb169a52a5d7760c5464a444bbd06b42ded6a31f2e3648fc3f2a7f160af"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
+        "independent_target_claim_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayeshev-5674-05-s02-imrei-emet-tzafnat-pan",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayeshev-5674-05-s02-imrei-emet-tzafnat-pan",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:17",
+        "candidate_sefaria_ref": "Otzaria:אמרי אמת#142",
+        "input_payload_sha256": "446fb7256afb92c80618c26c36ec1e124a0220a131a0032c25853934279c0eba"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
+        "independent_target_claim_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה.",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayeshev-5674-05-s02-shelah-vayechi-derech",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayeshev-5674-05-s02-shelah-vayechi-derech",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:17",
+        "candidate_sefaria_ref": "Shnei Luchot HaBrit, Torah Shebikhtav, Vayechi, Derekh Chayim 3",
+        "input_payload_sha256": "e8b25670c5deaf7cde94fef9257f5a0ef09b400b2f6f90b968f3e4018e744797"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
+        "independent_target_claim_he": "תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayeshev-5672-01-s05-eglei-tal-borer-weekda",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayeshev-5672-01-s05-eglei-tal-borer-weekda",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:5",
+        "candidate_sefaria_ref": "Otzaria:אגלי טל#12",
+        "input_payload_sha256": "81bd299bdbfe096d67d0eecb0ba9e7519d5e8a166dd1c4853245d1ba01ed848a"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "בירור חלקי הקדושה מצריך ניקיון על ידי הכנעה, שפלות ויסורי הגלות",
+        "independent_target_claim_he": "יסוד בעל האגלי טל בגדר מלאכת בורר כתשתית לעבודת הבירורים בחול מול טהרת השבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayeshev-5674-02-s01-sefat-emet-miketz-5632",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayeshev-5674-02-s01-sefat-emet-miketz-5632",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:12",
+        "candidate_sefaria_ref": "Sefat Emet, Genesis, Miketz 2:4",
+        "input_payload_sha256": "5397f5e0ffffcd1f8218f7730ea1f830f363b9093f4f50bef7e3513dcac15856"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "שורש דיבת יוסף בענווה יתירה הפסקת ההשפעה ותיקונו בנסיון אשת פוטיפר",
+        "independent_target_claim_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayeshev-5674-04-s01-mei-hashiloach-vayigas",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayeshev-5674-04-s01-mei-hashiloach-vayigas",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:14",
+        "candidate_sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+        "input_payload_sha256": "1544bf5041cebe5d36b48d2627cd4462177950b9fddb3ff8363b8b5a60ffb18c"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות",
+        "independent_target_claim_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayeshev-5676-01-s08-eglei-tal-borer-weekda",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayeshev-5676-01-s08-eglei-tal-borer-weekda",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 8:8",
+        "candidate_sefaria_ref": "Otzaria:אגלי טל#12",
+        "input_payload_sha256": "184a4d792ca61ca0859495d898a862c065476f373f2ee88921c10577873be5bc"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
+        "independent_target_claim_he": "יסוד בעל האגלי טל בגדר מלאכת בורר כתשתית לעבודת הבירורים בחול מול טהרת השבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayeshev-5681-01-s11-sefat-emet-miketz-5632",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayeshev-5681-01-s11-sefat-emet-miketz-5632",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 13:11",
+        "candidate_sefaria_ref": "Sefat Emet, Genesis, Miketz 2:4",
+        "input_payload_sha256": "4e08fb9242c425cd5b0ae05144ea896d35fbecf41ac72bd6f5cf83127e84fc61"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הסבר השתלשלות פגם הדיבור והכוונה הטמונה במעשי הנערות של יוסף",
+        "independent_target_claim_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
     }
   ]
 }

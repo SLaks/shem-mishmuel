@@ -206,7 +206,20 @@
             "yesod": 0.0836,
             "tirutz": 0.0415,
             "avodah": 0.0415
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5672-02-01"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5672-01-s09-01",
+            "cit-cue-vayeshev-5672-02-s01-099",
+            "cit-iv-vayeshev-5672-02-s01-01",
+            "cit-vayeshev-5672-01-s09-03",
+            "cit-vayeshev-5672-01-s09-04"
+          ],
+          "sugya_dossier_ids": [
+            "dos-6624613995"
+          ]
         }
       ]
     }
@@ -399,7 +412,8 @@
         ]
       ],
       "angle_id": "ang-13048bf3",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s09-03",
@@ -579,7 +593,14 @@
       "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_84.8",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.8",
-      "one_line_note_he": "ראו בבראשית רבה על אהבת ישראל ליוסף מפני שזיו איקונין שלו דומה לו ושהעביר לו כל מה שלמד משם ועבר."
+      "one_line_note_he": "ראו בבראשית רבה על אהבת ישראל ליוסף מפני שזיו איקונין שלו דומה לו ושהעביר לו כל מה שלמד משם ועבר.",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "chazal_piyyut_midrash",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-6624613995"
     }
   ],
   "theme_memberships": [
@@ -587,6 +608,45 @@
       "theme_id": "shmirat-habrit",
       "centrality": "flagship",
       "distinctive_contribution_he": "שם ישראל והתעלותו של יוסף מעל כל ההפכים"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5672-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "וישראל אהב את יוסף מכל",
+      "title_he": "שם ישראל כולל כל הפכים ולכן אהב את יוסף הדומה לו",
+      "synthesis_he": "רש\"י על שמות א׳:ה׳:א׳: שם ישראל כולל כל הפכים ולכן אהב את יוסף הדומה לו · בראשית רבה פ״ד:ח׳: ראו בבראשית רבה על אהבת ישראל ליוסף מפני שזיו איקונין שלו דומה לו ושהעביר לו כל מה שלמד משם · מזרחי: המפרש מבאר שיוסף לא נשתנה ממידותיו אף במלכות ושמו הפרטי מורה על חיבור תכונותיו",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "רש\"י על שמות א׳:ה׳:א׳",
+          "sefaria_ref": "Rashi on Exodus 1:5:1",
+          "source_url": "https://www.sefaria.org/Rashi_on_Exodus_1.5.1",
+          "excerpt_he": "ויוסף היה במצרים. וַהֲלֹא הוּא וּבָנָיו הָיוּ בִּכְלַל שִׁבְעִים, וּמַה בָּא לְלַמְּדֵנוּ? וְכִי לֹא הָיִינוּ יוֹדְעִים שֶׁהוּא הָיָה בְּמִצְרַיִם?",
+          "note_he": "שם ישראל כולל כל הפכים ולכן אהב את יוסף הדומה לו"
+        },
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה פ״ד:ח׳",
+          "sefaria_ref": "Bereshit Rabbah 84:8",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_84.8",
+          "excerpt_he": "וְיִשְׂרָאֵל אָהַב אֶת יוֹסֵף (בראשית לז, ג), רַבִּי יְהוּדָה וְרַבִּי נְחֶמְיָה, רַבִּי יְהוּדָה אוֹמֵר שֶׁהָיָה זִיו אִיקוֹנִין שֶׁלּוֹ דּוֹמֶה לוֹ.",
+          "note_he": "ראו בבראשית רבה על אהבת ישראל ליוסף מפני שזיו איקונין שלו דומה לו ושהעביר לו כל מה שלמד משם ועבר."
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מזרחי",
+          "sefaria_ref": "Mizrachi, Exodus 1:5:2",
+          "excerpt_he": "הוא יוסף שהיה רועה את צאן אביו כו'. בש\"ר כלומר שלא נשתנה מכל אותן המדות אשר שם יוסף מורה עליהן שאף על פי שנעשה מלך לא גבה לבו ולא רמו עיניו",
+          "note_he": "המפרש מבאר שיוסף לא נשתנה ממידותיו אף במלכות ושמו הפרטי מורה על חיבור תכונותיו"
+        }
+      ],
+      "sugya_dossier_id": "dos-6624613995"
     }
   ]
 }

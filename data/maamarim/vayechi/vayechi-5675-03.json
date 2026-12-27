@@ -248,13 +248,25 @@
             "checksum_3cons": "במד"
           },
           "role_marginals": {
-            "opening": 0.5316,
-            "kushya": 0.4033,
+            "opening": 0.5313,
+            "kushya": 0.4035,
             "mashal": 0.0188,
             "yesod": 0.0195,
             "tirutz": 0.0193,
             "avodah": 0.0076
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5675-03-01"
+          ],
+          "linked_citation_ids": [
+            "cit-iv-vayechi-5675-03-s01-01",
+            "cit-iv-vayechi-5675-03-s01-02",
+            "cit-vayechi-5675-03-07",
+            "cit-cue-vayechi-5675-03-s01-169",
+            "cit-mem-vayechi-5675-03-s01-01",
+            "cit-mem-vayechi-5675-03-s01-02",
+            "cit-mem-vayechi-5675-03-s01-03"
+          ]
         }
       ]
     },
@@ -474,13 +486,34 @@
             "checksum_3cons": "נרא"
           },
           "role_marginals": {
-            "opening": 0.0051,
-            "kushya": 0.7846,
-            "mashal": 0.0219,
-            "yesod": 0.1771,
-            "tirutz": 0.0093,
+            "opening": 0.0052,
+            "kushya": 0.7838,
+            "mashal": 0.022,
+            "yesod": 0.1778,
+            "tirutz": 0.0094,
             "avodah": 0.0019
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vag-vayechi-5675-03-02-037",
+            "cit-cue-vayechi-5675-03-s02-170",
+            "cit-vayechi-5675-03-08",
+            "cit-cue-vayechi-5675-03-s02-171",
+            "cit-vayechi-5675-03-10",
+            "cit-vag-vayechi-5675-03-02-038",
+            "cit-vayechi-5675-03-11",
+            "cit-cue-vayechi-5675-03-s02-173"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5675-03-s02-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "שידוע (דעת)",
+          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
+          "root_ref": "Tanya, Likutei Amarim 3",
+          "root_display_he": "תניא ליקוטי אמרים פרק ג",
+          "musag_id": "daat"
         }
       ]
     },
@@ -552,10 +585,10 @@
           "role_marginals": {
             "opening": 0.003,
             "kushya": 0.2113,
-            "mashal": 0.3496,
-            "yesod": 0.3283,
-            "tirutz": 0.0925,
-            "avodah": 0.0153
+            "mashal": 0.3495,
+            "yesod": 0.3282,
+            "tirutz": 0.0926,
+            "avodah": 0.0154
           },
           "resolves_step_id": "p2-m1"
         }
@@ -615,7 +648,22 @@
             ],
             "checksum_3cons": "ובז"
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5675-03-s04-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5675-03-s04-187"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5675-03-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: ביאור מקור קושי הלידה והפרנסה מהתגשמות הגוף והמזון אחר החטא",
+          "target_seg_index": 2
         }
       ]
     },
@@ -714,7 +762,13 @@
             "tirutz": 0.3173,
             "avodah": 0.034
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5675-03-13",
+            "cit-vayechi-5675-03-14",
+            "cit-vayechi-5675-03-20",
+            "cit-vag-vayechi-5675-03-05-039"
+          ]
         }
       ]
     },
@@ -1020,7 +1074,17 @@
             "tirutz": 0.5727,
             "avodah": 0.1
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-vayechi-5675-03-02"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5675-03-s06-02",
+            "cit-vayechi-5675-03-16",
+            "cit-vayechi-5675-03-03",
+            "cit-vayechi-5675-03-17",
+            "cit-vayechi-5675-03-18"
+          ]
         },
         {
           "step_id": "p6-m2",
@@ -1052,7 +1116,49 @@
             "tirutz": 0.8246,
             "avodah": 0.0917
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vc-vayechi-5675-03-s06-01",
+            "cit-iv-vayechi-5675-03-s06-01",
+            "cit-cue-vayechi-5675-03-s06-174",
+            "cit-cue-vayechi-5675-03-s06-175",
+            "cit-mem-vayechi-5675-03-s06-01",
+            "cit-cue-vayechi-5675-03-s06-176",
+            "cit-vayechi-5675-03-21"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayechi-5675-03-s06-074",
+            "sref-knal-vayechi-5675-03-s06-546"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5675-03-s06-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (צמצום)",
+          "explanation_he": "כיווץ והגבלת השפע או האור העליון כדי שהמקבל יוכל להכיל אותו בלי להתבטל, וכדי לפנות מקום לבחירה חופשית.",
+          "root_ref": "Etz Chaim 1:1",
+          "root_display_he": "עץ חיים היכל א שער א ענף ב",
+          "musag_id": "tzimtzum"
+        },
+        {
+          "note_id": "bn-vayechi-5675-03-s06-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (גאולה)",
+          "explanation_he": "יציאה ממיצר, שעבוד והסתר אל חירות רוחנית וגילוי אמת — הן ברמה האישית בכל יום והן ברמה הלאומית-היסטורית.",
+          "root_ref": "Psalms 69:19",
+          "root_display_he": "תהלים סט, יט",
+          "musag_id": "geulah"
+        },
+        {
+          "note_id": "bn-vayechi-5675-03-s06-mus-3",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
         }
       ]
     }
@@ -1137,7 +1243,8 @@
           "source_provider": "sefaria"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "יְבָרֵךְ֮ אֶת־הַנְּעָרִים֒ וְיִקָּרֵ֤א בָהֶם֙ שְׁמִ֔י וְשֵׁ֥ם אֲבֹתַ֖י אַבְרָהָ֣ם וְיִצְחָ֑ק וְיִדְגּ֥וּ לָרֹ֖ב"
     },
     {
       "citation_id": "cit-iv-vayechi-5675-03-s01-02",
@@ -1407,7 +1514,8 @@
         ]
       ],
       "angle_id": "ang-a2f1cb6c",
-      "angle_label_he": "הבאת דברי המדרש בהשוואת הפרנסה ללידה לגאולה ולקריעת ים סוף"
+      "angle_label_he": "הבאת דברי המדרש בהשוואת הפרנסה ללידה לגאולה ולקריעת ים סוף",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayechi-5675-03-s01-02",
@@ -2392,7 +2500,8 @@
         ]
       ],
       "angle_id": "ang-3ead6351",
-      "angle_label_he": "גאולה בכל יום כנגד חידוש מעשה בראשית וכוחותיו"
+      "angle_label_he": "גאולה בכל יום כנגד חידוש מעשה בראשית וכוחותיו",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5675-03-16",
@@ -3096,7 +3205,14 @@
       "shared_anchors": [
         "Bereshit Rabbah 97:3"
       ],
-      "guiding_question_he": "כיצד מקשר שפת אמת ויחי תרמ\"ב את חידוש מעשה בראשית שבכל יום להקבלה שבין הפרנסה לגאולה?"
+      "guiding_question_he": "כיצד מקשר שפת אמת ויחי תרמ\"ב את חידוש מעשה בראשית שבכל יום להקבלה שבין הפרנסה לגאולה?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Bereshit Rabbah 97:3",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayechi-5675-03-02",
@@ -3133,11 +3249,39 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Mishpatim_5.1-12",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Mishpatim_5.1-12",
-      "one_line_note_he": "עיין שם משמואל משפטים תרע\"ג בהבדל בין הבוקר ללילה בעת גילוי הדין וההנהגה"
+      "one_line_note_he": "עיין שם משמואל משפטים תרע\"ג בהבדל בין הבוקר ללילה בעת גילוי הדין וההנהגה",
+      "scope": "segment",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p6-m1"
+      ]
     }
   ],
   "theme_memberships": [],
   "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vayechi-5675-03-s04-187",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 187,
+        "char_end": 191,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 5:19",
+      "target_maamar_id": "vayechi-5675-03",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.5.18-23",
+      "target_excerpt_he": "נראה לפרש דענין הקישוי בלידה ובפרנסה שנתהוה מחטא אדה\"ר, שידוע בספה\"ק שעונש העבירה איננו דבר סגוליי אלא העבירה עצמה היא העונש בסוד תיסרך רעתך, וכן צריכין לומר בעונש שנתהוה מחטא עץ הדעת",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "ביאור מקור קושי הלידה והפרנסה מהתגשמות הגוף והמזון אחר החטא",
+      "target_summary_he": "ביאור מקור קושי הלידה והפרנסה מהתגשמות הגוף והמזון אחר החטא"
+    },
     {
       "self_ref_id": "sref-vayechi-5675-03-s06-074",
       "seg_index": 6,
@@ -3155,6 +3299,27 @@
       "confidence": 0.85,
       "target_maamar_id": "vayechi-5675-03",
       "target_seg_index": 5
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5675-03-s06-546",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 546,
+        "char_end": 556,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 5:22",
+      "target_maamar_id": "vayechi-5675-03",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.5.18-23",
+      "target_excerpt_he": "ואמר עוד מה פרנסה בכל יום אף גאולה בכל יום, ויש לפרש דהנה במדרש שבתחילת הבריאה הי' שמים וארץ נמתחין והולכין עד שגער בהם הקב\"ה ואמר די, ופירש כ\"ק אבי אדמו\"ר זצללה\"ה שהי' מתפשטין ומתרחקין",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "ביאור גאולה בכל יום מתוך צמצום הבריאה והגבלת התגשמות העולם",
+      "target_summary_he": "ביאור גאולה בכל יום מתוך צמצום הבריאה והגבלת התגשמות העולם"
     }
   ]
 }

@@ -612,7 +612,14 @@
             "yesod": 0.0839,
             "tirutz": 0.0674,
             "avodah": 0.0191
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5677-02-03"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5677-02-s02-01",
+            "cit-chanukah-5677-02-s02-02"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -644,7 +651,12 @@
             "tirutz": 0.1253,
             "avodah": 0.0167
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vag-chanukah-5677-02-02-030",
+            "cit-chanukah-5677-02-s02-05",
+            "cit-chanukah-5677-02-s02-04"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -676,7 +688,13 @@
             "tirutz": 0.6229,
             "avodah": 0.0126
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5677-02-s02-07",
+            "cit-chanukah-5677-02-s02-09",
+            "cit-mem-chanukah-5677-02-s02-01",
+            "cit-chanukah-5677-02-s02-11"
+          ]
         },
         {
           "step_id": "p2-m4",
@@ -708,7 +726,17 @@
             "tirutz": 0.6897,
             "avodah": 0.028
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5677-02-s02-13",
+            "cit-chanukah-5677-02-s02-16",
+            "cit-chanukah-5677-02-s02-15",
+            "cit-chanukah-5677-02-s02-17",
+            "cit-chanukah-5677-02-s02-19"
+          ],
+          "linked_self_ref_ids": [
+            "sref-chanukah-5677-02-s02-092"
+          ]
         },
         {
           "step_id": "p2-m5",
@@ -740,7 +768,42 @@
             "tirutz": 0.8134,
             "avodah": 0.1103
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-qc-chanukah-5677-02-s02-01",
+            "cit-chanukah-5677-02-s02-21",
+            "cit-chanukah-5677-02-s02-22",
+            "cit-chanukah-5677-02-s02-23"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5677-02-s02-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "כנסת ישראל",
+          "explanation_he": "ספירת המלכות הכונסת ואוצרת בתוכה את כל שפע המדות העליונות להשפיעו לעולם.",
+          "root_ref": "Shaarei Orah 1",
+          "root_display_he": "שערי אורה שער א׳",
+          "musag_id": "malchut"
+        },
+        {
+          "note_id": "bn-chanukah-5677-02-s02-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (דעת)",
+          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
+          "root_ref": "Tanya, Likutei Amarim 3",
+          "root_display_he": "תניא ליקוטי אמרים פרק ג",
+          "musag_id": "daat"
+        },
+        {
+          "note_id": "bn-chanukah-5677-02-s02-mus-3",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
         }
       ]
     }
@@ -1958,7 +2021,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_61.1-9",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_61.1-9",
-      "guiding_question_he": "כיצד שופך מאמר חנוכה תר\"פ אור נוסף על לשון כשנכנסו יונים להיכל כצרה כפולה של חילול וטומאה?"
+      "guiding_question_he": "כיצד שופך מאמר חנוכה תר\"פ אור נוסף על לשון כשנכנסו יונים להיכל כצרה כפולה של חילול וטומאה?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
   "theme_memberships": [

@@ -192,7 +192,24 @@
             "yesod": 0.0186,
             "tirutz": 0.0167,
             "avodah": 0.0073
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5674-01-02",
+            "par-chanukah-5674-01-04"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5674-01-s02-01",
+            "cit-chanukah-5674-01-s02-02",
+            "cit-chanukah-5674-01-s02-03",
+            "cit-chanukah-5674-01-s02-04",
+            "cit-chanukah-5674-01-s02-05"
+          ],
+          "linked_self_ref_ids": [
+            "sref-chanukah-5674-01-s02-det02"
+          ],
+          "sugya_dossier_ids": [
+            "dos-4dae82e2b6"
+          ]
         }
       ]
     },
@@ -329,7 +346,14 @@
             "yesod": 0.0681,
             "tirutz": 0.0188,
             "avodah": 0.002
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5674-01-03"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5674-01-s03-03",
+            "cit-chanukah-5674-01-s03-04"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -367,7 +391,11 @@
               53
             ],
             "checksum_3cons": "אינ"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-chanukah-5674-01-s03-022",
+            "cit-cue-chanukah-5674-01-s03-021"
+          ]
         }
       ]
     },
@@ -684,7 +712,12 @@
             "tirutz": 0.0317,
             "avodah": 0.0049
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5674-01-s04-01",
+            "cit-chanukah-5674-01-s04-02",
+            "cit-chanukah-5674-01-s04-03"
+          ]
         },
         {
           "step_id": "p4-m2",
@@ -723,7 +756,11 @@
             ],
             "checksum_3cons": "והנ"
           },
-          "resolves_step_id": "p3-m2"
+          "resolves_step_id": "p3-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5674-01-s04-04",
+            "cit-chanukah-5674-01-s04-05"
+          ]
         },
         {
           "step_id": "p4-m3",
@@ -762,7 +799,10 @@
             ],
             "checksum_3cons": "והנ"
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5674-01-s04-06"
+          ]
         },
         {
           "step_id": "p4-m4",
@@ -794,7 +834,10 @@
             "tirutz": 0.1783,
             "avodah": 0.0189
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5674-01-s04-07"
+          ]
         },
         {
           "step_id": "p4-m5",
@@ -827,6 +870,26 @@
             "avodah": 0.0178
           },
           "resolves_step_id": "p3-m2"
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5674-01-s04-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (כוונה)",
+          "explanation_he": "כיוון הלב והדעת במצוה או בתפילה אל תכליתה האמיתית — עמידה נוכחת לפני ה׳ ולא עשייה מכנית.",
+          "root_ref": "Rosh Hashanah 28a",
+          "root_display_he": "ראש השנה כח ע״א",
+          "musag_id": "kavanah"
+        },
+        {
+          "note_id": "bn-chanukah-5674-01-s04-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (שמחה)",
+          "explanation_he": "חיות נפשית והתרחבות הלב הנובעת מן הידיעה שהאדם קשור לבוראו ולתכלית עמוקה; תנאי יסודי להשראת השכינה.",
+          "root_ref": "Shabbat 30b",
+          "root_display_he": "שבת ל ע״ב",
+          "musag_id": "simchah"
         }
       ]
     },
@@ -967,7 +1030,27 @@
             ],
             "checksum_3cons": "ומע"
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5674-01-01"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5674-01-s05-01",
+            "cit-chanukah-5674-01-s05-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-chanukah-5674-01-s05-043",
+            "sref-chanukah-5674-01-s05-det03"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5674-01-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: אך נראה דענין פרי החג היות ישראל הי' עומדים בימים הנוראים בדין, והי' מרוחקים, וכמו שכתב הרבי ר' בונם זצללה\"ה שמרחוק ה' נראה",
+          "target_seg_index": 4
         }
       ]
     },
@@ -1050,13 +1133,20 @@
           },
           "role_marginals": {
             "opening": 0.0016,
-            "kushya": 0.0285,
+            "kushya": 0.0284,
             "mashal": 0.0433,
             "yesod": 0.1609,
             "tirutz": 0.6683,
             "avodah": 0.0974
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5674-01-s06-01",
+            "cit-chanukah-5674-01-s06-03"
+          ],
+          "linked_self_ref_ids": [
+            "sref-chanukah-5674-01-s06-det04"
+          ]
         }
       ]
     },
@@ -1258,9 +1348,15 @@
             "kushya": 0.0766,
             "mashal": 0.0177,
             "yesod": 0.0349,
-            "tirutz": 0.3495,
-            "avodah": 0.5205
-          }
+            "tirutz": 0.3494,
+            "avodah": 0.5207
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5674-01-s07-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5674-01-s07-0"
+          ]
         },
         {
           "step_id": "p7-m2",
@@ -1289,8 +1385,8 @@
             "kushya": 0.0121,
             "mashal": 0.0146,
             "yesod": 0.1793,
-            "tirutz": 0.4074,
-            "avodah": 0.3858
+            "tirutz": 0.4073,
+            "avodah": 0.3859
           },
           "hinge_span": {
             "word_range": [
@@ -1298,7 +1394,10 @@
               39
             ],
             "checksum_3cons": "דהנ"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5674-01-s07-02"
+          ]
         },
         {
           "step_id": "p7-m3",
@@ -1330,6 +1429,15 @@
             "tirutz": 0.3397,
             "avodah": 0.5601
           }
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5674-01-s07-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: הסבר פרי החג ככלים להתפשטות שמחת הקירוב שאחר הריחוק ומיעוטה בהרגל",
+          "target_seg_index": 4
         }
       ]
     }
@@ -1817,7 +1925,8 @@
           416
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "לְמָחָר יַאֲכִילֶנּוּ דָּגִים, לְמָחָר בְּשַׂר בְּהֵמָה, לְמָחָר מַאֲכִילוֹ קִטְנִית, לְמָחָר מַאֲכִילוֹ יָרָק"
     },
     {
       "citation_id": "cit-cue-chanukah-5674-01-s03-021",
@@ -2708,7 +2817,13 @@
       "source_license_url": "https://www.sefaria.org/Kedushat_Levi,_Kedushot_for_Chanukah,_Kedusha_Revi'it_4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Kedushat_Levi,_Kedushot_for_Chanukah,_Kedusha_Revi'it_4",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p5-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5674-01-02",
@@ -2746,7 +2861,16 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_6",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_6",
-      "guiding_question_he": "איזה פירוש שונה נותן השם משמואל במאמר חנוכה תרע\"ב לדימוי שבין נרות חנוכה לפרי החג בשיטת בית שמאי, לעומת ביאורו כאן מצד התמעטות השמחה?"
+      "guiding_question_he": "איזה פירוש שונה נותן השם משמואל במאמר חנוכה תרע\"ב לדימוי שבין נרות חנוכה לפרי החג בשיטת בית שמאי, לעומת ביאורו כאן מצד התמעטות השמחה?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "self_ref_id": "sref-chanukah-5674-01-s05-det03",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-4dae82e2b6"
     },
     {
       "parallel_id": "par-chanukah-5674-01-03",
@@ -2782,7 +2906,13 @@
       "source_license_url": "https://www.sefaria.org/Chidushei_Agadot_on_Sukkah_55b.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Chidushei_Agadot_on_Sukkah_55b.1",
-      "guiding_question_he": "כיצד מיישב המהרל בחידושי אגדות את כפל הפנים שבפרי החג בין הנאת שרי האומות לבין הכלייה הרמוזה במיעוטם, וכיצד פותח השם משמואל כיוון חדש?"
+      "guiding_question_he": "כיצד מיישב המהרל בחידושי אגדות את כפל הפנים שבפרי החג בין הנאת שרי האומות לבין הכלייה הרמוזה במיעוטם, וכיצד פותח השם משמואל כיוון חדש?",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5674-01-04",
@@ -2818,7 +2948,14 @@
       "source_license_url": "https://www.sefaria.org/Divrei_Yirmiyahu_on_Mishneh_Torah,_Prayer_and_the_Priestly_Blessing_11.14.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Divrei_Yirmiyahu_on_Mishneh_Torah,_Prayer_and_the_Priestly_Blessing_11.14.1",
-      "one_line_note_he": "השווה דברי ירמיהו על הרמבם הלכות תפילה יא יד בבירור מחלוקת בית שמאי ובית הלל בכלל מעלין בקודש."
+      "one_line_note_he": "השווה דברי ירמיהו על הרמבם הלכות תפילה יא יד בבירור מחלוקת בית שמאי ובית הלל בכלל מעלין בקודש.",
+      "scope": "segment",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-4dae82e2b6"
     }
   ],
   "theme_memberships": [
@@ -2900,6 +3037,27 @@
       "confidence": 0.85,
       "target_maamar_id": "chanukah-5671-01",
       "target_seg_index": 4
+    },
+    {
+      "self_ref_id": "sref-knal-chanukah-5674-01-s07-0",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 18:4",
+      "target_maamar_id": "chanukah-5674-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.18",
+      "target_excerpt_he": "אך נראה דענין פרי החג היות ישראל הי' עומדים בימים הנוראים בדין, והי' מרוחקים, וכמו שכתב הרבי ר' בונם זצללה\"ה שמרחוק ה' נראה לי זה סוד ר\"ה, וכאשר יוצאין זכאין ומתקרבין ישראל אחר היותם",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.68,
+      "target_step_he": "הסבר פרי החג ככלים להתפשטות שמחת הקירוב שאחר הריחוק ומיעוטה בהרגל",
+      "target_summary_he": "הסבר פרי החג ככלים להתפשטות שמחת הקירוב שאחר הריחוק ומיעוטה בהרגל"
     }
   ],
   "correspondences": [
@@ -2921,6 +3079,37 @@
           "anchor_text_he": "וטעמא דב\"ש כנגד פרי החג וטעמא דב\"ה"
         }
       ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5674-01-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "ב\"ש אומרים ביום הראשון מדליק",
+      "title_he": "קושיא מדוע מדמים בית שמאי נר חנוכה לפרי החג הכלין והולכים",
+      "synthesis_he": "דברי ירמיהו על משנה תורה, הלכות תפילה וברכת כהנים י״א:י״ד:א׳: השווה דברי ירמיהו על הרמבם הלכות תפילה יא יד בבירור מחלוקת בית שמאי ובית הלל בכלל מעלין בקודש. · שם משמואל, חנוכה תרע\"ב: במאמר חנוכה תרע\"ב פותר המחבר את אותו קושי עצמו בכך ששורש חכמת יוון יש בו תועלת לעולם כשממעטים",
+      "steps": [
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "דברי ירמיהו על משנה תורה, הלכות תפילה וברכת כהנים י״א:י״ד:א׳",
+          "sefaria_ref": "Divrei Yirmiyahu on Mishneh Torah, Prayer and the Priestly Blessing 11:14:1",
+          "source_url": "https://www.sefaria.org/Divrei_Yirmiyahu_on_Mishneh_Torah%2C_Prayer_and_the_Priestly_Blessing_11.14.1",
+          "excerpt_he": "...וא\"כ לפי\"ז לבית הלל דס\"ל גם בזה מעלין וכו' היה נראה דלא סבירא ליה לחלק בין מצותו בכך וא\"כ יקשה עוד כנ\"ל מפרי החג. וי\"ל ע\"ז דהנה ב\"ש דמדמהו לפרי החג הנה",
+          "note_he": "השווה דברי ירמיהו על הרמבם הלכות תפילה יא יד בבירור מחלוקת בית שמאי ובית הלל בכלל מעלין בקודש."
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, חנוכה תרע\"ב",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 6",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_6",
+          "excerpt_he": "...החג, וטעמא דב\"ה משום דמעלין בקודש ואין מורידין, יש להבין הדמיון מפרי החג ששם מקריבין שבעים כנגד שבעים אומות שלא יצדה העולם מהם שייך לומר פוחת והולך, אבל",
+          "note_he": "במאמר חנוכה תרע\"ב פותר המחבר את אותו קושי עצמו בכך ששורש חכמת יוון יש בו תועלת לעולם כשממעטים ממנו את גסות הרוח, בדומה למיעוט שבעים האומות בפרי החג. לעומת זאת במאמרנו"
+        }
+      ],
+      "sugya_dossier_id": "dos-4dae82e2b6"
     }
   ]
 }

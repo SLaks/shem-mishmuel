@@ -167,7 +167,18 @@
             "yesod": 0.0917,
             "tirutz": 0.0662,
             "avodah": 0.0416
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5679-07-01",
+            "par-vayeshev-5679-07-03"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5679-01-s23-01",
+            "cit-vayeshev-5679-01-s23-02"
+          ],
+          "sugya_dossier_ids": [
+            "dos-fe4dbc8811"
+          ]
         }
       ]
     },
@@ -337,7 +348,17 @@
             "tirutz": 0.7142,
             "avodah": 0.0579
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-vayeshev-5679-07-02"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5679-01-s24-01",
+            "cit-vayeshev-5679-01-s24-02",
+            "cit-vc-vayeshev-5679-07-s02-01",
+            "cit-vayeshev-5679-01-s24-03",
+            "cit-vayeshev-5679-01-s24-04"
+          ]
         }
       ]
     }
@@ -817,7 +838,14 @@
       "source_license_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Torah,_Vayeshev_17",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Torah,_Vayeshev_17",
-      "guiding_question_he": "כיצד מיישבים התפארת שלמה והשם משמואל את מעשה הסלסול בשערו למרות אבל אביו"
+      "guiding_question_he": "כיצד מיישבים התפארת שלמה והשם משמואל את מעשה הסלסול בשערו למרות אבל אביו",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-fe4dbc8811"
     },
     {
       "parallel_id": "par-vayeshev-5679-07-02",
@@ -855,7 +883,14 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_12.18",
       "guiding_question_he": "מדוע נמנע יוסף מלהודיע לאביו והאם כוונתו בקיום החלומות היתה לאחדות האחים",
-      "target_maamar_id": "miketz-5681-03"
+      "target_maamar_id": "miketz-5681-03",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5679-07-03",
@@ -891,8 +926,64 @@
       "source_license_url": "https://www.sefaria.org/Midrash_Tanchuma,_Vayeshev_8",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma,_Vayeshev_8",
-      "one_line_note_he": "ראו במדרש תנחומא וישב ח׳ מקור דברי רש״י והצלת יוסף על ידי דמות אביו"
+      "one_line_note_he": "ראו במדרש תנחומא וישב ח׳ מקור דברי רש״י והצלת יוסף על ידי דמות אביו",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "chazal_piyyut_midrash",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-fe4dbc8811"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5679-07-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "ויהי יוסף יפה תואר ויפה",
+      "title_he": "תמיהה על יוסף שמסלסל בשערו בעוד אביו יעקב מתאבל עליו",
+      "synthesis_he": "רש\"י על בראשית ל״ט:ו׳:ג׳: תמיהה על יוסף שמסלסל בשערו בעוד אביו יעקב מתאבל עליו · מדרש תנחומא, וישב ח׳: ראו במדרש תנחומא וישב ח׳ מקור דברי רש״י והצלת יוסף על ידי דמות אביו · גור אריה: המפרש מסביר שלא נכתב ויהי יוסף יפה תואר אלא ללמד שסלסול שערו גרם לגירוי הדוב · תפארת שלמה, על התורה, וישב י״ז: התפארת שלמה שואל כבמאמרנו ממש מה היתה כוונת יוסף בעוד אביו מתאבל עליו. בעוד השם משמואל מסביר",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "רש\"י על בראשית ל״ט:ו׳:ג׳",
+          "sefaria_ref": "Rashi on Genesis 39:6:3",
+          "source_url": "https://www.sefaria.org/Rashi_on_Genesis_39.6.3",
+          "excerpt_he": "ויהי יוסף יפה תואר. כֵּיוָן שֶׁרָאָה עַצְמוֹ מוֹשֵׁל, הִתְחִיל אוֹכֵל וְשׁוֹתֶה וּמְסַלְסֵל בְּשַׂעֲרוֹ, אָמַר הַקָּבָּ\"ה אָבִיךָ מִתְאַבֵּל וְאַתָּה",
+          "note_he": "תמיהה על יוסף שמסלסל בשערו בעוד אביו יעקב מתאבל עליו"
+        },
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "מדרש תנחומא, וישב ח׳",
+          "sefaria_ref": "Midrash Tanchuma, Vayeshev 8",
+          "source_url": "https://www.sefaria.org/Midrash_Tanchuma,_Vayeshev_8",
+          "excerpt_he": "...כֵּיוָן שֶׁרָאָה יוֹסֵף אֶת עַצְמוֹ בְּכָךְ, הִתְחִיל אוֹכֵל וְשׁוֹתֶה, מְסַלְסֵל בְּשַׁעְרוֹ, וְאוֹמֵר בָּרוּךְ הַמָּקוֹם שֶׁהִשְׁכִּיחַנִי בֵּית אָבִי",
+          "note_he": "ראו במדרש תנחומא וישב ח׳ מקור דברי רש״י והצלת יוסף על ידי דמות אביו"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "גור אריה",
+          "sefaria_ref": "Gur Aryeh on Bereishit 39:6:2",
+          "excerpt_he": "כיון שראה כו'. דאם לא כן למה ליה למכתב \"ויהי יוסף יפה תואר\", אי למסמך אחריו \"ויהי אחר הדברים האלה\" לומר בשביל כך נשאה עיניה אליו, מאי נפקא",
+          "note_he": "המפרש מסביר שלא נכתב ויהי יוסף יפה תואר אלא ללמד שסלסול שערו גרם לגירוי הדוב"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "תפארת שלמה, על התורה, וישב י״ז",
+          "sefaria_ref": "Tiferet Shlomo, on Torah, Vayeshev 17",
+          "source_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Torah,_Vayeshev_17",
+          "excerpt_he": "ויהי יוסף יפה תואר ויפה מראה. ערש\"י כשראה עצמו מושל התחיל אוכל ושותה ומסלסל בשערו אמר הקב\"ה אביך מתאבל עליך כו' ע\"ש. הנה יש להבין באמת מה היתה דעת יוסף בזה",
+          "note_he": "התפארת שלמה שואל כבמאמרנו ממש מה היתה כוונת יוסף בעוד אביו מתאבל עליו. בעוד השם משמואל מסביר שהתייפותו של יוסף נועדה להתקרב למלכות כדי לקיים את חלומותיו הנבואיים, התפארת"
+        }
+      ],
+      "sugya_dossier_id": "dos-fe4dbc8811",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת ויגש תרע\"ז אות י׳"
+    }
+  ]
 }

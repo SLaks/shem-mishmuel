@@ -384,7 +384,19 @@
             "yesod": 0.0993,
             "tirutz": 0.0427,
             "avodah": 0.0219
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5673-03-01",
+            "par-vayeshev-5673-03-02"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s14-01",
+            "cit-vayeshev-5673-01-s14-03",
+            "cit-vayeshev-5673-01-s14-02"
+          ],
+          "sugya_dossier_ids": [
+            "dos-12d80cffcf"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -415,7 +427,12 @@
             "yesod": 0.2904,
             "tirutz": 0.0402,
             "avodah": 0.0137
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s14-04",
+            "cit-vayeshev-5673-01-s14-06",
+            "cit-vayeshev-5673-01-s14-05"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -447,7 +464,10 @@
             "tirutz": 0.1436,
             "avodah": 0.0174
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s14-07"
+          ]
         },
         {
           "step_id": "p1-m4",
@@ -479,7 +499,12 @@
             "tirutz": 0.533,
             "avodah": 0.0245
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s14-10",
+            "cit-iv-vayeshev-5673-03-s01-01",
+            "cit-vayeshev-5673-01-s14-09"
+          ]
         },
         {
           "step_id": "p1-m5",
@@ -511,7 +536,18 @@
             "tirutz": 0.5963,
             "avodah": 0.1769
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s14-11"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5673-03-s01-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שני דברים",
+          "explanation_he": "סימון המבנה בקטע זה: קיום מעשי האדם תלוי בכוח הנשמה ובביטול למידת יוסף החיה."
         }
       ]
     },
@@ -609,7 +645,10 @@
             "tirutz": 0.5504,
             "avodah": 0.3647
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s15-01"
+          ]
         }
       ]
     }
@@ -1209,7 +1248,8 @@
         ]
       ],
       "angle_id": "ang-13048bf3",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s14-09",
@@ -1479,7 +1519,15 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Passover_15.1-4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Passover_15.1-4",
-      "guiding_question_he": "מה בין ביסוס הקיום הנצחי של אלומת יוסף כאן על כוח הנשמה ומידת חי לבין ביסוסו במאמר פסח והגדה על עמידתו בניסיון?"
+      "guiding_question_he": "מה בין ביסוס הקיום הנצחי של אלומת יוסף כאן על כוח הנשמה ומידת חי לבין ביסוסו במאמר פסח והגדה על עמידתו בניסיון?",
+      "scope": "segment",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-12d80cffcf"
     },
     {
       "parallel_id": "par-vayeshev-5673-03-02",
@@ -1516,8 +1564,64 @@
       "source_license_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_37.7.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_37.7.2",
-      "guiding_question_he": "כיצד משלימה דרשת הבאר מים חיים על בחינת צדיק יסוד עולם המקים את המלכות את הסבר השם משמואל על קיום מעשי האדם בכוח יוסף?"
+      "guiding_question_he": "כיצד משלימה דרשת הבאר מים חיים על בחינת צדיק יסוד עולם המקים את המלכות את הסבר השם משמואל על קיום מעשי האדם בכוח יוסף?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-12d80cffcf"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5673-03-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "והנה קמה אלומתי וגם נצבה,",
+      "title_he": "קיום מעשי האדם תלוי בכוח הנשמה ובביטול למידת יוסף החיה",
+      "synthesis_he": "רש\"י על שמות א׳:ה׳:א׳: קושית הקדמת השבת למילה והמשלתה ליציבות יוסף שומר הברית · מזרחי: המפרש מבאר ששמו הפרטי של יוסף מורה על קבוצת מידותיו שלא השתנו בגלות ובמלוכה · באר מים חיים, בראשית ל״ז:ז׳:ב׳: השם משמואל מפרש שהעמידה והקיום שבפסוק קמה אלומתי וגם נצבה מצביעים על שיוסף משמש מרכבה למידת חי · שם משמואל, פסח והגדה תרע\"ד: בשני המקומות מפרש השם משמואל את חלום יוסף קמה אלומתי וגם נצבה והשתחווית אלומות האחים כתלות",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "רש\"י על שמות א׳:ה׳:א׳",
+          "sefaria_ref": "Rashi on Exodus 1:5:1",
+          "source_url": "https://www.sefaria.org/Rashi_on_Exodus_1.5.1",
+          "excerpt_he": "ויוסף היה במצרים. וַהֲלֹא הוּא וּבָנָיו הָיוּ בִּכְלַל שִׁבְעִים, וּמַה בָּא לְלַמְּדֵנוּ? וְכִי לֹא הָיִינוּ יוֹדְעִים שֶׁהוּא הָיָה בְּמִצְרַיִם?",
+          "note_he": "קושית הקדמת השבת למילה והמשלתה ליציבות יוסף שומר הברית"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מזרחי",
+          "sefaria_ref": "Mizrachi, Exodus 1:5:2",
+          "excerpt_he": "הוא יוסף שהיה רועה את צאן אביו כו'. בש\"ר כלומר שלא נשתנה מכל אותן המדות אשר שם יוסף מורה עליהן שאף על פי שנעשה מלך לא גבה לבו ולא רמו עיניו",
+          "note_he": "המפרש מבאר ששמו הפרטי של יוסף מורה על קבוצת מידותיו שלא השתנו בגלות ובמלוכה"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "באר מים חיים, בראשית ל״ז:ז׳:ב׳",
+          "sefaria_ref": "Be'er Mayim Chaim, Genesis 37:7:2",
+          "source_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_37.7.2",
+          "excerpt_he": "וזה אומרו והנה אנחנו מאלמים אלומים בתוך השדה פירוש שאנחנו מקשרים קשרים ומיחדין יחודים וזיווגים בתוך השדה שדה חקל תפוחין, ואמנם כי קמה אלומתי וגם נצבה כי",
+          "note_he": "השם משמואל מפרש שהעמידה והקיום שבפסוק קמה אלומתי וגם נצבה מצביעים על שיוסף משמש מרכבה למידת חי המחייה ומקיימת גם את עבודת השבטים. הבאר מים חיים פונה לאותו כפל לשון ומבאר"
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, פסח והגדה תרע\"ד",
+          "sefaria_ref": "Shem MiShmuel, Passover 15:1-4",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Passover_15.1-4",
+          "excerpt_he": "...מוגבלים משוער מאת יוצר כל, והנה יתרון שאת להכלים שצותה התורה מהכלים שעשו הראשונים כל אחד לפי הגות לבו תבונות, שמצות התורה הם אלקית וכאשר נצטוינו עליהם",
+          "note_he": "בשני המקומות מפרש השם משמואל את חלום יוסף קמה אלומתי וגם נצבה והשתחווית אלומות האחים כתלות מעשיהם הזמניים של השבטים בכוח הקיום הנצחי של יוסף. כאן מתבאר שקיום זה נובע"
+        }
+      ],
+      "sugya_dossier_id": "dos-12d80cffcf",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת וישב תרע\"א אות א׳"
+    }
+  ]
 }

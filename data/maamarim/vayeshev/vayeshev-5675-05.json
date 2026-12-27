@@ -444,7 +444,15 @@
             "yesod": 0.2563,
             "tirutz": 0.0517,
             "avodah": 0.022
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5675-05-01"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-02-s02-01",
+            "cit-cue-vayeshev-5675-05-s02-116",
+            "cit-vayeshev-5675-02-s02-03"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -475,7 +483,11 @@
             "yesod": 0.2581,
             "tirutz": 0.0227,
             "avodah": 0.0076
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-02-s02-04",
+            "cit-cue-vayeshev-5675-05-s02-117"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -507,7 +519,13 @@
             "tirutz": 0.0764,
             "avodah": 0.0197
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-02-s02-07",
+            "cit-cue-vayeshev-5675-05-s02-301",
+            "cit-vayeshev-5675-02-s02-15",
+            "cit-cue-vayeshev-5675-05-s02-302"
+          ]
         },
         {
           "step_id": "p2-m4",
@@ -539,7 +557,12 @@
             "tirutz": 0.2417,
             "avodah": 0.0193
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-02-s02-10",
+            "cit-vayeshev-5675-02-s02-11",
+            "cit-vayeshev-5675-02-s02-12"
+          ]
         },
         {
           "step_id": "p2-m5",
@@ -572,6 +595,14 @@
             "avodah": 0.1044
           },
           "resolves_step_id": "p2-m2"
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5675-05-s02-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שני מיני",
+          "explanation_he": "סימון המבנה בקטע זה: מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור."
         }
       ]
     }
@@ -1095,7 +1126,7 @@
       "source_version_url": "https://www.sefaria.org/Genesis_32.6",
       "angle_id": "ang-0c9bdff2",
       "angle_label_he": "מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור",
-      "apparatus_tier": "makor",
+      "apparatus_tier": "remez",
       "extra_anchors": [
         {
           "char_start": 1786,
@@ -1303,7 +1334,8 @@
           106
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וְיָבִין כָּל יְצִיר כִּי אַתָּה יְצַרְתּוֹ וְיֹאמַר כֹּל אֲשֶׁר נְשָׁמָה בְאַפּ\"וֹ (בגי' חנוכ\"ה) יְהֹוָ\"ה אֱלֹהֵ\"י"
     },
     {
       "citation_id": "cit-vayeshev-5675-02-s02-12",
@@ -1405,7 +1437,13 @@
       "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%94%D7%9C%D7%9B%D7%94/%D7%A9%D7%95%D7%9C%D7%97%D7%9F%20%D7%A2%D7%A8%D7%95%D7%9A/%D7%9E%D7%A4%D7%A8%D7%A9%D7%99%D7%9D/%D7%90%D7%92%D7%9C%D7%99%20%D7%98%D7%9C.txt",
       "source_license_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%94%D7%9C%D7%9B%D7%94/%D7%A9%D7%95%D7%9C%D7%97%D7%9F%20%D7%A2%D7%A8%D7%95%D7%9A/%D7%9E%D7%A4%D7%A8%D7%A9%D7%99%D7%9D/%D7%90%D7%92%D7%9C%D7%99%20%D7%98%D7%9C.txt",
       "guiding_question_he": "כיצד מתבאר שורש הקוטצק והסוכטשוב שהפגם בברית אוחז במוח הן דרך עיונה של תורה באגלי טל והן דרך החיתוך והפריעה במילה כאן?",
-      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%94%D7%9C%D7%9B%D7%94/%D7%A9%D7%95%D7%9C%D7%97%D7%9F%20%D7%A2%D7%A8%D7%95%D7%9A/%D7%9E%D7%A4%D7%A8%D7%A9%D7%99%D7%9D/%D7%90%D7%92%D7%9C%D7%99%20%D7%98%D7%9C.txt"
+      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%94%D7%9C%D7%9B%D7%94/%D7%A9%D7%95%D7%9C%D7%97%D7%9F%20%D7%A2%D7%A8%D7%95%D7%9A/%D7%9E%D7%A4%D7%A8%D7%A9%D7%99%D7%9D/%D7%90%D7%92%D7%9C%D7%99%20%D7%98%D7%9C.txt",
+      "scope": "segment",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
   "theme_memberships": [
@@ -1418,6 +1456,44 @@
       "theme_id": "shmirat-habrit",
       "centrality": "core",
       "distinctive_contribution_he": "תיקון הגוף והשכל במילת הברית ובפריעה"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5675-05-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "הנה במצות מילה שהוא חיתוך",
+      "title_he": "מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור",
+      "synthesis_he": "בראשית רבה מ״ו:ד׳: מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור · עץ יוסף: המפרש מבהיר את פירוש ונתכרכמו ומקביל את יראת המטרונה לנפילת אברהם על פניו · אגלי טל, הקדמה: האבני נזר בהקדמת האגלי טל מביא בשם רבו מקוטצק כי פגם הברית נעוץ במוח, ועל כן תיקונו המרכזי הוא",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה מ״ו:ד׳",
+          "sefaria_ref": "Bereshit Rabbah 46:4",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_46.4",
+          "excerpt_he": "...וְנִתְכַּרְכְּמוּ פָנֶיהָ, אָמְרָה תֹּאמַר שֶׁנִּמְצָא בִּי פְּסֹלֶת. אָמַר לָהּ הַמֶּלֶךְ אֵין בָּךְ פְּסֹלֶת אֶלָּא צִפֹּרֶן שֶׁל אֶצְבַּע",
+          "note_he": "מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף",
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 46:4:1",
+          "excerpt_he": "מטרונה שאמר לה כו'. ונתכרכמו פניה פירוש הוריקו פניה ככרכום ממוראו אולי ימצא בה איזה חסרון. וכן אברהם א\"ל הקב\"ה התהלך לפני והיה תמים כלומר",
+          "note_he": "המפרש מבהיר את פירוש ונתכרכמו ומקביל את יראת המטרונה לנפילת אברהם על פניו"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "אגלי טל, הקדמה",
+          "sefaria_ref": "Otzaria:אגלי טל#11",
+          "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%94%D7%9C%D7%9B%D7%94/%D7%A9%D7%95%D7%9C%D7%97%D7%9F%20%D7%A2%D7%A8%D7%95%D7%9A/%D7%9E%D7%A4%D7%A8%D7%A9%D7%99%D7%9D/%D7%90%D7%92%D7%9C%D7%99%20%D7%98%D7%9C.txt",
+          "excerpt_he": "...וביותר בלימוד התורה בעיון. עפ\"י מה ששמעתי מאדומו\"ר זצ\"ל בפי' דברי הזוה\"ק שעל חטא שז\"ל אינו מועיל תשובה משום דתשובה הוא מלב כדכתיב ולבבו יבין ושב וגו'.",
+          "note_he": "האבני נזר בהקדמת האגלי טל מביא בשם רבו מקוטצק כי פגם הברית נעוץ במוח, ועל כן תיקונו המרכזי הוא בעמל התורה ובעיון ההלכה המתבצעים בכוח המוח הגבוה ממקום הפגם שבלב. השם"
+        }
+      ]
     }
   ]
 }

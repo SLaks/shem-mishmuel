@@ -139,7 +139,17 @@
             "yesod": 0.0432,
             "tirutz": 0.017,
             "avodah": 0.0113
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayigash-5681-04-08"
+          ],
+          "linked_citation_ids": [
+            "cit-vayigash-5681-04-02",
+            "cit-cue-vayigash-5681-04-s01-559"
+          ],
+          "sugya_dossier_ids": [
+            "dos-dffff93a33"
+          ]
         }
       ]
     },
@@ -234,7 +244,33 @@
             "tirutz": 0.0385,
             "avodah": 0.0081
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayigash-5681-04-05",
+            "cit-mem-vayigash-5681-04-s02-01",
+            "cit-mem-vayigash-5681-04-s02-02",
+            "cit-vayigash-5681-04-06"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5681-04-s02-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "כנסת ישראל",
+          "explanation_he": "ספירת המלכות הכונסת ואוצרת בתוכה את כל שפע המדות העליונות להשפיעו לעולם.",
+          "root_ref": "Shaarei Orah 1",
+          "root_display_he": "שערי אורה שער א׳",
+          "musag_id": "malchut"
+        },
+        {
+          "note_id": "bn-vayigash-5681-04-s02-sym-2",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "צדיק יסוד עולם",
+          "explanation_he": "מדת היסוד (בחינת יוסף הצדיק) המקשרת בין המדות העליונות לכנסת ישראל וממשיכה שפע וברכה.",
+          "root_ref": "Zohar 1:180a",
+          "root_display_he": "זוהר ח״א ק״פ ע״א",
+          "musag_id": "yesod"
         }
       ]
     },
@@ -335,7 +371,13 @@
             "tirutz": 0.2772,
             "avodah": 0.0396
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayigash-5681-04-s03-02",
+            "cit-iv-vayigash-5681-04-s03-01",
+            "cit-vayigash-5681-04-08",
+            "cit-mem-vayigash-5681-04-s03-01"
+          ]
         }
       ]
     },
@@ -412,7 +454,10 @@
             "tirutz": 0.7005,
             "avodah": 0.0195
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-cue-vayigash-5681-04-s04-560"
+          ]
         }
       ]
     },
@@ -507,7 +552,17 @@
             "tirutz": 0.7532,
             "avodah": 0.1623
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-pp-vayigash-5681-04-s05-maor-vashemesh-igulim"
+          ],
+          "linked_citation_ids": [
+            "cit-vayigash-5681-04-03",
+            "cit-cue-vayigash-5681-04-s05-561"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayigash-5681-04-s05-det01"
+          ]
         }
       ]
     },
@@ -571,7 +626,10 @@
             "yesod": 0.0743,
             "tirutz": 0.3246,
             "avodah": 0.5395
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-vayigash-5681-04-s06-562"
+          ]
         }
       ]
     }
@@ -636,7 +694,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "פשר אמותה הפעם בראיית יוסף",
           "one_line_note_he": "מביא את פירוש רשי למיתת שתי פעמים ומוסיף ביאור על מנוחת דעתו של יעקב בפגישה.",
-          "excerpt_he": "אמותה הפעם פרש\"י פשוטו כתרגומו אלו הוה מאות זימנא הדא מתנחם אנא בתר דחזיתינון לאפך ומדרשו סבור הייתי למות ב' מיתות בעולם הזה ובעולם הבא שנסתלקה שכינה ממני והייתי אומר שיתבעני השם מיתתך עכשו שעודך חי לא אמות אלא פעם אחת. והנכון בעיני שאמר אם לא הייתי רואה פניך לא הייתי מת כשאפטר מן העולם לפי שלא הייתי מרגיש המיתה"
+          "excerpt_he": "אמותה הפעם פרש\"י פשוטו כתרגומו אלו הוה מאות זימנא הדא מתנחם אנא בתר דחזיתינון לאפך ומדרשו סבור הייתי למות ב' מיתות בעולם הזה ובעולם הבא שנסתלקה שכינה ממני והייתי אומר שיתבעני השם מיתתך עכשו שעודך חי לא אמות אלא פעם אחת. והנכון בעיני שאמר אם לא הייתי רואה פניך לא הייתי מת כשאפטר מן העולם לפי שלא הייתי מרגיש המיתה",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Siftei Kohen on Torah, Genesis 46:30:1",
@@ -645,7 +704,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "משמעות בקשת יעקב אמותה הפעם",
           "one_line_note_he": "השפתי כהן מציע כמה טעמים לרצון יעקב למות מיד לאחר ראיית פני יוסף.",
-          "excerpt_he": "ויאמר ישראל אל יוסף אמותה הפעם. יש בו כמה פירושים אמותה הפעם נתאוה למות שלא יראה עוד יגון ואנחה כי רבות אנחותיו. עוד אמותה הפעם פחד שלא ימות מרוב השמחה כמו המעשיות של מס' כתובות (ס\"ב). עוד אמותה הפעם שאני חי שנאמר ותחי רוח יעקב ארגיש במיתה כי קודם הייתי מת. עוד אמותה הפעם קודם בכל עת שהייתי זוכר יוסף הייתי מת עתה שאני"
+          "excerpt_he": "ויאמר ישראל אל יוסף אמותה הפעם. יש בו כמה פירושים אמותה הפעם נתאוה למות שלא יראה עוד יגון ואנחה כי רבות אנחותיו. עוד אמותה הפעם פחד שלא ימות מרוב השמחה כמו המעשיות של מס' כתובות (ס\"ב). עוד אמותה הפעם שאני חי שנאמר ותחי רוח יעקב ארגיש במיתה כי קודם הייתי מת. עוד אמותה הפעם קודם בכל עת שהייתי זוכר יוסף הייתי מת עתה שאני",
+          "stance": "agrees"
         }
       ],
       "quote_spans": [
@@ -840,7 +900,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "אחדות השבטים כגוי אחד בארץ",
           "one_line_note_he": "מצודת דוד מבאר שגוי אחד בארץ משמעו איחוד יהודה ועשרת השבטים ללא פירוד.",
-          "excerpt_he": "לגוי אחד בארץ. כשיהיו בארץ וחוזר ומפרש בהרי ישראל שם אעשם לגוי אחד ולא יהיו עוד חלוקים לשנים להיות יהודה עם לבד ועשרת השבטים עם לבד:"
+          "excerpt_he": "לגוי אחד בארץ. כשיהיו בארץ וחוזר ומפרש בהרי ישראל שם אעשם לגוי אחד ולא יהיו עוד חלוקים לשנים להיות יהודה עם לבד ועשרת השבטים עם לבד:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Ahavat Yehonatan, Haftarah of Vayigash 7",
@@ -849,7 +910,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "אחדות ישראל ביחזקאל לגאולה",
           "one_line_note_he": "אהבת יהונתן מפרש את נבואת יחזקאל על ביטול הפילוג והאחדות העתידה של ישראל.",
-          "excerpt_he": "ולא יהיה עוד לשני משפחות. נראה דמבאר הנביא כי לא יהיה עוד לשני משפחות מפני דבזמן הגולה וקודם לכן היו משפחות משפחות כהנים לוים וישראלים ולעתיד מצינו שייעד הנביא שיהיו כולן כהנים כמו דכתיב ואתם תהיו לי ממלכת כהנים וגוי קדוש ולא יהיו אלא משפחה אחת וז\"ש ולא יחצו עוד לשתי ממלכות שיהיו גוי א' ומלך א' וכאן הותר השאלה שאמרו לו"
+          "excerpt_he": "ולא יהיה עוד לשני משפחות. נראה דמבאר הנביא כי לא יהיה עוד לשני משפחות מפני דבזמן הגולה וקודם לכן היו משפחות משפחות כהנים לוים וישראלים ולעתיד מצינו שייעד הנביא שיהיו כולן כהנים כמו דכתיב ואתם תהיו לי ממלכת כהנים וגוי קדוש ולא יהיו אלא משפחה אחת וז\"ש ולא יחצו עוד לשתי ממלכות שיהיו גוי א' ומלך א' וכאן הותר השאלה שאמרו לו",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Malbim on Ezekiel 37:22:1",
@@ -858,7 +920,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "איחוד השבטים לגוי אחד בארץ",
           "one_line_note_he": "מפרש כיצד יתאחדו שני הפלגים בארץ לגוי אחד תחת מלכות אחת המתחילה במשיח בן יוסף.",
-          "excerpt_he": "ועשיתי אותם בעת שהיו בארץ יהיו גוי אחד, ויהיה מלך אחד על כולם שתחלה ימלוך משיח בן יוסף על כולם, כמ\"ש ונתתי אותם עליו את עץ יהודה, ולא יהיו עוד כי תחלה היו לשני גוים ע\"י שעשרת השבטים עבדו עכו\"ם ועזבו את מקדש ה', זה לא יהיה עוד כי כולם יעבדו את ה' וגם תחלה היו לשני ממלכות ע\"י חילוק המלכות בין בימי איש בושת בין בימי ירבעם"
+          "excerpt_he": "ועשיתי אותם בעת שהיו בארץ יהיו גוי אחד, ויהיה מלך אחד על כולם שתחלה ימלוך משיח בן יוסף על כולם, כמ\"ש ונתתי אותם עליו את עץ יהודה, ולא יהיו עוד כי תחלה היו לשני גוים ע\"י שעשרת השבטים עבדו עכו\"ם ועזבו את מקדש ה', זה לא יהיה עוד כי כולם יעבדו את ה' וגם תחלה היו לשני ממלכות ע\"י חילוק המלכות בין בימי איש בושת בין בימי ירבעם",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -922,7 +985,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "העמדת צדיק אחד יסוד עולם",
           "one_line_note_he": "האלשיך מפרש שצדיק אחד מועמד להיות יסוד עולם ואינו נלקה עם הרשעים.",
-          "excerpt_he": "(כה) עוד חסד שני שלא יבטל צדיק אחד בין רשעים רבים ללקותו אגבן כי הלא כעבור סופה כוללת ואין רשע אז וצדיק אחד העמיד ליסוד עולם:"
+          "excerpt_he": "(כה) עוד חסד שני שלא יבטל צדיק אחד בין רשעים רבים ללקותו אגבן כי הלא כעבור סופה כוללת ואין רשע אז וצדיק אחד העמיד ליסוד עולם:",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "remez"
@@ -1176,7 +1240,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "נס עמידת יוסף בניסיונו",
           "one_line_note_he": "אסתר רבה מציג הקבלה דרשנית המגדירה את עמידת יוסף מול אשת פוטיפר כנס המשותף לבני רחל.",
-          "excerpt_he": "וַיְהִי כְּאָמְרָם אֵלָיו יוֹם וָיוֹם (אסתר ג, ד), רַבִּי יוֹחָנָן בְּשֵׁם רַבִּי בִּנְיָמִין בַּר רַבִּי לֵוִי, בָּנֶיהָ שֶׁל רָחֵל נִסָּן שָׁוֶה וּגְדֻלָּתָן שָׁוָה. נִסָּן שָׁוֶה, הֲדָא הוּא דִכְתִיב (בראשית לט, י): וַיְהִי כְּדַבְּרָהּ אֶל יוֹסֵף יוֹם יוֹם, וְכָאן כְּתִיב: וַיְהִי כְּאָמְרָם אֵלָיו יוֹם וָיוֹם"
+          "excerpt_he": "וַיְהִי כְּאָמְרָם אֵלָיו יוֹם וָיוֹם (אסתר ג, ד), רַבִּי יוֹחָנָן בְּשֵׁם רַבִּי בִּנְיָמִין בַּר רַבִּי לֵוִי, בָּנֶיהָ שֶׁל רָחֵל נִסָּן שָׁוֶה וּגְדֻלָּתָן שָׁוָה. נִסָּן שָׁוֶה, הֲדָא הוּא דִכְתִיב (בראשית לט, י): וַיְהִי כְּדַבְּרָהּ אֶל יוֹסֵף יוֹם יוֹם, וְכָאן כְּתִיב: וַיְהִי כְּאָמְרָם אֵלָיו יוֹם וָיוֹם",
+          "stance": "parallel_reading"
         },
         {
           "sefaria_ref": "Etz Yosef on Bereishit Rabbah 87:6:10",
@@ -1512,7 +1577,58 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_7.23-24",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_7.23-24",
-      "one_line_note_he": "במאמר קודם בפרשת ויגש מפרש המחבר כי השם ישראל מורה על הפלגת הישרות והשלמת התיקון"
+      "one_line_note_he": "במאמר קודם בפרשת ויגש מפרש המחבר כי השם ישראל מורה על הפלגת הישרות והשלמת התיקון",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "wwi_refugee_lodz",
+      "self_ref_id": "sref-vayigash-5681-04-s05-det01",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-dffff93a33"
+    },
+    {
+      "parallel_id": "par-pp-vayigash-5681-04-s05-maor-vashemesh-igulim",
+      "tier": "iyun",
+      "seg_index": 5,
+      "dibur_hamatchil_he": "ובזה יש לפרש הכתוב אמותה",
+      "target_work": {
+        "sefer_he": "מאור ושמש",
+        "author_he": "רבי קלונימוס קלמן אפשטיין מקרקא",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית",
+        "reliability": "primary",
+        "court_id": "galicia_hungary"
+      },
+      "display_ref_he": "מאור ושמש, פרשת בשלח ד״ה אז ישיר (בעניין עיגולים ויושר ומחול לצדיקים)",
+      "sefaria_ref": "Maor VaShemesh, Beshalach 3",
+      "sefaria_url": "https://www.sefaria.org/Maor_VaShemesh,_Beshalach",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "בחינת יושר יש בה מעלה ומטה משפיע ומקבל, מה שאין כן בבחינת עיגולים שהנקודה האמצעית קרובה לכל היקף העיגול בשוה, וזהו עתיד הקדוש ברוך הוא לעשות מחול לצדיקים.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "beshtian_chabad_general",
+      "scope": "segment",
+      "footnote_he": "המאור ושמש פורש את היסוד הקבלי של עיגולים ויושר כביאור למאמר חז״ל 'לעשות מחול לצדיקים': בעולם הזה שולטת הדרגתיות של יושר (משפיע ומקבל), ואילו לעתיד מתגלה אור העיגול שבו כל נקודה קרובה למרכז האלוקי בשווה.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayigash-5681-04-s05-maor-vashemesh-igulim",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "ביאור המאור ושמש ליסוד עיגולים ויושר והשוואת המדרגות במחול לצדיקים."
+      },
+      "guiding_question_he": "כיצד מבאר המאור ושמש את ההבדל בין הנהגת היושר בעולם הזה להנהגת העיגול במחול לצדיקים?",
+      "one_line_note_he": "ביאור המאור ושמש ליסוד עיגולים ויושר והשוואת המדרגות במחול לצדיקים.",
+      "blueprint_step_ids": [
+        "p5-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -1534,6 +1650,47 @@
       "confidence": 0.85,
       "target_maamar_id": "vayigash-5677-04",
       "target_seg_index": 2
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayigash-5681-04-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "אמותה הפעם אחרי ראותי את",
+      "title_he": "קושיית הזוהר מדוע ביקש יעקב להיקבר בארץ ישראל ולא במצרים",
+      "synthesis_he": "בראשית מ״ו:ל׳: קושיית הזוהר מדוע ביקש יעקב להיקבר בארץ ישראל ולא במצרים · תולדות יצחק על התורה מ״ו:ל׳:א׳: מביא את פירוש רשי למיתת שתי פעמים ומוסיף ביאור על מנוחת דעתו של יעקב בפגישה. · שם משמואל, ויגש תרע\"ז: במאמר קודם בפרשת ויגש מפרש המחבר כי השם ישראל מורה על הפלגת הישרות והשלמת התיקון",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית מ״ו:ל׳",
+          "sefaria_ref": "Genesis 46:30",
+          "source_url": "https://www.sefaria.org/Genesis_46.30",
+          "excerpt_he": "וַיֹּ֧אמֶר יִשְׂרָאֵ֛ל אֶל־יוֹסֵ֖ף אָמ֣וּתָה הַפָּ֑עַם אַחֲרֵי֙ רְאוֹתִ֣י אֶת־פָּנֶ֔יךָ כִּ֥י עוֹדְךָ֖ חָֽי׃",
+          "note_he": "קושיית הזוהר מדוע ביקש יעקב להיקבר בארץ ישראל ולא במצרים"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "תולדות יצחק על התורה מ״ו:ל׳:א׳",
+          "sefaria_ref": "Toledot Yitzchak on Torah, Genesis 46:30:1",
+          "source_url": "https://www.sefaria.org/Toledot_Yitzchak_on_Torah%2C_Genesis_46.30.1",
+          "excerpt_he": "אמותה הפעם פרש\"י פשוטו כתרגומו אלו הוה מאות זימנא הדא מתנחם אנא בתר דחזיתינון לאפך ומדרשו סבור הייתי למות ב' מיתות בעולם הזה ובעולם הבא",
+          "note_he": "מביא את פירוש רשי למיתת שתי פעמים ומוסיף ביאור על מנוחת דעתו של יעקב בפגישה."
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, ויגש תרע\"ז",
+          "sefaria_ref": "Shem MiShmuel, Vayigash 7:23-24",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayigash_7.23-24",
+          "excerpt_he": "אמותה הפעם אחרי ראותי את פניך כי עודך חי, יש לפרש דהנה ידוע דמציאת האדם בזה העולם הוא רק לתקן מה שעליו לתקן, כאמרם ז\"ל התקן עצמך בפרוזדור כדי שתכניס",
+          "note_he": "במאמר קודם בפרשת ויגש מפרש המחבר כי השם ישראל מורה על הפלגת הישרות והשלמת התיקון"
+        }
+      ],
+      "sugya_dossier_id": "dos-dffff93a33",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת ויגש תרע\"ז אות א׳"
     }
   ]
 }

@@ -186,7 +186,17 @@
             "yesod": 0.0163,
             "tirutz": 0.017,
             "avodah": 0.0071
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5680-01-01",
+            "par-miketz-5680-01-02",
+            "par-miketz-5680-01-03"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5680-01-03",
+            "cit-iv-miketz-5680-01-s02-01",
+            "cit-cue-miketz-5680-01-s02-246"
+          ]
         }
       ]
     },
@@ -296,7 +306,11 @@
             "yesod": 0.043,
             "tirutz": 0.0237,
             "avodah": 0.0032
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-miketz-5680-01-s03-248",
+            "cit-mem-miketz-5680-01-s03-01"
+          ]
         }
       ]
     },
@@ -406,7 +420,12 @@
             "yesod": 0.2843,
             "tirutz": 0.0565,
             "avodah": 0.0055
-          }
+          },
+          "linked_citation_ids": [
+            "cit-iv-miketz-5680-01-s04-01",
+            "cit-miketz-5680-01-14",
+            "cit-cue-miketz-5680-01-s04-249"
+          ]
         },
         {
           "step_id": "p4-m2",
@@ -444,7 +463,19 @@
               50
             ],
             "checksum_3cons": "למה"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-miketz-5680-01-s04-01",
+            "cit-cue-miketz-5680-01-s04-250"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5680-01-s04-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שלשה דברים",
+          "explanation_he": "סימון המבנה בקטע זה: המדרש על מתנות האומות וחיזוק התמיהה על טעותם."
         }
       ]
     },
@@ -687,7 +718,16 @@
             "yesod": 0.322,
             "tirutz": 0.017,
             "avodah": 0.0026
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-miketz-5680-01-s05-01",
+            "cit-vag-miketz-5680-01-05-034",
+            "cit-cue-miketz-5680-01-s05-252",
+            "cit-iv-miketz-5680-01-s05-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-miketz-5680-01-s05-335"
+          ]
         },
         {
           "step_id": "p5-m2",
@@ -726,7 +766,42 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p5-m1"
+          "resolves_step_id": "p5-m1",
+          "linked_citation_ids": [
+            "cit-cue-miketz-5680-01-s05-253",
+            "cit-vc-miketz-5680-01-s05-01",
+            "cit-miketz-5680-01-06",
+            "cit-cue-miketz-5680-01-s05-254"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5680-01-s05-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (התכללות)",
+          "explanation_he": "השתלבות של כוחות או מדות מנוגדות זו בזו (כגון חסד בגבורה או פרט בכלל) כך שכל צד משלים ומעדן את חברו.",
+          "root_ref": "Zohar 3:216a",
+          "root_display_he": "זוהר ח״ג רטז ע״א",
+          "musag_id": "hitkalelut"
+        },
+        {
+          "note_id": "bn-miketz-5680-01-s05-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (חכמה ובינה)",
+          "explanation_he": "חכמה היא הברק הראשוני והתמציתי של הרעיון; בינה היא הפירוט, הניתוח וההרחבה המפתחת את הברק לבניין שכלי שלם.",
+          "root_ref": "Tanya, Likutei Amarim 3",
+          "root_display_he": "תניא ליקוטי אמרים פרק ג",
+          "musag_id": "chochmah_binah"
+        },
+        {
+          "note_id": "bn-miketz-5680-01-s05-mus-3",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (דעת)",
+          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
+          "root_ref": "Tanya, Likutei Amarim 3",
+          "root_display_he": "תניא ליקוטי אמרים פרק ג",
+          "musag_id": "daat"
         }
       ]
     },
@@ -859,7 +934,25 @@
             "tirutz": 0.4173,
             "avodah": 0.0907
           },
-          "resolves_step_id": "p5-m1"
+          "resolves_step_id": "p5-m1",
+          "linked_citation_ids": [
+            "cit-miketz-5680-01-20",
+            "cit-mem-miketz-5680-01-s06-01",
+            "cit-vc-miketz-5680-01-s06-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5680-01-s06-0",
+            "sref-miketz-5680-01-s06-336"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5680-01-s06-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: יסוד הדעת בהתחברות המוח והלב ובסוד שמירת הברית",
+          "target_seg_index": 5
         }
       ]
     },
@@ -1004,7 +1097,20 @@
             "tirutz": 0.4862,
             "avodah": 0.0579
           },
-          "resolves_step_id": "p5-m1"
+          "resolves_step_id": "p5-m1",
+          "linked_citation_ids": [
+            "cit-miketz-5680-01-22",
+            "cit-cue-miketz-5680-01-s07-256",
+            "cit-mem-miketz-5680-01-s07-01"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5680-01-s07-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שלשה דברים",
+          "explanation_he": "סימון המבנה בקטע זה: חילוק דעת לאדם ובינה לאנוש בנוסח התפילה."
         }
       ]
     },
@@ -1180,7 +1286,24 @@
             "tirutz": 0.6369,
             "avodah": 0.0212
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5680-01-s08-01",
+            "cit-cue-miketz-5680-01-s08-258",
+            "cit-iv-miketz-5680-01-s08-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5680-01-s08-1296"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5680-01-s08-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: יסוד הדעת בהתחברות המוח והלב ובסוד שמירת הברית",
+          "target_seg_index": 5
         }
       ]
     },
@@ -1401,7 +1524,25 @@
             "tirutz": 0.3069,
             "avodah": 0.0603
           },
-          "resolves_step_id": "p5-m1"
+          "resolves_step_id": "p5-m1",
+          "linked_citation_ids": [
+            "cit-miketz-5680-01-27",
+            "cit-miketz-5680-01-01",
+            "cit-mem-miketz-5680-01-s09-01",
+            "cit-mem-miketz-5680-01-s09-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5680-01-s09-1306"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5680-01-s09-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: יסוד הדעת בהתחברות המוח והלב ובסוד שמירת הברית",
+          "target_seg_index": 5
         }
       ]
     },
@@ -1488,7 +1629,22 @@
             "tirutz": 0.3952,
             "avodah": 0.1873
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5680-01-s10-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5680-01-s10-193"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5680-01-s10-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: יסוד הדעת בהתחברות המוח והלב ובסוד שמירת הברית",
+          "target_seg_index": 5
         }
       ]
     },
@@ -1584,7 +1740,11 @@
             "tirutz": 0.7423,
             "avodah": 0.1543
           },
-          "resolves_step_id": "p5-m1"
+          "resolves_step_id": "p5-m1",
+          "linked_citation_ids": [
+            "cit-cue-miketz-5680-01-s11-263",
+            "cit-vc-miketz-5680-01-s11-01"
+          ]
         }
       ]
     },
@@ -1726,7 +1886,34 @@
             "yesod": 0.0955,
             "tirutz": 0.3883,
             "avodah": 0.4456
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-miketz-5680-01-s12-264",
+            "cit-mem-miketz-5680-01-s12-01",
+            "cit-miketz-5680-01-34",
+            "cit-mem-miketz-5680-01-s12-02",
+            "cit-vag-miketz-5680-01-12-035"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5680-01-s12-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (תיקון)",
+          "explanation_he": "השבת הדברים למקומם הראוי וחיבור כוחות מפורדים למבנה הרמוני ומאוזן המסוגל להחזיק קדושה לאורך זמן.",
+          "root_ref": "Etz Chaim 11:1",
+          "root_display_he": "עץ חיים שער התיקון",
+          "musag_id": "tikkun"
+        },
+        {
+          "note_id": "bn-miketz-5680-01-s12-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (דעת)",
+          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
+          "root_ref": "Tanya, Likutei Amarim 3",
+          "root_display_he": "תניא ליקוטי אמרים פרק ג",
+          "musag_id": "daat"
         }
       ]
     },
@@ -1831,7 +2018,12 @@
               5
             ],
             "checksum_3cons": "למה"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-miketz-5680-01-s13-01",
+            "cit-vc-miketz-5680-01-s13-01",
+            "cit-vc-miketz-5680-01-s13-02"
+          ]
         }
       ],
       "editorial": {
@@ -2959,7 +3151,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_3.20",
       "angle_id": "ang-a32a94de",
-      "angle_label_he": "יסוד הדעת בהתחברות המוח והלב ובסוד שמירת הברית"
+      "angle_label_he": "יסוד הדעת בהתחברות המוח והלב ובסוד שמירת הברית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5680-01-06",
@@ -4239,7 +4432,8 @@
         ]
       ],
       "angle_id": "ang-33d41f89",
-      "angle_label_he": "בניין קדושת השבת על יסוד התורה שבאדם"
+      "angle_label_he": "בניין קדושת השבת על יסוד התורה שבאדם",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vag-miketz-5680-01-12-035",
@@ -4408,7 +4602,8 @@
           66,
           80
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vc-miketz-5680-01-s13-02",
@@ -4464,7 +4659,8 @@
           34,
           59
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -4506,7 +4702,14 @@
         "Bereshit Rabbah 89:6",
         "Genesis 41:8"
       ],
-      "guiding_question_he": "כיצד מבאר הגור אריה את ידיעת פרעה שפתרון החרטומים בטל, ומה מוסיף רבנו מצד הדעת?"
+      "guiding_question_he": "כיצד מבאר הגור אריה את ידיעת פרעה שפתרון החרטומים בטל, ומה מוסיף רבנו מצד הדעת?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "canonical_source_ref": "Bereshit Rabbah 89:6",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-miketz-5680-01-02",
@@ -4547,7 +4750,14 @@
         "Genesis 41:1",
         "Genesis 41:8"
       ],
-      "one_line_note_he": "בישמח משה מעורר אותן קושיות עצמן על טעות החרטומים בפרות ובשיבולים ועל הוכחת פרעה, ורבנו מיישבן ביסוד הדעת"
+      "one_line_note_he": "בישמח משה מעורר אותן קושיות עצמן על טעות החרטומים בפרות ובשיבולים ועל הוכחת פרעה, ורבנו מיישבן ביסוד הדעת",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Genesis 41:1",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-miketz-5680-01-03",
@@ -4587,7 +4797,14 @@
         "Bereshit Rabbah 89:6",
         "Genesis 41:8"
       ],
-      "one_line_note_he": "לשון רש״י מבראשית רבה על פתרון החרטומים שלא נכנס באוזני פרעה"
+      "one_line_note_he": "לשון רש״י מבראשית רבה על פתרון החרטומים שלא נכנס באוזני פרעה",
+      "scope": "source",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Bereshit Rabbah 89:6",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -4611,6 +4828,27 @@
       "target_seg_index": 1
     },
     {
+      "self_ref_id": "sref-knal-miketz-5680-01-s06-0",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 11:5",
+      "target_maamar_id": "miketz-5680-01",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.11.1-13",
+      "target_excerpt_he": "ונראה דהנה יש לדקדק בדברי המדרש הנ\"ל דחשיב שלשה דברים שהקב\"ה נותן לכל אומה שעומדת בעולם חכמה בינה וגבורה, ולמה לא הזכיר דעת, שבכל מקום שהוזכר בקרא חכמה ובינה עפ\"י הרוב נזכר דעת עמהם",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "יסוד הדעת בהתחברות המוח והלב ובסוד שמירת הברית",
+      "target_summary_he": "יסוד הדעת בהתחברות המוח והלב ובסוד שמירת הברית"
+    },
+    {
       "self_ref_id": "sref-miketz-5680-01-s06-336",
       "seg_index": 6,
       "source_anchor": {
@@ -4627,6 +4865,125 @@
       "confidence": 0.85,
       "target_maamar_id": "miketz-5680-01",
       "target_seg_index": 5
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5680-01-s08-1296",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 1296,
+        "char_end": 1300,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 11:5",
+      "target_maamar_id": "miketz-5680-01",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.11.1-13",
+      "target_excerpt_he": "ונראה דהנה יש לדקדק בדברי המדרש הנ\"ל דחשיב שלשה דברים שהקב\"ה נותן לכל אומה שעומדת בעולם חכמה בינה וגבורה, ולמה לא הזכיר דעת, שבכל מקום שהוזכר בקרא חכמה ובינה עפ\"י הרוב נזכר דעת עמהם",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "יסוד הדעת בהתחברות המוח והלב ובסוד שמירת הברית",
+      "target_summary_he": "יסוד הדעת בהתחברות המוח והלב ובסוד שמירת הברית"
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5680-01-s09-1306",
+      "seg_index": 9,
+      "source_anchor": {
+        "char_start": 1306,
+        "char_end": 1310,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 11:5",
+      "target_maamar_id": "miketz-5680-01",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.11.1-13",
+      "target_excerpt_he": "ונראה דהנה יש לדקדק בדברי המדרש הנ\"ל דחשיב שלשה דברים שהקב\"ה נותן לכל אומה שעומדת בעולם חכמה בינה וגבורה, ולמה לא הזכיר דעת, שבכל מקום שהוזכר בקרא חכמה ובינה עפ\"י הרוב נזכר דעת עמהם",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "יסוד הדעת בהתחברות המוח והלב ובסוד שמירת הברית",
+      "target_summary_he": "יסוד הדעת בהתחברות המוח והלב ובסוד שמירת הברית"
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5680-01-s10-193",
+      "seg_index": 10,
+      "source_anchor": {
+        "char_start": 193,
+        "char_end": 197,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 11:5",
+      "target_maamar_id": "miketz-5680-01",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.11.1-13",
+      "target_excerpt_he": "ונראה דהנה יש לדקדק בדברי המדרש הנ\"ל דחשיב שלשה דברים שהקב\"ה נותן לכל אומה שעומדת בעולם חכמה בינה וגבורה, ולמה לא הזכיר דעת, שבכל מקום שהוזכר בקרא חכמה ובינה עפ\"י הרוב נזכר דעת עמהם",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "יסוד הדעת בהתחברות המוח והלב ובסוד שמירת הברית",
+      "target_summary_he": "יסוד הדעת בהתחברות המוח והלב ובסוד שמירת הברית"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5680-01-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "וישלח ויקרא את כל חרטומי",
+      "title_he": "המדרש על פתרון החרטומים והקושיא מה חידש הכתוב",
+      "synthesis_he": "בראשית רבה פ״ט:ו׳: המדרש על פתרון החרטומים והקושיא מה חידש הכתוב · מתנות כהונה: המפרש מדייק מן התיבה לפרעה שהחרטומים אכן פתרו את החלום אלא שלא נכנס הפתרון באזניו · רש\"י על בראשית מ״א:ח׳:ג׳: לשון רש״י מבראשית רבה על פתרון החרטומים שלא נכנס באוזני פרעה · גור אריה על בראשית מ״א:ח׳:ד׳: המהר״ל מסביר שרוחו של פרעה לא נחה ושאין בפתרונם חידוש, ואילו רבנו תולה את טעותם בהיעדר הדעת",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה פ״ט:ו׳",
+          "sefaria_ref": "Bereshit Rabbah 89:6",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_89.6",
+          "excerpt_he": "וַיִּשְׁלַח וַיִּקְרָא וגו' (בראשית מא, ח), רַבִּי יְהוֹשֻׁעַ דְּסִכְנִין בְּשֵׁם רַבִּי לֵוִי פּוֹתְרִין הָיוּ אוֹתוֹ אֶלָּא שֶׁלֹא הָיָה קוֹלָן",
+          "note_he": "המדרש על פתרון החרטומים והקושיא מה חידש הכתוב"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מתנות כהונה",
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 89:6:1",
+          "excerpt_he": "פתרין היו אותו גרסינן ודייק מדכתיב אין פותר אותם לפרעה וגו' שלא נכנס הפתרון באזניו:",
+          "note_he": "המפרש מדייק מן התיבה לפרעה שהחרטומים אכן פתרו את החלום אלא שלא נכנס הפתרון באזניו"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "רש\"י על בראשית מ״א:ח׳:ג׳",
+          "sefaria_ref": "Rashi on Genesis 41:8:3",
+          "source_url": "https://www.sefaria.org/Rashi_on_Genesis_41.8.3",
+          "excerpt_he": "ואין פותר אותם לפרעה. פּוֹתְרִים הָיוּ אוֹתָם, אֲבָל לֹא לְפַרְעֹה, שֶׁלֹּא הָיָה קוֹלָן נִכְנָס בְּאָזְנָיו, וְלֹא הָיָה לוֹ קוֹרַת רוּחַ בְּפִתְרוֹנָם",
+          "note_he": "לשון רש״י מבראשית רבה על פתרון החרטומים שלא נכנס באוזני פרעה"
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "גור אריה על בראשית מ״א:ח׳:ד׳",
+          "sefaria_ref": "Gur Aryeh on Bereishit 41:8:4",
+          "source_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_41.8.4",
+          "excerpt_he": "פותרים היו וכו'. דאם לא כן \"לפרעה\" למה לי, אלא שהיו פותרים אותו ולא היה נכנס באזני פרעה. ואם תאמר ולמה לא היה נכנס באזניו, מנא ידע, שמא אמת פתרו, ויש לומר",
+          "note_he": "המהר״ל מסביר שרוחו של פרעה לא נחה ושאין בפתרונם חידוש, ואילו רבנו תולה את טעותם בהיעדר הדעת המבדילה בין קדושה לטומאה."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "ישמח משה, מקץ ג׳:א׳",
+          "sefaria_ref": "Yismach Moshe, Miketz 3:1",
+          "source_url": "https://www.sefaria.org/Yismach_Moshe%2C_Miketz_3.1",
+          "excerpt_he": "...וקשה איזה הוכחה היה לו שאין הפתרון זה כלום. (ד), מה שהקשו כל המפרשים הלא כיון שחכמים היו, למה דלגו הפשוט, הלא פרות רומזים לחרישה, ושבלים לתבואה. (ה), מה",
+          "note_he": "בישמח משה מעורר אותן קושיות עצמן על טעות החרטומים בפרות ובשיבולים ועל הוכחת פרעה, ורבנו מיישבן ביסוד הדעת"
+        }
+      ]
     }
   ]
 }

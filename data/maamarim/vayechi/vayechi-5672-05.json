@@ -143,13 +143,20 @@
             "checksum_3cons": "בסו"
           },
           "role_marginals": {
-            "opening": 0.5759,
-            "kushya": 0.3359,
-            "mashal": 0.0259,
-            "yesod": 0.0267,
-            "tirutz": 0.0233,
-            "avodah": 0.0123
-          }
+            "opening": 0.5607,
+            "kushya": 0.3271,
+            "mashal": 0.0252,
+            "yesod": 0.0524,
+            "tirutz": 0.0226,
+            "avodah": 0.012
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5672-05-02"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5672-05-02",
+            "cit-cue-vayechi-5672-05-s01-056"
+          ]
         }
       ]
     },
@@ -311,13 +318,25 @@
             "checksum_3cons": "וכק"
           },
           "role_marginals": {
-            "opening": 0.2157,
-            "kushya": 0.4738,
-            "mashal": 0.0527,
-            "yesod": 0.1952,
-            "tirutz": 0.0549,
-            "avodah": 0.0078
-          }
+            "opening": 0.2131,
+            "kushya": 0.4704,
+            "mashal": 0.0532,
+            "yesod": 0.1958,
+            "tirutz": 0.059,
+            "avodah": 0.0084
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5672-05-01"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5672-05-13",
+            "cit-cue-vayechi-5672-05-s02-058",
+            "cit-mem-vayechi-5672-05-s02-01",
+            "cit-cue-vayechi-5672-05-s02-059"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayechi-5672-05-s02-016"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -342,12 +361,12 @@
             "checksum_3cons": "ברש"
           },
           "role_marginals": {
-            "opening": 0.0031,
-            "kushya": 0.9278,
-            "mashal": 0.0121,
-            "yesod": 0.045,
+            "opening": 0.0017,
+            "kushya": 0.9281,
+            "mashal": 0.0125,
+            "yesod": 0.0456,
             "tirutz": 0.0102,
-            "avodah": 0.0018
+            "avodah": 0.0019
           },
           "hinge_span": {
             "word_range": [
@@ -355,7 +374,13 @@
               134
             ],
             "checksum_3cons": "למה"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5672-05-s02-060"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayechi-5672-05-s02-017"
+          ]
         }
       ]
     },
@@ -556,8 +581,8 @@
           "move_index": 1,
           "sub_label_he": "ג.1",
           "stage": "kushya",
-          "summary_he": "והנה בהא דיעק\"א ע\"ה הקפיד על שמעון ולוי,",
-          "boundary_hash": "2501c1196e89",
+          "summary_he": "בהא דיעק הקפיד על שמעון ולוי במעשה שכם שאמר",
+          "boundary_hash": "520cccf1e5b2",
           "phrase_span": {
             "word_range": [
               0,
@@ -568,18 +593,22 @@
           "extent_span": {
             "word_range": [
               0,
-              192
+              148
             ],
             "checksum_3cons": "והנ"
           },
           "role_marginals": {
-            "opening": 0.0026,
-            "kushya": 0.6093,
-            "mashal": 0.0907,
-            "yesod": 0.2263,
-            "tirutz": 0.0669,
-            "avodah": 0.0042
-          }
+            "opening": 0.0032,
+            "kushya": 0.5656,
+            "mashal": 0.081,
+            "yesod": 0.2634,
+            "tirutz": 0.0822,
+            "avodah": 0.0046
+          },
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5672-05-s03-061",
+            "cit-vayechi-5672-05-14"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -587,76 +616,39 @@
           "move_index": 2,
           "sub_label_he": "ג.2",
           "stage": "yesod",
-          "summary_he": "ויש לומר עוד דגר שנתן דעתו להתגייר ולהטפל לכלל ישראל הרי הוא שפל רוח",
-          "boundary_hash": "a8182163e140",
+          "summary_he": "נאמר דכוונת יעקב והשבטים היה שיקבלו עליהם ברית מילה",
+          "boundary_hash": "c53c44c77f6e",
           "phrase_span": {
             "word_range": [
-              197,
-              215
+              148,
+              166
             ],
-            "checksum_3cons": "ויש"
+            "checksum_3cons": "ומע"
           },
           "extent_span": {
             "word_range": [
-              192,
-              343
-            ],
-            "checksum_3cons": "נעש"
-          },
-          "role_marginals": {
-            "opening": 0.0025,
-            "kushya": 0.0203,
-            "mashal": 0.032,
-            "yesod": 0.8281,
-            "tirutz": 0.1126,
-            "avodah": 0.0045
-          },
-          "hinge_span": {
-            "word_range": [
-              197,
-              199
-            ],
-            "checksum_3cons": "ויש"
-          },
-          "resolves_step_id": "p3-m1"
-        },
-        {
-          "step_id": "p3-m3",
-          "seg_index": 3,
-          "move_index": 3,
-          "sub_label_he": "ג.3",
-          "stage": "kushya",
-          "summary_he": "מדוע לא שמו מעצור לרוחם, והם השיבוהו כי לא יכלו להתאפק מחמת כעסם על",
-          "boundary_hash": "468128b71701",
-          "phrase_span": {
-            "word_range": [
-              348,
-              366
-            ],
-            "checksum_3cons": "מדו"
-          },
-          "extent_span": {
-            "word_range": [
-              343,
+              148,
               388
             ],
-            "checksum_3cons": "וזה"
+            "checksum_3cons": "ומע"
           },
           "role_marginals": {
-            "opening": 0.0009,
-            "kushya": 0.4455,
-            "mashal": 0.046,
-            "yesod": 0.2549,
-            "tirutz": 0.2382,
-            "avodah": 0.0145
+            "opening": 0.0013,
+            "kushya": 0.1489,
+            "mashal": 0.0769,
+            "yesod": 0.508,
+            "tirutz": 0.252,
+            "avodah": 0.0129
           },
-          "hinge_span": {
-            "word_range": [
-              348,
-              349
-            ],
-            "checksum_3cons": "מדו"
-          }
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5672-05-07",
+            "cit-vayechi-5672-05-08"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayechi-5672-05-s03-018",
+            "sref-knal-vayechi-5672-05-s03-1502"
+          ]
         }
       ],
       "editorial": {
@@ -681,7 +673,16 @@
             "text": "."
           }
         ]
-      }
+      },
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5672-05-s03-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: דברי בעל אבני נזר ותוספת עניין הכישוף במעשה זמרי",
+          "target_seg_index": 2
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -798,12 +799,12 @@
             "checksum_3cons": "והנ"
           },
           "role_marginals": {
-            "opening": 0.001,
-            "kushya": 0.0255,
-            "mashal": 0.0516,
-            "yesod": 0.1616,
-            "tirutz": 0.7482,
-            "avodah": 0.0121
+            "opening": 0.0009,
+            "kushya": 0.0213,
+            "mashal": 0.0415,
+            "yesod": 0.124,
+            "tirutz": 0.7982,
+            "avodah": 0.0142
           },
           "resolves_step_id": "p2-m1"
         },
@@ -831,13 +832,26 @@
           },
           "role_marginals": {
             "opening": 0.0011,
-            "kushya": 0.0296,
-            "mashal": 0.0452,
-            "yesod": 0.1366,
-            "tirutz": 0.7515,
-            "avodah": 0.036
+            "kushya": 0.0302,
+            "mashal": 0.045,
+            "yesod": 0.1352,
+            "tirutz": 0.751,
+            "avodah": 0.0376
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_self_ref_ids": [
+            "sref-vayechi-5672-05-s04-021",
+            "sref-knal-vayechi-5672-05-s04-529"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5672-05-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: פתיחת הקושיא בנתינת הטעם בין שכם ויוסף לזמרי וקרח",
+          "target_seg_index": 1
         }
       ]
     },
@@ -983,11 +997,18 @@
             "opening": 0.0015,
             "kushya": 0.0345,
             "mashal": 0.0299,
-            "yesod": 0.1048,
-            "tirutz": 0.7013,
-            "avodah": 0.128
+            "yesod": 0.1049,
+            "tirutz": 0.7011,
+            "avodah": 0.1282
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5672-05-s05-01",
+            "cit-vayechi-5672-05-15"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5672-05-s05-82"
+          ]
         },
         {
           "step_id": "p5-m2",
@@ -1019,7 +1040,20 @@
             "tirutz": 0.5578,
             "avodah": 0.2185
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5672-05-s05-02",
+            "cit-vayechi-5672-05-09"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5672-05-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: דברי בעל אבני נזר ותוספת עניין הכישוף במעשה זמרי",
+          "target_seg_index": 2
         }
       ]
     },
@@ -1216,7 +1250,27 @@
             "tirutz": 0.4885,
             "avodah": 0.3338
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-iv-vayechi-5672-05-s06-01",
+            "cit-vayechi-5672-05-12",
+            "cit-sham-vayechi-5672-05-s06-688",
+            "cit-mem-vayechi-5672-05-s06-01",
+            "cit-vayechi-5672-05-16"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayechi-5672-05-s06-024",
+            "sref-knal-vayechi-5672-05-s06-864"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5672-05-s06-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: דברי בעל אבני נזר ותוספת עניין הכישוף במעשה זמרי",
+          "target_seg_index": 2
         }
       ]
     }
@@ -2120,7 +2174,8 @@
         }
       ],
       "angle_id": "ang-04076049",
-      "angle_label_he": "הקבלה בין חטא קרח ומים התחתונים לירושת מכירת יוסף"
+      "angle_label_he": "הקבלה בין חטא קרח ומים התחתונים לירושת מכירת יוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5672-05-12",
@@ -2406,7 +2461,15 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Addenda_6.5-13",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Addenda_6.5-13",
-      "guiding_question_he": "כיצד מעמיד שם משמואל ליקוטים תר\"ע את התמיהה על נפילת נשיא כזמרי, וכיצד קשורה לגבהות הלב?"
+      "guiding_question_he": "כיצד מעמיד שם משמואל ליקוטים תר\"ע את התמיהה על נפילת נשיא כזמרי, וכיצד קשורה לגבהות הלב?",
+      "scope": "segment",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "pre_wwi_sochatchov",
+      "self_ref_id": "sref-vayechi-5672-05-s04-021",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vayechi-5672-05-02",
@@ -2446,7 +2509,14 @@
       "shared_anchors": [
         "Genesis 49:6"
       ],
-      "guiding_question_he": "כיצד מוצא הבית יעקב ברכה סמויה בהסתלקותו של יעקב מסודם של קרח ומחלוקתו?"
+      "guiding_question_he": "כיצד מוצא הבית יעקב ברכה סמויה בהסתלקותו של יעקב מסודם של קרח ומחלוקתו?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Genesis 49:6",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -2503,6 +2573,27 @@
       ]
     },
     {
+      "self_ref_id": "sref-knal-vayechi-5672-05-s03-1502",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 1502,
+        "char_end": 1506,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 2:23",
+      "target_maamar_id": "vayechi-5672-05",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.2.22-27",
+      "target_excerpt_he": "וכ\"ק אבי אדומו\"ר זצללה\"ה אמר כי נראה בגמרא שזמרי נמי כוונתו הי' לשם שמים שהרי בגמרא איתא זימרי זינה ונפל על ידו כמה אלפים מישראל תמר זינתה ויצאו ממנה מלכים ונביאים ומדהשוו אהדדי שמ\"מ",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.483,
+      "target_step_he": "דברי בעל אבני נזר ותוספת עניין הכישוף במעשה זמרי",
+      "target_summary_he": "דברי בעל אבני נזר ותוספת עניין הכישוף במעשה זמרי"
+    },
+    {
       "self_ref_id": "sref-vayechi-5672-05-s04-021",
       "seg_index": 4,
       "source_anchor": {
@@ -2517,6 +2608,48 @@
       "target_excerpt_he": "גם על מעשה שטים יש לתמוה איך נלכדו ברשת זו שטמנו להם הרשעים הללו, אנשים כשרים וצדיקים וגדולים כמותם דור באי הארץ, וביותר יש לתמוה על זמרי בן סלוא שהי' נשיא שבט מישראל שבודאי לא היו ממנים אנשים פשוטים לנשיאים, ובש\"ס סנהדרין (פ\"ב:) איתא שהוא שלומיאל בן צורישדי, איך איש גדול וקדוש כמוהו שהש\"י בחרו לנשיא כמפורש ריש במדבר יפול במעשה רע כזה ואיה קדושתו וחסידתו, ובמדרש רבה ריש פ' דברים איתא שגבהו לבם של ישראל מנבואת בלעם ונפלו בשטים, וזה עוד יותר תימא שמאחר ששמעו גדולתם ורב טוב הצפון להם היתה להם התחזקות עוד יותר ויותר לדבק בו יתברך, לא לאבד כל הטובה והגדולה בתאוה מכוערה לשעה קלה: ונראה לפרש בהקדם מאמר הש\"ס חולין (ז':) אין עוד מלבדו אמר ר' חנינא אפי",
       "resolution_method": "blind_verified",
       "confidence": 0.85
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5672-05-s04-529",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 529,
+        "char_end": 533,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 2:22",
+      "target_maamar_id": "vayechi-5672-05",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.2.22-27",
+      "target_excerpt_he": "בסודם אל תבוא נפשי בקהלם אל תחד כבודי כי באפם הרגו איש וברצונם עקרו שור, פירש\"י בסודם על מעשה זמרי, בקהלם על מעשה קרח, כי באפם הרגו איש זה שכם, וברצונם עקרו שור זה יוסף, עיי\"ש, ויש",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "פתיחת הקושיא בנתינת הטעם בין שכם ויוסף לזמרי וקרח",
+      "target_summary_he": "פתיחת הקושיא בנתינת הטעם בין שכם ויוסף לזמרי וקרח"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5672-05-s05-82",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 82,
+        "char_end": 86,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 2:23",
+      "target_maamar_id": "vayechi-5672-05",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.2.22-27",
+      "target_excerpt_he": "וכ\"ק אבי אדומו\"ר זצללה\"ה אמר כי נראה בגמרא שזמרי נמי כוונתו הי' לשם שמים שהרי בגמרא איתא זימרי זינה ונפל על ידו כמה אלפים מישראל תמר זינתה ויצאו ממנה מלכים ונביאים ומדהשוו אהדדי שמ\"מ",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "דברי בעל אבני נזר ותוספת עניין הכישוף במעשה זמרי",
+      "target_summary_he": "דברי בעל אבני נזר ותוספת עניין הכישוף במעשה זמרי"
     },
     {
       "self_ref_id": "sref-vayechi-5672-05-s06-024",
@@ -2536,6 +2669,27 @@
       "shared_source_refs": [
         "Zohar, Bereshit 6:3"
       ]
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5672-05-s06-864",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 864,
+        "char_end": 868,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 2:23",
+      "target_maamar_id": "vayechi-5672-05",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.2.22-27",
+      "target_excerpt_he": "וכ\"ק אבי אדומו\"ר זצללה\"ה אמר כי נראה בגמרא שזמרי נמי כוונתו הי' לשם שמים שהרי בגמרא איתא זימרי זינה ונפל על ידו כמה אלפים מישראל תמר זינתה ויצאו ממנה מלכים ונביאים ומדהשוו אהדדי שמ\"מ",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "דברי בעל אבני נזר ותוספת עניין הכישוף במעשה זמרי",
+      "target_summary_he": "דברי בעל אבני נזר ותוספת עניין הכישוף במעשה זמרי"
     }
   ]
 }

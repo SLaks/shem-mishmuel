@@ -129,7 +129,26 @@
             "yesod": 0.3404,
             "tirutz": 0.0723,
             "avodah": 0.0723
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5675-03-01"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5675-03-01",
+            "cit-cue-miketz-5675-03-s01-145",
+            "cit-mem-miketz-5675-03-s01-01"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5675-03-s01-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "צדיק יסוד עולם",
+          "explanation_he": "מדת היסוד (בחינת יוסף הצדיק) המקשרת בין המדות העליונות לכנסת ישראל וממשיכה שפע וברכה.",
+          "root_ref": "Zohar 1:180a",
+          "root_display_he": "זוהר ח״א ק״פ ע״א",
+          "musag_id": "yesod"
         }
       ]
     }
@@ -365,7 +384,14 @@
       "shared_anchors": [
         "Genesis 43"
       ],
-      "guiding_question_he": "במה משלימה הגדרת הבית יעקב לבנימין ככלי קיבול את ביאור השם משמואל על תפקידו?"
+      "guiding_question_he": "במה משלימה הגדרת הבית יעקב לבנימין ככלי קיבול את ביאור השם משמואל על תפקידו?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Genesis 43",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
   "theme_memberships": []

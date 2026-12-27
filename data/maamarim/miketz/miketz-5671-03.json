@@ -229,7 +229,19 @@
             "yesod": 0.1508,
             "tirutz": 0.2329,
             "avodah": 0.0569
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5671-03-01",
+            "par-miketz-5671-03-02",
+            "par-miketz-5671-03-03"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5671-03-01",
+            "cit-vag-miketz-5671-03-01-002"
+          ],
+          "sugya_dossier_ids": [
+            "dos-21c3a6e3ff"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -457,7 +469,16 @@
         "Genesis 42:28"
       ],
       "guiding_question_he": "מה בין ההסבר כאן מדין שגגת תלמיד לבין ההבחנה שבמאמר האחר בין חטא לטבע האנושי לחטא כנגד דין התורה?",
-      "target_maamar_id": "miketz-5676-04"
+      "target_maamar_id": "miketz-5676-04",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "wwi_refugee_lodz",
+      "canonical_source_ref": "Genesis 42:28",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-21c3a6e3ff"
     },
     {
       "parallel_id": "par-miketz-5671-03-02",
@@ -497,7 +518,15 @@
         "Genesis 42",
         "Genesis 42:28"
       ],
-      "one_line_note_he": "רש״י מביא את דברי האחים כדוגמה למי שנפרעים ממנו על עוונו ובבוא הצרה ליבו זועף וממהר אחר מידת הדין מבלי להכיר מיד את שורש הטעות הפנימית."
+      "one_line_note_he": "רש״י מביא את דברי האחים כדוגמה למי שנפרעים ממנו על עוונו ובבוא הצרה ליבו זועף וממהר אחר מידת הדין מבלי להכיר מיד את שורש הטעות הפנימית.",
+      "scope": "source",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Genesis 42",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-21c3a6e3ff"
     },
     {
       "parallel_id": "par-miketz-5671-03-03",
@@ -536,8 +565,58 @@
       "shared_anchors": [
         "Genesis 42:28"
       ],
-      "one_line_note_he": "דיוק המהר״ל בגור אריה שאין תמיהתם על מציאת הכסף עצמו אלא על העלילה המתרגשת לבוא"
+      "one_line_note_he": "דיוק המהר״ל בגור אריה שאין תמיהתם על מציאת הכסף עצמו אלא על העלילה המתרגשת לבוא",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "maharal_shelah_ramchal",
+      "canonical_source_ref": "Genesis 42:28",
+      "shared_kushya_he": "מדוע תמהו האחים מה זאת עשה אלקים לנו לאחר שכבר הודו שאשמים הם על מכירת יוסף?",
+      "divergent_terutz_he": "דיוק המהר״ל בגור אריה שאין תמיהתם על מציאת הכסף עצמו אלא על העלילה המתרגשת לבוא",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-21c3a6e3ff"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5671-03-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "ויצא לבם ויחרדו איש אל",
+      "title_he": "תמיהת האחים על הכסף השב ודין שגגת תלמיד",
+      "synthesis_he": "רש\"י על משלי י״ט:ג׳:א׳: רש״י מביא את דברי האחים כדוגמה למי שנפרעים ממנו על עוונו ובבוא הצרה ליבו זועף וממהר אחר מידת · גור אריה על בראשית מ״ב:כ״ח:ב׳: דיוק המהר״ל בגור אריה שאין תמיהתם על מציאת הכסף עצמו אלא על העלילה המתרגשת לבוא · שם משמואל, מקץ תרע\"ו: במאמר המקביל בפרשת מקץ מבאר השם משמואל שהאחים סברו שחטאו רק באכזריות כנגד טבע האנושי, ולכן",
+      "steps": [
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "רש\"י על משלי י״ט:ג׳:א׳",
+          "sefaria_ref": "Rashi on Proverbs 19:3:1",
+          "source_url": "https://www.sefaria.org/Rashi_on_Proverbs_19.3.1",
+          "excerpt_he": "אִוֶּלֶת אָדָם תְּסַלֵּף דַּרְכּוֹ. בַּעֲוֹנוֹ בָּא לוֹ הָרָע, כִּי בְּאִוַּלְתּוֹ תְּסַלֵּף דַּרְכּוֹ וְעָבַר עֲבֵירוֹת וְנִפְרָעִין מִמֶּנּוּ, וּבְבוֹא",
+          "note_he": "רש״י מביא את דברי האחים כדוגמה למי שנפרעים ממנו על עוונו ובבוא הצרה ליבו זועף וממהר אחר מידת הדין מבלי להכיר מיד את שורש הטעות הפנימית."
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "גור אריה על בראשית מ״ב:כ״ח:ב׳",
+          "sefaria_ref": "Gur Aryeh on Bereishit 42:28:2",
+          "source_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_42.28.2",
+          "excerpt_he": "להביאנו לידי עלילה. לא שיהיה פירושו על מה שמצאו הם הכסף, דלא שייך בזה \"מה זאת עשה\", כי \"מה זאת עשה\" משמע מעשה שאינו טוב לנו. אבל מפני שכתב \"ויחרדו\" אין",
+          "note_he": "דיוק המהר״ל בגור אריה שאין תמיהתם על מציאת הכסף עצמו אלא על העלילה המתרגשת לבוא"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, מקץ תרע\"ו",
+          "sefaria_ref": "Shem MiShmuel, Miketz 7:18",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_7.18",
+          "excerpt_he": "...הַזֹּאת, וְנִרְאֶה עפימ\"ש הרמב\"ן וְהַסִּפּוּרְנוֹ שֶׁחָשְׁבוּ לָהֶם הָאַכְזָרִיּוּת לְחֵטְא יוֹתֵר מִן הַמְּכִירָה שֶׁחֲשָׁבוּהוּ לָרוֹדֵף, ומ\"מ הָיָ'",
+          "note_he": "במאמר המקביל בפרשת מקץ מבאר השם משמואל שהאחים סברו שחטאו רק באכזריות כנגד טבע האנושי, ולכן הבינו חשד טבעי של מרגלים אך תמהו על עלילת הכסף החורגת מסדר הטבע."
+        }
+      ],
+      "sugya_dossier_id": "dos-21c3a6e3ff"
+    }
+  ]
 }

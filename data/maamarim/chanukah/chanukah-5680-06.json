@@ -301,7 +301,11 @@
             "yesod": 0.0919,
             "tirutz": 0.0368,
             "avodah": 0.0224
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5680-04-s02-03",
+            "cit-chanukah-5680-04-s02-04"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -332,7 +336,12 @@
             "yesod": 0.2392,
             "tirutz": 0.0384,
             "avodah": 0.0105
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-chanukah-5680-06-s02-01",
+            "cit-chanukah-5680-04-s02-05",
+            "cit-chanukah-5680-04-s02-06"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -363,7 +372,10 @@
             "yesod": 0.2677,
             "tirutz": 0.0409,
             "avodah": 0.0138
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5680-04-s02-09"
+          ]
         }
       ]
     },
@@ -516,7 +528,15 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5680-04-s03-01",
+            "cit-chanukah-5680-04-s03-02",
+            "cit-chanukah-5680-04-s03-03",
+            "cit-chanukah-5680-04-s03-04",
+            "cit-chanukah-5680-04-s03-06",
+            "cit-chanukah-5680-04-s03-05"
+          ]
         }
       ]
     },
@@ -757,7 +777,13 @@
             "tirutz": 0.5537,
             "avodah": 0.0216
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_parallel_ids": [
+            "par-chanukah-5680-06-03"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5680-04-s04-02"
+          ]
         },
         {
           "step_id": "p4-m2",
@@ -789,7 +815,14 @@
             "tirutz": 0.6339,
             "avodah": 0.0345
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5680-04-s04-04",
+            "cit-chanukah-5680-04-s04-05"
+          ],
+          "linked_self_ref_ids": [
+            "sref-chanukah-5680-06-s04-det01"
+          ]
         },
         {
           "step_id": "p4-m3",
@@ -912,12 +945,28 @@
           },
           "role_marginals": {
             "opening": 0.0018,
-            "kushya": 0.0175,
+            "kushya": 0.0174,
             "mashal": 0.0133,
             "yesod": 0.0215,
-            "tirutz": 0.1375,
+            "tirutz": 0.1374,
             "avodah": 0.8085
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5680-04-s05-01",
+            "cit-mem-chanukah-5680-06-s05-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5680-06-s05-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5680-06-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: טעם קדימת נר חנוכה וביאור רבת את ריבם כהקמת בעלי ריב",
+          "target_seg_index": 2
         }
       ]
     }
@@ -1979,7 +2028,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_68",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_68",
-      "guiding_question_he": "כיצד מתרחבת תורת האבני נזר על שלום ביתו בשבת מתיקון חטאים שבגוף במאמר תרפ\"א לעימות מול נר חנוכה כאן?"
+      "guiding_question_he": "כיצד מתרחבת תורת האבני נזר על שלום ביתו בשבת מתיקון חטאים שבגוף במאמר תרפ\"א לעימות מול נר חנוכה כאן?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ]
     }
   ],
   "theme_memberships": [
@@ -2022,6 +2078,27 @@
       "confidence": 0.97,
       "target_maamar_id": "vayeshev-5674-01",
       "target_seg_index": 11
+    },
+    {
+      "self_ref_id": "sref-knal-chanukah-5680-06-s05-0",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 59:2",
+      "target_maamar_id": "chanukah-5680-06",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.59",
+      "target_excerpt_he": "הענין דנ\"ח קודם לנר של שבת, וגם מנהגינו שהבדלה קודם לנ\"ח, דהנה הלשון רבת את ריבם צריך פירוש, דמריבה איננו מורה על נצחון ודין ברשעים, אלא כענין שכתוב כי יהי' ריב בין אנשים, היינו טו\"ת זה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.483,
+      "target_step_he": "טעם קדימת נר חנוכה וביאור רבת את ריבם כהקמת בעלי ריב",
+      "target_summary_he": "טעם קדימת נר חנוכה וביאור רבת את ריבם כהקמת בעלי ריב"
     }
   ]
 }

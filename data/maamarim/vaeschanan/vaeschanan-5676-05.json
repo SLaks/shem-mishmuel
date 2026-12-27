@@ -150,7 +150,17 @@
             "yesod": 0.0308,
             "tirutz": 0.0272,
             "avodah": 0.0136
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vaeschanan-5676-05-01"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-vaeschanan-5676-05-s01-01",
+            "cit-vaeschanan-5676-05-03"
+          ],
+          "sugya_dossier_ids": [
+            "dos-028e0b2be2"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -272,7 +282,10 @@
             "tirutz": 0.3976,
             "avodah": 0.0126
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-cue-vaeschanan-5676-05-s02-058"
+          ]
         }
       ]
     },
@@ -333,7 +346,22 @@
             "tirutz": 0.7291,
             "avodah": 0.055
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-mem-vaeschanan-5676-05-s03-01",
+            "cit-mem-vaeschanan-5676-05-s03-02"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vaeschanan-5676-05-s03-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
         }
       ]
     },
@@ -401,7 +429,10 @@
             "yesod": 0.0578,
             "tirutz": 0.2569,
             "avodah": 0.5925
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-vaeschanan-5676-05-s04-01"
+          ]
         }
       ]
     }
@@ -461,7 +492,8 @@
           7,
           81
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5676-05-03",
@@ -531,7 +563,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "עצלות בתורה המחלישה כוח של מעלה",
           "one_line_note_he": "החתם סופר מבאר שעצלות בלימוד התורה מחלישה כביכול את כוח השם לעומת הצדיקים",
-          "excerpt_he": "*וי\"ל כל המאמר דרך דרוש דלכך השיב לו מגז\"ש דהאי גז\"ש היא מקובלת בפ\"ק דמגילה בעצלתיים ימך המקרה ע\"י עצלות שהתעצלו ללמוד תורה נעשה המקרה היינו הקב\"ה מך שנאמר כי ימוך אחיך וגו' וכיון שמקובלת שם הגז\"ש נקטה נמי כאן והכוונה דנעשה המקרה מך ע\"ד דכתיב יגדל נא כח ד' שהצדיקים מעצימים כח של מעלה שהקב\"ה מתאוה להיטיב אלא שאם אין"
+          "excerpt_he": "*וי\"ל כל המאמר דרך דרוש דלכך השיב לו מגז\"ש דהאי גז\"ש היא מקובלת בפ\"ק דמגילה בעצלתיים ימך המקרה ע\"י עצלות שהתעצלו ללמוד תורה נעשה המקרה היינו הקב\"ה מך שנאמר כי ימוך אחיך וגו' וכיון שמקובלת שם הגז\"ש נקטה נמי כאן והכוונה דנעשה המקרה מך ע\"ד דכתיב יגדל נא כח ד' שהצדיקים מעצימים כח של מעלה שהקב\"ה מתאוה להיטיב אלא שאם אין",
+          "stance": "parallel_reading"
         }
       ],
       "apparatus_tier": "makor"
@@ -781,7 +814,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "תשובה מיראה לעומת תשובה מאהבה",
           "one_line_note_he": "האגרא דכלה מבחין בין תשובה תתאה מיראה לתשובה עילאה מאהבה כרמז בפסוקי התורה",
-          "excerpt_he": "או אז יכנע לבכם הערל ואז וכו' (ויקרא כו מא). לפי פשוטו אין לו ביאור. ונראה לפרש ברמז א\"ו מרמז למלכו\"ת שמים, (כנודע מזהר (ח\"ג כ\"ג ע\"ב) בסוד א\"ו הוד\"ע אליו וכו' (ויקרא ד כג)), תשובה תתאה היא תשובה מיראה, א\"ז מרמז לתשובה עילאה בינה, (א' על ז' בסוד אז ישיר (שמות טו א)) והוא תשובה מאהבה. והנה להכנעת הלב מועילים ב' התשובות"
+          "excerpt_he": "או אז יכנע לבכם הערל ואז וכו' (ויקרא כו מא). לפי פשוטו אין לו ביאור. ונראה לפרש ברמז א\"ו מרמז למלכו\"ת שמים, (כנודע מזהר (ח\"ג כ\"ג ע\"ב) בסוד א\"ו הוד\"ע אליו וכו' (ויקרא ד כג)), תשובה תתאה היא תשובה מיראה, א\"ז מרמז לתשובה עילאה בינה, (א' על ז' בסוד אז ישיר (שמות טו א)) והוא תשובה מאהבה. והנה להכנעת הלב מועילים ב' התשובות",
+          "stance": "parallel_reading"
         }
       ],
       "apparatus_tier": "remez"
@@ -824,8 +858,57 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan_3.31-34",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan_3.31-34",
-      "guiding_question_he": "כיצד מבאר השם משמואל את החטא הכפול בשמחה של מצוה לעומת החטא הכפול בעסק התורה?"
+      "guiding_question_he": "כיצד מבאר השם משמואל את החטא הכפול בשמחה של מצוה לעומת החטא הכפול בעסק התורה?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-028e0b2be2"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vaeschanan-5676-05-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "בילקוט ישעי' מ' חטאה בכפלים",
+      "title_he": "ביאור החטא הכפול בין עצלות בעסק התורה ליגיעה בספרים חיצונים",
+      "synthesis_he": "מגילה י״א ע״א: ביאור החטא הכפול בין עצלות בעסק התורה ליגיעה בספרים · חתם סופר על התורה, בחוקותי ד׳: החתם סופר מבאר שעצלות בלימוד התורה מחלישה כביכול את כוח השם לעומת הצדיקים · שם משמואל, ואתחנן תרע\"ה: במאמר נוסף בפרשת ואתחנן מבאר השם משמואל את אותו מדרש על חטא כפול בשמחה שנטלוה להוללות, כמקבילה",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "מגילה י״א ע״א",
+          "sefaria_ref": "Megillah 11a:6",
+          "source_url": "https://www.sefaria.org/Megillah_11a.6",
+          "excerpt_he": "רַבִּי אֶלְעָזָר פָּתַח לֵהּ פִּתְחָא לְהָא פָּרַשְׁתָּא מֵהָכָא: ״בַּעֲצַלְתַּיִם יִמַּךְ הַמְּקָרֶה וּבְשִׁפְלוּת יָדַיִם יִדְלוֹף הַבָּיִת״",
+          "note_he": "ביאור החטא הכפול בין עצלות בעסק התורה ליגיעה בספרים"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "חתם סופר על התורה, בחוקותי ד׳",
+          "sefaria_ref": "Chatam Sofer on Torah, Bechukotai 4",
+          "source_url": "https://www.sefaria.org/Chatam_Sofer_on_Torah%2C_Bechukotai_4",
+          "excerpt_he": "*וי\"ל כל המאמר דרך דרוש דלכך השיב לו מגז\"ש דהאי גז\"ש היא מקובלת בפ\"ק דמגילה בעצלתיים ימך המקרה ע\"י עצלות שהתעצלו ללמוד תורה נעשה המקרה היינו",
+          "note_he": "החתם סופר מבאר שעצלות בלימוד התורה מחלישה כביכול את כוח השם לעומת הצדיקים"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, ואתחנן תרע\"ה",
+          "sefaria_ref": "Shem MiShmuel, Vaetchanan 3:31-34",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vaetchanan_3.31-34",
+          "excerpt_he": "...וכן יש לפרש לקתה בכפלים, היינו דכתיב (איכה ב' י\"ז) וישמח עליך אויב הרים קרן צריך, היינו צרה כפולה שכל מה שהיו האויבים מריעים ומצירים לישראל ניתוספה",
+          "note_he": "במאמר נוסף בפרשת ואתחנן מבאר השם משמואל את אותו מדרש על חטא כפול בשמחה שנטלוה להוללות, כמקבילה לעצלות בתורה ויגיעה בספרים חיצונים."
+        }
+      ],
+      "sugya_dossier_id": "dos-028e0b2be2",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת ואתחנן תרע\"ה אות א׳"
+    }
+  ]
 }

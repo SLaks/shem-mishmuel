@@ -324,7 +324,20 @@
             "yesod": 0.0954,
             "tirutz": 0.1596,
             "avodah": 0.0431
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5672-01-01",
+            "par-chanukah-5672-01-03",
+            "par-chanukah-5672-01-04",
+            "par-chanukah-5672-01-05"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5672-01-s02-01",
+            "cit-chanukah-5672-01-s02-02"
+          ],
+          "sugya_dossier_ids": [
+            "dos-edcd82dff1"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -355,7 +368,12 @@
             "yesod": 0.2598,
             "tirutz": 0.1584,
             "avodah": 0.0347
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-chanukah-5672-01-s02-004",
+            "cit-chanukah-5672-01-s02-04",
+            "cit-cue-chanukah-5672-01-s02-003"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -451,7 +469,21 @@
             "tirutz": 0.8232,
             "avodah": 0.1206
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5672-01-s02-07"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5672-01-s02-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (תפארת)",
+          "explanation_he": "הקו האמצעי הממזג בין התפשטות החסד לגבול הגבורה, ומייצג את מידת האמת, הרחמים והתורה (מידתו של יעקב).",
+          "root_ref": "Zohar 3:175b",
+          "root_display_he": "זוהר ח״ג קעה ע״ב",
+          "musag_id": "tiferet"
         }
       ]
     }
@@ -867,7 +899,14 @@
       "source_license_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_14",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_14",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-edcd82dff1"
     },
     {
       "parallel_id": "par-chanukah-5672-01-03",
@@ -904,7 +943,14 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Exodus,_Yitro_10.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Exodus,_Yitro_10.2",
-      "guiding_question_he": "כיצד מסבירה הקבלת השפת אמת את מהלך שלושת החודשים למתן תורה על דרך זיכוך נפש רוח ונשמה בדומה ליסוד חנוכה כאן?"
+      "guiding_question_he": "כיצד מסבירה הקבלת השפת אמת את מהלך שלושת החודשים למתן תורה על דרך זיכוך נפש רוח ונשמה בדומה ליסוד חנוכה כאן?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-edcd82dff1"
     },
     {
       "parallel_id": "par-chanukah-5672-01-04",
@@ -942,7 +988,15 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_7.12-17",
       "guiding_question_he": "מה מוסיף מאמר פרשת מקץ על המשכן ועל גלילת האבן מעל פי הבאר להבנת הסגולה הקדומה של כ\"ה בכסלו?",
-      "target_maamar_id": "miketz-5676-02"
+      "target_maamar_id": "miketz-5676-02",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-edcd82dff1"
     },
     {
       "parallel_id": "par-chanukah-5672-01-05",
@@ -978,7 +1032,14 @@
       "source_license_url": "https://www.sefaria.org/Chidushei_Agadot_on_Rosh_Hashanah_27a.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Chidushei_Agadot_on_Rosh_Hashanah_27a.1",
-      "one_line_note_he": "ראו בחידושי אגדות מהר\"ל המבאר את מסורת פרקי דרבי אליעזר שתחילת הבריאה הייתה בכ\"ה באלול."
+      "one_line_note_he": "ראו בחידושי אגדות מהר\"ל המבאר את מסורת פרקי דרבי אליעזר שתחילת הבריאה הייתה בכ\"ה באלול.",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-edcd82dff1"
     }
   ],
   "theme_memberships": [],
@@ -995,6 +1056,56 @@
           "anchor_text_he": "יבמות מ״ב ע״א; שמות רבה י״ט:ד׳; מהר״ל תפארת ישראל פכ״ה"
         }
       ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5672-01-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "בכ\"ה בכסלו יומי דחנוכה, בודאי",
+      "title_he": "סוד שלושת החודשים מכ\"ה באלול לכ\"ה בכסלו לזיכוך נפש רוח ונשמה",
+      "synthesis_he": "נר מצוה, חלק ב׳ י״ד: המהר\"ל מפראג מעמיד אף הוא את סגולת כ\"ה בכסלו על מרווח שלושת החודשים שמיום כ\"ה באלול (יום בריאת · חידושי אגדות על ראש השנה כ״ז ע״א:א׳: ראו בחידושי אגדות מהר\"ל המבאר את מסורת פרקי דרבי אליעזר שתחילת הבריאה הייתה בכ\"ה באלול. · שפת אמת, שמות, יתרו תרמ\"ב: השם משמואל מפרש את משך שלושת החודשים מכ\"ה באלול ועד כ\"ה בכסלו כתקופת ההכנה הנדרשת להשלמת זיכוך · שם משמואל, מקץ תרע\"ו: כאן קושר המחבר את כ\"ה בכסלו אל היותו שלושה חודשים אחר כ\"ה באלול יום בריאת העולם לצורך השלמת",
+      "steps": [
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "נר מצוה, חלק ב׳ י״ד",
+          "sefaria_ref": "Ner Mitzvah, Volume II 14",
+          "source_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_14",
+          "excerpt_he": "וראוי היה זה שיהיה בכ\"ה בכסליו, שאז האור יוצא. כי בכ\"ה באלול נברא האור בעולם, כי העולם נברא באחד בתשרי, ובו נברא האדם, שנברא בששי [של] ימי בראשית. והאור",
+          "note_he": "המהר\"ל מפראג מעמיד אף הוא את סגולת כ\"ה בכסלו על מרווח שלושת החודשים שמיום כ\"ה באלול (יום בריאת האור ביום הראשון למעשה בראשית), ומבארו לפי ארבע תקופות השנה: בכ\"ה באלול"
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "חידושי אגדות על ראש השנה כ״ז ע״א:א׳",
+          "sefaria_ref": "Chidushei Agadot on Rosh Hashanah 27a:1",
+          "source_url": "https://www.sefaria.org/Chidushei_Agadot_on_Rosh_Hashanah_27a.1",
+          "excerpt_he": "כמאן מצלינן האידנא זה היום תחלת מעשיך כו' כר\"א דאמר בתשרי נברא עולם כו'. וכבר כתבנו דבפרקי ר\"א מפורש דתחלת הבריאה ביום א' היה בכ\"ה באלול וביום ו' (הוא)",
+          "note_he": "ראו בחידושי אגדות מהר\"ל המבאר את מסורת פרקי דרבי אליעזר שתחילת הבריאה הייתה בכ\"ה באלול."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, שמות, יתרו תרמ\"ב",
+          "sefaria_ref": "Sefat Emet, Exodus, Yitro 10:2",
+          "source_url": "https://www.sefaria.org/Sefat_Emet%2C_Exodus%2C_Yitro_10.2",
+          "excerpt_he": "בחודש השלישי. כי קבלת התורה היא חידוש הג' בעולם. התחדשות א' הבריאה. עולם חסד יבנה בחי' אברהם אע\"ה. הב' יצ\"מ בחי' יצחק להודיע דאית דין ודיין. והרמז שהתחלת",
+          "note_he": "השם משמואל מפרש את משך שלושת החודשים מכ\"ה באלול ועד כ\"ה בכסלו כתקופת ההכנה הנדרשת להשלמת זיכוך נפש רוח ונשמה, בדומה לשלושת החודשים מיציאת מצרים למתן תורה. השפת אמת על"
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, מקץ תרע\"ו",
+          "sefaria_ref": "Shem MiShmuel, Miketz 7:12-17",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_7.12-17",
+          "excerpt_he": "זמן כ\"ה בכסלו הוא מסוגל להתחדשות והתחלת עבודה עוד מימות עולם כי במדרש שלמ\"ד בתשרי נברא העולם הי' קרבן קין והבל בחנוכה, ובכ\"ה בכסלו נגמר המשכן אלא שהמתין עם",
+          "note_he": "כאן קושר המחבר את כ\"ה בכסלו אל היותו שלושה חודשים אחר כ\"ה באלול יום בריאת העולם לצורך השלמת שלוש דרגות הנפש. במאמר פרשת מקץ מפתח השם משמואל את אותו חישוב עצמו ומבאר שכ\"ה"
+        }
+      ],
+      "sugya_dossier_id": "dos-edcd82dff1",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: חנוכה תרע\"ב אות ב׳"
     }
   ]
 }

@@ -223,13 +223,17 @@
             "checksum_3cons": "בשס"
           },
           "role_marginals": {
-            "opening": 0.2858,
-            "kushya": 0.5314,
+            "opening": 0.2855,
+            "kushya": 0.5315,
             "mashal": 0.0494,
-            "yesod": 0.0591,
+            "yesod": 0.0592,
             "tirutz": 0.0472,
             "avodah": 0.0271
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5678-01-s02-01",
+            "cit-chanukah-5678-01-s02-02"
+          ]
         }
       ]
     },
@@ -514,13 +518,23 @@
             "checksum_3cons": "נרא"
           },
           "role_marginals": {
-            "opening": 0.0698,
-            "kushya": 0.5546,
-            "mashal": 0.0632,
-            "yesod": 0.246,
-            "tirutz": 0.0519,
+            "opening": 0.07,
+            "kushya": 0.5533,
+            "mashal": 0.0634,
+            "yesod": 0.2468,
+            "tirutz": 0.052,
             "avodah": 0.0145
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5678-01-04",
+            "par-pp-chanukah-5678-01-s03-besht-ur-source-karvah"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5678-01-s03-01"
+          ],
+          "sugya_dossier_ids": [
+            "dos-60fc9a369f"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -546,13 +560,17 @@
           },
           "role_marginals": {
             "opening": 0.0066,
-            "kushya": 0.3558,
+            "kushya": 0.3559,
             "mashal": 0.1343,
-            "yesod": 0.4233,
-            "tirutz": 0.0611,
-            "avodah": 0.0188
+            "yesod": 0.4232,
+            "tirutz": 0.0612,
+            "avodah": 0.0189
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5678-01-s03-02",
+            "cit-cue-chanukah-5678-01-s03-047"
+          ]
         },
         {
           "step_id": "p3-m3",
@@ -591,7 +609,11 @@
             ],
             "checksum_3cons": "ויל"
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5678-01-s03-04",
+            "cit-chanukah-5678-01-s03-05"
+          ]
         },
         {
           "step_id": "p3-m4",
@@ -623,7 +645,10 @@
             "tirutz": 0.1741,
             "avodah": 0.0295
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5678-01-s03-07"
+          ]
         },
         {
           "step_id": "p3-m5",
@@ -795,7 +820,12 @@
             "tirutz": 0.4802,
             "avodah": 0.0403
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5678-01-s04-01",
+            "cit-chanukah-5678-01-s04-02",
+            "cit-chanukah-5678-01-s04-03"
+          ]
         }
       ]
     },
@@ -924,7 +954,14 @@
             "tirutz": 0.8723,
             "avodah": 0.0617
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5678-01-03"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5678-01-s05-01",
+            "cit-chanukah-5678-01-s05-02"
+          ]
         }
       ]
     },
@@ -1036,7 +1073,19 @@
             "tirutz": 0.7449,
             "avodah": 0.1805
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5678-01-01"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5678-01-s06-01",
+            "cit-iv-chanukah-5678-01-s06-01",
+            "cit-chanukah-5678-01-s06-02",
+            "cit-chanukah-5678-01-s06-03"
+          ],
+          "sugya_dossier_ids": [
+            "dos-b44e4a2bec"
+          ]
         }
       ]
     },
@@ -1138,7 +1187,11 @@
             "yesod": 0.0869,
             "tirutz": 0.2627,
             "avodah": 0.5883
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5678-01-s07-01",
+            "cit-chanukah-5678-01-s07-02"
+          ]
         }
       ]
     }
@@ -2342,7 +2395,14 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_25.8",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_25.8",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p6-m1"
+      ],
+      "sugya_dossier_id": "dos-b44e4a2bec"
     },
     {
       "parallel_id": "par-chanukah-5678-01-03",
@@ -2379,7 +2439,13 @@
       "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_11.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_11.1",
-      "guiding_question_he": "כיצד מגיעים הפרי צדיק והשם משמואל מתוך אותו תירוץ של מפורסם ניסא ופירוש רש״י למסקנה שסוד נצחיות חנוכה תלוי בקיום התורה?"
+      "guiding_question_he": "כיצד מגיעים הפרי צדיק והשם משמואל מתוך אותו תירוץ של מפורסם ניסא ופירוש רש״י למסקנה שסוד נצחיות חנוכה תלוי בקיום התורה?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p5-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5678-01-04",
@@ -2417,7 +2483,62 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_27.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_27.5",
-      "guiding_question_he": "מה ההבדל בין שני פירושי השם משמואל להקבלת שלושת החודשים של עצרת וחנוכה במאמר חנוכה תרע\"ה לעומת מאמר תרע״ח?"
+      "guiding_question_he": "מה ההבדל בין שני פירושי השם משמואל להקבלת שלושת החודשים של עצרת וחנוכה במאמר חנוכה תרע\"ה לעומת מאמר תרע״ח?",
+      "scope": "maamar",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ],
+      "sugya_dossier_id": "dos-60fc9a369f"
+    },
+    {
+      "parallel_id": "par-pp-chanukah-5678-01-s03-besht-ur-source-karvah",
+      "tier": "iyun",
+      "seg_index": 3,
+      "dibur_hamatchil_he": "נראה לפרש דהנה במדרש בראשית",
+      "target_work": {
+        "sefer_he": "תולדות יעקב יוסף",
+        "author_he": "רבי יעקב יוסף מפולנאה (בשם הבעש״ט)",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית",
+        "reliability": "primary",
+        "court_id": "besht_maggid"
+      },
+      "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
+      "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+      "sefaria_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית צריך לגאול את נפשו בפרטות.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "oral_ur_source",
+      "stratum": "beshtian_chabad_general",
+      "scope": "segment",
+      "footnote_he": "שורש תורת הבעש״ט המצוטט במקביל בתולדות יעקב יוסף ('כמו ששמעתי') ובדגל מחנה אפרים ('מקובל מאדוני אבי זקני'): הגאולה הפרטית של הנפש משעבוד היצר קודמת ומכינה את הגאולה הכללית.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-chanukah-5678-01-s03-besht-ur-source-karvah",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
+      },
+      "guiding_question_he": "כיצד מתלכדים התולדות יעקב יוסף ודגל מחנה אפרים בשחזור תורת הבעש״ט על גאולת הנפש הפרטית?",
+      "one_line_note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+      "also_in_anthology": [
+        "דגל מחנה אפרים פרשת ויחי",
+        "בעל שם טוב על התורה ויחי"
+      ],
+      "blueprint_step_ids": [
+        "p3-m1"
+      ],
+      "sugya_dossier_id": "dos-60fc9a369f"
     }
   ],
   "theme_memberships": [],
@@ -2434,6 +2555,93 @@
           "anchor_text_he": "ראש השנה י״ח ע״ב; יבמות מ״ב ע״א"
         }
       ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5678-01-s03",
+      "seg_index": 3,
+      "blueprint_step_id": "p3-m1",
+      "dibur_hamatchil_he": "נראה לפרש דהנה במדרש בראשית",
+      "title_he": "ביאור מקבילת חנוכה ועצרת מצד שלשת חדשי ההכנה כנגד שלשה עולמות",
+      "synthesis_he": "בראשית רבה כ״ב:ד׳: הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה · מתנות כהונה: המפרש מבאר שמלשון ימים למדו חכמים ימי מספר עד המועד הראשון שהוא חנוכה או עצרת · תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט: שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל. · שם משמואל, חנוכה תרע\"ה: במאמר הקודם דורש השם משמואל את אותו מדרש בראשית רבה כמעבר משלימות הלב בניסן ובראש השנה לשלימות",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה כ״ב:ד׳",
+          "sefaria_ref": "Bereshit Rabbah 22:4",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_22.4",
+          "excerpt_he": "וַיְהִי מִקֵּץ יָמִים (בראשית ד, ג), רַבִּי אֱלִיעֶזֶר וְרַבִּי יְהוֹשֻׁעַ. רַבִּי אֱלִיעֶזֶר אָמַר בְּתִשְׁרֵי נִבְרָא הָעוֹלָם. רַבִּי יְהוֹשֻׁעַ",
+          "note_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מתנות כהונה",
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 22:4:2",
+          "excerpt_he": "עד החנוכה. פירש\"י מדכתיב ימים משמע ימי מספר ולא בא לסתום אלא לפרש זמן מועד הראשון כגון עצרת או חנוכה:",
+          "note_he": "המפרש מבאר שמלשון ימים למדו חכמים ימי מספר עד המועד הראשון שהוא חנוכה או עצרת"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "oral_ur_source",
+          "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
+          "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+          "source_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
+          "excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית",
+          "note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "שם משמואל, חנוכה תרע\"ה",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 27:5",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_27.5",
+          "excerpt_he": "בַּמִּדְרָשׁ בְּרֵאשִׁית פ' כ\"ז סי' ז' מַאן דְּאָמַר בְּתִשְׁרֵי נִבְרָא הָעוֹלָם עָשָׂה הֶבֶל קַיָּים מִן הַחַג עַד הַחֲנוּכָּה מַאן דְּאָמַר בְּנִיסָן",
+          "note_he": "במאמר הקודם דורש השם משמואל את אותו מדרש בראשית רבה כמעבר משלימות הלב בניסן ובראש השנה לשלימות המוח והשכל בעצרת ובחנוכה. כאן הוא מקשר את שלושת החודשים לתורת אביו על הכנת"
+        }
+      ],
+      "sugya_dossier_id": "dos-60fc9a369f",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: חנוכה תרע\"ד אות ב׳"
+    },
+    {
+      "thread_id": "thr-chanukah-5678-01-s06",
+      "seg_index": 6,
+      "blueprint_step_id": "p6-m1",
+      "dibur_hamatchil_he": "ובזה יש לפרש דברי המדרש",
+      "title_he": "ביאור מדרש נחמת אהרן בנרות חנוכה הנצחיים לעומת חנוכת הנשיאים",
+      "synthesis_he": "במדבר רבה ט״ו:ו׳: ביאור מדרש נחמת אהרן בנרות חנוכה הנצחיים לעומת חנוכת · מתנות כהונה: המפרש מביא דברי הרמבן שנרות המנורה נרמזים לנרות חנוכה הקיימים לדור דור · שפת אמת, בראשית, לחנוכה תרנ\"ז: ה'שפת אמת' מבאר שקרבן הנשיאים התעורר מצד עצמם ('קח מאתם') ולכן היה לשעה, ואהרן ושבט לוי בכוח",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "במדבר רבה ט״ו:ו׳",
+          "sefaria_ref": "Bamidbar Rabbah 15:6",
+          "source_url": "https://www.sefaria.org/Bamidbar_Rabbah_15.6",
+          "excerpt_he": "...וְאֶת שֵׁם אַהֲרֹן תִּכְתֹּב עַל מַטֵּה לֵוִי, וְאַהֲרֹן לֹא הִקְרִיב עִם הַנְּשִׂיאִים, וְהָיָה אוֹמֵר אוֹי לִי שֶׁמָּא בִּשְׁבִילִי אֵין",
+          "note_he": "ביאור מדרש נחמת אהרן בנרות חנוכה הנצחיים לעומת חנוכת"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מתנות כהונה",
+          "sefaria_ref": "Matnot Kehunah on Bamidbar Rabbah 15:6:3",
+          "excerpt_he": "הנרות לעולם. הרמב\"ן ז\"ל הביא מדרש שדרשו על נרות חנוכה הנעשה על ידי כהנים בני אהרן וקיים הוא אותו מצוה לדור דור מה שאין כן חנכת המזבח שברוב",
+          "note_he": "המפרש מביא דברי הרמבן שנרות המנורה נרמזים לנרות חנוכה הקיימים לדור דור"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, לחנוכה תרנ\"ז",
+          "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 25:8",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_25.8",
+          "excerpt_he": "בחנוכה קורין בנשיאים. דכתיב זאת חנוכת המזבח. זאת הוא דבר שקיים לעולם ואיתא במדרש נשא כי הראה הקב\"ה לכל שבט מה שיהי' בו עד לימות המשיח. לכן זה קרבן הנשיאים",
+          "note_he": "ה'שפת אמת' מבאר שקרבן הנשיאים התעורר מצד עצמם ('קח מאתם') ולכן היה לשעה, ואהרן ושבט לוי בכוח נרות המנורה ונרות חנוכה העלו את חנוכת הנשיאים אל שורשה העליון כדי שתתקיים לעד"
+        }
+      ],
+      "sugya_dossier_id": "dos-b44e4a2bec",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת מקץ תרע\"ג אות ב׳"
     }
   ]
 }

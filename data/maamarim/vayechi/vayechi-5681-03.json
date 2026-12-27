@@ -148,7 +148,14 @@
             "yesod": 0.0909,
             "tirutz": 0.0583,
             "avodah": 0.0391
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5681-03-02"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5681-03-01",
+            "cit-vayechi-5681-03-04"
+          ]
         }
       ]
     },
@@ -303,7 +310,19 @@
             "tirutz": 0.7502,
             "avodah": 0.0142
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-vayechi-5681-03-01"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5681-03-02",
+            "cit-vayechi-5681-03-06",
+            "cit-cue-vayechi-5681-03-s02-285",
+            "cit-cue-vayechi-5681-03-s02-286",
+            "cit-vayechi-5681-03-07",
+            "cit-mem-vayechi-5681-03-s02-01",
+            "cit-mem-vayechi-5681-03-s02-03"
+          ]
         }
       ]
     },
@@ -385,6 +404,26 @@
             "avodah": 0.6084
           }
         }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5681-03-s03-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "הידוע (צמצום)",
+          "explanation_he": "כיווץ והגבלת השפע או האור העליון כדי שהמקבל יוכל להכיל אותו בלי להתבטל, וכדי לפנות מקום לבחירה חופשית.",
+          "root_ref": "Etz Chaim 1:1",
+          "root_display_he": "עץ חיים היכל א שער א ענף ב",
+          "musag_id": "tzimtzum"
+        },
+        {
+          "note_id": "bn-vayechi-5681-03-s03-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "הידוע (תיקון)",
+          "explanation_he": "השבת הדברים למקומם הראוי וחיבור כוחות מפורדים למבנה הרמוני ומאוזן המסוגל להחזיק קדושה לאורך זמן.",
+          "root_ref": "Etz Chaim 11:1",
+          "root_display_he": "עץ חיים שער התיקון",
+          "musag_id": "tikkun"
+        }
       ]
     }
   ],
@@ -444,7 +483,8 @@
       "source_license_url": "https://www.sefaria.org/Genesis_50.15",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_50.15",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וַיֹּ֣אמְר֔וּ ל֥וּ יִשְׂטְמֵ֖נוּ יוֹסֵ֑ף וְהָשֵׁ֤ב יָשִׁיב֙ לָ֔נוּ אֵ֚ת כׇּל־הָ֣רָעָ֔ה אֲשֶׁ֥ר גָּמַ֖לְנוּ אֹתֽוֹ׃"
     },
     {
       "citation_id": "cit-vayechi-5681-03-04",
@@ -1003,7 +1043,15 @@
         "Genesis 50:18"
       ],
       "guiding_question_he": "כיצד קושר שם משמואל ויחי תרפ\"ג את פחד האחים ליסוד הפירוד והגלות?",
-      "target_maamar_id": "vayechi-5683-01"
+      "target_maamar_id": "vayechi-5683-01",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "canonical_source_ref": "Genesis 50:18",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vayechi-5681-03-02",
@@ -1042,7 +1090,14 @@
       "shared_anchors": [
         "Genesis 50:15"
       ],
-      "one_line_note_he": "עיין באהל יעקב המבאר כי חשש האחים לא היה מנקמה רעה אלא ממניעת טובתו"
+      "one_line_note_he": "עיין באהל יעקב המבאר כי חשש האחים לא היה מנקמה רעה אלא ממניעת טובתו",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "canonical_source_ref": "Genesis 50:15",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
   "theme_memberships": []

@@ -264,7 +264,22 @@
             "yesod": 0.3168,
             "tirutz": 0.0672,
             "avodah": 0.0672
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5674-03-01",
+            "par-vayechi-5674-03-02",
+            "par-vayechi-5674-03-03",
+            "par-vayechi-5674-03-04"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5674-03-01",
+            "cit-cue-vayechi-5674-03-s01-119",
+            "cit-cue-vayechi-5674-03-s01-122",
+            "cit-vayechi-5674-03-03",
+            "cit-vayechi-5674-03-04",
+            "cit-vayechi-5674-03-06",
+            "cit-cue-vayechi-5674-03-s01-120"
+          ]
         }
       ]
     }
@@ -701,7 +716,14 @@
         "Psalms 119:59",
         "Vayikra Rabbah 35:1"
       ],
-      "guiding_question_he": "כיצד מוסבר באגרא דכלה המצב שבו כל אברי הגוף נתונים לרשות הקדושה?"
+      "guiding_question_he": "כיצד מוסבר באגרא דכלה המצב שבו כל אברי הגוף נתונים לרשות הקדושה?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Psalms 119:59",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayechi-5674-03-02",
@@ -741,7 +763,14 @@
         "Psalms 119:59",
         "Vayikra Rabbah 35:1"
       ],
-      "one_line_note_he": "המהר\"ל בדרך חיים מבאר על פי אותו מדרש שהתורה מוליכה את רגלי הדבק בה אל הזכות ומרחיקה אותו אפילו משוגג"
+      "one_line_note_he": "המהר\"ל בדרך חיים מבאר על פי אותו מדרש שהתורה מוליכה את רגלי הדבק בה אל הזכות ומרחיקה אותו אפילו משוגג",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "canonical_source_ref": "Psalms 119:59",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayechi-5674-03-03",
@@ -782,7 +811,16 @@
         "Psalms 119:59",
         "Vayikra Rabbah 35:1"
       ],
-      "one_line_note_he": "בדוק במי השילוח מדוע גם כשאיברי האדם נמשכים לקדושה נדרשת יגיעה וכוונה."
+      "one_line_note_he": "בדוק במי השילוח מדוע גם כשאיברי האדם נמשכים לקדושה נדרשת יגיעה וכוונה.",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Psalms 119:59",
+      "shared_kushya_he": "מדוע מיוחסת ההשכלה לידיו של יעקב ולא למוחו, ומה עניין שבת כיום הנשמה אם יש נשמה גם בחול?",
+      "divergent_terutz_he": "בדוק במי השילוח מדוע גם כשאיברי האדם נמשכים לקדושה נדרשת יגיעה וכוונה.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayechi-5674-03-04",
@@ -823,8 +861,63 @@
         "Psalms 119:59",
         "Vayikra Rabbah 35:1"
       ],
-      "one_line_note_he": "השווה בתולדות יעקב יוסף בין עבודת צדיק בקו הימין לבין הכנעת השמאל."
+      "one_line_note_he": "השווה בתולדות יעקב יוסף בין עבודת צדיק בקו הימין לבין הכנעת השמאל.",
+      "scope": "segment",
+      "rhetorical_stance": "oral_ur_source",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Psalms 119:59",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayechi-5674-03-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "שכל את ידיו כי מנשה",
+      "title_he": "העלאת אברי הגוף למדרגת הנשמה בהשכלת הידיים ובקדושת השבת",
+      "synthesis_he": "דרך חיים ו׳:א׳:ל״א: המהר\"ל בדרך חיים מבאר על פי אותו מדרש שהתורה מוליכה את רגלי הדבק בה אל הזכות ומרחיקה אותו אפילו · אגרא דכלה, וירא נ״ט: המקור מבאר את שלמות רמ\"ח האברים של אברהם ואת מאמר דוד על רגליו, שגם התנועות הגופניות מכוונות · תולדות יעקב יוסף, משפטים קצ״ז: השווה בתולדות יעקב יוסף בין עבודת צדיק בקו הימין לבין הכנעת השמאל. · מי השילוח, חלק א׳, ויקרא, בחוקותי ג׳: בדוק במי השילוח מדוע גם כשאיברי האדם נמשכים לקדושה נדרשת יגיעה וכוונה.",
+      "steps": [
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "דרך חיים ו׳:א׳:ל״א",
+          "sefaria_ref": "Derekh Chayyim 6:1:31",
+          "source_url": "https://www.sefaria.org/Derekh_Chayyim_6.1.31",
+          "excerpt_he": "...הדה הוא דכתיב \"חשבתי דרכי ואשיבה רגלי אל עדותיך\", עד כאן. והנה תראה כי רגלי חסידיו השם יתברך מביא... ... ופירוש \"מרחקתו מן החטא\", פירוש אפילו בשוגג אינו",
+          "note_he": "המהר\"ל בדרך חיים מבאר על פי אותו מדרש שהתורה מוליכה את רגלי הדבק בה אל הזכות ומרחיקה אותו אפילו משוגג"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "אגרא דכלה, וירא נ״ט",
+          "sefaria_ref": "Agra DeKala, Vayera 59",
+          "source_url": "https://www.sefaria.org/Agra_DeKala%2C_Vayera_59",
+          "excerpt_he": "...והנראה דהנה הש\"י אמר לאברהם (בראשית יז א) התהלך לפני והיה תמים וכו', (בראשית יז ה) ולא יקרא עוד שמך אבר\"ם והיה שמך אברהם. ופירש רש\"י בוהיה תמים, כי עד",
+          "note_he": "המקור מבאר את שלמות רמ\"ח האברים של אברהם ואת מאמר דוד על רגליו, שגם התנועות הגופניות מכוונות למצוות בלבד."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "oral_ur_source",
+          "display_ref_he": "תולדות יעקב יוסף, משפטים קצ״ז",
+          "sefaria_ref": "Toldot Yaakov Yosef, Mishpatim 197",
+          "source_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef%2C_Mishpatim_197",
+          "excerpt_he": "והענין, כי נודע שיש ג' קוין בסוד אמ\"ש הנזכר בספר יצירה (ב, ב). והנה יש ב' דרכים לצדיקים עובדי הש\"י, א' המתבודד ועובד הש\"י בלי שום יצר הרע. והב' העובד הש\"י",
+          "note_he": "השווה בתולדות יעקב יוסף בין עבודת צדיק בקו הימין לבין הכנעת השמאל."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "מי השילוח, חלק א׳, ויקרא, בחוקותי ג׳",
+          "sefaria_ref": "Mei HaShiloach, Volume I, Leviticus, Bechukotai 3",
+          "source_url": "https://www.sefaria.org/Mei_HaShiloach%2C_Volume_I%2C_Leviticus%2C_Bechukotai_3",
+          "excerpt_he": "...... ...אַף כִּי כַּוָּנַת דָּוִד הַמֶּלֶךְ עָלָיו הַשָּׁלוֹם לֹא הָיְתָה חַס וְשָׁלוֹם לֵילֵךְ לִדְבַר הָרְשׁוּת, וּמַה גַּם כִּי הָיוּ רַגְלָיו",
+          "note_he": "בדוק במי השילוח מדוע גם כשאיברי האדם נמשכים לקדושה נדרשת יגיעה וכוונה."
+        }
+      ]
+    }
+  ]
 }

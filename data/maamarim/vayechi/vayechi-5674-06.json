@@ -258,7 +258,11 @@
             "yesod": 0.0436,
             "tirutz": 0.0839,
             "avodah": 0.0187
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5674-06-s01-01",
+            "cit-ob-vayechi-5674-06-s01-01"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -290,7 +294,11 @@
             "tirutz": 0.1762,
             "avodah": 0.0191
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5674-06-s01-130",
+            "cit-mem-vayechi-5674-06-s01-02"
+          ]
         }
       ]
     },
@@ -383,7 +391,23 @@
             "tirutz": 0.5577,
             "avodah": 0.024
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5674-06-05",
+            "cit-cue-vayechi-5674-06-s02-131"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5674-06-s02-270"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5674-06-s02-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: הסחת הדעת מן הקץ מחמת עריבות מראה השכינה",
+          "target_seg_index": 1
         }
       ]
     },
@@ -486,7 +510,24 @@
             "tirutz": 0.8414,
             "avodah": 0.0832
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-vayechi-5674-06-01",
+            "par-vayechi-5674-06-02",
+            "par-vayechi-5674-06-03",
+            "par-pp-vayechi-5674-06-s03-shelah-vayechi-derech"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5674-06-07",
+            "cit-vayechi-5674-06-09",
+            "cit-cue-vayechi-5674-06-s03-132",
+            "cit-mem-vayechi-5674-06-s03-01",
+            "cit-mem-vayechi-5674-06-s03-02",
+            "cit-cue-vayechi-5674-06-s03-133"
+          ],
+          "sugya_dossier_ids": [
+            "dos-da51aa40b7"
+          ]
         }
       ]
     }
@@ -659,7 +700,8 @@
           63,
           149
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-06-s01-130",
@@ -1327,7 +1369,8 @@
       "source_version_url": "https://www.sefaria.org/Zohar,_Vayechi_53.6",
       "apparatus_tier": "makor",
       "angle_id": "ang-0ffbcbae",
-      "angle_label_he": "סילוק השכינה לפי רש״י והזוהר מחמת צער הגלויות"
+      "angle_label_he": "סילוק השכינה לפי רש״י והזוהר מחמת צער הגלויות",
+      "ellipsis_tail_he": "וּפָתְחוּ וְאָמְרוּ, (דברים ו) שְׁמַע יִשְׂרָאֵל וְגו'. בְּהַהִיא שַׁעְתָּא קָאִים לָהּ יַעֲקֹב, וְאָמַר בָּרוּךְ"
     }
   ],
   "parallels": [
@@ -1368,7 +1411,15 @@
       "shared_anchors": [
         "Pesachim 117a:13"
       ],
-      "guiding_question_he": "כיצד מבסס הרמב״ם את הכלל שאין הנבואה שורה מתוך עצבות?"
+      "guiding_question_he": "כיצד מבסס הרמב״ם את הכלל שאין הנבואה שורה מתוך עצבות?",
+      "scope": "source",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Pesachim 117a:13",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ],
+      "sugya_dossier_id": "dos-da51aa40b7"
     },
     {
       "parallel_id": "par-vayechi-5674-06-02",
@@ -1407,7 +1458,15 @@
       "shared_anchors": [
         "Pesachim 117a:13"
       ],
-      "one_line_note_he": "הסבר הר״ן על תלות הכוח הנבואי והמדמה בהפעלת הלב ובשמחה"
+      "one_line_note_he": "הסבר הר״ן על תלות הכוח הנבואי והמדמה בהפעלת הלב ובשמחה",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "canonical_source_ref": "Pesachim 117a:13",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ],
+      "sugya_dossier_id": "dos-da51aa40b7"
     },
     {
       "parallel_id": "par-vayechi-5674-06-03",
@@ -1447,8 +1506,130 @@
       "shared_anchors": [
         "Bereshit Rabbah 98:2"
       ],
-      "one_line_note_he": "ביאור כפילות הלשון ושמעו בין הדבר הכללי של הקץ לדבריו הפרטיים לכל שבט"
+      "one_line_note_he": "ביאור כפילות הלשון ושמעו בין הדבר הכללי של הקץ לדבריו הפרטיים לכל שבט",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Bereshit Rabbah 98:2",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ],
+      "sugya_dossier_id": "dos-da51aa40b7"
+    },
+    {
+      "parallel_id": "par-pp-vayechi-5674-06-s03-shelah-vayechi-derech",
+      "tier": "iyun",
+      "seg_index": 3,
+      "dibur_hamatchil_he": "אך ברש\"י איתא דעת אחרת",
+      "target_work": {
+        "sefer_he": "שני לוחות הברית (של״ה)",
+        "author_he": "רבי ישעיה הלוי הורוויץ",
+        "intellectual_stream": "mussar_machshavah",
+        "stream_label_he": "מוסר ומחשבה",
+        "reliability": "primary"
+      },
+      "display_ref_he": "של״ה הקדוש, פרשת ויחי, דרך חיים תוכחת מוסר אות ג׳",
+      "sefaria_ref": "Shnei Luchot HaBrit, Torah Shebikhtav, Vayechi, Derekh Chayim 3",
+      "sefaria_url": "https://www.sefaria.org/Shnei_Luchot_HaBrit,_Torah_Shebikhtav,_Vayechi,_Derekh_Chayim.3",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "האספו ואגידה לכם את אשר יקרא אתכם באחרית הימים, ביקש יעקב לגלות להם את הקץ, ועל כן אמר לשון האספו כי אי אפשר לקץ שיבא כשיש ביניכם שנאת חנם, רק צריכים אתם להיות כולכם באסיפה אחת ובאגודה אחת.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "maharal_shelah_ramchal",
+      "scope": "segment",
+      "footnote_he": "השל״ה הקדוש קושר באופן ישיר בין לשון 'האספו' והקבצו לבין גילוי הקץ: סילוק השכינה והסתר הקץ נובעים מפירוד הלבבות, ותיקון הגלות תלוי בהתאחדות השבטים לאגודה אחת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5674-06-s03-shelah-vayechi-derech",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו."
+      },
+      "guiding_question_he": "כיצד תולה השל״ה הקדוש את גילוי הקץ בלשון 'האספו' ובאחדות הלבבות של בני יעקב?",
+      "one_line_note_he": "תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו.",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ],
+      "sugya_dossier_id": "dos-da51aa40b7"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vayechi-5674-06-s02-270",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 270,
+        "char_end": 280,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 4:14",
+      "target_maamar_id": "vayechi-5674-06",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.4.14-16",
+      "target_excerpt_he": "במדרש מלמד שבא לגלות להם את הקץ ונכסה ממנו משל לאוהבו של מלך שהי' נפנה מן העולם והיו בניו סובבים את מטתו אמר להם בואו ואגלה לכם מסתורין של מלך תלה עיניו והביט במלך אמר להם היו זהירין",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.8,
+      "target_step_he": "הסחת הדעת מן הקץ מחמת עריבות מראה השכינה",
+      "target_summary_he": "הסחת הדעת מן הקץ מחמת עריבות מראה השכינה"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayechi-5674-06-s03",
+      "seg_index": 3,
+      "blueprint_step_id": "p3-m1",
+      "dibur_hamatchil_he": "אך ברש\"י איתא דעת אחרת",
+      "title_he": "סילוק השכינה לפי רש״י והזוהר מחמת צער הגלויות",
+      "synthesis_he": "רמב\"ם, הלכות יסודי התורה ז׳:ד׳: ברמב״ם בהלכות יסודי התורה נפסק שאין הנבואה שורה אלא מתוך שמחה וטוב לב, מה שמאיר את סילוק השכינה · דרשות הר\"ן ה׳:כ״ד: הסבר הר״ן על תלות הכוח הנבואי והמדמה בהפעלת הלב ובשמחה · של״ה הקדוש, פרשת ויחי, דרך חיים תוכחת מוסר אות ג׳: תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו. · באר מים חיים, בראשית מ״ט:ב׳:א׳: ביאור כפילות הלשון ושמעו בין הדבר הכללי של הקץ לדבריו הפרטיים לכל שבט",
+      "steps": [
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "רמב\"ם, הלכות יסודי התורה ז׳:ד׳",
+          "sefaria_ref": "Mishneh Torah, Foundations of the Torah 7:4",
+          "source_url": "https://www.sefaria.org/Mishneh_Torah%2C_Foundations_of_the_Torah_7.4",
+          "excerpt_he": "כָּל הַנְּבִיאִים אֵין מִתְנַבְּאִין בְּכָל עֵת שֶׁיִּרְצוּ אֶלָּא מְכַוְּנִים דַּעְתָּם וְיוֹשְׁבִים שְׂמֵחִים וְטוֹבֵי לֵב וּמִתְבּוֹדְדִים. שֶׁאֵין",
+          "note_he": "ברמב״ם בהלכות יסודי התורה נפסק שאין הנבואה שורה אלא מתוך שמחה וטוב לב, מה שמאיר את סילוק השכינה מצער יעקב על בניו."
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "דרשות הר\"ן ה׳:כ״ד",
+          "sefaria_ref": "Derashot HaRan 5:24",
+          "source_url": "https://www.sefaria.org/Derashot_HaRan_5.24",
+          "excerpt_he": "הנה מבואר שהמצות והעבירות העיקר בהן היא הכונה, אם כן מחשבת הלב הוא שורש העבודה והמרי, ולזה אמר מכל משמר נצור לבך וגו', כי להתפעלויות הנפשיות אשר שרשם",
+          "note_he": "הסבר הר״ן על תלות הכוח הנבואי והמדמה בהפעלת הלב ובשמחה"
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "של״ה הקדוש, פרשת ויחי, דרך חיים תוכחת מוסר אות ג׳",
+          "sefaria_ref": "Shnei Luchot HaBrit, Torah Shebikhtav, Vayechi, Derekh Chayim 3",
+          "source_url": "https://www.sefaria.org/Shnei_Luchot_HaBrit,_Torah_Shebikhtav,_Vayechi,_Derekh_Chayim.3",
+          "excerpt_he": "האספו ואגידה לכם את אשר יקרא אתכם באחרית הימים, ביקש יעקב לגלות להם את הקץ, ועל כן אמר לשון האספו כי אי אפשר לקץ שיבא כשיש ביניכם שנאת חנם, רק צריכים אתם",
+          "note_he": "תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "באר מים חיים, בראשית מ״ט:ב׳:א׳",
+          "sefaria_ref": "Be'er Mayim Chaim, Genesis 49:2:1",
+          "source_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Genesis_49.2.1",
+          "excerpt_he": "הקבצו ושמעו וגו' ושמעו אל וגו'. אומרו שני פעמים ושמעו יתכוון על דרך אומרם ז\"ל (בראשית רבה צ\"ח, ב') ביקש לגלות להם את הקץ ונסתלקה הימנו שכינה וכו', ונמצאת",
+          "note_he": "ביאור כפילות הלשון ושמעו בין הדבר הכללי של הקץ לדבריו הפרטיים לכל שבט"
+        }
+      ],
+      "sugya_dossier_id": "dos-da51aa40b7"
+    }
+  ]
 }

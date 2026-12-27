@@ -132,7 +132,17 @@
             "yesod": 0.1105,
             "tirutz": 0.0708,
             "avodah": 0.0418
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5676-02-01",
+            "par-miketz-5676-02-03"
+          ],
+          "linked_citation_ids": [
+            "cit-cue-miketz-5676-02-s01-160"
+          ],
+          "sugya_dossier_ids": [
+            "dos-60fc9a369f"
+          ]
         }
       ]
     },
@@ -203,7 +213,11 @@
             "tirutz": 0.6751,
             "avodah": 0.0094
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5676-02-s02-01",
+            "cit-cue-miketz-5676-02-s02-161"
+          ]
         }
       ]
     },
@@ -314,7 +328,35 @@
             "tirutz": 0.8346,
             "avodah": 0.0907
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-miketz-5676-02-02"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-miketz-5676-02-s03-01",
+            "cit-cue-miketz-5676-02-s03-162",
+            "cit-cue-miketz-5676-02-s03-163"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5676-02-s03-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "רפ״ח ניצוצין",
+          "explanation_he": "מאתיים שמונים ושמונה ניצוצות הקדושה שנפלו בשבירת הכלים ומתבררים על ידי עבודת המצוות.",
+          "root_ref": "Etz Chaim 18:1",
+          "root_display_he": "עץ חיים שער רפ״ח ניצוצין",
+          "musag_id": "nitzotzot"
+        },
+        {
+          "note_id": "bn-miketz-5676-02-s03-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (שבירת הכלים)",
+          "explanation_he": "משבר קדום שבו אורות עזים (עולם התהו) ירדו לכלים נפרדים שלא היו מסוגלים לשאתם, וכך נפלו ניצוצות קדושה לתוך העולם הנמוך.",
+          "root_ref": "Etz Chaim 8:1",
+          "root_display_he": "עץ חיים שער שמונה שער המלכים",
+          "musag_id": "shevirat_hakelim"
         }
       ]
     }
@@ -458,7 +500,8 @@
           63,
           83
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-miketz-5676-02-s02-161",
@@ -615,7 +658,7 @@
       "source_license_url": "https://www.sefaria.org/Zohar,_Kedoshim_8.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Kedoshim_8.1",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-miketz-5676-02-s03-163",
@@ -706,7 +749,14 @@
       "source_license_url": "https://github.com/Otzaria/otzaria-library",
       "source_version_title": "Otzaria Open Jewish Library",
       "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/MoreBooks/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%AA%D7%9C%D7%9E%D7%95%D7%93%20%D7%91%D7%91%D7%9C%D7%99/%D7%90%D7%97%D7%A8%D7%95%D7%A0%D7%99%D7%9D/%D7%97%D7%99%D7%93%D7%95%D7%A9%D7%99%20%D7%90%D7%92%D7%93%D7%95%D7%AA%20%D7%9C%D7%9E%D7%94%D7%A8%D7%B4%D7%9C/%D7%97%D7%99%D7%93%D7%95%D7%A9%D7%99%20%D7%90%D7%92%D7%93%D7%95%D7%AA%20%D7%9C%D7%9E%D7%94%D7%A8%D7%B4%D7%9C%20%D7%A9%D7%91%D7%AA.txt",
-      "guiding_question_he": "כיצד מבאר המהר״ל את הזיקה שבין התחלת האור בכ״ה בכסלו לבין גמר הקמת המשכן באחד בניסן?"
+      "guiding_question_he": "כיצד מבאר המהר״ל את הזיקה שבין התחלת האור בכ״ה בכסלו לבין גמר הקמת המשכן באחד בניסן?",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-60fc9a369f"
     },
     {
       "parallel_id": "par-miketz-5676-02-02",
@@ -743,7 +793,13 @@
       "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_9.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_9.3",
-      "one_line_note_he": "בפרי צדיק מתבאר כי מצד הנס בלבד היה חנוכה לשעתו, והקביעות לדורות היא תשלומין לגמר המשכן בכ״ה בכסלו"
+      "one_line_note_he": "בפרי צדיק מתבאר כי מצד הנס בלבד היה חנוכה לשעתו, והקביעות לדורות היא תשלומין לגמר המשכן בכ״ה בכסלו",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     },
     {
       "parallel_id": "par-miketz-5676-02-03",
@@ -779,8 +835,64 @@
       "source_license_url": "https://www.sefaria.org/Ya'arot_Devash_II_12.13",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ya'arot_Devash_II_12.13",
-      "one_line_note_he": "דיוק ביערות דבש בחשבון הימים מן החג עד חנוכה כזמן של ימי רצון"
+      "one_line_note_he": "דיוק ביערות דבש בחשבון הימים מן החג עד חנוכה כזמן של ימי רצון",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-60fc9a369f"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5676-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "זמן כ\"ה בכסלו הוא מסוגל",
+      "title_he": "סגולת כ״ה בכסלו להתחלת עבודה וגלילת האבן בנס חנוכה",
+      "synthesis_he": "בראשית רבה כ״ב:ד׳: סגולת כ״ה בכסלו להתחלת עבודה וגלילת האבן בנס חנוכה · מתנות כהונה: מבהיר את מקור דברי המדרש לפי פירוש רשי שהמילה ימים רומזת למועד ראשון · חידושי אגדות למהר״ל שבת: בחדושי אגדות מבאר המהר״ל כי כ״ה בכסלו הוא שורש ההתחלה של האור, ואילו שלמות ההקמה נקבעה בניסן · יערות דבש חלק ב י״ב:י״ג: דיוק ביערות דבש בחשבון הימים מן החג עד חנוכה כזמן של ימי רצון",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה כ״ב:ד׳",
+          "sefaria_ref": "Bereshit Rabbah 22:4",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_22.4",
+          "excerpt_he": "וַיְהִי מִקֵּץ יָמִים (בראשית ד, ג), רַבִּי אֱלִיעֶזֶר וְרַבִּי יְהוֹשֻׁעַ. רַבִּי אֱלִיעֶזֶר אָמַר בְּתִשְׁרֵי נִבְרָא הָעוֹלָם. רַבִּי יְהוֹשֻׁעַ",
+          "note_he": "סגולת כ״ה בכסלו להתחלת עבודה וגלילת האבן בנס חנוכה"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מתנות כהונה",
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 22:4:2",
+          "excerpt_he": "עד החנוכה. פירש\"י מדכתיב ימים משמע ימי מספר ולא בא לסתום אלא לפרש זמן מועד הראשון כגון עצרת או חנוכה:",
+          "note_he": "מבהיר את מקור דברי המדרש לפי פירוש רשי שהמילה ימים רומזת למועד ראשון"
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "חידושי אגדות למהר״ל שבת",
+          "sefaria_ref": "Otzaria:חידושי אגדות למהר״ל שבת#25",
+          "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/MoreBooks/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%AA%D7%9C%D7%9E%D7%95%D7%93%20%D7%91%D7%91%D7%9C%D7%99/%D7%90%D7%97%D7%A8%D7%95%D7%A0%D7%99%D7%9D/%D7%97%D7%99%D7%93%D7%95%D7%A9%D7%99%20%D7%90%D7%92%D7%93%D7%95%D7%AA%20%D7%9C%D7%9E%D7%94%D7%A8%D7%B4%D7%9C/%D7%97%D7%99%D7%93%D7%95%D7%A9%D7%99%20%D7%90%D7%92%D7%93%D7%95%D7%AA%20%D7%9C%D7%9E%D7%94%D7%A8%D7%B4%D7%9C%20%D7%A9%D7%91%D7%AA.txt",
+          "excerpt_he": "...ומפני כי התחלת האור והוא התחלת ההויה בעולם, שאין התחלה לפני זה הוא בכ״ה בסליו, שבו התחלת הויה ראשונה הוא האור, רק שאין כאן גמר והשלמה עד אחד בניסן, ולכך",
+          "note_he": "בחדושי אגדות מבאר המהר״ל כי כ״ה בכסלו הוא שורש ההתחלה של האור, ואילו שלמות ההקמה נקבעה בניסן כבריאת העולם."
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "יערות דבש חלק ב י״ב:י״ג",
+          "sefaria_ref": "Ya'arot Devash II 12:13",
+          "source_url": "https://www.sefaria.org/Ya%27arot_Devash_II_12.13",
+          "excerpt_he": "ואמרו במד' למ\"ד בניסן נברא העולם נולד הבל בפסח ולמ\"ד בתשרי נברא העולם נולד הבל בחג למ\"ד בניסן מהו מקץ הימים עצרת ולמ\"ד בתשרי בחנוכה לדברי כולם לא עשה הבל",
+          "note_he": "דיוק ביערות דבש בחשבון הימים מן החג עד חנוכה כזמן של ימי רצון"
+        }
+      ],
+      "sugya_dossier_id": "dos-60fc9a369f",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: חנוכה תרע\"ד אות ב׳"
+    }
+  ]
 }

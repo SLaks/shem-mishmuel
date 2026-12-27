@@ -284,7 +284,16 @@
             "yesod": 0.1906,
             "tirutz": 0.1545,
             "avodah": 0.0495
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5683-07-01",
+            "par-chanukah-5683-07-03",
+            "par-chanukah-5683-07-04",
+            "par-chanukah-5683-07-05"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5683-07-s02-01"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -316,7 +325,11 @@
             "tirutz": 0.1484,
             "avodah": 0.0351
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5683-07-s02-02",
+            "cit-chanukah-5683-07-s02-03"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -348,7 +361,14 @@
             "tirutz": 0.5865,
             "avodah": 0.0189
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5683-07-02"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5683-07-s02-04",
+            "cit-mem-chanukah-5683-07-s02-01"
+          ]
         },
         {
           "step_id": "p2-m4",
@@ -380,7 +400,22 @@
             "tirutz": 0.8141,
             "avodah": 0.1107
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5683-07-s02-06",
+            "cit-chanukah-5683-07-s02-07"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5683-07-s02-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
         }
       ]
     }
@@ -832,7 +867,13 @@
       "source_license_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_12",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_12",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5683-07-02",
@@ -869,7 +910,13 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_2.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_2.3",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m3"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5683-07-03",
@@ -907,7 +954,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_16.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_16.3",
-      "guiding_question_he": "כיצד מצטרף הסבר השם משמואל במאמר חנוכה תרע\"ג על לשון הנרות הללו קודש הם ליסוד מאמרנו שהשמיני שבחנוכה אינו פורש מן השבעה?"
+      "guiding_question_he": "כיצד מצטרף הסבר השם משמואל במאמר חנוכה תרע\"ג על לשון הנרות הללו קודש הם ליסוד מאמרנו שהשמיני שבחנוכה אינו פורש מן השבעה?",
+      "scope": "maamar",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5683-07-04",
@@ -944,7 +998,13 @@
       "source_license_url": "https://www.sefaria.org/Beit_Aharon,_Teachings_on_Torah_and_Holidays,_R'_Aharon_%28the_Second%29_of_Karlin,_Genesis,_Chanukah_15",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Beit_Aharon,_Teachings_on_Torah_and_Holidays,_R'_Aharon_%28the_Second%29_of_Karlin,_Genesis,_Chanukah_15",
-      "guiding_question_he": "כיצד מקבילה תורת בית אהרן על השמיני שממנו מאירין כל השבעה ואחרי הודיע את כל זאת לתורת השם משמואל על זאת חנוכה?"
+      "guiding_question_he": "כיצד מקבילה תורת בית אהרן על השמיני שממנו מאירין כל השבעה ואחרי הודיע את כל זאת לתורת השם משמואל על זאת חנוכה?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5683-07-05",
@@ -980,8 +1040,71 @@
       "source_license_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_28",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_28",
-      "guiding_question_he": "איזו הבחנה דקה מחדש השם משמואל בסיווג הניסים שלעומת תיאורו הכללי של המהר\"ל בנר מצוה על השמיני שאחר הטבע?"
+      "guiding_question_he": "איזו הבחנה דקה מחדש השם משמואל בסיווג הניסים שלעומת תיאורו הכללי של המהר\"ל בנר מצוה על השמיני שאחר הטבע?",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5683-07-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "מה שקורין יום השמיני זאת",
+      "title_he": "היות שמונת ימי חנוכה קודש למעלה מסדר הניסים ומשמעות זאת חנוכה",
+      "synthesis_he": "נר מצוה, חלק ב׳ י״ב: המהר\"ל ב'נר מצוה' מבאר שנס שמונת הימים של חנוכה נמשך ממעלת קודש הקודשים (הצנע של כהן גדול) · נר מצוה, חלק ב׳ כ״ח: המהר\"ל בנר מצוה חלק ב כח מייסד שכל הניסים והתורה האלוקית אינם טבעיים ולכן שייכים למספר השמיני · בית אהרן, בראשית, חנוכה ט״ו: בספר בית אהרן מוסבר הפסוק אל מול פני המנורה יאירו שבעת הנרות כרומז לפנימיות המנורה היא השמינית · שפת אמת, בראשית, לחנוכה תרל\"ב: ה'שפת אמת' מדקדק בלשון הפיוט \"בני בינה ימי שמונה קבעו\" (ולא \"שמונה ימים\"), ומבאר שהכוונה לימים",
+      "steps": [
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "נר מצוה, חלק ב׳ י״ב",
+          "sefaria_ref": "Ner Mitzvah, Volume II 12",
+          "source_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_12",
+          "excerpt_he": "ולא היה בו להדליק אלא יום אחד, ונעשה נס להדליק בו ח' ימים (שבת כא:). כי אלו ח' ימים שנעשה נס באור, דבר זה בא ממעלת קודש הקדשים, ששם לא שלטו היונים במעלתו",
+          "note_he": "המהר\"ל ב'נר מצוה' מבאר שנס שמונת הימים של חנוכה נמשך ממעלת קודש הקודשים (הצנע של כהן גדול), שהיותו נבדל לגמרי מן החומר והטבע מציבה אותו אחר שבעת ימי הטבע במדרגת השמיני. ה"
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "נר מצוה, חלק ב׳ כ״ח",
+          "sefaria_ref": "Ner Mitzvah, Volume II 28",
+          "source_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_28",
+          "excerpt_he": "...ולכך אחר היום, ששקעה החמה, ראוי להדליק הנרות על הנס שעשה עמהם, והוא אחר הנהגת הטבע. אבל אם לא הדליק אחר שקיעת החמה, אין זה אחר הנהגת הטבע. וכמו שקבעו",
+          "note_he": "המהר\"ל בנר מצוה חלק ב כח מייסד שכל הניסים והתורה האלוקית אינם טבעיים ולכן שייכים למספר השמיני שאחר שבעת ימי בראשית ולזמן הלילה. השם משמואל מסתמך על עיקרון זה של המהר\"ל אך"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "בית אהרן, בראשית, חנוכה ט״ו",
+          "sefaria_ref": "Beit Aharon, Teachings on Torah and Holidays, R' Aharon (the Second) of Karlin, Genesis, Chanukah 15",
+          "source_url": "https://www.sefaria.org/Beit_Aharon%2C_Teachings_on_Torah_and_Holidays%2C_R%27_Aharon_%28the_Second%29_of_Karlin%2C_Genesis%2C_Chanukah_15",
+          "excerpt_he": "אמר בשם אביו זצוק\"ל מהו אל מול פני המנורה יאירו שבעת הנרות. ששה הי' לו לומר. אלא אל מול פני המנורה. פנימיות המנורה שהוא למעלה מהשבעה נרות. כי בשבעה הוא",
+          "note_he": "בספר בית אהרן מוסבר הפסוק אל מול פני המנורה יאירו שבעת הנרות כרומז לפנימיות המנורה היא השמינית שמעל סדר השבעה של הנהגת העולם, שממנה עצמה מאירין כל השבעה, ומחבר זאת לדרגת"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, לחנוכה תרל\"ב",
+          "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 2:3",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_2.3",
+          "excerpt_he": "(ליל א) הנס דחנוכה הי' באור והוא למצוא ההארה הגנוזה גם בחושך ובגלות. ובזה י\"ל מ\"ש אא\"ז מוז\"ל על הגמ' דבפורים לא קבעו הלל דאכתי עבדי דאחשורוש כו'. וגם בנס",
+          "note_he": "ה'שפת אמת' מדקדק בלשון הפיוט \"בני בינה ימי שמונה קבעו\" (ולא \"שמונה ימים\"), ומבאר שהכוונה לימים שכולם עומדים בבחינת \"שמיני\" שלמעלה מן הטבע, כך שבכל יום ויום מימי החנוכה"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "שם משמואל, חנוכה תרע\"ג",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 16:3",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_16.3",
+          "excerpt_he": "הנרות הללו קודש הם, ולא נאמר קדושים הם כי קודש הוא מלה בגרמה כבזוה\"ק פ' אמור והיינו מקור הקדושה, וקדושים נאמר ג\"כ על מקבלי הקדושה, ומתקדשים כמו שנאמר",
+          "note_he": "במאמרנו מתבאר שמספר שמונה הוא קדושה עצמית משורש התורה שלמעלה מסדר הטבע ואף למעלה מסדר הניסים, ושביום השמיני זאת חנוכה מתגלה קדושה החופפת על כל השמונה. במאמר חנוכה תרע\"ג"
+        }
+      ]
+    }
+  ]
 }

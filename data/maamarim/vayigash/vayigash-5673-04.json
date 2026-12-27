@@ -199,7 +199,23 @@
             "yesod": 0.027,
             "tirutz": 0.0192,
             "avodah": 0.0105
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayigash-5673-04-01",
+            "par-vayigash-5673-04-02",
+            "par-vayigash-5673-04-06",
+            "par-vayigash-5673-04-08"
+          ],
+          "linked_citation_ids": [
+            "cit-iv-vayigash-5673-04-s01-01",
+            "cit-cue-vayigash-5673-04-s01-398",
+            "cit-vayigash-5673-04-03",
+            "cit-cue-vayigash-5673-04-s01-399",
+            "cit-cue-vayigash-5673-04-s01-400"
+          ],
+          "sugya_dossier_ids": [
+            "dos-183514d636"
+          ]
         }
       ]
     },
@@ -321,7 +337,27 @@
             ],
             "checksum_3cons": "ובז"
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayigash-5673-04-s02-02",
+            "cit-vayigash-5673-04-04",
+            "cit-iv-vayigash-5673-04-s02-02",
+            "cit-iv-vayigash-5673-04-s02-01",
+            "cit-vayigash-5673-04-05",
+            "cit-vag-vayigash-5673-04-02-009",
+            "cit-mem-vayigash-5673-04-s02-01"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5673-04-s02-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "נודע (דעת)",
+          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
+          "root_ref": "Tanya, Likutei Amarim 3",
+          "root_display_he": "תניא ליקוטי אמרים פרק ג",
+          "musag_id": "daat"
         }
       ]
     },
@@ -465,7 +501,17 @@
             "tirutz": 0.2841,
             "avodah": 0.0352
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-vayigash-5673-04-07"
+          ],
+          "linked_citation_ids": [
+            "cit-vayigash-5673-04-07",
+            "cit-cue-vayigash-5673-04-s03-401"
+          ],
+          "sugya_dossier_ids": [
+            "dos-9595215115"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -554,7 +600,19 @@
               2
             ],
             "checksum_3cons": "ויש"
-          }
+          },
+          "linked_self_ref_ids": [
+            "sref-knal-vayigash-5673-04-s04-88"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5673-04-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: הצורך במעט עצב לרפואת הלב מדין שומר לפרי המבטל חיצונים",
+          "target_seg_index": 3
         }
       ]
     }
@@ -651,7 +709,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "סימן עגלה ערופה בפרידת יוסף",
           "one_line_note_he": "הדעת זקנים מסביר שסימן עגלה ערופה נקשר לפרידה שבה ליווה יעקב את יוסף ולימדו חשיבות הלוויה.",
-          "excerpt_he": "וידברו אליו את כל דברי יוסף. פירש\"י סימן מסר להם כשפירש ממנו היה עוסק בפרשת עגלה ערופה. וצריך פי' לפי' והכי רוצה לומר כי כשפירש מאביו היה מלוה אותו כדכתי' וישלחהו שהוא לשון לויה כמו וישלחו דכתיב גבי אברהם דמתרגמינן ואלויאו. ואמר לו יוסף חזור בך ואמר לו יעקב בני גדולה לויה שעליה נתוספה פרשה אחת בתורה דכתיב ידינו לא שפכה"
+          "excerpt_he": "וידברו אליו את כל דברי יוסף. פירש\"י סימן מסר להם כשפירש ממנו היה עוסק בפרשת עגלה ערופה. וצריך פי' לפי' והכי רוצה לומר כי כשפירש מאביו היה מלוה אותו כדכתי' וישלחהו שהוא לשון לויה כמו וישלחו דכתיב גבי אברהם דמתרגמינן ואלויאו. ואמר לו יוסף חזור בך ואמר לו יעקב בני גדולה לויה שעליה נתוספה פרשה אחת בתורה דכתיב ידינו לא שפכה",
+          "stance": "agrees"
         },
         {
           "sefaria_ref": "Minchat Ani on Torah, Vayigash 7",
@@ -660,7 +719,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "התניית סימן עגלה ערופה בספק",
           "one_line_note_he": "מבאר שיוסף התנה את הזכרת עגלה ערופה למקרה שיעקב יסתפק אם נשאר בצדקו.",
-          "excerpt_he": "אכן ידע יוסף שגם אם יאמין אביו כי הוא מושל במצרים דהוי מלתא דעבידא לאגלויי אולי לא יאמין שעומד בצדקו שיאמר איך תבחנו דברים המסורים ללבו של אדם ביוסף שלא ראיתם אותו רק איזה ימים לזה צו יוסף לאחיו אם לא יאמין זה תאמרו אליו הלא כשפירשתי ממך בפרשת עגלה ערופה הייתי עוסק ולמדתני שהגורם הרעה לחבירו הוא חוטא וזה יהי לך לראי'"
+          "excerpt_he": "אכן ידע יוסף שגם אם יאמין אביו כי הוא מושל במצרים דהוי מלתא דעבידא לאגלויי אולי לא יאמין שעומד בצדקו שיאמר איך תבחנו דברים המסורים ללבו של אדם ביוסף שלא ראיתם אותו רק איזה ימים לזה צו יוסף לאחיו אם לא יאמין זה תאמרו אליו הלא כשפירשתי ממך בפרשת עגלה ערופה הייתי עוסק ולמדתני שהגורם הרעה לחבירו הוא חוטא וזה יהי לך לראי'",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Yismach Moshe, Vayigash 16:1",
@@ -669,10 +729,12 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "סימן עגלה ערופה ותחיית רוח",
           "one_line_note_he": "הישמח משה דן בטעם סימן העגלה ערופה ובשייכותו לתחיית רוח יעקב אביהם.",
-          "excerpt_he": "וירא את העגלות אשר שלח יוסף לשאת אותו, (עיין רש\"י [ד\"ה את] שנתן להם סימן שהיה עוסק בפרשת עגלה ערופה כשפירש ממנו), ותחי רוח יעקב אביהם (בראשית מה כז). להבין זה מה טעם שלח זה דוקא לסימן, ומה טעם על ידי זה ותחי רוח יעקב, ועיין בלקוטי תורה מהאר\"י זצוק\"ל בפרשת שופטים מ\"ש בזה על פי סוד. וגם אני השפל אענה חלקי, בהקדים לבאר"
+          "excerpt_he": "וירא את העגלות אשר שלח יוסף לשאת אותו, (עיין רש\"י [ד\"ה את] שנתן להם סימן שהיה עוסק בפרשת עגלה ערופה כשפירש ממנו), ותחי רוח יעקב אביהם (בראשית מה כז). להבין זה מה טעם שלח זה דוקא לסימן, ומה טעם על ידי זה ותחי רוח יעקב, ועיין בלקוטי תורה מהאר\"י זצוק\"ל בפרשת שופטים מ\"ש בזה על פי סוד. וגם אני השפל אענה חלקי, בהקדים לבאר",
+          "stance": "parallel_reading"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "אֲשֶׁר־שָׁלַ֥ח יוֹסֵ֖ף לָשֵׂ֣את אֹת֑וֹ וַתְּחִ֕י ר֖וּחַ יַעֲקֹ֥ב אֲבִיהֶֽם׃"
     },
     {
       "citation_id": "cit-cue-vayigash-5673-04-s01-398",
@@ -753,7 +815,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "סימן העגלות שמסר יוסף ליעקב",
           "one_line_note_he": "רש\"י על המדרש מביא פירוש שסימן העגלות רמז לפרשת עגלות המשכן.",
-          "excerpt_he": "בשעה שפרשתי ממך הלא בפרשת עגלות של משכן הייתי עוסק:"
+          "excerpt_he": "בשעה שפרשתי ממך הלא בפרשת עגלות של משכן הייתי עוסק:",
+          "stance": "agrees"
         },
         {
           "sefaria_ref": "Etz Yosef on Bereishit Rabbah 94:3:2",
@@ -842,7 +905,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "אמונת יעקב למשמע חיי יוסף",
           "one_line_note_he": "דעת זקנים מפרש את דברי יעקב רב עוד יוסף בני חי כביטוי לבחינת האמונה בדבריהם.",
-          "excerpt_he": "רב עוד יוסף בני חי. פי' יעקב קרא רב למביא העגלות כמו רב החובל ושאל לו עוד יוסף בני חי כי אותך אני מאמין יותר מהם. ד\"א בניו היו מאריכים בדברים ומספרים לו גדולתו של יוסף לכך אמר להם רב לכם לספר בזה אך אמרו אם בני חי באמת ואם אמת אלכה ואראנו וגו':"
+          "excerpt_he": "רב עוד יוסף בני חי. פי' יעקב קרא רב למביא העגלות כמו רב החובל ושאל לו עוד יוסף בני חי כי אותך אני מאמין יותר מהם. ד\"א בניו היו מאריכים בדברים ומספרים לו גדולתו של יוסף לכך אמר להם רב לכם לספר בזה אך אמרו אם בני חי באמת ואם אמת אלכה ואראנו וגו':",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -1125,7 +1189,8 @@
         }
       ],
       "angle_id": "ang-95cff618",
-      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים"
+      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayigash-5673-04-s02-01",
@@ -1195,7 +1260,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "אבלות יעקב והסתרת חיות יוסף",
           "one_line_note_he": "דעת זקנים מפרש מדוע לא גילה הקב\"ה ליעקב המתאבל שיוסף חי מפני שיתופו בחרם השבטים.",
-          "excerpt_he": "ויבך אותו אביו. פירש\"י יצחק היה בוכה מצרתו של יעקב אבל לא היה מתאבל כי היה יודע שהוא חי ולא רצה לגלות ליעקב מפני כבוד השכינה כדפרי' לעיל לענין מי שהחרים ושתפו להקב\"ה עמהן שלא לגלות הדבר ואע\"פ שכתוב מגיד דבריו ליעקב לא הגיד מפני החרם וכשירדו למצרים ומצאוהו חי אז התירו החרם ושרתה עליו שכינה כדכתיב ותחי רוח יעקב אביהם."
+          "excerpt_he": "ויבך אותו אביו. פירש\"י יצחק היה בוכה מצרתו של יעקב אבל לא היה מתאבל כי היה יודע שהוא חי ולא רצה לגלות ליעקב מפני כבוד השכינה כדפרי' לעיל לענין מי שהחרים ושתפו להקב\"ה עמהן שלא לגלות הדבר ואע\"פ שכתוב מגיד דבריו ליעקב לא הגיד מפני החרם וכשירדו למצרים ומצאוהו חי אז התירו החרם ושרתה עליו שכינה כדכתיב ותחי רוח יעקב אביהם.",
+          "stance": "expands"
         }
       ],
       "quote_spans": [
@@ -1451,7 +1517,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "סיפור עמידת יוסף בניסיון לאביו",
           "one_line_note_he": "אגרא דכלה מבאר שהאחים נאלצו לספר ליעקב את מעשה אשת פוטיפר להוכיח שיוסף עומד בצדקתו.",
-          "excerpt_he": "ויגידו לו לאמר עוד וכו' (בראשית מה כו). להבין \"לאמר. דהנה כבר כתבנו תיבת עוד, מרמז למדת יסוד דרגא דיוסף. והנה רצו לספר לו איך הוא קיים במדתו שלא פגם בריתו, ועמד בנסיון נגד כח ערות הארץ, על כן הוצרכו לספר לו בהמשך כל הענין מאשת פוטיפר, שממנו יובן שהוא עומד בצדקתו. וזהו ויגידו בהמשך כידוע מלשון הגדה, \"לאמר \"עוד \"יוסף \"חי"
+          "excerpt_he": "ויגידו לו לאמר עוד וכו' (בראשית מה כו). להבין \"לאמר. דהנה כבר כתבנו תיבת עוד, מרמז למדת יסוד דרגא דיוסף. והנה רצו לספר לו איך הוא קיים במדתו שלא פגם בריתו, ועמד בנסיון נגד כח ערות הארץ, על כן הוצרכו לספר לו בהמשך כל הענין מאשת פוטיפר, שממנו יובן שהוא עומד בצדקתו. וזהו ויגידו בהמשך כידוע מלשון הגדה, \"לאמר \"עוד \"יוסף \"חי",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Ohel Ya'akov on Torah, Vayigash 6:1",
@@ -1460,7 +1527,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "אות העגלות והשבת רוח יעקב",
           "one_line_note_he": "מביא את הפסוק והמדרש שיעקב לא האמין עד שהזכירו לו את פרשת עגלה ערופה.",
-          "excerpt_he": "ויגידו לו לאמר עוד יוסף חי וכי הוא מושל בכל ארץ מצרים, ויפג לבו כי לא האמין להם, וידברו אליו את כל דברי יוסף אשר דבר אליהם וירא את העגלות אשר שלח יוסף לשאת אותו ותחי רוח יעקב אביהם (מ\"ה, כ\"ו). מדרש: אמר להם אם יאמין לכם הרי מוטב ואם לאו אתם אומרים לו בשעה שפרשתי ממך לא בפרשת עגלה ערופה הייתי עוסק, הדא הוא דכתיב וירא את"
+          "excerpt_he": "ויגידו לו לאמר עוד יוסף חי וכי הוא מושל בכל ארץ מצרים, ויפג לבו כי לא האמין להם, וידברו אליו את כל דברי יוסף אשר דבר אליהם וירא את העגלות אשר שלח יוסף לשאת אותו ותחי רוח יעקב אביהם (מ\"ה, כ\"ו). מדרש: אמר להם אם יאמין לכם הרי מוטב ואם לאו אתם אומרים לו בשעה שפרשתי ממך לא בפרשת עגלה ערופה הייתי עוסק, הדא הוא דכתיב וירא את",
+          "stance": "agrees"
         }
       ],
       "apparatus_tier": "makor"
@@ -1558,7 +1626,14 @@
       "guiding_question_he": "כיצד מבאר הישמח משה על פי כתבי הארי מדוע דוקא פרשת עגלה ערופה השיבה את רוח יעקב?",
       "source_license_url": "https://www.sefaria.org/Yismach_Moshe,_Vayigash_16.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yismach_Moshe,_Vayigash_16.1"
+      "source_version_url": "https://www.sefaria.org/Yismach_Moshe,_Vayigash_16.1",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-183514d636"
     },
     {
       "parallel_id": "par-vayigash-5673-04-02",
@@ -1593,42 +1668,14 @@
       "guiding_question_he": "באיזה אופן דורש הבית יעקב את מאמר הזוהר על עגלה ערופה לעומת הסבר רבינו בחשש האשמה העצמית?",
       "source_license_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah,_Vayigash_23.1-3",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah,_Vayigash_23.1-3"
-    },
-    {
-      "parallel_id": "par-vayigash-5673-04-03",
-      "tier": "ayen_od",
-      "seg_index": 1,
-      "dibur_hamatchil_he": "וגו' ר' לוי בשם, יוחנן בר שאול",
-      "target_work": {
-        "sefer_he": "בראשית רבה",
-        "author_he": "רבותינו המפרשים וחז\"ל",
-        "intellectual_stream": "parshanut_aggadah",
-        "stream_label_he": "פרשנות המקרא ואגדתא"
-      },
-      "display_ref_he": "בראשית רבה צ״ד:ג׳",
-      "sefaria_ref": "Bereshit Rabbah 94:3",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_94.3",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...רַבִּי לֵוִי בְּשֵׁם רַבִּי יוֹחָנָן בַּר שָׁאוּל אָמַר לָהֶם אִם יַאֲמִין לָכֶם הֲרֵי מוּטָב, וְאִם לָאו אַתֶּם אוֹמְרִים לוֹ בְּשָׁעָה שֶׁפָּרַשְׁתִּי מִמְּךָ לֹא בְּפָרָשַׁת עֶגְלָה עֲרוּפָה הָיִיתִי עוֹסֵק, הֲדָא הוּא דִכְתִיב: וַיַּרְא אֶת הָעֲגָלוֹת וַתְּחִי רוּחַ. (בראשית מה, כח): וַיֹּאמֶר יִשְׂרָאֵל רַב, רַב כֹּחוֹ שֶׁל יוֹסֵף בְּנִי, שֶׁכַּמָּה צָרוֹת הִגִּיעוּהוּ וַעֲדַיִן הוּא עוֹמֵד בְּצִדְקוֹ הַרְבֵּה מִמֶּנִּי שֶׁחָטָאתִי שֶׁאָמַרְתִּי (ישעיה מ, כז): נִסְתְּרָה דַּרְכִּי מֵה', וּבָטוּחַ אֲנִי שֶׁיֵּשׁ לִי בְּמָה רַב טוּבְךָ... ... ...דְּבָרִים שֶׁל אֱמֶת אֵין מַאֲמִינִים אוֹתוֹ. (בראשית מה, כז):...",
-      "relationship_type": "parallel_synthesis",
-      "footnote_he": "בראשית רבה מביא שיוסף ציווה להזכיר ליעקב את פרשת עגלה ערופה רק אם לא יאמין להם.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-vayigash-5673-04-03",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 3,
-          "total": 9
-        },
-        "blind_target_thesis_he": "בראשית רבה מביא שיוסף ציווה להזכיר ליעקב את פרשת עגלה ערופה רק אם לא יאמין להם."
-      },
-      "one_line_note_he": "מקור המדרש על ויפג לבו וגילוי העגלות להחייאת רוח יעקב",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_94.3",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_94.3"
+      "source_version_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah,_Vayigash_23.1-3",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-183514d636"
     },
     {
       "parallel_id": "par-vayigash-5673-04-06",
@@ -1668,7 +1715,15 @@
         "Genesis 45:26",
         "Genesis 45:28"
       ],
-      "guiding_question_he": "כיצד מבאר התנחומא את תפקידו של יוסף בהפיכת הירידה לגלות מצרים משלשלאות למשיכה של אהבה?"
+      "guiding_question_he": "כיצד מבאר התנחומא את תפקידו של יוסף בהפיכת הירידה לגלות מצרים משלשלאות למשיכה של אהבה?",
+      "scope": "source",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "chazal_piyyut_midrash",
+      "canonical_source_ref": "Genesis 45:26",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-183514d636"
     },
     {
       "parallel_id": "par-vayigash-5673-04-07",
@@ -1709,7 +1764,15 @@
         "Genesis 45:26",
         "Genesis 45:28"
       ],
-      "guiding_question_he": "כיצד חשש יוסף משמחה פתאומית על פי האלשיך בישמח משה ומה ביקש להשיג בבכיו ובמילותיו?"
+      "guiding_question_he": "כיצד חשש יוסף משמחה פתאומית על פי האלשיך בישמח משה ומה ביקש להשיג בבכיו ובמילותיו?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Genesis 45:26",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ],
+      "sugya_dossier_id": "dos-9595215115"
     },
     {
       "parallel_id": "par-vayigash-5673-04-08",
@@ -1749,8 +1812,136 @@
         "Genesis 45",
         "Genesis 45:26"
       ],
-      "one_line_note_he": "סימן עגלה ערופה במדרש בראשית רבה כזיהוי הפרק שבו פירש יוסף מיעקב"
+      "one_line_note_he": "סימן עגלה ערופה במדרש בראשית רבה כזיהוי הפרק שבו פירש יוסף מיעקב",
+      "scope": "source",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "chazal_piyyut_midrash",
+      "canonical_source_ref": "Genesis 45",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-183514d636"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vayigash-5673-04-s04-88",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 88,
+        "char_end": 92,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayigash 3:19",
+      "target_maamar_id": "vayigash-5673-04",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.3.17-20",
+      "target_excerpt_he": "ונראה עוד לומר שאף שלא האמין להם והי' מוכרחים להזכיר לו, מ\"מ כוונת יוסף עשתה והצליחה שהרי כתיב ויפג לבו כי לא האמין להם, כמ\"ש הרמב\"ן שפסקה תנועת הלב והי' כמת מחמת שמחה הפתאומית, אבל",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.847,
+      "target_step_he": "הצורך במעט עצב לרפואת הלב מדין שומר לפרי המבטל חיצונים",
+      "target_summary_he": "הצורך במעט עצב לרפואת הלב מדין שומר לפרי המבטל חיצונים"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayigash-5673-04-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "במדרש וירא את העגלות וגו'",
+      "title_he": "קושיא מדוע נדחה סימן עגלה ערופה וסגולת השמחה להחלשת הגלות",
+      "synthesis_he": "בראשית מ״ה:כ״ז: הפלא שיוסף מלך במצרים ונותר מרכבה לקדושה כנגד החיצונים · מדרש תנחומא (בובר), וישב י״ח:א׳: במדרש תנחומא מוסבר כי הקדמת יוסף משכה את ישראל למצרים בעבותות אהבה במקום ירידה בשלשלאות וקולרין · בראשית רבה צ״ה:ג׳: סימן עגלה ערופה במדרש בראשית רבה כזיהוי הפרק שבו פירש יוסף מיעקב · דעת זקנים על בראשית מ״ה:כ״ז:א׳: הדעת זקנים מסביר שסימן עגלה ערופה נקשר לפרידה שבה ליווה יעקב את יוסף ולימדו חשיבות הלוויה.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית מ״ה:כ״ז",
+          "sefaria_ref": "Genesis 45:27",
+          "source_url": "https://www.sefaria.org/Genesis_45.27",
+          "excerpt_he": "וַיְדַבְּר֣וּ אֵלָ֗יו אֵ֣ת כׇּל־דִּבְרֵ֤י יוֹסֵף֙ אֲשֶׁ֣ר דִּבֶּ֣ר אֲלֵהֶ֔ם וַיַּרְא֙ אֶת־הָ֣עֲגָל֔וֹת אֲשֶׁר־שָׁלַ֥ח יוֹסֵ֖ף לָשֵׂ֣את אֹת֑וֹ",
+          "note_he": "הפלא שיוסף מלך במצרים ונותר מרכבה לקדושה כנגד החיצונים"
+        },
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "מדרש תנחומא (בובר), וישב י״ח:א׳",
+          "sefaria_ref": "Midrash Tanchuma Buber, Vayeshev 18:1",
+          "source_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Vayeshev_18.1",
+          "excerpt_he": "ד\"א ויוסף הורד מצרימה. זש\"ה בחבלי אדם אמשכם בעבותות אהבה (הושע יא ד). ראוין היו ישראל לירד למצרים בשלשלאות (ובקולרין, כשם שירדו לבבל, אילולי שקדם יוסף, כל",
+          "note_he": "במדרש תנחומא מוסבר כי הקדמת יוסף משכה את ישראל למצרים בעבותות אהבה במקום ירידה בשלשלאות וקולרין."
+        },
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה צ״ה:ג׳",
+          "sefaria_ref": "Bereshit Rabbah 95:3",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_95.3",
+          "excerpt_he": "...עוֹד יוֹסֵף חַי וַיָּפָג לִבּוֹ, נִזְכַּר בְּאֵיזֶה פֶּרֶק פֵּרַשׁ הֵימֶנוּ, וְאָמַר בְּלִבּוֹ יוֹדֵעַ אֲנִי שֶׁבְּפֶרֶק עֶגְלָה עֲרוּפָה פֵּרַשׁ",
+          "note_he": "סימן עגלה ערופה במדרש בראשית רבה כזיהוי הפרק שבו פירש יוסף מיעקב"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "דעת זקנים על בראשית מ״ה:כ״ז:א׳",
+          "sefaria_ref": "Da'at Zekenim on Genesis 45:27:1",
+          "source_url": "https://www.sefaria.org/Da%27at_Zekenim_on_Genesis_45.27.1",
+          "excerpt_he": "וידברו אליו את כל דברי יוסף. פירש\"י סימן מסר להם כשפירש ממנו היה עוסק בפרשת עגלה ערופה. וצריך פי' לפי' והכי רוצה לומר כי כשפירש מאביו היה",
+          "note_he": "הדעת זקנים מסביר שסימן עגלה ערופה נקשר לפרידה שבה ליווה יעקב את יוסף ולימדו חשיבות הלוויה."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "ישמח משה, ויגש ט״ז:א׳",
+          "sefaria_ref": "Yismach Moshe, Vayigash 16:1",
+          "source_url": "https://www.sefaria.org/Yismach_Moshe,_Vayigash_16.1",
+          "excerpt_he": "ועתה נחזור להנ\"ל, הנה לכל מצוה ומצוה יש פירושים רמזים דחכמתא, וגם אני אענה חלקי ברמזי מצות עגלה ערופה, כי הנה בכללות ישראל יש עון מכירת יוסף שהביאו ליעקב",
+          "note_he": "שאלה זהה בסימן עגלה ערופה"
+        }
+      ],
+      "sugya_dossier_id": "dos-183514d636"
+    },
+    {
+      "thread_id": "thr-vayigash-5673-04-s03",
+      "seg_index": 3,
+      "blueprint_step_id": "p3-m1",
+      "dibur_hamatchil_he": "ונראה עוד לומר שאף שלא",
+      "title_he": "הצורך במעט עצב לרפואת הלב מדין שומר לפרי המבטל חיצונים",
+      "synthesis_he": "בראשית מ״ה:כ״ו: תמיהת חוסר האמונה של יעקב וביאור מדרגת יוסף הצדיק · אגרא דכלה, ויגש ל״ג: אגרא דכלה מבאר שהאחים נאלצו לספר ליעקב את מעשה אשת פוטיפר להוכיח שיוסף עומד בצדקתו. · ישמח משה, ויגש ט׳:א׳: בישמח משה מביא בשם האלשיך שמשמחה פתאומית עלולה לפרוח הרוח ולכן דאג יוסף לפייס תחילה את לבם.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית מ״ה:כ״ו",
+          "sefaria_ref": "Genesis 45:26",
+          "source_url": "https://www.sefaria.org/Genesis_45.26",
+          "excerpt_he": "וַיַּגִּ֨דוּ ל֜וֹ לֵאמֹ֗ר ע֚וֹד יוֹסֵ֣ף חַ֔י וְכִֽי־ה֥וּא מֹשֵׁ֖ל בְּכׇל־אֶ֣רֶץ מִצְרָ֑יִם וַיָּ֣פׇג לִבּ֔וֹ כִּ֥י לֹא־הֶאֱמִ֖ין לָהֶֽם׃",
+          "note_he": "תמיהת חוסר האמונה של יעקב וביאור מדרגת יוסף הצדיק"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "אגרא דכלה, ויגש ל״ג",
+          "sefaria_ref": "Agra DeKala, Vayigash 33",
+          "source_url": "https://www.sefaria.org/Agra_DeKala%2C_Vayigash_33",
+          "excerpt_he": "ויגידו לו לאמר עוד וכו' (בראשית מה כו). להבין \"לאמר. דהנה כבר כתבנו תיבת עוד, מרמז למדת יסוד דרגא דיוסף. והנה רצו לספר לו איך הוא קיים במדתו",
+          "note_he": "אגרא דכלה מבאר שהאחים נאלצו לספר ליעקב את מעשה אשת פוטיפר להוכיח שיוסף עומד בצדקתו."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "ישמח משה, ויגש ט׳:א׳",
+          "sefaria_ref": "Yismach Moshe, Vayigash 9:1",
+          "source_url": "https://www.sefaria.org/Yismach_Moshe%2C_Vayigash_9.1",
+          "excerpt_he": "...וגם מה דאמר (בראשית מה ט) מהרו ועלו אל אבי, מה זה שמיהר כל כך. והנ\"ל בזה על פי שכתב האלשיך בפסוק (בראשית מה כו) ויגידו לו לאמור כי עוד יוסף חי, על פי",
+          "note_he": "בישמח משה מביא בשם האלשיך שמשמחה פתאומית עלולה לפרוח הרוח ולכן דאג יוסף לפייס תחילה את לבם."
+        }
+      ],
+      "sugya_dossier_id": "dos-9595215115",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת ויגש תרע\"ז אות א׳"
+    }
+  ]
 }

@@ -176,13 +176,23 @@
             "checksum_3cons": "ראו"
           },
           "role_marginals": {
-            "opening": 0.6782,
+            "opening": 0.6783,
             "kushya": 0.1618,
             "mashal": 0.058,
             "yesod": 0.0453,
             "tirutz": 0.0357,
             "avodah": 0.021
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5673-05-01"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5673-05-01",
+            "cit-cue-vayechi-5673-05-s01-101",
+            "cit-vayechi-5673-05-07",
+            "cit-vc-vayechi-5673-05-s01-01",
+            "cit-cue-vayechi-5673-05-s01-102"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -207,10 +217,10 @@
             "checksum_3cons": "מעל"
           },
           "role_marginals": {
-            "opening": 0.0709,
-            "kushya": 0.3063,
-            "mashal": 0.0641,
-            "yesod": 0.5238,
+            "opening": 0.0713,
+            "kushya": 0.3062,
+            "mashal": 0.064,
+            "yesod": 0.5237,
             "tirutz": 0.0264,
             "avodah": 0.0084
           },
@@ -221,6 +231,14 @@
             ],
             "checksum_3cons": "ויש"
           }
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5673-05-s01-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שלשה דברים",
+          "explanation_he": "סימון המבנה בקטע זה: ביאור בכורה כהונה ומלכות כשלוש מעלות החיבור והממוצע."
         }
       ]
     },
@@ -366,14 +384,24 @@
             "checksum_3cons": "והנ"
           },
           "role_marginals": {
-            "opening": 0.0055,
-            "kushya": 0.3808,
-            "mashal": 0.1605,
-            "yesod": 0.2861,
-            "tirutz": 0.1335,
-            "avodah": 0.0336
+            "opening": 0.0058,
+            "kushya": 0.3838,
+            "mashal": 0.1594,
+            "yesod": 0.2844,
+            "tirutz": 0.1333,
+            "avodah": 0.0333
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_parallel_ids": [
+            "par-vayechi-5673-05-02"
+          ],
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5673-05-s02-103",
+            "cit-cue-vayechi-5673-05-s02-104",
+            "cit-vayechi-5673-05-11",
+            "cit-mem-vayechi-5673-05-s02-01",
+            "cit-cue-vayechi-5673-05-s02-105"
+          ]
         }
       ]
     },
@@ -427,14 +455,31 @@
             "checksum_3cons": "ובב"
           },
           "role_marginals": {
-            "opening": 0.0029,
-            "kushya": 0.0527,
-            "mashal": 0.1038,
-            "yesod": 0.3077,
-            "tirutz": 0.5055,
-            "avodah": 0.0274
+            "opening": 0.0035,
+            "kushya": 0.0613,
+            "mashal": 0.1172,
+            "yesod": 0.3016,
+            "tirutz": 0.4897,
+            "avodah": 0.0267
           },
           "resolves_step_id": "p1-m2"
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5673-05-s03-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
+        },
+        {
+          "note_id": "bn-vayechi-5673-05-s03-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שלשה דברים",
+          "explanation_he": "סימון המבנה בקטע זה: הסכנה בחיבור דבר זר מחמת הכעס שבצד שמאל."
         }
       ]
     },
@@ -519,7 +564,7 @@
           "seg_index": 4,
           "move_index": 1,
           "sub_label_he": "ד.1",
-          "stage": "tirutz",
+          "stage": "yesod",
           "summary_he": "תכונות אהרן יוסף ודוד המזכות בכהונה בכורה ומלכות",
           "boundary_hash": "49a719568b4e",
           "phrase_span": {
@@ -537,14 +582,21 @@
             "checksum_3cons": "ולפ"
           },
           "role_marginals": {
-            "opening": 0.0025,
-            "kushya": 0.045,
-            "mashal": 0.0758,
-            "yesod": 0.2295,
-            "tirutz": 0.5038,
-            "avodah": 0.1435
+            "opening": 0.0023,
+            "kushya": 0.0418,
+            "mashal": 0.0686,
+            "yesod": 0.3741,
+            "tirutz": 0.3995,
+            "avodah": 0.1138
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-vayechi-5673-05-13",
+            "cit-cue-vayechi-5673-05-s04-106",
+            "cit-mem-vayechi-5673-05-s04-01",
+            "cit-mem-vayechi-5673-05-s04-02",
+            "cit-vayechi-5673-05-14"
+          ]
         },
         {
           "step_id": "p4-m2",
@@ -569,14 +621,46 @@
             "checksum_3cons": "והנ"
           },
           "role_marginals": {
-            "opening": 0.0025,
-            "kushya": 0.0558,
-            "mashal": 0.0609,
-            "yesod": 0.1233,
-            "tirutz": 0.4571,
-            "avodah": 0.3004
+            "opening": 0.0022,
+            "kushya": 0.0485,
+            "mashal": 0.056,
+            "yesod": 0.2198,
+            "tirutz": 0.4301,
+            "avodah": 0.2434
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5673-05-s04-107"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5673-05-s04-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "צדיק יסוד עולם",
+          "explanation_he": "מדת היסוד (בחינת יוסף הצדיק) המקשרת בין המדות העליונות לכנסת ישראל וממשיכה שפע וברכה.",
+          "root_ref": "Zohar 1:180a",
+          "root_display_he": "זוהר ח״א ק״פ ע״א",
+          "musag_id": "yesod"
+        },
+        {
+          "note_id": "bn-vayechi-5673-05-s04-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כנודע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
+        },
+        {
+          "note_id": "bn-vayechi-5673-05-s04-mus-3",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כנודע (שפלות)",
+          "explanation_he": "הכרה מפוכחת שאין כח האדם מעצמו אלא ממתנת ה׳, המביאה לפתיחות ללמוד ולהשתנות — בלי ליפול לעצבות.",
+          "root_ref": "Taanit 7a",
+          "root_display_he": "תענית ז ע״א",
+          "musag_id": "shiflut"
         }
       ]
     },
@@ -681,13 +765,31 @@
           },
           "role_marginals": {
             "opening": 0.0031,
-            "kushya": 0.0238,
-            "mashal": 0.0221,
-            "yesod": 0.0677,
-            "tirutz": 0.5229,
-            "avodah": 0.3604
+            "kushya": 0.0239,
+            "mashal": 0.0226,
+            "yesod": 0.0675,
+            "tirutz": 0.5462,
+            "avodah": 0.3367
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-iv-vayechi-5673-05-s05-01",
+            "cit-vayechi-5673-05-16",
+            "cit-vayechi-5673-05-17",
+            "cit-cue-vayechi-5673-05-s05-108",
+            "cit-vayechi-5673-05-18"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5673-05-s05-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כנודע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
         }
       ]
     }
@@ -748,7 +850,8 @@
       "source_license_url": "https://www.sefaria.org/Genesis_49.3-4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_49.3-4",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "כִּ֥י עָלִ֖יתָ מִשְׁכְּבֵ֣י אָבִ֑יךָ אָ֥ז חִלַּ֖לְתָּ יְצוּעִ֥י עָלָֽה׃ {פ}"
     },
     {
       "citation_id": "cit-cue-vayechi-5673-05-s01-101",
@@ -1482,7 +1585,8 @@
           258,
           288
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5673-05-14",
@@ -1940,7 +2044,15 @@
         "Genesis 49:3-4"
       ],
       "guiding_question_he": "כיצד מקביל שם משמואל ויחי תרע\"ד בין שלוש מעלות ראובן לבין שכל, נפש וגוף?",
-      "target_maamar_id": "vayechi-5674-07"
+      "target_maamar_id": "vayechi-5674-07",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "canonical_source_ref": "Genesis 49:3",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayechi-5673-05-02",
@@ -1981,7 +2093,14 @@
         "Genesis 49:3",
         "Genesis 49:3-4"
       ],
-      "one_line_note_he": "במי השילוח מבואר שמשה רבנו תיקן את מניעת יתר עז בברכת יחי ראובן לחיות ושמחה בלב, ואת מניעת יתר שאת בברכת ויהי מתיו מספר לריבוי הנובע מהתייחדות כל אחד."
+      "one_line_note_he": "במי השילוח מבואר שמשה רבנו תיקן את מניעת יתר עז בברכת יחי ראובן לחיות ושמחה בלב, ואת מניעת יתר שאת בברכת ויהי מתיו מספר לריבוי הנובע מהתייחדות כל אחד.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Genesis 49:3",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
   "theme_memberships": []

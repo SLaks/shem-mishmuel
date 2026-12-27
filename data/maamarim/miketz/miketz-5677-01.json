@@ -195,7 +195,18 @@
             "yesod": 0.0155,
             "tirutz": 0.017,
             "avodah": 0.0055
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5677-01-01",
+            "par-pp-miketz-5677-01-s02-ohr-hachaim-miketz-40"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5677-01-03",
+            "cit-miketz-5677-01-02"
+          ],
+          "sugya_dossier_ids": [
+            "dos-26528074fb"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -233,7 +244,14 @@
               73
             ],
             "checksum_3cons": "אינ"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-miketz-5677-01-s02-01",
+            "cit-cue-miketz-5677-01-s02-172"
+          ],
+          "linked_self_ref_ids": [
+            "sref-miketz-5677-01-s02-det05"
+          ]
         }
       ]
     },
@@ -409,7 +427,49 @@
             ],
             "checksum_3cons": "דהנ"
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-vag-miketz-5677-01-03-020",
+            "cit-vc-miketz-5677-01-s03-01",
+            "cit-mem-miketz-5677-01-s03-03",
+            "cit-cue-miketz-5677-01-s03-175",
+            "cit-iv-miketz-5677-01-s03-02",
+            "cit-mem-miketz-5677-01-s03-01",
+            "cit-iv-miketz-5677-01-s03-01",
+            "cit-mem-miketz-5677-01-s03-04",
+            "cit-mem-miketz-5677-01-s03-05",
+            "cit-mem-miketz-5677-01-s03-02",
+            "cit-mem-miketz-5677-01-s03-06"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5677-01-s03-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "צדיק יסוד עולם",
+          "explanation_he": "מדת היסוד (בחינת יוסף הצדיק) המקשרת בין המדות העליונות לכנסת ישראל וממשיכה שפע וברכה.",
+          "root_ref": "Zohar 1:180a",
+          "root_display_he": "זוהר ח״א ק״פ ע״א",
+          "musag_id": "yesod"
+        },
+        {
+          "note_id": "bn-miketz-5677-01-s03-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (דעת)",
+          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
+          "root_ref": "Tanya, Likutei Amarim 3",
+          "root_display_he": "תניא ליקוטי אמרים פרק ג",
+          "musag_id": "daat"
+        },
+        {
+          "note_id": "bn-miketz-5677-01-s03-mus-3",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (זכור ושמור)",
+          "explanation_he": "שני הקטבים של עבודת השבת והתורה שנאמרו בדיבור אחד: 'זכור' כנגד מצוות עשה ומדת האהבה וההשפעה, ו'שמור' כנגד לא-תעשה ומדת היראה והגדר.",
+          "root_ref": "Rosh Hashanah 27a:3",
+          "root_display_he": "ראש השנה כ״ז ע״א",
+          "musag_id": "zachor_veshamor"
         }
       ]
     },
@@ -538,7 +598,13 @@
             "tirutz": 0.2088,
             "avodah": 0.0499
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-miketz-5677-01-08",
+            "cit-cue-miketz-5677-01-s04-176",
+            "cit-vc-miketz-5677-01-s04-01",
+            "cit-cue-miketz-5677-01-s04-177"
+          ]
         }
       ]
     },
@@ -633,9 +699,24 @@
             "mashal": 0.0961,
             "yesod": 0.2126,
             "tirutz": 0.3202,
-            "avodah": 0.0691
+            "avodah": 0.0692
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5677-01-s05-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5677-01-s05-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5677-01-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: תמיהות על המדרש בעניין חטא יוסף וכפל לשונו לשר המשקים",
+          "target_seg_index": 2
         }
       ]
     },
@@ -816,7 +897,17 @@
               3
             ],
             "checksum_3cons": "אךי"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-miketz-5677-01-s06-01",
+            "cit-cue-miketz-5677-01-s06-178",
+            "cit-miketz-5677-01-11",
+            "cit-miketz-5677-01-12",
+            "cit-miketz-5677-01-13",
+            "cit-mem-miketz-5677-01-s06-02",
+            "cit-cue-miketz-5677-01-s06-179",
+            "cit-cue-miketz-5677-01-s06-180"
+          ]
         }
       ]
     },
@@ -1099,7 +1190,19 @@
             "yesod": 0.1606,
             "tirutz": 0.0198,
             "avodah": 0.0026
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5677-01-02"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5677-01-15",
+            "cit-miketz-5677-01-16",
+            "cit-cue-miketz-5677-01-s07-181",
+            "cit-cue-miketz-5677-01-s07-182"
+          ],
+          "sugya_dossier_ids": [
+            "dos-7ff9d358ae"
+          ]
         },
         {
           "step_id": "p7-m2",
@@ -1170,7 +1273,10 @@
             "tirutz": 0.2764,
             "avodah": 0.0205
           },
-          "resolves_step_id": "p6-m1"
+          "resolves_step_id": "p6-m1",
+          "linked_citation_ids": [
+            "cit-miketz-5677-01-17"
+          ]
         },
         {
           "step_id": "p7-m4",
@@ -1196,12 +1302,23 @@
           },
           "role_marginals": {
             "opening": 0.0006,
-            "kushya": 0.8868,
-            "mashal": 0.0279,
-            "yesod": 0.0596,
-            "tirutz": 0.0214,
+            "kushya": 0.8863,
+            "mashal": 0.028,
+            "yesod": 0.0599,
+            "tirutz": 0.0215,
             "avodah": 0.0037
           }
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5677-01-s07-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (שמחה)",
+          "explanation_he": "חיות נפשית והתרחבות הלב הנובעת מן הידיעה שהאדם קשור לבוראו ולתכלית עמוקה; תנאי יסודי להשראת השכינה.",
+          "root_ref": "Shabbat 30b",
+          "root_display_he": "שבת ל ע״ב",
+          "musag_id": "simchah"
         }
       ]
     },
@@ -1651,11 +1768,17 @@
             "opening": 0.0027,
             "kushya": 0.1897,
             "mashal": 0.0902,
-            "yesod": 0.5117,
+            "yesod": 0.5116,
             "tirutz": 0.1996,
             "avodah": 0.006
           },
-          "resolves_step_id": "p6-m1"
+          "resolves_step_id": "p6-m1",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5677-01-s08-03",
+            "cit-mem-miketz-5677-01-s08-01",
+            "cit-miketz-5677-01-20",
+            "cit-vag-miketz-5677-01-08-021"
+          ]
         },
         {
           "step_id": "p8-m2",
@@ -1687,7 +1810,16 @@
             "tirutz": 0.5204,
             "avodah": 0.0152
           },
-          "resolves_step_id": "p6-m1"
+          "resolves_step_id": "p6-m1",
+          "linked_citation_ids": [
+            "cit-iv-miketz-5677-01-s08-01",
+            "cit-iv-miketz-5677-01-s08-02",
+            "cit-cue-miketz-5677-01-s08-183",
+            "cit-mem-miketz-5677-01-s08-02",
+            "cit-miketz-5677-01-21",
+            "cit-miketz-5677-01-23",
+            "cit-cue-miketz-5677-01-s08-184"
+          ]
         },
         {
           "step_id": "p8-m3",
@@ -1800,7 +1932,25 @@
             "tirutz": 0.2127,
             "avodah": 0.0655
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5677-01-s09-02",
+            "cit-vag-miketz-5677-01-09-022",
+            "cit-mem-miketz-5677-01-s09-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-miketz-5677-01-s09-294",
+            "sref-miketz-5677-01-s09-296"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5677-01-s09-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ח׳: ונראה דהנה יש להתבונן בהא דאמרו ז\"ל יוסף שמר את השבת דכתיב וטבוח טבח והכן אין והכן אלא שבת שנא' והכינו את אשר יביאו, למה לא",
+          "target_seg_index": 8
         }
       ]
     },
@@ -2024,7 +2174,15 @@
             "tirutz": 0.8476,
             "avodah": 0.0568
           },
-          "resolves_step_id": "p6-m1"
+          "resolves_step_id": "p6-m1",
+          "linked_parallel_ids": [
+            "par-miketz-5677-01-05"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5677-01-28",
+            "cit-miketz-5677-01-31",
+            "cit-mem-miketz-5677-01-s10-01"
+          ]
         },
         {
           "step_id": "p10-m2",
@@ -2056,7 +2214,23 @@
             "tirutz": 0.8359,
             "avodah": 0.0882
           },
-          "resolves_step_id": "p6-m1"
+          "resolves_step_id": "p6-m1",
+          "linked_citation_ids": [
+            "cit-miketz-5677-01-33",
+            "cit-mem-miketz-5677-01-s10-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5677-01-s10-613"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5677-01-s10-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ח׳: בחינת השבת של יוסף תלויה באיחודו עם אחיו שהם ימי המעשה",
+          "target_seg_index": 8
         }
       ]
     },
@@ -2337,10 +2511,29 @@
             "kushya": 0.0153,
             "mashal": 0.0138,
             "yesod": 0.0551,
-            "tirutz": 0.762,
+            "tirutz": 0.7619,
             "avodah": 0.1534
           },
-          "resolves_step_id": "p6-m1"
+          "resolves_step_id": "p6-m1",
+          "linked_parallel_ids": [
+            "par-miketz-5677-01-03"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-miketz-5677-01-s11-01",
+            "cit-cue-miketz-5677-01-s11-188",
+            "cit-mem-miketz-5677-01-s11-03",
+            "cit-mem-miketz-5677-01-s11-04",
+            "cit-cue-miketz-5677-01-s11-189",
+            "cit-miketz-5677-01-35"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5677-01-s11-0",
+            "sref-miketz-5677-01-s11-299",
+            "sref-miketz-5677-01-s11-300"
+          ],
+          "sugya_dossier_ids": [
+            "dos-9d4a0195e2"
+          ]
         },
         {
           "step_id": "p11-m2",
@@ -2372,7 +2565,35 @@
             "tirutz": 0.8229,
             "avodah": 0.1103
           },
-          "resolves_step_id": "p6-m1"
+          "resolves_step_id": "p6-m1",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5677-01-s11-05",
+            "cit-mem-miketz-5677-01-s11-06"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5677-01-s11-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "צדיק יסוד עולם",
+          "explanation_he": "מדת היסוד (בחינת יוסף הצדיק) המקשרת בין המדות העליונות לכנסת ישראל וממשיכה שפע וברכה.",
+          "root_ref": "Zohar 1:180a",
+          "root_display_he": "זוהר ח״א ק״פ ע״א",
+          "musag_id": "yesod"
+        },
+        {
+          "note_id": "bn-miketz-5677-01-s11-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שלשה דברים",
+          "explanation_he": "סימון המבנה בקטע זה: ביאור דעת יוסף בענותנותו לעומת שיפוט הכתוב את שתיקתו והדיבה."
+        },
+        {
+          "note_id": "bn-miketz-5677-01-s11-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: תמיהות על המדרש בעניין חטא יוסף וכפל לשונו לשר המשקים",
+          "target_seg_index": 2
         }
       ]
     },
@@ -2490,9 +2711,29 @@
             "kushya": 0.0176,
             "mashal": 0.0136,
             "yesod": 0.019,
-            "tirutz": 0.3428,
-            "avodah": 0.6052
-          }
+            "tirutz": 0.3427,
+            "avodah": 0.6053
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5677-01-04"
+          ],
+          "linked_citation_ids": [
+            "cit-cue-miketz-5677-01-s12-190",
+            "cit-miketz-5677-01-38",
+            "cit-miketz-5677-01-40"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5677-01-s12-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5677-01-s12-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות י״א: ביאור דעת יוסף בענותנותו לעומת שיפוט הכתוב את שתיקתו והדיבה",
+          "target_seg_index": 11
         }
       ]
     }
@@ -3137,7 +3378,8 @@
         }
       ],
       "angle_id": "ang-4c73bd60",
-      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s03-01",
@@ -3337,7 +3579,8 @@
           63,
           92
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s03-05",
@@ -3395,7 +3638,8 @@
         ]
       ],
       "angle_id": "ang-3241ef7f",
-      "angle_label_he": "יוסף הוא בחינת שבת הכוללת שלמות המוח והלב כזכור ושמור"
+      "angle_label_he": "יוסף הוא בחינת שבת הכוללת שלמות המוח והלב כזכור ושמור",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s03-02",
@@ -3504,7 +3748,8 @@
           258,
           288
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5677-01-08",
@@ -4004,7 +4249,8 @@
       ],
       "angle_id": "ang-4ea69272",
       "angle_label_he": "שאלה מדוע לא הבין יוסף זאת ופקפוק בתחבולתו להביא את בנימין",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וַאֲמַרְתֶּ֣ם אֵלָ֗יו כֹּ֤ה אָמַר֙ בִּנְךָ֣ יוֹסֵ֔ף שָׂמַ֧נִי אֱלֹהִ֛ים לְאָד֖וֹן לְכׇל־מִצְרָ֑יִם רְדָ֥ה אֵלַ֖י"
     },
     {
       "citation_id": "cit-miketz-5677-01-12",
@@ -4488,7 +4734,8 @@
       ],
       "apparatus_tier": "makor",
       "angle_id": "ang-fb602b5d",
-      "angle_label_he": "טעם שתיית היין בסעודת האחים עם יוסף והשאלה על הימנעות יוסף"
+      "angle_label_he": "טעם שתיית היין בסעודת האחים עם יוסף והשאלה על הימנעות יוסף",
+      "ellipsis_tail_he": "וְגַסּוּתָא דְרוּחָא. וְכַד אִשְׁתַּכַּח רוּחָא תְּבִירָא, כְּדֵין אִתְפְּרַשׁ מִנֵּיהּ, וְלָא שַׁרְיָא בַּהֲדֵיהּ."
     },
     {
       "citation_id": "cit-cue-miketz-5677-01-s07-182",
@@ -5645,7 +5892,8 @@
           81
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "חשכה גדולה וג' (שם טו:יב). א' לו הקב\"ה לאבינו אברהם כל זמן שבניך מתעסקין בשתי' הן ניצולין משתים, כל זמן שבניך"
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s10-01",
@@ -5817,7 +6065,8 @@
           523,
           543
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-miketz-5677-01-s11-01",
@@ -6530,7 +6779,15 @@
         "Bereshit Rabbah 89:3",
         "Psalms 40"
       ],
-      "guiding_question_he": "מהי המדרגה הפנימית של הביטחון שבה נבחן יוסף הצדיק לדברי הבעל שם טוב?"
+      "guiding_question_he": "מהי המדרגה הפנימית של הביטחון שבה נבחן יוסף הצדיק לדברי הבעל שם טוב?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Bereshit Rabbah 89:3",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-26528074fb"
     },
     {
       "parallel_id": "par-miketz-5677-01-02",
@@ -6569,7 +6826,17 @@
       "shared_anchors": [
         "Rashi on Genesis 43:34:3"
       ],
-      "guiding_question_he": "כיצד מתרץ הגור אריה את שתיית היין של השבטים בסעודת יוסף בשונה מהדרך הפנימית?"
+      "guiding_question_he": "כיצד מתרץ הגור אריה את שתיית היין של השבטים בסעודת יוסף בשונה מהדרך הפנימית?",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "maharal_shelah_ramchal",
+      "canonical_source_ref": "Rashi on Genesis 43:34:3",
+      "shared_kushya_he": "מדוע נחשבה השתדלותו של יוסף אצל שר המשקים לחטא שנוסף עליו עונש שתי שנים בלשון כפול ומה היה שיקול דעתו של יוסף עצמו?",
+      "divergent_terutz_he": "המהר״ל מפרש כי האחים חששו שמא יחשוד יוסף בהימנעותם מן היין כפחד מגילוי סודם, ולכן השתכרו עמו כדי להסיר את חשד הריגול מעליהם.",
+      "blueprint_step_ids": [
+        "p7-m1"
+      ],
+      "sugya_dossier_id": "dos-7ff9d358ae"
     },
     {
       "parallel_id": "par-miketz-5677-01-03",
@@ -6609,7 +6876,15 @@
       "shared_anchors": [
         "Genesis 41:1-44:17"
       ],
-      "guiding_question_he": "כיצד משלב השפת אמת בין היות יוסף בחינת שבת לבין כלליותו את כל השבטים?"
+      "guiding_question_he": "כיצד משלב השפת אמת בין היות יוסף בחינת שבת לבין כלליותו את כל השבטים?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Genesis 41:1-44:17",
+      "blueprint_step_ids": [
+        "p11-m1"
+      ],
+      "sugya_dossier_id": "dos-9d4a0195e2"
     },
     {
       "parallel_id": "par-miketz-5677-01-04",
@@ -6651,7 +6926,15 @@
         "Genesis 41:1"
       ],
       "one_line_note_he": "הקבלה בדברי המחבר על מהות יוסף באסיפת כוחות המוח והלב והוספת השנתיים",
-      "target_maamar_id": "miketz-5681-01"
+      "target_maamar_id": "miketz-5681-01",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "canonical_source_ref": "Bereshit Rabbah 89:2",
+      "blueprint_step_ids": [
+        "p12-m1"
+      ]
     },
     {
       "parallel_id": "par-miketz-5677-01-05",
@@ -6691,7 +6974,57 @@
         "Gur Aryeh on Shemot 15:25:1",
         "Shem MiShmuel, Tetzaveh 7:2"
       ],
-      "one_line_note_he": "מאמר הגמרא בשבת על שלמות השמירה והבטחת ההגנה מפני אומה ולשון"
+      "one_line_note_he": "מאמר הגמרא בשבת על שלמות השמירה והבטחת ההגנה מפני אומה ולשון",
+      "scope": "source",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Gur Aryeh on Shemot 15:25:1",
+      "blueprint_step_ids": [
+        "p10-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-miketz-5677-01-s02-ohr-hachaim-miketz-40",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "במדרש אשרי הגבר אשר שם",
+      "target_work": {
+        "sefer_he": "אור החיים",
+        "author_he": "רבי חיים בן עטר",
+        "intellectual_stream": "parshanut_aggadah",
+        "stream_label_he": "פרשנות ואגדה",
+        "reliability": "primary"
+      },
+      "display_ref_he": "אור החיים על בראשית מ׳:י״ד",
+      "sefaria_ref": "Or HaChaim on Genesis 40:14:1",
+      "sefaria_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis.40.14.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "וטעם שנענש יוסף שנתוספו לו שתי שנים, כי טעה בחושבו כי מרצונו ובחירתו של שר המשקים תהיה פקידת יוסף, ולא כן הוא, שאמת כי ה׳ יעשה הדבר על ידו ממילא אבל לא לדעתו ורצונו.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "silent_verbal_source",
+      "stratum": "rishonim_supercommentaries",
+      "scope": "source",
+      "footnote_he": "מקור מילולי שקט ביסוד הפרשייה: אור החיים הקדוש מחלק בין השתדלות שבה האדם תולה את הישועה ברצונו ובחירתו של השליח לבין ידיעה שהגאולה תופיע ממילא מאת ה׳.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-miketz-5677-01-s02-ohr-hachaim-miketz-40",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים."
+      },
+      "guiding_question_he": "מהו החילוק הדק של אור החיים בין ראיית שר המשקים כסיבה ממילא לבין תליית הישועה ברצונו?",
+      "one_line_note_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים.",
+      "canonical_source_ref": "Psalms 40:5",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-26528074fb"
     }
   ],
   "theme_memberships": [],
@@ -6713,6 +7046,27 @@
       "confidence": 0.97,
       "target_maamar_id": "miketz-5675-01",
       "target_seg_index": 2
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5677-01-s05-0",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 8:2",
+      "target_maamar_id": "miketz-5677-01",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.8.1-12",
+      "target_excerpt_he": "במדרש אשרי הגבר אשר שם ה' מבטחו זה יוסף ולא פנה אל רהבים ע\"י שאמר לשר המשקים זכרתני והזכרתני נתוסף לו שתי שנים, והכל תמהו דאיפכא מבעי לי' שהרי יוסף פנה אל רהבים, ועוד יש להבין מה ענין",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "תמיהות על המדרש בעניין חטא יוסף וכפל לשונו לשר המשקים",
+      "target_summary_he": "תמיהות על המדרש בעניין חטא יוסף וכפל לשונו לשר המשקים"
     },
     {
       "self_ref_id": "sref-miketz-5677-01-s09-294",
@@ -6751,6 +7105,48 @@
       "target_seg_index": 8
     },
     {
+      "self_ref_id": "sref-knal-miketz-5677-01-s10-613",
+      "seg_index": 10,
+      "source_anchor": {
+        "char_start": 613,
+        "char_end": 617,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 8:8",
+      "target_maamar_id": "miketz-5677-01",
+      "target_seg_index": 8,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ח׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.8.1-12",
+      "target_excerpt_he": "ונראה דהנה יש להתבונן בהא דאמרו ז\"ל יוסף שמר את השבת דכתיב וטבוח טבח והכן אין והכן אלא שבת שנא' והכינו את אשר יביאו, למה לא נרמז בכתוב שמירת שבת של יוסף עד הנה, ונראה דהנה איתא בספה\"ק",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.8,
+      "target_step_he": "בחינת השבת של יוסף תלויה באיחודו עם אחיו שהם ימי המעשה",
+      "target_summary_he": "בחינת השבת של יוסף תלויה באיחודו עם אחיו שהם ימי המעשה"
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5677-01-s11-0",
+      "seg_index": 11,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 8:2",
+      "target_maamar_id": "miketz-5677-01",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.8.1-12",
+      "target_excerpt_he": "במדרש אשרי הגבר אשר שם ה' מבטחו זה יוסף ולא פנה אל רהבים ע\"י שאמר לשר המשקים זכרתני והזכרתני נתוסף לו שתי שנים, והכל תמהו דאיפכא מבעי לי' שהרי יוסף פנה אל רהבים, ועוד יש להבין מה ענין",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.817,
+      "target_step_he": "תמיהות על המדרש בעניין חטא יוסף וכפל לשונו לשר המשקים",
+      "target_summary_he": "תמיהות על המדרש בעניין חטא יוסף וכפל לשונו לשר המשקים"
+    },
+    {
       "self_ref_id": "sref-miketz-5677-01-s11-299",
       "seg_index": 11,
       "source_anchor": {
@@ -6785,6 +7181,143 @@
       "confidence": 0.85,
       "target_maamar_id": "vayeshev-5674-02",
       "target_seg_index": 1
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5677-01-s12-0",
+      "seg_index": 12,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 8:11",
+      "target_maamar_id": "miketz-5677-01",
+      "target_seg_index": 11,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות י״א)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.8.1-12",
+      "target_excerpt_he": "ולפי האמור יתפרש לנו דעתו של יוסף שעשה השתדלות ע\"י שר המשקים אף שידע מעלתו שהוא בחי' שבת ואינו צריך להשתדלות, והשתדלות לאיש אשר הוא בבחי' שבת נחשב כמעט לחילול שבת, מ\"מ חשב כי בהיותו",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.62,
+      "target_step_he": "ביאור דעת יוסף בענותנותו לעומת שיפוט הכתוב את שתיקתו והדיבה",
+      "target_summary_he": "ביאור דעת יוסף בענותנותו לעומת שיפוט הכתוב את שתיקתו והדיבה"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5677-01-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "במדרש אשרי הגבר אשר שם",
+      "title_he": "תמיהות על המדרש בעניין חטא יוסף וכפל לשונו לשר המשקים",
+      "synthesis_he": "בראשית רבה פ״ט:ג׳: תמיהות על המדרש בעניין חטא יוסף וכפל לשונו לשר המשקים · עץ יוסף: המפרש מסביר שאמיתות פסוק הבטחון נראית ממה שנענש יוסף על בטחונו בשר המשקים ומפרש רהבים על מצרים · אור החיים על בראשית מ׳:י״ד: מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים. · בעל שם טוב, מקץ ב׳:א׳: תורת הבעל שם טוב מבחינה בין ביטחון הנשען על עילה וסיבה חיצונית לבין האמונה העיקרית שאין בה צורך",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה פ״ט:ג׳",
+          "sefaria_ref": "Bereshit Rabbah 89:3",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_89.3",
+          "excerpt_he": "אַשְׁרֵי הַגֶּבֶר אֲשֶׁר שָׂם ה' מִבְטַחוֹ (תהלים מ, ה), זֶה יוֹסֵף. (תהלים מ, ה): וְלֹא פָנָה אֶל רְהָבִים, עַל יְדֵי שֶׁאָמַר לְשַׂר הַמַּשְׁקִים",
+          "note_he": "תמיהות על המדרש בעניין חטא יוסף וכפל לשונו לשר המשקים"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף",
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 89:3:1",
+          "excerpt_he": "אשרי הגבר אשר שם ה' מבטחו ולא פנה אל רהבים זה יוסף ע\"י שאמר. כצ\"ל (ידי משה) ור\"ל שאמיתות לימוד כתוב זה שהוא לבטוח בה' נראה מענין יוסף שבטח",
+          "note_he": "המפרש מסביר שאמיתות פסוק הבטחון נראית ממה שנענש יוסף על בטחונו בשר המשקים ומפרש רהבים על מצרים"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "silent_verbal_source",
+          "display_ref_he": "אור החיים על בראשית מ׳:י״ד",
+          "sefaria_ref": "Or HaChaim on Genesis 40:14:1",
+          "source_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis.40.14.1",
+          "excerpt_he": "וטעם שנענש יוסף שנתוספו לו שתי שנים, כי טעה בחושבו כי מרצונו ובחירתו של שר המשקים תהיה פקידת יוסף, ולא כן הוא, שאמת כי ה׳ יעשה הדבר על ידו ממילא אבל לא",
+          "note_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "בעל שם טוב, מקץ ב׳:א׳",
+          "sefaria_ref": "Ba'al Shem Tov, Miketz 2:1",
+          "source_url": "https://www.sefaria.org/Ba%27al_Shem_Tov%2C_Miketz_2.1",
+          "excerpt_he": "...אדם שהוא בוטח, ומבטיח היינו אותו שהוא מבטיח, ומובטח היינו אותו עילה שעל ידה הוא בטוח לבא לאותו הדבר, והוא דרך משל, השם יתברך הוא המבטיח לאדם שיתן לו כל",
+          "note_he": "תורת הבעל שם טוב מבחינה בין ביטחון הנשען על עילה וסיבה חיצונית לבין האמונה העיקרית שאין בה צורך בשום הכנה וסיבה אנושית."
+        }
+      ],
+      "sugya_dossier_id": "dos-26528074fb",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת מקץ תרע\"א אות ד׳"
+    },
+    {
+      "thread_id": "thr-miketz-5677-01-s07",
+      "seg_index": 7,
+      "blueprint_step_id": "p7-m1",
+      "dibur_hamatchil_he": "וכשאני לעצמי הייתי אומר דבר",
+      "title_he": "טעם שתיית היין בסעודת האחים עם יוסף והשאלה על הימנעות יוסף",
+      "synthesis_he": "רש\"י על בראשית מ״ג:ל״ד:ג׳: טעם שתיית היין בסעודת האחים עם יוסף והשאלה על הימנעות יוסף · גור אריה: המפרש דוחה את ההסבר מפני כבוד המלכות ומתרץ שחשדו כי השליט מנסה לבדקם ביין",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "רש\"י על בראשית מ״ג:ל״ד:ג׳",
+          "sefaria_ref": "Rashi on Genesis 43:34:3",
+          "source_url": "https://www.sefaria.org/Rashi_on_Genesis_43.34.3",
+          "excerpt_he": "וישכרו עמו. וּמִיּוֹם שֶׁמְּכָרוּהוּ לֹא שָׁתוּ יַיִן וְלֹא הוּא שָׁתָה יַיִן, וְאוֹתוֹ הַיּוֹם שָׁתוּ (בראשית רבה):",
+          "note_he": "טעם שתיית היין בסעודת האחים עם יוסף והשאלה על הימנעות יוסף"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "גור אריה",
+          "sefaria_ref": "Gur Aryeh on Bereishit 43:34:1",
+          "excerpt_he": "לא שתו הם יין והוא לא שתה יין. קשה דלמה שתו עכשיו – כיון שלא ידעו שיוסף הוא – למה שתו עכשיו יין, ודוחק לומר מפני כבוד המלכות של יוסף עשו זה",
+          "note_he": "המפרש דוחה את ההסבר מפני כבוד המלכות ומתרץ שחשדו כי השליט מנסה לבדקם ביין"
+        }
+      ],
+      "sugya_dossier_id": "dos-7ff9d358ae",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת מקץ תרפ\"א אות א׳"
+    },
+    {
+      "thread_id": "thr-miketz-5677-01-s11",
+      "seg_index": 11,
+      "blueprint_step_id": "p11-m1",
+      "dibur_hamatchil_he": "ולפי האמור יתפרש לנו דעתו",
+      "title_he": "ביאור דעת יוסף בענותנותו לעומת שיפוט הכתוב את שתיקתו והדיבה",
+      "synthesis_he": "רש\"י על שמות א׳:ה׳:א׳: קושית הקדמת השבת למילה והמשלתה ליציבות יוסף שומר הברית · מזרחי: המפרש מסביר שלא נשתנה יוסף ממידותיו במלוכה ושהשם יוסף מורה על חיבור תכונותיו הקבוע · שפת אמת, בראשית, וישב תרנ\"ה: השפת אמת מבאר כי יוסף כבחינת שבת מתרומם מעל תערובות הבירור של ימי המעשה, וכשם שיעקב כלל את",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "רש\"י על שמות א׳:ה׳:א׳",
+          "sefaria_ref": "Rashi on Exodus 1:5:1",
+          "source_url": "https://www.sefaria.org/Rashi_on_Exodus_1.5.1",
+          "excerpt_he": "ויוסף היה במצרים. וַהֲלֹא הוּא וּבָנָיו הָיוּ בִּכְלַל שִׁבְעִים, וּמַה בָּא לְלַמְּדֵנוּ? וְכִי לֹא הָיִינוּ יוֹדְעִים שֶׁהוּא הָיָה בְּמִצְרַיִם?",
+          "note_he": "קושית הקדמת השבת למילה והמשלתה ליציבות יוסף שומר הברית"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מזרחי",
+          "sefaria_ref": "Mizrachi, Exodus 1:5:2",
+          "excerpt_he": "הוא יוסף שהיה רועה את צאן אביו כו'. בש\"ר כלומר שלא נשתנה מכל אותן המדות אשר שם יוסף מורה עליהן שאף על פי שנעשה מלך לא גבה לבו ולא רמו עיניו",
+          "note_he": "המפרש מסביר שלא נשתנה יוסף ממידותיו במלוכה ושהשם יוסף מורה על חיבור תכונותיו הקבוע"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, וישב תרנ\"ה",
+          "sefaria_ref": "Sefat Emet, Genesis, Vayeshev 25:3",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_25.3",
+          "excerpt_he": "...חרישה זריעה קצירה בצירה דישה. וזה הרמז בית עשו לקש. דכ' הידים ידי עשו. והקש הוא יד לאוכל שהשפע מתלבש בטבע וגשמיות. ובאמת כל זה הי' אחר חטא הראשון כמ\"ש",
+          "note_he": "השפת אמת מבאר כי יוסף כבחינת שבת מתרומם מעל תערובות הבירור של ימי המעשה, וכשם שיעקב כלל את האבות כך יוסף כולל את השבטים."
+        }
+      ],
+      "sugya_dossier_id": "dos-9d4a0195e2",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת מקץ תרע\"ה אות ד׳"
     }
   ]
 }

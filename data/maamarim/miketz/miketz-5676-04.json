@@ -183,7 +183,19 @@
             "yesod": 0.0539,
             "tirutz": 0.037,
             "avodah": 0.0218
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5676-04-01",
+            "par-miketz-5676-04-02"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5676-04-03",
+            "cit-miketz-5676-04-02",
+            "cit-cue-miketz-5676-04-s01-170"
+          ],
+          "sugya_dossier_ids": [
+            "dos-21c3a6e3ff"
+          ]
         }
       ]
     },
@@ -266,7 +278,10 @@
             "tirutz": 0.7809,
             "avodah": 0.0231
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5676-04-s02-01"
+          ]
         }
       ]
     }
@@ -542,7 +557,16 @@
         "Genesis 42:28"
       ],
       "guiding_question_he": "מדוע תמהו האחים על השבת הכסף אף שכבר הודו באשמת מכירת יוסף?",
-      "target_maamar_id": "miketz-5671-03"
+      "target_maamar_id": "miketz-5671-03",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "canonical_source_ref": "Genesis 42:28",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-21c3a6e3ff"
     },
     {
       "parallel_id": "par-miketz-5676-04-02",
@@ -581,8 +605,48 @@
       "shared_anchors": [
         "Genesis 42:28"
       ],
-      "one_line_note_he": "המהר״ל בגור אריה מבאר כי אף שעל דבר חידוש וטוב שייכת חרדה, הביטוי מה זאת עשה מורה על חשש האחים מדבר הנראה לרעה"
+      "one_line_note_he": "המהר״ל בגור אריה מבאר כי אף שעל דבר חידוש וטוב שייכת חרדה, הביטוי מה זאת עשה מורה על חשש האחים מדבר הנראה לרעה",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "canonical_source_ref": "Genesis 42:28",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-21c3a6e3ff"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5676-04-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "ויאמרו מה זאת עשה אלקים",
+      "title_he": "תמיהת האחים על השבת הכסף לעומת קבלת חשד הריגול כדרך הטבע",
+      "synthesis_he": "גור אריה על בראשית מ״ב:כ״ח:ב׳: המהר״ל בגור אריה מבאר כי אף שעל דבר חידוש וטוב שייכת חרדה, הביטוי מה זאת עשה מורה על חשש האחים · שם משמואל, מקץ תרע\"א: במאמר מקץ אחר מביא המחבר בשם אביו האבני נזר כי על עיוות הדין בשוגג נדונו בחשד ריגול בשוגג, אך",
+      "steps": [
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "גור אריה על בראשית מ״ב:כ״ח:ב׳",
+          "sefaria_ref": "Gur Aryeh on Bereishit 42:28:2",
+          "source_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_42.28.2",
+          "excerpt_he": "להביאנו לידי עלילה. לא שיהיה פירושו על מה שמצאו הם הכסף, דלא שייך בזה \"מה זאת עשה\", כי \"מה זאת עשה\" משמע מעשה שאינו טוב לנו. אבל מפני שכתב \"ויחרדו\" אין",
+          "note_he": "המהר״ל בגור אריה מבאר כי אף שעל דבר חידוש וטוב שייכת חרדה, הביטוי מה זאת עשה מורה על חשש האחים מדבר הנראה לרעה"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, מקץ תרע\"א",
+          "sefaria_ref": "Shem MiShmuel, Miketz 1:6",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_1.6",
+          "excerpt_he": "...מַה זֹאת וגו' הֲלֹא יָדוּעַ הָיָ' לָהֶם בִּשְׁבִיל מַה, וכ\"ק אָבִי אדמו\"ר זצללה\"ה הכ\"מ אָמַר בָּזֶה דָּבָר נֶחְמָד, דְּהִנֵּה הַשְּׁבָטִים חָשְׁבוּ אֶת",
+          "note_he": "במאמר מקץ אחר מביא המחבר בשם אביו האבני נזר כי על עיוות הדין בשוגג נדונו בחשד ריגול בשוגג, אך השבת הכסף נראתה כעלילה במזיד."
+        }
+      ],
+      "sugya_dossier_id": "dos-21c3a6e3ff",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת מקץ תרע\"א אות א׳"
+    }
+  ]
 }

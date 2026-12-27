@@ -325,7 +325,21 @@
             "yesod": 0.0511,
             "tirutz": 0.0457,
             "avodah": 0.0261
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayigash-5681-02-08"
+          ],
+          "linked_citation_ids": [
+            "cit-vayigash-5681-02-03",
+            "cit-cue-vayigash-5681-02-s01-552",
+            "cit-iv-vayigash-5681-02-s01-01",
+            "cit-mem-vayigash-5681-02-s01-02",
+            "cit-vayigash-5681-02-06",
+            "cit-vc-vayigash-5681-02-s01-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayigash-5681-02-s01-det01"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -356,7 +370,12 @@
             "yesod": 0.1707,
             "tirutz": 0.051,
             "avodah": 0.0174
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayigash-5681-02-04",
+            "cit-mem-vayigash-5681-02-s01-01",
+            "cit-vayigash-5681-02-07"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -387,7 +406,11 @@
             "yesod": 0.29,
             "tirutz": 0.0952,
             "avodah": 0.0269
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayigash-5681-02-14",
+            "cit-cue-vayigash-5681-02-s01-553"
+          ]
         },
         {
           "step_id": "p1-m4",
@@ -419,7 +442,10 @@
             "tirutz": 0.3696,
             "avodah": 0.0307
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-cue-vayigash-5681-02-s01-554"
+          ]
         }
       ]
     },
@@ -554,7 +580,17 @@
             "tirutz": 0.5933,
             "avodah": 0.0564
           },
-          "resolves_step_id": "p1-m3"
+          "resolves_step_id": "p1-m3",
+          "linked_parallel_ids": [
+            "par-vayigash-5681-02-03",
+            "par-vayigash-5681-02-07"
+          ],
+          "linked_citation_ids": [
+            "cit-iv-vayigash-5681-02-s02-01",
+            "cit-mem-vayigash-5681-02-s02-01",
+            "cit-vayigash-5681-02-09",
+            "cit-vayigash-5681-02-08"
+          ]
         }
       ]
     },
@@ -871,7 +907,14 @@
             "tirutz": 0.5987,
             "avodah": 0.2627
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-vayigash-5681-02-10",
+            "cit-mem-vayigash-5681-02-s03-01",
+            "cit-cue-vayigash-5681-02-s03-555",
+            "cit-vayigash-5681-02-11",
+            "cit-vayigash-5681-02-13"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -910,7 +953,33 @@
             ],
             "checksum_3cons": "ויל"
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-cue-vayigash-5681-02-s03-557",
+            "cit-mem-vayigash-5681-02-s03-03",
+            "cit-vc-vayigash-5681-02-s03-01",
+            "cit-vayigash-5681-02-12"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5681-02-s03-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "נודע (כוונה)",
+          "explanation_he": "כיוון הלב והדעת במצוה או בתפילה אל תכליתה האמיתית — עמידה נוכחת לפני ה׳ ולא עשייה מכנית.",
+          "root_ref": "Rosh Hashanah 28a",
+          "root_display_he": "ראש השנה כח ע״א",
+          "musag_id": "kavanah"
+        },
+        {
+          "note_id": "bn-vayigash-5681-02-s03-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "נודע (גאולה)",
+          "explanation_he": "יציאה ממיצר, שעבוד והסתר אל חירות רוחנית וגילוי אמת — הן ברמה האישית בכל יום והן ברמה הלאומית-היסטורית.",
+          "root_ref": "Psalms 69:19",
+          "root_display_he": "תהלים סט, יט",
+          "musag_id": "geulah"
         }
       ]
     }
@@ -1115,7 +1184,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "תפקיד אפרים ויהודה בעבודת ה׳",
           "one_line_note_he": "מצודת דוד מפרש את הפסוק בהושע על עול התורה של אפרים ועסק המצוות של יהודה.",
-          "excerpt_he": "ארכיב אפרים. לכן הרכבתי עול התורה על אפרים וגם יהודה יחרוש ר״ל יעסוק במצות:"
+          "excerpt_he": "ארכיב אפרים. לכן הרכבתי עול התורה על אפרים וגם יהודה יחרוש ר״ל יעסוק במצות:",
+          "stance": "expands"
         }
       ],
       "quote_spans": [
@@ -1251,7 +1321,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "פשט הפסוק דרכתי לי יהודה",
           "one_line_note_he": "אברבנאל מפרש את פסוק כי דרכתי לי יהודה כנבואה על מלחמת החשמונאים ביוונים.",
-          "excerpt_he": "ואני אדרוך ליהודה להיות לי בקשת מלחמה עם בני החשמונאים על היונים. ופרש\"י ה' עליהם יראה כפי מה שכתב יוסף בן גוריון שבימים הם נראה מופת לאנשי ירושלם וה' עליהם בשופר יתקע ירעם עליהם והלך בסערות תימן לסער את אנשי תימן שהם היונים, וכן פירש רש\"י הפרשה כולה עליהם ואמר בסופה ויש מרבותינו שפירשוה על אדום לעתיד לבוא. ותמהתי מהרב"
+          "excerpt_he": "ואני אדרוך ליהודה להיות לי בקשת מלחמה עם בני החשמונאים על היונים. ופרש\"י ה' עליהם יראה כפי מה שכתב יוסף בן גוריון שבימים הם נראה מופת לאנשי ירושלם וה' עליהם בשופר יתקע ירעם עליהם והלך בסערות תימן לסער את אנשי תימן שהם היונים, וכן פירש רש\"י הפרשה כולה עליהם ואמר בסופה ויש מרבותינו שפירשוה על אדום לעתיד לבוא. ותמהתי מהרב",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -1313,7 +1384,8 @@
       ],
       "angle_id": "ang-167914be",
       "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "בַּעֲבֹת֣וֹת אַהֲבָ֔ה וָאֶהְיֶ֥ה לָהֶ֛ם כִּמְרִ֥ימֵי עֹ֖ל עַ֣ל לְחֵיהֶ֑ם וְאַ֥ט אֵלָ֖יו אוֹכִֽיל׃"
     },
     {
       "citation_id": "cit-vayigash-5681-02-04",
@@ -1873,7 +1945,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "יוסף שקידש שם שמים בסתר",
           "one_line_note_he": "חנוכת התורה דן בסוגיית סוטה ל״ו ומקשר את אבני האפוד לקידוש השם של יוסף בסתר.",
-          "excerpt_he": "איתא במסכת סוטה דף ל\"ו. באותה שעה באתה דיוקנו של אביו ואמר לו יוסף עתידים אחיך שיכתבו על אבני אפוד ואתה ביניהם רצונך שימחה שמך מביניהם ותקרא רועה זונות דכתיב רועה זונות יאבד הון וכו' עיין שם. ותמוה איך נשמע דהון קאי על אבני אפוד. ויש לפרש דהנה איתא עוד שם בגמרא יוסף שקידש שם שמים בסתר ניתוסף לו אות ה\"א ונקרא יהוסף עיין"
+          "excerpt_he": "איתא במסכת סוטה דף ל\"ו. באותה שעה באתה דיוקנו של אביו ואמר לו יוסף עתידים אחיך שיכתבו על אבני אפוד ואתה ביניהם רצונך שימחה שמך מביניהם ותקרא רועה זונות דכתיב רועה זונות יאבד הון וכו' עיין שם. ותמוה איך נשמע דהון קאי על אבני אפוד. ויש לפרש דהנה איתא עוד שם בגמרא יוסף שקידש שם שמים בסתר ניתוסף לו אות ה\"א ונקרא יהוסף עיין",
+          "stance": "parallel_reading"
         }
       ],
       "apparatus_tier": "makor"
@@ -2002,7 +2075,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "תיאור השבטים כהרים ונוטפי עסיס",
           "one_line_note_he": "מתנות כהונה מבאר מדוע נקראו השבטים הרים ושהיו דבריהם נוחים ולא מיהרו לריב.",
-          "excerpt_he": "אלו השבטים. שבכל מקום הגדולים נקראים בשם הרים כדכתיב שמעו הרים את ריב ה' ודרשו חז\"ל אין הרים אלא אבות ונטפו שפתותיהם עסיס כלומר דברים נוחים וטובים כיין עסים ולא היה נפתים לצאת לריב מהר:"
+          "excerpt_he": "אלו השבטים. שבכל מקום הגדולים נקראים בשם הרים כדכתיב שמעו הרים את ריב ה' ודרשו חז\"ל אין הרים אלא אבות ונטפו שפתותיהם עסיס כלומר דברים נוחים וטובים כיין עסים ולא היה נפתים לצאת לריב מהר:",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -2072,7 +2146,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "תיקון הגלות והגאולה בזכות יוסף",
           "one_line_note_he": "רש״י על בראשית רבה פ״ד מביא את הפסוק בתהילים להוכיח שהגאולה בים הייתה בזכות יוסף.",
-          "excerpt_he": "הים לא נקרע אלא בזכות יוסף. גאלת בזרוע עמך בני יעקב ויוסף סלה וסמיך ליה ראוך מים יחילו אלו היו מי הים:"
+          "excerpt_he": "הים לא נקרע אלא בזכות יוסף. גאלת בזרוע עמך בני יעקב ויוסף סלה וסמיך ליה ראוך מים יחילו אלו היו מי הים:",
+          "stance": "agrees"
         },
         {
           "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 84:5:9",
@@ -2081,7 +2156,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "זכות יוסף שנס החוצה בסתר",
           "one_line_note_he": "מפרש במדרש פ״ד ה׳ שמעלת יוסף וקריעת הים באו בזכות וינס החוצה כשקידש שם שמים.",
-          "excerpt_he": "אף הירדן כו'. כמו שדרשו חז\"ל הים ראה וינס בזכות וינס החוצה זה יוסף כדלקמן בפרשה פ\"ז וסמיך ליה הירדן יסוב לאחור:"
+          "excerpt_he": "אף הירדן כו'. כמו שדרשו חז\"ל הים ראה וינס בזכות וינס החוצה זה יוסף כדלקמן בפרשה פ\"ז וסמיך ליה הירדן יסוב לאחור:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Etz Yosef on Bereishit Rabbah 84:5:10",
@@ -2103,7 +2179,8 @@
           "exact_text": "שטנו של עשו, שהי'",
           "excerpt_he": "...וַיְהִי כַּאֲשֶׁר יָלְדָה רָחֵל אֶת יוֹסֵף, כֵּיוָן שֶׁנּוֹלַד שִׂטְנוֹ שֶׁל אוֹתוֹ רָשָׁע (בראשית ל, כה): וַיֹּאמֶר יַעֲקֹב אֶל... ... ...לוֹ בֵּינֵיהֶם. אָמַר רַבִּי לֵוִי מָשָׁל לְנַפָּח שֶׁהָיָה פָּתוּחַ בְּאֶמְצַע פְּלַטְיָא, וּפֶתַח בְּנוֹ זֶהָבִי פָּתוּחַ כְּנֶגְדוֹ, וְרָאָה חֲבִילוֹת חֲבִילוֹת שֶׁל קוֹצִים וְנִכְנְסוּ לַמְּדִינָה, אָמַר, אָנָה יִכָּנְסוּ כָּל הַחֲבִילוֹת הַלָּלוּ, וְהָיָה שָׁם פִּקֵּחַ אֶחָד, אָמַר לוֹ מֵאֵלּוּ אַתָּה מִתְיָרֵא גֵּץ אֶחָד יוֹצֵא מִשֶּׁלְּךָ וְגֵץ אֶחָד מִשֶּׁל בִּנְךָ וְאַתָּה שׂוֹרְפָן...."
         }
-      ]
+      ],
+      "ellipsis_tail_he": "מִי מְכַלְכְּלָן, יוֹסֵף. הַיָּם לֹא נִקְרַע אֶלָּא"
     },
     {
       "citation_id": "cit-cue-vayigash-5681-02-s03-555",
@@ -2214,7 +2291,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "יופי תוארו של יוסף במצרים",
           "one_line_note_he": "הרחב דבר מבאר מדוע נותר יוסף יפה תואר בהיעדר עמל התורה ששכח בבית פוטיפר.",
-          "excerpt_he": "עוד הגיד בזה המקרא. שאם הי׳ יוסף עמל בתורה שגם היא נקראת תושיה שמתשת כחו של אדם כדאיתא בסנהדרין דכ״ו ב׳ הי׳ נשחת תארו. אבל באמת זה הי׳ מחסור ביוסף הצדיק שלא הי׳ משקע עצמו בעמל תורה וכמו שאמר בעצמו כי נשני אלהים את כל עמלי ודרשו ברבה פ׳ וישלח זו עמל תורה ששכח תלמודו שלמד בבית אביו. ומש״ה קפץ עליו עסק אשת אדוניו. משא״כ"
+          "excerpt_he": "עוד הגיד בזה המקרא. שאם הי׳ יוסף עמל בתורה שגם היא נקראת תושיה שמתשת כחו של אדם כדאיתא בסנהדרין דכ״ו ב׳ הי׳ נשחת תארו. אבל באמת זה הי׳ מחסור ביוסף הצדיק שלא הי׳ משקע עצמו בעמל תורה וכמו שאמר בעצמו כי נשני אלהים את כל עמלי ודרשו ברבה פ׳ וישלח זו עמל תורה ששכח תלמודו שלמד בבית אביו. ומש״ה קפץ עליו עסק אשת אדוניו. משא״כ",
+          "stance": "expands"
         }
       ],
       "quote_spans": [
@@ -2291,7 +2369,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "פשט הפסוק ונגש חורש בקוצר",
           "one_line_note_he": "מצודת דוד מבאר את פשט הכתוב שמושך הזרע הוא המוליך תבואה לזריעה ופוגש את דורך הענבים.",
-          "excerpt_he": "ונגש חורש בקוצר. ר״ל הרבה תבואה תצמח ויהיו עוסקים בקצירה עד זמן החרישה והחורש והקוצר יגשו ויפגשו זה בזה וכן יפגוש דורך ענבים במי שמושך ומוליך התבואה לזריעה כי ירבו הענבים ויהיו עוסקים בדריכת הענבים עד הזריעה:"
+          "excerpt_he": "ונגש חורש בקוצר. ר״ל הרבה תבואה תצמח ויהיו עוסקים בקצירה עד זמן החרישה והחורש והקוצר יגשו ויפגשו זה בזה וכן יפגוש דורך ענבים במי שמושך ומוליך התבואה לזריעה כי ירבו הענבים ויהיו עוסקים בדריכת הענבים עד הזריעה:",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor",
@@ -2468,7 +2547,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Ezekiel_21.4",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ezekiel_21.4"
+      "source_version_url": "https://www.sefaria.org/Ezekiel_21.4",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5681-02-12",
@@ -2535,10 +2615,12 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "פירוש הפסוק הנה אלהינו זה",
           "one_line_note_he": "שד\"ל מפרש את דברי השבח בישעיהו כ\"ה:ט על גילוי ישועת ה' בגאולה מן הגלות",
-          "excerpt_he": "הנה אלהינו זה קוינו לו ויושיענו, הנה עתה הראה כחו אלהינו שהיינו מקוים לו שיושיענו. והנה המקרא הזה שהוא השיר והשבח אשר יושר בעת ההיא, איננו מתיחס אלא לגאולת בבל, ואין בו רמז כלל לתקון העולם ולהסרת המות, כדעת גיז' ושאר המפרשים."
+          "excerpt_he": "הנה אלהינו זה קוינו לו ויושיענו, הנה עתה הראה כחו אלהינו שהיינו מקוים לו שיושיענו. והנה המקרא הזה שהוא השיר והשבח אשר יושר בעת ההיא, איננו מתיחס אלא לגאולת בבל, ואין בו רמז כלל לתקון העולם ולהסרת המות, כדעת גיז' ושאר המפרשים.",
+          "stance": "expands"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "נָגִ֥ילָה וְנִשְׂמְחָ֖ה בִּישׁוּעָתֽוֹ׃"
     }
   ],
   "parallels": [
@@ -2575,7 +2657,13 @@
       "guiding_question_he": "כיצד האותיות האלוקיות הטמונות בשמו של יהודה מבטאות את גילוי ההעלם שבתוך החומר השפל?",
       "source_license_url": "https://www.sefaria.org/Beit_Aharon,_Teachings_on_Torah_and_Holidays,_R'_Aharon_%28the_Second%29_of_Karlin,_Genesis,_Vayigash_11",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Beit_Aharon,_Teachings_on_Torah_and_Holidays,_R'_Aharon_%28the_Second%29_of_Karlin,_Genesis,_Vayigash_11"
+      "source_version_url": "https://www.sefaria.org/Beit_Aharon,_Teachings_on_Torah_and_Holidays,_R'_Aharon_%28the_Second%29_of_Karlin,_Genesis,_Vayigash_11",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5681-02-07",
@@ -2610,7 +2698,13 @@
       "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A1%D7%A4%D7%A8%20%D7%A2%D7%91%D7%95%D7%93%D7%AA%20%D7%99%D7%A9%D7%A8%D7%90%D7%9C%20-%20%D7%9E%D7%A1%D7%9B%D7%AA%20%D7%90%D7%91%D7%95%D7%AA%20-%20%D7%9E%D7%94%D7%9E%D7%92%D7%99%D7%93%20%D7%9E%D7%A7%D7%90%D7%96%D7%A0%D7%99%D7%A5.txt",
       "one_line_note_he": "ביאור עבודת האדם בהסתר ובגלוי לאור מלוא כל הארץ כבודו",
       "source_license_url": "https://github.com/Otzaria/otzaria-library",
-      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A1%D7%A4%D7%A8%20%D7%A2%D7%91%D7%95%D7%93%D7%AA%20%D7%99%D7%A9%D7%A8%D7%90%D7%9C%20-%20%D7%9E%D7%A1%D7%9B%D7%AA%20%D7%90%D7%91%D7%95%D7%AA%20-%20%D7%9E%D7%94%D7%9E%D7%92%D7%99%D7%93%20%D7%9E%D7%A7%D7%90%D7%96%D7%A0%D7%99%D7%A5.txt"
+      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A1%D7%A4%D7%A8%20%D7%A2%D7%91%D7%95%D7%93%D7%AA%20%D7%99%D7%A9%D7%A8%D7%90%D7%9C%20-%20%D7%9E%D7%A1%D7%9B%D7%AA%20%D7%90%D7%91%D7%95%D7%AA%20-%20%D7%9E%D7%94%D7%9E%D7%92%D7%99%D7%93%20%D7%9E%D7%A7%D7%90%D7%96%D7%A0%D7%99%D7%A5.txt",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5681-02-08",
@@ -2650,7 +2744,14 @@
       "shared_anchors": [
         "Amos 9:13"
       ],
-      "guiding_question_he": "כיצד חלוקת ימי המעשה ושבת מבחינה בין עבודת החורש של יהודה לקוצר של יוסף?"
+      "guiding_question_he": "כיצד חלוקת ימי המעשה ושבת מבחינה בין עבודת החורש של יהודה לקוצר של יוסף?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Amos 9:13",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -2672,6 +2773,90 @@
       "confidence": 0.97,
       "target_maamar_id": "vayigash-5678-01",
       "target_seg_index": 2
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayigash-5681-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "במדרש הנה ימים באים נאום",
+      "title_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף",
+      "synthesis_he": "הושע י׳:י״א: דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף · מצודת דוד על הושע י׳:י״א:ד׳: מצודת דוד מפרש את הפסוק בהושע על עול התורה של אפרים ועסק המצוות של יהודה. · שפת אמת, בראשית, ויגש תרל\"ט: השפת אמת מבאר שיהודה הוא עבודת ימי המעשה המתמודדת עם דרכים עקלקלות, ואילו יוסף הוא בחינת שבת",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "הושע י׳:י״א",
+          "sefaria_ref": "Hosea 10:11",
+          "source_url": "https://www.sefaria.org/Hosea_10.11",
+          "excerpt_he": "וְאֶפְרַ֜יִם עֶגְלָ֤ה מְלֻמָּדָה֙ אֹהַ֣בְתִּי לָד֔וּשׁ וַאֲנִ֣י עָבַ֔רְתִּי עַל־ט֖וּב צַוָּארָ֑הּ אַרְכִּ֤יב אֶפְרַ֙יִם֙ יַחֲר֣וֹשׁ יְהוּדָ֔ה",
+          "note_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מצודת דוד על הושע י׳:י״א:ד׳",
+          "sefaria_ref": "Metzudat David on Hosea 10:11:4",
+          "source_url": "https://www.sefaria.org/Metzudat_David_on_Hosea_10.11.4",
+          "excerpt_he": "ארכיב אפרים. לכן הרכבתי עול התורה על אפרים וגם יהודה יחרוש ר״ל יעסוק במצות:",
+          "note_he": "מצודת דוד מפרש את הפסוק בהושע על עול התורה של אפרים ועסק המצוות של יהודה."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, ויגש תרל\"ט",
+          "sefaria_ref": "Sefat Emet, Genesis, Vayigash 8:3",
+          "source_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_8.3",
+          "excerpt_he": "במדרש בני אם ערבת כו' עשה זאת כו' בעפר רגליו. זאת היא מלכות שמים. וע\"י קבלת מלכותו ית' יכולין לתקן הכל כמ\"ש הכל הי' מן העפר והכל שב אל העפר הוא בחי' הביטול",
+          "note_he": "השפת אמת מבאר שיהודה הוא עבודת ימי המעשה המתמודדת עם דרכים עקלקלות, ואילו יוסף הוא בחינת שבת הקוצרת את המוכן אחר הגמר."
+        }
+      ]
+    },
+    {
+      "thread_id": "thr-vayigash-5681-02-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "ויש לפרש נמי הא דדורך",
+      "title_he": "ביאור מעלת יהודה המקדש שם שמים בגלוי ומוציא את ההעלם",
+      "synthesis_he": "בראשית רבה צ״ג:ה׳: ביאור מעלת יהודה המקדש שם שמים בגלוי ומוציא את ההעלם · עץ יוסף: מבאר שפגישת יהודה ויוסף נדרשת כסימן לאיחוד מלכות יהודה ואפרים לעתיד · בית אהרן, בראשית, ויגש י״א: הבית אהרן מראה שבשם יהודה נכלל השם הקדוש עם בחינת השפלות להעלות את הכל לקדושה · ספר עבודת ישראל - מסכת אבות - מהמגיד מקאזניץ: ביאור עבודת האדם בהסתר ובגלוי לאור מלוא כל הארץ כבודו",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה צ״ג:ה׳",
+          "sefaria_ref": "Bereshit Rabbah 93:5",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_93.5",
+          "excerpt_he": "...הִנֵּה יָמִים בָּאִים נְאֻם ה' וְנִגַּשׁ חוֹרֵשׁ וגו', חוֹרֵשׁ, זֶה יְהוּדָה. בַּקּוֹצֵר, זֶה יוֹסֵף, שֶׁנֶּאֱמַר (בראשית לז, ז): וְהִנֵּה",
+          "note_he": "ביאור מעלת יהודה המקדש שם שמים בגלוי ומוציא את ההעלם"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף",
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:5:1",
+          "excerpt_he": "הנה ימים באים כו'. דריש שרמז בזה ענין יהודה ויוסף שנועדו יחדיו וזה סימן על העתיד להתאחדות המלכות של יהודה ואפרים. שכל מעשה האבות והשבטים",
+          "note_he": "מבאר שפגישת יהודה ויוסף נדרשת כסימן לאיחוד מלכות יהודה ואפרים לעתיד"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "בית אהרן, בראשית, ויגש י״א",
+          "sefaria_ref": "Beit Aharon, Teachings on Torah and Holidays, R' Aharon (the Second) of Karlin, Genesis, Vayigash 11",
+          "source_url": "https://www.sefaria.org/Beit_Aharon%2C_Teachings_on_Torah_and_Holidays%2C_R%27_Aharon_%28the_Second%29_of_Karlin%2C_Genesis%2C_Vayigash_11",
+          "excerpt_he": "ונוכל לומר. כי כל איש ישראל נקרא יהודה. כמו שדברנו מקודם שיש בתוכו שם הקדוש ובתוכו אות ד' שזה נקרא עולם השפל בחי' דלות ושפלות. וצריך להעלות הכל ולייחד לשם",
+          "note_he": "הבית אהרן מראה שבשם יהודה נכלל השם הקדוש עם בחינת השפלות להעלות את הכל לקדושה"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "ספר עבודת ישראל - מסכת אבות - מהמגיד מקאזניץ",
+          "sefaria_ref": "Otzaria:ספר עבודת ישראל - מסכת אבות - מהמגיד מקאזניץ#182",
+          "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A1%D7%A4%D7%A8%20%D7%A2%D7%91%D7%95%D7%93%D7%AA%20%D7%99%D7%A9%D7%A8%D7%90%D7%9C%20-%20%D7%9E%D7%A1%D7%9B%D7%AA%20%D7%90%D7%91%D7%95%D7%AA%20-%20%D7%9E%D7%94%D7%9E%D7%92%D7%99%D7%93%20%D7%9E%D7%A7%D7%90%D7%96%D7%A0%D7%99%D7%A5.txt",
+          "excerpt_he": "רבי יוחנן בן ברוקא אומר כל המחלל שם שמים בסתר נפרעין ממנו בגלוי כו'. מלת בסתר תמוה, כי אם היה בסתר מה חילול השם איכא. אך דנודע כי הנה הבורא ית\"ש מלא כל",
+          "note_he": "ביאור עבודת האדם בהסתר ובגלוי לאור מלוא כל הארץ כבודו"
+        }
+      ]
     }
   ]
 }

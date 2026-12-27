@@ -217,7 +217,14 @@
             "yesod": 0.0278,
             "tirutz": 0.0257,
             "avodah": 0.0106
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5674-09-02"
+          ],
+          "linked_citation_ids": [
+            "cit-iv-chanukah-5674-09-s01-01",
+            "cit-chanukah-5674-08-s03-01"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -242,9 +249,9 @@
             "checksum_3cons": "ושו"
           },
           "role_marginals": {
-            "opening": 0.0523,
-            "kushya": 0.9307,
-            "mashal": 0.0038,
+            "opening": 0.0518,
+            "kushya": 0.9312,
+            "mashal": 0.0039,
             "yesod": 0.0082,
             "tirutz": 0.004,
             "avodah": 0.0009
@@ -255,7 +262,12 @@
               46
             ],
             "checksum_3cons": "למה"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-iv-chanukah-5674-09-s01-02",
+            "cit-iv-chanukah-5674-09-s01-03",
+            "cit-iv-chanukah-5674-09-s01-04"
+          ]
         }
       ]
     },
@@ -621,10 +633,10 @@
           },
           "role_marginals": {
             "opening": 0.0015,
-            "kushya": 0.9748,
-            "mashal": 0.0055,
-            "yesod": 0.0136,
-            "tirutz": 0.0042,
+            "kushya": 0.962,
+            "mashal": 0.0056,
+            "yesod": 0.0266,
+            "tirutz": 0.004,
             "avodah": 0.0003
           },
           "hinge_span": {
@@ -658,13 +670,16 @@
             "checksum_3cons": "ונר"
           },
           "role_marginals": {
-            "opening": 0.003,
-            "kushya": 0.8818,
-            "mashal": 0.0292,
-            "yesod": 0.0655,
-            "tirutz": 0.0186,
+            "opening": 0.0026,
+            "kushya": 0.8321,
+            "mashal": 0.0289,
+            "yesod": 0.1181,
+            "tirutz": 0.0165,
             "avodah": 0.0018
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5674-08-s04-01"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -689,13 +704,16 @@
             "checksum_3cons": "ישל"
           },
           "role_marginals": {
-            "opening": 0.0058,
-            "kushya": 0.6164,
-            "mashal": 0.1048,
-            "yesod": 0.2091,
-            "tirutz": 0.0549,
-            "avodah": 0.0091
-          }
+            "opening": 0.0044,
+            "kushya": 0.5297,
+            "mashal": 0.0925,
+            "yesod": 0.3208,
+            "tirutz": 0.0443,
+            "avodah": 0.0083
+          },
+          "linked_citation_ids": [
+            "cit-mem-chanukah-5674-09-s02-01"
+          ]
         },
         {
           "step_id": "p2-m4",
@@ -720,14 +738,17 @@
             "checksum_3cons": "ולפ"
           },
           "role_marginals": {
-            "opening": 0.0092,
-            "kushya": 0.2508,
-            "mashal": 0.1225,
-            "yesod": 0.4131,
-            "tirutz": 0.185,
-            "avodah": 0.0194
+            "opening": 0.0062,
+            "kushya": 0.1872,
+            "mashal": 0.0957,
+            "yesod": 0.5551,
+            "tirutz": 0.1397,
+            "avodah": 0.0161
           },
-          "resolves_step_id": "p2-m3"
+          "resolves_step_id": "p2-m3",
+          "linked_citation_ids": [
+            "cit-chanukah-5674-08-s04-04"
+          ]
         },
         {
           "step_id": "p2-m5",
@@ -752,13 +773,19 @@
             "checksum_3cons": "והנ"
           },
           "role_marginals": {
-            "opening": 0.0023,
-            "kushya": 0.4169,
-            "mashal": 0.0784,
-            "yesod": 0.2124,
-            "tirutz": 0.2676,
-            "avodah": 0.0224
-          }
+            "opening": 0.0019,
+            "kushya": 0.3384,
+            "mashal": 0.0651,
+            "yesod": 0.3364,
+            "tirutz": 0.2395,
+            "avodah": 0.0188
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5674-08-s04-05",
+            "cit-chanukah-5674-08-s04-09",
+            "cit-chanukah-5674-08-s04-10",
+            "cit-chanukah-5674-08-s04-11"
+          ]
         }
       ]
     },
@@ -918,14 +945,30 @@
             "checksum_3cons": "וצר"
           },
           "role_marginals": {
-            "opening": 0.0012,
-            "kushya": 0.0303,
-            "mashal": 0.0595,
-            "yesod": 0.5155,
-            "tirutz": 0.3701,
+            "opening": 0.0011,
+            "kushya": 0.0294,
+            "mashal": 0.0587,
+            "yesod": 0.493,
+            "tirutz": 0.3942,
             "avodah": 0.0235
           },
-          "resolves_step_id": "p2-m3"
+          "resolves_step_id": "p2-m3",
+          "linked_citation_ids": [
+            "cit-chanukah-5674-08-s05-01",
+            "cit-mem-chanukah-5674-09-s03-01",
+            "cit-chanukah-5674-08-s05-02"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5674-09-s03-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (תיקון)",
+          "explanation_he": "השבת הדברים למקומם הראוי וחיבור כוחות מפורדים למבנה הרמוני ומאוזן המסוגל להחזיק קדושה לאורך זמן.",
+          "root_ref": "Etz Chaim 11:1",
+          "root_display_he": "עץ חיים שער התיקון",
+          "musag_id": "tikkun"
         }
       ]
     },
@@ -1066,13 +1109,32 @@
           },
           "role_marginals": {
             "opening": 0.0011,
-            "kushya": 0.0232,
-            "mashal": 0.0402,
-            "yesod": 0.1197,
-            "tirutz": 0.7585,
-            "avodah": 0.0573
+            "kushya": 0.0235,
+            "mashal": 0.0401,
+            "yesod": 0.1196,
+            "tirutz": 0.7569,
+            "avodah": 0.0589
           },
-          "resolves_step_id": "p2-m3"
+          "resolves_step_id": "p2-m3",
+          "linked_citation_ids": [
+            "cit-chanukah-5674-08-s06-01",
+            "cit-chanukah-5674-08-s06-02",
+            "cit-chanukah-5674-08-s06-03",
+            "cit-chanukah-5674-08-s06-04"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5674-09-s04-0",
+            "sref-chanukah-5674-09-s04-061"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5674-09-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: הקושיות בפסיקתא בשם זאת חנוכה ובתוקף נצחיות תקנת נר חנוכה",
+          "target_seg_index": 2
         }
       ]
     },
@@ -1319,10 +1381,16 @@
             "kushya": 0.0389,
             "mashal": 0.0585,
             "yesod": 0.2202,
-            "tirutz": 0.5359,
-            "avodah": 0.1446
+            "tirutz": 0.5357,
+            "avodah": 0.1448
           },
-          "resolves_step_id": "p2-m3"
+          "resolves_step_id": "p2-m3",
+          "linked_citation_ids": [
+            "cit-chanukah-5674-08-s07-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5674-09-s05-0"
+          ]
         },
         {
           "step_id": "p5-m2",
@@ -1386,7 +1454,13 @@
             "tirutz": 0.5927,
             "avodah": 0.2087
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_parallel_ids": [
+            "par-chanukah-5674-08-02"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5674-08-s07-03"
+          ]
         },
         {
           "step_id": "p5-m4",
@@ -1418,7 +1492,10 @@
             "tirutz": 0.8112,
             "avodah": 0.082
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-iv-chanukah-5674-09-s05-01"
+          ]
         },
         {
           "step_id": "p5-m5",
@@ -1450,7 +1527,20 @@
             "tirutz": 0.7323,
             "avodah": 0.1843
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5674-08-s07-08",
+            "cit-iv-chanukah-5674-09-s05-02"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5674-09-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: יתרון חכם מנביא כמקור לנצחיות מצות זקנים בסוד מספר שמונה",
+          "target_seg_index": 3
         }
       ]
     }
@@ -2045,7 +2135,7 @@
         }
       },
       "source_provider": "unavailable",
-      "apparatus_tier": "remez",
+      "apparatus_tier": "makor",
       "quoted_in_witnesses": [
         {
           "sefaria_ref": "Ramban on Leviticus 22:15:1",
@@ -2985,7 +3075,13 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_9.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_9.4",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p5-m3"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5674-09-02",
@@ -3022,11 +3118,38 @@
       "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_24.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_24.1",
-      "one_line_note_he": "שניהם פותחים באותו מדרש פסיקתא על היום השמיני נשיא לבני מנשה, שבו נסמכת הלכת מותר השמן ביום השמיני לאזהרת 'לא יאמר אדם איני מקיים מצות זקנים' ולברכת יעקב שהקדים את אפרים למנשה."
+      "one_line_note_he": "שניהם פותחים באותו מדרש פסיקתא על היום השמיני נשיא לבני מנשה, שבו נסמכת הלכת מותר השמן ביום השמיני לאזהרת 'לא יאמר אדם איני מקיים מצות זקנים' ולברכת יעקב שהקדים את אפרים למנשה.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
   "theme_memberships": [],
   "self_refs": [
+    {
+      "self_ref_id": "sref-knal-chanukah-5674-09-s04-0",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 25:4",
+      "target_maamar_id": "chanukah-5674-09",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.25.3-7",
+      "target_excerpt_he": "ויש להבין מה נ\"מ בענין שמרמז במצות זקנים אם מותר השמן אסור בהנאה או מותר, ובעיקר הדבר מה הי' הו\"א שלא יקיים מצות זקנים עד שצריך להביא ראי' מיעק\"א, ונראה לפרש דהנה יש להבין מה שקורין",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.817,
+      "target_step_he": "הקושיות בפסיקתא בשם זאת חנוכה ובתוקף נצחיות תקנת נר חנוכה",
+      "target_summary_he": "הקושיות בפסיקתא בשם זאת חנוכה ובתוקף נצחיות תקנת נר חנוכה"
+    },
     {
       "self_ref_id": "sref-chanukah-5674-09-s04-061",
       "seg_index": 4,
@@ -3044,6 +3167,27 @@
       "confidence": 0.85,
       "target_maamar_id": "chanukah-5674-09",
       "target_seg_index": 2
+    },
+    {
+      "self_ref_id": "sref-knal-chanukah-5674-09-s05-0",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 25:5",
+      "target_maamar_id": "chanukah-5674-09",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.25.3-7",
+      "target_excerpt_he": "וצריך לומר דהנה אמרו ז\"ל חכם עדיף מנביא, והיינו שהנביא שהוא רואה הדבר כמו בחוש העין לא יכול לראות כ\"כ גבוה כמו חכם המשכיל בשכלו, כי חוש השכל גבוה מחוש הנביאיי, ויכול להגיע בשכלו עד רום",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.513,
+      "target_step_he": "יתרון חכם מנביא כמקור לנצחיות מצות זקנים בסוד מספר שמונה",
+      "target_summary_he": "יתרון חכם מנביא כמקור לנצחיות מצות זקנים בסוד מספר שמונה"
     }
   ]
 }

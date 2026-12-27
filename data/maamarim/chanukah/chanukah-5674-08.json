@@ -424,7 +424,21 @@
             "yesod": 0.1898,
             "tirutz": 0.0589,
             "avodah": 0.038
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5674-08-03",
+            "par-chanukah-5674-08-04",
+            "par-chanukah-5674-08-05",
+            "par-chanukah-5674-08-06",
+            "par-pp-chanukah-5674-08-s02-avnei-nezer-oc-chanuka"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5674-08-s02-01",
+            "cit-mem-chanukah-5674-08-s02-01"
+          ],
+          "sugya_dossier_ids": [
+            "dos-edcd82dff1"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -455,7 +469,16 @@
             "yesod": 0.4475,
             "tirutz": 0.0575,
             "avodah": 0.0218
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5674-08-s02-02",
+            "cit-chanukah-5674-08-s02-03",
+            "cit-chanukah-5674-08-s02-04",
+            "cit-chanukah-5674-08-s02-05",
+            "cit-chanukah-5674-08-s02-06",
+            "cit-chanukah-5674-08-s02-07",
+            "cit-mem-chanukah-5674-08-s02-02"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -519,7 +542,10 @@
             "tirutz": 0.4777,
             "avodah": 0.0359
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5674-08-s02-11"
+          ]
         },
         {
           "step_id": "p2-m5",
@@ -651,7 +677,8 @@
       ],
       "angle_id": "ang-2c929e02",
       "angle_label_he": "התחדשות חכמת ישראל כנגד טבע יון וביאור ברה כחמה",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וְלֹא הָיָה בּוֹ אֶלָּא לְהַדְלִיק יוֹם אֶחָד. נַעֲשָׂה בּוֹ נֵס וְהִדְלִיקוּ מִמֶּנּוּ שְׁמוֹנָה יָמִים"
     },
     {
       "citation_id": "cit-mem-chanukah-5674-08-s02-01",
@@ -1215,7 +1242,14 @@
       "source_license_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_11",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_11",
-      "guiding_question_he": "כיצד מבססת הבחנת המהר\"ל בין ההיכל לקודש הקדשים את יסוד מאמרנו שהפך של כהן גדול מגלה את נקודת האמת הפנימית שאין ליוונים שליטה בה?"
+      "guiding_question_he": "כיצד מבססת הבחנת המהר\"ל בין ההיכל לקודש הקדשים את יסוד מאמרנו שהפך של כהן גדול מגלה את נקודת האמת הפנימית שאין ליוונים שליטה בה?",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-edcd82dff1"
     },
     {
       "parallel_id": "par-chanukah-5674-08-04",
@@ -1252,7 +1286,14 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_16.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_16.4",
-      "guiding_question_he": "איזו מידה שורשית בנפשות ישראל מסמל חותם הכהן הגדול לפי השפת אמת והחידושי הרי\"ם לעומת מידת יעקב אבינו בשם משמואל?"
+      "guiding_question_he": "איזו מידה שורשית בנפשות ישראל מסמל חותם הכהן הגדול לפי השפת אמת והחידושי הרי\"ם לעומת מידת יעקב אבינו בשם משמואל?",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-edcd82dff1"
     },
     {
       "parallel_id": "par-chanukah-5674-08-05",
@@ -1290,7 +1331,15 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_69",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_69",
-      "guiding_question_he": "כיצד מפותחת הקבלת יעקב אבינו כנגד מלכות יוון בדרוש השם משמואל ס\"ט על סמך סמל הנחש והנחושת?"
+      "guiding_question_he": "כיצד מפותחת הקבלת יעקב אבינו כנגד מלכות יוון בדרוש השם משמואל ס\"ט על סמך סמל הנחש והנחושת?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-edcd82dff1"
     },
     {
       "parallel_id": "par-chanukah-5674-08-06",
@@ -1327,7 +1376,58 @@
       "source_license_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Festivals,_Chanukah_1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Festivals,_Chanukah_1",
-      "one_line_note_he": "עיין בתפארת שלמה לחנוכה המפרש שמן כרמז לנשמה שגאולתה בידי כהן גדול."
+      "one_line_note_he": "עיין בתפארת שלמה לחנוכה המפרש שמן כרמז לנשמה שגאולתה בידי כהן גדול.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-edcd82dff1"
+    },
+    {
+      "parallel_id": "par-pp-chanukah-5674-08-s02-avnei-nezer-oc-chanuka",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "ומצאו פך אחד של שמן",
+      "target_work": {
+        "sefer_he": "אבני נזר",
+        "author_he": "רבי אברהם בורנשטיין מסוכטשוב (בעל האבני נזר)",
+        "intellectual_stream": "sochatchov_avnei_nezer",
+        "stream_label_he": "בית סוכטשוב – אבני נזר",
+        "reliability": "primary",
+        "court_id": "sochatchov"
+      },
+      "display_ref_he": "אבני נזר, אורח חיים סימן תק״א",
+      "sefaria_ref": "Otzaria:אבני נזר אורח חיים#4501",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "בעיקר מצות נר חנוכה איש וביתו להאיר פתח הבית מבחוץ עד שתכלה רגל מן השוק, דעיקר תקנת חכמים היא המשכת האור אל מקום החושך ורשות הרבים.",
+      "relationship_type": "halachic_bridge",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "maamar",
+      "footnote_he": "השם משמואל מתרגם את חקירת אביו בשו״ת אבני נזר בגדרי הדלקת נר חנוכה על פתח הבית ורשות הרבים אל עומק החסידות: ייחוד אור חנוכה הוא הארת החוץ והמקומות הנמוכים מתוך נקודת הפנים של בית ישראל.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-chanukah-5674-08-s02-avnei-nezer-oc-chanuka",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים."
+      },
+      "source_url": "https://github.com/Sivan22/otzaria-library",
+      "guiding_question_he": "כיצד מבססת סוגיית האבני נזר בהלכות נר חנוכה את מהלך השם משמואל על המשכת האור מפנים הבית אל רשות הרבים?",
+      "one_line_note_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים.",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-edcd82dff1"
     }
   ],
   "theme_memberships": [
@@ -1335,6 +1435,64 @@
       "theme_id": "tumah-dechuyah-pach-chasum",
       "centrality": "core",
       "distinctive_contribution_he": "מהות פך השמן החתום כנגד נקודת הדעת הטהורה שאינה מקבלת טומאה."
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5674-08-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "ומצאו פך אחד של שמן",
+      "title_he": "נקודת האמת בפך הכהן הגדול מול הונאת החכמות של יון",
+      "synthesis_he": "בראשית רבה ב׳:ד׳: נקודת האמת בפך הכהן הגדול מול הונאת החכמות של יון · עץ יוסף: מבאר בשם רבינו בחיי שארבעת מצבי הבריאה נכתבו לרמוז סוף הזמן ותכליתו לימות המשיח · נר מצוה, חלק ב׳ י״א: המהר\"ל בספרו נר מצווה מבאר מדוע נותר פך אחד חתום בחותמו של כהן גדול בטהרתו: מפני שהכהן הגדול · תפארת שלמה, למועדים, חנוכה א׳: עיין בתפארת שלמה לחנוכה המפרש שמן כרמז לנשמה שגאולתה בידי כהן גדול.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה ב׳:ד׳",
+          "sefaria_ref": "Bereshit Rabbah 2:4",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
+          "excerpt_he": "...לְהָבִיא אֶת הָמָן. וְחשֶׁךְ, זֶה גָּלוּת יָוָן, שֶׁהֶחֱשִׁיכָה עֵינֵיהֶם שֶׁל יִשְׂרָאֵל בִּגְזֵרוֹתֵיהֶן, שֶׁהָיְתָה אוֹמֶרֶת לָהֶם, כִּתְבוּ עַל",
+          "note_he": "נקודת האמת בפך הכהן הגדול מול הונאת החכמות של יון"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף",
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 2:4:1",
+          "excerpt_he": "רשב\"ל פתר קריא בגליות כו' שתהו ובהו וחשך על פני תהום שהיה בתחלת הבריאה לא היו אלא לסימן על העתיד. ולכן אמר שד' דברים הללו יצאו לפועל אח\"כ",
+          "note_he": "מבאר בשם רבינו בחיי שארבעת מצבי הבריאה נכתבו לרמוז סוף הזמן ותכליתו לימות המשיח"
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "נר מצוה, חלק ב׳ י״א",
+          "sefaria_ref": "Ner Mitzvah, Volume II 11",
+          "source_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_11",
+          "excerpt_he": "ולא נשאר רק פך אחד קטון, שהיה מונח בחותם של כהן גדול (שבת כא:). כי כהן גדול יש לו קדושה על קדושה, כי כהן גדול נכנס לפני ולפנים לקודש* הקדשים, וזהו* קדושה",
+          "note_he": "המהר\"ל בספרו נר מצווה מבאר מדוע נותר פך אחד חתום בחותמו של כהן גדול בטהרתו: מפני שהכהן הגדול נכנס לפני ולפנים לקודש הקדשים שהוא בחינת קדושה על קדושה (ונרמז באות יו\"ד"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "תפארת שלמה, למועדים, חנוכה א׳",
+          "sefaria_ref": "Tiferet Shlomo, on Festivals, Chanukah 1",
+          "source_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Festivals,_Chanukah_1",
+          "excerpt_he": "...אכן הנ\"ל דהנה מה שהי' מונח בחותמו של כה\"ג ונעשה הנס ע\"י כה\"ג דוקא. הוא כי בחי' שמ\"ן רמז לנשמ\"ה כנודע וזהו שטמאו כל השמנים היינו הני\"ק ונשמות ישראל",
+          "note_he": "עיין בתפארת שלמה לחנוכה המפרש שמן כרמז לנשמה שגאולתה בידי כהן גדול."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "שפת אמת, בראשית, לחנוכה תרמ\"ז",
+          "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 16:4",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_16.4",
+          "excerpt_he": "ענין מה שהיה הנס בדרך זה להיות שמן על לילה אחת ולעשות בו נס. להודיע כי לעולם נשאר נקודה אחת בנפשות בנ\"י אשר עי\"ז יכולין להיות נושע בהשי\"ת. ואמו\"ז ז\"ל אמר",
+          "note_he": "שני המאורות מזהים את הפך החתום בחותם כהן גדול עם נקודת פנימיות קדושה הנשמרת תמיד בלב ישראל ואין ליון שליטה בה. ואולם השפת אמת (בשם זקנו החידושי הרי\"ם ובתוספת משלו) מדגיש"
+        }
+      ],
+      "sugya_dossier_id": "dos-edcd82dff1",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: חנוכה תרע\"ב אות ב׳"
     }
   ]
 }

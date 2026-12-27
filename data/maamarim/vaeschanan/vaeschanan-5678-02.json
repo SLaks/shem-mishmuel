@@ -171,7 +171,19 @@
             "yesod": 0.0319,
             "tirutz": 0.0299,
             "avodah": 0.0136
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vaeschanan-5678-02-01",
+            "par-vaeschanan-5678-02-03"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-vaeschanan-5678-02-s01-01",
+            "cit-vaeschanan-5678-02-03",
+            "cit-vaeschanan-5678-02-04"
+          ],
+          "sugya_dossier_ids": [
+            "dos-028e0b2be2"
+          ]
         }
       ]
     },
@@ -269,7 +281,10 @@
             "yesod": 0.0698,
             "tirutz": 0.0381,
             "avodah": 0.0072
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-vaeschanan-5678-02-s02-080"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -412,7 +427,10 @@
             "tirutz": 0.0684,
             "avodah": 0.007
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-cue-vaeschanan-5678-02-s03-083"
+          ]
         }
       ]
     },
@@ -518,7 +536,11 @@
             "yesod": 0.2077,
             "tirutz": 0.2474,
             "avodah": 0.0318
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vaeschanan-5678-02-07",
+            "cit-vc-vaeschanan-5678-02-s04-01"
+          ]
         }
       ],
       "editorial": {
@@ -678,7 +700,21 @@
             ],
             "checksum_3cons": "והנ"
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-vaeschanan-5678-02-10"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vaeschanan-5678-02-s05-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
         }
       ]
     },
@@ -745,11 +781,23 @@
             "opening": 0.0059,
             "kushya": 0.083,
             "mashal": 0.1578,
-            "yesod": 0.3179,
+            "yesod": 0.3178,
             "tirutz": 0.3225,
             "avodah": 0.113
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_self_ref_ids": [
+            "sref-knal-vaeschanan-5678-02-s06-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vaeschanan-5678-02-s06-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: יסוד הזוהר והכוזרי שכוחות הטומאה נמשכים למקום שממנו נסתלקה הקדושה",
+          "target_seg_index": 3
         }
       ]
     },
@@ -891,7 +939,16 @@
             "tirutz": 0.7038,
             "avodah": 0.0259
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-vaeschanan-5678-02-02"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-vaeschanan-5678-02-s08-01",
+            "cit-mem-vaeschanan-5678-02-s08-02",
+            "cit-vaeschanan-5678-02-08",
+            "cit-vaeschanan-5678-02-09"
+          ]
         }
       ],
       "editorial": {
@@ -1210,7 +1267,24 @@
             "yesod": 0.1899,
             "tirutz": 0.2238,
             "avodah": 0.297
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vaeschanan-5678-02-11",
+            "cit-cue-vaeschanan-5678-02-s10-086",
+            "cit-vaeschanan-5678-02-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vaeschanan-5678-02-s10-446"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vaeschanan-5678-02-s10-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: יסוד הזוהר והכוזרי שכוחות הטומאה נמשכים למקום שממנו נסתלקה הקדושה",
+          "target_seg_index": 3
         }
       ]
     }
@@ -1392,7 +1466,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "טעם כפל הלשון נחמו נחמו",
           "one_line_note_he": "האבן עזרא מבאר שכפל הלשון בנחמה מורה על מהירות הגאולה או על נחמה תכופה",
-          "excerpt_he": "ומלת נחמו דברי השם לנביאו או לגדולי העם וטעם פעמים דרך מהירות או רגע אחרי רגע:"
+          "excerpt_he": "ומלת נחמו דברי השם לנביאו או לגדולי העם וטעם פעמים דרך מהירות או רגע אחרי רגע:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Chomat Anakh on Isaiah 40:1:1",
@@ -1401,7 +1476,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "כפילות נחמו נחמו בזכות יצחק",
           "one_line_note_he": "החידא מבאר שכפילות הלשון נחמו נחמו רומזת בגימטריא ליצחק שבזכותו תבוא הגאולה העתידה",
-          "excerpt_he": "נחמו נחמו עמי. אפשר נחמו נחמו גימטריא יצחק. כי יצחק אבינו ע\"ה תמיד היה לנו למגן וצינה בגאולת מצרים נתן אות ש' שבשמו ישחק ולקח צדי\"ק ובזכותו גם כן גאולה העתידה וגם ליום הדין כמ\"ש בשבת:"
+          "excerpt_he": "נחמו נחמו עמי. אפשר נחמו נחמו גימטריא יצחק. כי יצחק אבינו ע\"ה תמיד היה לנו למגן וצינה בגאולת מצרים נתן אות ש' שבשמו ישחק ולקח צדי\"ק ובזכותו גם כן גאולה העתידה וגם ליום הדין כמ\"ש בשבת:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Malbim on Isaiah 40:1:1",
@@ -1410,10 +1486,12 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "טעם הכפל בנחמו נחמו עמי",
           "one_line_note_he": "המלבים מבאר שכפל הנחמה מורה על הבטחת הגאולה בין בזכות ובין בעתה הקבוע",
-          "excerpt_he": "נחמו נחמו, אתם הנביאים נחמו את עמי, ויען שהגאולה תבוא או קודם הזמן מצד הזכות, או אם יקבלו ענשם, או עכ\"פ גם אם לא יזכו, יגאלנו בזמן הקבוע לכן אמר נחמה כפולה:"
+          "excerpt_he": "נחמו נחמו, אתם הנביאים נחמו את עמי, ויען שהגאולה תבוא או קודם הזמן מצד הזכות, או אם יקבלו ענשם, או עכ\"פ גם אם לא יזכו, יגאלנו בזמן הקבוע לכן אמר נחמה כפולה:",
+          "stance": "expands"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "דַּבְּר֞וּ עַל־לֵ֤ב יְרוּשָׁלַ֙͏ִם֙ וְקִרְא֣וּ אֵלֶ֔יהָ כִּ֤י מָֽלְאָה֙ צְבָאָ֔הּ כִּ֥י נִרְצָ֖ה עֲוֺנָ֑הּ כִּ֤י"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5678-02-s02-080",
@@ -1583,7 +1661,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "הסתלקות השכינה מחמת חטא",
           "one_line_note_he": "הרלב״ג מבאר שהפסוק מלמד שכל חטא ודבר מגונה גורם לסילוק השכינה מישראל",
-          "excerpt_he": "ולא יראה בך ערות דבר ושב מאחריך. מגיד שאם יראה השם יתעלה בהם שום חטא ודבר מוגנה תסור שכינתו מהם ולמדנו מזה לפי דרכנו שהערוה לא יספיק בה הכסוי אם היה שתראה והיה זה כן כי ענינה יותר מגונה כי ראותה מביא להרהר בעברה:"
+          "excerpt_he": "ולא יראה בך ערות דבר ושב מאחריך. מגיד שאם יראה השם יתעלה בהם שום חטא ודבר מוגנה תסור שכינתו מהם ולמדנו מזה לפי דרכנו שהערוה לא יספיק בה הכסוי אם היה שתראה והיה זה כן כי ענינה יותר מגונה כי ראותה מביא להרהר בעברה:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Siftei Kohen on Torah, Deuteronomy 23:15:1",
@@ -1592,7 +1671,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "ערות דבר כעבירות המרחיקות השכינה",
           "one_line_note_he": "שפתי כהן מפרש על פי המדרש שערות דבר הם בני אדם בעלי עבירות הגורמים לסילוק השכינה",
-          "excerpt_he": "ולא יראה בך ערות דבר, במדרש מה כתוב למעלה מן הענין לא יבא ממזר לא יבא עמוני ומואבי בקהל ה', בא הכתוב ללמדך שכל מי שאינו ראוי לבא בקהל לא יצא למלחמה, א\"ל הקב\"ה בני הוו זהירין שלא יהיו עמכם בני אדם שיש בהם עבירות ע\"כ. אם כן פירוש ערות דבר הם בני אדם שהן ערוה, לא מחמת קורבה כגון אמו ואחותו ובתו אלא על דבר, שהוא על דבר שלא"
+          "excerpt_he": "ולא יראה בך ערות דבר, במדרש מה כתוב למעלה מן הענין לא יבא ממזר לא יבא עמוני ומואבי בקהל ה', בא הכתוב ללמדך שכל מי שאינו ראוי לבא בקהל לא יצא למלחמה, א\"ל הקב\"ה בני הוו זהירין שלא יהיו עמכם בני אדם שיש בהם עבירות ע\"כ. אם כן פירוש ערות דבר הם בני אדם שהן ערוה, לא מחמת קורבה כגון אמו ואחותו ובתו אלא על דבר, שהוא על דבר שלא",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Tiferet Yehonatan on Torah, Deuteronomy 23:15:1",
@@ -1601,7 +1681,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "השראת השכינה במחנה והסתלקותה",
           "one_line_note_he": "תפארת יהונתן מבאר שהשכינה מסבבת את מחנה ישראל מלפנים ומאחור ומסתלקת כשנמצא דבר בלתי ראוי",
-          "excerpt_he": "ושב מאחריך משום שיקשה כי הלא אמרו כשמפנין אין מפנין אלא מאחורי המחנה וא\"כ למה צריך כיסוי לזה קאמר כי השכינה מסבב המחנה מלפנים ומלאחור כדכתיב חונה מלאך ה' סביב ליראיו. ולכך ישוב השכינה מאחריך כי שם מלא צואה ולכך אף שם תכסה וגם השכינה מהלכת לפני ישראל שיסתכנו בה אבל כאשר נמצא בם ערוה אין להסתכל בשכינה אז תשוב השכינה"
+          "excerpt_he": "ושב מאחריך משום שיקשה כי הלא אמרו כשמפנין אין מפנין אלא מאחורי המחנה וא\"כ למה צריך כיסוי לזה קאמר כי השכינה מסבב המחנה מלפנים ומלאחור כדכתיב חונה מלאך ה' סביב ליראיו. ולכך ישוב השכינה מאחריך כי שם מלא צואה ולכך אף שם תכסה וגם השכינה מהלכת לפני ישראל שיסתכנו בה אבל כאשר נמצא בם ערוה אין להסתכל בשכינה אז תשוב השכינה",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "remez"
@@ -1767,7 +1848,8 @@
           7,
           81
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5678-02-s08-02",
@@ -1817,7 +1899,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/I_Kings_1.21",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/I_Kings_1.21"
+      "source_version_url": "https://www.sefaria.org/I_Kings_1.21",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5678-02-08",
@@ -1874,7 +1957,8 @@
           0,
           77
         ]
-      ]
+      ],
+      "ellipsis_tail_he": "מַעֲשֶׂ֤ה מִקְשֶׁה֙ קׇרְחָ֔ה וְתַ֥חַת פְּתִיגִ֖יל מַחֲגֹ֣רֶת שָׂ֑ק כִּי־תַ֖חַת יֹֽפִי׃"
     },
     {
       "citation_id": "cit-vaeschanan-5678-02-09",
@@ -2086,7 +2170,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "זכות סור מרע ושלילת עבודה זרה",
           "one_line_note_he": "הבעל שם טוב לומד מהפסוק שאף זכות ההימנעות מעבודה זרה לבדה מזכה את ישראל בחיים",
-          "excerpt_he": "כתיב (בפ' בהר) וכי ימוך אחיך ומטה ידו עמך והחזקת בו גר ותושב וחי עמך, אף אם הוא גר או תושב, ואיזהו תושב כשקיבל עליו שלא לעבוד עבודה זרה, ואוכל נבלות, אף על פי כן מצווין להחיותו, אם כן גם אנחנו אם אין בנו כי אם שאין אנחנו עובדים עבודה זרה, כמו שכתוב (תהילים מ״ד:כ״א-כ״ב) אם שכחנו שם אלהינו ונפרוש כפינו לאל זר הלא אלהים"
+          "excerpt_he": "כתיב (בפ' בהר) וכי ימוך אחיך ומטה ידו עמך והחזקת בו גר ותושב וחי עמך, אף אם הוא גר או תושב, ואיזהו תושב כשקיבל עליו שלא לעבוד עבודה זרה, ואוכל נבלות, אף על פי כן מצווין להחיותו, אם כן גם אנחנו אם אין בנו כי אם שאין אנחנו עובדים עבודה זרה, כמו שכתוב (תהילים מ״ד:כ״א-כ״ב) אם שכחנו שם אלהינו ונפרוש כפינו לאל זר הלא אלהים",
+          "stance": "parallel_reading"
         }
       ],
       "apparatus_tier": "makor"
@@ -2131,7 +2216,15 @@
         "Isaiah 40:1",
         "Isaiah 40:2"
       ],
-      "guiding_question_he": "כיצד תולה המהר״ל את הכפליים שבחטא ישראל, במכותיהם ובנחמתם במעלת צורתם האלקית הנבדלת?"
+      "guiding_question_he": "כיצד תולה המהר״ל את הכפליים שבחטא ישראל, במכותיהם ובנחמתם במעלת צורתם האלקית הנבדלת?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "canonical_source_ref": "Isaiah 40:1",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-028e0b2be2"
     },
     {
       "parallel_id": "par-vaeschanan-5678-02-02",
@@ -2172,7 +2265,14 @@
         "Isaiah 40:1",
         "Isaiah 40:2"
       ],
-      "one_line_note_he": "הישמח משה משלים את היסוד שהיסורים והבחירה בגלות הם המזכים את ישראל בטובה העתידה מצד קו הדין עצמו, עד שגם שם אלקים מסכים אל הנחמה."
+      "one_line_note_he": "הישמח משה משלים את היסוד שהיסורים והבחירה בגלות הם המזכים את ישראל בטובה העתידה מצד קו הדין עצמו, עד שגם שם אלקים מסכים אל הנחמה.",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Isaiah 40:1",
+      "blueprint_step_ids": [
+        "p8-m1"
+      ]
     },
     {
       "parallel_id": "par-vaeschanan-5678-02-03",
@@ -2214,8 +2314,110 @@
         "Isaiah 40:1",
         "Isaiah 40:2"
       ],
-      "one_line_note_he": "ביאור הפרי הארץ במדרש הכפליים מצד מעלת העוני והאמונה הפשוטה המביאה לעושר הדעת"
+      "one_line_note_he": "ביאור הפרי הארץ במדרש הכפליים מצד מעלת העוני והאמונה הפשוטה המביאה לעושר הדעת",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Isaiah 40:1",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-028e0b2be2"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vaeschanan-5678-02-s06-0",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vaetchanan 6:12",
+      "target_maamar_id": "vaeschanan-5678-02",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan.6.10-19",
+      "target_excerpt_he": "ובעניותן י\"ל עפ\"י טעם הזוה\"ק (בויחי ר\"כ.) בטומאת מת, שמת ישראל מטמא ומת עכו\"ם אינו מטמא, שישראל באשר יש בו נשמה קדושה בהסתלקותה מתאווין כחות הטומאה לדבוק במקומה [והאו\"ח משלו משל לכוס של",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.847,
+      "target_step_he": "יסוד הזוהר והכוזרי שכוחות הטומאה נמשכים למקום שממנו נסתלקה הקדושה",
+      "target_summary_he": "יסוד הזוהר והכוזרי שכוחות הטומאה נמשכים למקום שממנו נסתלקה הקדושה"
+    },
+    {
+      "self_ref_id": "sref-knal-vaeschanan-5678-02-s10-446",
+      "seg_index": 10,
+      "source_anchor": {
+        "char_start": 446,
+        "char_end": 450,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vaetchanan 6:12",
+      "target_maamar_id": "vaeschanan-5678-02",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan.6.10-19",
+      "target_excerpt_he": "ובעניותן י\"ל עפ\"י טעם הזוה\"ק (בויחי ר\"כ.) בטומאת מת, שמת ישראל מטמא ומת עכו\"ם אינו מטמא, שישראל באשר יש בו נשמה קדושה בהסתלקותה מתאווין כחות הטומאה לדבוק במקומה [והאו\"ח משלו משל לכוס של",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.847,
+      "target_step_he": "יסוד הזוהר והכוזרי שכוחות הטומאה נמשכים למקום שממנו נסתלקה הקדושה",
+      "target_summary_he": "יסוד הזוהר והכוזרי שכוחות הטומאה נמשכים למקום שממנו נסתלקה הקדושה"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vaeschanan-5678-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "בילקוט (ישעיהו מ׳:ב׳) חטאה בכפלים",
+      "title_he": "הבאת דברי הילקוט על חטא לקיה ונחמה בכפליים",
+      "synthesis_he": "ישעיהו מ׳:א׳: הבאת דברי הילקוט על חטא לקיה ונחמה בכפליים · אבן עזרא על ישעיהו מ׳:א׳:ג׳: האבן עזרא מבאר שכפל הלשון בנחמה מורה על מהירות הגאולה או על נחמה תכופה · נצח ישראל מ״ט:ז׳: בנצח ישראל מבאר המהר״ל בדומה לשם משמואל שחומרת חטא ישראל ולקייתם בכפליים אינן נובעות מחסרון אלא · פרי הארץ, פרשת ואתחנן: ביאור הפרי הארץ במדרש הכפליים מצד מעלת העוני והאמונה הפשוטה המביאה לעושר הדעת",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "ישעיהו מ׳:א׳",
+          "sefaria_ref": "Isaiah 40:1",
+          "source_url": "https://www.sefaria.org/Isaiah_40.1",
+          "excerpt_he": "נַחֲמ֥וּ נַחֲמ֖וּ עַמִּ֑י יֹאמַ֖ר אֱלֹהֵיכֶֽם׃",
+          "note_he": "הבאת דברי הילקוט על חטא לקיה ונחמה בכפליים"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "אבן עזרא על ישעיהו מ׳:א׳:ג׳",
+          "sefaria_ref": "Ibn Ezra on Isaiah 40:1:3",
+          "source_url": "https://www.sefaria.org/Ibn_Ezra_on_Isaiah_40.1.3",
+          "excerpt_he": "ומלת נחמו דברי השם לנביאו או לגדולי העם וטעם פעמים דרך מהירות או רגע אחרי רגע:",
+          "note_he": "האבן עזרא מבאר שכפל הלשון בנחמה מורה על מהירות הגאולה או על נחמה תכופה"
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "נצח ישראל מ״ט:ז׳",
+          "sefaria_ref": "Netzach Yisrael 49:7",
+          "source_url": "https://www.sefaria.org/Netzach_Yisrael_49.7",
+          "excerpt_he": "...אבל ישראל בעצמם יש להם מעלת הצורה, ולכך חטאם בכפל מצד הצורה, שהיא שנית על מדריגת החומר. ולקו בכפלים, פירוש, כשם שחטא שלהם אינו לפי מעלת צורתם הנבדלת",
+          "note_he": "בנצח ישראל מבאר המהר״ל בדומה לשם משמואל שחומרת חטא ישראל ולקייתם בכפליים אינן נובעות מחסרון אלא ממעלת צורתם העליונה, ולפיכך גם נחמתם היא כפולה ולמעלה מן הטבע."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "פרי הארץ, פרשת ואתחנן",
+          "sefaria_ref": "Otzaria:פרי הארץ#404",
+          "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A4%D7%A8%D7%99%20%D7%94%D7%90%D7%A8%D7%A5%20-%20%D7%A8%D7%91%D7%99%20%D7%9E%D7%A0%D7%97%D7%9D%20%D7%9E%D7%A0%D7%93%D7%9C%20%D7%9E%D7%95%D7%95%D7%99%D7%98%D7%A2%D7%A4%D7%A1%D7%A7.txt",
+          "excerpt_he": "נחמו נחמו עמי יאמר אלהיכם ישעיהו מ, א . איתא במדרש ילקוט שם, תמ\"ה כי על אשר חטאו בכפליים שנאמר איכה א, ח חטא חטאה ירושלים על כן לנדה היתה וכו' לקתה בכפליים",
+          "note_he": "ביאור הפרי הארץ במדרש הכפליים מצד מעלת העוני והאמונה הפשוטה המביאה לעושר הדעת"
+        }
+      ],
+      "sugya_dossier_id": "dos-028e0b2be2",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת ואתחנן תרע\"ה אות א׳"
+    }
+  ]
 }

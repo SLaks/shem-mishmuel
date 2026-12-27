@@ -225,7 +225,11 @@
             "yesod": 0.1515,
             "tirutz": 0.0496,
             "avodah": 0.0359
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5680-07-s02-03",
+            "cit-chanukah-5680-07-s02-02"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -457,7 +461,10 @@
             "tirutz": 0.2081,
             "avodah": 0.0389
           },
-          "resolves_step_id": "p2-m4"
+          "resolves_step_id": "p2-m4",
+          "linked_parallel_ids": [
+            "par-chanukah-5680-10-02"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -489,7 +496,10 @@
             "tirutz": 0.4861,
             "avodah": 0.026
           },
-          "resolves_step_id": "p2-m4"
+          "resolves_step_id": "p2-m4",
+          "linked_parallel_ids": [
+            "par-chanukah-5680-07-01"
+          ]
         },
         {
           "step_id": "p3-m3",
@@ -528,7 +538,10 @@
             ],
             "checksum_3cons": "ובז"
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5680-07-s03-01"
+          ]
         },
         {
           "step_id": "p3-m4",
@@ -724,7 +737,15 @@
             "tirutz": 0.6936,
             "avodah": 0.0301
           },
-          "resolves_step_id": "p2-m4"
+          "resolves_step_id": "p2-m4",
+          "linked_citation_ids": [
+            "cit-chanukah-5680-07-s04-01",
+            "cit-mem-chanukah-5680-10-s04-01",
+            "cit-chanukah-5680-07-s04-04",
+            "cit-chanukah-5680-07-s04-05",
+            "cit-chanukah-5680-07-s04-07",
+            "cit-chanukah-5680-07-s04-08"
+          ]
         }
       ]
     },
@@ -857,7 +878,14 @@
             "tirutz": 0.6557,
             "avodah": 0.1563
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-vag-chanukah-5680-07-05-042",
+            "cit-chanukah-5680-07-s05-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5680-10-s05-332"
+          ]
         },
         {
           "step_id": "p5-m2",
@@ -897,6 +925,15 @@
             "checksum_3cons": "ויש"
           },
           "resolves_step_id": "p2-m2"
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5680-10-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: יתרון חכמת יוון בטבע והצורך בשבירתה בכוח שמעל הטבע",
+          "target_seg_index": 2
         }
       ]
     },
@@ -991,7 +1028,12 @@
             "yesod": 0.0823,
             "tirutz": 0.3392,
             "avodah": 0.4408
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5680-07-s06-01",
+            "cit-chanukah-5680-07-s06-02",
+            "cit-chanukah-5680-07-s06-03"
+          ]
         }
       ]
     }
@@ -1870,7 +1912,13 @@
       "source_license_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_12",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_12",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p3-m2"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5680-10-02",
@@ -1908,7 +1956,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_64",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_64",
-      "guiding_question_he": "כיצד נבדלים שני היישובים שמציע השם משמואל לקושיית הבית יוסף על שמונת ימי חנוכה, בין סוד המספר שמונה שמעל הטבע לבין מדרגת ישועות ונסים?"
+      "guiding_question_he": "כיצד נבדלים שני היישובים שמציע השם משמואל לקושיית הבית יוסף על שמונת ימי חנוכה, בין סוד המספר שמונה שמעל הטבע לבין מדרגת ישועות ונסים?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -1923,6 +1978,59 @@
           "target_he": "קדושה המלובשת בטבע זקוקה להצנע ('בית הסתרים אינו מקבל טומאה') כדי להתגונן מיניקת החיצונים, אבל אור שמונת ימי חנוכה שהוא למעלה מהטבע לגמרי אינו זקוק להסתר, ולכן מצוותו מבחוץ ובשמאל",
           "seg_index": 2,
           "anchor_text_he": "בית יוסף אורח חיים תר״ע; שבת כ״א ע״ב–כ״ב ע״א; נדה מ״ב ע״ב"
+        }
+      ]
+    }
+  ],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-chanukah-5680-10-s05-332",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 332,
+        "char_end": 336,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 62:2",
+      "target_maamar_id": "chanukah-5680-10",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.62",
+      "target_excerpt_he": "ענין שמונת ימי חנוכה, הנה כתיב קץ שם לחושך וחשך הוא יון שחשכו עיניהם של ישראל בגזירתם, והיינו דכל אומות העולים במעלה סוף עלייתם הוא ירידתם כמו גבנינות הגלגל שמשם יורד והולך כן האומות",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "יתרון חכמת יוון בטבע והצורך בשבירתה בכוח שמעל הטבע",
+      "target_summary_he": "יתרון חכמת יוון בטבע והצורך בשבירתה בכוח שמעל הטבע"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5680-10-s03",
+      "seg_index": 3,
+      "blueprint_step_id": "p3-m1",
+      "dibur_hamatchil_he": "וע\"כ נתעורר בקרב החשמונאים כח",
+      "title_he": "מספר שמונה שמעל הטבע כיישוב לקושיית הבית יוסף בשמונת הימים",
+      "synthesis_he": "נר מצוה, חלק ב׳ י״ב: המהר\"ל ב'נר מצוה' מטביע את היסוד שמספר שבעה מגדיר את הנהגת עולם הטבע שנברא בשבעת ימי בראשית · שם משמואל, חנוכה תרפ\"א: במאמר המקביל בחנוכה תרפ\"א מצהיר השם משמואל כי כבר דיבר בקושיית הבית יוסף ומחדש בה יישוב שני.",
+      "steps": [
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "נר מצוה, חלק ב׳ י״ב",
+          "sefaria_ref": "Ner Mitzvah, Volume II 12",
+          "source_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_12",
+          "excerpt_he": "ולא היה בו להדליק אלא יום אחד, ונעשה נס להדליק בו ח' ימים (שבת כא:). כי אלו ח' ימים שנעשה נס באור, דבר זה בא ממעלת קודש הקדשים, ששם לא שלטו היונים במעלתו",
+          "note_he": "המהר\"ל ב'נר מצוה' מטביע את היסוד שמספר שבעה מגדיר את הנהגת עולם הטבע שנברא בשבעת ימי בראשית, ואילו מספר שמונה (כבמילה ובקודש הקודשים) שייך למה שנבדל ונעלה מן הטבע הגשמי"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, חנוכה תרפ\"א",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 64",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_64",
+          "excerpt_he": "...שמונה ימי חנוכה, הלא על יום אחד הי' בו להדליק מבלעדי הנס, נמצא שהי' הנס רק שבעה ימים, וכולם תירצו כל אחד לפי דרכו, ובעזהי\"ת גם אנחנו דברנו בזה, ומ\"מ אין",
+          "note_he": "במאמר המקביל בחנוכה תרפ\"א מצהיר השם משמואל כי כבר דיבר בקושיית הבית יוסף ומחדש בה יישוב שני. כאן תלוי היישוב בכך שמספר שבעה שייך לעולם הטבע כנגד שבעת ימי בראשית, ואילו"
         }
       ]
     }

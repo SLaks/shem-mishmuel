@@ -172,13 +172,18 @@
             "checksum_3cons": "במד"
           },
           "role_marginals": {
-            "opening": 0.7011,
-            "kushya": 0.1749,
+            "opening": 0.7014,
+            "kushya": 0.1747,
             "mashal": 0.0307,
-            "yesod": 0.0383,
-            "tirutz": 0.0407,
+            "yesod": 0.0382,
+            "tirutz": 0.0406,
             "avodah": 0.0143
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vaeschanan-5677-02-05",
+            "cit-mem-vaeschanan-5677-02-s01-01",
+            "cit-vaeschanan-5677-02-02"
+          ]
         }
       ]
     },
@@ -284,13 +289,17 @@
             "checksum_3cons": "ונר"
           },
           "role_marginals": {
-            "opening": 0.02,
-            "kushya": 0.9343,
-            "mashal": 0.0136,
-            "yesod": 0.0199,
-            "tirutz": 0.0092,
+            "opening": 0.0225,
+            "kushya": 0.9323,
+            "mashal": 0.0132,
+            "yesod": 0.0198,
+            "tirutz": 0.0094,
             "avodah": 0.0029
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vaeschanan-5677-02-07",
+            "cit-vaeschanan-5677-02-09"
+          ]
         }
       ]
     },
@@ -427,21 +436,26 @@
             "checksum_3cons": "ונר"
           },
           "role_marginals": {
-            "opening": 0.0073,
-            "kushya": 0.2427,
-            "mashal": 0.1349,
-            "yesod": 0.4609,
-            "tirutz": 0.1468,
-            "avodah": 0.0075
+            "opening": 0.0074,
+            "kushya": 0.3142,
+            "mashal": 0.1193,
+            "yesod": 0.4157,
+            "tirutz": 0.1366,
+            "avodah": 0.0067
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-cue-vaeschanan-5677-02-s03-068",
+            "cit-vaeschanan-5677-02-03",
+            "cit-cue-vaeschanan-5677-02-s03-069"
+          ]
         },
         {
           "step_id": "p3-m2",
           "seg_index": 3,
           "move_index": 2,
           "sub_label_he": "ג.2",
-          "stage": "tirutz",
+          "stage": "kushya",
           "summary_he": "הכוונה כסימן מובהק לקיבול התפלה כי אין מתנת שמים לריק",
           "boundary_hash": "bc7ce4089a77",
           "phrase_span": {
@@ -459,14 +473,17 @@
             "checksum_3cons": "והנ"
           },
           "role_marginals": {
-            "opening": 0.0074,
-            "kushya": 0.2251,
-            "mashal": 0.1145,
-            "yesod": 0.3785,
-            "tirutz": 0.2435,
-            "avodah": 0.0311
+            "opening": 0.0067,
+            "kushya": 0.2934,
+            "mashal": 0.1062,
+            "yesod": 0.3533,
+            "tirutz": 0.214,
+            "avodah": 0.0263
           },
-          "resolves_step_id": "p2-m1"
+          "linked_citation_ids": [
+            "cit-mem-vaeschanan-5677-02-s03-02",
+            "cit-mem-vaeschanan-5677-02-s03-01"
+          ]
         }
       ]
     },
@@ -572,7 +589,7 @@
           "seg_index": 4,
           "move_index": 1,
           "sub_label_he": "ד",
-          "stage": "kushya",
+          "stage": "yesod",
           "summary_he": "קושיא מהירושלמי כיצד קורא קריאת שמע מי שמשועבד ליצר",
           "boundary_hash": "0655d9dc4a97",
           "phrase_span": {
@@ -590,13 +607,22 @@
             "checksum_3cons": "והנ"
           },
           "role_marginals": {
-            "opening": 0.0057,
-            "kushya": 0.2263,
-            "mashal": 0.1667,
-            "yesod": 0.3383,
-            "tirutz": 0.2185,
-            "avodah": 0.0444
-          }
+            "opening": 0.0056,
+            "kushya": 0.2261,
+            "mashal": 0.1699,
+            "yesod": 0.3467,
+            "tirutz": 0.2112,
+            "avodah": 0.0404
+          },
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-vaeschanan-5677-02-01"
+          ],
+          "linked_citation_ids": [
+            "cit-cue-vaeschanan-5677-02-s04-070",
+            "cit-allusion-96fea857",
+            "cit-cue-vaeschanan-5677-02-s04-071"
+          ]
         }
       ]
     },
@@ -735,13 +761,16 @@
           },
           "role_marginals": {
             "opening": 0.0014,
-            "kushya": 0.0379,
+            "kushya": 0.0378,
             "mashal": 0.0777,
-            "yesod": 0.6107,
-            "tirutz": 0.2409,
-            "avodah": 0.0314
+            "yesod": 0.6112,
+            "tirutz": 0.2412,
+            "avodah": 0.0307
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vaeschanan-5677-02-12"
+          ]
         }
       ]
     },
@@ -832,11 +861,28 @@
             "opening": 0.0007,
             "kushya": 0.0136,
             "mashal": 0.0288,
-            "yesod": 0.0857,
-            "tirutz": 0.8207,
+            "yesod": 0.0856,
+            "tirutz": 0.8208,
             "avodah": 0.0504
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p3-m2",
+          "linked_citation_ids": [
+            "cit-mem-vaeschanan-5677-02-s06-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vaeschanan-5677-02-s06-0",
+            "sref-vaeschanan-5677-02-s06-036",
+            "sref-vaeschanan-5677-02-s06-038"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vaeschanan-5677-02-s06-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: מסירות הנפש בקריאת שמע כהקדש המפקיע את שעבוד היצר",
+          "target_seg_index": 5
         }
       ]
     },
@@ -943,12 +989,29 @@
           },
           "role_marginals": {
             "opening": 0.0028,
-            "kushya": 0.0323,
+            "kushya": 0.0322,
             "mashal": 0.026,
             "yesod": 0.0926,
-            "tirutz": 0.3848,
-            "avodah": 0.4615
-          }
+            "tirutz": 0.3847,
+            "avodah": 0.4616
+          },
+          "linked_citation_ids": [
+            "cit-vaeschanan-5677-02-13",
+            "cit-cue-vaeschanan-5677-02-s07-072",
+            "cit-vaeschanan-5677-02-15"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vaeschanan-5677-02-s07-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vaeschanan-5677-02-s07-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: מסירות הנפש בקריאת שמע כהקדש המפקיע את שעבוד היצר",
+          "target_seg_index": 5
         }
       ]
     },
@@ -1065,12 +1128,28 @@
           },
           "role_marginals": {
             "opening": 0.0044,
-            "kushya": 0.1298,
+            "kushya": 0.1297,
             "mashal": 0.0291,
             "yesod": 0.0883,
             "tirutz": 0.1873,
             "avodah": 0.5612
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-vaeschanan-5677-02-s08-01",
+            "cit-cue-vaeschanan-5677-02-s08-073"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vaeschanan-5677-02-s08-48"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vaeschanan-5677-02-s08-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: מסירות הנפש בקריאת שמע כהקדש המפקיע את שעבוד היצר",
+          "target_seg_index": 5
         }
       ]
     }
@@ -1401,7 +1480,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "שמיעת תאוות הלב קודם הדיבור",
           "one_line_note_he": "הרד״ק מבאר שה׳ שומע את תאוות לב הענווים עוד קודם שיוציאו את התפילה מפיהם",
-          "excerpt_he": "תאות ענוים שמעת יהוה שמעת כמו תשמע, ופרושו: שמעת תפלתם כתאותם. או פרושו: שמעת תאותם קודם שיוציאוה מפיהם, כמו שאמר (ישעיהו סה כד): והיה טרם יקרא ואני אעשה וגומר."
+          "excerpt_he": "תאות ענוים שמעת יהוה שמעת כמו תשמע, ופרושו: שמעת תפלתם כתאותם. או פרושו: שמעת תאותם קודם שיוציאוה מפיהם, כמו שאמר (ישעיהו סה כד): והיה טרם יקרא ואני אעשה וגומר.",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Romemot El on Psalms 10:17:1",
@@ -1410,7 +1490,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "הכנת הלב וקרבת הקשבת התפילה",
           "one_line_note_he": "רוממות אל מבאר שלאחר הכנת הלב מתקרבת תפילת הענוים משמיעה מרחוק להקשבה מקרוב",
-          "excerpt_he": "והנה תאות ענוים שמעת ה' ומה שלא עניתם הוא מפני שעדיין רחוק לבם קצת ממך והוא הנודע מרז\"ל כי שמיעה היא מרחוק האזנה או הקשבה מקרוב שעל כן אמר ישעיה שמעו שמים והאזיני ארץ לכן תכין לבם ואח\"כ תקשיב מקרוב אזנך:"
+          "excerpt_he": "והנה תאות ענוים שמעת ה' ומה שלא עניתם הוא מפני שעדיין רחוק לבם קצת ממך והוא הנודע מרז\"ל כי שמיעה היא מרחוק האזנה או הקשבה מקרוב שעל כן אמר ישעיה שמעו שמים והאזיני ארץ לכן תכין לבם ואח\"כ תקשיב מקרוב אזנך:",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -1536,7 +1617,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "מתנת השמים למכינים עצמם לקבל",
           "one_line_note_he": "יוסף אבן יחיא מבאר שהשם נותן חכמה ודעת למי שמכינים עצמם בכוח לקבל ההשפעה",
-          "excerpt_he": "וזהו אומרו כנגד הגבורה הוא משנה עיתים וזמנים ומסיר המלכים החזקים ממלכותם ומקים מלכי׳ אחרי׳ תחתם אנשים שפלים. וכנגד החכמה אמר הוא נותן חכמה שהוא שלימות השכל העיוני לחכמים שר״ל לאשר מכינים עצמם לקבל השפעת החכמ׳ שהם חכמים בכח ונותן הדעת שהוא שלימות השכל המעשי ליודעים בינה בכח שהם המכינים עצמם לקבלת השפע מהבינ׳."
+          "excerpt_he": "וזהו אומרו כנגד הגבורה הוא משנה עיתים וזמנים ומסיר המלכים החזקים ממלכותם ומקים מלכי׳ אחרי׳ תחתם אנשים שפלים. וכנגד החכמה אמר הוא נותן חכמה שהוא שלימות השכל העיוני לחכמים שר״ל לאשר מכינים עצמם לקבל השפעת החכמ׳ שהם חכמים בכח ונותן הדעת שהוא שלימות השכל המעשי ליודעים בינה בכח שהם המכינים עצמם לקבלת השפע מהבינ׳.",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Chomat Anakh on Daniel 2:21:1",
@@ -1545,7 +1627,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "מתנת חכמה משמים לעומת מאמץ האדם",
           "one_line_note_he": "חומת אנך מבאר את יהב חכמתא לחכימין בהבחנה בין חכמה הניתנת למתאמץ בדעתו לבין גילוי סוד משמים",
-          "excerpt_he": "יהב חכמתא לחכימין וכו' הוא גלה עמיקתא וכו'. אפשר דבאומרו יהיב חכמתא לחכימין אפשר להבין דכונתו דהוא חכם ועל כן נתן לו חכמה לזה אמר הוא גלה עמיקתא וכו' כלומר מה שאדם מבין מדעתו הוא חכמה ועל זה אמרתי יהיב חכמתא וכו' אבל זה אינו חכמה שהבנתי מדעתי רק גלוי סוד וזה אפשר על ידי מי שאינו חכם שכך רצה הקב\"ה וברוך שם כבודו אשר גלה"
+          "excerpt_he": "יהב חכמתא לחכימין וכו' הוא גלה עמיקתא וכו'. אפשר דבאומרו יהיב חכמתא לחכימין אפשר להבין דכונתו דהוא חכם ועל כן נתן לו חכמה לזה אמר הוא גלה עמיקתא וכו' כלומר מה שאדם מבין מדעתו הוא חכמה ועל זה אמרתי יהיב חכמתא וכו' אבל זה אינו חכמה שהבנתי מדעתי רק גלוי סוד וזה אפשר על ידי מי שאינו חכם שכך רצה הקב\"ה וברוך שם כבודו אשר גלה",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -1648,7 +1731,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Devarim_Rabbah_2.10",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Devarim_Rabbah_2.10"
+      "source_version_url": "https://www.sefaria.org/Devarim_Rabbah_2.10",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5677-02-s03-01",
@@ -1710,7 +1794,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "מתנה מאת השם מעל הטבע",
           "one_line_note_he": "האלשיך מבאר שהטובה באה ישירות מאת השם ולא מהמזל והיא פלא בעינינו אך קלה לפניו",
-          "excerpt_he": "הנה טובה כפולה זאת אין ספק כי מאת ה' היתה זאת ולא מפאת מזל או שר ולא שלפניו יתברך הוא פלא כי הלא נקל בעיני ה' אלף אלפים כיוצא בזה כ\"א היא נפלאת היא בעינינו אך לא בעיני ה' כי אין נס שיהיה פלא בעיניו יתברך כי הלא יוצר הכל הוא ובריאת כל העולמות שאין פלא גדול ממנו לא נפלא בעיניו כלל ובלא עמל ובלא יגיעה ברא העולמות כלם וכל"
+          "excerpt_he": "הנה טובה כפולה זאת אין ספק כי מאת ה' היתה זאת ולא מפאת מזל או שר ולא שלפניו יתברך הוא פלא כי הלא נקל בעיני ה' אלף אלפים כיוצא בזה כ\"א היא נפלאת היא בעינינו אך לא בעיני ה' כי אין נס שיהיה פלא בעיניו יתברך כי הלא יוצר הכל הוא ובריאת כל העולמות שאין פלא גדול ממנו לא נפלא בעיניו כלל ובלא עמל ובלא יגיעה ברא העולמות כלם וכל",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "remez"
@@ -1889,7 +1974,8 @@
           138
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "העולם והמלך באמת שיש לו נזר ועטרת מלכות בראשו כל מי שהוא חפשי מן התאות"
     },
     {
       "citation_id": "cit-vaeschanan-5677-02-12",
@@ -1951,7 +2037,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "מסירות נפש בכל יום",
           "one_line_note_he": "מדרש תנאים מבאר שמעלה המקום על הצדיקים כאילו הם נהרגים על קידוש השם בכל יום",
-          "excerpt_he": "ר' שמעון בן מנסיא אומ' וכי היאך אפשר לו לאדם ליהרג כל היום אלא מעלה המקום על הצדיקים כאלו הן נהרגין בכל יום:"
+          "excerpt_he": "ר' שמעון בן מנסיא אומ' וכי היאך אפשר לו לאדם ליהרג כל היום אלא מעלה המקום על הצדיקים כאלו הן נהרגין בכל יום:",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "remez",
@@ -2233,7 +2320,8 @@
           19,
           57
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5677-02-s08-073",
@@ -2325,11 +2413,39 @@
       "shared_anchors": [
         "Jerusalem Talmud Berakhot 3:3:3"
       ],
-      "guiding_question_he": "כיצד מרחיב הישמח משה את יסוד הירושלמי בעבד הפטור מקריאת שמע אל יציאת ישראל משעבוד הכוכבים והשרים?"
+      "guiding_question_he": "כיצד מרחיב הישמח משה את יסוד הירושלמי בעבד הפטור מקריאת שמע אל יציאת ישראל משעבוד הכוכבים והשרים?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Jerusalem Talmud Berakhot 3:3:3",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ]
     }
   ],
   "theme_memberships": [],
   "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vaeschanan-5677-02-s06-0",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vaetchanan 5:21",
+      "target_maamar_id": "vaeschanan-5677-02",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan.5.17-24",
+      "target_excerpt_he": "אך נראה דהנה אמרו ז\"ל הקדש חמץ ושיחרור מפקיעין מידי שיעבוד, וא\"כ אדם שמוסר נפשו לה' בק\"ש באמרו בכל לבבך ובכל נפשך וכמ\"ש האריז\"ל שיכוון למסור נפשו, והיינו דקבלת עול מלכות שמים נקראת",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "מסירות הנפש בקריאת שמע כהקדש המפקיע את שעבוד היצר",
+      "target_summary_he": "מסירות הנפש בקריאת שמע כהקדש המפקיע את שעבוד היצר"
+    },
     {
       "self_ref_id": "sref-vaeschanan-5677-02-s06-036",
       "seg_index": 6,
@@ -2365,6 +2481,48 @@
       "confidence": 0.85,
       "target_maamar_id": "vaeschanan-5677-02",
       "target_seg_index": 3
+    },
+    {
+      "self_ref_id": "sref-knal-vaeschanan-5677-02-s07-0",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vaetchanan 5:21",
+      "target_maamar_id": "vaeschanan-5677-02",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan.5.17-24",
+      "target_excerpt_he": "אך נראה דהנה אמרו ז\"ל הקדש חמץ ושיחרור מפקיעין מידי שיעבוד, וא\"כ אדם שמוסר נפשו לה' בק\"ש באמרו בכל לבבך ובכל נפשך וכמ\"ש האריז\"ל שיכוון למסור נפשו, והיינו דקבלת עול מלכות שמים נקראת",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "מסירות הנפש בקריאת שמע כהקדש המפקיע את שעבוד היצר",
+      "target_summary_he": "מסירות הנפש בקריאת שמע כהקדש המפקיע את שעבוד היצר"
+    },
+    {
+      "self_ref_id": "sref-knal-vaeschanan-5677-02-s08-48",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 48,
+        "char_end": 52,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vaetchanan 5:21",
+      "target_maamar_id": "vaeschanan-5677-02",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan.5.17-24",
+      "target_excerpt_he": "אך נראה דהנה אמרו ז\"ל הקדש חמץ ושיחרור מפקיעין מידי שיעבוד, וא\"כ אדם שמוסר נפשו לה' בק\"ש באמרו בכל לבבך ובכל נפשך וכמ\"ש האריז\"ל שיכוון למסור נפשו, והיינו דקבלת עול מלכות שמים נקראת",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "מסירות הנפש בקריאת שמע כהקדש המפקיע את שעבוד היצר",
+      "target_summary_he": "מסירות הנפש בקריאת שמע כהקדש המפקיע את שעבוד היצר"
     }
   ]
 }

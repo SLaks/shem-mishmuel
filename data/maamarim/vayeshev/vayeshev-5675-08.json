@@ -212,7 +212,18 @@
             "yesod": 0.0241,
             "tirutz": 0.0183,
             "avodah": 0.0112
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5675-08-03"
+          ],
+          "linked_citation_ids": [
+            "cit-cue-vayeshev-5675-08-s02-120",
+            "cit-vayeshev-5675-03-s02-02",
+            "cit-vayeshev-5675-03-s02-03",
+            "cit-vayeshev-5675-03-s02-04",
+            "cit-vayeshev-5675-03-s02-05",
+            "cit-vayeshev-5675-03-s02-06"
+          ]
         }
       ]
     },
@@ -449,7 +460,13 @@
             ],
             "checksum_3cons": "דהנ"
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-03-s03-01",
+            "cit-vayeshev-5675-03-s03-02",
+            "cit-vayeshev-5675-03-s03-03",
+            "cit-vayeshev-5675-03-s03-04"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -481,7 +498,11 @@
             "tirutz": 0.0824,
             "avodah": 0.0188
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-03-s03-05",
+            "cit-vayeshev-5675-03-s03-06"
+          ]
         },
         {
           "step_id": "p3-m3",
@@ -513,7 +534,10 @@
             "tirutz": 0.0602,
             "avodah": 0.02
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-03-s03-07"
+          ]
         },
         {
           "step_id": "p3-m4",
@@ -552,7 +576,21 @@
             ],
             "checksum_3cons": "והנ"
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-03-s03-08"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5675-08-s03-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (קליפה)",
+          "explanation_he": "שכבה חיצונית המסתירה את האור האלוקי או מעכבת את גילויו; יש קליפות טמאות גמורות ויש 'קליפת נוגה' הניתנת לזיכוך והעלאה.",
+          "root_ref": "Tanya, Likutei Amarim 6",
+          "root_display_he": "תניא ליקוטי אמרים פרק ו",
+          "musag_id": "kelipah"
         }
       ]
     },
@@ -654,7 +692,11 @@
             "tirutz": 0.2265,
             "avodah": 0.0702
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-03-s04-03",
+            "cit-vayeshev-5675-03-s04-04"
+          ]
         }
       ]
     },
@@ -825,7 +867,13 @@
             "tirutz": 0.3755,
             "avodah": 0.0328
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-vayeshev-5675-08-01"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-03-s05-01"
+          ]
         },
         {
           "step_id": "p5-m2",
@@ -864,7 +912,10 @@
             ],
             "checksum_3cons": "ובז"
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-03-s05-02"
+          ]
         }
       ]
     },
@@ -970,13 +1021,18 @@
           },
           "role_marginals": {
             "opening": 0.0006,
-            "kushya": 0.065,
+            "kushya": 0.0649,
             "mashal": 0.0163,
             "yesod": 0.0653,
-            "tirutz": 0.7296,
+            "tirutz": 0.7297,
             "avodah": 0.1231
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-03-s06-02",
+            "cit-vag-vayeshev-5675-08-06-076",
+            "cit-vayeshev-5675-03-s06-05"
+          ]
         }
       ]
     },
@@ -1067,9 +1123,18 @@
             "kushya": 0.0195,
             "mashal": 0.0202,
             "yesod": 0.042,
-            "tirutz": 0.3448,
-            "avodah": 0.5728
-          }
+            "tirutz": 0.3447,
+            "avodah": 0.5729
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5675-08-02"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-03-s07-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5675-08-s07-0"
+          ]
         },
         {
           "step_id": "p7-m2",
@@ -1108,7 +1173,20 @@
             ],
             "checksum_3cons": "ובז"
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-03-s07-02",
+            "cit-vayeshev-5675-03-s07-03"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5675-08-s07-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: תפקיד הדיין להגביל מלמטה את כוח החיצונים לצורך העולם בלבד",
+          "target_seg_index": 3
         }
       ]
     }
@@ -2659,7 +2737,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Yitro_9.14",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Yitro_9.14",
-      "guiding_question_he": "כיצד מחבר השם משמואל במאמר יתרו את הכרעת בית הדין בגירות למדרש על מילת העבדים של אברהם ולסילוק החיצונים שבזוהר?"
+      "guiding_question_he": "כיצד מחבר השם משמואל במאמר יתרו את הכרעת בית הדין בגירות למדרש על מילת העבדים של אברהם ולסילוק החיצונים שבזוהר?",
+      "scope": "segment",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p5-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5675-08-02",
@@ -2695,7 +2780,13 @@
       "source_license_url": "https://www.sefaria.org/Yefeh_To'ar_on_Bereshit_Rabbah_48.3.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Yefeh_To'ar_on_Bereshit_Rabbah_48.3.1",
-      "one_line_note_he": "ראו ביפה תואר המפרש את פסוק אם אמאס משפט עבדי על אהבת המשפט של אברהם במילת עבדיו."
+      "one_line_note_he": "ראו ביפה תואר המפרש את פסוק אם אמאס משפט עבדי על אהבת המשפט של אברהם במילת עבדיו.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p7-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5675-08-03",
@@ -2731,8 +2822,75 @@
       "source_license_url": "https://www.sefaria.org/Akeidat_Yitzchak_43.1.14",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Akeidat_Yitzchak_43.1.14",
-      "one_line_note_he": "ראו בעקידת יצחק המבאר שהשותפות במעשה בראשית היא קיום והעמדת העולם מפני חורבן."
+      "one_line_note_he": "ראו בעקידת יצחק המבאר שהשותפות במעשה בראשית היא קיום והעמדת העולם מפני חורבן.",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vayeshev-5675-08-s07-0",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 7:3",
+      "target_maamar_id": "vayeshev-5675-08",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.7.1-7",
+      "target_excerpt_he": "אך עוד לאלוק מילין דהנה ידוע דאת זלע\"ז עשה אלקים, ולעומת שהשי\"ת המציא את העולם עשה אלקים כחות חיצוניות שכל ענינם להשחית ולהחריב את העולם, וידועין דברי הזוה\"ק ח\"א (קצ\"ג.) בפסוק ולכל",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "תפקיד הדיין להגביל מלמטה את כוח החיצונים לצורך העולם בלבד",
+      "target_summary_he": "תפקיד הדיין להגביל מלמטה את כוח החיצונים לצורך העולם בלבד"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5675-08-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "ברש\"י ישב כתיב ביקש לעמוד",
+      "title_he": "שאלת הקשר בין מילה לדיינים המקיימים את העולם במשפט",
+      "synthesis_he": "רש\"י על בראשית י״ח:א׳:ג׳: שאלת הקשר בין מילה לדיינים המקיימים את העולם במשפט · גור אריה: המפרש מבאר את הכתיב החסר ישב כפועל עבר לעומת בינוני יושב להסביר דרשת רשי · עקידת יצחק מ״ג:א׳:י״ד: ראו בעקידת יצחק המבאר שהשותפות במעשה בראשית היא קיום והעמדת העולם מפני חורבן.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "רש\"י על בראשית י״ח:א׳:ג׳",
+          "sefaria_ref": "Rashi on Genesis 18:1:3",
+          "source_url": "https://www.sefaria.org/Rashi_on_Genesis_18.1.3",
+          "excerpt_he": "יושב. ישב כְּתִיב, בִּקֵּשׁ לַעֲמֹד, אָמַר לוֹ הַקָּבָּ\"ה שֵׁב וַאֲנִי אֶעֱמֹד, וְאַתָּה סִימָן לְבָנֶיךָ שֶׁעָתִיד אֲנִי לְהִתְיַצֵּב בַּעֲדַת",
+          "note_he": "שאלת הקשר בין מילה לדיינים המקיימים את העולם במשפט"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "גור אריה",
+          "sefaria_ref": "Gur Aryeh on Bereishit 18:1:5",
+          "excerpt_he": "ישב כתיב. פירוש כאשר כתיב \"ישב\" בלא ו' יש לקראתו פעל עבר, ויש לפרש אותו פעל, דלשון 'יושב' הוא בינוני, ואין זה פעל רק כמו תואר השם, לפי שהוא",
+          "note_he": "המפרש מבאר את הכתיב החסר ישב כפועל עבר לעומת בינוני יושב להסביר דרשת רשי"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "עקידת יצחק מ״ג:א׳:י״ד",
+          "sefaria_ref": "Akeidat Yitzchak 43:1:14",
+          "source_url": "https://www.sefaria.org/Akeidat_Yitzchak_43.1.14",
+          "excerpt_he": "...ימוטו כל מוסדי ארץ הפך מה שאמר (שבת י'.) כל הדן דין אמת לאמתו נעשה שותף להקב\"ה במעשה שמים וארץ כי באמת על הדין העולם עומד (אבות פ\"א) וכתיב (משלי כ״ט:ד׳)",
+          "note_he": "ראו בעקידת יצחק המבאר שהשותפות במעשה בראשית היא קיום והעמדת העולם מפני חורבן."
+        }
+      ]
+    }
+  ]
 }

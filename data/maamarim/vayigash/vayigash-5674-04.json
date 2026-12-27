@@ -300,7 +300,13 @@
               6
             ],
             "checksum_3cons": "מדו"
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayigash-5674-04-06"
+          ],
+          "linked_citation_ids": [
+            "cit-vayigash-5674-04-01"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -332,7 +338,11 @@
             "tirutz": 0.5621,
             "avodah": 0.0076
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-vayigash-5674-04-04",
+            "par-vayigash-5674-04-05"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -436,7 +446,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "גדרי שביתה ועינוי בשבת וביוה״כ",
           "one_line_note_he": "מבאר בספרא את ההבדל בין שבתון לעניין מלאכה ובין שבתון לעניין עינויי אכילה ושתייה.",
-          "excerpt_he": "שבת שבתון היא לכם ועניתם את נפשותיכם: השביתה היא ההפסק והביטול מעסק שהתמיד בו, ויצויר שיפסוק ושיבות ממלאכתו ועסקיו שעסק בהם בחול, ויצויר שיפסק וישבות מעסקי הגוף – אכילה ושתיה רחיצה תשמיש – שהם עניני חול. וכשאמר \"שבתון\" אצל מלאכה הוא שביתה ממלאכה, וכשאמר זה אצל \"עינוי\" הוא השביתה מעסקי גופו וצרכיו. וכבר אמרנו (בסימן עג)"
+          "excerpt_he": "שבת שבתון היא לכם ועניתם את נפשותיכם: השביתה היא ההפסק והביטול מעסק שהתמיד בו, ויצויר שיפסוק ושיבות ממלאכתו ועסקיו שעסק בהם בחול, ויצויר שיפסק וישבות מעסקי הגוף – אכילה ושתיה רחיצה תשמיש – שהם עניני חול. וכשאמר \"שבתון\" אצל מלאכה הוא שביתה ממלאכה, וכשאמר זה אצל \"עינוי\" הוא השביתה מעסקי גופו וצרכיו. וכבר אמרנו (בסימן עג)",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor",
@@ -502,7 +513,13 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_1.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_1.5",
-      "guiding_question_he": "כיצד מתקשר ענין השבת כשורש נקודת החיות של כל דבר אל מדרגתו של יוסף הצדיק?"
+      "guiding_question_he": "כיצד מתקשר ענין השבת כשורש נקודת החיות של כל דבר אל מדרגתו של יוסף הצדיק?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5674-04-05",
@@ -539,7 +556,15 @@
       "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Miketz_6.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Miketz_6.1",
-      "guiding_question_he": "מה בין הסעודה שערך יוסף לאחיו בפרשת מקץ לבין הימנעותו מסעודה בעת התוודעותו?"
+      "guiding_question_he": "מה בין הסעודה שערך יוסף לאחיו בפרשת מקץ לבין הימנעותו מסעודה בעת התוודעותו?",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "shared_kushya_he": "מדוע לא ערך יוסף סעודת שמחה עם אחיו לאחר שנתוודע אליהם?",
+      "divergent_terutz_he": "הפרי צדיק מבאר שבמקץ תיקן יוסף את האכילה בקדושת סעודת שבת ובכך ניכר ההבדל מול שפע ההארה ללא סעודה.",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5674-04-06",
@@ -578,7 +603,14 @@
       "shared_anchors": [
         "Sifra, Acharei Mot, Chapter 8 3"
       ],
-      "one_line_note_he": "המלבי״ם מפרש את תיבת הוא בתורת כהנים הממעטת את שבת מעינוי האכילה ומבדילה בין שביתת מלאכה לשביתת הגוף"
+      "one_line_note_he": "המלבי״ם מפרש את תיבת הוא בתורת כהנים הממעטת את שבת מעינוי האכילה ומבדילה בין שביתת מלאכה לשביתת הגוף",
+      "scope": "source",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Sifra, Acharei Mot, Chapter 8 3",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
   "theme_memberships": [
@@ -599,6 +631,54 @@
           "target_he": "המלבי״ם מפרש את תיבת הוא בתורת כהנים הממעטת את שבת מעינוי האכילה ומבדילה בין שביתת מלאכה לשביתת הגוף.",
           "seg_index": 1,
           "anchor_text_he": "אין שבת אסור בכולם"
+        }
+      ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayigash-5674-04-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "כ\"ק אבי אדומו\"ר זצללה\"ה דקדק",
+      "title_he": "הקושיא מדוע נמנע יוסף מסעודה וביאור שפע החיות ללא אכילה",
+      "synthesis_he": "ספרא ג׳: הקושיא מדוע נמנע יוסף מסעודה וביאור שפע החיות ללא אכילה · מלבי\"ם על ויקרא, אחרי מות ע״ח:א׳: מבאר בספרא את ההבדל בין שבתון לעניין מלאכה ובין שבתון לעניין עינויי אכילה ושתייה. · שפת אמת, בראשית, ויגש תרל\"א: השפת אמת מגדיר את השבת כנקודת החיות הפנימית השורה בכל דבר ומקשר זאת לדבקותו התמידית של יוסף. · פרי צדיק, מקץ ו׳:א׳: הפרי צדיק מבאר שבמקץ תיקן יוסף את האכילה בקדושת סעודת שבת ובכך ניכר ההבדל מול שפע ההארה ללא",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "ספרא ג׳",
+          "sefaria_ref": "Sifra, Acharei Mot, Chapter 8:3",
+          "source_url": "https://www.sefaria.org/Sifra%2C_Acharei_Mot%2C_Chapter_8.3",
+          "excerpt_he": "[ג] ומנין שיום הכפורים אסור באכילה ובשתיה וברחיצה ובסיכה ובנעילת הסנדל ובתשמיש המטה? ת\"ל \"שבתון\" שבות. יכול תהיה שבת בראשית אסורה בכולם? ת\"ל \"הוא\" –",
+          "note_he": "הקושיא מדוע נמנע יוסף מסעודה וביאור שפע החיות ללא אכילה"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מלבי\"ם על ויקרא, אחרי מות ע״ח:א׳",
+          "sefaria_ref": "Malbim on Leviticus, Achrei Mot 78:1",
+          "source_url": "https://www.sefaria.org/Malbim_on_Leviticus%2C_Achrei_Mot_78.1",
+          "excerpt_he": "שבת שבתון היא לכם ועניתם את נפשותיכם: השביתה היא ההפסק והביטול מעסק שהתמיד בו, ויצויר שיפסוק ושיבות ממלאכתו ועסקיו שעסק בהם בחול, ויצויר",
+          "note_he": "מבאר בספרא את ההבדל בין שבתון לעניין מלאכה ובין שבתון לעניין עינויי אכילה ושתייה."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, ויגש תרל\"א",
+          "sefaria_ref": "Sefat Emet, Genesis, Vayigash 1:5",
+          "source_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_1.5",
+          "excerpt_he": "אא\"ז מו\"ר זצלה\"ה הגיד ד' מהר\"ל יעקב לא נשקו שקרא ק\"ש. שנתדבק באהבת השי\"ת ע\"ש. ויוסף אמאי לא קרא ק\"ש. ונראה שזה בחי' יוסף שהי' בבית אדוניו המצרי. שבחינתו",
+          "note_he": "השפת אמת מגדיר את השבת כנקודת החיות הפנימית השורה בכל דבר ומקשר זאת לדבקותו התמידית של יוסף."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "פרי צדיק, מקץ ו׳:א׳",
+          "sefaria_ref": "Peri Tzadik, Miketz 6:1",
+          "source_url": "https://www.sefaria.org/Peri_Tzadik,_Miketz_6.1",
+          "excerpt_he": "...וע\"כ יוסף שנעשה אחר הנסיון מרכבה למדת צדיק יסו\"ע ואמר את האלהים אני ירא שהיה גבור הכובש את יצרו וזה עיקר הקדושה כמ\"ש קדושים... ... ...וע\"כ כשנתאספו אצלו",
+          "note_he": "הפרי צדיק מבאר שבמקץ תיקן יוסף את האכילה בקדושת סעודת שבת ובכך ניכר ההבדל מול שפע ההארה ללא סעודה."
         }
       ]
     }

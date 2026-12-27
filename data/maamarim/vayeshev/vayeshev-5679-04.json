@@ -389,7 +389,11 @@
             "yesod": 0.1853,
             "tirutz": 0.0625,
             "avodah": 0.0382
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5679-01-s18-01",
+            "cit-iv-vayeshev-5679-04-s01-01"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -420,7 +424,21 @@
             "yesod": 0.472,
             "tirutz": 0.3574,
             "avodah": 0.0162
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5679-04-01",
+            "par-vayeshev-5679-04-02"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-vayeshev-5679-04-s01-01",
+            "cit-vayeshev-5679-01-s18-03",
+            "cit-vayeshev-5679-01-s18-04",
+            "cit-vayeshev-5679-01-s18-05",
+            "cit-iv-vayeshev-5679-04-s01-02"
+          ],
+          "sugya_dossier_ids": [
+            "dos-18c98cf05c"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -451,7 +469,32 @@
             "yesod": 0.1331,
             "tirutz": 0.5668,
             "avodah": 0.1913
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5679-01-s18-06",
+            "cit-vayeshev-5679-01-s18-07",
+            "cit-vayeshev-5679-01-s18-08"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5679-04-s01-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "צדיק יסוד עולם",
+          "explanation_he": "מדת היסוד (בחינת יוסף הצדיק) המקשרת בין המדות העליונות לכנסת ישראל וממשיכה שפע וברכה.",
+          "root_ref": "Zohar 1:180a",
+          "root_display_he": "זוהר ח״א ק״פ ע״א",
+          "musag_id": "yesod"
+        },
+        {
+          "note_id": "bn-vayeshev-5679-04-s01-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (התכללות)",
+          "explanation_he": "השתלבות של כוחות או מדות מנוגדות זו בזו (כגון חסד בגבורה או פרט בכלל) כך שכל צד משלים ומעדן את חברו.",
+          "root_ref": "Zohar 3:216a",
+          "root_display_he": "זוהר ח״ג רטז ע״א",
+          "musag_id": "hitkalelut"
         }
       ]
     }
@@ -1031,7 +1074,8 @@
           410
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "והני אינון תלת גוונין דקשת דקשת לא אתחזי אלא עמהון ובג\"כ וירא אליו גלוי שכינה בתלת גוונין אלין וכלהו אצטריכו חד"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s18-08",
@@ -1129,7 +1173,15 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_10.20-27",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_10.20-27",
-      "guiding_question_he": "כיצד מתקשרת שליחות שלושת המלאכים במדת יסוד עולם של יוסף הן לכתונת הפסים והן לעמידתו בניסיון"
+      "guiding_question_he": "כיצד מתקשרת שליחות שלושת המלאכים במדת יסוד עולם של יוסף הן לכתונת הפסים והן לעמידתו בניסיון",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ],
+      "sugya_dossier_id": "dos-18c98cf05c"
     },
     {
       "parallel_id": "par-vayeshev-5679-04-02",
@@ -1165,7 +1217,14 @@
       "source_license_url": "https://www.sefaria.org/Etz_Yosef_on_Vayikra_Rabbah_32.5.8",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Etz_Yosef_on_Vayikra_Rabbah_32.5.8",
-      "one_line_note_he": "בעוד השם משמואל מסביר את חוזק ניסיונו של יוסף ואת הזדמנות שלושת המלאכים מצד הכללת שלוש מידות האבות במדת היסוד, העץ יוסף "
+      "one_line_note_he": "בעוד השם משמואל מסביר את חוזק ניסיונו של יוסף ואת הזדמנות שלושת המלאכים מצד הכללת שלוש מידות האבות במדת היסוד, העץ יוסף ",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "chazal_piyyut_midrash",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ],
+      "sugya_dossier_id": "dos-18c98cf05c"
     }
   ],
   "theme_memberships": [
@@ -1173,6 +1232,54 @@
       "theme_id": "maasar-yosef-yesod",
       "centrality": "core",
       "distinctive_contribution_he": "מידת היסוד שביוסף ככונס כל האורות זיכתה אותו בשמירה כוללת שנועדה לכל השבטים יחד"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5679-04-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "שם במדרש וימצאהו איש והנה",
+      "title_he": "שליחות שלושת המלאכים ליוסף כהכללת שלוש המידות לשמירתו בניסיון מצרים",
+      "synthesis_he": "בראשית רבה פ״ד:י״ד: שליחות שלושת המלאכים ליוסף כהכללת שלוש המידות לשמירתו · עץ יוסף על ויקרא רבה ל״ב:ה׳:ח׳: בעוד השם משמואל מסביר את חוזק ניסיונו של יוסף ואת הזדמנות שלושת המלאכים מצד הכללת שלוש מידות · מתנות כהונה: המפרש מביא ראיה מפרקי דרבי אליעזר שהכינוי איש רומז למלאך גבריאל ומפנה לרמבן · שם משמואל, וישב תרע\"ח: שני המאמרים בוישב פותחים באותו יסוד קבלי שמדת יוסף צדיק יסוד עולם היא כנישו דכל נהורין, וממנה",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה פ״ד:י״ד",
+          "sefaria_ref": "Bereshit Rabbah 84:14",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_84.14",
+          "excerpt_he": "וַיִּמְצָאֵהוּ אִישׁ וְהִנֵּה תֹעֶה בַּשָּׂדֶה (בראשית לז, טו), אָמַר רַבִּי יַנַּאי שְׁלשָׁה מַלְאָכִים נִזְדַּוְּגוּ לוֹ, וַיִּמְצָאֵהוּ אִישׁ",
+          "note_he": "שליחות שלושת המלאכים ליוסף כהכללת שלוש המידות לשמירתו"
+        },
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף על ויקרא רבה ל״ב:ה׳:ח׳",
+          "sefaria_ref": "Etz Yosef on Vayikra Rabbah 32:5:8",
+          "source_url": "https://www.sefaria.org/Etz_Yosef_on_Vayikra_Rabbah_32.5.8",
+          "excerpt_he": "ונגדרו כל הנשים בזכותה. הכוונה ע\"ד שאמרו מעשה אבות סימן לבנים. ור\"ל שהאב כשמושך הקדושה גורם לזרעו שיוכלו בקל להתדבק במדה ההוא לפי שכבר פתחו האבות פתח. אף",
+          "note_he": "בעוד השם משמואל מסביר את חוזק ניסיונו של יוסף ואת הזדמנות שלושת המלאכים מצד הכללת שלוש מידות האבות במדת היסוד, העץ יוסף"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מתנות כהונה",
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 84:14:1",
+          "excerpt_he": "ג' מלכים כו'. איש דרש לשון מלאכים כדאיתא בפרקי ר\"א וימצאהו איש זה גבריאל המלאך שנאמר והאיש גבריאל אשר מועף ביעף ועיין ברמב\"ן:",
+          "note_he": "המפרש מביא ראיה מפרקי דרבי אליעזר שהכינוי איש רומז למלאך גבריאל ומפנה לרמבן"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, וישב תרע\"ח",
+          "sefaria_ref": "Shem MiShmuel, Vayeshev 10:20-27",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayeshev_10.20-27",
+          "excerpt_he": "...ובפשיטות יש לפרש כאמרם ז\"ל בשביל משקל שני סלעים מילת שהוסיף יעקב ליוסף נתגלגל הדבר וירדו אבותינו למצרים, ומ\"מ עדיין יש להבין שזה ניחא על גלות מצרים בכלל",
+          "note_he": "שני המאמרים בוישב פותחים באותו יסוד קבלי שמדת יוסף צדיק יסוד עולם היא כנישו דכל נהורין, וממנה מוסברת הזדמנותם של שלושת המלאכים מיכאל גבריאל ונוריאל המקבילים לקווי ימין"
+        }
+      ],
+      "sugya_dossier_id": "dos-18c98cf05c"
     }
   ]
 }

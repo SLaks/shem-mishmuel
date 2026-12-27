@@ -260,7 +260,16 @@
             "yesod": 0.1551,
             "tirutz": 0.049,
             "avodah": 0.0311
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5674-05-01",
+            "par-miketz-5674-05-02",
+            "par-pp-miketz-5674-05-s01-pri-tzaddik-vayigash-1"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5674-05-06",
+            "cit-miketz-5674-05-08"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -292,7 +301,13 @@
             "tirutz": 0.6483,
             "avodah": 0.0547
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-cue-miketz-5674-05-s01-129",
+            "cit-mem-miketz-5674-05-s01-03",
+            "cit-mem-miketz-5674-05-s01-01",
+            "cit-mem-miketz-5674-05-s01-02"
+          ]
         }
       ]
     }
@@ -442,7 +457,8 @@
           187
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "ונתחרטנו מעונותינו וזהו דרך הלצה. כי פירוש ויעשו כן שהסכימו לעשות דברו. לפי שהיו דבריו על נכון. אבל כשאמר שלחו מכם"
     },
     {
       "citation_id": "cit-cue-miketz-5674-05-s01-129",
@@ -707,7 +723,14 @@
         "Genesis 42:17",
         "Genesis 42:17-18"
       ],
-      "one_line_note_he": "השפתי כהן מביא מהזוהר ששלשת ימי המשמר היו מידה כנגד שלשת ימי הכאב בשכם למירוק מעשיהם"
+      "one_line_note_he": "השפתי כהן מביא מהזוהר ששלשת ימי המשמר היו מידה כנגד שלשת ימי הכאב בשכם למירוק מעשיהם",
+      "scope": "source",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Genesis 42:17",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-miketz-5674-05-02",
@@ -747,8 +770,96 @@
       "shared_anchors": [
         "Genesis 42:17"
       ],
-      "one_line_note_he": "במדרשי אסתר מקביל בין שלשת ימי המשמר של השבטים ליונה ולאסתר שביום השלישי באה החיות"
+      "one_line_note_he": "במדרשי אסתר מקביל בין שלשת ימי המשמר של השבטים ליונה ולאסתר שביום השלישי באה החיות",
+      "scope": "source",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "chazal_piyyut_midrash",
+      "canonical_source_ref": "Genesis 42:17",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-miketz-5674-05-s01-pri-tzaddik-vayigash-1",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "ויאסוף אותם אל משמר שלשת",
+      "target_work": {
+        "sefer_he": "פרי צדיק",
+        "author_he": "רבי צדוק הכהן מלובלין",
+        "intellectual_stream": "izhbitz_radzin_lublin",
+        "stream_label_he": "איזביצא–ראדזין–לובלין",
+        "reliability": "primary",
+        "court_id": "lublin_kozhnitz"
+      },
+      "display_ref_he": "פרי צדיק, בראשית, ויגש אות י״ג",
+      "sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
+      "sefaria_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "וירא יוסף את אחיו ויכירם ויתנכר אליהם, יש לומר שמפני שעלה על דעתו פן יכירוהו אחיו שהיו קדושי עליון על ידי הזיו מאור פניו שלו, ועל זה התגבר שהטמין והסתיר את המאור פנים שלו בקרבו שלא יכירוהו.",
+      "relationship_type": "parallel_synthesis",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "רבי צדוק הכהן מלובלין מבאר ש'ויתנכר אליהם' היינו פעולה פנימית של הטמנת זיו הקדושה שבעצם פניו, כי לפני אחים קדושי עליון נדרשה התגברות מיוחדת להעלים את מאור צדקתו.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-miketz-5674-05-s01-pri-tzaddik-vayigash-1",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון."
+      },
+      "guiding_question_he": "מהו פירוש 'ויתנכר אליהם' לפי הפרי צדיק ומדוע נצרכה התגברות להסתיר את מאור פניו?",
+      "one_line_note_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5674-05-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "ויאסוף אותם אל משמר שלשת",
+      "title_he": "מירוק השבטים בשלשת ימי המשמר והארת שבת וחנוכה הפותחת עינים לתשובה",
+      "synthesis_he": "מדרשי מגילת אסתר: במדרשי אסתר מקביל בין שלשת ימי המשמר של השבטים ליונה ולאסתר שביום השלישי באה החיות · שפתי כהן על התורה, בראשית מ״ב:י״ז:א׳: השפתי כהן מביא מהזוהר ששלשת ימי המשמר היו מידה כנגד שלשת ימי הכאב בשכם למירוק מעשיהם · פרי צדיק, בראשית, ויגש אות י״ג: הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "מדרשי מגילת אסתר",
+          "sefaria_ref": "Otzaria:מדרשי מגילת אסתר#152",
+          "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/MoreBooks/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%AA%D7%A0%D7%9A/%D7%93%D7%A8%D7%A9%D7%95%D7%AA%20%D7%95%D7%93%D7%A8%D7%95%D7%A9%D7%99%D7%9D/%D7%9E%D7%93%D7%A8%D7%A9%D7%99%20%D7%9E%D7%92%D7%99%D7%9C%D7%AA%20%D7%90%D7%A1%D7%AA%D7%A8.txt",
+          "excerpt_he": "השבטים נאמר בהן (בראשית מב יז) \"ויאסוף אותם אל משמר שלשת ימים\". יונה שנאמר (יונה ב א) \"ויהי יונה במעי הדג שלשה ימים ושלשה לילות\". והמתים אינם חיים אלא",
+          "note_he": "במדרשי אסתר מקביל בין שלשת ימי המשמר של השבטים ליונה ולאסתר שביום השלישי באה החיות"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפתי כהן על התורה, בראשית מ״ב:י״ז:א׳",
+          "sefaria_ref": "Siftei Kohen on Torah, Genesis 42:17:1",
+          "source_url": "https://www.sefaria.org/Siftei_Kohen_on_Torah%2C_Genesis_42.17.1",
+          "excerpt_he": "ויאסוף אותם אל משמר. בזוהר ז\"ל א\"ר אלעזר הני תלתא יומין אמאי אלא הרי תלתא יומין לקבל תלתא יומין דשכם דכתיב ויהי ביום השלישי בהיותם כואבים, ת\"ח מה כתיב ביה",
+          "note_he": "השפתי כהן מביא מהזוהר ששלשת ימי המשמר היו מידה כנגד שלשת ימי הכאב בשכם למירוק מעשיהם"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "פרי צדיק, בראשית, ויגש אות י״ג",
+          "sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
+          "source_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
+          "excerpt_he": "וירא יוסף את אחיו ויכירם ויתנכר אליהם, יש לומר שמפני שעלה על דעתו פן יכירוהו אחיו שהיו קדושי עליון על ידי הזיו מאור פניו שלו, ועל זה התגבר שהטמין והסתיר את",
+          "note_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון."
+        }
+      ]
+    }
+  ]
 }

@@ -163,13 +163,21 @@
             "checksum_3cons": "ויה"
           },
           "role_marginals": {
-            "opening": 0.1466,
-            "kushya": 0.821,
+            "opening": 0.1472,
+            "kushya": 0.8202,
             "mashal": 0.0079,
-            "yesod": 0.01,
+            "yesod": 0.0101,
             "tirutz": 0.011,
             "avodah": 0.0036
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5673-01-01"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5673-01-02",
+            "cit-vayechi-5673-01-03",
+            "cit-cue-vayechi-5673-01-s02-066"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -378,7 +386,11 @@
             "yesod": 0.206,
             "tirutz": 0.0296,
             "avodah": 0.0028
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayechi-5673-01-04",
+            "cit-cue-vayechi-5673-01-s03-068"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -410,7 +422,11 @@
             "tirutz": 0.1054,
             "avodah": 0.0115
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-iv-vayechi-5673-01-s03-01",
+            "cit-cue-vayechi-5673-01-s03-069"
+          ]
         }
       ]
     },
@@ -571,7 +587,15 @@
               3
             ],
             "checksum_3cons": "אךי"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayechi-5673-01-13",
+            "cit-cue-vayechi-5673-01-s04-071",
+            "cit-iv-vayechi-5673-01-s04-01",
+            "cit-cue-vayechi-5673-01-s04-072",
+            "cit-vayechi-5673-01-15",
+            "cit-vayechi-5673-01-05"
+          ]
         }
       ]
     },
@@ -720,7 +744,10 @@
             "tirutz": 0.0545,
             "avodah": 0.0032
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5673-01-24"
+          ]
         }
       ]
     },
@@ -859,7 +886,29 @@
             "tirutz": 0.5261,
             "avodah": 0.0188
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_parallel_ids": [
+            "par-pp-vayechi-5673-01-s06-maharal-gevurot-hashem",
+            "par-pp-vayechi-5673-01-s06-avnei-nezer-yd-talmud"
+          ],
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5673-01-s06-074",
+            "cit-cue-vayechi-5673-01-s06-075",
+            "cit-vayechi-5673-01-16",
+            "cit-vayechi-5673-01-17"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5673-01-s06-677"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5673-01-s06-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: סדר השתלשלות התורה מאבות לשבטים לשבעים נפש ולששים רבוא",
+          "target_seg_index": 5
         }
       ]
     },
@@ -984,7 +1033,20 @@
             "tirutz": 0.4809,
             "avodah": 0.0348
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5673-01-s07-02",
+            "cit-mem-vayechi-5673-01-s07-01",
+            "cit-vayechi-5673-01-06"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5673-01-s07-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שני מיני",
+          "explanation_he": "סימון המבנה בקטע זה: הקבלת שמים וארץ למוח ולב כנגד שתי טומאות מצרים."
         }
       ]
     },
@@ -1061,7 +1123,23 @@
             "tirutz": 0.6737,
             "avodah": 0.0724
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-iv-vayechi-5673-01-s08-01",
+            "cit-mem-vayechi-5673-01-s08-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5673-01-s08-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5673-01-s08-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ז׳: הקבלת שמים וארץ למוח ולב כנגד שתי טומאות מצרים",
+          "target_seg_index": 7
         }
       ]
     },
@@ -1144,7 +1222,29 @@
             "tirutz": 0.8096,
             "avodah": 0.0341
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5673-01-20",
+            "cit-vayechi-5673-01-21"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5673-01-s09-157"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5673-01-s09-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שני מיני",
+          "explanation_he": "סימון המבנה בקטע זה: יישוב לשון ויחי בארץ מצרים והוספת רש״י על השעבוד הרוחני."
+        },
+        {
+          "note_id": "bn-vayechi-5673-01-s09-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: סדר השתלשלות התורה מאבות לשבטים לשבעים נפש ולששים רבוא",
+          "target_seg_index": 5
         }
       ]
     },
@@ -1222,10 +1322,26 @@
             "kushya": 0.0215,
             "mashal": 0.0205,
             "yesod": 0.041,
-            "tirutz": 0.6223,
-            "avodah": 0.294
+            "tirutz": 0.6222,
+            "avodah": 0.2941
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5673-01-s10-078",
+            "cit-mem-vayechi-5673-01-s10-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5673-01-s10-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5673-01-s10-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ז׳: הקבלת שמים וארץ למוח ולב כנגד שתי טומאות מצרים",
+          "target_seg_index": 7
         }
       ]
     },
@@ -1358,7 +1474,22 @@
             "tirutz": 0.5317,
             "avodah": 0.3954
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5673-01-22"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5673-01-s11-15"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5673-01-s11-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ז׳: הקבלת שמים וארץ למוח ולב כנגד שתי טומאות מצרים",
+          "target_seg_index": 7
         }
       ]
     },
@@ -1448,7 +1579,31 @@
             "yesod": 0.0428,
             "tirutz": 0.2935,
             "avodah": 0.5976
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayechi-5673-01-23"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5673-01-s12-123"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5673-01-s12-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (דעת)",
+          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
+          "root_ref": "Tanya, Likutei Amarim 3",
+          "root_display_he": "תניא ליקוטי אמרים פרק ג",
+          "musag_id": "daat"
+        },
+        {
+          "note_id": "bn-vayechi-5673-01-s12-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: סדר השתלשלות התורה מאבות לשבטים לשבעים נפש ולששים רבוא",
+          "target_seg_index": 5
         }
       ]
     }
@@ -1510,7 +1665,8 @@
       "source_license_url": "https://www.sefaria.org/Genesis_47.28",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_47.28",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "שְׁבַ֥ע עֶשְׂרֵ֖ה שָׁנָ֑ה וַיְהִ֤י יְמֵֽי־יַעֲקֹב֙ שְׁנֵ֣י חַיָּ֔יו שֶׁ֣בַע שָׁנִ֔ים וְאַרְבָּעִ֥ים וּמְאַ֖ת"
     },
     {
       "citation_id": "cit-vayechi-5673-01-03",
@@ -2034,7 +2190,8 @@
           310
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וּבְצֵל יָדִי כִּסִּיתִיךָ לִנְטֹעַ שָׁמַיִם וְלִיסוֹד אָרֶץ. הַשָּׁמַיִם לָא כְּתִיב אֶלָּא שָׁמָיִם"
     },
     {
       "citation_id": "cit-iv-vayechi-5673-01-s04-01",
@@ -2115,7 +2272,8 @@
         }
       ],
       "angle_id": "ang-5ddd16d3",
-      "angle_label_he": "מדרש שיעקב בורא עולמות וביאורו על פי דברי הזוהר הקדוש"
+      "angle_label_he": "מדרש שיעקב בורא עולמות וביאורו על פי דברי הזוהר הקדוש",
+      "ellipsis_tail_he": "וּבְצֵ֥ל יָדִ֖י כִּסִּיתִ֑יךָ לִנְטֹ֤עַ שָׁמַ֙יִם֙ וְלִיסֹ֣ד אָ֔רֶץ וְלֵאמֹ֥ר לְצִיּ֖וֹן עַמִּי־אָֽתָּה׃ {ס}"
     },
     {
       "citation_id": "cit-cue-vayechi-5673-01-s04-072",
@@ -2743,7 +2901,8 @@
       "source_license_url": "https://www.sefaria.org/Ezekiel_18.6",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ezekiel_18.6",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "בֵּ֣ית יִשְׂרָאֵ֑ל וְאֶת־אֵ֤שֶׁת רֵעֵ֙הוּ֙ לֹ֣א טִמֵּ֔א וְאֶל־אִשָּׁ֥ה נִדָּ֖ה לֹ֥א יִקְרָֽב׃"
     },
     {
       "citation_id": "cit-iv-vayechi-5673-01-s08-01",
@@ -2803,7 +2962,8 @@
           "exact_text": "ישראל אביכם"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "רְאוּבֵן֙ בְּכֹ֣רִי אַ֔תָּה כֹּחִ֖י וְרֵאשִׁ֣ית אוֹנִ֑י יֶ֥תֶר שְׂאֵ֖ת וְיֶ֥תֶר עָֽז׃"
     },
     {
       "citation_id": "cit-mem-vayechi-5673-01-s08-01",
@@ -3301,8 +3461,260 @@
         "Bereshit Rabbah 96:1",
         "Genesis 47:28"
       ],
-      "guiding_question_he": "כיצד מסביר שפת אמת ויחי תרל״ט את הסתרת נקודת החיות של יעקב בתוך גלות מצרים?"
+      "guiding_question_he": "כיצד מסביר שפת אמת ויחי תרל״ט את הסתרת נקודת החיות של יעקב בתוך גלות מצרים?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Bereshit Rabbah 96:1",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-vayechi-5673-01-s06-maharal-gevurot-hashem",
+      "tier": "iyun",
+      "seg_index": 6,
+      "dibur_hamatchil_he": "והנה במדרש הובא בפיוט יום",
+      "target_work": {
+        "sefer_he": "גבורות ה׳",
+        "author_he": "מהר״ל מפראג",
+        "intellectual_stream": "maharal",
+        "stream_label_he": "מהר״ל מפראג",
+        "reliability": "primary"
+      },
+      "display_ref_he": "גבורות ה׳ למהר״ל, פרק ג׳",
+      "sefaria_ref": "Gevurot Hashem 3:2",
+      "sefaria_url": "https://www.sefaria.org/Gevurot_Hashem.3.2",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "שהיו ישראל במצרים כמו שנבלע העובר בבטן אמו, כי כן היו ישראל במצרים כמו העובר שמתהוה בבטן אמו ולבסוף יוצא כאשר נשלם הוייתו, וכור הברזל מברר את הכסף מן הסיגים עד שנעשו אומה שלמה.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "maharal_shelah_ramchal",
+      "scope": "segment",
+      "footnote_he": "המהר״ל בגבורות ה׳ מבאר את כפילות המשלים של גלות מצרים – 'כור הברזל' המצרף ומזקק את הפסולת, ו'עובר בבטן אמו' המתהווה בהעלם עד גמר צורתו בלידת הגאולה.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5673-01-s06-maharal-gevurot-hashem",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים."
+      },
+      "guiding_question_he": "מה משלימים שני המשלים של כור הברזל ועובר במעי אמו בביאור מהות גלות מצרים לפי המהר״ל?",
+      "one_line_note_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים.",
+      "also_in_anthology": [
+        "ילקוט שמעוני ואתחנן רמז תתכ״ז"
+      ],
+      "blueprint_step_ids": [
+        "p6-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-vayechi-5673-01-s06-avnei-nezer-yd-talmud",
+      "tier": "iyun",
+      "seg_index": 6,
+      "dibur_hamatchil_he": "והנה במדרש הובא בפיוט יום",
+      "target_work": {
+        "sefer_he": "אגלי טל",
+        "author_he": "רבי אברהם בורנשטיין מסוכטשוב (בעל האבני נזר)",
+        "intellectual_stream": "sochatchov_avnei_nezer",
+        "stream_label_he": "בית סוכטשוב – אבני נזר",
+        "reliability": "primary",
+        "court_id": "sochatchov"
+      },
+      "display_ref_he": "אגלי טל, הקדמה (גדרי לימוד תורה לשמה)",
+      "sefaria_ref": "Otzaria:אגלי טל#1",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "עיקר מצות תלמוד תורה לשמה הוא שישמח ויתענג בלימודו, ואז דברי התורה נבלעים בדמו ונעשה האדם עצמו מאוחד עם התורה מן הכח אל הפועל.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "הקדמת האגלי טל המפורסמת של אביו היא אבן הפינה בשיטת סוכטשוב: השמחה והתענוג בלימוד התורה ובמצוות אינם תוספת חיצונית אלא הכלי המוציא את האדם מן הכח אל הפועל ומדביק את פנימיותו בקדושה.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5673-01-s06-avnei-nezer-yd-talmud",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "יסוד הקדמת האגלי טל בעניין השמחה והתענוג בתורה כהוצאה מן הכח אל הפועל."
+      },
+      "source_url": "https://github.com/Sivan22/otzaria-library",
+      "guiding_question_he": "כיצד משמש יסוד השמחה בלימוד התורה בהקדמת האגלי טל כמפתח להוצאת כוחות הנפש מן הכח אל הפועל?",
+      "one_line_note_he": "יסוד הקדמת האגלי טל בעניין השמחה והתענוג בתורה כהוצאה מן הכח אל הפועל.",
+      "blueprint_step_ids": [
+        "p6-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vayechi-5673-01-s06-677",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 677,
+        "char_end": 681,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 3:5",
+      "target_maamar_id": "vayechi-5673-01",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.3.1-12",
+      "target_excerpt_he": "אך יש לומר אעפ\"י מה ששמעתי מכ\"ק אבי אדמו\"ר זצללה\"ה שאבות נקראים שרשי התורה, ע\"כ ת\"ד הצריך לענינינו, ויש לומר שכך הי' הסדר של השתלשלות התורה לזה העולם, בראשונה האבות הי' שרשים ואח\"כ י\"ב",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "סדר השתלשלות התורה מאבות לשבטים לשבעים נפש ולששים רבוא",
+      "target_summary_he": "סדר השתלשלות התורה מאבות לשבטים לשבעים נפש ולששים רבוא"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5673-01-s08-0",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 3:7",
+      "target_maamar_id": "vayechi-5673-01",
+      "target_seg_index": 7,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ז׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.3.1-12",
+      "target_excerpt_he": "והנה לעומת שמים וארץ הוא באדם מוח ולב וכבר דברנו מזה, וע\"כ יעק\"א במצרים בשמים וארץ דאתעבידו מרזין וחידושין דאורייתא האיר למיח ולב של ישראל שהיו אז, והניח גם הארה לזרעו אחריו, כי השמים",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.847,
+      "target_step_he": "הקבלת שמים וארץ למוח ולב כנגד שתי טומאות מצרים",
+      "target_summary_he": "הקבלת שמים וארץ למוח ולב כנגד שתי טומאות מצרים"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5673-01-s09-157",
+      "seg_index": 9,
+      "source_anchor": {
+        "char_start": 157,
+        "char_end": 161,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 3:5",
+      "target_maamar_id": "vayechi-5673-01",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.3.1-12",
+      "target_excerpt_he": "אך יש לומר אעפ\"י מה ששמעתי מכ\"ק אבי אדמו\"ר זצללה\"ה שאבות נקראים שרשי התורה, ע\"כ ת\"ד הצריך לענינינו, ויש לומר שכך הי' הסדר של השתלשלות התורה לזה העולם, בראשונה האבות הי' שרשים ואח\"כ י\"ב",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "סדר השתלשלות התורה מאבות לשבטים לשבעים נפש ולששים רבוא",
+      "target_summary_he": "סדר השתלשלות התורה מאבות לשבטים לשבעים נפש ולששים רבוא"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5673-01-s10-0",
+      "seg_index": 10,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 3:7",
+      "target_maamar_id": "vayechi-5673-01",
+      "target_seg_index": 7,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ז׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.3.1-12",
+      "target_excerpt_he": "והנה לעומת שמים וארץ הוא באדם מוח ולב וכבר דברנו מזה, וע\"כ יעק\"א במצרים בשמים וארץ דאתעבידו מרזין וחידושין דאורייתא האיר למיח ולב של ישראל שהיו אז, והניח גם הארה לזרעו אחריו, כי השמים",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "הקבלת שמים וארץ למוח ולב כנגד שתי טומאות מצרים",
+      "target_summary_he": "הקבלת שמים וארץ למוח ולב כנגד שתי טומאות מצרים"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5673-01-s11-15",
+      "seg_index": 11,
+      "source_anchor": {
+        "char_start": 15,
+        "char_end": 19,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 3:7",
+      "target_maamar_id": "vayechi-5673-01",
+      "target_seg_index": 7,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ז׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.3.1-12",
+      "target_excerpt_he": "והנה לעומת שמים וארץ הוא באדם מוח ולב וכבר דברנו מזה, וע\"כ יעק\"א במצרים בשמים וארץ דאתעבידו מרזין וחידושין דאורייתא האיר למיח ולב של ישראל שהיו אז, והניח גם הארה לזרעו אחריו, כי השמים",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "הקבלת שמים וארץ למוח ולב כנגד שתי טומאות מצרים",
+      "target_summary_he": "הקבלת שמים וארץ למוח ולב כנגד שתי טומאות מצרים"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5673-01-s12-123",
+      "seg_index": 12,
+      "source_anchor": {
+        "char_start": 123,
+        "char_end": 127,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 3:5",
+      "target_maamar_id": "vayechi-5673-01",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.3.1-12",
+      "target_excerpt_he": "אך יש לומר אעפ\"י מה ששמעתי מכ\"ק אבי אדמו\"ר זצללה\"ה שאבות נקראים שרשי התורה, ע\"כ ת\"ד הצריך לענינינו, ויש לומר שכך הי' הסדר של השתלשלות התורה לזה העולם, בראשונה האבות הי' שרשים ואח\"כ י\"ב",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "סדר השתלשלות התורה מאבות לשבטים לשבעים נפש ולששים רבוא",
+      "target_summary_he": "סדר השתלשלות התורה מאבות לשבטים לשבעים נפש ולששים רבוא"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayechi-5673-01-s06",
+      "seg_index": 6,
+      "blueprint_step_id": "p6-m1",
+      "dibur_hamatchil_he": "והנה במדרש הובא בפיוט יום",
+      "title_he": "סירוב התורה לאבות וזכיית יעקב בשלוות שבע עשרה שנה במצרים",
+      "synthesis_he": "גבורות ה׳ למהר״ל, פרק ג׳: ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים. · אגלי טל, הקדמה (גדרי לימוד תורה לשמה): יסוד הקדמת האגלי טל בעניין השמחה והתענוג בתורה כהוצאה מן הכח אל הפועל.",
+      "steps": [
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "גבורות ה׳ למהר״ל, פרק ג׳",
+          "sefaria_ref": "Gevurot Hashem 3:2",
+          "source_url": "https://www.sefaria.org/Gevurot_Hashem.3.2",
+          "excerpt_he": "שהיו ישראל במצרים כמו שנבלע העובר בבטן אמו, כי כן היו ישראל במצרים כמו העובר שמתהוה בבטן אמו ולבסוף יוצא כאשר נשלם הוייתו, וכור הברזל מברר את הכסף מן",
+          "note_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "אגלי טל, הקדמה (גדרי לימוד תורה לשמה)",
+          "sefaria_ref": "Otzaria:אגלי טל#1",
+          "source_url": "https://github.com/Sivan22/otzaria-library",
+          "excerpt_he": "עיקר מצות תלמוד תורה לשמה הוא שישמח ויתענג בלימודו, ואז דברי התורה נבלעים בדמו ונעשה האדם עצמו מאוחד עם התורה מן הכח אל הפועל.",
+          "note_he": "יסוד הקדמת האגלי טל בעניין השמחה והתענוג בתורה כהוצאה מן הכח אל הפועל."
+        }
+      ]
+    }
+  ]
 }

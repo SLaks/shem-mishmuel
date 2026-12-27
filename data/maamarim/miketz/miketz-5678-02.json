@@ -134,13 +134,23 @@
             "checksum_3cons": "שבע"
           },
           "role_marginals": {
-            "opening": 0.0972,
-            "kushya": 0.8224,
-            "mashal": 0.0282,
-            "yesod": 0.023,
-            "tirutz": 0.0188,
-            "avodah": 0.0103
-          }
+            "opening": 0.0723,
+            "kushya": 0.8679,
+            "mashal": 0.021,
+            "yesod": 0.0171,
+            "tirutz": 0.014,
+            "avodah": 0.0077
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5678-02-01"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-miketz-5678-02-s01-01",
+            "cit-miketz-5678-02-01",
+            "cit-iv-miketz-5678-02-s01-02",
+            "cit-iv-miketz-5678-02-s01-01",
+            "cit-cue-miketz-5678-02-s01-219"
+          ]
         }
       ]
     },
@@ -390,14 +400,21 @@
             "checksum_3cons": "ונר"
           },
           "role_marginals": {
-            "opening": 0.0041,
-            "kushya": 0.2601,
-            "mashal": 0.0965,
-            "yesod": 0.6012,
+            "opening": 0.0039,
+            "kushya": 0.2526,
+            "mashal": 0.0975,
+            "yesod": 0.6085,
             "tirutz": 0.0322,
-            "avodah": 0.0059
+            "avodah": 0.0053
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5678-02-s02-05",
+            "cit-miketz-5678-02-13"
+          ],
+          "linked_self_ref_ids": [
+            "sref-miketz-5678-02-s02-320"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -425,11 +442,22 @@
             "opening": 0.0028,
             "kushya": 0.0481,
             "mashal": 0.0947,
-            "yesod": 0.6854,
-            "tirutz": 0.1556,
+            "yesod": 0.6844,
+            "tirutz": 0.1564,
             "avodah": 0.0135
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-iv-miketz-5678-02-s02-01",
+            "cit-miketz-5678-02-14",
+            "cit-mem-miketz-5678-02-s02-01",
+            "cit-miketz-5678-02-15",
+            "cit-mem-miketz-5678-02-s02-02",
+            "cit-mem-miketz-5678-02-s02-03",
+            "cit-miketz-5678-02-17",
+            "cit-cue-miketz-5678-02-s02-220",
+            "cit-iv-miketz-5678-02-s02-02"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -468,7 +496,10 @@
             ],
             "checksum_3cons": "ויל"
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5678-02-s02-04"
+          ]
         }
       ]
     },
@@ -601,7 +632,8 @@
           64,
           98
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5678-02-01",
@@ -853,7 +885,8 @@
       ],
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_41.27.1",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "כִּי הוּא כְּגַן ה' (בראשית י\"ג:י'), הִזְכִּיר תְּחִלָּה פִּתְרוֹן הָרָעוֹת, כִּי הוּא הַחִדּוּשׁ וְתוֹעֶלֶת"
     },
     {
       "citation_id": "cit-mem-miketz-5678-02-s02-05",
@@ -911,7 +944,8 @@
         ]
       ],
       "angle_id": "ang-4d629ee1",
-      "angle_label_he": "תירוץ טעות החרטומים בהיעדר הדעת המבדילה משורשי הקדושה"
+      "angle_label_he": "תירוץ טעות החרטומים בהיעדר הדעת המבדילה משורשי הקדושה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5678-02-13",
@@ -1457,7 +1491,7 @@
       "source_version_url": "https://www.sefaria.org/Bamidbar_Rabbah_10.1",
       "angle_id": "ang-5317cb13",
       "angle_label_he": "ביאור חריש וקציר במידות יהודה ויוסף וחיבורם כמקור השובע",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-iv-miketz-5678-02-s02-02",
@@ -1615,7 +1649,15 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_2.12",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_2.12",
-      "guiding_question_he": "מדוע נאמרה לשון אחדות בפתרון הפרות והשבלים הטובות ולא ברעות?"
+      "guiding_question_he": "מדוע נאמרה לשון אחדות בפתרון הפרות והשבלים הטובות ולא ברעות?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "self_ref_id": "sref-miketz-5678-02-s02-320",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
   "theme_memberships": [],

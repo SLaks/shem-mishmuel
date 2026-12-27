@@ -368,7 +368,23 @@
             "yesod": 0.2853,
             "tirutz": 0.0496,
             "avodah": 0.0271
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5674-03-01",
+            "par-vayeshev-5674-03-02",
+            "par-vayeshev-5674-03-03"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5674-01-s13-01",
+            "cit-vayeshev-5674-01-s13-02",
+            "cit-vayeshev-5674-01-s13-03",
+            "cit-vayeshev-5674-01-s13-04",
+            "cit-vayeshev-5674-01-s13-05",
+            "cit-iv-vayeshev-5674-03-s01-01"
+          ],
+          "sugya_dossier_ids": [
+            "dos-12d80cffcf"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -400,7 +416,10 @@
             "tirutz": 0.0439,
             "avodah": 0.0145
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayeshev-5674-03-s01-01"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -432,7 +451,10 @@
             "tirutz": 0.1669,
             "avodah": 0.0147
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5674-01-s13-06"
+          ]
         },
         {
           "step_id": "p1-m4",
@@ -464,7 +486,28 @@
             "tirutz": 0.6863,
             "avodah": 0.094
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5674-01-s13-07",
+            "cit-cue-vayeshev-5674-03-s01-109",
+            "cit-vayeshev-5674-01-s13-09",
+            "cit-vayeshev-5674-01-s13-10",
+            "cit-ob-vayeshev-5674-03-s01-01",
+            "cit-vayeshev-5674-01-s13-12",
+            "cit-vayeshev-5674-01-s13-13",
+            "cit-mem-vayeshev-5674-03-s01-02"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5674-03-s01-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "צדיק יסוד עולם",
+          "explanation_he": "מדת היסוד (בחינת יוסף הצדיק) המקשרת בין המדות העליונות לכנסת ישראל וממשיכה שפע וברכה.",
+          "root_ref": "Zohar 1:180a",
+          "root_display_he": "זוהר ח״א ק״פ ע״א",
+          "musag_id": "yesod"
         }
       ]
     }
@@ -586,7 +629,8 @@
       ],
       "angle_id": "ang-83b0e1db",
       "angle_label_he": "חיבור שמים וארץ במדת יוסף ובשבת כהיפוך הסתרת הפנים",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וְאַחַ֤ד עָשָׂר֙ כּֽוֹכָבִ֔ים מִֽשְׁתַּחֲוִ֖ים לִֽי׃"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s13-03",
@@ -1143,7 +1187,8 @@
       ],
       "angle_id": "ang-9f42907d",
       "angle_label_he": "חיבור שמים וארץ במדת יוסף ובשבת כהיפוך הסתרת הפנים",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "פָּנַי֙ בַּיּ֣וֹם הַה֔וּא עַ֥ל כׇּל־הָרָעָ֖ה אֲשֶׁ֣ר עָשָׂ֑ה כִּ֣י פָנָ֔ה אֶל־אֱלֹהִ֖ים אֲחֵרִֽים׃"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s13-10",
@@ -1278,7 +1323,8 @@
           497,
           530
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s13-12",
@@ -1445,7 +1491,8 @@
           254,
           274
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [
@@ -1485,7 +1532,15 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_12.13-17",
       "one_line_note_he": "במאמר מקץ מבאר הרבי מדוע יעקב לא שמר שבת בבית לבן עד שובו לארץ ישראל, מפני שהשבת תלויה בשלימות וחיבור שמים וארץ שבחיבור ",
-      "target_maamar_id": "miketz-5681-02"
+      "target_maamar_id": "miketz-5681-02",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-12d80cffcf"
     },
     {
       "parallel_id": "par-vayeshev-5674-03-02",
@@ -1522,7 +1577,14 @@
       "source_license_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah,_Miketz_7.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah,_Miketz_7.2",
-      "one_line_note_he": "הבית יעקב מפרש את חלום האלומות כסוד הקטורת והכוחות הטמונים באדם בשורשו, ואת חלום השמש והירח כאור הברור והגלוי, ומדגיש כי טעות יוסף בתחילה היתה שלא הסתיר תקיפות זו."
+      "one_line_note_he": "הבית יעקב מפרש את חלום האלומות כסוד הקטורת והכוחות הטמונים באדם בשורשו, ואת חלום השמש והירח כאור הברור והגלוי, ומדגיש כי טעות יוסף בתחילה היתה שלא הסתיר תקיפות זו.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-12d80cffcf"
     },
     {
       "parallel_id": "par-vayeshev-5674-03-03",
@@ -1558,8 +1620,56 @@
       "source_license_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Vayetzei_6.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Vayetzei_6.2",
-      "one_line_note_he": "המקור במדרש תנחומא המבחין בין חלומות הרשעים לחלומות הצדיקים שהם בשמים ובארץ."
+      "one_line_note_he": "המקור במדרש תנחומא המבחין בין חלומות הרשעים לחלומות הצדיקים שהם בשמים ובארץ.",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "chazal_piyyut_midrash",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-12d80cffcf"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5674-03-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "ענין שני החלומות שהי' ליוסף,",
+      "title_he": "חיבור שמים וארץ במדת יוסף ובשבת כהיפוך הסתרת הפנים",
+      "synthesis_he": "מדרש תנחומא (בובר), ויצא ו׳:ב׳: המקור במדרש תנחומא המבחין בין חלומות הרשעים לחלומות הצדיקים שהם בשמים ובארץ. · בית יעקב על התורה, מקץ ז׳:ב׳: הבית יעקב מפרש את חלום האלומות כסוד הקטורת והכוחות הטמונים באדם בשורשו, ואת חלום השמש והירח · שם משמואל, מקץ תרפ\"א: במאמר מקץ מבאר הרבי מדוע יעקב לא שמר שבת בבית לבן עד שובו לארץ ישראל, מפני שהשבת תלויה בשלימות",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "מדרש תנחומא (בובר), ויצא ו׳:ב׳",
+          "sefaria_ref": "Midrash Tanchuma Buber, Vayetzei 6:2",
+          "source_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Vayetzei_6.2",
+          "excerpt_he": "ילמדנו עוד רבינו מה בין חלומות הצדיקים לחלומות הרשעים, חלומות הרשעים לא בשמים ולא בארץ, שנאמר ופרעה חולם והנה עומד על היאור (בראשית מא א). וכך נבוכדנצר",
+          "note_he": "המקור במדרש תנחומא המבחין בין חלומות הרשעים לחלומות הצדיקים שהם בשמים ובארץ."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "בית יעקב על התורה, מקץ ז׳:ב׳",
+          "sefaria_ref": "Beit Yaakov on Torah, Miketz 7:2",
+          "source_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah,_Miketz_7.2",
+          "excerpt_he": "וזה היה טעות יוסף הצדיק מתחלה שראה בחלומו הראשון (וישב לז) והנה אנחנו מאלמים אלמים, זה מרמז על קטורת קטירו דכלא. ובחלום השני ראה (שם) והנה השמש וגו'",
+          "note_he": "הבית יעקב מפרש את חלום האלומות כסוד הקטורת והכוחות הטמונים באדם בשורשו, ואת חלום השמש והירח כאור הברור והגלוי, ומדגיש כי טעות יוסף בתחילה היתה שלא הסתיר תקיפות זו."
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, מקץ תרפ\"א",
+          "sefaria_ref": "Shem MiShmuel, Miketz 12:13-17",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_12.13-17",
+          "excerpt_he": "...ונראה דהנה שבת היא שלימת כל הבריאה ע\"כ נמי שמירת שבת תלוי' בשלימת השומרים אותו, וע\"כ יעקב בבית לבן שעוד לא נשלמו הי\"ב שבטים ולא היתה קהילת יעקב בשלימות",
+          "note_he": "במאמר מקץ מבאר הרבי מדוע יעקב לא שמר שבת בבית לבן עד שובו לארץ ישראל, מפני שהשבת תלויה בשלימות וחיבור שמים וארץ שבחיבור"
+        }
+      ],
+      "sugya_dossier_id": "dos-12d80cffcf",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת וישב תרע\"א אות א׳"
+    }
+  ]
 }

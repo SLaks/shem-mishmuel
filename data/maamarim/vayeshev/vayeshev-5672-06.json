@@ -275,13 +275,19 @@
             "checksum_3cons": "וימ"
           },
           "role_marginals": {
-            "opening": 0.5782,
-            "kushya": 0.2398,
-            "mashal": 0.0539,
-            "yesod": 0.0551,
-            "tirutz": 0.0482,
-            "avodah": 0.0248
-          }
+            "opening": 0.5947,
+            "kushya": 0.1939,
+            "mashal": 0.0639,
+            "yesod": 0.0639,
+            "tirutz": 0.0542,
+            "avodah": 0.0295
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5672-06-01"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5672-01-s15-01"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -306,13 +312,19 @@
             "checksum_3cons": "וזה"
           },
           "role_marginals": {
-            "opening": 0.0215,
-            "kushya": 0.5404,
-            "mashal": 0.124,
-            "yesod": 0.2409,
-            "tirutz": 0.0543,
-            "avodah": 0.0189
-          }
+            "opening": 0.0267,
+            "kushya": 0.4665,
+            "mashal": 0.1435,
+            "yesod": 0.2772,
+            "tirutz": 0.0625,
+            "avodah": 0.0236
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5672-01-s15-03"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5672-06-s01-374"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -337,14 +349,17 @@
             "checksum_3cons": "והר"
           },
           "role_marginals": {
-            "opening": 0.0063,
-            "kushya": 0.0491,
-            "mashal": 0.1005,
-            "yesod": 0.2957,
-            "tirutz": 0.531,
-            "avodah": 0.0173
+            "opening": 0.0064,
+            "kushya": 0.0487,
+            "mashal": 0.0973,
+            "yesod": 0.2865,
+            "tirutz": 0.5419,
+            "avodah": 0.0191
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5672-01-s15-05"
+          ]
         },
         {
           "step_id": "p1-m4",
@@ -370,11 +385,11 @@
           },
           "role_marginals": {
             "opening": 0.0097,
-            "kushya": 0.0369,
-            "mashal": 0.0328,
-            "yesod": 0.2355,
-            "tirutz": 0.5103,
-            "avodah": 0.1747
+            "kushya": 0.0371,
+            "mashal": 0.0327,
+            "yesod": 0.2346,
+            "tirutz": 0.509,
+            "avodah": 0.1769
           },
           "hinge_span": {
             "word_range": [
@@ -383,7 +398,12 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5672-01-s15-06",
+            "cit-mem-vayeshev-5672-06-s01-01",
+            "cit-vayeshev-5672-01-s15-08"
+          ]
         }
       ]
     }
@@ -683,7 +703,8 @@
           50,
           67
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s15-08",
@@ -781,7 +802,13 @@
       "source_license_url": "https://www.sefaria.org/Agra_DeKala,_Chukat_50",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Agra_DeKala,_Chukat_50",
-      "guiding_question_he": "כיצד פוגשת הבחנת האגרא דכלה בשם האלשיך בין מיאון בלא טעם לבין מתן טעם את ביאור הטעמים של השם משמואל בתיבת וימאן?"
+      "guiding_question_he": "כיצד פוגשת הבחנת האגרא דכלה בשם האלשיך בין מיאון בלא טעם לבין מתן טעם את ביאור הטעמים של השם משמואל בתיבת וימאן?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
   "theme_memberships": [],

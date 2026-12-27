@@ -185,7 +185,22 @@
             "yesod": 0.0248,
             "tirutz": 0.0271,
             "avodah": 0.01
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5682-02-01",
+            "par-vayechi-5682-02-02",
+            "par-vayechi-5682-02-03",
+            "par-vayechi-5682-02-04"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5682-02-01",
+            "cit-vayechi-5682-02-03",
+            "cit-vayechi-5682-02-05",
+            "cit-cue-vayechi-5682-02-s01-288"
+          ],
+          "sugya_dossier_ids": [
+            "dos-cb3a40361b"
+          ]
         }
       ]
     },
@@ -282,7 +297,12 @@
               2
             ],
             "checksum_3cons": "ויש"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5682-02-s02-01",
+            "cit-vayechi-5682-02-02",
+            "cit-vayechi-5682-02-06"
+          ]
         }
       ]
     },
@@ -390,7 +410,16 @@
             "yesod": 0.2806,
             "tirutz": 0.0892,
             "avodah": 0.0056
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayechi-5682-02-07",
+            "cit-mem-vayechi-5682-02-s03-03",
+            "cit-mem-vayechi-5682-02-s03-01",
+            "cit-mem-vayechi-5682-02-s03-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayechi-5682-02-s03-det01"
+          ]
         }
       ]
     },
@@ -642,7 +671,13 @@
             ],
             "checksum_3cons": "ומע"
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5682-02-s06-01",
+            "cit-vayechi-5682-02-08",
+            "cit-cue-vayechi-5682-02-s06-289",
+            "cit-mem-vayechi-5682-02-s06-02"
+          ]
         }
       ]
     }
@@ -1200,7 +1235,8 @@
           65,
           129
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5682-02-s03-01",
@@ -1568,7 +1604,8 @@
           235,
           246
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [
@@ -1611,7 +1648,15 @@
         "Genesis 48:8",
         "Rashi on Genesis 48:8:1"
       ],
-      "guiding_question_he": "כיצד מקשר הישמח משה את אחיזת לבן ביוסף ליציאת ירבעם אחאב ויהוא?"
+      "guiding_question_he": "כיצד מקשר הישמח משה את אחיזת לבן ביוסף ליציאת ירבעם אחאב ויהוא?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Genesis 48:8",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-cb3a40361b"
     },
     {
       "parallel_id": "par-vayechi-5682-02-02",
@@ -1651,7 +1696,17 @@
         "Genesis 48:8",
         "Rashi on Genesis 48:8:1"
       ],
-      "guiding_question_he": "מדוע לא נסתלקה השכינה בברכת יהודה אף שגם ממנו עתידים לצאת רשעים?"
+      "guiding_question_he": "מדוע לא נסתלקה השכינה בברכת יהודה אף שגם ממנו עתידים לצאת רשעים?",
+      "scope": "source",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Genesis 48:8",
+      "shared_kushya_he": "כיצד הועילה תפילת יוסף להחזיר את השכינה כשעילת הסילוק עדיין עומדת בעינה?",
+      "divergent_terutz_he": "הברטנורא מתרץ שיהודה היה בנו ממש של יעקב וזכותו הגנה עליו משא״כ אפרים ומנשה שהיו נכדיו, לעומת גישת השם משמואל שהמניעה נועדה לשמור את הכלל",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-cb3a40361b"
     },
     {
       "parallel_id": "par-vayechi-5682-02-03",
@@ -1691,7 +1746,15 @@
         "Genesis 48:9",
         "Rashi on Genesis 48:9:2"
       ],
-      "guiding_question_he": "מדוע מועילה תפילת יוסף לפי הלבוש האורה דווקא כשנשלל פגם הייחוס?"
+      "guiding_question_he": "מדוע מועילה תפילת יוסף לפי הלבוש האורה דווקא כשנשלל פגם הייחוס?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Genesis 48:9",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-cb3a40361b"
     },
     {
       "parallel_id": "par-vayechi-5682-02-04",
@@ -1731,7 +1794,15 @@
       "shared_anchors": [
         "Genesis 48:9"
       ],
-      "one_line_note_he": "עיין בבאר מים חיים על צירוף אותיות אלי והם לשם אלהים"
+      "one_line_note_he": "עיין בבאר מים חיים על צירוף אותיות אלי והם לשם אלהים",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Genesis 48:9",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-cb3a40361b"
     }
   ],
   "theme_memberships": [],
@@ -1753,6 +1824,56 @@
       "confidence": 0.97,
       "target_maamar_id": "vayigash-5674-01",
       "target_seg_index": 2
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayechi-5682-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "וירא ישראל את בני יוסף",
+      "title_he": "ציטוט פסוקי ברכת בני יוסף ודברי רש״י על סילוק השכינה",
+      "synthesis_he": "ברטנורא על התורה, בראשית מ״ח:ח׳:א׳: הברטנורא מתרץ שיהודה היה בנו ממש של יעקב וזכותו הגנה עליו משא״כ אפרים ומנשה שהיו נכדיו, לעומת · ישמח משה, ויצא י״ג:א׳: הישמח משה מבאר שללבן נותרה אחיזה כלשהי בבחינת יסוד שביוסף ולכן יצאו ירבעם אחאב ויהוא לעורר את · לבוש האורה, בראשית מ״ח:ט׳:א׳: לבוש האורה מבאר שאין השכינה שורה אלא על מיוחסים ואילו היה פגם ייחוס לא הייתה התפילה מועילה כלל · באר מים חיים, בראשית מ״ח:ט׳:א׳: עיין בבאר מים חיים על צירוף אותיות אלי והם לשם אלהים",
+      "steps": [
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "ברטנורא על התורה, בראשית מ״ח:ח׳:א׳",
+          "sefaria_ref": "Bartenura on Torah, Genesis 48:8:1",
+          "source_url": "https://www.sefaria.org/Bartenura_on_Torah%2C_Genesis_48.8.1",
+          "excerpt_he": "...י\"ל דמשום דכתי' וירא ישראל ובסמוך כתי' לא יוכל לראות וקשין קראי אהדדי משום הכי הוצרך רש\"י להוציא מלת וירא ממשמעה ולפרש אותה לשון בזיון כמו אל תראוני",
+          "note_he": "הברטנורא מתרץ שיהודה היה בנו ממש של יעקב וזכותו הגנה עליו משא״כ אפרים ומנשה שהיו נכדיו, לעומת גישת השם משמואל שהמניעה נועדה לשמור את הכלל מאחיזת חיצונים."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "ישמח משה, ויצא י״ג:א׳",
+          "sefaria_ref": "Yismach Moshe, Vayetzei 13:1",
+          "source_url": "https://www.sefaria.org/Yismach_Moshe%2C_Vayetzei_13.1",
+          "excerpt_he": "ויהי כשמוע לבן את שמע יעקב וגו' (בראשית כט יג). ענין לבן נ\"ל, כי הוא סאב לובן, על כן נזדווג לו יעקב שלא ראה טיפת קרי מימיו (יבמות ע\"ו ע\"א). והנה כאשר נולד",
+          "note_he": "הישמח משה מבאר שללבן נותרה אחיזה כלשהי בבחינת יסוד שביוסף ולכן יצאו ירבעם אחאב ויהוא לעורר את פגם תרפיו, במקביל ליסוד השם משמואל על חשש אחיזת כוחות חיצונים בברכת השבט."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "לבוש האורה, בראשית מ״ח:ט׳:א׳",
+          "sefaria_ref": "Levush HaOrah, Genesis 48:9:1",
+          "source_url": "https://www.sefaria.org/Levush_HaOrah%2C_Genesis_48.9.1",
+          "excerpt_he": "......וקידושין לקחה לא היו ראויין לברכה מכח פסול אחר ושמא חשב יעקב שיוסף לקח אשה מבנות המצריים או משאר אומות ע\"כ גם בכאן נ\"ל שאינה קושיא חדא כיון שאמר הראה",
+          "note_he": "לבוש האורה מבאר שאין השכינה שורה אלא על מיוחסים ואילו היה פגם ייחוס לא הייתה התפילה מועילה כלל, ולכן הראה יוסף את השטרות כדי שתחול תפילתו."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "באר מים חיים, בראשית מ״ח:ט׳:א׳",
+          "sefaria_ref": "Be'er Mayim Chaim, Genesis 48:9:1",
+          "source_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Genesis_48.9.1",
+          "excerpt_he": "ויאמר יוסף בני הם וגו'. ובזה הגביר אותיות ה\"ם מאלהים שיחולו על ראש בניו ולזה הביט יעקב ויאמר קחם נא אלי וגו' והגביר אותיות אל\"י מאלהים וחברם לה\"ם ונעשה",
+          "note_he": "עיין בבאר מים חיים על צירוף אותיות אלי והם לשם אלהים"
+        }
+      ],
+      "sugya_dossier_id": "dos-cb3a40361b",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת ויחי תרע\"ב אות א׳"
     }
   ]
 }

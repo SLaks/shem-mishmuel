@@ -314,7 +314,13 @@
             "yesod": 0.0553,
             "tirutz": 0.0372,
             "avodah": 0.0224
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5671-08-01"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5671-01-s11-01"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -346,7 +352,12 @@
             "tirutz": 0.454,
             "avodah": 0.013
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5671-01-s11-02",
+            "cit-vayeshev-5671-01-s11-03",
+            "cit-vayeshev-5671-01-s11-04"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -378,7 +389,30 @@
             "tirutz": 0.69,
             "avodah": 0.168
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5671-01-s11-06",
+            "cit-vayeshev-5671-01-s11-07",
+            "cit-vayeshev-5671-01-s11-08",
+            "cit-vayeshev-5671-01-s11-09"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5671-08-s01-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "צדיק יסוד עולם",
+          "explanation_he": "מדת היסוד (בחינת יוסף הצדיק) המקשרת בין המדות העליונות לכנסת ישראל וממשיכה שפע וברכה.",
+          "root_ref": "Zohar 1:180a",
+          "root_display_he": "זוהר ח״א ק״פ ע״א",
+          "musag_id": "yesod"
+        },
+        {
+          "note_id": "bn-vayeshev-5671-08-s01-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שלשה דברים",
+          "explanation_he": "סימון המבנה בקטע זה: התעוררות הדין על דיבת יוסף בעקבות עלייתו למדרגת צדיק יסוד עולם."
         }
       ]
     }
@@ -675,7 +709,8 @@
           273
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "עַל הַמָּיִם"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s11-07",
@@ -844,7 +879,8 @@
       ],
       "angle_id": "ang-d25efc8a",
       "angle_label_he": "התעוררות הדין על דיבת יוסף בעקבות עלייתו למדרגת צדיק יסוד",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וַיְקַדֵּ֖שׁ אֹת֑וֹ כִּ֣י ב֤וֹ שָׁבַת֙ מִכׇּל־מְלַאכְתּ֔וֹ אֲשֶׁר־בָּרָ֥א אֱלֹהִ֖ים לַעֲשֽׂוֹת׃ {פ}"
     }
   ],
   "parallels": [
@@ -883,7 +919,13 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_7.8",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_7.8",
-      "guiding_question_he": "כיצד מסבירים השפת אמת והשם משמואל את העיתוי המפתיע של מאסר יוסף דווקא לאחר שעמד בנסיון?"
+      "guiding_question_he": "כיצד מסבירים השפת אמת והשם משמואל את העיתוי המפתיע של מאסר יוסף דווקא לאחר שעמד בנסיון?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
   "theme_memberships": [
@@ -891,6 +933,44 @@
       "theme_id": "maasar-yosef-yesod",
       "centrality": "flagship",
       "distinctive_contribution_he": "עיתוי מאסר יוסף והתעוררות הדין מתוך עליית המדרגה"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5671-08-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "להבין הענין שיוסף הי' אסור",
+      "title_he": "התעוררות הדין על דיבת יוסף בעקבות עלייתו למדרגת צדיק יסוד עולם",
+      "synthesis_he": "שמות רבה ז׳:א׳: הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל · מתנות כהונה: המפרש מוכיח מהכתובים וממדרש רזל שיוסף שהה שנה בבית אדוניו ושתים עשרה שנה בבית האסורים · שפת אמת, בראשית, וישב תרל\"ז: השם משמואל תמה מדוע נענש יוסף על הוצאת הדיבה רק לאחר שתיקן והעלה את מדת היסוד במאבקו בנסיון",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "שמות רבה ז׳:א׳",
+          "sefaria_ref": "Shemot Rabbah 7:1",
+          "source_url": "https://www.sefaria.org/Shemot_Rabbah_7.1",
+          "excerpt_he": "...אַךְ לְמַחְסוֹר, אַתָּה מוֹצֵא לֹא הָיָה יוֹסֵף רָאוּי לִנָּתֵן בְּבֵית הָאֲסוּרִין אֶלָּא עֶשֶׂר שָׁנִים מִפְּנֵי שֶׁהוֹצִיא דִבָּה עַל עֲשֶׂרֶת",
+          "note_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מתנות כהונה",
+          "sefaria_ref": "Matnot Kehunah on Shemot Rabbah 7:1:1",
+          "excerpt_he": "עשרה שנים. והוא נתעכב שם י\"ב שנים צא וחשוב בן י\"ז שנה היה כשפירש מאביו ושנה תמימה שמש בבית אדוניו שנאמר ויהי ברכת ה' בכל אשר יש לו בבית",
+          "note_he": "המפרש מוכיח מהכתובים וממדרש רזל שיוסף שהה שנה בבית אדוניו ושתים עשרה שנה בבית האסורים"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, וישב תרל\"ז",
+          "sefaria_ref": "Sefat Emet, Genesis, Vayeshev 7:8",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_7.8",
+          "excerpt_he": "יש להתבונן במה שסיבב הקב\"ה אחר שעמד בנסיון העצום הזה. אשר חכמים הגידו כי הי' גדול מנסיוני האבות ע\"ש. ואח\"כ נתנו אדונו בבית האסירים. ונאמר בזה כי השי\"ת מסבב",
+          "note_he": "השם משמואל תמה מדוע נענש יוסף על הוצאת הדיבה רק לאחר שתיקן והעלה את מדת היסוד במאבקו בנסיון, ומבאר כי הדקדוק נגזר מעצם גובה המדרגה החדשה. השפת אמת אומר רעיון תואם ממש"
+        }
+      ]
     }
   ]
 }

@@ -195,7 +195,19 @@
             "yesod": 0.1092,
             "tirutz": 0.0737,
             "avodah": 0.042
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5675-02-01",
+            "par-miketz-5675-02-02",
+            "par-miketz-5675-02-03"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5675-02-02",
+            "cit-mem-miketz-5675-02-s01-01"
+          ],
+          "sugya_dossier_ids": [
+            "dos-f4917208a8"
+          ]
         }
       ]
     },
@@ -327,7 +339,10 @@
             "tirutz": 0.4808,
             "avodah": 0.0081
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-cue-miketz-5675-02-s02-144"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -367,6 +382,26 @@
             "checksum_3cons": "ויש"
           },
           "resolves_step_id": "p1-m1"
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5675-02-s02-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
+        },
+        {
+          "note_id": "bn-miketz-5675-02-s02-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
         }
       ]
     }
@@ -429,7 +464,8 @@
       ],
       "angle_id": "ang-622ed156",
       "angle_label_he": "טעם עליית יוסף מן הבור ומשל הקשת למסירות נפש חנוכה",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וַיְגַלַּח֙ וַיְחַלֵּ֣ף שִׂמְלֹתָ֔יו וַיָּבֹ֖א אֶל־פַּרְעֹֽה׃"
     },
     {
       "citation_id": "cit-mem-miketz-5675-02-s01-01",
@@ -586,7 +622,16 @@
         "Genesis 41:14"
       ],
       "one_line_note_he": "במאמר אחר לפרשת מקץ מבאר השם משמואל על פי הזוהר שהרצת יוסף מן הבור היא פיוס שמראה לו השם יתברך שכל צערו היה הכרחי",
-      "target_maamar_id": "miketz-5674-02"
+      "target_maamar_id": "miketz-5674-02",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "canonical_source_ref": "Genesis 41:14",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-f4917208a8"
     },
     {
       "parallel_id": "par-miketz-5675-02-02",
@@ -626,7 +671,15 @@
       "shared_anchors": [
         "Genesis 41:14"
       ],
-      "guiding_question_he": "כיצד רואה האגרא דכלה בריצת יוסף מן הבור ובגילוחו ביטוי מובהק לביטחונו בנפלאות השם?"
+      "guiding_question_he": "כיצד רואה האגרא דכלה בריצת יוסף מן הבור ובגילוחו ביטוי מובהק לביטחונו בנפלאות השם?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Genesis 41:14",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-f4917208a8"
     },
     {
       "parallel_id": "par-miketz-5675-02-03",
@@ -666,8 +719,57 @@
       "shared_anchors": [
         "Genesis 41:14"
       ],
-      "one_line_note_he": "פירוש מי השלוח שוויתר יוסף ונתרצה בשמחה על כל מה שעבר עליו בלא תרעומות"
+      "one_line_note_he": "פירוש מי השלוח שוויתר יוסף ונתרצה בשמחה על כל מה שעבר עליו בלא תרעומות",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Genesis 41:14",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-f4917208a8"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5675-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "וישלח פרעה ויקרא את יוסף",
+      "title_he": "טעם עליית יוסף מן הבור ומשל הקשת למסירות נפש חנוכה",
+      "synthesis_he": "אגרא דכלה, מקץ ט״ו: האגרא דכלה מבאר כי אף שמשרתי פרעה הריצו את יוסף בכפייה ויכול היה לחשוש שיידון על עלילתו, דחק · מי השילוח, חלק א׳, בראשית, מקץ ה׳: פירוש מי השלוח שוויתר יוסף ונתרצה בשמחה על כל מה שעבר עליו בלא תרעומות · שם משמואל, מקץ תרע\"ד: במאמר אחר לפרשת מקץ מבאר השם משמואל על פי הזוהר שהרצת יוסף מן הבור היא פיוס שמראה לו השם יתברך",
+      "steps": [
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "אגרא דכלה, מקץ ט״ו",
+          "sefaria_ref": "Agra DeKala, Miketz 15",
+          "source_url": "https://www.sefaria.org/Agra_DeKala%2C_Miketz_15",
+          "excerpt_he": "וישלח פרעה וכו' וירצהו וכו' ויגלח וכו' (בראשית מא יד). ענין הריצה והגילוח איני יודע מה מלמדנו. ונראה דמשמיענו צדקת יוסף איך היה לבו נכון בטוח בי\"י, כי הנה",
+          "note_he": "האגרא דכלה מבאר כי אף שמשרתי פרעה הריצו את יוסף בכפייה ויכול היה לחשוש שיידון על עלילתו, דחק עצמו וגילח לכבוד המלכות מתוך ביטחון מלא."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מי השילוח, חלק א׳, בראשית, מקץ ה׳",
+          "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Miketz 5",
+          "source_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Miketz_5",
+          "excerpt_he": "וַיִּשְׁלַח פַּרְעֹה וְכוּ' וַיְרִיצֻהוּ מִן הַבּוֹר. הַיְינוּ שֶׁנִּתְרַצָּה עַל כָּל מַה שֶּׁעָבַר עָלָיו, כִּי הַש\"י שָׁלַח שִׂמְחָה בְּלִבּוֹ לְבַל",
+          "note_he": "פירוש מי השלוח שוויתר יוסף ונתרצה בשמחה על כל מה שעבר עליו בלא תרעומות"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, מקץ תרע\"ד",
+          "sefaria_ref": "Shem MiShmuel, Miketz 5:12",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_5.12",
+          "excerpt_he": "וַיִּשְׁלַח פַּרְעֹה וַיִּקְרָא אֶת יוֹסֵף וַיְרִצוּהוּ מִן הַבּוֹר ובזוה\"ק ר' אַבָּא פָּתַח וְאָמַר רוֹצֶה ה' אֶת יְרֵיאָיו אֶת הַמְיַחֲלִים לְחַסְדּוֹ",
+          "note_he": "במאמר אחר לפרשת מקץ מבאר השם משמואל על פי הזוהר שהרצת יוסף מן הבור היא פיוס שמראה לו השם יתברך שכל צערו היה הכרחי"
+        }
+      ],
+      "sugya_dossier_id": "dos-f4917208a8",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת מקץ תרע\"ד אות א׳"
+    }
+  ]
 }

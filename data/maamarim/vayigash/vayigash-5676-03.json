@@ -287,7 +287,14 @@
             "yesod": 0.0351,
             "tirutz": 0.0629,
             "avodah": 0.0157
-          }
+          },
+          "linked_parallel_ids": [
+            "par-pp-vayigash-5676-03-s01-mei-hashiloach-vayigas"
+          ],
+          "linked_citation_ids": [
+            "cit-cue-vayigash-5676-03-s01-463",
+            "cit-mem-vayigash-5676-03-s01-01"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -326,7 +333,14 @@
             ],
             "checksum_3cons": "ונר"
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-vayigash-5676-03-06",
+            "par-vayigash-5676-03-07"
+          ],
+          "linked_citation_ids": [
+            "cit-vayigash-5676-03-01"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -358,7 +372,13 @@
             "tirutz": 0.6617,
             "avodah": 0.016
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayigash-5676-03-02",
+            "cit-cue-vayigash-5676-03-s01-464",
+            "cit-vayigash-5676-03-03",
+            "cit-vayigash-5676-03-04"
+          ]
         },
         {
           "step_id": "p1-m4",
@@ -504,7 +524,8 @@
         ]
       ],
       "angle_id": "ang-3fbaaf7e",
-      "angle_label_he": "ביאור שתיקת יעקב ויוסף מגדר תשובת המשקל בברית הלשון"
+      "angle_label_he": "ביאור שתיקת יעקב ויוסף מגדר תשובת המשקל בברית הלשון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5676-03-01",
@@ -765,7 +786,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "משמעות שנות הסתרת המכירה",
           "one_line_note_he": "התפארת שלמה מבאר את משמעות עשרים ושתיים השנים במצרים כמסלול להבאת האחים לידי תשובה על מכירת יוסף.",
-          "excerpt_he": "ויאמרו איש אל אחיו אבל אשמים אנחנו כו' כי המליץ בינותם. הנ\"ל לפי מה שבארנו במ\"א בענין השבטים שכל ך\"ב שנה שמכרו את יוסף אחיהם לא עלתה על לבם כי עשו עוול בזה אך סברו כי עשו מצוה בזה. אך הקב\"ה היה מסבב להם סיבות במצרים להבין שחטאו במכירת יוסף כדי שיחזרו בתשובה כי באו לידי נסיון מדה כנגד מדה כי לקח מאתם את שמעון. ויאסור"
+          "excerpt_he": "ויאמרו איש אל אחיו אבל אשמים אנחנו כו' כי המליץ בינותם. הנ\"ל לפי מה שבארנו במ\"א בענין השבטים שכל ך\"ב שנה שמכרו את יוסף אחיהם לא עלתה על לבם כי עשו עוול בזה אך סברו כי עשו מצוה בזה. אך הקב\"ה היה מסבב להם סיבות במצרים להבין שחטאו במכירת יוסף כדי שיחזרו בתשובה כי באו לידי נסיון מדה כנגד מדה כי לקח מאתם את שמעון. ויאסור",
+          "stance": "parallel_reading"
         }
       ],
       "angle_label_he": "גלות תלויה באחיזת פגם ודיבורו של יעקב אירע באונס עליון",
@@ -870,7 +892,14 @@
       "shared_anchors": [
         "Bereshit Rabbah 79:1"
       ],
-      "guiding_question_he": "כיצד מבססת שקילות ברית הלשון וברית המעור את הנהגת השתיקה של יעקב ויוסף?"
+      "guiding_question_he": "כיצד מבססת שקילות ברית הלשון וברית המעור את הנהגת השתיקה של יעקב ויוסף?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Bereshit Rabbah 79:1",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5676-03-07",
@@ -906,8 +935,116 @@
       "source_license_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_37.2.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_37.2.5",
-      "one_line_note_he": "המהר״ל בגור אריה מנתח מדוע נענש יוסף על הבאת דבת אחיו לאביו אף שחשב שראה בהם פגם"
+      "one_line_note_he": "המהר״ל בגור אריה מנתח מדוע נענש יוסף על הבאת דבת אחיו לאביו אף שחשב שראה בהם פגם",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-vayigash-5676-03-s01-mei-hashiloach-vayigas",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "איתא בפסיקתא שיוסף לא רצה",
+      "target_work": {
+        "sefer_he": "מי השילוח",
+        "author_he": "רבי מרדכי יוסף ליינר מאיזביצא",
+        "intellectual_stream": "izhbitz_radzin_lublin",
+        "stream_label_he": "איזביצא–ראדזין–לובלין",
+        "reliability": "primary",
+        "court_id": "izbica"
+      },
+      "display_ref_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה",
+      "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+      "sefaria_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
+      "relationship_type": "dialectical_contrast",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "פלוגתא רעיונית בבית המדרש הפולני: בעוד מי השילוח מעמיד את יהודה על פריצת הגדר החיצוני מתוך בטחון מוחלט בעומק רצון ה׳, השם משמואל מדגיש שהחיבור השלם בין יהודה ליוסף נעשה דווקא בתוך גדרי ההלכה והעבודה המסודרת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayigash-5676-03-s01-mei-hashiloach-vayigas",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב."
+      },
+      "guiding_question_he": "במה נבדלת תפיסת השם משמואל ביחס שבין יהודה ליוסף מדרכו הרדיקלית של בעל מי השילוח מאיזביצא?",
+      "one_line_note_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
+      "shared_kushya_he": "מהו שורש המחלוקת והחיבור שבין מדת יהודה למדת יוסף בהתגלות הגאולה?",
+      "divergent_terutz_he": "מי השילוח מעמיד את יהודה מעבר לגדר ההלכה הגלוי, ואילו השם משמואל מחבר את התעוררות הלב של יהודה לתוך המסגרת ההלכתית של יוסף.",
+      "disputed_phrase_he": "ויגש אליו יהודה",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayigash-5676-03-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "איתא בפסיקתא שיוסף לא רצה",
+      "title_he": "ביאור שתיקת יעקב ויוסף מגדר תשובת המשקל בברית הלשון",
+      "synthesis_he": "בראשית מ״ג:ו׳: גלות תלויה באחיזת פגם ודיבורו של יעקב אירע באונס עליון · תפארת שלמה, על התורה, מקץ ט״ו: התפארת שלמה מבאר את משמעות עשרים ושתיים השנים במצרים כמסלול להבאת האחים לידי תשובה על מכירת · גור אריה על בראשית ל״ז:ב׳:ה׳: המהר״ל בגור אריה מנתח מדוע נענש יוסף על הבאת דבת אחיו לאביו אף שחשב שראה בהם פגם · שפת אמת, בראשית, וישלח תרנ\"ט: השפת אמת קובע מפורשות כי מדרגת יוסף הצדיק כוללת שברית הלשון וברית המעור שקולים זה כזה.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית מ״ג:ו׳",
+          "sefaria_ref": "Genesis 43:6",
+          "source_url": "https://www.sefaria.org/Genesis_43.6",
+          "excerpt_he": "וַיֹּ֙אמֶר֙ יִשְׂרָאֵ֔ל לָמָ֥ה הֲרֵעֹתֶ֖ם לִ֑י לְהַגִּ֣יד לָאִ֔ישׁ הַע֥וֹד לָכֶ֖ם אָֽח׃",
+          "note_he": "גלות תלויה באחיזת פגם ודיבורו של יעקב אירע באונס עליון"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "תפארת שלמה, על התורה, מקץ ט״ו",
+          "sefaria_ref": "Tiferet Shlomo, on Torah, Miketz 15",
+          "source_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Torah,_Miketz_15",
+          "excerpt_he": "ויאמרו איש אל אחיו אבל אשמים אנחנו כו' כי המליץ בינותם. הנ\"ל לפי מה שבארנו במ\"א בענין השבטים שכל ך\"ב שנה שמכרו את יוסף אחיהם לא עלתה על לבם",
+          "note_he": "התפארת שלמה מבאר את משמעות עשרים ושתיים השנים במצרים כמסלול להבאת האחים לידי תשובה על מכירת יוסף."
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "גור אריה על בראשית ל״ז:ב׳:ה׳",
+          "sefaria_ref": "Gur Aryeh on Bereishit 37:2:5",
+          "source_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_37.2.5",
+          "excerpt_he": "......ואם תאמר אחר שראה באחיו הדבה אם כן למה לקה (קושית הרא\"ם), ומי שראה רעה באדם למה לא יגיד לאביו כדי להפרישם מן העבירה, ואף על גב דאמרינן בערבי פסחים",
+          "note_he": "המהר״ל בגור אריה מנתח מדוע נענש יוסף על הבאת דבת אחיו לאביו אף שחשב שראה בהם פגם"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, וישלח תרנ\"ט",
+          "sefaria_ref": "Sefat Emet, Genesis, Vayishlach 29:4",
+          "source_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayishlach_29.4",
+          "excerpt_he": "...אבל יום שבת מנוחה הוא בחי' יוסף הצדיק שאע\"ג שגם הוא תולדות יעקב. אבל גוף וברית חשבינין חד. ושקול ברית מילה לכל התורה. וברית הלשון והמעור הם שקולין.",
+          "note_he": "השפת אמת קובע מפורשות כי מדרגת יוסף הצדיק כוללת שברית הלשון וברית המעור שקולים זה כזה."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה",
+          "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+          "source_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
+          "excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
+          "note_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב."
+        }
+      ]
+    }
+  ]
 }

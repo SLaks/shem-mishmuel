@@ -178,7 +178,13 @@
               3
             ],
             "checksum_3cons": "למה"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5681-02-s02-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-chanukah-5681-02-s02-168"
+          ]
         }
       ]
     },
@@ -476,7 +482,14 @@
             "tirutz": 0.0486,
             "avodah": 0.0077
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5681-02-03"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5681-02-s03-01",
+            "cit-chanukah-5681-02-s03-02"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -508,7 +521,11 @@
             "tirutz": 0.0646,
             "avodah": 0.022
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5681-02-s03-03",
+            "cit-mem-chanukah-5681-02-s03-01"
+          ]
         },
         {
           "step_id": "p3-m3",
@@ -540,7 +557,10 @@
             "tirutz": 0.0611,
             "avodah": 0.026
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5681-02-s03-04"
+          ]
         },
         {
           "step_id": "p3-m4",
@@ -604,7 +624,22 @@
             "tirutz": 0.1434,
             "avodah": 0.0343
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5681-02-s03-07",
+            "cit-cue-chanukah-5681-02-s03-073"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5681-02-s03-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (התלבשות)",
+          "explanation_he": "כניסת אור או דרגה רוחנית גבוהה לתוך מסגרת נמוכה ומוחשית יותר, כנשמה המתלבשת בגוף או כוונה המתלבשת בדיבור ומעשה.",
+          "root_ref": "Tanya, Likutei Amarim 4",
+          "root_display_he": "תניא ליקוטי אמרים פרק ד",
+          "musag_id": "hitlabshut"
         }
       ]
     },
@@ -690,11 +725,14 @@
             "opening": 0.0022,
             "kushya": 0.0419,
             "mashal": 0.0969,
-            "yesod": 0.3306,
+            "yesod": 0.3305,
             "tirutz": 0.3282,
-            "avodah": 0.2002
+            "avodah": 0.2003
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5681-02-s04-01"
+          ]
         }
       ]
     },
@@ -764,10 +802,25 @@
             "kushya": 0.0295,
             "mashal": 0.0354,
             "yesod": 0.0886,
-            "tirutz": 0.4584,
-            "avodah": 0.3869
+            "tirutz": 0.4583,
+            "avodah": 0.3871
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-mem-chanukah-5681-02-s05-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5681-02-s05-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5681-02-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: הבחנת ישועות נסים ונפלאות והתאמת כסלו לשביתת הטבע",
+          "target_seg_index": 3
         }
       ]
     },
@@ -840,7 +893,10 @@
             "tirutz": 0.7039,
             "avodah": 0.2206
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5681-02-04"
+          ]
         }
       ]
     }
@@ -1014,7 +1070,8 @@
           120
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וּטְמֵאִים בְּיַד טְהוֹרִים וּרְשָׁעִים בְּיַד צַדִּיקִים וְזֵדִים בְּיַד עוֹסְקֵי תוֹרָתֶךָ וּלְךָ עָשִׂיתָ שֵׁם"
     },
     {
       "citation_id": "cit-chanukah-5681-02-s03-03",
@@ -1418,7 +1475,8 @@
           68,
           89
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [
@@ -1458,7 +1516,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_62",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_62",
-      "guiding_question_he": "מה ההבדל בין הגדרת שמונה כמספר שמעל הטבע במאמר הקודם לבין ההבחנה בין ישועות נסים ונפלאות שבמאמר זה?"
+      "guiding_question_he": "מה ההבדל בין הגדרת שמונה כמספר שמעל הטבע במאמר הקודם לבין ההבחנה בין ישועות נסים ונפלאות שבמאמר זה?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5681-02-04",
@@ -1495,7 +1560,15 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_3.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_3.4",
-      "guiding_question_he": "מדוע נדרש פך השמן של יום אחד לפי השפת אמת לעומת השם משמואל: האם לחבר את הנס אל תוך הטבע או לבטל תחילה את מהותו הטבעית?"
+      "guiding_question_he": "מדוע נדרש פך השמן של יום אחד לפי השפת אמת לעומת השם משמואל: האם לחבר את הנס אל תוך הטבע או לבטל תחילה את מהותו הטבעית?",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "shared_kushya_he": "קושיית ה'בית יוסף': מאחר שהיה בפך שמן להדליק יום אחד בלא נס ונמצא שהנס היה רק שבעה ימים, מדוע עושים שמונה ימי חנוכה?",
+      "divergent_terutz_he": "כאן עומדות שתי גישות חסידיות עמוקות בקוטביות מרתקת בסוד פך השמן הבודד. השפת אמת מלמד כי הקדוש ברוך הוא יכול היה להדליק בלי שמן כלל, אלא",
+      "blueprint_step_ids": [
+        "p6-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -1517,6 +1590,27 @@
       "confidence": 0.977,
       "target_maamar_id": "chanukah-5672-03",
       "target_seg_index": 2
+    },
+    {
+      "self_ref_id": "sref-knal-chanukah-5681-02-s05-0",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 64:3",
+      "target_maamar_id": "chanukah-5681-02",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.64",
+      "target_excerpt_he": "הנה אנו מזכירים ישועות נסים ונפלאות שנעשו לאבותינו, ונראה שהקל שבכולם הוא ישועות, שנושענו שלא ישלטו עלינו אויבינו, למעלה מהם הי' נסים שיצאו מסדר הטבע, והיינו שלא די שנצלנו שלא ישלטו",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "הבחנת ישועות נסים ונפלאות והתאמת כסלו לשביתת הטבע",
+      "target_summary_he": "הבחנת ישועות נסים ונפלאות והתאמת כסלו לשביתת הטבע"
     }
   ],
   "correspondences": [

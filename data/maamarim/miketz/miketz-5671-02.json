@@ -196,7 +196,18 @@
             "yesod": 0.3279,
             "tirutz": 0.1035,
             "avodah": 0.0658
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5671-02-01",
+            "par-miketz-5671-02-02"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5671-02-01",
+            "cit-miketz-5671-02-04"
+          ],
+          "sugya_dossier_ids": [
+            "dos-5ca08bd471"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -330,7 +341,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "ellipsis_tail_he": "בראשית מא, מ): וְעַל פִּיךָ יִשַּׁק כָּל עַמִּי, גּוּפוֹ שֶׁלֹא נָגַע בַּעֲבֵרָה (בראשית מא, מב): וַיַּלְבֵּשׁ"
     },
     {
       "citation_id": "cit-miketz-5671-02-04",
@@ -429,7 +441,15 @@
       "shared_anchors": [
         "Kiddushin 39b:6"
       ],
-      "guiding_question_he": "כיצד מסביר רגש העונג הנפשי שבלימוד התורה את ההבדל שבין לבושי הנפש החיצוניים לעבודת המצפון הזוכה לעולם הבא?"
+      "guiding_question_he": "כיצד מסביר רגש העונג הנפשי שבלימוד התורה את ההבדל שבין לבושי הנפש החיצוניים לעבודת המצפון הזוכה לעולם הבא?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Kiddushin 39b:6",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-5ca08bd471"
     },
     {
       "parallel_id": "par-miketz-5671-02-02",
@@ -470,8 +490,65 @@
         "Bereshit Rabbah 90:3"
       ],
       "one_line_note_he": "במאמר אחר מפרש השם משמואל את ששת הפרטים שבמדרש על יוסף ככוח איסוף כל כוחות הנפש והגוף לקדושה",
-      "target_maamar_id": "miketz-5677-04"
+      "target_maamar_id": "miketz-5677-04",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "wwi_refugee_lodz",
+      "canonical_source_ref": "Bereshit Rabbah 90:3",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-5ca08bd471"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5671-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "במדרש יוסף משלו נתנו לו",
+      "title_he": "ההבדל בין עבודה במחשבה קרה לרגשי הלב בעבודת השם",
+      "synthesis_he": "בראשית רבה צ׳:ג׳: ההבדל בין עבודה במחשבה קרה לרגשי הלב בעבודת השם · עץ יוסף: מבאר שהלשון משלו רומזת לשמירת המצווה שבבחירת האדם ועל כן זכה לכבודו · צדקת הצדיק רס״ב:א׳: בצדקת הצדיק מתבאר שהמחשבה והמעשה החיצוניים הם כלבוש בעוד עצם הנפש ניזונה מהרגש ועונג התורה · שם משמואל, מקץ תרע\"ז: במאמר אחר מפרש השם משמואל את ששת הפרטים שבמדרש על יוסף ככוח איסוף כל כוחות הנפש והגוף לקדושה",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה צ׳:ג׳",
+          "sefaria_ref": "Bereshit Rabbah 90:3",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_90.3",
+          "excerpt_he": "וַיֹּאמֶר פַּרְעֹה אֶל יוֹסֵף, וַיָּסַר פַּרְעֹה וגו' (בראשית מא, מא מב), אָמַר רַבָּן שִׁמְעוֹן בֶּן גַּמְלִיאֵל, יוֹסֵף מִשֶּׁלּוֹ נָתְנוּ לוֹ",
+          "note_he": "ההבדל בין עבודה במחשבה קרה לרגשי הלב בעבודת השם"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף",
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 90:3:1",
+          "excerpt_he": "יוסף משלו כו'. כלו' על דבר שלו ששמר הברית מילה שלו בטהרה ששמירת המצוה זה הוא מהאדם דהכל בידי שמים חוץ מיראת שמים. בשביל זה שהיה לו שמירה זו",
+          "note_he": "מבאר שהלשון משלו רומזת לשמירת המצווה שבבחירת האדם ועל כן זכה לכבודו"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "צדקת הצדיק רס״ב:א׳",
+          "sefaria_ref": "Tzidkat HaTzadik 262:1",
+          "source_url": "https://www.sefaria.org/Tzidkat_HaTzadik_262.1",
+          "excerpt_he": "...רק התורה מזה האדם מקבל עונג עצום בנפש והיא נקרא לחם ויין ומים בכתוב כי היא מזין ממש. וז\"ש בריש פאה ותלמוד תורה נגד כולם כי תענוג זה הוא רק פירות בעוה\"ז",
+          "note_he": "בצדקת הצדיק מתבאר שהמחשבה והמעשה החיצוניים הם כלבוש בעוד עצם הנפש ניזונה מהרגש ועונג התורה הדומים לעולם הבא."
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, מקץ תרע\"ז",
+          "sefaria_ref": "Shem MiShmuel, Miketz 8:15",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_8.15",
+          "excerpt_he": "במדרש יוסף משלו נתנו לו, וקחשיב ששה דברים, פיו, גוף, צואר, יד, רגל, מחשבה, פירוש יוסף נקרא גם ע\"ש אסף אלקים את חרפתי, וא\"כ יש בו כח אסיפה לאסוף כל הכחות",
+          "note_he": "במאמר אחר מפרש השם משמואל את ששת הפרטים שבמדרש על יוסף ככוח איסוף כל כוחות הנפש והגוף לקדושה"
+        }
+      ],
+      "sugya_dossier_id": "dos-5ca08bd471"
+    }
+  ]
 }

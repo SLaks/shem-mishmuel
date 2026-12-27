@@ -536,7 +536,18 @@
             "yesod": 0.169,
             "tirutz": 0.1377,
             "avodah": 0.0438
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5683-04-03",
+            "par-chanukah-5683-04-04",
+            "par-chanukah-5683-04-05"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5683-04-s02-01"
+          ],
+          "sugya_dossier_ids": [
+            "dos-e2e189f1cd"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -568,7 +579,13 @@
             "tirutz": 0.1329,
             "avodah": 0.0314
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5683-04-s02-03",
+            "cit-chanukah-5683-04-s02-04",
+            "cit-chanukah-5683-04-s02-06",
+            "cit-chanukah-5683-04-s02-07"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -600,7 +617,15 @@
             "tirutz": 0.5028,
             "avodah": 0.019
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5683-04-s02-08",
+            "cit-chanukah-5683-04-s02-09",
+            "cit-chanukah-5683-04-s02-10",
+            "cit-chanukah-5683-04-s02-11",
+            "cit-iv-chanukah-5683-04-s02-01",
+            "cit-chanukah-5683-04-s02-12"
+          ]
         },
         {
           "step_id": "p2-m4",
@@ -632,7 +657,12 @@
             "tirutz": 0.705,
             "avodah": 0.0303
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-mem-chanukah-5683-04-s02-01",
+            "cit-chanukah-5683-04-s02-15",
+            "cit-chanukah-5683-04-s02-17"
+          ]
         },
         {
           "step_id": "p2-m5",
@@ -664,7 +694,10 @@
             "tirutz": 0.6738,
             "avodah": 0.2022
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5683-04-s02-19"
+          ]
         }
       ]
     }
@@ -1391,7 +1424,8 @@
         ]
       ],
       "angle_id": "ang-5137c247",
-      "angle_label_he": "רמז אותיות פסים לארבע המלכויות בבל פרס יון ואדום"
+      "angle_label_he": "רמז אותיות פסים לארבע המלכויות בבל פרס יון ואדום",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-04-s02-15",
@@ -1619,7 +1653,15 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Tetzaveh_11",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Tetzaveh_11",
-      "guiding_question_he": "כיצד מקביל השם משמואל את ארבעת כלי המשכן בפרשת תצוה כנגד ארבעת הכתרים והנהגות ההשגחה, לעומת הקבלתם כאן כנגד ארבע המלכויות?"
+      "guiding_question_he": "כיצד מקביל השם משמואל את ארבעת כלי המשכן בפרשת תצוה כנגד ארבעת הכתרים והנהגות ההשגחה, לעומת הקבלתם כאן כנגד ארבע המלכויות?",
+      "scope": "segment",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-e2e189f1cd"
     },
     {
       "parallel_id": "par-chanukah-5683-04-04",
@@ -1656,7 +1698,14 @@
       "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_7.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_7.1",
-      "one_line_note_he": "שני בעלי המחשבה מבארים את עניין נס המנורה בחנוכה על פי מאמר הגמרא בבבא בתרא הרוצה להחכים ידרים וסימנך מנורה בדרום"
+      "one_line_note_he": "שני בעלי המחשבה מבארים את עניין נס המנורה בחנוכה על פי מאמר הגמרא בבבא בתרא הרוצה להחכים ידרים וסימנך מנורה בדרום",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-e2e189f1cd"
     },
     {
       "parallel_id": "par-chanukah-5683-04-05",
@@ -1693,7 +1742,14 @@
       "source_license_url": "https://www.sefaria.org/Likutei_Halakhot,_Orach_Chaim,_Laws_of_the_Synagogue_6.16.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Likutei_Halakhot,_Orach_Chaim,_Laws_of_the_Synagogue_6.16.1",
-      "one_line_note_he": "ראו בליקוטי הלכות המקשר את כלי המשכן – מנורה, שולחן ומזבח הקטורת – לחכמה, עשירות וגבורה."
+      "one_line_note_he": "ראו בליקוטי הלכות המקשר את כלי המשכן – מנורה, שולחן ומזבח הקטורת – לחכמה, עשירות וגבורה.",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-e2e189f1cd"
     }
   ],
   "theme_memberships": [],
@@ -1710,6 +1766,46 @@
           "anchor_text_he": "בבא בתרא כ״ה ע״ב; יומא מ״ד ע״א"
         }
       ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5683-04-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "הענין שבניצוח היוונים נעשה נס",
+      "title_he": "הקבלת ארבעת כלי המשכן לארבע מלכויות וביאור נס המנורה מול יוון",
+      "synthesis_he": "ליקוטי הלכות ו׳:ט״ז:א׳: ראו בליקוטי הלכות המקשר את כלי המשכן – מנורה, שולחן ומזבח הקטורת – לחכמה, עשירות וגבורה. · פרי צדיק, חנוכה ז׳:א׳: שני בעלי המחשבה מבארים את עניין נס המנורה בחנוכה על פי מאמר הגמרא בבבא בתרא הרוצה להחכים ידרים · שם משמואל, תצוה תרפ\"א: במאמרנו נערכים ארבעת כלי הפנים שבמשכן – ארון, מזבח הזהב, שולחן ומנורה – כשורשי התיקון בקדושה",
+      "steps": [
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "ליקוטי הלכות ו׳:ט״ז:א׳",
+          "sefaria_ref": "Likutei Halakhot, Orach Chaim, Laws of the Synagogue 6:16:1",
+          "source_url": "https://www.sefaria.org/Likutei_Halakhot%2C_Orach_Chaim%2C_Laws_of_the_Synagogue_6.16.1",
+          "excerpt_he": "וְזֶה בְּחִינַת כְּלֵי הַמִּשְׁכָּן, מְנוֹרָה וְשֻׁלְחָן וּמִזְבֵּחַ מִקְטַר קְטֹרֶת זֶה בְּחִינַת חָכְמָה וּגְבוּרָה וַעֲשִׁירוּת, כִּי מְנוֹרָה",
+          "note_he": "ראו בליקוטי הלכות המקשר את כלי המשכן – מנורה, שולחן ומזבח הקטורת – לחכמה, עשירות וגבורה."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "פרי צדיק, חנוכה ז׳:א׳",
+          "sefaria_ref": "Peri Tzadik, Chanukah 7:1",
+          "source_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_7.1",
+          "excerpt_he": "...דהנה ענין ז' הנרות של המנורה מרמזים על התפשטות אור התורה בכל ז' המדות הק' נגד ז' הרועים שהם מרכבה לז' המדות ובכולם נמצא התפשטות חכמת התורה המרומז למנורה",
+          "note_he": "שני בעלי המחשבה מבארים את עניין נס המנורה בחנוכה על פי מאמר הגמרא בבבא בתרא הרוצה להחכים ידרים וסימנך מנורה בדרום"
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, תצוה תרפ\"א",
+          "sefaria_ref": "Shem MiShmuel, Tetzaveh 11",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Tetzaveh_11",
+          "excerpt_he": "...הוסיף הקב\"ה זן את עולמי ואמר לישראל את קרבני לחמי וגו', א\"כ הם ארבעה דברים, סובל, שומר, וזן, ומאיר, ויש להבין הני ארבעה מה עבידתייהו: ונראה דהנה במשנה",
+          "note_he": "במאמרנו נערכים ארבעת כלי הפנים שבמשכן – ארון, מזבח הזהב, שולחן ומנורה – כשורשי התיקון בקדושה מול ארבע המלכויות וארבע העבירות, כשהמנורה שבדרום מכניעה בחכמתה הפנימית את"
+        }
+      ],
+      "sugya_dossier_id": "dos-e2e189f1cd"
     }
   ]
 }

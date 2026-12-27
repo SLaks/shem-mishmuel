@@ -229,7 +229,21 @@
             "yesod": 0.0669,
             "tirutz": 0.1002,
             "avodah": 0.0253
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayigash-5674-06-01",
+            "par-vayigash-5674-06-02",
+            "par-vayigash-5674-06-03",
+            "par-vayigash-5674-06-04",
+            "par-vayigash-5674-06-05",
+            "par-vayigash-5674-06-06",
+            "par-vayigash-5674-06-07",
+            "par-vayigash-5674-06-08",
+            "par-vayigash-5674-06-09"
+          ],
+          "linked_citation_ids": [
+            "cit-vayigash-5674-06-01"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -261,7 +275,10 @@
             "tirutz": 0.671,
             "avodah": 0.0088
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayigash-5674-06-02"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -364,7 +381,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "הבאת כל הכסף לבית פרעה",
           "one_line_note_he": "ספורנו מפרש שיוסף הביא את כל הכסף לבית פרעה מרוב נקיותו שלא לקח לעצמו דבר מכל עמלו.",
-          "excerpt_he": "וַיָּבֵא יוֹסֵף אֶת הַכֶּסֶף בֵּיתָה פַרְעֹה. שֶׁלֹּא הוֹרָה לְעַצְמוֹ הֶתֵּר בְּכָל עֲמָלוֹ לָקַחַת דָּבָר לְעַצְמוֹ."
+          "excerpt_he": "וַיָּבֵא יוֹסֵף אֶת הַכֶּסֶף בֵּיתָה פַרְעֹה. שֶׁלֹּא הוֹרָה לְעַצְמוֹ הֶתֵּר בְּכָל עֲמָלוֹ לָקַחַת דָּבָר לְעַצְמוֹ.",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Kitzur Ba'al HaTurim on Genesis 47:14:1",
@@ -373,7 +391,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "הבאת הכסף ביתה פרעה",
           "one_line_note_he": "בעל הטורים מבאר מדוע הביא יוסף את הכסף ביתה פרעה עצמו וקושר זאת למכת ערוב.",
-          "excerpt_he": "ביתה פרעה ב' במסורה הכא ואידך ערוב כבד ביתה פרעה. בשביל שלא זכר הטובות שעשה לו יוסף והביא כל הכסף לביתו על זה בא העדוב תחילה ביתה פרעה, ד\"א לומר כמו שמכניסין הכסף חדר בחדר כך בא הערוב בחדר פרעה שהיה לפנים חדר בחדר:"
+          "excerpt_he": "ביתה פרעה ב' במסורה הכא ואידך ערוב כבד ביתה פרעה. בשביל שלא זכר הטובות שעשה לו יוסף והביא כל הכסף לביתו על זה בא העדוב תחילה ביתה פרעה, ד\"א לומר כמו שמכניסין הכסף חדר בחדר כך בא הערוב בחדר פרעה שהיה לפנים חדר בחדר:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Haamek Davar on Genesis 47:14:1",
@@ -382,7 +401,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "נאמנות יוסף בהבאת הכסף לפרעה",
           "one_line_note_he": "העמק דבר מדגיש שהכתוב מספר בהבאת כל הכסף להראות את נאמנותו המלאה של יוסף למלוכה.",
-          "excerpt_he": "וילקט יוסף וגו׳ ויבא יוסף וגו׳. הביא הכתוב אמונת יוסף כמה העשיר את המלוכה ולא העלים דבר ע״כ נתברך מעשה ידיו היינו האוצרות כי איש אמונים רב ברכות:"
+          "excerpt_he": "וילקט יוסף וגו׳ ויבא יוסף וגו׳. הביא הכתוב אמונת יוסף כמה העשיר את המלוכה ולא העלים דבר ע״כ נתברך מעשה ידיו היינו האוצרות כי איש אמונים רב ברכות:",
+          "stance": "agrees"
         }
       ],
       "apparatus_tier": "makor"
@@ -451,7 +471,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "ליקוט הכסף והבאתו לבית פרעה",
           "one_line_note_he": "הבן יהוידע מבאר על פי הגמרא שהכסף שליקט יוסף והביא לפרעה התגלגל לרומי ולעתיד יחזירוהו ישראל.",
-          "excerpt_he": "וַעֲדַיִן מֻנָּח בְּרוֹמִי. נמצא יוסף הצדיק ע\"ה ליקטו והביאו לפרעה ואחר כך יצא מפרעה עד שנח ברומי מקום שליטת עשו שרמוז במלוי 'פרעה' כזה פ\"ה רי\"ש עי\"ן ה\"א דהמלוי הוא מספר עֵשָׂו [376], נמצא מקום הראשון ומקום האחרון רמוזים זה אצל זה כי זה בפשוט וזה במלוי וסוף יבואו ישראל ויקחו אותו מרומי שהוא עשו! ומי הנוצח להוציאו מעשו?"
+          "excerpt_he": "וַעֲדַיִן מֻנָּח בְּרוֹמִי. נמצא יוסף הצדיק ע\"ה ליקטו והביאו לפרעה ואחר כך יצא מפרעה עד שנח ברומי מקום שליטת עשו שרמוז במלוי 'פרעה' כזה פ\"ה רי\"ש עי\"ן ה\"א דהמלוי הוא מספר עֵשָׂו [376], נמצא מקום הראשון ומקום האחרון רמוזים זה אצל זה כי זה בפשוט וזה במלוי וסוף יבואו ישראל ויקחו אותו מרומי שהוא עשו! ומי הנוצח להוציאו מעשו?",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Sod Yesharim, Purim 14:3",
@@ -460,7 +481,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "סוד קיבוץ הכסף של יוסף",
           "one_line_note_he": "סוד ישרים מביא את הגמרא בפסחים קי\"ט ומבאר שריכוז כל העושר בידי יוסף רומז לשמירת הברית",
-          "excerpt_he": "ומאן דאמר מאחר הדברים האלה תוקפו של המן. ענין תוקפו של המן מורה על עשרו של המן המובא במדרש והנה כל מיני עשירות הנמצא בעולם מסתעפין מעושרו של יוסף כדאיתא בגמ' (פסחים קיט) כל כסף וזהב שבעולם יוסף לקטו וכו' והעשירות הנאמר בדברי תורה רומז על שמירת הברית וזה הי' עושרו של יוסף הנזכר בכל מקום בד\"ת כי יוסף הצדיק הוא מדוגל מאוד"
+          "excerpt_he": "ומאן דאמר מאחר הדברים האלה תוקפו של המן. ענין תוקפו של המן מורה על עשרו של המן המובא במדרש והנה כל מיני עשירות הנמצא בעולם מסתעפין מעושרו של יוסף כדאיתא בגמ' (פסחים קיט) כל כסף וזהב שבעולם יוסף לקטו וכו' והעשירות הנאמר בדברי תורה רומז על שמירת הברית וזה הי' עושרו של יוסף הנזכר בכל מקום בד\"ת כי יוסף הצדיק הוא מדוגל מאוד",
+          "stance": "parallel_reading"
         }
       ],
       "apparatus_tier": "makor"
@@ -500,7 +522,14 @@
       "guiding_question_he": "כיצד משלים המאמר בפרשת בשלח את עניין לקיחת הכסף והזהב ממצרים לעבודת יוסף הצדיק?",
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Beshalach_4.5-9",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Beshalach_4.5-9"
+      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Beshalach_4.5-9",
+      "scope": "segment",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5674-06-02",
@@ -535,7 +564,13 @@
       "guiding_question_he": "מהי המשמעות הפנימית של גניזת אוצרות הכסף בידי יוסף ביחס לאור הזרוע לצדיק?",
       "source_license_url": "https://www.sefaria.org/Torah_Ohr,_Vayigash_2.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Torah_Ohr,_Vayigash_2.1"
+      "source_version_url": "https://www.sefaria.org/Torah_Ohr,_Vayigash_2.1",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5674-06-03",
@@ -570,7 +605,13 @@
       "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%91%D7%A8%D7%A1%D7%9C%D7%91/%D7%9C%D6%B4%D7%A7%D6%BC%D7%95%D6%BC%D7%98%D6%B5%D7%99%20%D7%94%D6%B2%D7%9C%D6%B8%D7%9B%D7%95%D6%B9%D7%AA/%D7%9C%D7%99%D7%A7%D7%95%D7%98%D7%99%20%D7%94%D7%9C%D7%9B%D7%95%D7%AA%20%D7%90%D7%95%D7%A8%D7%97%20%D7%97%D7%99%D7%99%D7%9D%20-%20%D7%91.txt",
       "guiding_question_he": "כיצד מתפרש ליקוט הכסף בידי יוסף כעבודת הצדיקים בבירור ניצוצות הקדושה?",
       "source_license_url": "https://github.com/Otzaria/otzaria-library",
-      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%91%D7%A8%D7%A1%D7%9C%D7%91/%D7%9C%D6%B4%D7%A7%D6%BC%D7%95%D6%BC%D7%98%D6%B5%D7%99%20%D7%94%D6%B2%D7%9C%D6%B8%D7%9B%D7%95%D6%B9%D7%AA/%D7%9C%D7%99%D7%A7%D7%95%D7%98%D7%99%20%D7%94%D7%9C%D7%9B%D7%95%D7%AA%20%D7%90%D7%95%D7%A8%D7%97%20%D7%97%D7%99%D7%99%D7%9D%20-%20%D7%91.txt"
+      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%91%D7%A8%D7%A1%D7%9C%D7%91/%D7%9C%D6%B4%D7%A7%D6%BC%D7%95%D6%BC%D7%98%D6%B5%D7%99%20%D7%94%D6%B2%D7%9C%D6%B8%D7%9B%D7%95%D6%B9%D7%AA/%D7%9C%D7%99%D7%A7%D7%95%D7%98%D7%99%20%D7%94%D7%9C%D7%9B%D7%95%D7%AA%20%D7%90%D7%95%D7%A8%D7%97%20%D7%97%D7%99%D7%99%D7%9D%20-%20%D7%91.txt",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5674-06-04",
@@ -605,7 +646,13 @@
       "one_line_note_he": "דיוק לשוני נוסף במעבר בין וילקט את כל הכסף לבין הבאת הכסף ביתה פרעה.",
       "source_license_url": "https://www.sefaria.org/Siftei_Kohen_on_Torah,_Genesis_47.14.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Siftei_Kohen_on_Torah,_Genesis_47.14.1"
+      "source_version_url": "https://www.sefaria.org/Siftei_Kohen_on_Torah,_Genesis_47.14.1",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5674-06-05",
@@ -640,7 +687,13 @@
       "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OraytaToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%9E%D7%A4%D7%A8%D7%A9%D7%99%20%D7%9E%D7%A7%D7%A8%D7%90/%D7%A8%D7%9E%D7%91%D7%9F/%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA%20-%20%D7%A8%D7%9E%D7%91%D7%9F.txt",
       "one_line_note_he": "ביאור הרמב״ן על פי הפשט בנאמנותו ובחכמתו של יוסף במסירת הכסף למלך.",
       "source_license_url": "https://github.com/Otzaria/otzaria-library",
-      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OraytaToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%9E%D7%A4%D7%A8%D7%A9%D7%99%20%D7%9E%D7%A7%D7%A8%D7%90/%D7%A8%D7%9E%D7%91%D7%9F/%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA%20-%20%D7%A8%D7%9E%D7%91%D7%9F.txt"
+      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OraytaToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%9E%D7%A4%D7%A8%D7%A9%D7%99%20%D7%9E%D7%A7%D7%A8%D7%90/%D7%A8%D7%9E%D7%91%D7%9F/%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA%20-%20%D7%A8%D7%9E%D7%91%D7%9F.txt",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5674-06-06",
@@ -675,7 +728,13 @@
       "one_line_note_he": "התכלית הפנימית של שנות הרעב לרכז את כל כסף המדינות אל יוסף.",
       "source_license_url": "https://www.sefaria.org/Maor_VaShemesh,_Vayigash_15",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Maor_VaShemesh,_Vayigash_15"
+      "source_version_url": "https://www.sefaria.org/Maor_VaShemesh,_Vayigash_15",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5674-06-07",
@@ -710,7 +769,13 @@
       "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A1%D7%A4%D7%A8%20%D7%A2%D7%91%D7%95%D7%93%D7%AA%20%D7%99%D7%A9%D7%A8%D7%90%D7%9C%20%D7%9E%D7%94%D7%9E%D7%92%D7%99%D7%93%20%D7%9E%D7%A7%D7%90%D7%96%D7%A0%D7%99%D7%A5.txt",
       "one_line_note_he": "על אסיפת יוסף כהעלאת ניצוצות הקדושה לשורשם העליון.",
       "source_license_url": "https://github.com/Otzaria/otzaria-library",
-      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A1%D7%A4%D7%A8%20%D7%A2%D7%91%D7%95%D7%93%D7%AA%20%D7%99%D7%A9%D7%A8%D7%90%D7%9C%20%D7%9E%D7%94%D7%9E%D7%92%D7%99%D7%93%20%D7%9E%D7%A7%D7%90%D7%96%D7%A0%D7%99%D7%A5.txt"
+      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A1%D7%A4%D7%A8%20%D7%A2%D7%91%D7%95%D7%93%D7%AA%20%D7%99%D7%A9%D7%A8%D7%90%D7%9C%20%D7%9E%D7%94%D7%9E%D7%92%D7%99%D7%93%20%D7%9E%D7%A7%D7%90%D7%96%D7%A0%D7%99%D7%A5.txt",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5674-06-08",
@@ -750,7 +815,14 @@
       "shared_anchors": [
         "Genesis 47:14"
       ],
-      "guiding_question_he": "מדוע נאמר לשבטים שכספם כבר בא אליו אף שיוסף ליקט את כסף כל העולם?"
+      "guiding_question_he": "מדוע נאמר לשבטים שכספם כבר בא אליו אף שיוסף ליקט את כסף כל העולם?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Genesis 47:14",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5674-06-09",
@@ -790,8 +862,72 @@
       "shared_anchors": [
         "Genesis 47:14"
       ],
-      "one_line_note_he": "ראה בתולדות יעקב יוסף על ליקוט הכסף כתיקון מכירת יוסף והקדמה לניצול מצרים"
+      "one_line_note_he": "ראה בתולדות יעקב יוסף על ליקוט הכסף כתיקון מכירת יוסף והקדמה לניצול מצרים",
+      "scope": "segment",
+      "rhetorical_stance": "oral_ur_source",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Genesis 47:14",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayigash-5674-06-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "וילקט יוסף את כל הכסף",
+      "title_he": "דיוק ליקוט הכסף ביד יוסף להכשרת הכיסופים הגשמיים לקדושה",
+      "synthesis_he": "בראשית מ״ז:י״ד: דיוק ליקוט הכסף ביד יוסף להכשרת הכיסופים הגשמיים לקדושה · ספורנו על בראשית מ״ז:י״ד:א׳: ספורנו מפרש שיוסף הביא את כל הכסף לבית פרעה מרוב נקיותו שלא לקח לעצמו דבר מכל עמלו. · שפתי כהן על התורה, בראשית מ״ז:י״ד:א׳: דיוק לשוני נוסף במעבר בין וילקט את כל הכסף לבין הבאת הכסף ביתה פרעה. · רמב\"ן על בראשית: ביאור הרמב״ן על פי הפשט בנאמנותו ובחכמתו של יוסף במסירת הכסף למלך.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית מ״ז:י״ד",
+          "sefaria_ref": "Genesis 47:14",
+          "source_url": "https://www.sefaria.org/Genesis_47.14",
+          "excerpt_he": "וַיְלַקֵּ֣ט יוֹסֵ֗ף אֶת־כׇּל־הַכֶּ֙סֶף֙ הַנִּמְצָ֤א בְאֶֽרֶץ־מִצְרַ֙יִם֙ וּבְאֶ֣רֶץ כְּנַ֔עַן בַּשֶּׁ֖בֶר אֲשֶׁר־הֵ֣ם שֹׁבְרִ֑ים וַיָּבֵ֥א יוֹסֵ֛ף",
+          "note_he": "דיוק ליקוט הכסף ביד יוסף להכשרת הכיסופים הגשמיים לקדושה"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "ספורנו על בראשית מ״ז:י״ד:א׳",
+          "sefaria_ref": "Sforno on Genesis 47:14:1",
+          "source_url": "https://www.sefaria.org/Sforno_on_Genesis_47.14.1",
+          "excerpt_he": "וַיָּבֵא יוֹסֵף אֶת הַכֶּסֶף בֵּיתָה פַרְעֹה. שֶׁלֹּא הוֹרָה לְעַצְמוֹ הֶתֵּר בְּכָל עֲמָלוֹ לָקַחַת דָּבָר לְעַצְמוֹ.",
+          "note_he": "ספורנו מפרש שיוסף הביא את כל הכסף לבית פרעה מרוב נקיותו שלא לקח לעצמו דבר מכל עמלו."
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפתי כהן על התורה, בראשית מ״ז:י״ד:א׳",
+          "sefaria_ref": "Siftei Kohen on Torah, Genesis 47:14:1",
+          "source_url": "https://www.sefaria.org/Siftei_Kohen_on_Torah%2C_Genesis_47.14.1",
+          "excerpt_he": "וילקט יוסף את כל הכסף. אמרו ז\"ל שגנז ג' גנזים אחד לקחו קרח ואחד המן ואחד גנוז לימות המשיח, ולזה אמר וילקט יוסף את כל הכסף הנמצא וגו' ויבא יוסף את הכסף, לא",
+          "note_he": "דיוק לשוני נוסף במעבר בין וילקט את כל הכסף לבין הבאת הכסף ביתה פרעה."
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "רמב\"ן על בראשית",
+          "sefaria_ref": "Otzaria:בראשית רמבן#855",
+          "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OraytaToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%9E%D7%A4%D7%A8%D7%A9%D7%99%20%D7%9E%D7%A7%D7%A8%D7%90/%D7%A8%D7%9E%D7%91%D7%9F/%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA%20-%20%D7%A8%D7%9E%D7%91%D7%9F.txt",
+          "excerpt_he": "וילקט יוסף את כל הכסף וגו'. סיפר הכתוב זה וגמר הענין בכל הפרשה להודיע מעלות יוסף בחכמה בתבונה ובדעת וכי היה איש אמונים שהביא כל הכסף בית פרעה ולא עשה לעצמו",
+          "note_he": "ביאור הרמב״ן על פי הפשט בנאמנותו ובחכמתו של יוסף במסירת הכסף למלך."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "תורה אור, ויגש ב׳:א׳",
+          "sefaria_ref": "Torah Ohr, Vayigash 2:1",
+          "source_url": "https://www.sefaria.org/Torah_Ohr%2C_Vayigash_2.1",
+          "excerpt_he": "וילקט יוסף את כל הכסף הנמצא בארץ מצרים ויבא יוסף את הכסף ביתה פרעה. הנה ארז\"ל שלש מטמוניות הטמין יוסף. אחת נתגלה לקרח ואחת נגלה לאנטונינוס. ואחת גנוזה",
+          "note_he": "אדמו״ר הזקן דורש פסוק זה על אור הצדיק וגניזת הכסף המרוכז ביד יוסף לצורך העתיד"
+        }
+      ]
+    }
+  ]
 }

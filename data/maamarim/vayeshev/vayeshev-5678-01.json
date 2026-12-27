@@ -203,13 +203,20 @@
             "checksum_3cons": "ויש"
           },
           "role_marginals": {
-            "opening": 0.8384,
+            "opening": 0.8385,
             "kushya": 0.0814,
             "mashal": 0.0195,
             "yesod": 0.0248,
             "tirutz": 0.027,
-            "avodah": 0.0089
-          }
+            "avodah": 0.0088
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5678-01-03"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s02-01",
+            "cit-vayeshev-5678-01-s02-02"
+          ]
         }
       ]
     },
@@ -280,11 +287,11 @@
             "checksum_3cons": "ויש"
           },
           "role_marginals": {
-            "opening": 0.0071,
-            "kushya": 0.9826,
-            "mashal": 0.0028,
-            "yesod": 0.0047,
-            "tirutz": 0.0023,
+            "opening": 0.0065,
+            "kushya": 0.9833,
+            "mashal": 0.0029,
+            "yesod": 0.0046,
+            "tirutz": 0.0021,
             "avodah": 0.0006
           },
           "hinge_span": {
@@ -404,13 +411,24 @@
             "checksum_3cons": "ועו"
           },
           "role_marginals": {
-            "opening": 0.0536,
-            "kushya": 0.6819,
-            "mashal": 0.0625,
-            "yesod": 0.1219,
-            "tirutz": 0.0752,
-            "avodah": 0.0049
-          }
+            "opening": 0.0477,
+            "kushya": 0.6069,
+            "mashal": 0.0556,
+            "yesod": 0.2186,
+            "tirutz": 0.0669,
+            "avodah": 0.0044
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5678-01-04"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s04-01",
+            "cit-vayeshev-5678-01-s04-02",
+            "cit-vayeshev-5678-01-s04-03"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5678-01-s04-455"
+          ]
         }
       ]
     },
@@ -511,13 +529,17 @@
             "checksum_3cons": "ועו"
           },
           "role_marginals": {
-            "opening": 0.026,
-            "kushya": 0.8859,
-            "mashal": 0.0211,
-            "yesod": 0.0365,
-            "tirutz": 0.026,
-            "avodah": 0.0045
-          }
+            "opening": 0.0262,
+            "kushya": 0.883,
+            "mashal": 0.0212,
+            "yesod": 0.0358,
+            "tirutz": 0.0287,
+            "avodah": 0.0051
+          },
+          "linked_citation_ids": [
+            "cit-iv-vayeshev-5678-01-s05-01",
+            "cit-vayeshev-5678-01-s05-01"
+          ]
         }
       ]
     },
@@ -692,12 +714,17 @@
           },
           "role_marginals": {
             "opening": 0.0858,
-            "kushya": 0.5896,
-            "mashal": 0.0501,
-            "yesod": 0.2003,
+            "kushya": 0.5897,
+            "mashal": 0.05,
+            "yesod": 0.2,
             "tirutz": 0.0684,
-            "avodah": 0.0058
-          }
+            "avodah": 0.006
+          },
+          "linked_citation_ids": [
+            "cit-iv-vayeshev-5678-01-s06-01",
+            "cit-vayeshev-5678-01-s06-01",
+            "cit-vayeshev-5678-01-s06-02"
+          ]
         },
         {
           "step_id": "p6-m2",
@@ -735,7 +762,14 @@
               32
             ],
             "checksum_3cons": "ויש"
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5678-01-05"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s06-06",
+            "cit-vc-vayeshev-5678-01-s06-01"
+          ]
         },
         {
           "step_id": "p6-m3",
@@ -767,6 +801,14 @@
             "tirutz": 0.0412,
             "avodah": 0.0045
           }
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5678-01-s06-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שני דברים",
+          "explanation_he": "סימון המבנה בקטע זה: קושיות על המדרש שיוסף הלך להשלים גזירת ועבדום וענו אותם."
         }
       ]
     },
@@ -984,7 +1026,10 @@
             "tirutz": 0.0915,
             "avodah": 0.0192
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s07-01"
+          ]
         },
         {
           "step_id": "p7-m2",
@@ -1111,7 +1156,10 @@
             "tirutz": 0.1269,
             "avodah": 0.0313
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s07-02"
+          ]
         }
       ]
     },
@@ -1411,7 +1459,10 @@
             "yesod": 0.1073,
             "tirutz": 0.0537,
             "avodah": 0.0155
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s08-01"
+          ]
         },
         {
           "step_id": "p8-m3",
@@ -1442,7 +1493,10 @@
             "yesod": 0.2867,
             "tirutz": 0.0916,
             "avodah": 0.02
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s08-02"
+          ]
         },
         {
           "step_id": "p8-m4",
@@ -1474,7 +1528,21 @@
             "tirutz": 0.2053,
             "avodah": 0.0311
           },
-          "resolves_step_id": "p8-m1"
+          "resolves_step_id": "p8-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s08-03"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5678-01-s08-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (דביקות)",
+          "explanation_he": "קשר חי, תמידי ופנימי עם הקב״ה בתוך התורה, התפילה ואף חיי המעשה, מתוך אהבה ויראה.",
+          "root_ref": "Deuteronomy 11:22",
+          "root_display_he": "דברים יא, כב",
+          "musag_id": "devekut"
         }
       ]
     },
@@ -1782,7 +1850,16 @@
             ],
             "checksum_3cons": "ויל"
           },
-          "resolves_step_id": "p6-m2"
+          "resolves_step_id": "p6-m2",
+          "linked_citation_ids": [
+            "cit-iv-vayeshev-5678-01-s09-01",
+            "cit-vayeshev-5678-01-s09-02",
+            "cit-vayeshev-5678-01-s09-03",
+            "cit-vc-vayeshev-5678-01-s09-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5678-01-s09-457"
+          ]
         },
         {
           "step_id": "p9-m2",
@@ -1814,7 +1891,11 @@
             "tirutz": 0.2493,
             "avodah": 0.0321
           },
-          "resolves_step_id": "p6-m2"
+          "resolves_step_id": "p6-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s09-05",
+            "cit-vayeshev-5678-01-s09-06"
+          ]
         },
         {
           "step_id": "p9-m3",
@@ -1846,7 +1927,37 @@
             "tirutz": 0.1745,
             "avodah": 0.0344
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s09-07"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5678-01-s09-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (ביטול)",
+          "explanation_he": "הסרת תחושת האגו והנפרדות המלאכותית ('ישות') כדי להפוך לכלי שקוף לרצון ה׳ ולאמת.",
+          "root_ref": "Sotah 21b",
+          "root_display_he": "סוטה כא ע״ב",
+          "musag_id": "bittul"
+        },
+        {
+          "note_id": "bn-vayeshev-5678-01-s09-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (דעת)",
+          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
+          "root_ref": "Tanya, Likutei Amarim 3",
+          "root_display_he": "תניא ליקוטי אמרים פרק ג",
+          "musag_id": "daat"
+        },
+        {
+          "note_id": "bn-vayeshev-5678-01-s09-knal",
+          "kind": "knal_premise",
+          "anchor_he": "הבאנו לעיל",
+          "explanation_he": "נסמך על המבואר לעיל באות ו׳: ונראה דהנה במדרש וישלחהו מעמק חברון, והלא אין חברון נתונה אלא בהר, א\"ר אחא הלך להשלים אותה העצה העמוקה שנתן הקב\"ה בינו ובין",
+          "target_seg_index": 6
         }
       ]
     },
@@ -1954,7 +2065,7 @@
             "opening": 0.0045,
             "kushya": 0.0689,
             "mashal": 0.1242,
-            "yesod": 0.3215,
+            "yesod": 0.3214,
             "tirutz": 0.4401,
             "avodah": 0.0409
           },
@@ -2181,9 +2292,17 @@
             "mashal": 0.1162,
             "yesod": 0.2728,
             "tirutz": 0.4025,
-            "avodah": 0.1229
+            "avodah": 0.123
           },
-          "resolves_step_id": "p6-m2"
+          "resolves_step_id": "p6-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s11-01",
+            "cit-vayeshev-5678-01-s11-02",
+            "cit-vayeshev-5678-01-s11-03"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5678-01-s11-0"
+          ]
         },
         {
           "step_id": "p11-m2",
@@ -2212,10 +2331,14 @@
             "kushya": 0.1033,
             "mashal": 0.1547,
             "yesod": 0.3775,
-            "tirutz": 0.2777,
+            "tirutz": 0.2776,
             "avodah": 0.0789
           },
-          "resolves_step_id": "p5-m1"
+          "resolves_step_id": "p5-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s11-04",
+            "cit-vayeshev-5678-01-s11-05"
+          ]
         },
         {
           "step_id": "p11-m3",
@@ -2243,11 +2366,23 @@
             "opening": 0.0196,
             "kushya": 0.1047,
             "mashal": 0.1219,
-            "yesod": 0.3603,
-            "tirutz": 0.3434,
-            "avodah": 0.05
+            "yesod": 0.3604,
+            "tirutz": 0.3433,
+            "avodah": 0.0501
           },
-          "resolves_step_id": "p5-m1"
+          "resolves_step_id": "p5-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s11-06"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5678-01-s11-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ז׳: חלוקת עץ החיים ועץ הדעת ליעקב בעשה טוב ולעשו בסור מרע",
+          "target_seg_index": 7
         }
       ]
     },
@@ -2392,12 +2527,30 @@
           },
           "role_marginals": {
             "opening": 0.0017,
-            "kushya": 0.744,
-            "mashal": 0.0422,
-            "yesod": 0.0942,
-            "tirutz": 0.103,
-            "avodah": 0.0149
-          }
+            "kushya": 0.743,
+            "mashal": 0.0424,
+            "yesod": 0.0946,
+            "tirutz": 0.1034,
+            "avodah": 0.015
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s12-01",
+            "cit-vayeshev-5678-01-s12-02",
+            "cit-vayeshev-5678-01-s12-03",
+            "cit-vayeshev-5678-01-s12-04",
+            "cit-vayeshev-5678-01-s12-05"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5678-01-s12-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "צדיק יסוד עולם",
+          "explanation_he": "מדת היסוד (בחינת יוסף הצדיק) המקשרת בין המדות העליונות לכנסת ישראל וממשיכה שפע וברכה.",
+          "root_ref": "Zohar 1:180a",
+          "root_display_he": "זוהר ח״א ק״פ ע״א",
+          "musag_id": "yesod"
         }
       ]
     },
@@ -2598,11 +2751,16 @@
             "opening": 0.0067,
             "kushya": 0.0686,
             "mashal": 0.1124,
-            "yesod": 0.5877,
-            "tirutz": 0.2096,
+            "yesod": 0.5875,
+            "tirutz": 0.2098,
             "avodah": 0.0151
           },
-          "resolves_step_id": "p12-m1"
+          "resolves_step_id": "p12-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s13-02",
+            "cit-vayeshev-5678-01-s13-03",
+            "cit-vayeshev-5678-01-s13-04"
+          ]
         }
       ]
     },
@@ -2877,7 +3035,12 @@
             "tirutz": 0.2471,
             "avodah": 0.0379
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-iv-vayeshev-5678-01-s14-01",
+            "cit-vayeshev-5678-01-s14-01",
+            "cit-vayeshev-5678-01-s14-02"
+          ]
         },
         {
           "step_id": "p14-m2",
@@ -2908,7 +3071,14 @@
             "yesod": 0.2424,
             "tirutz": 0.3574,
             "avodah": 0.0291
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s14-03",
+            "cit-vayeshev-5678-01-s14-04",
+            "cit-vayeshev-5678-01-s14-05",
+            "cit-vayeshev-5678-01-s14-06",
+            "cit-vayeshev-5678-01-s14-07"
+          ]
         },
         {
           "step_id": "p14-m3",
@@ -3143,11 +3313,31 @@
             "opening": 0.0006,
             "kushya": 0.0155,
             "mashal": 0.0323,
-            "yesod": 0.2301,
+            "yesod": 0.23,
             "tirutz": 0.6822,
             "avodah": 0.0394
           },
-          "resolves_step_id": "p12-m1"
+          "resolves_step_id": "p12-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayeshev-5678-01-s15-01",
+            "cit-vayeshev-5678-01-s15-01",
+            "cit-vayeshev-5678-01-s15-02",
+            "cit-vayeshev-5678-01-s15-03",
+            "cit-vayeshev-5678-01-s15-04",
+            "cit-vayeshev-5678-01-s15-05"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5678-01-s15-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5678-01-s15-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות י״א: השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו",
+          "target_seg_index": 11
         }
       ]
     },
@@ -3316,9 +3506,27 @@
             "mashal": 0.0192,
             "yesod": 0.0345,
             "tirutz": 0.8012,
-            "avodah": 0.1195
+            "avodah": 0.1196
           },
-          "resolves_step_id": "p12-m1"
+          "resolves_step_id": "p12-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s16-01",
+            "cit-vayeshev-5678-01-s16-02",
+            "cit-vayeshev-5678-01-s16-03",
+            "cit-vayeshev-5678-01-s16-04"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5678-01-s16-291"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5678-01-s16-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ז׳: חלוקת עץ החיים ועץ הדעת ליעקב בעשה טוב ולעשו בסור מרע",
+          "target_seg_index": 7
         }
       ]
     },
@@ -3697,12 +3905,19 @@
           },
           "role_marginals": {
             "opening": 0.0021,
-            "kushya": 0.1848,
+            "kushya": 0.1847,
             "mashal": 0.0367,
-            "yesod": 0.0678,
-            "tirutz": 0.2442,
-            "avodah": 0.4645
-          }
+            "yesod": 0.0677,
+            "tirutz": 0.2441,
+            "avodah": 0.4646
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s17-01",
+            "cit-vayeshev-5678-01-s17-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5678-01-s17-0"
+          ]
         },
         {
           "step_id": "p17-m2",
@@ -3734,7 +3949,13 @@
             "tirutz": 0.5127,
             "avodah": 0.2576
           },
-          "resolves_step_id": "p12-m1"
+          "resolves_step_id": "p12-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s17-04"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5678-01-s17-463"
+          ]
         },
         {
           "step_id": "p17-m3",
@@ -3766,7 +3987,12 @@
             "tirutz": 0.599,
             "avodah": 0.2554
           },
-          "resolves_step_id": "p12-m1"
+          "resolves_step_id": "p12-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s17-05",
+            "cit-vayeshev-5678-01-s17-07",
+            "cit-vayeshev-5678-01-s17-09"
+          ]
         },
         {
           "step_id": "p17-m4",
@@ -3792,12 +4018,15 @@
           },
           "role_marginals": {
             "opening": 0.0058,
-            "kushya": 0.0564,
+            "kushya": 0.0563,
             "mashal": 0.0444,
             "yesod": 0.0806,
-            "tirutz": 0.304,
-            "avodah": 0.5088
-          }
+            "tirutz": 0.3039,
+            "avodah": 0.5089
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s17-10"
+          ]
         },
         {
           "step_id": "p17-m5",
@@ -3827,8 +4056,29 @@
             "mashal": 0.0557,
             "yesod": 0.1221,
             "tirutz": 0.3345,
-            "avodah": 0.28
-          }
+            "avodah": 0.2801
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s17-11"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5678-01-s17-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "צדיק יסוד עולם",
+          "explanation_he": "מדת היסוד (בחינת יוסף הצדיק) המקשרת בין המדות העליונות לכנסת ישראל וממשיכה שפע וברכה.",
+          "root_ref": "Zohar 1:180a",
+          "root_display_he": "זוהר ח״א ק״פ ע״א",
+          "musag_id": "yesod"
+        },
+        {
+          "note_id": "bn-vayeshev-5678-01-s17-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות י״ד: מסירת לימוד י״ד השנים בבית עבר בייחוד ליוסף לבדו",
+          "target_seg_index": 14
         }
       ]
     },
@@ -4048,7 +4298,13 @@
             "tirutz": 0.8004,
             "avodah": 0.0895
           },
-          "resolves_step_id": "p6-m1"
+          "resolves_step_id": "p6-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s18-01",
+            "cit-mem-vayeshev-5678-01-s18-02",
+            "cit-mem-vayeshev-5678-01-s18-01",
+            "cit-vayeshev-5678-01-s18-05"
+          ]
         },
         {
           "step_id": "p18-m2",
@@ -4080,7 +4336,22 @@
             "tirutz": 0.8147,
             "avodah": 0.1296
           },
-          "resolves_step_id": "p6-m2"
+          "resolves_step_id": "p6-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s18-06"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5678-01-s18-772"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5678-01-s18-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות י״א: השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו",
+          "target_seg_index": 11
         }
       ]
     },
@@ -4181,9 +4452,26 @@
             "kushya": 0.0175,
             "mashal": 0.0135,
             "yesod": 0.0192,
-            "tirutz": 0.3385,
-            "avodah": 0.6095
-          }
+            "tirutz": 0.3384,
+            "avodah": 0.6096
+          },
+          "linked_citation_ids": [
+            "cit-cue-vayeshev-5678-01-s19-314",
+            "cit-vayeshev-5678-01-s19-02",
+            "cit-vayeshev-5678-01-s19-03"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5678-01-s19-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5678-01-s19-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות י״ז: זימון ניסיון יוסף על ידי מלאך והמסקנה על כוח היצר",
+          "target_seg_index": 17
         }
       ]
     }
@@ -4239,7 +4527,8 @@
       "source_version_url": "https://www.sefaria.org/Genesis_37.1",
       "apparatus_tier": "makor",
       "angle_id": "ang-46e1ce20",
-      "angle_label_he": "פתיחה בפירש״י על אריכות ישיבת יעקב לעומת קיצור תולדות עשו"
+      "angle_label_he": "פתיחה בפירש״י על אריכות ישיבת יעקב לעומת קיצור תולדות עשו",
+      "ellipsis_tail_he": "אֵ֣לֶּה ׀ תֹּלְד֣וֹת יַעֲקֹ֗ב יוֹסֵ֞ף בֶּן־שְׁבַֽע־עֶשְׂרֵ֤ה שָׁנָה֙ הָיָ֨ה רֹעֶ֤ה אֶת־אֶחָיו֙ בַּצֹּ֔אן וְה֣וּא"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s02-02",
@@ -5359,7 +5648,8 @@
         ]
       ],
       "angle_id": "ang-273f3875",
-      "angle_label_he": "תמיהה על דברי האחים ליוסף והסבר הגלות כפיזור הדעות והלבבות"
+      "angle_label_he": "תמיהה על דברי האחים ליוסף והסבר הגלות כפיזור הדעות והלבבות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s09-02",
@@ -5887,7 +6177,8 @@
           81
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "כַּפְּלִשְׁתִּ֑ים וּבְיַלְדֵ֥י נׇכְרִ֖ים יַשְׂפִּֽיקוּ׃"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s11-04",
@@ -6111,7 +6402,7 @@
       ],
       "angle_id": "ang-7f26a5c4",
       "angle_label_he": "יוסף כממלא מקום עשו בקדושה ובזכייתו על ידי הבריחה מהרע",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s12-02",
@@ -6581,7 +6872,8 @@
         ]
       ],
       "angle_id": "ang-bc3e7b14",
-      "angle_label_he": "תמיהת האחים על חלום מלכות יוסף למרות מעלתו וחכמתו"
+      "angle_label_he": "תמיהת האחים על חלום מלכות יוסף למרות מעלתו וחכמתו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s14-01",
@@ -7360,7 +7652,8 @@
       ],
       "angle_id": "ang-13048bf3",
       "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "בֶּן־שְׁבַֽע־עֶשְׂרֵ֤ה שָׁנָה֙ הָיָ֨ה רֹעֶ֤ה אֶת־אֶחָיו֙ בַּצֹּ֔אן וְה֣וּא נַ֗עַר אֶת־בְּנֵ֥י בִלְהָ֛ה"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s15-05",
@@ -7908,7 +8201,8 @@
           380
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "אָמַר לוֹ, יְהוּדָה, הֵיכָן אַתָּה הוֹלֵךְ מֵהֵיכָן מְלָכִים עוֹמְדִים, מֵהֵיכָן גְּדוֹלִים עוֹמְדִים. (בראשית לח"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s17-07",
@@ -8718,7 +9012,13 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_7.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_7.4",
-      "guiding_question_he": "כיצד מיישבים השפת אמת והשם משמואל את הקושי מדוע מהווה קיצור תולדות עשו את הסיבה למשל המרגלית של יעקב?"
+      "guiding_question_he": "כיצד מיישבים השפת אמת והשם משמואל את הקושי מדוע מהווה קיצור תולדות עשו את הסיבה למשל המרגלית של יעקב?",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5678-01-04",
@@ -8755,7 +9055,13 @@
       "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Vayeshev_1.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Vayeshev_1.1",
-      "guiding_question_he": "במה דומים ובמה נבדלים הפרי צדיק והשם משמואל בפירוש מחשבת יעקב שכבר פרע את ארבע גזירות בין הבתרים בבית לבן?"
+      "guiding_question_he": "במה דומים ובמה נבדלים הפרי צדיק והשם משמואל בפירוש מחשבת יעקב שכבר פרע את ארבע גזירות בין הבתרים בבית לבן?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5678-01-05",
@@ -8792,7 +9098,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot_6.12-13",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot_6.12-13",
-      "one_line_note_he": "השווה לשם משמואל פרשת שמות תרע\"ה בפריסת ארבע גזירות בין הבתרים ופירוש האבני נזר לבארץ לא להם."
+      "one_line_note_he": "השווה לשם משמואל פרשת שמות תרע\"ה בפריסת ארבע גזירות בין הבתרים ופירוש האבני נזר לבארץ לא להם.",
+      "scope": "segment",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p6-m2"
+      ]
     }
   ],
   "theme_memberships": [
@@ -8840,6 +9153,90 @@
       "target_seg_index": 6
     },
     {
+      "self_ref_id": "sref-knal-vayeshev-5678-01-s11-0",
+      "seg_index": 11,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 10:7",
+      "target_maamar_id": "vayeshev-5678-01",
+      "target_seg_index": 7,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ז׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.10.1-19",
+      "target_excerpt_he": "אך נראה עפי\"מ שהגדנו בשבתים הקודמים כי יעקב ועשו נולדו בבטן אחת דוגמת עץ החיים ועץ הדעת טו\"ר שיצאו משורש אחד, והיינו שעץ החיים הוא ענין עשה טוב, ועץ הדטו\"ר הוא ענין סור מרע, ועהדטו\"ר",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.847,
+      "target_step_he": "חלוקת עץ החיים ועץ הדעת ליעקב בעשה טוב ולעשו בסור מרע",
+      "target_summary_he": "חלוקת עץ החיים ועץ הדעת ליעקב בעשה טוב ולעשו בסור מרע"
+    },
+    {
+      "self_ref_id": "sref-knal-vayeshev-5678-01-s15-0",
+      "seg_index": 15,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 10:11",
+      "target_maamar_id": "vayeshev-5678-01",
+      "target_seg_index": 11,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות י״א)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.10.1-19",
+      "target_excerpt_he": "ולפי האמור י\"ל דלולא שניתן על שכם יעקב גם העבדות והעינוי לא הי' יעקב נצרך כלל לגלות מצרים ולא לצרת לבן וצרת עשו, אלא הי' הולך לבית לבן ליקח לו משם זיווגו כאמרם ז\"ל יש שהוא הולך אצל",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו",
+      "target_summary_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו"
+    },
+    {
+      "self_ref_id": "sref-knal-vayeshev-5678-01-s16-291",
+      "seg_index": 16,
+      "source_anchor": {
+        "char_start": 291,
+        "char_end": 295,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 10:7",
+      "target_maamar_id": "vayeshev-5678-01",
+      "target_seg_index": 7,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ז׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.10.1-19",
+      "target_excerpt_he": "אך נראה עפי\"מ שהגדנו בשבתים הקודמים כי יעקב ועשו נולדו בבטן אחת דוגמת עץ החיים ועץ הדעת טו\"ר שיצאו משורש אחד, והיינו שעץ החיים הוא ענין עשה טוב, ועץ הדטו\"ר הוא ענין סור מרע, ועהדטו\"ר",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "חלוקת עץ החיים ועץ הדעת ליעקב בעשה טוב ולעשו בסור מרע",
+      "target_summary_he": "חלוקת עץ החיים ועץ הדעת ליעקב בעשה טוב ולעשו בסור מרע"
+    },
+    {
+      "self_ref_id": "sref-knal-vayeshev-5678-01-s17-0",
+      "seg_index": 17,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 10:14",
+      "target_maamar_id": "vayeshev-5678-01",
+      "target_seg_index": 14,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות י״ד)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.10.1-19",
+      "target_excerpt_he": "ובזה יש לפרש פירש\"י כי בן זקונים הוא לו כל מה שלמד משם ועבר מסר לו, ולכאורה למה הי' יעק\"א מונע מכל יתר בניו למסור להם כל מה שלמד משם ועבר, ובודאי יותר ממה שהעגל רוצה לינק פרה רוצה להניק",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.817,
+      "target_step_he": "מסירת לימוד י״ד השנים בבית עבר בייחוד ליוסף לבדו",
+      "target_summary_he": "מסירת לימוד י״ד השנים בבית עבר בייחוד ליוסף לבדו"
+    },
+    {
       "self_ref_id": "sref-vayeshev-5678-01-s17-463",
       "seg_index": 17,
       "source_anchor": {
@@ -8856,6 +9253,86 @@
       "confidence": 0.85,
       "target_maamar_id": "vayeshev-5678-01",
       "target_seg_index": 7
+    },
+    {
+      "self_ref_id": "sref-knal-vayeshev-5678-01-s18-772",
+      "seg_index": 18,
+      "source_anchor": {
+        "char_start": 772,
+        "char_end": 776,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 10:11",
+      "target_maamar_id": "vayeshev-5678-01",
+      "target_seg_index": 11,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות י״א)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.10.1-19",
+      "target_excerpt_he": "ולפי האמור י\"ל דלולא שניתן על שכם יעקב גם העבדות והעינוי לא הי' יעקב נצרך כלל לגלות מצרים ולא לצרת לבן וצרת עשו, אלא הי' הולך לבית לבן ליקח לו משם זיווגו כאמרם ז\"ל יש שהוא הולך אצל",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו",
+      "target_summary_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו"
+    },
+    {
+      "self_ref_id": "sref-knal-vayeshev-5678-01-s19-0",
+      "seg_index": 19,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 10:17",
+      "target_maamar_id": "vayeshev-5678-01",
+      "target_seg_index": 17,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות י״ז)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.10.1-19",
+      "target_excerpt_he": "ולפי האמור יש לפרש הא דאמרו ז\"ל לעשות צרכיו נכנס אלא שנראית לו דמות דיוקנו של אביו, ולכאורה בלתי מובן איך יתכן לומר על איש מרכבה למדת צדיק יסוד עולם לעשות צרכיו נכנס, אך להנ\"ל י\"ל דהנה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "זימון ניסיון יוסף על ידי מלאך והמסקנה על כוח היצר",
+      "target_summary_he": "זימון ניסיון יוסף על ידי מלאך והמסקנה על כוח היצר"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5678-01-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "וישב יעקב בארץ מגורי אביו",
+      "title_he": "פתיחה בפירש״י על אריכות ישיבת יעקב לעומת קיצור תולדות עשו",
+      "synthesis_he": "רש\"י על בראשית ל״ז:א׳:א׳: פתיחה בפירש״י על אריכות ישיבת יעקב לעומת קיצור תולדות עשו · גור אריה: המפרש מעמיד את שאלת רשי שראוי היה להסמיך פרשה זו לביאת יעקב אל יצחק · שפת אמת, בראשית, וישב תרל\"ז: השפת אמת מקשה בדיוק את תמיהת מאמרנו על משל המרגלית בחול ברש״י: בשלמא מנח עד אברהם נולד אברהם",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "רש\"י על בראשית ל״ז:א׳:א׳",
+          "sefaria_ref": "Rashi on Genesis 37:1:1",
+          "source_url": "https://www.sefaria.org/Rashi_on_Genesis_37.1.1",
+          "excerpt_he": "...וְסֵדֶר מִלְחֲמוֹתֵיהֶם אֵיךְ הוֹרִישׁוּ אֶת הַחֹרִי, פֵּרֵשׁ לָךְ יִשּׁוּבֵי יַעֲקֹב וְתוֹלְדוֹתָיו בְּדֶרֶךְ אֲרֻכָּה כָּל גִּלְגּוּלֵי סִבָּתָם",
+          "note_he": "פתיחה בפירש״י על אריכות ישיבת יעקב לעומת קיצור תולדות עשו"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "גור אריה",
+          "sefaria_ref": "Gur Aryeh on Bereishit 37:1:1",
+          "excerpt_he": "אחר שכתב לך כו'. פירוש דהוי למכתב פרשה זאת למעלה אצל \"ויבא יעקב אל יצחק אביו\" (לעיל לה, כז), ואז בודאי נתיישב, ולמה הפסיק בישובי עשו",
+          "note_he": "המפרש מעמיד את שאלת רשי שראוי היה להסמיך פרשה זו לביאת יעקב אל יצחק"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "שפת אמת, בראשית, וישב תרל\"ז",
+          "sefaria_ref": "Sefat Emet, Genesis, Vayeshev 7:4",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_7.4",
+          "excerpt_he": "וברש\"י ממדרש תנחומא משל למרגליות שנפלה בין החול וכו'. וקשה בשלמא בדורות שמנח עד אברהם שייך כן. שצריך הכתוב לייחסן שמהם בא אברהם. אבל היחוס של אלופי עשו הם",
+          "note_he": "השפת אמת מקשה בדיוק את תמיהת מאמרנו על משל המרגלית בחול ברש״י: בשלמא מנח עד אברהם נולד אברהם מהם, אבל אלופי עשו נולדו אחר יעקב ואיך הם סיבה לישיבתו. השפת אמת משיב שכל כוח"
+        }
+      ]
     }
   ]
 }

@@ -182,7 +182,16 @@
             "yesod": 0.059,
             "tirutz": 0.0286,
             "avodah": 0.0131
-          }
+          },
+          "linked_parallel_ids": [
+            "par-xparsha-vayechi-5681-01-s02"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5681-01-01",
+            "cit-cue-vayechi-5681-01-s02-273",
+            "cit-vayechi-5681-01-04",
+            "cit-mem-vayechi-5681-01-s02-01"
+          ]
         }
       ]
     },
@@ -263,7 +272,13 @@
               1
             ],
             "checksum_3cons": "ויל"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayechi-5681-01-06",
+            "cit-iv-vayechi-5681-01-s03-03",
+            "cit-iv-vayechi-5681-01-s03-01",
+            "cit-iv-vayechi-5681-01-s03-02"
+          ]
         }
       ]
     },
@@ -396,7 +411,12 @@
             "tirutz": 0.5548,
             "avodah": 0.0144
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5681-01-s04-274",
+            "cit-vayechi-5681-01-13",
+            "cit-vayechi-5681-01-12"
+          ]
         }
       ]
     },
@@ -460,7 +480,10 @@
             "yesod": 0.0865,
             "tirutz": 0.4596,
             "avodah": 0.3891
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5681-01-s05-276"
+          ]
         }
       ]
     }
@@ -656,7 +679,8 @@
           "source_provider": "sefaria"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "שְׁבַ֥ע עֶשְׂרֵ֖ה שָׁנָ֑ה וַיְהִ֤י יְמֵֽי־יַעֲקֹב֙ שְׁנֵ֣י חַיָּ֔יו שֶׁ֣בַע שָׁנִ֔ים וְאַרְבָּעִ֥ים וּמְאַ֖ת"
     },
     {
       "citation_id": "cit-mem-vayechi-5681-01-s02-01",
@@ -1217,6 +1241,50 @@
       "apparatus_tier": "remez"
     }
   ],
-  "parallels": [],
+  "parallels": [
+    {
+      "parallel_id": "par-xparsha-vayechi-5681-01-s02",
+      "tier": "ayen_od",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "ויקרבו ימי ישראל למות, בזוה\"ק",
+      "target_work": {
+        "sefer_he": "שם משמואל",
+        "author_he": "רבי שמואל בורנשטיין מסוכטשוב",
+        "intellectual_stream": "intra_shem_mishmuel",
+        "stream_label_he": "בתוך שם משמואל",
+        "court_id": "sochatchov",
+        "reliability": "primary"
+      },
+      "display_ref_he": "שם משמואל, חנוכה תר\"פ אות ב׳",
+      "sefaria_ref": "Shem MiShmuel, Chanukah 57:2",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.57.1-3",
+      "target_maamar_id": "chanukah-5680-02",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "והדליקו נרות בחצרות קדשך, ואינו מובן שהדלקה בפנים בהיכל היתה, ונראה דהנה כל האומות העומדין כנגד ישראל אינם מבקשים אלא מה שבגלוי כברש\"י ויקרא כ\"ו י\"ז שנא' והי' אם זרע ישראל ועלה מדין ועמלק ובני קדם וגו' ויחנו",
+      "relationship_type": "self_cross_reference",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "scope": "maamar",
+      "one_line_note_he": "פיתוח מקביל של היסוד בחנוכה תר\"פ: ביאור אחיזת יון בפנימיות והתפשטות אור הקדושה לחוץ בחצרות קדשך",
+      "footnote_he": "השווה לדברי רבינו בחנוכה תר\"פ, שם מתבאר יסוד מקביל המרחיב את מהלך המאמר כאן.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-xparsha-vayechi-5681-01-s02",
+        "blind_scores": {
+          "shared_anchor": 1,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "ביאור אחיזת יון בפנימיות והתפשטות אור הקדושה לחוץ בחצרות קדשך"
+      },
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
+    }
+  ],
   "theme_memberships": []
 }

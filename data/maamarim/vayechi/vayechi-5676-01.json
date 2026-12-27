@@ -335,7 +335,13 @@
             "yesod": 0.0329,
             "tirutz": 0.0155,
             "avodah": 0.0066
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayechi-5676-01-02",
+            "cit-vayechi-5676-01-06",
+            "cit-mem-vayechi-5676-01-s02-01",
+            "cit-ari-vayechi-5676-01-s02-01"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -366,7 +372,12 @@
             "yesod": 0.2409,
             "tirutz": 0.0304,
             "avodah": 0.0052
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayechi-5676-01-09",
+            "cit-vc-vayechi-5676-01-s02-01",
+            "cit-mem-vayechi-5676-01-s02-02"
+          ]
         }
       ]
     },
@@ -618,7 +629,14 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-vayechi-5676-01-03",
+            "cit-cue-vayechi-5676-01-s03-178",
+            "cit-iv-vayechi-5676-01-s03-01",
+            "cit-vayechi-5676-01-01",
+            "cit-cue-vayechi-5676-01-s03-179"
+          ]
         }
       ]
     },
@@ -707,7 +725,13 @@
             "tirutz": 0.5822,
             "avodah": 0.0237
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-vayechi-5676-01-01"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5676-01-s04-01"
+          ]
         }
       ]
     },
@@ -822,7 +846,11 @@
             "tirutz": 0.662,
             "avodah": 0.2393
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-qc-vayechi-5676-01-s05-01",
+            "cit-mem-vayechi-5676-01-s05-01"
+          ]
         },
         {
           "step_id": "p5-m2",
@@ -860,7 +888,10 @@
               102
             ],
             "checksum_3cons": "למה"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5676-01-s05-180"
+          ]
         }
       ]
     }
@@ -936,7 +967,8 @@
       ],
       "angle_id": "ang-8362b670",
       "angle_label_he": "פתיחה בקושיות על סתימת הפרשה בפתיחת ימי חיי יעקב במצרים",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וַיְהִ֤י יְמֵֽי־יַעֲקֹב֙ שְׁנֵ֣י חַיָּ֔יו שֶׁ֣בַע שָׁנִ֔ים וְאַרְבָּעִ֥ים וּמְאַ֖ת שָׁנָֽה׃"
     },
     {
       "citation_id": "cit-vayechi-5676-01-06",
@@ -1522,7 +1554,8 @@
       "source_license_url": "https://www.sefaria.org/Zohar,_Tetzaveh_11.92-13.101",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Tetzaveh_11.92-13.101",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "הָכִי נָמֵי הַאי עָלְמָא תַּתָּאָה, כְּגַוְונָא דְּאִיהִי אִתְעַטְּרָת, הָכִי אַמְשִׁיךְ מִלְעֵילָּא"
     },
     {
       "citation_id": "cit-cue-vayechi-5676-01-s03-179",
@@ -1580,7 +1613,8 @@
           63,
           268
         ]
-      ]
+      ],
+      "ellipsis_tail_he": "ולכך כאשר לא היו ישראל בשלימותם כאשר היו במצרים, שעדיין לא היו בשלימותם עד שהיו שש מאות אלף, שזהו שלימות ישראל, היו"
     },
     {
       "citation_id": "cit-mem-vayechi-5676-01-s04-01",
@@ -1639,7 +1673,8 @@
           286
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "חָמָא לְכָל בְּנוֹי זַכָּאִין צַדִּיקִין, וְכֻלְּהוּ בְּתַעֲנוּגֵי וְתַפְנוּקֵי עַלְמָא, וְהוּא יָתִיב בֵּינִיהוֹן"
     },
     {
       "citation_id": "cit-qc-vayechi-5676-01-s05-01",
@@ -1691,7 +1726,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Niddah.43a.4",
       "angle_id": "ang-749752f7",
-      "angle_label_he": "הנגדת יעקב המקובץ והדבוק בשורשו אל מדת עשו המפוזר והמפורד"
+      "angle_label_he": "הנגדת יעקב המקובץ והדבוק בשורשו אל מדת עשו המפוזר והמפורד",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayechi-5676-01-s05-01",
@@ -1853,7 +1889,14 @@
       "shared_anchors": [
         "Genesis 47:28"
       ],
-      "guiding_question_he": "כיצד מסביר שפת אמת ויחי תרל\"א את העובדה שיעקב חי בחיות שלמה דווקא בארץ מצרים?"
+      "guiding_question_he": "כיצד מסביר שפת אמת ויחי תרל\"א את העובדה שיעקב חי בחיות שלמה דווקא בארץ מצרים?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Genesis 47:28",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ]
     }
   ],
   "theme_memberships": []

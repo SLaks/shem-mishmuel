@@ -216,7 +216,10 @@
             "yesod": 0.0226,
             "tirutz": 0.0169,
             "avodah": 0.0124
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5680-01-s02-01"
+          ]
         }
       ]
     },
@@ -461,7 +464,15 @@
             "tirutz": 0.0841,
             "avodah": 0.0106
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5680-01-02",
+            "par-chanukah-5680-01-03"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5680-01-s03-01",
+            "cit-chanukah-5680-01-s03-02"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -499,7 +510,10 @@
               30
             ],
             "checksum_3cons": "למה"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5680-01-s03-03"
+          ]
         },
         {
           "step_id": "p3-m3",
@@ -531,7 +545,11 @@
             "tirutz": 0.0587,
             "avodah": 0.0103
           },
-          "resolves_step_id": "p3-m2"
+          "resolves_step_id": "p3-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5680-01-s03-04",
+            "cit-chanukah-5680-01-s03-05"
+          ]
         },
         {
           "step_id": "p3-m4",
@@ -563,6 +581,17 @@
             "tirutz": 0.0938,
             "avodah": 0.0314
           }
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5680-01-s03-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
         }
       ]
     },
@@ -890,7 +919,15 @@
             "tirutz": 0.1371,
             "avodah": 0.0289
           },
-          "resolves_step_id": "p3-m4"
+          "resolves_step_id": "p3-m4",
+          "linked_parallel_ids": [
+            "par-pp-chanukah-5680-01-s04-avnei-nezer-oc-chanuka"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5680-01-s04-02",
+            "cit-mem-chanukah-5680-01-s04-01",
+            "cit-chanukah-5680-01-s04-04"
+          ]
         },
         {
           "step_id": "p4-m2",
@@ -922,7 +959,11 @@
             "tirutz": 0.1766,
             "avodah": 0.0407
           },
-          "resolves_step_id": "p3-m2"
+          "resolves_step_id": "p3-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5680-01-s04-05",
+            "cit-chanukah-5680-01-s04-06"
+          ]
         },
         {
           "step_id": "p4-m3",
@@ -954,7 +995,11 @@
             "tirutz": 0.1904,
             "avodah": 0.0497
           },
-          "resolves_step_id": "p3-m4"
+          "resolves_step_id": "p3-m4",
+          "linked_citation_ids": [
+            "cit-chanukah-5680-01-s04-07",
+            "cit-chanukah-5680-01-s04-08"
+          ]
         },
         {
           "step_id": "p4-m4",
@@ -986,7 +1031,31 @@
             "tirutz": 0.1885,
             "avodah": 0.0481
           },
-          "resolves_step_id": "p3-m4"
+          "resolves_step_id": "p3-m4",
+          "linked_citation_ids": [
+            "cit-cue-chanukah-5680-01-s04-060"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5680-01-s04-1497"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5680-01-s04-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "שידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
+        },
+        {
+          "note_id": "bn-chanukah-5680-01-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: ביאור ייחודיות זכות קריאת שמע בעבודת השם שמעל השכל האנושי",
+          "target_seg_index": 3
         }
       ]
     },
@@ -1164,7 +1233,15 @@
             "tirutz": 0.7618,
             "avodah": 0.0243
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5680-01-s05-01",
+            "cit-mem-chanukah-5680-01-s05-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-chanukah-5680-01-s05-det01",
+            "sref-chanukah-5680-01-s05-det02"
+          ]
         },
         {
           "step_id": "p5-m2",
@@ -1203,7 +1280,22 @@
             ],
             "checksum_3cons": "למה"
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5680-01-s05-02",
+            "cit-chanukah-5680-01-s05-03"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5680-01-s05-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
         }
       ]
     },
@@ -1304,7 +1396,10 @@
             "tirutz": 0.4999,
             "avodah": 0.303
           },
-          "resolves_step_id": "p3-m4"
+          "resolves_step_id": "p3-m4",
+          "linked_citation_ids": [
+            "cit-mem-chanukah-5680-01-s06-01"
+          ]
         }
       ]
     },
@@ -1429,7 +1524,11 @@
             "yesod": 0.0877,
             "tirutz": 0.304,
             "avodah": 0.5525
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5680-01-s07-01",
+            "cit-chanukah-5680-01-s07-02"
+          ]
         }
       ]
     }
@@ -1489,7 +1588,8 @@
           180
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וּדְלָא לְהִתְעַנּוֹת בְּהוֹן. שֶׁכְּשֶׁנִּכְנְסוּ יְוָוֽנִים לַהֵיכָל טִמְּאוּ כׇּל הַשְּׁמָנִים שֶׁבַּהֵיכָל."
     },
     {
       "citation_id": "cit-chanukah-5680-01-s03-01",
@@ -2778,7 +2878,13 @@
       "source_license_url": "https://www.sefaria.org/Gur_Aryeh_on_Devarim_20.3.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gur_Aryeh_on_Devarim_20.3.1",
-      "guiding_question_he": "כיצד מסביר המהר״ל את כוח הניצחון של קריאת שמע דרך עקרון האחדות לעומת דגש השם משמואל על קבלת עול שלמעלה מן השכל?"
+      "guiding_question_he": "כיצד מסביר המהר״ל את כוח הניצחון של קריאת שמע דרך עקרון האחדות לעומת דגש השם משמואל על קבלת עול שלמעלה מן השכל?",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5680-01-03",
@@ -2815,7 +2921,56 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Deuteronomy,_Shoftim_1.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Deuteronomy,_Shoftim_1.5",
-      "guiding_question_he": "כיצד מאיר קישור שמע ישראל להכרת חיות השם יתברך בשפת אמת את עניין חנו כ״ה במאמרנו?"
+      "guiding_question_he": "כיצד מאיר קישור שמע ישראל להכרת חיות השם יתברך בשפת אמת את עניין חנו כ״ה במאמרנו?",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-chanukah-5680-01-s04-avnei-nezer-oc-chanuka",
+      "tier": "iyun",
+      "seg_index": 4,
+      "dibur_hamatchil_he": "והנה במדרש וחושך ע\"פ תהום",
+      "target_work": {
+        "sefer_he": "אבני נזר",
+        "author_he": "רבי אברהם בורנשטיין מסוכטשוב (בעל האבני נזר)",
+        "intellectual_stream": "sochatchov_avnei_nezer",
+        "stream_label_he": "בית סוכטשוב – אבני נזר",
+        "reliability": "primary",
+        "court_id": "sochatchov"
+      },
+      "display_ref_he": "אבני נזר, אורח חיים סימן תק״א",
+      "sefaria_ref": "Otzaria:אבני נזר אורח חיים#4501",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "בעיקר מצות נר חנוכה איש וביתו להאיר פתח הבית מבחוץ עד שתכלה רגל מן השוק, דעיקר תקנת חכמים היא המשכת האור אל מקום החושך ורשות הרבים.",
+      "relationship_type": "halachic_bridge",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "maamar",
+      "footnote_he": "השם משמואל מתרגם את חקירת אביו בשו״ת אבני נזר בגדרי הדלקת נר חנוכה על פתח הבית ורשות הרבים אל עומק החסידות: ייחוד אור חנוכה הוא הארת החוץ והמקומות הנמוכים מתוך נקודת הפנים של בית ישראל.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-chanukah-5680-01-s04-avnei-nezer-oc-chanuka",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים."
+      },
+      "source_url": "https://github.com/Sivan22/otzaria-library",
+      "guiding_question_he": "כיצד מבססת סוגיית האבני נזר בהלכות נר חנוכה את מהלך השם משמואל על המשכת האור מפנים הבית אל רשות הרבים?",
+      "one_line_note_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים.",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ]
     }
   ],
   "theme_memberships": [
@@ -2841,6 +2996,27 @@
     }
   ],
   "self_refs": [
+    {
+      "self_ref_id": "sref-knal-chanukah-5680-01-s04-1497",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 1497,
+        "char_end": 1501,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 56:3",
+      "target_maamar_id": "chanukah-5680-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.56",
+      "target_excerpt_he": "ונראה דהנה בפרשת משוח מלחמה כתיב ואמר אליהם שמע ישראל אתם קריבים היום למלחמה על אויביכם, וברש\"י אפי' אין בכם אלא זכות ק\"ש בלבד כדאי שיושיע אתכם, וכבר דקדקנו למה פרט ק\"ש מכל מצות התורה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "ביאור ייחודיות זכות קריאת שמע בעבודת השם שמעל השכל האנושי",
+      "target_summary_he": "ביאור ייחודיות זכות קריאת שמע בעבודת השם שמעל השכל האנושי"
+    },
     {
       "self_ref_id": "sref-chanukah-5680-01-s05-det01",
       "seg_index": 5,
@@ -2876,6 +3052,53 @@
       "confidence": 0.85,
       "target_maamar_id": "chanukah-5672-01",
       "target_seg_index": 2
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5680-01-s03",
+      "seg_index": 3,
+      "blueprint_step_id": "p3-m1",
+      "dibur_hamatchil_he": "ונראה דהנה בפרשת משוח מלחמה",
+      "title_he": "ביאור ייחודיות זכות קריאת שמע בעבודת השם שמעל השכל האנושי",
+      "synthesis_he": "רש\"י על דברים כ׳:ג׳:א׳: קבלת מלכות שמים בקריאת שמע מאחדת הכוחות כנגד פירוד האומות · מזרחי: מציין למקור הדרשה במסכת סוטה ומבאר את יתור לשון שמע ישראל אחר ודבר אל העם · גור אריה על דברים כ׳:ג׳:א׳: המהר״ל בגור אריה עומד על דברי רש״י מדוע די בזכות קריאת שמע כדי לנצח את האויבים, ומסביר שהדבקות · שפת אמת, דברים, שופטים תרל\"א: השפת אמת מפרש את דברי רש״י בפרשת שופטים שקביעת הייחוד של השם אחד מבטלת את קיומם של כוחות הסטרא",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "רש\"י על דברים כ׳:ג׳:א׳",
+          "sefaria_ref": "Rashi on Deuteronomy 20:3:1",
+          "source_url": "https://www.sefaria.org/Rashi_on_Deuteronomy_20.3.1",
+          "excerpt_he": "שמע ישראל. אֲפִלּוּ אֵין בָּכֶם זְכוּת אֶלָּא קְרִיאַת שְׁמַע בִּלְבַד, כְּדַאי אַתֶּם שֶׁיּוֹשִׁיעַ אֶתְכֶם:",
+          "note_he": "קבלת מלכות שמים בקריאת שמע מאחדת הכוחות כנגד פירוד האומות"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מזרחי",
+          "sefaria_ref": "Mizrachi, Deuteronomy 20:3:1",
+          "excerpt_he": "שמע ישראל אפי' אין בכם אלא זכות ק\"ש בלבד כדאים אתם שיסייע אתכם. בסוטה פרק משוח מלחמה דאל\"כ שמע ישראל למה לי הרי כבר כתיב לעיל מיניה ונגש",
+          "note_he": "מציין למקור הדרשה במסכת סוטה ומבאר את יתור לשון שמע ישראל אחר ודבר אל העם"
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "גור אריה על דברים כ׳:ג׳:א׳",
+          "sefaria_ref": "Gur Aryeh on Devarim 20:3:1",
+          "source_url": "https://www.sefaria.org/Gur_Aryeh_on_Devarim_20.3.1",
+          "excerpt_he": "אפילו אין בכם אלא זכות קריאת שמע וכו'. דאם לא כן, לא הוי ליה למימר \"שמע ישראל\", רק הוי ליה למכתב 'ודבר אליהם היום אתם קרבים וגו\" (כ\"ה ברא\"ם). וטעם הדבר כי",
+          "note_he": "המהר״ל בגור אריה עומד על דברי רש״י מדוע די בזכות קריאת שמע כדי לנצח את האויבים, ומסביר שהדבקות באחד שאין מבלעדו מבטלת מאליה את כוח הריבוי של האומות. השם משמואל ממשיך קו"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "שפת אמת, דברים, שופטים תרל\"א",
+          "sefaria_ref": "Sefat Emet, Deuteronomy, Shoftim 1:5",
+          "source_url": "https://www.sefaria.org/Sefat_Emet%2C_Deuteronomy%2C_Shoftim_1.5",
+          "excerpt_he": "שמע ישראל כו' ברש\"י אפי' אין בכם רק זכות שמע ישראל כו'. פי' להיות היחוד נקבע בהם שהכל רק מחיות השי\"ת שזה פי' ה' א' ממילא אין שום ברי' יכול להתנגד להאמת וכל",
+          "note_he": "השפת אמת מפרש את דברי רש״י בפרשת שופטים שקביעת הייחוד של השם אחד מבטלת את קיומם של כוחות הסטרא אחרא הניזונים רק מחיסרון אמונה. מבט זה משלים את ביאור השם משמואל על כ״ה"
+        }
+      ]
     }
   ]
 }

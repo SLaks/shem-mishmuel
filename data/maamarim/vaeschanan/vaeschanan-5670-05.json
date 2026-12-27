@@ -122,7 +122,18 @@
             "yesod": 0.1872,
             "tirutz": 0.08,
             "avodah": 0.08
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vaeschanan-5670-05-01",
+            "par-vaeschanan-5670-05-02",
+            "par-vaeschanan-5670-05-03",
+            "par-vaeschanan-5670-05-04",
+            "par-vaeschanan-5670-05-05"
+          ],
+          "linked_citation_ids": [
+            "cit-vaeschanan-5670-05-02",
+            "cit-vaeschanan-5670-05-01"
+          ]
         }
       ]
     }
@@ -265,7 +276,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "פיסוק הפסוק ופינוי הדרך במדבר",
           "one_line_note_he": "המצודת דוד מפרש כדברי השם משמואל שהקול מכריז לפנות את דרך ה׳ בתוך המדבר",
-          "excerpt_he": "קול קורא. כאלו קול מכריז ואומר פנו במדבר דרך ה׳ להשיב בו בני הגולה:"
+          "excerpt_he": "קול קורא. כאלו קול מכריז ואומר פנו במדבר דרך ה׳ להשיב בו בני הגולה:",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -310,7 +322,14 @@
       "shared_anchors": [
         "Isaiah 40:3"
       ],
-      "guiding_question_he": "כיצד מפרש הפרי צדיק את קריאת הנביא במדבר ואת המדרש על מסילות בלבבם?"
+      "guiding_question_he": "כיצד מפרש הפרי צדיק את קריאת הנביא במדבר ואת המדרש על מסילות בלבבם?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Isaiah 40:3",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vaeschanan-5670-05-02",
@@ -350,7 +369,14 @@
       "shared_anchors": [
         "Isaiah 40:3"
       ],
-      "guiding_question_he": "מדוע רק בימות המשיח תיסלל מסילה ישרה דווקא במדבר ובערבה לפי הישמח משה?"
+      "guiding_question_he": "מדוע רק בימות המשיח תיסלל מסילה ישרה דווקא במדבר ובערבה לפי הישמח משה?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Isaiah 40:3",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vaeschanan-5670-05-03",
@@ -391,7 +417,14 @@
         "Isaiah 40",
         "Isaiah 40:3"
       ],
-      "one_line_note_he": "הקשר בין מסילות שבלב ליישור הדרך עבור השוכנים בערבה ובחושך"
+      "one_line_note_he": "הקשר בין מסילות שבלב ליישור הדרך עבור השוכנים בערבה ובחושך",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Isaiah 40",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vaeschanan-5670-05-04",
@@ -430,7 +463,14 @@
       "shared_anchors": [
         "Isaiah 40:3"
       ],
-      "one_line_note_he": "משל קרקע המדבר לעוסקים בחומריות שאינם מקבלים זרע התורה והמצוות"
+      "one_line_note_he": "משל קרקע המדבר לעוסקים בחומריות שאינם מקבלים זרע התורה והמצוות",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "maharal_shelah_ramchal",
+      "canonical_source_ref": "Isaiah 40:3",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vaeschanan-5670-05-05",
@@ -470,8 +510,72 @@
       "shared_anchors": [
         "Isaiah 40:3"
       ],
-      "one_line_note_he": "הקבלת הערבה שבפסוק ליהודים שאין בהם טעם התורה וריח המצוות"
+      "one_line_note_he": "הקבלת הערבה שבפסוק ליהודים שאין בהם טעם התורה וריח המצוות",
+      "scope": "segment",
+      "rhetorical_stance": "oral_ur_source",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Isaiah 40:3",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vaeschanan-5670-05-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "קול קורא במדבר פנו דרך",
+      "title_he": "דיוק הטעמים בקול קורא במדבר ורמז ללימוד התורה בלב השומם לעתיד",
+      "synthesis_he": "ישעיהו מ׳:ג׳: דיוק הטעמים בקול קורא במדבר ורמז ללימוד התורה בלב השומם · מצודת דוד על ישעיהו מ׳:ג׳:א׳: המצודת דוד מפרש כדברי השם משמואל שהקול מכריז לפנות את דרך ה׳ בתוך המדבר · אהל יעקב על התורה, שלח לך ה׳:י׳: משל קרקע המדבר לעוסקים בחומריות שאינם מקבלים זרע התורה והמצוות · ישמח משה, ואתחנן כ״ה:א׳: הישמח משה מבאר שבעת שלטון רוח הטומאה נדרש מהלך עקלתון, ורק לעתיד לבוא כשתוסר הטומאה תהיה מסילה",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "ישעיהו מ׳:ג׳",
+          "sefaria_ref": "Isaiah 40:3",
+          "source_url": "https://www.sefaria.org/Isaiah_40.3",
+          "excerpt_he": "ק֣וֹל קוֹרֵ֔א בַּמִּדְבָּ֕ר פַּנּ֖וּ דֶּ֣רֶךְ יְהֹוָ֑ה יַשְּׁרוּ֙ בָּעֲרָבָ֔ה מְסִלָּ֖ה לֵאלֹהֵֽינוּ׃",
+          "note_he": "דיוק הטעמים בקול קורא במדבר ורמז ללימוד התורה בלב השומם"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מצודת דוד על ישעיהו מ׳:ג׳:א׳",
+          "sefaria_ref": "Metzudat David on Isaiah 40:3:1",
+          "source_url": "https://www.sefaria.org/Metzudat_David_on_Isaiah_40.3.1",
+          "excerpt_he": "קול קורא. כאלו קול מכריז ואומר פנו במדבר דרך ה׳ להשיב בו בני הגולה:",
+          "note_he": "המצודת דוד מפרש כדברי השם משמואל שהקול מכריז לפנות את דרך ה׳ בתוך המדבר"
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "אהל יעקב על התורה, שלח לך ה׳:י׳",
+          "sefaria_ref": "Ohel Ya'akov on Torah, Sh'lach 5:10",
+          "source_url": "https://www.sefaria.org/Ohel_Ya%27akov_on_Torah%2C_Sh%27lach_5.10",
+          "excerpt_he": "אמנם כל הדברים האלה הבטיח אותנו הנביא ע\"ה על העתיד כי אז יפקח ה' עיני עורים ואזני חרשים תפתחנה ובפיו מלא ואמר קול קורא במדבר פנו דרך ה' וכו' ונגלה כבוד ה'",
+          "note_he": "משל קרקע המדבר לעוסקים בחומריות שאינם מקבלים זרע התורה והמצוות"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "ישמח משה, ואתחנן כ״ה:א׳",
+          "sefaria_ref": "Yismach Moshe, Vaetchanan 25:1",
+          "source_url": "https://www.sefaria.org/Yismach_Moshe%2C_Vaetchanan_25.1",
+          "excerpt_he": "קול קורא במדבר פנו דרך ה' (ישעיה מ ג). על פי מה שפרשתי (בתפלה למשה תהילים קי״א:ו׳) בפסוק כח מעשיו הגיד לעמו. ובפסוק (ויקרא יח כה) ותקיא הארץ את יושביה. על",
+          "note_he": "הישמח משה מבאר שבעת שלטון רוח הטומאה נדרש מהלך עקלתון, ורק לעתיד לבוא כשתוסר הטומאה תהיה מסילה ישרה אף במדבר שהוא מעון הקליפות."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "ליקוטי מוהר\"ן נ״ט:א׳:ו׳",
+          "sefaria_ref": "Likutei Moharan 59:1:6",
+          "source_url": "https://www.sefaria.org/Likutei_Moharan_59.1.6",
+          "excerpt_he": "וְעִקַּר הַלְבָּשָׁתוֹ לְרַגְלֵי הָרוּחַ, בִּבְחִינַת (ישעיהו מ״ב:ה׳): וְרוּחַ לַהֹלְכִים בָּהּ; כִּי בָּרוּחַ הַזֶּה יֵשׁ קוֹמָה שְׁלֵמָה, כִּי",
+          "note_he": "הקשר בין מסילות שבלב ליישור הדרך עבור השוכנים בערבה ובחושך"
+        }
+      ]
+    }
+  ]
 }

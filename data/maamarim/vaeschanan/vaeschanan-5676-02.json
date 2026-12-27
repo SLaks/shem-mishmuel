@@ -184,7 +184,17 @@
             "yesod": 0.0322,
             "tirutz": 0.0118,
             "avodah": 0.0074
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vaeschanan-5676-02-01",
+            "par-vaeschanan-5676-02-02"
+          ],
+          "linked_citation_ids": [
+            "cit-vaeschanan-5676-02-02",
+            "cit-vaeschanan-5676-02-03",
+            "cit-cue-vaeschanan-5676-02-s01-044",
+            "cit-cue-vaeschanan-5676-02-s01-045"
+          ]
         }
       ]
     },
@@ -330,7 +340,22 @@
             ],
             "checksum_3cons": "דהנ"
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-cue-vaeschanan-5676-02-s02-046",
+            "cit-vaeschanan-5676-02-05"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vaeschanan-5676-02-s02-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (דעת)",
+          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
+          "root_ref": "Tanya, Likutei Amarim 3",
+          "root_display_he": "תניא ליקוטי אמרים פרק ג",
+          "musag_id": "daat"
         }
       ]
     },
@@ -403,7 +428,25 @@
             "tirutz": 0.6116,
             "avodah": 0.0241
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-vaeschanan-5676-02-03"
+          ],
+          "linked_citation_ids": [
+            "cit-vaeschanan-5676-02-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vaeschanan-5676-02-s03-405"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vaeschanan-5676-02-s03-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: מענה קודם הוצאת התפילה בפה כדי שלא יבחינו המקטרגים במחשבה",
+          "target_seg_index": 2
         }
       ]
     },
@@ -528,7 +571,12 @@
             "tirutz": 0.5114,
             "avodah": 0.3361
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-cue-vaeschanan-5676-02-s04-047",
+            "cit-vaeschanan-5676-02-06",
+            "cit-mem-vaeschanan-5676-02-s04-01"
+          ]
         }
       ]
     }
@@ -600,7 +648,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "מענה התפילה לפי זמנה",
           "one_line_note_he": "מהרזו מבאר שהפסוק טרם יקראו משלים את הלימוד שכל תפילה נענית לפי עתה וזמנה",
-          "excerpt_he": "והיה טרם יקראו. וזהו בכל קראנו אליו כל תפלה כפי זמנה כנ\"ל:"
+          "excerpt_he": "והיה טרם יקראו. וזהו בכל קראנו אליו כל תפלה כפי זמנה כנ\"ל:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Etz Yosef on Devarim Rabbah 2:17:1",
@@ -609,7 +658,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "זמני היענות התפילה בכל קריאה",
           "one_line_note_he": "עץ יוסף מבאר שהבדלי זמני היענות התפילה במדרש כלולים בהבטחה בכל קראנו אליו",
-          "excerpt_he": "יש תפלה שנענית למ' יום כו' לעונה. וזהו בכל קראינו אליו יהיה איך שיהיה או לזמן רב או לזמן מועט או מיד:"
+          "excerpt_he": "יש תפלה שנענית למ' יום כו' לעונה. וזהו בכל קראינו אליו יהיה איך שיהיה או לזמן רב או לזמן מועט או מיד:",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -881,7 +931,8 @@
       "source_license_url": "https://www.sefaria.org/Esther_8.8",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Esther_8.8",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וְנַחְתּ֛וֹם בְּטַבַּ֥עַת הַמֶּ֖לֶךְ אֵ֥ין לְהָשִֽׁיב׃"
     },
     {
       "citation_id": "cit-vaeschanan-5676-02-01",
@@ -950,7 +1001,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "יישוב לשון טרם מול עוד מדברים",
           "one_line_note_he": "האבן עזרא מיישב את כפל הפסוק ומבאר שפירוש טרם כאן הוא כמו עוד ולא קודם",
-          "excerpt_he": "והיה טרם יקראו. לפי דעתי כי טרם כמו עוד, ואם בא בתוספת בי\"ת כמו קוד', והטעם כל אשר ישאלו ממני אתן להם:"
+          "excerpt_he": "והיה טרם יקראו. לפי דעתי כי טרם כמו עוד, ואם בא בתוספת בי\"ת כמו קוד', והטעם כל אשר ישאלו ממני אתן להם:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Malbim on Isaiah 65:24:1",
@@ -959,7 +1011,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "מענה טרם קריאה ושמיעת הדיבור",
           "one_line_note_he": "המלבים מבאר שעוד הם מדברים עוסק בשיחת צרכיהם בינם לעצמם והשם ממלא חפצם טרם שיקראו",
-          "excerpt_he": "והיה טרם יקראו ואני אענה, ולא יצטרכו לזעוק כלל, ולא זאת כי גם עוד (טרם) הם מדברים את צרכיהם בינם לבין עצמם, ואני אשמע ואמלא חפץ לבבם, עד שלא אמתין על הקריאה כלל, זאת שנית כי לא ישמע קול צעקה יען שלא יהיה מזיק בעולם כלל כי אף החיות הטורפות לא יזיקו וכ\"ש בני אדם, וז\"ש"
+          "excerpt_he": "והיה טרם יקראו ואני אענה, ולא יצטרכו לזעוק כלל, ולא זאת כי גם עוד (טרם) הם מדברים את צרכיהם בינם לבין עצמם, ואני אשמע ואמלא חפץ לבבם, עד שלא אמתין על הקריאה כלל, זאת שנית כי לא ישמע קול צעקה יען שלא יהיה מזיק בעולם כלל כי אף החיות הטורפות לא יזיקו וכ\"ש בני אדם, וז\"ש",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "remez"
@@ -1131,7 +1184,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "חפץ הלב וכוונה לרצון השם",
           "one_line_note_he": "רוממות אל מבאר שעיקר כוונת דוד היתה חפץ הלב הפנימי לעשות רצון השם ולא מעשה חיצוני",
-          "excerpt_he": "ולא שעשיתי בשביל כך כדי שיתקיימו בי דברי מעלתי הכתובים עלי בתורה כי אם שלעשות רצונך אלהי חפצתי שהוא לינקם ממחרף אלהים חיים וזו היתה כוונתי חפצתי בשיתי נפשי בכפי לינקם ולהלחם עמו היה בלבי חפץ וכוונה לעשות רצונך ומה שאמרתי שבאתי במגלת ספר הוא כי תורתך שבה ידך בעורף אויביו שכתוב עלי בתורתך היתה בתוך מעי לבל ירותחו מיראה"
+          "excerpt_he": "ולא שעשיתי בשביל כך כדי שיתקיימו בי דברי מעלתי הכתובים עלי בתורה כי אם שלעשות רצונך אלהי חפצתי שהוא לינקם ממחרף אלהים חיים וזו היתה כוונתי חפצתי בשיתי נפשי בכפי לינקם ולהלחם עמו היה בלבי חפץ וכוונה לעשות רצונך ומה שאמרתי שבאתי במגלת ספר הוא כי תורתך שבה ידך בעורף אויביו שכתוב עלי בתורתך היתה בתוך מעי לבל ירותחו מיראה",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -1172,7 +1226,15 @@
       "source_license_url": "https://www.sefaria.org/Ohel_Ya'akov_on_Torah,_Vaetchanan_6.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ohel_Ya'akov_on_Torah,_Vaetchanan_6.3",
-      "guiding_question_he": "כיצד מיישב בעל אהל יעקב את הסתירה בין מענה טרם הקריאה לבין תאוות ה׳ לתפילתן של צדיקים?"
+      "guiding_question_he": "כיצד מיישב בעל אהל יעקב את הסתירה בין מענה טרם הקריאה לבין תאוות ה׳ לתפילתן של צדיקים?",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "maharal_shelah_ramchal",
+      "shared_kushya_he": "מדוע עונה הקב״ה לתפילה עוד קודם שתצא מפי האדם אף שהוא מתאווה לתפילתן של ישראל?",
+      "divergent_terutz_he": "בעל אהל יעקב דן באותה תמיהה ממש בפרשת ואתחנן, ומבאר שהצדיק פונה אל ה׳ בכל צרכיו ולא רק בשעת הדחק, בניגוד להמוני הסומך על השתדלות הטבע.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vaeschanan-5676-02-02",
@@ -1212,7 +1274,14 @@
       "shared_anchors": [
         "Isaiah 65:24"
       ],
-      "guiding_question_he": "איזו פעולה פנימית בלב האדם קודמת לדיבור לפי ביאור מי השילוח בפסוק טרם יקראו?"
+      "guiding_question_he": "איזו פעולה פנימית בלב האדם קודמת לדיבור לפי ביאור מי השילוח בפסוק טרם יקראו?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Isaiah 65:24",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vaeschanan-5676-02-03",
@@ -1252,8 +1321,123 @@
       "shared_anchors": [
         "Isaiah 65:24"
       ],
-      "guiding_question_he": "כיצד מבחין השפת אמת בין לשון הקריאה שברישא לבין לשון הדיבור שבסיפא של הפסוק?"
+      "guiding_question_he": "כיצד מבחין השפת אמת בין לשון הקריאה שברישא לבין לשון הדיבור שבסיפא של הפסוק?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Isaiah 65:24",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vaeschanan-5676-02-s03-405",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 405,
+        "char_end": 409,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vaetchanan 4:10",
+      "target_maamar_id": "vaeschanan-5676-02",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan.4.9-12",
+      "target_excerpt_he": "ונראה דהנה ידוע שאין מי שיודע מחשבות אלא הקב\"ה לבדו, ובזוה\"ק שאפי' מלאכי השרת אינם יודעים מחשבות בני אדם, ובודאי שק\"ו למקטריגים דאינה יודעים מה שבלב אדם, וא\"כ אדם שנותן דעתו להתפלל לפני",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.8,
+      "target_step_he": "מענה קודם הוצאת התפילה בפה כדי שלא יבחינו המקטרגים במחשבה",
+      "target_summary_he": "מענה קודם הוצאת התפילה בפה כדי שלא יבחינו המקטרגים במחשבה"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vaeschanan-5676-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "במדרש (פ\"ב סי' יוד) שיש",
+      "title_he": "תמיהה במענה טרם יקראו לעומת תאוות ה׳ לשמוע תפילת צדיקים",
+      "synthesis_he": "דברים רבה ב׳:י״ז: תמיהה במענה טרם יקראו לעומת תאוות ה׳ לשמוע תפילת צדיקים · פירוש מהרז״ו על דברים רבה ב׳:י״ז:ח׳: מהרזו מבאר שהפסוק טרם יקראו משלים את הלימוד שכל תפילה נענית לפי עתה וזמנה · אהל יעקב על התורה, ואתחנן ו׳:ג׳: בעל אהל יעקב דן באותה תמיהה ממש בפרשת ואתחנן, ומבאר שהצדיק פונה אל ה׳ בכל צרכיו ולא רק בשעת · מי השילוח, חלק א׳, ויקרא, ויקרא ב׳: במי השילוח מתבאר המענה שקודם לדיבור כזיכוך פנימי של הלב, שבו ה׳ מבער חמדות זרות כדי לפנות מקום",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "דברים רבה ב׳:י״ז",
+          "sefaria_ref": "Devarim Rabbah 2:17",
+          "source_url": "https://www.sefaria.org/Devarim_Rabbah_2.17",
+          "excerpt_he": "...וַיְהִי יוֹנָה בִּמְעֵי הַדָּג וגו', וְאַחַר כָּךְ (יונה ב, ב): וַיִּתְפַּלֵּל יוֹנָה אֶל ה' אֱלֹהָיו מִמְּעֵי הַדָּגָה. וְיֵשׁ תְּפִלָּה",
+          "note_he": "תמיהה במענה טרם יקראו לעומת תאוות ה׳ לשמוע תפילת צדיקים"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "פירוש מהרז״ו על דברים רבה ב׳:י״ז:ח׳",
+          "sefaria_ref": "Perush Maharzu on Devarim Rabbah 2:17:8",
+          "source_url": "https://www.sefaria.org/Perush_Maharzu_on_Devarim_Rabbah_2.17.8",
+          "excerpt_he": "והיה טרם יקראו. וזהו בכל קראנו אליו כל תפלה כפי זמנה כנ\"ל:",
+          "note_he": "מהרזו מבאר שהפסוק טרם יקראו משלים את הלימוד שכל תפילה נענית לפי עתה וזמנה"
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "אהל יעקב על התורה, ואתחנן ו׳:ג׳",
+          "sefaria_ref": "Ohel Ya'akov on Torah, Vaetchanan 6:3",
+          "source_url": "https://www.sefaria.org/Ohel_Ya%27akov_on_Torah%2C_Vaetchanan_6.3",
+          "excerpt_he": "אמנם פשר הדברים נראה לדעתי כי שניהם אמת, כי יש אדם שנענה תיכף ומיד, ויש שלא ישיג מענה רק אחר ימים כבירים והסיבה בזה מבוארת מאד במאמר זה עצמו, והיה טרם",
+          "note_he": "בעל אהל יעקב דן באותה תמיהה ממש בפרשת ואתחנן, ומבאר שהצדיק פונה אל ה׳ בכל צרכיו ולא רק בשעת הדחק, בניגוד להמוני הסומך על השתדלות הטבע."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מי השילוח, חלק א׳, ויקרא, ויקרא ב׳",
+          "sefaria_ref": "Mei HaShiloach, Volume I, Leviticus, Vayikra 2",
+          "source_url": "https://www.sefaria.org/Mei_HaShiloach%2C_Volume_I%2C_Leviticus%2C_Vayikra_2",
+          "excerpt_he": "...כְּתִיב (ישעיה ס\"ה,כ\"ד) \"וְהָיָה טֶרֶם יִקְרָאוּ וַאֲנִי אֶעֱנֶה עוֹד הֵם מְדַבְּרִים וַאֲנִי אֶשְׁמָע\". וּמֵאַחַר שֶׁהַשֵּׁם יִתְבָּרַךְ עוֹנֶה מַה",
+          "note_he": "במי השילוח מתבאר המענה שקודם לדיבור כזיכוך פנימי של הלב, שבו ה׳ מבער חמדות זרות כדי לפנות מקום לתשוקה וציפייה טהורה לרצונו."
+        }
+      ]
+    },
+    {
+      "thread_id": "thr-vaeschanan-5676-02-s03",
+      "seg_index": 3,
+      "blueprint_step_id": "p3-m1",
+      "dibur_hamatchil_he": "ובזה יש לפרש הכתוב והי'",
+      "title_he": "יישוב הסתירה בפסוק ששמיעת הדיון והקטרוג היא טעם הקדמת המענה",
+      "synthesis_he": "ישעיהו ס״ה:כ״ד: יישוב הסתירה בפסוק ששמיעת הדיון והקטרוג היא טעם הקדמת · אבן עזרא על ישעיהו ס״ה:כ״ד:א׳: האבן עזרא מיישב את כפל הפסוק ומבאר שפירוש טרם כאן הוא כמו עוד ולא קודם · שפת אמת, ויקרא, פסח תרנ\"ה–תרנ\"ו: השפת אמת מיישב את כפל הלשונות בפסוק כשתי מדרגות בתפילה: קריאה מתוך צרה ומצר לעומת דיבור בשמחה",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "ישעיהו ס״ה:כ״ד",
+          "sefaria_ref": "Isaiah 65:24",
+          "source_url": "https://www.sefaria.org/Isaiah_65.24",
+          "excerpt_he": "וְהָיָ֥ה טֶרֶם־יִקְרָ֖אוּ וַאֲנִ֣י אֶעֱנֶ֑ה ע֛וֹד הֵ֥ם מְדַבְּרִ֖ים וַאֲנִ֥י אֶשְׁמָֽע׃",
+          "note_he": "יישוב הסתירה בפסוק ששמיעת הדיון והקטרוג היא טעם הקדמת"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "אבן עזרא על ישעיהו ס״ה:כ״ד:א׳",
+          "sefaria_ref": "Ibn Ezra on Isaiah 65:24:1",
+          "source_url": "https://www.sefaria.org/Ibn_Ezra_on_Isaiah_65.24.1",
+          "excerpt_he": "והיה טרם יקראו. לפי דעתי כי טרם כמו עוד, ואם בא בתוספת בי\"ת כמו קוד', והטעם כל אשר ישאלו ממני אתן להם:",
+          "note_he": "האבן עזרא מיישב את כפל הפסוק ומבאר שפירוש טרם כאן הוא כמו עוד ולא קודם"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, ויקרא, פסח תרנ\"ה–תרנ\"ו",
+          "sefaria_ref": "Sefat Emet, Leviticus, Passover 23:13",
+          "source_url": "https://www.sefaria.org/Sefat_Emet%2C_Leviticus%2C_Passover_23.13",
+          "excerpt_he": "במד' מה תצעק אלי הה\"ד טרם יקראו ואני כו' הם מדברים ואני כו' ב\"פ ואני כו' כל שמכוון לבו לתפלה אני שומע לו בעוה\"ז וכן לעתיד לבוא כו' ע\"ש. הענין הוא דכ' מן",
+          "note_he": "השפת אמת מיישב את כפל הלשונות בפסוק כשתי מדרגות בתפילה: קריאה מתוך צרה ומצר לעומת דיבור בשמחה וביישוב הדעת."
+        }
+      ]
+    }
+  ]
 }

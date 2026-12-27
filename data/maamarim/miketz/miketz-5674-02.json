@@ -203,7 +203,25 @@
             "yesod": 0.3168,
             "tirutz": 0.0672,
             "avodah": 0.0672
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5674-02-02",
+            "par-miketz-5674-02-03",
+            "par-miketz-5674-02-04"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5674-02-03",
+            "cit-miketz-5674-02-06",
+            "cit-miketz-5674-02-07",
+            "cit-mem-miketz-5674-02-s01-01",
+            "cit-mem-miketz-5674-02-s01-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-miketz-5674-02-s01-261"
+          ],
+          "sugya_dossier_ids": [
+            "dos-f4917208a8"
+          ]
         }
       ]
     }
@@ -335,7 +353,8 @@
           175
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "כַּמָּה קוּדְשָׁא בְּרִיךְ הוּא, אִתְרָעֵי בְּהוּ בְּצַדִּיקַיָא, בְּגִין דְּצַדִּיקַיָא אִינוּן עַבְדִּין (שלמא"
     },
     {
       "citation_id": "cit-miketz-5674-02-07",
@@ -564,7 +583,15 @@
       "shared_anchors": [
         "Genesis 41:14"
       ],
-      "guiding_question_he": "איך הופכת התגלות התכלית המאוחרת את זיכרון הצער שבבור לרצון ושמחה שלמה?"
+      "guiding_question_he": "איך הופכת התגלות התכלית המאוחרת את זיכרון הצער שבבור לרצון ושמחה שלמה?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Genesis 41:14",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-f4917208a8"
     },
     {
       "parallel_id": "par-miketz-5674-02-03",
@@ -604,7 +631,15 @@
       "shared_anchors": [
         "Genesis 41:14"
       ],
-      "one_line_note_he": "התפארת שלמה מפרש כי צער יוסף היה מחמת שנמנע מלהשפיע טוב בעולם, והלשון ויריצוהו רומז לצינור המשכת השפעות כמקדם"
+      "one_line_note_he": "התפארת שלמה מפרש כי צער יוסף היה מחמת שנמנע מלהשפיע טוב בעולם, והלשון ויריצוהו רומז לצינור המשכת השפעות כמקדם",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Genesis 41:14",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-f4917208a8"
     },
     {
       "parallel_id": "par-miketz-5674-02-04",
@@ -644,7 +679,15 @@
       "shared_anchors": [
         "Genesis 41:14"
       ],
-      "one_line_note_he": "הרחבת הבית יעקב בזוהר דף קצד שמתוך גדולת יוסף נתברר בדיעבד שכל הרפתקאות הבור היו צורך תורתו וגדולתו"
+      "one_line_note_he": "הרחבת הבית יעקב בזוהר דף קצד שמתוך גדולת יוסף נתברר בדיעבד שכל הרפתקאות הבור היו צורך תורתו וגדולתו",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Genesis 41:14",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-f4917208a8"
     }
   ],
   "theme_memberships": [],
@@ -666,6 +709,46 @@
       "confidence": 0.921,
       "target_maamar_id": "miketz-5674-02",
       "target_seg_index": 1
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5674-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "וישלח פרעה ויקרא את יוסף",
+      "title_he": "הסבר הפיוס שבגילוי תכלית הייסורים וציור העניין בלב המשכיל מראש",
+      "synthesis_he": "תפארת שלמה, על התורה, מקץ ו׳: התפארת שלמה מפרש כי צער יוסף היה מחמת שנמנע מלהשפיע טוב בעולם, והלשון ויריצוהו רומז לצינור · פרי צדיק, מקץ ד׳:א׳: בפרי צדיק מבאר על פי הזוהר כי ברגע שנודע ליוסף שהבור היה הכנה לגדולתו נתמלא רצון, וכן בגאולה · בית יעקב על התורה, מקץ כ״ד:א׳: הרחבת הבית יעקב בזוהר דף קצד שמתוך גדולת יוסף נתברר בדיעבד שכל הרפתקאות הבור היו צורך תורתו",
+      "steps": [
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "תפארת שלמה, על התורה, מקץ ו׳",
+          "sefaria_ref": "Tiferet Shlomo, on Torah, Miketz 6",
+          "source_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Torah,_Miketz_6",
+          "excerpt_he": "ויריצהו מן הבור. בזוה\"ק פ' מקץ דף קצד ע\"ב כגוונא דא יוסף הוה עציב כו'. יבואר עפ\"י מ\"ש רצון יראיו יעשה. כי הנה רצון הצי\"ע תמיד הוא להשפיע כל טוב לכנ\"י כי כן",
+          "note_he": "התפארת שלמה מפרש כי צער יוסף היה מחמת שנמנע מלהשפיע טוב בעולם, והלשון ויריצוהו רומז לצינור המשכת השפעות כמקדם"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "פרי צדיק, מקץ ד׳:א׳",
+          "sefaria_ref": "Peri Tzadik, Miketz 4:1",
+          "source_url": "https://www.sefaria.org/Peri_Tzadik,_Miketz_4.1",
+          "excerpt_he": "וישלח פרעה ויקרא את יוסף ויריצהו מן הבור בזוה\"ק אי' ע\"ז ר\"א פתח רוצה ה' את יראיו וגו' את יראיו כתיב ולא ביראיו כמאן דרעי ברעותיה לאחרא ואתרעי ליה לאתפייסא",
+          "note_he": "בפרי צדיק מבאר על פי הזוהר כי ברגע שנודע ליוסף שהבור היה הכנה לגדולתו נתמלא רצון, וכן בגאולה העתידה יתגלה שהגלות היתה לטובת ישראל."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "בית יעקב על התורה, מקץ כ״ד:א׳",
+          "sefaria_ref": "Beit Yaakov on Torah, Miketz 24:1",
+          "source_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah,_Miketz_24.1",
+          "excerpt_he": "...וכן הוה, שאחר שנתגדל יוסף נתברר לו שלא היו לו יסורים כלל מכל אלו המאורעות, כי לגדולתו נצרכו כולם, ומכל אלו הרפתקאות שעברו עליו נעשה אצלו ד\"ת שהעמיק ולמד",
+          "note_he": "הרחבת הבית יעקב בזוהר דף קצד שמתוך גדולת יוסף נתברר בדיעבד שכל הרפתקאות הבור היו צורך תורתו וגדולתו"
+        }
+      ],
+      "sugya_dossier_id": "dos-f4917208a8"
     }
   ]
 }

@@ -300,7 +300,19 @@
             "yesod": 0.0707,
             "tirutz": 0.0323,
             "avodah": 0.011
-          }
+          },
+          "linked_parallel_ids": [
+            "par-pp-vayechi-5674-08-s01-imrei-emet-tzafnat-pan",
+            "par-pp-vayechi-5674-08-s01-maharal-gevurot-hashem",
+            "par-pp-vayechi-5674-08-s01-besht-ur-source-karvah",
+            "par-pp-vayechi-5674-08-s01-mei-hashiloach-vayigas"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5674-08-02",
+            "cit-cue-vayechi-5674-08-s01-139",
+            "cit-cue-vayechi-5674-08-s01-140",
+            "cit-cue-vayechi-5674-08-s01-141"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -338,7 +350,22 @@
               298
             ],
             "checksum_3cons": "למה"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5674-08-s01-01",
+            "cit-mem-vayechi-5674-08-s01-02"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5674-08-s01-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "נודע (גאולה)",
+          "explanation_he": "יציאה ממיצר, שעבוד והסתר אל חירות רוחנית וגילוי אמת — הן ברמה האישית בכל יום והן ברמה הלאומית-היסטורית.",
+          "root_ref": "Psalms 69:19",
+          "root_display_he": "תהלים סט, יט",
+          "musag_id": "geulah"
         }
       ]
     },
@@ -513,7 +540,12 @@
             "tirutz": 0.169,
             "avodah": 0.011
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5674-08-07",
+            "cit-vayechi-5674-08-08",
+            "cit-cue-vayechi-5674-08-s02-142"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -545,7 +577,12 @@
             "tirutz": 0.4282,
             "avodah": 0.0496
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5674-08-s02-143",
+            "cit-mem-vayechi-5674-08-s02-01",
+            "cit-cue-vayechi-5674-08-s02-144"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -577,7 +614,10 @@
             "tirutz": 0.4716,
             "avodah": 0.2216
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5674-08-s02-02"
+          ]
         }
       ]
     },
@@ -647,7 +687,11 @@
             ],
             "checksum_3cons": "ומע"
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5674-08-09",
+            "cit-mem-vayechi-5674-08-s03-01"
+          ]
         }
       ]
     }
@@ -1160,7 +1204,7 @@
       "source_license_url": "https://www.sefaria.org/Ramban_on_Deuteronomy_30.6.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Deuteronomy_30.6.1",
-      "apparatus_tier": "remez",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
           71,
@@ -1272,7 +1316,8 @@
           100,
           120
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-08-s02-144",
@@ -1375,7 +1420,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_114.3",
       "angle_id": "ang-3679d0c4",
-      "angle_label_he": "קריעת ים סוף כביטול החומר בזכות ארונו של יוסף"
+      "angle_label_he": "קריעת ים סוף כביטול החומר בזכות ארונו של יוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5674-08-09",
@@ -1491,9 +1537,236 @@
           100,
           120
         ]
+      ],
+      "apparatus_tier": "remez"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-pp-vayechi-5674-08-s01-imrei-emet-tzafnat-pan",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "וישבע יוסף את בני ישראל",
+      "target_work": {
+        "sefer_he": "אמרי אמת",
+        "author_he": "רבי אברהם מרדכי אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק–גור–פשיסחא",
+        "reliability": "downstream_reception",
+        "court_id": "gur"
+      },
+      "display_ref_he": "אמרי אמת, פרשת מקץ–ויגש ד״ה צפנת פענח",
+      "sefaria_ref": "Otzaria:אמרי אמת#142",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "ויקרא פרעה שם יוסף צפנת פענח, דקדק האמרי אמת שלפי פירוש רש״י מפרש הצפונות היה צריך להיקרא פענח צפונות, אלא שמרמז על כחו של יוסף להסתיר את עצמו, וזהו צפנת פענח שהיה מצפין את הנגלה.",
+      "relationship_type": "complementary_angle",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "downstream_reception",
+      "scope": "segment",
+      "footnote_he": "בהמשך לשיטת פשיסחא וסוכטשוב בהסתר הצדיק, מדייק האמרי אמת מסדר התיבות 'צפנת פענח' (ולא 'פענח צפונות') שעיקר כחו של יוסף היה להצפין ולהסתיר גם את מה שגלוי.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5674-08-s01-imrei-emet-tzafnat-pan",
+        "blind_scores": {
+          "shared_anchor": 1,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה."
+      },
+      "source_url": "https://github.com/Sivan22/otzaria-library",
+      "one_line_note_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-vayechi-5674-08-s01-maharal-gevurot-hashem",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "וישבע יוסף את בני ישראל",
+      "target_work": {
+        "sefer_he": "גבורות ה׳",
+        "author_he": "מהר״ל מפראג",
+        "intellectual_stream": "maharal",
+        "stream_label_he": "מהר״ל מפראג",
+        "reliability": "primary"
+      },
+      "display_ref_he": "גבורות ה׳ למהר״ל, פרק ג׳",
+      "sefaria_ref": "Gevurot Hashem 3:2",
+      "sefaria_url": "https://www.sefaria.org/Gevurot_Hashem.3.2",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "שהיו ישראל במצרים כמו שנבלע העובר בבטן אמו, כי כן היו ישראל במצרים כמו העובר שמתהוה בבטן אמו ולבסוף יוצא כאשר נשלם הוייתו, וכור הברזל מברר את הכסף מן הסיגים עד שנעשו אומה שלמה.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "maharal_shelah_ramchal",
+      "scope": "segment",
+      "footnote_he": "המהר״ל בגבורות ה׳ מבאר את כפילות המשלים של גלות מצרים – 'כור הברזל' המצרף ומזקק את הפסולת, ו'עובר בבטן אמו' המתהווה בהעלם עד גמר צורתו בלידת הגאולה.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5674-08-s01-maharal-gevurot-hashem",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים."
+      },
+      "guiding_question_he": "מה משלימים שני המשלים של כור הברזל ועובר במעי אמו בביאור מהות גלות מצרים לפי המהר״ל?",
+      "one_line_note_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים.",
+      "also_in_anthology": [
+        "ילקוט שמעוני ואתחנן רמז תתכ״ז"
+      ],
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-vayechi-5674-08-s01-besht-ur-source-karvah",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "וישבע יוסף את בני ישראל",
+      "target_work": {
+        "sefer_he": "תולדות יעקב יוסף",
+        "author_he": "רבי יעקב יוסף מפולנאה (בשם הבעש״ט)",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית",
+        "reliability": "primary",
+        "court_id": "besht_maggid"
+      },
+      "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
+      "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+      "sefaria_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית צריך לגאול את נפשו בפרטות.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "oral_ur_source",
+      "stratum": "beshtian_chabad_general",
+      "scope": "segment",
+      "footnote_he": "שורש תורת הבעש״ט המצוטט במקביל בתולדות יעקב יוסף ('כמו ששמעתי') ובדגל מחנה אפרים ('מקובל מאדוני אבי זקני'): הגאולה הפרטית של הנפש משעבוד היצר קודמת ומכינה את הגאולה הכללית.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5674-08-s01-besht-ur-source-karvah",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
+      },
+      "guiding_question_he": "כיצד מתלכדים התולדות יעקב יוסף ודגל מחנה אפרים בשחזור תורת הבעש״ט על גאולת הנפש הפרטית?",
+      "one_line_note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+      "also_in_anthology": [
+        "דגל מחנה אפרים פרשת ויחי",
+        "בעל שם טוב על התורה ויחי"
+      ],
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-vayechi-5674-08-s01-mei-hashiloach-vayigas",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "וישבע יוסף את בני ישראל",
+      "target_work": {
+        "sefer_he": "מי השילוח",
+        "author_he": "רבי מרדכי יוסף ליינר מאיזביצא",
+        "intellectual_stream": "izhbitz_radzin_lublin",
+        "stream_label_he": "איזביצא–ראדזין–לובלין",
+        "reliability": "primary",
+        "court_id": "izbica"
+      },
+      "display_ref_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה",
+      "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+      "sefaria_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
+      "relationship_type": "dialectical_contrast",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "פלוגתא רעיונית בבית המדרש הפולני: בעוד מי השילוח מעמיד את יהודה על פריצת הגדר החיצוני מתוך בטחון מוחלט בעומק רצון ה׳, השם משמואל מדגיש שהחיבור השלם בין יהודה ליוסף נעשה דווקא בתוך גדרי ההלכה והעבודה המסודרת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5674-08-s01-mei-hashiloach-vayigas",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב."
+      },
+      "guiding_question_he": "במה נבדלת תפיסת השם משמואל ביחס שבין יהודה ליוסף מדרכו הרדיקלית של בעל מי השילוח מאיזביצא?",
+      "one_line_note_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
+      "shared_kushya_he": "מהו שורש המחלוקת והחיבור שבין מדת יהודה למדת יוסף בהתגלות הגאולה?",
+      "divergent_terutz_he": "מי השילוח מעמיד את יהודה מעבר לגדר ההלכה הגלוי, ואילו השם משמואל מחבר את התעוררות הלב של יהודה לתוך המסגרת ההלכתית של יוסף.",
+      "disputed_phrase_he": "ויגש אליו יהודה",
+      "blueprint_step_ids": [
+        "p1-m1"
       ]
     }
   ],
-  "parallels": [],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayechi-5674-08-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "וישבע יוסף את בני ישראל",
+      "title_he": "טעם הגאולה הכפולה מכוח דבקות ישראל בהשם ומתן תורה",
+      "synthesis_he": "גבורות ה׳ למהר״ל, פרק ג׳: ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים. · תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט: שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל. · מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה: פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב. · אמרי אמת, פרשת מקץ–ויגש ד״ה צפנת פענח: המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה.",
+      "steps": [
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "גבורות ה׳ למהר״ל, פרק ג׳",
+          "sefaria_ref": "Gevurot Hashem 3:2",
+          "source_url": "https://www.sefaria.org/Gevurot_Hashem.3.2",
+          "excerpt_he": "שהיו ישראל במצרים כמו שנבלע העובר בבטן אמו, כי כן היו ישראל במצרים כמו העובר שמתהוה בבטן אמו ולבסוף יוצא כאשר נשלם הוייתו, וכור הברזל מברר את הכסף מן",
+          "note_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "oral_ur_source",
+          "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
+          "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+          "source_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
+          "excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית",
+          "note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה",
+          "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+          "source_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
+          "excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
+          "note_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב."
+        },
+        {
+          "stratum": "downstream_reception",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "אמרי אמת, פרשת מקץ–ויגש ד״ה צפנת פענח",
+          "sefaria_ref": "Otzaria:אמרי אמת#142",
+          "source_url": "https://github.com/Sivan22/otzaria-library",
+          "excerpt_he": "ויקרא פרעה שם יוסף צפנת פענח, דקדק האמרי אמת שלפי פירוש רש״י מפרש הצפונות היה צריך להיקרא פענח צפונות, אלא שמרמז על כחו של יוסף להסתיר את עצמו, וזהו צפנת",
+          "note_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה."
+        }
+      ]
+    }
+  ]
 }

@@ -217,7 +217,27 @@
             "yesod": 0.0572,
             "tirutz": 0.0191,
             "avodah": 0.015
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5684-01-04",
+            "par-chanukah-5684-01-05",
+            "par-chanukah-5684-01-06"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5684-01-s02-01",
+            "cit-chanukah-5684-01-s02-02"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5684-01-s02-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "מפורסם (שמחה)",
+          "explanation_he": "חיות נפשית והתרחבות הלב הנובעת מן הידיעה שהאדם קשור לבוראו ולתכלית עמוקה; תנאי יסודי להשראת השכינה.",
+          "root_ref": "Shabbat 30b",
+          "root_display_he": "שבת ל ע״ב",
+          "musag_id": "simchah"
         }
       ]
     },
@@ -508,7 +528,13 @@
             ],
             "checksum_3cons": "ונר"
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5684-01-03"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5684-01-s03-01"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -540,7 +566,12 @@
             "tirutz": 0.3671,
             "avodah": 0.0295
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5684-01-s03-03",
+            "cit-chanukah-5684-01-s03-04",
+            "cit-iv-chanukah-5684-01-s03-01"
+          ]
         },
         {
           "step_id": "p3-m3",
@@ -637,6 +668,14 @@
             "avodah": 0.2785
           },
           "resolves_step_id": "p2-m1"
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5684-01-s03-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שלשה דברים",
+          "explanation_he": "סימון המבנה בקטע זה: חלוקת נרות הלל והודאה לשלושה עניינים והעדפת התשובה על המשתה."
         }
       ]
     }
@@ -1049,7 +1088,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_51",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_51",
-      "guiding_question_he": "כיצד מפריד מאמר חנוכה תרע\"ט בין מצוות הנרות לבין מצוות ההלל וההודאה לעומת ההתמקדות כאן בעדיפות התשובה והודאה על המשתה?"
+      "guiding_question_he": "כיצד מפריד מאמר חנוכה תרע\"ט בין מצוות הנרות לבין מצוות ההלל וההודאה לעומת ההתמקדות כאן בעדיפות התשובה והודאה על המשתה?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5684-01-04",
@@ -1085,7 +1131,15 @@
       "source_license_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_9",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_9",
-      "guiding_question_he": "מה בין גישת המהר\"ל בנר מצוה שהניצחון במלחמה לא היה ניכר כנס לבין קביעת השם משמואל שהמלחמה הייתה נס גלוי שנועד לחיזוק האמונה?"
+      "guiding_question_he": "מה בין גישת המהר\"ל בנר מצוה שהניצחון במלחמה לא היה ניכר כנס לבין קביעת השם משמואל שהמלחמה הייתה נס גלוי שנועד לחיזוק האמונה?",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "maharal_shelah_ramchal",
+      "shared_kushya_he": "כיצד כתב הטורי זהב שניצחון המלחמה לא היה מפורסם על צד הנס כנס הנרות, והלא רבים ביד מעטים היה מפורסם בכל הארץ ואילו נס הנרות נעשה",
+      "divergent_terutz_he": "המהר\"ל בספר נר מצוה מסביר שבניצחון המלחמה על היוונים לא היה ניכר לעיני הכול שהוא בדרך נס ולא מכוח גבורתם, ולכן נעשה הנס הגלוי בנרות המנורה",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5684-01-05",
@@ -1121,7 +1175,13 @@
       "source_license_url": "https://www.sefaria.org/Peri_Megadim_on_Orach_Chayim,_Mishbezot_Zahav_670.3.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Megadim_on_Orach_Chayim,_Mishbezot_Zahav_670.3.1",
-      "guiding_question_he": "כיצד מיישב הפרי מגדים את לשון הט\"ז על היעדר נס מפורסם במלחמה אל מול קושיית השם משמואל על נצחון המעטים את הרבים?"
+      "guiding_question_he": "כיצד מיישב הפרי מגדים את לשון הט\"ז על היעדר נס מפורסם במלחמה אל מול קושיית השם משמואל על נצחון המעטים את הרבים?",
+      "scope": "segment",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5684-01-06",
@@ -1157,7 +1217,13 @@
       "source_license_url": "https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim_670.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim_670.2",
-      "one_line_note_he": "ראו בשולחן ערוך סימן תרע והרמ\"א על גדרי סעודות חנוכה כסעודות רשות או סעודת מצווה בזמירות ושבחות."
+      "one_line_note_he": "ראו בשולחן ערוך סימן תרע והרמ\"א על גדרי סעודות חנוכה כסעודות רשות או סעודת מצווה בזמירות ושבחות.",
+      "scope": "segment",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
   "theme_memberships": [
@@ -1184,6 +1250,45 @@
           "target_he": "השולחן ערוך באורח חיים סימן תרע פוסק שסעודות חנוכה הן סעודות רשות שלא נקבעו למשתה ושמחה, והרמ\"א מוסיף שהופכות הן לסעודות מצווה על ידי אמירת זמירות ושבחות – המסגרת ההלכתית הממחישה",
           "seg_index": 2,
           "anchor_text_he": "דלא קבעו למשתה ולשמחה כמו בפורים"
+        }
+      ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5684-01-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "בט\"ז הא דלא קבעו למשתה",
+      "title_he": "קושיה על הטורי זהב מדוע לא קבעו משתה ושמחה כפורים",
+      "synthesis_he": "פרי מגדים על אורח חיים תר״ע:ג׳:א׳: הפרי מגדים בסימן תרע מברר את כוונת הט\"ז שסבר שבחנוכה לא היה הנס מפורסם כבפורים: לדבריו נס · שולחן ערוך, אורח חיים תר״ע:ב׳: ראו בשולחן ערוך סימן תרע והרמ\"א על גדרי סעודות חנוכה כסעודות רשות או סעודת מצווה בזמירות ושבחות · נר מצוה, חלק ב׳ ט׳: המהר\"ל בספר נר מצוה מסביר שבניצחון המלחמה על היוונים לא היה ניכר לעיני הכול שהוא בדרך נס ולא",
+      "steps": [
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "פרי מגדים על אורח חיים תר״ע:ג׳:א׳",
+          "sefaria_ref": "Peri Megadim on Orach Chayim, Mishbezot Zahav 670:3:1",
+          "source_url": "https://www.sefaria.org/Peri_Megadim_on_Orach_Chayim%2C_Mishbezot_Zahav_670.3.1",
+          "excerpt_he": "שלא עט״ז במגילה הנס מפורסם וניכר לכל בלילה ההוא כמה נסים וערמ״א במגילה שלא היה כלל ע״צ הטבע בשום ענין משא״כ בנ״ח ע״י יהודית שחתכה ראש האויב אף ע״פ שהכל",
+          "note_he": "הפרי מגדים בסימן תרע מברר את כוונת הט\"ז שסבר שבחנוכה לא היה הנס מפורסם כבפורים: לדבריו נס במובנו ההלכתי המוכח הוא רק חריגה מוחלטת מדרכי הטבע והיקש העולם, ואילו נפילת אויב"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "שולחן ערוך, אורח חיים תר״ע:ב׳",
+          "sefaria_ref": "Shulchan Arukh, Orach Chayim 670:2",
+          "source_url": "https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim_670.2",
+          "excerpt_he": "ריבוי הסעודות שמרבים בהם הם סעודות הרשות שלא קבעום למשתה ושמחה: הגה וי\"א שיש קצת מצוה בריבוי הסעודות משום דבאותן הימים היה חנוכת המזבח [מהר\"א מפראג]",
+          "note_he": "ראו בשולחן ערוך סימן תרע והרמ\"א על גדרי סעודות חנוכה כסעודות רשות או סעודת מצווה בזמירות ושבחות."
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "נר מצוה, חלק ב׳ ט׳",
+          "sefaria_ref": "Ner Mitzvah, Volume II 9",
+          "source_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_9",
+          "excerpt_he": "...ולכך נקרא 'חנוכה', שהיו מחנכין את בית המקדש, אחר שטמאו אותו בני יון. ולפיכך הנס הזה שנעשה בשמן, הוא הנצחון שנצחו... ... ...ולפיכך נעשה הנס על ידי נרות",
+          "note_he": "המהר\"ל בספר נר מצוה מסביר שבניצחון המלחמה על היוונים לא היה ניכר לעיני הכול שהוא בדרך נס ולא מכוח גבורתם, ולכן נעשה הנס הגלוי בנרות המנורה כדי שיתברר שגם המלחמה הייתה מאת"
         }
       ]
     }

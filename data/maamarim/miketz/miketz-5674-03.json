@@ -239,7 +239,21 @@
             "yesod": 0.1313,
             "tirutz": 0.0604,
             "avodah": 0.0202
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5674-03-01",
+            "par-miketz-5674-03-02"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-miketz-5674-03-s01-01",
+            "cit-cue-miketz-5674-03-s01-121",
+            "cit-cue-miketz-5674-03-s01-122",
+            "cit-miketz-5674-03-03",
+            "cit-cue-miketz-5674-03-s01-123",
+            "cit-cue-miketz-5674-03-s01-124",
+            "cit-miketz-5674-03-04",
+            "cit-cue-miketz-5674-03-s01-125"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -429,7 +443,11 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-cue-miketz-5674-03-s02-126",
+            "cit-mem-miketz-5674-03-s02-01"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -468,7 +486,41 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-cue-miketz-5674-03-s02-127",
+            "cit-mem-miketz-5674-03-s02-02",
+            "cit-mem-miketz-5674-03-s02-03"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5674-03-s02-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כנודע (תפארת)",
+          "explanation_he": "הקו האמצעי הממזג בין התפשטות החסד לגבול הגבורה, ומייצג את מידת האמת, הרחמים והתורה (מידתו של יעקב).",
+          "root_ref": "Zohar 3:175b",
+          "root_display_he": "זוהר ח״ג קעה ע״ב",
+          "musag_id": "tiferet"
+        },
+        {
+          "note_id": "bn-miketz-5674-03-s02-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כנודע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
+        },
+        {
+          "note_id": "bn-miketz-5674-03-s02-mus-3",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כנודע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
         }
       ]
     },
@@ -645,10 +697,19 @@
             "kushya": 0.0116,
             "mashal": 0.0142,
             "yesod": 0.0266,
-            "tirutz": 0.8646,
-            "avodah": 0.0825
+            "tirutz": 0.8645,
+            "avodah": 0.0826
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_parallel_ids": [
+            "par-miketz-5674-03-03"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5674-03-08"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5674-03-s03-0"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -680,7 +741,23 @@
             "tirutz": 0.7117,
             "avodah": 0.1973
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5674-03-s03-01",
+            "cit-mem-miketz-5674-03-s03-02",
+            "cit-miketz-5674-03-10",
+            "cit-miketz-5674-03-11",
+            "cit-miketz-5674-03-13"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5674-03-s03-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: הקבלת נרות הלל והודאה לשכל נפש וגוף והשורש להכנעת הגוף",
+          "target_seg_index": 1
         }
       ]
     }
@@ -736,7 +813,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_20.27",
       "angle_id": "ang-68d4e7b1",
-      "angle_label_he": "זריעת האור בתשרי ושמירת הברית עד הכרתו באורות חנוכה"
+      "angle_label_he": "זריעת האור בתשרי ושמירת הברית עד הכרתו באורות חנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5674-03-s01-121",
@@ -1807,7 +1885,14 @@
       "shared_anchors": [
         "Mei HaShiloach, Volume I, Talmud, Shabbat 21b:3"
       ],
-      "one_line_note_he": "הברייתא במסכת שבת מייסדת את שלשת יסודות החנוכה בהדלקת הנרות מן השמן הטהור ובקביעת הימים להלל ולהודאה"
+      "one_line_note_he": "הברייתא במסכת שבת מייסדת את שלשת יסודות החנוכה בהדלקת הנרות מן השמן הטהור ובקביעת הימים להלל ולהודאה",
+      "scope": "source",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Mei HaShiloach, Volume I, Talmud, Shabbat 21b:3",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-miketz-5674-03-02",
@@ -1844,7 +1929,13 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_16.9",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_16.9",
-      "guiding_question_he": "איך מאיר השפת אמת את הקשר שבין נרות המקדש לבין התלהבות נפשות ישראל בהלל והודאה?"
+      "guiding_question_he": "איך מאיר השפת אמת את הקשר שבין נרות המקדש לבין התלהבות נפשות ישראל בהלל והודאה?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-miketz-5674-03-03",
@@ -1885,8 +1976,69 @@
         "Psalms 104:22"
       ],
       "guiding_question_he": "מדוע כוחות המזיקים הממלאים את האויר אינם נדחים על ידי הקרבנות בלא מחיצות, ואילו מאור הקדושה הם נמלטים מאליהם?",
-      "target_maamar_id": "vaeschanan-5679-02"
+      "target_maamar_id": "vaeschanan-5679-02",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "post_wwi_poland_otwock",
+      "canonical_source_ref": "Psalms 104:22",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-miketz-5674-03-s03-0",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 5:13",
+      "target_maamar_id": "miketz-5674-03",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.5.13-15",
+      "target_excerpt_he": "הנה בחנוכה תקנו שלש מצות הדלקת הנרות, הלל, והודאה, היינו לומר על הנסים, ונראה ששלש אלה הם בגוף ונפש ושכל, הדלקת הנרות הם בשכל להאיר עיני השכל שהוא משכן הנשמה וכתיב נר ה' נשמת אדם, הלל",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.847,
+      "target_step_he": "הקבלת נרות הלל והודאה לשכל נפש וגוף והשורש להכנעת הגוף",
+      "target_summary_he": "הקבלת נרות הלל והודאה לשכל נפש וגוף והשורש להכנעת הגוף"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5674-03-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "הנה בחנוכה תקנו שלש מצות",
+      "title_he": "הקבלת נרות הלל והודאה לשכל נפש וגוף והשורש להכנעת הגוף",
+      "synthesis_he": "שבת כ״א ע״ב: הברייתא במסכת שבת מייסדת את שלשת יסודות החנוכה בהדלקת הנרות מן השמן הטהור ובקביעת הימים להלל · שפת אמת, בראשית, לחנוכה תרמ\"ז: השפת אמת מבאר כי תשוקת לבות ישראל לחזור לעבודת המקדש היא שהמשיכה את הארת השמן הטהור והחזירה את",
+      "steps": [
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "שבת כ״א ע״ב",
+          "sefaria_ref": "Shabbat 21b:10",
+          "source_url": "https://www.sefaria.org/Shabbat_21b.10",
+          "excerpt_he": "...נַעֲשָׂה בּוֹ נֵס וְהִדְלִיקוּ מִמֶּנּוּ שְׁמוֹנָה יָמִים. לְשָׁנָה אַחֶרֶת קְבָעוּם וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל וְהוֹדָאָה. ... ...חֲנוּכָּה?",
+          "note_he": "הברייתא במסכת שבת מייסדת את שלשת יסודות החנוכה בהדלקת הנרות מן השמן הטהור ובקביעת הימים להלל ולהודאה"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, לחנוכה תרמ\"ז",
+          "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 16:9",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_16.9",
+          "excerpt_he": "בנוסח דעל הנסים ואח\"כ באו בניך כו' והדליקו נרות. נראה דהוא נרות המנורה א\"כ משמע שבהתלהבות לבות בני ישראל לחזור לעבודת המקדש. בכח זה הדליקו מפך ח' ימים.",
+          "note_he": "השפת אמת מבאר כי תשוקת לבות ישראל לחזור לעבודת המקדש היא שהמשיכה את הארת השמן הטהור והחזירה את הקדושה לנפשות."
+        }
+      ]
+    }
+  ]
 }

@@ -489,7 +489,15 @@
             "yesod": 0.0569,
             "tirutz": 0.0244,
             "avodah": 0.0126
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5677-01-s21-01",
+            "cit-vayeshev-5677-01-s21-02",
+            "cit-vayeshev-5677-01-s21-03",
+            "cit-vayeshev-5677-01-s21-04",
+            "cit-vayeshev-5677-01-s21-05",
+            "cit-vayeshev-5677-01-s21-06"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -520,7 +528,13 @@
             "yesod": 0.3521,
             "tirutz": 0.0464,
             "avodah": 0.0103
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5677-01-s21-08",
+            "cit-vayeshev-5677-01-s21-10",
+            "cit-vayeshev-5677-01-s21-11",
+            "cit-vayeshev-5677-01-s21-12"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -552,7 +566,17 @@
             "tirutz": 0.1555,
             "avodah": 0.02
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_parallel_ids": [
+            "par-vayeshev-5677-03-01"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5677-01-s21-14",
+            "cit-vayeshev-5677-01-s21-15"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5677-03-s01-454"
+          ]
         },
         {
           "step_id": "p1-m4",
@@ -584,7 +608,13 @@
             "tirutz": 0.2367,
             "avodah": 0.0441
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5677-01-s21-16",
+            "cit-vayeshev-5677-01-s21-17",
+            "cit-vayeshev-5677-01-s21-19",
+            "cit-cue-vayeshev-5677-03-s01-304"
+          ]
         },
         {
           "step_id": "p1-m5",
@@ -616,7 +646,14 @@
             "tirutz": 0.4427,
             "avodah": 0.1713
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_parallel_ids": [
+            "par-vayeshev-5677-03-02"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5677-01-s21-21",
+            "cit-vayeshev-5677-01-s21-22"
+          ]
         }
       ]
     },
@@ -701,10 +738,27 @@
             "kushya": 0.0147,
             "mashal": 0.0135,
             "yesod": 0.0199,
-            "tirutz": 0.7573,
+            "tirutz": 0.7572,
             "avodah": 0.1927
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5677-01-s22-01",
+            "cit-vayeshev-5677-01-s22-02",
+            "cit-vayeshev-5677-01-s22-03"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5677-03-s02-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5677-03-s02-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים",
+          "target_seg_index": 1
         }
       ]
     }
@@ -1972,7 +2026,15 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_4.12",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_4.12",
-      "guiding_question_he": "כיצד משלימים שני מאמרי השם משמואל בפרשת וישב את מסלול תיקון הברית של יוסף מן הבור ועד אשת פוטיפר?"
+      "guiding_question_he": "כיצד משלימים שני מאמרי השם משמואל בפרשת וישב את מסלול תיקון הברית של יוסף מן הבור ועד אשת פוטיפר?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "self_ref_id": "sref-vayeshev-5677-03-s01-454",
+      "blueprint_step_ids": [
+        "p1-m3"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5677-03-02",
@@ -2008,7 +2070,13 @@
       "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_84.16",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.16",
-      "one_line_note_he": "עיין בבראשית רבה פד טז המוסיף שבור ריק מורה שנתרוקן בורו של יעקב מדברי תורה."
+      "one_line_note_he": "עיין בבראשית רבה פד טז המוסיף שבור ריק מורה שנתרוקן בורו של יעקב מדברי תורה.",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "chazal_piyyut_midrash",
+      "blueprint_step_ids": [
+        "p1-m5"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -2032,6 +2100,74 @@
       "target_seg_index": 1,
       "shared_source_refs": [
         "Sefer Yetzirah 1:3"
+      ]
+    },
+    {
+      "self_ref_id": "sref-knal-vayeshev-5677-03-s02-0",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 9:21",
+      "target_maamar_id": "vayeshev-5677-03",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.9.21-22",
+      "target_excerpt_he": "ויקחהו וישלכו אותו הבורה יש לדקדק דלכאורה תיבת ויקחהו מיותר ומה השמיענו הכתוב בזה, ומה לי אם משכוהו ודחפוהו לבור, או לקחוהו והשליכו אותו, ונראה לפרש עפ\"י מה שהגיד כ\"ק אבי אדומו\"ר זצלה\"ה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים",
+      "target_summary_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5677-03-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "ויקחהו וישלכו אותו הבורה יש",
+      "title_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים",
+      "synthesis_he": "בראשית רבה ט״ז:ה׳: קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים · בראשית רבה פ״ד:ט״ז: עיין בבראשית רבה פד טז המוסיף שבור ריק מורה שנתרוקן בורו של יעקב מדברי תורה. · מתנות כהונה: המפרש מבאר שלשון עילה אותו שבמדרש עניינו הגבהה במעלה ובכבוד על הכל ומציין לחילוק בין וישם לויקח · שם משמואל, וישב תרע\"ד: בפרשת וישב פרק ד מבאר השם משמואל שהוצאת הדיבה של יוסף פגעה בברית הלשון והפסיקה את השפעתו כצדיק",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה ט״ז:ה׳",
+          "sefaria_ref": "Bereshit Rabbah 16:5",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_16.5",
+          "excerpt_he": "...טו), רַבִּי יְהוּדָה וְרַבִּי נְחֶמְיָה. רַבִּי יְהוּדָה אוֹמֵר עִלָּה אוֹתוֹ, הֵיךְ מָה דְאַתְּ אָמַר (ישעיה יד, ב): וּלְקָחוּם עַמִּים",
+          "note_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים"
+        },
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה פ״ד:ט״ז",
+          "sefaria_ref": "Bereshit Rabbah 84:16",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_84.16",
+          "excerpt_he": "...מב, כד): וַיִּקַּח מֵאִתָּם אֶת שִׁמְעוֹן. (בראשית לז, כד): וַיַּשְׁלִכוּ אֹתוֹ הַבֹּרָה וְהַבּוֹר רֵק אֵין בּוֹ מָיִם, מַיִם אֵין בּוֹ אֲבָל נְחָשִׁים",
+          "note_he": "עיין בבראשית רבה פד טז המוסיף שבור ריק מורה שנתרוקן בורו של יעקב מדברי תורה."
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מתנות כהונה",
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 16:5:1",
+          "excerpt_he": "עילה אותו כו'. הגביה אותו במעלה וכבוד על הכל. ולעיל דרש וישם וכאן דרש ויקח:",
+          "note_he": "המפרש מבאר שלשון עילה אותו שבמדרש עניינו הגבהה במעלה ובכבוד על הכל ומציין לחילוק בין וישם לויקח"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, וישב תרע\"ד",
+          "sefaria_ref": "Shem MiShmuel, Vayeshev 4:12",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayeshev_4.12",
+          "excerpt_he": "...הי' נחשב לפי מעלתו לפגם הדיבור ולה\"ר, והנה ברית המעור וברית הלשון מכוונים, וע\"כ נפגם מדתו מדת צדיק יסוד עולם שמירת הברית, וע\"כ נפסק חבל הכסף שהי' ממשיך",
+          "note_he": "בפרשת וישב פרק ד מבאר השם משמואל שהוצאת הדיבה של יוסף פגעה בברית הלשון והפסיקה את השפעתו כצדיק יסוד עולם, ועל כן הוצרך לניסיון אשת פוטיפר כדי לחזור ולקנות את מדרגת שמירת"
+        }
       ]
     }
   ]

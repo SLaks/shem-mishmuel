@@ -240,7 +240,18 @@
             "yesod": 0.1801,
             "tirutz": 0.1219,
             "avodah": 0.0839
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayigash-5680-02-03"
+          ],
+          "linked_citation_ids": [
+            "cit-vayigash-5680-02-01",
+            "cit-vayigash-5680-02-02",
+            "cit-vayigash-5680-02-06"
+          ],
+          "sugya_dossier_ids": [
+            "dos-a73c3939af"
+          ]
         }
       ]
     },
@@ -401,7 +412,21 @@
             "tirutz": 0.7939,
             "avodah": 0.0577
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-vayigash-5680-02-01",
+            "par-pp-vayigash-5680-02-s02-pri-tzaddik-vayigash-1"
+          ],
+          "linked_citation_ids": [
+            "cit-vayigash-5680-02-03",
+            "cit-mem-vayigash-5680-02-s02-02",
+            "cit-cue-vayigash-5680-02-s02-538",
+            "cit-mem-vayigash-5680-02-s02-01",
+            "cit-vayigash-5680-02-07"
+          ],
+          "sugya_dossier_ids": [
+            "dos-308aba3ff9"
+          ]
         }
       ]
     }
@@ -472,7 +497,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "שליחת יהודה להורות לפניו גושנה",
           "one_line_note_he": "האברבנאל מקשה על שליחות יהודה להורות גושנה קודם שקיבלו רשות מפרעה.",
-          "excerpt_he": "ואת יהודה שלח לפניו וגו' עד סוף הסדר ותחלת סדר ויחי יעקב וראיתי ג\"כ בפ' הזאת ספקות ושאלות: השאלה הא' באמרו ואת יהודה שלח לפניו אל יוסף להורות לפניו גושנה כי הנה הם עדין לא היו יודעים דבר מישיבתם בארץ כי היו צריכים לשאול זה מן המלך כמו שעשו ואיך יבקשו מיוסף שיורה לפניו גושנה. ומה ענין ויבואו ארצה גושן כי אם יעקב היה"
+          "excerpt_he": "ואת יהודה שלח לפניו וגו' עד סוף הסדר ותחלת סדר ויחי יעקב וראיתי ג\"כ בפ' הזאת ספקות ושאלות: השאלה הא' באמרו ואת יהודה שלח לפניו אל יוסף להורות לפניו גושנה כי הנה הם עדין לא היו יודעים דבר מישיבתם בארץ כי היו צריכים לשאול זה מן המלך כמו שעשו ואיך יבקשו מיוסף שיורה לפניו גושנה. ומה ענין ויבואו ארצה גושן כי אם יעקב היה",
+          "stance": "disagrees"
         },
         {
           "sefaria_ref": "Radak on Genesis 46:28:1",
@@ -481,10 +507,12 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "שליחות יהודה והוראת הדרך לגושן",
           "one_line_note_he": "מפרש את המילה להורות כפשוטו שיהודה יצא להורות את הדרך והכיוון לארץ גושן.",
-          "excerpt_he": "וְאֶת יְהוּדָה. יַעֲקֹב שָׁלַח לְפָנָיו אֶת יְהוּדָה אֶל יוֹסֵף שֶׁיּוֹרֶה לְפָנָיו הַדֶּרֶךְ לְגֹשֶׁן, כְּמוֹ שֶׁשָּׁלַח לוֹ יוֹסֵף ״וְיָשַׁבְתָּ בְּאֶרֶץ גֹּשֶׁן״ (בראשית מה:י). אוֹ פֵּרוּשׁוֹ לְהוֹרֹת, שֶׁיֵּצֵא לְפָנָיו קֹדֶם שֶׁיִּכָּנְסוּ לָעִיר שֶׁיּוֹרֶה אוֹתָם אָנָה יִכָּנְסוּ בָּעִיר אוֹ מַה יַּעֲשׂוּ."
+          "excerpt_he": "וְאֶת יְהוּדָה. יַעֲקֹב שָׁלַח לְפָנָיו אֶת יְהוּדָה אֶל יוֹסֵף שֶׁיּוֹרֶה לְפָנָיו הַדֶּרֶךְ לְגֹשֶׁן, כְּמוֹ שֶׁשָּׁלַח לוֹ יוֹסֵף ״וְיָשַׁבְתָּ בְּאֶרֶץ גֹּשֶׁן״ (בראשית מה:י). אוֹ פֵּרוּשׁוֹ לְהוֹרֹת, שֶׁיֵּצֵא לְפָנָיו קֹדֶם שֶׁיִּכָּנְסוּ לָעִיר שֶׁיּוֹרֶה אוֹתָם אָנָה יִכָּנְסוּ בָּעִיר אוֹ מַה יַּעֲשׂוּ.",
+          "stance": "expands"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "לְהוֹרֹ֥ת לְפָנָ֖יו גֹּ֑שְׁנָה וַיָּבֹ֖אוּ אַ֥רְצָה גֹּֽשֶׁן׃"
     },
     {
       "citation_id": "cit-vayigash-5680-02-02",
@@ -545,7 +573,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "זכות התפילה של משה ושמואל",
           "one_line_note_he": "הרד״ק מפרש מדוע הזכיר הכתוב דווקא את משה ושמואל כגדולי המתפללים שאף תפילתם לא תתקבל.",
-          "excerpt_he": "ויאמר ה' אלי. למה תרבה בתפלה לפני כי אם יעמוד משה ושמואל לפני בתפלה שהיו גדולים ממך אם יעמדו הם לפני אין נפשי אל העם הזה, נפשי ר\"ל רצוני כמו אל תתנני בנפש צרי וזכר משה ושמואל שהיו לוים ונביאים והגדול שבנביאים אחר משה רבינו היה שמואל וכן אמר משה ואהרן בכהניו ושמואל בקוראי שמו ונאמר כי נאמן שמואל לנביא לה' ונאמר ולא הפיל"
+          "excerpt_he": "ויאמר ה' אלי. למה תרבה בתפלה לפני כי אם יעמוד משה ושמואל לפני בתפלה שהיו גדולים ממך אם יעמדו הם לפני אין נפשי אל העם הזה, נפשי ר\"ל רצוני כמו אל תתנני בנפש צרי וזכר משה ושמואל שהיו לוים ונביאים והגדול שבנביאים אחר משה רבינו היה שמואל וכן אמר משה ואהרן בכהניו ושמואל בקוראי שמו ונאמר כי נאמן שמואל לנביא לה' ונאמר ולא הפיל",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Radak on Jeremiah 15:1:2",
@@ -554,7 +583,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "מניעת תפילת ירמיהו על העם",
           "one_line_note_he": "הרד\"ק מפרש בירמיהו שהציווי לשלחם מעל פני מכוון לירמיהו שלא יתפלל עוד בעדם.",
-          "excerpt_he": "שלח מעל פני ויצאו. שלחם מעל פני ויצאו ואמר הצווי כנגד ירמיהו כאילו אמר אם בידך לשלחם טוב שתשלחם משתתפלל עליהם:"
+          "excerpt_he": "שלח מעל פני ויצאו. שלחם מעל פני ויצאו ואמר הצווי כנגד ירמיהו כאילו אמר אם בידך לשלחם טוב שתשלחם משתתפלל עליהם:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Chomat Anakh on Jeremiah 15:1:1",
@@ -563,7 +593,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "איסור התפילה לירמיהו",
           "one_line_note_he": "חומת אנך מבאר שאפילו משה ושמואל הגדולים ושבטו של ירמיהו לא יועילו בתפילה.",
-          "excerpt_he": "אם יעמוד משה ושמואל לפני. כלומר למה תרבה בתפלה אפי' יעמדו אלו שהם גדולי הנביאים והם גם כן לויים משבטך אין נפשי אל העם הזה:"
+          "excerpt_he": "אם יעמוד משה ושמואל לפני. כלומר למה תרבה בתפלה אפי' יעמדו אלו שהם גדולי הנביאים והם גם כן לויים משבטך אין נפשי אל העם הזה:",
+          "stance": "expands"
         }
       ],
       "quote_spans": [
@@ -585,7 +616,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "ellipsis_tail_he": "שַׁלַּ֥ח מֵעַל־פָּנַ֖י וְיֵצֵֽאוּ׃"
     },
     {
       "citation_id": "cit-vayigash-5680-02-06",
@@ -656,7 +688,8 @@
           109
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וְאַחַר כָּךְ הִתְפַּלְלוּ עֲלֵיהֶם; וְלֹא עָלָה בְלִבָּם לְהָשִׁיב אַפִּי עַד שֶׁהֶחֱזִירוּם לְמוּטָב. מֹשֶׁה"
     },
     {
       "citation_id": "cit-vayigash-5680-02-03",
@@ -724,7 +757,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "משמעות רב עוד יוסף בני חי",
           "one_line_note_he": "מבאר על דרך הפשט כי דיו ליעקב שיוסף חי אף בלא מלוכתו וממשלתו.",
-          "excerpt_he": "עוד יוסף חי וכי הוא מושל, רב לי במה שהוא עדיין חי אפילו אינו מושל. אלכה ואראנו בטרם אמות וגו'."
+          "excerpt_he": "עוד יוסף חי וכי הוא מושל, רב לי במה שהוא עדיין חי אפילו אינו מושל. אלכה ואראנו בטרם אמות וגו'.",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Da'at Zekenim on Genesis 45:28:1",
@@ -733,7 +767,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "ביאור רב עוד יוסף",
           "one_line_note_he": "דעת זקנים מביא שני פירושי פשט למילת רב כפנייה למנהיג העגלות או כצמצום דברי השבטים לאימות חיות יוסף.",
-          "excerpt_he": "רב עוד יוסף בני חי. פי' יעקב קרא רב למביא העגלות כמו רב החובל ושאל לו עוד יוסף בני חי כי אותך אני מאמין יותר מהם. ד\"א בניו היו מאריכים בדברים ומספרים לו גדולתו של יוסף לכך אמר להם רב לכם לספר בזה אך אמרו אם בני חי באמת ואם אמת אלכה ואראנו וגו':"
+          "excerpt_he": "רב עוד יוסף בני חי. פי' יעקב קרא רב למביא העגלות כמו רב החובל ושאל לו עוד יוסף בני חי כי אותך אני מאמין יותר מהם. ד\"א בניו היו מאריכים בדברים ומספרים לו גדולתו של יוסף לכך אמר להם רב לכם לספר בזה אך אמרו אם בני חי באמת ואם אמת אלכה ואראנו וגו':",
+          "stance": "agrees"
         }
       ],
       "apparatus_tier": "makor"
@@ -814,7 +849,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "ראיית הארץ והמשכת השפע האלהי",
           "one_line_note_he": "מבאר שתשוקת משה לראות את הארץ היתה להמשכת השפע האלהי והשלמות הרוחנית.",
-          "excerpt_he": "אעברה נא ואראה את הארץ הטובה אשר בעבר הירדן. ביאר בזה שארץ ישראל טובה מכל הארצות וענין הטוב אשר בה הוא יתרון הכנה אל שישפע בה השפע האלהי כמו שזכרנו בפרשת שלח לך. ולזה יהיה חושק משה לראות הארץ להוסיף לו שלמות על שלמותו בנבואה ובחכמה:"
+          "excerpt_he": "אעברה נא ואראה את הארץ הטובה אשר בעבר הירדן. ביאר בזה שארץ ישראל טובה מכל הארצות וענין הטוב אשר בה הוא יתרון הכנה אל שישפע בה השפע האלהי כמו שזכרנו בפרשת שלח לך. ולזה יהיה חושק משה לראות הארץ להוסיף לו שלמות על שלמותו בנבואה ובחכמה:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Megalleh Amukkot on Parashat VaEtchanan 243:1",
@@ -823,7 +859,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "סוד בקשת משה לראות הארץ",
           "one_line_note_he": "המגלה עמוקות מבאר על דרך הסוד מדוע ביקש משה אעברה נא ואראה את הארץ כדי להשיג בה תיקונים עליונים.",
-          "excerpt_he": "אופן רמג רצה משה ליכנס לארץ ישראל להשיג סוד תלת רישי\"ן המבוארין בכנפי יונה, כנגד זה אמר מאחר שהחלות להראות את גדלך הוא רישא דלא אתיידע, את ידך החזקה הוא ריש\"א דעי\"ן, אשר מי אל הוא רישא דאריך בסוד אל ארך אפים (שמות לד ו). לכן ביקש אעברה נא ואראה את הארץ, כי בארץ ישראל תמן הנצנים נראו בארץ וקול התור נשמע בארצינו (שיר"
+          "excerpt_he": "אופן רמג רצה משה ליכנס לארץ ישראל להשיג סוד תלת רישי\"ן המבוארין בכנפי יונה, כנגד זה אמר מאחר שהחלות להראות את גדלך הוא רישא דלא אתיידע, את ידך החזקה הוא ריש\"א דעי\"ן, אשר מי אל הוא רישא דאריך בסוד אל ארך אפים (שמות לד ו). לכן ביקש אעברה נא ואראה את הארץ, כי בארץ ישראל תמן הנצנים נראו בארץ וקול התור נשמע בארצינו (שיר",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Nachal Kedumim on Torah, Deuteronomy 3:25:1",
@@ -832,7 +869,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "תפילת משה אעברה נא ואראה",
           "one_line_note_he": "נחל קדומים מפרש שמשה התכוון להכפיל את לשון נא בתפילתו ולכן נצטוה שלא להוסיף.",
-          "excerpt_he": "אעברה נא ואראה וגו'. שמעתי בשם חכמי קאשטילייא שפי' במשז\"ל דלמדו למשה רבינו בשמים דכשיתפלל ובלשון תפלתו יאמר שני תיבות נא מתקבלת התפלה וז\"ש אל נא רפא נא לה. ועתה התחיל לומר אעברה נא ואראה והיה דעתו לומר עוד הפעם נא. ולכן א\"ל הקב\"ה רב לך אל תוסף דבר אלי עוד בדבר הזה שלא תאמר נא פעם אחרת ע\"כ שמעתי. ואחר זמן רב ראיתי שרש"
+          "excerpt_he": "אעברה נא ואראה וגו'. שמעתי בשם חכמי קאשטילייא שפי' במשז\"ל דלמדו למשה רבינו בשמים דכשיתפלל ובלשון תפלתו יאמר שני תיבות נא מתקבלת התפלה וז\"ש אל נא רפא נא לה. ועתה התחיל לומר אעברה נא ואראה והיה דעתו לומר עוד הפעם נא. ולכן א\"ל הקב\"ה רב לך אל תוסף דבר אלי עוד בדבר הזה שלא תאמר נא פעם אחרת ע\"כ שמעתי. ואחר זמן רב ראיתי שרש",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -1067,7 +1105,15 @@
       "target_maamar_id": "vayigash-5680-02",
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_10.5-6",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_10.5-6"
+      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_10.5-6",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-308aba3ff9"
     },
     {
       "parallel_id": "par-vayigash-5680-02-03",
@@ -1102,8 +1148,147 @@
       "guiding_question_he": "כיצד מפרש בעל עבודת ישראל את השליחות של יהודה אל יוסף כקשר שבין הכנת הכלים והתודה לבין צדיק יסוד עולם?",
       "source_license_url": "https://www.sefaria.org/Avodat_Yisrael,_Sefer_Bereshit,_Vayigash_4",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Avodat_Yisrael,_Sefer_Bereshit,_Vayigash_4"
+      "source_version_url": "https://www.sefaria.org/Avodat_Yisrael,_Sefer_Bereshit,_Vayigash_4",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-a73c3939af"
+    },
+    {
+      "parallel_id": "par-pp-vayigash-5680-02-s02-pri-tzaddik-vayigash-1",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "והנה כתיב רב עוד יוסף",
+      "target_work": {
+        "sefer_he": "פרי צדיק",
+        "author_he": "רבי צדוק הכהן מלובלין",
+        "intellectual_stream": "izhbitz_radzin_lublin",
+        "stream_label_he": "איזביצא–ראדזין–לובלין",
+        "reliability": "primary",
+        "court_id": "lublin_kozhnitz"
+      },
+      "display_ref_he": "פרי צדיק, בראשית, ויגש אות י״ג",
+      "sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
+      "sefaria_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "וירא יוסף את אחיו ויכירם ויתנכר אליהם, יש לומר שמפני שעלה על דעתו פן יכירוהו אחיו שהיו קדושי עליון על ידי הזיו מאור פניו שלו, ועל זה התגבר שהטמין והסתיר את המאור פנים שלו בקרבו שלא יכירוהו.",
+      "relationship_type": "parallel_synthesis",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "רבי צדוק הכהן מלובלין מבאר ש'ויתנכר אליהם' היינו פעולה פנימית של הטמנת זיו הקדושה שבעצם פניו, כי לפני אחים קדושי עליון נדרשה התגברות מיוחדת להעלים את מאור צדקתו.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayigash-5680-02-s02-pri-tzaddik-vayigash-1",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון."
+      },
+      "guiding_question_he": "מהו פירוש 'ויתנכר אליהם' לפי הפרי צדיק ומדוע נצרכה התגברות להסתיר את מאור פניו?",
+      "one_line_note_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-308aba3ff9"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayigash-5680-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "ואת יהודה שלח לפניו אל",
+      "title_he": "הצגת שליחת יהודה ויסוד הצורך בכלי מוכן לקבלת שפע הרחמים",
+      "synthesis_he": "בראשית מ״ו:כ״ח: ביאור ראיית יעקב להמשכת הברכה ושליחת יהודה ככלי מקבל ליוסף · אברבנאל על תורה, בראשית מ״ו:כ״ח: האברבנאל מקשה על שליחות יהודה להורות גושנה קודם שקיבלו רשות מפרעה. · עבודת ישראל, ספר בראשית, ויגש ד׳: ביאור משלים על שליחות יהודה ככלי אל צדיק יסוד עולם",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית מ״ו:כ״ח",
+          "sefaria_ref": "Genesis 46:28",
+          "source_url": "https://www.sefaria.org/Genesis_46.28",
+          "excerpt_he": "וְאֶת־יְהוּדָ֞ה שָׁלַ֤ח לְפָנָיו֙ אֶל־יוֹסֵ֔ף לְהוֹרֹ֥ת לְפָנָ֖יו גֹּ֑שְׁנָה וַיָּבֹ֖אוּ אַ֥רְצָה גֹּֽשֶׁן׃",
+          "note_he": "ביאור ראיית יעקב להמשכת הברכה ושליחת יהודה ככלי מקבל ליוסף"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "אברבנאל על תורה, בראשית מ״ו:כ״ח",
+          "sefaria_ref": "Abarbanel on Torah, Genesis 46:28",
+          "source_url": "https://www.sefaria.org/Abarbanel_on_Torah,_Genesis_46.28",
+          "excerpt_he": "ואת יהודה שלח לפניו וגו' עד סוף הסדר ותחלת סדר ויחי יעקב וראיתי ג\"כ בפ' הזאת ספקות ושאלות: השאלה הא' באמרו ואת יהודה שלח לפניו אל יוסף",
+          "note_he": "האברבנאל מקשה על שליחות יהודה להורות גושנה קודם שקיבלו רשות מפרעה."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "עבודת ישראל, ספר בראשית, ויגש ד׳",
+          "sefaria_ref": "Avodat Yisrael, Sefer Bereshit, Vayigash 4",
+          "source_url": "https://www.sefaria.org/Avodat_Yisrael%2C_Sefer_Bereshit%2C_Vayigash_4",
+          "excerpt_he": "ואת יהודה שלח לפניו אל יוסף להורות לפניו גושנה רומז דהנה כנ\"י כשהיא צריכה לדבק באלהים חיים ולהשיג דרכיו הוא שולחת את הצדיק הנקרא בשם יהודה ע\"ש שמלא פיו",
+          "note_he": "ביאור משלים על שליחות יהודה ככלי אל צדיק יסוד עולם"
+        }
+      ],
+      "sugya_dossier_id": "dos-a73c3939af",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת ויגש תרע\"ד אות א׳"
+    },
+    {
+      "thread_id": "thr-vayigash-5680-02-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "והנה כתיב רב עוד יוסף",
+      "title_he": "ביאור ראיית יעקב להמשכת הברכה ושליחת יהודה ככלי מקבל ליוסף",
+      "synthesis_he": "בראשית מ״ה:כ״ח: שמירת הברית כהכשרת יוסף לקבלת ברכת ראיית יעקב לפני מותו · רשב\"ם על בראשית מ״ה:כ״ח:ב׳: מבאר על דרך הפשט כי דיו ליעקב שיוסף חי אף בלא מלוכתו וממשלתו. · פרי צדיק, בראשית, ויגש אות י״ג: הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון. · שם משמואל, ויגש תר\"פ: שפע מלמעלה אינו נמשך אלא כשיש כלי מקבל מוכן ומתוקן כפי שהכינו משה ושמואל.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית מ״ה:כ״ח",
+          "sefaria_ref": "Genesis 45:28",
+          "source_url": "https://www.sefaria.org/Genesis_45.28",
+          "excerpt_he": "וַיֹּ֙אמֶר֙ יִשְׂרָאֵ֔ל רַ֛ב עוֹד־יוֹסֵ֥ף בְּנִ֖י חָ֑י אֵֽלְכָ֥ה וְאֶרְאֶ֖נּוּ בְּטֶ֥רֶם אָמֽוּת׃",
+          "note_he": "שמירת הברית כהכשרת יוסף לקבלת ברכת ראיית יעקב לפני מותו"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "רשב\"ם על בראשית מ״ה:כ״ח:ב׳",
+          "sefaria_ref": "Rashbam on Genesis 45:28:2",
+          "source_url": "https://www.sefaria.org/Rashbam_on_Genesis_45.28.2",
+          "excerpt_he": "עוד יוסף חי וכי הוא מושל, רב לי במה שהוא עדיין חי אפילו אינו מושל. אלכה ואראנו בטרם אמות וגו'.",
+          "note_he": "מבאר על דרך הפשט כי דיו ליעקב שיוסף חי אף בלא מלוכתו וממשלתו."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "פרי צדיק, בראשית, ויגש אות י״ג",
+          "sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
+          "source_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
+          "excerpt_he": "וירא יוסף את אחיו ויכירם ויתנכר אליהם, יש לומר שמפני שעלה על דעתו פן יכירוהו אחיו שהיו קדושי עליון על ידי הזיו מאור פניו שלו, ועל זה התגבר שהטמין והסתיר את",
+          "note_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון."
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, ויגש תר\"פ",
+          "sefaria_ref": "Shem MiShmuel, Vayigash 10:5-6",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayigash_10.5-6",
+          "excerpt_he": "...עכ\"ל, ובודאי הפירוש שידוע שהשפעה ממעלה אי אפשר בלתי כשיש מקבל מוכן, כי בלא\"ה ההשפעה הולכת לאיבוד ונאחזו בו החיצונים ח\"ו, ע\"כ אפי' משה ושמואל שנזקקו לבקש",
+          "note_he": "שפע מלמעלה אינו נמשך אלא כשיש כלי מקבל מוכן ומתוקן כפי שהכינו משה ושמואל."
+        }
+      ],
+      "sugya_dossier_id": "dos-308aba3ff9",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת ויגש תרע\"ב אות א׳"
+    }
+  ]
 }

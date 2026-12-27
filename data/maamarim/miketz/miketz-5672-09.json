@@ -179,7 +179,14 @@
             "yesod": 0.0365,
             "tirutz": 0.0251,
             "avodah": 0.0145
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5672-09-01"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5672-09-01",
+            "cit-vag-miketz-5672-09-01-042"
+          ]
         }
       ]
     },
@@ -447,7 +454,19 @@
             "tirutz": 0.377,
             "avodah": 0.0055
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-miketz-5672-09-02"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-miketz-5672-09-s02-02",
+            "cit-cue-miketz-5672-09-s02-075",
+            "cit-mem-miketz-5672-09-s02-01",
+            "cit-miketz-5672-09-06",
+            "cit-cue-miketz-5672-09-s02-076",
+            "cit-miketz-5672-09-07",
+            "cit-cue-miketz-5672-09-s02-077"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -479,7 +498,22 @@
             "tirutz": 0.8541,
             "avodah": 0.0651
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5672-09-s02-03",
+            "cit-miketz-5672-09-08"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5672-09-s02-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "צדיק יסוד עולם",
+          "explanation_he": "מדת היסוד (בחינת יוסף הצדיק) המקשרת בין המדות העליונות לכנסת ישראל וממשיכה שפע וברכה.",
+          "root_ref": "Zohar 1:180a",
+          "root_display_he": "זוהר ח״א ק״פ ע״א",
+          "musag_id": "yesod"
         }
       ]
     }
@@ -1196,7 +1230,16 @@
       "shared_anchors": [
         "Genesis 44:2"
       ],
-      "guiding_question_he": "כיצד מסביר השפתי כהן על התורה את סיבת גלגול העלילה על בנימין דווקא?"
+      "guiding_question_he": "כיצד מסביר השפתי כהן על התורה את סיבת גלגול העלילה על בנימין דווקא?",
+      "scope": "source",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Genesis 44:2",
+      "shared_kushya_he": "מדוע גרם יוסף צער גדול לאחיו הצדיקים ולאביו בעלילת הגביע לשם בדיקה בלבד?",
+      "divergent_terutz_he": "השפתי כהן נוקט שבנימין נענש על שתיקתו בפני אביו משום שידע מהמכירה ושתק עשרים ושתיים שנה.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-miketz-5672-09-02",
@@ -1236,7 +1279,14 @@
       "shared_anchors": [
         "II Kings 2:16"
       ],
-      "one_line_note_he": "הסבר בבאר מים חיים כיצד זוכים הטפלים לצדיק להשפעה והתגלות רק מתוך חיבורם אליו"
+      "one_line_note_he": "הסבר בבאר מים חיים כיצד זוכים הטפלים לצדיק להשפעה והתגלות רק מתוך חיבורם אליו",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "II Kings 2:16",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
   "theme_memberships": []

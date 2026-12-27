@@ -383,7 +383,13 @@
             "yesod": 0.0177,
             "tirutz": 0.0191,
             "avodah": 0.0065
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-01-s11-02",
+            "cit-vayeshev-5675-01-s11-03",
+            "cit-iv-vayeshev-5675-03-s01-01",
+            "cit-vayeshev-5675-01-s11-01"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -421,7 +427,13 @@
               31
             ],
             "checksum_3cons": "למה"
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5675-03-06"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-vayeshev-5675-03-s01-01"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -452,7 +464,12 @@
             "yesod": 0.2788,
             "tirutz": 0.0854,
             "avodah": 0.008
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-01-s11-04",
+            "cit-vayeshev-5675-01-s11-05",
+            "cit-vayeshev-5675-01-s11-06"
+          ]
         },
         {
           "step_id": "p1-m4",
@@ -483,7 +500,10 @@
             "yesod": 0.2258,
             "tirutz": 0.0866,
             "avodah": 0.0254
-          }
+          },
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5675-03-s01-416"
+          ]
         }
       ]
     },
@@ -599,7 +619,32 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p1-m4"
+          "resolves_step_id": "p1-m4",
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-01-s12-01",
+            "cit-vayeshev-5675-01-s12-02",
+            "cit-vayeshev-5675-01-s12-03"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5675-03-s02-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "כנסת ישראל",
+          "explanation_he": "ספירת המלכות הכונסת ואוצרת בתוכה את כל שפע המדות העליונות להשפיעו לעולם.",
+          "root_ref": "Shaarei Orah 1",
+          "root_display_he": "שערי אורה שער א׳",
+          "musag_id": "malchut"
+        },
+        {
+          "note_id": "bn-vayeshev-5675-03-s02-sym-2",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "צדיק יסוד עולם",
+          "explanation_he": "מדת היסוד (בחינת יוסף הצדיק) המקשרת בין המדות העליונות לכנסת ישראל וממשיכה שפע וברכה.",
+          "root_ref": "Zohar 1:180a",
+          "root_display_he": "זוהר ח״א ק״פ ע״א",
+          "musag_id": "yesod"
         }
       ]
     },
@@ -754,7 +799,18 @@
             "tirutz": 0.5609,
             "avodah": 0.0189
           },
-          "resolves_step_id": "p1-m4"
+          "resolves_step_id": "p1-m4",
+          "linked_parallel_ids": [
+            "par-vayeshev-5675-03-03",
+            "par-vayeshev-5675-03-05"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-vayeshev-5675-03-s03-01",
+            "cit-vayeshev-5675-01-s13-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5675-03-s03-508"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -792,7 +848,20 @@
               108
             ],
             "checksum_3cons": "למה"
-          }
+          },
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5675-03-s03-420",
+            "sref-vayeshev-5675-03-s03-421"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5675-03-s03-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: תמיהת המדרש בתליית קריעת הים בשנאה וביאור סוד הכתונת כממוצע",
+          "target_seg_index": 1
         }
       ]
     },
@@ -927,7 +996,15 @@
             "tirutz": 0.6157,
             "avodah": 0.0628
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-01-s14-01",
+            "cit-mem-vayeshev-5675-03-s04-01",
+            "cit-vayeshev-5675-01-s14-02",
+            "cit-vayeshev-5675-01-s14-03",
+            "cit-vag-vayeshev-5675-01-14-067",
+            "cit-vayeshev-5675-01-s14-04"
+          ]
         }
       ]
     },
@@ -1011,7 +1088,14 @@
             "tirutz": 0.8199,
             "avodah": 0.1136
           },
-          "resolves_step_id": "p1-m4"
+          "resolves_step_id": "p1-m4",
+          "linked_parallel_ids": [
+            "par-vayeshev-5675-03-04"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-01-s15-01",
+            "cit-vayeshev-5675-01-s15-02"
+          ]
         }
       ]
     }
@@ -1360,7 +1444,8 @@
         ]
       ],
       "angle_id": "ang-902a05b5",
-      "angle_label_he": "היציאה בבחינת לב וקריעת הים בהשגת השכל"
+      "angle_label_he": "היציאה בבחינת לב וקריעת הים בהשגת השכל",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s11-04",
@@ -1767,7 +1852,8 @@
         ]
       ],
       "angle_id": "ang-be8d732b",
-      "angle_label_he": "הבחנה רוחנית בתוך אותו מאכל כמים ויבשה שבקריעת ים סוף"
+      "angle_label_he": "הבחנה רוחנית בתוך אותו מאכל כמים ויבשה שבקריעת ים סוף",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s13-01",
@@ -1938,7 +2024,8 @@
           71,
           97
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s14-02",
@@ -2343,7 +2430,13 @@
       "source_license_url": "https://www.sefaria.org/Gevurot_Hashem_40.26",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gevurot_Hashem_40.26",
-      "guiding_question_he": "כיצד מרחיב השם משמואל את יסוד המהר\"ל על הנהגתו של יוסף מעל הטבע אל תפקיד הים עצמו כממוצע בשעת הקריעה?"
+      "guiding_question_he": "כיצד מרחיב השם משמואל את יסוד המהר\"ל על הנהגתו של יוסף מעל הטבע אל תפקיד הים עצמו כממוצע בשעת הקריעה?",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5675-03-04",
@@ -2380,7 +2473,13 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_4.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_4.5",
-      "guiding_question_he": "מה בין ביאור השפת אמת שהבדלת יוסף ומכירתו הכשירו אותו להתרומם מעל מדרגת השבטים, לבין דברי השם משמואל ששנאת השבטים הייתה עצת ריחוק הכרחית עבור השבטים עצמם?"
+      "guiding_question_he": "מה בין ביאור השפת אמת שהבדלת יוסף ומכירתו הכשירו אותו להתרומם מעל מדרגת השבטים, לבין דברי השם משמואל ששנאת השבטים הייתה עצת ריחוק הכרחית עבור השבטים עצמם?",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p5-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5675-03-05",
@@ -2417,7 +2516,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Passover_7.1-3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Passover_7.1-3",
-      "guiding_question_he": "כיצד מאיר ביאור השם משמואל בפסח והגדה על שם עברים והפיכת הדחקות לתוספת מעלה את תכלית הניסיון שבקריעת ים סוף כאן?"
+      "guiding_question_he": "כיצד מאיר ביאור השם משמואל בפסח והגדה על שם עברים והפיכת הדחקות לתוספת מעלה את תכלית הניסיון שבקריעת ים סוף כאן?",
+      "scope": "segment",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5675-03-06",
@@ -2454,7 +2560,15 @@
       "source_license_url": "https://www.sefaria.org/Agra_DeKala,_Beshalach_7",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Agra_DeKala,_Beshalach_7",
-      "one_line_note_he": "ראו באגרא דכלה המתרץ את תמיהת המדרש הזו דרך ענין אבר מן החי ולא דרך סוד הממוצע וההבדלה."
+      "one_line_note_he": "ראו באגרא דכלה המתרץ את תמיהת המדרש הזו דרך ענין אבר מן החי ולא דרך סוד הממוצע וההבדלה.",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "beshtian_chabad_general",
+      "shared_kushya_he": "מדוע ייחס המדרש את קריעת ים סוף דווקא לזכות יוסף וכתונת הפסים שלו, ולא הסתפק בזכות האבות הקדושים?",
+      "divergent_terutz_he": "ראו באגרא דכלה המתרץ את תמיהת המדרש הזו דרך ענין אבר מן החי ולא דרך סוד הממוצע וההבדלה.",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -2474,6 +2588,27 @@
       "target_excerpt_he": "שנת תר\"ע להבין הענין שלשה קרבנות אשם חטאת ועולה לטהרת המצורע, הנה בש\"ס ערכין (ט\"ו:) דלשה\"ר מגדיל עוונות כשלש עבירות ע\"ז ג\"ע ש\"ד, והנה חטא ע\"ז הוא במחשבה כאמרם ז\"ל סנהדרין אי לא קיבלו עליו באלוה לאו כלום הוא, הרי דכל החטא הוא במחשבה, וג\"ע החטא הוא במעשה, שהרי מתעסק חייב, וש\"ד הוא חטא ופגם בחיבור שבין הנפש שבה כח המחשבה ובין הגוף שהוא עושה המעשה, וע\"כ נקרא שפיכת דמים אף שלא הוציא ממנו דם כמו החונקו, כי איתא בעה\"ח שער אבי\"ע שבכל דברים המשתנים זמ\"ז יש ביניהם דבר ממוצע לחברם, ובין גוף לנפש הוא רביעית דם שהנפש יוצאה בו, וע\"כ ההורג את אדם שפוגם בחיבור הזה נקרא ש\"ד, ולשה\"ר שמגדיל עבירות כנגד שלש אלו, א\"כ פוגם בנפש שבו המחשבה ובגוף שבו המעשה ובחיבור ש",
       "resolution_method": "blind_verified",
       "confidence": 0.85
+    },
+    {
+      "self_ref_id": "sref-knal-vayeshev-5675-03-s03-508",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 508,
+        "char_end": 512,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 5:11",
+      "target_maamar_id": "vayeshev-5675-03",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.5.11-15",
+      "target_excerpt_he": "במדרש ר' שמעון בן לקיש בשם ראב\"ע כתיב לכו ראו מפעלות אלקים וכתיב בתרי' הפך ים ליבשה למה וישנאו אותו בשביל שיקרע הים לפניהם פסים פם ים, והמפרשים דחקו לפרש למה תלה קריעת ים סוף בשביל",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "תמיהת המדרש בתליית קריעת הים בשנאה וביאור סוד הכתונת כממוצע",
+      "target_summary_he": "תמיהת המדרש בתליית קריעת הים בשנאה וביאור סוד הכתונת כממוצע"
     },
     {
       "self_ref_id": "sref-vayeshev-5675-03-s03-420",
@@ -2513,6 +2648,36 @@
       "confidence": 0.85,
       "target_maamar_id": "vayeshev-5675-03",
       "target_seg_index": 1
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5675-03-s03",
+      "seg_index": 3,
+      "blueprint_step_id": "p3-m1",
+      "dibur_hamatchil_he": "והנה ישראל נקראו עברים ע\"ש",
+      "title_he": "היות הים בקריעתו ממוצע בין הטבע למעלה מהטבע בזכות יוסף",
+      "synthesis_he": "גבורות ה' מ׳:כ״ו: המהר\"ל בספר גבורות ה' מייסד כי קריעת הים התרחשה בזכות יוסף מפני שקדושתו והתגברותו על יצרו הטבעי · שם משמואל, פסח והגדה תרע\"ב: במאמרנו מציין המחבר את דבריו הקודמים כי על הים קנו ישראל מדרגה שמעל הטבע ונעשו עברים על שם",
+      "steps": [
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "גבורות ה' מ׳:כ״ו",
+          "sefaria_ref": "Gevurot Hashem 40:26",
+          "source_url": "https://www.sefaria.org/Gevurot_Hashem_40.26",
+          "excerpt_he": "ולדעת שמעון איש קטרון, בזכות עצמות יוסף נקרע, דכתיב (בראשית לט, יב) \"וינס החוצה וכו'\". כבר נתבאר למעלה כי קריעת ים סוף התבקעות המים הטבעים, ולפיכך אמר כי",
+          "note_he": "המהר\"ל בספר גבורות ה' מייסד כי קריעת הים התרחשה בזכות יוסף מפני שקדושתו והתגברותו על יצרו הטבעי הקנו לו מעלה אלוקית נבדלת שבקעה את המים הטבעיים. השם משמואל בונה על שורש"
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, פסח והגדה תרע\"ב",
+          "sefaria_ref": "Shem MiShmuel, Passover 7:1-3",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Passover_7.1-3",
+          "excerpt_he": "...עכ\"ל, ויש להבין דמאחר דיציאת מצרים קשה מקריעת י\"ס, הי' להם לקנות האמונה ביותר ביציאת מצרים מבי\"ס, ונראה דתרי גווני אמונה נינהו, אמונה פשוטה שהקב\"ה כל",
+          "note_he": "במאמרנו מציין המחבר את דבריו הקודמים כי על הים קנו ישראל מדרגה שמעל הטבע ונעשו עברים על שם שעברו ים. במאמר פסח והגדה מפתח השם משמואל מהלך זה ומבאר כי הדחקות של קריעת ים"
+        }
+      ]
     }
   ]
 }

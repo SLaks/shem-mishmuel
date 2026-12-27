@@ -290,7 +290,19 @@
             "yesod": 0.0308,
             "tirutz": 0.0268,
             "avodah": 0.0139
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5671-01-03",
+            "par-vayeshev-5671-01-04"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5671-01-s02-01",
+            "cit-vayeshev-5671-01-s02-02",
+            "cit-vayeshev-5671-01-s02-03"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5671-01-s02-358"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -322,7 +334,11 @@
             "tirutz": 0.0654,
             "avodah": 0.0139
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5671-01-s02-05",
+            "cit-vayeshev-5671-01-s02-06"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -361,7 +377,30 @@
             ],
             "checksum_3cons": "ובז"
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5671-01-s02-07"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5671-01-s02-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "דידוע (התכללות)",
+          "explanation_he": "השתלבות של כוחות או מדות מנוגדות זו בזו (כגון חסד בגבורה או פרט בכלל) כך שכל צד משלים ומעדן את חברו.",
+          "root_ref": "Zohar 3:216a",
+          "root_display_he": "זוהר ח״ג רטז ע״א",
+          "musag_id": "hitkalelut"
+        },
+        {
+          "note_id": "bn-vayeshev-5671-01-s02-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "דידוע (דעת)",
+          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
+          "root_ref": "Tanya, Likutei Amarim 3",
+          "root_display_he": "תניא ליקוטי אמרים פרק ג",
+          "musag_id": "daat"
         }
       ]
     },
@@ -593,7 +632,17 @@
             ],
             "checksum_3cons": "ובז"
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-vayeshev-5671-01-05"
+          ],
+          "linked_citation_ids": [
+            "cit-cue-vayeshev-5671-01-s03-292",
+            "cit-vayeshev-5671-01-s03-01",
+            "cit-vayeshev-5671-01-s03-02",
+            "cit-vayeshev-5671-01-s03-03",
+            "cit-vayeshev-5671-01-s03-04"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -625,7 +674,10 @@
             "tirutz": 0.5668,
             "avodah": 0.1597
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5671-01-s03-05"
+          ]
         },
         {
           "step_id": "p3-m3",
@@ -657,7 +709,11 @@
             "tirutz": 0.5656,
             "avodah": 0.2458
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5671-01-s03-08",
+            "cit-vayeshev-5671-01-s03-07"
+          ]
         }
       ]
     }
@@ -1623,7 +1679,14 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_8.1-13",
       "guiding_question_he": "כיצד משלימים דברי השם משמואל בפרשת מקץ על יוסף הנפרד מאחיו את הדברים כאן על היותו בחינת שבת המאחדת אותם?",
-      "target_maamar_id": "miketz-5677-01"
+      "target_maamar_id": "miketz-5677-01",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5671-01-04",
@@ -1660,7 +1723,15 @@
       "source_license_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayeshev_5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayeshev_5",
-      "one_line_note_he": "לדעת השם משמואל נטייתם של השבטים לריחוק ונפרדות הצריכה את כחו המאחד של יוסף כנפש הכוללת, ומכירתו פגעה בכללות זו"
+      "one_line_note_he": "לדעת השם משמואל נטייתם של השבטים לריחוק ונפרדות הצריכה את כחו המאחד של יוסף כנפש הכוללת, ומכירתו פגעה בכללות זו",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "shared_kushya_he": "כיצד נוצרה המחלוקת והפירוד בין השבטים הצדיקים ומה טעם בקשתם להתפזר אחר מכירת יוסף?",
+      "divergent_terutz_he": "לדעת השם משמואל נטייתם של השבטים לריחוק ונפרדות הצריכה את כחו המאחד של יוסף כנפש הכוללת, ומכירתו פגעה בכללות זו",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5671-01-05",
@@ -1696,7 +1767,13 @@
       "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_48.22.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_48.22.3",
-      "one_line_note_he": "ראו בפירוש רש\"י לפרשת ויחי את משמעות השם שכם כלשון חלק והתפלגות בהקשר לבכורת יוסף."
+      "one_line_note_he": "ראו בפירוש רש\"י לפרשת ויחי את משמעות השם שכם כלשון חלק והתפלגות בהקשר לבכורת יוסף.",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     }
   ],
   "theme_memberships": [
@@ -1725,6 +1802,72 @@
       "shared_source_refs": [
         "Exodus 31:17",
         "Chullin 69a"
+      ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5671-01-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "להבין ענין יוסף ואחיו, הנה",
+      "title_he": "יוסף כבחינת שבת המאחד את השבטים ואבדן האחדות במכירתו",
+      "synthesis_he": "מי השילוח, חלק א׳, בראשית, וישב ה׳: לדעת השם משמואל נטייתם של השבטים לריחוק ונפרדות הצריכה את כחו המאחד של יוסף כנפש הכוללת · שם משמואל, מקץ תרע\"ז: כאן מתבאר שיוסף היה בחינת יום השבת ונפש הכוללת את כל השבטים מבלי לבטל את נפרדותם. בשם משמואל",
+      "steps": [
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "מי השילוח, חלק א׳, בראשית, וישב ה׳",
+          "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayeshev 5",
+          "source_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayeshev_5",
+          "excerpt_he": "לֶהֱיוֹת כִּי הַשְּׁבָטִים דָּנוּ אוֹתוֹ תְּחִילָּה לְמִיתָה מֵחֲמַת שֶׁהֵבִיא אֶת דִּבָּתָם רָעָה אֶל אֲבִיהֶם וְהַחֵטְא הַזֶּה הָיָה נֶחְשָׁב",
+          "note_he": "לדעת השם משמואל נטייתם של השבטים לריחוק ונפרדות הצריכה את כחו המאחד של יוסף כנפש הכוללת, ומכירתו פגעה בכללות זו"
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, מקץ תרע\"ז",
+          "sefaria_ref": "Shem MiShmuel, Miketz 8:1-13",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_8.1-13",
+          "excerpt_he": "...אם לקרבנך המציא לך הקב\"ה שנא' וישא אברהם את עיניו וירא והנה איל, למאכלך עאכו\"כ עכ\"ל, הרי שאכילת יצחק הי' גבוה מקרבן, ע\"כ אין תימא אם נאמר שכן הי' לסעודת",
+          "note_he": "כאן מתבאר שיוסף היה בחינת יום השבת ונפש הכוללת את כל השבטים מבלי לבטל את נפרדותם. בשם משמואל לפרשת מקץ מפותח הצד השני של אותה מהות: כל זמן שיוסף היה מאוחד עם אחיו עמד"
+        }
+      ]
+    },
+    {
+      "thread_id": "thr-vayeshev-5671-01-s03",
+      "seg_index": 3,
+      "blueprint_step_id": "p3-m1",
+      "dibur_hamatchil_he": "ובזה יובן המ\"ר והובא ברש\"י",
+      "title_he": "ביאור מעלת שכם הגורמת לפירוד ולפורעניות בשלשת המאורעות שבה",
+      "synthesis_he": "רש\"י על בראשית ל״ז:י״ד:ב׳: ביאור מעלת שכם הגורמת לפירוד ולפורעניות בשלשת המאורעות שבה · מזרחי: המפרש מביא מהתנחומא שראוי היה לכתוב ויבא שמה ותוספת שכמה באה ללמד שהוא מוכן לפורענות · רש\"י על בראשית מ״ח:כ״ב:ג׳: ראו בפירוש רש\"י לפרשת ויחי את משמעות השם שכם כלשון חלק והתפלגות בהקשר לבכורת יוסף.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "רש\"י על בראשית ל״ז:י״ד:ב׳",
+          "sefaria_ref": "Rashi on Genesis 37:14:2",
+          "source_url": "https://www.sefaria.org/Rashi_on_Genesis_37.14.2",
+          "excerpt_he": "ויבא שכמה. מָקוֹם מוּכָן לְפֻרְעָנוּת, שָׁם קִלְקְלוּ הַשְּׁבָטִים, שָׁם עִנּוּ אֶת דִּינָה, שָׁם נֶחְלְקָה מַלְכוּת בֵּית דָּוִד, שֶׁנֶּאֱמַר",
+          "note_he": "ביאור מעלת שכם הגורמת לפירוד ולפורעניות בשלשת המאורעות שבה"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מזרחי",
+          "sefaria_ref": "Mizrachi, Genesis 37:14:2",
+          "excerpt_he": "ויבא שכמה מקום מוכן לפורעניות כו'. תנחומא דאם לא כן ויבא שמה מיבעי ליה שהרי כבר כתוב לעיל מיניה הנה אחיך רועים בשכם לכה ואשלחך אליהם מאי",
+          "note_he": "המפרש מביא מהתנחומא שראוי היה לכתוב ויבא שמה ותוספת שכמה באה ללמד שהוא מוכן לפורענות"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "רש\"י על בראשית מ״ח:כ״ב:ג׳",
+          "sefaria_ref": "Rashi on Genesis 48:22:3",
+          "source_url": "https://www.sefaria.org/Rashi_on_Genesis_48.22.3",
+          "excerpt_he": "בחרבי ובקשתי. כְּשֶׁהָרְגוּ שִׁמְעוֹן וְלֵוִי אֶת אַנְשֵׁי שְׁכֶם נִתְכַּנְּסוּ כָּל סְבִיבוֹתֵיהֶם לְהִזְדַּוֵּג לָהֶם, וְחָגַר יַעֲקֹב כְּלֵי מִלְחָמָה",
+          "note_he": "ראו בפירוש רש\"י לפרשת ויחי את משמעות השם שכם כלשון חלק והתפלגות בהקשר לבכורת יוסף."
+        }
       ]
     }
   ]

@@ -348,7 +348,19 @@
             "yesod": 0.0418,
             "tirutz": 0.0377,
             "avodah": 0.0183
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5672-01-02",
+            "par-pp-miketz-5672-01-s02-ohr-hachaim-miketz-40"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5672-01-06",
+            "cit-miketz-5672-01-04",
+            "cit-cue-miketz-5672-01-s02-052"
+          ],
+          "sugya_dossier_ids": [
+            "dos-26528074fb"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -386,7 +398,36 @@
               62
             ],
             "checksum_3cons": "ויש"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-miketz-5672-01-10",
+            "cit-ob-miketz-5672-01-s02-01",
+            "cit-miketz-5672-01-05",
+            "cit-mem-miketz-5672-01-s02-01",
+            "cit-miketz-5672-01-11",
+            "cit-miketz-5672-01-12",
+            "cit-miketz-5672-01-13"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5672-01-s02-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
+        },
+        {
+          "note_id": "bn-miketz-5672-01-s02-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
         }
       ]
     },
@@ -630,7 +671,19 @@
             "yesod": 0.2364,
             "tirutz": 0.1373,
             "avodah": 0.017
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5672-01-03"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5672-01-15",
+            "cit-cue-miketz-5672-01-s03-055",
+            "cit-miketz-5672-01-17",
+            "cit-iv-miketz-5672-01-s03-01",
+            "cit-iv-miketz-5672-01-s03-02",
+            "cit-miketz-5672-01-18",
+            "cit-miketz-5672-01-19"
+          ]
         }
       ]
     },
@@ -836,7 +889,14 @@
               6
             ],
             "checksum_3cons": "מדו"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vag-miketz-5672-01-04-004",
+            "cit-cue-miketz-5672-01-s04-057"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5672-01-s04-186"
+          ]
         },
         {
           "step_id": "p4-m2",
@@ -868,7 +928,33 @@
             "tirutz": 0.0457,
             "avodah": 0.0055
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-miketz-5672-01-22",
+            "cit-mem-miketz-5672-01-s04-01",
+            "cit-cue-miketz-5672-01-s04-058",
+            "cit-mem-miketz-5672-01-s04-03",
+            "cit-iv-miketz-5672-01-s04-01",
+            "cit-mem-miketz-5672-01-s04-02"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5672-01-s04-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
+        },
+        {
+          "note_id": "bn-miketz-5672-01-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: יסוד המהר״ל בארבע המלכויות ומעלת יוסף הכולל את שלושתן כנגד אדום",
+          "target_seg_index": 2
         }
       ]
     },
@@ -1216,7 +1302,16 @@
             "tirutz": 0.6291,
             "avodah": 0.0119
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-cue-miketz-5672-01-s05-059",
+            "cit-mem-miketz-5672-01-s05-01",
+            "cit-mem-miketz-5672-01-s05-04"
+          ],
+          "linked_self_ref_ids": [
+            "sref-miketz-5672-01-s05-det02",
+            "sref-miketz-5672-01-s05-213"
+          ]
         },
         {
           "step_id": "p5-m2",
@@ -1248,7 +1343,15 @@
             "tirutz": 0.6941,
             "avodah": 0.0355
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5672-01-s05-02",
+            "cit-cue-miketz-5672-01-s05-060",
+            "cit-vc-miketz-5672-01-s05-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5672-01-s05-1048"
+          ]
         },
         {
           "step_id": "p5-m3",
@@ -1280,7 +1383,33 @@
             "tirutz": 0.806,
             "avodah": 0.0301
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5672-01-s05-05",
+            "cit-mem-miketz-5672-01-s05-03",
+            "cit-cue-miketz-5672-01-s05-061",
+            "cit-cue-miketz-5672-01-s05-062",
+            "cit-miketz-5672-01-25",
+            "cit-cue-miketz-5672-01-s05-063"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5672-01-s05-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "צדיק יסוד עולם",
+          "explanation_he": "מדת היסוד (בחינת יוסף הצדיק) המקשרת בין המדות העליונות לכנסת ישראל וממשיכה שפע וברכה.",
+          "root_ref": "Zohar 1:180a",
+          "root_display_he": "זוהר ח״א ק״פ ע״א",
+          "musag_id": "yesod"
+        },
+        {
+          "note_id": "bn-miketz-5672-01-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: הקושי מדוע לא הודיע יוסף לאביו ויישובו מתוך ההתבטלות לרצון הבורא",
+          "target_seg_index": 4
         }
       ]
     },
@@ -1713,7 +1842,11 @@
             "yesod": 0.2174,
             "tirutz": 0.2555,
             "avodah": 0.2422
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5672-01-01",
+            "par-pp-miketz-5672-01-s06-torah-or-terumah-80a-s"
+          ]
         },
         {
           "step_id": "p6-m2",
@@ -1744,7 +1877,12 @@
             "yesod": 0.1035,
             "tirutz": 0.3101,
             "avodah": 0.3868
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-miketz-5672-01-s06-03",
+            "cit-mem-miketz-5672-01-s06-04",
+            "cit-miketz-5672-01-29"
+          ]
         },
         {
           "step_id": "p6-m3",
@@ -1775,7 +1913,13 @@
             "yesod": 0.0517,
             "tirutz": 0.5134,
             "avodah": 0.3895
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-miketz-5672-01-s06-05"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5672-01-s06-944"
+          ]
         },
         {
           "step_id": "p6-m4",
@@ -1806,7 +1950,21 @@
             "yesod": 0.0501,
             "tirutz": 0.216,
             "avodah": 0.6576
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-miketz-5672-01-s06-01",
+            "cit-mem-miketz-5672-01-s06-02",
+            "cit-cue-miketz-5672-01-s06-065"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5672-01-s06-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: יסוד המהר״ל בארבע המלכויות ומעלת יוסף הכולל את שלושתן כנגד אדום",
+          "target_seg_index": 2
         }
       ]
     }
@@ -2230,7 +2388,8 @@
         ]
       ],
       "angle_id": "ang-d7e7eac8",
-      "angle_label_he": "שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון"
+      "angle_label_he": "שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5672-01-05",
@@ -3384,7 +3543,8 @@
         ]
       ],
       "angle_id": "ang-3fbaaf7e",
-      "angle_label_he": "ביאור שתיקת יעקב ויוסף מגדר תשובת המשקל בברית הלשון"
+      "angle_label_he": "ביאור שתיקת יעקב ויוסף מגדר תשובת המשקל בברית הלשון",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-iv-miketz-5672-01-s04-01",
@@ -4451,7 +4611,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sotah_47a.6",
       "angle_id": "ang-b292e5f8",
-      "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה"
+      "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-miketz-5672-01-s06-01",
@@ -4695,7 +4856,14 @@
         "Bereshit Rabbah 89:3",
         "Psalms 40"
       ],
-      "guiding_question_he": "מהו ההבדל בין המצפה להשגחה דרך סיבה טבעית לבין הביטחון השלם?"
+      "guiding_question_he": "מהו ההבדל בין המצפה להשגחה דרך סיבה טבעית לבין הביטחון השלם?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Bereshit Rabbah 89:3",
+      "blueprint_step_ids": [
+        "p6-m1"
+      ]
     },
     {
       "parallel_id": "par-miketz-5672-01-02",
@@ -4735,7 +4903,15 @@
         "Bereshit Rabbah 89:2",
         "Genesis 41:1"
       ],
-      "one_line_note_he": "דיוק הכלי יקר במדרש על שתי שנות המאסר ומשמעות הביטוי רהבים."
+      "one_line_note_he": "דיוק הכלי יקר במדרש על שתי שנות המאסר ומשמעות הביטוי רהבים.",
+      "scope": "source",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Bereshit Rabbah 89:2",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-26528074fb"
     },
     {
       "parallel_id": "par-miketz-5672-01-03",
@@ -4775,11 +4951,124 @@
         "Bereshit Rabbah 87:10",
         "Psalms 105:18"
       ],
-      "one_line_note_he": "תפקיד מידת הצניעות ושמירת העיניים בעמידת יוסף בניסיון אשת פוטיפר."
+      "one_line_note_he": "תפקיד מידת הצניעות ושמירת העיניים בעמידת יוסף בניסיון אשת פוטיפר.",
+      "scope": "source",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Bereshit Rabbah 87:10",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-miketz-5672-01-s02-ohr-hachaim-miketz-40",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "במד\"ר אשרי הגבר אשר שם",
+      "target_work": {
+        "sefer_he": "אור החיים",
+        "author_he": "רבי חיים בן עטר",
+        "intellectual_stream": "parshanut_aggadah",
+        "stream_label_he": "פרשנות ואגדה",
+        "reliability": "primary"
+      },
+      "display_ref_he": "אור החיים על בראשית מ׳:י״ד",
+      "sefaria_ref": "Or HaChaim on Genesis 40:14:1",
+      "sefaria_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis.40.14.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "וטעם שנענש יוסף שנתוספו לו שתי שנים, כי טעה בחושבו כי מרצונו ובחירתו של שר המשקים תהיה פקידת יוסף, ולא כן הוא, שאמת כי ה׳ יעשה הדבר על ידו ממילא אבל לא לדעתו ורצונו.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "silent_verbal_source",
+      "stratum": "rishonim_supercommentaries",
+      "scope": "source",
+      "footnote_he": "מקור מילולי שקט ביסוד הפרשייה: אור החיים הקדוש מחלק בין השתדלות שבה האדם תולה את הישועה ברצונו ובחירתו של השליח לבין ידיעה שהגאולה תופיע ממילא מאת ה׳.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-miketz-5672-01-s02-ohr-hachaim-miketz-40",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים."
+      },
+      "guiding_question_he": "מהו החילוק הדק של אור החיים בין ראיית שר המשקים כסיבה ממילא לבין תליית הישועה ברצונו?",
+      "one_line_note_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים.",
+      "canonical_source_ref": "Psalms 40:5",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-26528074fb"
+    },
+    {
+      "parallel_id": "par-pp-miketz-5672-01-s06-torah-or-terumah-80a-s",
+      "tier": "iyun",
+      "seg_index": 6,
+      "dibur_hamatchil_he": "ולפי הדברים הנ\"ל יש להבין",
+      "target_work": {
+        "sefer_he": "תורה אור",
+        "author_he": "רבי שניאור זלמן מלאדי (בעל התניא)",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית",
+        "reliability": "primary",
+        "court_id": "chabad"
+      },
+      "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
+      "sefaria_ref": "Torah Or, Terumah 80a",
+      "sefaria_url": "https://www.sefaria.org/Torah_Or",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל אחר כך החפץ לרשותו.",
+      "relationship_type": "halachic_bridge",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "beshtian_chabad_general",
+      "scope": "segment",
+      "footnote_he": "בעל התניא בתורה אור מבאר את עליית בירורי ששת ימי המעשה לקדושת השבת על פי משל הלכתי מדיני קניין כסף: ירידת הכוחות לברר ניצוצות בחול היא נתינת הדמים שעל ידה נשלם הקניין בשבת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-miketz-5672-01-s06-torah-or-terumah-80a-s",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
+      },
+      "guiding_question_he": "כיצד משמש משל קניין הכסף בתורה אור לביאור היחס בין עבודת הבירורים בימי המעשה לבין עליית השבת?",
+      "one_line_note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+      "blueprint_step_ids": [
+        "p6-m1"
+      ]
     }
   ],
   "theme_memberships": [],
   "self_refs": [
+    {
+      "self_ref_id": "sref-knal-miketz-5672-01-s04-186",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 186,
+        "char_end": 190,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 2:2",
+      "target_maamar_id": "miketz-5672-01",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.2.1-6",
+      "target_excerpt_he": "במד\"ר אשרי הגבר אשר שם ה' מבטחו זה יוסף ולא פנה אל רהבים ע\"י שאמר לשר המשקים זכרתני וגו' נתוסף לו שתי שנים, והכל תמהו א\"כ הרי איפכא מסתברא, ונראה דהנה איתא במהר\"ל בספר נר מצוה דשלש",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.65,
+      "target_step_he": "יסוד המהר״ל בארבע המלכויות ומעלת יוסף הכולל את שלושתן כנגד אדום",
+      "target_summary_he": "יסוד המהר״ל בארבע המלכויות ומעלת יוסף הכולל את שלושתן כנגד אדום"
+    },
     {
       "self_ref_id": "sref-miketz-5672-01-s05-det02",
       "seg_index": 5,
@@ -4815,6 +5104,133 @@
       "confidence": 0.85,
       "target_maamar_id": "vayeshev-5671-08",
       "target_seg_index": 1
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5672-01-s05-1048",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 1048,
+        "char_end": 1052,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 2:4",
+      "target_maamar_id": "miketz-5672-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.2.1-6",
+      "target_excerpt_he": "והנה ידוע קושית כל המפרשים מדוע לא שלח יוסף כתב לאביו להודיעו שהוא חי שלא יצטער עליו כ\"כ, ועוד יותר יגדל התימא בהיותו יושב עשר שנים בבית הסוהר וחייו תלוים לו מנגד והרשעה מיראתו ומפחידתו",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "הקושי מדוע לא הודיע יוסף לאביו ויישובו מתוך ההתבטלות לרצון הבורא",
+      "target_summary_he": "הקושי מדוע לא הודיע יוסף לאביו ויישובו מתוך ההתבטלות לרצון הבורא"
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5672-01-s06-944",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 944,
+        "char_end": 948,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 2:2",
+      "target_maamar_id": "miketz-5672-01",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.2.1-6",
+      "target_excerpt_he": "במד\"ר אשרי הגבר אשר שם ה' מבטחו זה יוסף ולא פנה אל רהבים ע\"י שאמר לשר המשקים זכרתני וגו' נתוסף לו שתי שנים, והכל תמהו א\"כ הרי איפכא מסתברא, ונראה דהנה איתא במהר\"ל בספר נר מצוה דשלש",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "יסוד המהר״ל בארבע המלכויות ומעלת יוסף הכולל את שלושתן כנגד אדום",
+      "target_summary_he": "יסוד המהר״ל בארבע המלכויות ומעלת יוסף הכולל את שלושתן כנגד אדום"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5672-01-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "במד\"ר אשרי הגבר אשר שם",
+      "title_he": "יסוד המהר״ל בארבע המלכויות ומעלת יוסף הכולל את שלושתן כנגד אדום",
+      "synthesis_he": "בראשית רבה פ״ט:ג׳: יסוד המהר״ל בארבע המלכויות ומעלת יוסף הכולל את שלושתן כנגד · עץ יוסף: מבאר שאמיתות מוסר הכתוב נלמדת מיוסף שלא עלתה לו ומוסיף שרהבים רומז למצרים · כלי יקר על בראשית מ״א:א׳:א׳: דיוק הכלי יקר במדרש על שתי שנות המאסר ומשמעות הביטוי רהבים. · אור החיים על בראשית מ׳:י״ד: מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה פ״ט:ג׳",
+          "sefaria_ref": "Bereshit Rabbah 89:3",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_89.3",
+          "excerpt_he": "אַשְׁרֵי הַגֶּבֶר אֲשֶׁר שָׂם ה' מִבְטַחוֹ (תהלים מ, ה), זֶה יוֹסֵף. (תהלים מ, ה): וְלֹא פָנָה אֶל רְהָבִים, עַל יְדֵי שֶׁאָמַר לְשַׂר הַמַּשְׁקִים",
+          "note_he": "יסוד המהר״ל בארבע המלכויות ומעלת יוסף הכולל את שלושתן כנגד"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף",
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 89:3:1",
+          "excerpt_he": "אשרי הגבר אשר שם ה' מבטחו ולא פנה אל רהבים זה יוסף ע\"י שאמר. כצ\"ל (ידי משה) ור\"ל שאמיתות לימוד כתוב זה שהוא לבטוח בה' נראה מענין יוסף שבטח",
+          "note_he": "מבאר שאמיתות מוסר הכתוב נלמדת מיוסף שלא עלתה לו ומוסיף שרהבים רומז למצרים"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "כלי יקר על בראשית מ״א:א׳:א׳",
+          "sefaria_ref": "Kli Yakar on Genesis 41:1:1",
+          "source_url": "https://www.sefaria.org/Kli_Yakar_on_Genesis_41.1.1",
+          "excerpt_he": "וַיְהִי מִקֵּץ שְׁנָתַיִם יָמִים. לְפִי שֶׁלֹּא פֹּרַשׁ בַּמִּקְרָא מָתַי הִתְחִילוּ שְׁתֵּי שָׁנִים אֵלּוּ, עַל כֵּן אָמְרוּ רז״ל (בראשית רבה פ״ט ב)",
+          "note_he": "דיוק הכלי יקר במדרש על שתי שנות המאסר ומשמעות הביטוי רהבים."
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "silent_verbal_source",
+          "display_ref_he": "אור החיים על בראשית מ׳:י״ד",
+          "sefaria_ref": "Or HaChaim on Genesis 40:14:1",
+          "source_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis.40.14.1",
+          "excerpt_he": "וטעם שנענש יוסף שנתוספו לו שתי שנים, כי טעה בחושבו כי מרצונו ובחירתו של שר המשקים תהיה פקידת יוסף, ולא כן הוא, שאמת כי ה׳ יעשה הדבר על ידו ממילא אבל לא",
+          "note_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים."
+        }
+      ],
+      "sugya_dossier_id": "dos-26528074fb",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת מקץ תרע\"א אות ד׳"
+    },
+    {
+      "thread_id": "thr-miketz-5672-01-s03",
+      "seg_index": 3,
+      "blueprint_step_id": "p3-m1",
+      "dibur_hamatchil_he": "והנה במדרש פ' פ\"ז שאמר",
+      "title_he": "ניסיון יוסף בשלוש מידות האבות ומשמעות מידת איש חלק בביטחון גמור",
+      "synthesis_he": "בראשית רבה פ״ז:ד׳: ניסיון יוסף בשלוש מידות האבות ומשמעות מידת איש חלק בביטחון · עץ יוסף: מבאר את מאמר יוסף אבא נתנסה כי יעקב קיבל כל צרותיו באהבה ומביא ראיה מן הזוהר · מעלות המדות א׳: תפקיד מידת הצניעות ושמירת העיניים בעמידת יוסף בניסיון אשת פוטיפר.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה פ״ז:ד׳",
+          "sefaria_ref": "Bereshit Rabbah 87:4",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_87.4",
+          "excerpt_he": "...(בראשית לט, ז), הִרְהוּרֵי דְבָרִים הָיוּ שָׁם, מִי הִרְהֵר יוֹסֵף הִרְהֵר, אָמַר כְּשֶׁהָיִיתִי בְּבֵית אַבָּא הָיָה אַבָּא רוֹאֶה אֵיזֶה מָנָה",
+          "note_he": "ניסיון יוסף בשלוש מידות האבות ומשמעות מידת איש חלק בביטחון"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף",
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 87:4:2",
+          "excerpt_he": "אבא נתנסה שיעקב עמד בנסיון כמה צרות שבאו עליו וקבלם מאהבה. ובזוהר איתא לא אשתכח בר נש דמסר גרמיה על קוב\"ה כמה דעבד יעקב אבינו:",
+          "note_he": "מבאר את מאמר יוסף אבא נתנסה כי יעקב קיבל כל צרותיו באהבה ומביא ראיה מן הזוהר"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "מעלות המדות א׳",
+          "sefaria_ref": "Ma'alot HaMiddot, ix; On Modesty and Immorality 1",
+          "source_url": "https://www.sefaria.org/Ma%27alot_HaMiddot%2C_ix%3B_On_Modesty_and_Immorality_1",
+          "excerpt_he": "בני, בואו ואלמדכם מעלת הצניעות. בני דעו כי מעלת הצניעות היא מן המדות החשובות והמיוחסות, מפני שהיא מג' מדות שהקדוש ברוך הוא מבקש מישראל, שנאמר (מיכה ו, ח)",
+          "note_he": "תפקיד מידת הצניעות ושמירת העיניים בעמידת יוסף בניסיון אשת פוטיפר."
+        }
+      ]
     }
   ]
 }

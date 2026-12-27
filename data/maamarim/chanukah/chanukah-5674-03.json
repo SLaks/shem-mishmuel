@@ -335,7 +335,14 @@
             "yesod": 0.0746,
             "tirutz": 0.0269,
             "avodah": 0.0132
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5674-03-03"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5674-03-s02-01",
+            "cit-cue-chanukah-5674-03-s02-025"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -366,7 +373,13 @@
             "yesod": 0.1948,
             "tirutz": 0.0234,
             "avodah": 0.0055
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5674-03-04"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5674-03-s02-04"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -398,7 +411,12 @@
             "tirutz": 0.0608,
             "avodah": 0.0151
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5674-03-s02-05",
+            "cit-chanukah-5674-03-s02-07",
+            "cit-chanukah-5674-03-s02-10"
+          ]
         },
         {
           "step_id": "p2-m4",
@@ -430,7 +448,10 @@
             "tirutz": 0.1508,
             "avodah": 0.0253
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5674-03-s02-12"
+          ]
         },
         {
           "step_id": "p2-m5",
@@ -458,11 +479,16 @@
             "opening": 0.0026,
             "kushya": 0.0491,
             "mashal": 0.0937,
-            "yesod": 0.5702,
-            "tirutz": 0.2509,
-            "avodah": 0.0335
+            "yesod": 0.5701,
+            "tirutz": 0.251,
+            "avodah": 0.0334
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5674-03-s02-13",
+            "cit-chanukah-5674-03-s02-14",
+            "cit-chanukah-5674-03-s02-15"
+          ]
         }
       ]
     },
@@ -577,14 +603,19 @@
             "checksum_3cons": "ולפ"
           },
           "role_marginals": {
-            "opening": 0.0007,
-            "kushya": 0.0232,
-            "mashal": 0.0501,
-            "yesod": 0.3874,
-            "tirutz": 0.5053,
+            "opening": 0.0008,
+            "kushya": 0.0243,
+            "mashal": 0.0517,
+            "yesod": 0.3862,
+            "tirutz": 0.5037,
             "avodah": 0.0333
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5674-03-s03-01",
+            "cit-chanukah-5674-03-s03-03",
+            "cit-chanukah-5674-03-s03-02"
+          ]
         }
       ]
     },
@@ -773,13 +804,42 @@
           },
           "role_marginals": {
             "opening": 0.0003,
-            "kushya": 0.0108,
-            "mashal": 0.012,
-            "yesod": 0.0283,
-            "tirutz": 0.807,
-            "avodah": 0.1415
+            "kushya": 0.0105,
+            "mashal": 0.0117,
+            "yesod": 0.0553,
+            "tirutz": 0.7845,
+            "avodah": 0.1376
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5674-03-02"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5674-03-s04-01",
+            "cit-mem-chanukah-5674-03-s04-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5674-03-s04-0",
+            "sref-chanukah-5674-03-s04-051"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5674-03-s04-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "צדיק יסוד עולם",
+          "explanation_he": "מדת היסוד (בחינת יוסף הצדיק) המקשרת בין המדות העליונות לכנסת ישראל וממשיכה שפע וברכה.",
+          "root_ref": "Zohar 1:180a",
+          "root_display_he": "זוהר ח״א ק״פ ע״א",
+          "musag_id": "yesod"
+        },
+        {
+          "note_id": "bn-chanukah-5674-03-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: קושית הרגיל בנר וגילוי סוד ההתחדשות בשלהבת מול גזירת הטמטום היוונית",
+          "target_seg_index": 2
         }
       ]
     },
@@ -846,11 +906,11 @@
           },
           "role_marginals": {
             "opening": 0.0018,
-            "kushya": 0.0164,
-            "mashal": 0.0126,
+            "kushya": 0.0163,
+            "mashal": 0.0127,
             "yesod": 0.0206,
-            "tirutz": 0.6458,
-            "avodah": 0.3028
+            "tirutz": 0.651,
+            "avodah": 0.2976
           },
           "hinge_span": {
             "word_range": [
@@ -859,7 +919,10 @@
             ],
             "checksum_3cons": "ובז"
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5674-03-s05-02"
+          ]
         }
       ]
     }
@@ -1763,7 +1826,8 @@
         ]
       ],
       "angle_id": "ang-fe201350",
-      "angle_label_he": "חיבור שמים וארץ במדת יוסף ובשבת כהיפוך הסתרת הפנים"
+      "angle_label_he": "חיבור שמים וארץ במדת יוסף ובשבת כהיפוך הסתרת הפנים",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5674-03-s05-02",
@@ -1858,7 +1922,13 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_1.9",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_1.9",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5674-03-03",
@@ -1895,7 +1965,15 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_7.6",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_7.6",
-      "guiding_question_he": "במה מנוגדת ומפרה תפיסת השפת אמת של הרגיל בנר כקביעות מתמדת במצוות את פרשנות השם משמואל התובעת להיות רגיל דווקא במידת ההתחדשות?"
+      "guiding_question_he": "במה מנוגדת ומפרה תפיסת השפת אמת של הרגיל בנר כקביעות מתמדת במצוות את פרשנות השם משמואל התובעת להיות רגיל דווקא במידת ההתחדשות?",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "shared_kushya_he": "מדוע בלשון הגמרא נאמר 'הרגיל בנר', ואילו בשאר המצוות באותה מימרא עצמה נאמר 'הזהיר במזוזה', 'הזהיר בציצית' ו'הזהיר בקידוש היום'",
+      "divergent_terutz_he": "השפת אמת מפרש את לשון הרגיל כפשוטו, שעל ידי קביעות והרגילות התמידית במצוות מכשירים כלי לקבלת אור התורה, שכן נר הוא המצווה ואור הוא התורה.",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5674-03-04",
@@ -1931,11 +2009,38 @@
       "source_license_url": "https://www.sefaria.org/Tiferet_Yisrael_8.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Tiferet_Yisrael_8.2",
-      "one_line_note_he": "השווה תפארת ישראל למהרל ח ב על טמטום הלב המעמעם את הנפש האלהית."
+      "one_line_note_he": "השווה תפארת ישראל למהרל ח ב על טמטום הלב המעמעם את הנפש האלהית.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p2-m2"
+      ]
     }
   ],
   "theme_memberships": [],
   "self_refs": [
+    {
+      "self_ref_id": "sref-knal-chanukah-5674-03-s04-0",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 20:2",
+      "target_maamar_id": "chanukah-5674-03",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.20",
+      "target_excerpt_he": "בש\"ס שבת (כ\"ג:) הרגיל בנר הויין לי' בנים ת\"ח, ונראה לפרש ועם זה יתיישב דברי מהרש\"א למה בנר אמרו הרגיל ובאינך שם אמרו הזהיר במזוזה הזהיר בקידוש היום, אך יש לומר שלכאורה צריך להבין דלשון",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.847,
+      "target_step_he": "קושית הרגיל בנר וגילוי סוד ההתחדשות בשלהבת מול גזירת הטמטום היוונית",
+      "target_summary_he": "קושית הרגיל בנר וגילוי סוד ההתחדשות בשלהבת מול גזירת הטמטום היוונית"
+    },
     {
       "self_ref_id": "sref-chanukah-5674-03-s04-051",
       "seg_index": 4,
@@ -1969,6 +2074,36 @@
           "target_he": "ההגדרה ההלכתית שבשלהבת אין מציאות עומדת ומתיישנת אלא בכל רגע מתהווה אור חדש (ובנר מצטרף האור החדש אל הישן) מורה שעבודת נר חנוכה ונר שבת היא התחדשות הלב בכל רגע בלא התיישנות וקרירות",
           "seg_index": 2,
           "anchor_text_he": "שבת כ״ג ע״ב; ביצה ל״ט ע״א / ירושלמי"
+        }
+      ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5674-03-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "בש\"ס שבת (כ\"ג:) הרגיל בנר",
+      "title_he": "קושית הרגיל בנר וגילוי סוד ההתחדשות בשלהבת מול גזירת הטמטום היוונית",
+      "synthesis_he": "תפארת ישראל ח׳:ב׳: השווה תפארת ישראל למהרל ח ב על טמטום הלב המעמעם את הנפש האלהית. · שפת אמת, בראשית, לחנוכה תרל\"ז: השפת אמת מפרש את לשון הרגיל כפשוטו, שעל ידי קביעות והרגילות התמידית במצוות מכשירים כלי לקבלת",
+      "steps": [
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "תפארת ישראל ח׳:ב׳",
+          "sefaria_ref": "Tiferet Yisrael 8:2",
+          "source_url": "https://www.sefaria.org/Tiferet_Yisrael_8.2",
+          "excerpt_he": "...הרי כי לא אמרו רק עבירה מטמטם לבו של אדם. ואמר כי הטמטום הזה מצד עבירה, כי מפני שעבר המצוה, אשר ראוי לאדם מצד אשר נפשו נפש אלהית כמו שאמרנו, ולכך העבירה",
+          "note_he": "השווה תפארת ישראל למהרל ח ב על טמטום הלב המעמעם את הנפש האלהית."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "שפת אמת, בראשית, לחנוכה תרל\"ז",
+          "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 7:6",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_7.6",
+          "excerpt_he": "הרגיל בנר הויין לי' בנים ת\"ח. פרש\"י דכתיב נר מצוה ותורה אור ע\"י נר מצוה בא אור תורה. דודאי מצוה בלא תורה אינו כלום לכן מדמה לנר שעיקרה כדי לקבל האור אמנם",
+          "note_he": "השפת אמת מפרש את לשון הרגיל כפשוטו, שעל ידי קביעות והרגילות התמידית במצוות מכשירים כלי לקבלת אור התורה, שכן נר הוא המצווה ואור הוא התורה. השם משמואל אינו מקבל שהמצווה"
         }
       ]
     }

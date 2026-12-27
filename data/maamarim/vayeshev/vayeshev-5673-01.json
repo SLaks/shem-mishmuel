@@ -320,7 +320,11 @@
             "yesod": 0.0242,
             "tirutz": 0.026,
             "avodah": 0.009
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s02-01",
+            "cit-vayeshev-5673-01-s02-02"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -358,7 +362,10 @@
               66
             ],
             "checksum_3cons": "ויש"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s02-04"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -389,7 +396,10 @@
             "yesod": 0.1493,
             "tirutz": 0.094,
             "avodah": 0.0061
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s02-05"
+          ]
         },
         {
           "step_id": "p2-m4",
@@ -427,7 +437,10 @@
               130
             ],
             "checksum_3cons": "מדו"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-vayeshev-5673-01-s02-102"
+          ]
         }
       ]
     },
@@ -714,7 +727,10 @@
             "tirutz": 0.0531,
             "avodah": 0.0063
           },
-          "resolves_step_id": "p2-m4"
+          "resolves_step_id": "p2-m4",
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s03-01"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -746,7 +762,11 @@
             "tirutz": 0.0685,
             "avodah": 0.0169
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-iv-vayeshev-5673-01-s03-01",
+            "cit-vayeshev-5673-01-s03-02"
+          ]
         },
         {
           "step_id": "p3-m3",
@@ -778,7 +798,13 @@
             "tirutz": 0.0729,
             "avodah": 0.0194
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s03-04"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5673-01-s03-375"
+          ]
         },
         {
           "step_id": "p3-m4",
@@ -810,7 +836,12 @@
             "tirutz": 0.0864,
             "avodah": 0.0183
           },
-          "resolves_step_id": "p2-m3"
+          "resolves_step_id": "p2-m3",
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s03-06",
+            "cit-vag-vayeshev-5673-01-03-069",
+            "cit-vag-vayeshev-5673-01-03-059"
+          ]
         },
         {
           "step_id": "p3-m5",
@@ -841,7 +872,21 @@
             "yesod": 0.3103,
             "tirutz": 0.0411,
             "avodah": 0.0112
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s03-09"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5673-01-s03-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "נודע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
         }
       ]
     },
@@ -1068,7 +1113,18 @@
             "tirutz": 0.0571,
             "avodah": 0.0127
           },
-          "resolves_step_id": "p2-m4"
+          "resolves_step_id": "p2-m4",
+          "linked_parallel_ids": [
+            "par-vayeshev-5673-01-03"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-vayeshev-5673-01-s04-01",
+            "cit-vayeshev-5673-01-s04-02",
+            "cit-cue-vayeshev-5673-01-s04-297"
+          ],
+          "sugya_dossier_ids": [
+            "dos-dfda5de6dd"
+          ]
         },
         {
           "step_id": "p4-m2",
@@ -1100,7 +1156,10 @@
             "tirutz": 0.088,
             "avodah": 0.0175
           },
-          "resolves_step_id": "p3-m5"
+          "resolves_step_id": "p3-m5",
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s04-04"
+          ]
         },
         {
           "step_id": "p4-m3",
@@ -1131,7 +1190,13 @@
             "yesod": 0.306,
             "tirutz": 0.0395,
             "avodah": 0.0113
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s04-05",
+            "cit-vayeshev-5673-01-s04-06",
+            "cit-cue-vayeshev-5673-01-s04-298",
+            "cit-vayeshev-5673-01-s04-07"
+          ]
         },
         {
           "step_id": "p4-m4",
@@ -1163,7 +1228,12 @@
             "tirutz": 0.0557,
             "avodah": 0.0135
           },
-          "resolves_step_id": "p4-m3"
+          "resolves_step_id": "p4-m3",
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s04-08",
+            "cit-vayeshev-5673-01-s04-09",
+            "cit-vayeshev-5673-01-s04-10"
+          ]
         }
       ]
     },
@@ -1240,7 +1310,12 @@
             "tirutz": 0.506,
             "avodah": 0.0262
           },
-          "resolves_step_id": "p4-m3"
+          "resolves_step_id": "p4-m3",
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s05-01",
+            "cit-vayeshev-5673-01-s05-02",
+            "cit-vayeshev-5673-01-s05-03"
+          ]
         }
       ]
     },
@@ -1413,9 +1488,22 @@
             "mashal": 0.1073,
             "yesod": 0.3359,
             "tirutz": 0.2264,
-            "avodah": 0.0602
+            "avodah": 0.0603
           },
-          "resolves_step_id": "p4-m3"
+          "resolves_step_id": "p4-m3",
+          "linked_parallel_ids": [
+            "par-vayeshev-5673-01-06"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s06-02",
+            "cit-vayeshev-5673-01-s06-01",
+            "cit-vayeshev-5673-01-s06-03",
+            "cit-vayeshev-5673-01-s06-04",
+            "cit-vayeshev-5673-01-s06-06",
+            "cit-vayeshev-5673-01-s06-05",
+            "cit-iv-vayeshev-5673-01-s06-01",
+            "cit-vayeshev-5673-01-s06-07"
+          ]
         }
       ]
     },
@@ -1616,10 +1704,25 @@
             "kushya": 0.0278,
             "mashal": 0.0511,
             "yesod": 0.1525,
-            "tirutz": 0.7302,
-            "avodah": 0.0369
+            "tirutz": 0.7301,
+            "avodah": 0.037
           },
-          "resolves_step_id": "p2-m4"
+          "resolves_step_id": "p2-m4",
+          "linked_parallel_ids": [
+            "par-vayeshev-5673-01-05"
+          ],
+          "linked_citation_ids": [
+            "cit-iv-vayeshev-5673-01-s07-01",
+            "cit-vayeshev-5673-01-s07-01",
+            "cit-vayeshev-5673-01-s07-02",
+            "cit-vayeshev-5673-01-s07-03"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5673-01-s07-0"
+          ],
+          "sugya_dossier_ids": [
+            "dos-1c061f8a4a"
+          ]
         },
         {
           "step_id": "p7-m2",
@@ -1651,7 +1754,24 @@
             "tirutz": 0.6082,
             "avodah": 0.0473
           },
-          "resolves_step_id": "p2-m4"
+          "resolves_step_id": "p2-m4",
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s07-04",
+            "cit-vayeshev-5673-01-s07-05"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5673-01-s07-det05",
+            "sref-vayeshev-5673-01-s07-379"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5673-01-s07-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: מדרש הדיבה על השבטים ומעשי הנערות של יוסף והקושיות עליהם",
+          "target_seg_index": 2
         }
       ]
     },
@@ -2087,7 +2207,13 @@
             ],
             "checksum_3cons": "ויל"
           },
-          "resolves_step_id": "p2-m3"
+          "resolves_step_id": "p2-m3",
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s08-03",
+            "cit-vayeshev-5673-01-s08-05",
+            "cit-vayeshev-5673-01-s08-04",
+            "cit-vayeshev-5673-01-s08-06"
+          ]
         },
         {
           "step_id": "p8-m2",
@@ -2119,7 +2245,16 @@
             "tirutz": 0.6597,
             "avodah": 0.0166
           },
-          "resolves_step_id": "p2-m4"
+          "resolves_step_id": "p2-m4",
+          "linked_citation_ids": [
+            "cit-vag-vayeshev-5673-01-08-070",
+            "cit-vag-vayeshev-5673-01-08-060",
+            "cit-vayeshev-5673-01-s08-09",
+            "cit-cue-vayeshev-5673-01-s08-299",
+            "cit-vayeshev-5673-01-s08-12",
+            "cit-vayeshev-5673-01-s08-13",
+            "cit-vayeshev-5673-01-s08-15"
+          ]
         },
         {
           "step_id": "p8-m3",
@@ -2151,7 +2286,10 @@
             "tirutz": 0.4631,
             "avodah": 0.0404
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s08-16"
+          ]
         },
         {
           "step_id": "p8-m4",
@@ -2183,7 +2321,19 @@
             "tirutz": 0.497,
             "avodah": 0.0347
           },
-          "resolves_step_id": "p2-m4"
+          "resolves_step_id": "p2-m4",
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s08-17",
+            "cit-vayeshev-5673-01-s08-22"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5673-01-s08-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שלשה דברים",
+          "explanation_he": "סימון המבנה בקטע זה: שלוש הדיבות מקבילות לשלוש עבירות חמורות ומחלוקת התנאים איזה קדם."
         }
       ]
     },
@@ -2458,7 +2608,20 @@
             "tirutz": 0.7065,
             "avodah": 0.0489
           },
-          "resolves_step_id": "p2-m3"
+          "resolves_step_id": "p2-m3",
+          "linked_parallel_ids": [
+            "par-vayeshev-5673-01-04"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s09-01",
+            "cit-vayeshev-5673-01-s09-02",
+            "cit-cue-vayeshev-5673-01-s09-300",
+            "cit-vayeshev-5673-01-s09-04",
+            "cit-vayeshev-5673-01-s09-05"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5673-01-s09-0"
+          ]
         },
         {
           "step_id": "p9-m2",
@@ -2490,7 +2653,13 @@
             "tirutz": 0.7662,
             "avodah": 0.0285
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s09-06",
+            "cit-vayeshev-5673-01-s09-07",
+            "cit-vayeshev-5673-01-s09-08",
+            "cit-vayeshev-5673-01-s09-10"
+          ]
         },
         {
           "step_id": "p9-m3",
@@ -2522,7 +2691,11 @@
             "tirutz": 0.6359,
             "avodah": 0.0487
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s09-12",
+            "cit-vayeshev-5673-01-s09-13"
+          ]
         },
         {
           "step_id": "p9-m4",
@@ -2555,6 +2728,21 @@
             "avodah": 0.068
           },
           "resolves_step_id": "p2-m2"
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5673-01-s09-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שלשה דברים",
+          "explanation_he": "סימון המבנה בקטע זה: שלושת מעשי הנערות ביוסף היו שמץ שלוש העבירות בהשגחה עליונה."
+        },
+        {
+          "note_id": "bn-vayeshev-5673-01-s09-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ז׳: שלושת התנאים מסכימים שכל שלושת השמצים היו ונחלקו בראשון שבהם",
+          "target_seg_index": 7
         }
       ]
     },
@@ -2911,7 +3099,15 @@
             "tirutz": 0.7426,
             "avodah": 0.0875
           },
-          "resolves_step_id": "p4-m3"
+          "resolves_step_id": "p4-m3",
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s10-01",
+            "cit-vayeshev-5673-01-s10-02",
+            "cit-iv-vayeshev-5673-01-s10-01",
+            "cit-vayeshev-5673-01-s10-03",
+            "cit-vayeshev-5673-01-s10-04",
+            "cit-vayeshev-5673-01-s10-05"
+          ]
         },
         {
           "step_id": "p10-m2",
@@ -2943,7 +3139,14 @@
             "tirutz": 0.7719,
             "avodah": 0.0988
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s10-06",
+            "cit-vayeshev-5673-01-s10-07"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5673-01-s10-381"
+          ]
         },
         {
           "step_id": "p10-m3",
@@ -2975,7 +3178,13 @@
             "tirutz": 0.5763,
             "avodah": 0.1856
           },
-          "resolves_step_id": "p2-m3"
+          "resolves_step_id": "p2-m3",
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s10-08",
+            "cit-vayeshev-5673-01-s10-09",
+            "cit-vayeshev-5673-01-s10-10",
+            "cit-vayeshev-5673-01-s10-11"
+          ]
         },
         {
           "step_id": "p10-m4",
@@ -3007,7 +3216,13 @@
             "tirutz": 0.5536,
             "avodah": 0.1721
           },
-          "resolves_step_id": "p2-m4"
+          "resolves_step_id": "p2-m4",
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s10-12"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5673-01-s10-det06"
+          ]
         },
         {
           "step_id": "p10-m5",
@@ -3046,7 +3261,26 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p2-m3"
+          "resolves_step_id": "p2-m3",
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s10-14",
+            "cit-vayeshev-5673-01-s10-15",
+            "cit-vayeshev-5673-01-s10-16"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5673-01-s10-383"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5673-01-s10-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "צדיק יסוד עולם",
+          "explanation_he": "מדת היסוד (בחינת יוסף הצדיק) המקשרת בין המדות העליונות לכנסת ישראל וממשיכה שפע וברכה.",
+          "root_ref": "Zohar 1:180a",
+          "root_display_he": "זוהר ח״א ק״פ ע״א",
+          "musag_id": "yesod"
         }
       ]
     },
@@ -3251,7 +3485,20 @@
             "tirutz": 0.7744,
             "avodah": 0.1172
           },
-          "resolves_step_id": "p4-m3"
+          "resolves_step_id": "p4-m3",
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s11-01",
+            "cit-vayeshev-5673-01-s11-02",
+            "cit-vayeshev-5673-01-s11-03",
+            "cit-vayeshev-5673-01-s11-04",
+            "cit-vayeshev-5673-01-s11-06",
+            "cit-vayeshev-5673-01-s11-05",
+            "cit-vayeshev-5673-01-s11-07",
+            "cit-vayeshev-5673-01-s11-08"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5673-01-s11-75"
+          ]
         },
         {
           "step_id": "p11-m2",
@@ -3283,7 +3530,20 @@
             "tirutz": 0.5968,
             "avodah": 0.2736
           },
-          "resolves_step_id": "p4-m3"
+          "resolves_step_id": "p4-m3",
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s11-09",
+            "cit-vayeshev-5673-01-s11-10"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5673-01-s11-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ט׳: שלושת מעשי הנערות ביוסף היו שמץ שלוש העבירות בהשגחה עליונה",
+          "target_seg_index": 9
         }
       ]
     },
@@ -3376,7 +3636,23 @@
             "yesod": 0.0473,
             "tirutz": 0.3133,
             "avodah": 0.5662
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s12-02",
+            "cit-vayeshev-5673-01-s12-04"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5673-01-s12-159"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5673-01-s12-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות י״א: יוסף תיקן במצרים את ארבעת הפגמים עבורו ועבור כלל ישראל",
+          "target_seg_index": 11
         }
       ]
     }
@@ -3609,7 +3885,8 @@
       ],
       "angle_id": "ang-b7b68864",
       "angle_label_he": "מדרש הדיבה על השבטים ומעשי הנערות של יוסף והקושיות עליהם",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "מֵיְהֹוָ֖ה וּמִיִּשְׂרָאֵ֑ל וְ֠הָיְתָ֠ה הָאָ֨רֶץ הַזֹּ֥את לָכֶ֛ם לַאֲחֻזָּ֖ה לִפְנֵ֥י יְהֹוָֽה׃"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s02-05",
@@ -3933,7 +4210,8 @@
           "stance_note_he": "מרחיב בהבנת זיקת הכתוב לעמלק ומבנה הפתיחה והדבר אחר"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "שֶׁגָּזַר פַּרְעֹה עָלַי, שֶׁנֶּאֱמַר (שמות א, יד): וַיְמָרֲרוּ אֶת חַיֵּיהֶם, וְהֶעֱמִיד לוֹ הַקָּדוֹשׁ בָּרוּךְ"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s03-04",
@@ -4557,7 +4835,8 @@
       ],
       "angle_id": "ang-631ce17c",
       "angle_label_he": "גלות תלויה באחיזת פגם ודיבורו של יעקב אירע באונס עליון",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "הִיא דְּהוּא אָמַר (ישעיה מ, כז): נִסְתְּרָה דַּרְכִּי מֵה' וּמֵאֱלֹהַי וגו'. (בראשית מג, ז): וַיֹּאמְרוּ"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s04-06",
@@ -5407,7 +5686,8 @@
           242
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "בֹּא וּרְאֵה כְּשֶׁבָּרָא הַקָּדוֹשׁ בָּרוּךְ הוּא אֶת הָעוֹלָם, מִיּוֹם הָרִאשׁוֹן בָּרָא מַלְאַךְ הַמָּוֶת."
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s06-06",
@@ -5551,7 +5831,8 @@
           308
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וְיִמְכְּרוּ אוֹתוֹ לַיִּשְׁמְעֵאלִים וְיוֹרִידוּהוּ לְמִצְרַיִם וְיִשְׁמַע יַעֲקֹב שֶׁיּוֹסֵף חַי בְּמִצְרַיִם"
     },
     {
       "citation_id": "cit-iv-vayeshev-5673-01-s06-01",
@@ -5614,7 +5895,9 @@
         }
       ],
       "angle_id": "ang-13048bf3",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "ellipsis_tail_he": "וְיִשְׂרָאֵ֗ל אָהַ֤ב אֶת־יוֹסֵף֙ מִכׇּל־בָּנָ֔יו כִּֽי־בֶן־זְקֻנִ֥ים ה֖וּא ל֑וֹ וְעָ֥שָׂה ל֖וֹ כְּתֹ֥נֶת פַּסִּֽים׃",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s06-07",
@@ -6524,7 +6807,7 @@
       "source_license_url": "https://www.sefaria.org/Ramban_on_Numbers_9.1.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Numbers_9.1.1",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayeshev-5673-01-s08-299",
@@ -9310,7 +9593,14 @@
       "source_license_url": "https://www.sefaria.org/Yismach_Moshe,_Beha'alotcha_8.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Yismach_Moshe,_Beha'alotcha_8.3",
-      "guiding_question_he": "כיצד מקבילים דברי הישמח משה על הזמנת חטא מוכרח לשליטת המוות את ביאור השם משמואל על שמץ החטא שהוזמן ליעקב ולשבטים?"
+      "guiding_question_he": "כיצד מקבילים דברי הישמח משה על הזמנת חטא מוכרח לשליטת המוות את ביאור השם משמואל על שמץ החטא שהוזמן ליעקב ולשבטים?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ],
+      "sugya_dossier_id": "dos-dfda5de6dd"
     },
     {
       "parallel_id": "par-vayeshev-5673-01-04",
@@ -9347,7 +9637,13 @@
       "source_license_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah,_Vayeshev_2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah,_Vayeshev_2",
-      "guiding_question_he": "כיצד נבדלת הבנת חידושי הרי\"ם במעשי הנערות של יוסף כדחיית היצר מביאור השם משמואל בהם כשמץ פגמים שהוזמנו בהשגחה?"
+      "guiding_question_he": "כיצד נבדלת הבנת חידושי הרי\"ם במעשי הנערות של יוסף כדחיית היצר מביאור השם משמואל בהם כשמץ פגמים שהוזמנו בהשגחה?",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p9-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5673-01-05",
@@ -9384,7 +9680,15 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Mishpatim_12.6-14",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Mishpatim_12.6-14",
-      "guiding_question_he": "כיצד מתקשרת הקבלת שלוש הדיבות על השבטים לשלוש העבירות החמורות כאן לבין חלוקת ארבע מאות שנות מצרים במאמר משפטים?"
+      "guiding_question_he": "כיצד מתקשרת הקבלת שלוש הדיבות על השבטים לשלוש העבירות החמורות כאן לבין חלוקת ארבע מאות שנות מצרים במאמר משפטים?",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "internal_cross_parsha",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p7-m1"
+      ],
+      "sugya_dossier_id": "dos-1c061f8a4a"
     },
     {
       "parallel_id": "par-vayeshev-5673-01-06",
@@ -9420,7 +9724,13 @@
       "source_license_url": "https://www.sefaria.org/Midrash_Yelamdenu,_Selections_from_Yalkut_Talmud_Torah_10.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Midrash_Yelamdenu,_Selections_from_Yalkut_Talmud_Torah_10.1",
-      "one_line_note_he": "ראו במדרש ילמדנו את דרשת רבי יהושע בן קרחה על פסוק נורא עלילה כהשגחה התולה גזירות בעלילה מוכרחת."
+      "one_line_note_he": "ראו במדרש ילמדנו את דרשת רבי יהושע בן קרחה על פסוק נורא עלילה כהשגחה התולה גזירות בעלילה מוכרחת.",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "chazal_piyyut_midrash",
+      "blueprint_step_ids": [
+        "p6-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -9443,6 +9753,27 @@
       "shared_source_refs": [
         "Niddah 13a:18"
       ]
+    },
+    {
+      "self_ref_id": "sref-knal-vayeshev-5673-01-s07-0",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 3:2",
+      "target_maamar_id": "vayeshev-5673-01",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.3.1-12",
+      "target_excerpt_he": "במדרש יוסף בן שבע עשרה שנה וגו' ואת אמר והוא נער אלא שהי' עושה מעשה נערות ממשמש בעיניו מתלה בעקיבו מתקן בשערו, הי' רועה ויבא יוסף את דבתם רעה מהו, רבי מאיר ור' יהודה ור' שמעון, ר' מאיר",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.65,
+      "target_step_he": "מדרש הדיבה על השבטים ומעשי הנערות של יוסף והקושיות עליהם",
+      "target_summary_he": "מדרש הדיבה על השבטים ומעשי הנערות של יוסף והקושיות עליהם"
     },
     {
       "self_ref_id": "sref-vayeshev-5673-01-s07-det05",
@@ -9479,6 +9810,27 @@
       "confidence": 0.85,
       "target_maamar_id": "vayeshev-5673-01",
       "target_seg_index": 3
+    },
+    {
+      "self_ref_id": "sref-knal-vayeshev-5673-01-s09-0",
+      "seg_index": 9,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 3:7",
+      "target_maamar_id": "vayeshev-5673-01",
+      "target_seg_index": 7,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ז׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.3.1-12",
+      "target_excerpt_he": "ולפי האמור יש לפרש את ענין דבתם רעה מהו שר' מאיר אמר חשודים הם בניך על אבר מן החי ור' שמעון אמר תולין הם עיניהם בבנות הארץ ור' יהודה אמר מזלזלים הם בבני השפחות וקורין להם עבדים ורש\"י",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.787,
+      "target_step_he": "שלושת התנאים מסכימים שכל שלושת השמצים היו ונחלקו בראשון שבהם",
+      "target_summary_he": "שלושת התנאים מסכימים שכל שלושת השמצים היו ונחלקו בראשון שבהם"
     },
     {
       "self_ref_id": "sref-vayeshev-5673-01-s10-381",
@@ -9540,6 +9892,162 @@
         "Rashi on Genesis 37:14:2",
         "Vayikra Rabbah 33:1"
       ]
+    },
+    {
+      "self_ref_id": "sref-knal-vayeshev-5673-01-s11-75",
+      "seg_index": 11,
+      "source_anchor": {
+        "char_start": 75,
+        "char_end": 79,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 3:9",
+      "target_maamar_id": "vayeshev-5673-01",
+      "target_seg_index": 9,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ט׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.3.1-12",
+      "target_excerpt_he": "ולפי האמור יש לומר שהשלשה דברים שתפסו על יוסף שהי' עושה מעשה נערות ממשמש בעיניו, מתלה בעקיבו, מתקן בשערו, נמי האלקים אנה לידו ובאלו השלשה יש נמי שמץ ג' הנ\"ל בכדי שגם הוא יכול לבוא בגלות",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.8,
+      "target_step_he": "שלושת מעשי הנערות ביוסף היו שמץ שלוש העבירות בהשגחה עליונה",
+      "target_summary_he": "שלושת מעשי הנערות ביוסף היו שמץ שלוש העבירות בהשגחה עליונה"
+    },
+    {
+      "self_ref_id": "sref-knal-vayeshev-5673-01-s12-159",
+      "seg_index": 12,
+      "source_anchor": {
+        "char_start": 159,
+        "char_end": 163,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 3:11",
+      "target_maamar_id": "vayeshev-5673-01",
+      "target_seg_index": 11,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות י״א)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.3.1-12",
+      "target_excerpt_he": "ובאמת מצינו ליוסף שתיקן את הכל במצרים, פגם שערות הראש שהוא היפוך ענין נזיר כנ\"ל נאמר ולקדקד נזיר אחיו, פגם העין מצינו במדרש שאותה הרשעה נתנה שרתוע של ברזל תחת צוארו כדי שיתלה עיניו",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.817,
+      "target_step_he": "יוסף תיקן במצרים את ארבעת הפגמים עבורו ועבור כלל ישראל",
+      "target_summary_he": "יוסף תיקן במצרים את ארבעת הפגמים עבורו ועבור כלל ישראל"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5673-01-s04",
+      "seg_index": 4,
+      "blueprint_step_id": "p4-m1",
+      "dibur_hamatchil_he": "והנה בהגדה וירד מצרימה אנוס",
+      "title_he": "גלות תלויה באחיזת פגם ודיבורו של יעקב אירע באונס עליון",
+      "synthesis_he": "בראשית רבה צ״א:י׳: גלות תלויה באחיזת פגם ודיבורו של יעקב אירע באונס עליון · מתנות כהונה: המפרש מסביר שדבר של בטלה הוא דיבור בלי טעם ומחבר זאת לתוכחת הנביא שהיה לו לדעת שהכל מיד השם · ישמח משה, בהעלותך ח׳:ג׳: במאמרנו מתבאר שאין הגלות יכולה לשלוט במי שאין בו שום שמץ פסולת, ולכן זימן הקדוש ברוך הוא בהשגחה",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה צ״א:י׳",
+          "sefaria_ref": "Bereshit Rabbah 91:10",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_91.10",
+          "excerpt_he": "...אֵינְךָ מְשַׁלֵּחַ וגו' (בראשית מג, ב ה), אָמְרוּ לוֹ מַה הוּא אוֹמֵר לָנוּ דְּבָרִים שֶׁל אֱמֶת וְאָנוּ מְשִׁיבִים אוֹתוֹ דְּבָרִים שֶׁל בַּטָּלָה",
+          "note_he": "גלות תלויה באחיזת פגם ודיבורו של יעקב אירע באונס עליון"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מתנות כהונה",
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 91:10:3",
+          "excerpt_he": "של בטלה. בלי טעם ולמה פתח פיו בדבר של תקלה והשיב שכבר תפס עליו הנביא על זה שנאמר למה תאמר יעקב נסתרה דרכי מה' וגו'. שהיה לו לדעת כי הכל מיד",
+          "note_he": "המפרש מסביר שדבר של בטלה הוא דיבור בלי טעם ומחבר זאת לתוכחת הנביא שהיה לו לדעת שהכל מיד השם"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "ישמח משה, בהעלותך ח׳:ג׳",
+          "sefaria_ref": "Yismach Moshe, Beha'alotcha 8:3",
+          "source_url": "https://www.sefaria.org/Yismach_Moshe%2C_Beha%27alotcha_8.3",
+          "excerpt_he": "...והוא תמוה, וכי ח\"ו קב\"ה בא בטרוניא עם בריותיו. והנ\"ל בזה דבאמת הגזירה מוכרחת, רק באין בו שום חסרון והקדושה בשלמות ולא יכול לשלוט ביה המות, על דרך דהוי",
+          "note_he": "במאמרנו מתבאר שאין הגלות יכולה לשלוט במי שאין בו שום שמץ פסולת, ולכן זימן הקדוש ברוך הוא בהשגחה שמץ חטא ביעקב, בשבטים וביוסף כדי שיוכלו להיכנס לגלות מצרים ולצרוף אותם"
+        }
+      ],
+      "sugya_dossier_id": "dos-dfda5de6dd",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת וישב תרע\"ו אות ו׳"
+    },
+    {
+      "thread_id": "thr-vayeshev-5673-01-s06",
+      "seg_index": 6,
+      "blueprint_step_id": "p6-m1",
+      "dibur_hamatchil_he": "וכעין זה איתא במדרש ר'",
+      "title_he": "ראיות ממדרשי נורא עלילה שהכל סובב בהשגחה לקיים הגזירה",
+      "synthesis_he": "בראשית רבה פ״ד:י״ח: ראיות ממדרשי נורא עלילה שהכל סובב בהשגחה לקיים הגזירה · מדרש ילמדנו, ילקוט תלמוד תורה י׳:א׳: ראו במדרש ילמדנו את דרשת רבי יהושע בן קרחה על פסוק נורא עלילה כהשגחה התולה גזירות בעלילה מוכרחת · מתנות כהונה: המפרש מבאר שהקטטות והשנאה חלפו ושבו לאהבה ומדייק זאת מן הלשון מדינים",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה פ״ד:י״ח",
+          "sefaria_ref": "Bereshit Rabbah 84:18",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_84.18",
+          "excerpt_he": "...סֹחֲרִים (בראשית לז, כח), עָבְרוּ אוֹתָן הַדַּיָּנִים, רַבִּי יְהוֹשֻׁעַ בֶּן בַּיְיתוּס בְּשֵׁם רַבִּי יְהוּדָה בַּר סִימוֹן כְּתִיב (ישעיה סג, יז",
+          "note_he": "ראיות ממדרשי נורא עלילה שהכל סובב בהשגחה לקיים הגזירה"
+        },
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "מדרש ילמדנו, ילקוט תלמוד תורה י׳:א׳",
+          "sefaria_ref": "Midrash Yelamdenu, Selections from Yalkut Talmud Torah 10:1",
+          "source_url": "https://www.sefaria.org/Midrash_Yelamdenu%2C_Selections_from_Yalkut_Talmud_Torah_10.1",
+          "excerpt_he": "...מות תמות). לכו וראו מפעלות אלהים נורא עלילה על בני אדם (תה' ס\"ו, ה'). א\"ר יהושע בן קרחה אף הנוראות שאתה מביא עלינו, בעלילה אתה מביאם עלינו. בא וראה",
+          "note_he": "ראו במדרש ילמדנו את דרשת רבי יהושע בן קרחה על פסוק נורא עלילה כהשגחה התולה גזירות בעלילה מוכרחת."
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מתנות כהונה",
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 84:18:1",
+          "excerpt_he": "הדיינים. הקטטות והשנאה שהיו ביניהם ומיד חזרו לאהבתם אותי ואלו היו מוצאים אותו לא היו מניחים אותו בכל מה שיפסקו עליהם ודייק מדכתיב מדינים",
+          "note_he": "המפרש מבאר שהקטטות והשנאה חלפו ושבו לאהבה ומדייק זאת מן הלשון מדינים"
+        }
+      ]
+    },
+    {
+      "thread_id": "thr-vayeshev-5673-01-s07",
+      "seg_index": 7,
+      "blueprint_step_id": "p7-m1",
+      "dibur_hamatchil_he": "ולפי האמור יש לפרש את",
+      "title_he": "שלושת התנאים מסכימים שכל שלושת השמצים היו ונחלקו בראשון שבהם",
+      "synthesis_he": "רש\"י על בראשית ל״ז:ב׳:ד׳: שלושת התנאים מסכימים שכל שלושת השמצים היו ונחלקו בראשון · גור אריה: מעלה קושיית הראם שאם יוסף באמת ראה רעה באחיו מדוע לקה על הגדתו לאביו · שם משמואל, משפטים תר\"פ: במאמר זה מקשר השם משמואל את שלוש הדיבות שהביא יוסף על אחיו אל שמץ משלוש עבירות חמורות של עבודה",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "רש\"י על בראשית ל״ז:ב׳:ד׳",
+          "sefaria_ref": "Rashi on Genesis 37:2:4",
+          "source_url": "https://www.sefaria.org/Rashi_on_Genesis_37.2.4",
+          "excerpt_he": "את דבתם רעה. כָּל רָעָה שֶׁהָיָה רוֹאֶה בְאֶחָיו בְנֵי לֵאָה הָיָה מַגִּיד לְאָבִיו, שֶׁהָיוּ אוֹכְלִין אֵבֶר מִן הַחַי, וּמְזַלְזְלִין בִּבְנֵי",
+          "note_he": "שלושת התנאים מסכימים שכל שלושת השמצים היו ונחלקו בראשון"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "גור אריה",
+          "sefaria_ref": "Gur Aryeh on Bereishit 37:2:5",
+          "excerpt_he": "כל רעה שראה באחיו. ואם תאמר אחר שראה באחיו הדבה אם כן למה לקה (קושית הרא\"ם), ומי שראה רעה באדם למה לא יגיד לאביו כדי להפרישם מן העבירה, ואף",
+          "note_he": "מעלה קושיית הראם שאם יוסף באמת ראה רעה באחיו מדוע לקה על הגדתו לאביו"
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "שם משמואל, משפטים תר\"פ",
+          "sefaria_ref": "Shem MiShmuel, Mishpatim 12:6-14",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Mishpatim_12.6-14",
+          "excerpt_he": "והנה זמן הגלות נגזר ארבע מאות שנה, וטעם ארבע מאות שנה י\"ל היות ישראל היו צריכין מירוק חטא דורות הקודמים דור אנוש שהי' בע\"ז שהוא בשכל, וחטא דור המבול שהוא",
+          "note_he": "במאמר זה מקשר השם משמואל את שלוש הדיבות שהביא יוסף על אחיו אל שמץ משלוש עבירות חמורות של עבודה זרה, גילוי עריות ושפיכות דמים כבסיס לכלל גלות מצרים. במאמרו לפרשת משפטים"
+        }
+      ],
+      "sugya_dossier_id": "dos-1c061f8a4a",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת וישב תרע\"ד אות א׳"
     }
   ]
 }

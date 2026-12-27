@@ -192,7 +192,15 @@
             "yesod": 0.3834,
             "tirutz": 0.07,
             "avodah": 0.0838
-          }
+          },
+          "linked_parallel_ids": [
+            "par-pp-chanukah-5671-03-s01-avnei-nezer-yd-talmud"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5671-01-s06-01",
+            "cit-chanukah-5671-01-s06-02",
+            "cit-chanukah-5671-01-s06-03"
+          ]
         }
       ]
     }
@@ -389,6 +397,50 @@
       "apparatus_tier": "remez"
     }
   ],
-  "parallels": [],
+  "parallels": [
+    {
+      "parallel_id": "par-pp-chanukah-5671-03-s01-avnei-nezer-yd-talmud",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "יש לומר הטעם דסעודת חנוכה",
+      "target_work": {
+        "sefer_he": "אגלי טל",
+        "author_he": "רבי אברהם בורנשטיין מסוכטשוב (בעל האבני נזר)",
+        "intellectual_stream": "sochatchov_avnei_nezer",
+        "stream_label_he": "בית סוכטשוב – אבני נזר",
+        "reliability": "primary",
+        "court_id": "sochatchov"
+      },
+      "display_ref_he": "אגלי טל, הקדמה (גדרי לימוד תורה לשמה)",
+      "sefaria_ref": "Otzaria:אגלי טל#1",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "עיקר מצות תלמוד תורה לשמה הוא שישמח ויתענג בלימודו, ואז דברי התורה נבלעים בדמו ונעשה האדם עצמו מאוחד עם התורה מן הכח אל הפועל.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "הקדמת האגלי טל המפורסמת של אביו היא אבן הפינה בשיטת סוכטשוב: השמחה והתענוג בלימוד התורה ובמצוות אינם תוספת חיצונית אלא הכלי המוציא את האדם מן הכח אל הפועל ומדביק את פנימיותו בקדושה.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-chanukah-5671-03-s01-avnei-nezer-yd-talmud",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "יסוד הקדמת האגלי טל בעניין השמחה והתענוג בתורה כהוצאה מן הכח אל הפועל."
+      },
+      "source_url": "https://github.com/Sivan22/otzaria-library",
+      "guiding_question_he": "כיצד משמש יסוד השמחה בלימוד התורה בהקדמת האגלי טל כמפתח להוצאת כוחות הנפש מן הכח אל הפועל?",
+      "one_line_note_he": "יסוד הקדמת האגלי טל בעניין השמחה והתענוג בתורה כהוצאה מן הכח אל הפועל.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
+    }
+  ],
   "theme_memberships": []
 }

@@ -390,7 +390,7 @@
           "move_index": 1,
           "sub_label_he": "א.1",
           "stage": "yesod",
-          "summary_he": "שאלת הכעס של יוסף, עיכוב ההתגלות ומחשבת יעקב על תחיית המתים",
+          "summary_he": "במדרש רבה כי הנה המלכים נועדו עברו יחדיו זה",
           "boundary_hash": "e66a0aedcc93",
           "phrase_span": {
             "word_range": [
@@ -407,12 +407,12 @@
             "checksum_3cons": "במר"
           },
           "role_marginals": {
-            "opening": 0.0396,
-            "kushya": 0.4066,
-            "mashal": 0.0309,
-            "yesod": 0.4351,
-            "tirutz": 0.0701,
-            "avodah": 0.0177
+            "opening": 0.0563,
+            "kushya": 0.4747,
+            "mashal": 0.0324,
+            "yesod": 0.3645,
+            "tirutz": 0.0578,
+            "avodah": 0.0143
           },
           "hinge_span": {
             "word_range": [
@@ -420,7 +420,25 @@
               3
             ],
             "checksum_3cons": "כיה"
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayigash-5671-02-01",
+            "par-vayigash-5671-02-05",
+            "par-vayigash-5671-02-06",
+            "par-vayigash-5671-02-07",
+            "par-pp-vayigash-5671-02-s01-pri-tzaddik-vayigash-1",
+            "par-pp-vayigash-5671-02-s01-besht-ur-source-karvah"
+          ],
+          "linked_citation_ids": [
+            "cit-iv-vayigash-5671-02-s01-01",
+            "cit-cue-vayigash-5671-02-s01-347",
+            "cit-iv-vayigash-5671-02-s01-02",
+            "cit-cue-vayigash-5671-02-s01-338",
+            "cit-cue-vayigash-5671-02-s01-344"
+          ],
+          "sugya_dossier_ids": [
+            "dos-1a5f92dbd9"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -428,8 +446,8 @@
           "move_index": 2,
           "sub_label_he": "א.2",
           "stage": "tirutz",
-          "summary_he": "תירוץ היסוד שיוסף כצדיק הדור בירר ניצוצות בהכנעת האחים ורצה להשלים התיקון",
-          "boundary_hash": "35428177866b",
+          "summary_he": "במהר בגבורות הקשה על היש אומרים דמחמת מכירת יוסף",
+          "boundary_hash": "07730b3f9548",
           "phrase_span": {
             "word_range": [
               175,
@@ -440,18 +458,76 @@
           "extent_span": {
             "word_range": [
               175,
-              571
+              433
             ],
             "checksum_3cons": "והנ"
           },
           "role_marginals": {
-            "opening": 0.0026,
-            "kushya": 0.089,
-            "mashal": 0.0211,
-            "yesod": 0.0623,
-            "tirutz": 0.7911,
-            "avodah": 0.0338
+            "opening": 0.0008,
+            "kushya": 0.0976,
+            "mashal": 0.0472,
+            "yesod": 0.326,
+            "tirutz": 0.5197,
+            "avodah": 0.0088
+          },
+          "linked_citation_ids": [
+            "cit-cue-vayigash-5671-02-s01-340",
+            "cit-cue-vayigash-5671-02-s01-342",
+            "cit-cue-vayigash-5671-02-s01-343",
+            "cit-mem-vayigash-5671-02-s01-02",
+            "cit-cue-vayigash-5671-02-s01-346"
+          ]
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "tirutz",
+          "summary_he": "מובן מה שעוד היה רוצה להתאפק מלגלות עצמו להם",
+          "boundary_hash": "6314b8cccb06",
+          "phrase_span": {
+            "word_range": [
+              433,
+              443
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "extent_span": {
+            "word_range": [
+              433,
+              571
+            ],
+            "checksum_3cons": "ומע"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.0171,
+            "mashal": 0.0156,
+            "yesod": 0.0446,
+            "tirutz": 0.8437,
+            "avodah": 0.0771
           }
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5671-02-s01-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "נודע (תיקון)",
+          "explanation_he": "השבת הדברים למקומם הראוי וחיבור כוחות מפורדים למבנה הרמוני ומאוזן המסוגל להחזיק קדושה לאורך זמן.",
+          "root_ref": "Etz Chaim 11:1",
+          "root_display_he": "עץ חיים שער התיקון",
+          "musag_id": "tikkun"
+        },
+        {
+          "note_id": "bn-vayigash-5671-02-s01-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "נודע (בירור)",
+          "explanation_he": "הפרדת האמת מהדמיון והטוב מהפסולת במחשבה, במידות ובעולם, עד שהקדושה מתגלה בבהירות.",
+          "root_ref": "Shabbat 74a",
+          "root_display_he": "שבת עד ע״א",
+          "musag_id": "berur"
         }
       ]
     }
@@ -623,7 +699,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "השוואת מלכות יהודה למלכות יוסף",
           "one_line_note_he": "בעל הטורים מקשר את המדרש כי הנה המלכים נועדו לסופי התיבות שיהודה השווה מלכותו ליוסף",
-          "excerpt_he": "ויגש אליו יהודה: ס\"ת שוא. שאמר לו אני שוה לך שכמו שאתה מלך גם אני מלך. ועל זה דורש במדרש (בראשית רבה צ\"ג, ב') כי הנה המלכים נועדו (תהילים מ\"ח, ה'):"
+          "excerpt_he": "ויגש אליו יהודה: ס\"ת שוא. שאמר לו אני שוה לך שכמו שאתה מלך גם אני מלך. ועל זה דורש במדרש (בראשית רבה צ\"ג, ב') כי הנה המלכים נועדו (תהילים מ\"ח, ה'):",
+          "stance": "parallel_reading"
         },
         {
           "sefaria_ref": "Ketem Paz on Zohar 409:5",
@@ -632,7 +709,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "כעס והתחברות יהודה ויוסף",
           "one_line_note_he": "כתם פז מביא את מדרש המלכים נועדו ומבארו בזוהר כהתחברות שתי המידות ברצון העליון.",
-          "excerpt_he": "רבי יהודה פתח כי הנה המלכים נועדו. הוא משדרז\"ל במדרש רבה כי הנה המלכים זה יהודה ויוסף עברו יחדיו זה נתמלא עברה על זה וזה על זה וכו' אלא שכאן האריך הענין בביאור יותר ומבואר הוא עד\"ה א\"ר יהודה רזא דמהימנותא הכא וכו' יבאר כי בשעת שיופיע הרצון העליון מתחברות ומתקשרות שתי המדות. סוד ועטרת זה לפתוח אוצרו הטו\"ב וזאת ללקט השפע"
+          "excerpt_he": "רבי יהודה פתח כי הנה המלכים נועדו. הוא משדרז\"ל במדרש רבה כי הנה המלכים זה יהודה ויוסף עברו יחדיו זה נתמלא עברה על זה וזה על זה וכו' אלא שכאן האריך הענין בביאור יותר ומבואר הוא עד\"ה א\"ר יהודה רזא דמהימנותא הכא וכו' יבאר כי בשעת שיופיע הרצון העליון מתחברות ומתקשרות שתי המדות. סוד ועטרת זה לפתוח אוצרו הטו\"ב וזאת ללקט השפע",
+          "stance": "parallel_reading"
         },
         {
           "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:2:2",
@@ -723,7 +801,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "חוסר התאפקות יוסף מתחנוני יהודה",
           "one_line_note_he": "הכתב והקבלה דן במחלוקת הפרשנים מדוע לא יכול יוסף להתאפק לנוכח תחנוני יהודה והוציא את המצרים.",
-          "excerpt_he": "להתאפק. היו שם מבית פרעה ומן המצריים אנשים רבים וחלו פניו למחול לבנימין, כי נכמרו רחמם על תחנוני יהודה ולא יכול יוסף להתחזק לכולם, לכן קרא לעבדיו הוציאו כל איש נכרי מעלי כי אדבר עמהם (רמב\"ן), ורי\"א השיב עליו לא יעלה על הדעת שלא התודע יוסף אל אחיו רק מפני שהמצריים יחלו פניו, כי כבר השלים להעניש את אחיו מדה כנגד מדה."
+          "excerpt_he": "להתאפק. היו שם מבית פרעה ומן המצריים אנשים רבים וחלו פניו למחול לבנימין, כי נכמרו רחמם על תחנוני יהודה ולא יכול יוסף להתחזק לכולם, לכן קרא לעבדיו הוציאו כל איש נכרי מעלי כי אדבר עמהם (רמב\"ן), ורי\"א השיב עליו לא יעלה על הדעת שלא התודע יוסף אל אחיו רק מפני שהמצריים יחלו פניו, כי כבר השלים להעניש את אחיו מדה כנגד מדה.",
+          "stance": "agrees"
         }
       ],
       "extra_anchors": [
@@ -739,7 +818,8 @@
           ]
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "לְכֹ֤ל הַנִּצָּבִים֙ עָלָ֔יו וַיִּקְרָ֕א הוֹצִ֥יאוּ כׇל־אִ֖ישׁ מֵעָלָ֑י וְלֹא־עָ֤מַד אִישׁ֙ אִתּ֔וֹ בְּהִתְוַדַּ֥ע"
     },
     {
       "citation_id": "cit-cue-vayigash-5671-02-s01-338",
@@ -816,10 +896,12 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "דרשת כי הנה המלכים נועדו",
           "one_line_note_he": "המאור ושמש דורש את המדרש על כי הנה המלכים נועדו שיהודה ייחד יחודים לקרב דעתו לדעת יוסף.",
-          "excerpt_he": "ויגש אליו יהודה במדרש רבה ויגש אליו יהודה כי הנה המלכים נועדו עברו יחדיו כו' יש לרמז בזה כך דהנה כי ראה יהודה שצריך לקרב עצמו אל האיש הזה וראה שצרתו צרה מאד ע\"כ היה מוכרח ליחד היחודים הצריך לדבר זה לקרב הדיעות ומחשבות יחד וידוע שהשם אהוה הוא שם הדעת שהוא גושפנקא דחתום בי' שמיא וארעא כידוע כמה פעמים בספר מקדש מלך ששם"
+          "excerpt_he": "ויגש אליו יהודה במדרש רבה ויגש אליו יהודה כי הנה המלכים נועדו עברו יחדיו כו' יש לרמז בזה כך דהנה כי ראה יהודה שצריך לקרב עצמו אל האיש הזה וראה שצרתו צרה מאד ע\"כ היה מוכרח ליחד היחודים הצריך לדבר זה לקרב הדיעות ומחשבות יחד וידוע שהשם אהוה הוא שם הדעת שהוא גושפנקא דחתום בי' שמיא וארעא כידוע כמה פעמים בספר מקדש מלך ששם",
+          "stance": "parallel_reading"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "פִּיּוּס לְבִנְיָמִין, פִּיּוּס לְאֶחָיו. פִּיּוּס לְיוֹסֵף, רְאוּ הֵיאַךְ נָתַן נַפְשׁוֹ עַל בָּנֶיהָ שֶׁל"
     },
     {
       "citation_id": "cit-cue-vayigash-5671-02-s01-344",
@@ -944,7 +1026,7 @@
       "source_version_url": "https://www.sefaria.org/Ramban_on_Exodus_2.23.1",
       "angle_id": "ang-3be4fb21",
       "angle_label_he": "בירור כעס יוסף ורצונו להמתין בהכנעת השבטים להשלמת תיקון",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayigash-5671-02-s01-342",
@@ -1192,7 +1274,14 @@
       "guiding_question_he": "כיצד מתיישבת דעת השפת אמת שתיקון המכירה כבר הושלם מול הסבר השם משמואל שיוסף כעס על הפסקת ההכנעה?",
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_9.4",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_9.4"
+      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_9.4",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-1a5f92dbd9"
     },
     {
       "parallel_id": "par-vayigash-5671-02-05",
@@ -1227,7 +1316,14 @@
       "one_line_note_he": "פתיחה דומה למאמרנו על מדרש המלכים נועדו בישמח משה.",
       "source_license_url": "https://www.sefaria.org/Yismach_Moshe,_Vayigash_3.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yismach_Moshe,_Vayigash_3.1"
+      "source_version_url": "https://www.sefaria.org/Yismach_Moshe,_Vayigash_3.1",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-1a5f92dbd9"
     },
     {
       "parallel_id": "par-vayigash-5671-02-06",
@@ -1268,7 +1364,16 @@
         "Yalkut Shimoni on Torah 150:2"
       ],
       "guiding_question_he": "כיצד משלים המאמר המקביל בפרשת ויגש את ביאור מדרש המלכים באמצעות משל החורש והקוצר?",
-      "target_maamar_id": "vayigash-5673-01"
+      "target_maamar_id": "vayigash-5673-01",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "canonical_source_ref": "Yalkut Shimoni on Torah 150:2",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-1a5f92dbd9"
     },
     {
       "parallel_id": "par-vayigash-5671-02-07",
@@ -1304,8 +1409,163 @@
       "source_license_url": "https://www.sefaria.org/Shenei_Luchot_HaBerit,_Torah_Shebikhtav,_Vayeshev,_Miketz,_Vayigash,_Torah_Ohr_112",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shenei_Luchot_HaBerit,_Torah_Shebikhtav,_Vayeshev,_Miketz,_Vayigash,_Torah_Ohr_112",
-      "one_line_note_he": "השל״ה הקדוש תולה את דרשת המלכים המדיינים זה עם זה בחשד הראשוני של השבטים שיוסף ביקש כתר מלוכה"
+      "one_line_note_he": "השל״ה הקדוש תולה את דרשת המלכים המדיינים זה עם זה בחשד הראשוני של השבטים שיוסף ביקש כתר מלוכה",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-1a5f92dbd9"
+    },
+    {
+      "parallel_id": "par-pp-vayigash-5671-02-s01-pri-tzaddik-vayigash-1",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "במ\"ר כי הנה המלכים נועדו",
+      "target_work": {
+        "sefer_he": "פרי צדיק",
+        "author_he": "רבי צדוק הכהן מלובלין",
+        "intellectual_stream": "izhbitz_radzin_lublin",
+        "stream_label_he": "איזביצא–ראדזין–לובלין",
+        "reliability": "primary",
+        "court_id": "lublin_kozhnitz"
+      },
+      "display_ref_he": "פרי צדיק, בראשית, ויגש אות י״ג",
+      "sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
+      "sefaria_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "וירא יוסף את אחיו ויכירם ויתנכר אליהם, יש לומר שמפני שעלה על דעתו פן יכירוהו אחיו שהיו קדושי עליון על ידי הזיו מאור פניו שלו, ועל זה התגבר שהטמין והסתיר את המאור פנים שלו בקרבו שלא יכירוהו.",
+      "relationship_type": "parallel_synthesis",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "רבי צדוק הכהן מלובלין מבאר ש'ויתנכר אליהם' היינו פעולה פנימית של הטמנת זיו הקדושה שבעצם פניו, כי לפני אחים קדושי עליון נדרשה התגברות מיוחדת להעלים את מאור צדקתו.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayigash-5671-02-s01-pri-tzaddik-vayigash-1",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון."
+      },
+      "guiding_question_he": "מהו פירוש 'ויתנכר אליהם' לפי הפרי צדיק ומדוע נצרכה התגברות להסתיר את מאור פניו?",
+      "one_line_note_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-1a5f92dbd9"
+    },
+    {
+      "parallel_id": "par-pp-vayigash-5671-02-s01-besht-ur-source-karvah",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "במ\"ר כי הנה המלכים נועדו",
+      "target_work": {
+        "sefer_he": "תולדות יעקב יוסף",
+        "author_he": "רבי יעקב יוסף מפולנאה (בשם הבעש״ט)",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית",
+        "reliability": "primary",
+        "court_id": "besht_maggid"
+      },
+      "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
+      "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+      "sefaria_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית צריך לגאול את נפשו בפרטות.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "oral_ur_source",
+      "stratum": "beshtian_chabad_general",
+      "scope": "segment",
+      "footnote_he": "שורש תורת הבעש״ט המצוטט במקביל בתולדות יעקב יוסף ('כמו ששמעתי') ובדגל מחנה אפרים ('מקובל מאדוני אבי זקני'): הגאולה הפרטית של הנפש משעבוד היצר קודמת ומכינה את הגאולה הכללית.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayigash-5671-02-s01-besht-ur-source-karvah",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
+      },
+      "guiding_question_he": "כיצד מתלכדים התולדות יעקב יוסף ודגל מחנה אפרים בשחזור תורת הבעש״ט על גאולת הנפש הפרטית?",
+      "one_line_note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+      "also_in_anthology": [
+        "דגל מחנה אפרים פרשת ויחי",
+        "בעל שם טוב על התורה ויחי"
+      ],
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-1a5f92dbd9"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayigash-5671-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "במ\"ר כי הנה המלכים נועדו",
+      "title_he": "בירור כעס יוסף ורצונו להמתין בהכנעת השבטים להשלמת תיקון הניצוצות",
+      "synthesis_he": "בראשית רבה צ״ג:ב׳: טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות · בעל הטורים על בראשית מ״ד:י״ח:א׳: בעל הטורים מקשר את המדרש כי הנה המלכים נועדו לסופי התיבות שיהודה השווה מלכותו ליוסף · שני לוחות הברית, תורה שבכתב, וישב, מקץ, ויגש, תורה אור קי״ב: השל״ה הקדוש תולה את דרשת המלכים המדיינים זה עם זה בחשד הראשוני של השבטים שיוסף ביקש כתר מלוכה · ישמח משה, ויגש ג׳:א׳: פתיחה דומה למאמרנו על מדרש המלכים נועדו בישמח משה.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה צ״ג:ב׳",
+          "sefaria_ref": "Bereshit Rabbah 93:2",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_93.2",
+          "excerpt_he": "כִּי הִנֵּה הַמְּלָכִים נוֹעֲדוּ עָבְרוּ יַחְדָּו (תהלים מח, ה), כִּי הִנֵּה הַמְּלָכִים, זֶה יְהוּדָה וְיוֹסֵף. עָבְרוּ יַחְדָּו, זֶה נִתְמַלֵּא",
+          "note_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "בעל הטורים על בראשית מ״ד:י״ח:א׳",
+          "sefaria_ref": "Ba'al HaTurim on Genesis 44:18:1",
+          "source_url": "https://www.sefaria.org/Ba%27al_HaTurim_on_Genesis_44.18.1",
+          "excerpt_he": "ויגש אליו יהודה: ס\"ת שוא. שאמר לו אני שוה לך שכמו שאתה מלך גם אני מלך. ועל זה דורש במדרש (בראשית רבה צ\"ג, ב') כי הנה המלכים נועדו (תהילים",
+          "note_he": "בעל הטורים מקשר את המדרש כי הנה המלכים נועדו לסופי התיבות שיהודה השווה מלכותו ליוסף"
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "שני לוחות הברית, תורה שבכתב, וישב, מקץ, ויגש, תורה אור קי״ב",
+          "sefaria_ref": "Shenei Luchot HaBerit, Torah Shebikhtav, Vayeshev, Miketz, Vayigash, Torah Ohr 112",
+          "source_url": "https://www.sefaria.org/Shenei_Luchot_HaBerit,_Torah_Shebikhtav,_Vayeshev,_Miketz,_Vayigash,_Torah_Ohr_112",
+          "excerpt_he": "נחזור לענין, השבטים שהיו מתחלה חושדין את יוסף שהוא מבקש כתר מלוכה, ודבר זה רמוז בבראשית רבה פרשת ויגש (צג, ב) זה לשונו, כי הנה המלכים נועדו עברו יחדיו",
+          "note_he": "השל״ה הקדוש תולה את דרשת המלכים המדיינים זה עם זה בחשד הראשוני של השבטים שיוסף ביקש כתר מלוכה"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "ישמח משה, ויגש ג׳:א׳",
+          "sefaria_ref": "Yismach Moshe, Vayigash 3:1",
+          "source_url": "https://www.sefaria.org/Yismach_Moshe,_Vayigash_3.1",
+          "excerpt_he": "...ונראה שלכך לא קבל יעקב ערבות על בנימין רק מיהודה, לפי שידע גם כן ברוח הקודש שיהודה מצליח למלוכה, ואין עשו נופל אלא ביד בניה של רחל, אף שלא ידע הטעם דהא",
+          "note_he": "פתיחה דומה למאמרנו על מדרש המלכים נועדו בישמח משה."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "oral_ur_source",
+          "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
+          "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+          "source_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
+          "excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית",
+          "note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
+        }
+      ],
+      "sugya_dossier_id": "dos-1a5f92dbd9"
+    }
+  ]
 }

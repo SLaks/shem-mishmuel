@@ -166,7 +166,16 @@
             "yesod": 0.0239,
             "tirutz": 0.0261,
             "avodah": 0.0086
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayigash-5675-01-03",
+            "par-vayigash-5675-01-10",
+            "par-pp-vayigash-5675-01-s02-mei-hashiloach-vayigas"
+          ],
+          "linked_citation_ids": [
+            "cit-vayigash-5675-01-02",
+            "cit-cue-vayigash-5675-01-s02-429"
+          ]
         }
       ]
     },
@@ -237,7 +246,11 @@
               2
             ],
             "checksum_3cons": "ויש"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-vayigash-5675-01-s03-01",
+            "cit-mem-vayigash-5675-01-s03-02"
+          ]
         }
       ]
     },
@@ -370,7 +383,14 @@
             "yesod": 0.3625,
             "tirutz": 0.0767,
             "avodah": 0.0074
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayigash-5675-01-01"
+          ],
+          "linked_citation_ids": [
+            "cit-vayigash-5675-01-03",
+            "cit-mem-vayigash-5675-01-s04-01"
+          ]
         },
         {
           "step_id": "p4-m2",
@@ -402,7 +422,10 @@
             "tirutz": 0.0984,
             "avodah": 0.0223
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-vayigash-5675-01-08"
+          ]
         }
       ]
     },
@@ -512,7 +535,16 @@
             "yesod": 0.2479,
             "tirutz": 0.1391,
             "avodah": 0.036
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayigash-5675-01-11"
+          ],
+          "linked_citation_ids": [
+            "cit-vayigash-5675-01-16",
+            "cit-vayigash-5675-01-17",
+            "cit-mem-vayigash-5675-01-s05-01",
+            "cit-cue-vayigash-5675-01-s05-430"
+          ]
         }
       ]
     },
@@ -598,7 +630,31 @@
             "yesod": 0.2897,
             "tirutz": 0.1346,
             "avodah": 0.0386
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-vayigash-5675-01-s06-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayigash-5675-01-s06-287"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5675-01-s06-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "שידוע (כוונה)",
+          "explanation_he": "כיוון הלב והדעת במצוה או בתפילה אל תכליתה האמיתית — עמידה נוכחת לפני ה׳ ולא עשייה מכנית.",
+          "root_ref": "Rosh Hashanah 28a",
+          "root_display_he": "ראש השנה כח ע״א",
+          "musag_id": "kavanah"
+        },
+        {
+          "note_id": "bn-vayigash-5675-01-s06-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: קושיות על רצון המלאכים לראות התנצחות יהודה ויוסף וסיום המדרש",
+          "target_seg_index": 3
         }
       ]
     },
@@ -821,7 +877,22 @@
             "tirutz": 0.1497,
             "avodah": 0.0175
           },
-          "resolves_step_id": "p5-m1"
+          "resolves_step_id": "p5-m1",
+          "linked_parallel_ids": [
+            "par-vayigash-5675-01-02",
+            "par-vayigash-5675-01-08",
+            "par-vayigash-5675-01-09"
+          ],
+          "linked_citation_ids": [
+            "cit-vag-vayigash-5675-01-07-013",
+            "cit-vayigash-5675-01-20",
+            "cit-iv-vayigash-5675-01-s07-01",
+            "cit-cue-vayigash-5675-01-s07-432",
+            "cit-vayigash-5675-01-21",
+            "cit-mem-vayigash-5675-01-s07-01",
+            "cit-vayigash-5675-01-23",
+            "cit-mem-vayigash-5675-01-s07-02"
+          ]
         },
         {
           "step_id": "p7-m2",
@@ -859,7 +930,21 @@
               281
             ],
             "checksum_3cons": "למה"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayigash-5675-01-25"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5675-01-s07-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
         }
       ]
     },
@@ -985,7 +1070,13 @@
             "tirutz": 0.2415,
             "avodah": 0.0439
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-vayigash-5675-01-27"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayigash-5675-01-s08-0"
+          ]
         },
         {
           "step_id": "p8-m2",
@@ -1016,7 +1107,19 @@
             "yesod": 0.3403,
             "tirutz": 0.2128,
             "avodah": 0.0449
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayigash-5675-01-29"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5675-01-s08-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ז׳: התאחדות המידות בישראל לעתיד וטעם מלכות בית דוד",
+          "target_seg_index": 7
         }
       ]
     },
@@ -1145,7 +1248,23 @@
             "tirutz": 0.3276,
             "avodah": 0.0311
           },
-          "resolves_step_id": "p5-m1"
+          "resolves_step_id": "p5-m1",
+          "linked_citation_ids": [
+            "cit-vayigash-5675-01-32",
+            "cit-vag-vayigash-5675-01-09-001"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayigash-5675-01-s09-589"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5675-01-s09-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: יסוד מידות ימין ושמאל במרכבה ומעלת הרחמים על הדין",
+          "target_seg_index": 4
         }
       ]
     },
@@ -1260,7 +1379,15 @@
             "tirutz": 0.4151,
             "avodah": 0.0475
           },
-          "resolves_step_id": "p5-m1"
+          "resolves_step_id": "p5-m1",
+          "linked_citation_ids": [
+            "cit-vag-vayigash-5675-01-10-001",
+            "cit-mem-vayigash-5675-01-s10-01",
+            "cit-mem-vayigash-5675-01-s10-02",
+            "cit-cue-vayigash-5675-01-s10-437",
+            "cit-mem-vayigash-5675-01-s10-03",
+            "cit-cue-vayigash-5675-01-s10-438"
+          ]
         }
       ]
     },
@@ -1434,7 +1561,10 @@
             "tirutz": 0.6304,
             "avodah": 0.1305
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_parallel_ids": [
+            "par-pp-vayigash-5675-01-s11-shelah-vayechi-derech"
+          ]
         },
         {
           "step_id": "p11-m2",
@@ -1473,7 +1603,11 @@
             ],
             "checksum_3cons": "והנ"
           },
-          "resolves_step_id": "p5-m1"
+          "resolves_step_id": "p5-m1",
+          "linked_citation_ids": [
+            "cit-cue-vayigash-5675-01-s11-442",
+            "cit-cue-vayigash-5675-01-s11-443"
+          ]
         },
         {
           "step_id": "p11-m3",
@@ -1505,7 +1639,25 @@
             "tirutz": 0.8853,
             "avodah": 0.0653
           },
-          "resolves_step_id": "p5-m1"
+          "resolves_step_id": "p5-m1",
+          "linked_citation_ids": [
+            "cit-cue-vayigash-5675-01-s11-441",
+            "cit-mem-vayigash-5675-01-s11-01",
+            "cit-mem-vayigash-5675-01-s11-02",
+            "cit-vayigash-5675-01-35"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayigash-5675-01-s11-626"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5675-01-s11-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ח׳: דיוק במילת עד בברכת יהודה על גבול מעלתו העצמית",
+          "target_seg_index": 8
         }
       ]
     },
@@ -1620,7 +1772,29 @@
             "tirutz": 0.5077,
             "avodah": 0.3865
           },
-          "resolves_step_id": "p5-m1"
+          "resolves_step_id": "p5-m1",
+          "linked_parallel_ids": [
+            "par-vayigash-5675-01-06"
+          ],
+          "linked_citation_ids": [
+            "cit-vayigash-5675-01-36",
+            "cit-mem-vayigash-5675-01-s12-01",
+            "cit-mem-vayigash-5675-01-s12-02",
+            "cit-vayigash-5675-01-37",
+            "cit-vayigash-5675-01-38"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayigash-5675-01-s12-163"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5675-01-s12-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: קושיות על רצון המלאכים לראות התנצחות יהודה ויוסף וסיום המדרש",
+          "target_seg_index": 3
         }
       ]
     }
@@ -1713,7 +1887,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "ביטול הקנאה בין אפרים ליהודה",
           "one_line_note_he": "מפרש שהפסוק מבטיח שמשיח בן יוסף מאפרים ומשיח בן דוד מיהודה לא יתקנאו זה בזה.",
-          "excerpt_he": "וסרה קנאת אפרים. לא יתקנאו ביהודה על כי יהיה המשיח ממשפחתם לא כמו שהיה לשעבר בעת נחלק המלכות בימי ירבעם:"
+          "excerpt_he": "וסרה קנאת אפרים. לא יתקנאו ביהודה על כי יהיה המשיח ממשפחתם לא כמו שהיה לשעבר בעת נחלק המלכות בימי ירבעם:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Metzudat David on Isaiah 11:13:4",
@@ -1722,10 +1897,12 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "שלום משיח בן יוסף ודוד",
           "one_line_note_he": "מפרש שהפסוק מבטיח שמשיח בן יוסף מאפרים ומשיח בן דוד מיהודה לא יתקנאו זה בזה.",
-          "excerpt_he": "אפרים וכו׳. ר״ל משיח בן יוסף הבא מאפרים ומשיח בן דוד לא יתקנאו זה בזה ולא יצורו זה לזה:"
+          "excerpt_he": "אפרים וכו׳. ר״ל משיח בן יוסף הבא מאפרים ומשיח בן דוד לא יתקנאו זה בזה ולא יצורו זה לזה:",
+          "stance": "expands"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וְצֹרְרֵ֥י יְהוּדָ֖ה יִכָּרֵ֑תוּ אֶפְרַ֙יִם֙ לֹא־יְקַנֵּ֣א אֶת־יְהוּדָ֔ה וִיהוּדָ֖ה לֹא־יָצֹ֥ר אֶת־אֶפְרָֽיִם׃"
     },
     {
       "citation_id": "cit-cue-vayigash-5675-01-s02-429",
@@ -1796,7 +1973,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "שורש הפירוד והקנאה בין יוסף ליהודה",
           "one_line_note_he": "הבית יעקב מפרש על פי התנחומא שבין יהודה ליוסף שוררת קנאה של שתי מידות עד ביאת המשיח.",
-          "excerpt_he": "ובזו הפרשה מתחיל הפירוד שנתהוה בין בני ישראל, יוסף מקנא את יהודה ויהודה מכר את יוסף, וכדאיתא בתנחומא (ויגש) שהקנאה ביניהם עד שיבא משיח. יהודה אומר שאין צורך כלל למדת יוסף, ויוסף מקנא את יהודה. ואלו השני שבטים הם כלל כל ישראל, יש מישראל שנראה להם מדת יוסף הצדיק ויש שנראה להם מדת יהודה. ויעקב אבינו עליו השלום אהב את יוסף"
+          "excerpt_he": "ובזו הפרשה מתחיל הפירוד שנתהוה בין בני ישראל, יוסף מקנא את יהודה ויהודה מכר את יוסף, וכדאיתא בתנחומא (ויגש) שהקנאה ביניהם עד שיבא משיח. יהודה אומר שאין צורך כלל למדת יוסף, ויוסף מקנא את יהודה. ואלו השני שבטים הם כלל כל ישראל, יש מישראל שנראה להם מדת יוסף הצדיק ויש שנראה להם מדת יהודה. ויעקב אבינו עליו השלום אהב את יוסף",
+          "stance": "parallel_reading"
         }
       ],
       "quote_spans": [
@@ -2017,7 +2195,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "ימין חסד ושמאל דין במרכבה",
           "one_line_note_he": "המלבי״ם מפרש כבשם משמואל שפני אריה לימין הם כנגד מידת החסד והפנים שבשמאל כנגד מידת הדין.",
-          "excerpt_he": "ודמות פניהם פני אדם ופני אריה, לפניו היה לו פני אדם, ולימין הפנים ההוא היה פני אריה, ולשמאלו פני שור, ומאחוריו היה פני נשר, ולא אמר פני אדם לארבעתם כמ\"ש בכ\"א מהם, שכבר אמר (בפסוק ה') דמות אדם להנה שידענו שהיה פני אדם לכל אחד ואחד וכבר בארו חכמי חרשים כי מדת החסד משמש לימין, ומדת הפחד משמאל, ותפארת אדם באמצע ממוזג בין"
+          "excerpt_he": "ודמות פניהם פני אדם ופני אריה, לפניו היה לו פני אדם, ולימין הפנים ההוא היה פני אריה, ולשמאלו פני שור, ומאחוריו היה פני נשר, ולא אמר פני אדם לארבעתם כמ\"ש בכ\"א מהם, שכבר אמר (בפסוק ה') דמות אדם להנה שידענו שהיה פני אדם לכל אחד ואחד וכבר בארו חכמי חרשים כי מדת החסד משמש לימין, ומדת הפחד משמאל, ותפארת אדם באמצע ממוזג בין",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -2142,7 +2321,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "שיתוף מידת הרחמים במידת הדין",
           "one_line_note_he": "ראש דוד מביא את דרשת רש\"י על הקדמת מידת הרחמים למידת הדין בבריאת העולם.",
-          "excerpt_he": "ומן האמור נבא לבאר הכתוב עצמו בראשית ברא אלהים את השמים וכו' ורז\"ל והביאו רש\"י אמרו ברא אלהים ולא נאמר ברא ה' בתחילה עלה במחשבה לברא העולם במדה\"ד ראה שאין העולם מתקיים הקדים מדת רחמים ושתפה למדת הדין והיינו דכתיב ביום עשות ה' אלהים ארץ ושמים, ותהי עלה הרב תורת חיים בשיטתו לקמא דף נ' דמאי קמ\"ל קרא מה שעלה במחשבתו יתברך"
+          "excerpt_he": "ומן האמור נבא לבאר הכתוב עצמו בראשית ברא אלהים את השמים וכו' ורז\"ל והביאו רש\"י אמרו ברא אלהים ולא נאמר ברא ה' בתחילה עלה במחשבה לברא העולם במדה\"ד ראה שאין העולם מתקיים הקדים מדת רחמים ושתפה למדת הדין והיינו דכתיב ביום עשות ה' אלהים ארץ ושמים, ותהי עלה הרב תורת חיים בשיטתו לקמא דף נ' דמאי קמ\"ל קרא מה שעלה במחשבתו יתברך",
+          "stance": "agrees"
         },
         {
           "sefaria_ref": "Bat Ayin, Tzav 2",
@@ -2151,7 +2331,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "שיתוף מדת הרחמים ומדת הדין",
           "one_line_note_he": "מבאר כי בריאת העולם בדין ושיתוף מידת הרחמים משקפים את האיזון בין יראה לאהבה.",
-          "excerpt_he": "ויש לפרש על דרך זה, כי עיקר בריאת שמים וארץ היתה בשביל היראה (ז\"ח בראשית ה:) שהוא בחינת דין (זח\"ב צו., ע' זח\"ב צב:), וזהו שעלה במחשבה לברוא העולם במדת הדין אלא שראה שלא יתקיים שיתף עמה מדת הרחמים (בר\"ר יב טו, רש\"י בראשית א א), מדת חסד, שהוא בחינת אהבה (ת\"ז הקדמה י:), על כן צריך להתאמץ שיהיה לאדם בטחון במדת חסד גם כן"
+          "excerpt_he": "ויש לפרש על דרך זה, כי עיקר בריאת שמים וארץ היתה בשביל היראה (ז\"ח בראשית ה:) שהוא בחינת דין (זח\"ב צו., ע' זח\"ב צב:), וזהו שעלה במחשבה לברוא העולם במדת הדין אלא שראה שלא יתקיים שיתף עמה מדת הרחמים (בר\"ר יב טו, רש\"י בראשית א א), מדת חסד, שהוא בחינת אהבה (ת\"ז הקדמה י:), על כן צריך להתאמץ שיהיה לאדם בטחון במדת חסד גם כן",
+          "stance": "parallel_reading"
         },
         {
           "sefaria_ref": "Ohel Ya'akov on Torah, Vayetzei 13:6",
@@ -2160,7 +2341,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "שיתוף מידת הרחמים ומידת הדין בבריאה",
           "one_line_note_he": "האהל יעקב דורש כבשם משמואל את מאמר חז״ל על שיתוף מידת הרחמים והדין והאיזון ביניהן בהנהגת העולם.",
-          "excerpt_he": "וזהו מה שאמרו במדרש לעתיד לבוא שניהם נוטלים שכר, והוא בהקדים עוד דבריהם ז\"ל (מדרש בראשית) ביום ברוא ה' אלוהים כו' בתחילה עלה במחשבה לברוא העולם במדת הדין ראה שאין העולם מתקיים שיתף עמו מדת הרחמים אשר על כן העולם הזה מתנהג תמיד חציו מדת הדין וחציו מדת הרחמים ותמיד שקולים המה במאזני ישאו יחד כזה כן זה. אשר על כן החליט"
+          "excerpt_he": "וזהו מה שאמרו במדרש לעתיד לבוא שניהם נוטלים שכר, והוא בהקדים עוד דבריהם ז\"ל (מדרש בראשית) ביום ברוא ה' אלוהים כו' בתחילה עלה במחשבה לברוא העולם במדת הדין ראה שאין העולם מתקיים שיתף עמו מדת הרחמים אשר על כן העולם הזה מתנהג תמיד חציו מדת הדין וחציו מדת הרחמים ותמיד שקולים המה במאזני ישאו יחד כזה כן זה. אשר על כן החליט",
+          "stance": "parallel_reading"
         },
         {
           "sefaria_ref": "Gur Aryeh on Bereishit 1:1:15",
@@ -2432,7 +2614,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "עמידת יוסף וקידוש השם",
           "one_line_note_he": "חנוכת התורה מבאר את הגמרא בסוטה על עמידת יוסף בניסיון אשת פוטיפר וזכותו להיכתב על אבני האפוד.",
-          "excerpt_he": "איתא במסכת סוטה דף ל\"ו. באותה שעה באתה דיוקנו של אביו ואמר לו יוסף עתידים אחיך שיכתבו על אבני אפוד ואתה ביניהם רצונך שימחה שמך מביניהם ותקרא רועה זונות דכתיב רועה זונות יאבד הון וכו' עיין שם. ותמוה איך נשמע דהון קאי על אבני אפוד. ויש לפרש דהנה איתא עוד שם בגמרא יוסף שקידש שם שמים בסתר ניתוסף לו אות ה\"א ונקרא יהוסף עיין"
+          "excerpt_he": "איתא במסכת סוטה דף ל\"ו. באותה שעה באתה דיוקנו של אביו ואמר לו יוסף עתידים אחיך שיכתבו על אבני אפוד ואתה ביניהם רצונך שימחה שמך מביניהם ותקרא רועה זונות דכתיב רועה זונות יאבד הון וכו' עיין שם. ותמוה איך נשמע דהון קאי על אבני אפוד. ויש לפרש דהנה איתא עוד שם בגמרא יוסף שקידש שם שמים בסתר ניתוסף לו אות ה\"א ונקרא יהוסף עיין",
+          "stance": "expands"
         }
       ],
       "quote_spans": [
@@ -2631,7 +2814,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "הכללת כל השבטים בברכת יהודה",
           "one_line_note_he": "הדברי דוד על רש\"י מבאר שאף שכל שבט קיבל ברכה פרטית, לכולם חלק בה.",
-          "excerpt_he": "ברך אותם כו' ת\"ל ברך אותם. והא דפרט ביהודה ברכת ארי וכן באחרים אמר בכל אחד פרט שלו היינו שעכ\"פ היה בכל אחד בפרט הנזכר בו חלק גדול יותר מאחריה"
+          "excerpt_he": "ברך אותם כו' ת\"ל ברך אותם. והא דפרט ביהודה ברכת ארי וכן באחרים אמר בכל אחד פרט שלו היינו שעכ\"פ היה בכל אחד בפרט הנזכר בו חלק גדול יותר מאחריה",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Levush HaOrah, Genesis 49:28:1",
@@ -2640,7 +2824,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "שיתוף כלל השבטים במעלות כל שבט",
           "one_line_note_he": "הלבוש האורה מבאר בדברי רש\"י שכל שבט מצטיין במידה המיוחסת לו אך כולן נכללות במידה מסוימת בכל השבטים.",
-          "excerpt_he": "רש\"י ברך אותם יכול שלא כללן כולן בכל הברכות ת\"ל ברך אותם ואין להקשות אם כן למה ברך זה באריה וזה בזאב כו' ולא אפכא שבא לגלות להם בברכותיו שזה השבט יהיה עיקר באותה מעלה של אותה הברכה אלא שעכשיו כוללם להודיע שגם כל שבט יהיה לו קצת מעלה מעין אותה מעלה וחשיבת שנתן לשבט שהזכיר בו הברכה ההיא:"
+          "excerpt_he": "רש\"י ברך אותם יכול שלא כללן כולן בכל הברכות ת\"ל ברך אותם ואין להקשות אם כן למה ברך זה באריה וזה בזאב כו' ולא אפכא שבא לגלות להם בברכותיו שזה השבט יהיה עיקר באותה מעלה של אותה הברכה אלא שעכשיו כוללם להודיע שגם כל שבט יהיה לו קצת מעלה מעין אותה מעלה וחשיבת שנתן לשבט שהזכיר בו הברכה ההיא:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Siftei Chakhamim, Genesis 49:28:1",
@@ -2742,7 +2927,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "אחדות וכללות כל שבטי ישראל",
           "one_line_note_he": "מבאר שבברכת כל אלה שבטי ישראל הושוו כל השבטים יחד ליכלל כאגודה אחת למרות השוני ביניהם.",
-          "excerpt_he": "כל אלה שבטי ישראל וכו'. הנה הרואה אשר הזכיר אשמת ראובן ושמעון ולוי היה אפשר לחשוב כי לבלתי צדיקים נחשבו לו. ע\"כ אמר כל אלה שבטי ישראל מתייחסת לתואר ישראל. וגם לא לתואר יעקב. וגם לא לו' שיחשוב כל א' לצדיק בפני עצמו אך לא שיושוו יחד ליכלל בכרך אחד על ההפרש רב שבין קצתם לשאר רק ראוים לכלול ליחד כלם כאחד. וזהו אומרו שנים"
+          "excerpt_he": "כל אלה שבטי ישראל וכו'. הנה הרואה אשר הזכיר אשמת ראובן ושמעון ולוי היה אפשר לחשוב כי לבלתי צדיקים נחשבו לו. ע\"כ אמר כל אלה שבטי ישראל מתייחסת לתואר ישראל. וגם לא לתואר יעקב. וגם לא לו' שיחשוב כל א' לצדיק בפני עצמו אך לא שיושוו יחד ליכלל בכרך אחד על ההפרש רב שבין קצתם לשאר רק ראוים לכלול ליחד כלם כאחד. וזהו אומרו שנים",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -2807,7 +2993,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "השבת המלוכה והגדולה ליהודה",
           "one_line_note_he": "האגרא דכלה בפרשת נשא מבאר את התעלותו המחודשת של יהודה למלכות ולנשיאות לאחר שהורידוהו אחיו מגדולתו.",
-          "excerpt_he": "או יאמר. דהנה וירד יהודה מאת אחיו ויט עד איש כו' (בראשית לח א). ודרשו רז\"ל (תנחומא ויגש סי' א') שהיה מלך עליהם והורידוהו מגדולתו, ומאז ועד עתה לא מצינו גדולה ליהודה על אחיו, ורז\"ל דרשו שבמצרים היה ראובן ושמעון ולוי נוהגים בנשיאות ולא יהודה, ובכאן הוא המקום הראשון שנתקרב יהודה מהטייתו שנטה עד איש עדולמי, ועלה לגדולה על"
+          "excerpt_he": "או יאמר. דהנה וירד יהודה מאת אחיו ויט עד איש כו' (בראשית לח א). ודרשו רז\"ל (תנחומא ויגש סי' א') שהיה מלך עליהם והורידוהו מגדולתו, ומאז ועד עתה לא מצינו גדולה ליהודה על אחיו, ורז\"ל דרשו שבמצרים היה ראובן ושמעון ולוי נוהגים בנשיאות ולא יהודה, ובכאן הוא המקום הראשון שנתקרב יהודה מהטייתו שנטה עד איש עדולמי, ועלה לגדולה על",
+          "stance": "parallel_reading"
         }
       ],
       "quote_spans": [
@@ -2879,7 +3066,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "מלכות יהודה ובית דוד מול יוסף",
           "one_line_note_he": "מקשר את סמיכות פרשת יהודה לפרשת יוסף ליסוד שעיקר המלוכה היא ליהודה ולבית דוד.",
-          "excerpt_he": "ויהי בעת ההיא וגו'. עיין בדברי חז\"ל (בראשית רבה פ\"ה, ב' וברש\"י) שדרשו סמיכות הפרשה לכאן כי לכאורה לא היה לו להפסיק בפרשת יוסף. ומה שנראה לי בזה הוא כי הנה נודע ומבואר בשל\"ה הקדוש אשר הגם שעיקר המלוכה היא ליהודה מלכות בית דוד שנאמר בו (תהלים פ\"ט, ל\"ז) זרעו לעולם יהיה וכסאו כשמש נגדי. מכל מקום התחלת תיקון המלוכה מוכרח"
+          "excerpt_he": "ויהי בעת ההיא וגו'. עיין בדברי חז\"ל (בראשית רבה פ\"ה, ב' וברש\"י) שדרשו סמיכות הפרשה לכאן כי לכאורה לא היה לו להפסיק בפרשת יוסף. ומה שנראה לי בזה הוא כי הנה נודע ומבואר בשל\"ה הקדוש אשר הגם שעיקר המלוכה היא ליהודה מלכות בית דוד שנאמר בו (תהלים פ\"ט, ל\"ז) זרעו לעולם יהיה וכסאו כשמש נגדי. מכל מקום התחלת תיקון המלוכה מוכרח",
+          "stance": "parallel_reading"
         }
       ],
       "quote_spans": [
@@ -2888,7 +3076,8 @@
           209
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "בְּיָדֶֽךָ׃ וְכַֽאֲשֶׁר֙ יֹאמְר֣וּ אֵלֶ֔יךָ בְּנֵ֥י עַמְּךָ֖ לֵאמֹ֑ר הֲלֽוֹא־תַגִּ֥יד לָ֖נוּ מָה־אֵ֥לֶּה לָּֽךְ׃"
     },
     {
       "citation_id": "cit-mem-vayigash-5675-01-s07-01",
@@ -2979,7 +3168,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "איחוד יהודה ויוסף לגוי אחד",
           "one_line_note_he": "מצודת דוד מבאר ביחזקאל שבעתיד יתאחדו יהודה ועשרת השבטים לגוי אחד בלי פירוד.",
-          "excerpt_he": "לגוי אחד בארץ. כשיהיו בארץ וחוזר ומפרש בהרי ישראל שם אעשם לגוי אחד ולא יהיו עוד חלוקים לשנים להיות יהודה עם לבד ועשרת השבטים עם לבד:"
+          "excerpt_he": "לגוי אחד בארץ. כשיהיו בארץ וחוזר ומפרש בהרי ישראל שם אעשם לגוי אחד ולא יהיו עוד חלוקים לשנים להיות יהודה עם לבד ועשרת השבטים עם לבד:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Malbim on Ezekiel 37:22:1",
@@ -2988,10 +3178,12 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "מלוכת יהודה ויוסף לעתיד לבוא",
           "one_line_note_he": "המלבי״ם מפרש ביחזקאל את אחדות הממלכה תחת מלך אחד והקשר בין משיח בן יוסף ליהודה.",
-          "excerpt_he": "ועשיתי אותם בעת שהיו בארץ יהיו גוי אחד, ויהיה מלך אחד על כולם שתחלה ימלוך משיח בן יוסף על כולם, כמ\"ש ונתתי אותם עליו את עץ יהודה, ולא יהיו עוד כי תחלה היו לשני גוים ע\"י שעשרת השבטים עבדו עכו\"ם ועזבו את מקדש ה', זה לא יהיה עוד כי כולם יעבדו את ה' וגם תחלה היו לשני ממלכות ע\"י חילוק המלכות בין בימי איש בושת בין בימי ירבעם"
+          "excerpt_he": "ועשיתי אותם בעת שהיו בארץ יהיו גוי אחד, ויהיה מלך אחד על כולם שתחלה ימלוך משיח בן יוסף על כולם, כמ\"ש ונתתי אותם עליו את עץ יהודה, ולא יהיו עוד כי תחלה היו לשני גוים ע\"י שעשרת השבטים עבדו עכו\"ם ועזבו את מקדש ה', זה לא יהיה עוד כי כולם יעבדו את ה' וגם תחלה היו לשני ממלכות ע\"י חילוק המלכות בין בימי איש בושת בין בימי ירבעם",
+          "stance": "expands"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "בְּהָרֵ֣י יִשְׂרָאֵ֔ל וּמֶ֧לֶךְ אֶחָ֛ד יִהְיֶ֥ה לְכֻלָּ֖ם לְמֶ֑לֶךְ וְלֹ֤א (יהיה) [יִֽהְיוּ־]עוֹד֙ לִשְׁנֵ֣י"
     },
     {
       "citation_id": "cit-vayigash-5675-01-23",
@@ -3227,7 +3419,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "המשמעות השלטונית של שבט מיהודה",
           "one_line_note_he": "הרלב״ג מבאר את המילה שבט בפסוק כהנהגה וממשלה שאינה סרה מיהודה.",
-          "excerpt_he": "שבט. הוא הכלי שיגיע בו המוסר מהמנהיג אל מקבל המוסר והרצון בזה שלא יסור מיהודה שלא יהיה ממנו מושל ממשלה מה."
+          "excerpt_he": "שבט. הוא הכלי שיגיע בו המוסר מהמנהיג אל מקבל המוסר והרצון בזה שלא יסור מיהודה שלא יהיה ממנו מושל ממשלה מה.",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Pele Yoetz 225:1",
@@ -3236,7 +3429,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "התמדת המלוכה והשררה מיהודה בגלות",
           "one_line_note_he": "הפלא יועץ מביא פסוק לא יסור שבט מיהודה כראיה לקיום ראשי ישראל הקרובים למלכות בכל דור.",
-          "excerpt_he": "ממשלה - עלינו לשבח לאדון הכל שבשפלנו זכר לנו ולא השבית לנו גואל, כאשר הבטיחנו על ידי יעקב אבינו עליו השלום (בראשית מח י) לא יסור שבט מיהודה ומחוקק מבין רגליו עד כי יבא שילה. ובכל דור ודור ובכל עיר נמצאים ראשי עם קדש, שהם קרובים למלכות ולשררות, ברוך שחלק מכבודו ליראיו. והן אמת ששנו חכמים ז\"ל (אבות א, י) ואל תתודע לרשות."
+          "excerpt_he": "ממשלה - עלינו לשבח לאדון הכל שבשפלנו זכר לנו ולא השבית לנו גואל, כאשר הבטיחנו על ידי יעקב אבינו עליו השלום (בראשית מח י) לא יסור שבט מיהודה ומחוקק מבין רגליו עד כי יבא שילה. ובכל דור ודור ובכל עיר נמצאים ראשי עם קדש, שהם קרובים למלכות ולשררות, ברוך שחלק מכבודו ליראיו. והן אמת ששנו חכמים ז\"ל (אבות א, י) ואל תתודע לרשות.",
+          "stance": "parallel_reading"
         }
       ],
       "apparatus_tier": "makor"
@@ -3560,7 +3754,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "הוצאת הנכרים קודם התוודעות יוסף לאחיו",
           "one_line_note_he": "הכתב והקבלה מברר מדוע לא יכול יוסף להתאפק וביקש להוציא את המצרים לפני שהתוודע אל אחיו.",
-          "excerpt_he": "להתאפק. היו שם מבית פרעה ומן המצריים אנשים רבים וחלו פניו למחול לבנימין, כי נכמרו רחמם על תחנוני יהודה ולא יכול יוסף להתחזק לכולם, לכן קרא לעבדיו הוציאו כל איש נכרי מעלי כי אדבר עמהם (רמב\"ן), ורי\"א השיב עליו לא יעלה על הדעת שלא התודע יוסף אל אחיו רק מפני שהמצריים יחלו פניו, כי כבר השלים להעניש את אחיו מדה כנגד מדה."
+          "excerpt_he": "להתאפק. היו שם מבית פרעה ומן המצריים אנשים רבים וחלו פניו למחול לבנימין, כי נכמרו רחמם על תחנוני יהודה ולא יכול יוסף להתחזק לכולם, לכן קרא לעבדיו הוציאו כל איש נכרי מעלי כי אדבר עמהם (רמב\"ן), ורי\"א השיב עליו לא יעלה על הדעת שלא התודע יוסף אל אחיו רק מפני שהמצריים יחלו פניו, כי כבר השלים להעניש את אחיו מדה כנגד מדה.",
+          "stance": "agrees"
         }
       ],
       "apparatus_tier": "makor"
@@ -3632,7 +3827,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "אחדות ישראל לעתיד מול הגלות",
           "one_line_note_he": "האהבת יהונתן מבאר שבזמן הגלות יש פירוד משפחות וממלכות ולעתיד יתאחדו ישראל להיות גוי אחד.",
-          "excerpt_he": "ולא יהיה עוד לשני משפחות. נראה דמבאר הנביא כי לא יהיה עוד לשני משפחות מפני דבזמן הגולה וקודם לכן היו משפחות משפחות כהנים לוים וישראלים ולעתיד מצינו שייעד הנביא שיהיו כולן כהנים כמו דכתיב ואתם תהיו לי ממלכת כהנים וגוי קדוש ולא יהיו אלא משפחה אחת וז\"ש ולא יחצו עוד לשתי ממלכות שיהיו גוי א' ומלך א' וכאן הותר השאלה שאמרו לו"
+          "excerpt_he": "ולא יהיה עוד לשני משפחות. נראה דמבאר הנביא כי לא יהיה עוד לשני משפחות מפני דבזמן הגולה וקודם לכן היו משפחות משפחות כהנים לוים וישראלים ולעתיד מצינו שייעד הנביא שיהיו כולן כהנים כמו דכתיב ואתם תהיו לי ממלכת כהנים וגוי קדוש ולא יהיו אלא משפחה אחת וז\"ש ולא יחצו עוד לשתי ממלכות שיהיו גוי א' ומלך א' וכאן הותר השאלה שאמרו לו",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -4382,7 +4578,8 @@
           254,
           280
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5675-01-37",
@@ -4538,7 +4735,14 @@
       "guiding_question_he": "כיצד מבאר הרבי בפרשת וישלח את ירידת המלאכים לראיית שור וארי מתנגחים בהשוואה לכאן?",
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayishlach_4.1-9",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayishlach_4.1-9"
+      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayishlach_4.1-9",
+      "scope": "segment",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5675-01-02",
@@ -4574,7 +4778,14 @@
       "target_maamar_id": "vayigash-5673-01",
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_3.1-11",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_3.1-11"
+      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_3.1-11",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p7-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5675-01-03",
@@ -4609,7 +4820,13 @@
       "guiding_question_he": "במה משלים תיאור שלום המלאכים במסילת ישרים את סילוק הקנאה בדברי המדרש?",
       "source_license_url": "https://www.sefaria.org/Mesillat_Yesharim_11.150",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Mesillat_Yesharim_11.150"
+      "source_version_url": "https://www.sefaria.org/Mesillat_Yesharim_11.150",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5675-01-06",
@@ -4644,7 +4861,13 @@
       "one_line_note_he": "התנוצצות קדושת יוסף והמדרגה שהושגה בהתוודעותו אל אחיו",
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_5.4",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_5.4"
+      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_5.4",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p12-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5675-01-08",
@@ -4685,7 +4908,15 @@
         "Ezekiel 37:16-19",
         "Isaiah 11:13"
       ],
-      "guiding_question_he": "כיצד יושלם לעתיד תיקון קנאת יהודה ויוסף מתוך יניקת השבטים זה מזה?"
+      "guiding_question_he": "כיצד יושלם לעתיד תיקון קנאת יהודה ויוסף מתוך יניקת השבטים זה מזה?",
+      "scope": "segment",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "wwi_refugee_lodz",
+      "canonical_source_ref": "Ezekiel 37:16-19",
+      "blueprint_step_ids": [
+        "p7-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5675-01-09",
@@ -4726,7 +4957,14 @@
         "Ezekiel 37:16",
         "Ezekiel 37:16-19"
       ],
-      "guiding_question_he": "מדוע נמשך הבירור בין הנהגת יהודה להנהגת יוסף כל עוד העולם הזה קיים?"
+      "guiding_question_he": "מדוע נמשך הבירור בין הנהגת יהודה להנהגת יוסף כל עוד העולם הזה קיים?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Ezekiel 37:16",
+      "blueprint_step_ids": [
+        "p7-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5675-01-10",
@@ -4766,7 +5004,16 @@
       "shared_anchors": [
         "Isaiah 11:13"
       ],
-      "guiding_question_he": "במה שונה חילוק יהודה ויוסף בשפת אמת מן החלוקה בין חסד לגבורה?"
+      "guiding_question_he": "במה שונה חילוק יהודה ויוסף בשפת אמת מן החלוקה בין חסד לגבורה?",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Isaiah 11:13",
+      "shared_kushya_he": "מדוע ביקשו המלאכים לרדת ולצפות בהתנצחות יהודה ויוסף והלא שלוחי המקום הם?",
+      "divergent_terutz_he": "השפת אמת מצייר את יוסף כבחינת השבת והמנוחה ואת יהודה כימי המעשה והיגיעה המביאים את פרי עבודתם אל השבת.",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5675-01-11",
@@ -4806,7 +5053,100 @@
       "shared_anchors": [
         "Vayikra Rabbah 32"
       ],
-      "one_line_note_he": "ראה בדברי סופרים כיצד עמידת יוסף בסור מרע במצרים גודרת את כל קומת ישראל"
+      "one_line_note_he": "ראה בדברי סופרים כיצד עמידת יוסף בסור מרע במצרים גודרת את כל קומת ישראל",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Vayikra Rabbah 32",
+      "blueprint_step_ids": [
+        "p5-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-vayigash-5675-01-s02-mei-hashiloach-vayigas",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "במדר\"ת ויגש אליו יהודה זש\"ה",
+      "target_work": {
+        "sefer_he": "מי השילוח",
+        "author_he": "רבי מרדכי יוסף ליינר מאיזביצא",
+        "intellectual_stream": "izhbitz_radzin_lublin",
+        "stream_label_he": "איזביצא–ראדזין–לובלין",
+        "reliability": "primary",
+        "court_id": "izbica"
+      },
+      "display_ref_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה",
+      "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+      "sefaria_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
+      "relationship_type": "dialectical_contrast",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "פלוגתא רעיונית בבית המדרש הפולני: בעוד מי השילוח מעמיד את יהודה על פריצת הגדר החיצוני מתוך בטחון מוחלט בעומק רצון ה׳, השם משמואל מדגיש שהחיבור השלם בין יהודה ליוסף נעשה דווקא בתוך גדרי ההלכה והעבודה המסודרת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayigash-5675-01-s02-mei-hashiloach-vayigas",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב."
+      },
+      "guiding_question_he": "במה נבדלת תפיסת השם משמואל ביחס שבין יהודה ליוסף מדרכו הרדיקלית של בעל מי השילוח מאיזביצא?",
+      "one_line_note_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
+      "shared_kushya_he": "מהו שורש המחלוקת והחיבור שבין מדת יהודה למדת יוסף בהתגלות הגאולה?",
+      "divergent_terutz_he": "מי השילוח מעמיד את יהודה מעבר לגדר ההלכה הגלוי, ואילו השם משמואל מחבר את התעוררות הלב של יהודה לתוך המסגרת ההלכתית של יוסף.",
+      "disputed_phrase_he": "ויגש אליו יהודה",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-vayigash-5675-01-s11-shelah-vayechi-derech",
+      "tier": "iyun",
+      "seg_index": 11,
+      "dibur_hamatchil_he": "ומעתה נבוא לפרש דברי מדר\"ת",
+      "target_work": {
+        "sefer_he": "שני לוחות הברית (של״ה)",
+        "author_he": "רבי ישעיה הלוי הורוויץ",
+        "intellectual_stream": "mussar_machshavah",
+        "stream_label_he": "מוסר ומחשבה",
+        "reliability": "primary"
+      },
+      "display_ref_he": "של״ה הקדוש, פרשת ויחי, דרך חיים תוכחת מוסר אות ג׳",
+      "sefaria_ref": "Shnei Luchot HaBrit, Torah Shebikhtav, Vayechi, Derekh Chayim 3",
+      "sefaria_url": "https://www.sefaria.org/Shnei_Luchot_HaBrit,_Torah_Shebikhtav,_Vayechi,_Derekh_Chayim.3",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "האספו ואגידה לכם את אשר יקרא אתכם באחרית הימים, ביקש יעקב לגלות להם את הקץ, ועל כן אמר לשון האספו כי אי אפשר לקץ שיבא כשיש ביניכם שנאת חנם, רק צריכים אתם להיות כולכם באסיפה אחת ובאגודה אחת.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "maharal_shelah_ramchal",
+      "scope": "segment",
+      "footnote_he": "השל״ה הקדוש קושר באופן ישיר בין לשון 'האספו' והקבצו לבין גילוי הקץ: סילוק השכינה והסתר הקץ נובעים מפירוד הלבבות, ותיקון הגלות תלוי בהתאחדות השבטים לאגודה אחת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayigash-5675-01-s11-shelah-vayechi-derech",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו."
+      },
+      "guiding_question_he": "כיצד תולה השל״ה הקדוש את גילוי הקץ בלשון 'האספו' ובאחדות הלבבות של בני יעקב?",
+      "one_line_note_he": "תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו.",
+      "blueprint_step_ids": [
+        "p11-m1"
+      ]
     }
   ],
   "theme_memberships": [
@@ -4819,6 +5159,335 @@
       "theme_id": "shabbat-zachor-veshamor",
       "centrality": "core",
       "distinctive_contribution_he": "איחוד מדות האדם בשבת"
+    }
+  ],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vayigash-5675-01-s06-287",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 287,
+        "char_end": 291,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayigash 5:3",
+      "target_maamar_id": "vayigash-5675-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.5.1-12",
+      "target_excerpt_he": "ויש להבין וכי מלאכי השרת בעלי קניגין הם ובאו להתענג על ראיית הקניגיא, ועוד הלוא צורת המלאך הוא שליח הש\"י ולא לעצמו כלל, ועוד מה זה דמסיים לפיכך וסרה קנאת אפרים דמשמע דבשביל הא ירידת",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.817,
+      "target_step_he": "קושיות על רצון המלאכים לראות התנצחות יהודה ויוסף וסיום המדרש",
+      "target_summary_he": "קושיות על רצון המלאכים לראות התנצחות יהודה ויוסף וסיום המדרש"
+    },
+    {
+      "self_ref_id": "sref-knal-vayigash-5675-01-s08-0",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayigash 5:7",
+      "target_maamar_id": "vayigash-5675-01",
+      "target_seg_index": 7,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ז׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.5.1-12",
+      "target_excerpt_he": "אך הנה ידוע מ\"ש האר\"י ז\"ל שלעתיד יהי' הגבורות יותר במעלה מהחסדים וע\"כ יהי' אז הלכה כב\"ש, וא\"כ יש להבין למה אז תשוב המלוכה לבית דוד שבא מיהודה ולא לבית יוסף, אך נראה דהנה באמת כל ישראל",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "התאחדות המידות בישראל לעתיד וטעם מלכות בית דוד",
+      "target_summary_he": "התאחדות המידות בישראל לעתיד וטעם מלכות בית דוד"
+    },
+    {
+      "self_ref_id": "sref-knal-vayigash-5675-01-s09-589",
+      "seg_index": 9,
+      "source_anchor": {
+        "char_start": 589,
+        "char_end": 593,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayigash 5:4",
+      "target_maamar_id": "vayigash-5675-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.5.1-12",
+      "target_excerpt_he": "ונראה דהנה במרכבת יחזקאל פני ארי' אל הימין ופני השור אל השמאל, והנה ידוע דימין הוא חסד ימין מקרבת, ושמאל הוא גבורה שמאל דוחה את מה שאינו ראוי, והנה אמרו ז\"ל בתחילה עלה במחשבה לברוא את",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.847,
+      "target_step_he": "יסוד מידות ימין ושמאל במרכבה ומעלת הרחמים על הדין",
+      "target_summary_he": "יסוד מידות ימין ושמאל במרכבה ומעלת הרחמים על הדין"
+    },
+    {
+      "self_ref_id": "sref-knal-vayigash-5675-01-s11-626",
+      "seg_index": 11,
+      "source_anchor": {
+        "char_start": 626,
+        "char_end": 630,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayigash 5:8",
+      "target_maamar_id": "vayigash-5675-01",
+      "target_seg_index": 8,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ח׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.5.1-12",
+      "target_excerpt_he": "ולפי האמור יתיישב לנו הכתוב לא יסור שבט מיהודה ומחוקק מבין רגליו עד כי יבוא שילה וגו' והראשונים ז\"ל נתקשו במלת עד דמשמע עד אז ולא יותר, והרשב\"א בתשובה ח\"ד פירש שהוא כמו לעד, היינו שלא",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.68,
+      "target_step_he": "דיוק במילת עד בברכת יהודה על גבול מעלתו העצמית",
+      "target_summary_he": "דיוק במילת עד בברכת יהודה על גבול מעלתו העצמית"
+    },
+    {
+      "self_ref_id": "sref-knal-vayigash-5675-01-s12-163",
+      "seg_index": 12,
+      "source_anchor": {
+        "char_start": 163,
+        "char_end": 167,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayigash 5:3",
+      "target_maamar_id": "vayigash-5675-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.5.1-12",
+      "target_excerpt_he": "ויש להבין וכי מלאכי השרת בעלי קניגין הם ובאו להתענג על ראיית הקניגיא, ועוד הלוא צורת המלאך הוא שליח הש\"י ולא לעצמו כלל, ועוד מה זה דמסיים לפיכך וסרה קנאת אפרים דמשמע דבשביל הא ירידת",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.817,
+      "target_step_he": "קושיות על רצון המלאכים לראות התנצחות יהודה ויוסף וסיום המדרש",
+      "target_summary_he": "קושיות על רצון המלאכים לראות התנצחות יהודה ויוסף וסיום המדרש"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayigash-5675-01-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "במדר\"ת ויגש אליו יהודה זש\"ה",
+      "title_he": "מדרש תנחומא על תמיהת המלאכים בהתנצחות יהודה ויוסף כשור וארי",
+      "synthesis_he": "ישעיהו י״א:י״ג: מדרש תנחומא על תמיהת המלאכים בהתנצחות יהודה ויוסף כשור · מצודת דוד על ישעיהו י״א:י״ג:א׳: מפרש שהפסוק מבטיח שמשיח בן יוסף מאפרים ומשיח בן דוד מיהודה לא יתקנאו זה בזה. · מסילת ישרים י״א:ק״נ: המסילת ישרים מקשר את פסוק וסרה קנאת אפרים אל שלום המלאכים בשמחת עבודתם. · שפת אמת, בראשית, ויגש תרל\"ט: השפת אמת מצייר את יוסף כבחינת השבת והמנוחה ואת יהודה כימי המעשה והיגיעה המביאים את פרי עבודתם",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "ישעיהו י״א:י״ג",
+          "sefaria_ref": "Isaiah 11:13",
+          "source_url": "https://www.sefaria.org/Isaiah_11.13",
+          "excerpt_he": "וְסָ֙רָה֙ קִנְאַ֣ת אֶפְרַ֔יִם וְצֹרְרֵ֥י יְהוּדָ֖ה יִכָּרֵ֑תוּ אֶפְרַ֙יִם֙ לֹא־יְקַנֵּ֣א אֶת־יְהוּדָ֔ה וִיהוּדָ֖ה לֹא־יָצֹ֥ר אֶת־אֶפְרָֽיִם׃",
+          "note_he": "מדרש תנחומא על תמיהת המלאכים בהתנצחות יהודה ויוסף כשור"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מצודת דוד על ישעיהו י״א:י״ג:א׳",
+          "sefaria_ref": "Metzudat David on Isaiah 11:13:1",
+          "source_url": "https://www.sefaria.org/Metzudat_David_on_Isaiah_11.13.1",
+          "excerpt_he": "וסרה קנאת אפרים. לא יתקנאו ביהודה על כי יהיה המשיח ממשפחתם לא כמו שהיה לשעבר בעת נחלק המלכות בימי ירבעם:",
+          "note_he": "מפרש שהפסוק מבטיח שמשיח בן יוסף מאפרים ומשיח בן דוד מיהודה לא יתקנאו זה בזה."
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מסילת ישרים י״א:ק״נ",
+          "sefaria_ref": "Mesillat Yesharim 11:150",
+          "source_url": "https://www.sefaria.org/Mesillat_Yesharim_11.150",
+          "excerpt_he": "וְהוּא מָה שֶׁכָּתוּב (ישעיה יא): וְסָרָה קִנְאַת אֶפְרַיִם וְצֹרְרֵי יְהוּדָה יִכָּרֵתוּ אֶפְרַיִם לֹא יְקַנֵּא אֶת יְהוּדָה וְגוֹ', הוּא הַשָּׁלוֹם",
+          "note_he": "המסילת ישרים מקשר את פסוק וסרה קנאת אפרים אל שלום המלאכים בשמחת עבודתם."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "שפת אמת, בראשית, ויגש תרל\"ט",
+          "sefaria_ref": "Sefat Emet, Genesis, Vayigash 8:3",
+          "source_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_8.3",
+          "excerpt_he": "...העפר והכל שב אל העפר הוא בחי' הביטול אל השורש. וזהו עיקר בחי' יהודה על שם הודאה על האמת. וע\"י ההודאה יש לעולם תקנה ועצה כמ\"ש אמת מארץ תצמח כו'. ובמד'",
+          "note_he": "השפת אמת מצייר את יוסף כבחינת השבת והמנוחה ואת יהודה כימי המעשה והיגיעה המביאים את פרי עבודתם אל השבת."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה",
+          "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+          "source_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
+          "excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
+          "note_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב."
+        }
+      ]
+    },
+    {
+      "thread_id": "thr-vayigash-5675-01-s04",
+      "seg_index": 4,
+      "blueprint_step_id": "p4-m1",
+      "dibur_hamatchil_he": "ונראה דהנה במרכבת יחזקאל פני",
+      "title_he": "יסוד מידות ימין ושמאל במרכבה ומעלת הרחמים על הדין",
+      "synthesis_he": "יחזקאל א׳:י׳: יסוד מידות ימין ושמאל במרכבה ומעלת הרחמים על הדין · מלבי\"ם על יחזקאל א׳:י׳:א׳: המלבי״ם מפרש כבשם משמואל שפני אריה לימין הם כנגד מידת החסד והפנים שבשמאל כנגד מידת הדין. · שם משמואל, וישלח תרע\"ה: דרוש מקביל בפרשת וישלח המפרש את אותו מדרש על ירידת המלאכים וויכוח שור וארי.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "יחזקאל א׳:י׳",
+          "sefaria_ref": "Ezekiel 1:10",
+          "source_url": "https://www.sefaria.org/Ezekiel_1.10",
+          "excerpt_he": "וּדְמ֣וּת פְּנֵיהֶם֮ פְּנֵ֣י אָדָם֒ וּפְנֵ֨י אַרְיֵ֤ה אֶל־הַיָּמִין֙ לְאַרְבַּעְתָּ֔ם וּפְנֵי־שׁ֥וֹר מֵהַשְּׂמֹ֖אול לְאַרְבַּעְתָּ֑ן וּפְנֵי־נֶ֖שֶׁר",
+          "note_he": "יסוד מידות ימין ושמאל במרכבה ומעלת הרחמים על הדין"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מלבי\"ם על יחזקאל א׳:י׳:א׳",
+          "sefaria_ref": "Malbim on Ezekiel 1:10:1",
+          "source_url": "https://www.sefaria.org/Malbim_on_Ezekiel_1.10.1",
+          "excerpt_he": "ודמות פניהם פני אדם ופני אריה, לפניו היה לו פני אדם, ולימין הפנים ההוא היה פני אריה, ולשמאלו פני שור, ומאחוריו היה פני נשר, ולא אמר פני אדם",
+          "note_he": "המלבי״ם מפרש כבשם משמואל שפני אריה לימין הם כנגד מידת החסד והפנים שבשמאל כנגד מידת הדין."
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, וישלח תרע\"ה",
+          "sefaria_ref": "Shem MiShmuel, Vayishlach 4:1-9",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayishlach_4.1-9",
+          "excerpt_he": "...לפיכך וסרה קנאת אפרים, עכ\"ל: ויש להבין וכי מלאכי השרת בעלי קניגין הם ובאו להתענג על ראיית הקניגיא, ועוד הלוא צורת המלאך הוא שליח הש\"י ולא לעצמו כלל",
+          "note_he": "דרוש מקביל בפרשת וישלח המפרש את אותו מדרש על ירידת המלאכים וויכוח שור וארי."
+        }
+      ]
+    },
+    {
+      "thread_id": "thr-vayigash-5675-01-s05",
+      "seg_index": 5,
+      "blueprint_step_id": "p5-m1",
+      "dibur_hamatchil_he": "ולפי\"ז יש לומר דכל ענין",
+      "title_he": "הקבלת יוסף ושור לסור מרע ויהודה וארי לעשה טוב",
+      "synthesis_he": "סוטה ל״ו ע״ב: קידוש השם בסתר של יוסף לעומת מלכות יהודה בפרהסיא · חנוכת התורה מ״א:א׳: חנוכת התורה מבאר את הגמרא בסוטה על עמידת יוסף בניסיון אשת פוטיפר וזכותו להיכתב על אבני האפוד. · דברי סופרים כ״ג:א׳: ראה בדברי סופרים כיצד עמידת יוסף בסור מרע במצרים גודרת את כל קומת ישראל",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "סוטה ל״ו ע״ב",
+          "sefaria_ref": "Sotah 36b:10",
+          "source_url": "https://www.sefaria.org/Sotah_36b.10",
+          "excerpt_he": "אָמַר רַב חָנָא בַּר בִּיזְנָא אָמַר רַבִּי שִׁמְעוֹן חֲסִידָא: יוֹסֵף שֶׁקִּידֵּשׁ שֵׁם שָׁמַיִם בַּסֵּתֶר — הוֹסִיפוּ עָלָיו אוֹת אַחַת מִשְּׁמוֹ",
+          "note_he": "קידוש השם בסתר של יוסף לעומת מלכות יהודה בפרהסיא"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "חנוכת התורה מ״א:א׳",
+          "sefaria_ref": "Chanukat HaTorah 41:1",
+          "source_url": "https://www.sefaria.org/Chanukat_HaTorah_41.1",
+          "excerpt_he": "איתא במסכת סוטה דף ל\"ו. באותה שעה באתה דיוקנו של אביו ואמר לו יוסף עתידים אחיך שיכתבו על אבני אפוד ואתה ביניהם רצונך שימחה שמך מביניהם ותקרא",
+          "note_he": "חנוכת התורה מבאר את הגמרא בסוטה על עמידת יוסף בניסיון אשת פוטיפר וזכותו להיכתב על אבני האפוד."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "דברי סופרים כ״ג:א׳",
+          "sefaria_ref": "Divrei Soferim 23:1",
+          "source_url": "https://www.sefaria.org/Divrei_Soferim_23.1",
+          "excerpt_he": "...נעול] שרה ירדה למצרים וגדרה עצמה מן הערוה וכל הנשים נגדרו בזכותה ויוסף ירד למצרים וגדר עצמו מן הערוה ונגדרו כל הזכרים בזכותו, ואם בשרה יש לומר לפי שכל",
+          "note_he": "ראה בדברי סופרים כיצד עמידת יוסף בסור מרע במצרים גודרת את כל קומת ישראל"
+        }
+      ]
+    },
+    {
+      "thread_id": "thr-vayigash-5675-01-s07",
+      "seg_index": 7,
+      "blueprint_step_id": "p7-m1",
+      "dibur_hamatchil_he": "אך הנה ידוע מ\"ש האר\"י",
+      "title_he": "התאחדות המידות בישראל לעתיד וטעם מלכות בית דוד",
+      "synthesis_he": "רש\"י על בראשית מ״ט:כ״ח:ג׳: התאחדות המידות בישראל לעתיד וטעם מלכות בית דוד · דברי דוד על רש״י מ״ט:כ״ח:א׳: הדברי דוד על רש\"י מבאר שאף שכל שבט קיבל ברכה פרטית, לכולם חלק בה. · בית יעקב על התורה, וישב ז׳:א׳: הבית יעקב מאיזביצא מבאר כי בעולם הזה מתחלפות הנהגות יוסף ויהודה כדי לברר בירורים תמידיים, ורק · שם משמואל, ויגש תרע\"ג: דרוש נוסף בפרשת ויגש הממשיך לבאר את עומק הדיון והגישה בין יהודה ליוסף.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "רש\"י על בראשית מ״ט:כ״ח:ג׳",
+          "sefaria_ref": "Rashi on Genesis 49:28:3",
+          "source_url": "https://www.sefaria.org/Rashi_on_Genesis_49.28.3",
+          "excerpt_he": "ברך אותם. לֹא הָיָה לוֹ לוֹמַר אֶלָּא אִישׁ אֲשֶׁר כְּבִרְכָתוֹ בֵּרַךְ אוֹתוֹ, מַה תַּלְמוּד לוֹמַר בֵּרַךְ אוֹתָם? לְפִי שֶׁנָּתַן לִיהוּדָה",
+          "note_he": "התאחדות המידות בישראל לעתיד וטעם מלכות בית דוד"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "דברי דוד על רש״י מ״ט:כ״ח:א׳",
+          "sefaria_ref": "Divrei David on Rashi, Genesis 49:28:1",
+          "source_url": "https://www.sefaria.org/Divrei_David_on_Rashi%2C_Genesis_49.28.1",
+          "excerpt_he": "ברך אותם כו' ת\"ל ברך אותם. והא דפרט ביהודה ברכת ארי וכן באחרים אמר בכל אחד פרט שלו היינו שעכ\"פ היה בכל אחד בפרט הנזכר בו חלק גדול יותר",
+          "note_he": "הדברי דוד על רש\"י מבאר שאף שכל שבט קיבל ברכה פרטית, לכולם חלק בה."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "בית יעקב על התורה, וישב ז׳:א׳",
+          "sefaria_ref": "Beit Yaakov on Torah, Vayeshev 7:1",
+          "source_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah%2C_Vayeshev_7.1",
+          "excerpt_he": "...ואתה אל תירא עבדי יעקב ואל תחת ישראל כי הנני מושיעך מרחוק ואת זרעך מארץ שבים ושב יעקב ושקט ושאנן ואין מחריד (ירמיהו מ״ו:כ״ז). הכתוב הזה מדבר בישועה",
+          "note_he": "הבית יעקב מאיזביצא מבאר כי בעולם הזה מתחלפות הנהגות יוסף ויהודה כדי לברר בירורים תמידיים, ורק לעתיד יתאחדו לעץ אחד בשלמות."
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, ויגש תרע\"ג",
+          "sefaria_ref": "Shem MiShmuel, Vayigash 3:1-11",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayigash_3.1-11",
+          "excerpt_he": "ובזה יש לפרש דברי המדרש ליש אובד מבלי טרף זה יהודה שמסר עצמו על בנימי', אמר שמא ימחול לי הקב\"ה על אותו עון שהטעיתי את אבא ואמרתי לו אני מביאו לך, ואינו",
+          "note_he": "דרוש נוסף בפרשת ויגש הממשיך לבאר את עומק הדיון והגישה בין יהודה ליוסף."
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, קרח תרע\"ב",
+          "sefaria_ref": "Shem MiShmuel, Korach 2:21",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Korach_2.21",
+          "excerpt_he": "ולפי האמור יש להבין התיקון שיהי' לעתיד לעדת קרח, מאחר שכל הקלקול נצמח מפאת מכירת יוסף, ולעתיד שיהי' גמר התיקון לזה כמ\"ש ביחזקאל הנה אני לוקח את עץ יוסף וגו",
+          "note_he": "בפרשת קרח מובאים דברי האבני נזר על איחוד עץ יוסף ועץ יהודה ושורש יניקת כל השבטים זה מזה המתקנת את קלקול המכירה."
+        }
+      ]
+    },
+    {
+      "thread_id": "thr-vayigash-5675-01-s11",
+      "seg_index": 11,
+      "blueprint_step_id": "p11-m1",
+      "dibur_hamatchil_he": "ומעתה נבוא לפרש דברי מדר\"ת",
+      "title_he": "יישוב המדרש בהשראת מלאכי השלום לאיחוד הלבבות והגאולה",
+      "synthesis_he": "במדבר רבה י״ב:ח׳: יישוב המדרש בהשראת מלאכי השלום לאיחוד הלבבות והגאולה · עץ יוסף: מציג נוסחאות מקבילות והפוכות בשיוך השלג והאש ומכריע כנוסחת המדרש על פי הזוהר · של״ה הקדוש, פרשת ויחי, דרך חיים תוכחת מוסר אות ג׳: תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "במדבר רבה י״ב:ח׳",
+          "sefaria_ref": "Bamidbar Rabbah 12:8",
+          "source_url": "https://www.sefaria.org/Bamidbar_Rabbah_12.8",
+          "excerpt_he": "...הַמְשֵׁל וָפַחַד עִמּוֹ וגו', הַמְשֵׁל, זֶה מִיכָאֵל, וְהוּא שֶׁל שֶׁלֶג, וָפַחַד, זֶה גַּבְרִיאֵל, וְהוּא שֶׁל אֵשׁ, מַהוּ עִמּוֹ, מוֹשְׁלִים לוֹ",
+          "note_he": "יישוב המדרש בהשראת מלאכי השלום לאיחוד הלבבות והגאולה"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף",
+          "sefaria_ref": "Etz Yosef on Bamidbar Rabbah 12:8:11",
+          "excerpt_he": "המשל זה מיכאל כו' וכן אי' בתנחומא סדר ויגש. אבל בב\"ר פ' י\"ב אי' המשל זה גבריאל ופחד זה מיכאל. ובאדר\"נ פ\"ב אי' כקול מים רבים זה גבריאל המלאך.",
+          "note_he": "מציג נוסחאות מקבילות והפוכות בשיוך השלג והאש ומכריע כנוסחת המדרש על פי הזוהר"
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "של״ה הקדוש, פרשת ויחי, דרך חיים תוכחת מוסר אות ג׳",
+          "sefaria_ref": "Shnei Luchot HaBrit, Torah Shebikhtav, Vayechi, Derekh Chayim 3",
+          "source_url": "https://www.sefaria.org/Shnei_Luchot_HaBrit,_Torah_Shebikhtav,_Vayechi,_Derekh_Chayim.3",
+          "excerpt_he": "האספו ואגידה לכם את אשר יקרא אתכם באחרית הימים, ביקש יעקב לגלות להם את הקץ, ועל כן אמר לשון האספו כי אי אפשר לקץ שיבא כשיש ביניכם שנאת חנם, רק צריכים אתם",
+          "note_he": "תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו."
+        }
+      ]
     }
   ]
 }

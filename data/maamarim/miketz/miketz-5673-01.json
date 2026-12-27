@@ -402,7 +402,10 @@
             "yesod": 0.0307,
             "tirutz": 0.0167,
             "avodah": 0.0054
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-miketz-5673-01-s02-01"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -433,7 +436,11 @@
             "yesod": 0.0151,
             "tirutz": 0.0037,
             "avodah": 0.0006
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-miketz-5673-01-s02-078",
+            "cit-cue-miketz-5673-01-s02-080"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -472,7 +479,45 @@
             ],
             "checksum_3cons": "והנ"
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-miketz-5673-01-10",
+            "cit-cue-miketz-5673-01-s02-081",
+            "cit-miketz-5673-01-12",
+            "cit-cue-miketz-5673-01-s02-082",
+            "cit-iv-miketz-5673-01-s02-01",
+            "cit-mem-miketz-5673-01-s02-02",
+            "cit-miketz-5673-01-14"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5673-01-s02-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
+        },
+        {
+          "note_id": "bn-miketz-5673-01-s02-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (כוונה)",
+          "explanation_he": "כיוון הלב והדעת במצוה או בתפילה אל תכליתה האמיתית — עמידה נוכחת לפני ה׳ ולא עשייה מכנית.",
+          "root_ref": "Rosh Hashanah 28a",
+          "root_display_he": "ראש השנה כח ע״א",
+          "musag_id": "kavanah"
+        },
+        {
+          "note_id": "bn-miketz-5673-01-s02-mus-3",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
         }
       ]
     },
@@ -556,11 +601,15 @@
           "role_marginals": {
             "opening": 0.0075,
             "kushya": 0.3103,
-            "mashal": 0.1902,
+            "mashal": 0.1901,
             "yesod": 0.2721,
             "tirutz": 0.1736,
             "avodah": 0.0463
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-miketz-5673-01-s03-02",
+            "cit-mem-miketz-5673-01-s03-01"
+          ]
         }
       ],
       "editorial": {
@@ -576,7 +625,18 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5673-01-s03-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "כנסת ישראל",
+          "explanation_he": "ספירת המלכות הכונסת ואוצרת בתוכה את כל שפע המדות העליונות להשפיעו לעולם.",
+          "root_ref": "Shaarei Orah 1",
+          "root_display_he": "שערי אורה שער א׳",
+          "musag_id": "malchut"
+        }
+      ]
     },
     {
       "seg_index": 4,
@@ -633,9 +693,25 @@
             "mashal": 0.1447,
             "yesod": 0.4601,
             "tirutz": 0.2265,
-            "avodah": 0.0935
+            "avodah": 0.0936
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5673-01-s04-01",
+            "cit-mem-miketz-5673-01-s04-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5673-01-s04-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5673-01-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: קושיא בעליית יוון ושורש חטא הערלה המפר את אחדות ישראל",
+          "target_seg_index": 2
         }
       ]
     },
@@ -810,7 +886,12 @@
             "tirutz": 0.7277,
             "avodah": 0.0141
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5673-01-s05-01",
+            "cit-vc-miketz-5673-01-s05-01",
+            "cit-mem-miketz-5673-01-s05-02"
+          ]
         },
         {
           "step_id": "p5-m2",
@@ -848,7 +929,40 @@
               160
             ],
             "checksum_3cons": "מדו"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-miketz-5673-01-21"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5673-01-s05-839"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5673-01-s05-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (שמחה)",
+          "explanation_he": "חיות נפשית והתרחבות הלב הנובעת מן הידיעה שהאדם קשור לבוראו ולתכלית עמוקה; תנאי יסודי להשראת השכינה.",
+          "root_ref": "Shabbat 30b",
+          "root_display_he": "שבת ל ע״ב",
+          "musag_id": "simchah"
+        },
+        {
+          "note_id": "bn-miketz-5673-01-s05-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
+        },
+        {
+          "note_id": "bn-miketz-5673-01-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: מידה כנגד מדה בגזירות היוונים ובטומאת השמנים שבהיכל מפגם מוח החכמה",
+          "target_seg_index": 4
         }
       ]
     },
@@ -935,7 +1049,27 @@
             "tirutz": 0.4396,
             "avodah": 0.1649
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_parallel_ids": [
+            "par-miketz-5673-01-01"
+          ],
+          "linked_citation_ids": [
+            "cit-cue-miketz-5673-01-s06-083",
+            "cit-ob-miketz-5673-01-s06-01",
+            "cit-iv-miketz-5673-01-s06-01",
+            "cit-miketz-5673-01-24"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5673-01-s06-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (דעת)",
+          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
+          "root_ref": "Tanya, Likutei Amarim 3",
+          "root_display_he": "תניא ליקוטי אמרים פרק ג",
+          "musag_id": "daat"
         }
       ]
     },
@@ -1063,7 +1197,15 @@
             "yesod": 0.1049,
             "tirutz": 0.222,
             "avodah": 0.5987
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-miketz-5673-01-s07-084",
+            "cit-miketz-5673-01-26",
+            "cit-vag-miketz-5673-01-07-012"
+          ],
+          "linked_self_ref_ids": [
+            "sref-miketz-5673-01-s07-det01"
+          ]
         }
       ]
     }
@@ -1179,7 +1321,8 @@
           65,
           91
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-miketz-5673-01-s02-078",
@@ -1806,7 +1949,8 @@
         ]
       ],
       "angle_id": "ang-e3acb05f",
-      "angle_label_he": "הקבלת יוסף ויהודה לשלש מצות הארץ והגוף הנפש והשכל"
+      "angle_label_he": "הקבלת יוסף ויהודה לשלש מצות הארץ והגוף הנפש והשכל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5673-01-s03-01",
@@ -2372,7 +2516,8 @@
           69,
           182
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-miketz-5673-01-s06-01",
@@ -2707,11 +2852,60 @@
         "Proverbs 14:6",
         "Rabbeinu Bahya, Bereshit 41:8:3"
       ],
-      "one_line_note_he": "המדרש מציב ניגוד בין חכמי פרעה המבקשים לפתור בדרך ליצנות לבין נבונותו של יוסף, והמאמר מפרש זאת בפגם המוח"
+      "one_line_note_he": "המדרש מציב ניגוד בין חכמי פרעה המבקשים לפתור בדרך ליצנות לבין נבונותו של יוסף, והמאמר מפרש זאת בפגם המוח",
+      "scope": "source",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "chazal_piyyut_midrash",
+      "canonical_source_ref": "Proverbs 14",
+      "blueprint_step_ids": [
+        "p6-m1"
+      ]
     }
   ],
   "theme_memberships": [],
   "self_refs": [
+    {
+      "self_ref_id": "sref-knal-miketz-5673-01-s04-0",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 4:2",
+      "target_maamar_id": "miketz-5673-01",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.4.1-7",
+      "target_excerpt_he": "יש להבין שלא מצינו חטא בימי חשמונאים ומדוע עמדה עליהם מלכות יון הרשעה, ובב\"ח איתא שהי' מפני התרשלות בעבודה, וגם זה טעמא בעי מדוע באמת התרשלו אחרי שהי' עדה קדושה חסידים פרושים צדיקים אחר",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.483,
+      "target_step_he": "קושיא בעליית יוון ושורש חטא הערלה המפר את אחדות ישראל",
+      "target_summary_he": "קושיא בעליית יוון ושורש חטא הערלה המפר את אחדות ישראל"
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5673-01-s05-839",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 839,
+        "char_end": 849,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 4:4",
+      "target_maamar_id": "miketz-5673-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.4.1-7",
+      "target_excerpt_he": "ולפי האמור דבחטא נשים נכריות שבבל הי' המשכת הערלה ובאמצעות זה התגברו היוונים, יובן שליטת היוונים לגזור גזירות רעות שתבעל לטפסר תחלה שהוא מדה במדה לחטא לקיחת נשים נכריות בבבל, ומזה בא",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.817,
+      "target_step_he": "מידה כנגד מדה בגזירות היוונים ובטומאת השמנים שבהיכל מפגם מוח החכמה",
+      "target_summary_he": "מידה כנגד מדה בגזירות היוונים ובטומאת השמנים שבהיכל מפגם מוח החכמה"
+    },
     {
       "self_ref_id": "sref-miketz-5673-01-s07-det01",
       "seg_index": 7,

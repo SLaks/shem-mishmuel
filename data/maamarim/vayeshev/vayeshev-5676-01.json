@@ -235,7 +235,11 @@
             "yesod": 0.0238,
             "tirutz": 0.0261,
             "avodah": 0.0084
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5676-01-s02-01",
+            "cit-vayeshev-5676-01-s02-02"
+          ]
         }
       ]
     },
@@ -358,7 +362,12 @@
               2
             ],
             "checksum_3cons": "ויש"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5676-01-s03-01",
+            "cit-vayeshev-5676-01-s03-02",
+            "cit-vayeshev-5676-01-s03-03"
+          ]
         }
       ]
     },
@@ -582,7 +591,13 @@
             "yesod": 0.1094,
             "tirutz": 0.0503,
             "avodah": 0.0054
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5676-01-s04-01",
+            "cit-mem-vayeshev-5676-01-s04-01",
+            "cit-vayeshev-5676-01-s04-02",
+            "cit-vayeshev-5676-01-s04-03"
+          ]
         }
       ]
     },
@@ -820,7 +835,10 @@
             "yesod": 0.3824,
             "tirutz": 0.1177,
             "avodah": 0.0274
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5676-01-s05-01"
+          ]
         },
         {
           "step_id": "p5-m3",
@@ -852,7 +870,11 @@
             "tirutz": 0.0985,
             "avodah": 0.0276
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5676-01-s05-02",
+            "cit-vayeshev-5676-01-s05-03"
+          ]
         },
         {
           "step_id": "p5-m4",
@@ -915,7 +937,30 @@
             "tirutz": 0.1072,
             "avodah": 0.0286
           },
-          "resolves_step_id": "p5-m4"
+          "resolves_step_id": "p5-m4",
+          "linked_citation_ids": [
+            "cit-vayeshev-5676-01-s05-04"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5676-01-s05-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (פנימיות וחיצוניות)",
+          "explanation_he": "הבחנה בין המהות העמוקה והכוונה האמיתית (פנימיות) לבין המעטפת הגלויה, ההרגל או הפעולה השטחית (חיצוניות).",
+          "root_ref": "Berakhot 28a",
+          "root_display_he": "ברכות כח ע״א",
+          "musag_id": "penimiyut"
+        },
+        {
+          "note_id": "bn-vayeshev-5676-01-s05-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (כוונה)",
+          "explanation_he": "כיוון הלב והדעת במצוה או בתפילה אל תכליתה האמיתית — עמידה נוכחת לפני ה׳ ולא עשייה מכנית.",
+          "root_ref": "Rosh Hashanah 28a",
+          "root_display_he": "ראש השנה כח ע״א",
+          "musag_id": "kavanah"
         }
       ]
     },
@@ -1272,7 +1317,22 @@
             "tirutz": 0.2817,
             "avodah": 0.0325
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_parallel_ids": [
+            "par-vayeshev-5676-01-03",
+            "par-vayeshev-5676-01-05"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5676-01-s06-01",
+            "cit-vayeshev-5676-01-s06-02",
+            "cit-vayeshev-5676-01-s06-04"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5676-01-s06-det01"
+          ],
+          "sugya_dossier_ids": [
+            "dos-dfda5de6dd"
+          ]
         },
         {
           "step_id": "p6-m2",
@@ -1335,7 +1395,16 @@
             "tirutz": 0.4237,
             "avodah": 0.0359
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_parallel_ids": [
+            "par-vayeshev-5676-01-04"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5676-01-s06-06"
+          ],
+          "sugya_dossier_ids": [
+            "dos-dfda5de6dd"
+          ]
         },
         {
           "step_id": "p6-m4",
@@ -1367,7 +1436,11 @@
             "tirutz": 0.4774,
             "avodah": 0.0509
           },
-          "resolves_step_id": "p6-m2"
+          "resolves_step_id": "p6-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5676-01-s06-07",
+            "cit-vayeshev-5676-01-s06-08"
+          ]
         },
         {
           "step_id": "p6-m5",
@@ -1749,7 +1822,14 @@
             "tirutz": 0.358,
             "avodah": 0.0431
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_parallel_ids": [
+            "par-vayeshev-5676-01-01"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-vayeshev-5676-01-s07-01",
+            "cit-vayeshev-5676-01-s07-01"
+          ]
         },
         {
           "step_id": "p7-m2",
@@ -1813,7 +1893,13 @@
             "tirutz": 0.5395,
             "avodah": 0.0281
           },
-          "resolves_step_id": "p5-m4"
+          "resolves_step_id": "p5-m4",
+          "linked_citation_ids": [
+            "cit-vayeshev-5676-01-s07-03"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5676-01-s07-1050"
+          ]
         },
         {
           "step_id": "p7-m4",
@@ -1845,7 +1931,10 @@
             "tirutz": 0.541,
             "avodah": 0.0336
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5676-01-s07-04"
+          ]
         },
         {
           "step_id": "p7-m5",
@@ -1878,6 +1967,24 @@
             "avodah": 0.0478
           },
           "resolves_step_id": "p4-m1"
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5676-01-s07-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (גאולה)",
+          "explanation_he": "יציאה ממיצר, שעבוד והסתר אל חירות רוחנית וגילוי אמת — הן ברמה האישית בכל יום והן ברמה הלאומית-היסטורית.",
+          "root_ref": "Psalms 69:19",
+          "root_display_he": "תהלים סט, יט",
+          "musag_id": "geulah"
+        },
+        {
+          "note_id": "bn-vayeshev-5676-01-s07-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: יסוד יעקב ועשו כנשמה וגוף ותפקיד דחיית הרע מהחיצוניות",
+          "target_seg_index": 5
         }
       ]
     },
@@ -2146,7 +2253,13 @@
             "tirutz": 0.2315,
             "avodah": 0.0604
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_parallel_ids": [
+            "par-pp-vayeshev-5676-01-s08-eglei-tal-borer-weekda"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5676-01-s08-01"
+          ]
         },
         {
           "step_id": "p8-m2",
@@ -2178,7 +2291,11 @@
             "tirutz": 0.5533,
             "avodah": 0.1453
           },
-          "resolves_step_id": "p5-m4"
+          "resolves_step_id": "p5-m4",
+          "linked_citation_ids": [
+            "cit-vayeshev-5676-01-s08-02",
+            "cit-vayeshev-5676-01-s08-03"
+          ]
         },
         {
           "step_id": "p8-m3",
@@ -2210,7 +2327,11 @@
             "tirutz": 0.3864,
             "avodah": 0.2628
           },
-          "resolves_step_id": "p5-m2"
+          "resolves_step_id": "p5-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5676-01-s08-05",
+            "cit-vayeshev-5676-01-s08-04"
+          ]
         },
         {
           "step_id": "p8-m4",
@@ -2242,7 +2363,14 @@
             "tirutz": 0.3789,
             "avodah": 0.2606
           },
-          "resolves_step_id": "p5-m4"
+          "resolves_step_id": "p5-m4",
+          "linked_citation_ids": [
+            "cit-vayeshev-5676-01-s08-06",
+            "cit-vayeshev-5676-01-s08-07"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5676-01-s08-1385"
+          ]
         },
         {
           "step_id": "p8-m5",
@@ -2274,7 +2402,37 @@
             "tirutz": 0.3786,
             "avodah": 0.2436
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5676-01-s08-11"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5676-01-s08-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (בירור)",
+          "explanation_he": "הפרדת האמת מהדמיון והטוב מהפסולת במחשבה, במידות ובעולם, עד שהקדושה מתגלה בבהירות.",
+          "root_ref": "Shabbat 74a",
+          "root_display_he": "שבת עד ע״א",
+          "musag_id": "berur"
+        },
+        {
+          "note_id": "bn-vayeshev-5676-01-s08-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
+        },
+        {
+          "note_id": "bn-vayeshev-5676-01-s08-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ז׳: יישוב לשון המדרש והסבר תפקידו של יעקב בירידה למצרים",
+          "target_seg_index": 7
         }
       ]
     },
@@ -2389,7 +2547,25 @@
             "tirutz": 0.7435,
             "avodah": 0.1354
           },
-          "resolves_step_id": "p5-m4"
+          "resolves_step_id": "p5-m4",
+          "linked_citation_ids": [
+            "cit-vayeshev-5676-01-s09-01",
+            "cit-vayeshev-5676-01-s09-02",
+            "cit-vayeshev-5676-01-s09-03",
+            "cit-vayeshev-5676-01-s09-04"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5676-01-s09-654"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5676-01-s09-knal",
+          "kind": "knal_premise",
+          "anchor_he": "וכנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ח׳: הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
+          "target_seg_index": 8
         }
       ]
     },
@@ -2536,9 +2712,24 @@
             "mashal": 0.0124,
             "yesod": 0.0178,
             "tirutz": 0.7207,
-            "avodah": 0.2318
+            "avodah": 0.2319
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5676-01-s10-03"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5676-01-s10-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5676-01-s10-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ח׳: הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
+          "target_seg_index": 8
         }
       ]
     }
@@ -2669,7 +2860,8 @@
       ],
       "angle_id": "ang-461725ee",
       "angle_label_he": "מדרש רבי לוי במשל הנפח והזהבי כנגד עשו ואלופיו",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וּבֵ֤ית עֵשָׂו֙ לְקַ֔שׁ וְדָלְק֥וּ בָהֶ֖ם וַאֲכָל֑וּם וְלֹֽא־יִֽהְיֶ֤ה שָׂרִיד֙ לְבֵ֣ית עֵשָׂ֔ו כִּ֥י יְהֹוָ֖ה"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s03-01",
@@ -3013,7 +3205,8 @@
           61,
           72
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s04-02",
@@ -3185,7 +3378,8 @@
           235
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "בורות שיחין ומערות של מים כדי לשתות הן ומקניהן והכן להם דרכים אם תעשה כן תזכה ותירש ותנחל ותבא לעולם הבא אבל הוא לא"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s05-02",
@@ -3415,7 +3609,8 @@
       ],
       "angle_id": "ang-9883ada6",
       "angle_label_he": "התמיהה בשתיית השבטים ושאלת שמירת השבת ביעקב בחוץ לארץ",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "עִ֣יר שְׁכֶ֗ם אֲשֶׁר֙ בְּאֶ֣רֶץ כְּנַ֔עַן בְּבֹא֖וֹ מִפַּדַּ֣ן אֲרָ֑ם וַיִּ֖חַן אֶת־פְּנֵ֥י הָעִֽיר׃"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s06-02",
@@ -4152,7 +4347,7 @@
       "source_license_url": "https://www.sefaria.org/Ramban_on_Leviticus_17.7.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Leviticus_17.7.1",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s08-03",
@@ -4205,7 +4400,7 @@
       "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_100.8",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_100.8",
-      "apparatus_tier": "makor",
+      "apparatus_tier": "remez",
       "source_text_available": true,
       "angle_id": "ang-818adb55",
       "angle_label_he": "תמיהה על דברי האחים ליוסף והסבר הגלות כפיזור הדעות והלבבות"
@@ -4609,7 +4804,7 @@
       "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_84.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.5",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5676-01-s09-02",
@@ -4880,7 +5075,15 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_2.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_2.3",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "shared_kushya_he": "מדוע המשיל המדרש את יעקב לנפח ברזל הגרוע מזהבי שנמשל אליו יוסף, ומדוע בתנחומא תלה את שריפת עשו בגץ יוסף לבדו?",
+      "divergent_terutz_he": "ה'שפת אמת' מבאר בדרך הפוכה את סדר המדרגות במדרש: 'יושבים בשלווה' היינו שהצדיקים דבקים תחילה בשורשם העליון למעלה מן הטבע בלא שום נגיעה בעולם",
+      "blueprint_step_ids": [
+        "p7-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5676-01-03",
@@ -4917,7 +5120,14 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayishlach_6.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayishlach_6.3",
-      "guiding_question_he": "כיצד מתבארת הפיכת גופו של יעקב לדרגת נשמה ומדוע תבעה זאת הנהגת השם להוסיף שליחות גם אחר שלימותו?"
+      "guiding_question_he": "כיצד מתבארת הפיכת גופו של יעקב לדרגת נשמה ומדוע תבעה זאת הנהגת השם להוסיף שליחות גם אחר שלימותו?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p6-m1"
+      ],
+      "sugya_dossier_id": "dos-dfda5de6dd"
     },
     {
       "parallel_id": "par-vayeshev-5676-01-04",
@@ -4954,7 +5164,14 @@
       "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Vayikra_5.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Vayikra_5.2",
-      "one_line_note_he": "עיין בפרי צדיק ויקרא המיישב אף הוא בין מנוחת עולם הבא לתביעה שתלמידי חכמים אינם במנוחה."
+      "one_line_note_he": "עיין בפרי צדיק ויקרא המיישב אף הוא בין מנוחת עולם הבא לתביעה שתלמידי חכמים אינם במנוחה.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p6-m3"
+      ],
+      "sugya_dossier_id": "dos-dfda5de6dd"
     },
     {
       "parallel_id": "par-vayeshev-5676-01-05",
@@ -4990,7 +5207,57 @@
       "source_license_url": "https://www.sefaria.org/Shenei_Luchot_HaBerit,_Aseret_HaDibrot,_Chullin,_Ner_Mitzva_10",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shenei_Luchot_HaBerit,_Aseret_HaDibrot,_Chullin,_Ner_Mitzva_10",
-      "one_line_note_he": "עיין בשל״ה הקדוש שמקביל שלם בגופו ממונו ותורתו לשלש מידות ואהבת ולמצוות הסובבות את האדם."
+      "one_line_note_he": "עיין בשל״ה הקדוש שמקביל שלם בגופו ממונו ותורתו לשלש מידות ואהבת ולמצוות הסובבות את האדם.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p6-m1"
+      ],
+      "sugya_dossier_id": "dos-dfda5de6dd"
+    },
+    {
+      "parallel_id": "par-pp-vayeshev-5676-01-s08-eglei-tal-borer-weekda",
+      "tier": "iyun",
+      "seg_index": 8,
+      "dibur_hamatchil_he": "והנה בענין יוסף ואחיו כבר",
+      "target_work": {
+        "sefer_he": "אגלי טל",
+        "author_he": "רבי אברהם בורנשטיין מסוכטשוב (בעל האבני נזר)",
+        "intellectual_stream": "sochatchov_avnei_nezer",
+        "stream_label_he": "בית סוכטשוב – אבני נזר",
+        "reliability": "primary",
+        "court_id": "sochatchov"
+      },
+      "display_ref_he": "אגלי טל, מלאכת בורר סעיף א׳",
+      "sefaria_ref": "Otzaria:אגלי טל#12",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "גדר מלאכת בורר בשבת הוא הפרדת הפסולת מתוך האוכל במקום תערובת, מה שאין כן כאשר האוכל מובדל מעצמו ואין הפסולת מעורבת בעצם החפצא.",
+      "relationship_type": "halachic_bridge",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "maamar",
+      "footnote_he": "גשר הלכתי–חסידי מבית אבא: השם משמואל בונה את מהלך עבודת הבירורים של ששת ימי המעשה מול מנוחת השבת על גדר בעל האגלי טל במלאכת בורר – בחול שייכת הפרדת תערובת טוב ורע, ואילו בשבת מתגלה הקדושה בטהרתה בלא תערובת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayeshev-5676-01-s08-eglei-tal-borer-weekda",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "יסוד בעל האגלי טל בגדר מלאכת בורר כתשתית לעבודת הבירורים בחול מול טהרת השבת."
+      },
+      "source_url": "https://github.com/Sivan22/otzaria-library",
+      "guiding_question_he": "כיצד משתקף גדר מלאכת בורר באגלי טל בחילוק החסידי שבין עבודת הבירורים בימי החול לקדושת השבת?",
+      "one_line_note_he": "יסוד בעל האגלי טל בגדר מלאכת בורר כתשתית לעבודת הבירורים בחול מול טהרת השבת.",
+      "blueprint_step_ids": [
+        "p8-m1"
+      ]
     }
   ],
   "theme_memberships": [
@@ -5023,6 +5290,147 @@
       "confidence": 0.97,
       "target_maamar_id": "vayeshev-5674-04",
       "target_seg_index": 1
+    },
+    {
+      "self_ref_id": "sref-knal-vayeshev-5676-01-s07-1050",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 1050,
+        "char_end": 1054,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 8:5",
+      "target_maamar_id": "vayeshev-5676-01",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.8.1-10",
+      "target_excerpt_he": "ונראה דהנה ידוע שיעקב הוא פנימי ועשו חיצוני ושניהם נולדו בבטן אחת, כי הכוונה הי' שעשו יהי' טפל ליעקב ושניהם יהי' כמו איש אחד שיש בו פנימיות וחיצוניות, הנשמה והגוף, שהגוף צריך להיות נמשך",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.847,
+      "target_step_he": "יסוד יעקב ועשו כנשמה וגוף ותפקיד דחיית הרע מהחיצוניות",
+      "target_summary_he": "יסוד יעקב ועשו כנשמה וגוף ותפקיד דחיית הרע מהחיצוניות"
+    },
+    {
+      "self_ref_id": "sref-knal-vayeshev-5676-01-s08-1385",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 1385,
+        "char_end": 1389,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 8:7",
+      "target_maamar_id": "vayeshev-5676-01",
+      "target_seg_index": 7,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ז׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.8.1-10",
+      "target_excerpt_he": "ובמה שאמרנו שהא דביקש יעקב לישב בשלוה הוא כמו ישיבת עוה\"ב יתיישב לנו דקדוק דברי המדרש בשעה שהצדיקים יושבים שלוה ומבקשים לישב בשלוה ליכתב אידי ואידי שלוה או אידי ואידי בשלוה, ולפי דברינו",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.787,
+      "target_step_he": "יישוב לשון המדרש והסבר תפקידו של יעקב בירידה למצרים",
+      "target_summary_he": "יישוב לשון המדרש והסבר תפקידו של יעקב בירידה למצרים"
+    },
+    {
+      "self_ref_id": "sref-knal-vayeshev-5676-01-s09-654",
+      "seg_index": 9,
+      "source_anchor": {
+        "char_start": 654,
+        "char_end": 659,
+        "exact_text": "וכנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 8:8",
+      "target_maamar_id": "vayeshev-5676-01",
+      "target_seg_index": 8,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ח׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.8.1-10",
+      "target_excerpt_he": "והנה בענין יוסף ואחיו כבר אמרנו שהם כדמיון שבת וששת ימי המעשה, שיוסף הי' כדמיון שבת שמפני קדושת שבת כלהו ערקין ואתעברו לנוקבא דתהומא רבה, כן בדוגמא זו הי' יוסף שמחמת קדושתו שהגביר כח",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.65,
+      "target_step_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
+      "target_summary_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
+    },
+    {
+      "self_ref_id": "sref-knal-vayeshev-5676-01-s10-0",
+      "seg_index": 10,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 8:8",
+      "target_maamar_id": "vayeshev-5676-01",
+      "target_seg_index": 8,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ח׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.8.1-10",
+      "target_excerpt_he": "והנה בענין יוסף ואחיו כבר אמרנו שהם כדמיון שבת וששת ימי המעשה, שיוסף הי' כדמיון שבת שמפני קדושת שבת כלהו ערקין ואתעברו לנוקבא דתהומא רבה, כן בדוגמא זו הי' יוסף שמחמת קדושתו שהגביר כח",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
+      "target_summary_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5676-01-s06",
+      "seg_index": 6,
+      "blueprint_step_id": "p6-m1",
+      "dibur_hamatchil_he": "והנה ביעקב כתיב ויבא יעקב",
+      "title_he": "שלוות יעקב כעולם הבא ותפיסת חז״ל כי עדיין נדרש לתקן",
+      "synthesis_he": "בראשית רבה ע״ט:ה׳: שלוות יעקב כעולם הבא ותפיסת חז״ל כי עדיין נדרש לתקן · עץ יוסף: מבאר שמהלשון הסתמית למדים ארבעה מיני שלימות שהם עיקר הצלחת האדם · שני לוחות הברית, עשרת הדברות, מסכת חולין, נר מצוה י׳: עיין בשל״ה הקדוש שמקביל שלם בגופו ממונו ותורתו לשלש מידות ואהבת ולמצוות הסובבות את האדם. · שפת אמת, בראשית, וישלח תרל\"ו: השפת אמת בפרשת וישלח מבאר שאף שמצד הנשמה גדול האדם מן המלאך, מכל מקום גופו חומרי ופחות מגוף",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה ע״ט:ה׳",
+          "sefaria_ref": "Bereshit Rabbah 79:5",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_79.5",
+          "excerpt_he": "וַיָּבֹא יַעֲקֹב שָׁלֵם, שָׁלֵם בְּגוּפוֹ, לְפִי שֶׁכָּתוּב (בראשית לב, לב): וְהוּא צֹלֵעַ עַל יְרֵכוֹ, בְּרַם הָכָא שָׁלֵם בְּגוּפוֹ. שָׁלֵם",
+          "note_he": "שלוות יעקב כעולם הבא ותפיסת חז״ל כי עדיין נדרש לתקן"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף",
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 79:5:1",
+          "excerpt_he": "שלם בגופו דריש שלם שלימות כדלעיל סימן א'. ומדכתיב סתם דריש כל מילי. בגוף וממון ובנים ולימוד. ועוד כי לא יקרא שלם אלא בארבעתם שהם עיקר הצלחות",
+          "note_he": "מבאר שמהלשון הסתמית למדים ארבעה מיני שלימות שהם עיקר הצלחת האדם"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שני לוחות הברית, עשרת הדברות, מסכת חולין, נר מצוה י׳",
+          "sefaria_ref": "Shenei Luchot HaBerit, Aseret HaDibrot, Chullin, Ner Mitzva 10",
+          "source_url": "https://www.sefaria.org/Shenei_Luchot_HaBerit%2C_Aseret_HaDibrot%2C_Chullin%2C_Ner_Mitzva_10",
+          "excerpt_he": "...ושלימות הגוף, ושלימות הנפש, אשר עליהם אמרו רז\"ל (ב\"ר עט, ה) ויבא יעקב שלם (בראשית לג, יח), שלם בגופו, שלם בממונו, שלם בתורתו. התפילין הם לבוש הנפש והשכל",
+          "note_he": "עיין בשל״ה הקדוש שמקביל שלם בגופו ממונו ותורתו לשלש מידות ואהבת ולמצוות הסובבות את האדם."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, וישלח תרל\"ו",
+          "sefaria_ref": "Sefat Emet, Genesis, Vayishlach 6:3",
+          "source_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayishlach_6.3",
+          "excerpt_he": "...ולכן גם בחומר גופו הי' יכול להלחם עם המלאך. וז\"ש לא יקרא שמך עוד יעקב. פי' שגם הגוף שמכונה בשם יעקב. איננו אצלו בבחי' גוף ונהפך לרוחניות כמו הנשמה. וז\"ש",
+          "note_he": "השפת אמת בפרשת וישלח מבאר שאף שמצד הנשמה גדול האדם מן המלאך, מכל מקום גופו חומרי ופחות מגוף המלאך, ויעקב אבינו תיקן וזיכך את גופו עד שנעשה מרכבה ונהפך לרוחניות כנשמה ובכך"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "פרי צדיק, ויקרא ה׳:ב׳",
+          "sefaria_ref": "Peri Tzadik, Vayikra 5:2",
+          "source_url": "https://www.sefaria.org/Peri_Tzadik%2C_Vayikra_5.2",
+          "excerpt_he": "...ימינא ימין שפשוטה במצות וזהו מלא חפנים עמל בעולם הזה. וכף נחת א' הוא שעה א' של קורת רוח בעולם הבא דאיתא (ברכות יז.) צדיקים יושבין כו' ונהנין מזיו השכינה",
+          "note_he": "עיין בפרי צדיק ויקרא המיישב אף הוא בין מנוחת עולם הבא לתביעה שתלמידי חכמים אינם במנוחה."
+        }
+      ],
+      "sugya_dossier_id": "dos-dfda5de6dd"
     }
   ]
 }

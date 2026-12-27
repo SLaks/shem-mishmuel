@@ -292,7 +292,18 @@
             "yesod": 0.0891,
             "tirutz": 0.0742,
             "avodah": 0.0202
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5672-03-03",
+            "par-chanukah-5672-03-05"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5672-03-s02-01",
+            "cit-cue-chanukah-5672-03-s02-006"
+          ],
+          "sugya_dossier_ids": [
+            "dos-edcd82dff1"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -355,7 +366,11 @@
             "tirutz": 0.1811,
             "avodah": 0.0305
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5672-03-s02-03",
+            "cit-chanukah-5672-03-s02-04"
+          ]
         },
         {
           "step_id": "p2-m4",
@@ -387,7 +402,10 @@
             "tirutz": 0.1946,
             "avodah": 0.0366
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5672-03-s02-05"
+          ]
         },
         {
           "step_id": "p2-m5",
@@ -556,7 +574,20 @@
             "yesod": 0.2104,
             "tirutz": 0.2153,
             "avodah": 0.05
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5672-03-01",
+            "par-chanukah-5672-03-04"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5672-03-s03-02",
+            "cit-chanukah-5672-03-s03-01",
+            "cit-chanukah-5672-03-s03-04",
+            "cit-cue-chanukah-5672-03-s03-004"
+          ],
+          "sugya_dossier_ids": [
+            "dos-bf1c033d93"
+          ]
         }
       ]
     },
@@ -758,7 +789,11 @@
             "tirutz": 0.5712,
             "avodah": 0.0292
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5672-03-s04-01",
+            "cit-chanukah-5672-03-s04-02"
+          ]
         },
         {
           "step_id": "p4-m2",
@@ -790,7 +825,11 @@
             "tirutz": 0.7372,
             "avodah": 0.1441
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5672-03-s04-03",
+            "cit-mem-chanukah-5672-03-s04-01"
+          ]
         },
         {
           "step_id": "p4-m3",
@@ -822,7 +861,22 @@
             "tirutz": 0.5284,
             "avodah": 0.3293
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5672-03-s04-04",
+            "cit-chanukah-5672-03-s04-05"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5672-03-s04-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
         }
       ]
     }
@@ -1605,7 +1659,8 @@
           523,
           543
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5672-03-s04-04",
@@ -1756,7 +1811,14 @@
       "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_1.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_1.2",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ],
+      "sugya_dossier_id": "dos-bf1c033d93"
     },
     {
       "parallel_id": "par-chanukah-5672-03-03",
@@ -1794,7 +1856,15 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_62",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_62",
-      "guiding_question_he": "במה דומים ובמה שונים שני תירוציו של השם משמואל לקושיית הבית יוסף – מצד הפשטת ששת קצוות הגשם כאן ומצד מספר שמונה שבמאמר חנוכה תר\"פ?"
+      "guiding_question_he": "במה דומים ובמה שונים שני תירוציו של השם משמואל לקושיית הבית יוסף – מצד הפשטת ששת קצוות הגשם כאן ומצד מספר שמונה שבמאמר חנוכה תר\"פ?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-edcd82dff1"
     },
     {
       "parallel_id": "par-chanukah-5672-03-04",
@@ -1830,7 +1900,14 @@
       "source_license_url": "https://www.sefaria.org/Derekh_Chayyim_4.13.25",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Derekh_Chayyim_4.13.25",
-      "one_line_note_he": "המהר\"ל בדרך חיים דן באותה הלכה עצמה שהביא הרמב\"ן בפרשת ויחי מן הירושלמי שאין מושחים מלכים כהנים ואין לצרף כתר כהונה לכתר מלכות, ושואל מדוע אכן נמנע איחוד הכתרים."
+      "one_line_note_he": "המהר\"ל בדרך חיים דן באותה הלכה עצמה שהביא הרמב\"ן בפרשת ויחי מן הירושלמי שאין מושחים מלכים כהנים ואין לצרף כתר כהונה לכתר מלכות, ושואל מדוע אכן נמנע איחוד הכתרים.",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ],
+      "sugya_dossier_id": "dos-bf1c033d93"
     },
     {
       "parallel_id": "par-chanukah-5672-03-05",
@@ -1866,7 +1943,14 @@
       "source_license_url": "https://www.sefaria.org/Rashi_on_Numbers_21.8.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Numbers_21.8.1",
-      "one_line_note_he": "ראו בפירוש רש\"י על לשון נס המורה על גובה והתנשאות למעלה מן הרגיל."
+      "one_line_note_he": "ראו בפירוש רש\"י על לשון נס המורה על גובה והתנשאות למעלה מן הרגיל.",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-edcd82dff1"
     }
   ],
   "theme_memberships": [],
@@ -1883,6 +1967,67 @@
           "anchor_text_he": "בית יוסף או״ח סי׳ תר״ע; ר״ן שבת כ״ב ע״ב; רמב״ן בראשית מ״ט:י׳"
         }
       ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5672-03-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "ולא הי' בו להדליק אלא",
+      "title_he": "תירוץ קושית הבית יוסף בהפשטת גבולי הגשם משמן הנס כל שמונה",
+      "synthesis_he": "רש\"י על במדבר כ״א:ח׳:א׳: ראו בפירוש רש\"י על לשון נס המורה על גובה והתנשאות למעלה מן הרגיל. · שם משמואל, חנוכה תר\"פ: שני המאמרים מיישבים את קושיית הבית יוסף על שמונת ימי חנוכה בכך שכולם היו בגדר נס שלמעלה מהטבע",
+      "steps": [
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "רש\"י על במדבר כ״א:ח׳:א׳",
+          "sefaria_ref": "Rashi on Numbers 21:8:1",
+          "source_url": "https://www.sefaria.org/Rashi_on_Numbers_21.8.1",
+          "excerpt_he": "על נס. עַל כְּלוֹנָס, שֶׁקּוֹרִין פירק\"א בְּלַעַז, וְכֵן \"וְכַנֵּס עַל הַגִּבְעָה\" (ישעיהו ל'), \"אָרִים נִסִּי\" (שם מ\"ט), \"שְׂאוּ נֵס\" (שם י\"ג); וּלְפִי",
+          "note_he": "ראו בפירוש רש\"י על לשון נס המורה על גובה והתנשאות למעלה מן הרגיל."
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, חנוכה תר\"פ",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 62",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_62",
+          "excerpt_he": "...וע\"כ נתעורר בקרב החשמונאים כח עצום למעלה מן הטבע, והלכו חשמונאי וד' בניו והתגרו מלחמה בעם רב כחול הים גבורים ועצומים מזויינים בכל כלי מלחמה, כי בער בלבם",
+          "note_he": "שני המאמרים מיישבים את קושיית הבית יוסף על שמונת ימי חנוכה בכך שכולם היו בגדר נס שלמעלה מהטבע: כאן מבואר שהשמן התעלה מעל גבולי הגשם והכמות של ששת הקצוות ולכן כל שמונת"
+        }
+      ],
+      "sugya_dossier_id": "dos-edcd82dff1",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: חנוכה תרע\"ב אות ב׳"
+    },
+    {
+      "thread_id": "thr-chanukah-5672-03-s03",
+      "seg_index": 3,
+      "blueprint_step_id": "p3-m1",
+      "dibur_hamatchil_he": "ובדברים אלו יש לישב קושיא",
+      "title_he": "קושית הרמב\"ן כיצד מלכו החשמונאים הצדיקים כנגד לא יסור שבט מיהודה",
+      "synthesis_he": "דרך חיים ד׳:י״ג:כ״ה: המהר\"ל בדרך חיים דן באותה הלכה עצמה שהביא הרמב\"ן בפרשת ויחי מן הירושלמי שאין מושחים מלכים כהנים · פרי צדיק, חנוכה א׳:ב׳: רבי צדוק הכהן מלובלין מעורר בדיוק את תמיהות ה'שם משמואל' על דברי הרמב\"ן בויחי (לשון הגמרא",
+      "steps": [
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "דרך חיים ד׳:י״ג:כ״ה",
+          "sefaria_ref": "Derekh Chayyim 4:13:25",
+          "source_url": "https://www.sefaria.org/Derekh_Chayyim_4.13.25",
+          "excerpt_he": "ויש לך להבין דברים גדולים, כי שתים מאלו ג' כתרים אין ראוי שיהיו נמצאים ביחד, והוא כתר כהונה וכתר מלכות. וכך הוא בירושלמי (הוריות פ\"ג ה\"ה), והביאו הרמב\"ן",
+          "note_he": "המהר\"ל בדרך חיים דן באותה הלכה עצמה שהביא הרמב\"ן בפרשת ויחי מן הירושלמי שאין מושחים מלכים כהנים ואין לצרף כתר כהונה לכתר מלכות, ושואל מדוע אכן נמנע איחוד הכתרים."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "פרי צדיק, חנוכה א׳:ב׳",
+          "sefaria_ref": "Peri Tzadik, Chanukah 1:2",
+          "source_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_1.2",
+          "excerpt_he": "והנה בגמ' הלשון וכשגברה בית מלכות חשמונאי ונצחום כו' ואז לא היו מלכים רק אח\"כ זרע זרעם לקחו להם שם מלוכה. והרמב\"ן (פ' ויחי) כתב שמפני זה נענשו החשמונאים אף",
+          "note_he": "רבי צדוק הכהן מלובלין מעורר בדיוק את תמיהות ה'שם משמואל' על דברי הרמב\"ן בויחי (לשון הגמרא 'מלכות בית חשמונאי' והסכמת כל ישראל והסנהדרין), ואף הוא מביא ראיה ממלכות משה"
+        }
+      ],
+      "sugya_dossier_id": "dos-bf1c033d93"
     }
   ]
 }

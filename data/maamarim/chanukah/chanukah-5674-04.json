@@ -312,7 +312,14 @@
             "yesod": 0.0477,
             "tirutz": 0.0397,
             "avodah": 0.0215
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5674-04-03"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5674-04-s02-01",
+            "cit-chanukah-5674-04-s02-06"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -343,7 +350,10 @@
             "yesod": 0.0952,
             "tirutz": 0.0494,
             "avodah": 0.0122
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5674-04-s02-14"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -374,7 +384,11 @@
             "yesod": 0.1268,
             "tirutz": 0.0741,
             "avodah": 0.0143
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5674-04-s02-11",
+            "cit-chanukah-5674-04-s02-12"
+          ]
         },
         {
           "step_id": "p2-m4",
@@ -399,12 +413,12 @@
             "checksum_3cons": "עוד"
           },
           "role_marginals": {
-            "opening": 0.0943,
-            "kushya": 0.6406,
+            "opening": 0.0942,
+            "kushya": 0.6407,
             "mashal": 0.0527,
             "yesod": 0.1173,
             "tirutz": 0.0811,
-            "avodah": 0.014
+            "avodah": 0.0139
           }
         }
       ]
@@ -515,13 +529,20 @@
             "checksum_3cons": "ונר"
           },
           "role_marginals": {
-            "opening": 0.0041,
-            "kushya": 0.887,
-            "mashal": 0.0306,
-            "yesod": 0.0555,
+            "opening": 0.0023,
+            "kushya": 0.8885,
+            "mashal": 0.0307,
+            "yesod": 0.0556,
             "tirutz": 0.018,
-            "avodah": 0.0048
-          }
+            "avodah": 0.0049
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5674-04-02"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5674-04-s03-02",
+            "cit-chanukah-5674-04-s03-03"
+          ]
         }
       ]
     },
@@ -742,9 +763,9 @@
           },
           "role_marginals": {
             "opening": 0.0075,
-            "kushya": 0.3066,
-            "mashal": 0.1172,
-            "yesod": 0.5001,
+            "kushya": 0.3061,
+            "mashal": 0.1173,
+            "yesod": 0.5005,
             "tirutz": 0.0588,
             "avodah": 0.0098
           },
@@ -776,11 +797,14 @@
             "opening": 0.0127,
             "kushya": 0.3055,
             "mashal": 0.0961,
-            "yesod": 0.4489,
-            "tirutz": 0.112,
-            "avodah": 0.0248
+            "yesod": 0.4488,
+            "tirutz": 0.1121,
+            "avodah": 0.0249
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-cue-chanukah-5674-04-s04-013"
+          ]
         },
         {
           "step_id": "p4-m3",
@@ -808,10 +832,13 @@
             "opening": 0.0042,
             "kushya": 0.6554,
             "mashal": 0.0552,
-            "yesod": 0.2215,
+            "yesod": 0.2214,
             "tirutz": 0.0478,
             "avodah": 0.0158
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5674-04-s04-02"
+          ]
         },
         {
           "step_id": "p4-m4",
@@ -843,7 +870,11 @@
             "tirutz": 0.0727,
             "avodah": 0.0194
           },
-          "resolves_step_id": "p4-m3"
+          "resolves_step_id": "p4-m3",
+          "linked_citation_ids": [
+            "cit-chanukah-5674-04-s04-04",
+            "cit-cue-chanukah-5674-04-s04-014"
+          ]
         },
         {
           "step_id": "p4-m5",
@@ -1060,7 +1091,13 @@
             "tirutz": 0.4167,
             "avodah": 0.0751
           },
-          "resolves_step_id": "p4-m3"
+          "resolves_step_id": "p4-m3",
+          "linked_parallel_ids": [
+            "par-chanukah-5674-04-04"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5674-04-s05-0"
+          ]
         },
         {
           "step_id": "p5-m2",
@@ -1123,7 +1160,10 @@
             "yesod": 0.0541,
             "tirutz": 0.1497,
             "avodah": 0.0107
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5674-04-s05-01"
+          ]
         },
         {
           "step_id": "p5-m4",
@@ -1187,7 +1227,22 @@
             "tirutz": 0.6948,
             "avodah": 0.0333
           },
-          "resolves_step_id": "p2-m3"
+          "resolves_step_id": "p2-m3",
+          "linked_citation_ids": [
+            "cit-chanukah-5674-04-s05-06"
+          ],
+          "linked_self_ref_ids": [
+            "sref-chanukah-5674-04-s05-052"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5674-04-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: הגדרת בזיון המצוה כהפחתתה ממעלת הקדושה והלימוד הכללי מכיסוי הדם",
+          "target_seg_index": 4
         }
       ]
     },
@@ -1277,13 +1332,30 @@
           },
           "role_marginals": {
             "opening": 0.0043,
-            "kushya": 0.1939,
+            "kushya": 0.1938,
             "mashal": 0.0531,
             "yesod": 0.1448,
             "tirutz": 0.5141,
             "avodah": 0.0898
           },
-          "resolves_step_id": "p4-m3"
+          "resolves_step_id": "p4-m3",
+          "linked_citation_ids": [
+            "cit-chanukah-5674-04-s06-01",
+            "cit-chanukah-5674-04-s06-03"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5674-04-s06-0",
+            "sref-chanukah-5674-04-s06-053"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5674-04-s06-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: יישוב קושיות תוספות בצירוף שלושת היסודות הקצאה שם שמים וביזוי מצוה",
+          "target_seg_index": 5
         }
       ]
     },
@@ -1539,7 +1611,10 @@
             "tirutz": 0.2363,
             "avodah": 0.0578
           },
-          "resolves_step_id": "p5-m3"
+          "resolves_step_id": "p5-m3",
+          "linked_citation_ids": [
+            "cit-cue-chanukah-5674-04-s07-029"
+          ]
         },
         {
           "step_id": "p7-m3",
@@ -1571,7 +1646,10 @@
             "tirutz": 0.3131,
             "avodah": 0.0859
           },
-          "resolves_step_id": "p5-m3"
+          "resolves_step_id": "p5-m3",
+          "linked_citation_ids": [
+            "cit-chanukah-5674-04-s07-03"
+          ]
         },
         {
           "step_id": "p7-m4",
@@ -1603,7 +1681,11 @@
             "tirutz": 0.4552,
             "avodah": 0.2446
           },
-          "resolves_step_id": "p4-m3"
+          "resolves_step_id": "p4-m3",
+          "linked_citation_ids": [
+            "cit-chanukah-5674-04-s07-04",
+            "cit-chanukah-5674-04-s07-05"
+          ]
         },
         {
           "step_id": "p7-m5",
@@ -1636,6 +1718,14 @@
             "avodah": 0.2256
           },
           "resolves_step_id": "p5-m3"
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5674-04-s07-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שני מיני",
+          "explanation_he": "סימון המבנה בקטע זה: יישוב הנאת הכהן מאור המערכה והוכחה ממנה להיתר ריח באתרוג."
         }
       ]
     },
@@ -1803,7 +1893,10 @@
             "tirutz": 0.59,
             "avodah": 0.1737
           },
-          "resolves_step_id": "p5-m3"
+          "resolves_step_id": "p5-m3",
+          "linked_citation_ids": [
+            "cit-chanukah-5674-04-s08-03"
+          ]
         },
         {
           "step_id": "p8-m2",
@@ -1867,7 +1960,14 @@
             "tirutz": 0.6766,
             "avodah": 0.1903
           },
-          "resolves_step_id": "p5-m3"
+          "resolves_step_id": "p5-m3",
+          "linked_citation_ids": [
+            "cit-cue-chanukah-5674-04-s08-017",
+            "cit-chanukah-5674-04-s08-06"
+          ],
+          "linked_self_ref_ids": [
+            "sref-chanukah-5674-04-s08-055"
+          ]
         }
       ]
     },
@@ -1968,7 +2068,13 @@
             "yesod": 0.0539,
             "tirutz": 0.2871,
             "avodah": 0.5865
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5674-04-s09-01",
+            "cit-chanukah-5674-04-s09-02",
+            "cit-chanukah-5674-04-s09-03",
+            "cit-mem-chanukah-5674-04-s09-01"
+          ]
         }
       ]
     }
@@ -3558,7 +3664,15 @@
       "source_license_url": "https://www.sefaria.org/Chidushei_Chatam_Sofer_on_Shabbat_22b.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Chidushei_Chatam_Sofer_on_Shabbat_22b.2",
-      "guiding_question_he": "כיצד פותרים בעל השם משמואל והחתם סופר בדרכים הפוכות את אי הדמיון בין ספירת מעות לכיסוי הדם ברגל?"
+      "guiding_question_he": "כיצד פותרים בעל השם משמואל והחתם סופר בדרכים הפוכות את אי הדמיון בין ספירת מעות לכיסוי הדם ברגל?",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "rishonim_supercommentaries",
+      "shared_kushya_he": "כיצד מתיישבות ארבע קושיות התוספות בסוגיא: הסתירה אם נויי ועצי סוכה נאסרים משום 'ביזוי מצווה', משום 'אתקצאי למצוותה' או מהיקש 'מה",
+      "divergent_terutz_he": "בסוגיית שבת דף כב עמוד ב עומדים שני הגדולים על אותה קושיה עצמה: מדוע דימה רב יוסף ספירת מעות כנגד נר חנוכה לכיסוי דם ברגל, והלא שם מבזה את",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5674-04-03",
@@ -3594,7 +3708,13 @@
       "source_license_url": "https://www.sefaria.org/Ran_on_Megillah_8a.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ran_on_Megillah_8a.5",
-      "one_line_note_he": "הר\"ן על מסכת מגילה מצרף את שלוש הדוגמאות שבסוגיית שבת — איסור ספירת מעות כנגד נר חנוכה, איסור הסתפקות מנויי סוכה וכיסוי "
+      "one_line_note_he": "הר\"ן על מסכת מגילה מצרף את שלוש הדוגמאות שבסוגיית שבת — איסור ספירת מעות כנגד נר חנוכה, איסור הסתפקות מנויי סוכה וכיסוי ",
+      "scope": "segment",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5674-04-04",
@@ -3630,11 +3750,38 @@
       "source_license_url": "https://www.sefaria.org/Rashi_on_Sukkah_37b.4.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Sukkah_37b.4.1",
-      "one_line_note_he": "וראה ברש\"י סוכה דף לז עמוד ב שקישר במפורש בין הקצאה למצווה לבין חלות שם שמים."
+      "one_line_note_he": "וראה ברש\"י סוכה דף לז עמוד ב שקישר במפורש בין הקצאה למצווה לבין חלות שם שמים.",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p5-m1"
+      ]
     }
   ],
   "theme_memberships": [],
   "self_refs": [
+    {
+      "self_ref_id": "sref-knal-chanukah-5674-04-s05-0",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 21:4",
+      "target_maamar_id": "chanukah-5674-04",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.21",
+      "target_excerpt_he": "ונראה דהנה מקדושה אסור להנות והנהנה מהקדש מעל, ואלו הי' נר זה נר קדושה הי' אסור להנות ממנו ואף שקול מראה וריח אין בהם משום מעילה מ\"מ איסורא מיהא איכא, וא\"כ כשנהנין מנר מצוה הרי מראה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "הגדרת בזיון המצוה כהפחתתה ממעלת הקדושה והלימוד הכללי מכיסוי הדם",
+      "target_summary_he": "הגדרת בזיון המצוה כהפחתתה ממעלת הקדושה והלימוד הכללי מכיסוי הדם"
+    },
     {
       "self_ref_id": "sref-chanukah-5674-04-s05-052",
       "seg_index": 5,
@@ -3652,6 +3799,27 @@
       "confidence": 0.98,
       "target_maamar_id": "chanukah-5674-04",
       "target_seg_index": 2
+    },
+    {
+      "self_ref_id": "sref-knal-chanukah-5674-04-s06-0",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 21:5",
+      "target_maamar_id": "chanukah-5674-04",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.21",
+      "target_excerpt_he": "ולפי האמור יתיישבו כל קושיות התוס' דהנה זה ברור דהא דחל שם שמים על חפץ מצוה הוא כשהקצהו למצותו, וכשהקצהו למצותו חל שם שמים עליו, וכשחל שם שמים עליו שוב יש בו איסור ביזוי מצוה, ובמה שאין",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.8,
+      "target_step_he": "יישוב קושיות תוספות בצירוף שלושת היסודות הקצאה שם שמים וביזוי מצוה",
+      "target_summary_he": "יישוב קושיות תוספות בצירוף שלושת היסודות הקצאה שם שמים וביזוי מצוה"
     },
     {
       "self_ref_id": "sref-chanukah-5674-04-s06-053",

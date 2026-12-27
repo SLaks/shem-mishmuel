@@ -143,7 +143,13 @@
               3
             ],
             "checksum_3cons": "למה"
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vaeschanan-5676-03-01"
+          ],
+          "linked_citation_ids": [
+            "cit-vaeschanan-5676-03-01"
+          ]
         }
       ]
     },
@@ -218,7 +224,13 @@
               5
             ],
             "checksum_3cons": "למה"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-vaeschanan-5676-03-s02-048",
+            "cit-vaeschanan-5676-03-02",
+            "cit-vaeschanan-5676-03-10",
+            "cit-mem-vaeschanan-5676-03-s02-01"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -458,7 +470,15 @@
             "yesod": 0.317,
             "tirutz": 0.0897,
             "avodah": 0.0094
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vaeschanan-5676-03-02"
+          ],
+          "linked_citation_ids": [
+            "cit-vaeschanan-5676-03-03",
+            "cit-iv-vaeschanan-5676-03-s03-01",
+            "cit-vaeschanan-5676-03-14"
+          ]
         }
       ]
     },
@@ -630,7 +650,22 @@
             "tirutz": 0.1732,
             "avodah": 0.0272
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-vaeschanan-5676-03-16",
+            "cit-vag-vaeschanan-5676-03-05-005"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vaeschanan-5676-03-s05-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (דעת)",
+          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
+          "root_ref": "Tanya, Likutei Amarim 3",
+          "root_display_he": "תניא ליקוטי אמרים פרק ג",
+          "musag_id": "daat"
         }
       ]
     },
@@ -676,12 +711,24 @@
           "role_marginals": {
             "opening": 0.0063,
             "kushya": 0.108,
-            "mashal": 0.1917,
-            "yesod": 0.3638,
+            "mashal": 0.1916,
+            "yesod": 0.3637,
             "tirutz": 0.2332,
             "avodah": 0.0971
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_self_ref_ids": [
+            "sref-knal-vaeschanan-5676-03-s06-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vaeschanan-5676-03-s06-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: הבחנה בין בחינת הבריאה ליחידי סגולה לבין אותות מצרים לכלל",
+          "target_seg_index": 4
         }
       ]
     },
@@ -835,7 +882,31 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_parallel_ids": [
+            "par-vaeschanan-5676-03-03",
+            "par-vaeschanan-5676-03-05"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-vaeschanan-5676-03-s07-01",
+            "cit-cue-vaeschanan-5676-03-s07-049",
+            "cit-cue-vaeschanan-5676-03-s07-050",
+            "cit-vc-vaeschanan-5676-03-s07-01",
+            "cit-vaeschanan-5676-03-19",
+            "cit-mem-vaeschanan-5676-03-s07-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vaeschanan-5676-03-s07-432"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vaeschanan-5676-03-s07-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: הבחנה בין בחינת הבריאה ליחידי סגולה לבין אותות מצרים לכלל",
+          "target_seg_index": 4
         }
       ]
     },
@@ -929,7 +1000,10 @@
             ],
             "checksum_3cons": "ומע"
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_parallel_ids": [
+            "par-vaeschanan-5676-03-04"
+          ]
         }
       ]
     },
@@ -985,10 +1059,26 @@
             "kushya": 0.016,
             "mashal": 0.0152,
             "yesod": 0.0302,
-            "tirutz": 0.807,
-            "avodah": 0.1311
+            "tirutz": 0.8069,
+            "avodah": 0.1312
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vaeschanan-5676-03-04",
+            "cit-mem-vaeschanan-5676-03-s09-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vaeschanan-5676-03-s09-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vaeschanan-5676-03-s09-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ו׳: ייעוד הבריאה להגיע מראשית האותות אל שלמות העבודה בדעת",
+          "target_seg_index": 6
         }
       ]
     },
@@ -1201,9 +1291,17 @@
             "mashal": 0.0135,
             "yesod": 0.0538,
             "tirutz": 0.8398,
-            "avodah": 0.0771
+            "avodah": 0.0772
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-cue-vaeschanan-5676-03-s10-052",
+            "cit-mem-vaeschanan-5676-03-s10-01",
+            "cit-cue-vaeschanan-5676-03-s10-053",
+            "cit-vaeschanan-5676-03-20",
+            "cit-mem-vaeschanan-5676-03-s10-02",
+            "cit-mem-vaeschanan-5676-03-s10-03"
+          ]
         }
       ]
     },
@@ -1262,7 +1360,10 @@
             "tirutz": 0.6683,
             "avodah": 0.2251
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vaeschanan-5676-03-fts14"
+          ]
         }
       ]
     }
@@ -1334,7 +1435,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "משמעות מנוחת השבת בבריאת העולם",
           "one_line_note_he": "הרלבג מבאר שוינח פירושו שלא חידש מופתים ביום השביעי אלא הניח לעולמו כמנהגו",
-          "excerpt_he": "וינח ביום השביעי. ר\"ל שלא חדש בו דבר ע\"ד מופת על האופן שעשה בששת ימי בריאת העולם אבל נמשך המציאו' על ענינו לפי הטבע שהטביעו עליו בעת הבראו ולזה פירשו רז\"ל וינח פועל יוצא והרצון בו שהניח לעולמו:"
+          "excerpt_he": "וינח ביום השביעי. ר\"ל שלא חדש בו דבר ע\"ד מופת על האופן שעשה בששת ימי בריאת העולם אבל נמשך המציאו' על ענינו לפי הטבע שהטביעו עליו בעת הבראו ולזה פירשו רז\"ל וינח פועל יוצא והרצון בו שהניח לעולמו:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Sforno on Exodus 20:11:2",
@@ -1343,7 +1445,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "מנוחת השבת כהשלמת תכלית הבריאה",
           "one_line_note_he": "ספורנו מבאר שוינח ביום השביעי עניינו השלמת תכלית הבריאה המביאה למנוחה אמיתית",
-          "excerpt_he": "וַיָּנַח בַּיּוֹם הַשְּׁבִיעִי. שֶׁבּוֹ כְּבָר נִשְׁלַם כָּל הַצָּרִיךְ לְהָבִיא הַמְּכֻוָּן אֶל תַּכְלִית, וּבִשְׁלֵמוּת תִּהְיֶה הַמְּנוּחָה."
+          "excerpt_he": "וַיָּנַח בַּיּוֹם הַשְּׁבִיעִי. שֶׁבּוֹ כְּבָר נִשְׁלַם כָּל הַצָּרִיךְ לְהָבִיא הַמְּכֻוָּן אֶל תַּכְלִית, וּבִשְׁלֵמוּת תִּהְיֶה הַמְּנוּחָה.",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -1414,7 +1517,7 @@
           "excerpt_he": "עַל פְּנֵי תֶּרַח אָבִיו בְּאֶרֶץ מוֹלַדְתּוֹ כָּתַב רַשִׁ\"י (רש\"י על בראשית י\"א:כ\"ח) כְּדֶרֶךְ דִּבְרֵי רַבּוֹתֵינוּ (בב\"ר לח יג), תֶּרַח קָבַל עַל אַבְרָם בְּנוֹ לִפְנֵי נִמְרוֹד עַל שְׁבִירַת צְלָמָיו, וְהִשְׁלִיכָהוּ לַכִּבְשָׁן, וְהָרָן יָשַׁב וְאָמַר, אִם אַבְרָם נוֹצֵחַ אֲנִי שֶׁלּוֹ וְאִם נִמְרוֹד נוֹצֵחַ אֲנִי שֶׁלּוֹ, וּכְשֶׁנִּצַּל אַבְרָם אָמְרוּ לוֹ מִשֶּׁל מִי אַתָּה, אָמַר לָהֶם מִשֶּׁל אַבְרָם אֲנִי, הִשְׁלִיכוּהוּ לַכִּבְשָׁן וְנִשְׂרַף, וְזֶהוּ אוּר כַּשְׂדִּים...."
         }
       ],
-      "apparatus_tier": "remez",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
           63,
@@ -1677,7 +1780,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "כוח הבורא בקיום צבא השמים",
           "one_line_note_he": "מצודת דוד מבאר שמתוך רוב כוח הבורא מתקיימים צבא השמים לעולם ואיש מהם לא נעדר",
-          "excerpt_he": "מרוב אונים. בעבור רוב האון ואמצות הכח שיש לו לכן לא נעדר אחד מהם כל ימי עולם כי מתחלה עשאן שיהיו קיימין לעולם:"
+          "excerpt_he": "מרוב אונים. בעבור רוב האון ואמצות הכח שיש לו לכן לא נעדר אחד מהם כל ימי עולם כי מתחלה עשאן שיהיו קיימין לעולם:",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -1750,7 +1854,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "צימאון הנפש להיראות פני אלקים",
           "one_line_note_he": "רוממות אל מבאר את צימאון הנפש להתקרב לשם בחייה ללא חשש איחור כמלך בשר ודם",
-          "excerpt_he": "בי הלא צמאה נפשי לאלהים כו' לא למענה רק מתי אבא אני החומר ואראה פני אלהים בחיים חייתי ולהתכת התיבות יאמר כי הנה המבקש בקשה מאת מלך בשר ודם ידאג על האיחור פן ימות הוא או המלך ההוא בטרם יבא הדבר אל הפועל אמנם הנפש המבקשת התקרב אליו ית' להראות פני אלהים לא יקרנה אסון מות ומה גם המלך הקדוש שממנו יתברך בקש כי הוא אלהים חיים"
+          "excerpt_he": "בי הלא צמאה נפשי לאלהים כו' לא למענה רק מתי אבא אני החומר ואראה פני אלהים בחיים חייתי ולהתכת התיבות יאמר כי הנה המבקש בקשה מאת מלך בשר ודם ידאג על האיחור פן ימות הוא או המלך ההוא בטרם יבא הדבר אל הפועל אמנם הנפש המבקשת התקרב אליו ית' להראות פני אלהים לא יקרנה אסון מות ומה גם המלך הקדוש שממנו יתברך בקש כי הוא אלהים חיים",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -1824,7 +1929,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "התעוררות לאהבה ויראה מהתבוננות בבריאה",
           "one_line_note_he": "הגיוני עוזיאל מביא את הרמבם שההתבוננות בברואים הנפלאים מעוררת את האדם לאהבת השם וליראתו",
-          "excerpt_he": "דעת אלקים זו מביאה לידי יראת ה׳, וכן אומר הרמב״ם ז״ל: בשעה שיתבונן האדם במעשיו וברואיו הנפלאים הגדולים, ויראה מהם חכמתו שאין לה ערך ולא קץ, מיד הוא אוהב ומשבח ומפאר, ומתאוה תאוה גדולה לידע השם הגדול, כמו שאמר דוד: ״צמאה נפשי לאלקים לאל חי מתי אבוא ואראה פני אלקים״ [תהלים מב, ג]. וכשמחשב בדברים אלה עצמם – מיד הוא נרתע"
+          "excerpt_he": "דעת אלקים זו מביאה לידי יראת ה׳, וכן אומר הרמב״ם ז״ל: בשעה שיתבונן האדם במעשיו וברואיו הנפלאים הגדולים, ויראה מהם חכמתו שאין לה ערך ולא קץ, מיד הוא אוהב ומשבח ומפאר, ומתאוה תאוה גדולה לידע השם הגדול, כמו שאמר דוד: ״צמאה נפשי לאלקים לאל חי מתי אבוא ואראה פני אלקים״ [תהלים מב, ג]. וכשמחשב בדברים אלה עצמם – מיד הוא נרתע",
+          "stance": "parallel_reading"
         },
         {
           "sefaria_ref": "Mareh Yechezkel on Torah, Bereshit 2",
@@ -1833,7 +1939,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "התעוררות ליראת שמים מהתבוננות בבריאה",
           "one_line_note_he": "מראה יחזקאל מביא את הרמב״ם שההתבוננות בשמים ובארץ מביאה להכרת האלוקות וליראת שמים",
-          "excerpt_he": "והג' האלה הם כנגד שלשה הנ\"ל כי מציאות לאלוקות נוכל להכיר ע\"י שמים וארץ, וכמאמרם ז\"ל (ב\"ב טז:) כשמת אברהם תלאו בגלגל חמה, וכמ\"ש הרמב\"ם ז\"ל בהלכות יסודי התורה [פ\"ב ה\"ב] וכשיתבונן האדם בדברים הללו וכיוצא בהם תפול עליו אימה ובושה, וכמ\"ש דוד (תהלים ח ד) כי אראה שמיך כו', וידיעת התורה הוא על ידי חותם אות ברית קודש אשר שם"
+          "excerpt_he": "והג' האלה הם כנגד שלשה הנ\"ל כי מציאות לאלוקות נוכל להכיר ע\"י שמים וארץ, וכמאמרם ז\"ל (ב\"ב טז:) כשמת אברהם תלאו בגלגל חמה, וכמ\"ש הרמב\"ם ז\"ל בהלכות יסודי התורה [פ\"ב ה\"ב] וכשיתבונן האדם בדברים הללו וכיוצא בהם תפול עליו אימה ובושה, וכמ\"ש דוד (תהלים ח ד) כי אראה שמיך כו', וידיעת התורה הוא על ידי חותם אות ברית קודש אשר שם",
+          "stance": "parallel_reading"
         }
       ],
       "apparatus_tier": "makor"
@@ -2035,7 +2142,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "מקור הדין שמצוות בטלות לעתיד",
           "one_line_note_he": "תוספות מבארים מדוע למד רב יוסף שמצוות בטלות לעתיד לבוא דווקא מתכריכי כלאיים למת",
-          "excerpt_he": "אמר רב יוסף זאת אומרת מצות בטילות לעתיד לבא. תימה אמאי לא קאמר רב יוסף מילתיה אמתניתין דכלאים דתנן בהדיא תכריכין למת אין בהם משום כלאים ויש לומר דמהך מתניתין לא משמע אלא שכל זמן שהוא מת אין עליו משום איסור כלאים אבל הך דקתני דלכתחילה עושה לו תכריכין מכלאים אע\"פ שכשיעמוד לעתיד יעמוד במלבושיו שנקבר בהן שמע מינה שמצות"
+          "excerpt_he": "אמר רב יוסף זאת אומרת מצות בטילות לעתיד לבא. תימה אמאי לא קאמר רב יוסף מילתיה אמתניתין דכלאים דתנן בהדיא תכריכין למת אין בהם משום כלאים ויש לומר דמהך מתניתין לא משמע אלא שכל זמן שהוא מת אין עליו משום איסור כלאים אבל הך דקתני דלכתחילה עושה לו תכריכין מכלאים אע\"פ שכשיעמוד לעתיד יעמוד במלבושיו שנקבר בהן שמע מינה שמצות",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "remez"
@@ -2194,7 +2302,9 @@
           0,
           26
         ]
-      ]
+      ],
+      "ellipsis_tail_he": "מָחָ֖ר לֵאמֹ֑ר מָ֣ה הָעֵדֹ֗ת וְהַֽחֻקִּים֙ וְהַמִּשְׁפָּטִ֔ים אֲשֶׁ֥ר צִוָּ֛ה יְהֹוָ֥ה אֱלֹהֵ֖ינוּ אֶתְכֶֽם׃",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vaeschanan-5676-03-19",
@@ -2262,7 +2372,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "תכלית החוקים להשגת יראת השם",
           "one_line_note_he": "הרלבג מבאר שקיום החוקים מביא להכרת גבורות השם ומתוך כך ליראה ממנו",
-          "excerpt_he": "ויצונו יי' לעשות את כל החקים האלה ליראה את יי' אלהינו. ר\"ל כי מזה נעמוד על הידיעה בעצם גבורות השם יתעלה ויביא זה אותנו ליראה ממנו:"
+          "excerpt_he": "ויצונו יי' לעשות את כל החקים האלה ליראה את יי' אלהינו. ר\"ל כי מזה נעמוד על הידיעה בעצם גבורות השם יתעלה ויביא זה אותנו ליראה ממנו:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Tiferet Yehonatan on Torah, Deuteronomy 6:24:1",
@@ -2271,7 +2382,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "טעם המצוות והשכר בחיותנו כיום",
           "one_line_note_he": "תפארת יהונתן מבאר את הציווי לעשות החוקים לחיותנו כיום הזה ביחס לאיסור עבודה על מנת לקבל פרס",
-          "excerpt_he": "ויצונו ה' לעשות את כל החוקים האלה וגו' לחיותנו כיום הזה וצדקה תהיה לנו כי נשמור לעשות וגו'. כאמרם והיה כי יביאך עשה מצוה זו שבשבילה תכנס לארץ לחיותנו כיום הזה רצונו תמיד שיפסח אף שהם חייבים ח\"ו כלייה רק איך אפשר לעשות המצות בשביל כך הא אסור לעשות ע\"מ לקבל שכר ובפרט שכר עה\"ז אמנם בצדקה מותר לנסות כמבואר במסכת תענית"
+          "excerpt_he": "ויצונו ה' לעשות את כל החוקים האלה וגו' לחיותנו כיום הזה וצדקה תהיה לנו כי נשמור לעשות וגו'. כאמרם והיה כי יביאך עשה מצוה זו שבשבילה תכנס לארץ לחיותנו כיום הזה רצונו תמיד שיפסח אף שהם חייבים ח\"ו כלייה רק איך אפשר לעשות המצות בשביל כך הא אסור לעשות ע\"מ לקבל שכר ובפרט שכר עה\"ז אמנם בצדקה מותר לנסות כמבואר במסכת תענית",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -2398,10 +2510,12 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "בריאת הזמן עם השמים והארץ",
           "one_line_note_he": "תולדות יצחק מבאר שהשם ברא את ששת הימים עצמם להוציא מדעת הקדמות",
-          "excerpt_he": "כי ששת ימים עשה ה' את השמים ואת הארץ לא אמר בששת ימים עשה ה' לפי שהפילוסוף אומר שכל דבר שנעשה בזמן נעשה ואם העולם נברא בזמן נברא וא\"כ הזמן קודם לבריאת העולם והעולם קדמון לזה אמר הששת ימים עצמם עשה ה' עם השמים ועם הארץ:"
+          "excerpt_he": "כי ששת ימים עשה ה' את השמים ואת הארץ לא אמר בששת ימים עשה ה' לפי שהפילוסוף אומר שכל דבר שנעשה בזמן נעשה ואם העולם נברא בזמן נברא וא\"כ הזמן קודם לבריאת העולם והעולם קדמון לזה אמר הששת ימים עצמם עשה ה' עם השמים ועם הארץ:",
+          "stance": "expands"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "עָשָׂ֨ה יְהֹוָ֜ה אֶת־הַשָּׁמַ֣יִם וְאֶת־הָאָ֗רֶץ אֶת־הַיָּם֙ וְאֶת־כׇּל־אֲשֶׁר־בָּ֔ם וַיָּ֖נַח בַּיּ֣וֹם"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5676-03-s09-01",
@@ -2887,7 +3001,14 @@
         "Exodus 20:11",
         "Exodus 20:2"
       ],
-      "guiding_question_he": "כיצד מבאר הרמ״א על פי הרמב״ן את הזיקה שבין זכרון יציאת מצרים להודאה במעשה בראשית?"
+      "guiding_question_he": "כיצד מבאר הרמ״א על פי הרמב״ן את הזיקה שבין זכרון יציאת מצרים להודאה במעשה בראשית?",
+      "scope": "source",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Exodus 20:11",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vaeschanan-5676-03-02",
@@ -2928,7 +3049,14 @@
         "Isaiah 40:26",
         "Mishneh Torah, Foundations of the Torah 2:2"
       ],
-      "guiding_question_he": "כיצד קושר הישמח משה את ההתבוננות בשמים ובמעשה בראשית לשמירת השבת וליראת שמים?"
+      "guiding_question_he": "כיצד קושר הישמח משה את ההתבוננות בשמים ובמעשה בראשית לשמירת השבת וליראת שמים?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Isaiah 40:26",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     },
     {
       "parallel_id": "par-vaeschanan-5676-03-03",
@@ -2969,7 +3097,14 @@
       "shared_anchors": [
         "Niddah 61b"
       ],
-      "guiding_question_he": "כיצד מסביר הפרי הארץ את ביטול המצוות לעתיד לבוא כעלייה הדרגתית אל שורש הדעת?"
+      "guiding_question_he": "כיצד מסביר הפרי הארץ את ביטול המצוות לעתיד לבוא כעלייה הדרגתית אל שורש הדעת?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Niddah 61b",
+      "blueprint_step_ids": [
+        "p7-m1"
+      ]
     },
     {
       "parallel_id": "par-vaeschanan-5676-03-04",
@@ -3009,7 +3144,14 @@
         "Deuteronomy 6:24",
         "Mishneh Torah, Foundations of the Torah 2:2"
       ],
-      "one_line_note_he": "במורה נבוכים מבחין הרמב״ם בין תיקון מקדים של המצבים המדיניים לבין שלמות האהבה המתקיימת רק בהשכלת כלל הבריאה כיסודי"
+      "one_line_note_he": "במורה נבוכים מבחין הרמב״ם בין תיקון מקדים של המצבים המדיניים לבין שלמות האהבה המתקיימת רק בהשכלת כלל הבריאה כיסודי",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "canonical_source_ref": "Deuteronomy 6:24",
+      "blueprint_step_ids": [
+        "p8-m1"
+      ]
     },
     {
       "parallel_id": "par-vaeschanan-5676-03-05",
@@ -3050,8 +3192,202 @@
       "shared_anchors": [
         "Niddah 61b"
       ],
-      "one_line_note_he": "הבחנת רבי צדוק בין עולם הבחירה והגבול לבין בחינת עולם הבא שלמעלה מגדר וזמן"
+      "one_line_note_he": "הבחנת רבי צדוק בין עולם הבחירה והגבול לבין בחינת עולם הבא שלמעלה מגדר וזמן",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Niddah 61b",
+      "blueprint_step_ids": [
+        "p7-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vaeschanan-5676-03-s06-0",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vaetchanan 4:16",
+      "target_maamar_id": "vaeschanan-5676-03",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan.4.13-23",
+      "target_excerpt_he": "ונראה לפרש באופן שכל דברי חכמים קיימים, דהנה איתא בחובת הלבבות שער הבחינה שבריאת העולם היתה באופן זה שיקח אדם בחינה מכל הבריאה וידע וישכיל מהם כל תורת חובת הלבבות עכ\"ד, ובודאי כן היו",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "הבחנה בין בחינת הבריאה ליחידי סגולה לבין אותות מצרים לכלל",
+      "target_summary_he": "הבחנה בין בחינת הבריאה ליחידי סגולה לבין אותות מצרים לכלל"
+    },
+    {
+      "self_ref_id": "sref-knal-vaeschanan-5676-03-s07-432",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 432,
+        "char_end": 436,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vaetchanan 4:16",
+      "target_maamar_id": "vaeschanan-5676-03",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan.4.13-23",
+      "target_excerpt_he": "ונראה לפרש באופן שכל דברי חכמים קיימים, דהנה איתא בחובת הלבבות שער הבחינה שבריאת העולם היתה באופן זה שיקח אדם בחינה מכל הבריאה וידע וישכיל מהם כל תורת חובת הלבבות עכ\"ד, ובודאי כן היו",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.847,
+      "target_step_he": "הבחנה בין בחינת הבריאה ליחידי סגולה לבין אותות מצרים לכלל",
+      "target_summary_he": "הבחנה בין בחינת הבריאה ליחידי סגולה לבין אותות מצרים לכלל"
+    },
+    {
+      "self_ref_id": "sref-knal-vaeschanan-5676-03-s09-0",
+      "seg_index": 9,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vaetchanan 4:18",
+      "target_maamar_id": "vaeschanan-5676-03",
+      "target_seg_index": 6,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ו׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan.4.13-23",
+      "target_excerpt_he": "ולפי האמור ראשית עבודת האדם היא רק מפאת שראינו בעינינו האותות והמופתים, והוא בלתי העמקת השכל, אך ממנו נבוא ליתרון הכשר עבודה שזה היתה כוונת הבריאה ואדה\"ר קודם החטא, וכן יהי' לעתיד:",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.817,
+      "target_step_he": "ייעוד הבריאה להגיע מראשית האותות אל שלמות העבודה בדעת",
+      "target_summary_he": "ייעוד הבריאה להגיע מראשית האותות אל שלמות העבודה בדעת"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vaeschanan-5676-03-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "יש להתבונן למה נשתנה טעם",
+      "title_he": "פתיחת השאלה בשינוי טעם אזהרת השבת בין יתרו לואתחנן",
+      "synthesis_he": "שמות כ׳:י״א: פתיחת השאלה בשינוי טעם אזהרת השבת בין יתרו לואתחנן · רלב\"ג ביאור המלות על התורה, שמות כ׳:י״א:א׳: הרלבג מבאר שוינח פירושו שלא חידש מופתים ביום השביעי אלא הניח לעולמו כמנהגו · תורת העולה, חלק ג׳ נ׳:ח׳: בתורת העולה מבואר כי יציאת מצרים מסירה את כפירת הטוענים על ימי בראשית, ולכן נאמר טעם השבת פעם",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "שמות כ׳:י״א",
+          "sefaria_ref": "Exodus 20:11",
+          "source_url": "https://www.sefaria.org/Exodus_20.11",
+          "excerpt_he": "כִּ֣י שֵֽׁשֶׁת־יָמִים֩ עָשָׂ֨ה יְהֹוָ֜ה אֶת־הַשָּׁמַ֣יִם וְאֶת־הָאָ֗רֶץ אֶת־הַיָּם֙ וְאֶת־כׇּל־אֲשֶׁר־בָּ֔ם וַיָּ֖נַח בַּיּ֣וֹם הַשְּׁבִיעִ֑י",
+          "note_he": "פתיחת השאלה בשינוי טעם אזהרת השבת בין יתרו לואתחנן"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "רלב\"ג ביאור המלות על התורה, שמות כ׳:י״א:א׳",
+          "sefaria_ref": "Ralbag Beur HaMilot on Torah, Exodus 20:11:1",
+          "source_url": "https://www.sefaria.org/Ralbag_Beur_HaMilot_on_Torah%2C_Exodus_20.11.1",
+          "excerpt_he": "וינח ביום השביעי. ר\"ל שלא חדש בו דבר ע\"ד מופת על האופן שעשה בששת ימי בריאת העולם אבל נמשך המציאו' על ענינו לפי הטבע שהטביעו עליו בעת הבראו",
+          "note_he": "הרלבג מבאר שוינח פירושו שלא חידש מופתים ביום השביעי אלא הניח לעולמו כמנהגו"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "תורת העולה, חלק ג׳ נ׳:ח׳",
+          "sefaria_ref": "Torat HaOlah, Part Three 50:8",
+          "source_url": "https://www.sefaria.org/Torat_HaOlah,_Part_Three_50.8",
+          "excerpt_he": "אמנם, בהיות ענין יציאת מצרים מורה על יכולת השם יתעלה לעשות בעולמו כרצונו ושהוא בראו כרצונו ושכל המודה ביציאת מצרים על כרחו צריך להודות בענין הבריאה כמו",
+          "note_he": "בתורת העולה מבואר כי יציאת מצרים מסירה את כפירת הטוענים על ימי בראשית, ולכן נאמר טעם השבת פעם בבריאה ופעם ביציאת מצרים."
+        }
+      ]
+    },
+    {
+      "thread_id": "thr-vaeschanan-5676-03-s03",
+      "seg_index": 3,
+      "blueprint_step_id": "p3-m1",
+      "dibur_hamatchil_he": "ונראה לפרש עפ\"י מה ששאל",
+      "title_he": "מחלוקת הרבי מפרשיסחא והאדמו״ר מקאצק במקור ההתעוררות לעבודת ה׳",
+      "synthesis_he": "ישעיהו מ׳:כ״ו: מחלוקת הרבי מפרשיסחא והאדמו״ר מקאצק במקור ההתעוררות לעבודת · מצודת דוד על ישעיהו מ׳:כ״ו:ג׳: מצודת דוד מבאר שמתוך רוב כוח הבורא מתקיימים צבא השמים לעולם ואיש מהם לא נעדר · ישמח משה, דברים ב׳:ב׳: הישמח משה מביא אף הוא את פסוקי ישעיה ותהילים ודברי הרמב״ם ביסודי התורה ומקשר את שביתת השבת",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "ישעיהו מ׳:כ״ו",
+          "sefaria_ref": "Isaiah 40:26",
+          "source_url": "https://www.sefaria.org/Isaiah_40.26",
+          "excerpt_he": "שְׂאוּ־מָר֨וֹם עֵינֵיכֶ֤ם וּרְאוּ֙ מִֽי־בָרָ֣א אֵ֔לֶּה הַמּוֹצִ֥יא בְמִסְפָּ֖ר צְבָאָ֑ם לְכֻלָּם֙ בְּשֵׁ֣ם יִקְרָ֔א מֵרֹ֤ב אוֹנִים֙ וְאַמִּ֣יץ כֹּ֔חַ",
+          "note_he": "מחלוקת הרבי מפרשיסחא והאדמו״ר מקאצק במקור ההתעוררות לעבודת"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מצודת דוד על ישעיהו מ׳:כ״ו:ג׳",
+          "sefaria_ref": "Metzudat David on Isaiah 40:26:3",
+          "source_url": "https://www.sefaria.org/Metzudat_David_on_Isaiah_40.26.3",
+          "excerpt_he": "מרוב אונים. בעבור רוב האון ואמצות הכח שיש לו לכן לא נעדר אחד מהם כל ימי עולם כי מתחלה עשאן שיהיו קיימין לעולם:",
+          "note_he": "מצודת דוד מבאר שמתוך רוב כוח הבורא מתקיימים צבא השמים לעולם ואיש מהם לא נעדר"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "ישמח משה, דברים ב׳:ב׳",
+          "sefaria_ref": "Yismach Moshe, Devarim 2:2",
+          "source_url": "https://www.sefaria.org/Yismach_Moshe,_Devarim_2.2",
+          "excerpt_he": "...אשתחוה וכו', על פי כי מבואר בכתובים כי נלמד יראתו ית\"ש ממה שרואה השמים וצבאם, כמו שאמר הכתוב (תהלים ח' ד) כי אראה שמיך מעשה וכו', וכן שאו (מרום) עיניכם",
+          "note_he": "הישמח משה מביא אף הוא את פסוקי ישעיה ותהילים ודברי הרמב״ם ביסודי התורה ומקשר את שביתת השבת לקיום מעשה בראשית."
+        }
+      ]
+    },
+    {
+      "thread_id": "thr-vaeschanan-5676-03-s07",
+      "seg_index": 7,
+      "blueprint_step_id": "p7-m1",
+      "dibur_hamatchil_he": "ויש לומר שזהו דעת האומרים",
+      "title_he": "ביאור דעת הסוברים מצוות בטלות לעתיד לבוא כהתעלות לעבודת הבריאה",
+      "synthesis_he": "נדה ס״א ע״ב: ביאור דעת הסוברים מצוות בטלות לעתיד לבוא כהתעלות לעבודת · תוספות על נדה ס״א ע״ב:ג׳:ד׳: תוספות מבארים מדוע למד רב יוסף שמצוות בטלות לעתיד לבוא דווקא מתכריכי כלאיים למת · פרי הארץ, פרשת תולדות: בפרי הארץ מבואר שהעבודה מתחילה ממדרגה נמוכה של שלילה ועולה בהדרגה עד השגת דעת ה׳ ושורש הבריאה · דובר צדק: הבחנת רבי צדוק בין עולם הבחירה והגבול לבין בחינת עולם הבא שלמעלה מגדר וזמן",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "נדה ס״א ע״ב",
+          "sefaria_ref": "Niddah 61b:3",
+          "source_url": "https://www.sefaria.org/Niddah_61b.3",
+          "excerpt_he": "תָּנוּ רַבָּנַן: בֶּגֶד שֶׁאָבַד בּוֹ כִּלְאַיִם — הֲרֵי זֶה לֹא יִמְכְּרֶנּוּ לְגוֹי, וְלֹא יַעֲשֶׂנּוּ מַרְדַּעַת לַחֲמוֹר, אֲבָל עוֹשֶׂה מִמֶּנּוּ",
+          "note_he": "ביאור דעת הסוברים מצוות בטלות לעתיד לבוא כהתעלות לעבודת"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "תוספות על נדה ס״א ע״ב:ג׳:ד׳",
+          "sefaria_ref": "Tosafot on Niddah 61b:3:4",
+          "source_url": "https://www.sefaria.org/Tosafot_on_Niddah_61b.3.4",
+          "excerpt_he": "אמר רב יוסף זאת אומרת מצות בטילות לעתיד לבא. תימה אמאי לא קאמר רב יוסף מילתיה אמתניתין דכלאים דתנן בהדיא תכריכין למת אין בהם משום כלאים ויש",
+          "note_he": "תוספות מבארים מדוע למד רב יוסף שמצוות בטלות לעתיד לבוא דווקא מתכריכי כלאיים למת"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "פרי הארץ, פרשת תולדות",
+          "sefaria_ref": "Otzaria:פרי הארץ#68",
+          "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A4%D7%A8%D7%99%20%D7%94%D7%90%D7%A8%D7%A5%20-%20%D7%A8%D7%91%D7%99%20%D7%9E%D7%A0%D7%97%D7%9D%20%D7%9E%D7%A0%D7%93%D7%9C%20%D7%9E%D7%95%D7%95%D7%99%D7%98%D7%A2%D7%A4%D7%A1%D7%A7.txt",
+          "excerpt_he": "וזהו ארז\"ל נדה סא ע\"ב שיתבטלו המצות לימות המשיח, כי מלאה הארץ דעה את ה' ישעי' יא ט , ויהיה להם תורה אחרת מן החוקים יהיו מצות, וכשהולך מחיל אל חיל והיה רק",
+          "note_he": "בפרי הארץ מבואר שהעבודה מתחילה ממדרגה נמוכה של שלילה ועולה בהדרגה עד השגת דעת ה׳ ושורש הבריאה שבה בטלים הגדרים."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "דובר צדק",
+          "sefaria_ref": "Otzaria:דובר צדק#28",
+          "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%9C%D7%90%20%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%93%D7%95%D7%91%D7%A8%20%D7%A6%D7%93%D7%A7.txt",
+          "excerpt_he": "ומשום דלא חזי' לר\"מ מקמי' ר\"ל השגה ברורה כ\"כ כמדרגת ר\"מ לכן לא השיג לומר זה בכל יום על טמא כו'. והנה ההלכה אינו כן ולא נקבע הלכה כמותו לפי שבריאת העולם",
+          "note_he": "הבחנת רבי צדוק בין עולם הבחירה והגבול לבין בחינת עולם הבא שלמעלה מגדר וזמן"
+        }
+      ]
+    }
+  ]
 }

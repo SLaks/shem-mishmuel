@@ -299,7 +299,22 @@
             "yesod": 0.3477,
             "tirutz": 0.0518,
             "avodah": 0.0329
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5677-04-02"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5677-04-01",
+            "cit-miketz-5677-04-02",
+            "cit-iv-miketz-5677-04-s01-01",
+            "cit-cue-miketz-5677-04-s01-197",
+            "cit-cue-miketz-5677-04-s01-198",
+            "cit-cue-miketz-5677-04-s01-199",
+            "cit-mem-miketz-5677-04-s01-02"
+          ],
+          "sugya_dossier_ids": [
+            "dos-5ca08bd471"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -331,7 +346,19 @@
             "tirutz": 0.2282,
             "avodah": 0.0159
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-miketz-5677-04-01"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-miketz-5677-04-s01-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-miketz-5677-04-s01-det01"
+          ],
+          "sugya_dossier_ids": [
+            "dos-5ca08bd471"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -360,10 +387,42 @@
             "kushya": 0.0279,
             "mashal": 0.0301,
             "yesod": 0.1891,
-            "tirutz": 0.4916,
-            "avodah": 0.2579
+            "tirutz": 0.4915,
+            "avodah": 0.258
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-cue-miketz-5677-04-s01-200"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5677-04-s01-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "צדיק יסוד עולם",
+          "explanation_he": "מדת היסוד (בחינת יוסף הצדיק) המקשרת בין המדות העליונות לכנסת ישראל וממשיכה שפע וברכה.",
+          "root_ref": "Zohar 1:180a",
+          "root_display_he": "זוהר ח״א ק״פ ע״א",
+          "musag_id": "yesod"
+        },
+        {
+          "note_id": "bn-miketz-5677-04-s01-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (התכללות)",
+          "explanation_he": "השתלבות של כוחות או מדות מנוגדות זו בזו (כגון חסד בגבורה או פרט בכלל) כך שכל צד משלים ומעדן את חברו.",
+          "root_ref": "Zohar 3:216a",
+          "root_display_he": "זוהר ח״ג רטז ע״א",
+          "musag_id": "hitkalelut"
+        },
+        {
+          "note_id": "bn-miketz-5677-04-s01-mus-3",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
         }
       ]
     }
@@ -922,7 +981,14 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz_16.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz_16.3",
-      "guiding_question_he": "כיצד מסביר השפת אמת את השייכות שבין כוח ההתכללות של יוסף לשלילת מלכות יוון בחנוכה?"
+      "guiding_question_he": "כיצד מסביר השפת אמת את השייכות שבין כוח ההתכללות של יוסף לשלילת מלכות יוון בחנוכה?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ],
+      "sugya_dossier_id": "dos-5ca08bd471"
     },
     {
       "parallel_id": "par-miketz-5677-04-02",
@@ -963,7 +1029,16 @@
         "Bereshit Rabbah 90:3"
       ],
       "guiding_question_he": "באיזה אופן משלימים דברי השם משמואל על מדרגת המחשבה והרגש את ביאור כוח האסיפה שביוסף?",
-      "target_maamar_id": "miketz-5671-02"
+      "target_maamar_id": "miketz-5671-02",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "canonical_source_ref": "Bereshit Rabbah 90:3",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-5ca08bd471"
     }
   ],
   "theme_memberships": [],
@@ -985,6 +1060,55 @@
       "confidence": 0.97,
       "target_maamar_id": "miketz-5677-01",
       "target_seg_index": 9
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5677-04-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "במדרש יוסף משלו נתנו לו,",
+      "title_he": "כוח אסיפת הכוחות ביוסף, שלושים וששה נרות חנוכה ומערכות לחם הפנים",
+      "synthesis_he": "בראשית רבה צ׳:ג׳: הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל · עץ יוסף: המפרש קושר משלו אל הכלל הכל בידי שמים חוץ מיראת שמים להדגיש שזכה בזכות שמירתו ובחירתו · שפת אמת, בראשית, מקץ תרמ\"ו: השפת אמת מבאר כי יוסף כולל את כל שנים עשר השבטים ובחנוכה חוזרת המלכות לישראל מתחת יד יוון. · שם משמואל, מקץ תרע\"א: הרב דן שם באותו מדרש של ששת הדברים שזכה בהם יוסף ומבאר שהעבודה במצפון הלב תלויה בהתרגשות הנפש.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה צ׳:ג׳",
+          "sefaria_ref": "Bereshit Rabbah 90:3",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_90.3",
+          "excerpt_he": "וַיֹּאמֶר פַּרְעֹה אֶל יוֹסֵף, וַיָּסַר פַּרְעֹה וגו' (בראשית מא, מא מב), אָמַר רַבָּן שִׁמְעוֹן בֶּן גַּמְלִיאֵל, יוֹסֵף מִשֶּׁלּוֹ נָתְנוּ לוֹ",
+          "note_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף",
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 90:3:1",
+          "excerpt_he": "יוסף משלו כו'. כלו' על דבר שלו ששמר הברית מילה שלו בטהרה ששמירת המצוה זה הוא מהאדם דהכל בידי שמים חוץ מיראת שמים. בשביל זה שהיה לו שמירה זו",
+          "note_he": "המפרש קושר משלו אל הכלל הכל בידי שמים חוץ מיראת שמים להדגיש שזכה בזכות שמירתו ובחירתו"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, מקץ תרמ\"ו",
+          "sefaria_ref": "Sefat Emet, Genesis, Miketz 16:3",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz_16.3",
+          "excerpt_he": "במדרש הנמצא כזה כו' אחת היא כו' ראוה בנות כו' ע\"ש. הענין הוא כי מדריגת האבות היא למעלה מעוה\"ז ואין הסתכלות האומות מגיע לשם כמ\"ש אחת היא כו' שהם באחדות",
+          "note_he": "השפת אמת מבאר כי יוסף כולל את כל שנים עשר השבטים ובחנוכה חוזרת המלכות לישראל מתחת יד יוון."
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, מקץ תרע\"א",
+          "sefaria_ref": "Shem MiShmuel, Miketz 1:5",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_1.5",
+          "excerpt_he": "בְּמִדְרַשׁ יוֹסֵף מִשֶּׁלּוֹ נָתְנוּ לוֹ פִּיו שֶׁלֹא נָשַׁק בַּעֲבֵירָה כו' עַד מַחֲשָׁבָה שֶׁלֹא חֲשָׁבָהּ בָּעֲבֵירָה תָּבֹא וְתִקְרָא חָכְמָה",
+          "note_he": "הרב דן שם באותו מדרש של ששת הדברים שזכה בהם יוסף ומבאר שהעבודה במצפון הלב תלויה בהתרגשות הנפש."
+        }
+      ],
+      "sugya_dossier_id": "dos-5ca08bd471",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת מקץ תרע\"א אות א׳"
     }
   ]
 }

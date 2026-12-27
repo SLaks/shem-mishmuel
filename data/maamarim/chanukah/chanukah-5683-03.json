@@ -283,7 +283,24 @@
             "yesod": 0.0962,
             "tirutz": 0.1608,
             "avodah": 0.05
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5683-03-03",
+            "par-chanukah-5683-03-04",
+            "par-chanukah-5683-03-05",
+            "par-chanukah-5683-03-06",
+            "par-chanukah-5683-03-07"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5683-03-s02-01",
+            "cit-chanukah-5683-03-s02-02",
+            "cit-chanukah-5683-03-s02-03",
+            "cit-chanukah-5683-03-s02-06",
+            "cit-cue-chanukah-5683-03-s02-083"
+          ],
+          "sugya_dossier_ids": [
+            "dos-a06fc56d3d"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -378,7 +395,18 @@
             "tirutz": 0.6363,
             "avodah": 0.0573
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_parallel_ids": [
+            "par-chanukah-5683-03-01"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5683-03-s02-07",
+            "cit-chanukah-5683-03-s02-08",
+            "cit-allusion-550daa3b"
+          ],
+          "sugya_dossier_ids": [
+            "dos-a06fc56d3d"
+          ]
         },
         {
           "step_id": "p2-m5",
@@ -410,7 +438,10 @@
             "tirutz": 0.8201,
             "avodah": 0.1237
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-cue-chanukah-5683-03-s02-084"
+          ]
         }
       ]
     }
@@ -1030,7 +1061,14 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_5.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_5.5",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m4"
+      ],
+      "sugya_dossier_id": "dos-a06fc56d3d"
     },
     {
       "parallel_id": "par-chanukah-5683-03-03",
@@ -1068,7 +1106,15 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_20",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_20",
-      "guiding_question_he": "כיצד משתנים שני הפתרונות של השם משמואל לדקדוק המהרש\"א בין ההתמדה בהתחדשות שבמאמר חנוכה תרע\"ד לבין הפיכת כיסופי הגוף לטבע שני כאן?"
+      "guiding_question_he": "כיצד משתנים שני הפתרונות של השם משמואל לדקדוק המהרש\"א בין ההתמדה בהתחדשות שבמאמר חנוכה תרע\"ד לבין הפיכת כיסופי הגוף לטבע שני כאן?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-a06fc56d3d"
     },
     {
       "parallel_id": "par-chanukah-5683-03-04",
@@ -1104,7 +1150,14 @@
       "source_license_url": "https://www.sefaria.org/Kli_Yakar_on_Leviticus_26.3.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Kli_Yakar_on_Leviticus_26.3.1",
-      "guiding_question_he": "איזה יסוד משותף מצוי בין עבודת הנר כהרגל החומר אחר הנשמה לבין ביאור הכלי יקר על הפיכת ההרגל לטבע אצל הרגליים?"
+      "guiding_question_he": "איזה יסוד משותף מצוי בין עבודת הנר כהרגל החומר אחר הנשמה לבין ביאור הכלי יקר על הפיכת ההרגל לטבע אצל הרגליים?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-a06fc56d3d"
     },
     {
       "parallel_id": "par-chanukah-5683-03-05",
@@ -1141,7 +1194,14 @@
       "source_license_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Leviticus,_Bechukotai_3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Leviticus,_Bechukotai_3",
-      "one_line_note_he": "ראו במי השילוח המדגיש כי הנהגת הרגליים מאליהן לבית המדרש מחייבת תחילה יגיעה וכוונה לשם שמים."
+      "one_line_note_he": "ראו במי השילוח המדגיש כי הנהגת הרגליים מאליהן לבית המדרש מחייבת תחילה יגיעה וכוונה לשם שמים.",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-a06fc56d3d"
     },
     {
       "parallel_id": "par-chanukah-5683-03-06",
@@ -1178,7 +1238,14 @@
       "source_license_url": "https://www.sefaria.org/Agra_DeKala,_Vayera_59",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Agra_DeKala,_Vayera_59",
-      "one_line_note_he": "ראו באגרא דכלה על התקדשות רמ\"ח איברים עד שאין האבר מתנועע מרצונו אלא לדבר מצווה."
+      "one_line_note_he": "ראו באגרא דכלה על התקדשות רמ\"ח איברים עד שאין האבר מתנועע מרצונו אלא לדבר מצווה.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-a06fc56d3d"
     },
     {
       "parallel_id": "par-chanukah-5683-03-07",
@@ -1214,7 +1281,14 @@
       "source_license_url": "https://www.sefaria.org/Derekh_Chayyim_6.1.31",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Derekh_Chayyim_6.1.31",
-      "one_line_note_he": "ראו במהר\"ל בספר דרך חיים המבאר כיצד רגלי חסידים מביאות אותם לדבר מצווה אף כשלא כיוונו לכך."
+      "one_line_note_he": "ראו במהר\"ל בספר דרך חיים המבאר כיצד רגלי חסידים מביאות אותם לדבר מצווה אף כשלא כיוונו לכך.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-a06fc56d3d"
     }
   ],
   "theme_memberships": [],
@@ -1231,6 +1305,64 @@
           "anchor_text_he": "שבת כ״ג ע״ב ומהרש\"א שם"
         }
       ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5683-03-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "לשון הש\"ס הרגיל בנר הזהיר",
+      "title_he": "יישוב דיוק המהרש\"א בהבדל בין הרגיל בנר להזהיר במזוזה וקידוש",
+      "synthesis_he": "כלי יקר על ויקרא כ״ו:ג׳:א׳: הכלי יקר בפרשת בחוקותי מבאר שעל ידי קביעות והתמדה נעשה הדבר לטבע שני ממש אצל איברי הגוף, עד · דרך חיים ו׳:א׳:ל״א: ראו במהר\"ל בספר דרך חיים המבאר כיצד רגלי חסידים מביאות אותם לדבר מצווה אף כשלא כיוונו לכך. · אגרא דכלה, וירא נ״ט: ראו באגרא דכלה על התקדשות רמ\"ח איברים עד שאין האבר מתנועע מרצונו אלא לדבר מצווה. · שפת אמת, בראשית, לחנוכה תרל\"ה: ה'שפת אמת' (בשם זקנו ה'חידושי הרי\"ם') עוסק אף הוא בליל ד' דחנוכה במאמר \"הרגיל בנר\" ובמדרש",
+      "steps": [
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "כלי יקר על ויקרא כ״ו:ג׳:א׳",
+          "sefaria_ref": "Kli Yakar on Leviticus 26:3:1",
+          "source_url": "https://www.sefaria.org/Kli_Yakar_on_Leviticus_26.3.1",
+          "excerpt_he": "...עוֹשֶׂה כֵן, וּבְעַל כָּרְחֲךָ תְּפָרְשׁוֹ עַל הַדָּבָר שֶׁהָאָדָם פּוֹעֵל בַּטֶּבַע, כִּי מִצַּד הַהֶרְגֵּל נַעֲשֶׂה הַדָּבָר לְטֶבַע שֵׁנִי, וְלֹא",
+          "note_he": "הכלי יקר בפרשת בחוקותי מבאר שעל ידי קביעות והתמדה נעשה הדבר לטבע שני ממש אצל איברי הגוף, עד שרגליו של דוד המלך היו מוליכות אותו מאליהן אל בתי מדרשות אף כשחישב לילך למקום"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "דרך חיים ו׳:א׳:ל״א",
+          "sefaria_ref": "Derekh Chayyim 6:1:31",
+          "source_url": "https://www.sefaria.org/Derekh_Chayyim_6.1.31",
+          "excerpt_he": "...אלא שאין חטא בא על ידו. וכן מה שאמר \"ומקרבתו לידי זכות\", אף אם לא היה דעתו על זה, מקרבתו לידי זכות. ובמדרש (ויק\"ר לה, א) \"חשבתי דרכי ואשיבה רגלי אל",
+          "note_he": "ראו במהר\"ל בספר דרך חיים המבאר כיצד רגלי חסידים מביאות אותם לדבר מצווה אף כשלא כיוונו לכך."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "אגרא דכלה, וירא נ״ט",
+          "sefaria_ref": "Agra DeKala, Vayera 59",
+          "source_url": "https://www.sefaria.org/Agra_DeKala%2C_Vayera_59",
+          "excerpt_he": "...והנראה דהנה הש\"י אמר לאברהם (בראשית יז א) התהלך לפני והיה תמים וכו', (בראשית יז ה) ולא יקרא עוד שמך אבר\"ם והיה שמך אברהם. ופירש רש\"י בוהיה תמים, כי עד",
+          "note_he": "ראו באגרא דכלה על התקדשות רמ\"ח איברים עד שאין האבר מתנועע מרצונו אלא לדבר מצווה."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "שפת אמת, בראשית, לחנוכה תרל\"ה",
+          "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 5:5",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_5.5",
+          "excerpt_he": "(ליל ד) הרגיל בנר הו\"ל בנים ת\"ח דכתיב נר מצוה ותורה אור. אדוני מורי זקני ז\"ל פירש להמשיך הארה תוך הרגילות פי' שלא לעשות המצוה על צד ההרגל רק בישוב הדעת כי",
+          "note_he": "ה'שפת אמת' (בשם זקנו ה'חידושי הרי\"ם') עוסק אף הוא בליל ד' דחנוכה במאמר \"הרגיל בנר\" ובמדרש בחוקותי על \"חשבתי דרכי ואשיבה רגלי\", ומבאר ש\"הרגיל בנר\" פירושו להמשיך הארת דעת"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "מי השילוח, חלק א׳, ויקרא, בחוקותי ג׳",
+          "sefaria_ref": "Mei HaShiloach, Volume I, Leviticus, Bechukotai 3",
+          "source_url": "https://www.sefaria.org/Mei_HaShiloach%2C_Volume_I%2C_Leviticus%2C_Bechukotai_3",
+          "excerpt_he": "...בַּמִּדְרָשׁ (ויקרא רבה פרשה ל\"ה,א') הֲדָא הוּא דִּכְתִיב \"חִשַּׁבְתִּי דְרָכָי וָאָשִׁיבָה רַגְלַי אֶל עֵדֹתֶיךָ\", בְּכָל יוֹם הָיִיתִי מְחַשֵּׁב",
+          "note_he": "ראו במי השילוח המדגיש כי הנהגת הרגליים מאליהן לבית המדרש מחייבת תחילה יגיעה וכוונה לשם שמים."
+        }
+      ],
+      "sugya_dossier_id": "dos-a06fc56d3d"
     }
   ]
 }

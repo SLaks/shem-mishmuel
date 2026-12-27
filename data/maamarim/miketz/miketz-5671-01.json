@@ -153,7 +153,14 @@
             "yesod": 0.0185,
             "tirutz": 0.0176,
             "avodah": 0.0072
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5671-01-01"
+          ],
+          "linked_citation_ids": [
+            "cit-iv-miketz-5671-01-s02-01",
+            "cit-miketz-5671-01-04"
+          ]
         }
       ]
     },
@@ -610,7 +617,12 @@
             "yesod": 0.2014,
             "tirutz": 0.0573,
             "avodah": 0.0039
-          }
+          },
+          "linked_citation_ids": [
+            "cit-miketz-5671-01-s03-ps19",
+            "cit-mem-miketz-5671-01-s03-01",
+            "cit-miketz-5671-01-09"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -642,7 +654,16 @@
             "tirutz": 0.2545,
             "avodah": 0.0124
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-miketz-5671-01-s03-isa65",
+            "cit-miketz-5671-01-s03-song8",
+            "cit-miketz-5671-01-s03-chag5",
+            "cit-miketz-5671-01-s03-yd",
+            "cit-miketz-5671-01-s03-job25a",
+            "cit-miketz-5671-01-s03-ym",
+            "cit-miketz-5671-01-s03-tz"
+          ]
         },
         {
           "step_id": "p3-m3",
@@ -671,7 +692,7 @@
             "kushya": 0.0088,
             "mashal": 0.0189,
             "yesod": 0.6285,
-            "tirutz": 0.3307,
+            "tirutz": 0.3308,
             "avodah": 0.0128
           },
           "hinge_span": {
@@ -681,7 +702,45 @@
             ],
             "checksum_3cons": "והנ"
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-iv-miketz-5671-01-s03-02",
+            "cit-cue-miketz-5671-01-s03-048",
+            "cit-iv-miketz-5671-01-s03-01",
+            "cit-miketz-5671-01-s03-prov21",
+            "cit-miketz-5671-01-12",
+            "cit-miketz-5671-01-s03-rashi",
+            "cit-miketz-5671-01-s03-1chr4"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5671-01-s03-2377"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5671-01-s03-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (תיקון)",
+          "explanation_he": "השבת הדברים למקומם הראוי וחיבור כוחות מפורדים למבנה הרמוני ומאוזן המסוגל להחזיק קדושה לאורך זמן.",
+          "root_ref": "Etz Chaim 11:1",
+          "root_display_he": "עץ חיים שער התיקון",
+          "musag_id": "tikkun"
+        },
+        {
+          "note_id": "bn-miketz-5671-01-s03-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (שמחה)",
+          "explanation_he": "חיות נפשית והתרחבות הלב הנובעת מן הידיעה שהאדם קשור לבוראו ולתכלית עמוקה; תנאי יסודי להשראת השכינה.",
+          "root_ref": "Shabbat 30b",
+          "root_display_he": "שבת ל ע״ב",
+          "musag_id": "simchah"
+        },
+        {
+          "note_id": "bn-miketz-5671-01-s03-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שני מיני",
+          "explanation_he": "סימון המבנה בקטע זה: החילוק בין עבודת שבת ויום טוב ביוסף והשבטים."
         }
       ]
     },
@@ -845,10 +904,30 @@
             "kushya": 0.0219,
             "mashal": 0.0222,
             "yesod": 0.0289,
-            "tirutz": 0.696,
-            "avodah": 0.2285
+            "tirutz": 0.6959,
+            "avodah": 0.2286
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_parallel_ids": [
+            "par-miketz-5671-01-02",
+            "par-miketz-5671-01-03",
+            "par-miketz-5671-01-04",
+            "par-miketz-5671-01-05",
+            "par-miketz-5671-01-06",
+            "par-miketz-5671-01-07",
+            "par-miketz-5671-01-08",
+            "par-pp-miketz-5671-01-s04-ohr-hachaim-miketz-40"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5671-01-02",
+            "cit-miketz-5671-01-s04-gen40",
+            "cit-cue-miketz-5671-01-s04-049",
+            "cit-mem-miketz-5671-01-s04-01",
+            "cit-miketz-5671-01-s04-ps50"
+          ],
+          "sugya_dossier_ids": [
+            "dos-26528074fb"
+          ]
         }
       ]
     }
@@ -1704,7 +1783,8 @@
         }
       ],
       "angle_id": "ang-4c73bd60",
-      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-miketz-5671-01-s03-048",
@@ -2485,7 +2565,14 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_4.17",
       "guiding_question_he": "כיצד מתבאר הקשר שבין קידוש השם בסתר של יוסף ללשון המדרש שעצת השבטים עתידה להיבנות?",
-      "target_maamar_id": "miketz-5673-04"
+      "target_maamar_id": "miketz-5673-04",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-miketz-5671-01-02",
@@ -2527,7 +2614,15 @@
         "Psalms 40",
         "Psalms 40:5"
       ],
-      "guiding_question_he": "מה מבחין בין אדם הבוטח בה׳ מתוך הזדקקות לסיבה חיצונית לבין מדרגת הביטחון המוחלטת שנתבעה מיוסף?"
+      "guiding_question_he": "מה מבחין בין אדם הבוטח בה׳ מתוך הזדקקות לסיבה חיצונית לבין מדרגת הביטחון המוחלטת שנתבעה מיוסף?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Bereshit Rabbah 89:3",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ],
+      "sugya_dossier_id": "dos-26528074fb"
     },
     {
       "parallel_id": "par-miketz-5671-01-03",
@@ -2567,7 +2662,15 @@
       "shared_anchors": [
         "Genesis 41:1-44:17"
       ],
-      "guiding_question_he": "כיצד מאיר זיהוי יוסף עם בחינת שבת שלמעלה מבירורי היצירה והמלאכה את פשר קפידת הביטחון בו?"
+      "guiding_question_he": "כיצד מאיר זיהוי יוסף עם בחינת שבת שלמעלה מבירורי היצירה והמלאכה את פשר קפידת הביטחון בו?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Genesis 41:1-44:17",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ],
+      "sugya_dossier_id": "dos-26528074fb"
     },
     {
       "parallel_id": "par-miketz-5671-01-04",
@@ -2608,7 +2711,15 @@
         "Genesis 41:1",
         "Psalms 40:5"
       ],
-      "guiding_question_he": "מדוע נחשבה פנייתו של יוסף לשר המשקים מתוך רוח הקודש כפגם זעיר של נגיעה עצמית במדרגתו?"
+      "guiding_question_he": "מדוע נחשבה פנייתו של יוסף לשר המשקים מתוך רוח הקודש כפגם זעיר של נגיעה עצמית במדרגתו?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Genesis 41:1",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ],
+      "sugya_dossier_id": "dos-26528074fb"
     },
     {
       "parallel_id": "par-miketz-5671-01-05",
@@ -2648,7 +2759,15 @@
         "Bereshit Rabbah 89:3",
         "Shem MiShmuel, Miketz 12:2"
       ],
-      "one_line_note_he": "מקור דברי חז״ל במדרש על תוספת שתי השנים ליוסף בעקבות בקשתו משר המשקים"
+      "one_line_note_he": "מקור דברי חז״ל במדרש על תוספת שתי השנים ליוסף בעקבות בקשתו משר המשקים",
+      "scope": "source",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "chazal_piyyut_midrash",
+      "canonical_source_ref": "Bereshit Rabbah 89:3",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ],
+      "sugya_dossier_id": "dos-26528074fb"
     },
     {
       "parallel_id": "par-miketz-5671-01-06",
@@ -2688,7 +2807,15 @@
         "Bereshit Rabbah 89:3",
         "Psalms 40:5"
       ],
-      "one_line_note_he": "הגדרה למדנית להבחנה בין הצלת עצמו בגפו לבין חובת ההשתדלות עבור אחרים בביטחון"
+      "one_line_note_he": "הגדרה למדנית להבחנה בין הצלת עצמו בגפו לבין חובת ההשתדלות עבור אחרים בביטחון",
+      "scope": "source",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Bereshit Rabbah 89:3",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ],
+      "sugya_dossier_id": "dos-26528074fb"
     },
     {
       "parallel_id": "par-miketz-5671-01-07",
@@ -2728,7 +2855,15 @@
         "Genesis 41:1",
         "Psalms 40:5"
       ],
-      "one_line_note_he": "דיוק הכלי יקר בלשון הפסוק אצל יוסף לעומת פנייתו אל המצרים שנקראו רהב"
+      "one_line_note_he": "דיוק הכלי יקר בלשון הפסוק אצל יוסף לעומת פנייתו אל המצרים שנקראו רהב",
+      "scope": "source",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Genesis 41:1",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ],
+      "sugya_dossier_id": "dos-26528074fb"
     },
     {
       "parallel_id": "par-miketz-5671-01-08",
@@ -2769,7 +2904,58 @@
         "Bereshit Rabbah 89:3",
         "Psalms 40:5"
       ],
-      "one_line_note_he": "הסבר האגרא דכלה מדוע צדיק שבחינתו שם הוי״ה אינו צריך להלביש ענייניו בהנהגת הטבע"
+      "one_line_note_he": "הסבר האגרא דכלה מדוע צדיק שבחינתו שם הוי״ה אינו צריך להלביש ענייניו בהנהגת הטבע",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Bereshit Rabbah 89:3",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ],
+      "sugya_dossier_id": "dos-26528074fb"
+    },
+    {
+      "parallel_id": "par-pp-miketz-5671-01-s04-ohr-hachaim-miketz-40",
+      "tier": "iyun",
+      "seg_index": 4,
+      "dibur_hamatchil_he": "ולפי האמור יובן דברי המ\"ר",
+      "target_work": {
+        "sefer_he": "אור החיים",
+        "author_he": "רבי חיים בן עטר",
+        "intellectual_stream": "parshanut_aggadah",
+        "stream_label_he": "פרשנות ואגדה",
+        "reliability": "primary"
+      },
+      "display_ref_he": "אור החיים על בראשית מ׳:י״ד",
+      "sefaria_ref": "Or HaChaim on Genesis 40:14:1",
+      "sefaria_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis.40.14.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "וטעם שנענש יוסף שנתוספו לו שתי שנים, כי טעה בחושבו כי מרצונו ובחירתו של שר המשקים תהיה פקידת יוסף, ולא כן הוא, שאמת כי ה׳ יעשה הדבר על ידו ממילא אבל לא לדעתו ורצונו.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "silent_verbal_source",
+      "stratum": "rishonim_supercommentaries",
+      "scope": "source",
+      "footnote_he": "מקור מילולי שקט ביסוד הפרשייה: אור החיים הקדוש מחלק בין השתדלות שבה האדם תולה את הישועה ברצונו ובחירתו של השליח לבין ידיעה שהגאולה תופיע ממילא מאת ה׳.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-miketz-5671-01-s04-ohr-hachaim-miketz-40",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים."
+      },
+      "guiding_question_he": "מהו החילוק הדק של אור החיים בין ראיית שר המשקים כסיבה ממילא לבין תליית הישועה ברצונו?",
+      "one_line_note_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים.",
+      "canonical_source_ref": "Psalms 40:5",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ],
+      "sugya_dossier_id": "dos-26528074fb"
     }
   ],
   "theme_memberships": [],
@@ -2786,6 +2972,86 @@
           "anchor_text_he": "לסמוך על הנס להציל עצמו"
         }
       ]
+    }
+  ],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-miketz-5671-01-s03-2377",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 2377,
+        "char_end": 2381,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 1:2",
+      "target_maamar_id": "miketz-5671-01",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.1.1-4",
+      "target_excerpt_he": "במדרש הן יהרוס ולא יבנה משהרס הקב\"ה עצתן של שבטים עוד לא נבנית, ויש להבין לשון עצתן של שבטים שמשמע שהי' בזה עצה עמוקה, ועוד מלשון עוד לא נבנית משמע שעדיין לא נבנה ומ\"מ עוד יבא יום ויבנה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.483,
+      "target_step_he": "קושיא על לשון המדרש בעצת השבטים ובבניינה העתידי",
+      "target_summary_he": "קושיא על לשון המדרש בעצת השבטים ובבניינה העתידי"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5671-01-s04",
+      "seg_index": 4,
+      "blueprint_step_id": "p4-m1",
+      "dibur_hamatchil_he": "ולפי האמור יובן דברי המ\"ר",
+      "title_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו",
+      "synthesis_he": "בראשית רבה פ״ט:ג׳: יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו · בראשית רבה פ״ט:ב׳: מקור דברי חז״ל במדרש על תוספת שתי השנים ליוסף בעקבות בקשתו משר המשקים · עץ יוסף: המפרש מסביר שאמיתות הפסוק נלמדת בדרך השלילה ממה שלא עלתה ביד יוסף ומקשר רהבים למצרים · קונטרס חיבה יתירה על התורה, בראשית מ׳:י״ד:ב׳: הגדרה למדנית להבחנה בין הצלת עצמו בגפו לבין חובת ההשתדלות עבור אחרים בביטחון",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה פ״ט:ג׳",
+          "sefaria_ref": "Bereshit Rabbah 89:3",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_89.3",
+          "excerpt_he": "אַשְׁרֵי הַגֶּבֶר אֲשֶׁר שָׂם ה' מִבְטַחוֹ (תהלים מ, ה), זֶה יוֹסֵף. (תהלים מ, ה): וְלֹא פָנָה אֶל רְהָבִים, עַל יְדֵי שֶׁאָמַר לְשַׂר הַמַּשְׁקִים",
+          "note_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו"
+        },
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "בראשית רבה פ״ט:ב׳",
+          "sefaria_ref": "Bereshit Rabbah 89:2",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_89.2",
+          "excerpt_he": "...אֲדֻמּוֹת, אוֹמֵר אֵלּוּ שֶׁל שׁוֹתֵי יַיִן. לְבָנוֹת, אֵלּוּ שֶׁל שׁוֹתֵי מַיִם חַמִּין. דָּבָר אַחֵר, בְּכָל עֶצֶב יִהְיֶה מוֹתָר, כָּל דָּבָר",
+          "note_he": "מקור דברי חז״ל במדרש על תוספת שתי השנים ליוסף בעקבות בקשתו משר המשקים"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף",
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 89:3:1",
+          "excerpt_he": "אשרי הגבר אשר שם ה' מבטחו ולא פנה אל רהבים זה יוסף ע\"י שאמר. כצ\"ל (ידי משה) ור\"ל שאמיתות לימוד כתוב זה שהוא לבטוח בה' נראה מענין יוסף שבטח",
+          "note_he": "המפרש מסביר שאמיתות הפסוק נלמדת בדרך השלילה ממה שלא עלתה ביד יוסף ומקשר רהבים למצרים"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "קונטרס חיבה יתירה על התורה, בראשית מ׳:י״ד:ב׳",
+          "sefaria_ref": "Chibbah Yeteirah on Torah, Genesis 40:14:2",
+          "source_url": "https://www.sefaria.org/Chibbah_Yeteirah_on_Torah%2C_Genesis_40.14.2",
+          "excerpt_he": "(תוספת חיבה) בבראשית רבה (פט) דרשו מתהלים (מ) אשרי הגבר אשר שם ה' מבטחו זהו יוסף ולא פנה אל רהבים ושטי כזב, על ידי שאמר לשר המשקים זכרתני והזכרתני נתוספו",
+          "note_he": "הגדרה למדנית להבחנה בין הצלת עצמו בגפו לבין חובת ההשתדלות עבור אחרים בביטחון"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "כלי יקר על בראשית מ״א:א׳:א׳",
+          "sefaria_ref": "Kli Yakar on Genesis 41:1:1",
+          "source_url": "https://www.sefaria.org/Kli_Yakar_on_Genesis_41.1.1",
+          "excerpt_he": "וַיְהִי מִקֵּץ שְׁנָתַיִם יָמִים. לְפִי שֶׁלֹּא פֹּרַשׁ בַּמִּקְרָא מָתַי הִתְחִילוּ שְׁתֵּי שָׁנִים אֵלּוּ, עַל כֵּן אָמְרוּ רז״ל (בראשית רבה פ״ט ב)",
+          "note_he": "דיוק הכלי יקר בלשון הפסוק אצל יוסף לעומת פנייתו אל המצרים שנקראו רהב"
+        }
+      ],
+      "sugya_dossier_id": "dos-26528074fb"
     }
   ]
 }

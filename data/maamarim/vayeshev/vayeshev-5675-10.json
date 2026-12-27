@@ -222,7 +222,7 @@
           "seg_index": 1,
           "move_index": 1,
           "sub_label_he": "א",
-          "stage": "opening",
+          "stage": "yesod",
           "summary_he": "חשבון שלש סאים בסעודת אברהם המקביל לעשרון לחם הפנים",
           "boundary_hash": "5f18a811d616",
           "phrase_span": {
@@ -240,13 +240,29 @@
             "checksum_3cons": "מהר"
           },
           "role_marginals": {
-            "opening": 0.2936,
-            "kushya": 0.2792,
-            "mashal": 0.08,
-            "yesod": 0.1872,
-            "tirutz": 0.08,
-            "avodah": 0.08
-          }
+            "opening": 0.2467,
+            "kushya": 0.2347,
+            "mashal": 0.0672,
+            "yesod": 0.3168,
+            "tirutz": 0.0672,
+            "avodah": 0.0672
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5675-10-01"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-03-s10-01",
+            "cit-vayeshev-5675-03-s10-02",
+            "cit-vayeshev-5675-03-s10-04",
+            "cit-vayeshev-5675-03-s10-05",
+            "cit-vayeshev-5675-03-s10-06",
+            "cit-vayeshev-5675-03-s10-03",
+            "cit-vayeshev-5675-03-s10-07",
+            "cit-ob-vayeshev-5675-10-s01-01",
+            "cit-vayeshev-5675-03-s10-09",
+            "cit-vayeshev-5675-03-s10-10",
+            "cit-vayeshev-5675-03-s10-11"
+          ]
         }
       ]
     }
@@ -783,7 +799,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Vayechi_29.1-2",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Vayechi_29.1-2"
+      "source_version_url": "https://www.sefaria.org/Zohar,_Vayechi_29.1-2",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s10-09",
@@ -995,8 +1012,52 @@
       "source_license_url": "https://www.sefaria.org/Kohelet_Rabbah_11.1.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Kohelet_Rabbah_11.1.1",
-      "one_line_note_he": "ראו בקהלת רבה המקור המדרשי המובא בסוגייתנו על פריעת פת לחם במדבר וביישוב ולעתיד לבוא."
+      "one_line_note_he": "ראו בקהלת רבה המקור המדרשי המובא בסוגייתנו על פריעת פת לחם במדבר וביישוב ולעתיד לבוא.",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "chazal_piyyut_midrash",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5675-10-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "מהרי שלש סאים קמח סולת,",
+      "title_he": "חשבון שלש סאים בסעודת אברהם המקביל לעשרון לחם הפנים",
+      "synthesis_he": "בראשית רבה מ״ח:י׳: חשבון שלש סאים בסעודת אברהם המקביל לעשרון לחם הפנים · קהלת רבה י״א:א׳:א׳: ראו בקהלת רבה המקור המדרשי המובא בסוגייתנו על פריעת פת לחם במדבר וביישוב ולעתיד לבוא. · עץ יוסף: המפרש מסביר מדוע פרט המדרש כל מעשה במדבר ובארץ ולעתיד להורות צדקת השם",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה מ״ח:י׳",
+          "sefaria_ref": "Bereshit Rabbah 48:10",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_48.10",
+          "excerpt_he": "...וכו', שֶׁנֶּאֱמַר (תהלים קה, לט): פָּרַשׂ עָנָן לְמָסָךְ, הֲרֵי בַּמִּדְבָּר. בָּאָרֶץ מִנַּיִן (ויקרא כג, מב): בַּסֻּכֹּת תֵּשְׁבוּ שִׁבְעַת",
+          "note_he": "חשבון שלש סאים בסעודת אברהם המקביל לעשרון לחם הפנים"
+        },
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "קהלת רבה י״א:א׳:א׳",
+          "sefaria_ref": "Kohelet Rabbah 11:1:1",
+          "source_url": "https://www.sefaria.org/Kohelet_Rabbah_11.1.1",
+          "excerpt_he": "...רַבִּי אֶלְעָזָר בְּרַבִּי סִימָאי פָּתַר בְּאַבְרָהָם אָבִינוּ, אָמַר לוֹ הַקָּדוֹשׁ בָּרוּךְ הוּא אַתָּה אָמַרְתָּ (בראשית יח, ה): וְאֶקְחָה פַת לֶחֶם",
+          "note_he": "ראו בקהלת רבה המקור המדרשי המובא בסוגייתנו על פריעת פת לחם במדבר וביישוב ולעתיד לבוא."
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף",
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 48:10:2",
+          "excerpt_he": "אמר הקב\"ה לאברהם כו'. מ\"ט האריך בפרט כל המאורע לאשמועינן צדקת ה' שנתן שכר לאברהם כפי כל פרטי מעשיו בגמילות חסדיו לאורחים זה שלש פעמים במדבר",
+          "note_he": "המפרש מסביר מדוע פרט המדרש כל מעשה במדבר ובארץ ולעתיד להורות צדקת השם"
+        }
+      ]
+    }
+  ]
 }

@@ -220,7 +220,17 @@
             "yesod": 0.3458,
             "tirutz": 0.0632,
             "avodah": 0.0756
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5671-04-01",
+            "par-chanukah-5671-04-02"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5671-01-s07-03",
+            "cit-chanukah-5671-01-s07-04",
+            "cit-chanukah-5671-01-s07-05",
+            "cit-chanukah-5671-01-s07-06"
+          ]
         }
       ]
     }
@@ -472,7 +482,13 @@
       "source_license_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_11",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_11",
-      "guiding_question_he": "כיצד מתרגם השם משמואל את רעיון המהר\"ל על קדושה על קדושה של הכהן הגדול בהיכל למושג צינור ורצון העליון שלמעלה מהטעם?"
+      "guiding_question_he": "כיצד מתרגם השם משמואל את רעיון המהר\"ל על קדושה על קדושה של הכהן הגדול בהיכל למושג צינור ורצון העליון שלמעלה מהטעם?",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5671-04-02",
@@ -509,7 +525,13 @@
       "source_license_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah,_Miketz_31.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah,_Miketz_31.2",
-      "one_line_note_he": "ראו בבית יעקב על פרשת מקץ המשווה את פך השמן החתום ליוסף הצדיק שנותר בטהרתו בהסתר מצרים."
+      "one_line_note_he": "ראו בבית יעקב על פרשת מקץ המשווה את פך השמן החתום ליוסף הצדיק שנותר בטהרתו בהסתר מצרים.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
   "theme_memberships": [
@@ -517,6 +539,36 @@
       "theme_id": "tumah-dechuyah-pach-chasum",
       "centrality": "flagship",
       "distinctive_contribution_he": "ישראל שהם חבל נחלת ה' פועלים למעלה מהשכל וזוכים באור הנר לנשמתם בכל דור"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5671-04-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "וטמאו כל השמנים ידוע דשמן",
+      "title_he": "חותם כהן גדול כצינור הרצון המעורר מסירות נפש למעלה מהטעם",
+      "synthesis_he": "נר מצוה, חלק ב׳ י״א: המהר\"ל בספר נר מצוה מנמק את חסינותו של פך השמן בכך שלכהן הגדול יש קדושה על קדושה מצד קודש · בית יעקב על התורה, מקץ ל״א:ב׳: ראו בבית יעקב על פרשת מקץ המשווה את פך השמן החתום ליוסף הצדיק שנותר בטהרתו בהסתר מצרים.",
+      "steps": [
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "נר מצוה, חלק ב׳ י״א",
+          "sefaria_ref": "Ner Mitzvah, Volume II 11",
+          "source_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_11",
+          "excerpt_he": "ולא נשאר רק פך אחד קטון, שהיה מונח בחותם של כהן גדול (שבת כא:). כי כהן גדול יש לו קדושה על קדושה, כי כהן גדול נכנס לפני ולפנים לקודש* הקדשים, וזהו* קדושה",
+          "note_he": "המהר\"ל בספר נר מצוה מנמק את חסינותו של פך השמן בכך שלכהן הגדול יש קדושה על קדושה מצד קודש הקדשים הנסתר והנעלם בהיכל שאין ליוון שליטה עליו. השם משמואל בונה על שורש זה"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "בית יעקב על התורה, מקץ ל״א:ב׳",
+          "sefaria_ref": "Beit Yaakov on Torah, Miketz 31:2",
+          "source_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah,_Miketz_31.2",
+          "excerpt_he": "וכן היה ענין נס חנוכה, שכמו שיוסף הצדיק נעלם ונדמה לעין שח\"ו נתערב בין המצריים ושופע במקום זר, ואח\"כ נתגלה שהוא יוסף הצדיק העומד בצדקו מתחלה ועד סוף. וגם",
+          "note_he": "ראו בבית יעקב על פרשת מקץ המשווה את פך השמן החתום ליוסף הצדיק שנותר בטהרתו בהסתר מצרים."
+        }
+      ]
     }
   ]
 }

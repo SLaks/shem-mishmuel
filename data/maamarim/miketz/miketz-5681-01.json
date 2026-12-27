@@ -148,7 +148,26 @@
             "yesod": 0.0473,
             "tirutz": 0.0405,
             "avodah": 0.0259
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5681-01-01",
+            "par-miketz-5681-01-04",
+            "par-miketz-5681-01-05",
+            "par-miketz-5681-01-06",
+            "par-miketz-5681-01-07",
+            "par-pp-miketz-5681-01-s02-ohr-hachaim-miketz-40"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5681-01-04",
+            "cit-miketz-5681-01-08",
+            "cit-miketz-5681-01-09"
+          ],
+          "linked_self_ref_ids": [
+            "sref-miketz-5681-01-s02-348"
+          ],
+          "sugya_dossier_ids": [
+            "dos-51ff974f83"
+          ]
         }
       ]
     },
@@ -224,7 +243,18 @@
             "yesod": 0.318,
             "tirutz": 0.0754,
             "avodah": 0.0195
-          }
+          },
+          "linked_citation_ids": [
+            "cit-miketz-5681-01-10"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5681-01-s03-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שני ענינים",
+          "explanation_he": "סימון המבנה בקטע זה: הגדרת שם יוסף כשילוב כוח האסיפה פנימה וכוח ההוספה וההתחדשות."
         }
       ]
     },
@@ -342,7 +372,10 @@
             "yesod": 0.2467,
             "tirutz": 0.0938,
             "avodah": 0.0308
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-miketz-5681-01-s04-274"
+          ]
         },
         {
           "step_id": "p4-m2",
@@ -381,7 +414,26 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_parallel_ids": [
+            "par-miketz-5681-01-02"
+          ],
+          "linked_citation_ids": [
+            "cit-cue-miketz-5681-01-s04-275",
+            "cit-mem-miketz-5681-01-s04-02",
+            "cit-mem-miketz-5681-01-s04-01"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5681-01-s04-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "צדיק יסוד עולם",
+          "explanation_he": "מדת היסוד (בחינת יוסף הצדיק) המקשרת בין המדות העליונות לכנסת ישראל וממשיכה שפע וברכה.",
+          "root_ref": "Zohar 1:180a",
+          "root_display_he": "זוהר ח״א ק״פ ע״א",
+          "musag_id": "yesod"
         }
       ]
     },
@@ -519,7 +571,16 @@
             "yesod": 0.2393,
             "tirutz": 0.1544,
             "avodah": 0.0379
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5681-01-03"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5681-01-17",
+            "cit-iv-miketz-5681-01-s06-01",
+            "cit-miketz-5681-01-14",
+            "cit-iv-miketz-5681-01-s06-03"
+          ]
         },
         {
           "step_id": "p6-m2",
@@ -557,7 +618,20 @@
               70
             ],
             "checksum_3cons": "למה"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-iv-miketz-5681-01-s06-02",
+            "cit-ob-miketz-5681-01-s06-01",
+            "cit-miketz-5681-01-18"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5681-01-s06-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שני ענינים",
+          "explanation_he": "סימון המבנה בקטע זה: הופעת שני הכוחות בשמירת הברית והוצאת הניצוצות מבית פוטיפר."
         }
       ]
     },
@@ -650,7 +724,30 @@
             "tirutz": 0.1033,
             "avodah": 0.0082
           },
-          "resolves_step_id": "p5-m1"
+          "resolves_step_id": "p5-m1",
+          "linked_citation_ids": [
+            "cit-vag-miketz-5681-01-07-037"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5681-01-s07-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (תיקון)",
+          "explanation_he": "השבת הדברים למקומם הראוי וחיבור כוחות מפורדים למבנה הרמוני ומאוזן המסוגל להחזיק קדושה לאורך זמן.",
+          "root_ref": "Etz Chaim 11:1",
+          "root_display_he": "עץ חיים שער התיקון",
+          "musag_id": "tikkun"
+        },
+        {
+          "note_id": "bn-miketz-5681-01-s07-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
         }
       ]
     },
@@ -766,7 +863,25 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5681-01-s08-03",
+            "cit-miketz-5681-01-22",
+            "cit-mem-miketz-5681-01-s08-01",
+            "cit-mem-miketz-5681-01-s08-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5681-01-s08-408"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5681-01-s08-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ז׳: המשכת הקדושה למצרים בכלכול הרעב ומילתם אף שהדבר הצריך תיקון",
+          "target_seg_index": 7
         }
       ]
     },
@@ -941,7 +1056,37 @@
             "tirutz": 0.4292,
             "avodah": 0.0419
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_parallel_ids": [
+            "par-miketz-5681-01-08"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-miketz-5681-01-s09-01",
+            "cit-cue-miketz-5681-01-s09-276",
+            "cit-miketz-5681-01-28",
+            "cit-iv-miketz-5681-01-s09-01",
+            "cit-miketz-5681-01-29",
+            "cit-iv-miketz-5681-01-s09-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5681-01-s09-1017",
+            "sref-miketz-5681-01-s09-353"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5681-01-s09-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שני ענינים",
+          "explanation_he": "סימון המבנה בקטע זה: ניגוד יוסף לעשו המפוזר והמפורד האוטם לבו מהארת נשמות שבראשו."
+        },
+        {
+          "note_id": "bn-miketz-5681-01-s09-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: הגנת האסיפה כמחנה קדוש ושלילת ניצוצות הקדושה מן החיצונים",
+          "target_seg_index": 4
         }
       ]
     },
@@ -1067,7 +1212,10 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-vag-miketz-5681-01-10-038"
+          ]
         },
         {
           "step_id": "p10-m2",
@@ -1107,6 +1255,26 @@
             "checksum_3cons": "ויל"
           },
           "resolves_step_id": "p6-m1"
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5681-01-s10-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (תיקון)",
+          "explanation_he": "השבת הדברים למקומם הראוי וחיבור כוחות מפורדים למבנה הרמוני ומאוזן המסוגל להחזיק קדושה לאורך זמן.",
+          "root_ref": "Etz Chaim 11:1",
+          "root_display_he": "עץ חיים שער התיקון",
+          "musag_id": "tikkun"
+        },
+        {
+          "note_id": "bn-miketz-5681-01-s10-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (יסוד)",
+          "explanation_he": "הספירה המחברת ומזרימה את כל השפע העליון אל המציאות המעשית (מלכות); מידתו של יוסף הצדיק ושמירת הברית.",
+          "root_ref": "Proverbs 10:25",
+          "root_display_he": "משלי י, כה",
+          "musag_id": "yesod"
         }
       ]
     },
@@ -1314,7 +1482,13 @@
             "tirutz": 0.3155,
             "avodah": 0.0567
           },
-          "resolves_step_id": "p6-m1"
+          "resolves_step_id": "p6-m1",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5681-01-s11-04",
+            "cit-mem-miketz-5681-01-s11-01",
+            "cit-mem-miketz-5681-01-s11-03",
+            "cit-mem-miketz-5681-01-s11-02"
+          ]
         },
         {
           "step_id": "p11-m2",
@@ -1347,6 +1521,14 @@
             "avodah": 0.2066
           },
           "resolves_step_id": "p3-m1"
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5681-01-s11-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שני ענינים",
+          "explanation_he": "סימון המבנה בקטע זה: הארת נר חנוכה מחוץ לבית כבירור חכמת יוון בשריפה ובהארה."
         }
       ]
     },
@@ -1561,7 +1743,11 @@
             "tirutz": 0.5623,
             "avodah": 0.1715
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-vag-miketz-5681-01-12-039",
+            "cit-cue-miketz-5681-01-s12-278"
+          ]
         },
         {
           "step_id": "p12-m2",
@@ -1593,7 +1779,14 @@
             "tirutz": 0.8052,
             "avodah": 0.0899
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-cue-miketz-5681-01-s12-279"
+          ],
+          "linked_self_ref_ids": [
+            "sref-miketz-5681-01-s12-354",
+            "sref-knal-miketz-5681-01-s12-512"
+          ]
         },
         {
           "step_id": "p12-m3",
@@ -1625,7 +1818,36 @@
             "tirutz": 0.6784,
             "avodah": 0.2035
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-cue-miketz-5681-01-s12-280",
+            "cit-cue-miketz-5681-01-s12-283",
+            "cit-mem-miketz-5681-01-s12-01"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5681-01-s12-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "נודע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
+        },
+        {
+          "note_id": "bn-miketz-5681-01-s12-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שלשה דברים",
+          "explanation_he": "סימון המבנה בקטע זה: הכנעת שלושת שרי פרעה וסיבת הפגם הכפול של שר המשקים."
+        },
+        {
+          "note_id": "bn-miketz-5681-01-s12-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ח׳: השתקפות אסיפה והוספה בשמות מנשה ואפרים בשינוי הצער וההתפשטות",
+          "target_seg_index": 8
         }
       ]
     }
@@ -2470,7 +2692,8 @@
         }
       ],
       "angle_id": "ang-b75dd378",
-      "angle_label_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה"
+      "angle_label_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-ob-miketz-5681-01-s06-01",
@@ -2547,7 +2770,8 @@
         ]
       ],
       "angle_id": "ang-a5769b57",
-      "angle_label_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה"
+      "angle_label_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5681-01-18",
@@ -2736,7 +2960,8 @@
           100,
           128
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5681-01-22",
@@ -3747,7 +3972,7 @@
       "source_license_url": "https://www.sefaria.org/Zohar,_Miketz_1.7-8",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Miketz_1.7-8",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5681-01-s12-280",
@@ -3980,7 +4205,15 @@
         "Bereshit Rabbah 89:2",
         "Genesis 41:1"
       ],
-      "guiding_question_he": "כיצד מסביר הבאר מים חיים את תכלית השנתיים הנוספות בהמתקת שתי מדות הפוכות ביוסף?"
+      "guiding_question_he": "כיצד מסביר הבאר מים חיים את תכלית השנתיים הנוספות בהמתקת שתי מדות הפוכות ביוסף?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Bereshit Rabbah 89:2",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-51ff974f83"
     },
     {
       "parallel_id": "par-miketz-5681-01-02",
@@ -4020,7 +4253,14 @@
       "shared_anchors": [
         "Genesis 41:1-44:17"
       ],
-      "guiding_question_he": "איך מקביל השפת אמת בין כינוס האלומות של יוסף לבין הצלת הניצוצות משדהו של עשו?"
+      "guiding_question_he": "איך מקביל השפת אמת בין כינוס האלומות של יוסף לבין הצלת הניצוצות משדהו של עשו?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Genesis 41:1-44:17",
+      "blueprint_step_ids": [
+        "p4-m2"
+      ]
     },
     {
       "parallel_id": "par-miketz-5681-01-03",
@@ -4060,7 +4300,14 @@
         "Genesis 41",
         "Psalms 106"
       ],
-      "one_line_note_he": "במגלה עמוקות מבואר שיוסף מכוון כנגד בחינת אל אחר כדי לברר את הניצוצות שנכנסו לשדה ולשלוט על כוחות החוץ"
+      "one_line_note_he": "במגלה עמוקות מבואר שיוסף מכוון כנגד בחינת אל אחר כדי לברר את הניצוצות שנכנסו לשדה ולשלוט על כוחות החוץ",
+      "scope": "source",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Genesis 41",
+      "blueprint_step_ids": [
+        "p6-m1"
+      ]
     },
     {
       "parallel_id": "par-miketz-5681-01-04",
@@ -4101,7 +4348,15 @@
         "Genesis 41:1",
         "Shemot Rabbah 7:1"
       ],
-      "one_line_note_he": "הבחנת הפרי צדיק בין עשר שנות תיקון המדות לשנתיים שנוספו מחמת נגיעה דקה"
+      "one_line_note_he": "הבחנת הפרי צדיק בין עשר שנות תיקון המדות לשנתיים שנוספו מחמת נגיעה דקה",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Genesis 41:1",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-51ff974f83"
     },
     {
       "parallel_id": "par-miketz-5681-01-05",
@@ -4140,7 +4395,15 @@
       "shared_anchors": [
         "Shemot Rabbah 7:1"
       ],
-      "one_line_note_he": "הסבר השפתי חכמים את מניין עשר השנים כנגד עשרת האחים והשנתיים כנגד כפל לשון זכירה"
+      "one_line_note_he": "הסבר השפתי חכמים את מניין עשר השנים כנגד עשרת האחים והשנתיים כנגד כפל לשון זכירה",
+      "scope": "source",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Shemot Rabbah 7:1",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-51ff974f83"
     },
     {
       "parallel_id": "par-miketz-5681-01-06",
@@ -4180,7 +4443,17 @@
       "shared_anchors": [
         "Bereshit Rabbah 89:3"
       ],
-      "one_line_note_he": "קושיית הערבי נחל על סתירת המדרש ויישוב חיוב ההשתדלות הטבעית עם מדת הבטחון"
+      "one_line_note_he": "קושיית הערבי נחל על סתירת המדרש ויישוב חיוב ההשתדלות הטבעית עם מדת הבטחון",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Bereshit Rabbah 89:3",
+      "shared_kushya_he": "מדוע נענש יוסף בשנתיים נוספות בבית האסורים על שביקש משר המשקים זכרתני והזכרתני?",
+      "divergent_terutz_he": "קושיית הערבי נחל על סתירת המדרש ויישוב חיוב ההשתדלות הטבעית עם מדת הבטחון",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-51ff974f83"
     },
     {
       "parallel_id": "par-miketz-5681-01-07",
@@ -4218,7 +4491,14 @@
       "source_license_url": "https://github.com/Otzaria/otzaria-library",
       "source_version_title": "Otzaria Open Jewish Library",
       "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A1%D7%A4%D7%A8%D7%99%20%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA%20%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D/%D7%90%D7%9E%D7%AA%20%D7%95%D7%90%D7%9E%D7%95%D7%A0%D7%94.txt",
-      "one_line_note_he": "בחינת האמת ואמונה בשם הרמב״ן מדוע דיבורו של יוסף היה דבר שפתים אך למחסור"
+      "one_line_note_he": "בחינת האמת ואמונה בשם הרמב״ן מדוע דיבורו של יוסף היה דבר שפתים אך למחסור",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-51ff974f83"
     },
     {
       "parallel_id": "par-miketz-5681-01-08",
@@ -4259,7 +4539,57 @@
         "Genesis 30",
         "Peri Tzadik, Rosh Chodesh Adar 10:2"
       ],
-      "one_line_note_he": "מקור המסורת בבראשית רבה שאין עשו נופל אלא ביד בניה של רחל"
+      "one_line_note_he": "מקור המסורת בבראשית רבה שאין עשו נופל אלא ביד בניה של רחל",
+      "scope": "source",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "chazal_piyyut_midrash",
+      "canonical_source_ref": "Bereshit Rabbah 99:2",
+      "blueprint_step_ids": [
+        "p9-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-miketz-5681-01-s02-ohr-hachaim-miketz-40",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "ויהי מקץ שנתים ימים וגו'",
+      "target_work": {
+        "sefer_he": "אור החיים",
+        "author_he": "רבי חיים בן עטר",
+        "intellectual_stream": "parshanut_aggadah",
+        "stream_label_he": "פרשנות ואגדה",
+        "reliability": "primary"
+      },
+      "display_ref_he": "אור החיים על בראשית מ׳:י״ד",
+      "sefaria_ref": "Or HaChaim on Genesis 40:14:1",
+      "sefaria_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis.40.14.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "וטעם שנענש יוסף שנתוספו לו שתי שנים, כי טעה בחושבו כי מרצונו ובחירתו של שר המשקים תהיה פקידת יוסף, ולא כן הוא, שאמת כי ה׳ יעשה הדבר על ידו ממילא אבל לא לדעתו ורצונו.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "silent_verbal_source",
+      "stratum": "rishonim_supercommentaries",
+      "scope": "source",
+      "footnote_he": "מקור מילולי שקט ביסוד הפרשייה: אור החיים הקדוש מחלק בין השתדלות שבה האדם תולה את הישועה ברצונו ובחירתו של השליח לבין ידיעה שהגאולה תופיע ממילא מאת ה׳.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-miketz-5681-01-s02-ohr-hachaim-miketz-40",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים."
+      },
+      "guiding_question_he": "מהו החילוק הדק של אור החיים בין ראיית שר המשקים כסיבה ממילא לבין תליית הישועה ברצונו?",
+      "one_line_note_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים.",
+      "canonical_source_ref": "Genesis 41:1",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-51ff974f83"
     }
   ],
   "theme_memberships": [],
@@ -4284,6 +4614,48 @@
       "shared_source_refs": [
         "Yalkut Shimoni on Torah 707:3"
       ]
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5681-01-s08-408",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 408,
+        "char_end": 412,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 12:7",
+      "target_maamar_id": "miketz-5681-01",
+      "target_seg_index": 7,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ז׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.12.1-12",
+      "target_excerpt_he": "ובכה הוספה שבו להמשיך אור אלוק אף במקומות הנמוכים הי' ענינו שכתוב בו וזקניו יחכם שהחכים את חכמי פרעה וכלכל את מצרים בשבע שני הרעב וכפאן למול שאמר להם אלוקי אינו זן את הערלים ומכלל שהי'",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.817,
+      "target_step_he": "המשכת הקדושה למצרים בכלכול הרעב ומילתם אף שהדבר הצריך תיקון",
+      "target_summary_he": "המשכת הקדושה למצרים בכלכול הרעב ומילתם אף שהדבר הצריך תיקון"
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5681-01-s09-1017",
+      "seg_index": 9,
+      "source_anchor": {
+        "char_start": 1017,
+        "char_end": 1021,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 12:4",
+      "target_maamar_id": "miketz-5681-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.12.1-12",
+      "target_excerpt_he": "והנה בכח האסיפה שבו הי' נשמר מכחות רעות כענין שבזוה\"ק שחלקי האדם יחד נקרא מחנה וכתיב והי' מחניך קדוש אלו שייפין דבר נש, וע\"כ כמו מחנה שמשמר את האדם בגשמיות, כן אסיפת כחותיו הי' משמרו",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "הגנת האסיפה כמחנה קדוש ושלילת ניצוצות הקדושה מן החיצונים",
+      "target_summary_he": "הגנת האסיפה כמחנה קדוש ושלילת ניצוצות הקדושה מן החיצונים"
     },
     {
       "self_ref_id": "sref-miketz-5681-01-s09-353",
@@ -4323,6 +4695,85 @@
       "shared_source_refs": [
         "Sha'ar HaPesukim, Parashat Vayeshev 39"
       ]
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5681-01-s12-512",
+      "seg_index": 12,
+      "source_anchor": {
+        "char_start": 512,
+        "char_end": 516,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 12:8",
+      "target_maamar_id": "miketz-5681-01",
+      "target_seg_index": 8,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ח׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.12.1-12",
+      "target_excerpt_he": "ויש לומר שזה ענין השני בנים שהי' לו מנשה ואפרים, מנשה ע\"ש כי נשני אלקים את כל עמלי ואת כל בית אבי והוא על שם כח האסיפה שבו שבזה מדחים את כחות החיצונים המביאים וגורמים את העמל ובאשר",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "השתקפות אסיפה והוספה בשמות מנשה ואפרים בשינוי הצער וההתפשטות",
+      "target_summary_he": "השתקפות אסיפה והוספה בשמות מנשה ואפרים בשינוי הצער וההתפשטות"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5681-01-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "ויהי מקץ שנתים ימים וגו'",
+      "title_he": "פתיחה במדרש על תוספת השנתיים ליוסף בעקבות בקשתו משר המשקים",
+      "synthesis_he": "שמות רבה ז׳:א׳: פתיחה במדרש על תוספת השנתיים ליוסף בעקבות בקשתו משר המשקים · מתנות כהונה: המפרש מוכיח מהכתובים וממדרש רזל שיוסף שהה שנה בבית אדוניו ושתים עשרה שנה בבית האסורים · שפתי חכמים, בראשית מ׳:כ״ג:א׳: הסבר השפתי חכמים את מניין עשר השנים כנגד עשרת האחים והשנתיים כנגד כפל לשון זכירה · אור החיים על בראשית מ׳:י״ד: מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "שמות רבה ז׳:א׳",
+          "sefaria_ref": "Shemot Rabbah 7:1",
+          "source_url": "https://www.sefaria.org/Shemot_Rabbah_7.1",
+          "excerpt_he": "...שֶׁהוֹצִיא דִבָּה עַל עֲשֶׂרֶת אֶחָיו, וְעַל יְדֵי שֶׁאָמַר לְשַׂר הַמַּשְׁקִים (בראשית מ, יד): כִּי אִם זְכַרְתַּנִי אִתְּךָ וְהִזְכַּרְתַּנִי אֶל",
+          "note_he": "פתיחה במדרש על תוספת השנתיים ליוסף בעקבות בקשתו משר המשקים"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מתנות כהונה",
+          "sefaria_ref": "Matnot Kehunah on Shemot Rabbah 7:1:1",
+          "excerpt_he": "עשרה שנים. והוא נתעכב שם י\"ב שנים צא וחשוב בן י\"ז שנה היה כשפירש מאביו ושנה תמימה שמש בבית אדוניו שנאמר ויהי ברכת ה' בכל אשר יש לו בבית",
+          "note_he": "המפרש מוכיח מהכתובים וממדרש רזל שיוסף שהה שנה בבית אדוניו ושתים עשרה שנה בבית האסורים"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "שפתי חכמים, בראשית מ׳:כ״ג:א׳",
+          "sefaria_ref": "Siftei Chakhamim, Genesis 40:23:1",
+          "source_url": "https://www.sefaria.org/Siftei_Chakhamim%2C_Genesis_40.23.1",
+          "excerpt_he": "לאחר מכאן מפני שתלה בו יוסף כו'. דאל\"כ מנ\"מ דכתב ולא זכר אם בא לומר שלא עשה עמו חסד זה נכתב כבר ויהי מקץ שנתים אלא לומר שסבה היתה מאת הש\"י שלא הזכירו עד",
+          "note_he": "הסבר השפתי חכמים את מניין עשר השנים כנגד עשרת האחים והשנתיים כנגד כפל לשון זכירה"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "silent_verbal_source",
+          "display_ref_he": "אור החיים על בראשית מ׳:י״ד",
+          "sefaria_ref": "Or HaChaim on Genesis 40:14:1",
+          "source_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis.40.14.1",
+          "excerpt_he": "וטעם שנענש יוסף שנתוספו לו שתי שנים, כי טעה בחושבו כי מרצונו ובחירתו של שר המשקים תהיה פקידת יוסף, ולא כן הוא, שאמת כי ה׳ יעשה הדבר על ידו ממילא אבל לא",
+          "note_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "באר מים חיים, בראשית מ״א:א׳:ג׳",
+          "sefaria_ref": "Be'er Mayim Chaim, Genesis 41:1:3",
+          "source_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Genesis_41.1.3",
+          "excerpt_he": "...ואמנם הכל מאת ה' נסבה שיהיה שני שנים בבית האסורים נוסף על צרותיו בכדי להמתיק אלו השני מדות חסד וגבורה שיהיו נכללים זה בזה שלא ירד לעולם החסד לבד והדין",
+          "note_he": "הבאר מים חיים מבאר שהעיכוב בבית האסורים נועד לכלול חסד וגבורה יחד ביוסף כצדיק יסוד עולם, בדומה לאיזון שבין אסיפה להוספה."
+        }
+      ],
+      "sugya_dossier_id": "dos-51ff974f83",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת מקץ תרע\"ו אות ב׳"
     }
   ]
 }

@@ -213,7 +213,18 @@
             "yesod": 0.0187,
             "tirutz": 0.0167,
             "avodah": 0.0075
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5679-03-03"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5679-03-s02-01",
+            "cit-chanukah-5679-03-s02-02",
+            "cit-iv-chanukah-5679-03-s02-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-chanukah-5679-03-s02-112"
+          ]
         }
       ]
     },
@@ -345,7 +356,11 @@
             "yesod": 0.0932,
             "tirutz": 0.02,
             "avodah": 0.0035
-          }
+          },
+          "linked_citation_ids": [
+            "cit-iv-chanukah-5679-03-s03-01",
+            "cit-chanukah-5679-03-s03-01"
+          ]
         }
       ]
     },
@@ -514,7 +529,14 @@
             "tirutz": 0.0662,
             "avodah": 0.0112
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5679-03-s04-01",
+            "cit-chanukah-5679-03-s04-02",
+            "cit-vag-chanukah-5679-03-04-024",
+            "cit-chanukah-5679-03-s04-04",
+            "cit-chanukah-5679-03-s04-05"
+          ]
         }
       ]
     },
@@ -727,7 +749,10 @@
             "yesod": 0.2689,
             "tirutz": 0.142,
             "avodah": 0.0393
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5679-03-04"
+          ]
         },
         {
           "step_id": "p5-m2",
@@ -758,7 +783,10 @@
             "yesod": 0.2932,
             "tirutz": 0.1097,
             "avodah": 0.0458
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5679-03-s05-01"
+          ]
         },
         {
           "step_id": "p5-m3",
@@ -821,7 +849,13 @@
             "yesod": 0.3372,
             "tirutz": 0.2078,
             "avodah": 0.0498
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5679-03-s05-02",
+            "cit-chanukah-5679-03-s05-03",
+            "cit-chanukah-5679-03-s05-04",
+            "cit-chanukah-5679-03-s05-06"
+          ]
         }
       ]
     },
@@ -906,7 +940,10 @@
             "tirutz": 0.3921,
             "avodah": 0.0478
           },
-          "resolves_step_id": "p5-m1"
+          "resolves_step_id": "p5-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5679-03-s06-01"
+          ]
         }
       ]
     },
@@ -1034,7 +1071,23 @@
             "tirutz": 0.5415,
             "avodah": 0.1042
           },
-          "resolves_step_id": "p5-m4"
+          "resolves_step_id": "p5-m4",
+          "linked_citation_ids": [
+            "cit-chanukah-5679-03-s07-01",
+            "cit-chanukah-5679-03-s07-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5679-03-s07-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5679-03-s07-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: התמעטות המצוות המעשיות לפי מדרגת הזדככות העולם עד לעולם הבא",
+          "target_seg_index": 5
         }
       ]
     },
@@ -1151,11 +1204,27 @@
             "opening": 0.0011,
             "kushya": 0.0345,
             "mashal": 0.0605,
-            "yesod": 0.4621,
+            "yesod": 0.462,
             "tirutz": 0.319,
             "avodah": 0.1229
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5679-03-s08-01",
+            "cit-cue-chanukah-5679-03-s08-032"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5679-03-s08-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5679-03-s08-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: חילוק הכוונה והמעשה בקיום המצוות ותיקון עולם הנגלה",
+          "target_seg_index": 4
         }
       ]
     },
@@ -1342,7 +1411,13 @@
             "tirutz": 0.8433,
             "avodah": 0.057
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5679-03-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5679-03-s09-301"
+          ]
         },
         {
           "step_id": "p9-m2",
@@ -1381,7 +1456,20 @@
             ],
             "checksum_3cons": "כמש"
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-cue-chanukah-5679-03-s09-034",
+            "cit-chanukah-5679-03-s09-02"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5679-03-s09-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ז׳: התעלות ימי הסוכות לקראת שמיני עצרת ממעטת את פרי האומות",
+          "target_seg_index": 7
         }
       ]
     },
@@ -1472,7 +1560,11 @@
             "tirutz": 0.5012,
             "avodah": 0.4164
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-iv-chanukah-5679-03-s10-01",
+            "cit-chanukah-5679-03-s10-01"
+          ]
         }
       ]
     }
@@ -2496,7 +2588,8 @@
           86
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "כְּבָשִׂ֧ים בְּנֵי־שָׁנָ֛ה שִׁבְעָ֖ה תְּמִימִֽם׃"
     },
     {
       "citation_id": "cit-chanukah-5679-03-s07-02",
@@ -2955,7 +3048,13 @@
       "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_8.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_8.1",
-      "guiding_question_he": "כיצד מתפרשת מחלוקת בית שמאי ובית הלל כהתמודדות בין דחיית החושך והרע לבין תוספת הארה בפרי צדיק ובשם משמואל?"
+      "guiding_question_he": "כיצד מתפרשת מחלוקת בית שמאי ובית הלל כהתמודדות בין דחיית החושך והרע לבין תוספת הארה בפרי צדיק ובשם משמואל?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p9-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5679-03-03",
@@ -2993,7 +3092,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_35",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_35",
-      "guiding_question_he": "מה השתנה בין הסברו של השם משמואל למחלוקת פוחת ומוסיף בשנת תרעז מצד התעוררות האהבה בחיבת הנס לבין הסברו כאן מצד תיקון והזדככות עולם העשייה?"
+      "guiding_question_he": "מה השתנה בין הסברו של השם משמואל למחלוקת פוחת ומוסיף בשנת תרעז מצד התעוררות האהבה בחיבת הנס לבין הסברו כאן מצד תיקון והזדככות עולם העשייה?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5679-03-04",
@@ -3030,7 +3136,15 @@
       "source_license_url": "https://www.sefaria.org/Dover_Tzedek,_Kuntres_Dover_Tzedek,_Eruvin_4.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Dover_Tzedek,_Kuntres_Dover_Tzedek,_Eruvin_4.1",
-      "one_line_note_he": "וראה בדובר צדק את השיטה ההפוכה שאין מצוות בטילות לעתיד לבוא ושם מקומן בנצחיות."
+      "one_line_note_he": "וראה בדובר צדק את השיטה ההפוכה שאין מצוות בטילות לעתיד לבוא ושם מקומן בנצחיות.",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "shared_kushya_he": "מה עניין השוואת בית שמאי את נרות חנוכה – שהם אורה ושמחה לישראל ('אל ה' ויאר לנו') וראוי שילכו ויאירו יותר – לשבעים פרי החג שכנגד",
+      "divergent_terutz_he": "וראה בדובר צדק את השיטה ההפוכה שאין מצוות בטילות לעתיד לבוא ושם מקומן בנצחיות.",
+      "blueprint_step_ids": [
+        "p5-m1"
+      ]
     }
   ],
   "theme_memberships": [
@@ -3058,6 +3172,69 @@
       "confidence": 0.85,
       "target_maamar_id": "chanukah-5674-01",
       "target_seg_index": 2
+    },
+    {
+      "self_ref_id": "sref-knal-chanukah-5679-03-s07-0",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 50:5",
+      "target_maamar_id": "chanukah-5679-03",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.50",
+      "target_excerpt_he": "ולפי\"ז מובן מאחר דכל עשיית המצוה בפועל הוא לתיקון עולם הנגלה, כל כמה שהעולם מזדכך והולך ומתקרב להיות במדריגת פנימית, באותה מדה נתמעט צורך העשי', וע\"כ בעוה\"ב שהוא עולם המצפון לגמרי",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "התמעטות המצוות המעשיות לפי מדרגת הזדככות העולם עד לעולם הבא",
+      "target_summary_he": "התמעטות המצוות המעשיות לפי מדרגת הזדככות העולם עד לעולם הבא"
+    },
+    {
+      "self_ref_id": "sref-knal-chanukah-5679-03-s08-0",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 50:4",
+      "target_maamar_id": "chanukah-5679-03",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.50",
+      "target_excerpt_he": "ונראה דהנה אמרו ז\"ל מצות בטילות לעת\"ל ולעוה\"ב הכל מודים דמצות בטילות בו ואין בו אלא שהצדיקים יושבין ועטרותיהם בראשיהן ונהנים מזיו השכינה אף דעוה\"ב הוא בגוף ונפש כמו שהסכימו הראשונים ז\"ל",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.847,
+      "target_step_he": "חילוק הכוונה והמעשה בקיום המצוות ותיקון עולם הנגלה",
+      "target_summary_he": "חילוק הכוונה והמעשה בקיום המצוות ותיקון עולם הנגלה"
+    },
+    {
+      "self_ref_id": "sref-knal-chanukah-5679-03-s09-301",
+      "seg_index": 9,
+      "source_anchor": {
+        "char_start": 301,
+        "char_end": 305,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 50:7",
+      "target_maamar_id": "chanukah-5679-03",
+      "target_seg_index": 7,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ז׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.50",
+      "target_excerpt_he": "ולפי האמור יובן שבשמ\"ע שרומז לימות המשיח כדאיתא בספה\"ק אין אז מצות מעשיות, לא סוכה ולא לולב ולא קרבנות מרובין אלא פר אחד איל אחד וגו', והוא מעין מ\"ש בענין מצות בטילות לעת\"ל, וע\"כ בכל",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "התעלות ימי הסוכות לקראת שמיני עצרת ממעטת את פרי האומות",
+      "target_summary_he": "התעלות ימי הסוכות לקראת שמיני עצרת ממעטת את פרי האומות"
     }
   ],
   "correspondences": [

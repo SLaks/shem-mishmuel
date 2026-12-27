@@ -309,7 +309,20 @@
             "yesod": 0.0622,
             "tirutz": 0.0622,
             "avodah": 0.0622
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5671-07-01",
+            "par-vayeshev-5671-07-02",
+            "par-vayeshev-5671-07-03"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5671-01-s10-01",
+            "cit-vayeshev-5671-01-s10-04",
+            "cit-vayeshev-5671-01-s10-06",
+            "cit-iv-vayeshev-5671-07-s01-01",
+            "cit-vayeshev-5671-01-s10-02",
+            "cit-vayeshev-5671-01-s10-05"
+          ]
         }
       ]
     }
@@ -690,7 +703,8 @@
       ],
       "angle_id": "ang-231fb37e",
       "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "הוֹצִיא לְפָנֶיהָ סֵפֶר בְּרֵאשִׁית וְהִתְחִיל קוֹרֵא לְפָנֶיהָ מַעֲשֵׂה רְאוּבֵן וּבִלְהָה, מַעֲשֵׂה יְהוּדָה"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s10-05",
@@ -787,7 +801,14 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_11.16-21",
       "guiding_question_he": "כיצד מסבירים שני המאמרים את הקשר בין שאלת המטרונה לרבי יוסי לבין הגבהת אברהם למעלה מסדר הטבע?",
-      "target_maamar_id": "vayigash-5681-04"
+      "target_maamar_id": "vayigash-5681-04",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5671-07-02",
@@ -823,7 +844,13 @@
       "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_15.5.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_15.5.1",
-      "one_line_note_he": "ראו בפירוש רש\"י לפרשת לך לך על שינוי המזל והגבהת אברהם למעלה מן הכוכבים."
+      "one_line_note_he": "ראו בפירוש רש\"י לפרשת לך לך על שינוי המזל והגבהת אברהם למעלה מן הכוכבים.",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5671-07-03",
@@ -859,8 +886,70 @@
       "source_license_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Nasso_34.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Nasso_34.1",
-      "one_line_note_he": "עיינו במדרש תנחומא המפרט מה ראה הים בארון יוסף כשנס מפני ישראל."
+      "one_line_note_he": "עיינו במדרש תנחומא המפרט מה ראה הים בארון יוסף כשנס מפני ישראל.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "chazal_piyyut_midrash",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5671-07-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "במ\"ר ותתפשהו בבגדו וגו' ויצא",
+      "title_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו",
+      "synthesis_he": "בראשית רבה פ״ז:ו׳: קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו · מדרש תנחומא (בובר), נשא ל״ד:א׳: עיינו במדרש תנחומא המפרט מה ראה הים בארון יוסף כשנס מפני ישראל. · עץ יוסף: מסביר שהמטרונה חשדה שכיסה הכתוב על בזיונו ולכן הביאו לה דוגמאות שלא כיסה · רש\"י על בראשית ט״ו:ה׳:א׳: ראו בפירוש רש\"י לפרשת לך לך על שינוי המזל והגבהת אברהם למעלה מן הכוכבים.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה פ״ז:ו׳",
+          "sefaria_ref": "Bereshit Rabbah 87:6",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_87.6",
+          "excerpt_he": "...כָּכָה וגו'. וְלֹא שָׁמַע אֵלֶיהָ לִשְׁכַּב אֶצְלָהּ, בָּעוֹלָם הַזֶּה. לִהְיוֹת עִמָּהּ, שֶׁיִהְיֶה עִמָּהּ בַּגֵּיהִנֹּם לֶעָתִיד לָבוֹא. דָּבָר",
+          "note_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו"
+        },
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מדרש תנחומא (בובר), נשא ל״ד:א׳",
+          "sefaria_ref": "Midrash Tanchuma Buber, Nasso 34:1",
+          "source_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Nasso_34.1",
+          "excerpt_he": "...שעשה יוסף פרע לו הקב\"ה, מה כתיב ויעזב בגדו (אצלה) [בידה וינס ויצא החוצה] (בראשית לט יב), א\"ל הקב\"ה [חייך] כשיצאו בני ישראל ממצרים , עתיד הים לראות את",
+          "note_he": "עיינו במדרש תנחומא המפרט מה ראה הים בארון יוסף כשנס מפני ישראל."
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף",
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 87:6:10",
+          "excerpt_he": "אפשר יוסף בן י\"ז כו'. כי דימה אולי כסה הכתוב על בזיונו וחיפה עליו מפני שלא אבה בתחילה רק בכפיה. ולכן הביא לה ממעשיות אחרות שלא כיסה הכתוב:",
+          "note_he": "מסביר שהמטרונה חשדה שכיסה הכתוב על בזיונו ולכן הביאו לה דוגמאות שלא כיסה"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "רש\"י על בראשית ט״ו:ה׳:א׳",
+          "sefaria_ref": "Rashi on Genesis 15:5:1",
+          "source_url": "https://www.sefaria.org/Rashi_on_Genesis_15.5.1",
+          "excerpt_he": "ויוצא אתו החוצה. לְפִי פְּשׁוּטוֹ הוֹצִיאוֹ מֵאָהֳלוֹ לַחוּץ לִרְאוֹת הַכּוֹכָבִים, וּלְפִי מִדְרָשׁוֹ אָמַר לוֹ צֵא מֵאִצְטַגְנִינוּת שֶׁלְּךָ שֶׁרָאִיתָ",
+          "note_he": "ראו בפירוש רש\"י לפרשת לך לך על שינוי המזל והגבהת אברהם למעלה מן הכוכבים."
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, ויגש תרפ\"א",
+          "sefaria_ref": "Shem MiShmuel, Vayigash 11:16-21",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayigash_11.16-21",
+          "excerpt_he": "...והנה ביוסף כתיב וינס ויצא החוצה וכלשון דכתיב באברהם אבינו ויוצא אותו החוצה שדרשו שהגביהו למעלה מכיפת הרקיע ועשה אותו למעלה מסדר הטבע, וזה עצמו הי' ביוסף",
+          "note_he": "המאמר פותח בדברי המדרש המקשרים את יציאת יוסף החוצה לברית בין הבתרים ומרמז מיד לשאלת המטרונה על גבורת יוסף בגיל שבע עשרה. בפרשת ויגש חוזר השם משמואל במפורש אל שאלה זו"
+        }
+      ]
+    }
+  ]
 }

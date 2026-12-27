@@ -236,7 +236,19 @@
             "yesod": 0.0707,
             "tirutz": 0.0351,
             "avodah": 0.0351
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5671-05-01",
+            "par-vayeshev-5671-05-02",
+            "par-vayeshev-5671-05-03"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5671-01-s08-01",
+            "cit-iv-vayeshev-5671-05-s01-01",
+            "cit-iv-vayeshev-5671-05-s01-02",
+            "cit-vayeshev-5671-01-s08-02",
+            "cit-vayeshev-5671-01-s08-03"
+          ]
         }
       ]
     }
@@ -618,7 +630,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_5.16",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_5.16",
-      "guiding_question_he": "כיצד מסביר הרבי מאבני נזר המובא בוישב תרע\"ה את לשון המדרש ירידה לירידה כתנאי ההכרחי לעצם קיום הנסיון?"
+      "guiding_question_he": "כיצד מסביר הרבי מאבני נזר המובא בוישב תרע\"ה את לשון המדרש ירידה לירידה כתנאי ההכרחי לעצם קיום הנסיון?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5671-05-02",
@@ -655,7 +674,13 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz_1.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz_1.4",
-      "one_line_note_he": "השם משמואל מדגיש כי לשם התמודדות בבחירה חופשית חייבת מדרגתו הרוחנית של הצדיק להסתלק תחילה בירידה והסתר"
+      "one_line_note_he": "השם משמואל מדגיש כי לשם התמודדות בבחירה חופשית חייבת מדרגתו הרוחנית של הצדיק להסתלק תחילה בירידה והסתר",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5671-05-03",
@@ -691,8 +716,53 @@
       "source_license_url": "https://www.sefaria.org/Midrash_Lekach_Tov,_Genesis_38.1.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Midrash_Lekach_Tov,_Genesis_38.1.1",
-      "one_line_note_he": "ראו במדרש לקח טוב המוסיף על דרשת הסמיכות את ההקבלה שבין מעשה תמר למעשה אשת פוטיפר."
+      "one_line_note_he": "ראו במדרש לקח טוב המוסיף על דרשת הסמיכות את ההקבלה שבין מעשה תמר למעשה אשת פוטיפר.",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "chazal_piyyut_midrash",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5671-05-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "במ\"ר ויהי בעת ההוא מה",
+      "title_he": "הורדת האדם ממדרגותיו הגבוהות כתנאי הכרחי לקיום נסיון אמיתי",
+      "synthesis_he": "מדרש לקח טוב, בראשית ל״ח:א׳:א׳: ראו במדרש לקח טוב המוסיף על דרשת הסמיכות את ההקבלה שבין מעשה תמר למעשה אשת פוטיפר. · שפת אמת, בראשית, מקץ תרל\"א: השם משמואל מדגיש כי לשם התמודדות בבחירה חופשית חייבת מדרגתו הרוחנית של הצדיק להסתלק תחילה · שם משמואל, וישב תרע\"ה: המאמר מבסס כי קיום נסיון אמיתי תלוי בהסתלקות המדרגות הקודמות כדי לבחון את בחירת האדם מעצמותו.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "מדרש לקח טוב, בראשית ל״ח:א׳:א׳",
+          "sefaria_ref": "Midrash Lekach Tov, Genesis 38:1:1",
+          "source_url": "https://www.sefaria.org/Midrash_Lekach_Tov,_Genesis_38.1.1",
+          "excerpt_he": "ויהי בעת ההוא. מה כתוב למעלה מן הענין. והמדנים מכרו אותו אל מצרים. לא היה צריך למימר אלא ויוסף הורד מצרימה (ר' יהודה) [ר' אלעזר] אומר כדי לסמוך ירידה",
+          "note_he": "ראו במדרש לקח טוב המוסיף על דרשת הסמיכות את ההקבלה שבין מעשה תמר למעשה אשת פוטיפר."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "שפת אמת, בראשית, מקץ תרל\"א",
+          "sefaria_ref": "Sefat Emet, Genesis, Miketz 1:4",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz_1.4",
+          "excerpt_he": "...לקבוע ההארות בלב היטב כדי להיות על ימי הרע כשהקדושה נסתרת. וכמ\"ש ביום טובה היה בטוב פי' הי' לקבוע ההארה בגוף האדם. וביום רעה ראה עתה איך להתנהג אח\"כ. כי",
+          "note_he": "השם משמואל מדגיש כי לשם התמודדות בבחירה חופשית חייבת מדרגתו הרוחנית של הצדיק להסתלק תחילה בירידה והסתר"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, וישב תרע\"ה",
+          "sefaria_ref": "Shem MiShmuel, Vayeshev 5:16",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayeshev_5.16",
+          "excerpt_he": "...מצרים, סיפר הכתוב בכאן ענין אחר, היינו שבאשר רצה לספר נסיון יוסף, ויוסף בעוד הי' עומד במדריגתו שהי' ירא ה' כמ\"ש את האלהים אני ירא, לא הי' דבר זה נחשב",
+          "note_he": "המאמר מבסס כי קיום נסיון אמיתי תלוי בהסתלקות המדרגות הקודמות כדי לבחון את בחירת האדם מעצמותו. בשם משמואל וישב תרע\"ה מובא פירושו של בעל האבני נזר על תפילת אברהם אחר העקידה"
+        }
+      ]
+    }
+  ]
 }

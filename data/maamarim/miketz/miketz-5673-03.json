@@ -142,13 +142,21 @@
             "checksum_3cons": "ופר"
           },
           "role_marginals": {
-            "opening": 0.4266,
-            "kushya": 0.4162,
-            "mashal": 0.0548,
-            "yesod": 0.0595,
+            "opening": 0.4286,
+            "kushya": 0.4151,
+            "mashal": 0.0543,
+            "yesod": 0.0593,
             "tirutz": 0.0322,
-            "avodah": 0.0106
-          }
+            "avodah": 0.0104
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5673-03-02"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5673-03-05",
+            "cit-cue-miketz-5673-03-s01-088",
+            "cit-miketz-5673-03-08"
+          ]
         }
       ]
     },
@@ -284,12 +292,12 @@
             "checksum_3cons": "ובז"
           },
           "role_marginals": {
-            "opening": 0.0032,
-            "kushya": 0.9715,
-            "mashal": 0.0057,
-            "yesod": 0.0148,
-            "tirutz": 0.0039,
-            "avodah": 0.0009
+            "opening": 0.0023,
+            "kushya": 0.9797,
+            "mashal": 0.0041,
+            "yesod": 0.0105,
+            "tirutz": 0.0028,
+            "avodah": 0.0006
           },
           "hinge_span": {
             "word_range": [
@@ -297,7 +305,12 @@
               3
             ],
             "checksum_3cons": "למה"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-miketz-5673-03-s02-089",
+            "cit-cue-miketz-5673-03-s02-090",
+            "cit-mem-miketz-5673-03-s02-01"
+          ]
         }
       ]
     },
@@ -485,14 +498,19 @@
             "checksum_3cons": "ובז"
           },
           "role_marginals": {
-            "opening": 0.017,
-            "kushya": 0.2275,
+            "opening": 0.0169,
+            "kushya": 0.2272,
             "mashal": 0.0665,
-            "yesod": 0.6365,
-            "tirutz": 0.0492,
-            "avodah": 0.0034
+            "yesod": 0.6374,
+            "tirutz": 0.0488,
+            "avodah": 0.0032
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-miketz-5673-03-01",
+            "cit-iv-miketz-5673-03-s03-01",
+            "cit-cue-miketz-5673-03-s03-091"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -530,7 +548,20 @@
               47
             ],
             "checksum_3cons": "ויש"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vc-miketz-5673-03-s03-01",
+            "cit-mem-miketz-5673-03-s03-01",
+            "cit-cue-miketz-5673-03-s03-092"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5673-03-s03-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שלשה דברים",
+          "explanation_he": "סימון המבנה בקטע זה: יסוד ההבדל בין חכמת האומות לדעת ישראל המבחינה בין קודש לחול."
         }
       ]
     },
@@ -785,7 +816,13 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p3-m2"
+          "resolves_step_id": "p3-m2",
+          "linked_parallel_ids": [
+            "par-miketz-5673-03-01"
+          ],
+          "linked_citation_ids": [
+            "cit-cue-miketz-5673-03-s04-093"
+          ]
         },
         {
           "step_id": "p4-m2",
@@ -816,7 +853,10 @@
             "yesod": 0.244,
             "tirutz": 0.1443,
             "avodah": 0.0386
-          }
+          },
+          "linked_citation_ids": [
+            "cit-miketz-5673-03-17"
+          ]
         },
         {
           "step_id": "p4-m3",
@@ -848,7 +888,11 @@
             "tirutz": 0.2331,
             "avodah": 0.0402
           },
-          "resolves_step_id": "p3-m2"
+          "resolves_step_id": "p3-m2",
+          "linked_citation_ids": [
+            "cit-iv-miketz-5673-03-s04-01",
+            "cit-cue-miketz-5673-03-s04-094"
+          ]
         },
         {
           "step_id": "p4-m4",
@@ -880,7 +924,11 @@
             "tirutz": 0.2876,
             "avodah": 0.0566
           },
-          "resolves_step_id": "p3-m2"
+          "resolves_step_id": "p3-m2",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5673-03-s04-02",
+            "cit-cue-miketz-5673-03-s04-095"
+          ]
         }
       ]
     },
@@ -993,7 +1041,25 @@
             "tirutz": 0.7669,
             "avodah": 0.04
           },
-          "resolves_step_id": "p3-m2"
+          "resolves_step_id": "p3-m2",
+          "linked_citation_ids": [
+            "cit-miketz-5673-03-02",
+            "cit-miketz-5673-03-24",
+            "cit-iv-miketz-5673-03-s05-01",
+            "cit-mem-miketz-5673-03-s05-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5673-03-s05-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5673-03-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: יסוד ההבדל בין חכמת האומות לדעת ישראל המבחינה בין קודש לחול",
+          "target_seg_index": 3
         }
       ]
     },
@@ -1301,7 +1367,13 @@
             "yesod": 0.3848,
             "tirutz": 0.1606,
             "avodah": 0.0536
-          }
+          },
+          "linked_parallel_ids": [
+            "par-pp-miketz-5673-03-s06-torah-or-terumah-80a-s"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5673-03-03"
+          ]
         },
         {
           "step_id": "p6-m2",
@@ -1333,7 +1405,10 @@
             "tirutz": 0.2535,
             "avodah": 0.0321
           },
-          "resolves_step_id": "p3-m2"
+          "resolves_step_id": "p3-m2",
+          "linked_citation_ids": [
+            "cit-miketz-5673-03-27"
+          ]
         },
         {
           "step_id": "p6-m3",
@@ -1365,7 +1440,11 @@
             "tirutz": 0.4371,
             "avodah": 0.1577
           },
-          "resolves_step_id": "p3-m2"
+          "resolves_step_id": "p3-m2",
+          "linked_citation_ids": [
+            "cit-cue-miketz-5673-03-s06-096",
+            "cit-miketz-5673-03-28"
+          ]
         },
         {
           "step_id": "p6-m4",
@@ -1396,7 +1475,39 @@
             "yesod": 0.1858,
             "tirutz": 0.3496,
             "avodah": 0.2243
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vag-miketz-5673-03-06-015"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5673-03-s06-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (קליפה)",
+          "explanation_he": "שכבה חיצונית המסתירה את האור האלוקי או מעכבת את גילויו; יש קליפות טמאות גמורות ויש 'קליפת נוגה' הניתנת לזיכוך והעלאה.",
+          "root_ref": "Tanya, Likutei Amarim 6",
+          "root_display_he": "תניא ליקוטי אמרים פרק ו",
+          "musag_id": "kelipah"
+        },
+        {
+          "note_id": "bn-miketz-5673-03-s06-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
+        },
+        {
+          "note_id": "bn-miketz-5673-03-s06-mus-3",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (דעת)",
+          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
+          "root_ref": "Tanya, Likutei Amarim 3",
+          "root_display_he": "תניא ליקוטי אמרים פרק ג",
+          "musag_id": "daat"
         }
       ]
     },
@@ -1500,7 +1611,17 @@
             "yesod": 0.1138,
             "tirutz": 0.4701,
             "avodah": 0.3131
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-miketz-5673-03-s07-01",
+            "cit-cue-miketz-5673-03-s07-097",
+            "cit-mem-miketz-5673-03-s07-03",
+            "cit-mem-miketz-5673-03-s07-02",
+            "cit-cue-miketz-5673-03-s07-098"
+          ],
+          "linked_self_ref_ids": [
+            "sref-miketz-5673-03-s07-238"
+          ]
         }
       ]
     },
@@ -1574,7 +1695,28 @@
             "yesod": 0.0605,
             "tirutz": 0.2421,
             "avodah": 0.6098
-          }
+          },
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5673-03-s08-190"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5673-03-s08-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (דעת)",
+          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
+          "root_ref": "Tanya, Likutei Amarim 3",
+          "root_display_he": "תניא ליקוטי אמרים פרק ג",
+          "musag_id": "daat"
+        },
+        {
+          "note_id": "bn-miketz-5673-03-s08-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: שורש הדעת בענווה ובהכרת החיסרון העצמי של ישראל לעומת גדלות הבורא",
+          "target_seg_index": 4
         }
       ]
     }
@@ -1923,7 +2065,8 @@
         ]
       ],
       "angle_id": "ang-4d629ee1",
-      "angle_label_he": "תירוץ טעות החרטומים בהיעדר הדעת המבדילה משורשי הקדושה"
+      "angle_label_he": "תירוץ טעות החרטומים בהיעדר הדעת המבדילה משורשי הקדושה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5673-03-01",
@@ -2215,7 +2358,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_3.20",
       "angle_id": "ang-a32a94de",
-      "angle_label_he": "יסוד הדעת בהתחברות המוח והלב ובסוד שמירת הברית"
+      "angle_label_he": "יסוד הדעת בהתחברות המוח והלב ובסוד שמירת הברית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5673-03-s03-01",
@@ -3660,7 +3804,14 @@
       "shared_anchors": [
         "Vayikra Rabbah 1:15"
       ],
-      "guiding_question_he": "כיצד מעידה תחושת השפלות והחיסרון העצמי על דעת אמיתית ודביקות בשורש הקדושה?"
+      "guiding_question_he": "כיצד מעידה תחושת השפלות והחיסרון העצמי על דעת אמיתית ודביקות בשורש הקדושה?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Vayikra Rabbah 1:15",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ]
     },
     {
       "parallel_id": "par-miketz-5673-03-02",
@@ -3700,11 +3851,81 @@
       "shared_anchors": [
         "Proverbs 2:6"
       ],
-      "one_line_note_he": "המאור עינים מפרש את רעיית הפרות באחו כלשון אחווה ואחדות הנקנית מתוך ביטול הגדלות והכרת האפסיות"
+      "one_line_note_he": "המאור עינים מפרש את רעיית הפרות באחו כלשון אחווה ואחדות הנקנית מתוך ביטול הגדלות והכרת האפסיות",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Proverbs 2:6",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-miketz-5673-03-s06-torah-or-terumah-80a-s",
+      "tier": "iyun",
+      "seg_index": 6,
+      "dibur_hamatchil_he": "ולפי הדברים האלה יש לומר",
+      "target_work": {
+        "sefer_he": "תורה אור",
+        "author_he": "רבי שניאור זלמן מלאדי (בעל התניא)",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית",
+        "reliability": "primary",
+        "court_id": "chabad"
+      },
+      "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
+      "sefaria_ref": "Torah Or, Terumah 80a",
+      "sefaria_url": "https://www.sefaria.org/Torah_Or",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל אחר כך החפץ לרשותו.",
+      "relationship_type": "halachic_bridge",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "beshtian_chabad_general",
+      "scope": "segment",
+      "footnote_he": "בעל התניא בתורה אור מבאר את עליית בירורי ששת ימי המעשה לקדושת השבת על פי משל הלכתי מדיני קניין כסף: ירידת הכוחות לברר ניצוצות בחול היא נתינת הדמים שעל ידה נשלם הקניין בשבת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-miketz-5673-03-s06-torah-or-terumah-80a-s",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
+      },
+      "guiding_question_he": "כיצד משמש משל קניין הכסף בתורה אור לביאור היחס בין עבודת הבירורים בימי המעשה לבין עליית השבת?",
+      "one_line_note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+      "blueprint_step_ids": [
+        "p6-m1"
+      ]
     }
   ],
   "theme_memberships": [],
   "self_refs": [
+    {
+      "self_ref_id": "sref-knal-miketz-5673-03-s05-0",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 4:11",
+      "target_maamar_id": "miketz-5673-03",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.4.9-16",
+      "target_excerpt_he": "ובזה יש לפרש דברי המדרש ביקש לץ חכמה ואין אלו חכמי פרעה וחרטומי מצרים ודעת לנבון נקל זה יוסף, דהנה במדרש בסמוך כל אומה ואומה שעומדת בעולם מעמדת לה חמשה חכמים שישמשו אותה ולא עוד אלא",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "יסוד ההבדל בין חכמת האומות לדעת ישראל המבחינה בין קודש לחול",
+      "target_summary_he": "יסוד ההבדל בין חכמת האומות לדעת ישראל המבחינה בין קודש לחול"
+    },
     {
       "self_ref_id": "sref-miketz-5673-03-s07-238",
       "seg_index": 7,
@@ -3722,6 +3943,65 @@
       "confidence": 0.85,
       "target_maamar_id": "miketz-5671-04",
       "target_seg_index": 1
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5673-03-s08-190",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 190,
+        "char_end": 194,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 4:12",
+      "target_maamar_id": "miketz-5673-03",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.4.9-16",
+      "target_excerpt_he": "ויש לומר עוד להמתיק הדברים עפ\"י דברי המדרש שמות ט\"ו שישראל נקראים בכור בן השנואה, ופירש כ\"ק אבי אדומו\"ר זצללה\"ה שישראל הם תמיד שנואים בעיני עצמם ומוצאים בעצמם חסרונות ומבקשים להכשיר",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "שורש הדעת בענווה ובהכרת החיסרון העצמי של ישראל לעומת גדלות הבורא",
+      "target_summary_he": "שורש הדעת בענווה ובהכרת החיסרון העצמי של ישראל לעומת גדלות הבורא"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5673-03-s06",
+      "seg_index": 6,
+      "blueprint_step_id": "p6-m1",
+      "dibur_hamatchil_he": "ולפי הדברים האלה יש לומר",
+      "title_he": "הגדרת השבת כאות הדעת לישראל ובחינת הכתר הפנימי הנמנע מהקליפות",
+      "synthesis_he": "שמות רבה מ״א:ג׳: הגדרת השבת כאות הדעת לישראל ובחינת הכתר הפנימי הנמנע · עץ יוסף / ענף יוסף: מבאר שמפיו דעת ותבונה נדרשים על סתרי תורה שלימד השם את ישראל מפה לפה · תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א: משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "שמות רבה מ״א:ג׳",
+          "sefaria_ref": "Shemot Rabbah 41:3",
+          "source_url": "https://www.sefaria.org/Shemot_Rabbah_41.3",
+          "excerpt_he": "דָּבָר אַחֵר, וַיִּתֵּן אֶל משֶׁה, הֲדָא הוּא דִכְתִיב (משלי ב, ו): כִּי ה' יִתֵּן חָכְמָה מִפִּיו דַּעַת וּתְבוּנָה, גְּדוֹלָה הַחָכְמָה וּגְדוֹלָה",
+          "note_he": "הגדרת השבת כאות הדעת לישראל ובחינת הכתר הפנימי הנמנע"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף / ענף יוסף",
+          "sefaria_ref": "Etz Yosef on Shemot Rabbah 41:3:1",
+          "excerpt_he": "הה\"ד כי ה' יתן חכמה. כדמסיק שנדרש מקרא זה על ישראל שלמדם ה' מפה לפה דהיינו מפיו דעת ותבונה והיינו סתרי תורה. ואיידי דמייתי לה דריש ליה בהא",
+          "note_he": "מבאר שמפיו דעת ותבונה נדרשים על סתרי תורה שלימד השם את ישראל מפה לפה"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
+          "sefaria_ref": "Torah Or, Terumah 80a",
+          "source_url": "https://www.sefaria.org/Torah_Or",
+          "excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל",
+          "note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
+        }
+      ]
     }
   ]
 }

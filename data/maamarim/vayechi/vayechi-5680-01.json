@@ -297,7 +297,17 @@
             "yesod": 0.0475,
             "tirutz": 0.0209,
             "avodah": 0.0125
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayechi-5680-01-01",
+            "cit-iv-vayechi-5680-01-s02-01",
+            "cit-iv-vayechi-5680-01-s02-02",
+            "cit-mem-vayechi-5680-01-s02-01",
+            "cit-mem-vayechi-5680-01-s02-06",
+            "cit-mem-vayechi-5680-01-s02-03",
+            "cit-vag-vayechi-5680-01-02-052",
+            "cit-mem-vayechi-5680-01-s02-04"
+          ]
         }
       ]
     },
@@ -475,7 +485,32 @@
             "yesod": 0.2412,
             "tirutz": 0.0611,
             "avodah": 0.013
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5680-01-01"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5680-01-s03-02",
+            "cit-mem-vayechi-5680-01-s03-03",
+            "cit-vayechi-5680-01-03",
+            "cit-vayechi-5680-01-04",
+            "cit-vayechi-5680-01-06",
+            "cit-mem-vayechi-5680-01-s03-01",
+            "cit-cue-vayechi-5680-01-s03-268",
+            "cit-idiom-vayechi-5680-01-s03-724"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5680-01-s03-612"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5680-01-s03-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: קושי הפרנסה לעומת לידה כחיבור מוצא פי השם בגשמיות",
+          "target_seg_index": 2
         }
       ]
     },
@@ -547,7 +582,11 @@
             "yesod": 0.243,
             "tirutz": 0.1125,
             "avodah": 0.0258
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayechi-5680-01-07",
+            "cit-vayechi-5680-01-08"
+          ]
         }
       ]
     },
@@ -653,7 +692,15 @@
             "yesod": 0.2547,
             "tirutz": 0.0991,
             "avodah": 0.0311
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayechi-5680-01-10",
+            "cit-mem-vayechi-5680-01-s05-02",
+            "cit-vayechi-5680-01-11",
+            "cit-mem-vayechi-5680-01-s05-03",
+            "cit-mem-vayechi-5680-01-s05-01",
+            "cit-cue-vayechi-5680-01-s05-269"
+          ]
         }
       ]
     },
@@ -774,7 +821,31 @@
             "tirutz": 0.4738,
             "avodah": 0.0162
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_parallel_ids": [
+            "par-vayechi-5680-01-02",
+            "par-vayechi-5680-01-03"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5680-01-12",
+            "cit-vayechi-5680-01-13",
+            "cit-mem-vayechi-5680-01-s06-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5680-01-s06-709"
+          ],
+          "sugya_dossier_ids": [
+            "dos-d8c1531ff6"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5680-01-s06-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: ביאור כפלות הגאולה מבית ומחוץ וכפלות הפרנסה לנפש ולגוף",
+          "target_seg_index": 3
         }
       ]
     },
@@ -895,7 +966,18 @@
             "tirutz": 0.4347,
             "avodah": 0.0371
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5680-01-s07-01",
+            "cit-vayechi-5680-01-14",
+            "cit-cue-vayechi-5680-01-s07-271",
+            "cit-vayechi-5680-01-15",
+            "cit-vayechi-5680-01-16",
+            "cit-iv-vayechi-5680-01-s07-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5680-01-s07-258"
+          ]
         }
       ],
       "editorial": {
@@ -911,7 +993,16 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5680-01-s07-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: ביאור כפלות הגאולה מבית ומחוץ וכפלות הפרנסה לנפש ולגוף",
+          "target_seg_index": 3
+        }
+      ]
     },
     {
       "seg_index": 8,
@@ -1054,7 +1145,34 @@
             "tirutz": 0.2268,
             "avodah": 0.037
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5680-01-s08-02",
+            "cit-mem-vayechi-5680-01-s08-01",
+            "cit-mem-vayechi-5680-01-s08-03",
+            "cit-vayechi-5680-01-20"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5680-01-s08-837"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5680-01-s08-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (גאולה)",
+          "explanation_he": "יציאה ממיצר, שעבוד והסתר אל חירות רוחנית וגילוי אמת — הן ברמה האישית בכל יום והן ברמה הלאומית-היסטורית.",
+          "root_ref": "Psalms 69:19",
+          "root_display_he": "תהלים סט, יט",
+          "musag_id": "geulah"
+        },
+        {
+          "note_id": "bn-vayechi-5680-01-s08-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: ביאור כפלות הגאולה מבית ומחוץ וכפלות הפרנסה לנפש ולגוף",
+          "target_seg_index": 3
         }
       ]
     },
@@ -1124,7 +1242,13 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5680-01-s09-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayechi-5680-01-s09-153"
+          ]
         }
       ]
     },
@@ -1242,7 +1366,22 @@
             "yesod": 0.0352,
             "tirutz": 0.5064,
             "avodah": 0.4024
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayechi-5680-01-18"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5680-01-s10-127"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5680-01-s10-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ח׳: התגשמות כפלות הפרנסה והגאולה בקדושת השבת ובשלום בית",
+          "target_seg_index": 8
         }
       ]
     }
@@ -1318,7 +1457,8 @@
       ],
       "angle_id": "ang-90153d92",
       "angle_label_he": "הבאת דברי המדרש בהשוואת הפרנסה ללידה לגאולה ולקריעת ים סוף",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "יְבָרֵךְ֮ אֶת־הַנְּעָרִים֒ וְיִקָּרֵ֤א בָהֶם֙ שְׁמִ֔י וְשֵׁ֥ם אֲבֹתַ֖י אַבְרָהָ֣ם וְיִצְחָ֑ק וְיִדְגּ֥וּ לָרֹ֖ב"
     },
     {
       "citation_id": "cit-iv-vayechi-5680-01-s02-01",
@@ -1377,6 +1517,65 @@
       ],
       "apparatus_tier": "makor",
       "angle_id": "ang-15db09de",
+      "angle_label_he": "הבאת דברי המדרש בהשוואת הפרנסה ללידה לגאולה ולקריעת ים סוף"
+    },
+    {
+      "citation_id": "cit-iv-vayechi-5680-01-s02-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 102,
+        "char_end": 115,
+        "exact_text": "בעצבון תאכלנה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ג׳:י״ז",
+      "sefaria_ref": "Genesis 3:17",
+      "sefaria_url": "https://www.sefaria.org/Genesis_3.17",
+      "canonical_excerpt_he": "וּלְאָדָ֣ם אָמַ֗ר כִּֽי־שָׁמַ֘עְתָּ֮ לְק֣וֹל אִשְׁתֶּ֒ךָ֒ וַתֹּ֙אכַל֙ מִן־הָעֵ֔ץ אֲשֶׁ֤ר צִוִּיתִ֙יךָ֙ לֵאמֹ֔ר לֹ֥א תֹאכַ֖ל מִמֶּ֑נּוּ אֲרוּרָ֤ה הָֽאֲדָמָה֙ בַּֽעֲבוּרֶ֔ךָ בְּעִצָּבוֹן֙ תֹּֽאכְלֶ֔נָּה כֹּ֖ל יְמֵ֥י חַיֶּֽיךָ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-iv-vayechi-5680-01-s02-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9399,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_3.17",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_3.17",
+      "quote_spans": [
+        [
+          172,
+          200
+        ]
+      ],
+      "apparatus_tier": "makor",
+      "angle_id": "ang-2d3e03ac",
       "angle_label_he": "הבאת דברי המדרש בהשוואת הפרנסה ללידה לגאולה ולקריעת ים סוף"
     },
     {
@@ -1452,65 +1651,6 @@
       ]
     },
     {
-      "citation_id": "cit-iv-vayechi-5680-01-s02-02",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 102,
-        "char_end": 115,
-        "exact_text": "בעצבון תאכלנה"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית ג׳:י״ז",
-      "sefaria_ref": "Genesis 3:17",
-      "sefaria_url": "https://www.sefaria.org/Genesis_3.17",
-      "canonical_excerpt_he": "וּלְאָדָ֣ם אָמַ֗ר כִּֽי־שָׁמַ֘עְתָּ֮ לְק֣וֹל אִשְׁתֶּ֒ךָ֒ וַתֹּ֙אכַל֙ מִן־הָעֵ֔ץ אֲשֶׁ֤ר צִוִּיתִ֙יךָ֙ לֵאמֹ֔ר לֹ֥א תֹאכַ֖ל מִמֶּ֑נּוּ אֲרוּרָ֤ה הָֽאֲדָמָה֙ בַּֽעֲבוּרֶ֔ךָ בְּעִצָּבוֹן֙ תֹּֽאכְלֶ֔נָּה כֹּ֖ל יְמֵ֥י חַיֶּֽיךָ׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-iv-vayechi-5680-01-s02-02",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_3.17",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_3.17",
-      "quote_spans": [
-        [
-          172,
-          200
-        ]
-      ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-2d3e03ac",
-      "angle_label_he": "הבאת דברי המדרש בהשוואת הפרנסה ללידה לגאולה ולקריעת ים סוף"
-    },
-    {
       "citation_id": "cit-mem-vayechi-5680-01-s02-06",
       "seg_index": 2,
       "source_anchor": {
@@ -1564,7 +1704,8 @@
           66,
           107
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayechi-5680-01-s02-03",
@@ -1836,7 +1977,8 @@
         ]
       ],
       "angle_id": "ang-bfd195c1",
-      "angle_label_he": "ביאור כפלות הגאולה מבית ומחוץ וכפלות הפרנסה לנפש ולגוף"
+      "angle_label_he": "ביאור כפלות הגאולה מבית ומחוץ וכפלות הפרנסה לנפש ולגוף",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayechi-5680-01-s03-03",
@@ -1894,7 +2036,8 @@
         ]
       ],
       "angle_id": "ang-3fbaaf7e",
-      "angle_label_he": "ביאור כפלות הגאולה מבית ומחוץ וכפלות הפרנסה לנפש ולגוף"
+      "angle_label_he": "ביאור כפלות הגאולה מבית ומחוץ וכפלות הפרנסה לנפש ולגוף",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5680-01-03",
@@ -2208,6 +2351,57 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-idiom-vayechi-5680-01-s03-724",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 724,
+        "char_end": 748,
+        "exact_text": "מקרני ראמים עד ביצי כנים"
+      },
+      "category": "bavli",
+      "citation_mode": "implicit_allusion",
+      "apparatus_tier": "remez",
+      "usage_role": "proof_text",
+      "display_ref_he": "עבודה זרה ג׳ ע״ב",
+      "sefaria_ref": "Avodah Zarah 3b:5",
+      "sefaria_url": "https://www.sefaria.org/Avodah_Zarah.3b.5",
+      "canonical_excerpt_he": "יושב הקדוש ברוך הוא וזן את העולם כולו מקרני ראמים ועד ביצי כנים",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-idiom-vayechi-5680-01-s03-724",
+        "accuracy_scores": {
+          "scorer_version": "acc-1.1",
+          "composite_score": 0.92,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
+          "action_flags": [],
+          "recommended_action": "keep",
+          "dimensions": {
+            "lexical_fidelity": 0.94,
+            "relevance": 0.93,
+            "topic_alignment": 0.92,
+            "surrounding_context": 0.87,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.94,
+            "chain_coherence": 0.93,
+            "chronological_plausibility": 1.0
+          }
+        }
+      },
+      "quote_spans": [
+        [
+          38,
+          43
+        ]
+      ]
+    },
+    {
       "citation_id": "cit-vayechi-5680-01-07",
       "seg_index": 4,
       "source_anchor": {
@@ -2256,7 +2450,7 @@
       "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_97.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_97.3",
-      "apparatus_tier": "remez",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
           71,
@@ -2543,7 +2737,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Psalms_114.3",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_114.3"
+      "source_version_url": "https://www.sefaria.org/Psalms_114.3",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5680-01-s05-01",
@@ -2964,7 +3159,8 @@
           232
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "דְּקָאֲמַר בְּךָ יְבָרֵךְ יִשְׂרָאֵל לֵאמֹר"
     },
     {
       "citation_id": "cit-cue-vayechi-5680-01-s07-271",
@@ -3080,68 +3276,6 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-iv-vayechi-5680-01-s07-01",
-      "seg_index": 7,
-      "source_anchor": {
-        "char_start": 575,
-        "char_end": 587,
-        "exact_text": "יעקב את פרעה"
-      },
-      "category": "tanach",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית מ״ז:י׳",
-      "sefaria_ref": "Genesis 47:10",
-      "sefaria_url": "https://www.sefaria.org/Genesis_47.10",
-      "canonical_excerpt_he": "וַיְבָ֥רֶךְ יַעֲקֹ֖ב אֶת־פַּרְעֹ֑ה וַיֵּצֵ֖א מִלִּפְנֵ֥י פַרְעֹֽה׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.94,
-        "audit_id": "aud-cit-iv-vayechi-5680-01-s07-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_47.10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_47.10",
-      "cited_via": [
-        {
-          "citation_id": "cit-vayechi-5680-01-16",
-          "sefaria_ref": "Midrash Tanchuma, Nasso 26:1",
-          "display_he": "מדרש תנחומא, נשא כ״ו:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-4e23ceae",
-      "angle_label_he": "המשכת הברכה הנעלמת ביעקב לעומת הזנה בפועל בידי יוסף",
-      "apparatus_tier": "remez"
-    },
-    {
       "citation_id": "cit-vayechi-5680-01-16",
       "seg_index": 7,
       "source_anchor": {
@@ -3206,6 +3340,68 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma,_Nasso_26.1",
       "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-iv-vayechi-5680-01-s07-01",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 575,
+        "char_end": 587,
+        "exact_text": "יעקב את פרעה"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית מ״ז:י׳",
+      "sefaria_ref": "Genesis 47:10",
+      "sefaria_url": "https://www.sefaria.org/Genesis_47.10",
+      "canonical_excerpt_he": "וַיְבָ֥רֶךְ יַעֲקֹ֖ב אֶת־פַּרְעֹ֑ה וַיֵּצֵ֖א מִלִּפְנֵ֥י פַרְעֹֽה׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.94,
+        "audit_id": "aud-cit-iv-vayechi-5680-01-s07-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9399,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_47.10",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_47.10",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayechi-5680-01-16",
+          "sefaria_ref": "Midrash Tanchuma, Nasso 26:1",
+          "display_he": "מדרש תנחומא, נשא כ״ו:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-4e23ceae",
+      "angle_label_he": "המשכת הברכה הנעלמת ביעקב לעומת הזנה בפועל בידי יוסף",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayechi-5680-01-s08-02",
@@ -3383,7 +3579,8 @@
         ]
       ],
       "angle_id": "ang-bfd195c1",
-      "angle_label_he": "ביאור כפלות הגאולה מבית ומחוץ וכפלות הפרנסה לנפש ולגוף"
+      "angle_label_he": "ביאור כפלות הגאולה מבית ומחוץ וכפלות הפרנסה לנפש ולגוף",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5680-01-20",
@@ -3593,7 +3790,14 @@
       "shared_anchors": [
         "Genesis 48:16"
       ],
-      "one_line_note_he": "בפרי צדיק מוסבר שעיקר הגאולה בכל יום היא משעבוד היצר הרע, ועל ידי עונג ושמירת שבת נכנסת יראה המרחיקה מן הרע"
+      "one_line_note_he": "בפרי צדיק מוסבר שעיקר הגאולה בכל יום היא משעבוד היצר הרע, ועל ידי עונג ושמירת שבת נכנסת יראה המרחיקה מן הרע",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Genesis 48:16",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     },
     {
       "parallel_id": "par-vayechi-5680-01-02",
@@ -3634,7 +3838,15 @@
         "Obadiah 1:18",
         "Rashi on Genesis 30:25:1"
       ],
-      "guiding_question_he": "כיצד מפרש שפת אמת וישב תרל\"ג את שליטת הלהבה למרחוק לעומת האש?"
+      "guiding_question_he": "כיצד מפרש שפת אמת וישב תרל\"ג את שליטת הלהבה למרחוק לעומת האש?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Obadiah 1:18",
+      "blueprint_step_ids": [
+        "p6-m1"
+      ],
+      "sugya_dossier_id": "dos-d8c1531ff6"
     },
     {
       "parallel_id": "par-vayechi-5680-01-03",
@@ -3674,11 +3886,103 @@
         "Obadiah 1:18",
         "Rashi on Genesis 30:25:1"
       ],
-      "guiding_question_he": "כיצד מסביר המהר\"ל את היחס שבין אש יעקב ולהבת יוסף מול עשו?"
+      "guiding_question_he": "כיצד מסביר המהר\"ל את היחס שבין אש יעקב ולהבת יוסף מול עשו?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "canonical_source_ref": "Obadiah 1:18",
+      "blueprint_step_ids": [
+        "p6-m1"
+      ],
+      "sugya_dossier_id": "dos-d8c1531ff6"
     }
   ],
   "theme_memberships": [],
   "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vayechi-5680-01-s03-612",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 612,
+        "char_end": 616,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 10:2",
+      "target_maamar_id": "vayechi-5680-01",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.10",
+      "target_excerpt_he": "המלאך הגואל אותי מכל רע וגו' אריב\"ח קשה היא הפרנסה כפלים כלידה בלידה כתיב בעצב תלדי בנים ובפרנסה כתיב בעצבון תאכלנה, רא\"א הקיש גאולה לפרנסה ופרנסה לגאולה מה גאולה כפלים אף פרנסה כפלים",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.817,
+      "target_step_he": "קושי הפרנסה לעומת לידה כחיבור מוצא פי השם בגשמיות",
+      "target_summary_he": "קושי הפרנסה לעומת לידה כחיבור מוצא פי השם בגשמיות"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5680-01-s06-709",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 709,
+        "char_end": 713,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 10:3",
+      "target_maamar_id": "vayechi-5680-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.10",
+      "target_excerpt_he": "ור\"א אמר מה גאולה כפלים אף פרנסה כפלים, והיינו דהנה האדם הוא מורכב מכל הבריאה וכל חלקי המציאות שיש בעולם, האדם נכלל מכולם, וע\"כ בכחו לתקן את כולם, וכמו שבחלקי העולם נמצא כחות רעות שמהם",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.483,
+      "target_step_he": "ביאור כפלות הגאולה מבית ומחוץ וכפלות הפרנסה לנפש ולגוף",
+      "target_summary_he": "ביאור כפלות הגאולה מבית ומחוץ וכפלות הפרנסה לנפש ולגוף"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5680-01-s07-258",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 258,
+        "char_end": 262,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 10:3",
+      "target_maamar_id": "vayechi-5680-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.10",
+      "target_excerpt_he": "ור\"א אמר מה גאולה כפלים אף פרנסה כפלים, והיינו דהנה האדם הוא מורכב מכל הבריאה וכל חלקי המציאות שיש בעולם, האדם נכלל מכולם, וע\"כ בכחו לתקן את כולם, וכמו שבחלקי העולם נמצא כחות רעות שמהם",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.817,
+      "target_step_he": "ביאור כפלות הגאולה מבית ומחוץ וכפלות הפרנסה לנפש ולגוף",
+      "target_summary_he": "ביאור כפלות הגאולה מבית ומחוץ וכפלות הפרנסה לנפש ולגוף"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5680-01-s08-837",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 837,
+        "char_end": 841,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 10:3",
+      "target_maamar_id": "vayechi-5680-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.10",
+      "target_excerpt_he": "ור\"א אמר מה גאולה כפלים אף פרנסה כפלים, והיינו דהנה האדם הוא מורכב מכל הבריאה וכל חלקי המציאות שיש בעולם, האדם נכלל מכולם, וע\"כ בכחו לתקן את כולם, וכמו שבחלקי העולם נמצא כחות רעות שמהם",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "ביאור כפלות הגאולה מבית ומחוץ וכפלות הפרנסה לנפש ולגוף",
+      "target_summary_he": "ביאור כפלות הגאולה מבית ומחוץ וכפלות הפרנסה לנפש ולגוף"
+    },
     {
       "self_ref_id": "sref-vayechi-5680-01-s09-153",
       "seg_index": 9,
@@ -3694,6 +3998,59 @@
       "target_excerpt_he": "בפרשת תשא, את חג המצות תשמור וגו' ששת ימים תעבוד וביום השביעי וגו' וחג שבועות תעשה לך וגו', הנה נכתב שבת אחר חג המצות בינו לחג השבועות שלא כבכל התורה ששבת קדמה לכל המועדות, וכבר דברנו בו, ויש לומר דהנה בשבת בראשית כתיב ויכלו השמים והארץ, וכבר פרשנו לשון ויכלו מלשון התכללות, היינו שבכל ששת ימי המעשה היו הנבראים פרטים פרטים, בלתי התכללות, כי ההתכללות בא מחמת נשמת הבריאה שכולל הכל יחד, ובכל ששת ימי המעשה עדיין לא ניתן נשמת הבריאה עד יום השבת יומא דנשמתא, ואז נעשה משמים וארץ כלל אחד: ובזה יש לפרש דברי המדרש ויכלו שעשאן כלים, והיינו דהנה חיבורי אוכלין כמאן דמפרתי דמי, והיינו משם שאין קצת זה נצרך לזה, וע\"כ חיבורו אינו חיבור, אבל כלים שקצה זה נצרך ל",
       "resolution_method": "blind_verified",
       "confidence": 0.85
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5680-01-s10-127",
+      "seg_index": 10,
+      "source_anchor": {
+        "char_start": 127,
+        "char_end": 131,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 10:8",
+      "target_maamar_id": "vayechi-5680-01",
+      "target_seg_index": 8,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ח׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.10",
+      "target_excerpt_he": "והנה שבת הוא נחלת יעקב שכתוב בו שמירת שבת שלא במדה, וידוע עוד דמוסף שבת מתייחס ליוסף, וכתיב בי' נמי וטבוח טבח והכן דאמרו ז\"ל אין והכן אלא שבת, ע\"כ בשבת נמי הוא פרנסה בכפלים וגאולה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "התגשמות כפלות הפרנסה והגאולה בקדושת השבת ובשלום בית",
+      "target_summary_he": "התגשמות כפלות הפרנסה והגאולה בקדושת השבת ובשלום בית"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayechi-5680-01-s06",
+      "seg_index": 6,
+      "blueprint_step_id": "p6-m1",
+      "dibur_hamatchil_he": "ונראה עוד לומר עפי\"מ שפרשנו",
+      "title_he": "הבחנת אש יעקב המגינה מקרוב מול להבת יוסף מרחוק",
+      "synthesis_he": "גור אריה על בראשית ל׳:כ״ה:א׳: בגור אריה מבאר המהר\"ל שהלהבה יוצאת מן האש, וכך יוסף מוציא לפועל ובשלימות את כוחו של יעקב כנגד · שפת אמת, בראשית, וישב תרל\"ג: בשפת אמת וישב תרל\"ג מפורש שיעקב הוא בחינת האש שלמעלה מהטבע ויוסף הוא הלהבה המביאה את אור התורה",
+      "steps": [
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "גור אריה על בראשית ל׳:כ״ה:א׳",
+          "sefaria_ref": "Gur Aryeh on Bereishit 30:25:1",
+          "source_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_30.25.1",
+          "excerpt_he": "...אבל כאשר יצא כח יעקב לפעל ... ...אבל כאשר יצא כח יעקב לפעל, שהם הבנים, ובפרט יוסף שהוא נקרא בנו, אז נמצא בפעל ובשלימות. ואין חלק דבר הוא בפעל ובשלימות",
+          "note_he": "בגור אריה מבאר המהר\"ל שהלהבה יוצאת מן האש, וכך יוסף מוציא לפועל ובשלימות את כוחו של יעקב כנגד התנגדות עשו."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, וישב תרל\"ג",
+          "sefaria_ref": "Sefat Emet, Genesis, Vayeshev 3:3",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_3.3",
+          "excerpt_he": "תולדות יעקב יוסף. דכתיב בית יעקב אש כו' יוסף להבה כו'. יעקב הוא התורה כה דברי כאש והוא למעלה מהטבע. רק העצה להיות נכנס אור התורה בנפש האדם. הוא על ידי החשק",
+          "note_he": "בשפת אמת וישב תרל\"ג מפורש שיעקב הוא בחינת האש שלמעלה מהטבע ויוסף הוא הלהבה המביאה את אור התורה בחשק למרחוק."
+        }
+      ],
+      "sugya_dossier_id": "dos-d8c1531ff6",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת מקץ תרע\"ח אות ה׳"
     }
   ]
 }

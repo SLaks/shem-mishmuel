@@ -224,7 +224,14 @@
             "yesod": 0.1551,
             "tirutz": 0.049,
             "avodah": 0.0311
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-miketz-5672-07-s02-01",
+            "cit-miketz-5672-07-03"
+          ],
+          "linked_self_ref_ids": [
+            "sref-miketz-5672-07-s02-det01"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -256,7 +263,15 @@
             "tirutz": 0.6483,
             "avodah": 0.0547
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-miketz-5672-07-01",
+            "par-miketz-5672-07-02"
+          ],
+          "linked_citation_ids": [
+            "cit-iv-miketz-5672-07-s02-01",
+            "cit-miketz-5672-07-09"
+          ]
         }
       ]
     }
@@ -538,7 +553,14 @@
       "shared_anchors": [
         "Proverbs 22:6"
       ],
-      "guiding_question_he": "כיצד מסביר השפת אמת את הזיקה שבין שם חנוכה לבין חינוך הנער בתוך החושך?"
+      "guiding_question_he": "כיצד מסביר השפת אמת את הזיקה שבין שם חנוכה לבין חינוך הנער בתוך החושך?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Proverbs 22:6",
+      "blueprint_step_ids": [
+        "p2-m2"
+      ]
     },
     {
       "parallel_id": "par-miketz-5672-07-02",
@@ -578,7 +600,14 @@
       "shared_anchors": [
         "Proverbs 22:6"
       ],
-      "guiding_question_he": "מה הקשר בספר חיים וחסד בין היות הנער בבחינת אין לבין התנוצצות מדת יוסף?"
+      "guiding_question_he": "מה הקשר בספר חיים וחסד בין היות הנער בבחינת אין לבין התנוצצות מדת יוסף?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Proverbs 22:6",
+      "blueprint_step_ids": [
+        "p2-m2"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -600,6 +629,36 @@
       "confidence": 0.97,
       "target_maamar_id": "vayeshev-5672-01",
       "target_seg_index": 6
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5672-07-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "הנה מצות חינוך הוא להתרגל",
+      "title_he": "הרגל של התחדשות ותוספת בכל יום כסוד חנוכה ומדת יוסף",
+      "synthesis_he": "חיים וחסד שפ״ח:א׳: בחיים וחסד מבואר שתחילת החינוך היא בהיות הנער בבחינת גולם מקבל צורה, ובהתנוצצות שכל האב בו נקרא · שפת אמת, בראשית, לחנוכה תרנ\"ד: השפת אמת דורש את שם חנוכה מלשון חנוך לנער, כחסד שמאיר לישראל מתוך חסרון הדעת שבחשיכת הגלות.",
+      "steps": [
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "חיים וחסד שפ״ח:א׳",
+          "sefaria_ref": "Chayyim VaChesed 388:1",
+          "source_url": "https://www.sefaria.org/Chayyim_VaChesed_388.1",
+          "excerpt_he": "חנוך לנער על פי דרכו (משלי כב, ו). איתא בזוהר נער בחדו איתקטר, פירוש הקטן מקושר בהשמחה, שיש לאב ממנו השמחה, והטעם כי הוא בבחינת אין, בלי שום מדה, ואהבה",
+          "note_he": "בחיים וחסד מבואר שתחילת החינוך היא בהיות הנער בבחינת גולם מקבל צורה, ובהתנוצצות שכל האב בו נקרא יוסף לשון תוספת."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, לחנוכה תרנ\"ד",
+          "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 22:4",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_22.4",
+          "excerpt_he": "שם חנוכה על שם חנוך לנער על פי דרכו. וזהו ענין מזוזה מימין ונ\"ח משמאל. ומה שתקנו בהלל והודאה. כי באמת התורה שנתן לנו הקב\"ה משמים היא העיקר ואם היו בני",
+          "note_he": "השפת אמת דורש את שם חנוכה מלשון חנוך לנער, כחסד שמאיר לישראל מתוך חסרון הדעת שבחשיכת הגלות."
+        }
+      ]
     }
   ]
 }

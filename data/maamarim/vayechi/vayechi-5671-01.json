@@ -164,13 +164,20 @@
             "checksum_3cons": "במר"
           },
           "role_marginals": {
-            "opening": 0.5777,
-            "kushya": 0.2412,
-            "mashal": 0.0548,
-            "yesod": 0.0557,
-            "tirutz": 0.0472,
-            "avodah": 0.0234
-          }
+            "opening": 0.6057,
+            "kushya": 0.2263,
+            "mashal": 0.0495,
+            "yesod": 0.0517,
+            "tirutz": 0.0455,
+            "avodah": 0.0213
+          },
+          "linked_parallel_ids": [
+            "par-pp-vayechi-5671-01-s02-pri-tzaddik-vayigash-1"
+          ],
+          "linked_citation_ids": [
+            "cit-iv-vayechi-5671-01-s02-01",
+            "cit-cue-vayechi-5671-01-s02-001"
+          ]
         }
       ]
     },
@@ -489,13 +496,22 @@
             "checksum_3cons": "נרא"
           },
           "role_marginals": {
-            "opening": 0.0082,
-            "kushya": 0.5627,
-            "mashal": 0.0994,
-            "yesod": 0.2517,
-            "tirutz": 0.0673,
-            "avodah": 0.0107
-          }
+            "opening": 0.0067,
+            "kushya": 0.6449,
+            "mashal": 0.0807,
+            "yesod": 0.2043,
+            "tirutz": 0.0546,
+            "avodah": 0.0087
+          },
+          "linked_parallel_ids": [
+            "par-pp-vayechi-5671-01-s03-imrei-emet-tzafnat-pan",
+            "par-pp-vayechi-5671-01-s03-mei-hashiloach-vayigas"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5671-01-02",
+            "cit-vayechi-5671-01-03",
+            "cit-mem-vayechi-5671-01-s03-01"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -520,12 +536,12 @@
             "checksum_3cons": "והנ"
           },
           "role_marginals": {
-            "opening": 0.0022,
+            "opening": 0.0021,
             "kushya": 0.0151,
-            "mashal": 0.024,
-            "yesod": 0.7743,
-            "tirutz": 0.1793,
-            "avodah": 0.0051
+            "mashal": 0.0242,
+            "yesod": 0.7858,
+            "tirutz": 0.1685,
+            "avodah": 0.0044
           },
           "hinge_span": {
             "word_range": [
@@ -534,7 +550,13 @@
             ],
             "checksum_3cons": "והנ"
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5671-01-s03-002",
+            "cit-cue-vayechi-5671-01-s03-003",
+            "cit-mem-vayechi-5671-01-s03-02",
+            "cit-mem-vayechi-5671-01-s03-03"
+          ]
         },
         {
           "step_id": "p3-m3",
@@ -560,11 +582,11 @@
           },
           "role_marginals": {
             "opening": 0.0026,
-            "kushya": 0.4502,
-            "mashal": 0.0237,
-            "yesod": 0.0612,
-            "tirutz": 0.3803,
-            "avodah": 0.082
+            "kushya": 0.4494,
+            "mashal": 0.0238,
+            "yesod": 0.0614,
+            "tirutz": 0.3819,
+            "avodah": 0.081
           },
           "hinge_span": {
             "word_range": [
@@ -572,7 +594,32 @@
               207
             ],
             "checksum_3cons": "למה"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5671-01-s03-04",
+            "cit-cue-vayechi-5671-01-s03-004",
+            "cit-iv-vayechi-5671-01-s03-01"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5671-01-s03-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (תיקון)",
+          "explanation_he": "השבת הדברים למקומם הראוי וחיבור כוחות מפורדים למבנה הרמוני ומאוזן המסוגל להחזיק קדושה לאורך זמן.",
+          "root_ref": "Etz Chaim 11:1",
+          "root_display_he": "עץ חיים שער התיקון",
+          "musag_id": "tikkun"
+        },
+        {
+          "note_id": "bn-vayechi-5671-01-s03-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
         }
       ]
     }
@@ -1156,7 +1203,8 @@
         ]
       ],
       "angle_id": "ang-56ba27a5",
-      "angle_label_he": "ביאור היראה ככלי לברכת יוסף והשבת וסתימות הפרשה בגלות"
+      "angle_label_he": "ביאור היראה ככלי לברכת יוסף והשבת וסתימות הפרשה בגלות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayechi-5671-01-s03-004",
@@ -1276,6 +1324,166 @@
       "angle_label_he": "ביאור היראה ככלי לברכת יוסף והשבת וסתימות הפרשה בגלות"
     }
   ],
-  "parallels": [],
-  "theme_memberships": []
+  "parallels": [
+    {
+      "parallel_id": "par-pp-vayechi-5671-01-s02-pri-tzaddik-vayigash-1",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "במ\"ר פרשה צ\"ז אמר ר'",
+      "target_work": {
+        "sefer_he": "פרי צדיק",
+        "author_he": "רבי צדוק הכהן מלובלין",
+        "intellectual_stream": "izhbitz_radzin_lublin",
+        "stream_label_he": "איזביצא–ראדזין–לובלין",
+        "reliability": "primary",
+        "court_id": "lublin_kozhnitz"
+      },
+      "display_ref_he": "פרי צדיק, בראשית, ויגש אות י״ג",
+      "sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
+      "sefaria_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "וירא יוסף את אחיו ויכירם ויתנכר אליהם, יש לומר שמפני שעלה על דעתו פן יכירוהו אחיו שהיו קדושי עליון על ידי הזיו מאור פניו שלו, ועל זה התגבר שהטמין והסתיר את המאור פנים שלו בקרבו שלא יכירוהו.",
+      "relationship_type": "parallel_synthesis",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "רבי צדוק הכהן מלובלין מבאר ש'ויתנכר אליהם' היינו פעולה פנימית של הטמנת זיו הקדושה שבעצם פניו, כי לפני אחים קדושי עליון נדרשה התגברות מיוחדת להעלים את מאור צדקתו.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5671-01-s02-pri-tzaddik-vayigash-1",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון."
+      },
+      "guiding_question_he": "מהו פירוש 'ויתנכר אליהם' לפי הפרי צדיק ומדוע נצרכה התגברות להסתיר את מאור פניו?",
+      "one_line_note_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-vayechi-5671-01-s03-imrei-emet-tzafnat-pan",
+      "tier": "ayen_od",
+      "seg_index": 3,
+      "dibur_hamatchil_he": "נראה לפרש הנה ידוע שרצון",
+      "target_work": {
+        "sefer_he": "אמרי אמת",
+        "author_he": "רבי אברהם מרדכי אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק–גור–פשיסחא",
+        "reliability": "downstream_reception",
+        "court_id": "gur"
+      },
+      "display_ref_he": "אמרי אמת, פרשת מקץ–ויגש ד״ה צפנת פענח",
+      "sefaria_ref": "Otzaria:אמרי אמת#142",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "ויקרא פרעה שם יוסף צפנת פענח, דקדק האמרי אמת שלפי פירוש רש״י מפרש הצפונות היה צריך להיקרא פענח צפונות, אלא שמרמז על כחו של יוסף להסתיר את עצמו, וזהו צפנת פענח שהיה מצפין את הנגלה.",
+      "relationship_type": "complementary_angle",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "downstream_reception",
+      "scope": "segment",
+      "footnote_he": "בהמשך לשיטת פשיסחא וסוכטשוב בהסתר הצדיק, מדייק האמרי אמת מסדר התיבות 'צפנת פענח' (ולא 'פענח צפונות') שעיקר כחו של יוסף היה להצפין ולהסתיר גם את מה שגלוי.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5671-01-s03-imrei-emet-tzafnat-pan",
+        "blind_scores": {
+          "shared_anchor": 1,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה."
+      },
+      "source_url": "https://github.com/Sivan22/otzaria-library",
+      "one_line_note_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה.",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-vayechi-5671-01-s03-mei-hashiloach-vayigas",
+      "tier": "iyun",
+      "seg_index": 3,
+      "dibur_hamatchil_he": "נראה לפרש הנה ידוע שרצון",
+      "target_work": {
+        "sefer_he": "מי השילוח",
+        "author_he": "רבי מרדכי יוסף ליינר מאיזביצא",
+        "intellectual_stream": "izhbitz_radzin_lublin",
+        "stream_label_he": "איזביצא–ראדזין–לובלין",
+        "reliability": "primary",
+        "court_id": "izbica"
+      },
+      "display_ref_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה",
+      "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+      "sefaria_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
+      "relationship_type": "dialectical_contrast",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "פלוגתא רעיונית בבית המדרש הפולני: בעוד מי השילוח מעמיד את יהודה על פריצת הגדר החיצוני מתוך בטחון מוחלט בעומק רצון ה׳, השם משמואל מדגיש שהחיבור השלם בין יהודה ליוסף נעשה דווקא בתוך גדרי ההלכה והעבודה המסודרת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5671-01-s03-mei-hashiloach-vayigas",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב."
+      },
+      "guiding_question_he": "במה נבדלת תפיסת השם משמואל ביחס שבין יהודה ליוסף מדרכו הרדיקלית של בעל מי השילוח מאיזביצא?",
+      "one_line_note_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
+      "shared_kushya_he": "מהו שורש המחלוקת והחיבור שבין מדת יהודה למדת יוסף בהתגלות הגאולה?",
+      "divergent_terutz_he": "מי השילוח מעמיד את יהודה מעבר לגדר ההלכה הגלוי, ואילו השם משמואל מחבר את התעוררות הלב של יהודה לתוך המסגרת ההלכתית של יוסף.",
+      "disputed_phrase_he": "ויגש אליו יהודה",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
+    }
+  ],
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayechi-5671-01-s03",
+      "seg_index": 3,
+      "blueprint_step_id": "p3-m1",
+      "dibur_hamatchil_he": "נראה לפרש הנה ידוע שרצון",
+      "title_he": "ביאור היראה ככלי לברכת יוסף והשבת וסתימות הפרשה בגלות",
+      "synthesis_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה: פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב. · אמרי אמת, פרשת מקץ–ויגש ד״ה צפנת פענח: המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה.",
+      "steps": [
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה",
+          "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+          "source_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
+          "excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
+          "note_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב."
+        },
+        {
+          "stratum": "downstream_reception",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "אמרי אמת, פרשת מקץ–ויגש ד״ה צפנת פענח",
+          "sefaria_ref": "Otzaria:אמרי אמת#142",
+          "source_url": "https://github.com/Sivan22/otzaria-library",
+          "excerpt_he": "ויקרא פרעה שם יוסף צפנת פענח, דקדק האמרי אמת שלפי פירוש רש״י מפרש הצפונות היה צריך להיקרא פענח צפונות, אלא שמרמז על כחו של יוסף להסתיר את עצמו, וזהו צפנת",
+          "note_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה."
+        }
+      ]
+    }
+  ]
 }

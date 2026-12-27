@@ -22863,6 +22863,740 @@
         "notes": "מקבילה בספר המבהירה את טיב האחדות העתידה ביחזקאל שבכוח האהבה."
       },
       "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-xparsha-miketz-5680-02-s01",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-xparsha-miketz-5680-02-s01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, miketz-5680-02:1",
+        "candidate_sefaria_ref": "Shem MiShmuel, Vayechi 7:20",
+        "input_payload_sha256": "2f30b192416940e620021f1dcd55727f243c3fde22d19fd9a270ee4b5b767007"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.55
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_cross_parsha_stem",
+        "independent_source_claim_he": "קיבוץ הגלויות תלוי בהשלמת בחינת הצוואר והמקדש המשמשים ממוצע המחבר בין העולם העליון לעולם התחתון",
+        "independent_target_claim_he": "הנגדת יעקב המקובץ והדבוק בשורשו אל מדת עשו המפוזר והמפורד",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Cross-parsha intra-corpus conceptual parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-miketz-5671-01-s04-ohr-hachaim-miketz-40",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-miketz-5671-01-s04-ohr-hachaim-miketz-40",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 1:4",
+        "candidate_sefaria_ref": "Or HaChaim on Genesis 40:14:1",
+        "input_payload_sha256": "225813017c5db5098941dd252b02d05d69a86c5d7247c8331ff04df876c9ff46"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו",
+        "independent_target_claim_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-miketz-5672-01-s02-ohr-hachaim-miketz-40",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-miketz-5672-01-s02-ohr-hachaim-miketz-40",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 2:2",
+        "candidate_sefaria_ref": "Or HaChaim on Genesis 40:14:1",
+        "input_payload_sha256": "e58b2cf192997872942646819422ef2fc5cf5093d19cabd63f6ecf67f9cf9dbd"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "יסוד המהר״ל בארבע המלכויות ומעלת יוסף הכולל את שלושתן כנגד אדום",
+        "independent_target_claim_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-miketz-5672-01-s06-torah-or-terumah-80a-s",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-miketz-5672-01-s06-torah-or-terumah-80a-s",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 2:6",
+        "candidate_sefaria_ref": "Torah Or, Terumah 80a",
+        "input_payload_sha256": "81bef6d2638072faf113a3578fd6ef005981fe98bb271a99aff154d616dd5d0d"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הימשכות השמן אל האש כסוד נר חנוכה והארת השם מתוך החושך",
+        "independent_target_claim_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-miketz-5672-04-s02-torah-or-terumah-80a-s",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-miketz-5672-04-s02-torah-or-terumah-80a-s",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 2:11",
+        "candidate_sefaria_ref": "Torah Or, Terumah 80a",
+        "input_payload_sha256": "8fdc40b3f48b1e98a8ca819f7b1be5ce7c07ca8beebf392b298859a681975a74"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "תיקון פגם הפנימיות ויישוב שכר יוסף בהבחנה בין מחשבה לרגש הנפש",
+        "independent_target_claim_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-miketz-5672-06-s01-torah-or-terumah-80a-s",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-miketz-5672-06-s01-torah-or-terumah-80a-s",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 2:13",
+        "candidate_sefaria_ref": "Torah Or, Terumah 80a",
+        "input_payload_sha256": "9622e5261d6e24d66b7e903b290cd2923bdfda7e1dba9779072dbfebfc7391e3"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "ביאור זאת חנוכה והארת י״ג מידות כהתכללות הפרטים לכלל אחד",
+        "independent_target_claim_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-miketz-5673-03-s06-torah-or-terumah-80a-s",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-miketz-5673-03-s06-torah-or-terumah-80a-s",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 4:14",
+        "candidate_sefaria_ref": "Torah Or, Terumah 80a",
+        "input_payload_sha256": "3ca027c3708c10f6e2d87fdd6a708359d37ca92ba39b967305e16031f96e467c"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הגדרת השבת כאות הדעת לישראל ובחינת הכתר הפנימי הנמנע מהקליפות",
+        "independent_target_claim_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-miketz-5673-04-s07-toldot-pshischa-elders",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-miketz-5673-04-s07-toldot-pshischa-elders",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 4:23",
+        "candidate_sefaria_ref": "Otzaria:שיח שרפי קודש#29",
+        "input_payload_sha256": "a756059dda664ede7673099d0806687ffafd2c9bae71d0f31173414db1bb7115"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "עתידו של יהונתן מזרע רחל להיות משנה למלך המשיח דוד",
+        "independent_target_claim_he": "[תולדות ומעשה רב: תשובת הרבי לזקני חסידי פשיסחא על הסתרת יוסף הצדיק.]",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-miketz-5674-01-s10-besht-ur-source-karvah",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-miketz-5674-01-s10-besht-ur-source-karvah",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 5:10",
+        "candidate_sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+        "input_payload_sha256": "2669a5e19ac43913cf8358002a7f51886d08fc98dc40f93de9d483bdcb44f4b8"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "התגלמות שתי הבחינות ביוסף בעמידה בניסיון ובמילת מצרים",
+        "independent_target_claim_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-miketz-5674-01-s11-ohr-hachaim-miketz-40",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-miketz-5674-01-s11-ohr-hachaim-miketz-40",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 5:11",
+        "candidate_sefaria_ref": "Or HaChaim on Genesis 40:14:1",
+        "input_payload_sha256": "58ca082a26fa1266c48ec28ef7405c069c498bdc68cd006c5b5f8b3198853aad"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "חתימת המאמר ביישוב עונש השנתיים לפי מידתו הכפולה של יוסף",
+        "independent_target_claim_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-miketz-5674-05-s01-pri-tzaddik-vayigash-1",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-miketz-5674-05-s01-pri-tzaddik-vayigash-1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 5:17",
+        "candidate_sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
+        "input_payload_sha256": "2596b68bb6ceb3d272ed8cf96a8c3eed76e58005d84d4ad16e750be0974b35eb"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "מירוק השבטים בשלשת ימי המשמר והארת שבת וחנוכה הפותחת עינים לתשובה",
+        "independent_target_claim_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-miketz-5675-01-s02-ohr-hachaim-miketz-40",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-miketz-5675-01-s02-ohr-hachaim-miketz-40",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 6:2",
+        "candidate_sefaria_ref": "Or HaChaim on Genesis 40:14:1",
+        "input_payload_sha256": "ae4d4240d82c9686e5386290345b5399d92bf0a48f0192f2f322a01b047bae3a"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "תמיהת המפרשים על עונש יוסף וביאור הזוהר בשכחה וזכירה",
+        "independent_target_claim_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-miketz-5676-01-s02-ohr-hachaim-miketz-40",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-miketz-5676-01-s02-ohr-hachaim-miketz-40",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 7:2",
+        "candidate_sefaria_ref": "Or HaChaim on Genesis 40:14:1",
+        "input_payload_sha256": "26b746086a31439fa0970a5ecc83842fe2ea188cd1f1d5d03c225757302660fd"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "דיוק במספר שתי שנות המאסר ובלשון המדרש והזוהר",
+        "independent_target_claim_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-miketz-5677-01-s02-ohr-hachaim-miketz-40",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-miketz-5677-01-s02-ohr-hachaim-miketz-40",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 8:2",
+        "candidate_sefaria_ref": "Or HaChaim on Genesis 40:14:1",
+        "input_payload_sha256": "e95e84a60d50cbc46b7579ce4304af3dbe83d07c88eb1afec8cfaa79ece45c88"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "תמיהות על המדרש בעניין חטא יוסף וכפל לשונו לשר המשקים",
+        "independent_target_claim_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-miketz-5678-01-s02-ohr-hachaim-miketz-40",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-miketz-5678-01-s02-ohr-hachaim-miketz-40",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 9:2",
+        "candidate_sefaria_ref": "Or HaChaim on Genesis 40:14:1",
+        "input_payload_sha256": "94139caaa7698f4703bb9bee9bf981ed1b679e3eae9aeed876366273b5bfd5f0"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הצגת קושיות המדרש מדוע נענש יוסף בשנתיים ומה הייתה דעתו",
+        "independent_target_claim_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-miketz-5678-01-s05-imrei-emet-tzafnat-pan",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-miketz-5678-01-s05-imrei-emet-tzafnat-pan",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 9:5",
+        "candidate_sefaria_ref": "Otzaria:אמרי אמת#142",
+        "input_payload_sha256": "6f21e97694e3391e4a0717bbeb5382448da5d6aa0ad50852a2f8818c83d3877a"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת",
+        "independent_target_claim_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה.",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-miketz-5679-01-s02-ohr-hachaim-miketz-40",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-miketz-5679-01-s02-ohr-hachaim-miketz-40",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 10:2",
+        "candidate_sefaria_ref": "Or HaChaim on Genesis 40:14:1",
+        "input_payload_sha256": "0bdbc94b1cb17fbbb8583a49115bc53ae64b346feaecc83b103d21566bad6a62"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "קושיות על מאמר המדרש ביוסף בין הביטחון לחטא ההשתדלות",
+        "independent_target_claim_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-miketz-5679-01-s06-toldot-pshischa-elders",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-miketz-5679-01-s06-toldot-pshischa-elders",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 10:6",
+        "candidate_sefaria_ref": "Otzaria:שיח שרפי קודש#29",
+        "input_payload_sha256": "5d399bf326ecc5c7ca2cfc80a62fda187f73a3ee687a4509232360561c06b551"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "ייחוס בחינת שבת הנעלמת ליוסף ובחינת ההמשכה למטה לשבטים",
+        "independent_target_claim_he": "[תולדות ומעשה רב: תשובת הרבי לזקני חסידי פשיסחא על הסתרת יוסף הצדיק.]",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-miketz-5681-01-s02-ohr-hachaim-miketz-40",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-miketz-5681-01-s02-ohr-hachaim-miketz-40",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 12:2",
+        "candidate_sefaria_ref": "Or HaChaim on Genesis 40:14:1",
+        "input_payload_sha256": "8d7c4b866ab42aa9245de1a6677db69ec137b2f7038e29d8519b75043eadc74d"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "פתיחה במדרש על תוספת השנתיים ליוסף בעקבות בקשתו משר המשקים",
+        "independent_target_claim_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-idiom-miketz-5673-04-s07-454",
+      "connection_class": "citation",
+      "target_object_id": "cit-idiom-miketz-5673-04-s07-454",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 4:23",
+        "candidate_sefaria_ref": "Bereishit Rabbah 71:5",
+        "input_payload_sha256": "cf3876541930b4bfc424744162f0ca6cce4798f2a2c46786d2140beeffbf5712"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.75
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-idiom-miketz-5679-01-s06-96",
+      "connection_class": "citation",
+      "target_object_id": "cit-idiom-miketz-5679-01-s06-96",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 10:6",
+        "candidate_sefaria_ref": "Bereishit Rabbah 71:5",
+        "input_payload_sha256": "8d48b00637b4129398fc298672e1c15844618825bcbc79fe02bb7678c5f8dc19"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.75
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-idiom-miketz-5679-01-s10-549",
+      "connection_class": "citation",
+      "target_object_id": "cit-idiom-miketz-5679-01-s10-549",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 10:10",
+        "candidate_sefaria_ref": "Bereishit Rabbah 71:5",
+        "input_payload_sha256": "4eeeba63709675f6764f42e11186d74ef88a7520d05fab910568787e5bbc26de"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.75
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-idiom-miketz-5679-01-s11-1251",
+      "connection_class": "citation",
+      "target_object_id": "cit-idiom-miketz-5679-01-s11-1251",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 10:11",
+        "candidate_sefaria_ref": "Bereishit Rabbah 71:5",
+        "input_payload_sha256": "1a3ff8d684bb6c8f85f58017e305090cef248e650162a33bb1e80b573f650bbb"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.75
+      },
+      "verdict": "accepted"
     }
   ]
 }

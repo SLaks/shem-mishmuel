@@ -249,7 +249,18 @@
             "yesod": 0.5709,
             "tirutz": 0.0727,
             "avodah": 0.0541
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5676-03-03",
+            "par-chanukah-5676-03-04"
+          ],
+          "linked_citation_ids": [
+            "cit-vag-chanukah-5676-03-02-026",
+            "cit-chanukah-5676-03-s02-01",
+            "cit-chanukah-5676-03-s02-02",
+            "cit-chanukah-5676-03-s02-03",
+            "cit-chanukah-5676-03-s02-04"
+          ]
         }
       ]
     },
@@ -413,7 +424,34 @@
             "yesod": 0.0795,
             "tirutz": 0.7983,
             "avodah": 0.0649
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5676-03-s03-01",
+            "cit-chanukah-5676-03-s03-02",
+            "cit-chanukah-5676-03-s03-03",
+            "cit-chanukah-5676-03-s03-04"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5676-03-s03-434"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5676-03-s03-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "שידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
+        },
+        {
+          "note_id": "bn-chanukah-5676-03-s03-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: קבלת מלכות שמים בקריאת שמע מאחדת הכוחות כנגד פירוד האומות",
+          "target_seg_index": 2
         }
       ]
     }
@@ -1035,7 +1073,13 @@
       "source_license_url": "https://www.sefaria.org/Gur_Aryeh_on_Devarim_20.3.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gur_Aryeh_on_Devarim_20.3.1",
-      "guiding_question_he": "כיצד מתרגם השם משמואל את כוח האחדות המוחלט של המהר״ל מול האומות אל אחדות כוחות הנפש במלחמת יוון?"
+      "guiding_question_he": "כיצד מתרגם השם משמואל את כוח האחדות המוחלט של המהר״ל מול האומות אל אחדות כוחות הנפש במלחמת יוון?",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5676-03-04",
@@ -1072,7 +1116,13 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Deuteronomy,_Shoftim_1.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Deuteronomy,_Shoftim_1.5",
-      "guiding_question_he": "מה משלים כל אחד מן המאורות בהבנת סגולת שמע ישראל במלחמה נגד כוחות הטומאה והפירוד?"
+      "guiding_question_he": "מה משלים כל אחד מן המאורות בהבנת סגולת שמע ישראל במלחמה נגד כוחות הטומאה והפירוד?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
   "theme_memberships": [
@@ -1080,6 +1130,76 @@
       "theme_id": "tumah-dechuyah-pach-chasum",
       "centrality": "core",
       "distinctive_contribution_he": "מסירות הנפש על קידוש השם כפסגת ההסכמה והאחדות שבין השכל, המידות ואיברי הגוף נגד כוח הפירוד."
+    }
+  ],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-chanukah-5676-03-s03-434",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 434,
+        "char_end": 438,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 30:2",
+      "target_maamar_id": "chanukah-5676-03",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.30",
+      "target_excerpt_he": "איתא בספרים שם חנוכה ע\"ש חנו כה, נראה לפרש דהנה כתיב ונגש הכהן ודבר אל העם ואמר אליהם שמע ישראל אתם קרבים היום למלחמה על אויביכם וברש\"י אפי' אין בכם אלא ק\"ש בלבד כדאי שיושיע אתכם, פירוש",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "קבלת מלכות שמים בקריאת שמע מאחדת הכוחות כנגד פירוד האומות",
+      "target_summary_he": "קבלת מלכות שמים בקריאת שמע מאחדת הכוחות כנגד פירוד האומות"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5676-03-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "איתא בספרים שם חנוכה ע\"ש",
+      "title_he": "קבלת מלכות שמים בקריאת שמע מאחדת הכוחות כנגד פירוד האומות",
+      "synthesis_he": "רש\"י על דברים כ׳:ג׳:א׳: קבלת מלכות שמים בקריאת שמע מאחדת הכוחות כנגד פירוד האומות · מזרחי: המפרש מציין את מקור הדרשה במסכת סוטה ומסביר שהמילים שמע ישראל נראו מיותרות לאחר ודבר אל העם · גור אריה על דברים כ׳:ג׳:א׳: בגור אריה (דברים כ׳:ג׳) מסביר המהר״ל את פירוש רש״י שקריאת שמע לבדה מספיקה לניצוח האויבים משום · שפת אמת, דברים, שופטים תרל\"א: השפת אמת (שופטים תרל\"א) מבאר את דברי רש״י בכך שקביעות הייחוד שכל הכוחות מתקיימים רק מחיות ה׳",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "רש\"י על דברים כ׳:ג׳:א׳",
+          "sefaria_ref": "Rashi on Deuteronomy 20:3:1",
+          "source_url": "https://www.sefaria.org/Rashi_on_Deuteronomy_20.3.1",
+          "excerpt_he": "שמע ישראל. אֲפִלּוּ אֵין בָּכֶם זְכוּת אֶלָּא קְרִיאַת שְׁמַע בִּלְבַד, כְּדַאי אַתֶּם שֶׁיּוֹשִׁיעַ אֶתְכֶם:",
+          "note_he": "קבלת מלכות שמים בקריאת שמע מאחדת הכוחות כנגד פירוד האומות"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מזרחי",
+          "sefaria_ref": "Mizrachi, Deuteronomy 20:3:1",
+          "excerpt_he": "שמע ישראל אפי' אין בכם אלא זכות ק\"ש בלבד כדאים אתם שיסייע אתכם. בסוטה פרק משוח מלחמה דאל\"כ שמע ישראל למה לי הרי כבר כתיב לעיל מיניה ונגש",
+          "note_he": "המפרש מציין את מקור הדרשה במסכת סוטה ומסביר שהמילים שמע ישראל נראו מיותרות לאחר ודבר אל העם"
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "גור אריה על דברים כ׳:ג׳:א׳",
+          "sefaria_ref": "Gur Aryeh on Devarim 20:3:1",
+          "source_url": "https://www.sefaria.org/Gur_Aryeh_on_Devarim_20.3.1",
+          "excerpt_he": "אפילו אין בכם אלא זכות קריאת שמע וכו'. דאם לא כן, לא הוי ליה למימר \"שמע ישראל\", רק הוי ליה למכתב 'ודבר אליהם היום אתם קרבים וגו\" (כ\"ה ברא\"ם). וטעם הדבר כי",
+          "note_he": "בגור אריה (דברים כ׳:ג׳) מסביר המהר״ל את פירוש רש״י שקריאת שמע לבדה מספיקה לניצוח האויבים משום שהדבקות באחד מעלה את ישראל מעל כל ריבוי כוחות האומות; השם משמואל מרחיב שורש"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, דברים, שופטים תרל\"א",
+          "sefaria_ref": "Sefat Emet, Deuteronomy, Shoftim 1:5",
+          "source_url": "https://www.sefaria.org/Sefat_Emet%2C_Deuteronomy%2C_Shoftim_1.5",
+          "excerpt_he": "שמע ישראל כו' ברש\"י אפי' אין בכם רק זכות שמע ישראל כו'. פי' להיות היחוד נקבע בהם שהכל רק מחיות השי\"ת שזה פי' ה' א' ממילא אין שום ברי' יכול להתנגד להאמת וכל",
+          "note_he": "השפת אמת (שופטים תרל\"א) מבאר את דברי רש״י בכך שקביעות הייחוד שכל הכוחות מתקיימים רק מחיות ה׳ מבטלת מעיקרה את אחיזת הסיטרא אחרא הנובעת מחסרון אמונה, ואילו השם משמואל מדגיש"
+        }
+      ]
     }
   ]
 }

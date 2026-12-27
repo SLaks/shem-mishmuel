@@ -298,7 +298,17 @@
             "yesod": 0.1899,
             "tirutz": 0.059,
             "avodah": 0.0382
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5675-03-01",
+            "par-chanukah-5675-03-02"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5675-02-s05-01"
+          ],
+          "sugya_dossier_ids": [
+            "dos-60fc9a369f"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -329,7 +339,10 @@
             "yesod": 0.4492,
             "tirutz": 0.055,
             "avodah": 0.0229
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5675-02-s05-02"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -361,7 +374,10 @@
             "tirutz": 0.3723,
             "avodah": 0.0209
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5675-02-s05-03"
+          ]
         },
         {
           "step_id": "p1-m4",
@@ -393,7 +409,10 @@
             "tirutz": 0.6419,
             "avodah": 0.1728
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5675-02-s05-05"
+          ]
         }
       ]
     }
@@ -606,7 +625,8 @@
           128
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וְנִרְדָּמִים הָקִיצוּ מִתַּרְדֵּמַתְכֶם וְחַפְּשׂוּ בְּמַעֲשֵׂיכֶם וְחִזְרוּ בִּתְשׁוּבָה וְזִכְרוּ בּוֹרַאֲכֶם."
     },
     {
       "citation_id": "cit-chanukah-5675-02-s05-05",
@@ -707,7 +727,15 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_43",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_43",
-      "guiding_question_he": "כיצד מפרש מאמר חנוכה תרע\"ח את יחס 'חנוכה לתשרי כעצרת לניסן' דרך שלושת חדשי ההבחנה לעומת מהלך הלב אל המוח שבכאן?"
+      "guiding_question_he": "כיצד מפרש מאמר חנוכה תרע\"ח את יחס 'חנוכה לתשרי כעצרת לניסן' דרך שלושת חדשי ההבחנה לעומת מהלך הלב אל המוח שבכאן?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-60fc9a369f"
     },
     {
       "parallel_id": "par-chanukah-5675-03-02",
@@ -744,8 +772,65 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Beha'alotcha_5.1-11",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Beha'alotcha_5.1-11",
-      "one_line_note_he": "וראה בשם משמואל פרשת בהעלותך תרע\"ד כיצד מעלים נרות המנורה על המדות את אור המוח והשכל."
+      "one_line_note_he": "וראה בשם משמואל פרשת בהעלותך תרע\"ד כיצד מעלים נרות המנורה על המדות את אור המוח והשכל.",
+      "scope": "segment",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-60fc9a369f"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5675-03-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "במדרש בראשית פ' כ\"ז סי'",
+      "title_he": "הקבלת חנוכה לתשרי כעצרת לניסן במעבר משלימות הלב לאור המוח",
+      "synthesis_he": "בראשית רבה כ״ב:ד׳: הקבלת חנוכה לתשרי כעצרת לניסן במעבר משלימות הלב לאור המוח · מתנות כהונה: המפרש מבאר שמלשון ימים למדו חכמים ימי מספר עד המועד הראשון שהוא חנוכה או עצרת · שם משמואל, חנוכה תרע\"ח: שני המאמרים פותחים באותו מדרש בראשית רבה על משך חיי הבל המשווה בין פסח לעצרת ובין חג לחנוכה · שם משמואל, בהעלותך תרע\"ד: וראה בשם משמואל פרשת בהעלותך תרע\"ד כיצד מעלים נרות המנורה על המדות את אור המוח והשכל.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה כ״ב:ד׳",
+          "sefaria_ref": "Bereshit Rabbah 22:4",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_22.4",
+          "excerpt_he": "וַיְהִי מִקֵּץ יָמִים (בראשית ד, ג), רַבִּי אֱלִיעֶזֶר וְרַבִּי יְהוֹשֻׁעַ. רַבִּי אֱלִיעֶזֶר אָמַר בְּתִשְׁרֵי נִבְרָא הָעוֹלָם. רַבִּי יְהוֹשֻׁעַ",
+          "note_he": "הקבלת חנוכה לתשרי כעצרת לניסן במעבר משלימות הלב לאור המוח"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מתנות כהונה",
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 22:4:2",
+          "excerpt_he": "עד החנוכה. פירש\"י מדכתיב ימים משמע ימי מספר ולא בא לסתום אלא לפרש זמן מועד הראשון כגון עצרת או חנוכה:",
+          "note_he": "המפרש מבאר שמלשון ימים למדו חכמים ימי מספר עד המועד הראשון שהוא חנוכה או עצרת"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, חנוכה תרע\"ח",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 43",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_43",
+          "excerpt_he": "נראה לפרש דהנה במדרש בראשית פרשה כ\"ב מ\"ד בתשרי נברא העולם עשה הבל קיים עד החנוכה, מ\"ד בניסן נברא העולם עשה הבל קיים עד עצרת, משמע דחנוכה לתשרי כערך עצרת",
+          "note_he": "שני המאמרים פותחים באותו מדרש בראשית רבה על משך חיי הבל המשווה בין פסח לעצרת ובין חג לחנוכה, ומסיקים כי 'חנוכה לתשרי כערך עצרת לניסן'. כאן מפרש הרב את שני המהלכים כתנועה"
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, בהעלותך תרע\"ד",
+          "sefaria_ref": "Shem MiShmuel, Beha'alotcha 5:1-11",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Beha%27alotcha_5.1-11",
+          "excerpt_he": "...דעתו של אהרן שלא זכה להיישר את ישראל ולהשפיע עליהם גם בבחי' המוח והשכל כמו כל הנשיאים, וע\"ז אמר לו הקב\"ה שלך גדולה משלהם שאתה מדליק ומיטיב את הנרות",
+          "note_he": "וראה בשם משמואל פרשת בהעלותך תרע\"ד כיצד מעלים נרות המנורה על המדות את אור המוח והשכל."
+        }
+      ],
+      "sugya_dossier_id": "dos-60fc9a369f",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: חנוכה תרע\"ד אות ב׳"
+    }
+  ]
 }

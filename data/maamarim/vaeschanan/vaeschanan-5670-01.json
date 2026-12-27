@@ -184,7 +184,18 @@
             "yesod": 0.0386,
             "tirutz": 0.0336,
             "avodah": 0.0177
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vaeschanan-5670-01-01",
+            "par-vaeschanan-5670-01-02",
+            "par-vaeschanan-5670-01-05"
+          ],
+          "linked_citation_ids": [
+            "cit-vaeschanan-5670-01-01",
+            "cit-vaeschanan-5670-01-07",
+            "cit-mem-vaeschanan-5670-01-s02-01",
+            "cit-vc-vaeschanan-5670-01-s02-01"
+          ]
         }
       ]
     },
@@ -332,7 +343,10 @@
             "yesod": 0.2491,
             "tirutz": 0.0442,
             "avodah": 0.0131
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vaeschanan-5670-01-08"
+          ]
         }
       ]
     },
@@ -520,7 +534,10 @@
             "yesod": 0.238,
             "tirutz": 0.219,
             "avodah": 0.0197
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-vaeschanan-5670-01-s04-01"
+          ]
         },
         {
           "step_id": "p4-m2",
@@ -552,7 +569,13 @@
             "tirutz": 0.2499,
             "avodah": 0.039
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-vaeschanan-5670-01-09"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vaeschanan-5670-01-s04-001"
+          ]
         },
         {
           "step_id": "p4-m3",
@@ -584,7 +607,19 @@
             "tirutz": 0.7391,
             "avodah": 0.016
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-vaeschanan-5670-01-13"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vaeschanan-5670-01-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: במ\"ר (פ\"ב סי' י\"ב) ר' חנינא בר פפא שאל לר' שמואל בר נחמן מהו דכתיב ואני תפלתי לך ה' עת רצון, אמר לו שערי תפלה פעמים פתוחים",
+          "target_seg_index": 2
         }
       ]
     },
@@ -647,7 +682,10 @@
             "tirutz": 0.424,
             "avodah": 0.0725
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-vaeschanan-5670-01-14"
+          ]
         }
       ]
     },
@@ -798,7 +836,17 @@
             "tirutz": 0.5828,
             "avodah": 0.0305
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_parallel_ids": [
+            "par-vaeschanan-5670-01-03",
+            "par-vaeschanan-5670-01-04",
+            "par-vaeschanan-5670-01-06",
+            "par-vaeschanan-5670-01-07"
+          ],
+          "linked_citation_ids": [
+            "cit-iv-vaeschanan-5670-01-s06-01",
+            "cit-vaeschanan-5670-01-16"
+          ]
         },
         {
           "step_id": "p6-m2",
@@ -837,7 +885,22 @@
             ],
             "checksum_3cons": "למה"
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-vaeschanan-5670-01-19"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vaeschanan-5670-01-s06-632"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vaeschanan-5670-01-s06-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: הבחנה בין תפלה התלויה בעת רצון לתשובה הפתוחה לעולם מצד הביטול",
+          "target_seg_index": 4
         }
       ]
     },
@@ -931,7 +994,23 @@
             "yesod": 0.1065,
             "tirutz": 0.2875,
             "avodah": 0.4627
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-vaeschanan-5670-01-s07-01",
+            "cit-vaeschanan-5670-01-18"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vaeschanan-5670-01-s07-511"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vaeschanan-5670-01-s07-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: הבחנה בין תפלה התלויה בעת רצון לתשובה הפתוחה לעולם מצד הביטול",
+          "target_seg_index": 4
         }
       ]
     }
@@ -1002,7 +1081,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "משל הים הפתוח לרחוקים בתשובה",
           "one_line_note_he": "העץ יוסף מבאר במדרש שים רחוקים מרמז לחוטאים הרחוקים ששערי התשובה פתוחים להם תמיד",
-          "excerpt_he": "וים רחוקים מפרש ליה כמו הים. הם הרחוקים מהקב\"ה שהם החוטאים. מה הים הזה לעולם פתוח כו':"
+          "excerpt_he": "וים רחוקים מפרש ליה כמו הים. הם הרחוקים מהקב\"ה שהם החוטאים. מה הים הזה לעולם פתוח כו':",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Etz Yosef on Devarim Rabbah 2:12:7",
@@ -1011,7 +1091,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "מעלת תפילת ציבור בשערי תפילה",
           "one_line_note_he": "העץ יוסף מבאר במדרש מדוע תפילת ציבור נשמעת תמיד מצד ההשגחה על הכלל וזכות המכוונים",
-          "excerpt_he": "תפלתו של צבור כי ההשגחה על הכלל גדולה ומרובה יותר מהשגחה על הפרט והאישיית. או מפני שבצבור בודאי ימצא פרט אחד המתפלל בכוונה גדולה. ולכן נענה לכולם בזכותו:"
+          "excerpt_he": "תפלתו של צבור כי ההשגחה על הכלל גדולה ומרובה יותר מהשגחה על הפרט והאישיית. או מפני שבצבור בודאי ימצא פרט אחד המתפלל בכוונה גדולה. ולכן נענה לכולם בזכותו:",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -1082,7 +1163,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "פירוש עת רצון בתפילה",
           "one_line_note_he": "המאירי מבאר שעת רצון היא עיתות התפילה הקבועות או בקשה להקרבת עת הגאולה",
-          "excerpt_he": "ואני אין לי רק תפלתי תמיד לך ה׳ עת רצון ר״ל בכל עתות התפלה או פירושו תפלתי שתקריב עת רצון לגאלני מידם אנא ברוב חסדך ענני באמת ישעך כלומ׳ בהבטחות הנבואות על הישועה שאני מחזיקם כדבר אמתי לא יכזב."
+          "excerpt_he": "ואני אין לי רק תפלתי תמיד לך ה׳ עת רצון ר״ל בכל עתות התפלה או פירושו תפלתי שתקריב עת רצון לגאלני מידם אנא ברוב חסדך ענני באמת ישעך כלומ׳ בהבטחות הנבואות על הישועה שאני מחזיקם כדבר אמתי לא יכזב.",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Romemot El on Psalms 69:14:1",
@@ -1091,7 +1173,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "הגדרת עת רצון בתפילה",
           "one_line_note_he": "האלשיך מבאר שעת רצון בתפילה היא עת צרה ושמחת האויב המעוררת את מידת הרחמים",
-          "excerpt_he": "אז ואני תפלתי לך ה' עת רצון היא ודאי עת רצון כי הלא אז שמחים על נפילתנו והוא ענין בנפול אויבך אל תשמח כו' והשיב מעליו אפו ולכן בעת שמחם לאידי אמרתי כי אז ודאי עת רצון כי תשיב מעלי אפך ותרצני אך עדיין אין זה מספיק רק אל בחינת שם ה' הוא שם הרחמים כי הוא המשיב אפו בשמוח האויב לאיד אויבו כאומרו פן יראה ה' ורע בעיניו והשיב"
+          "excerpt_he": "אז ואני תפלתי לך ה' עת רצון היא ודאי עת רצון כי הלא אז שמחים על נפילתנו והוא ענין בנפול אויבך אל תשמח כו' והשיב מעליו אפו ולכן בעת שמחם לאידי אמרתי כי אז ודאי עת רצון כי תשיב מעלי אפך ותרצני אך עדיין אין זה מספיק רק אל בחינת שם ה' הוא שם הרחמים כי הוא המשיב אפו בשמוח האויב לאיד אויבו כאומרו פן יראה ה' ורע בעיניו והשיב",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Chomat Anakh on Psalms 69:14:1",
@@ -1100,7 +1183,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "משל אוהב המלך בעת רצון",
           "one_line_note_he": "חומת אנך ממשיל את עת רצון לאוהב המלך המבקש שאלתו ביום שמחתו המיוחד",
-          "excerpt_he": "ואני תפלתי לך ה' עת רצון וכו'. אפשר במשל ששמעתי שמלך אחד היה לו אוהב וריע שתמיד היה אצלו. והיה יום גנוסיא של מלך ושלח בכל מקומות ממשלתו שכל אשר יבא וישאל ביום שמחתו יתן לו שאלתו ולכן באו כמה וכמה בני אדם וכל אחד ישלח דברו לשאול מהמלך ויום זה ריע המלך לא נראה בכל היום כי אם בסוף היום וא\"ל המלך תמהני עליך מדוע לא באת"
+          "excerpt_he": "ואני תפלתי לך ה' עת רצון וכו'. אפשר במשל ששמעתי שמלך אחד היה לו אוהב וריע שתמיד היה אצלו. והיה יום גנוסיא של מלך ושלח בכל מקומות ממשלתו שכל אשר יבא וישאל ביום שמחתו יתן לו שאלתו ולכן באו כמה וכמה בני אדם וכל אחד ישלח דברו לשאול מהמלך ויום זה ריע המלך לא נראה בכל היום כי אם בסוף היום וא\"ל המלך תמהני עליך מדוע לא באת",
+          "stance": "agrees"
         }
       ],
       "apparatus_tier": "makor"
@@ -1265,7 +1349,7 @@
       "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_100",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_100",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5670-01-s04-01",
@@ -1332,7 +1416,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "קריאת השם כלשון הזמנה למלך",
           "one_line_note_he": "רשי מפרש שאשר השם קורא היינו לשון הזמנה לסעודת המלך או לעבודתו",
-          "excerpt_he": "אֲשֶׁר ה׳ קוֹרֵא. לְשׁוֹן קְרוּאִים לִסְעוּדָה אוֹ לַעֲבוֹדַת הַמֶּלֶךְ לְשׁוֹן ׳הַזְמָנָה׳:"
+          "excerpt_he": "אֲשֶׁר ה׳ קוֹרֵא. לְשׁוֹן קְרוּאִים לִסְעוּדָה אוֹ לַעֲבוֹדַת הַמֶּלֶךְ לְשׁוֹן ׳הַזְמָנָה׳:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Metzudat David on Joel 3:5:2",
@@ -1341,7 +1426,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "השרידים המבוררים הקוראים אל השם",
           "one_line_note_he": "מצודת דוד מפרש שהשרידים הם המבוררים המעטים הקוראים אל השם ובוטחים בו",
-          "excerpt_he": "כי בהר ציון. ר״ל כי הפליטה תהיה בהר ציון לבד כמו שהבטיח ה׳ וגם שם לא לכולם כי רק בהנשארים המבוררי׳ שבהם אשר כל א׳ מהם קורא אל ה׳ וצועק אליו ומשים בו בטחונו:"
+          "excerpt_he": "כי בהר ציון. ר״ל כי הפליטה תהיה בהר ציון לבד כמו שהבטיח ה׳ וגם שם לא לכולם כי רק בהנשארים המבוררי׳ שבהם אשר כל א׳ מהם קורא אל ה׳ וצועק אליו ומשים בו בטחונו:",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -1483,10 +1569,12 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "פתיחת שערי רצון וכוונת התפילה",
           "one_line_note_he": "עץ יוסף מבאר שלעתים השעה פותחת שערי רצון ומעוררת באדם כוונה יתרה בתפילתו",
-          "excerpt_he": "ויש שעה שיתנו לך. כי לפעמים עת גורם ששערי רצון נפתחים לפניו. כי אין רעיון האדם עומד על מעמד אחד ויתכן לפעמים שתפלתו יהיה בכוונה יותר. ולכן נענה לו:"
+          "excerpt_he": "ויש שעה שיתנו לך. כי לפעמים עת גורם ששערי רצון נפתחים לפניו. כי אין רעיון האדם עומד על מעמד אחד ויתכן לפעמים שתפלתו יהיה בכוונה יותר. ולכן נענה לו:",
+          "stance": "expands"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "אָמַר לוֹ מִנַּיִן, דִּכְתִיב (תהלים סה, ו): נוֹרָאוֹת בְּצֶדֶק תַּעֲנֵנוּ אֱלֹהֵי יִשְׁעֵנוּ מִבְטָח כָּל קַצְוֵי"
     },
     {
       "citation_id": "cit-vaeschanan-5670-01-14",
@@ -1621,7 +1709,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "חנינה על פי רצון השם וחכמתו",
           "one_line_note_he": "אבן עזרא מפרש שהקדוש ברוך הוא חונן את מי שירצה בחכמתו וברצונו",
-          "excerpt_he": "וטעם וחנותי. אעפ\"י שאומר לך כי אני חנון ורחום, לא אחון רק אשר ארצה שאחון כאשר גזרתי בחכמתי:"
+          "excerpt_he": "וטעם וחנותי. אעפ\"י שאומר לך כי אני חנון ורחום, לא אחון רק אשר ארצה שאחון כאשר גזרתי בחכמתי:",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -1701,7 +1790,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "גודל אוצר מתנת חינם",
           "one_line_note_he": "המהרז״ו מבאר שאוצר מתנת חינם נקרא אוצר גדול מפני שהזקוקים לרחמים רבים מאוד",
-          "excerpt_he": "אוצר גדול וכו' ומי שאין לו. שמי שאין לו הם רבים מאד ממי שיש לו ולזה צריך רחמים מרובים וחסדים גדולים וזהו אוצר גדול:"
+          "excerpt_he": "אוצר גדול וכו' ומי שאין לו. שמי שאין לו הם רבים מאד ממי שיש לו ולזה צריך רחמים מרובים וחסדים גדולים וזהו אוצר גדול:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Etz Yosef on Shemot Rabbah 45:6:8",
@@ -1710,7 +1800,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "טעם גודל אוצר מתנת חינם",
           "one_line_note_he": "העץ יוסף מבאר שאוצר מתנת חינם נקרא גדול מפני שרוב העולם נזקקים לחסד ולא לזכותם",
-          "excerpt_he": "ראה אוצר גדול כלו' כי רבים הצריכים ליהנות מאוצר זה דרובא דעלמא לית להו זכות דבני עליה המה מועטים וע\"כ קורא אותו גדול:"
+          "excerpt_he": "ראה אוצר גדול כלו' כי רבים הצריכים ליהנות מאוצר זה דרובא דעלמא לית להו זכות דבני עליה המה מועטים וע\"כ קורא אותו גדול:",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -1917,7 +2008,14 @@
       "shared_anchors": [
         "Psalms 69:14"
       ],
-      "guiding_question_he": "כיצד מבחין השפת אמת בין כינוס הרצונות במקוה התפלה לבין הביטול הגמור שבים התשובה?"
+      "guiding_question_he": "כיצד מבחין השפת אמת בין כינוס הרצונות במקוה התפלה לבין הביטול הגמור שבים התשובה?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Psalms 69:14",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vaeschanan-5670-01-02",
@@ -1958,7 +2056,15 @@
         "Devarim Rabbah 2:12"
       ],
       "guiding_question_he": "באיזה אופן משלים השם משמואל במאמר נוסף בואתחנן את ההבחנה בין שערי תשובה לשערי תפלה?",
-      "target_maamar_id": "vaeschanan-5677-01"
+      "target_maamar_id": "vaeschanan-5677-01",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "wwi_refugee_lodz",
+      "canonical_source_ref": "Devarim Rabbah 2:12",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vaeschanan-5670-01-03",
@@ -1998,7 +2104,14 @@
       "shared_anchors": [
         "Shemot Rabbah 45:6"
       ],
-      "guiding_question_he": "למי מיועד אוצר מתנת חנם לפי ליקוטי מוהר״ן וכיצד מתיישבת קושיית המדרש?"
+      "guiding_question_he": "למי מיועד אוצר מתנת חנם לפי ליקוטי מוהר״ן וכיצד מתיישבת קושיית המדרש?",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Shemot Rabbah 45:6",
+      "blueprint_step_ids": [
+        "p6-m1"
+      ]
     },
     {
       "parallel_id": "par-vaeschanan-5670-01-04",
@@ -2038,7 +2151,14 @@
         "Exodus 33:19",
         "Shemot Rabbah 45:6"
       ],
-      "one_line_note_he": "חיבור מידת חנון ולשון ואתחנן להקטנת הצדיקים את זכויותיהם ולאוצר מתנת חנם"
+      "one_line_note_he": "חיבור מידת חנון ולשון ואתחנן להקטנת הצדיקים את זכויותיהם ולאוצר מתנת חנם",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "canonical_source_ref": "Exodus 33:19",
+      "blueprint_step_ids": [
+        "p6-m1"
+      ]
     },
     {
       "parallel_id": "par-vaeschanan-5670-01-05",
@@ -2078,7 +2198,14 @@
         "Devarim Rabbah 2:12",
         "Psalms 69:14"
       ],
-      "one_line_note_he": "מקור מקביל בפסיקתא דרב כהנא המוסיף את משל הבושה במקוה לעומת ההפלגה בים"
+      "one_line_note_he": "מקור מקביל בפסיקתא דרב כהנא המוסיף את משל הבושה במקוה לעומת ההפלגה בים",
+      "scope": "source",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Devarim Rabbah 2:12",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vaeschanan-5670-01-06",
@@ -2119,7 +2246,14 @@
         "Exodus 33:19",
         "Shemot Rabbah 45:6"
       ],
-      "one_line_note_he": "הצגת הקושיה החריפה על מדרש אוצר מתנת חנם מול מי שטרח בערב שבת"
+      "one_line_note_he": "הצגת הקושיה החריפה על מדרש אוצר מתנת חנם מול מי שטרח בערב שבת",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Exodus 33:19",
+      "blueprint_step_ids": [
+        "p6-m1"
+      ]
     },
     {
       "parallel_id": "par-vaeschanan-5670-01-07",
@@ -2159,7 +2293,14 @@
       "shared_anchors": [
         "Shemot Rabbah 45:6"
       ],
-      "one_line_note_he": "גישת הערבי נחל ליישוב מדרש אוצר מתנת חנם דרך כלל גדול המצווה ועושה"
+      "one_line_note_he": "גישת הערבי נחל ליישוב מדרש אוצר מתנת חנם דרך כלל גדול המצווה ועושה",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Shemot Rabbah 45:6",
+      "blueprint_step_ids": [
+        "p6-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -2183,6 +2324,160 @@
       "target_seg_index": 2,
       "shared_source_refs": [
         "Devarim Rabbah 2:12"
+      ]
+    },
+    {
+      "self_ref_id": "sref-knal-vaeschanan-5670-01-s06-632",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 632,
+        "char_end": 636,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vaetchanan 1:4",
+      "target_maamar_id": "vaeschanan-5670-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan.1.1-7",
+      "target_excerpt_he": "והנה זה אין כמעט בכח כל אדם זולת היחידי סגולה השרידים אשר ה' קורא עליהם, אך בשעה שעת רצון למעלה וידוע כי כמים פא\"פ, זה גורם להתעוררות הרצון גם באדם למטה, והנה רצון הוא למעלה מכל הבחינות",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.787,
+      "target_step_he": "הבחנה בין תפלה התלויה בעת רצון לתשובה הפתוחה לעולם מצד הביטול",
+      "target_summary_he": "הבחנה בין תפלה התלויה בעת רצון לתשובה הפתוחה לעולם מצד הביטול"
+    },
+    {
+      "self_ref_id": "sref-knal-vaeschanan-5670-01-s07-511",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 511,
+        "char_end": 515,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vaetchanan 1:4",
+      "target_maamar_id": "vaeschanan-5670-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan.1.1-7",
+      "target_excerpt_he": "והנה זה אין כמעט בכח כל אדם זולת היחידי סגולה השרידים אשר ה' קורא עליהם, אך בשעה שעת רצון למעלה וידוע כי כמים פא\"פ, זה גורם להתעוררות הרצון גם באדם למטה, והנה רצון הוא למעלה מכל הבחינות",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.787,
+      "target_step_he": "הבחנה בין תפלה התלויה בעת רצון לתשובה הפתוחה לעולם מצד הביטול",
+      "target_summary_he": "הבחנה בין תפלה התלויה בעת רצון לתשובה הפתוחה לעולם מצד הביטול"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vaeschanan-5670-01-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "במ\"ר (פ\"ב סי' י\"ב) ר'",
+      "title_he": "הבאת מדרש רבה המשווה שערי תפלה למקוה ושערי תשובה לים",
+      "synthesis_he": "דברים רבה ב׳:י״ב: הבאת מדרש רבה המשווה שערי תפלה למקוה ושערי תשובה לים · עץ יוסף על דברים רבה ב׳:י״ב:ב׳: העץ יוסף מבאר במדרש שים רחוקים מרמז לחוטאים הרחוקים ששערי התשובה פתוחים להם תמיד · פסיקתא דרב כהנא כ״ד:ב׳: מקור מקביל בפסיקתא דרב כהנא המוסיף את משל הבושה במקוה לעומת ההפלגה בים · שפת אמת, דברים, ואתחנן תרל\"א: השפת אמת מפרש את דימוי המקוה כהתאספות רצונות האדם לנקודה הפנימית שבה החטא עלול להפסיק, ואילו",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "דברים רבה ב׳:י״ב",
+          "sefaria_ref": "Devarim Rabbah 2:12",
+          "source_url": "https://www.sefaria.org/Devarim_Rabbah_2.12",
+          "excerpt_he": "דָּבָר אַחֵר, כַּה' אֱלֹהֵינוּ, זֶה שֶׁאָמַר הַכָּתוּב (תהלים סט, יד): וַאֲנִי תְפִלָּתִי לְךָ ה' עֵת רָצוֹן, רַבִּי חֲנִינָא בַּר פָּפָּא שָׁאַל",
+          "note_he": "הבאת מדרש רבה המשווה שערי תפלה למקוה ושערי תשובה לים"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף על דברים רבה ב׳:י״ב:ב׳",
+          "sefaria_ref": "Etz Yosef on Devarim Rabbah 2:12:2",
+          "source_url": "https://www.sefaria.org/Etz_Yosef_on_Devarim_Rabbah_2.12.2",
+          "excerpt_he": "וים רחוקים מפרש ליה כמו הים. הם הרחוקים מהקב\"ה שהם החוטאים. מה הים הזה לעולם פתוח כו':",
+          "note_he": "העץ יוסף מבאר במדרש שים רחוקים מרמז לחוטאים הרחוקים ששערי התשובה פתוחים להם תמיד"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "פסיקתא דרב כהנא כ״ד:ב׳",
+          "sefaria_ref": "Pesikta DeRav Kahana 24:2",
+          "source_url": "https://www.sefaria.org/Pesikta_DeRav_Kahana_24.2",
+          "excerpt_he": "...מבטח כל קצוי ארץ (שם), את הוא בטחונן של בעלי זרועות, בשמך הן בטוחין. יוצאי דרכים בשמך הן בטוחין, מפרישי ימים בשמך הן בטוחין, יוצאי בשיירא, וים רחוקים",
+          "note_he": "מקור מקביל בפסיקתא דרב כהנא המוסיף את משל הבושה במקוה לעומת ההפלגה בים"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, דברים, ואתחנן תרל\"א",
+          "sefaria_ref": "Sefat Emet, Deuteronomy, Vaetchanan 1:6",
+          "source_url": "https://www.sefaria.org/Sefat_Emet%2C_Deuteronomy%2C_Vaetchanan_1.6",
+          "excerpt_he": "במדדש ואני תפלתי כו' וים רחוקים כו' שערי תפלה פעמים נעולים כמקוה. ושערי תשובה כים לעולם פתוחין כו'. פי' מקוה התאספות המים למקום מיוחד והיא ההארה שנמצא בכל",
+          "note_he": "השפת אמת מפרש את דימוי המקוה כהתאספות רצונות האדם לנקודה הפנימית שבה החטא עלול להפסיק, ואילו התשובה היא ביטול אל הרצון העליון הפתוח תמיד כים."
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, ואתחנן תרע\"ז",
+          "sefaria_ref": "Shem MiShmuel, Vaetchanan 5:3",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vaetchanan_5.3",
+          "excerpt_he": "ונראה דהנה במדרש (פ' ב' י\"ב) ר' חנינא בר פפא שאל לרשב\"נ מה דכתיב ואני תפלתי לך ה' עת רצון, א\"ל שערי תפלה פעמים פתוחים פעמים נעולים, אבל שערי תשובה לעולם",
+          "note_he": "במאמר מקביל בפרשת ואתחנן מבאר השם משמואל שהתשובה קדמה לסדר הזמנים ולכן פתוחה תמיד, ואילו התפלה נופלת תחת הזמן וזקוקה לעת רצון שלמעלה מן הטעם."
+        }
+      ]
+    },
+    {
+      "thread_id": "thr-vaeschanan-5670-01-s06",
+      "seg_index": 6,
+      "blueprint_step_id": "p6-m1",
+      "dibur_hamatchil_he": "ובזה יובנו דברי המ\"ר כי",
+      "title_he": "יישוב מדרש אוצר מתנת חנם לפי דברי האבני נזר בביטול התחנונים",
+      "synthesis_he": "שמות ל״ג:י״ט: יישוב מדרש אוצר מתנת חנם לפי דברי האבני נזר בביטול · אבן עזרא על שמות; פירוש הקצר ל״ג:י״ט:ג׳: אבן עזרא מפרש שהקדוש ברוך הוא חונן את מי שירצה בחכמתו וברצונו · שני לוחות הברית, שער האותיות, אות א' אמת ואמונה ל״ו: חיבור מידת חנון ולשון ואתחנן להקטנת הצדיקים את זכויותיהם ולאוצר מתנת חנם · ליקוטי מוהר\"ן, חלק ב׳ ע״ח:ד׳:ג׳: ליקוטי מוהר״ן מבאר שאוצר מתנת חנם אינו מיועד לרשעים אלא לצדיק בלבד בשעה שהוא בבחינת איש פשוט",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "שמות ל״ג:י״ט",
+          "sefaria_ref": "Exodus 33:19",
+          "source_url": "https://www.sefaria.org/Exodus_33.19",
+          "excerpt_he": "וַיֹּ֗אמֶר אֲנִ֨י אַעֲבִ֤יר כׇּל־טוּבִי֙ עַל־פָּנֶ֔יךָ וְקָרָ֧אתִֽי בְשֵׁ֛ם יְהֹוָ֖ה לְפָנֶ֑יךָ וְחַנֹּתִי֙ אֶת־אֲשֶׁ֣ר אָחֹ֔ן וְרִחַמְתִּ֖י",
+          "note_he": "יישוב מדרש אוצר מתנת חנם לפי דברי האבני נזר בביטול"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "אבן עזרא על שמות; פירוש הקצר ל״ג:י״ט:ג׳",
+          "sefaria_ref": "Ibn Ezra HaKatzar on Exodus 33:19:3",
+          "source_url": "https://www.sefaria.org/Ibn_Ezra_HaKatzar_on_Exodus_33.19.3",
+          "excerpt_he": "וטעם וחנותי. אעפ\"י שאומר לך כי אני חנון ורחום, לא אחון רק אשר ארצה שאחון כאשר גזרתי בחכמתי:",
+          "note_he": "אבן עזרא מפרש שהקדוש ברוך הוא חונן את מי שירצה בחכמתו וברצונו"
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שני לוחות הברית, שער האותיות, אות א' אמת ואמונה ל״ו",
+          "sefaria_ref": "Shenei Luchot HaBerit, Shaar HaOtiyot, Emet Ve'Emunah 36",
+          "source_url": "https://www.sefaria.org/Shenei_Luchot_HaBerit%2C_Shaar_HaOtiyot%2C_Emet_Ve%27Emunah_36",
+          "excerpt_he": "וחנון הוא מדה חמישית, שהוא מורה על מתנת חנם, וכן דרשו על ואתחנן (דברים ג, כג) שאין הצדיקים רוצים לקבל שכר מצות בהאי עלמא רק מה שמקבלים רוצים שיהיה מתנת חנם",
+          "note_he": "חיבור מידת חנון ולשון ואתחנן להקטנת הצדיקים את זכויותיהם ולאוצר מתנת חנם"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "ליקוטי מוהר\"ן, חלק ב׳ ע״ח:ד׳:ג׳",
+          "sefaria_ref": "Likutei Moharan, Part II 78:4:3",
+          "source_url": "https://www.sefaria.org/Likutei_Moharan%2C_Part_II_78.4.3",
+          "excerpt_he": "וְזֶה בְּחִינַת אוֹצַר מַתְּנַת חִנָּם, כִּי יֵשׁ אוֹצָר שֶׁל מַתְּנַת חִנָּם, שֶׁמִּי שֶׁאֵין לוֹ שׁוּם זְכוּת כְּלָל מְקַבֵּל מִשָּׁם (מ\"ר תשא פ' מה)",
+          "note_he": "ליקוטי מוהר״ן מבאר שאוצר מתנת חנם אינו מיועד לרשעים אלא לצדיק בלבד בשעה שהוא בבחינת איש פשוט הרואה עצמו כמי שאין לו שום זכות משלו."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "באר מים חיים, במדבר ח׳:ב׳:ט״ז",
+          "sefaria_ref": "Be'er Mayim Chaim, Numbers 8:2:16",
+          "source_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Numbers_8.2.16",
+          "excerpt_he": "ויתכן בביאורו על פי אשר ביארנו בחיבורנו סידורו של שבת באריכות (שורש השמיני ענף ב'). ושורש הדברים בקיצור מופלג לבאר מאמר חז\"ל (שמות רבה מ\"ה, ו') על פסוק",
+          "note_he": "הצגת הקושיה החריפה על מדרש אוצר מתנת חנם מול מי שטרח בערב שבת"
+        }
       ]
     }
   ]

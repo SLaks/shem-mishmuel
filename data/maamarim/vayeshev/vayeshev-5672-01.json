@@ -399,7 +399,11 @@
             "yesod": 0.0216,
             "tirutz": 0.019,
             "avodah": 0.0107
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5672-01-s02-01",
+            "cit-vayeshev-5672-01-s02-02"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -430,7 +434,11 @@
             "yesod": 0.0938,
             "tirutz": 0.0518,
             "avodah": 0.0074
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5672-01-s02-03",
+            "cit-vayeshev-5672-01-s02-04"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -461,7 +469,10 @@
             "yesod": 0.0434,
             "tirutz": 0.0227,
             "avodah": 0.0061
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5672-01-s02-06"
+          ]
         }
       ]
     },
@@ -622,7 +633,36 @@
             ],
             "checksum_3cons": "דהנ"
           },
-          "resolves_step_id": "p2-m3"
+          "resolves_step_id": "p2-m3",
+          "linked_parallel_ids": [
+            "par-vayeshev-5672-01-03"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5672-01-s03-01",
+            "cit-vag-vayeshev-5672-01-03-052",
+            "cit-vayeshev-5672-01-s03-02",
+            "cit-vayeshev-5672-01-s03-03"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5672-01-s03-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (כוונה)",
+          "explanation_he": "כיוון הלב והדעת במצוה או בתפילה אל תכליתה האמיתית — עמידה נוכחת לפני ה׳ ולא עשייה מכנית.",
+          "root_ref": "Rosh Hashanah 28a",
+          "root_display_he": "ראש השנה כח ע״א",
+          "musag_id": "kavanah"
+        },
+        {
+          "note_id": "bn-vayeshev-5672-01-s03-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
         }
       ]
     },
@@ -716,7 +756,10 @@
             "yesod": 0.1906,
             "tirutz": 0.0734,
             "avodah": 0.0177
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-vayeshev-5672-01-s04-294"
+          ]
         }
       ]
     },
@@ -1023,7 +1066,15 @@
             ],
             "checksum_3cons": "והנ"
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_parallel_ids": [
+            "par-pp-vayeshev-5672-01-s05-eglei-tal-borer-weekda"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5672-01-s05-01",
+            "cit-vayeshev-5672-01-s05-02",
+            "cit-vayeshev-5672-01-s05-03"
+          ]
         },
         {
           "step_id": "p5-m2",
@@ -1054,7 +1105,10 @@
             "yesod": 0.2421,
             "tirutz": 0.1411,
             "avodah": 0.0398
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5672-01-s05-05"
+          ]
         },
         {
           "step_id": "p5-m3",
@@ -1086,7 +1140,11 @@
             "tirutz": 0.2348,
             "avodah": 0.0391
           },
-          "resolves_step_id": "p5-m2"
+          "resolves_step_id": "p5-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5672-01-s05-06",
+            "cit-vayeshev-5672-01-s05-07"
+          ]
         },
         {
           "step_id": "p5-m4",
@@ -1118,7 +1176,43 @@
             "tirutz": 0.5451,
             "avodah": 0.0354
           },
-          "resolves_step_id": "p5-m2"
+          "resolves_step_id": "p5-m2",
+          "linked_citation_ids": [
+            "cit-vag-vayeshev-5672-01-05-064",
+            "cit-vayeshev-5672-01-s05-08",
+            "cit-cue-vayeshev-5672-01-s05-097",
+            "cit-vayeshev-5672-01-s05-10",
+            "cit-vayeshev-5672-01-s05-11"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5672-01-s05-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (תיקון)",
+          "explanation_he": "השבת הדברים למקומם הראוי וחיבור כוחות מפורדים למבנה הרמוני ומאוזן המסוגל להחזיק קדושה לאורך זמן.",
+          "root_ref": "Etz Chaim 11:1",
+          "root_display_he": "עץ חיים שער התיקון",
+          "musag_id": "tikkun"
+        },
+        {
+          "note_id": "bn-vayeshev-5672-01-s05-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (בירור)",
+          "explanation_he": "הפרדת האמת מהדמיון והטוב מהפסולת במחשבה, במידות ובעולם, עד שהקדושה מתגלה בבהירות.",
+          "root_ref": "Shabbat 74a",
+          "root_display_he": "שבת עד ע״א",
+          "musag_id": "berur"
+        },
+        {
+          "note_id": "bn-vayeshev-5672-01-s05-mus-3",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (קליפה)",
+          "explanation_he": "שכבה חיצונית המסתירה את האור האלוקי או מעכבת את גילויו; יש קליפות טמאות גמורות ויש 'קליפת נוגה' הניתנת לזיכוך והעלאה.",
+          "root_ref": "Tanya, Likutei Amarim 6",
+          "root_display_he": "תניא ליקוטי אמרים פרק ו",
+          "musag_id": "kelipah"
         }
       ]
     },
@@ -1224,7 +1318,11 @@
             "tirutz": 0.4247,
             "avodah": 0.0617
           },
-          "resolves_step_id": "p5-m2"
+          "resolves_step_id": "p5-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5672-01-s06-01",
+            "cit-vayeshev-5672-01-s06-02"
+          ]
         }
       ]
     },
@@ -1813,7 +1911,19 @@
             "tirutz": 0.6787,
             "avodah": 0.02
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-iv-vayeshev-5672-01-s07-01",
+            "cit-vayeshev-5672-01-s07-01",
+            "cit-cue-vayeshev-5672-01-s07-098",
+            "cit-vayeshev-5672-01-s07-02",
+            "cit-vayeshev-5672-01-s07-06",
+            "cit-vayeshev-5672-01-s07-03"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5672-01-s07-259",
+            "sref-vayeshev-5672-01-s07-365"
+          ]
         },
         {
           "step_id": "p7-m2",
@@ -1845,7 +1955,13 @@
             "tirutz": 0.6939,
             "avodah": 0.0245
           },
-          "resolves_step_id": "p5-m2"
+          "resolves_step_id": "p5-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5672-01-s07-14",
+            "cit-vayeshev-5672-01-s07-05",
+            "cit-vayeshev-5672-01-s07-07",
+            "cit-vayeshev-5672-01-s07-08"
+          ]
         },
         {
           "step_id": "p7-m3",
@@ -1877,7 +1993,11 @@
             "tirutz": 0.7027,
             "avodah": 0.0253
           },
-          "resolves_step_id": "p5-m2"
+          "resolves_step_id": "p5-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5672-01-s07-11",
+            "cit-vayeshev-5672-01-s07-12"
+          ]
         },
         {
           "step_id": "p7-m4",
@@ -1909,7 +2029,10 @@
             "tirutz": 0.85,
             "avodah": 0.0609
           },
-          "resolves_step_id": "p2-m3"
+          "resolves_step_id": "p2-m3",
+          "linked_citation_ids": [
+            "cit-vayeshev-5672-01-s07-15"
+          ]
         },
         {
           "step_id": "p7-m5",
@@ -1941,7 +2064,43 @@
             "tirutz": 0.751,
             "avodah": 0.1493
           },
-          "resolves_step_id": "p5-m2"
+          "resolves_step_id": "p5-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5672-01-s07-19",
+            "cit-vayeshev-5672-01-s07-20",
+            "cit-vayeshev-5672-01-s07-21",
+            "cit-vayeshev-5672-01-s07-22",
+            "cit-vayeshev-5672-01-s07-24"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5672-01-s07-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (צמצום)",
+          "explanation_he": "כיווץ והגבלת השפע או האור העליון כדי שהמקבל יוכל להכיל אותו בלי להתבטל, וכדי לפנות מקום לבחירה חופשית.",
+          "root_ref": "Etz Chaim 1:1",
+          "root_display_he": "עץ חיים היכל א שער א ענף ב",
+          "musag_id": "tzimtzum"
+        },
+        {
+          "note_id": "bn-vayeshev-5672-01-s07-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (בירור)",
+          "explanation_he": "הפרדת האמת מהדמיון והטוב מהפסולת במחשבה, במידות ובעולם, עד שהקדושה מתגלה בבהירות.",
+          "root_ref": "Shabbat 74a",
+          "root_display_he": "שבת עד ע״א",
+          "musag_id": "berur"
+        },
+        {
+          "note_id": "bn-vayeshev-5672-01-s07-mus-3",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (שפלות)",
+          "explanation_he": "הכרה מפוכחת שאין כח האדם מעצמו אלא ממתנת ה׳, המביאה לפתיחות ללמוד ולהשתנות — בלי ליפול לעצבות.",
+          "root_ref": "Taanit 7a",
+          "root_display_he": "תענית ז ע״א",
+          "musag_id": "shiflut"
         }
       ]
     },
@@ -2213,7 +2372,10 @@
             "yesod": 0.0628,
             "tirutz": 0.2873,
             "avodah": 0.585
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5672-01-s08-01"
+          ]
         },
         {
           "step_id": "p8-m2",
@@ -2244,7 +2406,18 @@
             "yesod": 0.0471,
             "tirutz": 0.3557,
             "avodah": 0.5552
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5672-01-s08-02",
+            "cit-vayeshev-5672-01-s08-03",
+            "cit-vayeshev-5672-01-s08-04",
+            "cit-vayeshev-5672-01-s08-05",
+            "cit-vayeshev-5672-01-s08-06",
+            "cit-vayeshev-5672-01-s08-07"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5672-01-s08-854"
+          ]
         },
         {
           "step_id": "p8-m3",
@@ -2275,7 +2448,21 @@
             "yesod": 0.0487,
             "tirutz": 0.2059,
             "avodah": 0.6754
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5672-01-s08-08",
+            "cit-vayeshev-5672-01-s08-09",
+            "cit-vayeshev-5672-01-s08-10"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5672-01-s08-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ז׳: יישוב עניין יעקב והמדרש: אסור להקדים שלווה בלא עבודת הבירור",
+          "target_seg_index": 7
         }
       ]
     }
@@ -2631,7 +2818,8 @@
       ],
       "angle_id": "ang-88de1429",
       "angle_label_he": "תמיהת הגמרא והמדרש מדוע נענש יעקב על שביקש שלווה",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "הַשָּׂטָן בָּא וּמְקַטְרֵג, אָמַר, לֹא דַיָין שֶׁהוּא מְתֻקָּן לָהֶם לָעוֹלָם הַבָּא אֶלָּא שֶׁהֵם מְבַקְּשִׁים"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s03-01",
@@ -5067,7 +5255,8 @@
           246,
           310
         ]
-      ]
+      ],
+      "ellipsis_tail_he": "שֶׁהָיְתָה אוֹמֶרֶת לָהֶם, כִּתְבוּ עַל קֶרֶן הַשּׁוֹר שֶׁאֵין לָכֶם חֵלֶק בֵּאלֹהֵי יִשְׂרָאֵל. עַל פְּנֵי תְהוֹם"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s08-03",
@@ -5126,7 +5315,8 @@
       ],
       "angle_id": "ang-d7e7eac8",
       "angle_label_he": "שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "ellipsis_tail_he": "מָה עַקְרָב זוֹ יוֹלֶדֶת לְשִׁשִּׁים שִׁשִּׁים, כָּךְ הֶעֱמִידָה מַלְכוּת יָוָן"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s08-04",
@@ -5566,7 +5756,56 @@
       "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Behar_11.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Behar_11.1",
-      "guiding_question_he": "כיצד משווה הפרי צדיק בין ירידת יעקב למצרים לשאר הגלויות ככלי לבירור הניצוצות, ומה מוסיף השם משמואל בעניין ירידת הכוחות אחר החטא?"
+      "guiding_question_he": "כיצד משווה הפרי צדיק בין ירידת יעקב למצרים לשאר הגלויות ככלי לבירור הניצוצות, ומה מוסיף השם משמואל בעניין ירידת הכוחות אחר החטא?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-vayeshev-5672-01-s05-eglei-tal-borer-weekda",
+      "tier": "iyun",
+      "seg_index": 5,
+      "dibur_hamatchil_he": "והנה ידוע דכל חלקי הקדושה",
+      "target_work": {
+        "sefer_he": "אגלי טל",
+        "author_he": "רבי אברהם בורנשטיין מסוכטשוב (בעל האבני נזר)",
+        "intellectual_stream": "sochatchov_avnei_nezer",
+        "stream_label_he": "בית סוכטשוב – אבני נזר",
+        "reliability": "primary",
+        "court_id": "sochatchov"
+      },
+      "display_ref_he": "אגלי טל, מלאכת בורר סעיף א׳",
+      "sefaria_ref": "Otzaria:אגלי טל#12",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "גדר מלאכת בורר בשבת הוא הפרדת הפסולת מתוך האוכל במקום תערובת, מה שאין כן כאשר האוכל מובדל מעצמו ואין הפסולת מעורבת בעצם החפצא.",
+      "relationship_type": "halachic_bridge",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "maamar",
+      "footnote_he": "גשר הלכתי–חסידי מבית אבא: השם משמואל בונה את מהלך עבודת הבירורים של ששת ימי המעשה מול מנוחת השבת על גדר בעל האגלי טל במלאכת בורר – בחול שייכת הפרדת תערובת טוב ורע, ואילו בשבת מתגלה הקדושה בטהרתה בלא תערובת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayeshev-5672-01-s05-eglei-tal-borer-weekda",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "יסוד בעל האגלי טל בגדר מלאכת בורר כתשתית לעבודת הבירורים בחול מול טהרת השבת."
+      },
+      "source_url": "https://github.com/Sivan22/otzaria-library",
+      "guiding_question_he": "כיצד משתקף גדר מלאכת בורר באגלי טל בחילוק החסידי שבין עבודת הבירורים בימי החול לקדושת השבת?",
+      "one_line_note_he": "יסוד בעל האגלי טל בגדר מלאכת בורר כתשתית לעבודת הבירורים בחול מול טהרת השבת.",
+      "blueprint_step_ids": [
+        "p5-m1"
+      ]
     }
   ],
   "theme_memberships": [
@@ -5582,6 +5821,27 @@
     }
   ],
   "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vayeshev-5672-01-s07-259",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 259,
+        "char_end": 263,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 2:4",
+      "target_maamar_id": "vayeshev-5672-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.2.1-8",
+      "target_excerpt_he": "והאר\"י ז\"ל הקשה דא\"כ אם לא חטאו ישראל ולא הי' כלל גלות איך הי' עלי' לחלקי קדושה אלה, ותירץ שאם לא חטאו הי' כחם יפה למשוך אליהם את חלקי הקדושה מרחוק, והי' הכל נמשך אחריהם לא\"י, אך ע\"י",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "תירוץ האר\"י שאלמלא החטא היו מושכים את הקדושה מרחוק לארץ ישראל",
+      "target_summary_he": "תירוץ האר\"י שאלמלא החטא היו מושכים את הקדושה מרחוק לארץ ישראל"
+    },
     {
       "self_ref_id": "sref-vayeshev-5672-01-s07-365",
       "seg_index": 7,
@@ -5604,6 +5864,27 @@
         "Rashi on Genesis 37:2:1",
         "Berakhot 17a:15"
       ]
+    },
+    {
+      "self_ref_id": "sref-knal-vayeshev-5672-01-s08-854",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 854,
+        "char_end": 858,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 2:7",
+      "target_maamar_id": "vayeshev-5672-01",
+      "target_seg_index": 7,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ז׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.2.1-8",
+      "target_excerpt_he": "והנה יעקב אע\"ה אחר שבא שלם מעשו ומלבן והשלים כל הברורים השייכים לחלק נשמתו נאמר בו שמירת שבת, ויחן את פני העיר שקבע תחומין, אך אז התחיל בירור הנוגע לכל הכלל והוא בירור גלות מצרים, אבל",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.787,
+      "target_step_he": "יישוב עניין יעקב והמדרש: אסור להקדים שלווה בלא עבודת הבירור",
+      "target_summary_he": "יישוב עניין יעקב והמדרש: אסור להקדים שלווה בלא עבודת הבירור"
     }
   ]
 }

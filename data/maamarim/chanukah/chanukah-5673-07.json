@@ -385,7 +385,13 @@
             "yesod": 0.3145,
             "tirutz": 0.047,
             "avodah": 0.0313
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5673-07-03"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5673-06-s02-01"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -417,7 +423,11 @@
             "tirutz": 0.0422,
             "avodah": 0.0165
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5673-06-s02-02",
+            "cit-chanukah-5673-06-s02-03"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -449,7 +459,10 @@
             "tirutz": 0.0934,
             "avodah": 0.0157
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5673-06-s02-06"
+          ]
         },
         {
           "step_id": "p2-m4",
@@ -513,7 +526,40 @@
             "tirutz": 0.5184,
             "avodah": 0.0892
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-cue-chanukah-5673-07-s02-014",
+            "cit-chanukah-5673-06-s02-09"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5673-07-s02-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "כנסת ישראל",
+          "explanation_he": "ספירת המלכות הכונסת ואוצרת בתוכה את כל שפע המדות העליונות להשפיעו לעולם.",
+          "root_ref": "Shaarei Orah 1",
+          "root_display_he": "שערי אורה שער א׳",
+          "musag_id": "malchut"
+        },
+        {
+          "note_id": "bn-chanukah-5673-07-s02-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "שידוע (התכללות)",
+          "explanation_he": "השתלבות של כוחות או מדות מנוגדות זו בזו (כגון חסד בגבורה או פרט בכלל) כך שכל צד משלים ומעדן את חברו.",
+          "root_ref": "Zohar 3:216a",
+          "root_display_he": "זוהר ח״ג רטז ע״א",
+          "musag_id": "hitkalelut"
+        },
+        {
+          "note_id": "bn-chanukah-5673-07-s02-mus-3",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "שידוע (תיקון)",
+          "explanation_he": "השבת הדברים למקומם הראוי וחיבור כוחות מפורדים למבנה הרמוני ומאוזן המסוגל להחזיק קדושה לאורך זמן.",
+          "root_ref": "Etz Chaim 11:1",
+          "root_display_he": "עץ חיים שער התיקון",
+          "musag_id": "tikkun"
         }
       ]
     },
@@ -624,7 +670,15 @@
             "tirutz": 0.8394,
             "avodah": 0.1059
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5673-07-04"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5673-06-s03-01",
+            "cit-chanukah-5673-06-s03-02",
+            "cit-chanukah-5673-06-s03-03"
+          ]
         }
       ]
     }
@@ -874,7 +928,8 @@
           91
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "אֲשֶׁר֩ הָיָ֨ה דְבַר־יְהֹוָ֤ה אֵלָיו֙ לֵאמֹ֔ר יִשְׂרָאֵ֖ל יִהְיֶ֥ה שְׁמֶֽךָ׃"
     },
     {
       "citation_id": "cit-cue-chanukah-5673-07-s02-014",
@@ -1193,7 +1248,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Noach_3.11",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Noach_3.11",
-      "guiding_question_he": "כיצד משלים המאמר בפרשת נח את ביאור הפיוט מזבח חדש בציון ושעיר עזים נעשה ברצון, ומדוע יידרש השעיר לעתיד אף כשיבטלו הקנאה והטומאה?"
+      "guiding_question_he": "כיצד משלים המאמר בפרשת נח את ביאור הפיוט מזבח חדש בציון ושעיר עזים נעשה ברצון, ומדוע יידרש השעיר לעתיד אף כשיבטלו הקנאה והטומאה?",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "internal_cross_parsha",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5673-07-04",
@@ -1230,7 +1292,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Korach_2.21",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Korach_2.21",
-      "one_line_note_he": "עיין שם משמואל קרח תרע\"ב על תיקון שורש המחלוקת דרך אחדות שני העצים."
+      "one_line_note_he": "עיין שם משמואל קרח תרע\"ב על תיקון שורש המחלוקת דרך אחדות שני העצים.",
+      "scope": "segment",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     }
   ],
   "theme_memberships": [

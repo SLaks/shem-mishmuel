@@ -170,13 +170,28 @@
             "checksum_3cons": "ויג"
           },
           "role_marginals": {
-            "opening": 0.811,
-            "kushya": 0.1116,
-            "mashal": 0.0188,
-            "yesod": 0.0239,
-            "tirutz": 0.0261,
-            "avodah": 0.0085
-          }
+            "opening": 0.8386,
+            "kushya": 0.0813,
+            "mashal": 0.0195,
+            "yesod": 0.0248,
+            "tirutz": 0.027,
+            "avodah": 0.0088
+          },
+          "linked_parallel_ids": [
+            "par-pp-vayigash-5678-01-s02-mei-hashiloach-vayigas"
+          ],
+          "linked_citation_ids": [
+            "cit-vayigash-5678-01-05",
+            "cit-vayigash-5678-01-14",
+            "cit-vayigash-5678-01-16",
+            "cit-vc-vayigash-5678-01-s02-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayigash-5678-01-s02-det03"
+          ],
+          "sugya_dossier_ids": [
+            "dos-6fd0bcb283"
+          ]
         }
       ]
     },
@@ -213,11 +228,11 @@
             "checksum_3cons": "ויש"
           },
           "role_marginals": {
-            "opening": 0.008,
-            "kushya": 0.9818,
-            "mashal": 0.0026,
-            "yesod": 0.0047,
-            "tirutz": 0.0025,
+            "opening": 0.0081,
+            "kushya": 0.9822,
+            "mashal": 0.0024,
+            "yesod": 0.0044,
+            "tirutz": 0.0023,
             "avodah": 0.0005
           },
           "hinge_span": {
@@ -460,11 +475,23 @@
           "role_marginals": {
             "opening": 0.0295,
             "kushya": 0.8916,
-            "mashal": 0.0181,
+            "mashal": 0.0182,
             "yesod": 0.0362,
             "tirutz": 0.0231,
             "avodah": 0.0014
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayigash-5678-01-05",
+            "par-vayigash-5678-01-06"
+          ],
+          "linked_citation_ids": [
+            "cit-vayigash-5678-01-07",
+            "cit-cue-vayigash-5678-01-s04-484",
+            "cit-vayigash-5678-01-19",
+            "cit-vayigash-5678-01-20",
+            "cit-vayigash-5678-01-21",
+            "cit-vayigash-5678-01-25"
+          ]
         },
         {
           "step_id": "p4-m2",
@@ -489,11 +516,11 @@
             "checksum_3cons": "בלב"
           },
           "role_marginals": {
-            "opening": 0.0007,
+            "opening": 0.0012,
             "kushya": 0.9768,
-            "mashal": 0.0078,
-            "yesod": 0.011,
-            "tirutz": 0.0032,
+            "mashal": 0.0066,
+            "yesod": 0.0112,
+            "tirutz": 0.0038,
             "avodah": 0.0004
           },
           "hinge_span": {
@@ -502,7 +529,10 @@
               134
             ],
             "checksum_3cons": "אינ"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-vayigash-5678-01-s04-486"
+          ]
         }
       ]
     },
@@ -819,9 +849,9 @@
           "seg_index": 5,
           "move_index": 1,
           "sub_label_he": "ה.1",
-          "stage": "yesod",
-          "summary_he": "ונראה דהנה בש\"ס סוטה (יו\"ד:) ויכר יהודה ויאמר צדקה ממני היינו דא\"ר חנן בר",
-          "boundary_hash": "378635dfba14",
+          "stage": "kushya",
+          "summary_he": "תלמוד בבלי סוטה יו ויכר יהודה ויאמר צדקה ממני",
+          "boundary_hash": "2be6209008e7",
           "phrase_span": {
             "word_range": [
               0,
@@ -832,57 +862,80 @@
           "extent_span": {
             "word_range": [
               0,
-              42
+              233
             ],
             "checksum_3cons": "ונר"
           },
           "role_marginals": {
-            "opening": 0.0169,
-            "kushya": 0.2265,
-            "mashal": 0.0665,
-            "yesod": 0.6379,
-            "tirutz": 0.0489,
-            "avodah": 0.0033
+            "opening": 0.0048,
+            "kushya": 0.5664,
+            "mashal": 0.0528,
+            "yesod": 0.3529,
+            "tirutz": 0.021,
+            "avodah": 0.0022
           },
-          "resolves_step_id": "p4-m2"
+          "linked_parallel_ids": [
+            "par-pp-vayigash-5678-01-s05-toldot-pshischa-elders"
+          ],
+          "linked_citation_ids": [
+            "cit-vayigash-5678-01-09",
+            "cit-vayigash-5678-01-28",
+            "cit-vc-vayigash-5678-01-s05-01",
+            "cit-idiom-vayigash-5678-01-s05-742",
+            "cit-cue-vayigash-5678-01-s05-489",
+            "cit-mem-vayigash-5678-01-s05-02",
+            "cit-cue-vayigash-5678-01-s05-488"
+          ]
         },
         {
           "step_id": "p5-m2",
           "seg_index": 5,
           "move_index": 2,
           "sub_label_he": "ה.2",
-          "stage": "kushya",
-          "summary_he": "ויש להבין בשלמא יוסף ניתוסף לו אות אחת הא אחר שקידש שם שמים,",
-          "boundary_hash": "057dfe410280",
+          "stage": "yesod",
+          "summary_he": "מובן שיוסף שטנו של אותו האיש מתולדתו ותיכף כשנולד",
+          "boundary_hash": "a5af3e17020c",
           "phrase_span": {
             "word_range": [
-              47,
-              60
+              233,
+              250
             ],
-            "checksum_3cons": "ויש"
+            "checksum_3cons": "ולפ"
           },
           "extent_span": {
             "word_range": [
-              42,
+              233,
               411
             ],
-            "checksum_3cons": "כול"
+            "checksum_3cons": "ולפ"
           },
           "role_marginals": {
-            "opening": 0.001,
-            "kushya": 0.8721,
-            "mashal": 0.0163,
-            "yesod": 0.0949,
-            "tirutz": 0.0127,
-            "avodah": 0.0031
+            "opening": 0.0054,
+            "kushya": 0.2398,
+            "mashal": 0.0959,
+            "yesod": 0.5893,
+            "tirutz": 0.0578,
+            "avodah": 0.0118
           },
-          "hinge_span": {
-            "word_range": [
-              47,
-              49
-            ],
-            "checksum_3cons": "ויש"
-          }
+          "resolves_step_id": "p5-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayigash-5678-01-s05-01",
+            "cit-vayigash-5678-01-32",
+            "cit-vayigash-5678-01-33",
+            "cit-cue-vayigash-5678-01-s05-490",
+            "cit-iv-vayigash-5678-01-s05-01"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5678-01-s05-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
         }
       ]
     },
@@ -962,12 +1015,12 @@
             "checksum_3cons": "ויל"
           },
           "role_marginals": {
-            "opening": 0.0088,
-            "kushya": 0.2158,
-            "mashal": 0.0651,
-            "yesod": 0.6514,
-            "tirutz": 0.0534,
-            "avodah": 0.0054
+            "opening": 0.0104,
+            "kushya": 0.2228,
+            "mashal": 0.065,
+            "yesod": 0.5915,
+            "tirutz": 0.0937,
+            "avodah": 0.0167
           },
           "hinge_span": {
             "word_range": [
@@ -976,7 +1029,34 @@
             ],
             "checksum_3cons": "ויל"
           },
-          "resolves_step_id": "p5-m2"
+          "resolves_step_id": "p5-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayigash-5678-01-s06-01",
+            "cit-vayigash-5678-01-34",
+            "cit-idiom-vayigash-5678-01-s06-261",
+            "cit-vayigash-5678-01-36"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayigash-5678-01-s06-174"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5678-01-s06-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (כוונה)",
+          "explanation_he": "כיוון הלב והדעת במצוה או בתפילה אל תכליתה האמיתית — עמידה נוכחת לפני ה׳ ולא עשייה מכנית.",
+          "root_ref": "Rosh Hashanah 28a",
+          "root_display_he": "ראש השנה כח ע״א",
+          "musag_id": "kavanah"
+        },
+        {
+          "note_id": "bn-vayigash-5678-01-s06-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
+          "target_seg_index": 5
         }
       ]
     },
@@ -1165,12 +1245,24 @@
           },
           "role_marginals": {
             "opening": 0.0032,
-            "kushya": 0.7587,
-            "mashal": 0.072,
-            "yesod": 0.0952,
-            "tirutz": 0.0558,
-            "avodah": 0.015
-          }
+            "kushya": 0.761,
+            "mashal": 0.0707,
+            "yesod": 0.0945,
+            "tirutz": 0.0543,
+            "avodah": 0.0163
+          },
+          "linked_citation_ids": [
+            "cit-mem-vayigash-5678-01-s07-01",
+            "cit-vayigash-5678-01-11",
+            "cit-vayigash-5678-01-10",
+            "cit-cue-vayigash-5678-01-s07-491",
+            "cit-vayigash-5678-01-38",
+            "cit-vayigash-5678-01-12",
+            "cit-vc-vayigash-5678-01-s07-01",
+            "cit-vayigash-5678-01-39",
+            "cit-vayigash-5678-01-02",
+            "cit-cue-vayigash-5678-01-s07-492"
+          ]
         }
       ]
     },
@@ -1246,12 +1338,15 @@
           "role_marginals": {
             "opening": 0.005,
             "kushya": 0.0904,
-            "mashal": 0.1728,
-            "yesod": 0.6015,
-            "tirutz": 0.1161,
+            "mashal": 0.1729,
+            "yesod": 0.6017,
+            "tirutz": 0.1159,
             "avodah": 0.0141
           },
-          "resolves_step_id": "p5-m2"
+          "resolves_step_id": "p5-m1",
+          "linked_citation_ids": [
+            "cit-cue-vayigash-5678-01-s08-493"
+          ]
         }
       ]
     },
@@ -1485,7 +1580,37 @@
             ],
             "checksum_3cons": "ויל"
           },
-          "resolves_step_id": "p5-m2"
+          "resolves_step_id": "p5-m1",
+          "linked_citation_ids": [
+            "cit-vayigash-5678-01-40",
+            "cit-cue-vayigash-5678-01-s09-494",
+            "cit-iv-vayigash-5678-01-s09-01",
+            "cit-idiom-vayigash-5678-01-s09-1136",
+            "cit-cue-vayigash-5678-01-s09-495",
+            "cit-cue-vayigash-5678-01-s09-496",
+            "cit-mem-vayigash-5678-01-s09-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayigash-5678-01-s09-931"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5678-01-s09-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "הידוע (קליפה)",
+          "explanation_he": "שכבה חיצונית המסתירה את האור האלוקי או מעכבת את גילויו; יש קליפות טמאות גמורות ויש 'קליפת נוגה' הניתנת לזיכוך והעלאה.",
+          "root_ref": "Tanya, Likutei Amarim 6",
+          "root_display_he": "תניא ליקוטי אמרים פרק ו",
+          "musag_id": "kelipah"
+        },
+        {
+          "note_id": "bn-vayigash-5678-01-s09-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
+          "target_seg_index": 5
         }
       ]
     },
@@ -1578,7 +1703,14 @@
             "tirutz": 0.427,
             "avodah": 0.0379
           },
-          "resolves_step_id": "p5-m2"
+          "resolves_step_id": "p4-m2",
+          "linked_citation_ids": [
+            "cit-mem-vayigash-5678-01-s10-01",
+            "cit-vc-vayigash-5678-01-s10-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayigash-5678-01-s10-315"
+          ]
         }
       ],
       "editorial": {
@@ -1594,7 +1726,16 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5678-01-s10-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ט׳: עבודת משיח בן יוסף וגאולת פורים בכוח נסתר מול הרע",
+          "target_seg_index": 9
+        }
+      ]
     },
     {
       "seg_index": 11,
@@ -1861,7 +2002,27 @@
             "tirutz": 0.5585,
             "avodah": 0.0268
           },
-          "resolves_step_id": "p5-m2"
+          "resolves_step_id": "p5-m1",
+          "linked_parallel_ids": [
+            "par-pp-vayigash-5678-01-s11-imrei-emet-tzafnat-pan",
+            "par-pp-vayigash-5678-01-s11-besht-ur-source-karvah"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-vayigash-5678-01-s11-04",
+            "cit-cue-vayigash-5678-01-s11-497",
+            "cit-idiom-vayigash-5678-01-s11-488",
+            "cit-mem-vayigash-5678-01-s11-01",
+            "cit-vc-vayigash-5678-01-s11-01",
+            "cit-ob-vayigash-5678-01-s11-01",
+            "cit-mem-vayigash-5678-01-s11-02",
+            "cit-mem-vayigash-5678-01-s11-03",
+            "cit-mem-vayigash-5678-01-s11-05",
+            "cit-cue-vayigash-5678-01-s11-499"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayigash-5678-01-s11-det04",
+            "sref-knal-vayigash-5678-01-s11-854"
+          ]
         },
         {
           "step_id": "p11-m2",
@@ -1900,7 +2061,28 @@
             ],
             "checksum_3cons": "ויל"
           },
-          "resolves_step_id": "p5-m2"
+          "resolves_step_id": "p5-m1",
+          "linked_citation_ids": [
+            "cit-vayigash-5678-01-46"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5678-01-s11-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (גאולה)",
+          "explanation_he": "יציאה ממיצר, שעבוד והסתר אל חירות רוחנית וגילוי אמת — הן ברמה האישית בכל יום והן ברמה הלאומית-היסטורית.",
+          "root_ref": "Psalms 69:19",
+          "root_display_he": "תהלים סט, יט",
+          "musag_id": "geulah"
+        },
+        {
+          "note_id": "bn-vayigash-5678-01-s11-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
+          "target_seg_index": 5
         }
       ]
     },
@@ -2171,7 +2353,17 @@
             "tirutz": 0.3485,
             "avodah": 0.0488
           },
-          "resolves_step_id": "p5-m2"
+          "resolves_step_id": "p4-m1",
+          "linked_parallel_ids": [
+            "par-vayigash-5678-01-07"
+          ],
+          "linked_citation_ids": [
+            "cit-vayigash-5678-01-03",
+            "cit-vayigash-5678-01-49"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayigash-5678-01-s12-080"
+          ]
         },
         {
           "step_id": "p12-m2",
@@ -2202,7 +2394,15 @@
             "yesod": 0.2869,
             "tirutz": 0.2045,
             "avodah": 0.0489
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayigash-5678-01-50",
+            "cit-vayigash-5678-01-52",
+            "cit-vayigash-5678-01-53",
+            "cit-vayigash-5678-01-54",
+            "cit-vayigash-5678-01-55",
+            "cit-vc-vayigash-5678-01-s12-01"
+          ]
         },
         {
           "step_id": "p12-m3",
@@ -2234,7 +2434,11 @@
             "tirutz": 0.2681,
             "avodah": 0.0514
           },
-          "resolves_step_id": "p12-m2"
+          "resolves_step_id": "p12-m2",
+          "linked_citation_ids": [
+            "cit-vayigash-5678-01-04",
+            "cit-mem-vayigash-5678-01-s12-01"
+          ]
         }
       ]
     },
@@ -2507,7 +2711,17 @@
             "tirutz": 0.8228,
             "avodah": 0.071
           },
-          "resolves_step_id": "p5-m2"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayigash-5678-01-s13-01",
+            "cit-iv-vayigash-5678-01-s13-02",
+            "cit-qc-vayigash-5678-01-s13-01",
+            "cit-vayigash-5678-01-01",
+            "cit-vayigash-5678-01-58"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayigash-5678-01-s13-0"
+          ]
         },
         {
           "step_id": "p13-m2",
@@ -2546,7 +2760,28 @@
             ],
             "checksum_3cons": "למה"
           },
-          "resolves_step_id": "p5-m2"
+          "resolves_step_id": "p7-m1",
+          "linked_citation_ids": [
+            "cit-cue-vayigash-5678-01-s13-501",
+            "cit-vayigash-5678-01-59",
+            "cit-vayigash-5678-01-60",
+            "cit-mem-vayigash-5678-01-s13-03",
+            "cit-vayigash-5678-01-61",
+            "cit-iv-vayigash-5678-01-s13-01",
+            "cit-mem-vayigash-5678-01-s13-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayigash-5678-01-s13-083"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5678-01-s13-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: פתיחת המאמר במדרש על יהודה הדורך ענבים ויוסף המושך זרע",
+          "target_seg_index": 2
         }
       ]
     },
@@ -2671,7 +2906,25 @@
             "tirutz": 0.8732,
             "avodah": 0.0569
           },
-          "resolves_step_id": "p5-m2"
+          "resolves_step_id": "p5-m1",
+          "linked_citation_ids": [
+            "cit-iv-vayigash-5678-01-s14-01",
+            "cit-vayigash-5678-01-63",
+            "cit-idiom-vayigash-5678-01-s14-266",
+            "cit-mem-vayigash-5678-01-s14-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayigash-5678-01-s14-261"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5678-01-s14-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
+          "target_seg_index": 5
         }
       ]
     },
@@ -2762,8 +3015,25 @@
             "mashal": 0.0219,
             "yesod": 0.0831,
             "tirutz": 0.4151,
-            "avodah": 0.4548
-          }
+            "avodah": 0.4549
+          },
+          "linked_citation_ids": [
+            "cit-cue-vayigash-5678-01-s15-502",
+            "cit-cue-vayigash-5678-01-s15-503",
+            "cit-idiom-vayigash-5678-01-s15-273"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayigash-5678-01-s15-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5678-01-s15-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות י״ג: ביאור משל דריכת הענבים והקשת במדת התלהבות לב יהודה",
+          "target_seg_index": 13
         }
       ]
     },
@@ -2849,7 +3119,22 @@
             "yesod": 0.0603,
             "tirutz": 0.2729,
             "avodah": 0.6055
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayigash-5678-01-67"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayigash-5678-01-s16-538"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5678-01-s16-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ט״ו: יישוב הסתירה בין המדרש לזוהר בהשלמת יהודה ויוסף זה לזה",
+          "target_seg_index": 15
         }
       ]
     },
@@ -2947,11 +3232,28 @@
           "role_marginals": {
             "opening": 0.0044,
             "kushya": 0.0274,
-            "mashal": 0.0274,
+            "mashal": 0.0273,
             "yesod": 0.086,
             "tirutz": 0.2757,
             "avodah": 0.5792
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-vayigash-5678-01-s17-01",
+            "cit-idiom-vayigash-5678-01-s17-278",
+            "cit-vayigash-5678-01-68"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayigash-5678-01-s17-73"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5678-01-s17-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
+          "target_seg_index": 5
         }
       ]
     }
@@ -3024,7 +3326,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "התמודדות יהודה ויוסף כשני מלכים",
           "one_line_note_he": "בעל הטורים מפרש בראשי תיבות שוה שיהודה התייצב מול יוסף כמלך מול מלך כמבואר במדרש.",
-          "excerpt_he": "ויגש אליו יהודה ס\"ת שוה שאמר לו אני שוה לך שכמו שאתה מלך גם אני מלך ועל זה דורש במדרש כי הנה המלכים נועדו:"
+          "excerpt_he": "ויגש אליו יהודה ס\"ת שוה שאמר לו אני שוה לך שכמו שאתה מלך גם אני מלך ועל זה דורש במדרש כי הנה המלכים נועדו:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Kitzur Ba'al HaTurim on Genesis 44:18:4",
@@ -3033,7 +3336,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "ואל יחר אפך בגישת יהודה",
           "one_line_note_he": "בעל הטורים מקשר את ואל יחר שבגישת יהודה לאל יחר בהתוודעות יוסף ומשמעותו שינוי פנים",
-          "excerpt_he": "ואל יחר ב' במסורה הכא ואידך ואל יחר בעיניכם כי מכרתם אותי הנה כי למחיה שלחני אלהים לפניכם. ודרשינן מלמד שנשתנו פניהם כשולי הקדירה כי על מי היה להם לחרות הכי נמי אמר לו יהודה אל ישתנו פניך צריך אני לדבר מעט:"
+          "excerpt_he": "ואל יחר ב' במסורה הכא ואידך ואל יחר בעיניכם כי מכרתם אותי הנה כי למחיה שלחני אלהים לפניכם. ודרשינן מלמד שנשתנו פניהם כשולי הקדירה כי על מי היה להם לחרות הכי נמי אמר לו יהודה אל ישתנו פניך צריך אני לדבר מעט:",
+          "stance": "agrees"
         }
       ],
       "apparatus_tier": "makor"
@@ -3107,7 +3411,8 @@
           ]
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "בַּקֹּצֵ֔ר וְדֹרֵ֥ךְ עֲנָבִ֖ים בְּמֹשֵׁ֣ךְ הַזָּ֑רַע וְהִטִּ֤יפוּ הֶֽהָרִים֙ עָסִ֔יס וְכׇל־הַגְּבָע֖וֹת"
     },
     {
       "citation_id": "cit-vayigash-5678-01-16",
@@ -3174,7 +3479,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "דריכת יהודה כקשת מלחמה",
           "one_line_note_he": "האברבנאל מבאר על פי רשי שהפסוק עוסק ביהודה כקשת מלחמה בימי החשמונאים.",
-          "excerpt_he": "ואני אדרוך ליהודה להיות לי בקשת מלחמה עם בני החשמונאים על היונים. ופרש\"י ה' עליהם יראה כפי מה שכתב יוסף בן גוריון שבימים הם נראה מופת לאנשי ירושלם וה' עליהם בשופר יתקע ירעם עליהם והלך בסערות תימן לסער את אנשי תימן שהם היונים, וכן פירש רש\"י הפרשה כולה עליהם ואמר בסופה ויש מרבותינו שפירשוה על אדום לעתיד לבוא. ותמהתי מהרב"
+          "excerpt_he": "ואני אדרוך ליהודה להיות לי בקשת מלחמה עם בני החשמונאים על היונים. ופרש\"י ה' עליהם יראה כפי מה שכתב יוסף בן גוריון שבימים הם נראה מופת לאנשי ירושלם וה' עליהם בשופר יתקע ירעם עליהם והלך בסערות תימן לסער את אנשי תימן שהם היונים, וכן פירש רש\"י הפרשה כולה עליהם ואמר בסופה ויש מרבותינו שפירשוה על אדום לעתיד לבוא. ותמהתי מהרב",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -3233,7 +3539,9 @@
           0,
           30
         ]
-      ]
+      ],
+      "ellipsis_tail_he": "בַּעֲבֹת֣וֹת אַהֲבָ֔ה וָאֶהְיֶ֥ה לָהֶ֛ם כִּמְרִ֥ימֵי עֹ֖ל עַ֣ל לְחֵיהֶ֑ם וְאַ֥ט אֵלָ֖יו אוֹכִֽיל׃",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-07",
@@ -3294,7 +3602,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "טעם מתנת חליפות השמלות",
           "one_line_note_he": "הדר זקנים מבאר שיוסף נתן להם שמלות דווקא כדי לכבדם לאחר שקראם מרגלים.",
-          "excerpt_he": "חליפות שמלות. מה חידוש הוא ליוסף שהיה מלך ליתן חליפות שמלות. אלא לא נתן להם אלא כדי לכבדם לפי שבתחלה קראם מרגלים:"
+          "excerpt_he": "חליפות שמלות. מה חידוש הוא ליוסף שהיה מלך ליתן חליפות שמלות. אלא לא נתן להם אלא כדי לכבדם לפי שבתחלה קראם מרגלים:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Hadar Zekenim on Torah, Genesis 45:22:3",
@@ -3303,7 +3612,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "טעם מתנת חמש חליפות השמלות",
           "one_line_note_he": "הדר זקנים מבאר שמתנת חמש חליפות השמלות לבנימין רמזה לחמשת לבושי המלכות של מרדכי.",
-          "excerpt_he": "וחמש חליפות שמלות. רמז לו שעתיד מרדכי לצאת ממנו שיצא בה' לבושי מלכות. תכלת וחור ועטרת זהב גדולה ותכריך בוץ וארגמן:"
+          "excerpt_he": "וחמש חליפות שמלות. רמז לו שעתיד מרדכי לצאת ממנו שיצא בה' לבושי מלכות. תכלת וחור ועטרת זהב גדולה ותכריך בוץ וארגמן:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Riva on Torah, Genesis 45:22:1",
@@ -3312,7 +3622,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "טעם נתינת חליפות שמלות לאחים",
           "one_line_note_he": "הריבא בשם רת מבאר שיוסף נתן להם חליפות שמלות תחת בגדיהם שקרעו כשנמצא הגביע.",
-          "excerpt_he": "לכלם נתן לאיש חליפות שמלות. אומ' ר\"ת לפי בגדיהם כשנמצא הגביע באמתחותם נתן להם יוסף עתה חליפות שמלות ולא המתין עד שישוב מדרכם:"
+          "excerpt_he": "לכלם נתן לאיש חליפות שמלות. אומ' ר\"ת לפי בגדיהם כשנמצא הגביע באמתחותם נתן להם יוסף עתה חליפות שמלות ולא המתין עד שישוב מדרכם:",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor",
@@ -3442,7 +3753,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "משמעות נתינת חליפות שמלות לבנימין",
           "one_line_note_he": "הצרור המור מקשר את משאת בנימין לדרשת מגילה בעניין כתונת הפסים וחליפות השמלות.",
-          "excerpt_he": "ואמר ויתמהו האנשים. בשביל שני דברים. האחד לפי שראו מעלתו. והב' לפי שהושיבם כסדר לידתם. ותרב משאת בנימין וגו'. אולי זה רמז על מה שדרשו במגילה על פסוק ולבנימין נתן שלש מאות כסף וחמש חליפות שמלות. אמר רבי בנימין בר יפת אפשר בדבר שנתקל בו אותו צדיק וכו'. כי זה רמז על כתונת הפסים שהוסיף לו אביו וקנאו בו אחיו. ועכשיו הוסיף"
+          "excerpt_he": "ואמר ויתמהו האנשים. בשביל שני דברים. האחד לפי שראו מעלתו. והב' לפי שהושיבם כסדר לידתם. ותרב משאת בנימין וגו'. אולי זה רמז על מה שדרשו במגילה על פסוק ולבנימין נתן שלש מאות כסף וחמש חליפות שמלות. אמר רבי בנימין בר יפת אפשר בדבר שנתקל בו אותו צדיק וכו'. כי זה רמז על כתונת הפסים שהוסיף לו אביו וקנאו בו אחיו. ועכשיו הוסיף",
+          "stance": "parallel_reading"
         },
         {
           "sefaria_ref": "Peri Tzadik, Vayigash 7:2",
@@ -3451,7 +3763,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "טעם מתנת חליפות השמלות לאחים",
           "one_line_note_he": "הפרי צדיק שואל בדומה לשם משמואל מדוע הוצרכו למנותיו ומתנותיו של יוסף ומבאר שהיה בו סוד סעודת שבת.",
-          "excerpt_he": "וזה שנא' לכולם נתן לאיש חליפות שמלות ולבנימן וגו' וחמש חליפות שמלות. והוא ע\"ד מה שאמרנו במש\"נ וישא משאת מאת פניו אליהם ותרב משאת בנימן ממשאת כולם חמש ידות. שבודאי לא הוצרכו למנות מחלקי יוסף וכדומה דכלום חסר מבית המלך אלא מפני שהיה אז סעודת שבת כמ\"ש (ב\"ר פ' צב) ואין והכן אלא שבת והאכילם יוסף משירי סעודת שבת שלו להכניס"
+          "excerpt_he": "וזה שנא' לכולם נתן לאיש חליפות שמלות ולבנימן וגו' וחמש חליפות שמלות. והוא ע\"ד מה שאמרנו במש\"נ וישא משאת מאת פניו אליהם ותרב משאת בנימן ממשאת כולם חמש ידות. שבודאי לא הוצרכו למנות מחלקי יוסף וכדומה דכלום חסר מבית המלך אלא מפני שהיה אז סעודת שבת כמ\"ש (ב\"ר פ' צב) ואין והכן אלא שבת והאכילם יוסף משירי סעודת שבת שלו להכניס",
+          "stance": "parallel_reading"
         }
       ],
       "apparatus_tier": "makor"
@@ -3687,7 +4000,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "ellipsis_tail_he": "וָח֔וּר וַעֲטֶ֤רֶת זָהָב֙ גְּדוֹלָ֔ה וְתַכְרִ֥יךְ בּ֖וּץ וְאַרְגָּמָ֑ן וְהָעִ֣יר שׁוּשָׁ֔ן צָהֲלָ֖ה וְשָׂמֵֽחָה׃"
     },
     {
       "citation_id": "cit-cue-vayigash-5678-01-s04-486",
@@ -3813,7 +4127,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "זכות הודאת יהודה צדקה ממני",
           "one_line_note_he": "מפרש את פסוק צדקה ממני ומביא את המדרש על שכר יהודה בהצלת תמר ובניה ויוסף.",
-          "excerpt_he": "צדקה ממני. מדרש אגדה. אמר הקב\"ה ליהודה אתה הצלת ג' נפשות מן האש תמר ושני בניה ואחד בבור זה יוסף. אני כמו כן אציל לך ג' מבניך מאש חנניה מישאל ועזריה. ואחד מבור דניאל כי היו משבטו של יהודה. צדקה ממני כתרגומו ממני הרה. וא\"ת מה עזרת ללא כח וכל שכן שרצה להמיתה מאחר שזנתה מחמיה. י\"ל דמנהג שלהם היה כן כשאין קרוב למת מצוה"
+          "excerpt_he": "צדקה ממני. מדרש אגדה. אמר הקב\"ה ליהודה אתה הצלת ג' נפשות מן האש תמר ושני בניה ואחד בבור זה יוסף. אני כמו כן אציל לך ג' מבניך מאש חנניה מישאל ועזריה. ואחד מבור דניאל כי היו משבטו של יהודה. צדקה ממני כתרגומו ממני הרה. וא\"ת מה עזרת ללא כח וכל שכן שרצה להמיתה מאחר שזנתה מחמיה. י\"ל דמנהג שלהם היה כן כשאין קרוב למת מצוה",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Da'at Zekenim on Genesis 38:26:1",
@@ -3822,7 +4137,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "מעלת הודאת יהודה בפרהסיה",
           "one_line_note_he": "דעת זקנים מבאר שמתוך הודאת יהודה בצדקה ממני זכה לרחמים ולנחלת הארץ הוא וראובן.",
-          "excerpt_he": "ויאמר צדקה ממני. לא כמדת הקדוש ברוך הוא מדת בשר ודם אדם בא לפני הדיין אם הוא מודה בפשעו הורגו אבל הקב\"ה ומודה ועוזב ירוחם. ומיד שראה ראובן שיהודה הודה עמד הוא והודה על בלבול יצועי אביו. וזה שאמר אליפז לאיוב אשר חכמים יגידו ולא כחדו מאבותם אלו יהודה וראובן ולפיכך להם לבדם נתנה הארץ ולא עבר זר בתוכם. וזהו כשברכם משה"
+          "excerpt_he": "ויאמר צדקה ממני. לא כמדת הקדוש ברוך הוא מדת בשר ודם אדם בא לפני הדיין אם הוא מודה בפשעו הורגו אבל הקב\"ה ומודה ועוזב ירוחם. ומיד שראה ראובן שיהודה הודה עמד הוא והודה על בלבול יצועי אביו. וזה שאמר אליפז לאיוב אשר חכמים יגידו ולא כחדו מאבותם אלו יהודה וראובן ולפיכך להם לבדם נתנה הארץ ולא עבר זר בתוכם. וזהו כשברכם משה",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Tiferet Yehonatan on Torah, Genesis 38:26:1",
@@ -3831,71 +4147,10 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "הודאת יהודה בצדקת תמר וטעמה",
           "one_line_note_he": "התפארת יהונתן מבאר מדוע הודה יהודה לתמר ואמר צדקה ממני אף שלא השיאה לשלה.",
-          "excerpt_he": "ויכר יהודה ויאמר צדקה ממני כי על כן לא נתתיה לשלה בני. נראה לבאר דהא כתבתי לעיל דעל כן לא נתן אותה לשלה אף שגדל משום שהיא היתה עדיין קטנה וקטנה משמשת במוך שמא תתעבר ותמות והיא שמשה כדרכה ונתעברה והיה עפ\"י נס באמת שלא מתה ולכך אמר שפיר צדקה והא ראיה שממני נתעברה בשימוש כדרכה ולא מתה ולא נתעברה מקודם והוי כי על כן לא"
+          "excerpt_he": "ויכר יהודה ויאמר צדקה ממני כי על כן לא נתתיה לשלה בני. נראה לבאר דהא כתבתי לעיל דעל כן לא נתן אותה לשלה אף שגדל משום שהיא היתה עדיין קטנה וקטנה משמשת במוך שמא תתעבר ותמות והיא שמשה כדרכה ונתעברה והיה עפ\"י נס באמת שלא מתה ולכך אמר שפיר צדקה והא ראיה שממני נתעברה בשימוש כדרכה ולא מתה ולא נתעברה מקודם והוי כי על כן לא",
+          "stance": "expands"
         }
       ],
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-vc-vayigash-5678-01-s05-01",
-      "seg_index": 5,
-      "source_anchor": {
-        "char_start": 163,
-        "char_end": 178,
-        "exact_text": "עדות ביהוסף שמו"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "תהלים פ״א:ו׳",
-      "sefaria_ref": "Psalms 81:6",
-      "canonical_excerpt_he": "עֵד֤וּת ׀ בִּיה֘וֹסֵ֤ף שָׂמ֗וֹ בְּ֭צֵאתוֹ עַל־אֶ֣רֶץ מִצְרָ֑יִם שְׂפַ֖ת לֹא־יָדַ֣עְתִּי אֶשְׁמָֽע׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.98,
-        "audit_id": "aud-cit-vc-vayigash-5678-01-s05-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "sefaria_url": "https://www.sefaria.org/Psalms_81.6",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_81.6",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_81.6",
-      "cited_via": [
-        {
-          "citation_id": "cit-vayigash-5678-01-28",
-          "sefaria_ref": "Sotah 10b:9-10",
-          "display_he": "סוטה י׳ ע״ב",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-b8aaad97",
-      "angle_label_he": "קידוש השם בסתר של יוסף לעומת מלכות יהודה בפרהסיא",
       "apparatus_tier": "makor"
     },
     {
@@ -3976,6 +4231,178 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-vc-vayigash-5678-01-s05-01",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 163,
+        "char_end": 178,
+        "exact_text": "עדות ביהוסף שמו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים פ״א:ו׳",
+      "sefaria_ref": "Psalms 81:6",
+      "canonical_excerpt_he": "עֵד֤וּת ׀ בִּיה֘וֹסֵ֤ף שָׂמ֗וֹ בְּ֭צֵאתוֹ עַל־אֶ֣רֶץ מִצְרָ֑יִם שְׂפַ֖ת לֹא־יָדַ֣עְתִּי אֶשְׁמָֽע׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.98,
+        "audit_id": "aud-cit-vc-vayigash-5678-01-s05-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9305,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "sefaria_url": "https://www.sefaria.org/Psalms_81.6",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_81.6",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_81.6",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayigash-5678-01-28",
+          "sefaria_ref": "Sotah 10b:9-10",
+          "display_he": "סוטה י׳ ע״ב",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-b8aaad97",
+      "angle_label_he": "קידוש השם בסתר של יוסף לעומת מלכות יהודה בפרהסיא",
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-idiom-vayigash-5678-01-s05-742",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 742,
+        "char_end": 757,
+        "exact_text": "שתפסה פלך שתיקה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "implicit_allusion",
+      "apparatus_tier": "remez",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה ע״א:ה׳",
+      "sefaria_ref": "Bereishit Rabbah 71:5",
+      "sefaria_url": "https://www.sefaria.org/Bereishit_Rabbah.71.5",
+      "canonical_excerpt_he": "מה תפסה רחל, תפסה פלך שתיקה, עמדה וראתה סבלונותיה ביד אחותה ושתקה, ובניה כולם תפסו פלך שתיקה, בנימין תפס פלך שתיקה ויוסף תפס פלך שתיקה",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-idiom-vayigash-5678-01-s05-742",
+        "accuracy_scores": {
+          "scorer_version": "acc-1.1",
+          "composite_score": 0.92,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
+          "action_flags": [],
+          "recommended_action": "keep",
+          "dimensions": {
+            "lexical_fidelity": 0.88,
+            "relevance": 0.93,
+            "topic_alignment": 0.92,
+            "surrounding_context": 0.87,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.94,
+            "chain_coherence": 0.93,
+            "chronological_plausibility": 1.0
+          }
+        }
+      }
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5678-01-s05-489",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 833,
+        "char_end": 873,
+        "exact_text": "ואדרבה כתיב ויהי יוסף יפה תואר ויפה מראה"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש, וישב כ״ב:כ׳",
+      "sefaria_ref": "Zohar, Vayeshev 22:20",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Vayeshev_22.20",
+      "canonical_excerpt_he": "מַאי אוֹרְחֵיהּ דְּיֵצֶר הָרָע, כֵּיוָן דְּחָמֵי דְּלֵית בַּר נָשׁ קָאִים לְקֳבְלֵיהּ וּלְאַגָּחָא בֵּיהּ קְרָבָא, מִיָּד: וַתִּתְפְּשֵׂהוּ בְּבִגְדוֹ לֵאמֹר שִׁכְבָה עִמִּי. וַתִּתְפְּשֵׂהוּ בְּבִגְדוֹ, בְּגִין דְּכַד שַׁלִּיט יֵצֶר הָרָע עֲלֵיהּ דְּבַר נָשׁ, אַתְקִין לֵיהּ, וְקַשִּׁיט לֵיהּ לְבוּשׁוֹי, מְסַלְסֵל בְּשַׂעֲרֵיהּ. הֲדָא הוּא דִכְתִיב וַתִּתְפְּשֵׂהוּ בְּבִגְדוֹ לֵאמֹר שִׁכְבָה עִמִּי, אִתְדָּבַּק עִמִּי.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayigash-5678-01-s05-489",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.339,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.18,
+            "relevance": 0.0,
+            "topic_alignment": 0.1187,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.22,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "MISSING_RARE_IDF",
+            "EXPLICIT_WORK_MISMATCH"
+          ],
+          "recommended_action": "re_retrieve_with_context_constraint"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Zohar,_Vayeshev_22.20",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Zohar,_Vayeshev_22.20",
+      "angle_id": "ang-3e3102a3",
+      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
+      "apparatus_tier": "remez",
+      "chain_children": [
+        {
+          "citation_id": "cit-mem-vayigash-5678-01-s05-02",
+          "sefaria_ref": "Genesis 39:6",
+          "display_he": "בראשית ל״ט:ו׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
+    },
+    {
       "citation_id": "cit-mem-vayigash-5678-01-s05-02",
       "seg_index": 5,
       "source_anchor": {
@@ -4044,71 +4471,6 @@
       ]
     },
     {
-      "citation_id": "cit-cue-vayigash-5678-01-s05-489",
-      "seg_index": 5,
-      "source_anchor": {
-        "char_start": 833,
-        "char_end": 873,
-        "exact_text": "ואדרבה כתיב ויהי יוסף יפה תואר ויפה מראה"
-      },
-      "category": "zohar_kabbalah",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "זוהר הקדוש, וישב כ״ב:כ׳",
-      "sefaria_ref": "Zohar, Vayeshev 22:20",
-      "sefaria_url": "https://www.sefaria.org/Zohar,_Vayeshev_22.20",
-      "canonical_excerpt_he": "מַאי אוֹרְחֵיהּ דְּיֵצֶר הָרָע, כֵּיוָן דְּחָמֵי דְּלֵית בַּר נָשׁ קָאִים לְקֳבְלֵיהּ וּלְאַגָּחָא בֵּיהּ קְרָבָא, מִיָּד: וַתִּתְפְּשֵׂהוּ בְּבִגְדוֹ לֵאמֹר שִׁכְבָה עִמִּי. וַתִּתְפְּשֵׂהוּ בְּבִגְדוֹ, בְּגִין דְּכַד שַׁלִּיט יֵצֶר הָרָע עֲלֵיהּ דְּבַר נָשׁ, אַתְקִין לֵיהּ, וְקַשִּׁיט לֵיהּ לְבוּשׁוֹי, מְסַלְסֵל בְּשַׂעֲרֵיהּ. הֲדָא הוּא דִכְתִיב וַתִּתְפְּשֵׂהוּ בְּבִגְדוֹ לֵאמֹר שִׁכְבָה עִמִּי, אִתְדָּבַּק עִמִּי.",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.9,
-        "audit_id": "aud-cit-cue-vayigash-5678-01-s05-489",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.339,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.18,
-            "relevance": 0.0,
-            "topic_alignment": 0.1187,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.22,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "MISSING_RARE_IDF",
-            "EXPLICIT_WORK_MISMATCH"
-          ],
-          "recommended_action": "re_retrieve_with_context_constraint"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Zohar,_Vayeshev_22.20",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Vayeshev_22.20",
-      "angle_id": "ang-3e3102a3",
-      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
-      "apparatus_tier": "makor",
-      "chain_children": [
-        {
-          "citation_id": "cit-mem-vayigash-5678-01-s05-02",
-          "sefaria_ref": "Genesis 39:6",
-          "display_he": "בראשית ל״ט:ו׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ]
-    },
-    {
       "citation_id": "cit-cue-vayigash-5678-01-s05-488",
       "seg_index": 5,
       "source_anchor": {
@@ -4159,7 +4521,7 @@
       "source_license_url": "https://www.sefaria.org/Midrash_Tanchuma,_Vayeshev_8",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma,_Vayeshev_8",
-      "apparatus_tier": "remez",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
           67,
@@ -4232,7 +4594,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "הכנעת יעקב ויהודה לפני השליט",
           "one_line_note_he": "אגרא דכלה מבאר את מדרש בראשית רבה על לשון העבדות שנקט רבי יהודה כדרכו של יעקב.",
-          "excerpt_he": "ויצו אתם לאמר. ענין הלאמר יובן, על פי מה שאמרו רז\"ל (ב\"ר פע\"ה ה') שרבינו הקדוש במכתבו לאנטונינוס, כתב למרן מלכא אנטונינוס ממני עבדך יהודא, וא\"ל אנטונינוס הלואי אהיה עבדך לעלמא דאתי, וא\"ל לא טוב אנכי מאבותי, היינו יעקב שאמר כה תאמרון לאדוני לעשו כה אמר עבדך יעקב. והנה יוצדק לפי זה הלאמ\"ר, לאמר לדורות שינהגו כזה כל ימי"
+          "excerpt_he": "ויצו אתם לאמר. ענין הלאמר יובן, על פי מה שאמרו רז\"ל (ב\"ר פע\"ה ה') שרבינו הקדוש במכתבו לאנטונינוס, כתב למרן מלכא אנטונינוס ממני עבדך יהודא, וא\"ל אנטונינוס הלואי אהיה עבדך לעלמא דאתי, וא\"ל לא טוב אנכי מאבותי, היינו יעקב שאמר כה תאמרון לאדוני לעשו כה אמר עבדך יעקב. והנה יוצדק לפי זה הלאמ\"ר, לאמר לדורות שינהגו כזה כל ימי",
+          "stance": "parallel_reading"
         }
       ],
       "apparatus_tier": "remez"
@@ -4351,70 +4714,6 @@
       "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי"
     },
     {
-      "citation_id": "cit-iv-vayigash-5678-01-s05-01",
-      "seg_index": 5,
-      "source_anchor": {
-        "char_start": 1633,
-        "char_end": 1658,
-        "exact_text": "יוסף לשבטים אתם הגוף ואני"
-      },
-      "category": "tanach",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "יחזקאל ל״ז:ט״ז–י״ט",
-      "sefaria_ref": "Ezekiel 37:16-19",
-      "sefaria_url": "https://www.sefaria.org/Ezekiel_37.16-19",
-      "canonical_excerpt_he": "...יִשְׂרָאֵ֖ל חֲבֵרָ֑ו וּלְקַח֙ עֵ֣ץ אֶחָ֔ד וּכְת֣וֹב עָלָ֗יו לְיוֹסֵף֙ עֵ֣ץ אֶפְרַ֔יִם וְכׇל־בֵּ֥ית יִשְׂרָאֵ֖ל חֲבֵרָֽו׃ וְקָרַ֨ב אֹתָ֜ם אֶחָ֧ד אֶל־אֶחָ֛ד לְךָ֖ לְעֵ֣ץ אֶחָ֑ד וְהָי֥וּ לַאֲחָדִ֖ים בְּיָדֶֽךָ׃ וְכַֽאֲשֶׁר֙ יֹאמְר֣וּ אֵלֶ֔יךָ בְּנֵ֥י עַמְּךָ֖ לֵאמֹ֑ר הֲלֽוֹא־תַגִּ֥יד לָ֖נוּ מָה־אֵ֥לֶּה לָּֽךְ׃ דַּבֵּ֣ר אֲלֵהֶ֗ם כֹּה־אָמַר֮ אֲדֹנָ֣י יֱהֹוִה֒ הִנֵּה֩ אֲנִ֨י לֹקֵ֜חַ אֶת־עֵ֤ץ יוֹסֵף֙ אֲשֶׁ֣ר בְּיַד־אֶפְרַ֔יִם וְשִׁבְטֵ֥י יִשְׂרָאֵ֖ל חֲבֵרָ֑ו וְנָתַתִּי֩ אוֹתָ֨ם עָלָ֜יו אֶת־עֵ֣ץ יְהוּדָ֗ה וַֽעֲשִׂיתִם֙ לְעֵ֣ץ... ......",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-iv-vayigash-5678-01-s05-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.5322,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.39,
-            "relevance": 0.2606,
-            "topic_alignment": 0.2602,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "LEXICAL_COLLAPSE",
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_topic_alignment"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ezekiel_37.16-19",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ezekiel_37.16-19",
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-vayigash-5678-01-s05-490",
-          "sefaria_ref": "Bereshit Rabbah 100",
-          "display_he": "בראשית רבה ק׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-4c73bd60",
-      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
-    },
-    {
       "citation_id": "cit-cue-vayigash-5678-01-s05-490",
       "seg_index": 5,
       "source_anchor": {
@@ -4479,7 +4778,73 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "ellipsis_tail_he": "דברים לג, טז): תָּבוֹאתָה לְרֹאשׁ יוֹסֵף, אִין נְסִיב גּוּפָא מָה רֵישָׁא טָב, וְלֹא עוֹד"
+    },
+    {
+      "citation_id": "cit-iv-vayigash-5678-01-s05-01",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 1633,
+        "char_end": 1658,
+        "exact_text": "יוסף לשבטים אתם הגוף ואני"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "יחזקאל ל״ז:ט״ז–י״ט",
+      "sefaria_ref": "Ezekiel 37:16-19",
+      "sefaria_url": "https://www.sefaria.org/Ezekiel_37.16-19",
+      "canonical_excerpt_he": "...יִשְׂרָאֵ֖ל חֲבֵרָ֑ו וּלְקַח֙ עֵ֣ץ אֶחָ֔ד וּכְת֣וֹב עָלָ֗יו לְיוֹסֵף֙ עֵ֣ץ אֶפְרַ֔יִם וְכׇל־בֵּ֥ית יִשְׂרָאֵ֖ל חֲבֵרָֽו׃ וְקָרַ֨ב אֹתָ֜ם אֶחָ֧ד אֶל־אֶחָ֛ד לְךָ֖ לְעֵ֣ץ אֶחָ֑ד וְהָי֥וּ לַאֲחָדִ֖ים בְּיָדֶֽךָ׃ וְכַֽאֲשֶׁר֙ יֹאמְר֣וּ אֵלֶ֔יךָ בְּנֵ֥י עַמְּךָ֖ לֵאמֹ֑ר הֲלֽוֹא־תַגִּ֥יד לָ֖נוּ מָה־אֵ֥לֶּה לָּֽךְ׃ דַּבֵּ֣ר אֲלֵהֶ֗ם כֹּה־אָמַר֮ אֲדֹנָ֣י יֱהֹוִה֒ הִנֵּה֩ אֲנִ֨י לֹקֵ֜חַ אֶת־עֵ֤ץ יוֹסֵף֙ אֲשֶׁ֣ר בְּיַד־אֶפְרַ֔יִם וְשִׁבְטֵ֥י יִשְׂרָאֵ֖ל חֲבֵרָ֑ו וְנָתַתִּי֩ אוֹתָ֨ם עָלָ֜יו אֶת־עֵ֣ץ יְהוּדָ֗ה וַֽעֲשִׂיתִם֙ לְעֵ֣ץ... ......",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-iv-vayigash-5678-01-s05-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.5322,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.39,
+            "relevance": 0.2606,
+            "topic_alignment": 0.2602,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "LEXICAL_COLLAPSE",
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Ezekiel_37.16-19",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ezekiel_37.16-19",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayigash-5678-01-s05-490",
+          "sefaria_ref": "Bereshit Rabbah 100",
+          "display_he": "בראשית רבה ק׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-4c73bd60",
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-01-s06-01",
@@ -4597,6 +4962,57 @@
       "angle_id": "ang-0b87ac2a",
       "angle_label_he": "הסרת התירוצים בראיית פני יוסף והתעוררות לתשובה שלימה",
       "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-idiom-vayigash-5678-01-s06-261",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 261,
+        "char_end": 270,
+        "exact_text": "פלך שתיקה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "implicit_allusion",
+      "apparatus_tier": "remez",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה ע״א:ה׳",
+      "sefaria_ref": "Bereishit Rabbah 71:5",
+      "sefaria_url": "https://www.sefaria.org/Bereishit_Rabbah.71.5",
+      "canonical_excerpt_he": "מה תפסה רחל, תפסה פלך שתיקה, עמדה וראתה סבלונותיה ביד אחותה ושתקה, ובניה כולם תפסו פלך שתיקה, בנימין תפס פלך שתיקה ויוסף תפס פלך שתיקה",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-idiom-vayigash-5678-01-s06-261",
+        "accuracy_scores": {
+          "scorer_version": "acc-1.1",
+          "composite_score": 0.92,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
+          "action_flags": [],
+          "recommended_action": "keep",
+          "dimensions": {
+            "lexical_fidelity": 0.94,
+            "relevance": 0.93,
+            "topic_alignment": 0.92,
+            "surrounding_context": 0.87,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.94,
+            "chain_coherence": 0.93,
+            "chronological_plausibility": 1.0
+          }
+        }
+      },
+      "quote_spans": [
+        [
+          18,
+          27
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayigash-5678-01-36",
@@ -4770,7 +5186,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "שתיקה ושמירת הלשון בעת שלטון הרשעים",
           "one_line_note_he": "המאירי מבאר שהמשורר שם מחסום לפיו שלא לדבר כנגד מידות ה' דווקא כשהרשעים מצירים לו.",
-          "excerpt_he": "והוא שאמר אשמרה דרכי מחטוא בלשוני לתת תפלה לאלהים על הקיפו אותי בצרות עם צדקתי ותם לבבי ואשמר לפי מחסום אשר נתתי בה שלא יצא מפי דבר כנגד מעשה האל ומשפטי ישרו ואמ׳ בעוד רשע לנגדי כלומ׳ בשיבואוני הצרות מצד הרשעים שונאי האל לא אבעט ולא אתן תפלה לאלהים."
+          "excerpt_he": "והוא שאמר אשמרה דרכי מחטוא בלשוני לתת תפלה לאלהים על הקיפו אותי בצרות עם צדקתי ותם לבבי ואשמר לפי מחסום אשר נתתי בה שלא יצא מפי דבר כנגד מעשה האל ומשפטי ישרו ואמ׳ בעוד רשע לנגדי כלומ׳ בשיבואוני הצרות מצד הרשעים שונאי האל לא אבעט ולא אתן תפלה לאלהים.",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Metzudat David on Psalms 39:2:1",
@@ -4779,7 +5196,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "שתיקה ואיפוק בעת צרה",
           "one_line_note_he": "מצודת דוד מפרש את אשמרה לפי מחסום כבלימת הדיבור והתרעומת מול מידת הדין.",
-          "excerpt_he": "אמרתי. חשבתי בלבי אשמרה מנהגי מלחטוא בלשוני לדבר מה מול מדת הדין אשמרה לפי מחסום. אשמור עצמי כאלו היה על פי מחסום אשר ימנע הדבור ר״ל עם כל הכאב הבא עלי לא אצעק להתרעם:"
+          "excerpt_he": "אמרתי. חשבתי בלבי אשמרה מנהגי מלחטוא בלשוני לדבר מה מול מדת הדין אשמרה לפי מחסום. אשמור עצמי כאלו היה על פי מחסום אשר ימנע הדבור ר״ל עם כל הכאב הבא עלי לא אצעק להתרעם:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Romemot El on Psalms 39:2:1",
@@ -4788,7 +5206,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "מחסום לפה בעוד רשע לנגדו",
           "one_line_note_he": "המפרש מבאר שכאשר הרשע עומד לנגדו לא די בשמירת הדרך אלא יש לשים מחסום מפורש לפה.",
-          "excerpt_he": "אמרתי וכו' לומר בראותי דבר שלבי בא להרהר אמרתי בלבי אשמרה דרכי מחטא בלשוני פן אטיח דברים חלילה בראות רשע וטוב לו ודי לו שמור דרכי בעוד שאין רשע לנגדי אך בעודו לפני אין די זה כי אם כאלו כבר החטא בלשוני ובא לדבר וצריך לשים מחסום בפי אל יצאו הדברים מפי כי בראותי אותו לפני אין מעצור לרוחי לעכב מלדבר תלונותי וזהו אשמרה לפי"
+          "excerpt_he": "אמרתי וכו' לומר בראותי דבר שלבי בא להרהר אמרתי בלבי אשמרה דרכי מחטא בלשוני פן אטיח דברים חלילה בראות רשע וטוב לו ודי לו שמור דרכי בעוד שאין רשע לנגדי אך בעודו לפני אין די זה כי אם כאלו כבר החטא בלשוני ובא לדבר וצריך לשים מחסום בפי אל יצאו הדברים מפי כי בראותי אותו לפני אין מעצור לרוחי לעכב מלדבר תלונותי וזהו אשמרה לפי",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -4853,7 +5272,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "שתיקת המשכיל בעת רעה",
           "one_line_note_he": "הרד\"ק מפרש שהמשכיל שותק בעת רעה ונמנע מלהוכיח את הרשעים כדי שלא לספוג חרפה.",
-          "excerpt_he": "לכן המשכיל בעת ההיא ידום. לפי שהם שונאים המוכיח אותם אמר מי שהוא משכיל מן הטובים יהיה דומם ולא יוכיחם שלא ישמע חרפתו שהם משיבים :"
+          "excerpt_he": "לכן המשכיל בעת ההיא ידום. לפי שהם שונאים המוכיח אותם אמר מי שהוא משכיל מן הטובים יהיה דומם ולא יוכיחם שלא ישמע חרפתו שהם משיבים :",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Rashi on Amos 5:13:1",
@@ -4862,7 +5282,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "שתיקת המשכיל בעת רעה",
           "one_line_note_he": "רש\"י מפרש ששתיקת החכם בעת צרה היא הימנעות מהרהור אחר מידת הדין.",
-          "excerpt_he": "הַמַּשְׂכִּיל. מִי שֶׁהוּא חָכָם יִדּוֹם בְּבֹא הָרָעָה וְלֹא יְהַרְהֵר אַחַר מִדַּת הַדִּין, שֶׁהֲרֵי כָּל אֵלֶּה עָשׂוּ:"
+          "excerpt_he": "הַמַּשְׂכִּיל. מִי שֶׁהוּא חָכָם יִדּוֹם בְּבֹא הָרָעָה וְלֹא יְהַרְהֵר אַחַר מִדַּת הַדִּין, שֶׁהֲרֵי כָּל אֵלֶּה עָשׂוּ:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Metzudat David on Amos 5:13:1",
@@ -4871,7 +5292,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "שתיקת המשכיל בעת רעה",
           "one_line_note_he": "מצודת דוד מבאר כי המשכיל שותק בעת רעה ואינו מהרהר אחר מידת הדין",
-          "excerpt_he": "לכן. בעבור המשפטים האלה הנה המשכיל ידום בעת בוא הפורעניות ולא יהרהר אחר מדת הדין כי בא העת שיקבלו הרעה כי נתמלאה הסאה:"
+          "excerpt_he": "לכן. בעבור המשפטים האלה הנה המשכיל ידום בעת בוא הפורעניות ולא יהרהר אחר מדת הדין כי בא העת שיקבלו הרעה כי נתמלאה הסאה:",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -5060,7 +5482,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "היעלמות חנניה מישאל ועזריה מהממשל",
           "one_line_note_he": "מבאר את קושיית הגמרא מדוע נעלמו חנניה מישאל ועזריה ולא נתמנו לשררה כדניאל אחר הנס.",
-          "excerpt_he": "ורבנן להיכן אזלו כו'. ר\"ל כיון שהיו רבנים וחשובים כדקאמר לעולם אל ישנה מן הרבנות שלו להיכן אזלו דלא מדכר להו תו. והיה ראוי לו למלך נבוכדנצר אחר מעשה זה להשליטן ולמנותן במינוי יותר חשוב מאשר היה להם כבר כמו שמצינו בדניאל:"
+          "excerpt_he": "ורבנן להיכן אזלו כו'. ר\"ל כיון שהיו רבנים וחשובים כדקאמר לעולם אל ישנה מן הרבנות שלו להיכן אזלו דלא מדכר להו תו. והיה ראוי לו למלך נבוכדנצר אחר מעשה זה להשליטן ולמנותן במינוי יותר חשוב מאשר היה להם כבר כמו שמצינו בדניאל:",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -5113,7 +5536,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Psalms_23.5",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_23.5"
+      "source_version_url": "https://www.sefaria.org/Psalms_23.5",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-39",
@@ -5174,7 +5598,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "סוד התפילין בפסוק שם ה'",
           "one_line_note_he": "תפארת יהונתן מבאר את פסוק התפילין של שם ה' בהקבלה של ארבע הפרשיות לארבע היסודות שבאדם.",
-          "excerpt_he": "וראו כל עמי הארץ כי שם ה' נקרא עליך ויראו ממך. הביאור הוא כך דעיקר הטעם שמניחין ארבע פרשיות אלו בתפילין הוא דארבע פרשיות הם נגד ד' יסודות עפר אש מים רוח וזהו ד' מדות שבאדם היוצא מבחינת הרופאים דהוא נגד ד' יסודות דהיינו מרה שחורה מרה לבנה מרה אדומה מרה ירוקה מרה שחורה הוא נגד עפר מרה אדומה היא נגד אש מרה לבינה היא נגד"
+          "excerpt_he": "וראו כל עמי הארץ כי שם ה' נקרא עליך ויראו ממך. הביאור הוא כך דעיקר הטעם שמניחין ארבע פרשיות אלו בתפילין הוא דארבע פרשיות הם נגד ד' יסודות עפר אש מים רוח וזהו ד' מדות שבאדם היוצא מבחינת הרופאים דהוא נגד ד' יסודות דהיינו מרה שחורה מרה לבנה מרה אדומה מרה ירוקה מרה שחורה הוא נגד עפר מרה אדומה היא נגד אש מרה לבינה היא נגד",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "remez"
@@ -5238,7 +5663,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "הצורך בהסתר מפני הבוז ברבים",
           "one_line_note_he": "מצודת דוד מפרש את החשש מגילוי חיבה בפומבי בשוק מפני הבוז, כנגד הצורך בצניעות.",
-          "excerpt_he": "מי יתנך כאח לי. גם זה מדברי החשוקה, תשלח אמריה לומר אל החשוק הן אתאוה לנשק אותך בשוק בפומבי, אבל בוש אני פן אהיה לבוז ומי יתן אותך שתהיה למולי כאח קטן שעדיין יונק שדי אמי, שאין בושה אחותו לנשקו בשוקים, כי אם כן היית למולי הייתי מנשק אותך כאשר מצאתיך בשוק, והייתי אם כן ממלא תאותי, וגם לא היה מי מבזה אותי. והנמשל הוא"
+          "excerpt_he": "מי יתנך כאח לי. גם זה מדברי החשוקה, תשלח אמריה לומר אל החשוק הן אתאוה לנשק אותך בשוק בפומבי, אבל בוש אני פן אהיה לבוז ומי יתן אותך שתהיה למולי כאח קטן שעדיין יונק שדי אמי, שאין בושה אחותו לנשקו בשוקים, כי אם כן היית למולי הייתי מנשק אותך כאשר מצאתיך בשוק, והייתי אם כן ממלא תאותי, וגם לא היה מי מבזה אותי. והנמשל הוא",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -5538,72 +5964,49 @@
       ]
     },
     {
-      "citation_id": "cit-cue-vayigash-5678-01-s09-496",
+      "citation_id": "cit-idiom-vayigash-5678-01-s09-1136",
       "seg_index": 9,
       "source_anchor": {
-        "char_start": 1244,
-        "char_end": 1298,
-        "exact_text": "גובר ושולט בעולם ועדיין הי' בגלות ושכיח עינא בישא ואין"
+        "char_start": 1136,
+        "char_end": 1151,
+        "exact_text": "שתפסה פלך שתיקה"
       },
-      "category": "maharal",
-      "citation_mode": "paraphrase",
+      "category": "midrash_aggadah",
+      "citation_mode": "implicit_allusion",
+      "apparatus_tier": "remez",
       "usage_role": "proof_text",
-      "display_ref_he": "אור חדש ד׳:ד׳:ב׳",
-      "sefaria_ref": "Ohr Chadash 4:4:2",
-      "sefaria_url": "https://www.sefaria.org/Ohr_Chadash_4.4.2",
-      "canonical_excerpt_he": "...זה, היו מושלים בה כחות זרות. כי כאשר שמעה כי המן רוצה להיות גובר ושולט, היה גורם כשנודע לאסתר שפרסה נדה, שהיה שולט עליה כחות הטומאה, כמו שהם באים לשלוט על ישראל, ובזה ידעה כי כחות הטומאה גוברים בעולם, וכל זה שתהיה זריזה אסתר לעשות מה שאפשר לעשות. ומאן דאמר שנצרכה לנקביה, גם כן סבר שגברו כחות הטומאה, רק שאמר כי מצד אחר היה זה, מה שהיתה נצרכה לצרכיה, הוא המאוס. ודבר זה מתיחס יותר לכוחות החצונים המאוס והשקוץ, כדכתיב \"ותעב תתעבנו\" (דברים ז, כו). ואלו שני דברים בפרט מתיחסים לעבודה זרה; הטומאה הוא דבר אחד, והמאוס גם כן מתיחס לכוחות הטומאה, ואין צריך לדבר זה ראיה. ומאן דאמר...",
+      "display_ref_he": "בראשית רבה ע״א:ה׳",
+      "sefaria_ref": "Bereishit Rabbah 71:5",
+      "sefaria_url": "https://www.sefaria.org/Bereishit_Rabbah.71.5",
+      "canonical_excerpt_he": "מה תפסה רחל, תפסה פלך שתיקה, עמדה וראתה סבלונותיה ביד אחותה ושתקה, ובניה כולם תפסו פלך שתיקה, בנימין תפס פלך שתיקה ויוסף תפס פלך שתיקה",
       "source_text_available": true,
       "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "שילוב ביטוי מהמקור בהמשך לשון המאמר ובשינוי קל"
-      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "verification": {
         "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.9,
-        "audit_id": "aud-cit-cue-vayigash-5678-01-s09-496",
+        "method": "deterministic_ngram",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-idiom-vayigash-5678-01-s09-1136",
         "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.588,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.4404,
-            "relevance": 0.6516,
-            "topic_alignment": 0.2703,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 0.92
-          },
+          "scorer_version": "acc-1.1",
+          "composite_score": 0.92,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "keep",
+          "dimensions": {
+            "lexical_fidelity": 0.88,
+            "relevance": 0.93,
+            "topic_alignment": 0.92,
+            "surrounding_context": 0.87,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.94,
+            "chain_coherence": 0.93,
+            "chronological_plausibility": 1.0
+          }
         }
-      },
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-vayigash-5678-01-s09-495",
-          "sefaria_ref": "External:אור חדש",
-          "display_he": "אור חדש",
-          "source_text_available": false,
-          "source_provider": "unavailable",
-          "unresolved_source_id": "unres-cit-cue-vayigash-5678-01-s09-495"
-        }
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ohr_Chadash_4.4.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ohr_Chadash_4.4.2",
-      "quote_spans": [
-        [
-          63,
-          73
-        ]
-      ],
-      "apparatus_tier": "makor"
+      }
     },
     {
       "citation_id": "cit-cue-vayigash-5678-01-s09-495",
@@ -5668,6 +6071,74 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
+      ],
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-cue-vayigash-5678-01-s09-496",
+      "seg_index": 9,
+      "source_anchor": {
+        "char_start": 1244,
+        "char_end": 1298,
+        "exact_text": "גובר ושולט בעולם ועדיין הי' בגלות ושכיח עינא בישא ואין"
+      },
+      "category": "maharal",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "אור חדש ד׳:ד׳:ב׳",
+      "sefaria_ref": "Ohr Chadash 4:4:2",
+      "sefaria_url": "https://www.sefaria.org/Ohr_Chadash_4.4.2",
+      "canonical_excerpt_he": "...זה, היו מושלים בה כחות זרות. כי כאשר שמעה כי המן רוצה להיות גובר ושולט, היה גורם כשנודע לאסתר שפרסה נדה, שהיה שולט עליה כחות הטומאה, כמו שהם באים לשלוט על ישראל, ובזה ידעה כי כחות הטומאה גוברים בעולם, וכל זה שתהיה זריזה אסתר לעשות מה שאפשר לעשות. ומאן דאמר שנצרכה לנקביה, גם כן סבר שגברו כחות הטומאה, רק שאמר כי מצד אחר היה זה, מה שהיתה נצרכה לצרכיה, הוא המאוס. ודבר זה מתיחס יותר לכוחות החצונים המאוס והשקוץ, כדכתיב \"ותעב תתעבנו\" (דברים ז, כו). ואלו שני דברים בפרט מתיחסים לעבודה זרה; הטומאה הוא דבר אחד, והמאוס גם כן מתיחס לכוחות הטומאה, ואין צריך לדבר זה ראיה. ומאן דאמר...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "שילוב ביטוי מהמקור בהמשך לשון המאמר ובשינוי קל"
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayigash-5678-01-s09-496",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.588,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.4404,
+            "relevance": 0.6516,
+            "topic_alignment": 0.2703,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.92
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_topic_alignment"
+        }
+      },
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayigash-5678-01-s09-495",
+          "sefaria_ref": "External:אור חדש",
+          "display_he": "אור חדש",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-cit-cue-vayigash-5678-01-s09-495"
+        }
+      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Ohr_Chadash_4.4.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ohr_Chadash_4.4.2",
+      "quote_spans": [
+        [
+          63,
+          73
+        ]
       ],
       "apparatus_tier": "makor"
     },
@@ -5746,7 +6217,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "עמידת העם בלוחות השניות",
           "one_line_note_he": "משכיל לדוד מפרש את דברי רשי שדוקא בלוחות השניות נאסר לעמוד אף בתחתית ההר.",
-          "excerpt_he": "ואיש וכו׳ הראשונות וכו׳ דליכא למימר דלא אתא אלא לאסור שלא יעלו העם לראש ההר שזה כבר אמור וגם איש אל ירא בכל ההר אלא ע״כ יתורא דקרא קמ״ל דאפי׳ במקום המותר להם דהיינו בתחתית ההר ששם עמדו בלוחות הראשונות השתא מיהא יהיה הוא לבדו:"
+          "excerpt_he": "ואיש וכו׳ הראשונות וכו׳ דליכא למימר דלא אתא אלא לאסור שלא יעלו העם לראש ההר שזה כבר אמור וגם איש אל ירא בכל ההר אלא ע״כ יתורא דקרא קמ״ל דאפי׳ במקום המותר להם דהיינו בתחתית ההר ששם עמדו בלוחות הראשונות השתא מיהא יהיה הוא לבדו:",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "remez"
@@ -5862,7 +6334,9 @@
           0,
           51
         ]
-      ]
+      ],
+      "ellipsis_tail_he": "קִוִּ֥ינוּ ל֖וֹ וְיוֹשִׁיעֵ֑נוּ זֶ֤ה יְהֹוָה֙ קִוִּ֣ינוּ ל֔וֹ נָגִ֥ילָה וְנִשְׂמְחָ֖ה בִּישׁוּעָתֽוֹ׃",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-01-s11-04",
@@ -5976,6 +6450,57 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-idiom-vayigash-5678-01-s11-488",
+      "seg_index": 11,
+      "source_anchor": {
+        "char_start": 488,
+        "char_end": 497,
+        "exact_text": "פלך שתיקה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "implicit_allusion",
+      "apparatus_tier": "remez",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה ע״א:ה׳",
+      "sefaria_ref": "Bereishit Rabbah 71:5",
+      "sefaria_url": "https://www.sefaria.org/Bereishit_Rabbah.71.5",
+      "canonical_excerpt_he": "מה תפסה רחל, תפסה פלך שתיקה, עמדה וראתה סבלונותיה ביד אחותה ושתקה, ובניה כולם תפסו פלך שתיקה, בנימין תפס פלך שתיקה ויוסף תפס פלך שתיקה",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-idiom-vayigash-5678-01-s11-488",
+        "accuracy_scores": {
+          "scorer_version": "acc-1.1",
+          "composite_score": 0.92,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
+          "action_flags": [],
+          "recommended_action": "keep",
+          "dimensions": {
+            "lexical_fidelity": 0.94,
+            "relevance": 0.93,
+            "topic_alignment": 0.92,
+            "surrounding_context": 0.87,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.94,
+            "chain_coherence": 0.93,
+            "chronological_plausibility": 1.0
+          }
+        }
+      },
+      "quote_spans": [
+        [
+          18,
+          27
+        ]
+      ]
+    },
+    {
       "citation_id": "cit-mem-vayigash-5678-01-s11-01",
       "seg_index": 11,
       "source_anchor": {
@@ -6082,7 +6607,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Psalms_81.8",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_81.8"
+      "source_version_url": "https://www.sefaria.org/Psalms_81.8",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-ob-vayigash-5678-01-s11-01",
@@ -6291,7 +6817,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "רמז חליפות שמלות ביוסף",
           "one_line_note_he": "צרור המור מקשר את דרשת מגילה טז ע״א על חליפות שמלות לרמז לכתונת הפסים.",
-          "excerpt_he": "ואמר ויתמהו האנשים. בשביל שני דברים. האחד לפי שראו מעלתו. והב' לפי שהושיבם כסדר לידתם. ותרב משאת בנימין וגו'. אולי זה רמז על מה שדרשו במגילה על פסוק ולבנימין נתן שלש מאות כסף וחמש חליפות שמלות. אמר רבי בנימין בר יפת אפשר בדבר שנתקל בו אותו צדיק וכו'. כי זה רמז על כתונת הפסים שהוסיף לו אביו וקנאו בו אחיו. ועכשיו הוסיף"
+          "excerpt_he": "ואמר ויתמהו האנשים. בשביל שני דברים. האחד לפי שראו מעלתו. והב' לפי שהושיבם כסדר לידתם. ותרב משאת בנימין וגו'. אולי זה רמז על מה שדרשו במגילה על פסוק ולבנימין נתן שלש מאות כסף וחמש חליפות שמלות. אמר רבי בנימין בר יפת אפשר בדבר שנתקל בו אותו צדיק וכו'. כי זה רמז על כתונת הפסים שהוסיף לו אביו וקנאו בו אחיו. ועכשיו הוסיף",
+          "stance": "parallel_reading"
         },
         {
           "sefaria_ref": "Kedushat Levi, Genesis, Vayigash 4",
@@ -6300,7 +6827,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "משמעות חמש חליפות שמלות",
           "one_line_note_he": "מקשר את מתנת חמש חליפות שמלות לבנימין בגמרא במגילה עם לבושי מרדכי.",
-          "excerpt_he": "לכולם נתן לאיש וכו' לבנימין וכו' וחמש חליפות שמלות (בראשית מה, כב). ואמרו רבותינו ז\"ל (מגילה טז.) אפשר דבר שנצטער אותו צדיק יכשל בו זרעו אלא רמז לבנימין שיצא ממנו מרדכי שיצא מלפני אחשורוש בחמשה מלבושים כמו שכתוב (אסתר ח, טו) ומרדכי יצא וכו'. ונראה בסייעתא דשמיא ליתן טעם ושבח לדברי חכמינו ז\"ל דברוח קדשם רמזו לבנימין נס"
+          "excerpt_he": "לכולם נתן לאיש וכו' לבנימין וכו' וחמש חליפות שמלות (בראשית מה, כב). ואמרו רבותינו ז\"ל (מגילה טז.) אפשר דבר שנצטער אותו צדיק יכשל בו זרעו אלא רמז לבנימין שיצא ממנו מרדכי שיצא מלפני אחשורוש בחמשה מלבושים כמו שכתוב (אסתר ח, טו) ומרדכי יצא וכו'. ונראה בסייעתא דשמיא ליתן טעם ושבח לדברי חכמינו ז\"ל דברוח קדשם רמזו לבנימין נס",
+          "stance": "parallel_reading"
         }
       ],
       "quote_spans": [
@@ -6488,7 +7016,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "סוד הכרעת הצדיק בשני כתובים",
           "one_line_note_he": "שערי אורה מבאר שהצדיק המטיל שלום בין שני חולקים הוא סוד הכרעת שני כתובים.",
-          "excerpt_he": "ולפיכך כשמסתלק ונפרד ונבדל 'כי טוב', שהוא סוד אל ח\"י, ממידת אדנ\"י אזי העולם כולו חרב ואין טוב מצוי בעולם, שנאמר כי מפני הרעה נאסף הצדיק (ישעיהו נז, א) ואמר: אמרו צדיק כי טוב (שם ג, י). ולפיכך כשהצדיק נמצא בעולם אז מטיל שלום בין שני חולקים, נמצא צדיק מכריע. וזהו סוד שני כתובים המכחישים זה את זה עד שיבוא הכתוב השלישי"
+          "excerpt_he": "ולפיכך כשמסתלק ונפרד ונבדל 'כי טוב', שהוא סוד אל ח\"י, ממידת אדנ\"י אזי העולם כולו חרב ואין טוב מצוי בעולם, שנאמר כי מפני הרעה נאסף הצדיק (ישעיהו נז, א) ואמר: אמרו צדיק כי טוב (שם ג, י). ולפיכך כשהצדיק נמצא בעולם אז מטיל שלום בין שני חולקים, נמצא צדיק מכריע. וזהו סוד שני כתובים המכחישים זה את זה עד שיבוא הכתוב השלישי",
+          "stance": "disagrees"
         }
       ],
       "apparatus_tier": "makor"
@@ -6558,10 +7087,12 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "משמעות ידיעת מרדכי את הגזרה",
           "one_line_note_he": "מנות הלוי מבאר שמרדכי ידע את פנימיות הגזרה וכי כוונתה נגלה גם למלך.",
-          "excerpt_he": "ומרדכי ידע, המפרשי' אשר בחרו בדרכ' באומרם כי המן גנב לבב המלך ולא הגיד לו היות העם הנדרש היהודי' וכמו שקדם ישמחו בכתוב הזה אשר הוא מורה כי על פנימיות הדבר הבלתי נודע למלך דבר ומרדכי ידע כי פתגם הרעה נודע למלך ומפורסם וכרוזא קרי בחיל ומהו ומרדכי ידע ומי לא ידע רק שביאורו שידע הוא מה שלא ידע המלך. ובאמת הנם שמחי' ללא דבר"
+          "excerpt_he": "ומרדכי ידע, המפרשי' אשר בחרו בדרכ' באומרם כי המן גנב לבב המלך ולא הגיד לו היות העם הנדרש היהודי' וכמו שקדם ישמחו בכתוב הזה אשר הוא מורה כי על פנימיות הדבר הבלתי נודע למלך דבר ומרדכי ידע כי פתגם הרעה נודע למלך ומפורסם וכרוזא קרי בחיל ומהו ומרדכי ידע ומי לא ידע רק שביאורו שידע הוא מה שלא ידע המלך. ובאמת הנם שמחי' ללא דבר",
+          "stance": "expands"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וַיָּב֕וֹא עַ֖ד לִפְנֵ֣י שַֽׁעַר־הַמֶּ֑לֶךְ כִּ֣י אֵ֥ין לָב֛וֹא אֶל־שַׁ֥עַר הַמֶּ֖לֶךְ בִּלְב֥וּשׁ שָֽׂק׃"
     },
     {
       "citation_id": "cit-vayigash-5678-01-49",
@@ -6634,7 +7165,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "טעם שליחת הבגדים מאסתר למרדכי",
           "one_line_note_he": "מגילת סתרים מפרש שאסתר שלחה בגדים כסימן ורמז למרדכי שיש לפעול גם בדרך טבעית.",
-          "excerpt_he": "ותשלח בגדים להלביש את מרדכי. מחמת שהי' הכל בהסתר מה הוא לה ואף בדיבור ע\"י השליח הי' נזהרין ושלחה לו בגדים אף שהי' לו בגדים לרמז לו כי אצל רחמים צריך ג\"כ סיבות ע\"כ באם יש איזה גזיר' תתחיל לבקש מאת המלך והשרים כמו שמצינו כמה פעמים בש\"ס ששלחו זה לזה סימנין לסימן:"
+          "excerpt_he": "ותשלח בגדים להלביש את מרדכי. מחמת שהי' הכל בהסתר מה הוא לה ואף בדיבור ע\"י השליח הי' נזהרין ושלחה לו בגדים אף שהי' לו בגדים לרמז לו כי אצל רחמים צריך ג\"כ סיבות ע\"כ באם יש איזה גזיר' תתחיל לבקש מאת המלך והשרים כמו שמצינו כמה פעמים בש\"ס ששלחו זה לזה סימנין לסימן:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Megillat Setarim on Esther 4:4:2",
@@ -6643,10 +7175,12 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "סירוב מרדכי לבגדים ששלחה אסתר",
           "one_line_note_he": "מגילת סתרים מבאר שמרדכי לא קיבל את הבגדים לרמוז לה שסיבות חיצוניות לא יועילו.",
-          "excerpt_he": "ולא קיבל. רימז שסיבות לא יועילו ולכך שלחה להתך שהי' נאמן ביתה לגלות לה על ידו:"
+          "excerpt_he": "ולא קיבל. רימז שסיבות לא יועילו ולכך שלחה להתך שהי' נאמן ביתה לגלות לה על ידו:",
+          "stance": "expands"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וּלְהָסִ֥יר שַׂקּ֛וֹ מֵעָלָ֖יו וְלֹ֥א קִבֵּֽל׃"
     },
     {
       "citation_id": "cit-vayigash-5678-01-50",
@@ -6883,7 +7417,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "הבנת אסתר את צער מרדכי",
           "one_line_note_he": "ישע אלהים מבאר שאסתר הבינה שזעקת מרדכי וסירובו לבגדים אינם מצער פרטי אלא צער הכלל.",
-          "excerpt_he": "ותקרא. הנה אסתר בטוב שכלה הבינה שהצער הזה אשר היה הולך וסוער עליו לא היה בשבילו כי אין מדרך הצדיקים להתפעל כ״כ ולהיותם בועטים ביסורים אדרבה מצינו שהיו אומרים (בבא מציעא פד:) בואו אחי בואו ריעי וכן הלל כששמע קול צוחה בעיר אמר מובטח אני שאין זה בתוך ביתי (ברכות ס.) וכונתו שהוא היה יודע בבני ביתו שאינם מתפעלים על היסורים"
+          "excerpt_he": "ותקרא. הנה אסתר בטוב שכלה הבינה שהצער הזה אשר היה הולך וסוער עליו לא היה בשבילו כי אין מדרך הצדיקים להתפעל כ״כ ולהיותם בועטים ביסורים אדרבה מצינו שהיו אומרים (בבא מציעא פד:) בואו אחי בואו ריעי וכן הלל כששמע קול צוחה בעיר אמר מובטח אני שאין זה בתוך ביתי (ברכות ס.) וכונתו שהוא היה יודע בבני ביתו שאינם מתפעלים על היסורים",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -7121,66 +7656,8 @@
           109
         ]
       ],
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-iv-vayigash-5678-01-s13-02",
-      "seg_index": 13,
-      "source_anchor": {
-        "char_start": 97,
-        "char_end": 107,
-        "exact_text": "ומושך הזרע"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "עמוס ט׳:י״ג",
-      "sefaria_ref": "Amos 9:13",
-      "sefaria_url": "https://www.sefaria.org/Amos_9.13",
-      "canonical_excerpt_he": "הִנֵּ֨ה יָמִ֤ים בָּאִים֙ נְאֻם־יְהֹוָ֔ה וְנִגַּ֤שׁ חוֹרֵשׁ֙ בַּקֹּצֵ֔ר וְדֹרֵ֥ךְ עֲנָבִ֖ים בְּמֹשֵׁ֣ךְ הַזָּ֑רַע וְהִטִּ֤יפוּ הֶֽהָרִים֙ עָסִ֔יס וְכׇל־הַגְּבָע֖וֹת תִּתְמוֹגַֽגְנָה׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-iv-vayigash-5678-01-s13-02",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.8167,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.65,
-            "relevance": 1.0,
-            "topic_alignment": 0.747,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Amos_9.13",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Amos_9.13",
-      "quote_spans": [
-        [
-          91,
-          112
-        ]
-      ],
-      "angle_id": "ang-c5ccf652",
-      "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וְאַחַר כָּךְ הִתְפַּלְלוּ עֲלֵיהֶם; וְלֹא עָלָה בְלִבָּם לְהָשִׁיב אַפִּי עַד שֶׁהֶחֱזִירוּם לְמוּטָב. מֹשֶׁה"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-01-s13-01",
@@ -7245,7 +7722,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "משל היין במדרש ויגש",
           "one_line_note_he": "מתנות כהונה מפרש את המשך המדרש על השבטים המדברים דברים נוחים כיין עסיס.",
-          "excerpt_he": "אלו השבטים. שבכל מקום הגדולים נקראים בשם הרים כדכתיב שמעו הרים את ריב ה' ודרשו חז\"ל אין הרים אלא אבות ונטפו שפתותיהם עסיס כלומר דברים נוחים וטובים כיין עסים ולא היה נפתים לצאת לריב מהר:"
+          "excerpt_he": "אלו השבטים. שבכל מקום הגדולים נקראים בשם הרים כדכתיב שמעו הרים את ריב ה' ודרשו חז\"ל אין הרים אלא אבות ונטפו שפתותיהם עסיס כלומר דברים נוחים וטובים כיין עסים ולא היה נפתים לצאת לריב מהר:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:5:1",
@@ -7254,10 +7732,70 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "חיבור יהודה ויוסף במדרש",
           "one_line_note_he": "העץ יוסף מבאר שהמדרש רומז במפגש יהודה ויוסף לאיחוד העתידי של מלכות יהודה ואפרים.",
-          "excerpt_he": "הנה ימים באים כו'. דריש שרמז בזה ענין יהודה ויוסף שנועדו יחדיו וזה סימן על העתיד להתאחדות המלכות של יהודה ואפרים. שכל מעשה האבות והשבטים סימן על הבנים:"
+          "excerpt_he": "הנה ימים באים כו'. דריש שרמז בזה ענין יהודה ויוסף שנועדו יחדיו וזה סימן על העתיד להתאחדות המלכות של יהודה ואפרים. שכל מעשה האבות והשבטים סימן על הבנים:",
+          "stance": "expands"
         }
       ],
       "source_url": "https://www.sefaria.org/Zechariah_9.13",
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-iv-vayigash-5678-01-s13-02",
+      "seg_index": 13,
+      "source_anchor": {
+        "char_start": 97,
+        "char_end": 107,
+        "exact_text": "ומושך הזרע"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "עמוס ט׳:י״ג",
+      "sefaria_ref": "Amos 9:13",
+      "sefaria_url": "https://www.sefaria.org/Amos_9.13",
+      "canonical_excerpt_he": "הִנֵּ֨ה יָמִ֤ים בָּאִים֙ נְאֻם־יְהֹוָ֔ה וְנִגַּ֤שׁ חוֹרֵשׁ֙ בַּקֹּצֵ֔ר וְדֹרֵ֥ךְ עֲנָבִ֖ים בְּמֹשֵׁ֣ךְ הַזָּ֑רַע וְהִטִּ֤יפוּ הֶֽהָרִים֙ עָסִ֔יס וְכׇל־הַגְּבָע֖וֹת תִּתְמוֹגַֽגְנָה׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-iv-vayigash-5678-01-s13-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8167,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.65,
+            "relevance": 1.0,
+            "topic_alignment": 0.747,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Amos_9.13",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Amos_9.13",
+      "quote_spans": [
+        [
+          91,
+          112
+        ]
+      ],
+      "angle_id": "ang-c5ccf652",
+      "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף",
       "apparatus_tier": "makor"
     },
     {
@@ -7318,7 +7856,8 @@
         ]
       ],
       "angle_id": "ang-99244d0f",
-      "angle_label_he": "אחיזת יון במדת החכמה שאיפשרה את טומאת השמנים שבהיכל"
+      "angle_label_he": "אחיזת יון במדת החכמה שאיפשרה את טומאת השמנים שבהיכל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5678-01-01",
@@ -7587,73 +8126,6 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-vayigash-5678-01-61",
-      "seg_index": 13,
-      "source_anchor": {
-        "char_start": 1632,
-        "char_end": 1652,
-        "exact_text": "הלא הוא כתובה על ספר"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "יהושע י׳:י״ג",
-      "sefaria_ref": "Joshua 10:13",
-      "sefaria_url": "https://www.sefaria.org/Joshua_10.13",
-      "canonical_excerpt_he": "וַיִּדֹּ֨ם הַשֶּׁ֜מֶשׁ וְיָרֵ֣חַ עָמָ֗ד עַד־יִקֹּ֥ם גּוֹי֙ אֹֽיְבָ֔יו הֲלֹא־הִ֥יא כְתוּבָ֖ה עַל־סֵ֣פֶר הַיָּשָׁ֑ר וַיַּעֲמֹ֤ד הַשֶּׁ֙מֶשׁ֙ בַּחֲצִ֣י הַשָּׁמַ֔יִם וְלֹא־אָ֥ץ לָב֖וֹא כְּי֥וֹם תָּמִֽים׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "חילוף תיבת היא בהוא מהזיכרון והשמטת סוף הצירוף"
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.85,
-        "audit_id": "aud-cit-vayigash-5678-01-61",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Joshua_10.13",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Joshua_10.13",
-      "cited_via": [
-        {
-          "citation_id": "cit-mem-vayigash-5678-01-s13-03",
-          "sefaria_ref": "Rashi on II Samuel 1:18:2",
-          "display_he": "רש\"י על שמואל ב א׳:י״ח:ב׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          70,
-          102
-        ]
-      ],
-      "apparatus_tier": "makor"
-    },
-    {
       "citation_id": "cit-mem-vayigash-5678-01-s13-03",
       "seg_index": 13,
       "source_anchor": {
@@ -7719,6 +8191,73 @@
       ],
       "angle_id": "ang-8fdb8f08",
       "angle_label_he": "תירוץ הקושיה מפסוק האור לישרים על ידי כוח הבריחה מהטומאה",
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-vayigash-5678-01-61",
+      "seg_index": 13,
+      "source_anchor": {
+        "char_start": 1632,
+        "char_end": 1652,
+        "exact_text": "הלא הוא כתובה על ספר"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "יהושע י׳:י״ג",
+      "sefaria_ref": "Joshua 10:13",
+      "sefaria_url": "https://www.sefaria.org/Joshua_10.13",
+      "canonical_excerpt_he": "וַיִּדֹּ֨ם הַשֶּׁ֜מֶשׁ וְיָרֵ֣חַ עָמָ֗ד עַד־יִקֹּ֥ם גּוֹי֙ אֹֽיְבָ֔יו הֲלֹא־הִ֥יא כְתוּבָ֖ה עַל־סֵ֣פֶר הַיָּשָׁ֑ר וַיַּעֲמֹ֤ד הַשֶּׁ֙מֶשׁ֙ בַּחֲצִ֣י הַשָּׁמַ֔יִם וְלֹא־אָ֥ץ לָב֖וֹא כְּי֥וֹם תָּמִֽים׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "חילוף תיבת היא בהוא מהזיכרון והשמטת סוף הצירוף"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-vayigash-5678-01-61",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9399,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Joshua_10.13",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Joshua_10.13",
+      "cited_via": [
+        {
+          "citation_id": "cit-mem-vayigash-5678-01-s13-03",
+          "sefaria_ref": "Rashi on II Samuel 1:18:2",
+          "display_he": "רש\"י על שמואל ב א׳:י״ח:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          70,
+          102
+        ]
+      ],
       "apparatus_tier": "makor"
     },
     {
@@ -7901,7 +8440,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "פשוטו של מושך הזרע",
           "one_line_note_he": "מצודת דוד מפרש שמושך הזרע הוא המוליך תבואה לזריעה מתוך ריבוי הצמיחה.",
-          "excerpt_he": "ונגש חורש בקוצר. ר״ל הרבה תבואה תצמח ויהיו עוסקים בקצירה עד זמן החרישה והחורש והקוצר יגשו ויפגשו זה בזה וכן יפגוש דורך ענבים במי שמושך ומוליך התבואה לזריעה כי ירבו הענבים ויהיו עוסקים בדריכת הענבים עד הזריעה:"
+          "excerpt_he": "ונגש חורש בקוצר. ר״ל הרבה תבואה תצמח ויהיו עוסקים בקצירה עד זמן החרישה והחורש והקוצר יגשו ויפגשו זה בזה וכן יפגוש דורך ענבים במי שמושך ומוליך התבואה לזריעה כי ירבו הענבים ויהיו עוסקים בדריכת הענבים עד הזריעה:",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -7974,6 +8514,57 @@
       "angle_id": "ang-3becbebc",
       "angle_label_he": "ביאור משל הזריעה במדת הצניעות של יוסף וגלות מצרים",
       "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-idiom-vayigash-5678-01-s14-266",
+      "seg_index": 14,
+      "source_anchor": {
+        "char_start": 266,
+        "char_end": 275,
+        "exact_text": "פלך שתיקה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "implicit_allusion",
+      "apparatus_tier": "remez",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה ע״א:ה׳",
+      "sefaria_ref": "Bereishit Rabbah 71:5",
+      "sefaria_url": "https://www.sefaria.org/Bereishit_Rabbah.71.5",
+      "canonical_excerpt_he": "מה תפסה רחל, תפסה פלך שתיקה, עמדה וראתה סבלונותיה ביד אחותה ושתקה, ובניה כולם תפסו פלך שתיקה, בנימין תפס פלך שתיקה ויוסף תפס פלך שתיקה",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-idiom-vayigash-5678-01-s14-266",
+        "accuracy_scores": {
+          "scorer_version": "acc-1.1",
+          "composite_score": 0.92,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
+          "action_flags": [],
+          "recommended_action": "keep",
+          "dimensions": {
+            "lexical_fidelity": 0.94,
+            "relevance": 0.93,
+            "topic_alignment": 0.92,
+            "surrounding_context": 0.87,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.94,
+            "chain_coherence": 0.93,
+            "chronological_plausibility": 1.0
+          }
+        }
+      },
+      "quote_spans": [
+        [
+          18,
+          27
+        ]
+      ]
     },
     {
       "citation_id": "cit-mem-vayigash-5678-01-s14-01",
@@ -8092,7 +8683,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "עמידת יהודה על לב יוסף",
           "one_line_note_he": "מתנות כהונה מבאר שיהודה ניגש אל עצמותו ולבו של יוסף וריכך קשיותו.",
-          "excerpt_he": "עד שעמד על לבו. שנצחו ורכך את לבבו מקשיותו וזהו ויגש אליו יהודה כלומר אל עצמותו ולבו נגש גם יכול לו:"
+          "excerpt_he": "עד שעמד על לבו. שנצחו ורכך את לבבו מקשיותו וזהו ויגש אליו יהודה כלומר אל עצמותו ולבו נגש גם יכול לו:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:4:1",
@@ -8101,7 +8693,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "ביאור משל המדרש למים עמוקים",
           "one_line_note_he": "העץ יוסף מפרש את המדרש שעניינו קרבת הדעות והשגת עומק עצת יוסף על ידי חיבור הטענות.",
-          "excerpt_he": "כתיב מים עמוקים כו'. מפרש לשון ויגש שעמד על דעתו של יוסף ודבק בה. וזה יתואר בקורבה כאילו הדעות והלבבות קרובים זא\"ז. ומייתי קרא מים עמוקים וגו' שענינו שעצה שבלב זה תושג לזולתו בחכמה כדמפרש ואזיל לבאר עמוק כו' כמו שמי הבור ידלו ע\"י קשר חבל בחבל כן ע\"י חיבור הטענות והשאלות משיג האדם מה שבלבו של חבירו. וכענין יהודה שעם"
+          "excerpt_he": "כתיב מים עמוקים כו'. מפרש לשון ויגש שעמד על דעתו של יוסף ודבק בה. וזה יתואר בקורבה כאילו הדעות והלבבות קרובים זא\"ז. ומייתי קרא מים עמוקים וגו' שענינו שעצה שבלב זה תושג לזולתו בחכמה כדמפרש ואזיל לבאר עמוק כו' כמו שמי הבור ידלו ע\"י קשר חבל בחבל כן ע\"י חיבור הטענות והשאלות משיג האדם מה שבלבו של חבירו. וכענין יהודה שעם",
+          "stance": "expands"
         }
       ],
       "source_url": "https://www.sefaria.org/Proverbs_20.5",
@@ -8206,6 +8799,57 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
+      ]
+    },
+    {
+      "citation_id": "cit-idiom-vayigash-5678-01-s15-273",
+      "seg_index": 15,
+      "source_anchor": {
+        "char_start": 273,
+        "char_end": 282,
+        "exact_text": "פלך שתיקה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "implicit_allusion",
+      "apparatus_tier": "remez",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה ע״א:ה׳",
+      "sefaria_ref": "Bereishit Rabbah 71:5",
+      "sefaria_url": "https://www.sefaria.org/Bereishit_Rabbah.71.5",
+      "canonical_excerpt_he": "מה תפסה רחל, תפסה פלך שתיקה, עמדה וראתה סבלונותיה ביד אחותה ושתקה, ובניה כולם תפסו פלך שתיקה, בנימין תפס פלך שתיקה ויוסף תפס פלך שתיקה",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-idiom-vayigash-5678-01-s15-273",
+        "accuracy_scores": {
+          "scorer_version": "acc-1.1",
+          "composite_score": 0.92,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
+          "action_flags": [],
+          "recommended_action": "keep",
+          "dimensions": {
+            "lexical_fidelity": 0.94,
+            "relevance": 0.93,
+            "topic_alignment": 0.92,
+            "surrounding_context": 0.87,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.94,
+            "chain_coherence": 0.93,
+            "chronological_plausibility": 1.0
+          }
+        }
+      },
+      "quote_spans": [
+        [
+          18,
+          27
+        ]
       ]
     },
     {
@@ -8327,6 +8971,57 @@
       "apparatus_tier": "remez"
     },
     {
+      "citation_id": "cit-idiom-vayigash-5678-01-s17-278",
+      "seg_index": 17,
+      "source_anchor": {
+        "char_start": 278,
+        "char_end": 287,
+        "exact_text": "פלך שתיקה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "implicit_allusion",
+      "apparatus_tier": "remez",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה ע״א:ה׳",
+      "sefaria_ref": "Bereishit Rabbah 71:5",
+      "sefaria_url": "https://www.sefaria.org/Bereishit_Rabbah.71.5",
+      "canonical_excerpt_he": "מה תפסה רחל, תפסה פלך שתיקה, עמדה וראתה סבלונותיה ביד אחותה ושתקה, ובניה כולם תפסו פלך שתיקה, בנימין תפס פלך שתיקה ויוסף תפס פלך שתיקה",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-idiom-vayigash-5678-01-s17-278",
+        "accuracy_scores": {
+          "scorer_version": "acc-1.1",
+          "composite_score": 0.92,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
+          "action_flags": [],
+          "recommended_action": "keep",
+          "dimensions": {
+            "lexical_fidelity": 0.94,
+            "relevance": 0.93,
+            "topic_alignment": 0.92,
+            "surrounding_context": 0.87,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.94,
+            "chain_coherence": 0.93,
+            "chronological_plausibility": 1.0
+          }
+        }
+      },
+      "quote_spans": [
+        [
+          18,
+          27
+        ]
+      ]
+    },
+    {
       "citation_id": "cit-vayigash-5678-01-68",
       "seg_index": 17,
       "source_anchor": {
@@ -8421,7 +9116,14 @@
         "Genesis 45:22",
         "Megillah 16b"
       ],
-      "guiding_question_he": "כיצד מבאר השפת אמת את עניין התחלפות הלבושים בגלות ביחס לפנימיות הקדושה, ואיך הדבר מאיר את הנהגת ההסתר של יוסף ומרדכי?"
+      "guiding_question_he": "כיצד מבאר השפת אמת את עניין התחלפות הלבושים בגלות ביחס לפנימיות הקדושה, ואיך הדבר מאיר את הנהגת ההסתר של יוסף ומרדכי?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Genesis 45:22",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5678-01-06",
@@ -8462,7 +9164,14 @@
         "Esther 8:15",
         "Genesis 45:22"
       ],
-      "guiding_question_he": "מהי ההקבלה שמציב הקדושת לוי בין התעלותו של יוסף במצרים להתעלותו של מרדכי בפרס, וכיצד היא קשורה לרמז חמש החליפות?"
+      "guiding_question_he": "מהי ההקבלה שמציב הקדושת לוי בין התעלותו של יוסף במצרים להתעלותו של מרדכי בפרס, וכיצד היא קשורה לרמז חמש החליפות?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Esther 8:15",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5678-01-07",
@@ -8502,7 +9211,194 @@
         "Esther 4:1",
         "Megillah 15a:9"
       ],
-      "one_line_note_he": "ביאור המהר״ל באור חדש לידיעת מרדכי כי התנשאות המן עלתה על זו של אחשורוש"
+      "one_line_note_he": "ביאור המהר״ל באור חדש לידיעת מרדכי כי התנשאות המן עלתה על זו של אחשורוש",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "canonical_source_ref": "Esther 4:1",
+      "blueprint_step_ids": [
+        "p12-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-vayigash-5678-01-s02-mei-hashiloach-vayigas",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "ויגש אליו יהודה במדרש הנה",
+      "target_work": {
+        "sefer_he": "מי השילוח",
+        "author_he": "רבי מרדכי יוסף ליינר מאיזביצא",
+        "intellectual_stream": "izhbitz_radzin_lublin",
+        "stream_label_he": "איזביצא–ראדזין–לובלין",
+        "reliability": "primary",
+        "court_id": "izbica"
+      },
+      "display_ref_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה",
+      "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+      "sefaria_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
+      "relationship_type": "dialectical_contrast",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "פלוגתא רעיונית בבית המדרש הפולני: בעוד מי השילוח מעמיד את יהודה על פריצת הגדר החיצוני מתוך בטחון מוחלט בעומק רצון ה׳, השם משמואל מדגיש שהחיבור השלם בין יהודה ליוסף נעשה דווקא בתוך גדרי ההלכה והעבודה המסודרת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayigash-5678-01-s02-mei-hashiloach-vayigas",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב."
+      },
+      "guiding_question_he": "במה נבדלת תפיסת השם משמואל ביחס שבין יהודה ליוסף מדרכו הרדיקלית של בעל מי השילוח מאיזביצא?",
+      "one_line_note_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
+      "shared_kushya_he": "מהו שורש המחלוקת והחיבור שבין מדת יהודה למדת יוסף בהתגלות הגאולה?",
+      "divergent_terutz_he": "מי השילוח מעמיד את יהודה מעבר לגדר ההלכה הגלוי, ואילו השם משמואל מחבר את התעוררות הלב של יהודה לתוך המסגרת ההלכתית של יוסף.",
+      "disputed_phrase_he": "ויגש אליו יהודה",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-6fd0bcb283"
+    },
+    {
+      "parallel_id": "par-pp-vayigash-5678-01-s05-toldot-pshischa-elders",
+      "tier": "ayen_od",
+      "seg_index": 5,
+      "dibur_hamatchil_he": "ונראה דהנה בש\"ס סוטה (יו\"ד:)",
+      "target_work": {
+        "sefer_he": "שיח שרפי קודש",
+        "author_he": "מסורת בית פשיסחא–קוצק–גור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק–גור–פשיסחא",
+        "reliability": "biographical_tradition",
+        "court_id": "peshischa"
+      },
+      "display_ref_he": "שיח שרפי קודש, מעשה בזקני חסידי פשיסחא",
+      "sefaria_ref": "Otzaria:שיח שרפי קודש#29",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "[מסופר שכשבאו זקני חסידי פשיסחא לתהות על קנקנו, נענה ואמר: הכתוב מספר שהשבטים לא הכירו את יוסף וחשבוהו למצרי, ותמוה שיחשבו את יוסף הצדיק למצרי, אלא שהצדיק האמיתי יכול להסתיר את עצמו עד שאין מכירים בו כלל.]",
+      "relationship_type": "complementary_angle",
+      "rhetorical_stance": "biographical_vignette",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "maamar",
+      "footnote_he": "[מסורת תולדות מבית פשיסחא–גור הממחישה במעשה רב את יסוד הסתר הצדיק ביוסף שלא ניכרה צדקתו בתהלוכותיו החיצוניות בפני אחיו.]",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayigash-5678-01-s05-toldot-pshischa-elders",
+        "blind_scores": {
+          "shared_anchor": 1,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "[תולדות ומעשה רב: תשובת הרבי לזקני חסידי פשיסחא על הסתרת יוסף הצדיק.]"
+      },
+      "source_url": "https://github.com/Sivan22/otzaria-library",
+      "one_line_note_he": "[תולדות ומעשה רב: תשובת הרבי לזקני חסידי פשיסחא על הסתרת יוסף הצדיק.]",
+      "anchored_segs": [
+        5,
+        11
+      ],
+      "blueprint_step_ids": [
+        "p5-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-vayigash-5678-01-s11-imrei-emet-tzafnat-pan",
+      "tier": "ayen_od",
+      "seg_index": 11,
+      "dibur_hamatchil_he": "ולפי דרכנו יש לפרש ענין",
+      "target_work": {
+        "sefer_he": "אמרי אמת",
+        "author_he": "רבי אברהם מרדכי אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק–גור–פשיסחא",
+        "reliability": "downstream_reception",
+        "court_id": "gur"
+      },
+      "display_ref_he": "אמרי אמת, פרשת מקץ–ויגש ד״ה צפנת פענח",
+      "sefaria_ref": "Otzaria:אמרי אמת#142",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "ויקרא פרעה שם יוסף צפנת פענח, דקדק האמרי אמת שלפי פירוש רש״י מפרש הצפונות היה צריך להיקרא פענח צפונות, אלא שמרמז על כחו של יוסף להסתיר את עצמו, וזהו צפנת פענח שהיה מצפין את הנגלה.",
+      "relationship_type": "complementary_angle",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "downstream_reception",
+      "scope": "segment",
+      "footnote_he": "בהמשך לשיטת פשיסחא וסוכטשוב בהסתר הצדיק, מדייק האמרי אמת מסדר התיבות 'צפנת פענח' (ולא 'פענח צפונות') שעיקר כחו של יוסף היה להצפין ולהסתיר גם את מה שגלוי.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayigash-5678-01-s11-imrei-emet-tzafnat-pan",
+        "blind_scores": {
+          "shared_anchor": 1,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה."
+      },
+      "source_url": "https://github.com/Sivan22/otzaria-library",
+      "one_line_note_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה.",
+      "blueprint_step_ids": [
+        "p11-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-vayigash-5678-01-s11-besht-ur-source-karvah",
+      "tier": "iyun",
+      "seg_index": 11,
+      "dibur_hamatchil_he": "ולפי דרכנו יש לפרש ענין",
+      "target_work": {
+        "sefer_he": "תולדות יעקב יוסף",
+        "author_he": "רבי יעקב יוסף מפולנאה (בשם הבעש״ט)",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית",
+        "reliability": "primary",
+        "court_id": "besht_maggid"
+      },
+      "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
+      "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+      "sefaria_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית צריך לגאול את נפשו בפרטות.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "oral_ur_source",
+      "stratum": "beshtian_chabad_general",
+      "scope": "segment",
+      "footnote_he": "שורש תורת הבעש״ט המצוטט במקביל בתולדות יעקב יוסף ('כמו ששמעתי') ובדגל מחנה אפרים ('מקובל מאדוני אבי זקני'): הגאולה הפרטית של הנפש משעבוד היצר קודמת ומכינה את הגאולה הכללית.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayigash-5678-01-s11-besht-ur-source-karvah",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
+      },
+      "guiding_question_he": "כיצד מתלכדים התולדות יעקב יוסף ודגל מחנה אפרים בשחזור תורת הבעש״ט על גאולת הנפש הפרטית?",
+      "one_line_note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+      "also_in_anthology": [
+        "דגל מחנה אפרים פרשת ויחי",
+        "בעל שם טוב על התורה ויחי"
+      ],
+      "blueprint_step_ids": [
+        "p11-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -8526,6 +9422,69 @@
       "target_seg_index": 2
     },
     {
+      "self_ref_id": "sref-knal-vayigash-5678-01-s06-174",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 174,
+        "char_end": 178,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayigash 8:5",
+      "target_maamar_id": "vayigash-5678-01",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.8.1-17",
+      "target_excerpt_he": "ונראה דהנה בש\"ס סוטה (יו\"ד:) ויכר יהודה ויאמר צדקה ממני היינו דא\"ר חנן בר ביזנא א\"ר שמעון חסידא יוסף שקידש שם שמים בסתר זכה והוסיפו לו אות אחת משמו של הקב\"ה דכתיב עדות ביהוסף שמו, יהודה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
+      "target_summary_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי"
+    },
+    {
+      "self_ref_id": "sref-knal-vayigash-5678-01-s09-931",
+      "seg_index": 9,
+      "source_anchor": {
+        "char_start": 931,
+        "char_end": 935,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayigash 8:5",
+      "target_maamar_id": "vayigash-5678-01",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.8.1-17",
+      "target_excerpt_he": "ונראה דהנה בש\"ס סוטה (יו\"ד:) ויכר יהודה ויאמר צדקה ממני היינו דא\"ר חנן בר ביזנא א\"ר שמעון חסידא יוסף שקידש שם שמים בסתר זכה והוסיפו לו אות אחת משמו של הקב\"ה דכתיב עדות ביהוסף שמו, יהודה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
+      "target_summary_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי"
+    },
+    {
+      "self_ref_id": "sref-knal-vayigash-5678-01-s10-315",
+      "seg_index": 10,
+      "source_anchor": {
+        "char_start": 315,
+        "char_end": 319,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayigash 8:9",
+      "target_maamar_id": "vayigash-5678-01",
+      "target_seg_index": 9,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ט׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.8.1-17",
+      "target_excerpt_he": "וי\"ל שזה הוא ענין שני המשיתים משיח בן יוסף ומשיח בן דוד, דמשיח בן יוסף עליו לגמור את כל המלחמות ולכלות זרע של עמלק וכל הרשעה כולה בעשן תכלה בימיו, ובהכרח לומר שבבואו עדיין מציאת הרע עוד",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.817,
+      "target_step_he": "עבודת משיח בן יוסף וגאולת פורים בכוח נסתר מול הרע",
+      "target_summary_he": "עבודת משיח בן יוסף וגאולת פורים בכוח נסתר מול הרע"
+    },
+    {
       "self_ref_id": "sref-vayigash-5678-01-s11-det04",
       "seg_index": 11,
       "source_anchor": {
@@ -8542,6 +9501,27 @@
       "confidence": 0.85,
       "target_maamar_id": "vayigash-5672-01",
       "target_seg_index": 3
+    },
+    {
+      "self_ref_id": "sref-knal-vayigash-5678-01-s11-854",
+      "seg_index": 11,
+      "source_anchor": {
+        "char_start": 854,
+        "char_end": 864,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayigash 8:5",
+      "target_maamar_id": "vayigash-5678-01",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.8.1-17",
+      "target_excerpt_he": "ונראה דהנה בש\"ס סוטה (יו\"ד:) ויכר יהודה ויאמר צדקה ממני היינו דא\"ר חנן בר ביזנא א\"ר שמעון חסידא יוסף שקידש שם שמים בסתר זכה והוסיפו לו אות אחת משמו של הקב\"ה דכתיב עדות ביהוסף שמו, יהודה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
+      "target_summary_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי"
     },
     {
       "self_ref_id": "sref-vayigash-5678-01-s12-080",
@@ -8565,6 +9545,27 @@
       ]
     },
     {
+      "self_ref_id": "sref-knal-vayigash-5678-01-s13-0",
+      "seg_index": 13,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayigash 8:2",
+      "target_maamar_id": "vayigash-5678-01",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.8.1-17",
+      "target_excerpt_he": "ויגש אליו יהודה במדרש הנה ימים באים ונגש חורש וגו' ודורך ענבים זה יהודה [שנאמר] כי דרכתי לי יהודה קשת, במושך הזרע זה יוסף שמשך זרעו של אביו והורידו למצרים כדכתיב בחבלי אדם אמשכם וכו':",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.65,
+      "target_step_he": "פתיחת המאמר במדרש על יהודה הדורך ענבים ויוסף המושך זרע",
+      "target_summary_he": "פתיחת המאמר במדרש על יהודה הדורך ענבים ויוסף המושך זרע"
+    },
+    {
       "self_ref_id": "sref-vayigash-5678-01-s13-083",
       "seg_index": 13,
       "source_anchor": {
@@ -8581,6 +9582,298 @@
       "confidence": 0.98,
       "target_maamar_id": "chanukah-5678-03",
       "target_seg_index": 2
+    },
+    {
+      "self_ref_id": "sref-knal-vayigash-5678-01-s14-261",
+      "seg_index": 14,
+      "source_anchor": {
+        "char_start": 261,
+        "char_end": 265,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayigash 8:5",
+      "target_maamar_id": "vayigash-5678-01",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.8.1-17",
+      "target_excerpt_he": "ונראה דהנה בש\"ס סוטה (יו\"ד:) ויכר יהודה ויאמר צדקה ממני היינו דא\"ר חנן בר ביזנא א\"ר שמעון חסידא יוסף שקידש שם שמים בסתר זכה והוסיפו לו אות אחת משמו של הקב\"ה דכתיב עדות ביהוסף שמו, יהודה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
+      "target_summary_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי"
+    },
+    {
+      "self_ref_id": "sref-knal-vayigash-5678-01-s15-0",
+      "seg_index": 15,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayigash 8:13",
+      "target_maamar_id": "vayigash-5678-01",
+      "target_seg_index": 13,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות י״ג)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.8.1-17",
+      "target_excerpt_he": "ולפי האמור יתפרש לנו דברי המדרש הנצב פתח דברינו שדורך ענבים זה יהודה שנאמר כי דרכתי לי יהודה קשת ומושך הזרע זה יוסף שמשך זרעו של אביו והורידן למצרים, והוא תמוה כנ\"ל, אך לפי דרכנו יתפרש",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.8,
+      "target_step_he": "ביאור משל דריכת הענבים והקשת במדת התלהבות לב יהודה",
+      "target_summary_he": "ביאור משל דריכת הענבים והקשת במדת התלהבות לב יהודה"
+    },
+    {
+      "self_ref_id": "sref-knal-vayigash-5678-01-s16-538",
+      "seg_index": 16,
+      "source_anchor": {
+        "char_start": 538,
+        "char_end": 542,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayigash 8:15",
+      "target_maamar_id": "vayigash-5678-01",
+      "target_seg_index": 15,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ט״ו)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.8.1-17",
+      "target_excerpt_he": "ולפי האמור יתפרש לנו ג\"כ סתירת דברי המדרש לדברי הזוהר, דבמדרש דרשו מים עמוקים עצה בלב איש זה יוסף ואיש תבונות ידלנה זה יהודה, ובזוה\"ק (ר\"א:) להיפוך מים עמוקים עצה בלב איש זה יהודה ואיש",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "יישוב הסתירה בין המדרש לזוהר בהשלמת יהודה ויוסף זה לזה",
+      "target_summary_he": "יישוב הסתירה בין המדרש לזוהר בהשלמת יהודה ויוסף זה לזה"
+    },
+    {
+      "self_ref_id": "sref-knal-vayigash-5678-01-s17-73",
+      "seg_index": 17,
+      "source_anchor": {
+        "char_start": 73,
+        "char_end": 77,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayigash 8:5",
+      "target_maamar_id": "vayigash-5678-01",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.8.1-17",
+      "target_excerpt_he": "ונראה דהנה בש\"ס סוטה (יו\"ד:) ויכר יהודה ויאמר צדקה ממני היינו דא\"ר חנן בר ביזנא א\"ר שמעון חסידא יוסף שקידש שם שמים בסתר זכה והוסיפו לו אות אחת משמו של הקב\"ה דכתיב עדות ביהוסף שמו, יהודה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.847,
+      "target_step_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
+      "target_summary_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayigash-5678-01-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "ויגש אליו יהודה במדרש הנה",
+      "title_he": "פתיחת המאמר במדרש על יהודה הדורך ענבים ויוסף המושך זרע",
+      "synthesis_he": "בראשית מ״ד:י״ח: פתיחת המאמר במדרש על יהודה הדורך ענבים ויוסף המושך זרע · קיצור בעל הטורים על בראשית מ״ד:י״ח:ב׳: בעל הטורים מפרש בראשי תיבות שוה שיהודה התייצב מול יוסף כמלך מול מלך כמבואר במדרש. · מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה: פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית מ״ד:י״ח",
+          "sefaria_ref": "Genesis 44:18",
+          "source_url": "https://www.sefaria.org/Genesis_44.18",
+          "excerpt_he": "וַיִּגַּ֨שׁ אֵלָ֜יו יְהוּדָ֗ה וַיֹּ֘אמֶר֮ בִּ֣י אֲדֹנִי֒ יְדַבֶּר־נָ֨א עַבְדְּךָ֤ דָבָר֙ בְּאׇזְנֵ֣י אֲדֹנִ֔י וְאַל־יִ֥חַר אַפְּךָ֖ בְּעַבְדֶּ֑ךָ",
+          "note_he": "פתיחת המאמר במדרש על יהודה הדורך ענבים ויוסף המושך זרע"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "קיצור בעל הטורים על בראשית מ״ד:י״ח:ב׳",
+          "sefaria_ref": "Kitzur Ba'al HaTurim on Genesis 44:18:2",
+          "source_url": "https://www.sefaria.org/Kitzur_Ba%27al_HaTurim_on_Genesis_44.18.2",
+          "excerpt_he": "ויגש אליו יהודה ס\"ת שוה שאמר לו אני שוה לך שכמו שאתה מלך גם אני מלך ועל זה דורש במדרש כי הנה המלכים נועדו:",
+          "note_he": "בעל הטורים מפרש בראשי תיבות שוה שיהודה התייצב מול יוסף כמלך מול מלך כמבואר במדרש."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה",
+          "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+          "source_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
+          "excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
+          "note_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב."
+        }
+      ],
+      "sugya_dossier_id": "dos-6fd0bcb283",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת ויגש תרע\"ד אות ב׳"
+    },
+    {
+      "thread_id": "thr-vayigash-5678-01-s04",
+      "seg_index": 4,
+      "blueprint_step_id": "p4-m1",
+      "dibur_hamatchil_he": "ונראה לפרש דהנה כתיב לכולם",
+      "title_he": "תמיהה על חליפות השמלות וחשש הקנאה ברמז על מרדכי",
+      "synthesis_he": "בראשית מ״ה:כ״ב: יישוב חליפות השמלות ובגדי מרדכי כהגנה נסתרת בעת גלות · הדר זקנים על התורה מ״ה:כ״ב:א׳: הדר זקנים מבאר שיוסף נתן להם שמלות דווקא כדי לכבדם לאחר שקראם מרגלים. · קדושת לוי, בראשית, ויגש ד׳: הקדושת לוי משווה בין יוסף ומרדכי בני רחל שעלו לגדולה על ידי חלום המלך אך נותרו כפופים לשלטון זר · שפת אמת, בראשית, ויגש תרל\"ט: השפת אמת מסביר כי הפנימיות נשארת אחת אך המלבוש משתנה בגלות, ויוסף רמז לבנימין על מרדכי שתיקן את",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית מ״ה:כ״ב",
+          "sefaria_ref": "Genesis 45:22",
+          "source_url": "https://www.sefaria.org/Genesis_45.22",
+          "excerpt_he": "לְכֻלָּ֥ם נָתַ֛ן לָאִ֖ישׁ חֲלִפ֣וֹת שְׂמָלֹ֑ת וּלְבִנְיָמִ֤ן נָתַן֙ שְׁלֹ֣שׁ מֵא֣וֹת כֶּ֔סֶף וְחָמֵ֖שׁ חֲלִפֹ֥ת שְׂמָלֹֽת׃",
+          "note_he": "יישוב חליפות השמלות ובגדי מרדכי כהגנה נסתרת בעת גלות"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "הדר זקנים על התורה מ״ה:כ״ב:א׳",
+          "sefaria_ref": "Hadar Zekenim on Torah, Genesis 45:22:1",
+          "source_url": "https://www.sefaria.org/Hadar_Zekenim_on_Torah%2C_Genesis_45.22.1",
+          "excerpt_he": "חליפות שמלות. מה חידוש הוא ליוסף שהיה מלך ליתן חליפות שמלות. אלא לא נתן להם אלא כדי לכבדם לפי שבתחלה קראם מרגלים:",
+          "note_he": "הדר זקנים מבאר שיוסף נתן להם שמלות דווקא כדי לכבדם לאחר שקראם מרגלים."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "קדושת לוי, בראשית, ויגש ד׳",
+          "sefaria_ref": "Kedushat Levi, Genesis, Vayigash 4",
+          "source_url": "https://www.sefaria.org/Kedushat_Levi%2C_Genesis%2C_Vayigash_4",
+          "excerpt_he": "...ונראה בסייעתא דשמיא ליתן טעם ושבח לדברי חכמינו ז\"ל דברוח קדשם רמזו לבנימין נס ... ...ונראה בסייעתא דשמיא ליתן טעם ושבח לדברי חכמינו ז\"ל דברוח קדשם רמזו",
+          "note_he": "הקדושת לוי משווה בין יוסף ומרדכי בני רחל שעלו לגדולה על ידי חלום המלך אך נותרו כפופים לשלטון זר, ולכן רמז יוסף לבנימין על נס מרדכי."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, ויגש תרל\"ט",
+          "sefaria_ref": "Sefat Emet, Genesis, Vayigash 8:6",
+          "source_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_8.6",
+          "excerpt_he": "בפסוק לכולם נתן לאיש חליפות שמלות כו' נתן כו' חמש חליפות שמלות כו'. והענין הוא כי הפנימיות לעולם אחד אבל המלבוש מתחלף כפי מדריגות האדם עולה ויורד כמ\"ש",
+          "note_he": "השפת אמת מסביר כי הפנימיות נשארת אחת אך המלבוש משתנה בגלות, ויוסף רמז לבנימין על מרדכי שתיקן את חמשת הלבושים בעת הסתר פנים."
+        }
+      ]
+    },
+    {
+      "thread_id": "thr-vayigash-5678-01-s05",
+      "seg_index": 5,
+      "blueprint_step_id": "p5-m1",
+      "dibur_hamatchil_he": "ונראה דהנה בש\"ס סוטה (יו\"ד:)",
+      "title_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
+      "synthesis_he": "בראשית ל״ח:כ״ו: יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי · הדר זקנים על התורה ל״ח:כ״ו:א׳: מפרש את פסוק צדקה ממני ומביא את המדרש על שכר יהודה בהצלת תמר ובניה ויוסף. · שיח שרפי קודש, מעשה בזקני חסידי פשיסחא: [תולדות ומעשה רב: תשובת הרבי לזקני חסידי פשיסחא על הסתרת יוסף הצדיק.]",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית ל״ח:כ״ו",
+          "sefaria_ref": "Genesis 38:26",
+          "source_url": "https://www.sefaria.org/Genesis_38.26",
+          "excerpt_he": "וַיַּכֵּ֣ר יְהוּדָ֗ה וַיֹּ֙אמֶר֙ צָֽדְקָ֣ה מִמֶּ֔נִּי כִּֽי־עַל־כֵּ֥ן לֹא־נְתַתִּ֖יהָ לְשֵׁלָ֣ה בְנִ֑י וְלֹֽא־יָסַ֥ף ע֖וֹד לְדַעְתָּֽהּ׃",
+          "note_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "הדר זקנים על התורה ל״ח:כ״ו:א׳",
+          "sefaria_ref": "Hadar Zekenim on Torah, Genesis 38:26:1",
+          "source_url": "https://www.sefaria.org/Hadar_Zekenim_on_Torah%2C_Genesis_38.26.1",
+          "excerpt_he": "צדקה ממני. מדרש אגדה. אמר הקב\"ה ליהודה אתה הצלת ג' נפשות מן האש תמר ושני בניה ואחד בבור זה יוסף. אני כמו כן אציל לך ג' מבניך מאש חנניה מישאל",
+          "note_he": "מפרש את פסוק צדקה ממני ומביא את המדרש על שכר יהודה בהצלת תמר ובניה ויוסף."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "biographical_vignette",
+          "display_ref_he": "שיח שרפי קודש, מעשה בזקני חסידי פשיסחא",
+          "sefaria_ref": "Otzaria:שיח שרפי קודש#29",
+          "source_url": "https://github.com/Sivan22/otzaria-library",
+          "excerpt_he": "[מסופר שכשבאו זקני חסידי פשיסחא לתהות על קנקנו, נענה ואמר: הכתוב מספר שהשבטים לא הכירו את יוסף וחשבוהו למצרי, ותמוה שיחשבו את יוסף הצדיק למצרי, אלא שהצדיק",
+          "note_he": "[תולדות ומעשה רב: תשובת הרבי לזקני חסידי פשיסחא על הסתרת יוסף הצדיק.]",
+          "is_biographical_bracket": true
+        }
+      ]
+    },
+    {
+      "thread_id": "thr-vayigash-5678-01-s11",
+      "seg_index": 11,
+      "blueprint_step_id": "p11-m1",
+      "dibur_hamatchil_he": "ולפי דרכנו יש לפרש ענין",
+      "title_he": "יישוב חליפות השמלות ובגדי מרדכי כהגנה נסתרת בעת גלות",
+      "synthesis_he": "בראשית מ״ה:כ״ב: יישוב חליפות השמלות ובגדי מרדכי כהגנה נסתרת בעת גלות · צרור המור על התורה, בראשית מ״ג:ל״ג:א׳: צרור המור מקשר את דרשת מגילה טז ע״א על חליפות שמלות לרמז לכתונת הפסים. · תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט: שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל. · אמרי אמת, פרשת מקץ–ויגש ד״ה צפנת פענח: המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית מ״ה:כ״ב",
+          "sefaria_ref": "Genesis 45:22",
+          "source_url": "https://www.sefaria.org/Genesis_45.22",
+          "excerpt_he": "לְכֻלָּ֥ם נָתַ֛ן לָאִ֖ישׁ חֲלִפ֣וֹת שְׂמָלֹ֑ת וּלְבִנְיָמִ֤ן נָתַן֙ שְׁלֹ֣שׁ מֵא֣וֹת כֶּ֔סֶף וְחָמֵ֖שׁ חֲלִפֹ֥ת שְׂמָלֹֽת׃",
+          "note_he": "יישוב חליפות השמלות ובגדי מרדכי כהגנה נסתרת בעת גלות"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "צרור המור על התורה, בראשית מ״ג:ל״ג:א׳",
+          "sefaria_ref": "Tzror HaMor on Torah, Genesis 43:33:1",
+          "source_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah%2C_Genesis_43.33.1",
+          "excerpt_he": "ואמר ויתמהו האנשים. בשביל שני דברים. האחד לפי שראו מעלתו. והב' לפי שהושיבם כסדר לידתם. ותרב משאת בנימין וגו'. אולי זה רמז על מה שדרשו במגילה",
+          "note_he": "צרור המור מקשר את דרשת מגילה טז ע״א על חליפות שמלות לרמז לכתונת הפסים."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "oral_ur_source",
+          "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
+          "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+          "source_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
+          "excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית",
+          "note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
+        },
+        {
+          "stratum": "downstream_reception",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "אמרי אמת, פרשת מקץ–ויגש ד״ה צפנת פענח",
+          "sefaria_ref": "Otzaria:אמרי אמת#142",
+          "source_url": "https://github.com/Sivan22/otzaria-library",
+          "excerpt_he": "ויקרא פרעה שם יוסף צפנת פענח, דקדק האמרי אמת שלפי פירוש רש״י מפרש הצפונות היה צריך להיקרא פענח צפונות, אלא שמרמז על כחו של יוסף להסתיר את עצמו, וזהו צפנת",
+          "note_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה."
+        }
+      ]
+    },
+    {
+      "thread_id": "thr-vayigash-5678-01-s12",
+      "seg_index": 12,
+      "blueprint_step_id": "p12-m1",
+      "dibur_hamatchil_he": "ובדברינו אלה יתיישב לנו פסוקי",
+      "title_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה",
+      "synthesis_he": "אסתר ד׳:א׳: ביאור שיתוף המן ואחשורוש כנגד פעולת אסתר בסתר ומרדכי בגלוי · מנות הלוי על אסתר ד׳:א׳:ב׳: מנות הלוי מבאר שמרדכי ידע את פנימיות הגזרה וכי כוונתה נגלה גם למלך. · אור חדש ד׳:א׳:ב׳: ביאור המהר״ל באור חדש לידיעת מרדכי כי התנשאות המן עלתה על זו של אחשורוש",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "אסתר ד׳:א׳",
+          "sefaria_ref": "Esther 4:1",
+          "source_url": "https://www.sefaria.org/Esther_4.1",
+          "excerpt_he": "וּמׇרְדֳּכַ֗י יָדַע֙ אֶת־כׇּל־אֲשֶׁ֣ר נַעֲשָׂ֔ה וַיִּקְרַ֤ע מׇרְדֳּכַי֙ אֶת־בְּגָדָ֔יו וַיִּלְבַּ֥שׁ שַׂ֖ק וָאֵ֑פֶר וַיֵּצֵא֙ בְּת֣וֹךְ הָעִ֔יר",
+          "note_he": "ביאור שיתוף המן ואחשורוש כנגד פעולת אסתר בסתר ומרדכי בגלוי"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מנות הלוי על אסתר ד׳:א׳:ב׳",
+          "sefaria_ref": "Menot HaLevi on Esther 4:1:2",
+          "source_url": "https://www.sefaria.org/Menot_HaLevi_on_Esther_4.1.2",
+          "excerpt_he": "ומרדכי ידע, המפרשי' אשר בחרו בדרכ' באומרם כי המן גנב לבב המלך ולא הגיד לו היות העם הנדרש היהודי' וכמו שקדם ישמחו בכתוב הזה אשר הוא מורה כי",
+          "note_he": "מנות הלוי מבאר שמרדכי ידע את פנימיות הגזרה וכי כוונתה נגלה גם למלך."
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "אור חדש ד׳:א׳:ב׳",
+          "sefaria_ref": "Ohr Chadash 4:1:2",
+          "source_url": "https://www.sefaria.org/Ohr_Chadash_4.1.2",
+          "excerpt_he": "ובגמרא אמרו (מגילה טו.) \"ומרדכי ידע את כל אשר נעשה\", [מאי נעשה], אמר רב שגבה לבו של המן יותר מן אחשורוש. איכא דאמרי על אחשורוש. רב שימי בר חייא אמר, גבה",
+          "note_he": "ביאור המהר״ל באור חדש לידיעת מרדכי כי התנשאות המן עלתה על זו של אחשורוש"
+        }
+      ]
     }
   ]
 }

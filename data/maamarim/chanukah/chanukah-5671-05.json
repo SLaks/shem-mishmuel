@@ -181,13 +181,26 @@
             "checksum_3cons": "נחב"
           },
           "role_marginals": {
-            "opening": 0.1443,
-            "kushya": 0.5852,
-            "mashal": 0.0393,
-            "yesod": 0.092,
-            "tirutz": 0.092,
-            "avodah": 0.0471
-          }
+            "opening": 0.0887,
+            "kushya": 0.6233,
+            "mashal": 0.0419,
+            "yesod": 0.098,
+            "tirutz": 0.098,
+            "avodah": 0.0501
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5671-05-01",
+            "par-chanukah-5671-05-02",
+            "par-chanukah-5671-05-03"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5671-01-s08-01",
+            "cit-cue-chanukah-5671-05-s01-001",
+            "cit-chanukah-5671-01-s08-04"
+          ],
+          "sugya_dossier_ids": [
+            "dos-b5e96f5cb9"
+          ]
         }
       ]
     }
@@ -384,7 +397,14 @@
       "source_license_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_9",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_9",
-      "guiding_question_he": "מה בין הסברו הנגלה של המהר\"ל לטעם הניצחון בידי הכהנים וזיכרונו בשמן לבין הסברו הפנימי של השם משמואל בכח החסד?"
+      "guiding_question_he": "מה בין הסברו הנגלה של המהר\"ל לטעם הניצחון בידי הכהנים וזיכרונו בשמן לבין הסברו הפנימי של השם משמואל בכח החסד?",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-b5e96f5cb9"
     },
     {
       "parallel_id": "par-chanukah-5671-05-02",
@@ -421,7 +441,14 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_25.6",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_25.6",
-      "one_line_note_he": "השם משמואל תמה כיצד נלחמו הכהנים שמידתם חסד ומדוע קבעו נר חנוכה בשמאל, ומשיב שעצם הניצחון הושג בהמשכת חסד עליון"
+      "one_line_note_he": "השם משמואל תמה כיצד נלחמו הכהנים שמידתם חסד ומדוע קבעו נר חנוכה בשמאל, ומשיב שעצם הניצחון הושג בהמשכת חסד עליון",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-b5e96f5cb9"
     },
     {
       "parallel_id": "par-chanukah-5671-05-03",
@@ -459,7 +486,15 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_15",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_15",
-      "guiding_question_he": "כיצד מתקשרים דברי מאמרנו שנר חנוכה לא פעל כשמאל דוחה אל הקושי שמציג השם משמואל חנוכה תרע\"ג בדחיית קליפת יוון?"
+      "guiding_question_he": "כיצד מתקשרים דברי מאמרנו שנר חנוכה לא פעל כשמאל דוחה אל הקושי שמציג השם משמואל חנוכה תרע\"ג בדחיית קליפת יוון?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-b5e96f5cb9"
     }
   ],
   "theme_memberships": [
@@ -467,6 +502,47 @@
       "theme_id": "ner-shabbos-ner-chanukah-mezuzah",
       "centrality": "flagship",
       "distinctive_contribution_he": "קביעת הנר בשמאל רומזת שמתוך המשכת אור החכמה נובע הניצחון המתייחס לשמאל הדוחה"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5671-05-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "נ\"ח בשמאל, להבין הענין הזה,",
+      "title_he": "ניצחון החשמונאים בהמשכת חסדים ולא בגבורה כטעם נר חנוכה בשמאל",
+      "synthesis_he": "נר מצוה, חלק ב׳ ט׳: המהר\"ל בספר נר מצוה עונה על שתי השאלות העומדות ביסוד מאמרנו: הניצחון נמסר דווקא לכהנים לפי · שפת אמת, בראשית, לחנוכה תרנ\"ז: השם משמואל תמה כיצד נלחמו הכהנים שמידתם חסד ומדוע קבעו נר חנוכה בשמאל, ומשיב שעצם הניצחון הושג · שם משמואל, חנוכה תרע\"ג: במאמרנו קובע השם משמואל שמלחמת החשמונאים לא התנהלה בדרך שמאל דוחה אלא בהמשכת אור גדול ממקום",
+      "steps": [
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "נר מצוה, חלק ב׳ ט׳",
+          "sefaria_ref": "Ner Mitzvah, Volume II 9",
+          "source_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_9",
+          "excerpt_he": "...יתברך, וכך המלחמה שהיו מנצחין ישראל היה מן השם יתברך. ודוקא נס זה נעשה, כי עיקר רשעת היונים שטמאו את ההיכל, וכמו שאמרו בכל מקום (עבודה זרה נב:) אבני",
+          "note_he": "המהר\"ל בספר נר מצוה עונה על שתי השאלות העומדות ביסוד מאמרנו: הניצחון נמסר דווקא לכהנים לפי שהיוונים טימאו את ההיכל שבו עובדים הכהנים, ונס השמן שנועד לטהר ולחנך את ההיכל"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "שפת אמת, בראשית, לחנוכה תרנ\"ז",
+          "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 25:6",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_25.6",
+          "excerpt_he": "הנס והישועה בחנוכה נעשה ע\"י הכהנים. כי מדת הכהן לקרב בני ישראל להקב\"ה כדאיתא באהרן אוהב את הבריות ומקרבן לתורה. ולפי שעמדה מלכות יון הרשעה להשכיח תורה",
+          "note_he": "השם משמואל תמה כיצד נלחמו הכהנים שמידתם חסד ומדוע קבעו נר חנוכה בשמאל, ומשיב שעצם הניצחון הושג בהמשכת חסד עליון"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, חנוכה תרע\"ג",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 15",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_15",
+          "excerpt_he": "ליל ז' מזוזה בימין ונר חנוכה בשמאל, ונראה דהנה אמרו ז\"ל שמאל דוחה וימין מקרבת, ומזוזה בימין מורה על ימין מקרבת שבה פרשת ק\"ש שמע והי' אם שמוע, נר חנוכה",
+          "note_he": "במאמרנו קובע השם משמואל שמלחמת החשמונאים לא התנהלה בדרך שמאל דוחה אלא בהמשכת אור גדול ממקום גבוה. במאמר חנוכה תרע\"ג דן המחבר עצמו במשמעות הנגדית של נר חנוכה בשמאל כשמאל"
+        }
+      ],
+      "sugya_dossier_id": "dos-b5e96f5cb9",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: חנוכה תרע\"ו אות ב׳"
     }
   ]
 }

@@ -274,7 +274,20 @@
             "yesod": 0.0313,
             "tirutz": 0.028,
             "avodah": 0.0152
-          }
+          },
+          "linked_parallel_ids": [
+            "par-pp-vayechi-5676-03-s01-shelah-vayechi-derech",
+            "par-pp-vayechi-5676-03-s01-avnei-nezer-oc-chanuka",
+            "par-pp-vayechi-5676-03-s01-mei-hashiloach-vayigas"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5676-03-01",
+            "cit-cue-vayechi-5676-03-s01-194",
+            "cit-vayechi-5676-03-04"
+          ],
+          "sugya_dossier_ids": [
+            "dos-c7f13c32c9"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -305,7 +318,10 @@
             "yesod": 0.0794,
             "tirutz": 0.036,
             "avodah": 0.0099
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5676-03-s01-01"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -510,7 +526,10 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p1-m3"
+          "resolves_step_id": "p1-m3",
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5676-03-s02-74"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -542,7 +561,11 @@
             "tirutz": 0.1311,
             "avodah": 0.0172
           },
-          "resolves_step_id": "p1-m3"
+          "resolves_step_id": "p1-m3",
+          "linked_citation_ids": [
+            "cit-vayechi-5676-03-05",
+            "cit-vayechi-5676-03-06"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -574,7 +597,24 @@
             "tirutz": 0.2629,
             "avodah": 0.0173
           },
-          "resolves_step_id": "p1-m3"
+          "resolves_step_id": "p1-m3",
+          "linked_citation_ids": [
+            "cit-vayechi-5676-03-08",
+            "cit-mem-vayechi-5676-03-s02-01",
+            "cit-cue-vayechi-5676-03-s02-197"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayechi-5676-03-s02-det01"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5676-03-s02-knal",
+          "kind": "knal_premise",
+          "anchor_he": "וכנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: פתיחת אסיפת יעקב וביאור ההבדל בין אסיפת הנפש לקיבוץ הגופים",
+          "target_seg_index": 1
         }
       ]
     },
@@ -747,7 +787,17 @@
             "tirutz": 0.6564,
             "avodah": 0.0345
           },
-          "resolves_step_id": "p1-m3"
+          "resolves_step_id": "p1-m3",
+          "linked_parallel_ids": [
+            "par-pp-vayechi-5676-03-s03-torah-or-terumah-80a-s"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5676-03-03",
+            "cit-vayechi-5676-03-09",
+            "cit-vayechi-5676-03-10",
+            "cit-sham-vayechi-5676-03-s03-432",
+            "cit-vayechi-5676-03-11"
+          ]
         }
       ]
     },
@@ -847,7 +897,10 @@
             "tirutz": 0.7574,
             "avodah": 0.128
           },
-          "resolves_step_id": "p1-m3"
+          "resolves_step_id": "p1-m3",
+          "linked_citation_ids": [
+            "cit-vayechi-5676-03-12"
+          ]
         },
         {
           "step_id": "p4-m2",
@@ -967,7 +1020,10 @@
             "yesod": 0.0533,
             "tirutz": 0.2254,
             "avodah": 0.6385
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayechi-5676-03-13"
+          ]
         }
       ]
     }
@@ -1163,7 +1219,8 @@
           0,
           72
         ]
-      ]
+      ],
+      "ellipsis_tail_he": "בְּרֹ֣אשׁ הֶהָרִ֔ים וְנִשָּׂ֖א מִגְּבָע֑וֹת וְנָהֲר֥וּ אֵלָ֖יו כׇּל־הַגּוֹיִֽם׃"
     },
     {
       "citation_id": "cit-mem-vayechi-5676-03-s01-01",
@@ -1219,7 +1276,8 @@
           56,
           91
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5676-03-05",
@@ -1722,7 +1780,8 @@
       "source_version_url": "https://www.sefaria.org/Genesis_9.23",
       "angle_id": "ang-ba493328",
       "angle_label_he": "הסבר דברי רבי סימון על מפלת גוג לפי שכר שם ויפת",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וּפְנֵיהֶם֙ אֲחֹ֣רַנִּ֔ית וְעֶרְוַ֥ת אֲבִיהֶ֖ם לֹ֥א רָאֽוּ׃"
     },
     {
       "citation_id": "cit-sham-vayechi-5676-03-s03-432",
@@ -1842,7 +1901,8 @@
       "source_version_url": "https://www.sefaria.org/Numbers_15.39",
       "angle_id": "ang-7d1701b9",
       "angle_label_he": "הקבלת שמים וארץ למוח ולב כנגד שתי טומאות מצרים",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "אֲשֶׁר־אַתֶּ֥ם זֹנִ֖ים אַחֲרֵיהֶֽם׃"
     },
     {
       "citation_id": "cit-vayechi-5676-03-12",
@@ -1902,7 +1962,8 @@
           0,
           72
         ]
-      ]
+      ],
+      "ellipsis_tail_he": "בְּרֹ֣אשׁ הֶהָרִ֔ים וְנִשָּׂ֖א מִגְּבָע֑וֹת וְנָהֲר֥וּ אֵלָ֖יו כׇּל־הַגּוֹיִֽם׃"
     },
     {
       "citation_id": "cit-vayechi-5676-03-13",
@@ -1964,9 +2025,205 @@
       "apparatus_tier": "makor"
     }
   ],
-  "parallels": [],
+  "parallels": [
+    {
+      "parallel_id": "par-pp-vayechi-5676-03-s01-shelah-vayechi-derech",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "האספו ואגידה לכם את אשר",
+      "target_work": {
+        "sefer_he": "שני לוחות הברית (של״ה)",
+        "author_he": "רבי ישעיה הלוי הורוויץ",
+        "intellectual_stream": "mussar_machshavah",
+        "stream_label_he": "מוסר ומחשבה",
+        "reliability": "primary"
+      },
+      "display_ref_he": "של״ה הקדוש, פרשת ויחי, דרך חיים תוכחת מוסר אות ג׳",
+      "sefaria_ref": "Shnei Luchot HaBrit, Torah Shebikhtav, Vayechi, Derekh Chayim 3",
+      "sefaria_url": "https://www.sefaria.org/Shnei_Luchot_HaBrit,_Torah_Shebikhtav,_Vayechi,_Derekh_Chayim.3",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "האספו ואגידה לכם את אשר יקרא אתכם באחרית הימים, ביקש יעקב לגלות להם את הקץ, ועל כן אמר לשון האספו כי אי אפשר לקץ שיבא כשיש ביניכם שנאת חנם, רק צריכים אתם להיות כולכם באסיפה אחת ובאגודה אחת.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "maharal_shelah_ramchal",
+      "scope": "segment",
+      "footnote_he": "השל״ה הקדוש קושר באופן ישיר בין לשון 'האספו' והקבצו לבין גילוי הקץ: סילוק השכינה והסתר הקץ נובעים מפירוד הלבבות, ותיקון הגלות תלוי בהתאחדות השבטים לאגודה אחת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5676-03-s01-shelah-vayechi-derech",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו."
+      },
+      "guiding_question_he": "כיצד תולה השל״ה הקדוש את גילוי הקץ בלשון 'האספו' ובאחדות הלבבות של בני יעקב?",
+      "one_line_note_he": "תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-c7f13c32c9"
+    },
+    {
+      "parallel_id": "par-pp-vayechi-5676-03-s01-avnei-nezer-oc-chanuka",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "האספו ואגידה לכם את אשר",
+      "target_work": {
+        "sefer_he": "אבני נזר",
+        "author_he": "רבי אברהם בורנשטיין מסוכטשוב (בעל האבני נזר)",
+        "intellectual_stream": "sochatchov_avnei_nezer",
+        "stream_label_he": "בית סוכטשוב – אבני נזר",
+        "reliability": "primary",
+        "court_id": "sochatchov"
+      },
+      "display_ref_he": "אבני נזר, אורח חיים סימן תק״א",
+      "sefaria_ref": "Otzaria:אבני נזר אורח חיים#4501",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "בעיקר מצות נר חנוכה איש וביתו להאיר פתח הבית מבחוץ עד שתכלה רגל מן השוק, דעיקר תקנת חכמים היא המשכת האור אל מקום החושך ורשות הרבים.",
+      "relationship_type": "halachic_bridge",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "maamar",
+      "footnote_he": "השם משמואל מתרגם את חקירת אביו בשו״ת אבני נזר בגדרי הדלקת נר חנוכה על פתח הבית ורשות הרבים אל עומק החסידות: ייחוד אור חנוכה הוא הארת החוץ והמקומות הנמוכים מתוך נקודת הפנים של בית ישראל.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5676-03-s01-avnei-nezer-oc-chanuka",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים."
+      },
+      "source_url": "https://github.com/Sivan22/otzaria-library",
+      "guiding_question_he": "כיצד מבססת סוגיית האבני נזר בהלכות נר חנוכה את מהלך השם משמואל על המשכת האור מפנים הבית אל רשות הרבים?",
+      "one_line_note_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-c7f13c32c9"
+    },
+    {
+      "parallel_id": "par-pp-vayechi-5676-03-s01-mei-hashiloach-vayigas",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "האספו ואגידה לכם את אשר",
+      "target_work": {
+        "sefer_he": "מי השילוח",
+        "author_he": "רבי מרדכי יוסף ליינר מאיזביצא",
+        "intellectual_stream": "izhbitz_radzin_lublin",
+        "stream_label_he": "איזביצא–ראדזין–לובלין",
+        "reliability": "primary",
+        "court_id": "izbica"
+      },
+      "display_ref_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה",
+      "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+      "sefaria_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
+      "relationship_type": "dialectical_contrast",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "פלוגתא רעיונית בבית המדרש הפולני: בעוד מי השילוח מעמיד את יהודה על פריצת הגדר החיצוני מתוך בטחון מוחלט בעומק רצון ה׳, השם משמואל מדגיש שהחיבור השלם בין יהודה ליוסף נעשה דווקא בתוך גדרי ההלכה והעבודה המסודרת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5676-03-s01-mei-hashiloach-vayigas",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב."
+      },
+      "guiding_question_he": "במה נבדלת תפיסת השם משמואל ביחס שבין יהודה ליוסף מדרכו הרדיקלית של בעל מי השילוח מאיזביצא?",
+      "one_line_note_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
+      "shared_kushya_he": "מהו שורש המחלוקת והחיבור שבין מדת יהודה למדת יוסף בהתגלות הגאולה?",
+      "divergent_terutz_he": "מי השילוח מעמיד את יהודה מעבר לגדר ההלכה הגלוי, ואילו השם משמואל מחבר את התעוררות הלב של יהודה לתוך המסגרת ההלכתית של יוסף.",
+      "disputed_phrase_he": "ויגש אליו יהודה",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-c7f13c32c9"
+    },
+    {
+      "parallel_id": "par-pp-vayechi-5676-03-s03-torah-or-terumah-80a-s",
+      "tier": "iyun",
+      "seg_index": 3,
+      "dibur_hamatchil_he": "והנה יעקב אמר האספו ואגידה",
+      "target_work": {
+        "sefer_he": "תורה אור",
+        "author_he": "רבי שניאור זלמן מלאדי (בעל התניא)",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית",
+        "reliability": "primary",
+        "court_id": "chabad"
+      },
+      "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
+      "sefaria_ref": "Torah Or, Terumah 80a",
+      "sefaria_url": "https://www.sefaria.org/Torah_Or",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל אחר כך החפץ לרשותו.",
+      "relationship_type": "halachic_bridge",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "beshtian_chabad_general",
+      "scope": "segment",
+      "footnote_he": "בעל התניא בתורה אור מבאר את עליית בירורי ששת ימי המעשה לקדושת השבת על פי משל הלכתי מדיני קניין כסף: ירידת הכוחות לברר ניצוצות בחול היא נתינת הדמים שעל ידה נשלם הקניין בשבת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5676-03-s03-torah-or-terumah-80a-s",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
+      },
+      "guiding_question_he": "כיצד משמש משל קניין הכסף בתורה אור לביאור היחס בין עבודת הבירורים בימי המעשה לבין עליית השבת?",
+      "one_line_note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
+    }
+  ],
   "theme_memberships": [],
   "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vayechi-5676-03-s02-74",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 74,
+        "char_end": 79,
+        "exact_text": "וכנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 6:18",
+      "target_maamar_id": "vayechi-5676-03",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.6.18-22",
+      "target_excerpt_he": "האספו ואגידה לכם את אשר יקרא אתכם באחרית הימים, במדרש ר' סימון אמר מפלת גוג הראה להם המד\"א באחרית הימים תהי', ר' יהודה אמר בנין בהמ\"ק הראה להם המד\"א והי' באחרית הימים נכון יהי' הר בית ה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "פתיחת אסיפת יעקב וביאור ההבדל בין אסיפת הנפש לקיבוץ הגופים",
+      "target_summary_he": "פתיחת אסיפת יעקב וביאור ההבדל בין אסיפת הנפש לקיבוץ הגופים"
+    },
     {
       "self_ref_id": "sref-vayechi-5676-03-s02-det01",
       "seg_index": 2,
@@ -1984,6 +2241,47 @@
       "confidence": 0.906,
       "target_maamar_id": "vayechi-5672-04",
       "target_seg_index": 1
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayechi-5676-03-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "האספו ואגידה לכם את אשר",
+      "title_he": "פתיחת אסיפת יעקב וביאור ההבדל בין אסיפת הנפש לקיבוץ הגופים",
+      "synthesis_he": "של״ה הקדוש, פרשת ויחי, דרך חיים תוכחת מוסר אות ג׳: תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו. · אבני נזר, אורח חיים סימן תק״א: שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים. · מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה: פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
+      "steps": [
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "של״ה הקדוש, פרשת ויחי, דרך חיים תוכחת מוסר אות ג׳",
+          "sefaria_ref": "Shnei Luchot HaBrit, Torah Shebikhtav, Vayechi, Derekh Chayim 3",
+          "source_url": "https://www.sefaria.org/Shnei_Luchot_HaBrit,_Torah_Shebikhtav,_Vayechi,_Derekh_Chayim.3",
+          "excerpt_he": "האספו ואגידה לכם את אשר יקרא אתכם באחרית הימים, ביקש יעקב לגלות להם את הקץ, ועל כן אמר לשון האספו כי אי אפשר לקץ שיבא כשיש ביניכם שנאת חנם, רק צריכים אתם",
+          "note_he": "תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "אבני נזר, אורח חיים סימן תק״א",
+          "sefaria_ref": "Otzaria:אבני נזר אורח חיים#4501",
+          "source_url": "https://github.com/Sivan22/otzaria-library",
+          "excerpt_he": "בעיקר מצות נר חנוכה איש וביתו להאיר פתח הבית מבחוץ עד שתכלה רגל מן השוק, דעיקר תקנת חכמים היא המשכת האור אל מקום החושך ורשות הרבים.",
+          "note_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה",
+          "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+          "source_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
+          "excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
+          "note_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב."
+        }
+      ],
+      "sugya_dossier_id": "dos-c7f13c32c9",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת ויחי תרע\"ד אות א׳"
     }
   ]
 }

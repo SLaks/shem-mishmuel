@@ -230,7 +230,19 @@
             "yesod": 0.0418,
             "tirutz": 0.0336,
             "avodah": 0.019
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5675-02-03"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-01-s07-01",
+            "cit-vayeshev-5675-01-s07-02",
+            "cit-vayeshev-5675-01-s07-03",
+            "cit-vayeshev-5675-01-s07-04",
+            "cit-vayeshev-5675-01-s07-05",
+            "cit-iv-vayeshev-5675-02-s01-01",
+            "cit-vayeshev-5675-01-s07-06"
+          ]
         }
       ]
     },
@@ -364,7 +376,26 @@
             "yesod": 0.5125,
             "tirutz": 0.026,
             "avodah": 0.0078
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-01-s08-01",
+            "cit-vayeshev-5675-01-s08-02",
+            "cit-vayeshev-5675-01-s08-03",
+            "cit-vayeshev-5675-01-s08-05",
+            "cit-vayeshev-5675-01-s08-06"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5675-02-s02-496"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5675-02-s02-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: קושית הקדמת השבת למילה והמשלתה ליציבות יוסף שומר הברית",
+          "target_seg_index": 1
         }
       ]
     },
@@ -570,7 +601,10 @@
             "tirutz": 0.4259,
             "avodah": 0.0359
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-01-s09-01"
+          ]
         },
         {
           "step_id": "p3-m3",
@@ -634,7 +668,10 @@
             "tirutz": 0.5128,
             "avodah": 0.0645
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-01-s09-02"
+          ]
         },
         {
           "step_id": "p3-m5",
@@ -667,6 +704,17 @@
             "avodah": 0.1844
           },
           "resolves_step_id": "p3-m1"
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5675-02-s03-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
         }
       ]
     },
@@ -749,7 +797,14 @@
             "yesod": 0.0837,
             "tirutz": 0.3531,
             "avodah": 0.4967
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5675-02-04"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-01-s10-01",
+            "cit-mem-vayeshev-5675-02-s04-01"
+          ]
         }
       ]
     }
@@ -1116,7 +1171,8 @@
         }
       ],
       "angle_id": "ang-13048bf3",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s07-06",
@@ -1719,7 +1775,8 @@
         ]
       ],
       "angle_id": "ang-33d41f89",
-      "angle_label_he": "בניין קדושת השבת על יסוד התורה שבאדם"
+      "angle_label_he": "בניין קדושת השבת על יסוד התורה שבאדם",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [
@@ -1758,7 +1815,13 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Exodus,_Bo_1.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Exodus,_Bo_1.5",
-      "one_line_note_he": "השפת אמת מפרש את משל ראיית פני המטרונא בכך שהשבת היא בחינת שבעה ימים מעין עולם הבא, ורק על ידי הכללת קדושתה אפשר להעפיל "
+      "one_line_note_he": "השפת אמת מפרש את משל ראיית פני המטרונא בכך שהשבת היא בחינת שבעה ימים מעין עולם הבא, ורק על ידי הכללת קדושתה אפשר להעפיל ",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5675-02-04",
@@ -1794,7 +1857,13 @@
       "source_license_url": "https://www.sefaria.org/Turei_Zahav_on_Shulchan_Arukh,_Yoreh_De'ah_265.13",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Turei_Zahav_on_Shulchan_Arukh,_Yoreh_De'ah_265.13",
-      "one_line_note_he": "קישור הט\"ז בהלכות מילה בין מדרש ראיית פני המטרונא בשבת לבין דברי הדרישה על ניחום התינוק בליל שבת."
+      "one_line_note_he": "קישור הט\"ז בהלכות מילה בין מדרש ראיית פני המטרונא בשבת לבין דברי הדרישה על ניחום התינוק בליל שבת.",
+      "scope": "segment",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -1821,6 +1890,67 @@
           "source_he": "קושית הקדמת השבת למילה והמשלתה ליציבות יוסף שומר הברית",
           "target_he": "היות הנימול בעל קיום עצמי וקניית קביעות זו מן השבת",
           "seg_index": 1
+        }
+      ]
+    }
+  ],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vayeshev-5675-02-s02-496",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 496,
+        "char_end": 500,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 5:7",
+      "target_maamar_id": "vayeshev-5675-02",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.5.7-10",
+      "target_excerpt_he": "במדרש שמילה לשמונה כדי שיעבור עליו שבת אחת שאי אפשר לשמונה ימים בלי שבת, משל למלך וכו' עד שיראה פני מטרונה תחילה, יש לפרש דהנה ברית מתרגם קיימא והיינו שעומד לעולם בלי השתנות וכמ\"ש ביוסף",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.817,
+      "target_step_he": "קושית הקדמת השבת למילה והמשלתה ליציבות יוסף שומר הברית",
+      "target_summary_he": "קושית הקדמת השבת למילה והמשלתה ליציבות יוסף שומר הברית"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5675-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "במדרש שמילה לשמונה כדי שיעבור",
+      "title_he": "קושית הקדמת השבת למילה והמשלתה ליציבות יוסף שומר הברית",
+      "synthesis_he": "בראשית רבה פ״ד:י׳: קושית הקדמת השבת למילה והמשלתה ליציבות יוסף שומר הברית · עץ יוסף: המפרש מראה כיצד התנא קמא דורש סוף הפסוק על קיום אלומתו בעוד רבי לוי ורבי אחא דורשים רישא או כל · שפת אמת, שמות, בא תרל\"א: השפת אמת מפרש את משל ראיית פני המטרונא בכך שהשבת היא בחינת שבעה ימים מעין עולם הבא, ורק על ידי",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה פ״ד:י׳",
+          "sefaria_ref": "Bereshit Rabbah 84:10",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_84.10",
+          "excerpt_he": "...אֹמֵר. (בראשית לז, ז): וְהִנֵּה אֲנַחְנוּ מְאַלְּמִים אֲלֻמִּים, אַתֶּם כּוֹנְסִין פֵּרוֹת, וַאֲנִי כּוֹנֵס פֵּרוֹת, שֶׁלָּכֶם רְקֵיבִים וְשֶׁלִּי",
+          "note_he": "קושית הקדמת השבת למילה והמשלתה ליציבות יוסף שומר הברית"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף",
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 84:10:2",
+          "excerpt_he": "והנה אנחנו מאלמים אלומים וגו' והנה קמה אלומתי וגם נצבה אתם כונסים פירות ואני כונס פירות. שלכם רקובים ושלי עומדים. ר' לוי ור' אחא כו'. כצ\"ל",
+          "note_he": "המפרש מראה כיצד התנא קמא דורש סוף הפסוק על קיום אלומתו בעוד רבי לוי ורבי אחא דורשים רישא או כל הפסוק"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "שפת אמת, שמות, בא תרל\"א",
+          "sefaria_ref": "Sefat Emet, Exodus, Bo 1:5",
+          "source_url": "https://www.sefaria.org/Sefat_Emet%2C_Exodus%2C_Bo_1.5",
+          "excerpt_he": "במדרש אדם ובהמה כו' ובן שמונת ימים ימול. שיראה פני מטרונא תחילה כו'. דכ' תן חלק לשבעה וגם לשמונה במד' [תזריע וקהלת] לשבעה ז' ימי בראשית. לשמונה ח' ימי מילה",
+          "note_he": "השפת אמת מפרש את משל ראיית פני המטרונא בכך שהשבת היא בחינת שבעה ימים מעין עולם הבא, ורק על ידי הכללת קדושתה אפשר להעפיל"
         }
       ]
     }

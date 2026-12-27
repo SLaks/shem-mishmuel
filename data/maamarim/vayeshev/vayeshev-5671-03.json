@@ -318,7 +318,20 @@
             "yesod": 0.0915,
             "tirutz": 0.0308,
             "avodah": 0.0189
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5671-03-01",
+            "par-vayeshev-5671-03-02",
+            "par-vayeshev-5671-03-03",
+            "par-vayeshev-5671-03-04"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5671-01-s05-01",
+            "cit-vayeshev-5671-01-s05-02",
+            "cit-vayeshev-5671-01-s05-03",
+            "cit-vayeshev-5671-01-s05-04",
+            "cit-vayeshev-5671-01-s05-05"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -350,7 +363,13 @@
             "tirutz": 0.3417,
             "avodah": 0.0099
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5671-01-s05-06",
+            "cit-vayeshev-5671-01-s05-07",
+            "cit-cue-vayeshev-5671-03-s01-094",
+            "cit-vayeshev-5671-01-s05-09"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -382,7 +401,11 @@
             "tirutz": 0.6776,
             "avodah": 0.1441
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5671-01-s05-11",
+            "cit-vayeshev-5671-01-s05-10"
+          ]
         }
       ]
     }
@@ -437,7 +460,7 @@
       "source_license_url": "https://www.sefaria.org/Ramban_on_Exodus_12.42.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Exodus_12.42.1",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s05-02",
@@ -488,7 +511,7 @@
       "source_license_url": "https://www.sefaria.org/Ramban_on_Leviticus_20.5.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Leviticus_20.5.1",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s05-03",
@@ -1088,7 +1111,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Mishpatim_12.6-14",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Mishpatim_12.6-14",
-      "guiding_question_he": "כיצד מתבהרת ההבחנה בין שעבוד הגוף לגלות הנפש שבמאמרנו לאור הקבלת המקורות בפרשת משפטים?"
+      "guiding_question_he": "כיצד מתבהרת ההבחנה בין שעבוד הגוף לגלות הנפש שבמאמרנו לאור הקבלת המקורות בפרשת משפטים?",
+      "scope": "segment",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5671-03-02",
@@ -1125,7 +1155,13 @@
       "source_license_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Exodus_5.22.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Exodus_5.22.1",
-      "guiding_question_he": "כיצד מאירה הבחנת באר מים חיים בין שיעבוד מצרים לטומאת ערות הארץ את כפילות הגלויות בשם משמואל?"
+      "guiding_question_he": "כיצד מאירה הבחנת באר מים חיים בין שיעבוד מצרים לטומאת ערות הארץ את כפילות הגלויות בשם משמואל?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5671-03-03",
@@ -1161,7 +1197,13 @@
       "source_license_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Vayeshev_15.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Vayeshev_15.3",
-      "one_line_note_he": "ראו במדרש תנחומא את משל הפרה והבן שנמשך לפניה שהמהר\"ל והשם משמואל מסתמכים עליו."
+      "one_line_note_he": "ראו במדרש תנחומא את משל הפרה והבן שנמשך לפניה שהמהר\"ל והשם משמואל מסתמכים עליו.",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "chazal_piyyut_midrash",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5671-03-04",
@@ -1199,8 +1241,63 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_2.12-14",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_2.12-14",
-      "one_line_note_he": "עיינו בשם משמואל וישב תרע\"ב המיישב קושיה זו מתוך הקדמת הקנאה והשנאה למכירה עצמה."
+      "one_line_note_he": "עיינו בשם משמואל וישב תרע\"ב המיישב קושיה זו מתוך הקדמת הקנאה והשנאה למכירה עצמה.",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5671-03-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "איתא במהר\"ל בגבורות פ\"ט די\"א",
+      "title_he": "ישוב קושית המהר\"ל בגבורות ה׳ על זיקת מכירת יוסף למצרים",
+      "synthesis_he": "מדרש תנחומא (בובר), וישב ט״ו:ג׳: ראו במדרש תנחומא את משל הפרה והבן שנמשך לפניה שהמהר\"ל והשם משמואל מסתמכים עליו. · באר מים חיים, שמות ה׳:כ״ב:א׳: היסוד של השם משמואל מבדיל בין עצם השעבוד החיצוני שנקבע מראש לבין הטמעות הנפש בכור מצרים שנולדה · שם משמואל, וישב תרע\"ב: עיינו בשם משמואל וישב תרע\"ב המיישב קושיה זו מתוך הקדמת הקנאה והשנאה למכירה עצמה. · שם משמואל, משפטים תר\"פ: כאן פותח השם משמואל בקושיית המהר\"ל ומכריע שהגלות הגופנית נגזרה מברית בין הבתרים בעוד גלות הנפש",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "מדרש תנחומא (בובר), וישב ט״ו:ג׳",
+          "sefaria_ref": "Midrash Tanchuma Buber, Vayeshev 15:3",
+          "source_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Vayeshev_15.3",
+          "excerpt_he": "ויוסף הורד מצרימה. הורד השבט למצרים, למה הדבר דומה, לפרה שהיו מבקשים להכניסה למקולין, ולא היתה מבקשת ליכנס, מה עשו, נטלו בנה (לבית המזבח) והכניסוהו למקולין",
+          "note_he": "ראו במדרש תנחומא את משל הפרה והבן שנמשך לפניה שהמהר\"ל והשם משמואל מסתמכים עליו."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "באר מים חיים, שמות ה׳:כ״ב:א׳",
+          "sefaria_ref": "Be'er Mayim Chaim, Exodus 5:22:1",
+          "source_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Exodus_5.22.1",
+          "excerpt_he": "...ואמנם הנה כבר כתבנו למעלה אשר שני דברים היו בגאולתן של ישראל, אחד גוף הגאולה וההצלה מעוני מצרים ומרוב עבודה וזה זכו ישראל מעצמם על דבר השיעבוד הקשה שהיה",
+          "note_he": "היסוד של השם משמואל מבדיל בין עצם השעבוד החיצוני שנקבע מראש לבין הטמעות הנפש בכור מצרים שנולדה מפגם מדת היסוד במכירת יוסף. בבאר מים חיים בפרשת שמות מופיעה הבחנה מקבילה"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, וישב תרע\"ב",
+          "sefaria_ref": "Shem MiShmuel, Vayeshev 2:12-14",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayeshev_2.12-14",
+          "excerpt_he": "...שנאה שזה מעשה עשו ובטבע ישראל אינו כן, וא\"כ השבטים שנענשו על מכירת יוסף הי' עיקר העונש על הקנאה והשנאה שקדום, כי המכירה כמעט היתה בהכרח, מה גם לפי דברי",
+          "note_he": "עיינו בשם משמואל וישב תרע\"ב המיישב קושיה זו מתוך הקדמת הקנאה והשנאה למכירה עצמה."
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, משפטים תר\"פ",
+          "sefaria_ref": "Shem MiShmuel, Mishpatim 12:6-14",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Mishpatim_12.6-14",
+          "excerpt_he": "...ז\"ל הקשה עליהם שהרי גזירת בין הבתרים קדומה, וכל ענין המכירה היתה סיבה כדי שתתקיים הגזירה, וכבמדרש יישלחהו מעמק חברון מעצה העמוקה של אותו צדיק הקבור",
+          "note_he": "כאן פותח השם משמואל בקושיית המהר\"ל ומכריע שהגלות הגופנית נגזרה מברית בין הבתרים בעוד גלות הנפש במצרים נגרמה ממכירת יוסף. בפרשת משפטים חוזר המחבר על אותה סוגיה ממש, מעמיד"
+        }
+      ]
+    }
+  ]
 }

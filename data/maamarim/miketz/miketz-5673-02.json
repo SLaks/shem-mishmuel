@@ -426,7 +426,15 @@
             "yesod": 0.0654,
             "tirutz": 0.1012,
             "avodah": 0.0246
-          }
+          },
+          "linked_citation_ids": [
+            "cit-miketz-5673-02-01",
+            "cit-miketz-5673-02-02",
+            "cit-cue-miketz-5673-02-s01-085",
+            "cit-miketz-5673-02-03",
+            "cit-cue-miketz-5673-02-s01-086",
+            "cit-cue-miketz-5673-02-s01-087"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -458,7 +466,16 @@
             "tirutz": 0.6193,
             "avodah": 0.0081
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-miketz-5673-02-01",
+            "par-miketz-5673-02-02",
+            "par-miketz-5673-02-03"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-miketz-5673-02-s01-01",
+            "cit-miketz-5673-02-05"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -490,7 +507,10 @@
             "tirutz": 0.8051,
             "avodah": 0.081
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5673-02-s01-02"
+          ]
         }
       ]
     }
@@ -1112,7 +1132,13 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Otzaria Library (via Dicta Library)",
       "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%A9%D7%95%D7%AA/%D7%90%D7%97%D7%A8%D7%95%D7%A0%D7%99%D7%9D/%D7%90%D7%91%D7%A0%D7%99%20%D7%A0%D7%96%D7%A8/%D7%90%D7%91%D7%A0%D7%99%20%D7%A0%D7%96%D7%A8%20%D7%90%D7%95%D7%A8%D7%97%20%D7%97%D7%99%D7%99%D7%9D.txt",
-      "guiding_question_he": "מדוע הקשה האבני נזר על פירש״י שחשש לפשיעה, וכיצד בירר את יסוד קושיית התוספות על רבא?"
+      "guiding_question_he": "מדוע הקשה האבני נזר על פירש״י שחשש לפשיעה, וכיצד בירר את יסוד קושיית התוספות על רבא?",
+      "scope": "segment",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ]
     },
     {
       "parallel_id": "par-miketz-5673-02-02",
@@ -1152,7 +1178,14 @@
         "Shabbat 21a 12",
         "Tosafot on Shabbat 21a:12:1"
       ],
-      "guiding_question_he": "כיצד משנה המחלוקת בין רש״י לתוספות בהבנת החשש על שבת את עצם קושיית התוספות?"
+      "guiding_question_he": "כיצד משנה המחלוקת בין רש״י לתוספות בהבנת החשש על שבת את עצם קושיית התוספות?",
+      "scope": "source",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Shabbat 21a 12",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ]
     },
     {
       "parallel_id": "par-miketz-5673-02-03",
@@ -1192,7 +1225,14 @@
         "Shabbat 21a 12",
         "Tosafot on Shabbat 21a:12:1"
       ],
-      "one_line_note_he": "תירוץ המהרש״א על תוספות שלשון רבא דן בעיקר בגדר חנוכה ולא באיסור שבת"
+      "one_line_note_he": "תירוץ המהרש״א על תוספות שלשון רבא דן בעיקר בגדר חנוכה ולא באיסור שבת",
+      "scope": "source",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Shabbat 21a 12",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -1207,6 +1247,45 @@
           "target_he": "המהרש״א מיישב את קושיית התוספות על רבא באמצעות הפרדה בין גדר מצוות חנוכה לאיסורי שבת.",
           "seg_index": 1,
           "anchor_text_he": "דיני חנוכה מול דין שבת"
+        }
+      ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5673-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "א\"ר הונא פתילות ושמנים וכו'",
+      "title_he": "ביאור שיטת רבא ורב בנר חנוכה מצד שמירת השבת והימנעות מפשיעה",
+      "synthesis_he": "פני יהושע על שבת כ״א ע״א:י׳: הפני יהושע מבחין בין חשש פשיעה שבפירש״י לחשש שכחה שבתוספות, הבחנה המאירה את יישובו של השם · חדושי הלכות מהרש\"א על שבת כ״א ע״א:ג׳: תירוץ המהרש״א על תוספות שלשון רבא דן בעיקר בגדר חנוכה ולא באיסור שבת · אבני נזר, יב: באבני נזר נשאלת הקושיא מדוע לחשוד בפשיעה במצווה חביבה, והשם משמואל ממשיך קו זה ומסביר את הגנת",
+      "steps": [
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "פני יהושע על שבת כ״א ע״א:י׳",
+          "sefaria_ref": "Penei Yehoshua on Shabbat 21a:10",
+          "source_url": "https://www.sefaria.org/Penei_Yehoshua_on_Shabbat_21a.10",
+          "excerpt_he": "והנראה מזה דהתוספות לא נחתו לפרש כפירש\"י דטעמא משום שמא יפשע אלא משום שמא ישכח והיינו דקשיא להו דכ\"ש דבשבת יש לחוש טפי דע\"כ לא ידליק אלא דלפ\"ז לא משני התוס",
+          "note_he": "הפני יהושע מבחין בין חשש פשיעה שבפירש״י לחשש שכחה שבתוספות, הבחנה המאירה את יישובו של השם משמואל."
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "חדושי הלכות מהרש\"א על שבת כ״א ע״א:ג׳",
+          "sefaria_ref": "Chidushei Halachot on Shabbat 21a:3",
+          "source_url": "https://www.sefaria.org/Chidushei_Halachot_on_Shabbat_21a.3",
+          "excerpt_he": "בד\"ה ומותר להשתמש כו' לא המ\"ל מדליקין סתם דה\"א דוקא בחול אבל בשבת אין מדליקין כו' עכ\"ל ויש לדקדק דלעיל נמי לרב הונא אימא דלא המ\"ל סתם אין מדליקין דה\"א דוקא",
+          "note_he": "תירוץ המהרש״א על תוספות שלשון רבא דן בעיקר בגדר חנוכה ולא באיסור שבת"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "אבני נזר, יב",
+          "sefaria_ref": "Otzaria:אבני נזר אורח חיים#4506",
+          "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%A9%D7%95%D7%AA/%D7%90%D7%97%D7%A8%D7%95%D7%A0%D7%99%D7%9D/%D7%90%D7%91%D7%A0%D7%99%20%D7%A0%D7%96%D7%A8/%D7%90%D7%91%D7%A0%D7%99%20%D7%A0%D7%96%D7%A8%20%D7%90%D7%95%D7%A8%D7%97%20%D7%97%D7%99%D7%99%D7%9D.txt",
+          "excerpt_he": "שבת (דף כ\"א.) אמר רב הונא פתילות ושמנים שאמרו חכמים אין מדליקין בהן בשבת אין מדליקין בהן בחנוכה בין בשבת בין בחול אמר רבא מאי טעמא דרב הונא קסבר כבתה זקוק",
+          "note_he": "באבני נזר נשאלת הקושיא מדוע לחשוד בפשיעה במצווה חביבה, והשם משמואל ממשיך קו זה ומסביר את הגנת השבת."
         }
       ]
     }

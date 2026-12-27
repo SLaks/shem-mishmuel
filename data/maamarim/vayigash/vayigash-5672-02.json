@@ -321,7 +321,20 @@
             "yesod": 0.0406,
             "tirutz": 0.0787,
             "avodah": 0.0173
-          }
+          },
+          "linked_parallel_ids": [
+            "par-pp-vayigash-5672-02-s01-pri-tzaddik-vayigash-1"
+          ],
+          "linked_citation_ids": [
+            "cit-vayigash-5672-02-02",
+            "cit-vayigash-5672-02-03"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayigash-5672-02-s01-det01"
+          ],
+          "sugya_dossier_ids": [
+            "dos-9e496b1599"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -384,7 +397,19 @@
             "tirutz": 0.4311,
             "avodah": 0.0297
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_parallel_ids": [
+            "par-vayigash-5672-02-05",
+            "par-vayigash-5672-02-06"
+          ],
+          "linked_citation_ids": [
+            "cit-cue-vayigash-5672-02-s01-373",
+            "cit-iv-vayigash-5672-02-s01-01",
+            "cit-mem-vayigash-5672-02-s01-02"
+          ],
+          "sugya_dossier_ids": [
+            "dos-9e496b1599"
+          ]
         },
         {
           "step_id": "p1-m4",
@@ -416,7 +441,21 @@
             "tirutz": 0.869,
             "avodah": 0.0753
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayigash-5672-02-04"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5672-02-s01-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "נודע (שמחה)",
+          "explanation_he": "חיות נפשית והתרחבות הלב הנובעת מן הידיעה שהאדם קשור לבוראו ולתכלית עמוקה; תנאי יסודי להשראת השכינה.",
+          "root_ref": "Shabbat 30b",
+          "root_display_he": "שבת ל ע״ב",
+          "musag_id": "simchah"
         }
       ]
     }
@@ -487,7 +526,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "הוצאת הזרים בעת התוודעות יוסף",
           "one_line_note_he": "הכתב והקבלה מביא את מחלוקת הרמב\"ן והאברבנאל מדוע לא יכול יוסף להתאפק והוציא כל איש מעליו בהתודעו אל אחיו.",
-          "excerpt_he": "להתאפק. היו שם מבית פרעה ומן המצריים אנשים רבים וחלו פניו למחול לבנימין, כי נכמרו רחמם על תחנוני יהודה ולא יכול יוסף להתחזק לכולם, לכן קרא לעבדיו הוציאו כל איש נכרי מעלי כי אדבר עמהם (רמב\"ן), ורי\"א השיב עליו לא יעלה על הדעת שלא התודע יוסף אל אחיו רק מפני שהמצריים יחלו פניו, כי כבר השלים להעניש את אחיו מדה כנגד מדה."
+          "excerpt_he": "להתאפק. היו שם מבית פרעה ומן המצריים אנשים רבים וחלו פניו למחול לבנימין, כי נכמרו רחמם על תחנוני יהודה ולא יכול יוסף להתחזק לכולם, לכן קרא לעבדיו הוציאו כל איש נכרי מעלי כי אדבר עמהם (רמב\"ן), ורי\"א השיב עליו לא יעלה על הדעת שלא התודע יוסף אל אחיו רק מפני שהמצריים יחלו פניו, כי כבר השלים להעניש את אחיו מדה כנגד מדה.",
+          "stance": "agrees"
         },
         {
           "sefaria_ref": "Malbim on Genesis 45:1:1",
@@ -496,7 +536,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "פירוש ולא עמד איש אתו",
           "one_line_note_he": "המלבי״ם מפרש את משמעות המאמר המוסגר ולא עמד איש אתו בהתוודע יוסף אל אחיו.",
-          "excerpt_he": "ולא יכל יוסף להתאפק. מ\"ש ולא עמד איש אתו הוא מאמר מוסגר, ופי' הכתוב בעת שקרא יוסף הוציאו כל איש מעלי [שעי\"כ לא עמד איש אתו בהתודע יוסף אל אחיו] לא יכול יוסף להתאפק מלבכות ויתן את קולו בבכי, ר\"ל קול זה שקרא הוציאו כל איש מעלי קרא בבכי מפני שלא יכול להתאפק מלבכות, ולכן הגם שלא עמד איש אתו בהתודעו אל אחיו בכ\"ז וישמעו"
+          "excerpt_he": "ולא יכל יוסף להתאפק. מ\"ש ולא עמד איש אתו הוא מאמר מוסגר, ופי' הכתוב בעת שקרא יוסף הוציאו כל איש מעלי [שעי\"כ לא עמד איש אתו בהתודע יוסף אל אחיו] לא יכול יוסף להתאפק מלבכות ויתן את קולו בבכי, ר\"ל קול זה שקרא הוציאו כל איש מעלי קרא בבכי מפני שלא יכול להתאפק מלבכות, ולכן הגם שלא עמד איש אתו בהתודעו אל אחיו בכ\"ז וישמעו",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -814,7 +855,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "ציווי המלאכים לשמירת האדם בדרכיו",
           "one_line_note_he": "המלבים מפרש שהמלאכים מוזהרים לשאת את הצדיק על כפים לשמרו מכל נזק.",
-          "excerpt_he": "(יא-יב) כי, יאמר הגם שמלאכיו אשר יצוה ה' לך ויזהירם לשמרך בכל דרכיך הם על כפים ישאונך ולא יניחו אותך לעבור על הארץ ברגליך, כי ייראו פן תגוף באבן רגלך אף נגיפה קלה, והם מוזהרים על שמירתך ולכן ישאו אותך על כפים בל תקרב אל דבר מזיק כלל:"
+          "excerpt_he": "(יא-יב) כי, יאמר הגם שמלאכיו אשר יצוה ה' לך ויזהירם לשמרך בכל דרכיך הם על כפים ישאונך ולא יניחו אותך לעבור על הארץ ברגליך, כי ייראו פן תגוף באבן רגלך אף נגיפה קלה, והם מוזהרים על שמירתך ולכן ישאו אותך על כפים בל תקרב אל דבר מזיק כלל:",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "remez"
@@ -859,7 +901,15 @@
       "shared_anchors": [
         "Psalms 91:11"
       ],
-      "guiding_question_he": "מדוע נזקק האדם לעזרת המלאכים אם פנימיותו נעלה מהם?"
+      "guiding_question_he": "מדוע נזקק האדם לעזרת המלאכים אם פנימיותו נעלה מהם?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Psalms 91:11",
+      "blueprint_step_ids": [
+        "p1-m3"
+      ],
+      "sugya_dossier_id": "dos-9e496b1599"
     },
     {
       "parallel_id": "par-vayigash-5672-02-06",
@@ -899,7 +949,58 @@
         "Psalms 91",
         "Psalms 91:11"
       ],
-      "one_line_note_he": "דרשת שמות רבה על נתינת מלאך שומר כנגד כל מצוה שעושה האדם"
+      "one_line_note_he": "דרשת שמות רבה על נתינת מלאך שומר כנגד כל מצוה שעושה האדם",
+      "scope": "source",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "chazal_piyyut_midrash",
+      "canonical_source_ref": "Psalms 91",
+      "blueprint_step_ids": [
+        "p1-m3"
+      ],
+      "sugya_dossier_id": "dos-9e496b1599"
+    },
+    {
+      "parallel_id": "par-pp-vayigash-5672-02-s01-pri-tzaddik-vayigash-1",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "ולא עמד איש אתו בהתודע",
+      "target_work": {
+        "sefer_he": "פרי צדיק",
+        "author_he": "רבי צדוק הכהן מלובלין",
+        "intellectual_stream": "izhbitz_radzin_lublin",
+        "stream_label_he": "איזביצא–ראדזין–לובלין",
+        "reliability": "primary",
+        "court_id": "lublin_kozhnitz"
+      },
+      "display_ref_he": "פרי צדיק, בראשית, ויגש אות י״ג",
+      "sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
+      "sefaria_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "וירא יוסף את אחיו ויכירם ויתנכר אליהם, יש לומר שמפני שעלה על דעתו פן יכירוהו אחיו שהיו קדושי עליון על ידי הזיו מאור פניו שלו, ועל זה התגבר שהטמין והסתיר את המאור פנים שלו בקרבו שלא יכירוהו.",
+      "relationship_type": "parallel_synthesis",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "רבי צדוק הכהן מלובלין מבאר ש'ויתנכר אליהם' היינו פעולה פנימית של הטמנת זיו הקדושה שבעצם פניו, כי לפני אחים קדושי עליון נדרשה התגברות מיוחדת להעלים את מאור צדקתו.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayigash-5672-02-s01-pri-tzaddik-vayigash-1",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון."
+      },
+      "guiding_question_he": "מהו פירוש 'ויתנכר אליהם' לפי הפרי צדיק ומדוע נצרכה התגברות להסתיר את מאור פניו?",
+      "one_line_note_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-9e496b1599"
     }
   ],
   "theme_memberships": [],
@@ -921,6 +1022,64 @@
       "confidence": 0.85,
       "target_maamar_id": "miketz-5672-04",
       "target_seg_index": 2
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayigash-5672-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "ולא עמד איש אתו בהתודע",
+      "title_he": "ביטול המחיצה בשבת ופרידה מן המלאכים המלווים בדרכי החול",
+      "synthesis_he": "בראשית מ״ה:א׳: טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות · שמות רבה ל״ב:ו׳: דרשת שמות רבה על נתינת מלאך שומר כנגד כל מצוה שעושה האדם · הכתב והקבלה, בראשית מ״ה:א׳:א׳: הכתב והקבלה מביא את מחלוקת הרמב\"ן והאברבנאל מדוע לא יכול יוסף להתאפק והוציא כל איש מעליו · שפת אמת, בראשית, וישלח תר\"מ: השפת אמת מבאר כי חיצוניות האדם המפסקת מצריכה סיוע מהמלאכים הנולדים מן המצוות עד שיתעלה למעלה",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית מ״ה:א׳",
+          "sefaria_ref": "Genesis 45:1",
+          "source_url": "https://www.sefaria.org/Genesis_45.1",
+          "excerpt_he": "וְלֹֽא־יָכֹ֨ל יוֹסֵ֜ף לְהִתְאַפֵּ֗ק לְכֹ֤ל הַנִּצָּבִים֙ עָלָ֔יו וַיִּקְרָ֕א הוֹצִ֥יאוּ כׇל־אִ֖ישׁ מֵעָלָ֑י וְלֹא־עָ֤מַד אִישׁ֙ אִתּ֔וֹ בְּהִתְוַדַּ֥ע",
+          "note_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות"
+        },
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "שמות רבה ל״ב:ו׳",
+          "sefaria_ref": "Shemot Rabbah 32:6",
+          "source_url": "https://www.sefaria.org/Shemot_Rabbah_32.6",
+          "excerpt_he": "דָּבָר אַחֵר, הִנֵּה אָנֹכִי שׁוֹלֵחַ מַלְאָךְ, הֲדָא הוּא דִּכְתִיב (תהלים לד, ח): חֹנֶה מַלְאַךְ ה' סָבִיב לִירֵאָיו וַיְחַלְּצֵם, עוֹשֶׂה אָדָם מִצְוָה",
+          "note_he": "דרשת שמות רבה על נתינת מלאך שומר כנגד כל מצוה שעושה האדם"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "הכתב והקבלה, בראשית מ״ה:א׳:א׳",
+          "sefaria_ref": "HaKtav VeHaKabalah, Genesis 45:1:1",
+          "source_url": "https://www.sefaria.org/HaKtav_VeHaKabalah%2C_Genesis_45.1.1",
+          "excerpt_he": "להתאפק. היו שם מבית פרעה ומן המצריים אנשים רבים וחלו פניו למחול לבנימין, כי נכמרו רחמם על תחנוני יהודה ולא יכול יוסף להתחזק לכולם, לכן קרא",
+          "note_he": "הכתב והקבלה מביא את מחלוקת הרמב\"ן והאברבנאל מדוע לא יכול יוסף להתאפק והוציא כל איש מעליו בהתודעו אל אחיו."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, וישלח תר\"מ",
+          "sefaria_ref": "Sefat Emet, Genesis, Vayishlach 10:4",
+          "source_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayishlach_10.4",
+          "excerpt_he": "ובפסוק וישלח יעקב מלאכים ברש\"י מלאכים ממש. דכתיב אשר לקחתי כו' בחרבי ובקשתי בצלותי ובבעותי. הענין הוא ע\"י התלהבות האדם בתורה ועבודה. בזה משלח חיצי אש",
+          "note_he": "השפת אמת מבאר כי חיצוניות האדם המפסקת מצריכה סיוע מהמלאכים הנולדים מן המצוות עד שיתעלה למעלה מהם."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "פרי צדיק, בראשית, ויגש אות י״ג",
+          "sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
+          "source_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
+          "excerpt_he": "וירא יוסף את אחיו ויכירם ויתנכר אליהם, יש לומר שמפני שעלה על דעתו פן יכירוהו אחיו שהיו קדושי עליון על ידי הזיו מאור פניו שלו, ועל זה התגבר שהטמין והסתיר את",
+          "note_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון."
+        }
+      ],
+      "sugya_dossier_id": "dos-9e496b1599"
     }
   ]
 }

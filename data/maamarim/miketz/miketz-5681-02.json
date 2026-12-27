@@ -218,7 +218,22 @@
             "yesod": 0.0155,
             "tirutz": 0.0169,
             "avodah": 0.0062
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5681-02-02",
+            "par-miketz-5681-02-03",
+            "par-miketz-5681-02-05"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5681-02-01",
+            "cit-miketz-5681-02-03",
+            "cit-vag-miketz-5681-02-01-040",
+            "cit-miketz-5681-02-04",
+            "cit-cue-miketz-5681-02-s01-284"
+          ],
+          "sugya_dossier_ids": [
+            "dos-7ff9d358ae"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -256,7 +271,10 @@
               70
             ],
             "checksum_3cons": "למה"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-miketz-5681-02-s01-286"
+          ]
         }
       ]
     },
@@ -423,7 +441,12 @@
             "tirutz": 0.0814,
             "avodah": 0.0051
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5681-02-s02-03",
+            "cit-mem-miketz-5681-02-s02-01",
+            "cit-mem-miketz-5681-02-s02-02"
+          ]
         }
       ]
     },
@@ -568,13 +591,30 @@
           },
           "role_marginals": {
             "opening": 0.0005,
-            "kushya": 0.0168,
+            "kushya": 0.0169,
             "mashal": 0.0403,
-            "yesod": 0.2763,
+            "yesod": 0.2762,
             "tirutz": 0.6336,
             "avodah": 0.0325
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5681-02-s03-01",
+            "cit-cue-miketz-5681-02-s03-287",
+            "cit-cue-miketz-5681-02-s03-288"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5681-02-s03-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5681-02-s03-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: יסוד תלות שמירת השבת בשלמות הבריאה ובחיבור שנים עשר השבטים",
+          "target_seg_index": 2
         }
       ]
     },
@@ -645,13 +685,16 @@
           },
           "role_marginals": {
             "opening": 0.0006,
-            "kushya": 0.0116,
-            "mashal": 0.0121,
-            "yesod": 0.0237,
-            "tirutz": 0.8558,
-            "avodah": 0.0961
+            "kushya": 0.013,
+            "mashal": 0.0131,
+            "yesod": 0.0241,
+            "tirutz": 0.8536,
+            "avodah": 0.0956
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5681-02-s04-01"
+          ]
         }
       ]
     },
@@ -725,13 +768,31 @@
             "checksum_3cons": "ולפ"
           },
           "role_marginals": {
-            "opening": 0.0036,
-            "kushya": 0.0342,
-            "mashal": 0.0259,
-            "yesod": 0.0363,
-            "tirutz": 0.3321,
-            "avodah": 0.5679
-          }
+            "opening": 0.0034,
+            "kushya": 0.033,
+            "mashal": 0.025,
+            "yesod": 0.0705,
+            "tirutz": 0.3203,
+            "avodah": 0.5478
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5681-02-04"
+          ],
+          "linked_citation_ids": [
+            "cit-cue-miketz-5681-02-s05-289"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5681-02-s05-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5681-02-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: הטעם שנמנעו מן היין בהיעדר עליית העולמות ושלמות הבריאה",
+          "target_seg_index": 3
         }
       ]
     }
@@ -1698,7 +1759,15 @@
       "shared_anchors": [
         "Genesis 33:18"
       ],
-      "guiding_question_he": "מהו היסוד הקושר את שמירת תחומי שבת אצל יעקב לשלמות העולם בחידושי הרי״ם?"
+      "guiding_question_he": "מהו היסוד הקושר את שמירת תחומי שבת אצל יעקב לשלמות העולם בחידושי הרי״ם?",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Genesis 33:18",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-7ff9d358ae"
     },
     {
       "parallel_id": "par-miketz-5681-02-03",
@@ -1738,7 +1807,15 @@
       "shared_anchors": [
         "Genesis 33:18"
       ],
-      "guiding_question_he": "מדוע נכתבה שמירת השבת במפורש אצל יעקב ולא אצל אברהם לפי הפרי צדיק?"
+      "guiding_question_he": "מדוע נכתבה שמירת השבת במפורש אצל יעקב ולא אצל אברהם לפי הפרי צדיק?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Genesis 33:18",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-7ff9d358ae"
     },
     {
       "parallel_id": "par-miketz-5681-02-04",
@@ -1778,7 +1855,14 @@
         "Bach, Orach Chaim 670",
         "Bach, Orach Chayim 670"
       ],
-      "one_line_note_he": "הטור מביא בשם מהר״ם מרוטנבורג שריבוי הסעודות בחנוכה הן סעודות רשות בלבד, ומכאן הדיון אם מחזירים על הניסים"
+      "one_line_note_he": "הטור מביא בשם מהר״ם מרוטנבורג שריבוי הסעודות בחנוכה הן סעודות רשות בלבד, ומכאן הדיון אם מחזירים על הניסים",
+      "scope": "source",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Bach, Orach Chaim 670",
+      "blueprint_step_ids": [
+        "p5-m1"
+      ]
     },
     {
       "parallel_id": "par-miketz-5681-02-05",
@@ -1818,7 +1902,15 @@
         "Genesis 43:34",
         "Rashi on Genesis 43:34:3"
       ],
-      "one_line_note_he": "דיוק השפתי חכמים בלשון הכתוב עמו שממנו למד רש״י שגם יוסף נמנע מיין עד אותו יום"
+      "one_line_note_he": "דיוק השפתי חכמים בלשון הכתוב עמו שממנו למד רש״י שגם יוסף נמנע מיין עד אותו יום",
+      "scope": "source",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Genesis 43:34",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-7ff9d358ae"
     }
   ],
   "theme_memberships": [],
@@ -1835,6 +1927,107 @@
           "anchor_text_he": "שבת חנוכה וסעודה"
         }
       ]
+    }
+  ],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-miketz-5681-02-s03-0",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 12:14",
+      "target_maamar_id": "miketz-5681-02",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.12.13-17",
+      "target_excerpt_he": "ונראה דהנה שבת היא שלימת כל הבריאה ע\"כ נמי שמירת שבת תלוי' בשלימת השומרים אותו, וע\"כ יעקב בבית לבן שעוד לא נשלמו הי\"ב שבטים ולא היתה קהילת יעקב בשלימות ע\"כ לא שמר את השבת שם, עד בואו",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.513,
+      "target_step_he": "יסוד תלות שמירת השבת בשלמות הבריאה ובחיבור שנים עשר השבטים",
+      "target_summary_he": "יסוד תלות שמירת השבת בשלמות הבריאה ובחיבור שנים עשר השבטים"
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5681-02-s05-0",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 12:15",
+      "target_maamar_id": "miketz-5681-02",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.12.13-17",
+      "target_excerpt_he": "ולפי האמור י\"ל דטעם שלא שתו יין לא הוא ולא הם עפ\"מ שהגיד כ\"ק אבי אדומו\"ר זצללה\"ה בהא דבש\"ס פסחים כוס בכל יומא מי איכא [בחוה\"מ] דבזוה\"ק דיין מעורר היצה\"ר אלא שבת ויו\"ט דאית בהו עליית",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.8,
+      "target_step_he": "הטעם שנמנעו מן היין בהיעדר עליית העולמות ושלמות הבריאה",
+      "target_summary_he": "הטעם שנמנעו מן היין בהיעדר עליית העולמות ושלמות הבריאה"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5681-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "וישתו וישכרו עמו, וברש\"י ומיום",
+      "title_he": "התמיהה בשתיית השבטים ושאלת שמירת השבת ביעקב בחוץ לארץ",
+      "synthesis_he": "רש\"י על בראשית מ״ג:ל״ד:ג׳: טעם שתיית היין בסעודת האחים עם יוסף והשאלה על הימנעות יוסף · גור אריה: המפרש דוחה את התירוץ מכבוד המלכות ומסביר שהאחים חשדו שיוסף בוחן אותם כמרגלים · שפתי חכמים, בראשית מ״ג:ל״ד:ב׳: דיוק השפתי חכמים בלשון הכתוב עמו שממנו למד רש״י שגם יוסף נמנע מיין עד אותו יום · חידושי הרי\"ם על התורה, וישלח ד׳: חידושי הרי״ם מבאר שעצירת ההתפשטות לחוץ בתחומי שבת היא שזכתה את יעקב להמשיך מדרגת עולם שלא במידה",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "רש\"י על בראשית מ״ג:ל״ד:ג׳",
+          "sefaria_ref": "Rashi on Genesis 43:34:3",
+          "source_url": "https://www.sefaria.org/Rashi_on_Genesis_43.34.3",
+          "excerpt_he": "וישכרו עמו. וּמִיּוֹם שֶׁמְּכָרוּהוּ לֹא שָׁתוּ יַיִן וְלֹא הוּא שָׁתָה יַיִן, וְאוֹתוֹ הַיּוֹם שָׁתוּ (בראשית רבה):",
+          "note_he": "טעם שתיית היין בסעודת האחים עם יוסף והשאלה על הימנעות יוסף"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "גור אריה",
+          "sefaria_ref": "Gur Aryeh on Bereishit 43:34:1",
+          "excerpt_he": "לא שתו הם יין והוא לא שתה יין. קשה דלמה שתו עכשיו – כיון שלא ידעו שיוסף הוא – למה שתו עכשיו יין, ודוחק לומר מפני כבוד המלכות של יוסף עשו זה",
+          "note_he": "המפרש דוחה את התירוץ מכבוד המלכות ומסביר שהאחים חשדו שיוסף בוחן אותם כמרגלים"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפתי חכמים, בראשית מ״ג:ל״ד:ב׳",
+          "sefaria_ref": "Siftei Chakhamim, Genesis 43:34:2",
+          "source_url": "https://www.sefaria.org/Siftei_Chakhamim%2C_Genesis_43.34.2",
+          "excerpt_he": "ולא הוא שתה. נראה דיוקו דכתיב וישכרו עמו דע\"כ לאו עמו ממש דהא כתיב וישימו לו לבדו ואי רק למידק מיניה שהם לא שתו יין עד אותו יום א\"כ וישתו וישכרו שמה היל\"ל",
+          "note_he": "דיוק השפתי חכמים בלשון הכתוב עמו שממנו למד רש״י שגם יוסף נמנע מיין עד אותו יום"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "חידושי הרי\"ם על התורה, וישלח ד׳",
+          "sefaria_ref": "Chiddushei HaRim on Torah, Vayishlach 4",
+          "source_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah%2C_Vayishlach_4",
+          "excerpt_he": "מה דאי' במד' שיעקב שמר את השבת כדכתיב ויחן את פני העיר ששמר עירובי תחומין ועי\"ז נתן לו העולם שלא במדה בזה ששמר כדכתיב אל יצא כו' ולא הניח ההתפשטות לחוץ",
+          "note_he": "חידושי הרי״ם מבאר שעצירת ההתפשטות לחוץ בתחומי שבת היא שזכתה את יעקב להמשיך מדרגת עולם שלא במידה."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "פרי צדיק, וישלח ז׳:א׳",
+          "sefaria_ref": "Peri Tzadik, Vayishlach 7:1",
+          "source_url": "https://www.sefaria.org/Peri_Tzadik,_Vayishlach_7.1",
+          "excerpt_he": "...ובודאי שאין הכונה להתפאר בזה ח\"ו רק מי שנכתב עליו בתורה מפורש הוא לאות שנקנה בו לקיום לעולמי עד מפני שהלב נעשה מזוכך בענין זה. וזה ענין שמירת שבת שנזכר",
+          "note_he": "הפרי צדיק מבאר שהכתיבה המפורשת בתורה מורה שלבו של יעקב נעשה מזוכך ונקשר בפנימיות מחשבתו בקדושת השבת."
+        }
+      ],
+      "sugya_dossier_id": "dos-7ff9d358ae"
     }
   ]
 }

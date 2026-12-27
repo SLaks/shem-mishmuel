@@ -323,13 +323,25 @@
             "checksum_3cons": "ויה"
           },
           "role_marginals": {
-            "opening": 0.1534,
-            "kushya": 0.4866,
-            "mashal": 0.0742,
-            "yesod": 0.2255,
-            "tirutz": 0.035,
-            "avodah": 0.0254
-          }
+            "opening": 0.1537,
+            "kushya": 0.4853,
+            "mashal": 0.0743,
+            "yesod": 0.2261,
+            "tirutz": 0.0351,
+            "avodah": 0.0255
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5682-01-01"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5682-01-01",
+            "cit-mem-vayechi-5682-01-s02-01",
+            "cit-vayechi-5682-01-02",
+            "cit-vayechi-5682-01-03"
+          ],
+          "sugya_dossier_ids": [
+            "dos-3928a3ec71"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -355,9 +367,9 @@
           },
           "role_marginals": {
             "opening": 0.0008,
-            "kushya": 0.0569,
+            "kushya": 0.057,
             "mashal": 0.02,
-            "yesod": 0.9045,
+            "yesod": 0.9044,
             "tirutz": 0.0134,
             "avodah": 0.0044
           },
@@ -368,7 +380,25 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-vayechi-5682-01-02",
+            "par-vayechi-5682-01-03"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5682-01-s02-03",
+            "cit-mem-vayechi-5682-01-s02-02",
+            "cit-vayechi-5682-01-04",
+            "cit-mem-vayechi-5682-01-s02-05",
+            "cit-cue-vayechi-5682-01-s02-287",
+            "cit-mem-vayechi-5682-01-s02-04"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayechi-5682-01-s02-161"
+          ],
+          "sugya_dossier_ids": [
+            "dos-3928a3ec71"
+          ]
         }
       ]
     },
@@ -492,10 +522,13 @@
             "kushya": 0.0316,
             "mashal": 0.0747,
             "yesod": 0.1818,
-            "tirutz": 0.6733,
+            "tirutz": 0.6732,
             "avodah": 0.0367
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vc-vayechi-5682-01-s03-01"
+          ]
         }
       ],
       "editorial": {
@@ -865,7 +898,7 @@
       "source_version_url": "https://www.sefaria.org/Genesis_45.27",
       "angle_id": "ang-e3589fd4",
       "angle_label_he": "הסבר צער יעקב כגורם להתפרצות חיות קדושה נגד טומאת מצרים",
-      "apparatus_tier": "makor",
+      "apparatus_tier": "remez",
       "extra_anchors": [
         {
           "char_start": 929,
@@ -1059,7 +1092,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_19.21",
       "angle_id": "ang-7d1fa736",
-      "angle_label_he": "הסבר צער יעקב כגורם להתפרצות חיות קדושה נגד טומאת מצרים"
+      "angle_label_he": "הסבר צער יעקב כגורם להתפרצות חיות קדושה נגד טומאת מצרים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5682-01-s02-287",
@@ -1256,7 +1290,9 @@
           0,
           32
         ]
-      ]
+      ],
+      "ellipsis_tail_he": "יְהֹוָ֗ה מִ֥י־כָ֫מ֥וֹךָ מַצִּ֣יל עָ֭נִי מֵחָזָ֣ק מִמֶּ֑נּוּ וְעָנִ֥י וְ֝אֶבְי֗וֹן מִגֹּֽזְלֽוֹ׃",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -1298,7 +1334,15 @@
       "shared_anchors": [
         "Genesis 47:9"
       ],
-      "guiding_question_he": "כיצד מסביר חידושי הרי\"ם את ירידת יעקב דווקא בבחינת מעט ורעים ולא בבחינת טוב?"
+      "guiding_question_he": "כיצד מסביר חידושי הרי\"ם את ירידת יעקב דווקא בבחינת מעט ורעים ולא בבחינת טוב?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Genesis 47:9",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-3928a3ec71"
     },
     {
       "parallel_id": "par-vayechi-5682-01-02",
@@ -1336,7 +1380,15 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi_9.1-14",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi_9.1-14",
-      "one_line_note_he": "בשם משמואל ויחי תרע\"ט מבואר כי כל מעלה אינה ניכרת אלא על ידי היפוכה כיתרון האור מן החושך, ומקביל לרעיון הצער שלפני"
+      "one_line_note_he": "בשם משמואל ויחי תרע\"ט מבואר כי כל מעלה אינה ניכרת אלא על ידי היפוכה כיתרון האור מן החושך, ומקביל לרעיון הצער שלפני",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p2-m2"
+      ],
+      "sugya_dossier_id": "dos-3928a3ec71"
     },
     {
       "parallel_id": "par-vayechi-5682-01-03",
@@ -1377,7 +1429,17 @@
         "Genesis 47:28",
         "Genesis 47:9"
       ],
-      "one_line_note_he": "צרור המור תופס את י\"ז השנים כגמול של שלווה מידה כנגד מידה על י\"ז שנות צער, לעומת השם משמואל הרואה בצער מנוף המגן מטומאת מצרים."
+      "one_line_note_he": "צרור המור תופס את י\"ז השנים כגמול של שלווה מידה כנגד מידה על י\"ז שנות צער, לעומת השם משמואל הרואה בצער מנוף המגן מטומאת מצרים.",
+      "scope": "source",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Genesis 37:2",
+      "shared_kushya_he": "מדוע עברו על יעקב מובחר שבאבות שנות צער רבות כל כך לפני הירידה למצרים?",
+      "divergent_terutz_he": "צרור המור תופס את י\"ז השנים כגמול של שלווה מידה כנגד מידה על י\"ז שנות צער, לעומת השם משמואל הרואה בצער מנוף המגן מטומאת מצרים.",
+      "blueprint_step_ids": [
+        "p2-m2"
+      ],
+      "sugya_dossier_id": "dos-3928a3ec71"
     }
   ],
   "theme_memberships": [],
@@ -1399,6 +1461,47 @@
       "confidence": 0.85,
       "target_maamar_id": "vayigash-5672-06",
       "target_seg_index": 1
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayechi-5682-01-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "ויהי יעקב בארץ מצרים שבע",
+      "title_he": "הסבר צער יעקב כגורם להתפרצות חיות קדושה נגד טומאת מצרים",
+      "synthesis_he": "צרור המור על התורה, בראשית מ״ז:כ״ח:ב׳: צרור המור תופס את י\"ז השנים כגמול של שלווה מידה כנגד מידה על י\"ז שנות צער, לעומת השם משמואל · חידושי הרי\"ם על התורה, ויגש ג׳: חידושי הרי\"ם עוסק במניין י\"ז שגימטריא טוב ומבאר שיעקב בחר להיכנס לגלות רק בבחינת מעט ורעים כדי · שם משמואל, ויחי תרע\"ט: בשם משמואל ויחי תרע\"ט מבואר כי כל מעלה אינה ניכרת אלא על ידי היפוכה כיתרון האור מן החושך",
+      "steps": [
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "צרור המור על התורה, בראשית מ״ז:כ״ח:ב׳",
+          "sefaria_ref": "Tzror HaMor on Torah, Genesis 47:28:2",
+          "source_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah%2C_Genesis_47.28.2",
+          "excerpt_he": "ואמר ויחי יעקב בארץ מצרים שבע עשרה שנה. להורות על גמול הצדיק שגמל לו השם מדה כנגד מדה. לפי שיוסף היה בן שבע עשרה שנה כשנפרש מאביו ונמכר והיה יעקב בוכה",
+          "note_he": "צרור המור תופס את י\"ז השנים כגמול של שלווה מידה כנגד מידה על י\"ז שנות צער, לעומת השם משמואל הרואה בצער מנוף המגן מטומאת מצרים."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "חידושי הרי\"ם על התורה, ויגש ג׳",
+          "sefaria_ref": "Chiddushei HaRim on Torah, Vayigash 3",
+          "source_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah%2C_Vayigash_3",
+          "excerpt_he": "כמה ימי כו' שלשים ומאת כו' מעט ורעים כו' ולא השיגו כו' בימי מגוריהם כו'. הוא תמוה כמ\"ש הרמב\"ן לא ידעתי טעם להתנצלות הזה בפני המלך ע\"ש. חנני השי\"ת ע\"פ שכ'",
+          "note_he": "חידושי הרי\"ם עוסק במניין י\"ז שגימטריא טוב ומבאר שיעקב בחר להיכנס לגלות רק בבחינת מעט ורעים כדי שלא לשעבד את הטוב."
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, ויחי תרע\"ט",
+          "sefaria_ref": "Shem MiShmuel, Vayechi 9:1-14",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayechi_9.1-14",
+          "excerpt_he": "ונראה דהנה לעמוד על ענין הגאולה, צריכין מקודם לעמוד על ענין הגלות, והנה הארבע מלכיות מרומזים בתחילת הבריאה כאמרם ז\"ל והארץ היתה תהו זו בבל, בהו זו מדי",
+          "note_he": "בשם משמואל ויחי תרע\"ט מבואר כי כל מעלה אינה ניכרת אלא על ידי היפוכה כיתרון האור מן החושך, ומקביל לרעיון הצער שלפני"
+        }
+      ],
+      "sugya_dossier_id": "dos-3928a3ec71",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת ויחי תרע\"ג אות א׳"
     }
   ]
 }

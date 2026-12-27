@@ -180,13 +180,17 @@
             "checksum_3cons": "במד"
           },
           "role_marginals": {
-            "opening": 0.8109,
-            "kushya": 0.1111,
-            "mashal": 0.0186,
+            "opening": 0.81,
+            "kushya": 0.1117,
+            "mashal": 0.0188,
             "yesod": 0.0238,
-            "tirutz": 0.026,
-            "avodah": 0.0095
-          }
+            "tirutz": 0.0261,
+            "avodah": 0.0096
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5683-01-s02-01",
+            "cit-iv-vayeshev-5683-01-s02-01"
+          ]
         }
       ]
     },
@@ -363,9 +367,9 @@
           },
           "role_marginals": {
             "opening": 0.0064,
-            "kushya": 0.9857,
-            "mashal": 0.0024,
-            "yesod": 0.0035,
+            "kushya": 0.9823,
+            "mashal": 0.0023,
+            "yesod": 0.0069,
             "tirutz": 0.0015,
             "avodah": 0.0005
           },
@@ -375,7 +379,20 @@
               2
             ],
             "checksum_3cons": "ויש"
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5683-01-04"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5683-01-s03-01",
+            "cit-mem-vayeshev-5683-01-s03-02",
+            "cit-vayeshev-5683-01-s03-03",
+            "cit-mem-vayeshev-5683-01-s03-01",
+            "cit-vayeshev-5683-01-s03-04"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5683-01-s03-det02"
+          ]
         }
       ]
     },
@@ -575,13 +592,21 @@
             "checksum_3cons": "ונר"
           },
           "role_marginals": {
-            "opening": 0.0659,
-            "kushya": 0.3795,
+            "opening": 0.066,
+            "kushya": 0.3794,
             "mashal": 0.1063,
-            "yesod": 0.3626,
-            "tirutz": 0.0774,
-            "avodah": 0.0083
-          }
+            "yesod": 0.3622,
+            "tirutz": 0.0777,
+            "avodah": 0.0084
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5683-01-05"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5683-01-s04-02",
+            "cit-vayeshev-5683-01-s04-01",
+            "cit-vayeshev-5683-01-s04-03"
+          ]
         },
         {
           "step_id": "p4-m2",
@@ -613,7 +638,10 @@
             "tirutz": 0.0911,
             "avodah": 0.0247
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-cue-vayeshev-5683-01-s04-329"
+          ]
         },
         {
           "step_id": "p4-m3",
@@ -676,7 +704,10 @@
             "tirutz": 0.0887,
             "avodah": 0.0304
           },
-          "resolves_step_id": "p4-m3"
+          "resolves_step_id": "p4-m3",
+          "linked_citation_ids": [
+            "cit-vayeshev-5683-01-s04-05"
+          ]
         }
       ]
     },
@@ -943,7 +974,10 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p4-m3"
+          "resolves_step_id": "p4-m3",
+          "linked_citation_ids": [
+            "cit-vayeshev-5683-01-s05-01"
+          ]
         },
         {
           "step_id": "p5-m2",
@@ -975,7 +1009,10 @@
             "tirutz": 0.4898,
             "avodah": 0.0392
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5683-01-s05-498"
+          ]
         },
         {
           "step_id": "p5-m3",
@@ -1007,7 +1044,13 @@
             "tirutz": 0.5837,
             "avodah": 0.0486
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-cue-vayeshev-5683-01-s05-156"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5683-01-s05-634"
+          ]
         },
         {
           "step_id": "p5-m4",
@@ -1039,7 +1082,10 @@
             "tirutz": 0.582,
             "avodah": 0.0547
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5683-01-s05-03"
+          ]
         },
         {
           "step_id": "p5-m5",
@@ -1071,7 +1117,38 @@
             "tirutz": 0.4781,
             "avodah": 0.0696
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayeshev-5683-01-s05-01",
+            "cit-vayeshev-5683-01-s05-06"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5683-01-s05-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (בירור)",
+          "explanation_he": "הפרדת האמת מהדמיון והטוב מהפסולת במחשבה, במידות ובעולם, עד שהקדושה מתגלה בבהירות.",
+          "root_ref": "Shabbat 74a",
+          "root_display_he": "שבת עד ע״א",
+          "musag_id": "berur"
+        },
+        {
+          "note_id": "bn-vayeshev-5683-01-s05-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
+        },
+        {
+          "note_id": "bn-vayeshev-5683-01-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "וכנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: ונראה דהנה במדרש פ' נשא אלו כתיב ואבדיל העמים מכם לא הי' תקנה לאומה\"ע אלא כתיב ואבדיל אחכם מן העמים כזה שבורר וחוזר ובורר",
+          "target_seg_index": 4
         }
       ]
     },
@@ -1437,13 +1514,24 @@
           },
           "role_marginals": {
             "opening": 0.0016,
-            "kushya": 0.1035,
+            "kushya": 0.1034,
             "mashal": 0.0397,
             "yesod": 0.2512,
             "tirutz": 0.5354,
             "avodah": 0.0686
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5683-01-s06-01",
+            "cit-vayeshev-5683-01-s06-02",
+            "cit-vayeshev-5683-01-s06-03",
+            "cit-vayeshev-5683-01-s06-04",
+            "cit-vayeshev-5683-01-s06-05"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5683-01-s06-0",
+            "sref-vayeshev-5683-01-s06-det03"
+          ]
         },
         {
           "step_id": "p6-m2",
@@ -1475,7 +1563,14 @@
             "tirutz": 0.6163,
             "avodah": 0.1114
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_parallel_ids": [
+            "par-vayeshev-5683-01-03"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5683-01-s06-06",
+            "cit-vayeshev-5683-01-s06-07"
+          ]
         },
         {
           "step_id": "p6-m3",
@@ -1501,13 +1596,16 @@
           },
           "role_marginals": {
             "opening": 0.0012,
-            "kushya": 0.0419,
+            "kushya": 0.0418,
             "mashal": 0.0434,
             "yesod": 0.179,
             "tirutz": 0.5586,
             "avodah": 0.176
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5683-01-s06-08"
+          ]
         },
         {
           "step_id": "p6-m4",
@@ -1539,7 +1637,19 @@
             "tirutz": 0.8238,
             "avodah": 0.1094
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5683-01-s06-09"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5683-01-s06-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: שני אופני בירור הטוב מול דחיית הרע כימי המעשה והשבת",
+          "target_seg_index": 4
         }
       ]
     },
@@ -1613,9 +1723,25 @@
             "kushya": 0.0163,
             "mashal": 0.0126,
             "yesod": 0.0176,
-            "tirutz": 0.319,
-            "avodah": 0.6327
-          }
+            "tirutz": 0.3189,
+            "avodah": 0.6328
+          },
+          "linked_citation_ids": [
+            "cit-cue-vayeshev-5683-01-s07-157",
+            "cit-vayeshev-5683-01-s07-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5683-01-s07-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5683-01-s07-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: שני אופני בירור הטוב מול דחיית הרע כימי המעשה והשבת",
+          "target_seg_index": 4
         }
       ]
     }
@@ -2327,7 +2453,7 @@
       "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_97.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_97.3",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s04-05",
@@ -3402,7 +3528,13 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_24.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_24.4",
-      "guiding_question_he": "כיצד מאירים השם משמואל והשפת אמת זה את זה בהבנת שאיפתו של יעקב לשלוות יום שכולו שבת בעולם הזה ובגזירת הגלות שנגלגלה בעקבותיה?"
+      "guiding_question_he": "כיצד מאירים השם משמואל והשפת אמת זה את זה בהבנת שאיפתו של יעקב לשלוות יום שכולו שבת בעולם הזה ובגזירת הגלות שנגלגלה בעקבותיה?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p6-m2"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5683-01-04",
@@ -3439,7 +3571,15 @@
       "source_license_url": "https://www.sefaria.org/Agra_DeKala,_Vayeshev_60",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Agra_DeKala,_Vayeshev_60",
-      "guiding_question_he": "כיצד חולקים השם משמואל והאגרא דכלה בפתרון התמיהה מדוע נאסר על הצדיקים ליהנות משלווה בשני העולמות?"
+      "guiding_question_he": "כיצד חולקים השם משמואל והאגרא דכלה בפתרון התמיהה מדוע נאסר על הצדיקים ליהנות משלווה בשני העולמות?",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "beshtian_chabad_general",
+      "shared_kushya_he": "מדוע המשיל המדרש את יעקב לנפח ברזל ואת יוסף לזהבי הנחשב יקר ממנו",
+      "divergent_terutz_he": "שני המאמרים מקשים בחריפות על דרשת רב אחא במדרש בראשית רבה כי השטן מקטרג כשצדיקים מבקשים לישב בשלווה בשני העולמות, ותמהים וכי מה איכפת להקדוש",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5683-01-05",
@@ -3475,7 +3615,13 @@
       "source_license_url": "https://www.sefaria.org/Pesikta_DeRav_Kahana_5.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Pesikta_DeRav_Kahana_5.5",
-      "one_line_note_he": "ראו במדרש פסיקתא דרב כהנא את שתי הדרשות שעליהן מבוסס יסוד הבירור: ברירת הטוב מן הרע ומצוות החרישה והזריעה."
+      "one_line_note_he": "ראו במדרש פסיקתא דרב כהנא את שתי הדרשות שעליהן מבוסס יסוד הבירור: ברירת הטוב מן הרע ומצוות החרישה והזריעה.",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ]
     }
   ],
   "theme_memberships": [
@@ -3528,6 +3674,48 @@
       "target_seg_index": 4
     },
     {
+      "self_ref_id": "sref-knal-vayeshev-5683-01-s05-634",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 634,
+        "char_end": 638,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 15:4",
+      "target_maamar_id": "vayeshev-5683-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.15.1-7",
+      "target_excerpt_he": "ונראה דהנה במדרש פ' נשא אלו כתיב ואבדיל העמים מכם לא הי' תקנה לאומה\"ע אלא כתיב ואבדיל אחכם מן העמים כזה שבורר וחוזר ובורר, והפירוש דאלו כתיב ואבדיל העמים מכם הי' כמו בורר פסולת ומשליכו",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "שני אופני בירור הטוב מול דחיית הרע כימי המעשה והשבת",
+      "target_summary_he": "שני אופני בירור הטוב מול דחיית הרע כימי המעשה והשבת"
+    },
+    {
+      "self_ref_id": "sref-knal-vayeshev-5683-01-s06-0",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 15:4",
+      "target_maamar_id": "vayeshev-5683-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.15.1-7",
+      "target_excerpt_he": "ונראה דהנה במדרש פ' נשא אלו כתיב ואבדיל העמים מכם לא הי' תקנה לאומה\"ע אלא כתיב ואבדיל אחכם מן העמים כזה שבורר וחוזר ובורר, והפירוש דאלו כתיב ואבדיל העמים מכם הי' כמו בורר פסולת ומשליכו",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.513,
+      "target_step_he": "שני אופני בירור הטוב מול דחיית הרע כימי המעשה והשבת",
+      "target_summary_he": "שני אופני בירור הטוב מול דחיית הרע כימי המעשה והשבת"
+    },
+    {
       "self_ref_id": "sref-vayeshev-5683-01-s06-det03",
       "seg_index": 6,
       "source_anchor": {
@@ -3544,6 +3732,101 @@
       "confidence": 0.97,
       "target_maamar_id": "vayeshev-5676-01",
       "target_seg_index": 6
+    },
+    {
+      "self_ref_id": "sref-knal-vayeshev-5683-01-s07-0",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 15:4",
+      "target_maamar_id": "vayeshev-5683-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.15.1-7",
+      "target_excerpt_he": "ונראה דהנה במדרש פ' נשא אלו כתיב ואבדיל העמים מכם לא הי' תקנה לאומה\"ע אלא כתיב ואבדיל אחכם מן העמים כזה שבורר וחוזר ובורר, והפירוש דאלו כתיב ואבדיל העמים מכם הי' כמו בורר פסולת ומשליכו",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "שני אופני בירור הטוב מול דחיית הרע כימי המעשה והשבת",
+      "target_summary_he": "שני אופני בירור הטוב מול דחיית הרע כימי המעשה והשבת"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5683-01-s03",
+      "seg_index": 3,
+      "blueprint_step_id": "p3-m1",
+      "dibur_hamatchil_he": "ויש להבין מה שהמשיל את",
+      "title_he": "הקושיות על דימוי יעקב לנפח קטרוג השלווה ושורש מחלוקת יוסף ואחיו",
+      "synthesis_he": "בראשית רבה פ״ד:ג׳: הקושיות על דימוי יעקב לנפח קטרוג השלווה ושורש מחלוקת יוסף · עץ יוסף: המפרש מבאר את משל מאה המגלבין והדינרין כנגד קבלת יסורים שבאים על ידי קטרוג השטן · אגרא דכלה, וישב ס׳: שני המאמרים מקשים בחריפות על דרשת רב אחא במדרש בראשית רבה כי השטן מקטרג כשצדיקים מבקשים לישב",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה פ״ד:ג׳",
+          "sefaria_ref": "Bereshit Rabbah 84:3",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_84.3",
+          "excerpt_he": "...אָמַר לוֹ מַהוּ דִּכְתִיב: אִם שׁוֹט יָמִית פִּתְאֹם, אָמַר רַבִּי גְּזוֹר דִּיסַב מְאָה מַגְלְבִין וְהוּא יְהִיבִין מְאָה דִּינָרִים, דֵּין סָכוֹם",
+          "note_he": "הקושיות על דימוי יעקב לנפח קטרוג השלווה ושורש מחלוקת יוסף"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף",
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 84:3:2",
+          "excerpt_he": "דין סכום כו' מנין המכות מכוונים נגד מנין הדינרין אם יקבל המכות יקבל הדינרין. ואם לא יקבלם בשלימות לא יקח כלום והמוכה לא יוכל לסבלם כולם או",
+          "note_he": "המפרש מבאר את משל מאה המגלבין והדינרין כנגד קבלת יסורים שבאים על ידי קטרוג השטן"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "אגרא דכלה, וישב ס׳",
+          "sefaria_ref": "Agra DeKala, Vayeshev 60",
+          "source_url": "https://www.sefaria.org/Agra_DeKala,_Vayeshev_60",
+          "excerpt_he": "בשעה שהצדיקים יושבים בשלוה ומבקשים לישב בשלוה בעולם הזה, השטן בא ומקטרג וכו' (ב\"ר פפ\"ד ג'), מה יכול לקטרג הרי אין בידם עון. אלא שיש בידם עון מה שמבקשים",
+          "note_he": "שני המאמרים מקשים בחריפות על דרשת רב אחא במדרש בראשית רבה כי השטן מקטרג כשצדיקים מבקשים לישב בשלווה בשני העולמות, ותמהים וכי מה איכפת להקדוש ברוך הוא שהצדיקים יזכו לשני"
+        }
+      ]
+    },
+    {
+      "thread_id": "thr-vayeshev-5683-01-s06",
+      "seg_index": 6,
+      "blueprint_step_id": "p6-m1",
+      "dibur_hamatchil_he": "ולפי האמור יש לפרש הא",
+      "title_he": "תביעת השטן נגד שלוות יעקב כי בניו עדיין נסמכו על כוחו",
+      "synthesis_he": "בראשית רבה ע״ט:ה׳: שלוות יעקב כעולם הבא ותפיסת חז״ל כי עדיין נדרש לתקן · עץ יוסף: מבאר שהדרש סומך על לשון שלם הסתמית לכלול ארבע ההצלחות של האדם · שפת אמת, בראשית, וישב תרנ\"ד: שני בעלי החסידות מתרחקים מהבנה פשטנית של מדרש ביקש יעקב לישב בשלוה ומזהים בבקשתו של יעקב שאיפה",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה ע״ט:ה׳",
+          "sefaria_ref": "Bereshit Rabbah 79:5",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_79.5",
+          "excerpt_he": "וַיָּבֹא יַעֲקֹב שָׁלֵם, שָׁלֵם בְּגוּפוֹ, לְפִי שֶׁכָּתוּב (בראשית לב, לב): וְהוּא צֹלֵעַ עַל יְרֵכוֹ, בְּרַם הָכָא שָׁלֵם בְּגוּפוֹ. שָׁלֵם",
+          "note_he": "שלוות יעקב כעולם הבא ותפיסת חז״ל כי עדיין נדרש לתקן"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף",
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 79:5:1",
+          "excerpt_he": "שלם בגופו דריש שלם שלימות כדלעיל סימן א'. ומדכתיב סתם דריש כל מילי. בגוף וממון ובנים ולימוד. ועוד כי לא יקרא שלם אלא בארבעתם שהם עיקר הצלחות",
+          "note_he": "מבאר שהדרש סומך על לשון שלם הסתמית לכלול ארבע ההצלחות של האדם"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, וישב תרנ\"ד",
+          "sefaria_ref": "Sefat Emet, Genesis, Vayeshev 24:4",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_24.4",
+          "excerpt_he": "במדרש ביקש יעקב לישב בשלוה כו' השטן מקטרג. קפץ עליו רוגזו של יוסף כו'. כ' אחת שאלתי כו' שבתי בבית ה' כל ימי חיי. ובודאי לזאת הבקשה נתכוין המד'. כל ימי חיי",
+          "note_he": "שני בעלי החסידות מתרחקים מהבנה פשטנית של מדרש ביקש יעקב לישב בשלוה ומזהים בבקשתו של יעקב שאיפה עליונה למדרגת העולם הבא ויום שכולו שבת כבר בתוך העולם הזה. השפת אמת מחבר"
+        }
+      ]
     }
   ]
 }

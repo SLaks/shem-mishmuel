@@ -171,7 +171,17 @@
             "yesod": 0.0493,
             "tirutz": 0.0429,
             "avodah": 0.0211
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5674-07-03"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5674-07-02",
+            "cit-vc-miketz-5674-07-s01-01",
+            "cit-cue-miketz-5674-07-s01-130",
+            "cit-iv-miketz-5674-07-s01-01",
+            "cit-cue-miketz-5674-07-s01-131"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -210,7 +220,33 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-miketz-5674-07-01"
+          ],
+          "linked_citation_ids": [
+            "cit-allusion-31b759da"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5674-07-s01-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (מוחין דגדלות)",
+          "explanation_he": "מצב של הרחבת הדעת ובהירות שכלית המאפשר לאדם לראות את התמונה הגדולה ולהמתיק צמצומים ודינים.",
+          "root_ref": "Etz Chaim 26:1",
+          "root_display_he": "עץ חיים שער המוחין",
+          "musag_id": "mochin_degadlut"
+        },
+        {
+          "note_id": "bn-miketz-5674-07-s01-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (שמחה)",
+          "explanation_he": "חיות נפשית והתרחבות הלב הנובעת מן הידיעה שהאדם קשור לבוראו ולתכלית עמוקה; תנאי יסודי להשראת השכינה.",
+          "root_ref": "Shabbat 30b",
+          "root_display_he": "שבת ל ע״ב",
+          "musag_id": "simchah"
         }
       ]
     },
@@ -352,7 +388,17 @@
             "yesod": 0.1451,
             "tirutz": 0.1443,
             "avodah": 0.0139
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5674-07-02"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-miketz-5674-07-s02-01",
+            "cit-cue-miketz-5674-07-s02-132",
+            "cit-miketz-5674-07-06",
+            "cit-miketz-5674-07-07",
+            "cit-cue-miketz-5674-07-s02-133"
+          ]
         }
       ]
     },
@@ -516,7 +562,10 @@
             "tirutz": 0.6209,
             "avodah": 0.0201
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5674-07-s03-0"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -587,7 +636,10 @@
             ],
             "checksum_3cons": "ובז"
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5674-07-s03-01"
+          ]
         },
         {
           "step_id": "p3-m4",
@@ -620,6 +672,15 @@
             "avodah": 0.1943
           },
           "resolves_step_id": "p2-m1"
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5674-07-s03-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: קביעת סעודה על גמר הדבר ושלמות שנים עשר השבטים יחד",
+          "target_seg_index": 2
         }
       ]
     }
@@ -734,7 +795,8 @@
         ]
       ],
       "angle_id": "ang-b5a100bb",
-      "angle_label_he": "סעודת יוסף כמעין שבת והתקרבות האחים באמצעות בנימין הצדיק"
+      "angle_label_he": "סעודת יוסף כמעין שבת והתקרבות האחים באמצעות בנימין הצדיק",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5674-07-s01-130",
@@ -785,7 +847,7 @@
       "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_87.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_87.4",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-iv-miketz-5674-07-s01-01",
@@ -837,7 +899,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Job_12.14",
       "angle_id": "ang-65f162f2",
-      "angle_label_he": "סעודת יוסף כמעין שבת והתקרבות האחים באמצעות בנימין הצדיק"
+      "angle_label_he": "סעודת יוסף כמעין שבת והתקרבות האחים באמצעות בנימין הצדיק",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5674-07-s01-131",
@@ -1310,7 +1373,14 @@
       "shared_anchors": [
         "Genesis 41:1-44:17"
       ],
-      "guiding_question_he": "מדוע מזוהה יוסף במסורת גור כשורש השבת וכמי שכולל בתוכו את כל שנים עשר השבטים?"
+      "guiding_question_he": "מדוע מזוהה יוסף במסורת גור כשורש השבת וכמי שכולל בתוכו את כל שנים עשר השבטים?",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Genesis 41:1-44:17",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ]
     },
     {
       "parallel_id": "par-miketz-5674-07-02",
@@ -1350,7 +1420,14 @@
       "shared_anchors": [
         "Genesis 43:16"
       ],
-      "guiding_question_he": "כיצד קושר הפרי צדיק את התקבצות שנים עשר השבטים עם בנימין לעריכת סעודת שבת ולתיקון חטא האכילה?"
+      "guiding_question_he": "כיצד קושר הפרי צדיק את התקבצות שנים עשר השבטים עם בנימין לעריכת סעודת שבת ולתיקון חטא האכילה?",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Genesis 43:16",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-miketz-5674-07-03",
@@ -1390,8 +1467,68 @@
       "shared_anchors": [
         "Genesis 43:16"
       ],
-      "one_line_note_he": "פירוש הבת עין לסעודת יוסף כהעלאת האחים להשראת הקדושה וכביטול המקטרג"
+      "one_line_note_he": "פירוש הבת עין לסעודת יוסף כהעלאת האחים להשראת הקדושה וכביטול המקטרג",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Genesis 43:16",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-miketz-5674-07-s03-0",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 5:20",
+      "target_maamar_id": "miketz-5674-07",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.5.19-21",
+      "target_excerpt_he": "ועוד יש לומר דהנה צריך להבין עיקר הסעודה למה היתה באה, ונראה דהוא כענין שאמרו ז\"ל שעושין סעודה לגמרה של תורה וכד הוה מסיים בר בי רב מסכת עבידנא יומא טבא לכלהו רבנן, כי הסעודה באה על גמר",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.8,
+      "target_step_he": "קביעת סעודה על גמר הדבר ושלמות שנים עשר השבטים יחד",
+      "target_summary_he": "קביעת סעודה על גמר הדבר ושלמות שנים עשר השבטים יחד"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5674-07-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "וירא יוסף אתם את בנימין",
+      "title_he": "סעודת יוסף כמעין שבת והתקרבות האחים באמצעות בנימין הצדיק",
+      "synthesis_he": "בת עין, מקץ מ״ט: פירוש הבת עין לסעודת יוסף כהעלאת האחים להשראת הקדושה וכביטול המקטרג · שפת אמת, בראשית, וישב תרנ\"ה: השפת אמת מבאר כי יוסף הוא בחינת שבת שלמעלה מבירור ימי המעשה, וכמו שיעקב כלל את שלושת האבות כך",
+      "steps": [
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "בת עין, מקץ מ״ט",
+          "sefaria_ref": "Bat Ayin, Miketz 49",
+          "source_url": "https://www.sefaria.org/Bat_Ayin%2C_Miketz_49",
+          "excerpt_he": "וזה מרומז בפסוק (בראשית מג טז) ויאמר לאשר על ביתו הבא את האנשים הביתה וטבח טבח והכן כי אתי יאכלו האנשים בצהרים. פירוש הבא את האנשים הביתה, שהם לעת עתה",
+          "note_he": "פירוש הבת עין לסעודת יוסף כהעלאת האחים להשראת הקדושה וכביטול המקטרג"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "שפת אמת, בראשית, וישב תרנ\"ה",
+          "sefaria_ref": "Sefat Emet, Genesis, Vayeshev 25:3",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_25.3",
+          "excerpt_he": "...כי הנה עיקר המלאכות הם בשדה חרישה זריעה קצירה בצירה דישה. וזה הרמז בית עשו לקש. דכ' הידים ידי עשו. והקש הוא יד לאוכל שהשפע מתלבש בטבע וגשמיות. ובאמת כל",
+          "note_he": "השפת אמת מבאר כי יוסף הוא בחינת שבת שלמעלה מבירור ימי המעשה, וכמו שיעקב כלל את שלושת האבות כך כלל יוסף את כל השבטים לכדי שלמות אחת."
+        }
+      ]
+    }
+  ]
 }

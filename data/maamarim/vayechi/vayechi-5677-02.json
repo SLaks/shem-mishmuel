@@ -149,13 +149,22 @@
             "checksum_3cons": "ראו"
           },
           "role_marginals": {
-            "opening": 0.8362,
-            "kushya": 0.0821,
+            "opening": 0.8363,
+            "kushya": 0.082,
             "mashal": 0.0201,
             "yesod": 0.0252,
             "tirutz": 0.0271,
             "avodah": 0.0093
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5677-02-01",
+            "par-vayechi-5677-02-02",
+            "par-vayechi-5677-02-03"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5677-02-01",
+            "cit-cue-vayechi-5677-02-s01-218"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -180,12 +189,12 @@
             "checksum_3cons": "הית"
           },
           "role_marginals": {
-            "opening": 0.0311,
-            "kushya": 0.9475,
-            "mashal": 0.0077,
+            "opening": 0.0343,
+            "kushya": 0.9445,
+            "mashal": 0.0075,
             "yesod": 0.0089,
-            "tirutz": 0.0035,
-            "avodah": 0.0013
+            "tirutz": 0.0036,
+            "avodah": 0.0012
           },
           "hinge_span": {
             "word_range": [
@@ -350,14 +359,21 @@
             "checksum_3cons": "ונר"
           },
           "role_marginals": {
-            "opening": 0.0088,
-            "kushya": 0.1845,
-            "mashal": 0.1032,
-            "yesod": 0.6619,
-            "tirutz": 0.0373,
-            "avodah": 0.0043
+            "opening": 0.009,
+            "kushya": 0.2425,
+            "mashal": 0.0934,
+            "yesod": 0.6155,
+            "tirutz": 0.0357,
+            "avodah": 0.0039
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5677-02-s02-219",
+            "cit-ob-vayechi-5677-02-s02-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayechi-5677-02-s02-det01"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -382,14 +398,22 @@
             "checksum_3cons": "והנ"
           },
           "role_marginals": {
-            "opening": 0.0107,
-            "kushya": 0.1711,
-            "mashal": 0.072,
-            "yesod": 0.6195,
-            "tirutz": 0.107,
-            "avodah": 0.0197
+            "opening": 0.0099,
+            "kushya": 0.2259,
+            "mashal": 0.0672,
+            "yesod": 0.5836,
+            "tirutz": 0.096,
+            "avodah": 0.0173
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-vayechi-5677-02-11",
+            "cit-vayechi-5677-02-12",
+            "cit-mem-vayechi-5677-02-s02-01",
+            "cit-qc-vayechi-5677-02-s02-01",
+            "cit-mem-vayechi-5677-02-s02-02",
+            "cit-cue-vayechi-5677-02-s02-220"
+          ]
         }
       ],
       "typos": [
@@ -494,12 +518,29 @@
           },
           "role_marginals": {
             "opening": 0.0028,
-            "kushya": 0.6661,
-            "mashal": 0.145,
-            "yesod": 0.0913,
-            "tirutz": 0.0546,
-            "avodah": 0.0402
-          }
+            "kushya": 0.6675,
+            "mashal": 0.1462,
+            "yesod": 0.0928,
+            "tirutz": 0.053,
+            "avodah": 0.0377
+          },
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5677-02-s03-01",
+            "cit-vayechi-5677-02-fts19"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5677-02-s03-0",
+            "sref-vayechi-5677-02-s03-det02"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5677-02-s03-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: הנגדת יעקב המקובץ והדבוק בשורשו אל מדת עשו המפוזר והמפורד",
+          "target_seg_index": 2
         }
       ]
     },
@@ -588,13 +629,46 @@
           },
           "role_marginals": {
             "opening": 0.0048,
-            "kushya": 0.0928,
-            "mashal": 0.1877,
-            "yesod": 0.5022,
-            "tirutz": 0.188,
-            "avodah": 0.0245
+            "kushya": 0.0927,
+            "mashal": 0.1878,
+            "yesod": 0.5027,
+            "tirutz": 0.1879,
+            "avodah": 0.024
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5677-02-13"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5677-02-s04-631"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5677-02-s04-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
+        },
+        {
+          "note_id": "bn-vayechi-5677-02-s04-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (דעת)",
+          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
+          "root_ref": "Tanya, Likutei Amarim 3",
+          "root_display_he": "תניא ליקוטי אמרים פרק ג",
+          "musag_id": "daat"
+        },
+        {
+          "note_id": "bn-vayechi-5677-02-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: הנגדת יעקב המקובץ והדבוק בשורשו אל מדת עשו המפוזר והמפורד",
+          "target_seg_index": 2
         }
       ]
     },
@@ -721,7 +795,34 @@
             "tirutz": 0.4814,
             "avodah": 0.0221
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5677-02-s05-02",
+            "cit-mem-vayechi-5677-02-s05-01",
+            "cit-vayechi-5677-02-fts20",
+            "cit-cue-vayechi-5677-02-s05-223"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5677-02-s05-437"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5677-02-s05-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "כנסת ישראל",
+          "explanation_he": "ספירת המלכות הכונסת ואוצרת בתוכה את כל שפע המדות העליונות להשפיעו לעולם.",
+          "root_ref": "Shaarei Orah 1",
+          "root_display_he": "שערי אורה שער א׳",
+          "musag_id": "malchut"
+        },
+        {
+          "note_id": "bn-vayechi-5677-02-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: הנגדת יעקב המקובץ והדבוק בשורשו אל מדת עשו המפוזר והמפורד",
+          "target_seg_index": 2
         }
       ]
     },
@@ -884,7 +985,35 @@
             "tirutz": 0.7963,
             "avodah": 0.0211
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5677-02-s06-01",
+            "cit-vayechi-5677-02-14",
+            "cit-cue-vayechi-5677-02-s06-225",
+            "cit-iv-vayechi-5677-02-s06-01",
+            "cit-vayechi-5677-02-15",
+            "cit-cue-vayechi-5677-02-s06-224"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5677-02-s06-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (דעת)",
+          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
+          "root_ref": "Tanya, Likutei Amarim 3",
+          "root_display_he": "תניא ליקוטי אמרים פרק ג",
+          "musag_id": "daat"
+        },
+        {
+          "note_id": "bn-vayechi-5677-02-s06-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (דביקות)",
+          "explanation_he": "קשר חי, תמידי ופנימי עם הקב״ה בתוך התורה, התפילה ואף חיי המעשה, מתוך אהבה ויראה.",
+          "root_ref": "Deuteronomy 11:22",
+          "root_display_he": "דברים יא, כב",
+          "musag_id": "devekut"
         }
       ]
     },
@@ -1027,7 +1156,26 @@
             "tirutz": 0.6355,
             "avodah": 0.0277
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5677-02-s07-02",
+            "cit-mem-vayechi-5677-02-s07-01",
+            "cit-vayechi-5677-02-18",
+            "cit-vayechi-5677-02-19",
+            "cit-cue-vayechi-5677-02-s07-226"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5677-02-s07-858"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5677-02-s07-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: הנגדת יעקב המקובץ והדבוק בשורשו אל מדת עשו המפוזר והמפורד",
+          "target_seg_index": 2
         }
       ]
     },
@@ -1250,7 +1398,10 @@
               3
             ],
             "checksum_3cons": "אךי"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayechi-5677-02-20"
+          ]
         },
         {
           "step_id": "p8-m2",
@@ -1289,7 +1440,10 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5677-02-22"
+          ]
         },
         {
           "step_id": "p8-m3",
@@ -1321,7 +1475,11 @@
             "tirutz": 0.6901,
             "avodah": 0.1028
           },
-          "resolves_step_id": "p8-m1"
+          "resolves_step_id": "p8-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5677-02-s08-01",
+            "cit-cue-vayechi-5677-02-s08-227"
+          ]
         },
         {
           "step_id": "p8-m4",
@@ -1385,7 +1543,31 @@
             "tirutz": 0.7194,
             "avodah": 0.1862
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5677-02-s08-228"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5677-02-s08-1162"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5677-02-s08-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "בית אל",
+          "explanation_he": "חיבור ספירת המלכות ('בית' המקבלת) עם מדת החסד ('אל'), שנעשית מדור להשראת השכינה.",
+          "root_ref": "Shaarei Orah 1",
+          "root_display_he": "שערי אורה שער א׳ ושער ה׳",
+          "musag_id": "malchut"
+        },
+        {
+          "note_id": "bn-vayechi-5677-02-s08-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כאמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: הנגדת יעקב המקובץ והדבוק בשורשו אל מדת עשו המפוזר והמפורד",
+          "target_seg_index": 2
         }
       ]
     }
@@ -1460,7 +1642,8 @@
           ]
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "אָ֥ז חִלַּ֖לְתָּ יְצוּעִ֥י עָלָֽה׃ {פ}"
     },
     {
       "citation_id": "cit-cue-vayechi-5677-02-s01-218",
@@ -1647,7 +1830,8 @@
         ]
       ],
       "angle_id": "ang-a3bb1653",
-      "angle_label_he": "הנגדת יעקב המקובץ והדבוק בשורשו אל מדת עשו המפוזר והמפורד"
+      "angle_label_he": "הנגדת יעקב המקובץ והדבוק בשורשו אל מדת עשו המפוזר והמפורד",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5677-02-11",
@@ -1865,7 +2049,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Niddah.43a.4",
       "angle_id": "ang-749752f7",
-      "angle_label_he": "הנגדת יעקב המקובץ והדבוק בשורשו אל מדת עשו המפוזר והמפורד"
+      "angle_label_he": "הנגדת יעקב המקובץ והדבוק בשורשו אל מדת עשו המפוזר והמפורד",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayechi-5677-02-s02-02",
@@ -2249,7 +2434,8 @@
         ]
       ],
       "angle_id": "ang-e3acb05f",
-      "angle_label_he": "הקבלת ראשית אוני למלכות המאחדת את ישראל כנגד עמלק"
+      "angle_label_he": "הקבלת ראשית אוני למלכות המאחדת את ישראל כנגד עמלק",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5677-02-s05-01",
@@ -2650,7 +2836,8 @@
         ]
       ],
       "angle_id": "ang-721e1351",
-      "angle_label_he": "זכיית אהרן יוסף ודוד במעלות החיבור הפך הכעס"
+      "angle_label_he": "זכיית אהרן יוסף ודוד במעלות החיבור הפך הכעס",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5677-02-15",
@@ -3382,7 +3569,15 @@
         "Genesis 49:3-4"
       ],
       "guiding_question_he": "כיצד מתפתחת חלוקת שלוש המעלות ושלושת הפגמים בברכת ראובן בשם משמואל ויחי תרע״ד לעומת מאמר זה?",
-      "target_maamar_id": "vayechi-5674-07"
+      "target_maamar_id": "vayechi-5674-07",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "canonical_source_ref": "Genesis 49:3",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayechi-5677-02-02",
@@ -3423,7 +3618,16 @@
         "Genesis 49:3",
         "Genesis 49:3-4"
       ],
-      "guiding_question_he": "מדוע לדעת הבית יעקב אין נטילת המעלות מראובן מוחלטת אלא הכנה להשבתן בעתיד?"
+      "guiding_question_he": "מדוע לדעת הבית יעקב אין נטילת המעלות מראובן מוחלטת אלא הכנה להשבתן בעתיד?",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Genesis 49:3",
+      "shared_kushya_he": "איך מקבילים כוחי וראשית אוני לכהונה ולמלכות וכיצד נשללו מדה במדה?",
+      "divergent_terutz_he": "בבית יעקב על התורה מבואר שהנטילה בעקבות פחז כמים הייתה לפי שעה בלבד, ועתיד הקב״ה להחזירן לראובן ביתר שאת ויתר עז על ידי תפילה ויגיע כפיים.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayechi-5677-02-03",
@@ -3464,7 +3668,14 @@
         "Genesis 49:3",
         "Genesis 49:3-4"
       ],
-      "one_line_note_he": "בבאר מים חיים מדמה את חפזון ראובן לנקום נקמת ה׳ ולתבוע עלבון אמו לטבע המים הנחפזים בשליחותם"
+      "one_line_note_he": "בבאר מים חיים מדמה את חפזון ראובן לנקום נקמת ה׳ ולתבוע עלבון אמו לטבע המים הנחפזים בשליחותם",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Genesis 49:3",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -3486,6 +3697,27 @@
       "confidence": 0.85
     },
     {
+      "self_ref_id": "sref-knal-vayechi-5677-02-s03-0",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 7:20",
+      "target_maamar_id": "vayechi-5677-02",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.7.19-26",
+      "target_excerpt_he": "ונראה לפרש דהנה במדרש תולדות ויצא הראשון אדמוני כלו כאדרת שער, מפוזר ומפורד כאדרת וכבר פרשנו במקומו הלשון מפוזר ומפורד באדם אחד, מפוזר בין כחות ורצונות של עצמו, שזה מושכו לכאן וזה לכאן",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "הנגדת יעקב המקובץ והדבוק בשורשו אל מדת עשו המפוזר והמפורד",
+      "target_summary_he": "הנגדת יעקב המקובץ והדבוק בשורשו אל מדת עשו המפוזר והמפורד"
+    },
+    {
       "self_ref_id": "sref-vayechi-5677-02-s03-det02",
       "seg_index": 3,
       "source_anchor": {
@@ -3502,6 +3734,129 @@
       "confidence": 0.97,
       "target_maamar_id": "vayechi-5672-02",
       "target_seg_index": 1
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5677-02-s04-631",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 631,
+        "char_end": 635,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 7:20",
+      "target_maamar_id": "vayechi-5677-02",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.7.19-26",
+      "target_excerpt_he": "ונראה לפרש דהנה במדרש תולדות ויצא הראשון אדמוני כלו כאדרת שער, מפוזר ומפורד כאדרת וכבר פרשנו במקומו הלשון מפוזר ומפורד באדם אחד, מפוזר בין כחות ורצונות של עצמו, שזה מושכו לכאן וזה לכאן",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "הנגדת יעקב המקובץ והדבוק בשורשו אל מדת עשו המפוזר והמפורד",
+      "target_summary_he": "הנגדת יעקב המקובץ והדבוק בשורשו אל מדת עשו המפוזר והמפורד"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5677-02-s05-437",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 437,
+        "char_end": 441,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 7:20",
+      "target_maamar_id": "vayechi-5677-02",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.7.19-26",
+      "target_excerpt_he": "ונראה לפרש דהנה במדרש תולדות ויצא הראשון אדמוני כלו כאדרת שער, מפוזר ומפורד כאדרת וכבר פרשנו במקומו הלשון מפוזר ומפורד באדם אחד, מפוזר בין כחות ורצונות של עצמו, שזה מושכו לכאן וזה לכאן",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "הנגדת יעקב המקובץ והדבוק בשורשו אל מדת עשו המפוזר והמפורד",
+      "target_summary_he": "הנגדת יעקב המקובץ והדבוק בשורשו אל מדת עשו המפוזר והמפורד"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5677-02-s07-858",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 858,
+        "char_end": 862,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 7:20",
+      "target_maamar_id": "vayechi-5677-02",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.7.19-26",
+      "target_excerpt_he": "ונראה לפרש דהנה במדרש תולדות ויצא הראשון אדמוני כלו כאדרת שער, מפוזר ומפורד כאדרת וכבר פרשנו במקומו הלשון מפוזר ומפורד באדם אחד, מפוזר בין כחות ורצונות של עצמו, שזה מושכו לכאן וזה לכאן",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "הנגדת יעקב המקובץ והדבוק בשורשו אל מדת עשו המפוזר והמפורד",
+      "target_summary_he": "הנגדת יעקב המקובץ והדבוק בשורשו אל מדת עשו המפוזר והמפורד"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5677-02-s08-1162",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 1162,
+        "char_end": 1167,
+        "exact_text": "כאמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 7:20",
+      "target_maamar_id": "vayechi-5677-02",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.7.19-26",
+      "target_excerpt_he": "ונראה לפרש דהנה במדרש תולדות ויצא הראשון אדמוני כלו כאדרת שער, מפוזר ומפורד כאדרת וכבר פרשנו במקומו הלשון מפוזר ומפורד באדם אחד, מפוזר בין כחות ורצונות של עצמו, שזה מושכו לכאן וזה לכאן",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.847,
+      "target_step_he": "הנגדת יעקב המקובץ והדבוק בשורשו אל מדת עשו המפוזר והמפורד",
+      "target_summary_he": "הנגדת יעקב המקובץ והדבוק בשורשו אל מדת עשו המפוזר והמפורד"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayechi-5677-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "ראובן בכורי אתה כוחי וראשית",
+      "title_he": "פתיחה בברכת ראובן ובפירוש רש״י על מעלותיו ועל שלילתן",
+      "synthesis_he": "באר מים חיים, בראשית א׳:ט׳:ט״ז: בבאר מים חיים מדמה את חפזון ראובן לנקום נקמת ה׳ ולתבוע עלבון אמו לטבע המים הנחפזים בשליחותם · בית יעקב על התורה, ויחי ס״א:א׳: בבית יעקב על התורה מבואר שהנטילה בעקבות פחז כמים הייתה לפי שעה בלבד, ועתיד הקב״ה להחזירן לראובן · שם משמואל, ויחי תרע\"ד: בשם משמואל ויחי תרע״ד מקביל שלוש מעלות ראובן (בכורה, כוחי, ראשית אוני) לשלמות הנפש והגוף",
+      "steps": [
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "באר מים חיים, בראשית א׳:ט׳:ט״ז",
+          "sefaria_ref": "Be'er Mayim Chaim, Genesis 1:9:16",
+          "source_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Genesis_1.9.16",
+          "excerpt_he": "ואפשר לזה כיוון יעקב אבינו שאמר לראובן פחז כמים וגו' (בראשית מ\"ט, ג') כלומר שמהרת לנקום נקמת ה' לתבוע עלבון אמך כטבע המים אשר נחפזין בשליחותן, ובזה היה",
+          "note_he": "בבאר מים חיים מדמה את חפזון ראובן לנקום נקמת ה׳ ולתבוע עלבון אמו לטבע המים הנחפזים בשליחותם"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "בית יעקב על התורה, ויחי ס״א:א׳",
+          "sefaria_ref": "Beit Yaakov on Torah, Vayechi 61:1",
+          "source_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah%2C_Vayechi_61.1",
+          "excerpt_he": "ראובן בכורי אתה כחי וראשית אוני יתר שאת ויתר עז. הנה בשעה שאמר לו בכורי אתה כחי וראשית אוני בזה נתן לו כל השלשה, בכורה כהונה ומלכות, אך כשאמר לו אחר כך פחז",
+          "note_he": "בבית יעקב על התורה מבואר שהנטילה בעקבות פחז כמים הייתה לפי שעה בלבד, ועתיד הקב״ה להחזירן לראובן ביתר שאת ויתר עז על ידי תפילה ויגיע כפיים."
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, ויחי תרע\"ד",
+          "sefaria_ref": "Shem MiShmuel, Vayechi 4:17",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayechi_4.17",
+          "excerpt_he": "...מקבילין לגיף ונפש ושכל, בכורה הוא ראשית וכל ראש הוא בשכל שהוא ראשית הכל [ובלשון המקובלים הוא נשמה] כהונה היא בנפש שהוא המחברת את נשמה להגוף, וכך הוא מדת",
+          "note_he": "בשם משמואל ויחי תרע״ד מקביל שלוש מעלות ראובן (בכורה, כוחי, ראשית אוני) לשלמות הנפש והגוף ולשלילתן בפחז כמים ובמעשה בלהה."
+        }
+      ]
     }
   ]
 }

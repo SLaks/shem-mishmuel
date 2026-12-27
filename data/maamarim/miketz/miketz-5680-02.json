@@ -235,13 +235,25 @@
             "checksum_3cons": "ויש"
           },
           "role_marginals": {
-            "opening": 0.1285,
-            "kushya": 0.2355,
-            "mashal": 0.1089,
-            "yesod": 0.3393,
-            "tirutz": 0.1089,
-            "avodah": 0.0788
-          }
+            "opening": 0.1081,
+            "kushya": 0.1883,
+            "mashal": 0.0846,
+            "yesod": 0.4859,
+            "tirutz": 0.0771,
+            "avodah": 0.056
+          },
+          "linked_parallel_ids": [
+            "par-xparsha-miketz-5680-02-s01"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5680-02-01",
+            "cit-mem-miketz-5680-02-s01-01",
+            "cit-ob-miketz-5680-02-s01-01",
+            "cit-miketz-5680-02-03"
+          ],
+          "sugya_dossier_ids": [
+            "dos-7ff9d358ae"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -266,13 +278,18 @@
             "checksum_3cons": "והנ"
           },
           "role_marginals": {
-            "opening": 0.0087,
-            "kushya": 0.0576,
-            "mashal": 0.0423,
-            "yesod": 0.1481,
-            "tirutz": 0.6422,
-            "avodah": 0.1012
-          }
+            "opening": 0.0064,
+            "kushya": 0.0431,
+            "mashal": 0.0342,
+            "yesod": 0.233,
+            "tirutz": 0.597,
+            "avodah": 0.0863
+          },
+          "linked_citation_ids": [
+            "cit-miketz-5680-02-05",
+            "cit-cue-miketz-5680-02-s01-265",
+            "cit-mem-miketz-5680-02-s01-02"
+          ]
         }
       ]
     }
@@ -507,7 +524,8 @@
           64,
           73
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5680-02-03",
@@ -742,6 +760,91 @@
       "apparatus_tier": "makor"
     }
   ],
-  "parallels": [],
-  "theme_memberships": []
+  "parallels": [
+    {
+      "parallel_id": "par-xparsha-miketz-5680-02-s01",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "וישתו וישכרו עמו וברש\"י מיום",
+      "target_work": {
+        "sefer_he": "שם משמואל",
+        "author_he": "רבי שמואל בורנשטיין מסוכטשוב",
+        "intellectual_stream": "intra_shem_mishmuel",
+        "stream_label_he": "בתוך שם משמואל",
+        "court_id": "sochatchov",
+        "reliability": "primary"
+      },
+      "display_ref_he": "שם משמואל, פרשת ויחי תרע\"ז אות ב׳",
+      "sefaria_ref": "Shem MiShmuel, Vayechi 7:20",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.7.19-26",
+      "target_maamar_id": "vayechi-5677-02",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "ונראה לפרש דהנה במדרש תולדות ויצא הראשון אדמוני כלו כאדרת שער, מפוזר ומפורד כאדרת וכבר פרשנו במקומו הלשון מפוזר ומפורד באדם אחד, מפוזר בין כחות ורצונות של עצמו, שזה מושכו לכאן וזה לכאן ולא ידע שלום בעצמיו",
+      "relationship_type": "self_cross_reference",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "scope": "maamar",
+      "one_line_note_he": "פיתוח מקביל של היסוד בפרשת ויחי תרע\"ז: הנגדת יעקב המקובץ והדבוק בשורשו אל מדת עשו המפוזר והמפורד",
+      "footnote_he": "השווה לדברי רבינו בפרשת ויחי תרע\"ז, שם מתבאר יסוד מקביל המרחיב את מהלך המאמר כאן.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-xparsha-miketz-5680-02-s01",
+        "blind_scores": {
+          "shared_anchor": 1,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "הנגדת יעקב המקובץ והדבוק בשורשו אל מדת עשו המפוזר והמפורד"
+      },
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-7ff9d358ae"
+    }
+  ],
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5680-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "וישתו וישכרו עמו וברש\"י מיום",
+      "title_he": "שלמות סעודת יוסף כפועל דמיוני לקיבוץ גלויות בכוח הצוואר",
+      "synthesis_he": "רש\"י על בראשית מ״ג:ל״ד:ג׳: טעם שתיית היין בסעודת האחים עם יוסף והשאלה על הימנעות יוסף · גור אריה: המפרש מקשה מדוע שתו האחים יין אף שלא הכירו את יוסף ומיישב שחששו עדיין מחשד ריגול · שם משמואל, פרשת ויחי תרע\"ז אות ב׳: פיתוח מקביל של היסוד בפרשת ויחי תרע\"ז: הנגדת יעקב המקובץ והדבוק בשורשו אל מדת עשו המפוזר",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "רש\"י על בראשית מ״ג:ל״ד:ג׳",
+          "sefaria_ref": "Rashi on Genesis 43:34:3",
+          "source_url": "https://www.sefaria.org/Rashi_on_Genesis_43.34.3",
+          "excerpt_he": "וישכרו עמו. וּמִיּוֹם שֶׁמְּכָרוּהוּ לֹא שָׁתוּ יַיִן וְלֹא הוּא שָׁתָה יַיִן, וְאוֹתוֹ הַיּוֹם שָׁתוּ (בראשית רבה):",
+          "note_he": "טעם שתיית היין בסעודת האחים עם יוסף והשאלה על הימנעות יוסף"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "גור אריה",
+          "sefaria_ref": "Gur Aryeh on Bereishit 43:34:1",
+          "excerpt_he": "לא שתו הם יין והוא לא שתה יין. קשה דלמה שתו עכשיו – כיון שלא ידעו שיוסף הוא – למה שתו עכשיו יין, ודוחק לומר מפני כבוד המלכות של יוסף עשו זה",
+          "note_he": "המפרש מקשה מדוע שתו האחים יין אף שלא הכירו את יוסף ומיישב שחששו עדיין מחשד ריגול"
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, פרשת ויחי תרע\"ז אות ב׳",
+          "sefaria_ref": "Shem MiShmuel, Vayechi 7:20",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.7.19-26",
+          "excerpt_he": "ונראה לפרש דהנה במדרש תולדות ויצא הראשון אדמוני כלו כאדרת שער, מפוזר ומפורד כאדרת וכבר פרשנו במקומו הלשון מפוזר ומפורד באדם אחד, מפוזר בין כחות ורצונות של",
+          "note_he": "פיתוח מקביל של היסוד בפרשת ויחי תרע\"ז: הנגדת יעקב המקובץ והדבוק בשורשו אל מדת עשו המפוזר והמפורד"
+        }
+      ],
+      "sugya_dossier_id": "dos-7ff9d358ae",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת מקץ תרפ\"א אות א׳"
+    }
+  ]
 }

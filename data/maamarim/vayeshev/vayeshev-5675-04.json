@@ -278,7 +278,17 @@
             "yesod": 0.1158,
             "tirutz": 0.078,
             "avodah": 0.047
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5675-04-01",
+            "par-vayeshev-5675-04-02"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-01-s16-01",
+            "cit-vayeshev-5675-01-s16-02",
+            "cit-vayeshev-5675-01-s16-03",
+            "cit-vayeshev-5675-01-s16-04"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -309,7 +319,10 @@
             "yesod": 0.3363,
             "tirutz": 0.4426,
             "avodah": 0.0206
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-vayeshev-5675-04-s01-115"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -340,7 +353,10 @@
             "yesod": 0.0654,
             "tirutz": 0.6367,
             "avodah": 0.1918
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-01-s16-08"
+          ]
         }
       ]
     }
@@ -762,7 +778,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_1.8",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_1.8",
-      "guiding_question_he": "כיצד משלים יסוד האבני נזר המובא במאמר וישב הראשון על סילוק מדרגות אברהם בעקידה את הדיוק הכפול שבפסוק ויוסף הורד מצרימה כאן?"
+      "guiding_question_he": "כיצד משלים יסוד האבני נזר המובא במאמר וישב הראשון על סילוק מדרגות אברהם בעקידה את הדיוק הכפול שבפסוק ויוסף הורד מצרימה כאן?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5675-04-02",
@@ -798,8 +821,61 @@
       "source_license_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_144.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_144.1",
-      "one_line_note_he": "ראו בילקוט שמעוני ההערה המדרשית על הסמיכות בין והמדנים מכרו אותו לבין ויוסף הורד מצרימה."
+      "one_line_note_he": "ראו בילקוט שמעוני ההערה המדרשית על הסמיכות בין והמדנים מכרו אותו לבין ויוסף הורד מצרימה.",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "chazal_piyyut_midrash",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5675-04-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "יוסף הורד מצרימה, נראה דאף",
+      "title_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון",
+      "synthesis_he": "בראשית רבה פ״ה:ב׳: הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון · ילקוט שמעוני על התורה קמ״ד:א׳: ראו בילקוט שמעוני ההערה המדרשית על הסמיכות בין והמדנים מכרו אותו לבין ויוסף הורד מצרימה. · עץ יוסף: מפרש שהסמיכות היא בירידת מדרגה אצל יוסף ויהודה ומזכיר את פירוש רשי · שם משמואל, וישב תרע\"א: במאמרנו מדייק השם משמואל מהכפילות שנאמר ויוסף הורד מצרימה אחרי שכבר סופרה מכירתו, כי לפני",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה פ״ה:ב׳",
+          "sefaria_ref": "Bereshit Rabbah 85:2",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_85.2",
+          "excerpt_he": "...לָזוֹ, רַבִּי אֶלְעָזָר וְרַבִּי יוֹחָנָן, רַבִּי אֶלְעָזָר אָמַר כְּדֵי לִסְמֹךְ יְרִידָה לִירִידָה. רַבִּי יוֹחָנָן אָמַר כְּדֵי לִסְמֹךְ הַכֶּר",
+          "note_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון"
+        },
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "ילקוט שמעוני על התורה קמ״ד:א׳",
+          "sefaria_ref": "Yalkut Shimoni on Torah 144:1",
+          "source_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_144.1",
+          "excerpt_he": "מַה כְּתִיב לְמַעְלָה מֵהָעִנְיָן, (בראשית לז, לו) \"וְהַמְּדָנִים מָכְרוּ אֹתוֹ\", לֹא הָיָה צָרִיךְ קְרָא לְמֵימָר אֶלָּא (בראשית לט, א) \"וְיוֹסֵף הוּרַד",
+          "note_he": "ראו בילקוט שמעוני ההערה המדרשית על הסמיכות בין והמדנים מכרו אותו לבין ויוסף הורד מצרימה."
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף",
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 85:2:1",
+          "excerpt_he": "כדי לסמוך ירידה. דכי היכי דירידת יוסף ירידת מדרגה. כן ירידת יהודה ירידת מדרגה כדאמ' ירידה היא לו שנשא לנכרית וקבר אשתו ובניו ורש\"י בחומש פי'",
+          "note_he": "מפרש שהסמיכות היא בירידת מדרגה אצל יוסף ויהודה ומזכיר את פירוש רשי"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, וישב תרע\"א",
+          "sefaria_ref": "Shem MiShmuel, Vayeshev 1:8",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayeshev_1.8",
+          "excerpt_he": "...מַה כְּתִיב לְמַעְלָה מִן הָעִנְיָן וְהַמִּדְיָנִים מָכְרוּ אוֹתוֹ וְלֹא הָיָ' צָרִיךְ קַרְיֵי' לְמֵימַר אֶלָּא וְיוֹסֵף הוּרַד מִצְרָיְמָה וּמִפְּנֵי",
+          "note_he": "במאמרנו מדייק השם משמואל מהכפילות שנאמר ויוסף הורד מצרימה אחרי שכבר סופרה מכירתו, כי לפני הניסיון הורד יוסף ממדרגת יראתו כדי שיוכל להתקיים בו ניסיון ממשי. במאמר וישב"
+        }
+      ]
+    }
+  ]
 }

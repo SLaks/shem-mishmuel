@@ -413,7 +413,19 @@
             "yesod": 0.253,
             "tirutz": 0.0397,
             "avodah": 0.0252
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5672-02-02",
+            "par-pp-vayechi-5672-02-s01-besht-ur-source-karvah",
+            "par-pp-vayechi-5672-02-s01-maor-vashemesh-igulim"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5672-02-05",
+            "cit-mem-vayechi-5672-02-s01-01",
+            "cit-cue-vayechi-5672-02-s01-038",
+            "cit-vc-vayechi-5672-02-s01-01",
+            "cit-cue-vayechi-5672-02-s01-039"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -452,7 +464,17 @@
             ],
             "checksum_3cons": "ויל"
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-vayechi-5672-02-03",
+            "par-vayechi-5672-02-04"
+          ],
+          "linked_citation_ids": [
+            "cit-vc-vayechi-5672-02-s01-02",
+            "cit-cue-vayechi-5672-02-s01-041",
+            "cit-vayechi-5672-02-01",
+            "cit-cue-vayechi-5672-02-s01-042"
+          ]
         }
       ]
     },
@@ -518,12 +540,24 @@
           "role_marginals": {
             "opening": 0.0036,
             "kushya": 0.2319,
-            "mashal": 0.1657,
+            "mashal": 0.1656,
             "yesod": 0.3066,
             "tirutz": 0.1825,
-            "avodah": 0.1096
+            "avodah": 0.1097
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5672-02-s02-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5672-02-s02-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: ביאור ברית השבטים הפרטית מכוח התבודדות יעקב בבית לבן",
+          "target_seg_index": 1
         }
       ]
     },
@@ -650,7 +684,23 @@
             "tirutz": 0.7518,
             "avodah": 0.0165
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5672-02-s03-01",
+            "cit-vayechi-5672-02-08"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5672-02-s03-436"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5672-02-s03-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: ביאור ברית השבטים הפרטית מכוח התבודדות יעקב בבית לבן",
+          "target_seg_index": 1
         }
       ]
     },
@@ -733,7 +783,10 @@
             "tirutz": 0.3937,
             "avodah": 0.0522
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5672-02-s04-044"
+          ]
         }
       ]
     },
@@ -893,7 +946,11 @@
             "tirutz": 0.8114,
             "avodah": 0.052
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5672-02-03",
+            "cit-cue-vayechi-5672-02-s05-046"
+          ]
         },
         {
           "step_id": "p5-m2",
@@ -1244,7 +1301,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "ellipsis_tail_he": "וכן הוא אומר וזכרתי להם ברית ראשונים ומפרש בתורת כהנים אלו השבטים וכיון שראה יעקב שהיו השבטים שלמים הקריב עליהם"
     },
     {
       "citation_id": "cit-vc-vayechi-5672-02-s01-02",
@@ -1300,7 +1358,8 @@
           98,
           139
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5672-02-s01-041",
@@ -1788,7 +1847,14 @@
       "shared_anchors": [
         "Genesis 48:5"
       ],
-      "one_line_note_he": "במי השילוח מוסבר שבעקבות העלם יוסף השיב ה' ליעקב את אורו בכפל, בדמות שני שבטים השווים במעמדם לראובן ושמעון"
+      "one_line_note_he": "במי השילוח מוסבר שבעקבות העלם יוסף השיב ה' ליעקב את אורו בכפל, בדמות שני שבטים השווים במעמדם לראובן ושמעון",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Genesis 48:5",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayechi-5672-02-03",
@@ -1827,7 +1893,14 @@
       "shared_anchors": [
         "Genesis 48:5"
       ],
-      "guiding_question_he": "כיצד עומדת דעת הבן איש חי שנשמות אפרים ומנשה יועדו לבלהה מול ייחוס זכותם לפרישות יוסף?"
+      "guiding_question_he": "כיצד עומדת דעת הבן איש חי שנשמות אפרים ומנשה יועדו לבלהה מול ייחוס זכותם לפרישות יוסף?",
+      "scope": "source",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Genesis 48:5",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ]
     },
     {
       "parallel_id": "par-vayechi-5672-02-04",
@@ -1866,8 +1939,206 @@
       "shared_anchors": [
         "Genesis 48:5"
       ],
-      "one_line_note_he": "ראה במשך חכמה המבחין בין שני השבטים בזמן הזה לבין איחודם לעתיד לבוא"
+      "one_line_note_he": "ראה במשך חכמה המבחין בין שני השבטים בזמן הזה לבין איחודם לעתיד לבוא",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Genesis 48:5",
+      "shared_kushya_he": "מדוע האריך הכתוב לומר הנולדים לך בארץ מצרים עד בואי אליך מצרימה לי הם?",
+      "divergent_terutz_he": "ראה במשך חכמה המבחין בין שני השבטים בזמן הזה לבין איחודם לעתיד לבוא",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-vayechi-5672-02-s01-besht-ur-source-karvah",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "ועתה שני בניך הנולדים לך",
+      "target_work": {
+        "sefer_he": "תולדות יעקב יוסף",
+        "author_he": "רבי יעקב יוסף מפולנאה (בשם הבעש״ט)",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית",
+        "reliability": "primary",
+        "court_id": "besht_maggid"
+      },
+      "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
+      "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+      "sefaria_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית צריך לגאול את נפשו בפרטות.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "oral_ur_source",
+      "stratum": "beshtian_chabad_general",
+      "scope": "segment",
+      "footnote_he": "שורש תורת הבעש״ט המצוטט במקביל בתולדות יעקב יוסף ('כמו ששמעתי') ובדגל מחנה אפרים ('מקובל מאדוני אבי זקני'): הגאולה הפרטית של הנפש משעבוד היצר קודמת ומכינה את הגאולה הכללית.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5672-02-s01-besht-ur-source-karvah",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
+      },
+      "guiding_question_he": "כיצד מתלכדים התולדות יעקב יוסף ודגל מחנה אפרים בשחזור תורת הבעש״ט על גאולת הנפש הפרטית?",
+      "one_line_note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+      "also_in_anthology": [
+        "דגל מחנה אפרים פרשת ויחי",
+        "בעל שם טוב על התורה ויחי"
+      ],
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-vayechi-5672-02-s01-maor-vashemesh-igulim",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "ועתה שני בניך הנולדים לך",
+      "target_work": {
+        "sefer_he": "מאור ושמש",
+        "author_he": "רבי קלונימוס קלמן אפשטיין מקרקא",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית",
+        "reliability": "primary",
+        "court_id": "galicia_hungary"
+      },
+      "display_ref_he": "מאור ושמש, פרשת בשלח ד״ה אז ישיר (בעניין עיגולים ויושר ומחול לצדיקים)",
+      "sefaria_ref": "Maor VaShemesh, Beshalach 3",
+      "sefaria_url": "https://www.sefaria.org/Maor_VaShemesh,_Beshalach",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "בחינת יושר יש בה מעלה ומטה משפיע ומקבל, מה שאין כן בבחינת עיגולים שהנקודה האמצעית קרובה לכל היקף העיגול בשוה, וזהו עתיד הקדוש ברוך הוא לעשות מחול לצדיקים.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "beshtian_chabad_general",
+      "scope": "segment",
+      "footnote_he": "המאור ושמש פורש את היסוד הקבלי של עיגולים ויושר כביאור למאמר חז״ל 'לעשות מחול לצדיקים': בעולם הזה שולטת הדרגתיות של יושר (משפיע ומקבל), ואילו לעתיד מתגלה אור העיגול שבו כל נקודה קרובה למרכז האלוקי בשווה.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5672-02-s01-maor-vashemesh-igulim",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "ביאור המאור ושמש ליסוד עיגולים ויושר והשוואת המדרגות במחול לצדיקים."
+      },
+      "guiding_question_he": "כיצד מבאר המאור ושמש את ההבדל בין הנהגת היושר בעולם הזה להנהגת העיגול במחול לצדיקים?",
+      "one_line_note_he": "ביאור המאור ושמש ליסוד עיגולים ויושר והשוואת המדרגות במחול לצדיקים.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vayechi-5672-02-s02-0",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 2:12",
+      "target_maamar_id": "vayechi-5672-02",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.2.12-16",
+      "target_excerpt_he": "ועתה שני בניך הנולדים לך בארץ מצרים עד בואי אליך מצרימה לי הם אפרים ומנשה כראובן ושמעון יהיו לי, ויש להתבונן באריכת הלשון, ומה השמיענו יותר מאם הי' אומר ועתה שני בניך אפרים ומנשה שראובן",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "ביאור ברית השבטים הפרטית מכוח התבודדות יעקב בבית לבן",
+      "target_summary_he": "ביאור ברית השבטים הפרטית מכוח התבודדות יעקב בבית לבן"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5672-02-s03-436",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 436,
+        "char_end": 440,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 2:12",
+      "target_maamar_id": "vayechi-5672-02",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.2.12-16",
+      "target_excerpt_he": "ועתה שני בניך הנולדים לך בארץ מצרים עד בואי אליך מצרימה לי הם אפרים ומנשה כראובן ושמעון יהיו לי, ויש להתבונן באריכת הלשון, ומה השמיענו יותר מאם הי' אומר ועתה שני בניך אפרים ומנשה שראובן",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "ביאור ברית השבטים הפרטית מכוח התבודדות יעקב בבית לבן",
+      "target_summary_he": "ביאור ברית השבטים הפרטית מכוח התבודדות יעקב בבית לבן"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayechi-5672-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "ועתה שני בניך הנולדים לך",
+      "title_he": "ביאור ברית השבטים הפרטית מכוח התבודדות יעקב בבית לבן",
+      "synthesis_he": "בן איש חי, דרשות, ויחי ה׳: בבן איש חי מובא בשם האר\"י שנשמותיהם שייכות ליעקב מעיקרא וירדו לאשת יוסף, בזווית שונה מההדגשה על · משך חכמה ה׳: ראה במשך חכמה המבחין בין שני השבטים בזמן הזה לבין איחודם לעתיד לבוא · תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט: שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל. · מאור ושמש, פרשת בשלח ד״ה אז ישיר (בעניין עיגולים ויושר ומחול לצדיקים): ביאור המאור ושמש ליסוד עיגולים ויושר והשוואת המדרגות במחול לצדיקים.",
+      "steps": [
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "בן איש חי, דרשות, ויחי ה׳",
+          "sefaria_ref": "Ben Ish Hai, Drashot, Vayechi 5",
+          "source_url": "https://www.sefaria.org/Ben_Ish_Hai,_Drashot,_Vayechi_5",
+          "excerpt_he": "ועתה שני בניך הנולדים לך בארץ מצרים לי הם י\"ל תיבת ועתה גם אומרו לי הם נראה לשון יתר ונ\"ל בס\"ד בהקדים מ\"ש בספר הלקוטים לרבינו ז\"ל בפרשת וישב בשעה שבלבל",
+          "note_he": "בבן איש חי מובא בשם האר\"י שנשמותיהם שייכות ליעקב מעיקרא וירדו לאשת יוסף, בזווית שונה מההדגשה על הולדת יוסף ביחידות במצרים."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "משך חכמה ה׳",
+          "sefaria_ref": "Meshekh Chokhmah, Vayekhi 5",
+          "source_url": "https://www.sefaria.org/Meshekh_Chokhmah%2C_Vayekhi_5",
+          "excerpt_he": "ועתה שני בניך הנולדים לך כו' אפרים ומנשה כראובן ושמעון יהיו לי. פירוש. שהשם הבטיח לו שיתן הארץ הזאת לזרעו אחוזת עולם. אולם אפרים ומנשה כעת היינו בזמן הזה",
+          "note_he": "ראה במשך חכמה המבחין בין שני השבטים בזמן הזה לבין איחודם לעתיד לבוא"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "oral_ur_source",
+          "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
+          "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+          "source_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
+          "excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית",
+          "note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "מאור ושמש, פרשת בשלח ד״ה אז ישיר (בעניין עיגולים ויושר ומחול לצדיקים)",
+          "sefaria_ref": "Maor VaShemesh, Beshalach 3",
+          "source_url": "https://www.sefaria.org/Maor_VaShemesh,_Beshalach",
+          "excerpt_he": "בחינת יושר יש בה מעלה ומטה משפיע ומקבל, מה שאין כן בבחינת עיגולים שהנקודה האמצעית קרובה לכל היקף העיגול בשוה, וזהו עתיד הקדוש ברוך הוא לעשות מחול לצדיקים.",
+          "note_he": "ביאור המאור ושמש ליסוד עיגולים ויושר והשוואת המדרגות במחול לצדיקים."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מי השלוח, ליקוטי מי השלוח, ספר בראשית, ויחי ג׳",
+          "sefaria_ref": "Mei HaShiloach, Mei HaShiloach Anthology, Genesis, Vayechi 3",
+          "source_url": "https://www.sefaria.org/Mei_HaShiloach%2C_Mei_HaShiloach_Anthology%2C_Genesis%2C_Vayechi_3",
+          "excerpt_he": "אֶפְרַיִם וּמְנַשֶּׁה כִּרְאוּבֵן וְשִׁמְעוֹן יִהְיוּ לִי. בְּעֵת שֶׁהַשי\"ת מוֹשִׁיעַ וּמַחְזִיר אֶת הָאוֹר מַחְזִיר כִּפְלַיִם לְתוּשִׁיָּה כְּמוֹ",
+          "note_he": "במי השילוח מוסבר שבעקבות העלם יוסף השיב ה' ליעקב את אורו בכפל, בדמות שני שבטים השווים במעמדם לראובן ושמעון"
+        }
+      ]
+    }
+  ]
 }

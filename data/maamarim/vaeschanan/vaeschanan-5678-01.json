@@ -164,13 +164,17 @@
             "checksum_3cons": "במד"
           },
           "role_marginals": {
-            "opening": 0.569,
-            "kushya": 0.2528,
+            "opening": 0.5693,
+            "kushya": 0.2524,
             "mashal": 0.0543,
             "yesod": 0.0546,
             "tirutz": 0.0463,
             "avodah": 0.023
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vaeschanan-5678-01-01",
+            "cit-mem-vaeschanan-5678-01-s02-01"
+          ]
         }
       ]
     },
@@ -272,13 +276,17 @@
             "checksum_3cons": "נרא"
           },
           "role_marginals": {
-            "opening": 0.0144,
-            "kushya": 0.5218,
-            "mashal": 0.1799,
-            "yesod": 0.2395,
-            "tirutz": 0.0339,
-            "avodah": 0.0104
-          }
+            "opening": 0.0162,
+            "kushya": 0.5222,
+            "mashal": 0.1755,
+            "yesod": 0.2407,
+            "tirutz": 0.0352,
+            "avodah": 0.0102
+          },
+          "linked_citation_ids": [
+            "cit-cue-vaeschanan-5678-01-s03-077",
+            "cit-cue-vaeschanan-5678-01-s03-078"
+          ]
         }
       ]
     },
@@ -394,7 +402,7 @@
           "seg_index": 4,
           "move_index": 1,
           "sub_label_he": "ד",
-          "stage": "yesod",
+          "stage": "kushya",
           "summary_he": "הכללת הנפש ביחוד ה׳ וחובת ההתבוננות וההתפעלות בלב",
           "boundary_hash": "689deca5bd09",
           "phrase_span": {
@@ -412,14 +420,18 @@
             "checksum_3cons": "וזש"
           },
           "role_marginals": {
-            "opening": 0.0062,
-            "kushya": 0.2821,
-            "mashal": 0.17,
-            "yesod": 0.4414,
-            "tirutz": 0.0802,
-            "avodah": 0.0202
+            "opening": 0.0055,
+            "kushya": 0.358,
+            "mashal": 0.152,
+            "yesod": 0.3946,
+            "tirutz": 0.0717,
+            "avodah": 0.0181
           },
-          "resolves_step_id": "p3-m1"
+          "linked_citation_ids": [
+            "cit-vaeschanan-5678-01-02",
+            "cit-cue-vaeschanan-5678-01-s04-079",
+            "cit-vaeschanan-5678-01-06"
+          ]
         }
       ]
     },
@@ -495,12 +507,12 @@
             "checksum_3cons": "ויל"
           },
           "role_marginals": {
-            "opening": 0.0044,
-            "kushya": 0.0351,
-            "mashal": 0.0565,
-            "yesod": 0.7757,
-            "tirutz": 0.1149,
-            "avodah": 0.0135
+            "opening": 0.0043,
+            "kushya": 0.035,
+            "mashal": 0.0566,
+            "yesod": 0.7827,
+            "tirutz": 0.1091,
+            "avodah": 0.0123
           },
           "hinge_span": {
             "word_range": [
@@ -509,7 +521,31 @@
             ],
             "checksum_3cons": "ויל"
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-mem-vaeschanan-5678-01-s05-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vaeschanan-5678-01-s05-426"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vaeschanan-5678-01-s05-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (גאולה)",
+          "explanation_he": "יציאה ממיצר, שעבוד והסתר אל חירות רוחנית וגילוי אמת — הן ברמה האישית בכל יום והן ברמה הלאומית-היסטורית.",
+          "root_ref": "Psalms 69:19",
+          "root_display_he": "תהלים סט, יט",
+          "musag_id": "geulah"
+        },
+        {
+          "note_id": "bn-vaeschanan-5678-01-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: הכללת הנפש ביחוד ה׳ וחובת ההתבוננות וההתפעלות בלב",
+          "target_seg_index": 4
         }
       ]
     },
@@ -600,13 +636,26 @@
           },
           "role_marginals": {
             "opening": 0.0019,
-            "kushya": 0.3593,
-            "mashal": 0.0728,
-            "yesod": 0.1824,
-            "tirutz": 0.3614,
-            "avodah": 0.0223
+            "kushya": 0.3586,
+            "mashal": 0.073,
+            "yesod": 0.1825,
+            "tirutz": 0.3621,
+            "avodah": 0.022
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_parallel_ids": [
+            "par-vaeschanan-5678-01-02"
+          ],
+          "linked_citation_ids": [
+            "cit-vaeschanan-5678-01-03",
+            "cit-vaeschanan-5678-01-07",
+            "cit-mem-vaeschanan-5678-01-s06-01",
+            "cit-mem-vaeschanan-5678-01-s06-02",
+            "cit-vaeschanan-5678-01-08"
+          ],
+          "sugya_dossier_ids": [
+            "dos-5b9eb720b1"
+          ]
         }
       ]
     },
@@ -685,11 +734,17 @@
             "opening": 0.0011,
             "kushya": 0.0379,
             "mashal": 0.0795,
-            "yesod": 0.2875,
-            "tirutz": 0.5585,
+            "yesod": 0.2874,
+            "tirutz": 0.5586,
             "avodah": 0.0355
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_parallel_ids": [
+            "par-vaeschanan-5678-01-01"
+          ],
+          "linked_citation_ids": [
+            "cit-vaeschanan-5678-01-fts08"
+          ]
         }
       ]
     },
@@ -746,9 +801,24 @@
             "mashal": 0.0133,
             "yesod": 0.0233,
             "tirutz": 0.8156,
-            "avodah": 0.1338
+            "avodah": 0.1339
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-mem-vaeschanan-5678-01-s08-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vaeschanan-5678-01-s08-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vaeschanan-5678-01-s08-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: הכללת הנפש ביחוד ה׳ וחובת ההתבוננות וההתפעלות בלב",
+          "target_seg_index": 4
         }
       ]
     },
@@ -820,7 +890,24 @@
             ],
             "checksum_3cons": "ויל"
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-mem-vaeschanan-5678-01-s09-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vaeschanan-5678-01-s09-det01"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vaeschanan-5678-01-s09-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (גאולה)",
+          "explanation_he": "יציאה ממיצר, שעבוד והסתר אל חירות רוחנית וגילוי אמת — הן ברמה האישית בכל יום והן ברמה הלאומית-היסטורית.",
+          "root_ref": "Psalms 69:19",
+          "root_display_he": "תהלים סט, יט",
+          "musag_id": "geulah"
         }
       ]
     }
@@ -953,7 +1040,8 @@
           82
         ]
       ],
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "ellipsis_tail_he": "גמרא ברכות לא-א): הָיָה עוֹמֵד וּמִתְפַּלֵּל יָכוֹל יַשְׁמִיעַ קוֹלוֹ, כְּבָר פֵּרְשָׁה חַנָּה (שמואל א א, יג)"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5678-01-s03-077",
@@ -1168,7 +1256,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "בלעדיות הנהגת ה׳ בשמים ובארץ",
           "one_line_note_he": "הרלב״ג מבאר שאין עוד מלבדו שולל כל רשות אחרת ומלמד על שליטת ה׳ היחידה",
-          "excerpt_he": "אין עוד מלבדו. שלא יחשוב חושב כי יש אלהים בשמים מנהיג השמים ויש אל אחר בארץ מנהיג הארץ כי זה הוא שקר אך השם יתעלה הוא המנהיג השמים והארץ אין עוד מלבדו וכבר יעיר על זה כי השם יתעלה שנה הסדורים אשר בארץ מפאת הכוחות השופעות שם מהגלגלים וזה דבר לא יכול עליו אם לא היה שליט בשמים ובארץ וזה ממה שצריך אל ביאור יותר רחב אך במה"
+          "excerpt_he": "אין עוד מלבדו. שלא יחשוב חושב כי יש אלהים בשמים מנהיג השמים ויש אל אחר בארץ מנהיג הארץ כי זה הוא שקר אך השם יתעלה הוא המנהיג השמים והארץ אין עוד מלבדו וכבר יעיר על זה כי השם יתעלה שנה הסדורים אשר בארץ מפאת הכוחות השופעות שם מהגלגלים וזה דבר לא יכול עליו אם לא היה שליט בשמים ובארץ וזה ממה שצריך אל ביאור יותר רחב אך במה",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Siftei Kohen on Torah, Deuteronomy 4:35:1",
@@ -1177,7 +1266,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "פתיחת הרקיעים לגילוי יחידות השם",
           "one_line_note_he": "שפתי כהן מביא שבקבלת התורה נפתחו שבעת הרקיעים וראו ישראל שהשם יחידי ואין עוד",
-          "excerpt_he": "אתה הראית לדעת וגו'. פירש\"י ז\"ל כי כשנתן הקב\"ה את התורה לישראל פתח להם ז' רקיעים וכשם שקרע את העליונים כך קרע את התחתונים וראו שהוא יחידי לכך נאמר אתה הראית לדעת ע\"כ. והוא מן המדרש. והיכן רמוזים כאן ז' רקיעים, אפשר לומר שהם רמוזים בפסוק שלמעלה הימנו או הנסה אלהים לבא לקחת לו גוי מקרב גוי במסות, זה וילון, אמרו בחגיגה (י"
+          "excerpt_he": "אתה הראית לדעת וגו'. פירש\"י ז\"ל כי כשנתן הקב\"ה את התורה לישראל פתח להם ז' רקיעים וכשם שקרע את העליונים כך קרע את התחתונים וראו שהוא יחידי לכך נאמר אתה הראית לדעת ע\"כ. והוא מן המדרש. והיכן רמוזים כאן ז' רקיעים, אפשר לומר שהם רמוזים בפסוק שלמעלה הימנו או הנסה אלהים לבא לקחת לו גוי מקרב גוי במסות, זה וילון, אמרו בחגיגה (י",
+          "stance": "agrees"
         },
         {
           "sefaria_ref": "Siftei Kohen on Torah, Deuteronomy 4:35:2",
@@ -1186,16 +1276,18 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "גילוי רז האמונה ביציאת מצרים",
           "one_line_note_he": "השפתי כהן מביא מהזוהר שישראל בצאתם ממצרים נזקקו לגילוי מיוחד לדעת סוד אמונת הייחוד",
-          "excerpt_he": "ובזוהר תרומה דף קס\"א ז\"ל. ר' חייא פתח אתה הראית לדעת כי ה' הוא האלהים, האי קרא אית לאסתכלא ביה, אתה הראית מאי הראית, אלא כד נפקו ישראל ממצרים לא הוו ידעי ברזא דמהימנותא דקב\"ה כלום בגין דכלהו הוו פלחי פולחנא נוכראה בארעא אחרא בגין גלותא ואנשי כל עיקרא דמהימנותא דהוה בהו בקדמיתא דיריתו כל אינון תריסר שבטין מאבוהון יעקב"
+          "excerpt_he": "ובזוהר תרומה דף קס\"א ז\"ל. ר' חייא פתח אתה הראית לדעת כי ה' הוא האלהים, האי קרא אית לאסתכלא ביה, אתה הראית מאי הראית, אלא כד נפקו ישראל ממצרים לא הוו ידעי ברזא דמהימנותא דקב\"ה כלום בגין דכלהו הוו פלחי פולחנא נוכראה בארעא אחרא בגין גלותא ואנשי כל עיקרא דמהימנותא דהוה בהו בקדמיתא דיריתו כל אינון תריסר שבטין מאבוהון יעקב",
+          "stance": "agrees"
         }
       ],
-      "apparatus_tier": "remez",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
           525,
           539
         ]
-      ]
+      ],
+      "ellipsis_tail_he": "עובדי' א א), למה"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5678-01-s04-079",
@@ -1310,7 +1402,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "הכרת הבורא מתוך דברי התורה",
           "one_line_note_he": "מדרש תנאים מבאר שהנחת הדברים על הלב מביאה להכרת מי שאמר והיה העולם",
-          "excerpt_he": "והיו הדברים האלה רבי מאיר אומ' למה נאמ' לפי שנאמ' ואהבת את ה' אלהיך אינו יודע כאיצד אוהבים את המקום ת״ל והיו הדברים האלה על לב' תן דברים אלו על לבך שמתוך כך אתה מכיר את מי שאמר והיה העולם ומדבק בדרכיו:"
+          "excerpt_he": "והיו הדברים האלה רבי מאיר אומ' למה נאמ' לפי שנאמ' ואהבת את ה' אלהיך אינו יודע כאיצד אוהבים את המקום ת״ל והיו הדברים האלה על לב' תן דברים אלו על לבך שמתוך כך אתה מכיר את מי שאמר והיה העולם ומדבק בדרכיו:",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -1439,7 +1532,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "חידוש בקשות המעורר כוונת הלב",
           "one_line_note_he": "השלה מבאר שחידוש דברי תחנונים בברכות התפילה גורם לאדם לכוון את ליבו",
-          "excerpt_he": "הב' חידוש, רצה לומר שיחדש דברי תחנונים ושאלות ובקשות בקצת ברכות התפילה אם לא בכולם, והחידושים ההם יגרמו לו לכוין לבו ואם אינו מחדש דבר בתפילתו, יקשה עליו לכוין, כדתנן פרק תפילת השחר (ברכות כח, ב), העושה תפילתו קבע, אין תפילתו תחנונים. ומפרשי רבה ורב יוסף, דהיינו כל שאינו יכול לחדש בה דבר בקשתו, והיינו לשון קבע כיום כן"
+          "excerpt_he": "הב' חידוש, רצה לומר שיחדש דברי תחנונים ושאלות ובקשות בקצת ברכות התפילה אם לא בכולם, והחידושים ההם יגרמו לו לכוין לבו ואם אינו מחדש דבר בתפילתו, יקשה עליו לכוין, כדתנן פרק תפילת השחר (ברכות כח, ב), העושה תפילתו קבע, אין תפילתו תחנונים. ומפרשי רבה ורב יוסף, דהיינו כל שאינו יכול לחדש בה דבר בקשתו, והיינו לשון קבע כיום כן",
+          "stance": "parallel_reading"
         }
       ],
       "apparatus_tier": "makor"
@@ -1504,7 +1598,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "פינוי הלב וכוונת התחנונים בתפילה",
           "one_line_note_he": "הרמבם מבאר שהכוונה היא פינוי הלב ממחשבות ועמידה לפני השכינה בנחת ובתחנונים ולא כקבע",
-          "excerpt_he": "כֵּיצַד הִיא הַכַּוָּנָה. שֶׁיְּפַנֶּה אֶת לִבּוֹ מִכָּל הַמַּחֲשָׁבוֹת וְיִרְאֶה עַצְמוֹ כְּאִלּוּ הוּא עוֹמֵד לִפְנֵי הַשְּׁכִינָה. לְפִיכָךְ צָרִיךְ לֵישֵׁב מְעַט קֹדֶם הַתְּפִלָּה כְּדֵי לְכַוֵּן אֶת לִבּוֹ וְאַחַר כָּךְ יִתְפַּלֵּל בְּנַחַת וּבְתַחֲנוּנִים וְלֹא יַעֲשֶׂה תְּפִלָּתוֹ כְּמִי שֶׁהָיָה נוֹשֵׂא"
+          "excerpt_he": "כֵּיצַד הִיא הַכַּוָּנָה. שֶׁיְּפַנֶּה אֶת לִבּוֹ מִכָּל הַמַּחֲשָׁבוֹת וְיִרְאֶה עַצְמוֹ כְּאִלּוּ הוּא עוֹמֵד לִפְנֵי הַשְּׁכִינָה. לְפִיכָךְ צָרִיךְ לֵישֵׁב מְעַט קֹדֶם הַתְּפִלָּה כְּדֵי לְכַוֵּן אֶת לִבּוֹ וְאַחַר כָּךְ יִתְפַּלֵּל בְּנַחַת וּבְתַחֲנוּנִים וְלֹא יַעֲשֶׂה תְּפִלָּתוֹ כְּמִי שֶׁהָיָה נוֹשֵׂא",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Arukh HaShulchan, Orach Chaim 107:11",
@@ -1513,7 +1608,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "גדרי חידוש דבר בתפילה",
           "one_line_note_he": "ערוך השולחן מבאר את דברי הרמבם והטור בדין חידוש דבר בברכות התפילה",
-          "excerpt_he": "ובענין לחדש דבר בתפילתו, כבר הבאנו מהרמב\"ם דלכתחילה יחדש בכל ברכה, ובדיעבד די בברכה אחת. וכן כתב הטור, רק שכתב דב\"שומע תפילה\" לא מהני החידוש מפני שהיא ברכה כללית, ויכול לשאול כל מה שירצה, ולא מיחזי חידושא כל כך, עיין שם. וכל הפוסקים לא הביאו זה. והרא\"ש ז\"ל הקשה: מה שייך שאין יכול לחדש דבר? מי הוא אשר לא יכול לחדש דבר?"
+          "excerpt_he": "ובענין לחדש דבר בתפילתו, כבר הבאנו מהרמב\"ם דלכתחילה יחדש בכל ברכה, ובדיעבד די בברכה אחת. וכן כתב הטור, רק שכתב דב\"שומע תפילה\" לא מהני החידוש מפני שהיא ברכה כללית, ויכול לשאול כל מה שירצה, ולא מיחזי חידושא כל כך, עיין שם. וכל הפוסקים לא הביאו זה. והרא\"ש ז\"ל הקשה: מה שייך שאין יכול לחדש דבר? מי הוא אשר לא יכול לחדש דבר?",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Derekh Chayyim 2:13:2",
@@ -1522,7 +1618,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "ביאור תפילת קבע ותחנונים",
           "one_line_note_he": "המהר״ל מביא את סוגיית ברכות בביאור תפילת קבע שאינה תחנונים וחובת החידוש בתפילה",
-          "excerpt_he": "ואמר 'כשאתה מתפלל אל תעש תפלתך קבע'. בפרק תפלת השחר (ברכות כח:), רבי אליעזר אומר, כל העושה תפלתו קבע, אין תפלתו תחנונים. (ברכות כט:) מאי קבע, אמר רבי יעקב בר אידי אמר רבי אושיעא, כל שתפלתו דומה עליו כמשא. ורבנן אמרי, כל שאינו אומרה בלשון תחנונים. רבה ורב יוסף דאמרי תרווייהו, כל שאינו יכול לחדש בה דבר. אמר רבי זירא, אנא"
+          "excerpt_he": "ואמר 'כשאתה מתפלל אל תעש תפלתך קבע'. בפרק תפלת השחר (ברכות כח:), רבי אליעזר אומר, כל העושה תפלתו קבע, אין תפלתו תחנונים. (ברכות כט:) מאי קבע, אמר רבי יעקב בר אידי אמר רבי אושיעא, כל שתפלתו דומה עליו כמשא. ורבנן אמרי, כל שאינו אומרה בלשון תחנונים. רבה ורב יוסף דאמרי תרווייהו, כל שאינו יכול לחדש בה דבר. אמר רבי זירא, אנא",
+          "stance": "parallel_reading"
         }
       ],
       "apparatus_tier": "makor"
@@ -1758,7 +1855,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "גדר אמירת תחנונים בתפילה שאינה קבע",
           "one_line_note_he": "התוספות בשם רבינו חננאל מבארים שכל היכול להתפלל בלשון תחנונים אין תפילתו נחשבת קבע",
-          "excerpt_he": "כל שאינו יכול לומר תחנונים - פי' ר\"ח דאם יכול לומר לשון תחנונים אפי' עליו כמשא הוי תפלה מעליא דלא בעינן אלא לשון תחנונים בלבד:"
+          "excerpt_he": "כל שאינו יכול לומר תחנונים - פי' ר\"ח דאם יכול לומר לשון תחנונים אפי' עליו כמשא הוי תפלה מעליא דלא בעינן אלא לשון תחנונים בלבד:",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "remez"
@@ -1931,7 +2029,14 @@
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan_3.1-11",
       "explicit_author_self_ref": true,
       "self_ref_cue_he": "ת שמאתמול, שהתפעלות ב",
-      "guiding_question_he": "כיצד משלים המאמר מתרע״ה על מקור התפילה במוח ובלב את החילוק שכאן בין ידיעת המוח להתפעלות הלב?"
+      "guiding_question_he": "כיצד משלים המאמר מתרע״ה על מקור התפילה במוח ובלב את החילוק שכאן בין ידיעת המוח להתפעלות הלב?",
+      "scope": "maamar",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p7-m1"
+      ]
     },
     {
       "parallel_id": "par-vaeschanan-5678-01-02",
@@ -1972,11 +2077,61 @@
         "Berakhot 28b",
         "Berakhot 29b"
       ],
-      "guiding_question_he": "מדוע על פי הבעל שם טוב אין התפילה של היום יכולה להיות דומה כלל לתפילת אתמול?"
+      "guiding_question_he": "מדוע על פי הבעל שם טוב אין התפילה של היום יכולה להיות דומה כלל לתפילת אתמול?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Berakhot 28b",
+      "blueprint_step_ids": [
+        "p6-m1"
+      ],
+      "sugya_dossier_id": "dos-5b9eb720b1"
     }
   ],
   "theme_memberships": [],
   "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vaeschanan-5678-01-s05-426",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 426,
+        "char_end": 430,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vaetchanan 6:4",
+      "target_maamar_id": "vaeschanan-5678-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan.6.1-9",
+      "target_excerpt_he": "וזשה\"כ כי ה' הוא האלקים וגו' אין עוד, ולא אמר אן עוד אלקינו, אלא אין עוד, היינו שאפס זולתו לגמרי, ומציאת זולתו איננה נחשבת מציאות כלל, ע\"כ יוצדק הלשון אחד, הן בענין הי', הן בענין הוה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.483,
+      "target_step_he": "הכללת הנפש ביחוד ה׳ וחובת ההתבוננות וההתפעלות בלב",
+      "target_summary_he": "הכללת הנפש ביחוד ה׳ וחובת ההתבוננות וההתפעלות בלב"
+    },
+    {
+      "self_ref_id": "sref-knal-vaeschanan-5678-01-s08-0",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vaetchanan 6:4",
+      "target_maamar_id": "vaeschanan-5678-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan.6.1-9",
+      "target_excerpt_he": "וזשה\"כ כי ה' הוא האלקים וגו' אין עוד, ולא אמר אן עוד אלקינו, אלא אין עוד, היינו שאפס זולתו לגמרי, ומציאת זולתו איננה נחשבת מציאות כלל, ע\"כ יוצדק הלשון אחד, הן בענין הי', הן בענין הוה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "הכללת הנפש ביחוד ה׳ וחובת ההתבוננות וההתפעלות בלב",
+      "target_summary_he": "הכללת הנפש ביחוד ה׳ וחובת ההתבוננות וההתפעלות בלב"
+    },
     {
       "self_ref_id": "sref-vaeschanan-5678-01-s09-det01",
       "seg_index": 9,
@@ -1994,6 +2149,84 @@
       "confidence": 0.97,
       "target_maamar_id": "vaeschanan-5677-02",
       "target_seg_index": 6
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vaeschanan-5678-01-s06",
+      "seg_index": 6,
+      "blueprint_step_id": "p6-m1",
+      "dibur_hamatchil_he": "והנה אמרו ז\"ל ברכות (כ\"ח:)",
+      "title_he": "קושיית תפילת קבע והתמיהה כיצד יתפללו רוב העולם בלא חידוש",
+      "synthesis_he": "ברכות כ״ח ע״ב: השוואת תפילה סדורה שבלחש לתפילת צרה שבקול וראיה מן הזוהר · שני לוחות הברית, עשרת הדברות, מסכת תמיד, נר מצוה י״ח: השלה מבאר שחידוש דברי תחנונים בברכות התפילה גורם לאדם לכוון את ליבו · בעל שם טוב, נח קכ״ד:א׳: בצוואת הריב״ש מבואר שכל תפילה נועדה לברר ניצוצות שונים העולים במחשבת האדם בכל יום, ולכן מוכרח",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "ברכות כ״ח ע״ב",
+          "sefaria_ref": "Berakhot 28b:13",
+          "source_url": "https://www.sefaria.org/Berakhot_28b.13",
+          "excerpt_he": "רַבִּי אֱלִיעֶזֶר אוֹמֵר: הָעוֹשֶׂה תְּפִלָּתוֹ קֶבַע — אֵין תְּפִלָּתוֹ תַּחֲנוּנִים.",
+          "note_he": "השוואת תפילה סדורה שבלחש לתפילת צרה שבקול וראיה מן הזוהר"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שני לוחות הברית, עשרת הדברות, מסכת תמיד, נר מצוה י״ח",
+          "sefaria_ref": "Shenei Luchot HaBerit, Aseret HaDibrot, Tamid, Ner Mitzva 18",
+          "source_url": "https://www.sefaria.org/Shenei_Luchot_HaBerit%2C_Aseret_HaDibrot%2C_Tamid%2C_Ner_Mitzva_18",
+          "excerpt_he": "הב' חידוש, רצה לומר שיחדש דברי תחנונים ושאלות ובקשות בקצת ברכות התפילה אם לא בכולם, והחידושים ההם יגרמו לו לכוין לבו ואם אינו מחדש דבר",
+          "note_he": "השלה מבאר שחידוש דברי תחנונים בברכות התפילה גורם לאדם לכוון את ליבו"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "בעל שם טוב, נח קכ״ד:א׳",
+          "sefaria_ref": "Ba'al Shem Tov, Noach 124:1",
+          "source_url": "https://www.sefaria.org/Ba%27al_Shem_Tov%2C_Noach_124.1",
+          "excerpt_he": "... קבלתי מרבותי ומפי ספרים דהתפלה בכל יום צריך כוונה אחרת, וזהו שאמרו בש\"ס (ברכות דכ\"ט ע\"ב) אם יכול לחדש דבר וכו', וראיה מוכרחת לזה, דענין תפלה הוא לברר",
+          "note_he": "בצוואת הריב״ש מבואר שכל תפילה נועדה לברר ניצוצות שונים העולים במחשבת האדם בכל יום, ולכן מוכרח לחדש בה כוונה אחרת ולא לעשותה קבע."
+        }
+      ],
+      "sugya_dossier_id": "dos-5b9eb720b1",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת ואתחנן תרע\"ה אות ג׳"
+    },
+    {
+      "thread_id": "thr-vaeschanan-5678-01-s07",
+      "seg_index": 7,
+      "blueprint_step_id": "p7-m1",
+      "dibur_hamatchil_he": "אך י\"ל דהפרש יש בין",
+      "title_he": "חילוק בין ידיעת המוח לרגש הלב המתחדש בכל תפילה",
+      "synthesis_he": "ברכות כ״ט ע״ב: חילוק בין ידיעת המוח לרגש הלב המתחדש בכל תפילה · תוספות על ברכות כ״ט ע״ב:ז׳:א׳: התוספות בשם רבינו חננאל מבארים שכל היכול להתפלל בלשון תחנונים אין תפילתו נחשבת קבע · שם משמואל, ואתחנן תרע\"ה: במאמר ואתחנן תרע״ה מבחין השם משמואל בין תפילה הפורצת ממצוקת הלב לתפילה הבאה מהתבוננות המוח",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "ברכות כ״ט ע״ב",
+          "sefaria_ref": "Berakhot 29b:7",
+          "source_url": "https://www.sefaria.org/Berakhot_29b.7",
+          "excerpt_he": "רַבִּי אֱלִיעֶזֶר אוֹמֵר כׇּל הָעוֹשֶׂה תְּפִלָּתוֹ קֶבַע וְכוּ׳: מַאי ״קֶבַע״? אָמַר רַבִּי יַעֲקֹב בַּר אִידֵּי אָמַר רַבִּי אוֹשַׁעְיָא: כֹּל",
+          "note_he": "חילוק בין ידיעת המוח לרגש הלב המתחדש בכל תפילה"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "תוספות על ברכות כ״ט ע״ב:ז׳:א׳",
+          "sefaria_ref": "Tosafot on Berakhot 29b:7:1",
+          "source_url": "https://www.sefaria.org/Tosafot_on_Berakhot_29b.7.1",
+          "excerpt_he": "כל שאינו יכול לומר תחנונים - פי' ר\"ח דאם יכול לומר לשון תחנונים אפי' עליו כמשא הוי תפלה מעליא דלא בעינן אלא לשון תחנונים בלבד:",
+          "note_he": "התוספות בשם רבינו חננאל מבארים שכל היכול להתפלל בלשון תחנונים אין תפילתו נחשבת קבע"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "שם משמואל, ואתחנן תרע\"ה",
+          "sefaria_ref": "Shem MiShmuel, Vaetchanan 3:1-11",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vaetchanan_3.1-11",
+          "excerpt_he": "שנת תרע\"ה במדרש הלכה אדם מישראל שהי' עומד ומתפלל מהו שיהא מותר לו להתפלל בקול גדול כך שנו חכמים וכו' יכול ישמיע קולו כבר פירשה חנה וחנה היא מדברת על לבה",
+          "note_he": "במאמר ואתחנן תרע״ה מבחין השם משמואל בין תפילה הפורצת ממצוקת הלב לתפילה הבאה מהתבוננות המוח המעורר את הלב, המשלים את חילוק המוח והלב שכאן."
+        }
+      ]
     }
   ]
 }

@@ -158,7 +158,13 @@
             "yesod": 0.0676,
             "tirutz": 0.0553,
             "avodah": 0.033
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5680-04-03"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5680-03-s02-01"
+          ]
         }
       ]
     },
@@ -275,7 +281,14 @@
             "yesod": 0.1373,
             "tirutz": 0.0424,
             "avodah": 0.0105
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5680-03-s03-02",
+            "cit-chanukah-5680-03-s03-03",
+            "cit-chanukah-5680-03-s03-04",
+            "cit-chanukah-5680-03-s03-05",
+            "cit-chanukah-5680-03-s03-01"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -313,7 +326,10 @@
               76
             ],
             "checksum_3cons": "אינ"
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5680-03-01"
+          ]
         }
       ]
     },
@@ -714,7 +730,13 @@
             "tirutz": 0.0375,
             "avodah": 0.0075
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5680-03-s04-02",
+            "cit-chanukah-5680-03-s04-03",
+            "cit-chanukah-5680-03-s04-04",
+            "cit-cue-chanukah-5680-04-s04-062"
+          ]
         },
         {
           "step_id": "p4-m2",
@@ -740,13 +762,17 @@
           },
           "role_marginals": {
             "opening": 0.0032,
-            "kushya": 0.2149,
-            "mashal": 0.0945,
-            "yesod": 0.6009,
+            "kushya": 0.2148,
+            "mashal": 0.0944,
+            "yesod": 0.601,
             "tirutz": 0.0624,
             "avodah": 0.0241
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5680-03-s04-11",
+            "cit-chanukah-5680-03-s04-10"
+          ]
         },
         {
           "step_id": "p4-m3",
@@ -771,14 +797,18 @@
             "checksum_3cons": "ואף"
           },
           "role_marginals": {
-            "opening": 0.0011,
-            "kushya": 0.0222,
-            "mashal": 0.0464,
-            "yesod": 0.7016,
-            "tirutz": 0.2122,
+            "opening": 0.0012,
+            "kushya": 0.0224,
+            "mashal": 0.0462,
+            "yesod": 0.7009,
+            "tirutz": 0.2128,
             "avodah": 0.0165
           },
-          "resolves_step_id": "p3-m2"
+          "resolves_step_id": "p3-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5680-03-s04-13",
+            "cit-chanukah-5680-03-s04-14"
+          ]
         }
       ]
     },
@@ -856,14 +886,23 @@
             "checksum_3cons": "והנ"
           },
           "role_marginals": {
-            "opening": 0.0019,
-            "kushya": 0.0342,
-            "mashal": 0.0624,
-            "yesod": 0.1702,
-            "tirutz": 0.7008,
-            "avodah": 0.0306
+            "opening": 0.0022,
+            "kushya": 0.0395,
+            "mashal": 0.0709,
+            "yesod": 0.1671,
+            "tirutz": 0.6896,
+            "avodah": 0.0307
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5680-04-04"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-chanukah-5680-04-s05-01",
+            "cit-chanukah-5680-03-s05-01",
+            "cit-chanukah-5680-03-s05-02",
+            "cit-chanukah-5680-03-s05-03"
+          ]
         }
       ]
     },
@@ -943,7 +982,7 @@
           "seg_index": 6,
           "move_index": 1,
           "sub_label_he": "ו",
-          "stage": "tirutz",
+          "stage": "yesod",
           "summary_he": "הוכחה שנטישת החוקים מגלה שגם קיום המצוות השכליות אינו לשם שמים",
           "boundary_hash": "2eccdca89f21",
           "phrase_span": {
@@ -961,14 +1000,18 @@
             "checksum_3cons": "וכן"
           },
           "role_marginals": {
-            "opening": 0.0016,
-            "kushya": 0.0507,
-            "mashal": 0.0801,
-            "yesod": 0.2774,
-            "tirutz": 0.5154,
-            "avodah": 0.0749
+            "opening": 0.0012,
+            "kushya": 0.0395,
+            "mashal": 0.0625,
+            "yesod": 0.436,
+            "tirutz": 0.4023,
+            "avodah": 0.0584
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5680-03-s06-01",
+            "cit-chanukah-5680-03-s06-02"
+          ]
         }
       ]
     },
@@ -1081,13 +1124,39 @@
           },
           "role_marginals": {
             "opening": 0.0005,
-            "kushya": 0.0084,
-            "mashal": 0.0183,
-            "yesod": 0.1386,
-            "tirutz": 0.7875,
-            "avodah": 0.0468
+            "kushya": 0.0078,
+            "mashal": 0.0181,
+            "yesod": 0.1329,
+            "tirutz": 0.7996,
+            "avodah": 0.041
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5680-03-s07-06",
+            "cit-chanukah-5680-03-s07-03",
+            "cit-chanukah-5680-03-s07-07",
+            "cit-chanukah-5680-03-s07-05",
+            "cit-mem-chanukah-5680-04-s07-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-chanukah-5680-04-s07-138",
+            "sref-knal-chanukah-5680-04-s07-378"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5680-04-s07-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שני דברים",
+          "explanation_he": "סימון המבנה בקטע זה: זיהוי העובד לפי שכלו כעובד עצמו ותיאום הגזירה לדיבור לא יהיה."
+        },
+        {
+          "note_id": "bn-chanukah-5680-04-s07-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: והנה כ\"ק אבי אדמו\"ר זצללה\"ה דקדק בלשון מחוקי רצונך למה פרט החוקים הלא נכלל במצותי' של תורה עדות חוקים ומשפטים, והי' יותר",
+          "target_seg_index": 3
         }
       ]
     },
@@ -1340,11 +1409,20 @@
           "role_marginals": {
             "opening": 0.0013,
             "kushya": 0.0176,
-            "mashal": 0.0157,
-            "yesod": 0.0612,
-            "tirutz": 0.141,
-            "avodah": 0.7632
-          }
+            "mashal": 0.0156,
+            "yesod": 0.0608,
+            "tirutz": 0.1402,
+            "avodah": 0.7646
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5680-03-s08-01",
+            "cit-chanukah-5680-03-s08-02",
+            "cit-cue-chanukah-5680-04-s08-063"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5680-04-s08-0",
+            "sref-chanukah-5680-04-s08-141"
+          ]
         },
         {
           "step_id": "p8-m2",
@@ -1370,12 +1448,18 @@
           },
           "role_marginals": {
             "opening": 0.0011,
-            "kushya": 0.0687,
+            "kushya": 0.0686,
             "mashal": 0.0214,
-            "yesod": 0.1076,
-            "tirutz": 0.1802,
-            "avodah": 0.621
-          }
+            "yesod": 0.1075,
+            "tirutz": 0.1801,
+            "avodah": 0.6213
+          },
+          "linked_citation_ids": [
+            "cit-cue-chanukah-5680-04-s08-035",
+            "cit-chanukah-5680-03-s08-06",
+            "cit-chanukah-5680-03-s08-07",
+            "cit-chanukah-5680-03-s08-08"
+          ]
         },
         {
           "step_id": "p8-m3",
@@ -1404,9 +1488,24 @@
             "kushya": 0.0171,
             "mashal": 0.0184,
             "yesod": 0.0667,
-            "tirutz": 0.4298,
-            "avodah": 0.4652
-          }
+            "tirutz": 0.4297,
+            "avodah": 0.4653
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5680-03-s08-09",
+            "cit-chanukah-5680-03-s08-10",
+            "cit-chanukah-5680-03-s08-11",
+            "cit-chanukah-5680-03-s08-12"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5680-04-s08-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: יסוד השארת הרשימו בלב ישראל מדיבורי אנכי ולא יהיה לך",
+          "target_seg_index": 4
         }
       ]
     }
@@ -1978,7 +2077,8 @@
       ],
       "angle_id": "ang-fc3ebcbd",
       "angle_label_he": "יסוד השארת הרשימו בלב ישראל מדיבורי אנכי ולא יהיה לך",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וְאַל־יְדַבֵּ֥ר עִמָּ֛נוּ אֱלֹהִ֖ים פֶּן־נָמֽוּת׃"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s04-04",
@@ -2164,7 +2264,8 @@
       ],
       "angle_id": "ang-30de0b31",
       "angle_label_he": "יסוד השארת הרשימו בלב ישראל מדיבורי אנכי ולא יהיה לך",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "אָמְרוּ: מַה מּשֶׁה בָּשָׂר"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s04-11",
@@ -3021,7 +3122,8 @@
           69,
           130
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-03-s08-01",
@@ -3732,7 +3834,13 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_12.11",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_12.11",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p3-m2"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5680-04-03",
@@ -3769,7 +3877,13 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_11.7",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_11.7",
-      "guiding_question_he": "כיצד משלימה תפיסת השפת אמת על אחיזת יפת את ביאור השם משמואל בדבר פגיעת יוון ברשימו של אנכי?"
+      "guiding_question_he": "כיצד משלימה תפיסת השפת אמת על אחיזת יפת את ביאור השם משמואל בדבר פגיעת יוון ברשימו של אנכי?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5680-04-04",
@@ -3805,7 +3919,13 @@
       "source_license_url": "https://www.sefaria.org/Ramban_on_Exodus_20.2.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Exodus_20.2.2",
-      "one_line_note_he": "משל המלך במכילתא וברמב״ן על דיבור אנכי ולא יהיה לך כתשתית קבלת הגזירות."
+      "one_line_note_he": "משל המלך במכילתא וברמב״ן על דיבור אנכי ולא יהיה לך כתשתית קבלת הגזירות.",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p5-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -3827,6 +3947,48 @@
       "confidence": 0.85,
       "target_maamar_id": "chanukah-5680-04",
       "target_seg_index": 3
+    },
+    {
+      "self_ref_id": "sref-knal-chanukah-5680-04-s07-378",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 378,
+        "char_end": 382,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 58:4",
+      "target_maamar_id": "chanukah-5680-04",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.58.1-8",
+      "target_excerpt_he": "ונראה לפרש דהנה במדרש חזית פרשה א' רבי יהודה אומר בשעה ששמעו ישראל אנכי ה' אלקיך נתקע ת\"ת בלבם והי' לומדין ולא הי' משכחין באו אצל משה ואמרו משה רבינו תעשה את פרוזביון שליח בינותינו",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "יסוד השארת הרשימו בלב ישראל מדיבורי אנכי ולא יהיה לך",
+      "target_summary_he": "יסוד השארת הרשימו בלב ישראל מדיבורי אנכי ולא יהיה לך"
+    },
+    {
+      "self_ref_id": "sref-knal-chanukah-5680-04-s08-0",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 58:4",
+      "target_maamar_id": "chanukah-5680-04",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.58.1-8",
+      "target_excerpt_he": "ונראה לפרש דהנה במדרש חזית פרשה א' רבי יהודה אומר בשעה ששמעו ישראל אנכי ה' אלקיך נתקע ת\"ת בלבם והי' לומדין ולא הי' משכחין באו אצל משה ואמרו משה רבינו תעשה את פרוזביון שליח בינותינו",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.68,
+      "target_step_he": "יסוד השארת הרשימו בלב ישראל מדיבורי אנכי ולא יהיה לך",
+      "target_summary_he": "יסוד השארת הרשימו בלב ישראל מדיבורי אנכי ולא יהיה לך"
     },
     {
       "self_ref_id": "sref-chanukah-5680-04-s08-141",

@@ -204,7 +204,35 @@
               3
             ],
             "checksum_3cons": "כיה"
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayigash-5680-03-01",
+            "par-vayigash-5680-03-02",
+            "par-vayigash-5680-03-03",
+            "par-vayigash-5680-03-05",
+            "par-vayigash-5680-03-07",
+            "par-vayigash-5680-03-08"
+          ],
+          "linked_citation_ids": [
+            "cit-cue-vayigash-5680-03-s01-539",
+            "cit-iv-vayigash-5680-03-s01-01",
+            "cit-iv-vayigash-5680-03-s01-02",
+            "cit-iv-vayigash-5680-03-s01-03",
+            "cit-cue-vayigash-5680-03-s01-540",
+            "cit-cue-vayigash-5680-03-s01-541",
+            "cit-mem-vayigash-5680-03-s01-01"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5680-03-s01-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "כנסת ישראל",
+          "explanation_he": "ספירת המלכות הכונסת ואוצרת בתוכה את כל שפע המדות העליונות להשפיעו לעולם.",
+          "root_ref": "Shaarei Orah 1",
+          "root_display_he": "שערי אורה שער א׳",
+          "musag_id": "malchut"
         }
       ]
     },
@@ -268,7 +296,14 @@
             "yesod": 0.1341,
             "tirutz": 0.6983,
             "avodah": 0.0808
-          }
+          },
+          "linked_parallel_ids": [
+            "par-pp-vayigash-5680-03-s02-kotzk-emet-veemunah-ne"
+          ],
+          "linked_citation_ids": [
+            "cit-vayigash-5680-03-04",
+            "cit-cue-vayigash-5680-03-s02-542"
+          ]
         }
       ]
     }
@@ -364,7 +399,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "עימות יהודה ויוסף כשני מלכים",
           "one_line_note_he": "בעל הטורים מפרש על פי המדרש בבראשית רבה צג ב שיהודה השוה עצמו ליוסף כמלך אל מלך.",
-          "excerpt_he": "ויגש אליו יהודה: ס\"ת שוא. שאמר לו אני שוה לך שכמו שאתה מלך גם אני מלך. ועל זה דורש במדרש (בראשית רבה צ\"ג, ב') כי הנה המלכים נועדו (תהילים מ\"ח, ה'):"
+          "excerpt_he": "ויגש אליו יהודה: ס\"ת שוא. שאמר לו אני שוה לך שכמו שאתה מלך גם אני מלך. ועל זה דורש במדרש (בראשית רבה צ\"ג, ב') כי הנה המלכים נועדו (תהילים מ\"ח, ה'):",
+          "stance": "parallel_reading"
         },
         {
           "sefaria_ref": "Ketem Paz on Zohar 409:5",
@@ -373,7 +409,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "חיבור שני המלכים יהודה ויוסף",
           "one_line_note_he": "הכתם פז מבאר על פי המדרש והזוהר את פגישת שני המלכים יהודה ויוסף והתקשרות שתי המידות זו בזו.",
-          "excerpt_he": "רבי יהודה פתח כי הנה המלכים נועדו. הוא משדרז\"ל במדרש רבה כי הנה המלכים זה יהודה ויוסף עברו יחדיו זה נתמלא עברה על זה וזה על זה וכו' אלא שכאן האריך הענין בביאור יותר ומבואר הוא עד\"ה א\"ר יהודה רזא דמהימנותא הכא וכו' יבאר כי בשעת שיופיע הרצון העליון מתחברות ומתקשרות שתי המדות. סוד ועטרת זה לפתוח אוצרו הטו\"ב וזאת ללקט השפע"
+          "excerpt_he": "רבי יהודה פתח כי הנה המלכים נועדו. הוא משדרז\"ל במדרש רבה כי הנה המלכים זה יהודה ויוסף עברו יחדיו זה נתמלא עברה על זה וזה על זה וכו' אלא שכאן האריך הענין בביאור יותר ומבואר הוא עד\"ה א\"ר יהודה רזא דמהימנותא הכא וכו' יבאר כי בשעת שיופיע הרצון העליון מתחברות ומתקשרות שתי המדות. סוד ועטרת זה לפתוח אוצרו הטו\"ב וזאת ללקט השפע",
+          "stance": "parallel_reading"
         },
         {
           "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:2:2",
@@ -393,7 +430,8 @@
           512
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "מִדַּיְנִים אֵלּוּ עִם אֵלּוּ אָנוּ מָה אִכְפַּת לָנוּ"
     },
     {
       "citation_id": "cit-iv-vayigash-5680-03-s01-01",
@@ -463,7 +501,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "דרשת המדרש על יהודה ויוסף",
           "one_line_note_he": "הישמח משה מביא ומאריך באותו מדרש רבה הממשיל את יהודה ויוסף למלכים הנאבקים.",
-          "excerpt_he": "במדרש רבה (ב\"ר צ\"ג ב') כי הנה המלכים נועדו עברו יחדיו (תהלים מח ה), כי הנה המלכים זה יהודה ויוסף, עברו יחדיו זה נתמלא עברה על זה וזה נתמלא עברה על זה, המה ראו כן תמהו ויתמהו האנשים וגו' (בראשית מג לג), נבהלו נחפזו ולא יכלו אחיו וגו' (בראשית מה ג), רעדה אחזתם אלו השבטים, אמרו מלכים מדיינים אלו עם אלו, אנו מה איכפת לנו"
+          "excerpt_he": "במדרש רבה (ב\"ר צ\"ג ב') כי הנה המלכים נועדו עברו יחדיו (תהלים מח ה), כי הנה המלכים זה יהודה ויוסף, עברו יחדיו זה נתמלא עברה על זה וזה נתמלא עברה על זה, המה ראו כן תמהו ויתמהו האנשים וגו' (בראשית מג לג), נבהלו נחפזו ולא יכלו אחיו וגו' (בראשית מה ג), רעדה אחזתם אלו השבטים, אמרו מלכים מדיינים אלו עם אלו, אנו מה איכפת לנו",
+          "stance": "parallel_reading"
         }
       ],
       "apparatus_tier": "remez"
@@ -544,7 +583,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "שוויון המלכות של יהודה ויוסף",
           "one_line_note_he": "בעל הטורים מדייק מסופי התיבות שוה שיהודה פנה ליוסף כמלך אל מלך כדרשת המדרש.",
-          "excerpt_he": "ויגש אליו יהודה ס\"ת שוה שאמר לו אני שוה לך שכמו שאתה מלך גם אני מלך ועל זה דורש במדרש כי הנה המלכים נועדו:"
+          "excerpt_he": "ויגש אליו יהודה ס\"ת שוה שאמר לו אני שוה לך שכמו שאתה מלך גם אני מלך ועל זה דורש במדרש כי הנה המלכים נועדו:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Kitzur Ba'al HaTurim on Genesis 44:18:4",
@@ -553,7 +593,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "פיוס יהודה ליוסף בעת הויכוח",
           "one_line_note_he": "בעל הטורים מקשר במסורה את פניית יהודה ואל יחר לשינוי פניהם של השבטים.",
-          "excerpt_he": "ואל יחר ב' במסורה הכא ואידך ואל יחר בעיניכם כי מכרתם אותי הנה כי למחיה שלחני אלהים לפניכם. ודרשינן מלמד שנשתנו פניהם כשולי הקדירה כי על מי היה להם לחרות הכי נמי אמר לו יהודה אל ישתנו פניך צריך אני לדבר מעט:"
+          "excerpt_he": "ואל יחר ב' במסורה הכא ואידך ואל יחר בעיניכם כי מכרתם אותי הנה כי למחיה שלחני אלהים לפניכם. ודרשינן מלמד שנשתנו פניהם כשולי הקדירה כי על מי היה להם לחרות הכי נמי אמר לו יהודה אל ישתנו פניך צריך אני לדבר מעט:",
+          "stance": "agrees"
         }
       ],
       "apparatus_tier": "makor"
@@ -745,7 +786,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "התקרבות המלכים יהודה ויוסף במדרש",
           "one_line_note_he": "המאור ושמש דורש את מדרש המלכים נועדו על ייחוד וקירוב הדעות בין יהודה ליוסף.",
-          "excerpt_he": "ויגש אליו יהודה במדרש רבה ויגש אליו יהודה כי הנה המלכים נועדו עברו יחדיו כו' יש לרמז בזה כך דהנה כי ראה יהודה שצריך לקרב עצמו אל האיש הזה וראה שצרתו צרה מאד ע\"כ היה מוכרח ליחד היחודים הצריך לדבר זה לקרב הדיעות ומחשבות יחד וידוע שהשם אהוה הוא שם הדעת שהוא גושפנקא דחתום בי' שמיא וארעא כידוע כמה פעמים בספר מקדש מלך ששם"
+          "excerpt_he": "ויגש אליו יהודה במדרש רבה ויגש אליו יהודה כי הנה המלכים נועדו עברו יחדיו כו' יש לרמז בזה כך דהנה כי ראה יהודה שצריך לקרב עצמו אל האיש הזה וראה שצרתו צרה מאד ע\"כ היה מוכרח ליחד היחודים הצריך לדבר זה לקרב הדיעות ומחשבות יחד וידוע שהשם אהוה הוא שם הדעת שהוא גושפנקא דחתום בי' שמיא וארעא כידוע כמה פעמים בספר מקדש מלך ששם",
+          "stance": "parallel_reading"
         }
       ],
       "apparatus_tier": "makor"
@@ -872,7 +914,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "צניעות בתולה ואיש לא ידעה",
           "one_line_note_he": "התולדות יצחק מפרש שתיבת ואיש לא ידעה מלמדת על צניעותה המוחלטת והיותה נסתרת מעין כל.",
-          "excerpt_he": "והנערה טובת מראה מאד אין כאן מקומו אלא בשעת הנשואין אבל רצה לומר שהקב\"ה קבל תפלתו שהיפות אין דרך לצאת מן הבית לפי שהן נרדפות מן הבחורים ועכ\"ז ירדה היום אל העין ואמר ואיש לא ידעה לומר לא די שלא היתה רגילה לצאת מן הבית לשאוב מים אלא אפילו בחלון ובבית אביה לא ראה אותה שום אדם ולזה אחר שאמר בתולה אמר ואיש לא ידעה:"
+          "excerpt_he": "והנערה טובת מראה מאד אין כאן מקומו אלא בשעת הנשואין אבל רצה לומר שהקב\"ה קבל תפלתו שהיפות אין דרך לצאת מן הבית לפי שהן נרדפות מן הבחורים ועכ\"ז ירדה היום אל העין ואמר ואיש לא ידעה לומר לא די שלא היתה רגילה לצאת מן הבית לשאוב מים אלא אפילו בחלון ובבית אביה לא ראה אותה שום אדם ולזה אחר שאמר בתולה אמר ואיש לא ידעה:",
+          "stance": "expands"
         }
       ],
       "quote_spans": [
@@ -942,7 +985,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "קירוב הדעות והלבבות בויגש",
           "one_line_note_he": "מפרש במדרש שלשון ויגש מורה על דבקות הדעות והלבבות והשגת העצה הנעלמה בלב.",
-          "excerpt_he": "כתיב מים עמוקים כו'. מפרש לשון ויגש שעמד על דעתו של יוסף ודבק בה. וזה יתואר בקורבה כאילו הדעות והלבבות קרובים זא\"ז. ומייתי קרא מים עמוקים וגו' שענינו שעצה שבלב זה תושג לזולתו בחכמה כדמפרש ואזיל לבאר עמוק כו' כמו שמי הבור ידלו ע\"י קשר חבל בחבל כן ע\"י חיבור הטענות והשאלות משיג האדם מה שבלבו של חבירו. וכענין יהודה שעם"
+          "excerpt_he": "כתיב מים עמוקים כו'. מפרש לשון ויגש שעמד על דעתו של יוסף ודבק בה. וזה יתואר בקורבה כאילו הדעות והלבבות קרובים זא\"ז. ומייתי קרא מים עמוקים וגו' שענינו שעצה שבלב זה תושג לזולתו בחכמה כדמפרש ואזיל לבאר עמוק כו' כמו שמי הבור ידלו ע\"י קשר חבל בחבל כן ע\"י חיבור הטענות והשאלות משיג האדם מה שבלבו של חבירו. וכענין יהודה שעם",
+          "stance": "expands"
         }
       ],
       "source_url": "https://www.sefaria.org/Proverbs_20.5",
@@ -984,7 +1028,13 @@
       "guiding_question_he": "כיצד יהודה ויוסף אינם רק יחידים אלא כלליות המאחדת את כל נפשות ישראל בעת התקשרותם?",
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_15.3",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_15.3"
+      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_15.3",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5680-03-02",
@@ -1019,7 +1069,13 @@
       "guiding_question_he": "מדוע שלימות הישועה תלויה דווקא בהתאחדות יהודה ויוסף ולא בשום שבט אחר?",
       "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Vayigash_4.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Vayigash_4.1"
+      "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Vayigash_4.1",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5680-03-03",
@@ -1055,7 +1111,14 @@
       "target_maamar_id": "vayigash-5673-01",
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_3.1-11",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_3.1-11"
+      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_3.1-11",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5680-03-05",
@@ -1090,7 +1153,13 @@
       "one_line_note_he": "ביאור מהר״ל שמלכות יהודה ויוסף הן כנגד הראש והלב השולטים על כל האיברים.",
       "source_license_url": "https://www.sefaria.org/Netzach_Yisrael_37.3",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Netzach_Yisrael_37.3"
+      "source_version_url": "https://www.sefaria.org/Netzach_Yisrael_37.3",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5680-03-07",
@@ -1125,7 +1194,13 @@
       "one_line_note_he": "יחסי ההשפעה והקבלה שבין יוסף המשביר ליהודה המייצג מידת המלכות.",
       "source_license_url": "https://www.sefaria.org/Torah_Ohr,_Vayigash_1.10",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Torah_Ohr,_Vayigash_1.10"
+      "source_version_url": "https://www.sefaria.org/Torah_Ohr,_Vayigash_1.10",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5680-03-08",
@@ -1165,8 +1240,158 @@
       "shared_anchors": [
         "Bereshit Rabbah 93:2"
       ],
-      "guiding_question_he": "כיצד חושף העימות בין מלכות יהודה למלכות יוסף את הכנת הכלי למטה ואת גמר הפעולה מלמעלה?"
+      "guiding_question_he": "כיצד חושף העימות בין מלכות יהודה למלכות יוסף את הכנת הכלי למטה ואת גמר הפעולה מלמעלה?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Bereshit Rabbah 93:2",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-vayigash-5680-03-s02-kotzk-emet-veemunah-ne",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "ובא עוד לבאר איך יהי'",
+      "target_work": {
+        "sefer_he": "אמת ואמונה",
+        "author_he": "רבי מנחם מנדל מקוצק",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק–גור–פשיסחא",
+        "reliability": "oral_tradition",
+        "court_id": "kotzk"
+      },
+      "display_ref_he": "אמת ואמונה, נקודת האמת שבלב",
+      "sefaria_ref": "Otzaria:אמת ואמונה#125",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "אמר הרבי מקוצק: הקדוש ברוך הוא מבקש מן האדם נקודת אמת פנימית אחת שאינה משועבדת להרגל ולמנהג מלומדה, ואפילו ניצוץ אמת אחד דוחה חושך רב.",
+      "relationship_type": "dialectical_contrast",
+      "rhetorical_stance": "shared_kushya_divergent_terutz",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "שורש קוצקאי המשותף לקושיא על מצוות אנשים מלומדה: בקוצק הדגש הוא על ביקורת חריפה נגד החיצוניות, ואילו השם משמואל מפתח מכאן דרך עבודה הדרגתית שבה הנקודה הפנימית מחיה ומקדשת גם את הלבושים החיצוניים.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayigash-5680-03-s02-kotzk-emet-veemunah-ne",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "תביעת נקודת האמת של הרבי מקוצק מול בניין העבודה ההדרגתי בשם משמואל."
+      },
+      "source_url": "https://github.com/Sivan22/otzaria-library",
+      "guiding_question_he": "כיצד ממתן ובונה השם משמואל את תביעת האמת החריפה של קוצק לכדי בניין עבודה המעלה גם את החיצוניות?",
+      "one_line_note_he": "תביעת נקודת האמת של הרבי מקוצק מול בניין העבודה ההדרגתי בשם משמואל.",
+      "shared_kushya_he": "כיצד ניצלים מעבודה חיצונית של מצוות אנשים מלומדה בשעת הסתר וקטנות?",
+      "divergent_terutz_he": "בקוצק שוללים כל תנועה חיצונית בלא התלהטות אמת, ואילו בסוכטשוב הנקודה הפנימית פועלת מתוך המעשה ההלכתי ומזככת אותו.",
+      "also_in_anthology": [
+        "אהל תורה קוצק",
+        "שיח שרפי קודש קוצק"
+      ],
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayigash-5680-03-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "במדרש כי הנה המלכים נועדו",
+      "title_he": "ביאור המדרש שהתאחדות ישראל נפעלת ממלכות שמים ולא מהתעוררות השבטים",
+      "synthesis_he": "בראשית רבה צ״ג:ב׳: ביאור המדרש שהתאחדות ישראל נפעלת ממלכות שמים ולא מהתעוררות · בעל הטורים על בראשית מ״ד:י״ח:א׳: בעל הטורים מפרש על פי המדרש בבראשית רבה צג ב שיהודה השוה עצמו ליוסף כמלך אל מלך. · נצח ישראל ל״ז:ג׳: ביאור מהר״ל שמלכות יהודה ויוסף הן כנגד הראש והלב השולטים על כל האיברים. · תורה אור, ויגש א׳:י׳: יחסי ההשפעה והקבלה שבין יוסף המשביר ליהודה המייצג מידת המלכות.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה צ״ג:ב׳",
+          "sefaria_ref": "Bereshit Rabbah 93:2",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_93.2",
+          "excerpt_he": "...הֵמָּה רָאוּ כֵּן תָּמָהוּ, (בראשית מג, לג): וַיִּתְמְהוּ הָאֲנָשִׁים אִישׁ אֶל רֵעֵהוּ, (תהלים מח, ו): נִבְהֲלוּ נֶחְפָּזוּ, (בראשית מה, ג): וְלֹא",
+          "note_he": "ביאור המדרש שהתאחדות ישראל נפעלת ממלכות שמים ולא מהתעוררות"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "בעל הטורים על בראשית מ״ד:י״ח:א׳",
+          "sefaria_ref": "Ba'al HaTurim on Genesis 44:18:1",
+          "source_url": "https://www.sefaria.org/Ba%27al_HaTurim_on_Genesis_44.18.1",
+          "excerpt_he": "ויגש אליו יהודה: ס\"ת שוא. שאמר לו אני שוה לך שכמו שאתה מלך גם אני מלך. ועל זה דורש במדרש (בראשית רבה צ\"ג, ב') כי הנה המלכים נועדו (תהילים",
+          "note_he": "בעל הטורים מפרש על פי המדרש בבראשית רבה צג ב שיהודה השוה עצמו ליוסף כמלך אל מלך."
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "נצח ישראל ל״ז:ג׳",
+          "sefaria_ref": "Netzach Yisrael 37:3",
+          "source_url": "https://www.sefaria.org/Netzach_Yisrael_37.3",
+          "excerpt_he": "...ויש באדם שני אברים, והם מלכים על כל האברים, והם הראש והלב. כי מלכות יהודה נגד הראש, וכדכתיב (ר' שופטים א, ב) \"יהודה יעלה בראש\". ויוסף תמיד הוא באמצע",
+          "note_he": "ביאור מהר״ל שמלכות יהודה ויוסף הן כנגד הראש והלב השולטים על כל האיברים."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "תורה אור, ויגש א׳:י׳",
+          "sefaria_ref": "Torah Ohr, Vayigash 1:10",
+          "source_url": "https://www.sefaria.org/Torah_Ohr%2C_Vayigash_1.10",
+          "excerpt_he": "והנה בסדר ההשתלשלות עתה יוסף הוא למעלה מיהודה שהרי המל' מקבלת שפעה וחיותה מן הז\"א ולכן יוסף היה המלך במצרים שהוא בחי' צומח בחי' גידול והתנשאות והוא היה",
+          "note_he": "יחסי ההשפעה והקבלה שבין יוסף המשביר ליהודה המייצג מידת המלכות."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, ויגש תרמ\"ז",
+          "sefaria_ref": "Sefat Emet, Genesis, Vayigash 15:3",
+          "source_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_15.3",
+          "excerpt_he": "במדרש אחד באחד יגשו כו'. כי יהודה ויוסף אינם אנשים פרטיים אבל כל אחד הוא כלל המאחד נפשות בני ישראל. ולכן בהתיחדם כאחד נעשה כל תיקון הצריך כמ\"ש בזוה\"ק ויגש",
+          "note_he": "הקבלה מובהקת ליסוד המאמר שיהודה ויוסף מייצגים את כלל נשמות ישראל."
+        }
+      ]
+    },
+    {
+      "thread_id": "thr-vayigash-5680-03-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "ובא עוד לבאר איך יהי'",
+      "title_he": "התגלות הנקודה הפנימית שבלב כל ישראל באמצעות כח המלכות שביהודה ויוסף",
+      "synthesis_he": "בראשית כ״ד:ט״ז: התגלות הנקודה הפנימית שבלב כל ישראל באמצעות כח המלכות · תולדות יצחק על התורה כ״ד:ט״ז:א׳: התולדות יצחק מפרש שתיבת ואיש לא ידעה מלמדת על צניעותה המוחלטת והיותה נסתרת מעין כל. · אמת ואמונה, נקודת האמת שבלב: תביעת נקודת האמת של הרבי מקוצק מול בניין העבודה ההדרגתי בשם משמואל.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית כ״ד:ט״ז",
+          "sefaria_ref": "Genesis 24:16",
+          "source_url": "https://www.sefaria.org/Genesis_24.16",
+          "excerpt_he": "וְהַֽנַּעֲרָ֗ טֹבַ֤ת מַרְאֶה֙ מְאֹ֔ד בְּתוּלָ֕ה וְאִ֖ישׁ לֹ֣א יְדָעָ֑הּ וַתֵּ֣רֶד הָעַ֔יְנָה וַתְּמַלֵּ֥א כַדָּ֖הּ וַתָּֽעַל׃",
+          "note_he": "התגלות הנקודה הפנימית שבלב כל ישראל באמצעות כח המלכות"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "תולדות יצחק על התורה כ״ד:ט״ז:א׳",
+          "sefaria_ref": "Toledot Yitzchak on Torah, Genesis 24:16:1",
+          "source_url": "https://www.sefaria.org/Toledot_Yitzchak_on_Torah%2C_Genesis_24.16.1",
+          "excerpt_he": "והנערה טובת מראה מאד אין כאן מקומו אלא בשעת הנשואין אבל רצה לומר שהקב\"ה קבל תפלתו שהיפות אין דרך לצאת מן הבית לפי שהן נרדפות מן הבחורים",
+          "note_he": "התולדות יצחק מפרש שתיבת ואיש לא ידעה מלמדת על צניעותה המוחלטת והיותה נסתרת מעין כל."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "shared_kushya_divergent_terutz",
+          "display_ref_he": "אמת ואמונה, נקודת האמת שבלב",
+          "sefaria_ref": "Otzaria:אמת ואמונה#125",
+          "source_url": "https://github.com/Sivan22/otzaria-library",
+          "excerpt_he": "אמר הרבי מקוצק: הקדוש ברוך הוא מבקש מן האדם נקודת אמת פנימית אחת שאינה משועבדת להרגל ולמנהג מלומדה, ואפילו ניצוץ אמת אחד דוחה חושך רב.",
+          "note_he": "תביעת נקודת האמת של הרבי מקוצק מול בניין העבודה ההדרגתי בשם משמואל."
+        }
+      ]
+    }
+  ]
 }

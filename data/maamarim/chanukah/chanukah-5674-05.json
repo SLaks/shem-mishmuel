@@ -413,7 +413,16 @@
             "yesod": 0.0767,
             "tirutz": 0.0738,
             "avodah": 0.0157
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5674-05-01",
+            "par-chanukah-5674-05-03",
+            "par-chanukah-5674-05-04"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5674-05-s02-01",
+            "cit-cue-chanukah-5674-05-s02-030"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -476,7 +485,10 @@
             "tirutz": 0.1512,
             "avodah": 0.0168
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-cue-chanukah-5674-05-s02-018"
+          ]
         },
         {
           "step_id": "p2-m4",
@@ -507,7 +519,10 @@
             "yesod": 0.3899,
             "tirutz": 0.1894,
             "avodah": 0.0329
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5674-05-s02-04"
+          ]
         },
         {
           "step_id": "p2-m5",
@@ -539,7 +554,21 @@
             "tirutz": 0.3214,
             "avodah": 0.0316
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5674-05-s02-05"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5674-05-s02-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כנודע (דביקות)",
+          "explanation_he": "קשר חי, תמידי ופנימי עם הקב״ה בתוך התורה, התפילה ואף חיי המעשה, מתוך אהבה ויראה.",
+          "root_ref": "Deuteronomy 11:22",
+          "root_display_he": "דברים יא, כב",
+          "musag_id": "devekut"
         }
       ]
     },
@@ -661,7 +690,17 @@
             "tirutz": 0.2801,
             "avodah": 0.0941
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_parallel_ids": [
+            "par-chanukah-5674-05-02"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5674-05-s03-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5674-05-s03-0",
+            "sref-chanukah-5674-05-s03-det01"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -701,6 +740,15 @@
             "checksum_3cons": "והנ"
           },
           "resolves_step_id": "p2-m1"
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5674-05-s03-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: סוד גזירת החודש בהתחדשות ישראל מדבקותם בהשם ומידת דוד המלך",
+          "target_seg_index": 2
         }
       ]
     },
@@ -932,7 +980,10 @@
             "tirutz": 0.3803,
             "avodah": 0.1055
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5674-05-s04-01"
+          ]
         },
         {
           "step_id": "p4-m2",
@@ -963,7 +1014,11 @@
             "yesod": 0.1351,
             "tirutz": 0.4079,
             "avodah": 0.3945
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5674-05-s04-02",
+            "cit-chanukah-5674-05-s04-03"
+          ]
         },
         {
           "step_id": "p4-m3",
@@ -994,7 +1049,11 @@
             "yesod": 0.1306,
             "tirutz": 0.2416,
             "avodah": 0.5727
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5674-05-s04-04",
+            "cit-mem-chanukah-5674-05-s04-01"
+          ]
         },
         {
           "step_id": "p4-m4",
@@ -1740,7 +1799,13 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_6.11",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_6.11",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5674-05-02",
@@ -1777,7 +1842,13 @@
       "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_19.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_19.1",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5674-05-03",
@@ -1815,7 +1886,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_72.1-4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_72.1-4",
-      "guiding_question_he": "כיצד משלים מאמרו המאוחר של בעל השם משמואל (שנת תרפ\"א) את קושיית אביו על גזירת החודש ומבאר את מסירת הטבע לישראל?"
+      "guiding_question_he": "כיצד משלים מאמרו המאוחר של בעל השם משמואל (שנת תרפ\"א) את קושיית אביו על גזירת החודש ומבאר את מסירת הטבע לישראל?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5674-05-04",
@@ -1851,7 +1929,13 @@
       "source_license_url": "https://www.sefaria.org/Siftei_Kohen_on_Shulchan_Arukh,_Yoreh_De'ah_189.13.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Siftei_Kohen_on_Shulchan_Arukh,_Yoreh_De'ah_189.13.1",
-      "one_line_note_he": "וראה בש\"ך יורה דעה סימן קפט דברי הרשב\"א כי קביעות החודש בידי ישראל מושלת אף בחידושי הגוף."
+      "one_line_note_he": "וראה בש\"ך יורה דעה סימן קפט דברי הרשב\"א כי קביעות החודש בידי ישראל מושלת אף בחידושי הגוף.",
+      "scope": "segment",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -1878,6 +1962,27 @@
   ],
   "self_refs": [
     {
+      "self_ref_id": "sref-knal-chanukah-5674-05-s03-0",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 22:2",
+      "target_maamar_id": "chanukah-5674-05",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.22",
+      "target_excerpt_he": "הנה היוונים גזרו על ישראל גזירות רעות, וביחוד על חודש שבת ומילה, וכ\"ק אבי אדומו\"ר זצללה\"ה דקדק בשלמא על שבת ומילה שזה ענין מיוחד לישראל במה שהם למעלה מהטבע, וע\"ז הי' התנגדות היוונים",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.8,
+      "target_step_he": "סוד גזירת החודש בהתחדשות ישראל מדבקותם בהשם ומידת דוד המלך",
+      "target_summary_he": "סוד גזירת החודש בהתחדשות ישראל מדבקותם בהשם ומידת דוד המלך"
+    },
+    {
       "self_ref_id": "sref-chanukah-5674-05-s03-det01",
       "seg_index": 3,
       "source_anchor": {
@@ -1894,6 +1999,45 @@
       "confidence": 0.85,
       "target_maamar_id": "chanukah-5672-07",
       "target_seg_index": 5
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5674-05-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "הנה היוונים גזרו על ישראל",
+      "title_he": "סוד גזירת החודש בהתחדשות ישראל מדבקותם בהשם ומידת דוד המלך",
+      "synthesis_he": "שפתי כהן על שולחן ערוך, יורה דעה קפ״ט:י״ג:א׳: וראה בש\"ך יורה דעה סימן קפט דברי הרשב\"א כי קביעות החודש בידי ישראל מושלת אף בחידושי הגוף. · שפת אמת, בראשית, לחנוכה תרל\"ו: ה'שפת אמת' (לראש חודש טבת שבחנוכה) מעורר אף הוא את הקושיא מה ראו היוונים לבטל מצוות החודש יותר · שם משמואל, חנוכה תרפ\"א: במאמר משנת תרפ\"א פותח בעל השם משמואל באותה קושיה של אביו בעל האבני נזר על גזירת היוונים על",
+      "steps": [
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "שפתי כהן על שולחן ערוך, יורה דעה קפ״ט:י״ג:א׳",
+          "sefaria_ref": "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 189:13:1",
+          "source_url": "https://www.sefaria.org/Siftei_Kohen_on_Shulchan_Arukh%2C_Yoreh_De%27ah_189.13.1",
+          "excerpt_he": "כך קובעת בימי החודש. כתב הרא\"ה בספר ב\"ה שם לא לקידוש החודש ולתקיעת שופר שלנו אלא למולד הלבנה לשעה שנראה שראוי לקבוע חודש על פי הראיה אבל הרשב\"א במ\"ה כתב",
+          "note_he": "וראה בש\"ך יורה דעה סימן קפט דברי הרשב\"א כי קביעות החודש בידי ישראל מושלת אף בחידושי הגוף."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, לחנוכה תרל\"ו",
+          "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 6:11",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_6.11",
+          "excerpt_he": "(ליל ז' ר\"ח טבת) איתא כי היונים בקשו לבטל ג' מצות חודש שבת ומילה. וקשה מה ענין חודש שביקשו לבטל יותר מכל המצות. וגם גוף הביטול דוחק לפרש על קרבן מוסף. רק",
+          "note_he": "ה'שפת אמת' (לראש חודש טבת שבחנוכה) מעורר אף הוא את הקושיא מה ראו היוונים לבטל מצוות החודש יותר משאר מצוות, ומבאר כשני רבדיו של ה'שם משמואל': א. שחרה ליוונים שקדושת הזמנים"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, חנוכה תרפ\"א",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 72:1-4",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_72.1-4",
+          "excerpt_he": "שנת תרפ\"א. ר\"ח טבת היוונים גזרו על חודש מילה שבת, וכ\"ק אבי אדמו\"ר זצללה\"ה דקדק למה גזרו על חודש הלא הוא ענין טבעי שהירח מתחדש, ותירץ עפ\"י הירושלמי קטנה בת",
+          "note_he": "במאמר משנת תרפ\"א פותח בעל השם משמואל באותה קושיה של אביו בעל האבני נזר על גזירת היוונים על החודש שלכאורה הוא עניין טבעי. בעוד כאן בשנת תרע\"ד מתמקד המאמר בהתחדשות החודש של"
+        }
+      ]
     }
   ]
 }

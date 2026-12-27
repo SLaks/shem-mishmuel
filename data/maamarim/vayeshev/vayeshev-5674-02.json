@@ -394,7 +394,22 @@
             "yesod": 0.1515,
             "tirutz": 0.1419,
             "avodah": 0.0326
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5674-02-01",
+            "par-vayeshev-5674-02-02",
+            "par-vayeshev-5674-02-03",
+            "par-vayeshev-5674-02-04",
+            "par-pp-vayeshev-5674-02-s01-sefat-emet-miketz-5632"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5674-01-s12-01",
+            "cit-vayeshev-5674-01-s12-02",
+            "cit-mem-vayeshev-5674-02-s01-01"
+          ],
+          "sugya_dossier_ids": [
+            "dos-1c061f8a4a"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -426,7 +441,12 @@
             "tirutz": 0.1384,
             "avodah": 0.0235
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5674-01-s12-03",
+            "cit-vayeshev-5674-01-s12-05",
+            "cit-vayeshev-5674-01-s12-06"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -458,7 +478,10 @@
             "tirutz": 0.5245,
             "avodah": 0.0143
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5674-01-s12-07"
+          ]
         },
         {
           "step_id": "p1-m4",
@@ -490,7 +513,11 @@
             "tirutz": 0.7169,
             "avodah": 0.0213
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5674-01-s12-08",
+            "cit-vayeshev-5674-01-s12-10"
+          ]
         },
         {
           "step_id": "p1-m5",
@@ -522,7 +549,29 @@
             "tirutz": 0.7876,
             "avodah": 0.0905
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5674-01-s12-13",
+            "cit-vayeshev-5674-01-s12-14",
+            "cit-vayeshev-5674-01-s12-17"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5674-02-s01-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "צדיק יסוד עולם",
+          "explanation_he": "מדת היסוד (בחינת יוסף הצדיק) המקשרת בין המדות העליונות לכנסת ישראל וממשיכה שפע וברכה.",
+          "root_ref": "Zohar 1:180a",
+          "root_display_he": "זוהר ח״א ק״פ ע״א",
+          "musag_id": "yesod"
+        },
+        {
+          "note_id": "bn-vayeshev-5674-02-s01-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שלשה דברים",
+          "explanation_he": "סימון המבנה בקטע זה: שורש דיבת יוסף בענווה יתירה הפסקת ההשפעה ותיקונו בנסיון אשת פוטיפר."
         }
       ]
     }
@@ -712,7 +761,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_37.4",
       "angle_id": "ang-08fd4e0b",
-      "angle_label_he": "גזירת הגלות הקדומה יצאה לפועל רק מכוח חטא הקנאה והשנאה"
+      "angle_label_he": "גזירת הגלות הקדומה יצאה לפועל רק מכוח חטא הקנאה והשנאה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s12-03",
@@ -895,7 +945,8 @@
       ],
       "angle_id": "ang-b7b68864",
       "angle_label_he": "מדרש הדיבה על השבטים ומעשי הנערות של יוסף והקושיות עליהם",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "מֵיְהֹוָ֖ה וּמִיִּשְׂרָאֵ֑ל וְ֠הָיְתָ֠ה הָאָ֨רֶץ הַזֹּ֥את לָכֶ֛ם לַאֲחֻזָּ֖ה לִפְנֵ֥י יְהֹוָֽה׃"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s12-07",
@@ -1061,7 +1112,7 @@
       "source_license_url": "https://www.sefaria.org/Ramban_on_Genesis_26.14.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_26.14.1",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s12-13",
@@ -1299,7 +1350,16 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_6.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_6.5",
-      "guiding_question_he": "מה בין תפיסת השפת אמת המייחסת את דיבת יוסף לפרישותו הגמורה מן העולם לבין ביאור השם משמואל התולה זאת בענוותנותו היתירה?"
+      "guiding_question_he": "מה בין תפיסת השפת אמת המייחסת את דיבת יוסף לפרישותו הגמורה מן העולם לבין ביאור השם משמואל התולה זאת בענוותנותו היתירה?",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "shared_kushya_he": "כיצד יתכן שיוסף הצדיק יחטא בלשון הרע ויוציא דיבה רעה על אחיו לפני אביהם?",
+      "divergent_terutz_he": "גם השפת אמת שולל בתוקף כל שמץ לשון הרע מיוסף, אך מסביר כי מדרגתו כנזיר אחיו הנבדל מן העולם הזה לא איפשרה לו לשאת שמץ פגם באחיו והכריחה את",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-1c061f8a4a"
     },
     {
       "parallel_id": "par-vayeshev-5674-02-02",
@@ -1336,7 +1396,14 @@
       "source_license_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayeshev_5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayeshev_5",
-      "guiding_question_he": "כיצד תיאור חטא יוסף בעיני השבטים במי השילוח כמפריד הייחוד עם אביהם מאיר את דימוי הראש והגוף בסוגייתנו?"
+      "guiding_question_he": "כיצד תיאור חטא יוסף בעיני השבטים במי השילוח כמפריד הייחוד עם אביהם מאיר את דימוי הראש והגוף בסוגייתנו?",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-1c061f8a4a"
     },
     {
       "parallel_id": "par-vayeshev-5674-02-03",
@@ -1374,7 +1441,15 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_8.1-13",
       "one_line_note_he": "במאמר מקץ מרחיב השם משמואל יסוד זה ממש ומבאר על פי הגמרא ביומא והזוהר בפרשת תזריע כי בהיות יוסף צדיק הדור היה מצווה להוכיח את אחיו, ואם לא הרהיב עוז מחמת גדולתם נחשבה שתיקתו לפגם הדיבור.",
-      "target_maamar_id": "miketz-5677-01"
+      "target_maamar_id": "miketz-5677-01",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-1c061f8a4a"
     },
     {
       "parallel_id": "par-vayeshev-5674-02-04",
@@ -1410,7 +1485,57 @@
       "source_license_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Vayeshev_6.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Vayeshev_6.1",
-      "one_line_note_he": "המקור במדרש תנחומא הקושר במידה כנגד מידה בין דיבת יוסף על אחיו לניסיון אשת פוטיפר."
+      "one_line_note_he": "המקור במדרש תנחומא הקושר במידה כנגד מידה בין דיבת יוסף על אחיו לניסיון אשת פוטיפר.",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "chazal_piyyut_midrash",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-1c061f8a4a"
+    },
+    {
+      "parallel_id": "par-pp-vayeshev-5674-02-s01-sefat-emet-miketz-5632",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "ויבא יוסף את דבתם רעה",
+      "target_work": {
+        "sefer_he": "שפת אמת",
+        "author_he": "רבי יהודה אריה ליב אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק–גור–פשיסחא",
+        "reliability": "primary",
+        "court_id": "gur"
+      },
+      "display_ref_he": "שפת אמת, בראשית, מקץ תרל״ב ד״ה מה שלא הכירו",
+      "sefaria_ref": "Sefat Emet, Genesis, Miketz 2:4",
+      "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz.2.4",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "מה שלא הכירו בו השבטים שהוא יוסף, כי זה כח יוסף הצדיק ויהי בבית אדוניו כו', שיכול להסתיר עצמו שלא יהיה ניכר על פניו את מהותו וקדושתו.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "השפת אמת מעמיד את אי-זיהויו של יוסף על ידי אחיו לא כחסרון בהבחנת השבטים אלא כמעלת הצדיק המסוגל להצניע את מהותו הפנימית בתוך תהלוכותיו החיצוניות.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayeshev-5674-02-s01-sefat-emet-miketz-5632",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו."
+      },
+      "guiding_question_he": "כיצד מבאר השפת אמת את יכולתו של יוסף להסתיר את צדקתו בפני אחיו הקדושים?",
+      "one_line_note_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-1c061f8a4a"
     }
   ],
   "theme_memberships": [
@@ -1418,6 +1543,63 @@
       "theme_id": "brit-halashon-ubrit-hamaor",
       "centrality": "flagship",
       "distinctive_contribution_he": "הזיקה בין פגם הדיבור של יוסף להפסקת צינור ההשפעה ולנסיון אשת פוטיפר"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5674-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "ויבא יוסף את דבתם רעה",
+      "title_he": "שורש דיבת יוסף בענווה יתירה הפסקת ההשפעה ותיקונו בנסיון אשת פוטיפר",
+      "synthesis_he": "בראשית רבה ק׳: שורש דיבת יוסף בענווה יתירה הפסקת ההשפעה ותיקונו בנסיון · מדרש תנחומא (בובר), וישב ו׳:א׳: המקור במדרש תנחומא הקושר במידה כנגד מידה בין דיבת יוסף על אחיו לניסיון אשת פוטיפר. · מתנות כהונה: המפרש מבאר את פשט מעשי הנערות ומצביע על דיוק המדרש שלקה בשלשתם · שפת אמת, בראשית, וישב תרל\"ו: גם השפת אמת שולל בתוקף כל שמץ לשון הרע מיוסף, אך מסביר כי מדרגתו כנזיר אחיו הנבדל מן העולם הזה",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה ק׳",
+          "sefaria_ref": "Bereshit Rabbah 100",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_100",
+          "excerpt_he": "...בָּרָקִיעַ. אָמַר רַבִּי שִׂמְלָאי אַתֶּם הַגּוּף וַאֲנִי הָרֹאשׁ (דברים לג, טז): תָּבוֹאתָה לְרֹאשׁ יוֹסֵף, אִין נְסִיב גּוּפָא מָה רֵישָׁא טָב",
+          "note_he": "שורש דיבת יוסף בענווה יתירה הפסקת ההשפעה ותיקונו בנסיון"
+        },
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "מדרש תנחומא (בובר), וישב ו׳:א׳",
+          "sefaria_ref": "Midrash Tanchuma Buber, Vayeshev 6:1",
+          "source_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Vayeshev_6.1",
+          "excerpt_he": "ויבא יוסף את דבתם רעה, מהו את דבתם רעה, שאמר לשון הרע על אחיו, ומה לשון הרע אמר עליהם, אמר ר' יהודה אמר עליהם שחותכין אבר מן החי ואוכלין, א\"ל הקב\"ה אתה",
+          "note_he": "המקור במדרש תנחומא הקושר במידה כנגד מידה בין דיבת יוסף על אחיו לניסיון אשת פוטיפר."
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מתנות כהונה",
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 84:7",
+          "excerpt_he": "ממשמש בעיניו. תמיד היה ממשמש בהם כדי ליפותן: מתלה בעיקבו. כלומר הולך בנחת ובגיאות והעקב נדמית תלוי למעלה בהליכתו: חשודים בניך כו'. דייק",
+          "note_he": "המפרש מבאר את פשט מעשי הנערות ומצביע על דיוק המדרש שלקה בשלשתם"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "שפת אמת, בראשית, וישב תרל\"ו",
+          "sefaria_ref": "Sefat Emet, Genesis, Vayeshev 6:5",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_6.5",
+          "excerpt_he": "ויבא יוסף כו' דבתם רעה כו'. בודאי לא הי' יוסף הצדיק מבעלי לה\"ר. אך כי הצדיק באמת אין יכול לסבול שמץ דבר. וכענין שנא' באליהו קנא קנאתי כו'. ולכן הבינו",
+          "note_he": "גם השפת אמת שולל בתוקף כל שמץ לשון הרע מיוסף, אך מסביר כי מדרגתו כנזיר אחיו הנבדל מן העולם הזה לא איפשרה לו לשאת שמץ פגם באחיו והכריחה את הפירוד. בניגוד לכך מסיט השם"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "מי השילוח, חלק א׳, בראשית, וישב ה׳",
+          "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayeshev 5",
+          "source_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayeshev_5",
+          "excerpt_he": "לֶהֱיוֹת כִּי הַשְּׁבָטִים דָּנוּ אוֹתוֹ תְּחִילָּה לְמִיתָה מֵחֲמַת שֶׁהֵבִיא אֶת דִּבָּתָם רָעָה אֶל אֲבִיהֶם וְהַחֵטְא הַזֶּה הָיָה נֶחְשָׁב",
+          "note_he": "בעל מי השילוח מבאר כי השבטים ראו בהבאת הדיבה אל אביהם חטא בשורש חייו של יוסף, המפריד כביכול בין יעקב הצדיק יסוד עולם לבין כנסת ישראל. הדבר משלים להפליא את תמיהת השם"
+        }
+      ],
+      "sugya_dossier_id": "dos-1c061f8a4a"
     }
   ]
 }

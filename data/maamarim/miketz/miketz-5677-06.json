@@ -343,7 +343,15 @@
             "yesod": 0.1576,
             "tirutz": 0.1363,
             "avodah": 0.0358
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5677-06-01"
+          ],
+          "linked_citation_ids": [
+            "cit-cue-miketz-5677-06-s01-203",
+            "cit-cue-miketz-5677-06-s01-204",
+            "cit-mem-miketz-5677-06-s01-03"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -382,7 +390,10 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-miketz-5677-06-06"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -414,7 +425,10 @@
             "tirutz": 0.7038,
             "avodah": 0.0107
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5677-06-s01-01"
+          ]
         },
         {
           "step_id": "p1-m4",
@@ -446,7 +460,10 @@
             "tirutz": 0.6184,
             "avodah": 0.0358
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-miketz-5677-06-07"
+          ]
         },
         {
           "step_id": "p1-m5",
@@ -478,7 +495,40 @@
             "tirutz": 0.7675,
             "avodah": 0.128
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5677-06-s01-02",
+            "cit-miketz-5677-06-08"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5677-06-s01-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (ביטול)",
+          "explanation_he": "הסרת תחושת האגו והנפרדות המלאכותית ('ישות') כדי להפוך לכלי שקוף לרצון ה׳ ולאמת.",
+          "root_ref": "Sotah 21b",
+          "root_display_he": "סוטה כא ע״ב",
+          "musag_id": "bittul"
+        },
+        {
+          "note_id": "bn-miketz-5677-06-s01-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
+        },
+        {
+          "note_id": "bn-miketz-5677-06-s01-mus-3",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
         }
       ]
     }
@@ -984,7 +1034,13 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Otzaria Library (via Dicta Library)",
       "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%A9%D7%95%D7%AA/%D7%90%D7%97%D7%A8%D7%95%D7%A0%D7%99%D7%9D/%D7%90%D7%91%D7%A0%D7%99%20%D7%A0%D7%96%D7%A8/%D7%90%D7%91%D7%A0%D7%99%20%D7%A0%D7%96%D7%A8%20%D7%90%D7%95%D7%A8%D7%97%20%D7%97%D7%99%D7%99%D7%9D.txt",
-      "guiding_question_he": "כיצד מקביל ביאורו ההלכתי של האבני נזר בכח ההדלקה להבדל הפנימי שבין חול לשבת?"
+      "guiding_question_he": "כיצד מקביל ביאורו ההלכתי של האבני נזר בכח ההדלקה להבדל הפנימי שבין חול לשבת?",
+      "scope": "segment",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
   "theme_memberships": [

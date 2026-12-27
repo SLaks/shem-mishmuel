@@ -156,7 +156,13 @@
             "yesod": 0.0521,
             "tirutz": 0.0446,
             "avodah": 0.0237
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayechi-5679-01-04"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayechi-5679-01-s02-det01"
+          ]
         }
       ]
     },
@@ -305,7 +311,11 @@
             "tirutz": 0.045,
             "avodah": 0.0122
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5679-01-s03-01",
+            "cit-cue-vayechi-5679-01-s03-256"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -330,10 +340,10 @@
             "checksum_3cons": "מהר"
           },
           "role_marginals": {
-            "opening": 0.0216,
-            "kushya": 0.1034,
+            "opening": 0.0219,
+            "kushya": 0.1033,
             "mashal": 0.0256,
-            "yesod": 0.8073,
+            "yesod": 0.8072,
             "tirutz": 0.034,
             "avodah": 0.008
           },
@@ -344,7 +354,22 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-iv-vayechi-5679-01-s03-01",
+            "cit-vayechi-5679-01-07"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5679-01-s03-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "נודע (גאולה)",
+          "explanation_he": "יציאה ממיצר, שעבוד והסתר אל חירות רוחנית וגילוי אמת — הן ברמה האישית בכל יום והן ברמה הלאומית-היסטורית.",
+          "root_ref": "Psalms 69:19",
+          "root_display_he": "תהלים סט, יט",
+          "musag_id": "geulah"
         }
       ]
     },
@@ -574,13 +599,23 @@
             "checksum_3cons": "ואף"
           },
           "role_marginals": {
-            "opening": 0.0107,
-            "kushya": 0.3387,
-            "mashal": 0.1185,
-            "yesod": 0.3583,
-            "tirutz": 0.1412,
-            "avodah": 0.0326
-          }
+            "opening": 0.0184,
+            "kushya": 0.3361,
+            "mashal": 0.1176,
+            "yesod": 0.3555,
+            "tirutz": 0.1401,
+            "avodah": 0.0324
+          },
+          "linked_citation_ids": [
+            "cit-vayechi-5679-01-08",
+            "cit-vayechi-5679-01-11",
+            "cit-vayechi-5679-01-29",
+            "cit-cue-vayechi-5679-01-s04-257",
+            "cit-mem-vayechi-5679-01-s04-03",
+            "cit-mem-vayechi-5679-01-s04-01",
+            "cit-mem-vayechi-5679-01-s04-02",
+            "cit-mem-vayechi-5679-01-s04-04"
+          ]
         }
       ]
     },
@@ -617,12 +652,12 @@
             "checksum_3cons": "וממ"
           },
           "role_marginals": {
-            "opening": 0.0136,
-            "kushya": 0.3586,
-            "mashal": 0.1664,
-            "yesod": 0.2754,
-            "tirutz": 0.1441,
-            "avodah": 0.0418
+            "opening": 0.0138,
+            "kushya": 0.3611,
+            "mashal": 0.166,
+            "yesod": 0.2745,
+            "tirutz": 0.1431,
+            "avodah": 0.0416
           }
         }
       ]
@@ -842,11 +877,25 @@
           "role_marginals": {
             "opening": 0.0054,
             "kushya": 0.2983,
-            "mashal": 0.2513,
-            "yesod": 0.3432,
-            "tirutz": 0.0747,
-            "avodah": 0.027
-          }
+            "mashal": 0.2514,
+            "yesod": 0.3434,
+            "tirutz": 0.0746,
+            "avodah": 0.0269
+          },
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5679-01-s06-01",
+            "cit-vayechi-5679-01-13",
+            "cit-cue-vayechi-5679-01-s06-258",
+            "cit-vayechi-5679-01-14",
+            "cit-cue-vayechi-5679-01-s06-259",
+            "cit-mem-vayechi-5679-01-s06-02",
+            "cit-mem-vayechi-5679-01-s06-03",
+            "cit-iv-vayechi-5679-01-s06-01",
+            "cit-cue-vayechi-5679-01-s06-260"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayechi-5679-01-s06-det02"
+          ]
         },
         {
           "step_id": "p6-m2",
@@ -878,7 +927,19 @@
             "tirutz": 0.1499,
             "avodah": 0.0233
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5679-01-s06-1065"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5679-01-s06-knal",
+          "kind": "knal_premise",
+          "anchor_he": "וכנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: הארבע מלכיות כנגד מעלת השכל שבמוח והתשוקה שבלב",
+          "target_seg_index": 3
         }
       ]
     },
@@ -1153,7 +1214,31 @@
             "tirutz": 0.188,
             "avodah": 0.0763
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_parallel_ids": [
+            "par-pp-vayechi-5679-01-s07-besht-ur-source-karvah"
+          ],
+          "linked_citation_ids": [
+            "cit-iv-vayechi-5679-01-s07-01",
+            "cit-vayechi-5679-01-17",
+            "cit-mem-vayechi-5679-01-s07-02",
+            "cit-vayechi-5679-01-18",
+            "cit-cue-vayechi-5679-01-s07-261",
+            "cit-mem-vayechi-5679-01-s07-01",
+            "cit-vc-vayechi-5679-01-s07-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5679-01-s07-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5679-01-s07-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: הגברת ייסורי הגלות למנוע הימשכות אחר אומות העולם",
+          "target_seg_index": 4
         }
       ]
     },
@@ -1414,7 +1499,25 @@
             "tirutz": 0.3653,
             "avodah": 0.0394
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5679-01-30",
+            "cit-vayechi-5679-01-20",
+            "cit-mem-vayechi-5679-01-s08-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5679-01-s08-86",
+            "sref-vayechi-5679-01-s08-det03"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5679-01-s08-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: הארבע מלכיות כנגד מעלת השכל שבמוח והתשוקה שבלב",
+          "target_seg_index": 3
         }
       ]
     },
@@ -1458,7 +1561,19 @@
             "tirutz": 0.4807,
             "avodah": 0.1197
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5679-01-s09-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5679-01-s09-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: הגברת ייסורי הגלות למנוע הימשכות אחר אומות העולם",
+          "target_seg_index": 4
         }
       ]
     },
@@ -1512,10 +1627,25 @@
             "kushya": 0.0812,
             "mashal": 0.1284,
             "yesod": 0.338,
-            "tirutz": 0.2565,
-            "avodah": 0.1914
+            "tirutz": 0.2564,
+            "avodah": 0.1915
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5679-01-21"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5679-01-s10-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5679-01-s10-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ז׳: ביאור שתי הפקידות במצרים ועל הים לפי הזוהר",
+          "target_seg_index": 7
         }
       ]
     },
@@ -1677,9 +1807,18 @@
             "mashal": 0.0842,
             "yesod": 0.2887,
             "tirutz": 0.4563,
-            "avodah": 0.1269
+            "avodah": 0.127
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_parallel_ids": [
+            "par-pp-vayechi-5679-01-s11-maharal-gevurot-hashem"
+          ],
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5679-01-s11-262"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5679-01-s11-0"
+          ]
         },
         {
           "step_id": "p11-m2",
@@ -1711,7 +1850,31 @@
             "tirutz": 0.7476,
             "avodah": 0.1165
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5679-01-fts26",
+            "cit-mem-vayechi-5679-01-s11-01",
+            "cit-mem-vayechi-5679-01-s11-02",
+            "cit-cue-vayechi-5679-01-s11-264"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5679-01-s11-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (גאולה)",
+          "explanation_he": "יציאה ממיצר, שעבוד והסתר אל חירות רוחנית וגילוי אמת — הן ברמה האישית בכל יום והן ברמה הלאומית-היסטורית.",
+          "root_ref": "Psalms 69:19",
+          "root_display_he": "תהלים סט, יט",
+          "musag_id": "geulah"
+        },
+        {
+          "note_id": "bn-vayechi-5679-01-s11-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: הגברת ייסורי הגלות למנוע הימשכות אחר אומות העולם",
+          "target_seg_index": 4
         }
       ]
     },
@@ -1800,7 +1963,23 @@
             "tirutz": 0.8039,
             "avodah": 0.1083
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5679-01-s12-265",
+            "cit-vayechi-5679-01-24"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5679-01-s12-261"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5679-01-s12-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: הגברת ייסורי הגלות למנוע הימשכות אחר אומות העולם",
+          "target_seg_index": 4
         }
       ]
     },
@@ -1877,7 +2056,12 @@
             "tirutz": 0.6422,
             "avodah": 0.224
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5679-01-s13-266",
+            "cit-mem-vayechi-5679-01-s13-01",
+            "cit-mem-vayechi-5679-01-s13-02"
+          ]
         }
       ],
       "editorial": {
@@ -1893,7 +2077,15 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5679-01-s13-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שני דברים",
+          "explanation_he": "סימון המבנה בקטע זה: פרנסה בכפלים כתורה לשכל ולנפש כשינה ואכילה."
+        }
+      ]
     },
     {
       "seg_index": 14,
@@ -2022,7 +2214,46 @@
             "tirutz": 0.5267,
             "avodah": 0.3912
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_parallel_ids": [
+            "par-pp-vayechi-5679-01-s14-torah-or-terumah-80a-s"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5679-01-25",
+            "cit-vayechi-5679-01-27",
+            "cit-mem-vayechi-5679-01-s14-02",
+            "cit-mem-vayechi-5679-01-s14-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5679-01-s14-262"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5679-01-s14-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כנודע (גאולה)",
+          "explanation_he": "יציאה ממיצר, שעבוד והסתר אל חירות רוחנית וגילוי אמת — הן ברמה האישית בכל יום והן ברמה הלאומית-היסטורית.",
+          "root_ref": "Psalms 69:19",
+          "root_display_he": "תהלים סט, יט",
+          "musag_id": "geulah"
+        },
+        {
+          "note_id": "bn-vayechi-5679-01-s14-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כנודע (זכור ושמור)",
+          "explanation_he": "שני הקטבים של עבודת השבת והתורה שנאמרו בדיבור אחד: 'זכור' כנגד מצוות עשה ומדת האהבה וההשפעה, ו'שמור' כנגד לא-תעשה ומדת היראה והגדר.",
+          "root_ref": "Rosh Hashanah 27a:3",
+          "root_display_he": "ראש השנה כ״ז ע״א",
+          "musag_id": "zachor_veshamor"
+        },
+        {
+          "note_id": "bn-vayechi-5679-01-s14-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: הארבע מלכיות כנגד מעלת השכל שבמוח והתשוקה שבלב",
+          "target_seg_index": 3
         }
       ]
     }
@@ -2619,7 +2850,9 @@
           93,
           160
         ]
-      ]
+      ],
+      "ellipsis_tail_he": "כִּי־תוֹעֵבָ֥ה הִ֖וא לְמִצְרָֽיִם׃",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5679-01-s04-01",
@@ -2791,7 +3024,8 @@
           0,
           49
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5679-01-s06-01",
@@ -3541,7 +3775,8 @@
         ]
       ],
       "angle_id": "ang-902a05b5",
-      "angle_label_he": "היציאה בבחינת לב וקריעת הים בהשגת השכל"
+      "angle_label_he": "היציאה בבחינת לב וקריעת הים בהשגת השכל",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5679-01-18",
@@ -3828,7 +4063,8 @@
         ]
       ],
       "angle_id": "ang-db4f41d0",
-      "angle_label_he": "תועלת סתימת הלב והעיניים בגלות להגן מכוחות חיצוניים"
+      "angle_label_he": "תועלת סתימת הלב והעיניים בגלות להגן מכוחות חיצוניים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5679-01-30",
@@ -3993,7 +4229,8 @@
         ]
       ],
       "angle_id": "ang-902a05b5",
-      "angle_label_he": "היציאה בבחינת לב וקריעת הים בהשגת השכל"
+      "angle_label_he": "היציאה בבחינת לב וקריעת הים בהשגת השכל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5679-01-21",
@@ -4212,7 +4449,8 @@
           81
         ]
       ],
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "ellipsis_tail_he": "הא מה אני מקיים \"זכור\"? שתהא שונה בפיך. וכן הוא אומר (דברים כד, ט) \"זכור את אשר עשה ה' אלקיך למרים\" – יכול בלבך?"
     },
     {
       "citation_id": "cit-mem-vayechi-5679-01-s11-02",
@@ -4529,7 +4767,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Proverbs_9.5",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Proverbs_9.5"
+      "source_version_url": "https://www.sefaria.org/Proverbs_9.5",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5679-01-s13-02",
@@ -4589,7 +4828,8 @@
         ]
       ],
       "angle_id": "ang-bfd195c1",
-      "angle_label_he": "ביאור כפלות הגאולה מבית ומחוץ וכפלות הפרנסה לנפש ולגוף"
+      "angle_label_he": "ביאור כפלות הגאולה מבית ומחוץ וכפלות הפרנסה לנפש ולגוף",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5679-01-25",
@@ -4824,7 +5064,140 @@
       "apparatus_tier": "makor"
     }
   ],
-  "parallels": [],
+  "parallels": [
+    {
+      "parallel_id": "par-pp-vayechi-5679-01-s07-besht-ur-source-karvah",
+      "tier": "iyun",
+      "seg_index": 7,
+      "dibur_hamatchil_he": "ולפי האמור יש ליישב ענין",
+      "target_work": {
+        "sefer_he": "תולדות יעקב יוסף",
+        "author_he": "רבי יעקב יוסף מפולנאה (בשם הבעש״ט)",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית",
+        "reliability": "primary",
+        "court_id": "besht_maggid"
+      },
+      "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
+      "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+      "sefaria_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית צריך לגאול את נפשו בפרטות.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "oral_ur_source",
+      "stratum": "beshtian_chabad_general",
+      "scope": "segment",
+      "footnote_he": "שורש תורת הבעש״ט המצוטט במקביל בתולדות יעקב יוסף ('כמו ששמעתי') ובדגל מחנה אפרים ('מקובל מאדוני אבי זקני'): הגאולה הפרטית של הנפש משעבוד היצר קודמת ומכינה את הגאולה הכללית.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5679-01-s07-besht-ur-source-karvah",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
+      },
+      "guiding_question_he": "כיצד מתלכדים התולדות יעקב יוסף ודגל מחנה אפרים בשחזור תורת הבעש״ט על גאולת הנפש הפרטית?",
+      "one_line_note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+      "also_in_anthology": [
+        "דגל מחנה אפרים פרשת ויחי",
+        "בעל שם טוב על התורה ויחי"
+      ],
+      "blueprint_step_ids": [
+        "p7-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-vayechi-5679-01-s11-maharal-gevurot-hashem",
+      "tier": "iyun",
+      "seg_index": 11,
+      "dibur_hamatchil_he": "ולפי האמור יש לפרש דברי",
+      "target_work": {
+        "sefer_he": "גבורות ה׳",
+        "author_he": "מהר״ל מפראג",
+        "intellectual_stream": "maharal",
+        "stream_label_he": "מהר״ל מפראג",
+        "reliability": "primary"
+      },
+      "display_ref_he": "גבורות ה׳ למהר״ל, פרק ג׳",
+      "sefaria_ref": "Gevurot Hashem 3:2",
+      "sefaria_url": "https://www.sefaria.org/Gevurot_Hashem.3.2",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "שהיו ישראל במצרים כמו שנבלע העובר בבטן אמו, כי כן היו ישראל במצרים כמו העובר שמתהוה בבטן אמו ולבסוף יוצא כאשר נשלם הוייתו, וכור הברזל מברר את הכסף מן הסיגים עד שנעשו אומה שלמה.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "maharal_shelah_ramchal",
+      "scope": "segment",
+      "footnote_he": "המהר״ל בגבורות ה׳ מבאר את כפילות המשלים של גלות מצרים – 'כור הברזל' המצרף ומזקק את הפסולת, ו'עובר בבטן אמו' המתהווה בהעלם עד גמר צורתו בלידת הגאולה.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5679-01-s11-maharal-gevurot-hashem",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים."
+      },
+      "guiding_question_he": "מה משלימים שני המשלים של כור הברזל ועובר במעי אמו בביאור מהות גלות מצרים לפי המהר״ל?",
+      "one_line_note_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים.",
+      "also_in_anthology": [
+        "ילקוט שמעוני ואתחנן רמז תתכ״ז"
+      ],
+      "blueprint_step_ids": [
+        "p11-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-vayechi-5679-01-s14-torah-or-terumah-80a-s",
+      "tier": "iyun",
+      "seg_index": 14,
+      "dibur_hamatchil_he": "ומה פרנסה בכל יום אף",
+      "target_work": {
+        "sefer_he": "תורה אור",
+        "author_he": "רבי שניאור זלמן מלאדי (בעל התניא)",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית",
+        "reliability": "primary",
+        "court_id": "chabad"
+      },
+      "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
+      "sefaria_ref": "Torah Or, Terumah 80a",
+      "sefaria_url": "https://www.sefaria.org/Torah_Or",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל אחר כך החפץ לרשותו.",
+      "relationship_type": "halachic_bridge",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "beshtian_chabad_general",
+      "scope": "segment",
+      "footnote_he": "בעל התניא בתורה אור מבאר את עליית בירורי ששת ימי המעשה לקדושת השבת על פי משל הלכתי מדיני קניין כסף: ירידת הכוחות לברר ניצוצות בחול היא נתינת הדמים שעל ידה נשלם הקניין בשבת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5679-01-s14-torah-or-terumah-80a-s",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
+      },
+      "guiding_question_he": "כיצד משמש משל קניין הכסף בתורה אור לביאור היחס בין עבודת הבירורים בימי המעשה לבין עליית השבת?",
+      "one_line_note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+      "blueprint_step_ids": [
+        "p14-m1"
+      ]
+    }
+  ],
   "theme_memberships": [],
   "self_refs": [
     {
@@ -4864,6 +5237,69 @@
       "target_seg_index": 3
     },
     {
+      "self_ref_id": "sref-knal-vayechi-5679-01-s06-1065",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 1065,
+        "char_end": 1070,
+        "exact_text": "וכנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 9:3",
+      "target_maamar_id": "vayechi-5679-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.9.1-14",
+      "target_excerpt_he": "ונראה דהנה לעמוד על ענין הגאולה, צריכין מקודם לעמוד על ענין הגלות, והנה הארבע מלכיות מרומזים בתחילת הבריאה כאמרם ז\"ל והארץ היתה תהו זו בבל, בהו זו מדי, וחושך זו יון, ע\"פ תהום זה אדום",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "הארבע מלכיות כנגד מעלת השכל שבמוח והתשוקה שבלב",
+      "target_summary_he": "הארבע מלכיות כנגד מעלת השכל שבמוח והתשוקה שבלב"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5679-01-s07-0",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 9:4",
+      "target_maamar_id": "vayechi-5679-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.9.1-14",
+      "target_excerpt_he": "ואף ששליטתם הוא מחמת החטא, מ\"מ כך הי' כוונת הבריאה וכמו במיתה שנקנסה בחטאו של אדה\"ר, ומ\"מ כך הי' סדר הבריאה כאמרם ז\"ל והנה טוב מאד זה מלאך המות, ובמדרש נורא עלילה על בני אדם כבר כתבת",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.483,
+      "target_step_he": "הגברת ייסורי הגלות למנוע הימשכות אחר אומות העולם",
+      "target_summary_he": "הגברת ייסורי הגלות למנוע הימשכות אחר אומות העולם"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5679-01-s08-86",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 86,
+        "char_end": 90,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 9:3",
+      "target_maamar_id": "vayechi-5679-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.9.1-14",
+      "target_excerpt_he": "ונראה דהנה לעמוד על ענין הגאולה, צריכין מקודם לעמוד על ענין הגלות, והנה הארבע מלכיות מרומזים בתחילת הבריאה כאמרם ז\"ל והארץ היתה תהו זו בבל, בהו זו מדי, וחושך זו יון, ע\"פ תהום זה אדום",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "הארבע מלכיות כנגד מעלת השכל שבמוח והתשוקה שבלב",
+      "target_summary_he": "הארבע מלכיות כנגד מעלת השכל שבמוח והתשוקה שבלב"
+    },
+    {
       "self_ref_id": "sref-vayechi-5679-01-s08-det03",
       "seg_index": 8,
       "source_anchor": {
@@ -4880,6 +5316,111 @@
       "confidence": 0.85,
       "target_maamar_id": "chanukah-5675-03",
       "target_seg_index": 1
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5679-01-s09-0",
+      "seg_index": 9,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 9:4",
+      "target_maamar_id": "vayechi-5679-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.9.1-14",
+      "target_excerpt_he": "ואף ששליטתם הוא מחמת החטא, מ\"מ כך הי' כוונת הבריאה וכמו במיתה שנקנסה בחטאו של אדה\"ר, ומ\"מ כך הי' סדר הבריאה כאמרם ז\"ל והנה טוב מאד זה מלאך המות, ובמדרש נורא עלילה על בני אדם כבר כתבת",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "הגברת ייסורי הגלות למנוע הימשכות אחר אומות העולם",
+      "target_summary_he": "הגברת ייסורי הגלות למנוע הימשכות אחר אומות העולם"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5679-01-s10-0",
+      "seg_index": 10,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 9:7",
+      "target_maamar_id": "vayechi-5679-01",
+      "target_seg_index": 7,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ז׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.9.1-14",
+      "target_excerpt_he": "ולפי האמור יש ליישב ענין הסימן דפקוד יפקוד דכל גואל שיבוא ויאמר פקוד יפקוד הוא גואל של אמת, דהנה במכילתא פקוד במצרים יפקוד על הים, פירוש דהנה נראה דגאולת ישראל במצרים הי' בשתי זמנים",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "ביאור שתי הפקידות במצרים ועל הים לפי הזוהר",
+      "target_summary_he": "ביאור שתי הפקידות במצרים ועל הים לפי הזוהר"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5679-01-s11-0",
+      "seg_index": 11,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 9:4",
+      "target_maamar_id": "vayechi-5679-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.9.1-14",
+      "target_excerpt_he": "ואף ששליטתם הוא מחמת החטא, מ\"מ כך הי' כוונת הבריאה וכמו במיתה שנקנסה בחטאו של אדה\"ר, ומ\"מ כך הי' סדר הבריאה כאמרם ז\"ל והנה טוב מאד זה מלאך המות, ובמדרש נורא עלילה על בני אדם כבר כתבת",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.65,
+      "target_step_he": "הגברת ייסורי הגלות למנוע הימשכות אחר אומות העולם",
+      "target_summary_he": "הגברת ייסורי הגלות למנוע הימשכות אחר אומות העולם"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5679-01-s12-261",
+      "seg_index": 12,
+      "source_anchor": {
+        "char_start": 261,
+        "char_end": 265,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 9:4",
+      "target_maamar_id": "vayechi-5679-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.9.1-14",
+      "target_excerpt_he": "ואף ששליטתם הוא מחמת החטא, מ\"מ כך הי' כוונת הבריאה וכמו במיתה שנקנסה בחטאו של אדה\"ר, ומ\"מ כך הי' סדר הבריאה כאמרם ז\"ל והנה טוב מאד זה מלאך המות, ובמדרש נורא עלילה על בני אדם כבר כתבת",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "הגברת ייסורי הגלות למנוע הימשכות אחר אומות העולם",
+      "target_summary_he": "הגברת ייסורי הגלות למנוע הימשכות אחר אומות העולם"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5679-01-s14-262",
+      "seg_index": 14,
+      "source_anchor": {
+        "char_start": 262,
+        "char_end": 266,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 9:3",
+      "target_maamar_id": "vayechi-5679-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.9.1-14",
+      "target_excerpt_he": "ונראה דהנה לעמוד על ענין הגאולה, צריכין מקודם לעמוד על ענין הגלות, והנה הארבע מלכיות מרומזים בתחילת הבריאה כאמרם ז\"ל והארץ היתה תהו זו בבל, בהו זו מדי, וחושך זו יון, ע\"פ תהום זה אדום",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "הארבע מלכיות כנגד מעלת השכל שבמוח והתשוקה שבלב",
+      "target_summary_he": "הארבע מלכיות כנגד מעלת השכל שבמוח והתשוקה שבלב"
     }
   ]
 }

@@ -336,7 +336,13 @@
             "yesod": 0.037,
             "tirutz": 0.033,
             "avodah": 0.0165
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-02-s03-01",
+            "cit-mem-vayeshev-5675-06-s01-01",
+            "cit-iv-vayeshev-5675-06-s01-01",
+            "cit-vayeshev-5675-02-s03-03"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -399,7 +405,16 @@
             "tirutz": 0.186,
             "avodah": 0.02
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-cue-vayeshev-5675-06-s01-118",
+            "cit-vayeshev-5675-02-s03-06",
+            "cit-vayeshev-5675-02-s03-07",
+            "cit-vayeshev-5675-02-s03-08"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5675-06-s01-423"
+          ]
         }
       ]
     },
@@ -528,7 +543,16 @@
             "tirutz": 0.595,
             "avodah": 0.0264
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_parallel_ids": [
+            "par-vayeshev-5675-06-01"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-02-s04-01",
+            "cit-vayeshev-5675-02-s04-03",
+            "cit-vayeshev-5675-02-s04-04",
+            "cit-vayeshev-5675-02-s04-06"
+          ]
         }
       ]
     },
@@ -615,7 +639,13 @@
             ],
             "checksum_3cons": "ובז"
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_parallel_ids": [
+            "par-vayeshev-5675-06-02"
+          ],
+          "linked_citation_ids": [
+            "cit-cue-vayeshev-5675-06-s03-119"
+          ]
         }
       ]
     },
@@ -678,11 +708,26 @@
           "role_marginals": {
             "opening": 0.0018,
             "kushya": 0.0182,
-            "mashal": 0.0131,
+            "mashal": 0.013,
             "yesod": 0.0178,
-            "tirutz": 0.3347,
-            "avodah": 0.6145
-          }
+            "tirutz": 0.3346,
+            "avodah": 0.6146
+          },
+          "linked_citation_ids": [
+            "cit-mem-vayeshev-5675-06-s04-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5675-06-s04-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5675-06-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: חריזת מילה וקריעת ים סוף כרכישת חיים שמעל הטבע",
+          "target_seg_index": 1
         }
       ]
     }
@@ -818,7 +863,8 @@
         ]
       ],
       "angle_id": "ang-902a05b5",
-      "angle_label_he": "היציאה בבחינת לב וקריעת הים בהשגת השכל"
+      "angle_label_he": "היציאה בבחינת לב וקריעת הים בהשגת השכל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayeshev-5675-06-s01-01",
@@ -879,7 +925,8 @@
         }
       ],
       "angle_id": "ang-3679d0c4",
-      "angle_label_he": "קריעת ים סוף כביטול החומר בזכות ארונו של יוסף"
+      "angle_label_he": "קריעת ים סוף כביטול החומר בזכות ארונו של יוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-02-s03-03",
@@ -930,7 +977,7 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Nasso_34.1",
       "source_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Nasso_34.1",
-      "apparatus_tier": "remez",
+      "apparatus_tier": "makor",
       "chain_children": [
         {
           "citation_id": "cit-iv-vayeshev-5675-06-s01-01",
@@ -1549,7 +1596,8 @@
           100,
           120
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [
@@ -1587,7 +1635,13 @@
       "source_license_url": "https://www.sefaria.org/Tiferet_Yisrael_2.8",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Tiferet_Yisrael_2.8",
-      "guiding_question_he": "כיצד מתקשר יסוד המהר\"ל שמצוות המילה היא הוצאת האדם מן הטבע להנהגה שלמעלה ממנו עם ההוכחה כאן מפלא הקיום של הנמולים?"
+      "guiding_question_he": "כיצד מתקשר יסוד המהר\"ל שמצוות המילה היא הוצאת האדם מן הטבע להנהגה שלמעלה ממנו עם ההוכחה כאן מפלא הקיום של הנמולים?",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5675-06-02",
@@ -1624,7 +1678,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaera_4.7",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaera_4.7",
-      "one_line_note_he": "ראו בשם משמואל פרשת וארא המבאר את סוד היום השמיני במילה כמדרגה שמעל שבעת ימי הטבע."
+      "one_line_note_he": "ראו בשם משמואל פרשת וארא המבאר את סוד היום השמיני במילה כמדרגה שמעל שבעת ימי הטבע.",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "internal_cross_parsha",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -1648,6 +1709,27 @@
         "Sanhedrin 37a:6",
         "Song of Songs 7:3"
       ]
+    },
+    {
+      "self_ref_id": "sref-knal-vayeshev-5675-06-s04-0",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 6:3",
+      "target_maamar_id": "vayeshev-5675-06",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.6.3-6",
+      "target_excerpt_he": "בפייט יום ליבשה לר' יהודה הלוי חורז כאחת קריעת ים סוף ומצות מילה, ובפשיטות יש לומר עפ\"י דברי המדרש הים ראה וינס מה ראה ארונו של יוסף ראה, ובכלל מצות מילה הוא שמירת הברית מדתו של יוסף",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "חריזת מילה וקריעת ים סוף כרכישת חיים שמעל הטבע",
+      "target_summary_he": "חריזת מילה וקריעת ים סוף כרכישת חיים שמעל הטבע"
     }
   ]
 }

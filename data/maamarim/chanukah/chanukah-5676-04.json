@@ -323,13 +323,24 @@
             "checksum_3cons": "מזו"
           },
           "role_marginals": {
-            "opening": 0.0932,
-            "kushya": 0.7916,
-            "mashal": 0.0251,
-            "yesod": 0.0596,
-            "tirutz": 0.0185,
+            "opening": 0.0936,
+            "kushya": 0.7907,
+            "mashal": 0.0252,
+            "yesod": 0.0599,
+            "tirutz": 0.0186,
             "avodah": 0.012
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5676-04-01",
+            "par-chanukah-5676-04-04"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5676-04-s02-01",
+            "cit-chanukah-5676-04-s02-02"
+          ],
+          "sugya_dossier_ids": [
+            "dos-b5e96f5cb9"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -355,13 +366,23 @@
           },
           "role_marginals": {
             "opening": 0.0041,
-            "kushya": 0.2962,
-            "mashal": 0.1178,
-            "yesod": 0.5215,
+            "kushya": 0.2963,
+            "mashal": 0.1177,
+            "yesod": 0.5214,
             "tirutz": 0.0493,
-            "avodah": 0.0111
+            "avodah": 0.0112
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5676-04-03"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5676-04-s02-03",
+            "cit-chanukah-5676-04-s02-04"
+          ],
+          "sugya_dossier_ids": [
+            "dos-b5e96f5cb9"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -390,10 +411,13 @@
             "kushya": 0.0376,
             "mashal": 0.0759,
             "yesod": 0.4724,
-            "tirutz": 0.396,
+            "tirutz": 0.3959,
             "avodah": 0.0162
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5676-04-s02-05"
+          ]
         },
         {
           "step_id": "p2-m4",
@@ -587,7 +611,27 @@
             "tirutz": 0.7933,
             "avodah": 0.0865
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5676-04-05"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5676-04-s03-01",
+            "cit-cue-chanukah-5676-04-s03-035",
+            "cit-chanukah-5676-04-s03-03"
+          ],
+          "linked_self_ref_ids": [
+            "sref-chanukah-5676-04-s03-067"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5676-04-s03-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: מזוזה בימין ונ\"ח בשמאל, ובבעל העיטור הביא הנוסחא ובעה\"ב בטלית מצויצת ביניהם, ויש להבין ציצית מה עביד הכא, ונראה דהנה אמרו ז\"ל",
+          "target_seg_index": 2
         }
       ]
     }
@@ -1080,7 +1124,14 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_4.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_4.4",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-b5e96f5cb9"
     },
     {
       "parallel_id": "par-chanukah-5676-04-03",
@@ -1117,7 +1168,14 @@
       "source_license_url": "https://www.sefaria.org/Dover_Tzedek,_Kuntres_Ner_HaMitzvot_1.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Dover_Tzedek,_Kuntres_Ner_HaMitzvot_1.3",
-      "one_line_note_he": "ספר דובר צדק מפרש את דברי הגמרא בברכות (י״ב ע״א) שהצורך באמת ויציב ביום הוא הכרה שהמציאות מתקיימת בבירור מדברי ה׳ וחסדיו שכבר התגלו, בעוד אמת ואמונה בלילה היא הציפייה אל העתיד הנסתר; השם משמואל מקשר שני מימדים אלה אל נר חנוכה והמזוזה ומראה כיצד חוטי הציצית ממזגים אותם בקביעות."
+      "one_line_note_he": "ספר דובר צדק מפרש את דברי הגמרא בברכות (י״ב ע״א) שהצורך באמת ויציב ביום הוא הכרה שהמציאות מתקיימת בבירור מדברי ה׳ וחסדיו שכבר התגלו, בעוד אמת ואמונה בלילה היא הציפייה אל העתיד הנסתר; השם משמואל מקשר שני מימדים אלה אל נר חנוכה והמזוזה ומראה כיצד חוטי הציצית ממזגים אותם בקביעות.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m2"
+      ],
+      "sugya_dossier_id": "dos-b5e96f5cb9"
     },
     {
       "parallel_id": "par-chanukah-5676-04-04",
@@ -1153,7 +1211,14 @@
       "source_license_url": "https://www.sefaria.org/Ben_Ish_Hai,_Halachot_1st_Year,_Chanukah_4.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ben_Ish_Hai,_Halachot_1st_Year,_Chanukah_4.1",
-      "one_line_note_he": "הבן איש חי (ד׳:א׳) עוסק אף הוא בנוסח בעל העיטור של אדם הלבוש טלית מצויצת בין המזוזה בימין לנר חנוכה בשמאל, ודורש זאת לראשי תיבות צמ״ח של גאולה ולסדר ההדלקה לימין הפתח; ואילו השם משמואל מסביר מדוע דווקא הציצית היא הממוצע הנפשי המחבר בין אמונת המזוזה לאור השכל שבחנוכה."
+      "one_line_note_he": "הבן איש חי (ד׳:א׳) עוסק אף הוא בנוסח בעל העיטור של אדם הלבוש טלית מצויצת בין המזוזה בימין לנר חנוכה בשמאל, ודורש זאת לראשי תיבות צמ״ח של גאולה ולסדר ההדלקה לימין הפתח; ואילו השם משמואל מסביר מדוע דווקא הציצית היא הממוצע הנפשי המחבר בין אמונת המזוזה לאור השכל שבחנוכה.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-b5e96f5cb9"
     },
     {
       "parallel_id": "par-chanukah-5676-04-05",
@@ -1191,7 +1256,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_77",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_77",
-      "one_line_note_he": "במאמר אחר (חנוכה תרפ\"ג) מבאר השם משמואל את היפוך הצדדים מנקודת מבטו של בעל הבית הפנימי."
+      "one_line_note_he": "במאמר אחר (חנוכה תרפ\"ג) מבאר השם משמואל את היפוך הצדדים מנקודת מבטו של בעל הבית הפנימי.",
+      "scope": "maamar",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -1228,6 +1300,47 @@
           "anchor_text_he": "שבת כ״ב ע״א; ברכות י״ב ע״א; מנחות ל״ט ע״ב"
         }
       ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5676-04-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "מזוזה בימין ונ\"ח בשמאל, ובבעל",
+      "title_he": "חיבור ההשגה השכלית והאמונה התמימה הנרמז בלבן ובתכלת של הציצית",
+      "synthesis_he": "בן איש חי ד׳:א׳: הבן איש חי (ד׳:א׳) עוסק אף הוא בנוסח בעל העיטור של אדם הלבוש טלית מצויצת בין המזוזה בימין לנר · שפת אמת, בראשית, לחנוכה תרל\"ד: ה'שפת אמת' מעיד שזקנו החידושי הרי\"ם הצביע על נוסחת 'בעל העיטור' ('מזוזה בימין ונר חנוכה בשמאל · דובר צדק א׳:ג׳: ספר דובר צדק מפרש את דברי הגמרא בברכות (י״ב ע״א) שהצורך באמת ויציב ביום הוא הכרה שהמציאות",
+      "steps": [
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "בן איש חי ד׳:א׳",
+          "sefaria_ref": "Ben Ish Hai, Halachot 1st Year, Chanukah 4:1",
+          "source_url": "https://www.sefaria.org/Ben_Ish_Hai%2C_Halachot_1st_Year%2C_Chanukah_4.1",
+          "excerpt_he": "מצוה להניחה בטפח הסמוך לפתח אפילו בזמן הזה שמדליקין בפנים, ואם אין מזוזה בימין יניחה בימין, ואם יש מזוזה יניחנה בשמאל הנכנס, והרי שלשה מצוות ביחד כי האדם",
+          "note_he": "הבן איש חי (ד׳:א׳) עוסק אף הוא בנוסח בעל העיטור של אדם הלבוש טלית מצויצת בין המזוזה בימין לנר חנוכה בשמאל, ודורש זאת לראשי תיבות צמ״ח של גאולה ולסדר ההדלקה לימין הפתח"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "שפת אמת, בראשית, לחנוכה תרל\"ד",
+          "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 4:4",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_4.4",
+          "excerpt_he": "אא\"ז מו\"ר ז\"ל הראה הלשון בקצת נוסחאות [וכן הוא בבעל העטור ע\"ש] מזוזה בימין ונר חנוכה בשמאל ובעל הבית בטלית מצויצת באמצע כו'. ואינו מובן כי אין ציצית בלילה",
+          "note_he": "ה'שפת אמת' מעיד שזקנו החידושי הרי\"ם הצביע על נוסחת 'בעל העיטור' ('מזוזה בימין ונר חנוכה בשמאל ובעל הבית בטלית מצויצת באמצע') ותמה עליה שהרי לילה אינו זמן ציצית, ומבאר"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "דובר צדק א׳:ג׳",
+          "sefaria_ref": "Dover Tzedek, Kuntres Ner HaMitzvot 1:3",
+          "source_url": "https://www.sefaria.org/Dover_Tzedek%2C_Kuntres_Ner_HaMitzvot_1.3",
+          "excerpt_he": "ובברכות (י\"ב א') כל שלא אמר אמת ויציב שחרית כו'. פירוש לא יצא ידי חובת גברא מה שחייב לבוראו בעלמא הדין. ופירוש ויציב כתרגום האזרח יציבא רצה לומר שיש לדבריו",
+          "note_he": "ספר דובר צדק מפרש את דברי הגמרא בברכות (י״ב ע״א) שהצורך באמת ויציב ביום הוא הכרה שהמציאות מתקיימת בבירור מדברי ה׳ וחסדיו שכבר התגלו, בעוד אמת ואמונה בלילה היא הציפייה אל"
+        }
+      ],
+      "sugya_dossier_id": "dos-b5e96f5cb9",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: חנוכה תרע\"ו אות ב׳"
     }
   ]
 }

@@ -511,7 +511,20 @@
             "yesod": 0.1679,
             "tirutz": 0.1378,
             "avodah": 0.0376
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5674-07-02",
+            "par-chanukah-5674-07-03"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5674-07-s02-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-chanukah-5674-07-s02-059"
+          ],
+          "sugya_dossier_ids": [
+            "dos-60fc9a369f"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -542,7 +555,11 @@
             "yesod": 0.3466,
             "tirutz": 0.1364,
             "avodah": 0.0256
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5674-07-s02-03",
+            "cit-chanukah-5674-07-s02-04"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -574,7 +591,14 @@
             "tirutz": 0.1824,
             "avodah": 0.0313
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5674-07-s02-05",
+            "cit-chanukah-5674-07-s02-06",
+            "cit-chanukah-5674-07-s02-07",
+            "cit-chanukah-5674-07-s02-09",
+            "cit-chanukah-5674-07-s02-11"
+          ]
         },
         {
           "step_id": "p2-m4",
@@ -606,7 +630,18 @@
             "tirutz": 0.6308,
             "avodah": 0.0149
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-iv-chanukah-5674-07-s02-01",
+            "cit-chanukah-5674-07-s02-13",
+            "cit-cue-chanukah-5674-07-s02-031",
+            "cit-chanukah-5674-07-s02-15",
+            "cit-iv-chanukah-5674-07-s02-02",
+            "cit-iv-chanukah-5674-07-s02-03",
+            "cit-chanukah-5674-07-s02-16",
+            "cit-iv-chanukah-5674-07-s02-04",
+            "cit-chanukah-5674-07-s02-17"
+          ]
         },
         {
           "step_id": "p2-m5",
@@ -638,7 +673,11 @@
             "tirutz": 0.724,
             "avodah": 0.0327
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5674-07-s02-18",
+            "cit-chanukah-5674-07-s02-21"
+          ]
         }
       ]
     },
@@ -763,7 +802,10 @@
             "tirutz": 0.6056,
             "avodah": 0.3078
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5674-07-s03-01"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -801,7 +843,21 @@
               49
             ],
             "checksum_3cons": "דהנ"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5674-07-s03-02"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5674-07-s03-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כנודע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
         }
       ]
     }
@@ -1564,7 +1620,7 @@
       "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_85.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_85.1",
-      "apparatus_tier": "makor",
+      "apparatus_tier": "remez",
       "angle_id": "ang-2b56e508",
       "angle_label_he": "מעלת יהודה שדאג לצורך גבוה ולא לתיקונו ובזה האיר המשיח"
     },
@@ -1991,7 +2047,7 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/II_Kings_23.25",
       "angle_id": "ang-4f0709e8",
-      "apparatus_tier": "remez",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
           58,
@@ -2153,7 +2209,15 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_72.6",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_72.6",
-      "guiding_question_he": "כיצד משלים מאמר חנוכה תרפ\"א של בעל השם משמואל את רמז הקפיצה שבכאן באמצעות פירוש ספר חקור דין ומדרש תנחומא על הקשת והגדי?"
+      "guiding_question_he": "כיצד משלים מאמר חנוכה תרפ\"א של בעל השם משמואל את רמז הקפיצה שבכאן באמצעות פירוש ספר חקור דין ומדרש תנחומא על הקשת והגדי?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-60fc9a369f"
     },
     {
       "parallel_id": "par-chanukah-5674-07-03",
@@ -2191,7 +2255,15 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_7.12-17",
       "one_line_note_he": "ועיין בשם משמואל פרשת מקץ בביאורו לשייכות קרבן קין והבל לחנוכה ולכוח מסירות הנפש.",
-      "target_maamar_id": "miketz-5676-02"
+      "target_maamar_id": "miketz-5676-02",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-60fc9a369f"
     }
   ],
   "theme_memberships": [
@@ -2235,6 +2307,54 @@
           "anchor_text_he": "בבא קמא כ״א ע״ב"
         }
       ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5674-07-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "הנה החודש הזה מזלו גדי",
+      "title_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה",
+      "synthesis_he": "בראשית רבה כ״ב:ד׳: הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה · מתנות כהונה: מביא בשם רשי שהכתיב ימים מורה על ימי מספר עד המועד הראשון עצרת או חנוכה · שם משמואל, חנוכה תרפ\"א: בשני המאמרים דן בעל השם משמואל במזלו של טבת שהוא גדי שטבעו הקפיצה, ובמשנת הכלב והגדי שקפצו מראש · שם משמואל, מקץ תרע\"ו: ועיין בשם משמואל פרשת מקץ בביאורו לשייכות קרבן קין והבל לחנוכה ולכוח מסירות הנפש.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה כ״ב:ד׳",
+          "sefaria_ref": "Bereshit Rabbah 22:4",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_22.4",
+          "excerpt_he": "וַיְהִי מִקֵּץ יָמִים (בראשית ד, ג), רַבִּי אֱלִיעֶזֶר וְרַבִּי יְהוֹשֻׁעַ. רַבִּי אֱלִיעֶזֶר אָמַר בְּתִשְׁרֵי נִבְרָא הָעוֹלָם. רַבִּי יְהוֹשֻׁעַ",
+          "note_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מתנות כהונה",
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 22:4:2",
+          "excerpt_he": "עד החנוכה. פירש\"י מדכתיב ימים משמע ימי מספר ולא בא לסתום אלא לפרש זמן מועד הראשון כגון עצרת או חנוכה:",
+          "note_he": "מביא בשם רשי שהכתיב ימים מורה על ימי מספר עד המועד הראשון עצרת או חנוכה"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, חנוכה תרפ\"א",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 72:6",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_72.6",
+          "excerpt_he": "חודש טבת מזלו גדי שטבעו רך וכבמדרש תנחומא פ' נצבים דמפרש שמות מזלות רמז על הנפש קשת על עלייתו מגיהנם כחץ מקשת ונעשה רך כגדי, וכן י\"ל נמי בעוה\"ז שחנוכה מעלה",
+          "note_he": "בשני המאמרים דן בעל השם משמואל במזלו של טבת שהוא גדי שטבעו הקפיצה, ובמשנת הכלב והגדי שקפצו מראש הגג כרומזת לקין והבל שקפצו ממעלה למטה ונשברו, לעומת כוח הקפיצה של קדושה"
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, מקץ תרע\"ו",
+          "sefaria_ref": "Shem MiShmuel, Miketz 7:12-17",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_7.12-17",
+          "excerpt_he": "...עוד מימות עולם כי במדרש שלמ\"ד בתשרי נברא העולם הי' קרבן קין והבל בחנוכה, ובכ\"ה בכסלו נגמר המשכן אלא שהמתין עם הקמתו עד חודש שנולד בו יצחק אבינו, ונראה",
+          "note_he": "ועיין בשם משמואל פרשת מקץ בביאורו לשייכות קרבן קין והבל לחנוכה ולכוח מסירות הנפש."
+        }
+      ],
+      "sugya_dossier_id": "dos-60fc9a369f"
     }
   ]
 }

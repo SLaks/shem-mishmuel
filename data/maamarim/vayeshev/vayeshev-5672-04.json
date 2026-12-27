@@ -543,7 +543,15 @@
             "yesod": 0.053,
             "tirutz": 0.047,
             "avodah": 0.0235
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5672-04-01",
+            "par-vayeshev-5672-04-02"
+          ],
+          "linked_citation_ids": [
+            "cit-iv-vayeshev-5672-04-s01-01",
+            "cit-vayeshev-5672-01-s11-01"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -574,7 +582,10 @@
             "yesod": 0.2015,
             "tirutz": 0.0486,
             "avodah": 0.0172
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5672-01-s11-02"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -638,7 +649,10 @@
             "tirutz": 0.634,
             "avodah": 0.0358
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5672-01-s11-03"
+          ]
         },
         {
           "step_id": "p1-m5",
@@ -670,7 +684,19 @@
             "tirutz": 0.7097,
             "avodah": 0.1768
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5672-01-s11-06",
+            "cit-vayeshev-5672-01-s11-07"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5672-04-s01-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שני מיני",
+          "explanation_he": "סימון המבנה בקטע זה: מעלת יהודה שדאג לצורך גבוה ולא לתיקונו ובזה האיר המשיח."
         }
       ]
     }
@@ -1110,7 +1136,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_8.11-13",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_8.11-13",
-      "one_line_note_he": "בשני המאמרים פותח השם משמואל במדרשו של רבי שמואל בר נחמן על הקדוש ברוך הוא העוסק ובורא אורו של משיח בעת שיהודה עסוק ליקח לו אשה."
+      "one_line_note_he": "בשני המאמרים פותח השם משמואל במדרשו של רבי שמואל בר נחמן על הקדוש ברוך הוא העוסק ובורא אורו של משיח בעת שיהודה עסוק ליקח לו אשה.",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5672-04-02",
@@ -1147,8 +1180,44 @@
       "source_license_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Torah,_Vayeshev_14",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Torah,_Vayeshev_14",
-      "guiding_question_he": "כיצד משלימה תמיהת התפארת שלמה על השייכות שבין צומות השבטים לבריאת אורו של משיח את ההבחנה של השם משמואל בדרכו של יהודה?"
+      "guiding_question_he": "כיצד משלימה תמיהת התפארת שלמה על השייכות שבין צומות השבטים לבריאת אורו של משיח את ההבחנה של השם משמואל בדרכו של יהודה?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5672-04-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "במדרש רשב\"נ פתח כי אנכי",
+      "title_he": "מעלת יהודה שדאג לצורך גבוה ולא לתיקונו ובזה האיר המשיח",
+      "synthesis_he": "תפארת שלמה, על התורה, וישב י״ד: השם משמואל מציב את דרכו של יהודה בנטילת אשה לצורך גבוה מול שקם ותעניתם של יעקב, ראובן ויוסף · שם משמואל, וישב תרע\"ו: בשני המאמרים פותח השם משמואל במדרשו של רבי שמואל בר נחמן על הקדוש ברוך הוא העוסק ובורא אורו של",
+      "steps": [
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "תפארת שלמה, על התורה, וישב י״ד",
+          "sefaria_ref": "Tiferet Shlomo, on Torah, Vayeshev 14",
+          "source_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Torah,_Vayeshev_14",
+          "excerpt_he": "וירד יהודה מאת אחיו. במד\"ר רשב\"נ פתח כי אנכי ידעתי את המחשבות כו' שבטים היו עסוקים במכירתו של יוסף. ויוסף היה עסוק בשקו ותעניתו וכו' והקב\"ה היה עוסק ובורא",
+          "note_he": "השם משמואל מציב את דרכו של יהודה בנטילת אשה לצורך גבוה מול שקם ותעניתם של יעקב, ראובן ויוסף העסוקים בתיקונם הפרטי, ומוצא בזאת את שורש אור המשיח. התפארת שלמה בודק אף הוא"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, וישב תרע\"ו",
+          "sefaria_ref": "Shem MiShmuel, Vayeshev 8:11-13",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayeshev_8.11-13",
+          "excerpt_he": "במדרש רשב\"נ פתח כי אנכי ידעתי את המחשבות שבטים הי' עסוקים במכירתו של יוסף ויוסף הי' עסוק בשקו ובתעניתו ראובן הי' עסוק בשקו ובתעניתו ויעקב הי' עסוק בשקו",
+          "note_he": "בשני המאמרים פותח השם משמואל במדרשו של רבי שמואל בר נחמן על הקדוש ברוך הוא העוסק ובורא אורו של משיח בעת שיהודה עסוק ליקח לו אשה."
+        }
+      ]
+    }
+  ]
 }

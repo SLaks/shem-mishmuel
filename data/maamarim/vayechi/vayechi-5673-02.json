@@ -339,7 +339,22 @@
             "yesod": 0.3527,
             "tirutz": 0.0586,
             "avodah": 0.0398
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5673-02-01",
+            "par-vayechi-5673-02-02",
+            "par-vayechi-5673-02-03",
+            "par-vayechi-5673-02-04"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5673-02-01",
+            "cit-vayechi-5673-02-03",
+            "cit-vayechi-5673-02-04",
+            "cit-mem-vayechi-5673-02-s01-01"
+          ],
+          "sugya_dossier_ids": [
+            "dos-3928a3ec71"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -445,7 +460,8 @@
       "source_version_url": "https://www.sefaria.org/Genesis_47.28",
       "angle_id": "ang-8362b670",
       "angle_label_he": "פתיחה בקושיות על סתימת הפרשה בפתיחת ימי חיי יעקב במצרים",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "שֶׁ֣בַע שָׁנִ֔ים וְאַרְבָּעִ֥ים וּמְאַ֖ת שָׁנָֽה׃"
     },
     {
       "citation_id": "cit-vayechi-5673-02-03",
@@ -607,7 +623,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Isaiah_40.27",
       "angle_id": "ang-0a4bf878",
-      "angle_label_he": "יישוב לשון יחיד בויהי עפ״י דבקות יעקב ועבודת המגיד"
+      "angle_label_he": "יישוב לשון יחיד בויהי עפ״י דבקות יעקב ועבודת המגיד",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -649,7 +666,15 @@
       "shared_anchors": [
         "Genesis 47:28"
       ],
-      "guiding_question_he": "כיצד מדמה הנועם אלימלך את עבודת יעקב במצרים במדריגת קטנות לשאר שנותיו?"
+      "guiding_question_he": "כיצד מדמה הנועם אלימלך את עבודת יעקב במצרים במדריגת קטנות לשאר שנותיו?",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Genesis 47:28",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-3928a3ec71"
     },
     {
       "parallel_id": "par-vayechi-5673-02-02",
@@ -690,7 +715,16 @@
         "Job 3:26"
       ],
       "guiding_question_he": "מהי סיבת הצער המיוחד שפקד את יעקב דווקא מחמת שלמותו ותיקון חטא אדם הראשון?",
-      "target_maamar_id": "vayechi-5676-01"
+      "target_maamar_id": "vayechi-5676-01",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "wwi_refugee_lodz",
+      "canonical_source_ref": "Job 3:26",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-3928a3ec71"
     },
     {
       "parallel_id": "par-vayechi-5673-02-03",
@@ -729,7 +763,17 @@
       "shared_anchors": [
         "Genesis 47:28"
       ],
-      "guiding_question_he": "כיצד מתפרשת שלימות שני חיי יעקב דרך הפיכת הרעה לטובה לעומת השוואת העבודה בכל מצב?"
+      "guiding_question_he": "כיצד מתפרשת שלימות שני חיי יעקב דרך הפיכת הרעה לטובה לעומת השוואת העבודה בכל מצב?",
+      "scope": "source",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Genesis 47:28",
+      "shared_kushya_he": "מדוע כתיב ויהי ימי יעקב בלשון יחיד ולא ויהיו?",
+      "divergent_terutz_he": "החתם סופר מפרש שעל ידי שבע עשרה שנות השלוה במצרים נתהפך הכל מרעה לטובה, בניגוד לגישת המאמר שיעקב עבד בשוה בצרה ובשלוה.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-3928a3ec71"
     },
     {
       "parallel_id": "par-vayechi-5673-02-04",
@@ -769,8 +813,65 @@
       "shared_anchors": [
         "Genesis 47:28"
       ],
-      "one_line_note_he": "השווה בבית אהרן לגילוי הטוב הגנוז מתוך חושך מצרים במסירות נפש תמידית"
+      "one_line_note_he": "השווה בבית אהרן לגילוי הטוב הגנוז מתוך חושך מצרים במסירות נפש תמידית",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Genesis 47:28",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-3928a3ec71"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayechi-5673-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "ויהי ימי יעקב שני חייו",
+      "title_he": "יישוב לשון יחיד בויהי עפ״י דבקות יעקב ועבודת המגיד ממעזריטש",
+      "synthesis_he": "חתם סופר על התורה, ויחי י״ג: החתם סופר מפרש שעל ידי שבע עשרה שנות השלוה במצרים נתהפך הכל מרעה לטובה, בניגוד לגישת המאמר · נועם אלימלך, ספר בראשית, ויחי ב׳:ב׳: בנועם אלימלך מבואר שאף שבע עשרה שנות יעקב במצרים מקום הקליפות נחשבו בשוה לשנות גדלותו, והוא · בית אהרן, בראשית, ויחי א׳: השווה בבית אהרן לגילוי הטוב הגנוז מתוך חושך מצרים במסירות נפש תמידית · שם משמואל, ויחי תרע\"ו: בשם משמואל ויחי תרע״ו מוסיף לבאר כי עקב שליחותו של יעקב לתקן חטא אדם הראשון, כל חסרון בשמחה",
+      "steps": [
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "חתם סופר על התורה, ויחי י״ג",
+          "sefaria_ref": "Chatam Sofer on Torah, Vayechi 13",
+          "source_url": "https://www.sefaria.org/Chatam_Sofer_on_Torah%2C_Vayechi_13",
+          "excerpt_he": "*ויהיו ימי יעקב שני חייו, יש לפרש עפ\"י מה שאחז\"ל על אורך ימים ושנות חיים וכי יש שנים שאינם של חיים אלא אלו שנים שמתהפכין מרעה לטובה וה\"נ ע\"י השבע עשרה שנים",
+          "note_he": "החתם סופר מפרש שעל ידי שבע עשרה שנות השלוה במצרים נתהפך הכל מרעה לטובה, בניגוד לגישת המאמר שיעקב עבד בשוה בצרה ובשלוה."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "נועם אלימלך, ספר בראשית, ויחי ב׳:ב׳",
+          "sefaria_ref": "Noam Elimelekh, Sefer Bereshit, Vayechi 2:2",
+          "source_url": "https://www.sefaria.org/Noam_Elimelekh%2C_Sefer_Bereshit%2C_Vayechi_2.2",
+          "excerpt_he": "וזהו ג\"כ הפירוש כאן, \"ויחי יעקב בארץ מצרים\", ששם היה עבודתו במדריגת קטנות, וזה רמז \"שבע עשרה שנה\" גימטריה טו\"ב, שהוא השם הקדוש במספר קטן, מחמת שהיה בארץ",
+          "note_he": "בנועם אלימלך מבואר שאף שבע עשרה שנות יעקב במצרים מקום הקליפות נחשבו בשוה לשנות גדלותו, והוא יסוד לאחדות ימיו של יעקב בהשוואה אחת."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "בית אהרן, בראשית, ויחי א׳",
+          "sefaria_ref": "Beit Aharon, Teachings on Torah and Holidays, R' Aharon (the Second) of Karlin, Genesis, Vayechi 1",
+          "source_url": "https://www.sefaria.org/Beit_Aharon%2C_Teachings_on_Torah_and_Holidays%2C_R%27_Aharon_%28the_Second%29_of_Karlin%2C_Genesis%2C_Vayechi_1",
+          "excerpt_he": "...וזהו בן שב\"ע עשר\"ה שנה גי' טו\"ב. ולכן כתיב אלה כי כ\"מ שכתוב בו אלה הוא דבר חדש. אלה תולדות השמים והארץ. אלה תולדות נח. וגם כאן כתיב אלה תולדות יעקב יוסף",
+          "note_he": "השווה בבית אהרן לגילוי הטוב הגנוז מתוך חושך מצרים במסירות נפש תמידית"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, ויחי תרע\"ו",
+          "sefaria_ref": "Shem MiShmuel, Vayechi 6:3",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayechi_6.3",
+          "excerpt_he": "...שְׁלִימָא, וְאַבְרָהָם וְיִצְחָק הָיָ' כִּמְלָכִים כמ\"ש הרמב\"ן, וְיַעֲקֹב הַמּוּבְחָר שֶׁבָּהֶן הָיָ' כׇּל יָמָיו בְּצַעַר, אַךְ הוּא הַדָּבָר",
+          "note_he": "בשם משמואל ויחי תרע״ו מוסיף לבאר כי עקב שליחותו של יעקב לתקן חטא אדם הראשון, כל חסרון בשמחה נחשב לגביו צער בפועל."
+        }
+      ],
+      "sugya_dossier_id": "dos-3928a3ec71"
+    }
+  ]
 }

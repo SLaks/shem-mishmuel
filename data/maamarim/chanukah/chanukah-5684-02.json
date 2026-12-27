@@ -183,7 +183,14 @@
             "yesod": 0.0518,
             "tirutz": 0.0378,
             "avodah": 0.0287
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5684-02-02"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5684-01-s04-01",
+            "cit-chanukah-5684-01-s04-03"
+          ]
         }
       ]
     },
@@ -287,7 +294,18 @@
             "tirutz": 0.0458,
             "avodah": 0.0157
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5684-02-01"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-chanukah-5684-02-s02-01",
+            "cit-iv-chanukah-5684-02-s02-01",
+            "cit-cue-chanukah-5684-02-s02-092",
+            "cit-chanukah-5684-01-s05-02",
+            "cit-chanukah-5684-01-s05-03",
+            "cit-chanukah-5684-01-s05-04"
+          ]
         }
       ]
     },
@@ -406,7 +424,12 @@
             "tirutz": 0.1005,
             "avodah": 0.0339
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5684-01-s06-01",
+            "cit-chanukah-5684-01-s06-02",
+            "cit-chanukah-5684-01-s06-04"
+          ]
         }
       ]
     },
@@ -515,7 +538,22 @@
             "tirutz": 0.27,
             "avodah": 0.0501
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5684-01-s07-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5684-02-s04-110"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5684-02-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: הקבלת עצרת לחנוכה במדרש וקושיה על מאמר שהבל הציץ ונפגע",
+          "target_seg_index": 1
         }
       ]
     },
@@ -620,7 +658,11 @@
             "tirutz": 0.4162,
             "avodah": 0.0523
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5684-01-s08-01",
+            "cit-chanukah-5684-01-s08-03"
+          ]
         }
       ]
     },
@@ -794,7 +836,13 @@
             "tirutz": 0.6358,
             "avodah": 0.0594
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5684-01-s09-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5684-02-s06-0"
+          ]
         },
         {
           "step_id": "p6-m2",
@@ -858,7 +906,12 @@
             "tirutz": 0.7998,
             "avodah": 0.0826
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5684-01-s09-02",
+            "cit-chanukah-5684-01-s09-03",
+            "cit-chanukah-5684-01-s09-04"
+          ]
         },
         {
           "step_id": "p6-m4",
@@ -891,6 +944,15 @@
             "avodah": 0.1168
           },
           "resolves_step_id": "p1-m1"
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5684-02-s06-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: השפעת אור חוזר של עצרת כסוף קיומו של הבל לפי ניסן",
+          "target_seg_index": 5
         }
       ]
     },
@@ -967,7 +1029,22 @@
             "yesod": 0.0445,
             "tirutz": 0.1808,
             "avodah": 0.7076
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5684-01-s10-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5684-02-s07-59"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5684-02-s07-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: הצורך בשלושה חודשי זיכוך גוף נפש ושכל לקבלת האור במתן תורה",
+          "target_seg_index": 2
         }
       ]
     }
@@ -1235,7 +1312,8 @@
         ]
       ],
       "angle_id": "ang-933be726",
-      "angle_label_he": "הצורך בשלושה חודשי זיכוך גוף נפש ושכל לקבלת האור במתן תורה"
+      "angle_label_he": "הצורך בשלושה חודשי זיכוך גוף נפש ושכל לקבלת האור במתן תורה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5684-02-s02-092",
@@ -2219,7 +2297,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_2",
-      "guiding_question_he": "כיצד ממשיך מאמרנו ומפתח את מבנה שלושת חדשי ההכנה ואת הקבלת גוף נפש ושכל לנפש רוח ונשמה שבמאמר חנוכה תרע\"ב?"
+      "guiding_question_he": "כיצד ממשיך מאמרנו ומפתח את מבנה שלושת חדשי ההכנה ואת הקבלת גוף נפש ושכל לנפש רוח ונשמה שבמאמר חנוכה תרע\"ב?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5684-02-02",
@@ -2255,8 +2340,108 @@
       "source_license_url": "https://www.sefaria.org/Matnot_Kehunah_on_Bereshit_Rabbah_22.4.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Matnot_Kehunah_on_Bereshit_Rabbah_22.4.2",
-      "one_line_note_he": "ראו בפירוש מתנות כהונה המבאר בשם רש\"י מדוע כלל המדרש יחד את עצרת ואת חנוכה כזמן מועד הראשון."
+      "one_line_note_he": "ראו בפירוש מתנות כהונה המבאר בשם רש\"י מדוע כלל המדרש יחד את עצרת ואת חנוכה כזמן מועד הראשון.",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "chazal_piyyut_midrash",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-chanukah-5684-02-s04-110",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 110,
+        "char_end": 114,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 80:4",
+      "target_maamar_id": "chanukah-5684-02",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.80.4-10",
+      "target_excerpt_he": "במדרש בראשית דמ\"ד בניסן נברא העולם עשוי הבל קיים בעולם עד עצרת למ\"ד בתשרי נברא העולם עשוי הבל קיים בעולם עד החנוכה, משמע דיש השתוות בין עצרת וחנוכה וכבר דברנו מזה ולא נשנה אלא בשביל דבר",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "הקבלת עצרת לחנוכה במדרש וקושיה על מאמר שהבל הציץ ונפגע",
+      "target_summary_he": "הקבלת עצרת לחנוכה במדרש וקושיה על מאמר שהבל הציץ ונפגע"
+    },
+    {
+      "self_ref_id": "sref-knal-chanukah-5684-02-s06-0",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 80:8",
+      "target_maamar_id": "chanukah-5684-02",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.80.4-10",
+      "target_excerpt_he": "ולפי\"ז י\"ל דהיינו טעמא שלא עשוי הבל בעולם למ\"ד בניסן נברא העולם אלא עד עצרת שאז הופיע אור החוזר ממ\"ת שאם הי' בלתי מוכנים הי' נפשם יצאה ולא חזר [והוא כסגנון אמרם ז\"ל שאין מקיזין דם בערב",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.62,
+      "target_step_he": "השפעת אור חוזר של עצרת כסוף קיומו של הבל לפי ניסן",
+      "target_summary_he": "השפעת אור חוזר של עצרת כסוף קיומו של הבל לפי ניסן"
+    },
+    {
+      "self_ref_id": "sref-knal-chanukah-5684-02-s07-59",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 59,
+        "char_end": 63,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 80:5",
+      "target_maamar_id": "chanukah-5684-02",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.80.4-10",
+      "target_excerpt_he": "ונראה דהנה בצאת ישראל ממצרים לא ניתן להם התורה עד חודש השלישי, ובמדרש כמו שפחה וגיורת לא ינשאו עד חודש השלישי והטעם מפני שצריכין לנקיון בגוף ונפש ושכל ואז הי' במציאות שיחול עליהם קדושה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "הצורך בשלושה חודשי זיכוך גוף נפש ושכל לקבלת האור במתן תורה",
+      "target_summary_he": "הצורך בשלושה חודשי זיכוך גוף נפש ושכל לקבלת האור במתן תורה"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5684-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "במדרש בראשית דמ\"ד בניסן נברא",
+      "title_he": "הקבלת עצרת לחנוכה במדרש וקושיה על מאמר שהבל הציץ ונפגע",
+      "synthesis_he": "בראשית רבה כ״ב:ד׳: הקבלת עצרת לחנוכה במדרש וקושיה על מאמר שהבל הציץ ונפגע · מתנות כהונה: מביא בשם רשי שהכתיב ימים מורה על ימי מספר עד המועד הראשון עצרת או חנוכה",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה כ״ב:ד׳",
+          "sefaria_ref": "Bereishit Rabbah 22:4",
+          "source_url": "https://www.sefaria.org/Bereishit_Rabbah_22.4",
+          "excerpt_he": "וַיְהִי מִקֵּץ יָמִים (בראשית ד, ג), רַבִּי אֱלִיעֶזֶר וְרַבִּי יְהוֹשֻׁעַ. רַבִּי אֱלִיעֶזֶר אָמַר בְּתִשְׁרֵי נִבְרָא הָעוֹלָם. רַבִּי יְהוֹשֻׁעַ",
+          "note_he": "הקבלת עצרת לחנוכה במדרש וקושיה על מאמר שהבל הציץ ונפגע"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מתנות כהונה",
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 22:4:2",
+          "excerpt_he": "עד החנוכה. פירש\"י מדכתיב ימים משמע ימי מספר ולא בא לסתום אלא לפרש זמן מועד הראשון כגון עצרת או חנוכה:",
+          "note_he": "מביא בשם רשי שהכתיב ימים מורה על ימי מספר עד המועד הראשון עצרת או חנוכה"
+        }
+      ]
+    }
+  ]
 }

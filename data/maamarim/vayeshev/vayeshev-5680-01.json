@@ -249,7 +249,12 @@
             "yesod": 0.0347,
             "tirutz": 0.038,
             "avodah": 0.0139
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5680-01-s02-01",
+            "cit-iv-vayeshev-5680-01-s02-01",
+            "cit-vayeshev-5680-01-s02-02"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -287,7 +292,23 @@
               50
             ],
             "checksum_3cons": "למה"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-vayeshev-5680-01-s02-01",
+            "cit-vayeshev-5680-01-s02-04",
+            "cit-vayeshev-5680-01-s02-05"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5680-01-s02-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
         }
       ]
     },
@@ -512,7 +533,14 @@
             "tirutz": 0.063,
             "avodah": 0.0055
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_parallel_ids": [
+            "par-vayeshev-5680-01-03"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5680-01-s03-01",
+            "cit-vayeshev-5680-01-s03-02"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -537,13 +565,18 @@
             "checksum_3cons": "ועכ"
           },
           "role_marginals": {
-            "opening": 0.0257,
-            "kushya": 0.648,
-            "mashal": 0.0416,
+            "opening": 0.0256,
+            "kushya": 0.6481,
+            "mashal": 0.0417,
             "yesod": 0.2233,
-            "tirutz": 0.0477,
+            "tirutz": 0.0476,
             "avodah": 0.0137
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5680-01-s03-03",
+            "cit-vayeshev-5680-01-s03-04",
+            "cit-iv-vayeshev-5680-01-s03-01"
+          ]
         },
         {
           "step_id": "p3-m3",
@@ -569,13 +602,18 @@
           },
           "role_marginals": {
             "opening": 0.011,
-            "kushya": 0.2176,
-            "mashal": 0.0761,
-            "yesod": 0.624,
-            "tirutz": 0.0575,
-            "avodah": 0.0139
+            "kushya": 0.2171,
+            "mashal": 0.076,
+            "yesod": 0.6246,
+            "tirutz": 0.0574,
+            "avodah": 0.0138
           },
-          "resolves_step_id": "p3-m2"
+          "resolves_step_id": "p3-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5680-01-s03-05",
+            "cit-vayeshev-5680-01-s03-06",
+            "cit-vayeshev-5680-01-s03-07"
+          ]
         }
       ]
     },
@@ -708,13 +746,33 @@
             "checksum_3cons": "ובס"
           },
           "role_marginals": {
-            "opening": 0.0307,
-            "kushya": 0.3279,
-            "mashal": 0.1549,
-            "yesod": 0.2606,
-            "tirutz": 0.1837,
-            "avodah": 0.0422
-          }
+            "opening": 0.0337,
+            "kushya": 0.3293,
+            "mashal": 0.1491,
+            "yesod": 0.2585,
+            "tirutz": 0.1886,
+            "avodah": 0.0408
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5680-01-s04-01",
+            "cit-vayeshev-5680-01-s04-02",
+            "cit-vayeshev-5680-01-s04-03",
+            "cit-mem-vayeshev-5680-01-s04-03",
+            "cit-mem-vayeshev-5680-01-s04-02",
+            "cit-mem-vayeshev-5680-01-s04-01",
+            "cit-cue-vayeshev-5680-01-s04-321"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5680-01-s04-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "צדיק יסוד עולם",
+          "explanation_he": "מדת היסוד (בחינת יוסף הצדיק) המקשרת בין המדות העליונות לכנסת ישראל וממשיכה שפע וברכה.",
+          "root_ref": "Zohar 1:180a",
+          "root_display_he": "זוהר ח״א ק״פ ע״א",
+          "musag_id": "yesod"
         }
       ]
     },
@@ -970,13 +1028,19 @@
             "checksum_3cons": "אבל"
           },
           "role_marginals": {
-            "opening": 0.0044,
-            "kushya": 0.5543,
-            "mashal": 0.066,
-            "yesod": 0.2285,
-            "tirutz": 0.1255,
-            "avodah": 0.0213
-          }
+            "opening": 0.004,
+            "kushya": 0.6388,
+            "mashal": 0.0521,
+            "yesod": 0.1842,
+            "tirutz": 0.1041,
+            "avodah": 0.0168
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5680-01-s05-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5680-01-s05-482"
+          ]
         },
         {
           "step_id": "p5-m2",
@@ -1001,21 +1065,29 @@
             "checksum_3cons": "אךי"
           },
           "role_marginals": {
-            "opening": 0.0072,
-            "kushya": 0.2311,
-            "mashal": 0.1237,
-            "yesod": 0.411,
-            "tirutz": 0.1996,
-            "avodah": 0.0274
+            "opening": 0.0073,
+            "kushya": 0.3008,
+            "mashal": 0.112,
+            "yesod": 0.3825,
+            "tirutz": 0.1765,
+            "avodah": 0.0209
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_parallel_ids": [
+            "par-vayeshev-5680-01-06"
+          ],
+          "linked_citation_ids": [
+            "cit-ob-vayeshev-5680-01-s05-01",
+            "cit-vayeshev-5680-01-s05-02",
+            "cit-cue-vayeshev-5680-01-s05-322"
+          ]
         },
         {
           "step_id": "p5-m3",
           "seg_index": 5,
           "move_index": 3,
           "sub_label_he": "ה.3",
-          "stage": "yesod",
+          "stage": "tirutz",
           "summary_he": "האחים לא עברו עבירה אלא התנהגותם נחשבה לחסרון רק לפי גדלותם",
           "boundary_hash": "d0eb423921f9",
           "phrase_span": {
@@ -1033,21 +1105,25 @@
             "checksum_3cons": "ואף"
           },
           "role_marginals": {
-            "opening": 0.0074,
-            "kushya": 0.2252,
-            "mashal": 0.1145,
-            "yesod": 0.3717,
-            "tirutz": 0.2408,
-            "avodah": 0.0404
+            "opening": 0.0076,
+            "kushya": 0.2926,
+            "mashal": 0.1037,
+            "yesod": 0.3461,
+            "tirutz": 0.2176,
+            "avodah": 0.0325
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-cue-vayeshev-5680-01-s05-323",
+            "cit-vayeshev-5680-01-s05-09"
+          ]
         },
         {
           "step_id": "p5-m4",
           "seg_index": 5,
           "move_index": 4,
           "sub_label_he": "ה.4",
-          "stage": "tirutz",
+          "stage": "kushya",
           "summary_he": "המגמה הייתה רק שנדמה ליוסף שעברו על חובת והייתם נקיים",
           "boundary_hash": "017734571d3e",
           "phrase_span": {
@@ -1065,14 +1141,16 @@
             "checksum_3cons": "וגם"
           },
           "role_marginals": {
-            "opening": 0.0077,
-            "kushya": 0.2301,
-            "mashal": 0.1124,
-            "yesod": 0.3658,
-            "tirutz": 0.2399,
-            "avodah": 0.044
+            "opening": 0.0079,
+            "kushya": 0.2989,
+            "mashal": 0.1016,
+            "yesod": 0.3393,
+            "tirutz": 0.2168,
+            "avodah": 0.0355
           },
-          "resolves_step_id": "p4-m1"
+          "linked_citation_ids": [
+            "cit-vayeshev-5680-01-s05-10"
+          ]
         },
         {
           "step_id": "p5-m5",
@@ -1097,13 +1175,26 @@
             "checksum_3cons": "וזה"
           },
           "role_marginals": {
-            "opening": 0.0063,
-            "kushya": 0.2447,
-            "mashal": 0.1261,
-            "yesod": 0.3577,
-            "tirutz": 0.2203,
-            "avodah": 0.0449
-          }
+            "opening": 0.0057,
+            "kushya": 0.315,
+            "mashal": 0.1166,
+            "yesod": 0.3326,
+            "tirutz": 0.1933,
+            "avodah": 0.0369
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5680-01-s05-11",
+            "cit-vayeshev-5680-01-s05-13"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5680-01-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: בענין מכירת יוסף הכל תמהו היתכן שלצדיקים קדושי עליון כמותם שהקב\"ה כרת עמם ברית כאמרם ז\"ל בפסוק וזכרתי להם ברית ראשונים, יבוא",
+          "target_seg_index": 2
         }
       ]
     },
@@ -1339,12 +1430,12 @@
             "checksum_3cons": "ונר"
           },
           "role_marginals": {
-            "opening": 0.0053,
-            "kushya": 0.1109,
-            "mashal": 0.1293,
-            "yesod": 0.5356,
-            "tirutz": 0.1779,
-            "avodah": 0.0411
+            "opening": 0.0052,
+            "kushya": 0.1103,
+            "mashal": 0.1309,
+            "yesod": 0.5455,
+            "tirutz": 0.171,
+            "avodah": 0.0371
           },
           "resolves_step_id": "p3-m2"
         },
@@ -1372,13 +1463,20 @@
           },
           "role_marginals": {
             "opening": 0.0047,
-            "kushya": 0.0734,
-            "mashal": 0.129,
-            "yesod": 0.5475,
-            "tirutz": 0.2024,
-            "avodah": 0.043
+            "kushya": 0.0732,
+            "mashal": 0.1292,
+            "yesod": 0.5479,
+            "tirutz": 0.2029,
+            "avodah": 0.0422
           },
-          "resolves_step_id": "p3-m2"
+          "resolves_step_id": "p3-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5680-01-s06-06",
+            "cit-cue-vayeshev-5680-01-s06-324",
+            "cit-vayeshev-5680-01-s06-04",
+            "cit-cue-vayeshev-5680-01-s06-147",
+            "cit-cue-vayeshev-5680-01-s06-148"
+          ]
         },
         {
           "step_id": "p6-m3",
@@ -1410,7 +1508,11 @@
             "tirutz": 0.3281,
             "avodah": 0.0365
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5680-01-s06-11",
+            "cit-vayeshev-5680-01-s06-12"
+          ]
         }
       ]
     },
@@ -1496,7 +1598,24 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_parallel_ids": [
+            "par-vayeshev-5680-01-05"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5680-01-s07-01"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5680-01-s07-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "צדיק יסוד עולם",
+          "explanation_he": "מדת היסוד (בחינת יוסף הצדיק) המקשרת בין המדות העליונות לכנסת ישראל וממשיכה שפע וברכה.",
+          "root_ref": "Zohar 1:180a",
+          "root_display_he": "זוהר ח״א ק״פ ע״א",
+          "musag_id": "yesod"
         }
       ]
     },
@@ -1590,7 +1709,18 @@
             "yesod": 0.1373,
             "tirutz": 0.2545,
             "avodah": 0.0306
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5680-01-02",
+            "par-vayeshev-5680-01-04"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5680-01-s08-01",
+            "cit-vayeshev-5680-01-s08-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5680-01-s08-484"
+          ]
         },
         {
           "step_id": "p8-m2",
@@ -1896,7 +2026,11 @@
             "tirutz": 0.5057,
             "avodah": 0.0118
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-iv-vayeshev-5680-01-s09-01",
+            "cit-vayeshev-5680-01-s09-01"
+          ]
         },
         {
           "step_id": "p9-m2",
@@ -1928,7 +2062,12 @@
             "tirutz": 0.6413,
             "avodah": 0.0416
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayeshev-5680-01-s09-01",
+            "cit-vayeshev-5680-01-s09-02",
+            "cit-vayeshev-5680-01-s09-03"
+          ]
         },
         {
           "step_id": "p9-m3",
@@ -1960,7 +2099,13 @@
             "tirutz": 0.4729,
             "avodah": 0.0714
           },
-          "resolves_step_id": "p8-m1"
+          "resolves_step_id": "p8-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5680-01-s09-04"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5680-01-s09-577"
+          ]
         },
         {
           "step_id": "p9-m4",
@@ -1993,6 +2138,21 @@
             "avodah": 0.0632
           },
           "resolves_step_id": "p3-m2"
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5680-01-s09-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שלשה דברים",
+          "explanation_he": "סימון המבנה בקטע זה: מעשי הנערות של יוסף נראו כפגם משולש והביאוהו לטעות בחשד אחיו."
+        },
+        {
+          "note_id": "bn-vayeshev-5680-01-s09-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: גלות מצרים אחזה ביעקב אבינו רק מחמת פגם קל בברית הלשון",
+          "target_seg_index": 3
         }
       ]
     },
@@ -2208,7 +2368,10 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p8-m1"
+          "resolves_step_id": "p8-m1",
+          "linked_citation_ids": [
+            "cit-cue-vayeshev-5680-01-s10-149"
+          ]
         },
         {
           "step_id": "p10-m2",
@@ -2240,7 +2403,11 @@
             "tirutz": 0.7857,
             "avodah": 0.088
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayeshev-5680-01-s10-03",
+            "cit-vayeshev-5680-01-s10-03"
+          ]
         },
         {
           "step_id": "p10-m3",
@@ -2272,7 +2439,13 @@
             "tirutz": 0.8285,
             "avodah": 0.0968
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5680-01-s10-04",
+            "cit-vayeshev-5680-01-s10-05",
+            "cit-vayeshev-5680-01-s10-06",
+            "cit-iv-vayeshev-5680-01-s10-01"
+          ]
         },
         {
           "step_id": "p10-m4",
@@ -2304,7 +2477,30 @@
             "tirutz": 0.6853,
             "avodah": 0.1735
           },
-          "resolves_step_id": "p8-m1"
+          "resolves_step_id": "p8-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayeshev-5680-01-s10-02",
+            "cit-vayeshev-5680-01-s10-09",
+            "cit-cue-vayeshev-5680-01-s10-150",
+            "cit-vayeshev-5680-01-s10-10"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5680-01-s10-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "צדיק יסוד עולם",
+          "explanation_he": "מדת היסוד (בחינת יוסף הצדיק) המקשרת בין המדות העליונות לכנסת ישראל וממשיכה שפע וברכה.",
+          "root_ref": "Zohar 1:180a",
+          "root_display_he": "זוהר ח״א ק״פ ע״א",
+          "musag_id": "yesod"
+        },
+        {
+          "note_id": "bn-vayeshev-5680-01-s10-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שלשה דברים",
+          "explanation_he": "סימון המבנה בקטע זה: גם ביוסף הושלם פגם בשכל ובדיבור הכולל גוף ונפש לאחיזת הגלות."
         }
       ]
     },
@@ -2456,7 +2652,12 @@
             ],
             "checksum_3cons": "ויל"
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5680-01-s11-01",
+            "cit-vayeshev-5680-01-s11-02",
+            "cit-vayeshev-5680-01-s11-03"
+          ]
         }
       ]
     },
@@ -2584,7 +2785,23 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5680-01-s12-01",
+            "cit-vayeshev-5680-01-s12-02",
+            "cit-vayeshev-5680-01-s12-04",
+            "cit-sham-vayeshev-5680-01-s12-400",
+            "cit-iv-vayeshev-5680-01-s12-01",
+            "cit-vayeshev-5680-01-s12-08"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5680-01-s12-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שלשה דברים",
+          "explanation_he": "סימון המבנה בקטע זה: יוסף תיקן במצרים גם את שלושת חשדותיו באחים בשחיטה, בעין ובכבודם."
         }
       ]
     },
@@ -2704,7 +2921,19 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-cue-vayeshev-5680-01-s13-152",
+            "cit-vayeshev-5680-01-s13-02"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5680-01-s13-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שלשה דברים",
+          "explanation_he": "סימון המבנה בקטע זה: השבת מתקנת את מכירת יוסף ושלושת החשדות בסעודה, בקידוש ובכבוד שבת."
         }
       ]
     },
@@ -2811,7 +3040,19 @@
             "yesod": 0.0472,
             "tirutz": 0.2174,
             "avodah": 0.6616
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5680-01-s14-01",
+            "cit-vayeshev-5680-01-s14-02"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5680-01-s14-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שלשה דברים",
+          "explanation_he": "סימון המבנה בקטע זה: השבת מתקנת גם את שלושת מעשי יוסף בהילוך נחת, בנר ובבגדים."
         }
       ]
     }
@@ -3433,7 +3674,7 @@
           "stance_note_he": "מרחיב את משמעות דברי המדרש ביחס לאמירת יעקב למה הרעתם לי"
         }
       ],
-      "apparatus_tier": "makor",
+      "apparatus_tier": "remez",
       "source_text_available": true
     },
     {
@@ -4237,7 +4478,8 @@
           72,
           118
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s05-02",
@@ -4990,7 +5232,8 @@
       ],
       "angle_id": "ang-b7b68864",
       "angle_label_he": "מדרש הדיבה על השבטים ומעשי הנערות של יוסף והקושיות עליהם",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "מֵיְהֹוָ֖ה וּמִיִּשְׂרָאֵ֑ל וְ֠הָיְתָ֠ה הָאָ֨רֶץ הַזֹּ֥את לָכֶ֛ם לַאֲחֻזָּ֖ה לִפְנֵ֥י יְהֹוָֽה׃"
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s06-12",
@@ -5950,7 +6193,7 @@
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_91.1",
       "angle_id": "ang-a99f2f27",
       "angle_label_he": "דיוק במדרש שטעם התנגדות השבטים ליוסף היה פחדם מהנהגת הדין",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-iv-vayeshev-5680-01-s10-01",
@@ -6008,7 +6251,8 @@
         ]
       ],
       "angle_id": "ang-bc3e7b14",
-      "angle_label_he": "תמיהת האחים על חלום מלכות יוסף למרות מעלתו וחכמתו"
+      "angle_label_he": "תמיהת האחים על חלום מלכות יוסף למרות מעלתו וחכמתו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayeshev-5680-01-s10-02",
@@ -7071,7 +7315,13 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_6.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_6.5",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p8-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5680-01-03",
@@ -7109,7 +7359,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_13",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_13",
-      "guiding_question_he": "כיצד יושם יסוד האבני נזר על ברית הלשון וברית המעור ביעקב ובשבטים וביוסף"
+      "guiding_question_he": "כיצד יושם יסוד האבני נזר על ברית הלשון וברית המעור ביעקב ובשבטים וביוסף",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5680-01-04",
@@ -7145,7 +7402,13 @@
       "source_license_url": "https://www.sefaria.org/Reshit_Chokhmah,_Gate_of_Holiness_13.43",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Reshit_Chokhmah,_Gate_of_Holiness_13.43",
-      "guiding_question_he": "מה משמעות חיסרון כף הזכות בדיבת יוסף בין הדרכת ראשית חכמה להסבר ההשגחה כאן"
+      "guiding_question_he": "מה משמעות חיסרון כף הזכות בדיבת יוסף בין הדרכת ראשית חכמה להסבר ההשגחה כאן",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "kabbalah_zohar_lurianic",
+      "blueprint_step_ids": [
+        "p8-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5680-01-05",
@@ -7182,7 +7445,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Mishpatim_12.6-14",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Mishpatim_12.6-14",
-      "one_line_note_he": "ראו בשם משמואל משפטים תר\"פ על פגם מוח לב וברית שנסתעף ממכירת יוסף"
+      "one_line_note_he": "ראו בשם משמואל משפטים תר\"פ על פגם מוח לב וברית שנסתעף ממכירת יוסף",
+      "scope": "segment",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p7-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5680-01-06",
@@ -7219,7 +7489,13 @@
       "source_license_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_37.31.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_37.31.1",
-      "one_line_note_he": "ראו בבאר מים חיים לבראשית ל״ז ל״א ששחטו השעיר כמצווה ולא חטאו באכילה"
+      "one_line_note_he": "ראו בבאר מים חיים לבראשית ל״ז ל״א ששחטו השעיר כמצווה ולא חטאו באכילה",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p5-m2"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -7267,6 +7543,27 @@
         "Exodus 21:13",
         "Genesis 37:2"
       ]
+    },
+    {
+      "self_ref_id": "sref-knal-vayeshev-5680-01-s09-577",
+      "seg_index": 9,
+      "source_anchor": {
+        "char_start": 577,
+        "char_end": 581,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 12:3",
+      "target_maamar_id": "vayeshev-5680-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.12",
+      "target_excerpt_he": "והנה כבר הגדנו פעמים רבות בשם כ\"ק אבי אדומו\"ר זצללה\"ה במה שבהגדה וירד מצרימה אנוס עפ\"י הדיבור, כי גלות תחת יד זולתו אי אפשר אלא כשיש קצת השתוות ביניהם, וע\"כ יעק\"א ע\"ה שהי' קדוש בתכלית",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.847,
+      "target_step_he": "גלות מצרים אחזה ביעקב אבינו רק מחמת פגם קל בברית הלשון",
+      "target_summary_he": "גלות מצרים אחזה ביעקב אבינו רק מחמת פגם קל בברית הלשון"
     }
   ],
   "correspondences": [
@@ -7280,6 +7577,72 @@
           "target_he": "דבר שאינו חטא בעצם אלא גרמא בלא כוונה (כדברי הרמב\"ם בגרמי שלא נתכוון להזיק) והתרשלות דקה ב'והייתם נקיים' – יכול ה' לאנות ליד צדיקים לצורך גלגול גלות מצרים, ומחמת שנגע בשלושת חלקי",
           "seg_index": 3,
           "anchor_text_he": "במדבר ל״ב:כ״ב; רמב״ם הלכות חובל ומזיק; ויקרא י״ט:י״ז; דברי ה"
+        }
+      ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5680-01-s03",
+      "seg_index": 3,
+      "blueprint_step_id": "p3-m1",
+      "dibur_hamatchil_he": "והנה כבר הגדנו פעמים רבות",
+      "title_he": "גלות מצרים אחזה ביעקב אבינו רק מחמת פגם קל בברית הלשון",
+      "synthesis_he": "בראשית רבה ס״ח:י״ג: שיטת המהר\"ל בחטאי שלוש המלכיות ובכלליות מלכות אדום הרביעית · מתנות כהונה: המפרש מסביר שכוונת דבר בטלה היא דיבור ללא טעם של תקלה ותומך בכך מדברי ישעיהו הנביא · שם משמואל, וישב תרפ\"א: בפרשת וישב תרפ\"א מובאת בהרחבה תורת האבני נזר הנרמזת כאן בקצרה: מכיוון שמעולם לא הוציא יעקב",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה ס״ח:י״ג",
+          "sefaria_ref": "Bereshit Rabbah 68:13",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_68.13",
+          "excerpt_he": "...אַבְנֵי... ... ...נִצָּב עָלָיו, אָמַר לָהֶם לַחֲנַנְיָה מִישָׁאֵל וַעֲזַרְיָה (דניאל ג, כו): עַבְדוֹהִי דִּי אֱלָהָא עִלָּאָה פֻּקוּ וֶאֱתוֹ.",
+          "note_he": "שיטת המהר\"ל בחטאי שלוש המלכיות ובכלליות מלכות אדום הרביעית"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מתנות כהונה",
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 91:10:3",
+          "excerpt_he": "של בטלה. בלי טעם ולמה פתח פיו בדבר של תקלה והשיב שכבר תפס עליו הנביא על זה שנאמר למה תאמר יעקב נסתרה דרכי מה' וגו'. שהיה לו לדעת כי הכל מיד",
+          "note_he": "המפרש מסביר שכוונת דבר בטלה היא דיבור ללא טעם של תקלה ותומך בכך מדברי ישעיהו הנביא"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, וישב תרפ\"א",
+          "sefaria_ref": "Shem MiShmuel, Vayeshev 13",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayeshev_13",
+          "excerpt_he": "...ונראה דהנה כ\"ק אבי אדומו\"ר זצללה\"ה הגיד בהא דבהגדה וירד מצרימה אנוס עפ\"י הדיבור עפ\"י דברי המדרש פרשה צ\"א מעולם לא אמר יעקב אבינו דבר של בטלה אלא כך אמר",
+          "note_he": "בפרשת וישב תרפ\"א מובאת בהרחבה תורת האבני נזר הנרמזת כאן בקצרה: מכיוון שמעולם לא הוציא יעקב דיבור בטל אלא באמירת למה הרעותם לי וברית הלשון מכוונת כנגד ברית המעור, נוצרה שם"
+        }
+      ]
+    },
+    {
+      "thread_id": "thr-vayeshev-5680-01-s08",
+      "seg_index": 8,
+      "blueprint_step_id": "p8-m1",
+      "dibur_hamatchil_he": "ובדוגמתם ז\"ל נמי ביוסף שמחמת",
+      "title_he": "תמיהה כפולה כיצד טעה יוסף באחיו ומדוע דיבר לפני שהוכיחם תחילה",
+      "synthesis_he": "ראשית חכמה י״ג:מ״ג: המאמר תמה כיצד התגלגל שידמה ליוסף שחטאו אחיו עד שפגם בברית הלשון והוציא דיבתם. בראשית חכמה נדרש · שפת אמת, בראשית, וישב תרל\"ו: ה'שפת אמת' מבאר שיוסף הצדיק חלילה לא היה מבעלי לשון הרע, אלא שמחמת שנולד בקדושה נבדלת למעלה מן",
+      "steps": [
+        {
+          "stratum": "kabbalah_zohar_lurianic",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "ראשית חכמה י״ג:מ״ג",
+          "sefaria_ref": "Reshit Chokhmah, Gate of Holiness 13:43",
+          "source_url": "https://www.sefaria.org/Reshit_Chokhmah,_Gate_of_Holiness_13.43",
+          "excerpt_he": "ובדברים שבין אדם לחבירו כגון גזל ועושק ואונאה, יכול לספר הדברים לבני אדם, שהרי אמרו ז\"ל (כתובות דף פז ע\"ב) שעד אחד מחייבו שבועה. ואם החוטא תלמיד חכם ואיש",
+          "note_he": "המאמר תמה כיצד התגלגל שידמה ליוסף שחטאו אחיו עד שפגם בברית הלשון והוציא דיבתם. בראשית חכמה נדרש מעשה יוסף כהוכחה לחובה לדון תלמיד חכם וירא חטא לכף זכות ולהניח שעשה תשובה"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "שפת אמת, בראשית, וישב תרל\"ו",
+          "sefaria_ref": "Sefat Emet, Genesis, Vayeshev 6:5",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_6.5",
+          "excerpt_he": "ויבא יוסף כו' דבתם רעה כו'. בודאי לא הי' יוסף הצדיק מבעלי לה\"ר. אך כי הצדיק באמת אין יכול לסבול שמץ דבר. וכענין שנא' באליהו קנא קנאתי כו'. ולכן הבינו",
+          "note_he": "ה'שפת אמת' מבאר שיוסף הצדיק חלילה לא היה מבעלי לשון הרע, אלא שמחמת שנולד בקדושה נבדלת למעלה מן העולם הזה ('בן זקונים', 'נזיר אחיו') לא יכול היה לסבול אפילו שמץ התעסקות"
         }
       ]
     }

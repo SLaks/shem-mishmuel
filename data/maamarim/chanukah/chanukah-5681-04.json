@@ -140,7 +140,13 @@
             "yesod": 0.0208,
             "tirutz": 0.0153,
             "avodah": 0.0114
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5681-04-04"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5681-04-s02-01"
+          ]
         }
       ]
     },
@@ -455,7 +461,12 @@
             "tirutz": 0.048,
             "avodah": 0.0099
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-iv-chanukah-5681-04-s03-01",
+            "cit-chanukah-5681-04-s03-01",
+            "cit-chanukah-5681-04-s03-03"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -487,7 +498,10 @@
             "tirutz": 0.0635,
             "avodah": 0.0217
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5681-04-s03-04"
+          ]
         },
         {
           "step_id": "p3-m3",
@@ -519,7 +533,10 @@
             "tirutz": 0.061,
             "avodah": 0.0259
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_self_ref_ids": [
+            "sref-chanukah-5681-04-s03-173"
+          ]
         },
         {
           "step_id": "p3-m4",
@@ -551,7 +568,12 @@
             "tirutz": 0.1004,
             "avodah": 0.0209
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5681-04-s03-05",
+            "cit-chanukah-5681-04-s03-06",
+            "cit-chanukah-5681-04-s03-07"
+          ]
         },
         {
           "step_id": "p3-m5",
@@ -583,7 +605,30 @@
             "tirutz": 0.1202,
             "avodah": 0.0258
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5681-04-s03-08"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5681-04-s03-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (קליפה)",
+          "explanation_he": "שכבה חיצונית המסתירה את האור האלוקי או מעכבת את גילויו; יש קליפות טמאות גמורות ויש 'קליפת נוגה' הניתנת לזיכוך והעלאה.",
+          "root_ref": "Tanya, Likutei Amarim 6",
+          "root_display_he": "תניא ליקוטי אמרים פרק ו",
+          "musag_id": "kelipah"
+        },
+        {
+          "note_id": "bn-chanukah-5681-04-s03-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
         }
       ]
     },
@@ -678,7 +723,30 @@
             "tirutz": 0.4861,
             "avodah": 0.0572
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-mem-chanukah-5681-04-s04-02",
+            "cit-chanukah-5681-04-s04-01",
+            "cit-mem-chanukah-5681-04-s04-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5681-04-s04-388"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5681-04-s04-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שלשה ענינים",
+          "explanation_he": "סימון המבנה בקטע זה: נטילת מעלת ההתכללות מיוון ברמז חלקי הנר והלל והודאה."
+        },
+        {
+          "note_id": "bn-chanukah-5681-04-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: ביאור מידת יוון כחושך הכולל שלוש קליפות ושלוש עבירות",
+          "target_seg_index": 3
         }
       ]
     },
@@ -831,7 +899,17 @@
             "tirutz": 0.6219,
             "avodah": 0.1792
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5681-04-03"
+          ],
+          "linked_citation_ids": [
+            "cit-cue-chanukah-5681-04-s05-076",
+            "cit-chanukah-5681-04-s05-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5681-04-s05-395"
+          ]
         },
         {
           "step_id": "p5-m2",
@@ -870,7 +948,19 @@
             ],
             "checksum_3cons": "ומע"
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5681-04-s05-03"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5681-04-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: ביאור מידת יוון כחושך הכולל שלוש קליפות ושלוש עבירות",
+          "target_seg_index": 3
         }
       ]
     }
@@ -1793,7 +1883,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_58.9-10",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_58.9-10",
-      "guiding_question_he": "כיצד מתפרש מונח הקביעות בלשון קבעום ככוח התמדה וקיום לדורות במאמר זה לעומת הקבלת חנוכה לשבת ויום טוב בחנוכה תר\"פ?"
+      "guiding_question_he": "כיצד מתפרש מונח הקביעות בלשון קבעום ככוח התמדה וקיום לדורות במאמר זה לעומת הקבלת חנוכה לשבת ויום טוב בחנוכה תר\"פ?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p5-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5681-04-04",
@@ -1829,7 +1926,15 @@
       "source_license_url": "https://www.sefaria.org/Ben_Yehoyada_on_Shabbat_21b.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ben_Yehoyada_on_Shabbat_21b.4",
-      "guiding_question_he": "באיזה אופן חולקים הבן יהוידע והשם משמואל בזיהוי הנושא והפעולה של המילה קבעום בדברי הגמרא קבעום ועשאום?"
+      "guiding_question_he": "באיזה אופן חולקים הבן יהוידע והשם משמואל בזיהוי הנושא והפעולה של המילה קבעום בדברי הגמרא קבעום ועשאום?",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "rishonim_supercommentaries",
+      "shared_kushya_he": "מאחר שלשון 'קבעום' בגמרא מוסב בוודאי על מצוות הדלקת נרות חנוכה (שלא הוזכרה שם בלשון אחר), מדוע שייך לשון 'קביעות' בנרות יותר",
+      "divergent_terutz_he": "שני המפרשים עומדים על הדיוק הלשוני שבין קבעום לבין עשאום ימים טובים בהלל והודאה, אך מסיקים ממנו שתי משמעויות שונות בתכלית. הבן יהוידע מבאר",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
   "theme_memberships": [
@@ -1857,6 +1962,48 @@
       "confidence": 0.85,
       "target_maamar_id": "chanukah-5680-03",
       "target_seg_index": 1
+    },
+    {
+      "self_ref_id": "sref-knal-chanukah-5681-04-s04-388",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 388,
+        "char_end": 392,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 66:3",
+      "target_maamar_id": "chanukah-5681-04",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.66",
+      "target_excerpt_he": "ונראה דהנה במדרש וחושך ע\"פ תהום וכן חשיכה נופלת עליו זה מלכות יון שהחשיכה עיניהם של ישראל בגזירותיהם ובהרמ\"ז דלשון חשך נוטריקון חמור שור כלב עכ\"ד, וידוע דחמור הוא קליפת ישמעאל, שור הוא",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "ביאור מידת יוון כחושך הכולל שלוש קליפות ושלוש עבירות",
+      "target_summary_he": "ביאור מידת יוון כחושך הכולל שלוש קליפות ושלוש עבירות"
+    },
+    {
+      "self_ref_id": "sref-knal-chanukah-5681-04-s05-395",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 395,
+        "char_end": 399,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 66:3",
+      "target_maamar_id": "chanukah-5681-04",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.66",
+      "target_excerpt_he": "ונראה דהנה במדרש וחושך ע\"פ תהום וכן חשיכה נופלת עליו זה מלכות יון שהחשיכה עיניהם של ישראל בגזירותיהם ובהרמ\"ז דלשון חשך נוטריקון חמור שור כלב עכ\"ד, וידוע דחמור הוא קליפת ישמעאל, שור הוא",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "ביאור מידת יוון כחושך הכולל שלוש קליפות ושלוש עבירות",
+      "target_summary_he": "ביאור מידת יוון כחושך הכולל שלוש קליפות ושלוש עבירות"
     }
   ]
 }

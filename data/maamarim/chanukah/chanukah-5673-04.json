@@ -304,7 +304,17 @@
             "yesod": 0.2668,
             "tirutz": 0.0413,
             "avodah": 0.0272
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5673-04-01",
+            "par-chanukah-5673-04-03"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5673-04-s02-01",
+            "cit-chanukah-5673-04-s02-02",
+            "cit-chanukah-5673-04-s02-03",
+            "cit-chanukah-5673-04-s02-04"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -335,7 +345,10 @@
             "yesod": 0.4177,
             "tirutz": 0.0558,
             "avodah": 0.0196
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5673-04-s02-05"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -367,7 +380,12 @@
             "tirutz": 0.0692,
             "avodah": 0.0165
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5673-04-s02-06",
+            "cit-chanukah-5673-04-s02-07",
+            "cit-chanukah-5673-04-s02-08"
+          ]
         }
       ]
     },
@@ -607,7 +625,10 @@
             "yesod": 0.1997,
             "tirutz": 0.1097,
             "avodah": 0.0167
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vag-chanukah-5673-04-03-012"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -639,7 +660,10 @@
             "tirutz": 0.2525,
             "avodah": 0.0182
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5673-04-s03-02"
+          ]
         },
         {
           "step_id": "p3-m3",
@@ -671,7 +695,10 @@
             "tirutz": 0.578,
             "avodah": 0.0243
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5673-04-s03-03"
+          ]
         },
         {
           "step_id": "p3-m4",
@@ -703,7 +730,10 @@
             "tirutz": 0.5428,
             "avodah": 0.0595
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5673-04-s03-04"
+          ]
         }
       ]
     },
@@ -763,8 +793,12 @@
             "mashal": 0.0181,
             "yesod": 0.0807,
             "tirutz": 0.4657,
-            "avodah": 0.3668
-          }
+            "avodah": 0.3669
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5673-04-s04-01",
+            "cit-vag-chanukah-5673-04-04-014"
+          ]
         }
       ]
     },
@@ -846,7 +880,23 @@
             "yesod": 0.0609,
             "tirutz": 0.2051,
             "avodah": 0.657
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5673-04-s05-01",
+            "cit-mem-chanukah-5673-04-s05-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5673-04-s05-193"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5673-04-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: יישוב ייחוס חנוכה להוד מחמת העדר ההרגשה עד ההכרה למפרע",
+          "target_seg_index": 3
         }
       ]
     }
@@ -1468,7 +1518,8 @@
       ],
       "angle_id": "ang-53c46e2f",
       "angle_label_he": "יישוב ייחוס חנוכה להוד מחמת העדר ההרגשה עד ההכרה למפרע",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "שֶׁהָיְתָה אוֹמֶרֶת לָהֶם, כִּתְבוּ עַל קֶרֶן הַשּׁוֹר שֶׁאֵין לָכֶם חֵלֶק בֵּאלֹהֵי יִשְׂרָאֵל. עַל פְּנֵי תְהוֹם"
     },
     {
       "citation_id": "cit-chanukah-5673-04-s03-03",
@@ -1885,7 +1936,13 @@
       "source_license_url": "https://www.sefaria.org/Gevurot_Hashem,_Third_Introduction_to_Gevurot_Hashem_7",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gevurot_Hashem,_Third_Introduction_to_Gevurot_Hashem_7",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5673-04-03",
@@ -1922,8 +1979,67 @@
       "source_license_url": "https://www.sefaria.org/Arvei_Nachal,_Balak_2.7",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Arvei_Nachal,_Balak_2.7",
-      "guiding_question_he": "כיצד פותר יסוד מדת ההוד שבשם משמואל את קושיית הערבי נחל בפירוש חז״ל על לעושה נפלאות גדולות לבדו?"
+      "guiding_question_he": "כיצד פותר יסוד מדת ההוד שבשם משמואל את קושיית הערבי נחל בפירוש חז״ל על לעושה נפלאות גדולות לבדו?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-chanukah-5673-04-s05-193",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 193,
+        "char_end": 197,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 12:3",
+      "target_maamar_id": "chanukah-5673-04",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.12.1-5",
+      "target_excerpt_he": "והנה בתקה\"ז שם וכן הוא במקובלים כי חנוכה הוא בהוד, ויש להבין שהרי הי' ידוע להם הצרה והתשועה ולמה הוא בהוד, ונראה דהנה אמרו ז\"ל וחושך ע\"פ תהום זה יון שהחשיכה עיניהם של ישראל בגזירותיהן",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.62,
+      "target_step_he": "יישוב ייחוס חנוכה להוד מחמת העדר ההרגשה עד ההכרה למפרע",
+      "target_summary_he": "יישוב ייחוס חנוכה להוד מחמת העדר ההרגשה עד ההכרה למפרע"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5673-04-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "בש\"ס ברכות לך ה' הגדולה",
+      "title_he": "ביאור מידת ההוד כישועה נסתרת שאין לאדם חלק בסיבתה",
+      "synthesis_he": "גבורות ה', הקדמה שלישית ז׳: המהר\"ל ב'גבורות ה'' מייסד את ההגדרה שמביא כאן ה'שם משמואל' בשם אביו ה'אבני נזר': מלחמת נחלי · ערבי נחל, בלק ב׳:ז׳: הערבי נחל תוהה על מאמר הגמרא בנדה המפרש את הפסוק לעושה נפלאות גדולות לבדו כראיה שאין בעל הנס",
+      "steps": [
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "גבורות ה', הקדמה שלישית ז׳",
+          "sefaria_ref": "Gevurot Hashem, Third Introduction to Gevurot Hashem 7",
+          "source_url": "https://www.sefaria.org/Gevurot_Hashem,_Third_Introduction_to_Gevurot_Hashem_7",
+          "excerpt_he": "וכנגד הפעל שהוא מתיחס אל צד צפון זכר \"ההוד\" (דה\"א כט, יא). ואמר (ברכות נח.) \"זו מלחמת נחלי ארנון\". כבר אמרנו לך כי זה הצד מתיחס לדבר שהוא צפון ונעלם, ומשם",
+          "note_he": "המהר\"ל ב'גבורות ה'' מייסד את ההגדרה שמביא כאן ה'שם משמואל' בשם אביו ה'אבני נזר': מלחמת נחלי ארנון מתייחסת ל'הוד' משום שהנס נעשה בהסתר גמור בלא שידעו ישראל כלל מן האורבים"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "ערבי נחל, בלק ב׳:ז׳",
+          "sefaria_ref": "Arvei Nachal, Balak 2:7",
+          "source_url": "https://www.sefaria.org/Arvei_Nachal%2C_Balak_2.7",
+          "excerpt_he": "והנה יש עוד תירוץ אחר על זה, שלכוונה עשה ה' בדוקא כך שיגזור עליהם ת' שנה, ושיוצאים ברצונו קודם השלמת המנין. ונקדים לבאר מאמר רז\"ל (נדה ל\"א.) מאי דכתיב",
+          "note_he": "הערבי נחל תוהה על מאמר הגמרא בנדה המפרש את הפסוק לעושה נפלאות גדולות לבדו כראיה שאין בעל הנס מכיר בנסו, והלא פשט המלה לבדו הוא שהבורא לבדו פועל את הנס גם כשהאדם מכיר בו."
+        }
+      ]
+    }
+  ]
 }

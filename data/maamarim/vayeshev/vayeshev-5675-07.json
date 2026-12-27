@@ -141,7 +141,14 @@
             "yesod": 0.3834,
             "tirutz": 0.0814,
             "avodah": 0.0814
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5675-07-01",
+            "par-vayeshev-5675-07-02"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-02-s07-01"
+          ]
         }
       ]
     }
@@ -256,7 +263,15 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Hebrew Wikisource (ויקיטקסט העברי)",
       "source_version_url": "https://he.wikisource.org/wiki/%D7%A0%D7%A4%D7%A9_%D7%94%D7%97%D7%99%D7%99%D7%9D/%D7%A9%D7%A2%D7%A8_%D7%90/%D7%A4%D7%A8%D7%A7_%D7%95",
-      "guiding_question_he": "האם כל מצוה פרטית פועלת רק בשורשה המיוחד או שכל מצוה כוללת את כלל השיעור קומה?"
+      "guiding_question_he": "האם כל מצוה פרטית פועלת רק בשורשה המיוחד או שכל מצוה כוללת את כלל השיעור קומה?",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "maharal_shelah_ramchal",
+      "shared_kushya_he": "מדוע בשעת קיום מצוות המילה נאספת כל הפמליה העליונה כאחת, בניגוד לשאר מצוות התורה?",
+      "divergent_terutz_he": "בנפש החיים מבאר כי אף שכל מצוה עומדת כנגד אבר פרטי, מכל מקום בשורשה העליון כל מצוה פרטית כוללת רבי רבבות כוחות מהשיעור קומה כולו.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5675-07-02",
@@ -296,8 +311,46 @@
       "shared_anchors": [
         "Zohar, Tazria 7:29-11:40"
       ],
-      "guiding_question_he": "מדוע נחשבה מצות המילה לנסיון עליון לאברהם מעבר למסירות נפשו בכבשן האש?"
+      "guiding_question_he": "מדוע נחשבה מצות המילה לנסיון עליון לאברהם מעבר למסירות נפשו בכבשן האש?",
+      "scope": "segment",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "wwi_refugee_lodz",
+      "canonical_source_ref": "Zohar, Tazria 7:29-11:40",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5675-07-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "בזוה\"ק כניש כל פמליא דילי'",
+      "title_he": "מצוות הברית הכוללת את כל האדם מאירה בכל הפמליה העליונה",
+      "synthesis_he": "נפש החיים/שער א/פרק ו: בנפש החיים מבאר כי אף שכל מצוה עומדת כנגד אבר פרטי, מכל מקום בשורשה העליון כל מצוה פרטית כוללת · שם משמואל, כי תבוא תרע\"ח: בפרשת כי תבוא חוזר השם משמואל לאותו מאמר זוהר ומסביר מה טעם אסיפת כל הפמליה העליונה במעמד הברית",
+      "steps": [
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "נפש החיים/שער א/פרק ו",
+          "sefaria_ref": "Wikisource:נפש החיים/שער א/פרק ו#10",
+          "source_url": "https://he.wikisource.org/wiki/%D7%A0%D7%A4%D7%A9_%D7%94%D7%97%D7%99%D7%99%D7%9D/%D7%A9%D7%A2%D7%A8_%D7%90/%D7%A4%D7%A8%D7%A7_%D7%95",
+          "excerpt_he": "...ותלויין במקור שרשן העליון בסדרי פרקי המרכבה ושיעור קומה של העולמות כולם. שכל מצוה פרטית בשורשה כוללת רבי רבוון כחות ואורות מסדרי השיעור קומה. כמ\"ש בזוהר",
+          "note_he": "בנפש החיים מבאר כי אף שכל מצוה עומדת כנגד אבר פרטי, מכל מקום בשורשה העליון כל מצוה פרטית כוללת רבי רבבות כוחות מהשיעור קומה כולו."
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, כי תבוא תרע\"ח",
+          "sefaria_ref": "Shem MiShmuel, Ki Tavo 9:4",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Ki_Tavo_9.4",
+          "excerpt_he": "בזוה\"ק (ח\"ג מ\"ד.) דהא בההוא זימנא דמתכנשי עמא קדישא לאעברא ההיא ערלה מקמי ברית קב\"ה כניש כל פמליא דילי' ואתגלי ודאי לאעברא לההיא ערלה לעילא מקמי ברית קיימא",
+          "note_he": "בפרשת כי תבוא חוזר השם משמואל לאותו מאמר זוהר ומסביר מה טעם אסיפת כל הפמליה העליונה במעמד הברית."
+        }
+      ]
+    }
+  ]
 }

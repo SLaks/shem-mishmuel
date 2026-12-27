@@ -149,7 +149,11 @@
             "yesod": 0.0524,
             "tirutz": 0.0446,
             "avodah": 0.0238
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5676-01-s11-01",
+            "cit-vayeshev-5676-01-s11-02"
+          ]
         }
       ]
     },
@@ -475,7 +479,12 @@
             "yesod": 0.3695,
             "tirutz": 0.0372,
             "avodah": 0.0118
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5676-01-s12-01",
+            "cit-vayeshev-5676-01-s12-02",
+            "cit-vayeshev-5676-01-s12-03"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -571,7 +580,10 @@
             "tirutz": 0.1065,
             "avodah": 0.0162
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5676-01-s12-04"
+          ]
         },
         {
           "step_id": "p2-m5",
@@ -603,7 +615,11 @@
             "tirutz": 0.1229,
             "avodah": 0.0185
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-cue-vayeshev-5676-02-s02-123",
+            "cit-cue-vayeshev-5676-02-s02-124"
+          ]
         }
       ]
     },
@@ -886,7 +902,11 @@
             "tirutz": 0.8049,
             "avodah": 0.0143
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5676-01-s13-01",
+            "cit-vayeshev-5676-01-s13-02"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -950,7 +970,10 @@
             "tirutz": 0.7799,
             "avodah": 0.1072
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5676-02-s03-441"
+          ]
         },
         {
           "step_id": "p3-m4",
@@ -982,7 +1005,10 @@
             "tirutz": 0.7222,
             "avodah": 0.1471
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-vayeshev-5676-02-02"
+          ]
         },
         {
           "step_id": "p3-m5",
@@ -1014,7 +1040,33 @@
             "tirutz": 0.8311,
             "avodah": 0.1139
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-vayeshev-5676-02-01"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5676-01-s13-06"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5676-02-s03-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "נודע (דעת)",
+          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
+          "root_ref": "Tanya, Likutei Amarim 3",
+          "root_display_he": "תניא ליקוטי אמרים פרק ג",
+          "musag_id": "daat"
+        },
+        {
+          "note_id": "bn-vayeshev-5676-02-s03-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "נודע (כוונה)",
+          "explanation_he": "כיוון הלב והדעת במצוה או בתפילה אל תכליתה האמיתית — עמידה נוכחת לפני ה׳ ולא עשייה מכנית.",
+          "root_ref": "Rosh Hashanah 28a",
+          "root_display_he": "ראש השנה כח ע״א",
+          "musag_id": "kavanah"
         }
       ]
     }
@@ -1379,7 +1431,8 @@
           153
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "אֶלָּא הֱווּ כַעֲבָדִים הַמְשַׁמְּשִׁין אֶת הָרַב שֶׁלֹּא עַל מְנָת לְקַבֵּל פְּרָס, וִיהִי מוֹרָא שָׁמַיִם"
     },
     {
       "citation_id": "cit-cue-vayeshev-5676-02-s02-123",
@@ -1765,7 +1818,13 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_13.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_13.4",
-      "guiding_question_he": "כיצד מפיק הקדוש ברוך הוא את אור המשיח מתוך מבוכת השבטים בשפת אמת, לעומת תודעת העבד האבוד בשם משמואל?"
+      "guiding_question_he": "כיצד מפיק הקדוש ברוך הוא את אור המשיח מתוך מבוכת השבטים בשפת אמת, לעומת תודעת העבד האבוד בשם משמואל?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p3-m5"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5676-02-02",
@@ -1801,7 +1860,13 @@
       "source_license_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_144.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_144.1",
-      "one_line_note_he": "עיין בילקוט שמעוני קמד המוסיף שבטרם תחיל ילדה עד שלא נולד משעבד ראשון נולד גואל אחרון."
+      "one_line_note_he": "עיין בילקוט שמעוני קמד המוסיף שבטרם תחיל ילדה עד שלא נולד משעבד ראשון נולד גואל אחרון.",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "chazal_piyyut_midrash",
+      "blueprint_step_ids": [
+        "p3-m4"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -1823,6 +1888,53 @@
       "confidence": 0.85,
       "target_maamar_id": "vayeshev-5672-04",
       "target_seg_index": 1
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5676-02-s03",
+      "seg_index": 3,
+      "blueprint_step_id": "p3-m1",
+      "dibur_hamatchil_he": "והנה להוציא לאור עולם נשמה",
+      "title_he": "מחשבת יהודה והשבטים כעבדים אבודים יצרה את אור המשיח",
+      "synthesis_he": "רש\"י על בראשית ל״ז:ל״ה:ד׳: מחשבת יהודה והשבטים כעבדים אבודים יצרה את אור המשיח · ילקוט שמעוני על התורה קמ״ד:א׳: עיין בילקוט שמעוני קמד המוסיף שבטרם תחיל ילדה עד שלא נולד משעבד ראשון נולד גואל אחרון. · גור אריה: מבאר כי שנים עשר שבטים עומדים כנגד שנים עשר חדשי דין גיהנום ומונעים שליטתו · שפת אמת, בראשית, וישב תרמ\"ג: השפת אמת מבאר שהשבטים נפלו במבוכה בדבר שאין בכוח אדם לקיים בשלימות וכל אחד התאמץ למצוא האמת לשם",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "רש\"י על בראשית ל״ז:ל״ה:ד׳",
+          "sefaria_ref": "Rashi on Genesis 37:35:4",
+          "source_url": "https://www.sefaria.org/Rashi_on_Genesis_37.35.4",
+          "excerpt_he": "אבל שאלה. כִּפְשׁוּטוֹ לְשׁוֹן קֶבֶר הוּא – בְּאֶבְלִי אֶקָּבֵר, וְלֹא אֶתְנַחֵם כָּל יָמַי. וּמִדְרָשׁוֹ, גֵּיהִנֹּם; סִימָן זֶה הָיָה מָסוּר",
+          "note_he": "מחשבת יהודה והשבטים כעבדים אבודים יצרה את אור המשיח"
+        },
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "ילקוט שמעוני על התורה קמ״ד:א׳",
+          "sefaria_ref": "Yalkut Shimoni on Torah 144:1",
+          "source_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_144.1",
+          "excerpt_he": "...... ...וַיֵּרֶד יְהוּדָה מֵאֵת אֶחָיו, שֶׁנֶּאֱמַר (מיכה א, טו) \"עֹד הַיֹּרֵשׁ אָבִי לָךְ יוֹשֶׁבֶת מָרֵשָׁה עַד עֲדֻלָּם יָבוֹא כְּבוֹד יִשְׂרָאֵל\".",
+          "note_he": "עיין בילקוט שמעוני קמד המוסיף שבטרם תחיל ילדה עד שלא נולד משעבד ראשון נולד גואל אחרון."
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "גור אריה",
+          "sefaria_ref": "Gur Aryeh on Bereishit 37:35:2",
+          "excerpt_he": "סימן מסר וכו'. יש לפרש כי דין האדם בגיהנם י\"ב חדש (שבת לג ע\"ב), ואם כל בניו קיימים שהם י\"ב שבטים נגד י\"ב חדשי השנה – שהוא דין האדם בגיהנם",
+          "note_he": "מבאר כי שנים עשר שבטים עומדים כנגד שנים עשר חדשי דין גיהנום ומונעים שליטתו"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, וישב תרמ\"ג",
+          "sefaria_ref": "Sefat Emet, Genesis, Vayeshev 13:4",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_13.4",
+          "excerpt_he": "...של השבטים הי' לשם שמים לכן נתקיים שיש משיח בן יוסף ובן דוד. וכל אחד הי' תופס לפי דעתו כי המלכות מגיע ליהודה או ליוסף. וכולם כיוונו לשמים. אלו ואלו דברי",
+          "note_he": "השפת אמת מבאר שהשבטים נפלו במבוכה בדבר שאין בכוח אדם לקיים בשלימות וכל אחד התאמץ למצוא האמת לשם שמים, והקדוש ברוך הוא צירף את מחשבתם הטובה וברא ממנה את אור המשיח. השם"
+        }
+      ]
     }
   ]
 }

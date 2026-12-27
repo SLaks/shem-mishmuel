@@ -222,7 +222,25 @@
             "yesod": 0.0363,
             "tirutz": 0.0384,
             "avodah": 0.0136
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5679-01-01",
+            "par-miketz-5679-01-03",
+            "par-miketz-5679-01-04",
+            "par-pp-miketz-5679-01-s02-ohr-hachaim-miketz-40"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5679-01-06",
+            "cit-miketz-5679-01-08",
+            "cit-mem-miketz-5679-01-s02-02",
+            "cit-miketz-5679-01-11"
+          ],
+          "linked_self_ref_ids": [
+            "sref-miketz-5679-01-s02-324"
+          ],
+          "sugya_dossier_ids": [
+            "dos-aca88a42ce"
+          ]
         }
       ]
     },
@@ -308,7 +326,11 @@
             "yesod": 0.0235,
             "tirutz": 0.0152,
             "avodah": 0.0024
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-miketz-5679-01-s03-227",
+            "cit-miketz-5679-01-13"
+          ]
         }
       ]
     },
@@ -497,7 +519,13 @@
             "yesod": 0.0356,
             "tirutz": 0.023,
             "avodah": 0.0018
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-miketz-5679-01-s04-228",
+            "cit-miketz-5679-01-07",
+            "cit-cue-miketz-5679-01-s04-229",
+            "cit-iv-miketz-5679-01-s04-01"
+          ]
         },
         {
           "step_id": "p4-m2",
@@ -528,7 +556,22 @@
             "yesod": 0.0493,
             "tirutz": 0.0142,
             "avodah": 0.002
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-miketz-5679-01-s04-231",
+            "cit-cue-miketz-5679-01-s04-233"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5679-01-s04-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "בית אל",
+          "explanation_he": "חיבור ספירת המלכות ('בית' המקבלת) עם מדת החסד ('אל'), שנעשית מדור להשראת השכינה.",
+          "root_ref": "Shaarei Orah 1",
+          "root_display_he": "שערי אורה שער א׳ ושער ה׳",
+          "musag_id": "malchut"
         }
       ]
     },
@@ -801,7 +844,11 @@
             "tirutz": 0.0488,
             "avodah": 0.0071
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-cue-miketz-5679-01-s05-234",
+            "cit-miketz-5679-01-22"
+          ]
         }
       ]
     },
@@ -911,13 +958,24 @@
           },
           "role_marginals": {
             "opening": 0.0094,
-            "kushya": 0.2582,
+            "kushya": 0.2581,
             "mashal": 0.1383,
             "yesod": 0.3866,
             "tirutz": 0.1308,
             "avodah": 0.0768
           },
-          "resolves_step_id": "p4-m2"
+          "resolves_step_id": "p4-m2",
+          "linked_parallel_ids": [
+            "par-pp-miketz-5679-01-s06-toldot-pshischa-elders"
+          ],
+          "linked_citation_ids": [
+            "cit-idiom-miketz-5679-01-s06-96",
+            "cit-miketz-5679-01-ext41"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5679-01-s06-0",
+            "sref-miketz-5679-01-s06-328"
+          ]
         },
         {
           "step_id": "p6-m2",
@@ -950,6 +1008,24 @@
             "avodah": 0.0446
           },
           "resolves_step_id": "p4-m1"
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5679-01-s06-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
+        },
+        {
+          "note_id": "bn-miketz-5679-01-s06-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: הבחנה בין שבת העליונה והנעלמת ליום טוב הנמשך למטה בהתגלות",
+          "target_seg_index": 5
         }
       ]
     },
@@ -1056,7 +1132,11 @@
             "tirutz": 0.2697,
             "avodah": 0.0443
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5679-01-s07-02",
+            "cit-mem-miketz-5679-01-s07-01"
+          ]
         }
       ]
     },
@@ -1181,11 +1261,14 @@
             "opening": 0.005,
             "kushya": 0.0772,
             "mashal": 0.1303,
-            "yesod": 0.3326,
-            "tirutz": 0.3981,
+            "yesod": 0.3325,
+            "tirutz": 0.3982,
             "avodah": 0.0568
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-cue-miketz-5679-01-s08-236"
+          ]
         }
       ]
     },
@@ -1280,11 +1363,27 @@
             "opening": 0.0036,
             "kushya": 0.067,
             "mashal": 0.1129,
-            "yesod": 0.3221,
-            "tirutz": 0.358,
-            "avodah": 0.1365
+            "yesod": 0.322,
+            "tirutz": 0.3579,
+            "avodah": 0.1366
           },
-          "resolves_step_id": "p4-m2"
+          "resolves_step_id": "p4-m2",
+          "linked_citation_ids": [
+            "cit-miketz-5679-01-32",
+            "cit-cue-miketz-5679-01-s09-237"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5679-01-s09-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5679-01-s09-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: הבחנה בין שבת העליונה והנעלמת ליום טוב הנמשך למטה בהתגלות",
+          "target_seg_index": 5
         }
       ]
     },
@@ -1422,10 +1521,29 @@
             "kushya": 0.0479,
             "mashal": 0.0762,
             "yesod": 0.2128,
-            "tirutz": 0.5664,
+            "tirutz": 0.5663,
             "avodah": 0.0936
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5679-01-s10-02",
+            "cit-cue-miketz-5679-01-s10-238",
+            "cit-cue-miketz-5679-01-s10-239",
+            "cit-idiom-miketz-5679-01-s10-549"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5679-01-s10-0",
+            "sref-miketz-5679-01-s10-329"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5679-01-s10-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ו׳: ייחוס בחינת שבת הנעלמת ליוסף ובחינת ההמשכה למטה לשבטים",
+          "target_seg_index": 6
         }
       ]
     },
@@ -1634,7 +1752,18 @@
             "tirutz": 0.5026,
             "avodah": 0.0564
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_parallel_ids": [
+            "par-miketz-5679-01-05"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5679-01-02",
+            "cit-cue-miketz-5679-01-s11-240",
+            "cit-miketz-5679-01-34",
+            "cit-miketz-5679-01-35",
+            "cit-miketz-5679-01-04",
+            "cit-idiom-miketz-5679-01-s11-1251"
+          ]
         }
       ]
     },
@@ -1722,7 +1851,22 @@
             ],
             "checksum_3cons": "ויל"
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5679-01-s12-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-miketz-5679-01-s12-331"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5679-01-s12-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות י״א: ונראה עוד טעם, דהנה בש\"ס מגילה ומרדכי ידע את כל אשר נעשה וגו' מאי אמר [פירש\"י כשצעק צעקה גדולה מה הי' אומר בצעקתו] רב אמר גבה",
+          "target_seg_index": 11
         }
       ]
     },
@@ -1895,7 +2039,46 @@
             "tirutz": 0.8995,
             "avodah": 0.0501
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-iv-miketz-5679-01-s13-02",
+            "cit-iv-miketz-5679-01-s13-01",
+            "cit-mem-miketz-5679-01-s13-01",
+            "cit-iv-miketz-5679-01-s13-03",
+            "cit-vc-miketz-5679-01-s13-01",
+            "cit-mem-miketz-5679-01-s13-04",
+            "cit-mem-miketz-5679-01-s13-03"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5679-01-s13-404"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5679-01-s13-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
+        },
+        {
+          "note_id": "bn-miketz-5679-01-s13-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
+        },
+        {
+          "note_id": "bn-miketz-5679-01-s13-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: הבחנה בין שבת העליונה והנעלמת ליום טוב הנמשך למטה בהתגלות",
+          "target_seg_index": 5
         }
       ]
     },
@@ -1956,8 +2139,25 @@
             "mashal": 0.0443,
             "yesod": 0.0871,
             "tirutz": 0.2877,
-            "avodah": 0.5297
-          }
+            "avodah": 0.5298
+          },
+          "linked_citation_ids": [
+            "cit-cue-miketz-5679-01-s14-241",
+            "cit-miketz-5679-01-41",
+            "cit-mem-miketz-5679-01-s14-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5679-01-s14-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5679-01-s14-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: הבחנה בין שבת העליונה והנעלמת ליום טוב הנמשך למטה בהתגלות",
+          "target_seg_index": 5
         }
       ]
     },
@@ -2061,10 +2261,25 @@
             "kushya": 0.0092,
             "mashal": 0.011,
             "yesod": 0.0475,
-            "tirutz": 0.744,
-            "avodah": 0.1877
+            "tirutz": 0.7439,
+            "avodah": 0.1878
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-cue-miketz-5679-01-s15-244"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5679-01-s15-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5679-01-s15-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: הבחנה בין שבת העליונה והנעלמת ליום טוב הנמשך למטה בהתגלות",
+          "target_seg_index": 5
         }
       ]
     },
@@ -2153,104 +2368,34 @@
             "tirutz": 0.5021,
             "avodah": 0.3948
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_parallel_ids": [
+            "par-miketz-5679-01-02"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5679-01-44",
+            "cit-miketz-5679-01-05",
+            "cit-miketz-5679-01-46",
+            "cit-mem-miketz-5679-01-s16-01",
+            "cit-cue-miketz-5679-01-s16-245"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5679-01-s16-251"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5679-01-s16-knal",
+          "kind": "knal_premise",
+          "anchor_he": "וכנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: הבחנה בין שבת העליונה והנעלמת ליום טוב הנמשך למטה בהתגלות",
+          "target_seg_index": 5
         }
       ]
     }
   ],
   "citations": [
-    {
-      "citation_id": "cit-miketz-5679-01-08",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 11,
-        "char_end": 31,
-        "exact_text": "הגבר אשר שם ה' מבטחו"
-      },
-      "category": "tanach",
-      "citation_mode": "paraphrase",
-      "usage_role": "kushya_target",
-      "display_ref_he": "תהלים מ׳:ה׳",
-      "sefaria_ref": "Psalms 40:5",
-      "sefaria_url": "https://www.sefaria.org/Psalms_40.5",
-      "canonical_excerpt_he": "אַ֥שְֽׁרֵי־הַגֶּ֗בֶר אֲשֶׁר־שָׂ֣ם יְ֭הֹוָה מִבְטַח֑וֹ וְֽלֹא־פָנָ֥ה אֶל־רְ֝הָבִ֗ים וְשָׂטֵ֥י כָזָֽב׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.85,
-        "audit_id": "aud-cit-miketz-5679-01-08",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_40.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_40.5",
-      "extra_anchors": [
-        {
-          "char_start": 40,
-          "char_end": 56,
-          "exact_text": "ולא פנה אל רהבים",
-          "quote_spans": [
-            [
-              54,
-              82
-            ]
-          ]
-        },
-        {
-          "char_start": 156,
-          "char_end": 164,
-          "exact_text": "ה' מבטחו",
-          "quote_spans": [
-            [
-              34,
-              53
-            ]
-          ]
-        }
-      ],
-      "cited_via": [
-        {
-          "citation_id": "cit-miketz-5679-01-06",
-          "sefaria_ref": "Bereshit Rabbah 89:3",
-          "display_he": "בראשית רבה פ״ט:ג׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-685da689",
-      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו",
-      "apparatus_tier": "makor",
-      "quote_spans": [
-        [
-          11,
-          53
-        ]
-      ]
-    },
     {
       "citation_id": "cit-miketz-5679-01-06",
       "seg_index": 2,
@@ -2347,6 +2492,98 @@
       "angle_id": "ang-6d8e7f17",
       "angle_label_he": "קושיות על מאמר המדרש ביוסף בין הביטחון לחטא ההשתדלות",
       "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-miketz-5679-01-08",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 11,
+        "char_end": 31,
+        "exact_text": "הגבר אשר שם ה' מבטחו"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "תהלים מ׳:ה׳",
+      "sefaria_ref": "Psalms 40:5",
+      "sefaria_url": "https://www.sefaria.org/Psalms_40.5",
+      "canonical_excerpt_he": "אַ֥שְֽׁרֵי־הַגֶּ֗בֶר אֲשֶׁר־שָׂ֣ם יְ֭הֹוָה מִבְטַח֑וֹ וְֽלֹא־פָנָ֥ה אֶל־רְ֝הָבִ֗ים וְשָׂטֵ֥י כָזָֽב׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-miketz-5679-01-08",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9399,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_40.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_40.5",
+      "extra_anchors": [
+        {
+          "char_start": 40,
+          "char_end": 56,
+          "exact_text": "ולא פנה אל רהבים",
+          "quote_spans": [
+            [
+              54,
+              82
+            ]
+          ]
+        },
+        {
+          "char_start": 156,
+          "char_end": 164,
+          "exact_text": "ה' מבטחו",
+          "quote_spans": [
+            [
+              34,
+              53
+            ]
+          ]
+        }
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-miketz-5679-01-06",
+          "sefaria_ref": "Bereshit Rabbah 89:3",
+          "display_he": "בראשית רבה פ״ט:ג׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-685da689",
+      "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו",
+      "apparatus_tier": "makor",
+      "quote_spans": [
+        [
+          11,
+          53
+        ]
+      ]
     },
     {
       "citation_id": "cit-mem-miketz-5679-01-s02-02",
@@ -2467,68 +2704,6 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-miketz-5679-01-13",
-      "seg_index": 3,
-      "source_anchor": {
-        "char_start": 29,
-        "char_end": 46,
-        "exact_text": "הן יהרוס ולא יבנה"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "איוב י״ב:י״ד",
-      "sefaria_ref": "Job 12:14",
-      "sefaria_url": "https://www.sefaria.org/Job_12.14",
-      "canonical_excerpt_he": "הֵ֣ן יַ֭הֲרוֹס וְלֹ֣א יִבָּנֶ֑ה יִסְגֹּ֥ר עַל־אִ֝֗ישׁ וְלֹ֣א יִפָּתֵֽחַ׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.85,
-        "audit_id": "aud-cit-miketz-5679-01-13",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Job_12.14",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Job_12.14",
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-miketz-5679-01-s03-227",
-          "sefaria_ref": "Bereshit Rabbah 91:1",
-          "display_he": "בראשית רבה צ״א:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-62e9cdf9",
-      "angle_label_he": "קושיא על לשון המדרש בעצת השבטים ובבניינה העתידי",
-      "apparatus_tier": "makor"
-    },
-    {
       "citation_id": "cit-cue-miketz-5679-01-s03-227",
       "seg_index": 3,
       "source_anchor": {
@@ -2595,6 +2770,68 @@
           165
         ]
       ],
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-miketz-5679-01-13",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 29,
+        "char_end": 46,
+        "exact_text": "הן יהרוס ולא יבנה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "איוב י״ב:י״ד",
+      "sefaria_ref": "Job 12:14",
+      "sefaria_url": "https://www.sefaria.org/Job_12.14",
+      "canonical_excerpt_he": "הֵ֣ן יַ֭הֲרוֹס וְלֹ֣א יִבָּנֶ֑ה יִסְגֹּ֥ר עַל־אִ֝֗ישׁ וְלֹ֣א יִפָּתֵֽחַ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-miketz-5679-01-13",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9305,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Job_12.14",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Job_12.14",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-miketz-5679-01-s03-227",
+          "sefaria_ref": "Bereshit Rabbah 91:1",
+          "display_he": "בראשית רבה צ״א:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-62e9cdf9",
+      "angle_label_he": "קושיא על לשון המדרש בעצת השבטים ובבניינה העתידי",
       "apparatus_tier": "makor"
     },
     {
@@ -2720,87 +2957,6 @@
       "apparatus_tier": "remez"
     },
     {
-      "citation_id": "cit-iv-miketz-5679-01-s04-01",
-      "seg_index": 4,
-      "source_anchor": {
-        "char_start": 294,
-        "char_end": 302,
-        "exact_text": "מועדי ה'"
-      },
-      "category": "tanach",
-      "citation_mode": "paraphrase",
-      "usage_role": "kushya_target",
-      "display_ref_he": "ויקרא כ״ג:ל״ז",
-      "sefaria_ref": "Leviticus 23:37",
-      "sefaria_url": "https://www.sefaria.org/Leviticus_23.37",
-      "canonical_excerpt_he": "אֵ֚לֶּה מוֹעֲדֵ֣י יְהֹוָ֔ה אֲשֶׁר־תִּקְרְא֥וּ אֹתָ֖ם מִקְרָאֵ֣י קֹ֑דֶשׁ לְהַקְרִ֨יב אִשֶּׁ֜ה לַיהֹוָ֗ה עֹלָ֧ה וּמִנְחָ֛ה זֶ֥בַח וּנְסָכִ֖ים דְּבַר־י֥וֹם בְּיוֹמֽוֹ׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-iv-miketz-5679-01-s04-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Leviticus_23.37",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Leviticus_23.37",
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-miketz-5679-01-s04-229",
-          "sefaria_ref": "Ramban on Leviticus 23:2:1",
-          "display_he": "רמב\"ן על ויקרא כ״ג:ב׳:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          8,
-          26
-        ]
-      ],
-      "extra_anchors": [
-        {
-          "char_start": 331,
-          "char_end": 352,
-          "exact_text": "מקראי קודש שיהי' ביום",
-          "quote_spans": [
-            [
-              53,
-              71
-            ]
-          ]
-        }
-      ],
-      "angle_id": "ang-b759b032",
-      "angle_label_he": "קושיות מדוע אין הלל ושמחה בשבת אף שנקראה מקרא קודש",
-      "apparatus_tier": "makor"
-    },
-    {
       "citation_id": "cit-cue-miketz-5679-01-s04-229",
       "seg_index": 4,
       "source_anchor": {
@@ -2884,6 +3040,88 @@
           507
         ]
       ],
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וְלַעֲשׂוֹת אוֹתוֹ יוֹם מִשְׁתֶּה, כְּמוֹ שֶׁנֶּאֱמַר בַּקַּבָּלָה \"לְכוּ"
+    },
+    {
+      "citation_id": "cit-iv-miketz-5679-01-s04-01",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 294,
+        "char_end": 302,
+        "exact_text": "מועדי ה'"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "ויקרא כ״ג:ל״ז",
+      "sefaria_ref": "Leviticus 23:37",
+      "sefaria_url": "https://www.sefaria.org/Leviticus_23.37",
+      "canonical_excerpt_he": "אֵ֚לֶּה מוֹעֲדֵ֣י יְהֹוָ֔ה אֲשֶׁר־תִּקְרְא֥וּ אֹתָ֖ם מִקְרָאֵ֣י קֹ֑דֶשׁ לְהַקְרִ֨יב אִשֶּׁ֜ה לַיהֹוָ֗ה עֹלָ֧ה וּמִנְחָ֛ה זֶ֥בַח וּנְסָכִ֖ים דְּבַר־י֥וֹם בְּיוֹמֽוֹ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-iv-miketz-5679-01-s04-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9399,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Leviticus_23.37",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Leviticus_23.37",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-miketz-5679-01-s04-229",
+          "sefaria_ref": "Ramban on Leviticus 23:2:1",
+          "display_he": "רמב\"ן על ויקרא כ״ג:ב׳:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          8,
+          26
+        ]
+      ],
+      "extra_anchors": [
+        {
+          "char_start": 331,
+          "char_end": 352,
+          "exact_text": "מקראי קודש שיהי' ביום",
+          "quote_spans": [
+            [
+              53,
+              71
+            ]
+          ]
+        }
+      ],
+      "angle_id": "ang-b759b032",
+      "angle_label_he": "קושיות מדוע אין הלל ושמחה בשבת אף שנקראה מקרא קודש",
       "apparatus_tier": "makor"
     },
     {
@@ -3089,6 +3327,57 @@
       "angle_id": "ang-cf90e812",
       "angle_label_he": "הבחנה בין שבת העליונה והנעלמת ליום טוב הנמשך למטה בהתגלות",
       "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-idiom-miketz-5679-01-s06-96",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 96,
+        "char_end": 110,
+        "exact_text": "תפסה פלך שתיקה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "implicit_allusion",
+      "apparatus_tier": "remez",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה ע״א:ה׳",
+      "sefaria_ref": "Bereishit Rabbah 71:5",
+      "sefaria_url": "https://www.sefaria.org/Bereishit_Rabbah.71.5",
+      "canonical_excerpt_he": "מה תפסה רחל, תפסה פלך שתיקה, עמדה וראתה סבלונותיה ביד אחותה ושתקה, ובניה כולם תפסו פלך שתיקה, בנימין תפס פלך שתיקה ויוסף תפס פלך שתיקה",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-idiom-miketz-5679-01-s06-96",
+        "accuracy_scores": {
+          "scorer_version": "acc-1.1",
+          "composite_score": 0.92,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
+          "action_flags": [],
+          "recommended_action": "keep",
+          "dimensions": {
+            "lexical_fidelity": 0.94,
+            "relevance": 0.93,
+            "topic_alignment": 0.92,
+            "surrounding_context": 0.87,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.94,
+            "chain_coherence": 0.93,
+            "chronological_plausibility": 1.0
+          }
+        }
+      },
+      "quote_spans": [
+        [
+          13,
+          27
+        ]
+      ]
     },
     {
       "citation_id": "cit-miketz-5679-01-ext41",
@@ -3605,6 +3894,51 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-idiom-miketz-5679-01-s10-549",
+      "seg_index": 10,
+      "source_anchor": {
+        "char_start": 549,
+        "char_end": 564,
+        "exact_text": "שתפסה פלך שתיקה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "implicit_allusion",
+      "apparatus_tier": "remez",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה ע״א:ה׳",
+      "sefaria_ref": "Bereishit Rabbah 71:5",
+      "sefaria_url": "https://www.sefaria.org/Bereishit_Rabbah.71.5",
+      "canonical_excerpt_he": "מה תפסה רחל, תפסה פלך שתיקה, עמדה וראתה סבלונותיה ביד אחותה ושתקה, ובניה כולם תפסו פלך שתיקה, בנימין תפס פלך שתיקה ויוסף תפס פלך שתיקה",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-idiom-miketz-5679-01-s10-549",
+        "accuracy_scores": {
+          "scorer_version": "acc-1.1",
+          "composite_score": 0.92,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
+          "action_flags": [],
+          "recommended_action": "keep",
+          "dimensions": {
+            "lexical_fidelity": 0.88,
+            "relevance": 0.93,
+            "topic_alignment": 0.92,
+            "surrounding_context": 0.87,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.94,
+            "chain_coherence": 0.93,
+            "chronological_plausibility": 1.0
+          }
+        }
+      }
+    },
+    {
       "citation_id": "cit-miketz-5679-01-02",
       "seg_index": 11,
       "source_anchor": {
@@ -3683,7 +4017,8 @@
       ],
       "angle_id": "ang-e56524ab",
       "angle_label_he": "ביאור שיתוף המן ואחשורוש כנגד פעולת אסתר בסתר ומרדכי בגלוי",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וַיִּקְרַ֤ע מׇרְדֳּכַי֙ אֶת־בְּגָדָ֔יו וַיִּלְבַּ֥שׁ שַׂ֖ק וָאֵ֑פֶר וַיֵּצֵא֙ בְּת֣וֹךְ הָעִ֔יר וַיִּזְעַ֛ק"
     },
     {
       "citation_id": "cit-cue-miketz-5679-01-s11-240",
@@ -3765,7 +4100,8 @@
       ],
       "angle_id": "ang-2c4c3d70",
       "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "מַאי אָמַר? רַב אָמַר: גָּבַהּ הָמָן מֵאֲחַשְׁוֵרוֹשׁ, וּשְׁמוּאֵל אָמַר: גְּבַר מַלְכָּא עִילָּאָה מִמַּלְכָּא"
     },
     {
       "citation_id": "cit-miketz-5679-01-34",
@@ -3942,6 +4278,51 @@
         ]
       ],
       "apparatus_tier": "remez"
+    },
+    {
+      "citation_id": "cit-idiom-miketz-5679-01-s11-1251",
+      "seg_index": 11,
+      "source_anchor": {
+        "char_start": 1251,
+        "char_end": 1266,
+        "exact_text": "שתפסה פלך שתיקה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "implicit_allusion",
+      "apparatus_tier": "remez",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה ע״א:ה׳",
+      "sefaria_ref": "Bereishit Rabbah 71:5",
+      "sefaria_url": "https://www.sefaria.org/Bereishit_Rabbah.71.5",
+      "canonical_excerpt_he": "מה תפסה רחל, תפסה פלך שתיקה, עמדה וראתה סבלונותיה ביד אחותה ושתקה, ובניה כולם תפסו פלך שתיקה, בנימין תפס פלך שתיקה ויוסף תפס פלך שתיקה",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-idiom-miketz-5679-01-s11-1251",
+        "accuracy_scores": {
+          "scorer_version": "acc-1.1",
+          "composite_score": 0.92,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
+          "action_flags": [],
+          "recommended_action": "keep",
+          "dimensions": {
+            "lexical_fidelity": 0.88,
+            "relevance": 0.93,
+            "topic_alignment": 0.92,
+            "surrounding_context": 0.87,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.94,
+            "chain_coherence": 0.93,
+            "chronological_plausibility": 1.0
+          }
+        }
+      }
     },
     {
       "citation_id": "cit-mem-miketz-5679-01-s12-01",
@@ -4244,7 +4625,8 @@
         ]
       ],
       "angle_id": "ang-4c73bd60",
-      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vc-miketz-5679-01-s13-01",
@@ -4302,7 +4684,8 @@
         ]
       ],
       "angle_id": "ang-81a58913",
-      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5679-01-s13-04",
@@ -4354,7 +4737,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_104.31",
       "angle_id": "ang-73440de7",
-      "angle_label_he": "המצווה וקבלת עול מלכות שמים הן עצמן התכלית והמנוחה"
+      "angle_label_he": "המצווה וקבלת עול מלכות שמים הן עצמן התכלית והמנוחה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5679-01-s13-03",
@@ -4994,7 +5378,15 @@
         "Bereshit Rabbah 89:3",
         "Psalms 40:5"
       ],
-      "guiding_question_he": "מתי מותר לאדם לסמוך על הנס בלא השתדלות ומתי חובה עליו לפעול בדרך הטבע?"
+      "guiding_question_he": "מתי מותר לאדם לסמוך על הנס בלא השתדלות ומתי חובה עליו לפעול בדרך הטבע?",
+      "scope": "source",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Bereshit Rabbah 89:3",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-aca88a42ce"
     },
     {
       "parallel_id": "par-miketz-5679-01-02",
@@ -5036,7 +5428,14 @@
         "Psalms 40",
         "Psalms 40:5"
       ],
-      "guiding_question_he": "מהו ההבדל שבין ביטחון הנשען על סיבה אמצעית לבין אמונה עיקרית בלא שום עילה?"
+      "guiding_question_he": "מהו ההבדל שבין ביטחון הנשען על סיבה אמצעית לבין אמונה עיקרית בלא שום עילה?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Bereshit Rabbah 89:3",
+      "blueprint_step_ids": [
+        "p16-m1"
+      ]
     },
     {
       "parallel_id": "par-miketz-5679-01-03",
@@ -5077,7 +5476,15 @@
         "Bereshit Rabbah 89:3",
         "Psalms 40:5"
       ],
-      "one_line_note_he": "הקושיה בערבי נחל על סתירת המדרש בפסוק זה וגדר ההשתדלות דרך סיבה טבעית"
+      "one_line_note_he": "הקושיה בערבי נחל על סתירת המדרש בפסוק זה וגדר ההשתדלות דרך סיבה טבעית",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Bereshit Rabbah 89:3",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-aca88a42ce"
     },
     {
       "parallel_id": "par-miketz-5679-01-04",
@@ -5117,7 +5524,15 @@
         "Bereshit Rabbah 89:2",
         "Psalms 40:5"
       ],
-      "one_line_note_he": "דיוק הכלי יקר בלשון אשר שם ה׳ מבטחו לעומת אשר שם בה׳ מבטחו"
+      "one_line_note_he": "דיוק הכלי יקר בלשון אשר שם ה׳ מבטחו לעומת אשר שם בה׳ מבטחו",
+      "scope": "source",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Bereshit Rabbah 89:2",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-aca88a42ce"
     },
     {
       "parallel_id": "par-miketz-5679-01-05",
@@ -5157,7 +5572,99 @@
         "Esther 4:1",
         "Megillah 15a:9"
       ],
-      "one_line_note_he": "הגדרת המהר״ל ליחס הכוחות שבין גבהות לב המן לעמדת אחשורוש במגילה"
+      "one_line_note_he": "הגדרת המהר״ל ליחס הכוחות שבין גבהות לב המן לעמדת אחשורוש במגילה",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "canonical_source_ref": "Esther 4:1",
+      "blueprint_step_ids": [
+        "p11-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-miketz-5679-01-s02-ohr-hachaim-miketz-40",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "במדרש אשרי הגבר אשר שם",
+      "target_work": {
+        "sefer_he": "אור החיים",
+        "author_he": "רבי חיים בן עטר",
+        "intellectual_stream": "parshanut_aggadah",
+        "stream_label_he": "פרשנות ואגדה",
+        "reliability": "primary"
+      },
+      "display_ref_he": "אור החיים על בראשית מ׳:י״ד",
+      "sefaria_ref": "Or HaChaim on Genesis 40:14:1",
+      "sefaria_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis.40.14.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "וטעם שנענש יוסף שנתוספו לו שתי שנים, כי טעה בחושבו כי מרצונו ובחירתו של שר המשקים תהיה פקידת יוסף, ולא כן הוא, שאמת כי ה׳ יעשה הדבר על ידו ממילא אבל לא לדעתו ורצונו.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "silent_verbal_source",
+      "stratum": "rishonim_supercommentaries",
+      "scope": "source",
+      "footnote_he": "מקור מילולי שקט ביסוד הפרשייה: אור החיים הקדוש מחלק בין השתדלות שבה האדם תולה את הישועה ברצונו ובחירתו של השליח לבין ידיעה שהגאולה תופיע ממילא מאת ה׳.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-miketz-5679-01-s02-ohr-hachaim-miketz-40",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים."
+      },
+      "guiding_question_he": "מהו החילוק הדק של אור החיים בין ראיית שר המשקים כסיבה ממילא לבין תליית הישועה ברצונו?",
+      "one_line_note_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים.",
+      "canonical_source_ref": "Bereshit Rabbah 89:3",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-aca88a42ce"
+    },
+    {
+      "parallel_id": "par-pp-miketz-5679-01-s06-toldot-pshischa-elders",
+      "tier": "ayen_od",
+      "seg_index": 6,
+      "dibur_hamatchil_he": "ולפי האמור יש לפרש בענין",
+      "target_work": {
+        "sefer_he": "שיח שרפי קודש",
+        "author_he": "מסורת בית פשיסחא–קוצק–גור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק–גור–פשיסחא",
+        "reliability": "biographical_tradition",
+        "court_id": "peshischa"
+      },
+      "display_ref_he": "שיח שרפי קודש, מעשה בזקני חסידי פשיסחא",
+      "sefaria_ref": "Otzaria:שיח שרפי קודש#29",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "[מסופר שכשבאו זקני חסידי פשיסחא לתהות על קנקנו, נענה ואמר: הכתוב מספר שהשבטים לא הכירו את יוסף וחשבוהו למצרי, ותמוה שיחשבו את יוסף הצדיק למצרי, אלא שהצדיק האמיתי יכול להסתיר את עצמו עד שאין מכירים בו כלל.]",
+      "relationship_type": "complementary_angle",
+      "rhetorical_stance": "biographical_vignette",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "[מסורת תולדות מבית פשיסחא–גור הממחישה במעשה רב את יסוד הסתר הצדיק ביוסף שלא ניכרה צדקתו בתהלוכותיו החיצוניות בפני אחיו.]",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-miketz-5679-01-s06-toldot-pshischa-elders",
+        "blind_scores": {
+          "shared_anchor": 1,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "[תולדות ומעשה רב: תשובת הרבי לזקני חסידי פשיסחא על הסתרת יוסף הצדיק.]"
+      },
+      "source_url": "https://github.com/Sivan22/otzaria-library",
+      "one_line_note_he": "[תולדות ומעשה רב: תשובת הרבי לזקני חסידי פשיסחא על הסתרת יוסף הצדיק.]",
+      "blueprint_step_ids": [
+        "p6-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -5181,6 +5688,27 @@
       "target_seg_index": 2
     },
     {
+      "self_ref_id": "sref-knal-miketz-5679-01-s06-0",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 10:5",
+      "target_maamar_id": "miketz-5679-01",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.10",
+      "target_excerpt_he": "ונראה דהנה חכז\"ל פירשו מועד התוועדות העליונים ותחתונים היינו שקדושה מעולם העליון נמשך למטה, וע\"כ גם ר\"ח איקרי מועד, כי ר\"ח הוא ממועדי הכנעה, וכתיב אני את דכא, וזהו מדתו של דהמע\"ה, אך",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.847,
+      "target_step_he": "הבחנה בין שבת העליונה והנעלמת ליום טוב הנמשך למטה בהתגלות",
+      "target_summary_he": "הבחנה בין שבת העליונה והנעלמת ליום טוב הנמשך למטה בהתגלות"
+    },
+    {
       "self_ref_id": "sref-miketz-5679-01-s06-328",
       "seg_index": 6,
       "source_anchor": {
@@ -5197,6 +5725,48 @@
       "confidence": 0.85,
       "target_maamar_id": "miketz-5679-01",
       "target_seg_index": 5
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5679-01-s09-0",
+      "seg_index": 9,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 10:5",
+      "target_maamar_id": "miketz-5679-01",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.10",
+      "target_excerpt_he": "ונראה דהנה חכז\"ל פירשו מועד התוועדות העליונים ותחתונים היינו שקדושה מעולם העליון נמשך למטה, וע\"כ גם ר\"ח איקרי מועד, כי ר\"ח הוא ממועדי הכנעה, וכתיב אני את דכא, וזהו מדתו של דהמע\"ה, אך",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "הבחנה בין שבת העליונה והנעלמת ליום טוב הנמשך למטה בהתגלות",
+      "target_summary_he": "הבחנה בין שבת העליונה והנעלמת ליום טוב הנמשך למטה בהתגלות"
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5679-01-s10-0",
+      "seg_index": 10,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 10:6",
+      "target_maamar_id": "miketz-5679-01",
+      "target_seg_index": 6,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ו׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.10",
+      "target_excerpt_he": "ולפי האמור יש לפרש בענין יוסף והשבטים, שיוסף הוא בחי' שבת כידוע שמוסף שבת הוא יוסף, והיינו שרחל תפסה פלך שתיקה לפיכך עמדו כל בני' בעלי מסתורין, וכל שהוא בהעלם ביותר כחו גדול ביותר, כמו",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "ייחוס בחינת שבת הנעלמת ליוסף ובחינת ההמשכה למטה לשבטים",
+      "target_summary_he": "ייחוס בחינת שבת הנעלמת ליוסף ובחינת ההמשכה למטה לשבטים"
     },
     {
       "self_ref_id": "sref-miketz-5679-01-s10-329",
@@ -5231,6 +5801,90 @@
       "confidence": 0.85,
       "target_maamar_id": "miketz-5679-01",
       "target_seg_index": 11
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5679-01-s13-404",
+      "seg_index": 13,
+      "source_anchor": {
+        "char_start": 404,
+        "char_end": 408,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 10:5",
+      "target_maamar_id": "miketz-5679-01",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.10",
+      "target_excerpt_he": "ונראה דהנה חכז\"ל פירשו מועד התוועדות העליונים ותחתונים היינו שקדושה מעולם העליון נמשך למטה, וע\"כ גם ר\"ח איקרי מועד, כי ר\"ח הוא ממועדי הכנעה, וכתיב אני את דכא, וזהו מדתו של דהמע\"ה, אך",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "הבחנה בין שבת העליונה והנעלמת ליום טוב הנמשך למטה בהתגלות",
+      "target_summary_he": "הבחנה בין שבת העליונה והנעלמת ליום טוב הנמשך למטה בהתגלות"
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5679-01-s14-0",
+      "seg_index": 14,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 10:5",
+      "target_maamar_id": "miketz-5679-01",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.10",
+      "target_excerpt_he": "ונראה דהנה חכז\"ל פירשו מועד התוועדות העליונים ותחתונים היינו שקדושה מעולם העליון נמשך למטה, וע\"כ גם ר\"ח איקרי מועד, כי ר\"ח הוא ממועדי הכנעה, וכתיב אני את דכא, וזהו מדתו של דהמע\"ה, אך",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "הבחנה בין שבת העליונה והנעלמת ליום טוב הנמשך למטה בהתגלות",
+      "target_summary_he": "הבחנה בין שבת העליונה והנעלמת ליום טוב הנמשך למטה בהתגלות"
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5679-01-s15-0",
+      "seg_index": 15,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 10:5",
+      "target_maamar_id": "miketz-5679-01",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.10",
+      "target_excerpt_he": "ונראה דהנה חכז\"ל פירשו מועד התוועדות העליונים ותחתונים היינו שקדושה מעולם העליון נמשך למטה, וע\"כ גם ר\"ח איקרי מועד, כי ר\"ח הוא ממועדי הכנעה, וכתיב אני את דכא, וזהו מדתו של דהמע\"ה, אך",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.847,
+      "target_step_he": "הבחנה בין שבת העליונה והנעלמת ליום טוב הנמשך למטה בהתגלות",
+      "target_summary_he": "הבחנה בין שבת העליונה והנעלמת ליום טוב הנמשך למטה בהתגלות"
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5679-01-s16-251",
+      "seg_index": 16,
+      "source_anchor": {
+        "char_start": 251,
+        "char_end": 256,
+        "exact_text": "וכנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 10:5",
+      "target_maamar_id": "miketz-5679-01",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.10",
+      "target_excerpt_he": "ונראה דהנה חכז\"ל פירשו מועד התוועדות העליונים ותחתונים היינו שקדושה מעולם העליון נמשך למטה, וע\"כ גם ר\"ח איקרי מועד, כי ר\"ח הוא ממועדי הכנעה, וכתיב אני את דכא, וזהו מדתו של דהמע\"ה, אך",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "הבחנה בין שבת העליונה והנעלמת ליום טוב הנמשך למטה בהתגלות",
+      "target_summary_he": "הבחנה בין שבת העליונה והנעלמת ליום טוב הנמשך למטה בהתגלות"
     }
   ],
   "correspondences": [
@@ -5246,6 +5900,63 @@
           "anchor_text_he": "אשר שם ה׳ מבטחו"
         }
       ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5679-01-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "במדרש אשרי הגבר אשר שם",
+      "title_he": "קושיות על מאמר המדרש ביוסף בין הביטחון לחטא ההשתדלות",
+      "synthesis_he": "בראשית רבה פ״ט:ג׳: קושיות על מאמר המדרש ביוסף בין הביטחון לחטא ההשתדלות · עץ יוסף: המפרש מיישב את נוסח המדרש ומבאר שאמיתות הביטחון נלמדת מעונש יוסף וממילת רהבים הרומזת למצרים · קונטרס חיבה יתירה על התורה, בראשית מ׳:י״ד:ב׳: בקונטרס חיבה יתירה מחלק הלכתית בין יחיד בגפו שרשאי לסמוך על הנס לבין מי שאחראי על הצלת אחרים או · כלי יקר על בראשית מ״א:א׳:א׳: דיוק הכלי יקר בלשון אשר שם ה׳ מבטחו לעומת אשר שם בה׳ מבטחו",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה פ״ט:ג׳",
+          "sefaria_ref": "Bereshit Rabbah 89:3",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_89.3",
+          "excerpt_he": "אַשְׁרֵי הַגֶּבֶר אֲשֶׁר שָׂם ה' מִבְטַחוֹ (תהלים מ, ה), זֶה יוֹסֵף. (תהלים מ, ה): וְלֹא פָנָה אֶל רְהָבִים, עַל יְדֵי שֶׁאָמַר לְשַׂר הַמַּשְׁקִים",
+          "note_he": "קושיות על מאמר המדרש ביוסף בין הביטחון לחטא ההשתדלות"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף",
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 89:3:1",
+          "excerpt_he": "אשרי הגבר אשר שם ה' מבטחו ולא פנה אל רהבים זה יוסף ע\"י שאמר. כצ\"ל (ידי משה) ור\"ל שאמיתות לימוד כתוב זה שהוא לבטוח בה' נראה מענין יוסף שבטח",
+          "note_he": "המפרש מיישב את נוסח המדרש ומבאר שאמיתות הביטחון נלמדת מעונש יוסף וממילת רהבים הרומזת למצרים"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "קונטרס חיבה יתירה על התורה, בראשית מ׳:י״ד:ב׳",
+          "sefaria_ref": "Chibbah Yeteirah on Torah, Genesis 40:14:2",
+          "source_url": "https://www.sefaria.org/Chibbah_Yeteirah_on_Torah%2C_Genesis_40.14.2",
+          "excerpt_he": "(תוספת חיבה) בבראשית רבה (פט) דרשו מתהלים (מ) אשרי הגבר אשר שם ה' מבטחו זהו יוסף ולא פנה אל רהבים ושטי כזב, על ידי שאמר לשר המשקים זכרתני והזכרתני נתוספו",
+          "note_he": "בקונטרס חיבה יתירה מחלק הלכתית בין יחיד בגפו שרשאי לסמוך על הנס לבין מי שאחראי על הצלת אחרים או פרנסת ביתו."
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "כלי יקר על בראשית מ״א:א׳:א׳",
+          "sefaria_ref": "Kli Yakar on Genesis 41:1:1",
+          "source_url": "https://www.sefaria.org/Kli_Yakar_on_Genesis_41.1.1",
+          "excerpt_he": "וַיְהִי מִקֵּץ שְׁנָתַיִם יָמִים. לְפִי שֶׁלֹּא פֹּרַשׁ בַּמִּקְרָא מָתַי הִתְחִילוּ שְׁתֵּי שָׁנִים אֵלּוּ, עַל כֵּן אָמְרוּ רז״ל (בראשית רבה פ״ט ב)",
+          "note_he": "דיוק הכלי יקר בלשון אשר שם ה׳ מבטחו לעומת אשר שם בה׳ מבטחו"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "silent_verbal_source",
+          "display_ref_he": "אור החיים על בראשית מ׳:י״ד",
+          "sefaria_ref": "Or HaChaim on Genesis 40:14:1",
+          "source_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis.40.14.1",
+          "excerpt_he": "וטעם שנענש יוסף שנתוספו לו שתי שנים, כי טעה בחושבו כי מרצונו ובחירתו של שר המשקים תהיה פקידת יוסף, ולא כן הוא, שאמת כי ה׳ יעשה הדבר על ידו ממילא אבל לא",
+          "note_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים."
+        }
+      ],
+      "sugya_dossier_id": "dos-aca88a42ce"
     }
   ]
 }

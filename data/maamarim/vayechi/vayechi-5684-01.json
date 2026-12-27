@@ -150,7 +150,13 @@
               2
             ],
             "checksum_3cons": "למה"
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5684-01-02"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5684-01-03"
+          ]
         }
       ]
     },
@@ -239,7 +245,15 @@
               2
             ],
             "checksum_3cons": "ויש"
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5684-01-01"
+          ],
+          "linked_citation_ids": [
+            "cit-idiom-vayechi-5684-01-s03-117",
+            "cit-cue-vayechi-5684-01-s03-296",
+            "cit-mem-vayechi-5684-01-s03-01"
+          ]
         }
       ]
     },
@@ -408,7 +422,18 @@
             "tirutz": 0.1213,
             "avodah": 0.007
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_parallel_ids": [
+            "par-vayechi-5684-01-03"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5684-01-08",
+            "cit-mem-vayechi-5684-01-s04-01",
+            "cit-vayechi-5684-01-09",
+            "cit-vc-vayechi-5684-01-s04-01",
+            "cit-cue-vayechi-5684-01-s04-297",
+            "cit-vayechi-5684-01-10"
+          ]
         }
       ]
     },
@@ -474,7 +499,10 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5684-01-s05-01"
+          ]
         }
       ]
     },
@@ -581,7 +609,11 @@
             "tirutz": 0.5359,
             "avodah": 0.0605
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5684-01-s06-01",
+            "cit-vayechi-5684-01-11"
+          ]
         }
       ]
     },
@@ -662,8 +694,20 @@
             "mashal": 0.0529,
             "yesod": 0.1076,
             "tirutz": 0.3387,
-            "avodah": 0.4517
-          }
+            "avodah": 0.4518
+          },
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5684-01-s07-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5684-01-s07-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ו׳: מהות הפסקי התורה כריוח להתבוננות לעומת רצף אותיות השם",
+          "target_seg_index": 6
         }
       ]
     },
@@ -780,9 +824,13 @@
             "mashal": 0.0142,
             "yesod": 0.022,
             "tirutz": 0.8117,
-            "avodah": 0.1353
+            "avodah": 0.1354
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5684-01-s08-01",
+            "cit-cue-vayechi-5684-01-s08-298"
+          ]
         }
       ]
     }
@@ -855,6 +903,57 @@
         [
           52,
           209
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-idiom-vayechi-5684-01-s03-117",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 117,
+        "char_end": 129,
+        "exact_text": "לגלות את הקץ"
+      },
+      "category": "bavli",
+      "citation_mode": "implicit_allusion",
+      "apparatus_tier": "remez",
+      "usage_role": "proof_text",
+      "display_ref_he": "פסחים נ״ו ע״א",
+      "sefaria_ref": "Pesachim 56a:3",
+      "sefaria_url": "https://www.sefaria.org/Pesachim.56a.3",
+      "canonical_excerpt_he": "ביקש יעקב לגלות לבניו קץ הימין ונסתלקה ממנו שכינה אמר שמא חס ושלום יש במטתי פסול",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-idiom-vayechi-5684-01-s03-117",
+        "accuracy_scores": {
+          "scorer_version": "acc-1.1",
+          "composite_score": 0.92,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
+          "action_flags": [],
+          "recommended_action": "keep",
+          "dimensions": {
+            "lexical_fidelity": 0.94,
+            "relevance": 0.93,
+            "topic_alignment": 0.92,
+            "surrounding_context": 0.87,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.94,
+            "chain_coherence": 0.93,
+            "chronological_plausibility": 1.0
+          }
+        }
+      },
+      "quote_spans": [
+        [
+          10,
+          15
         ]
       ]
     },
@@ -1418,7 +1517,8 @@
           0,
           40
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5684-01-s06-01",
@@ -1699,7 +1799,16 @@
       "shared_anchors": [
         "Rashi on Genesis 47:28:1"
       ],
-      "guiding_question_he": "כיצד מיישב הגור אריה את הקדמת הסתימה לתחילת הפרשה לעומת ביאור השם משמואל?"
+      "guiding_question_he": "כיצד מיישב הגור אריה את הקדמת הסתימה לתחילת הפרשה לעומת ביאור השם משמואל?",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "maharal_shelah_ramchal",
+      "canonical_source_ref": "Rashi on Genesis 47:28:1",
+      "shared_kushya_he": "מדוע נסתמה פרשת ויחי כבר בפסוקי י״ז שנות חיי יעקב ולא בפטירתו או לפני הברכות?",
+      "divergent_terutz_he": "המהר״ל מבאר שאין לחלק עניין אחד שלם לשתי פרשיות ולכן נרמזה הסתימה בתחילת סיפור ימי חייו ולא במקום המיתה עצמה.",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     },
     {
       "parallel_id": "par-vayechi-5684-01-02",
@@ -1737,7 +1846,13 @@
       "source_license_url": "https://github.com/Otzaria/otzaria-library",
       "source_version_title": "Otzaria Open Jewish Library",
       "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%9C%D7%90%20%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%91%D7%AA%20%D7%A2%D7%99%D7%9F.txt",
-      "guiding_question_he": "מהו היסוד שביקש יעקב להשאיר לבניו בגילוי הקץ לפי דברי בת עין?"
+      "guiding_question_he": "מהו היסוד שביקש יעקב להשאיר לבניו בגילוי הקץ לפי דברי בת עין?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vayechi-5684-01-03",
@@ -1777,8 +1892,38 @@
       "shared_anchors": [
         "Exodus 1:6"
       ],
-      "one_line_note_he": "הקבלה באגרא דכלה לתיאור ההתפשטות ההדרגתית של השעבוד לאחר פטירת האבות"
+      "one_line_note_he": "הקבלה באגרא דכלה לתיאור ההתפשטות ההדרגתית של השעבוד לאחר פטירת האבות",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Exodus 1:6",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vayechi-5684-01-s07-0",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 14:6",
+      "target_maamar_id": "vayechi-5684-01",
+      "target_seg_index": 6,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ו׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.14.1-8",
+      "target_excerpt_he": "אך הטעם השלישי מפני שנסתם ממנו כל צרות שבעולם ודקדקנו איך יהי' סתימת הפרשה רמז לסתימת הצרות, נראה לומר דהנה בהא דאמרו ז\"ל דההפסקות הי' משמשות ליתן ריוח למשה להתבונן בין פרשה לפרשה, משמע",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.68,
+      "target_step_he": "מהות הפסקי התורה כריוח להתבוננות לעומת רצף אותיות השם",
+      "target_summary_he": "מהות הפסקי התורה כריוח להתבוננות לעומת רצף אותיות השם"
+    }
+  ]
 }

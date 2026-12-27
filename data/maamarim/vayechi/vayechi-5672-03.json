@@ -244,13 +244,31 @@
             "checksum_3cons": "ויר"
           },
           "role_marginals": {
-            "opening": 0.3635,
-            "kushya": 0.4591,
-            "mashal": 0.0333,
-            "yesod": 0.0839,
-            "tirutz": 0.0454,
-            "avodah": 0.0148
-          }
+            "opening": 0.3823,
+            "kushya": 0.4771,
+            "mashal": 0.0343,
+            "yesod": 0.0435,
+            "tirutz": 0.0475,
+            "avodah": 0.0154
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5672-03-01",
+            "par-vayechi-5672-03-02",
+            "par-vayechi-5672-03-03",
+            "par-vayechi-5672-03-04",
+            "par-vayechi-5672-03-05"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5672-03-01",
+            "cit-vayechi-5672-03-02",
+            "cit-vayechi-5672-03-03",
+            "cit-vayechi-5672-03-04",
+            "cit-vayechi-5672-03-05",
+            "cit-cue-vayechi-5672-03-s01-047"
+          ],
+          "sugya_dossier_ids": [
+            "dos-cb3a40361b"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -276,10 +294,10 @@
           },
           "role_marginals": {
             "opening": 0.0004,
-            "kushya": 0.9667,
+            "kushya": 0.9784,
             "mashal": 0.0061,
-            "yesod": 0.0227,
-            "tirutz": 0.0033,
+            "yesod": 0.0114,
+            "tirutz": 0.003,
             "avodah": 0.0008
           },
           "hinge_span": {
@@ -288,7 +306,13 @@
               50
             ],
             "checksum_3cons": "ויש"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5672-03-s01-01",
+            "cit-vc-vayechi-5672-03-s01-01",
+            "cit-cue-vayechi-5672-03-s01-048",
+            "cit-cue-vayechi-5672-03-s01-049"
+          ]
         }
       ]
     },
@@ -341,11 +365,11 @@
           },
           "role_marginals": {
             "opening": 0.0053,
-            "kushya": 0.1064,
-            "mashal": 0.2151,
-            "yesod": 0.3858,
-            "tirutz": 0.2802,
-            "avodah": 0.0072
+            "kushya": 0.1067,
+            "mashal": 0.2157,
+            "yesod": 0.3877,
+            "tirutz": 0.2776,
+            "avodah": 0.0069
           },
           "resolves_step_id": "p1-m2"
         }
@@ -509,9 +533,9 @@
             "opening": 0.0006,
             "kushya": 0.0122,
             "mashal": 0.0238,
-            "yesod": 0.8205,
+            "yesod": 0.8206,
             "tirutz": 0.1314,
-            "avodah": 0.0115
+            "avodah": 0.0114
           },
           "hinge_span": {
             "word_range": [
@@ -520,7 +544,11 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-vayechi-5672-03-06",
+            "cit-vayechi-5672-03-07"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -552,7 +580,11 @@
             "tirutz": 0.8491,
             "avodah": 0.0475
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5672-03-s03-050",
+            "cit-mem-vayechi-5672-03-s03-01"
+          ]
         }
       ]
     }
@@ -867,7 +899,8 @@
       ],
       "angle_id": "ang-59951557",
       "angle_label_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "אֲשֶׁר־נָֽתַן־לִ֥י אֱלֹהִ֖ים בָּזֶ֑ה וַיֹּאמַ֕ר קָֽחֶם־נָ֥א אֵלַ֖י וַאֲבָרְכֵֽם׃"
     },
     {
       "citation_id": "cit-cue-vayechi-5672-03-s01-047",
@@ -1426,7 +1459,16 @@
         "Rashi on Genesis 48:8:1"
       ],
       "guiding_question_he": "כיצד מקשה השם משמואל ויחי תרפ\"ב על תועלת תפילת יוסף כשהחוטאים העתידים לא השתנו?",
-      "target_maamar_id": "vayechi-5682-02"
+      "target_maamar_id": "vayechi-5682-02",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "canonical_source_ref": "Genesis 48:8",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-cb3a40361b"
     },
     {
       "parallel_id": "par-vayechi-5672-03-02",
@@ -1466,7 +1508,17 @@
         "Genesis 48:8",
         "Rashi on Genesis 48:8:1"
       ],
-      "guiding_question_he": "מדוע לשיטת הברטנורא נסתלקה השכינה באפרים ומנשה ולא בשאר השבטים שיצאו מהם רשעים?"
+      "guiding_question_he": "מדוע לשיטת הברטנורא נסתלקה השכינה באפרים ומנשה ולא בשאר השבטים שיצאו מהם רשעים?",
+      "scope": "source",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Genesis 48:8",
+      "shared_kushya_he": "במה תירצה בקשת יוסף את הסתלקות השכינה בגלל עתיד החוטאים לצאת מבניו?",
+      "divergent_terutz_he": "הברטנורא מיישב שזכות יעקב הגנה על בניו ממש אף כשיצאו מהם רשעים כיהודה, בשונה מבני בנו שלא הגנה עליהם באותה מידה.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-cb3a40361b"
     },
     {
       "parallel_id": "par-vayechi-5672-03-03",
@@ -1505,7 +1557,15 @@
       "shared_anchors": [
         "Genesis 48:9"
       ],
-      "guiding_question_he": "מדוע הוכרחה הוכחת הייחוס בשטרות כדי שיועילו רחמי יוסף להחזרת השכינה?"
+      "guiding_question_he": "מדוע הוכרחה הוכחת הייחוס בשטרות כדי שיועילו רחמי יוסף להחזרת השכינה?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Genesis 48:9",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-cb3a40361b"
     },
     {
       "parallel_id": "par-vayechi-5672-03-04",
@@ -1546,7 +1606,15 @@
         "Genesis 48:8",
         "Rashi on Genesis 48:8:1"
       ],
-      "one_line_note_he": "עיין בישמח משה המקשר את ירבעם אחאב ויהוא לאחיזת לבן במידת היסוד של יוסף"
+      "one_line_note_he": "עיין בישמח משה המקשר את ירבעם אחאב ויהוא לאחיזת לבן במידת היסוד של יוסף",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Genesis 48:8",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-cb3a40361b"
     },
     {
       "parallel_id": "par-vayechi-5672-03-05",
@@ -1586,8 +1654,74 @@
         "Genesis 48:8",
         "Rashi on Genesis 48:8:1"
       ],
-      "one_line_note_he": "עיין במזרחי המיישב בין פירוש רש\"י לתנחומא בקשר לשאלת יעקב ותשובת יוסף"
+      "one_line_note_he": "עיין במזרחי המיישב בין פירוש רש\"י לתנחומא בקשר לשאלת יעקב ותשובת יוסף",
+      "scope": "source",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Genesis 48:8",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-cb3a40361b"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayechi-5672-03-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "וירא ישראל את בני יוסף",
+      "title_he": "קושיא בהסתלקות השכינה וביאור חשש יעקב בפגם השורש",
+      "synthesis_he": "ברטנורא על התורה, בראשית מ״ח:ח׳:א׳: הברטנורא מיישב שזכות יעקב הגנה על בניו ממש אף כשיצאו מהם רשעים כיהודה, בשונה מבני בנו שלא הגנה · מזרחי, בראשית מ״ח:ח׳:א׳: עיין במזרחי המיישב בין פירוש רש\"י לתנחומא בקשר לשאלת יעקב ותשובת יוסף · לבוש האורה, בראשית מ״ח:ט׳:א׳: בלבוש האורה מבואר שאם היה פגם ייחוס לא הייתה תפילת יוסף מועלת, ולכן הראה שהאם מיוחסת ונשאת · ישמח משה, ויצא י״ג:א׳: עיין בישמח משה המקשר את ירבעם אחאב ויהוא לאחיזת לבן במידת היסוד של יוסף",
+      "steps": [
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "ברטנורא על התורה, בראשית מ״ח:ח׳:א׳",
+          "sefaria_ref": "Bartenura on Torah, Genesis 48:8:1",
+          "source_url": "https://www.sefaria.org/Bartenura_on_Torah%2C_Genesis_48.8.1",
+          "excerpt_he": "...י\"ל דמשום דכתי' וירא ישראל ובסמוך כתי' לא יוכל לראות וקשין קראי אהדדי משום הכי הוצרך רש\"י להוציא מלת וירא ממשמעה ולפרש אותה לשון בזיון כמו אל תראוני",
+          "note_he": "הברטנורא מיישב שזכות יעקב הגנה על בניו ממש אף כשיצאו מהם רשעים כיהודה, בשונה מבני בנו שלא הגנה עליהם באותה מידה."
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מזרחי, בראשית מ״ח:ח׳:א׳",
+          "sefaria_ref": "Mizrachi, Genesis 48:8:1",
+          "source_url": "https://www.sefaria.org/Mizrachi%2C_Genesis_48.8.1",
+          "excerpt_he": "...ולאחאב יוצאים מאפרים ויהוא ובניו ממנש' לפיכך אמר יעקב מי אלה שעתידים לעמוד מאלו מיד נסתלקה ממנו רוח הקדש משמע שמפני שראה בנבואתו את ירבעם ואחאב שיוצאים",
+          "note_he": "עיין במזרחי המיישב בין פירוש רש\"י לתנחומא בקשר לשאלת יעקב ותשובת יוסף"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "לבוש האורה, בראשית מ״ח:ט׳:א׳",
+          "sefaria_ref": "Levush HaOrah, Genesis 48:9:1",
+          "source_url": "https://www.sefaria.org/Levush_HaOrah%2C_Genesis_48.9.1",
+          "excerpt_he": "רש\"י ויאמר יוסף אל אביו בני הם אשר נתן לי אלקים בזה הראה לו שטר אירוסין ושטר כתובה מקשין לפי זה מה השיב יוסף ליעקב תאמר אעפ\"י שבכתובה וקידושין לקחה לא היו",
+          "note_he": "בלבוש האורה מבואר שאם היה פגם ייחוס לא הייתה תפילת יוסף מועלת, ולכן הראה שהאם מיוחסת ונשאת בגזירת שמים."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "ישמח משה, ויצא י״ג:א׳",
+          "sefaria_ref": "Yismach Moshe, Vayetzei 13:1",
+          "source_url": "https://www.sefaria.org/Yismach_Moshe%2C_Vayetzei_13.1",
+          "excerpt_he": "ויהי כשמוע לבן את שמע יעקב וגו' (בראשית כט יג). ענין לבן נ\"ל, כי הוא סאב לובן, על כן נזדווג לו יעקב שלא ראה טיפת קרי מימיו (יבמות ע\"ו ע\"א). והנה כאשר נולד",
+          "note_he": "עיין בישמח משה המקשר את ירבעם אחאב ויהוא לאחיזת לבן במידת היסוד של יוסף"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, ויחי תרפ\"ב",
+          "sefaria_ref": "Shem MiShmuel, Vayechi 12:5",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayechi_12.5",
+          "excerpt_he": "וירא ישראל את בני יוסף ויאמר מי אלה [ברש\"י ביקש לברכם ונסתלקה שכינה ממנו לפי שעתיד ירבעם ואחאב לצאת מאפרים ויהוא ובניו ממנשה] ויאמר יוסף בני הם אשר נתן לי",
+          "note_he": "בשם משמואל ויחי תרפ\"ב נידונה אותה סוגיה בזווית תפילתית: מדוע הועילו רחמי יוסף אף שטעם הסתלקות השכינה לא בטל."
+        }
+      ],
+      "sugya_dossier_id": "dos-cb3a40361b"
+    }
+  ]
 }

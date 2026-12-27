@@ -763,7 +763,18 @@
             "yesod": 0.0495,
             "tirutz": 0.0244,
             "avodah": 0.0097
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5674-04-01",
+            "par-vayeshev-5674-04-02",
+            "par-vayeshev-5674-04-03",
+            "par-pp-vayeshev-5674-04-s01-mei-hashiloach-vayigas"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5674-01-s14-01",
+            "cit-vayeshev-5674-01-s14-02",
+            "cit-vayeshev-5674-01-s14-04"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -794,7 +805,12 @@
             "yesod": 0.1444,
             "tirutz": 0.0188,
             "avodah": 0.0042
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5674-01-s14-06",
+            "cit-vayeshev-5674-01-s14-07",
+            "cit-vayeshev-5674-01-s14-05"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -826,7 +842,19 @@
             "tirutz": 0.1211,
             "avodah": 0.0108
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5674-01-s14-08",
+            "cit-vayeshev-5674-01-s14-09",
+            "cit-vayeshev-5674-01-s14-10",
+            "cit-vayeshev-5674-01-s14-11",
+            "cit-vayeshev-5674-01-s14-12",
+            "cit-vayeshev-5674-01-s14-13",
+            "cit-vayeshev-5674-01-s14-15"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5674-04-s01-411"
+          ]
         },
         {
           "step_id": "p1-m4",
@@ -858,7 +886,19 @@
             "tirutz": 0.5534,
             "avodah": 0.0224
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5674-01-s14-17",
+            "cit-vayeshev-5674-01-s14-28",
+            "cit-vayeshev-5674-01-s14-18",
+            "cit-mem-vayeshev-5674-04-s01-01",
+            "cit-vayeshev-5674-01-s14-20",
+            "cit-vayeshev-5674-01-s14-21",
+            "cit-vayeshev-5674-01-s14-22",
+            "cit-vayeshev-5674-01-s14-24",
+            "cit-vayeshev-5674-01-s14-25",
+            "cit-vayeshev-5674-01-s14-26"
+          ]
         },
         {
           "step_id": "p1-m5",
@@ -890,7 +930,24 @@
             "tirutz": 0.4636,
             "avodah": 0.1802
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5674-01-s14-29",
+            "cit-vayeshev-5674-01-s14-30",
+            "cit-vayeshev-5674-01-s14-31",
+            "cit-vayeshev-5674-01-s14-32"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5674-04-s01-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "צדיק יסוד עולם",
+          "explanation_he": "מדת היסוד (בחינת יוסף הצדיק) המקשרת בין המדות העליונות לכנסת ישראל וממשיכה שפע וברכה.",
+          "root_ref": "Zohar 1:180a",
+          "root_display_he": "זוהר ח״א ק״פ ע״א",
+          "musag_id": "yesod"
         }
       ]
     },
@@ -981,7 +1038,11 @@
               2
             ],
             "checksum_3cons": "ויש"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5674-01-s15-01",
+            "cit-vayeshev-5674-01-s15-02"
+          ]
         }
       ]
     }
@@ -1577,7 +1638,8 @@
       ],
       "angle_id": "ang-7c89d8a7",
       "angle_label_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "ellipsis_tail_he": "רַבִּי שִׁמְעוֹן אוֹמֵר תּוֹלִין הֵן עֵינֵיהֶן בִּבְנוֹת הָאָרֶץ. רַבִּי יְהוּדָה אוֹמֵר מְזַלְזְלִין בִּבְנֵי"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-10",
@@ -1805,7 +1867,8 @@
       ],
       "angle_id": "ang-edfb92df",
       "angle_label_he": "יוסף תיקן במצרים את ארבעת הפגמים עבורו ועבור כלל ישראל",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "מִי מְכַלְכְּלָן, יוֹסֵף. הַיָּם לֹא נִקְרַע אֶלָּא"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-15",
@@ -2915,7 +2978,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayishlach_7.27-29",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayishlach_7.27-29",
-      "guiding_question_he": "כיצד הסבר העצה העמוקה שבמאמר וישלח כתיקון לקרירות ההרגל משלים את עבודת התורה שלמעלה מן הזמן בסוגייתנו?"
+      "guiding_question_he": "כיצד הסבר העצה העמוקה שבמאמר וישלח כתיקון לקרירות ההרגל משלים את עבודת התורה שלמעלה מן הזמן בסוגייתנו?",
+      "scope": "segment",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5674-04-02",
@@ -2951,7 +3021,13 @@
       "source_license_url": "https://www.sefaria.org/Siftei_Kohen_on_Torah,_Genesis_37.13.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Siftei_Kohen_on_Torah,_Genesis_37.13.1",
-      "guiding_question_he": "כיצד מקשר הש\"ך על התורה בין שליחת יוסף לעמק חברון לבין הליכת השבטים לשכם כהתעוררות לסבול עול תורה?"
+      "guiding_question_he": "כיצד מקשר הש\"ך על התורה בין שליחת יוסף לעמק חברון לבין הליכת השבטים לשכם כהתעוררות לסבול עול תורה?",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5674-04-03",
@@ -2987,7 +3063,58 @@
       "source_license_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_141.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_141.3",
-      "one_line_note_he": "נוסח הילקוט שמעוני והמדרש בביטוי הלך להשלים עצה עמוקה עליו מדייק הרבי מדברי רש\"י."
+      "one_line_note_he": "נוסח הילקוט שמעוני והמדרש בביטוי הלך להשלים עצה עמוקה עליו מדייק הרבי מדברי רש\"י.",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "chazal_piyyut_midrash",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-vayeshev-5674-04-s01-mei-hashiloach-vayigas",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "במדרש וישלחהו מעמק חברון והלא",
+      "target_work": {
+        "sefer_he": "מי השילוח",
+        "author_he": "רבי מרדכי יוסף ליינר מאיזביצא",
+        "intellectual_stream": "izhbitz_radzin_lublin",
+        "stream_label_he": "איזביצא–ראדזין–לובלין",
+        "reliability": "primary",
+        "court_id": "izbica"
+      },
+      "display_ref_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה",
+      "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+      "sefaria_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
+      "relationship_type": "dialectical_contrast",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "פלוגתא רעיונית בבית המדרש הפולני: בעוד מי השילוח מעמיד את יהודה על פריצת הגדר החיצוני מתוך בטחון מוחלט בעומק רצון ה׳, השם משמואל מדגיש שהחיבור השלם בין יהודה ליוסף נעשה דווקא בתוך גדרי ההלכה והעבודה המסודרת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayeshev-5674-04-s01-mei-hashiloach-vayigas",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב."
+      },
+      "guiding_question_he": "במה נבדלת תפיסת השם משמואל ביחס שבין יהודה ליוסף מדרכו הרדיקלית של בעל מי השילוח מאיזביצא?",
+      "one_line_note_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
+      "shared_kushya_he": "מהו שורש המחלוקת והחיבור שבין מדת יהודה למדת יוסף בהתגלות הגאולה?",
+      "divergent_terutz_he": "מי השילוח מעמיד את יהודה מעבר לגדר ההלכה הגלוי, ואילו השם משמואל מחבר את התעוררות הלב של יהודה לתוך המסגרת ההלכתית של יוסף.",
+      "disputed_phrase_he": "ויגש אליו יהודה",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -3012,6 +3139,62 @@
       "shared_source_refs": [
         "Yoma 18a:12",
         "Bereshit Rabbah 84:7"
+      ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5674-04-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "במדרש וישלחהו מעמק חברון והלא",
+      "title_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות",
+      "synthesis_he": "רש\"י על בראשית ל״ז:י״ד:א׳: שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות · ילקוט שמעוני על התורה קמ״א:ג׳: נוסח הילקוט שמעוני והמדרש בביטוי הלך להשלים עצה עמוקה עליו מדייק הרבי מדברי רש\"י. · מזרחי: חולק על ראיית רשי מויעלו בנגב ומציע שהוכחת המדרש היא מקבורת המתים במקום טרשים · שפתי כהן על התורה, בראשית ל״ז:י״ג:א׳: השפתי כהן שואל מדוע שלח יעקב את יוסף ביודעו שהאחים שונאים אותו, ומסביר מלבד עניין העצה העמוקה",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "רש\"י על בראשית ל״ז:י״ד:א׳",
+          "sefaria_ref": "Rashi on Genesis 37:14:1",
+          "source_url": "https://www.sefaria.org/Rashi_on_Genesis_37.14.1",
+          "excerpt_he": "מעמק חברון. וַהֲלֹא חֶבְרוֹן בָּהָר, שֶׁנֶּאֱמַר וַיַּעֲלוּ בַנֶּגֶב וַיָּבֹא עַד חֶבְרוֹן (במדבר י\"ג), אֶלָּא מֵעֵצָה עֲמֻקָּה שֶׁל אוֹתוֹ צַדִּיק",
+          "note_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות"
+        },
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "ילקוט שמעוני על התורה קמ״א:ג׳",
+          "sefaria_ref": "Yalkut Shimoni on Torah 141:3",
+          "source_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_141.3",
+          "excerpt_he": "...וַיִּשְׁלָחֵהוּ מֵעֵמֶק חֶבְרוֹן. וַהֲלֹא אֵין חֶבְרוֹן נְתוּנָה אֶלָּא בְּהַר, וְאַתְּ אַמְרְת וַיִּשְׁלָחֵהוּ מֵעֵמֶק חֶבְרוֹן, אֶלָּא הָלַךְ",
+          "note_he": "נוסח הילקוט שמעוני והמדרש בביטוי הלך להשלים עצה עמוקה עליו מדייק הרבי מדברי רש\"י."
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "מזרחי",
+          "sefaria_ref": "Mizrachi, Genesis 37:14:1",
+          "excerpt_he": "והלא חברון בהר שנאמר ויעלו בנגב ויבא עד חברון. נ\"ל שאין זו ראיה שחברון היתה בהר שאם מפני שכתוב בה לשון עליה ויעלו בנגב ויבא עד חברון דילמא",
+          "note_he": "חולק על ראיית רשי מויעלו בנגב ומציע שהוכחת המדרש היא מקבורת המתים במקום טרשים"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "שפתי כהן על התורה, בראשית ל״ז:י״ג:א׳",
+          "sefaria_ref": "Siftei Kohen on Torah, Genesis 37:13:1",
+          "source_url": "https://www.sefaria.org/Siftei_Kohen_on_Torah%2C_Genesis_37.13.1",
+          "excerpt_he": "ויאמר ישראל אל יוסף וגו' לכה ואשלחך. יש לשאול מאחר שיעקב היה יודע שאחיו שונאים אותו כמו שאמרו במדרש כשהיה יעקב אבינו זוכר הדברים מעיו מתחתכים אמר יודע אני",
+          "note_he": "השפתי כהן שואל מדוע שלח יעקב את יוסף ביודעו שהאחים שונאים אותו, ומסביר מלבד עניין העצה העמוקה שראה כי הם בשכם, מקום בו נטה אברהם את שכמו לסבול עול תורה ומצוות. תובנה זו"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה",
+          "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+          "source_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
+          "excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
+          "note_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב."
+        }
       ]
     }
   ]

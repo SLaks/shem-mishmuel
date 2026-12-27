@@ -245,7 +245,22 @@
             "yesod": 0.3168,
             "tirutz": 0.0672,
             "avodah": 0.0672
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5671-03-01",
+            "par-vayechi-5671-03-03",
+            "par-pp-vayechi-5671-03-s01-shelah-vayechi-derech"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5671-03-01",
+            "cit-cue-vayechi-5671-03-s01-010",
+            "cit-mem-vayechi-5671-03-s01-01",
+            "cit-vc-vayechi-5671-03-s01-01",
+            "cit-cue-vayechi-5671-03-s01-012"
+          ],
+          "sugya_dossier_ids": [
+            "dos-da51aa40b7"
+          ]
         }
       ]
     }
@@ -570,7 +585,14 @@
       "source_license_url": "https://www.sefaria.org/Machshavot_Charutz_8.13",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Machshavot_Charutz_8.13",
-      "guiding_question_he": "כיצד תולה בעל מחשבות חרוץ את הסתרת הקץ בפער שבין לבבות האבות והבנים?"
+      "guiding_question_he": "כיצד תולה בעל מחשבות חרוץ את הסתרת הקץ בפער שבין לבבות האבות והבנים?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-da51aa40b7"
     },
     {
       "parallel_id": "par-vayechi-5671-03-03",
@@ -609,8 +631,99 @@
       "shared_anchors": [
         "Bereshit Rabbah 96:1"
       ],
-      "one_line_note_he": "בדרך חיים מבאר המהר\"ל כי יעקב הוא תכלית האבות וסופם, ולכן כשם שאברהם הראה את ההתחלה כך נמסר ליעקב סוף כל הגלויות"
+      "one_line_note_he": "בדרך חיים מבאר המהר\"ל כי יעקב הוא תכלית האבות וסופם, ולכן כשם שאברהם הראה את ההתחלה כך נמסר ליעקב סוף כל הגלויות",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "canonical_source_ref": "Bereshit Rabbah 96:1",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-da51aa40b7"
+    },
+    {
+      "parallel_id": "par-pp-vayechi-5671-03-s01-shelah-vayechi-derech",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "במ\"ר ביקש יעקב אבינו לגלות",
+      "target_work": {
+        "sefer_he": "שני לוחות הברית (של״ה)",
+        "author_he": "רבי ישעיה הלוי הורוויץ",
+        "intellectual_stream": "mussar_machshavah",
+        "stream_label_he": "מוסר ומחשבה",
+        "reliability": "primary"
+      },
+      "display_ref_he": "של״ה הקדוש, פרשת ויחי, דרך חיים תוכחת מוסר אות ג׳",
+      "sefaria_ref": "Shnei Luchot HaBrit, Torah Shebikhtav, Vayechi, Derekh Chayim 3",
+      "sefaria_url": "https://www.sefaria.org/Shnei_Luchot_HaBrit,_Torah_Shebikhtav,_Vayechi,_Derekh_Chayim.3",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "האספו ואגידה לכם את אשר יקרא אתכם באחרית הימים, ביקש יעקב לגלות להם את הקץ, ועל כן אמר לשון האספו כי אי אפשר לקץ שיבא כשיש ביניכם שנאת חנם, רק צריכים אתם להיות כולכם באסיפה אחת ובאגודה אחת.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "maharal_shelah_ramchal",
+      "scope": "segment",
+      "footnote_he": "השל״ה הקדוש קושר באופן ישיר בין לשון 'האספו' והקבצו לבין גילוי הקץ: סילוק השכינה והסתר הקץ נובעים מפירוד הלבבות, ותיקון הגלות תלוי בהתאחדות השבטים לאגודה אחת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5671-03-s01-shelah-vayechi-derech",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו."
+      },
+      "guiding_question_he": "כיצד תולה השל״ה הקדוש את גילוי הקץ בלשון 'האספו' ובאחדות הלבבות של בני יעקב?",
+      "one_line_note_he": "תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-da51aa40b7"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayechi-5671-03-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "במ\"ר ביקש יעקב אבינו לגלות",
+      "title_he": "ביאור הקשר בין טהרת הלב לגילוי הקץ ורזא דאחד שבשבת",
+      "synthesis_he": "דרך חיים ה׳:ד׳:ח׳: בדרך חיים מבאר המהר\"ל כי יעקב הוא תכלית האבות וסופם, ולכן כשם שאברהם הראה את ההתחלה כך נמסר · של״ה הקדוש, פרשת ויחי, דרך חיים תוכחת מוסר אות ג׳: תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו. · מחשבות חרוץ ח׳:י״ג: המחבר מבאר כי קודם הבירור נראים לבבות האבות והבנים כמופרדים, וידיעת הקץ שייכת רק למי שכבר נשלם",
+      "steps": [
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "דרך חיים ה׳:ד׳:ח׳",
+          "sefaria_ref": "Derekh Chayyim 5:4:8",
+          "source_url": "https://www.sefaria.org/Derekh_Chayyim_5.4.8",
+          "excerpt_he": "וכמו שהראה הקב\"ה לאברהם את שעבוד מצרים והגאולה, כך הראה ליעקב סוף כל הגליות, וכמו שאמרו* (ב\"ר צו, א) בקש יעקב לגלות את הקץ, נסתלקה ממנו שכינה. וזה כי יעקב",
+          "note_he": "בדרך חיים מבאר המהר\"ל כי יעקב הוא תכלית האבות וסופם, ולכן כשם שאברהם הראה את ההתחלה כך נמסר ליעקב סוף כל הגלויות"
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "של״ה הקדוש, פרשת ויחי, דרך חיים תוכחת מוסר אות ג׳",
+          "sefaria_ref": "Shnei Luchot HaBrit, Torah Shebikhtav, Vayechi, Derekh Chayim 3",
+          "source_url": "https://www.sefaria.org/Shnei_Luchot_HaBrit,_Torah_Shebikhtav,_Vayechi,_Derekh_Chayim.3",
+          "excerpt_he": "האספו ואגידה לכם את אשר יקרא אתכם באחרית הימים, ביקש יעקב לגלות להם את הקץ, ועל כן אמר לשון האספו כי אי אפשר לקץ שיבא כשיש ביניכם שנאת חנם, רק צריכים אתם",
+          "note_he": "תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מחשבות חרוץ ח׳:י״ג",
+          "sefaria_ref": "Machshavot Charutz 8:13",
+          "source_url": "https://www.sefaria.org/Machshavot_Charutz_8.13",
+          "excerpt_he": "...ידי זה והשיב לב אבות וגו' (כמה שכתוב סוף עדיות) דידוע דהאבות כבר תיקנו חטא אדם הראשון אלא שהם תיקנו רק מצד עצמם ושרשם שהם אבות העולם, אבל מצד ההתפשטות",
+          "note_he": "המחבר מבאר כי קודם הבירור נראים לבבות האבות והבנים כמופרדים, וידיעת הקץ שייכת רק למי שכבר נשלם למעלה מהבחירה."
+        }
+      ],
+      "sugya_dossier_id": "dos-da51aa40b7",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת ויחי תרע\"ד אות ג׳"
+    }
+  ]
 }

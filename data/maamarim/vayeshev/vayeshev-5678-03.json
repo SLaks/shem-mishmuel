@@ -173,7 +173,12 @@
             "yesod": 0.0254,
             "tirutz": 0.0247,
             "avodah": 0.0102
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s25-01",
+            "cit-vayeshev-5678-01-s25-02",
+            "cit-vayeshev-5678-01-s25-03"
+          ]
         }
       ]
     },
@@ -418,7 +423,10 @@
             "yesod": 0.1958,
             "tirutz": 0.0197,
             "avodah": 0.0039
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-vayeshev-5678-03-s02-01"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -450,7 +458,11 @@
             "tirutz": 0.0488,
             "avodah": 0.0087
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vag-vayeshev-5678-01-26-077",
+            "cit-vayeshev-5678-01-s26-02"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -514,7 +526,20 @@
             "tirutz": 0.1094,
             "avodah": 0.0163
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-vayeshev-5678-03-01",
+            "par-vayeshev-5678-03-02"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s26-03",
+            "cit-mem-vayeshev-5678-03-s02-02",
+            "cit-mem-vayeshev-5678-03-s02-03",
+            "cit-vayeshev-5678-01-s26-04"
+          ],
+          "sugya_dossier_ids": [
+            "dos-18c98cf05c"
+          ]
         },
         {
           "step_id": "p2-m5",
@@ -546,7 +571,10 @@
             "tirutz": 0.1874,
             "avodah": 0.0191
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s26-05"
+          ]
         }
       ]
     },
@@ -769,7 +797,10 @@
             "tirutz": 0.4069,
             "avodah": 0.0308
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vag-vayeshev-5678-01-27-079"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -801,7 +832,12 @@
             "tirutz": 0.8326,
             "avodah": 0.0547
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayeshev-5678-03-s03-01",
+            "cit-vayeshev-5678-01-s27-01",
+            "cit-vc-vayeshev-5678-03-s03-01"
+          ]
         },
         {
           "step_id": "p3-m3",
@@ -833,7 +869,10 @@
             "tirutz": 0.7303,
             "avodah": 0.1189
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s27-02"
+          ]
         },
         {
           "step_id": "p3-m4",
@@ -865,7 +904,21 @@
             "tirutz": 0.7416,
             "avodah": 0.1542
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s27-03"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5678-03-s03-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (קליפה)",
+          "explanation_he": "שכבה חיצונית המסתירה את האור האלוקי או מעכבת את גילויו; יש קליפות טמאות גמורות ויש 'קליפת נוגה' הניתנת לזיכוך והעלאה.",
+          "root_ref": "Tanya, Likutei Amarim 6",
+          "root_display_he": "תניא ליקוטי אמרים פרק ו",
+          "musag_id": "kelipah"
         }
       ]
     }
@@ -1498,7 +1551,8 @@
       ],
       "angle_id": "ang-d6759e6b",
       "angle_label_he": "תמיהת האחים על חלום מלכות יוסף למרות מעלתו וחכמתו",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "אֹת֔וֹ עַל־חֲלֹמֹתָ֖יו וְעַל־דְּבָרָֽיו׃"
     },
     {
       "citation_id": "cit-vag-vayeshev-5678-01-27-079",
@@ -1900,7 +1954,15 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_12",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_12",
-      "guiding_question_he": "כיצד בוחן השם משמואל בפרשת וישב תר\"פ את טעותו של יוסף שגרמה לאחיו לדונו כרודף, לעומת דגש מאמרנו על חשד השבטים?"
+      "guiding_question_he": "כיצד בוחן השם משמואל בפרשת וישב תר\"פ את טעותו של יוסף שגרמה לאחיו לדונו כרודף, לעומת דגש מאמרנו על חשד השבטים?",
+      "scope": "maamar",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p2-m4"
+      ],
+      "sugya_dossier_id": "dos-18c98cf05c"
     },
     {
       "parallel_id": "par-vayeshev-5678-03-02",
@@ -1936,8 +1998,47 @@
       "source_license_url": "https://www.sefaria.org/Megalleh_Amukkot_on_Parashat_VaEtchanan_252.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Megalleh_Amukkot_on_Parashat_VaEtchanan_252.1",
-      "one_line_note_he": "עיין במגלה עמוקות ואתחנן רנב בפירוש שנאת האחים את יוסף שראו בו את ירבעם לעומת ואביו שמר את הדבר."
+      "one_line_note_he": "עיין במגלה עמוקות ואתחנן רנב בפירוש שנאת האחים את יוסף שראו בו את ירבעם לעומת ואביו שמר את הדבר.",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "kabbalah_zohar_lurianic",
+      "blueprint_step_ids": [
+        "p2-m4"
+      ],
+      "sugya_dossier_id": "dos-18c98cf05c"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5678-03-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "ונראה דהנה יש לדקדק מה",
+      "title_he": "חשד האחים שיוסף התגאה כעשו ופגם ביסוד במקום להשלים תיקונו",
+      "synthesis_he": "מגלה עמוקות על פרשת ואתחנן רנ״ב:א׳: עיין במגלה עמוקות ואתחנן רנב בפירוש שנאת האחים את יוסף שראו בו את ירבעם לעומת ואביו שמר את הדבר · שם משמואל, וישב תר\"פ: בפרשת וישב פרק יב פונה השם משמואל לשאול מהצד של יוסף עצמו כיצד אירע לצדיק כמותו להיטעות ולהביא",
+      "steps": [
+        {
+          "stratum": "kabbalah_zohar_lurianic",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "מגלה עמוקות על פרשת ואתחנן רנ״ב:א׳",
+          "sefaria_ref": "Megalleh Amukkot on Parashat VaEtchanan 252:1",
+          "source_url": "https://www.sefaria.org/Megalleh_Amukkot_on_Parashat_VaEtchanan_252.1",
+          "excerpt_he": "...והשיב לו הקב\"ה רב לך, ר\"ל הערב רב שלך וקלקלת המרכבה, כי הערב רב שמטו שור שבמרכבה (שמו\"ר פמ\"ב ה'), ובזה הבאת המרכבה טמאה לעולם, לכן אל תוסף דבר אלי עוד",
+          "note_he": "עיין במגלה עמוקות ואתחנן רנב בפירוש שנאת האחים את יוסף שראו בו את ירבעם לעומת ואביו שמר את הדבר."
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "שם משמואל, וישב תר\"פ",
+          "sefaria_ref": "Shem MiShmuel, Vayeshev 12",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayeshev_12",
+          "excerpt_he": "...מהם השמירה שלרגלי חסידיו, ושוב הי' אפשר להם לטעות ולחשוב את יוסף לרודף עד שעשו מה שעשו: ובדוגמתם ז\"ל נמי ביוסף שמחמת גודל קדושתו לא הי' אפשר לתפוס בו",
+          "note_he": "בפרשת וישב פרק יב פונה השם משמואל לשאול מהצד של יוסף עצמו כיצד אירע לצדיק כמותו להיטעות ולהביא דיבת אחיו במקום להוכיחם תחילה במישור, ובכך נגזר על האחים לטעות ולחשבו כרודף"
+        }
+      ],
+      "sugya_dossier_id": "dos-18c98cf05c",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת וישב תרע\"ט אות א׳"
+    }
+  ]
 }

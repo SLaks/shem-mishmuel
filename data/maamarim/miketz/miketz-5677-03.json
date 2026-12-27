@@ -358,7 +358,11 @@
             "yesod": 0.0741,
             "tirutz": 0.0691,
             "avodah": 0.016
-          }
+          },
+          "linked_citation_ids": [
+            "cit-miketz-5677-03-01",
+            "cit-vc-miketz-5677-03-s01-01"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -390,7 +394,22 @@
             "tirutz": 0.1319,
             "avodah": 0.0144
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-miketz-5677-03-01",
+            "par-miketz-5677-03-02",
+            "par-miketz-5677-03-03",
+            "par-miketz-5677-03-04",
+            "par-miketz-5677-03-05"
+          ],
+          "linked_citation_ids": [
+            "cit-cue-miketz-5677-03-s01-191",
+            "cit-miketz-5677-03-07",
+            "cit-cue-miketz-5677-03-s01-193"
+          ],
+          "sugya_dossier_ids": [
+            "dos-14e61506b6"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -422,7 +441,13 @@
             "tirutz": 0.5918,
             "avodah": 0.0124
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-cue-miketz-5677-03-s01-194",
+            "cit-mem-miketz-5677-03-s01-01",
+            "cit-cue-miketz-5677-03-s01-195",
+            "cit-cue-miketz-5677-03-s01-196"
+          ]
         },
         {
           "step_id": "p1-m4",
@@ -450,11 +475,15 @@
             "opening": 0.0005,
             "kushya": 0.0166,
             "mashal": 0.0295,
-            "yesod": 0.1921,
+            "yesod": 0.192,
             "tirutz": 0.7355,
             "avodah": 0.0258
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-allusion-a9f251c5",
+            "cit-miketz-5677-03-10"
+          ]
         },
         {
           "step_id": "p1-m5",
@@ -483,10 +512,30 @@
             "kushya": 0.018,
             "mashal": 0.0146,
             "yesod": 0.0405,
-            "tirutz": 0.6891,
-            "avodah": 0.2359
+            "tirutz": 0.689,
+            "avodah": 0.236
           },
           "resolves_step_id": "p1-m1"
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5677-03-s01-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (דעת)",
+          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
+          "root_ref": "Tanya, Likutei Amarim 3",
+          "root_display_he": "תניא ליקוטי אמרים פרק ג",
+          "musag_id": "daat"
+        },
+        {
+          "note_id": "bn-miketz-5677-03-s01-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (כוונה)",
+          "explanation_he": "כיוון הלב והדעת במצוה או בתפילה אל תכליתה האמיתית — עמידה נוכחת לפני ה׳ ולא עשייה מכנית.",
+          "root_ref": "Rosh Hashanah 28a",
+          "root_display_he": "ראש השנה כח ע״א",
+          "musag_id": "kavanah"
         }
       ]
     }
@@ -1179,7 +1228,14 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_6.6",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_6.6",
-      "guiding_question_he": "כיצד מסביר השפת אמת בשם חידושי הרי״ם את הכשרת הפתילות והשמנים הפסולים בשבת דווקא להדלקת נר חנוכה?"
+      "guiding_question_he": "כיצד מסביר השפת אמת בשם חידושי הרי״ם את הכשרת הפתילות והשמנים הפסולים בשבת דווקא להדלקת נר חנוכה?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ],
+      "sugya_dossier_id": "dos-14e61506b6"
     },
     {
       "parallel_id": "par-miketz-5677-03-02",
@@ -1217,7 +1273,14 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Otzaria Library (via Dicta Library)",
       "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%A9%D7%95%D7%AA/%D7%90%D7%97%D7%A8%D7%95%D7%A0%D7%99%D7%9D/%D7%90%D7%91%D7%A0%D7%99%20%D7%A0%D7%96%D7%A8/%D7%90%D7%91%D7%A0%D7%99%20%D7%A0%D7%96%D7%A8%20%D7%90%D7%95%D7%A8%D7%97%20%D7%97%D7%99%D7%99%D7%9D.txt",
-      "one_line_note_he": "באבני נזר נדונה סוגיית פתילות ושמנים לאור הכלל שהדלקה עושה מצווה, וממילא אין חשש פשיעה שמא לא יתקן את הנר"
+      "one_line_note_he": "באבני נזר נדונה סוגיית פתילות ושמנים לאור הכלל שהדלקה עושה מצווה, וממילא אין חשש פשיעה שמא לא יתקן את הנר",
+      "scope": "segment",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ],
+      "sugya_dossier_id": "dos-14e61506b6"
     },
     {
       "parallel_id": "par-miketz-5677-03-03",
@@ -1257,7 +1320,15 @@
       "shared_anchors": [
         "Shabbat 21b:1"
       ],
-      "guiding_question_he": "איזה אור מיוחד מתגלה בנרות חנוכה המאפשר להדליק אפילו בשמנים ופתילות שאין מדליקים בהם בשבת?"
+      "guiding_question_he": "איזה אור מיוחד מתגלה בנרות חנוכה המאפשר להדליק אפילו בשמנים ופתילות שאין מדליקים בהם בשבת?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Shabbat 21b:1",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ],
+      "sugya_dossier_id": "dos-14e61506b6"
     },
     {
       "parallel_id": "par-miketz-5677-03-04",
@@ -1297,7 +1368,15 @@
       "shared_anchors": [
         "Bamidbar Rabbah 15:6"
       ],
-      "one_line_note_he": "דרשת במדבר רבה והרמב״ן בבאר מים חיים על נחמת אהרן בהדלקת הנרות הנוהגת לדורות בחנוכה"
+      "one_line_note_he": "דרשת במדבר רבה והרמב״ן בבאר מים חיים על נחמת אהרן בהדלקת הנרות הנוהגת לדורות בחנוכה",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Bamidbar Rabbah 15:6",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ],
+      "sugya_dossier_id": "dos-14e61506b6"
     },
     {
       "parallel_id": "par-miketz-5677-03-05",
@@ -1337,7 +1416,16 @@
       "shared_anchors": [
         "Rashi on Exodus 35:27:1"
       ],
-      "one_line_note_he": "השלמת עבודת הציבור על ידי נשיאי הדור וראשיו בשם משמואל לפרשת ויקהל"
+      "one_line_note_he": "השלמת עבודת הציבור על ידי נשיאי הדור וראשיו בשם משמואל לפרשת ויקהל",
+      "scope": "segment",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "wwi_refugee_lodz",
+      "canonical_source_ref": "Rashi on Exodus 35:27:1",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ],
+      "sugya_dossier_id": "dos-14e61506b6"
     }
   ],
   "theme_memberships": [],
@@ -1354,6 +1442,65 @@
           "anchor_text_he": "מדליקין בהן בחנוכה"
         }
       ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5677-03-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "פתילות ושמנים שאמרו חכמים אין",
+      "title_he": "ביאור היתר פתילות ושמנים בחנוכה מתוך חילוק מנורת אהרן ונר היחיד",
+      "synthesis_he": "תפארת שלמה, על הזמנים ומועדים, לשבת חנוכה ט׳: בתפארת שלמה מבואר שהחכמים המשיכו בנרות חנוכה את האור הראשון הגנוז לצדיקים, ולכן לילה כיום יאיר · באר מים חיים, במדבר ח׳:ב׳:ט״ו: דרשת במדבר רבה והרמב״ן בבאר מים חיים על נחמת אהרן בהדלקת הנרות הנוהגת לדורות בחנוכה · שפת אמת, בראשית, לחנוכה תרל\"ו: השפת אמת מפרש כי נרות חנוכה הם תורה שבעל פה שישראל זכו בה במעשיהם, ולכן אף נפשות שקשה להן · אבני נזר, יג: באבני נזר נדונה סוגיית פתילות ושמנים לאור הכלל שהדלקה עושה מצווה, וממילא אין חשש פשיעה שמא לא",
+      "steps": [
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "תפארת שלמה, על הזמנים ומועדים, לשבת חנוכה ט׳",
+          "sefaria_ref": "Tiferet Shlomo, on Festivals, Shabbat Chanukah 9",
+          "source_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Festivals,_Shabbat_Chanukah_9",
+          "excerpt_he": "...וגם בחנוכה כתיב קבעו שמונת ימי חנוכה שיהי' בקביעות יום כמ\"ש גנזו לצדיקים לע\"ל שבכל דור ודור ולהם לילה כיום יאיר אבל הרשעים בחשך ידמו. והאור הזה שופע",
+          "note_he": "בתפארת שלמה מבואר שהחכמים המשיכו בנרות חנוכה את האור הראשון הגנוז לצדיקים, ולכן לילה כיום יאיר בכל מצב."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "באר מים חיים, במדבר ח׳:ב׳:ט״ו",
+          "sefaria_ref": "Be'er Mayim Chaim, Numbers 8:2:15",
+          "source_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Numbers_8.2.15",
+          "excerpt_he": "ראיתי לבאר כאן מאמר חז\"ל פלאי (במדבר רבה ט\"ו, ו') הנאמר על פסוק הזה וזה לשונו: דבר אל אהרן וגו' בהעלותך את הנרות וגו' זה שאמר הכתוב (תהלים ל\"ד, י') יראו את",
+          "note_he": "דרשת במדבר רבה והרמב״ן בבאר מים חיים על נחמת אהרן בהדלקת הנרות הנוהגת לדורות בחנוכה"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, לחנוכה תרל\"ו",
+          "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 6:6",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_6.6",
+          "excerpt_he": "...והם עדות שהקב\"ה בחר בישראל ויש לו התקרבות אליהם שהרי מסר לנו מעדות שלו וזהו שם מועד מלשון עדות כמ\"ש במ\"א. וחנוכה ופורים הם מועדות שזכו להם בנ\"י במעשיהן",
+          "note_he": "השפת אמת מפרש כי נרות חנוכה הם תורה שבעל פה שישראל זכו בה במעשיהם, ולכן אף נפשות שקשה להן העלייה בשבת מוצאות תיקון בחנוכה."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "אבני נזר, יג",
+          "sefaria_ref": "Otzaria:אבני נזר אורח חיים#4520",
+          "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%A9%D7%95%D7%AA/%D7%90%D7%97%D7%A8%D7%95%D7%A0%D7%99%D7%9D/%D7%90%D7%91%D7%A0%D7%99%20%D7%A0%D7%96%D7%A8/%D7%90%D7%91%D7%A0%D7%99%20%D7%A0%D7%96%D7%A8%20%D7%90%D7%95%D7%A8%D7%97%20%D7%97%D7%99%D7%99%D7%9D.txt",
+          "excerpt_he": "יא מעתה מיושב קושיית התוס' דבשבת דאינו מחויב ואסור לו אחר כך להדליקה שוב לאו כמאן דכביי' בידים דמי. ואי משום קצת מצוה דהדלקה שלא יוכל להדליקה משום קצת מצוה",
+          "note_he": "באבני נזר נדונה סוגיית פתילות ושמנים לאור הכלל שהדלקה עושה מצווה, וממילא אין חשש פשיעה שמא לא יתקן את הנר"
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, ויקהל תר\"ע",
+          "sefaria_ref": "Shem MiShmuel, Vayakhel 1:5",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayakhel_1.5",
+          "excerpt_he": "ברש\"י והנשיאים הביאו א\"ר נתן מה ראו נשיאים להתנדב בחנוכת המזבח תחילה ובמלאכת המשכן לא התנדבו תחילה, אלא כך אמרו נשיאים יתנדבו ציבור מה שמתנדבים ומה שמחסרין",
+          "note_he": "השלמת עבודת הציבור על ידי נשיאי הדור וראשיו בשם משמואל לפרשת ויקהל"
+        }
+      ],
+      "sugya_dossier_id": "dos-14e61506b6",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: חנוכה תרפ\"ג אות ב׳"
     }
   ]
 }

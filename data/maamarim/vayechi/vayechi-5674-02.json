@@ -248,7 +248,25 @@
             "yesod": 0.1112,
             "tirutz": 0.0973,
             "avodah": 0.0219
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5674-02-01",
+            "par-vayechi-5674-02-02",
+            "par-vayechi-5674-02-03",
+            "par-vayechi-5674-02-05"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5674-02-01",
+            "cit-vayechi-5674-02-02",
+            "cit-vayechi-5674-02-03",
+            "cit-mem-vayechi-5674-02-s01-03",
+            "cit-vayechi-5674-02-05",
+            "cit-iv-vayechi-5674-02-s01-01",
+            "cit-mem-vayechi-5674-02-s01-01"
+          ],
+          "sugya_dossier_ids": [
+            "dos-cb3a40361b"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -287,7 +305,20 @@
             ],
             "checksum_3cons": "למה"
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-vayechi-5674-02-04"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5674-02-s01-02",
+            "cit-vayechi-5674-02-06",
+            "cit-cue-vayechi-5674-02-s01-117",
+            "cit-cue-vayechi-5674-02-s01-118",
+            "cit-vc-vayechi-5674-02-s01-01"
+          ],
+          "sugya_dossier_ids": [
+            "dos-cb3a40361b"
+          ]
         }
       ]
     }
@@ -1073,7 +1104,16 @@
         "Rashi on Genesis 48:8:1"
       ],
       "one_line_note_he": "בשם משמואל ויחי תרפ״ב שואל כיון שגוף הסיבה לסילוק השכינה לא נשתנה, מדוע הועילה בקשת יוסף בלא שיחזיר את הרשעים העתידיים למוטב כדרך משה ושמואל.",
-      "target_maamar_id": "vayechi-5682-02"
+      "target_maamar_id": "vayechi-5682-02",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "canonical_source_ref": "Genesis 48:8",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-cb3a40361b"
     },
     {
       "parallel_id": "par-vayechi-5674-02-02",
@@ -1113,7 +1153,15 @@
         "Genesis 48:8",
         "Rashi on Genesis 48:8:1"
       ],
-      "guiding_question_he": "מדוע נסתלקה השכינה דווקא בברכת אפרים ומנשה ולא כשבירך יעקב את יהודה ושאר השבטים?"
+      "guiding_question_he": "מדוע נסתלקה השכינה דווקא בברכת אפרים ומנשה ולא כשבירך יעקב את יהודה ושאר השבטים?",
+      "scope": "source",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Genesis 48:8",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-cb3a40361b"
     },
     {
       "parallel_id": "par-vayechi-5674-02-03",
@@ -1152,7 +1200,15 @@
       "shared_anchors": [
         "Genesis 48:8"
       ],
-      "guiding_question_he": "איזה פתרון מציע בעלי ברית אברם לשאלת הברכה למרות הגזרה העתידית על יוצאי חלציהם?"
+      "guiding_question_he": "איזה פתרון מציע בעלי ברית אברם לשאלת הברכה למרות הגזרה העתידית על יוצאי חלציהם?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Genesis 48:8",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-cb3a40361b"
     },
     {
       "parallel_id": "par-vayechi-5674-02-04",
@@ -1192,7 +1248,15 @@
       "shared_anchors": [
         "Genesis 48:8"
       ],
-      "one_line_note_he": "עומק בבית אהרן על קישור השורש על ידי יוסף לחכמה עליונה שאין בה שמאל ופגם"
+      "one_line_note_he": "עומק בבית אהרן על קישור השורש על ידי יוסף לחכמה עליונה שאין בה שמאל ופגם",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Genesis 48:8",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ],
+      "sugya_dossier_id": "dos-cb3a40361b"
     },
     {
       "parallel_id": "par-vayechi-5674-02-05",
@@ -1231,8 +1295,75 @@
       "shared_anchors": [
         "Genesis 48:8"
       ],
-      "one_line_note_he": "דיוק בעוד יוסף חי בסדר האותיות של מי אלה לעומת שם אלהים כביטוי לחסד ודין"
+      "one_line_note_he": "דיוק בעוד יוסף חי בסדר האותיות של מי אלה לעומת שם אלהים כביטוי לחסד ודין",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Genesis 48:8",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-cb3a40361b"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayechi-5674-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "וירא ישראל את בני יוסף",
+      "title_he": "חזרת השכינה ליעקב לאחר שהבדיל והגביה את שורש השבטים",
+      "synthesis_he": "ברטנורא על התורה, בראשית מ״ח:ח׳:א׳: בפירוש הברטנורא על התורה מוסבר כי בשאר השבטים שהיו בני יעקב ממש הגינה זכותו עליהם, מה שאין כן · בעלי ברית אברם, ויחי ד׳: בבעלי ברית אברם מבואר כי מאחר שבהווה הם צדיקים ואין אדם נידון אלא לשעה, בירכם יעקב בצירוף זכות · בית אהרן, בראשית, ויחי ז׳: עומק בבית אהרן על קישור השורש על ידי יוסף לחכמה עליונה שאין בה שמאל ופגם · עוד יוסף חי; דרשות כ׳: דיוק בעוד יוסף חי בסדר האותיות של מי אלה לעומת שם אלהים כביטוי לחסד ודין",
+      "steps": [
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "ברטנורא על התורה, בראשית מ״ח:ח׳:א׳",
+          "sefaria_ref": "Bartenura on Torah, Genesis 48:8:1",
+          "source_url": "https://www.sefaria.org/Bartenura_on_Torah%2C_Genesis_48.8.1",
+          "excerpt_he": "...י\"ל דמשום דכתי' וירא ישראל ובסמוך כתי' לא יוכל לראות וקשין קראי אהדדי משום הכי הוצרך רש\"י להוציא מלת וירא ממשמעה ולפרש אותה לשון בזיון כמו אל תראוני",
+          "note_he": "בפירוש הברטנורא על התורה מוסבר כי בשאר השבטים שהיו בני יעקב ממש הגינה זכותו עליהם, מה שאין כן בנכדיו אפרים ומנשה שבהם נסתלקה השכינה בראיית הרשעים."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "בעלי ברית אברם, ויחי ד׳",
+          "sefaria_ref": "Ba'alei Brit Avram, Vayechi 4",
+          "source_url": "https://www.sefaria.org/Ba%27alei_Brit_Avram%2C_Vayechi_4",
+          "excerpt_he": "...אכן הגזרה היא לעתיד כי כעת בקדושתן הם עומדים. לזה השיב יעקב קחם נא אלי ואברכם. מאחר כי כעת הם צדיקים אין אדם נידון אלא לשעה. ובזה ידוייק מלת נא היטב",
+          "note_he": "בבעלי ברית אברם מבואר כי מאחר שבהווה הם צדיקים ואין אדם נידון אלא לשעה, בירכם יעקב בצירוף זכות אבותיו בתקווה שבאמצעות הברכה תיחתך הגזרה העתידית."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "בית אהרן, בראשית, ויחי ז׳",
+          "sefaria_ref": "Beit Aharon, Teachings on Torah and Holidays, R' Aharon (the Second) of Karlin, Genesis, Vayechi 7",
+          "source_url": "https://www.sefaria.org/Beit_Aharon%2C_Teachings_on_Torah_and_Holidays%2C_R%27_Aharon_%28the_Second%29_of_Karlin%2C_Genesis%2C_Vayechi_7",
+          "excerpt_he": "...אשר לזה כתיב מקודם אלה תולדות יעקב יוסף כמו שדברנו כל מקום שנאמר אלה כו'. וכעת קישר כל העולמות למעלה עד מקום שאין שם שמאל כלל רק ימין לבד. לכך כתיב שיכל",
+          "note_he": "עומק בבית אהרן על קישור השורש על ידי יוסף לחכמה עליונה שאין בה שמאל ופגם"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עוד יוסף חי; דרשות כ׳",
+          "sefaria_ref": "Od Yosef Chai; Derashot, Vayechi 20",
+          "source_url": "https://www.sefaria.org/Od_Yosef_Chai%3B_Derashot%2C_Vayechi_20",
+          "excerpt_he": "והנה ידוע כי יצחק אע\"ה בירך את יעקב בשם אלהים, דכתיב ויתן לך האלהים מטל השמים, ולכן גם יעקב אע\"ה בא לברך את מנשה ואפרים בשם אלהים ובעת שהתחיל לכוין בו כדי",
+          "note_he": "דיוק בעוד יוסף חי בסדר האותיות של מי אלה לעומת שם אלהים כביטוי לחסד ודין"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, ויחי תרפ\"ב",
+          "sefaria_ref": "Shem MiShmuel, Vayechi 12:5",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayechi_12.5",
+          "excerpt_he": "וירא ישראל את בני יוסף ויאמר מי אלה [ברש\"י ביקש לברכם ונסתלקה שכינה ממנו לפי שעתיד ירבעם ואחאב לצאת מאפרים ויהוא ובניו ממנשה] ויאמר יוסף בני הם אשר נתן לי",
+          "note_he": "בשם משמואל ויחי תרפ״ב שואל כיון שגוף הסיבה לסילוק השכינה לא נשתנה, מדוע הועילה בקשת יוסף בלא שיחזיר את הרשעים העתידיים למוטב כדרך משה ושמואל."
+        }
+      ],
+      "sugya_dossier_id": "dos-cb3a40361b",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת ויחי תרע\"ב אות א׳"
+    }
+  ]
 }

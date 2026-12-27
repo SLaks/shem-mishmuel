@@ -216,7 +216,19 @@
             "yesod": 0.4586,
             "tirutz": 0.074,
             "avodah": 0.045
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vaeschanan-5677-04-01",
+            "par-vaeschanan-5677-04-02"
+          ],
+          "linked_citation_ids": [
+            "cit-vaeschanan-5677-04-01",
+            "cit-vaeschanan-5677-04-04",
+            "cit-cue-vaeschanan-5677-04-s01-075"
+          ],
+          "sugya_dossier_ids": [
+            "dos-cc996fc2e8"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -247,7 +259,12 @@
             "yesod": 0.2064,
             "tirutz": 0.528,
             "avodah": 0.0666
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vaeschanan-5677-04-03",
+            "cit-cue-vaeschanan-5677-04-s01-076",
+            "cit-mem-vaeschanan-5677-04-s01-01"
+          ]
         }
       ]
     }
@@ -477,7 +494,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "קוצר רוח וחוסר חזון בגלות",
           "one_line_note_he": "קונטרס חיבה יתירה מבאר שקוצר רוח הוא חוסר יכולת לשמוע את חזון הגאולה מתוך צרת ההווה",
-          "excerpt_he": "מקצר רוח ומעבדה קשה. משה אמר להם והוצאתי וגו' והצלתי וגו' וגאלתי וגו' כנגד צרתם בהוה אבל גם ולקחתי אתכם לי לעם וגו' והבאתי אתכם אל הארץ וגו' שדיבר על החזון לעתיד, ולכן ולא שמעו אל משה מקצר רוח שהיו חסרי חזון, כמו במיכה (ב) הקצר רוח ה' האם אלה מעלליו בלבד להענישם הלא דברי ייטיבו בעתיד עם הישר הולך, ואינו קוצר נפש שפרושו"
+          "excerpt_he": "מקצר רוח ומעבדה קשה. משה אמר להם והוצאתי וגו' והצלתי וגו' וגאלתי וגו' כנגד צרתם בהוה אבל גם ולקחתי אתכם לי לעם וגו' והבאתי אתכם אל הארץ וגו' שדיבר על החזון לעתיד, ולכן ולא שמעו אל משה מקצר רוח שהיו חסרי חזון, כמו במיכה (ב) הקצר רוח ה' האם אלה מעלליו בלבד להענישם הלא דברי ייטיבו בעתיד עם הישר הולך, ואינו קוצר נפש שפרושו",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -625,7 +643,15 @@
       "shared_anchors": [
         "Isaiah 40:2"
       ],
-      "one_line_note_he": "באגרא דכלה מבואר שבזמן הגלות הדברים סתומים בלב בלי דיבור, ורק בקיום דברו על לב ירושלים נפתח החיבור מן הלב אל הדיבור ומתקבלת הנחמה."
+      "one_line_note_he": "באגרא דכלה מבואר שבזמן הגלות הדברים סתומים בלב בלי דיבור, ורק בקיום דברו על לב ירושלים נפתח החיבור מן הלב אל הדיבור ומתקבלת הנחמה.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Isaiah 40:2",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-cc996fc2e8"
     },
     {
       "parallel_id": "par-vaeschanan-5677-04-02",
@@ -664,8 +690,66 @@
       "shared_anchors": [
         "Isaiah 40:2"
       ],
-      "one_line_note_he": "המהר״ל בנצח ישראל מבאר שהכפילות בחטא ובנחמה נובעת ממעלת צורתם הנבדלת של ישראל, ולכן נחמתם היא נחמה אלוקית שלמעלה מן הטבע."
+      "one_line_note_he": "המהר״ל בנצח ישראל מבאר שהכפילות בחטא ובנחמה נובעת ממעלת צורתם הנבדלת של ישראל, ולכן נחמתם היא נחמה אלוקית שלמעלה מן הטבע.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "canonical_source_ref": "Isaiah 40:2",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-cc996fc2e8"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vaeschanan-5677-04-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "דברו על לב ירושלים וקראו",
+      "title_he": "התעלות ישראל לקראת הדיבור כהכשר לקבלת הנחמה בכפליים",
+      "synthesis_he": "שמות ו׳:ט׳: התעלות ישראל לקראת הדיבור כהכשר לקבלת הנחמה בכפליים · קונטרס חיבה יתירה ו׳:ט׳:א׳: קונטרס חיבה יתירה מבאר שקוצר רוח הוא חוסר יכולת לשמוע את חזון הגאולה מתוך צרת ההווה · נצח ישראל מ״ט:ז׳: המהר״ל בנצח ישראל מבאר שהכפילות בחטא ובנחמה נובעת ממעלת צורתם הנבדלת של ישראל, ולכן נחמתם היא · אגרא דכלה, בשלח נ׳: באגרא דכלה מבואר שבזמן הגלות הדברים סתומים בלב בלי דיבור, ורק בקיום דברו על לב ירושלים נפתח",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "שמות ו׳:ט׳",
+          "sefaria_ref": "Exodus 6:9",
+          "source_url": "https://www.sefaria.org/Exodus_6.9",
+          "excerpt_he": "וַיְדַבֵּ֥ר מֹשֶׁ֛ה כֵּ֖ן אֶל־בְּנֵ֣י יִשְׂרָאֵ֑ל וְלֹ֤א שָֽׁמְעוּ֙ אֶל־מֹשֶׁ֔ה מִקֹּ֣צֶר ר֔וּחַ וּמֵעֲבֹדָ֖ה קָשָֽׁה׃ {פ}",
+          "note_he": "התעלות ישראל לקראת הדיבור כהכשר לקבלת הנחמה בכפליים"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "קונטרס חיבה יתירה ו׳:ט׳:א׳",
+          "sefaria_ref": "Chibbah Yeteirah on Torah, Exodus 6:9:1",
+          "source_url": "https://www.sefaria.org/Chibbah_Yeteirah_on_Torah%2C_Exodus_6.9.1",
+          "excerpt_he": "מקצר רוח ומעבדה קשה. משה אמר להם והוצאתי וגו' והצלתי וגו' וגאלתי וגו' כנגד צרתם בהוה אבל גם ולקחתי אתכם לי לעם וגו' והבאתי אתכם אל הארץ וגו'",
+          "note_he": "קונטרס חיבה יתירה מבאר שקוצר רוח הוא חוסר יכולת לשמוע את חזון הגאולה מתוך צרת ההווה"
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "נצח ישראל מ״ט:ז׳",
+          "sefaria_ref": "Netzach Yisrael 49:7",
+          "source_url": "https://www.sefaria.org/Netzach_Yisrael_49.7",
+          "excerpt_he": "...אבל ישראל בעצמם יש להם מעלת הצורה, ולכך חטאם בכפל מצד הצורה, שהיא שנית על מדריגת החומר. ולקו בכפלים, פירוש, כשם שחטא שלהם אינו לפי מעלת צורתם הנבדלת",
+          "note_he": "המהר״ל בנצח ישראל מבאר שהכפילות בחטא ובנחמה נובעת ממעלת צורתם הנבדלת של ישראל, ולכן נחמתם היא נחמה אלוקית שלמעלה מן הטבע."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "אגרא דכלה, בשלח נ׳",
+          "sefaria_ref": "Agra DeKala, Beshalach 50",
+          "source_url": "https://www.sefaria.org/Agra_DeKala%2C_Beshalach_50",
+          "excerpt_he": "...כביכול \"כרחל לפני גוזזיה נאלמה (ישעיה נג ז), סוד נאלמתי דומיה (תהלים לט ג), על כן אין חזון נפרץ ומופסקת הנבואה, והדברים הסתומים בלב אינם יוצאים אל",
+          "note_he": "באגרא דכלה מבואר שבזמן הגלות הדברים סתומים בלב בלי דיבור, ורק בקיום דברו על לב ירושלים נפתח החיבור מן הלב אל הדיבור ומתקבלת הנחמה."
+        }
+      ],
+      "sugya_dossier_id": "dos-cc996fc2e8",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת ואתחנן תר\"ע אות א׳"
+    }
+  ]
 }

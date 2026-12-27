@@ -279,13 +279,24 @@
             "checksum_3cons": "מזו"
           },
           "role_marginals": {
-            "opening": 0.2113,
-            "kushya": 0.447,
-            "mashal": 0.0624,
-            "yesod": 0.1372,
-            "tirutz": 0.1109,
-            "avodah": 0.0311
-          }
+            "opening": 0.2118,
+            "kushya": 0.4457,
+            "mashal": 0.0626,
+            "yesod": 0.1375,
+            "tirutz": 0.1112,
+            "avodah": 0.0312
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5673-07-01",
+            "par-chanukah-5673-09-03",
+            "par-chanukah-5673-09-04"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5673-07-s02-01",
+            "cit-chanukah-5673-07-s02-02",
+            "cit-chanukah-5673-07-s02-03",
+            "cit-chanukah-5673-07-s02-04"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -310,14 +321,21 @@
             "checksum_3cons": "אךה"
           },
           "role_marginals": {
-            "opening": 0.0045,
-            "kushya": 0.3133,
+            "opening": 0.0046,
+            "kushya": 0.3135,
             "mashal": 0.1025,
-            "yesod": 0.4266,
-            "tirutz": 0.1298,
-            "avodah": 0.0232
+            "yesod": 0.4264,
+            "tirutz": 0.1299,
+            "avodah": 0.0233
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-cue-chanukah-5673-09-s02-017",
+            "cit-chanukah-5673-07-s02-06"
+          ],
+          "linked_self_ref_ids": [
+            "sref-chanukah-5673-09-s02-det01"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -345,8 +363,8 @@
             "opening": 0.0023,
             "kushya": 0.0342,
             "mashal": 0.0635,
-            "yesod": 0.3631,
-            "tirutz": 0.5205,
+            "yesod": 0.3632,
+            "tirutz": 0.5204,
             "avodah": 0.0165
           },
           "resolves_step_id": "p2-m1"
@@ -414,6 +432,26 @@
             "avodah": 0.1454
           },
           "resolves_step_id": "p2-m1"
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5673-09-s02-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "נודע (קליפה)",
+          "explanation_he": "שכבה חיצונית המסתירה את האור האלוקי או מעכבת את גילויו; יש קליפות טמאות גמורות ויש 'קליפת נוגה' הניתנת לזיכוך והעלאה.",
+          "root_ref": "Tanya, Likutei Amarim 6",
+          "root_display_he": "תניא ליקוטי אמרים פרק ו",
+          "musag_id": "kelipah"
+        },
+        {
+          "note_id": "bn-chanukah-5673-09-s02-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "נודע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
         }
       ]
     }
@@ -835,7 +873,13 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_1.6",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_1.6",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5673-09-03",
@@ -872,7 +916,13 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_26.7",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_26.7",
-      "guiding_question_he": "במה שונה ביאורו של השפת אמת לנר חנוכה בשמאל מצד מידת הקנאה לנקום מן האויב, מהסבר השם משמואל מצד שמאל הדוחה את קליפת הגאווה?"
+      "guiding_question_he": "במה שונה ביאורו של השפת אמת לנר חנוכה בשמאל מצד מידת הקנאה לנקום מן האויב, מהסבר השם משמואל מצד שמאל הדוחה את קליפת הגאווה?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5673-09-04",
@@ -910,7 +960,14 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_5.1-11",
       "guiding_question_he": "איזה פירוש נוסף מציע השם משמואל בפרשת מקץ למיקומו של נר חנוכה בשמאל הכניסה, וכיצד שני ההסברים מאירים זה את זה?",
-      "target_maamar_id": "miketz-5674-01"
+      "target_maamar_id": "miketz-5674-01",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
   "theme_memberships": [
@@ -953,6 +1010,45 @@
       "confidence": 0.85,
       "target_maamar_id": "chanukah-5672-05",
       "target_seg_index": 2
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5673-09-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "מזוזה בימין ונר חנוכה בשמאל,",
+      "title_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה",
+      "synthesis_he": "שפת אמת, בראשית, לחנוכה תרל\"א: ה'שפת אמת' מבאר שמזוזה בימין מכוונת לעיקר חיות הקדושה ('אורך ימים בימינה'), ואילו נר חנוכה · שפת אמת, בראשית, לחנוכה תרנ\"ח: השפת אמת מפרש את הזוג מזוזה בימין ונר חנוכה בשמאל על פי הפסוק עזה כמות אהבה וקשה כשאול קנאה · שם משמואל, מקץ תרע\"ד: בפרשת מקץ מבאר השם משמואל שמצוות נר חנוכה היא פרסום הנס והתפשטות הקדושה מרשות היחיד אל רשות",
+      "steps": [
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, לחנוכה תרל\"א",
+          "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 1:6",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_1.6",
+          "excerpt_he": "(ליל ג) נר חנוכה משמאל מזוזה מימין. דכתיב אורך ימים בימינה בשמאלה עושר וכבוד. פירוש שמאל מה שאיננו עיקר רק טפל להימין שהוא עיקר. ולכך עוה\"ז נקרא שמאל",
+          "note_he": "ה'שפת אמת' מבאר שמזוזה בימין מכוונת לעיקר חיות הקדושה ('אורך ימים בימינה'), ואילו נר חנוכה בשמאל תפקידו להאיר בתוך החושך ולדחות ולהכניע את ההסתר של צד השמאל – ועל ידי"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, לחנוכה תרנ\"ח",
+          "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 26:7",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_26.7",
+          "excerpt_he": "עוד יובן מזוזה בימין נ\"ח משמאל. שהם שמירה אצל הפתח ומזוזה מציל האדם כמ\"ש בזוה\"ק מזוזת זז מות. אבל נר חנוכה משמאל הוא חיבה יתירה להנקם מאויב דכ' עזה כמות",
+          "note_he": "השפת אמת מפרש את הזוג מזוזה בימין ונר חנוכה בשמאל על פי הפסוק עזה כמות אהבה וקשה כשאול קנאה, שמזוזה היא אהבה המצילה מבפנים ונר חנוכה בשמאל הוא מידת הקנאה להיפרע מן"
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, מקץ תרע\"ד",
+          "sefaria_ref": "Shem MiShmuel, Miketz 5:1-11",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_5.1-11",
+          "excerpt_he": "...שאמר לשר המשקין זכרתני והזכרתני, שבודאי לאו בשביל כפל הלשון בעלמא, כי העונש בא בשביל שבטח בשר המשקין ומה נ\"מ אם אמר שתי פעמים זכירה או פעם אחת, גם יש",
+          "note_he": "בפרשת מקץ מבאר השם משמואל שמצוות נר חנוכה היא פרסום הנס והתפשטות הקדושה מרשות היחיד אל רשות הרבים, ולכן מודד הוא מצד היציאה מפנים לחוץ שבה שמאל הכניסה היא ימין היציאה."
+        }
+      ]
     }
   ]
 }

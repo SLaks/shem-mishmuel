@@ -218,7 +218,19 @@
             "yesod": 0.0337,
             "tirutz": 0.0269,
             "avodah": 0.0147
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5679-03-02",
+            "par-vayeshev-5679-03-04",
+            "par-vayeshev-5679-03-05"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5679-01-s16-01",
+            "cit-vayeshev-5679-01-s16-03",
+            "cit-iv-vayeshev-5679-03-s01-01",
+            "cit-vayeshev-5679-01-s16-02",
+            "cit-vayeshev-5679-01-s16-04"
+          ]
         }
       ]
     },
@@ -498,7 +510,17 @@
             "tirutz": 0.1109,
             "avodah": 0.0099
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-vayeshev-5679-03-01",
+            "par-vayeshev-5679-03-03"
+          ],
+          "linked_citation_ids": [
+            "cit-cue-vayeshev-5679-03-s02-318",
+            "cit-vayeshev-5679-01-s17-01",
+            "cit-vayeshev-5679-01-s17-02",
+            "cit-vayeshev-5679-01-s17-03"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -530,7 +552,13 @@
             "tirutz": 0.6171,
             "avodah": 0.0097
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5679-01-s17-04",
+            "cit-vayeshev-5679-01-s17-05",
+            "cit-vayeshev-5679-01-s17-06",
+            "cit-vayeshev-5679-01-s17-07"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -562,7 +590,23 @@
             "tirutz": 0.8378,
             "avodah": 0.0855
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5679-01-s17-09",
+            "cit-vayeshev-5679-01-s17-11"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5679-03-s02-1122"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5679-03-s02-knal",
+          "kind": "knal_premise",
+          "anchor_he": "וכנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: משמעות הביקורת במדרש על גערת יעקב ביוסף על חלומו הנבואי",
+          "target_seg_index": 1
         }
       ]
     }
@@ -1523,7 +1567,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_5.1-6",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_5.1-6",
-      "guiding_question_he": "באילו שני דיבורים של יעקב התממש יסוד האבני נזר בפירוש אנוס על פי הדיבור"
+      "guiding_question_he": "באילו שני דיבורים של יעקב התממש יסוד האבני נזר בפירוש אנוס על פי הדיבור",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5679-03-02",
@@ -1560,7 +1611,13 @@
       "source_license_url": "https://www.sefaria.org/Yismach_Moshe,_Vayeshev_13.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Yismach_Moshe,_Vayeshev_13.1",
-      "guiding_question_he": "מדוע נקט יעקב לשון גערה ביוסף אף שהכיר בחלומו נבואת אמת בהשגחה ובסוד החסידות"
+      "guiding_question_he": "מדוע נקט יעקב לשון גערה ביוסף אף שהכיר בחלומו נבואת אמת בהשגחה ובסוד החסידות",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5679-03-03",
@@ -1596,7 +1653,13 @@
       "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_37.10.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_37.10.3",
-      "one_line_note_he": "ראו ברש״י לבראשית ל״ז י׳ על כוונתו הטהורה של יעקב בגערה להשקיט קנאת בניו"
+      "one_line_note_he": "ראו ברש״י לבראשית ל״ז י׳ על כוונתו הטהורה של יעקב בגערה להשקיט קנאת בניו",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5679-03-04",
@@ -1632,7 +1695,13 @@
       "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_84.12",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.12",
-      "one_line_note_he": "ראו בבראשית רבה פ״ד י״ב כיצד רשם יעקב ברוח הקודש את מועד החלום והתרחשותו"
+      "one_line_note_he": "ראו בבראשית רבה פ״ד י״ב כיצד רשם יעקב ברוח הקודש את מועד החלום והתרחשותו",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "chazal_piyyut_midrash",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5679-03-05",
@@ -1668,7 +1737,13 @@
       "source_license_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_37.10.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_37.10.2",
-      "one_line_note_he": "ראו בגור אריה למהר״ל על ל״ז י׳ שאף לפי הפשט לא פקפק יעקב באמיתות החלום"
+      "one_line_note_he": "ראו בגור אריה למהר״ל על ל״ז י׳ שאף לפי הפשט לא פקפק יעקב באמיתות החלום",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
   "theme_memberships": [
@@ -1676,6 +1751,113 @@
       "theme_id": "brit-halashon-ubrit-hamaor",
       "centrality": "core",
       "distinctive_contribution_he": "הקבלה הפנימית בין טהרת הדיבור לקדושת הברית שדרכה יצר דקדוק קל בלשון אחיזה כנגד טומאת מצרים"
+    }
+  ],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vayeshev-5679-03-s02-1122",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1122,
+        "char_end": 1127,
+        "exact_text": "וכנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 11:16",
+      "target_maamar_id": "vayeshev-5679-03",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.11.16-17",
+      "target_excerpt_he": "במדרש ויגער בו אביו, אמר הקב\"ה כך תהיו גוערים בנביאכם שנאמר ואתה למה לא גערת בירמי' הענתותי, נראה לפרש דהנה יעק\"א עצמו הכיר שהוא חלום נביאיי כמ\"ש ואביו שמר את הדבר, א\"כ לא הי' לו לאמור",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.483,
+      "target_step_he": "משמעות הביקורת במדרש על גערת יעקב ביוסף על חלומו הנבואי",
+      "target_summary_he": "משמעות הביקורת במדרש על גערת יעקב ביוסף על חלומו הנבואי"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5679-03-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "במדרש ויגער בו אביו, אמר",
+      "title_he": "משמעות הביקורת במדרש על גערת יעקב ביוסף על חלומו הנבואי",
+      "synthesis_he": "בראשית רבה צ״א:י׳: משמעות הביקורת במדרש על גערת יעקב ביוסף על חלומו הנבואי · בראשית רבה פ״ד:י״ב: ראו בבראשית רבה פ״ד י״ב כיצד רשם יעקב ברוח הקודש את מועד החלום והתרחשותו · מתנות כהונה: מפרש מדוע נתפס יעקב על דברי בטלה שהיה לו להאמין שהכל מיד השם לטובה · גור אריה על בראשית ל״ז:י׳:ב׳: ראו בגור אריה למהר״ל על ל״ז י׳ שאף לפי הפשט לא פקפק יעקב באמיתות החלום",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה צ״א:י׳",
+          "sefaria_ref": "Bereshit Rabbah 91:10",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_91.10",
+          "excerpt_he": "...בַּר חֲנִינָא מֵעוֹלָם לֹא אָמַר יַעֲקֹב אָבִינוּ דָּבָר שֶׁל בַּטָּלָה, אֶלָּא כָּךְ אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא, אֲנִי עוֹסֵק לְהַמְלִיךְ אֶת",
+          "note_he": "משמעות הביקורת במדרש על גערת יעקב ביוסף על חלומו הנבואי"
+        },
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה פ״ד:י״ב",
+          "sefaria_ref": "Bereshit Rabbah 84:12",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_84.12",
+          "excerpt_he": "וַיְקַנְאוּ בוֹ אֶחָיו וְאָבִיו שָׁמַר (בראשית לז, יא), אָמַר רַבִּי לֵוִי נָטַל קוּלְמוּס וְכָתַב בְּאֵיזֶה יוֹם וּבְאֵיזֶה שָׁעָה בְּאֵיזֶה מָקוֹם. אָמַר",
+          "note_he": "ראו בבראשית רבה פ״ד י״ב כיצד רשם יעקב ברוח הקודש את מועד החלום והתרחשותו"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מתנות כהונה",
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 91:10:3",
+          "excerpt_he": "של בטלה. בלי טעם ולמה פתח פיו בדבר של תקלה והשיב שכבר תפס עליו הנביא על זה שנאמר למה תאמר יעקב נסתרה דרכי מה' וגו'. שהיה לו לדעת כי הכל מיד",
+          "note_he": "מפרש מדוע נתפס יעקב על דברי בטלה שהיה לו להאמין שהכל מיד השם לטובה"
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "גור אריה על בראשית ל״ז:י׳:ב׳",
+          "sefaria_ref": "Gur Aryeh on Bereishit 37:10:2",
+          "source_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_37.10.2",
+          "excerpt_he": "לפי שהיה מטיל שנאה. לא שלא היה מחזיק החלום אמת, שהרי כתיב (פסוק יא) \"ואביו שמר את הדבר\":",
+          "note_he": "ראו בגור אריה למהר״ל על ל״ז י׳ שאף לפי הפשט לא פקפק יעקב באמיתות החלום"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "ישמח משה, וישב י״ג:א׳",
+          "sefaria_ref": "Yismach Moshe, Vayeshev 13:1",
+          "source_url": "https://www.sefaria.org/Yismach_Moshe%2C_Vayeshev_13.1",
+          "excerpt_he": "ויגער בו אביו וגו' (בראשית לז י), ואביו שמר את הדבר (בראשית לז יא). ויש להבין מפני מה גער בו, דליכא למימר משום שמעורר קנאה, דהא בתר הכי כתיב ויקנאו בו, אבל",
+          "note_he": "הישמח משה והשם משמואל פותחים באותה סתירה: יעקב הכיר שהחלום אמיתי ונבואי כמפורש באביו שמר את הדבר, ומדוע אפוא גער בו. הישמח משה מפרש ברמה החינוכית שיעקב נתכוון לפתור את"
+        }
+      ]
+    },
+    {
+      "thread_id": "thr-vayeshev-5679-03-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "ואמנם לא יצא המדרש לחפש",
+      "title_he": "פירוש האבני נזר לאנוס על פי הדיבור כהכשרת ירידת יעקב למצרים",
+      "synthesis_he": "רש\"י על בראשית ל״ז:י׳:ג׳: ראו ברש״י לבראשית ל״ז י׳ על כוונתו הטהורה של יעקב בגערה להשקיט קנאת בניו · שם משמואל, וישב תרע\"ה: בשני המאמרים מובא יסודו של האבני נזר שגלות תחת זולתו מצריכה נקודת השתוות קלושה, ולכן לא יכלה",
+      "steps": [
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "רש\"י על בראשית ל״ז:י׳:ג׳",
+          "sefaria_ref": "Rashi on Genesis 37:10:3",
+          "source_url": "https://www.sefaria.org/Rashi_on_Genesis_37.10.3",
+          "excerpt_he": "הבוא נבוא. וַהֲלֹא אִמְּךָ כְבָר מֵתָה, וְהוּא לֹא הָיָה יוֹדֵעַ שֶׁהַדְּבָרִים מַגִּיעִין לְבִלְהָה שֶׁגִּדְּלַתּוּ כְּאִמּוֹ. וְרַבּוֹתֵינוּ לָמְדוּ",
+          "note_he": "ראו ברש״י לבראשית ל״ז י׳ על כוונתו הטהורה של יעקב בגערה להשקיט קנאת בניו"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, וישב תרע\"ה",
+          "sefaria_ref": "Shem MiShmuel, Vayeshev 5:1-6",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayeshev_5.1-6",
+          "excerpt_he": "שנת תרע\"ה. ויבא יוסף את דבתם רעה וגו', הנה כבר אמרנו בענין חטא יוסף והשבטים עפי\"מ שהגיד כ\"ק אבי אדומו\"ר זצללה\"ה פירוש ההגדה אנוס עפ\"י הדיבור, היינו שגלות",
+          "note_he": "בשני המאמרים מובא יסודו של האבני נזר שגלות תחת זולתו מצריכה נקודת השתוות קלושה, ולכן לא יכלה מצרים לאחוז ביעקב הקדוש אלא דרך פסוק של אנוס על פי הדיבור. כאן מיישם המחבר"
+        }
+      ]
     }
   ]
 }

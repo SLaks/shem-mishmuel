@@ -405,7 +405,11 @@
             "yesod": 0.0887,
             "tirutz": 0.0715,
             "avodah": 0.0231
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5685-01-s02-01",
+            "cit-chanukah-5685-01-s02-02"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -469,7 +473,10 @@
             "tirutz": 0.6513,
             "avodah": 0.0152
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5685-01-s02-06"
+          ]
         },
         {
           "step_id": "p2-m4",
@@ -501,7 +508,32 @@
             "tirutz": 0.7683,
             "avodah": 0.1104
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5685-01-01",
+            "par-chanukah-5685-01-02"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5685-01-s02-10"
+          ],
+          "linked_self_ref_ids": [
+            "sref-chanukah-5685-01-s02-det01",
+            "sref-chanukah-5685-01-s02-det02"
+          ],
+          "sugya_dossier_ids": [
+            "dos-4dae82e2b6"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5685-01-s02-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (כוונה)",
+          "explanation_he": "כיוון הלב והדעת במצוה או בתפילה אל תכליתה האמיתית — עמידה נוכחת לפני ה׳ ולא עשייה מכנית.",
+          "root_ref": "Rosh Hashanah 28a",
+          "root_display_he": "ראש השנה כח ע״א",
+          "musag_id": "kavanah"
         }
       ]
     }
@@ -813,7 +845,14 @@
       "source_license_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_7",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_7",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p2-m4"
+      ],
+      "sugya_dossier_id": "dos-4dae82e2b6"
     },
     {
       "parallel_id": "par-chanukah-5685-01-02",
@@ -850,7 +889,14 @@
       "source_license_url": "https://www.sefaria.org/Kedushat_Levi,_Kedushot_for_Chanukah,_Kedusha_Revi'it_4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Kedushat_Levi,_Kedushot_for_Chanukah,_Kedusha_Revi'it_4",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p2-m4"
+      ],
+      "sugya_dossier_id": "dos-4dae82e2b6"
     }
   ],
   "theme_memberships": [
@@ -911,6 +957,38 @@
       "confidence": 0.97,
       "target_maamar_id": "chanukah-5672-06",
       "target_seg_index": 2
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5685-01-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "להבין בפלוגתת ב\"ש וב\"ה פוחת",
+      "title_he": "הכללת אורות שמונת ימי חנוכה ביום ראשון בשיטת בית שמאי והלל",
+      "synthesis_he": "נר מצוה, חלק ב׳ ז׳: המהר\"ל ב'נר מצוה' מבאר את טעם בית שמאי (\"כנגד ימים הנכנסים\") בכך שהיום הראשון הוא ההתחלה והשורש · קדושת לוי, חנוכה, קדושה רביעית ד׳: ה'קדושת לוי' מבאר שבית שמאי אזלי בתר התפעלות השמחה הראשונית שהייתה מרובה יותר ביום הראשון",
+      "steps": [
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "נר מצוה, חלק ב׳ ז׳",
+          "sefaria_ref": "Ner Mitzvah, Volume II 7",
+          "source_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_7",
+          "excerpt_he": "כנגד ימים הנכנסים. פירוש, (-כ-)שהולך אחר הימים הנכנסים, כי הראשון הוא התחלה אל הכל, לכך הוא יותר במעלה, וכאלו בכחו שאר הימים שהם אחריו. ולפיכך יש להדליק",
+          "note_he": "המהר\"ל ב'נר מצוה' מבאר את טעם בית שמאי (\"כנגד ימים הנכנסים\") בכך שהיום הראשון הוא ההתחלה והשורש אל הכול \"וכאילו בכוחו שאר הימים שהם אחריו\", ולכן מדליקים בו שמונה; ואילו"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "קדושת לוי, חנוכה, קדושה רביעית ד׳",
+          "sefaria_ref": "Kedushat Levi, Kedushot for Chanukah, Kedusha Revi'it 4",
+          "source_url": "https://www.sefaria.org/Kedushat_Levi,_Kedushot_for_Chanukah,_Kedusha_Revi'it_4",
+          "excerpt_he": "וזה טעמא דבית שמאי דסבירא להו יום ראשון מדליקין שמונה נרות חנוכה מכאן ואילך פוחת והולך, דביום הא' היה יותר שמחה וזה טעמא כנגד פרי החג. וטעמא דבית הלל כפי",
+          "note_he": "ה'קדושת לוי' מבאר שבית שמאי אזלי בתר התפעלות השמחה הראשונית שהייתה מרובה יותר ביום הראשון, ואילו בית הלל מביטים על הקדושה והתענוג הנקנים מעצם קיום מצוות הדלקת המנורה בכל"
+        }
+      ],
+      "sugya_dossier_id": "dos-4dae82e2b6",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: חנוכה תרע\"ד אות ב׳"
     }
   ]
 }

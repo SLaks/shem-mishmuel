@@ -228,7 +228,21 @@
             "yesod": 0.1245,
             "tirutz": 0.0393,
             "avodah": 0.0343
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5681-06-02",
+            "par-chanukah-5681-06-03",
+            "par-pp-chanukah-5681-06-s02-torah-or-terumah-80a-s"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5681-06-s02-02",
+            "cit-chanukah-5681-06-s02-01",
+            "cit-chanukah-5681-06-s02-03",
+            "cit-chanukah-5681-06-s02-04"
+          ],
+          "sugya_dossier_ids": [
+            "dos-c4d9f1a218"
+          ]
         }
       ]
     },
@@ -298,7 +312,15 @@
             "tirutz": 0.1025,
             "avodah": 0.0186
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-mem-chanukah-5681-06-s03-02",
+            "cit-mem-chanukah-5681-06-s03-01",
+            "cit-chanukah-5681-06-s03-01",
+            "cit-chanukah-5681-06-s03-02",
+            "cit-chanukah-5681-06-s03-03",
+            "cit-chanukah-5681-06-s03-04"
+          ]
         }
       ]
     },
@@ -439,7 +461,18 @@
             "tirutz": 0.861,
             "avodah": 0.0621
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5681-06-04"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-chanukah-5681-06-s04-01",
+            "cit-chanukah-5681-06-s04-01",
+            "cit-chanukah-5681-06-s04-02",
+            "cit-chanukah-5681-06-s04-03",
+            "cit-chanukah-5681-06-s04-04",
+            "cit-chanukah-5681-06-s04-05"
+          ]
         }
       ]
     }
@@ -1416,7 +1449,15 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_11",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_11",
-      "guiding_question_he": "כיצד משלימה הגדרת נר חנוכה להכרת מומי עצמו במאמר חנוכה תרע\"ג את ביאור דחיית החושך מבחוץ שבמאמרנו?"
+      "guiding_question_he": "כיצד משלימה הגדרת נר חנוכה להכרת מומי עצמו במאמר חנוכה תרע\"ג את ביאור דחיית החושך מבחוץ שבמאמרנו?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-c4d9f1a218"
     },
     {
       "parallel_id": "par-chanukah-5681-06-03",
@@ -1452,7 +1493,14 @@
       "source_license_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_21",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_21",
-      "guiding_question_he": "במה נפגש ביאור המהרל על השלמת הצורה בשבת כעושה שלום עם תיאור האבני נזר על השלום שבין הגוף לנשמה?"
+      "guiding_question_he": "במה נפגש ביאור המהרל על השלמת הצורה בשבת כעושה שלום עם תיאור האבני נזר על השלום שבין הגוף לנשמה?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-c4d9f1a218"
     },
     {
       "parallel_id": "par-chanukah-5681-06-04",
@@ -1488,7 +1536,56 @@
       "source_license_url": "https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim_678.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shulchan_Arukh,_Orach_Chayim_678.1",
-      "one_line_note_he": "ראו בשולחן ערוך אורח חיים בדין קדימת נר שבת לנר חנוכה כשאין ידו משגת מפני שלום ביתו."
+      "one_line_note_he": "ראו בשולחן ערוך אורח חיים בדין קדימת נר שבת לנר חנוכה כשאין ידו משגת מפני שלום ביתו.",
+      "scope": "segment",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-chanukah-5681-06-s02-torah-or-terumah-80a-s",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "ענין מה שמקדימין נ\"ח לנר",
+      "target_work": {
+        "sefer_he": "תורה אור",
+        "author_he": "רבי שניאור זלמן מלאדי (בעל התניא)",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית",
+        "reliability": "primary",
+        "court_id": "chabad"
+      },
+      "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
+      "sefaria_ref": "Torah Or, Terumah 80a",
+      "sefaria_url": "https://www.sefaria.org/Torah_Or",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל אחר כך החפץ לרשותו.",
+      "relationship_type": "halachic_bridge",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "beshtian_chabad_general",
+      "scope": "segment",
+      "footnote_he": "בעל התניא בתורה אור מבאר את עליית בירורי ששת ימי המעשה לקדושת השבת על פי משל הלכתי מדיני קניין כסף: ירידת הכוחות לברר ניצוצות בחול היא נתינת הדמים שעל ידה נשלם הקניין בשבת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-chanukah-5681-06-s02-torah-or-terumah-80a-s",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
+      },
+      "guiding_question_he": "כיצד משמש משל קניין הכסף בתורה אור לביאור היחס בין עבודת הבירורים בימי המעשה לבין עליית השבת?",
+      "one_line_note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-c4d9f1a218"
     }
   ],
   "theme_memberships": [
@@ -1517,6 +1614,47 @@
           "anchor_text_he": "דשתי סוגי נר של חנוכה"
         }
       ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5681-06-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "ענין מה שמקדימין נ\"ח לנר",
+      "title_he": "הסבר נר שבת משום שלום ביתו כשלום פנימי בלב האדם",
+      "synthesis_he": "נר מצוה, חלק ב׳ כ״א: השם משמואל מבאר בשם האבני נזר ששלום ביתו של נר שבת הוא פיוס בין הגוף המושך לחומריות לבין הנשמה · תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א: משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת. · שם משמואל, חנוכה תרע\"ג: בשני המאמרים מביא המחבר את דברי אביו האבני נזר שנר שבת משום שלום ביתו מכוון לשלום בין הנשמה",
+      "steps": [
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "נר מצוה, חלק ב׳ כ״א",
+          "sefaria_ref": "Ner Mitzvah, Volume II 21",
+          "source_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_21",
+          "excerpt_he": "...ועוד, כי כאשר הושלם העולם, קבל העולם צורה האלקית, כמו שהגוף מן האדם כאשר הושלם, מקבל הנשמה האלקית, שנקראת 'נר', כמו שהתבאר למעלה כי יקרא הנשמה 'נר'. וכך",
+          "note_he": "השם משמואל מבאר בשם האבני נזר ששלום ביתו של נר שבת הוא פיוס בין הגוף המושך לחומריות לבין הנשמה המושכת לרוחניות. המהרל בספר נר מצוה מעגן יסוד זה בתורת הצורה והחומר: הנשמה"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
+          "sefaria_ref": "Torah Or, Terumah 80a",
+          "source_url": "https://www.sefaria.org/Torah_Or",
+          "excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל",
+          "note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, חנוכה תרע\"ג",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 11",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_11",
+          "excerpt_he": "מוצש\"ק ליל ד' ענין נר של שבת הוא להאיר את עיני השכל עד שאפי' הגוף ירגיש בקדושת שבת כמו שהגיד כ\"ק אבי אדומו\"ר זצללה\"ה שנר של שבת הוא משום שלום ביתו שהאדם",
+          "note_he": "בשני המאמרים מביא המחבר את דברי אביו האבני נזר שנר שבת משום שלום ביתו מכוון לשלום בין הנשמה לגוף שהוא בית הנשמה. אולם בעוד שבחנוכה תרע\"ג מבואר שנר חנוכה נועד להאיר את"
+        }
+      ],
+      "sugya_dossier_id": "dos-c4d9f1a218",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: חנוכה תרע\"ג אות ב׳"
     }
   ]
 }

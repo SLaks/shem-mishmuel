@@ -160,7 +160,16 @@
             "yesod": 0.043,
             "tirutz": 0.0342,
             "avodah": 0.0197
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vaeschanan-5676-04-01",
+            "par-vaeschanan-5676-04-03"
+          ],
+          "linked_citation_ids": [
+            "cit-vaeschanan-5676-04-06",
+            "cit-vaeschanan-5676-04-08",
+            "cit-vaeschanan-5676-04-01"
+          ]
         }
       ]
     },
@@ -250,7 +259,10 @@
             "yesod": 0.5378,
             "tirutz": 0.0243,
             "avodah": 0.0088
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vaeschanan-5676-04-12"
+          ]
         }
       ]
     },
@@ -398,7 +410,14 @@
             "tirutz": 0.182,
             "avodah": 0.0221
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-vaeschanan-5676-04-02"
+          ],
+          "linked_citation_ids": [
+            "cit-cue-vaeschanan-5676-04-s03-054",
+            "cit-cue-vaeschanan-5676-04-s03-055"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -571,7 +590,11 @@
             "tirutz": 0.7472,
             "avodah": 0.1068
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-cue-vaeschanan-5676-04-s04-056",
+            "cit-vaeschanan-5676-04-03"
+          ]
         }
       ]
     },
@@ -658,9 +681,26 @@
             "mashal": 0.0126,
             "yesod": 0.0186,
             "tirutz": 0.7261,
-            "avodah": 0.2253
+            "avodah": 0.2254
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vaeschanan-5676-04-05",
+            "cit-mem-vaeschanan-5676-04-s05-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vaeschanan-5676-04-s05-0",
+            "sref-vaeschanan-5676-04-s05-025"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vaeschanan-5676-04-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: תשובת האבני נזר שעול המלאכים הוא איפוק מלהתקרב לפנים ממחיצתם",
+          "target_seg_index": 2
         }
       ]
     }
@@ -745,7 +785,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "גדר עמידה בקבלת עול מלכות שמים",
           "one_line_note_he": "עץ יוסף מבאר במדרש את פסיקת ההלכה והמחלוקת עד היכן צריך לעמוד בקבלת עול מלכות שמים",
-          "excerpt_he": "ואי זהו מ\"ש ה' אלהינו כו'. וכן פסק בש\"ע א\"ח סי' ס\"ג סעי' ג' וכן אי' בתנחומא ריש סדר לך לך. אבל הראב\"ד והרא\"ש והב\"ח ס\"ל דעד על לבבך צריך לעמוד:"
+          "excerpt_he": "ואי זהו מ\"ש ה' אלהינו כו'. וכן פסק בש\"ע א\"ח סי' ס\"ג סעי' ג' וכן אי' בתנחומא ריש סדר לך לך. אבל הראב\"ד והרא\"ש והב\"ח ס\"ל דעד על לבבך צריך לעמוד:",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -868,7 +909,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "הילוך האדם בין המלאכים העומדים",
           "one_line_note_he": "מצודת דוד מפרש שהעומדים הם המלאכים ושהקדוש ברוך הוא נותן לאדם מהלכים ביניהם בעולם הנשמות",
-          "excerpt_he": "ונתתי לך מהלכים. ר״ל ומלבד זאת לא יקופח שכרם בעולם הנשמות כי אתן להם מהלכים וטיולים בין המלאכים האלה העומדים פה כמ״ש למעלה ויאמר אל העומדים לפניו:"
+          "excerpt_he": "ונתתי לך מהלכים. ר״ל ומלבד זאת לא יקופח שכרם בעולם הנשמות כי אתן להם מהלכים וטיולים בין המלאכים האלה העומדים פה כמ״ש למעלה ויאמר אל העומדים לפניו:",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -1222,7 +1264,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "טעימת טוב השם מתוך הקושי",
           "one_line_note_he": "רוממות אל מבאר שהתבוננות וטעימה פנימית מגלות שטוב השם נמצא גם בתוך העוני והקושי",
-          "excerpt_he": "(ט) טעמו וכו' זולת האמור יאמר ושמא תאמרו הלא אלו הם דברים הפכיים כ\"א כל כך אוהב אותם הוא יתברך את העניים למה אינו מעשירם ומניחם בשברון רוח בעוני לז\"א טעמו וראו כו' לומר שימו לב לטעום טוב טעם הדבר וראו כי אדרבא טוב ה' ומטיב לעני בהניחו בעניו והוא אומר אשרי הגבר יחסה בו ולא יחסה בעושרו ועל כן מניחו עני למען יהיה כל ימיו"
+          "excerpt_he": "(ט) טעמו וכו' זולת האמור יאמר ושמא תאמרו הלא אלו הם דברים הפכיים כ\"א כל כך אוהב אותם הוא יתברך את העניים למה אינו מעשירם ומניחם בשברון רוח בעוני לז\"א טעמו וראו כו' לומר שימו לב לטעום טוב טעם הדבר וראו כי אדרבא טוב ה' ומטיב לעני בהניחו בעניו והוא אומר אשרי הגבר יחסה בו ולא יחסה בעושרו ועל כן מניחו עני למען יהיה כל ימיו",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Chomat Anakh on Psalms 34:9:1",
@@ -1231,10 +1274,12 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "טעימת מתיקות התורה וסודותיה",
           "one_line_note_he": "חומת אנך מבאר שהטעימה היא השגת חכמת האמת שבה מתיישבים ענייני התורה וגדולת השם",
-          "excerpt_he": "טעמו וראו כי טוב ה' אשרי הגבר יחסה בו. אפשר דמי שלא ידע כלום בחכמת האמת כמעט שאינו מבין כלל בתורה מכמה חקירות וענינים ולא ידע גדולתו יתברך. ועל פי הסוד יתישב הכל. וז\"ש טעמו כי טעמים באצילות כמ\"ש הרב בסוד טנת\"א. וזה טעם שטעמים הם באצילות שמי שזכה לחכמת האמת שהיא בסוד האצילות ימצא טעם לכל הדברים ואם לא יהיה בפרטות יהיה"
+          "excerpt_he": "טעמו וראו כי טוב ה' אשרי הגבר יחסה בו. אפשר דמי שלא ידע כלום בחכמת האמת כמעט שאינו מבין כלל בתורה מכמה חקירות וענינים ולא ידע גדולתו יתברך. ועל פי הסוד יתישב הכל. וז\"ש טעמו כי טעמים באצילות כמ\"ש הרב בסוד טנת\"א. וזה טעם שטעמים הם באצילות שמי שזכה לחכמת האמת שהיא בסוד האצילות ימצא טעם לכל הדברים ואם לא יהיה בפרטות יהיה",
+          "stance": "expands"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "יְר֣אוּ אֶת־יְהֹוָ֣ה קְדֹשָׁ֑יו כִּי־אֵ֥ין מַ֝חְס֗וֹר לִירֵאָֽיו׃"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5676-04-s05-01",
@@ -1349,7 +1394,14 @@
         "Zechariah 3",
         "Zechariah 3:7"
       ],
-      "guiding_question_he": "מדוע נקראים המלאכים עומדים אף שהם מביטים תמיד באור פני המלך, ומהי מעלת המהלכים שבישראל?"
+      "guiding_question_he": "מדוע נקראים המלאכים עומדים אף שהם מביטים תמיד באור פני המלך, ומהי מעלת המהלכים שבישראל?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Zechariah 3",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vaeschanan-5676-04-02",
@@ -1389,7 +1441,14 @@
       "shared_anchors": [
         "Zechariah 3:7"
       ],
-      "guiding_question_he": "כיצד מבליט הבית יעקב את כוח ההתעלות והקפיצה שבאדם לעומת קביעות מדרגתם של המלאכים?"
+      "guiding_question_he": "כיצד מבליט הבית יעקב את כוח ההתעלות והקפיצה שבאדם לעומת קביעות מדרגתם של המלאכים?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Zechariah 3:7",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     },
     {
       "parallel_id": "par-vaeschanan-5676-04-03",
@@ -1429,11 +1488,39 @@
         "Berakhot 13b:18",
         "Deuteronomy 6:4"
       ],
-      "one_line_note_he": "גדר אימה ויראה בקריאת שמע בטור לעומת חובת העמידה בקבלת עול מלכות שמים"
+      "one_line_note_he": "גדר אימה ויראה בקריאת שמע בטור לעומת חובת העמידה בקבלת עול מלכות שמים",
+      "scope": "source",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Berakhot 13b:18",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
   "theme_memberships": [],
   "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vaeschanan-5676-04-s05-0",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vaetchanan 4:25",
+      "target_maamar_id": "vaeschanan-5676-04",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan.4.24-28",
+      "target_excerpt_he": "ונראה עוד לומר עפ\"י מה שהשיב לי כ\"ק אבי אדומו\"ר זצללה\"ה על שאלתי כד הוינא טליא, במה שאנו אומרים במלאכים וכלם מקבלים עליהם עול מלכות שמים זה מזה, איך שייך לומר במלאכים עול כי הכל הוא",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "תשובת האבני נזר שעול המלאכים הוא איפוק מלהתקרב לפנים ממחיצתם",
+      "target_summary_he": "תשובת האבני נזר שעול המלאכים הוא איפוק מלהתקרב לפנים ממחיצתם"
+    },
     {
       "self_ref_id": "sref-vaeschanan-5676-04-s05-025",
       "seg_index": 5,
@@ -1467,6 +1554,54 @@
           "target_he": "הטור מדגיש כי קריאת שמע אינה מצריכה עמידה מצד הטורח אלא אימה ויראה, ומשלים את הצד ההלכתי של דברי המדרש.",
           "seg_index": 1,
           "anchor_text_he": "קבלת מלכות שמים מעומד"
+        }
+      ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vaeschanan-5676-04-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "במדרש (פרשה ב' סי' ל\"א)",
+      "title_he": "פתיחת המדרש בקבלת מלכות שמים מעומד והקבלת עומד ומהלך למלאך ואדם",
+      "synthesis_he": "דברים רבה ב׳:ל״א: פתיחת המדרש בקבלת מלכות שמים מעומד והקבלת עומד ומהלך למלאך · עץ יוסף על דברים רבה ב׳:ל״א:ג׳: עץ יוסף מבאר במדרש את פסיקת ההלכה והמחלוקת עד היכן צריך לעמוד בקבלת עול מלכות שמים · טור, אורח חיים ס״א: גדר אימה ויראה בקריאת שמע בטור לעומת חובת העמידה בקבלת עול מלכות שמים · שער האמונה ויסוד החסידות כ״ב:י׳: בשער האמונה מבואר כי המלאכים נשארים במעלה אחת לעולם, ואילו ישראל עולים ממעלה למעלה דווקא מחמת",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "דברים רבה ב׳:ל״א",
+          "sefaria_ref": "Devarim Rabbah 2:31",
+          "source_url": "https://www.sefaria.org/Devarim_Rabbah_2.31",
+          "excerpt_he": "...וְאִם הָיָה קוֹרֵא אֶת שְׁמַע וּמְהַלֵּךְ, צָרִיךְ הוּא לְקַבֵּל מַלְכוּת שָׁמַיִם מְעֻמָּד, וְאֵיזֶהוּ מַלְכוּת שָׁמַיִם ה' אֱלֹהֵינוּ ה' אֶחָד.",
+          "note_he": "פתיחת המדרש בקבלת מלכות שמים מעומד והקבלת עומד ומהלך למלאך"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף על דברים רבה ב׳:ל״א:ג׳",
+          "sefaria_ref": "Etz Yosef on Devarim Rabbah 2:31:3",
+          "source_url": "https://www.sefaria.org/Etz_Yosef_on_Devarim_Rabbah_2.31.3",
+          "excerpt_he": "ואי זהו מ\"ש ה' אלהינו כו'. וכן פסק בש\"ע א\"ח סי' ס\"ג סעי' ג' וכן אי' בתנחומא ריש סדר לך לך. אבל הראב\"ד והרא\"ש והב\"ח ס\"ל דעד על לבבך צריך",
+          "note_he": "עץ יוסף מבאר במדרש את פסיקת ההלכה והמחלוקת עד היכן צריך לעמוד בקבלת עול מלכות שמים"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "טור, אורח חיים ס״א",
+          "sefaria_ref": "Tur, Orach Chayim 61",
+          "source_url": "https://www.sefaria.org/Tur%2C_Orach_Chayim_61",
+          "excerpt_he": "הלכות קריאת שמע ויקראנה ביראה ובכוונה כתב ר\"ע לשוייה איניש לקריאת שמע בכל זמן דקרי לה כפרוטגמא חדשה פירוש פרוטגמא כתב המלך על בני מדינתו שק\"ש הוא פרוטגמא",
+          "note_he": "גדר אימה ויראה בקריאת שמע בטור לעומת חובת העמידה בקבלת עול מלכות שמים"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שער האמונה ויסוד החסידות כ״ב:י׳",
+          "sefaria_ref": "Sha'ar HaEmunah VeYesod HaChasidut, Entrance to the Gate of Beit Yaakov 22:10",
+          "source_url": "https://www.sefaria.org/Sha%27ar_HaEmunah_VeYesod_HaChasidut%2C_Entrance_to_the_Gate_of_Beit_Yaakov_22.10",
+          "excerpt_he": "וכן הוא בכל המדרגות עד רום המעלות, שאף אמנם הם גדולים וגבוהים מאד ומביטים תמיד באור פני המלך, על כל זה נקראים עומדים, כמ\"ש (זכריה ג) ונתתי לך מהלכים בין",
+          "note_he": "בשער האמונה מבואר כי המלאכים נשארים במעלה אחת לעולם, ואילו ישראל עולים ממעלה למעלה דווקא מחמת ההסתר והמסך שבעבודה."
         }
       ]
     }

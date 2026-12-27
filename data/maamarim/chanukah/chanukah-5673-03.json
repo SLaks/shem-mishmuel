@@ -393,7 +393,18 @@
             "yesod": 0.0974,
             "tirutz": 0.1605,
             "avodah": 0.0443
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5673-03-02",
+            "par-chanukah-5673-03-03",
+            "par-chanukah-5673-03-04"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5673-03-s02-01"
+          ],
+          "sugya_dossier_ids": [
+            "dos-c4d9f1a218"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -424,7 +435,11 @@
             "yesod": 0.2916,
             "tirutz": 0.1685,
             "avodah": 0.0361
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5673-03-s02-02",
+            "cit-chanukah-5673-03-s02-03"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -456,7 +471,11 @@
             "tirutz": 0.7052,
             "avodah": 0.0156
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5673-03-s02-04",
+            "cit-chanukah-5673-03-s02-05"
+          ]
         },
         {
           "step_id": "p2-m4",
@@ -488,7 +507,10 @@
             "tirutz": 0.6506,
             "avodah": 0.0582
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-mem-chanukah-5673-03-s02-01"
+          ]
         },
         {
           "step_id": "p2-m5",
@@ -520,7 +542,11 @@
             "tirutz": 0.7154,
             "avodah": 0.1881
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5673-03-s02-07",
+            "cit-chanukah-5673-03-s02-08"
+          ]
         }
       ]
     }
@@ -1033,7 +1059,14 @@
       "source_license_url": "https://www.sefaria.org/Kedushat_Levi,_Kedushot_for_Chanukah,_Kedusha_Chamishit_20",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Kedushat_Levi,_Kedushot_for_Chanukah,_Kedusha_Chamishit_20",
-      "guiding_question_he": "כיצד מסבירים הקדושת לוי והשם משמואל את טעם ההקדמה להדליק נר חנוכה לפני נר שבת אף שנר שבת מעולה ממנו?"
+      "guiding_question_he": "כיצד מסבירים הקדושת לוי והשם משמואל את טעם ההקדמה להדליק נר חנוכה לפני נר שבת אף שנר שבת מעולה ממנו?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-c4d9f1a218"
     },
     {
       "parallel_id": "par-chanukah-5673-03-03",
@@ -1071,7 +1104,15 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_68",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_68",
-      "guiding_question_he": "מה בין תיאור השלום שבנר שבת במאמר חנוכה תרפ\"א כדחיית החיצונים והמלחמה הפנימית לבין ביאורו כאן כלעומת ביקורת המומים שבנר חנוכה?"
+      "guiding_question_he": "מה בין תיאור השלום שבנר שבת במאמר חנוכה תרפ\"א כדחיית החיצונים והמלחמה הפנימית לבין ביאורו כאן כלעומת ביקורת המומים שבנר חנוכה?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-c4d9f1a218"
     },
     {
       "parallel_id": "par-chanukah-5673-03-04",
@@ -1107,7 +1148,14 @@
       "source_license_url": "https://www.sefaria.org/Mishnah_Berurah_679.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Mishnah_Berurah_679.1",
-      "one_line_note_he": "ראו משנה ברורה טעם הקדמת נר חנוכה מצד איסור מלאכה בקבלת שבת"
+      "one_line_note_he": "ראו משנה ברורה טעם הקדמת נר חנוכה מצד איסור מלאכה בקבלת שבת",
+      "scope": "segment",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-c4d9f1a218"
     }
   ],
   "theme_memberships": [
@@ -1136,6 +1184,63 @@
           "anchor_text_he": "שנר של שבת הוא משום שלום ביתו"
         }
       ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5673-03-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "ענין נר של שבת הוא",
+      "title_he": "ניגוד תפקיד נר חנוכה לבדיקת הלב מול מתיקות השבת והקדימות ביניהם",
+      "synthesis_he": "רש\"י על שמות כ׳:ט׳:א׳: הקבלת בחינות משיח בן יוסף ומשיח בן דוד לשמור וזכור בשבת · מזרחי: המפרש מביא את לשון המכילתא השואלת האם אפשר להשלים כל מלאכה בששה ימים ומציינת שביתה ממחשבה · משנה ברורה תרע״ט:א׳: ראו משנה ברורה טעם הקדמת נר חנוכה מצד איסור מלאכה בקבלת שבת · קדושת לוי, חנוכה, קדושה חמישית כ׳: הקדושת לוי והשם משמואל מתמודדים שניהם עם הפער שבין מעלת נר שבת העליונה לבין הקדמת הדלקת נר",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "רש\"י על שמות כ׳:ט׳:א׳",
+          "sefaria_ref": "Rashi on Exodus 20:9:1",
+          "source_url": "https://www.sefaria.org/Rashi_on_Exodus_20.9.1",
+          "excerpt_he": "ועשית כל מלאכתך. כְּשֶׁתָּבֹא שַׁבָּת יְהֵא בְעֵינֶיךָ כְּאִלּוּ כָּל מְלַאכְתְּךָ עֲשׂוּיָה, שֶׁלֹּא תְהַרְהֵר אַחַר מְלָאכָה (שם):",
+          "note_he": "הקבלת בחינות משיח בן יוסף ומשיח בן דוד לשמור וזכור בשבת"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מזרחי",
+          "sefaria_ref": "Mizrachi, Exodus 20:9:1",
+          "excerpt_he": "ועשית כל מלאכתך כשתבא שבת יהא בעיניך כאילו כל מלאכתך עשויה כו'. ובמכילתא אמרו וכי אפשר לבשר ודם לעשות כל מלאכתו בששה ימים אלא שבות כאילו",
+          "note_he": "המפרש מביא את לשון המכילתא השואלת האם אפשר להשלים כל מלאכה בששה ימים ומציינת שביתה ממחשבה"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "משנה ברורה תרע״ט:א׳",
+          "sefaria_ref": "Mishnah Berurah 679:1",
+          "source_url": "https://www.sefaria.org/Mishnah_Berurah_679.1",
+          "excerpt_he": "(א) נר חנוכה תחלה - כדי לצאת דעת הי\"א דס\"ל דאי ידליק של שבת תחלה קבליה לשבת ואיתסר עליה מלאכה אבל רוב פוסקים חולקים ע\"ז וס\"ל דלא תליא קבלת שבת בהדלקת הנר",
+          "note_he": "ראו משנה ברורה טעם הקדמת נר חנוכה מצד איסור מלאכה בקבלת שבת"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "קדושת לוי, חנוכה, קדושה חמישית כ׳",
+          "sefaria_ref": "Kedushat Levi, Kedushot for Chanukah, Kedusha Chamishit 20",
+          "source_url": "https://www.sefaria.org/Kedushat_Levi,_Kedushot_for_Chanukah,_Kedusha_Chamishit_20",
+          "excerpt_he": "...שבת, שמורה על ההשגה יש מאין הוא השגה מעולה שבכולם. וההשגה של חנוכה, שהוא בנסים נסתרים שהוא בהוי\"ה ואדנ\"י הוא השגה אחרונה. לכן אמרו חכמינו ז\"ל (שבת כג:)",
+          "note_he": "הקדושת לוי והשם משמואל מתמודדים שניהם עם הפער שבין מעלת נר שבת העליונה לבין הקדמת הדלקת נר חנוכה בערב שבת. הקדושת לוי מבאר שהאדם עולה ממדרגת הנסים הנסתרים שבנר חנוכה אל"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, חנוכה תרפ\"א",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 68",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_68",
+          "excerpt_he": "ליל ו' עש\"ק ענין מה שמקדימין נ\"ח לנר של שבת, י\"ל עפ\"מ שהגיד כ\"ק אבי אדמו\"ר זצללה\"ה ענין דאמרו ז\"ל נר של שבת משום שלום ביתו, היינו דבששת ימי המעשה הגוף מושך",
+          "note_he": "במאמר חנוכה תרפ\"א מביא השם משמואל את אותו פירוש של האבני נזר על שלום ביתו כהשקטת המריבה שבין הגוף לנשמה, ומפרש שם על יסוד זה את דחיית הכחות החיצונים על ידי קדושת שבת."
+        }
+      ],
+      "sugya_dossier_id": "dos-c4d9f1a218"
     }
   ]
 }

@@ -265,7 +265,14 @@
             "yesod": 0.0409,
             "tirutz": 0.0398,
             "avodah": 0.0166
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5673-04-01"
+          ],
+          "linked_citation_ids": [
+            "cit-iv-vayechi-5673-04-s01-01",
+            "cit-vayechi-5673-04-01"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -296,7 +303,12 @@
             "yesod": 0.1202,
             "tirutz": 0.0316,
             "avodah": 0.0086
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5673-04-s01-01",
+            "cit-cue-vayechi-5673-04-s01-092",
+            "cit-mem-vayechi-5673-04-s01-02"
+          ]
         }
       ]
     },
@@ -474,7 +486,12 @@
             "tirutz": 0.1198,
             "avodah": 0.0119
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5673-04-s02-02",
+            "cit-vayechi-5673-04-10",
+            "cit-cue-vayechi-5673-04-s02-096"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -506,7 +523,10 @@
             "tirutz": 0.51,
             "avodah": 0.0205
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5673-04-s02-01"
+          ]
         }
       ]
     },
@@ -651,7 +671,35 @@
             "tirutz": 0.8705,
             "avodah": 0.059
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_parallel_ids": [
+            "par-vayechi-5673-04-02",
+            "par-vayechi-5673-04-03",
+            "par-vayechi-5673-04-04"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5673-04-02",
+            "cit-cue-vayechi-5673-04-s03-098",
+            "cit-mem-vayechi-5673-04-s03-02",
+            "cit-mem-vayechi-5673-04-s03-01",
+            "cit-vayechi-5673-04-11",
+            "cit-cue-vayechi-5673-04-s03-099"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5673-04-s03-390"
+          ],
+          "sugya_dossier_ids": [
+            "dos-0e033e9fa4"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5673-04-s03-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: תמיהת השבטים על ברכת יוסף וביאור מהות הברכה כתוספת",
+          "target_seg_index": 1
         }
       ]
     },
@@ -760,7 +808,11 @@
               2
             ],
             "checksum_3cons": "ויש"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayechi-5673-04-03",
+            "cit-cue-vayechi-5673-04-s04-100"
+          ]
         }
       ]
     }
@@ -1092,7 +1144,8 @@
         ]
       ],
       "angle_id": "ang-f5491a67",
-      "angle_label_he": "ביאור היראה ככלי לברכת יוסף והשבת וסתימות הפרשה בגלות"
+      "angle_label_he": "ביאור היראה ככלי לברכת יוסף והשבת וסתימות הפרשה בגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5673-04-s02-02",
@@ -1480,7 +1533,8 @@
         ]
       ],
       "angle_id": "ang-5bdffe49",
-      "angle_label_he": "תמיהת השבטים על ברכת יוסף וביאור מהות הברכה כתוספת"
+      "angle_label_he": "תמיהת השבטים על ברכת יוסף וביאור מהות הברכה כתוספת",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayechi-5673-04-s03-01",
@@ -1794,7 +1848,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi_1.1-3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi_1.1-3",
-      "guiding_question_he": "כיצד מרחיב שם משמואל ויחי תרע\"א את הקשר שבין יראת יוסף לברכות השבת?"
+      "guiding_question_he": "כיצד מרחיב שם משמואל ויחי תרע\"א את הקשר שבין יראת יוסף לברכות השבת?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayechi-5673-04-02",
@@ -1833,7 +1894,15 @@
       "shared_anchors": [
         "Psalms 34:10"
       ],
-      "one_line_note_he": "בזוהר הקדוש מבואר שאין יראה אלא במקום שבו נמצאת השלמות, ועל פי הפסוק כי אין מחסור ליראיו מוכח שדווקא במקום היראה מתקיימת השלמות ללא חיסרון."
+      "one_line_note_he": "בזוהר הקדוש מבואר שאין יראה אלא במקום שבו נמצאת השלמות, ועל פי הפסוק כי אין מחסור ליראיו מוכח שדווקא במקום היראה מתקיימת השלמות ללא חיסרון.",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "kabbalah_zohar_lurianic",
+      "canonical_source_ref": "Psalms 34:10",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ],
+      "sugya_dossier_id": "dos-0e033e9fa4"
     },
     {
       "parallel_id": "par-vayechi-5673-04-03",
@@ -1873,7 +1942,15 @@
       "shared_anchors": [
         "Psalms 34:10"
       ],
-      "guiding_question_he": "במה מוסיף קדושת לוי זווית הפוכה ביחס שבין שפע הטובה לבין הוספת היראה?"
+      "guiding_question_he": "במה מוסיף קדושת לוי זווית הפוכה ביחס שבין שפע הטובה לבין הוספת היראה?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Psalms 34:10",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ],
+      "sugya_dossier_id": "dos-0e033e9fa4"
     },
     {
       "parallel_id": "par-vayechi-5673-04-04",
@@ -1914,8 +1991,79 @@
         "Psalms 34",
         "Psalms 34:10"
       ],
-      "one_line_note_he": "ליקוטי מוהר\"ן המקשר את כי אין מחסור ליראיו לשלום בעצמיו"
+      "one_line_note_he": "ליקוטי מוהר\"ן המקשר את כי אין מחסור ליראיו לשלום בעצמיו",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Psalms 34",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ],
+      "sugya_dossier_id": "dos-0e033e9fa4"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vayechi-5673-04-s03-390",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 390,
+        "char_end": 394,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 3:16",
+      "target_maamar_id": "vayechi-5673-04",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.3.16-19",
+      "target_excerpt_he": "במדרש יראו את ה' קדושיו כי אין מחסור ליראיו אמר ר' עזרי' בשעה שברך יעקב אבינו את יוסף יצא ופניו מצהילות והשבטים אומרים דין כל עמא עם קיימא בשביל שהוא מלך עם מאן דקיימין קיימין אמר להם",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "תמיהת השבטים על ברכת יוסף וביאור מהות הברכה כתוספת",
+      "target_summary_he": "תמיהת השבטים על ברכת יוסף וביאור מהות הברכה כתוספת"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayechi-5673-04-s03",
+      "seg_index": 3,
+      "blueprint_step_id": "p3-m1",
+      "dibur_hamatchil_he": "אך יעקב השיב להם יראו",
+      "title_he": "תשובת יעקב שיראת השם מרחיקה את חלק הרע מן הברכה",
+      "synthesis_he": "זוהר הקדוש, יתרו י״ד:רמ״ח: בזוהר הקדוש מבואר שאין יראה אלא במקום שבו נמצאת השלמות, ועל פי הפסוק כי אין מחסור ליראיו מוכח · קדושת לוי, ליקוטים צ״ו: קדושת לוי מבאר שהצדיק מוסיף יראה דווקא כשהוא רואה שאין לו מחסור בעולם הזה, מתוך חשש שמא מנכים · ליקוטי מוהר\"ן י״ד:ח׳:ב׳: ליקוטי מוהר\"ן המקשר את כי אין מחסור ליראיו לשלום בעצמיו",
+      "steps": [
+        {
+          "stratum": "kabbalah_zohar_lurianic",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "זוהר הקדוש, יתרו י״ד:רמ״ח",
+          "sefaria_ref": "Zohar, Yitro 14:248",
+          "source_url": "https://www.sefaria.org/Zohar,_Yitro_14.248",
+          "excerpt_he": "אֲמֵינָא לֵיהּ, אִי הָכִי, אֲמַאי תַּרְגּוּמוֹ דְּחִילוּ, וְלָא שְׁלִים. אָמַר לִי, לֵית דְּחִילוּ אֶלָּא בְּאֲתָר דְּהַוְי שְׁלֵימוּתָא שְׁכִיחַ, וּבְכָל",
+          "note_he": "בזוהר הקדוש מבואר שאין יראה אלא במקום שבו נמצאת השלמות, ועל פי הפסוק כי אין מחסור ליראיו מוכח שדווקא במקום היראה מתקיימת השלמות ללא חיסרון."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "קדושת לוי, ליקוטים צ״ו",
+          "sefaria_ref": "Kedushat Levi, Likutim 96",
+          "source_url": "https://www.sefaria.org/Kedushat_Levi%2C_Likutim_96",
+          "excerpt_he": "יראו את ה' קדושיו כי אין מחסור ליראיו. (תהלים לד, י) נראה לבאר דאיתא בגמרא דברכות (יז:) בכל יום בת קול יוצאת מהר חורב ומכרזת כל העולם כולו ניזון בשביל",
+          "note_he": "קדושת לוי מבאר שהצדיק מוסיף יראה דווקא כשהוא רואה שאין לו מחסור בעולם הזה, מתוך חשש שמא מנכים לו מזכויותיו, וכך השפע עצמו מעורר אצלו יראה יתרה."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "ליקוטי מוהר\"ן י״ד:ח׳:ב׳",
+          "sefaria_ref": "Likutei Moharan 14:8:2",
+          "source_url": "https://www.sefaria.org/Likutei_Moharan_14.8.2",
+          "excerpt_he": "וְיֵשׁ שְׁנֵי מִינֵי שָׁלוֹם: יֵשׁ שָׁלוֹם בַּעֲצָמָיו, כִּי תְּחִלָּה צָרִיךְ אָדָם לִרְאוֹת שֶׁיִּהְיֶה שָׁלוֹם בַּעֲצָמָיו, כִּי לִפְעָמִים אֵין שָׁלוֹם",
+          "note_he": "ליקוטי מוהר\"ן המקשר את כי אין מחסור ליראיו לשלום בעצמיו"
+        }
+      ],
+      "sugya_dossier_id": "dos-0e033e9fa4"
+    }
+  ]
 }

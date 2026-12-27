@@ -221,7 +221,20 @@
             "yesod": 0.5168,
             "tirutz": 0.0654,
             "avodah": 0.0487
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5673-11-01",
+            "par-chanukah-5673-11-02",
+            "par-chanukah-5673-11-03"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5673-08-s03-01",
+            "cit-chanukah-5673-08-s03-03",
+            "cit-chanukah-5673-08-s03-02",
+            "cit-chanukah-5673-08-s03-04",
+            "cit-iv-chanukah-5673-11-s01-01",
+            "cit-chanukah-5673-08-s03-05"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -259,7 +272,10 @@
               73
             ],
             "checksum_3cons": "ובז"
-          }
+          },
+          "linked_self_ref_ids": [
+            "sref-chanukah-5673-11-s01-det01"
+          ]
         }
       ]
     }
@@ -696,7 +712,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_79",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_79",
-      "guiding_question_he": "כיצד מקשר השם משמואל במאמר חנוכה תרפ\"ג את ההבחנה הזוהרית בין קודש לקדוש אל מהות המספר שמונה שלמעלה מסדר הטבע?"
+      "guiding_question_he": "כיצד מקשר השם משמואל במאמר חנוכה תרפ\"ג את ההבחנה הזוהרית בין קודש לקדוש אל מהות המספר שמונה שלמעלה מסדר הטבע?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5673-11-02",
@@ -732,7 +755,13 @@
       "source_license_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_12",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_12",
-      "guiding_question_he": "כיצד מאיר הסברו של המהרל לשורש השמונה שבקודש הקדשים את קביעת המאמר כי הנרות שייכים לעצם מקור הקדושה?"
+      "guiding_question_he": "כיצד מאיר הסברו של המהרל לשורש השמונה שבקודש הקדשים את קביעת המאמר כי הנרות שייכים לעצם מקור הקדושה?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5673-11-03",
@@ -769,7 +798,13 @@
       "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_25.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_25.3",
-      "one_line_note_he": "השווה לפרי צדיק חנוכה כה ג על דברי המדרש אבל הנרות לעולם כהשראת שכינה בלב ישראל."
+      "one_line_note_he": "השווה לפרי צדיק חנוכה כה ג על דברי המדרש אבל הנרות לעולם כהשראת שכינה בלב ישראל.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -791,6 +826,62 @@
       "confidence": 0.97,
       "target_maamar_id": "miketz-5672-06",
       "target_seg_index": 1
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5673-11-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "הנרות הללו קודש הם, ולא",
+      "title_he": "דיוק קודש הם כמקור בלתי משתנה והתאחדות כל שמונת ימי חנוכה",
+      "synthesis_he": "במדבר רבה ט״ו:ה׳: דיוק קודש הם כמקור בלתי משתנה והתאחדות כל שמונת ימי חנוכה · עץ יוסף: מבאר קושיית ישראל מדברי רשי ומסביר שהדלקת הנרות נועדה להעלותם בפני האומות · נר מצוה, חלק ב׳ י״ב: המהרל בספר נר מצוה מבאר כי אור שמונת ימי חנוכה נמשך ממעלת קודש הקדשים שלא שלטו בה היוונים, והיא · פרי צדיק, חנוכה כ״ה:ג׳: השווה לפרי צדיק חנוכה כה ג על דברי המדרש אבל הנרות לעולם כהשראת שכינה בלב ישראל.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "במדבר רבה ט״ו:ה׳",
+          "sefaria_ref": "Bamidbar Rabbah 15:5",
+          "source_url": "https://www.sefaria.org/Bamidbar_Rabbah_15.5",
+          "excerpt_he": "...עִמֵּהּ שְׁרֵא. וְאַתָּה אוֹמֵר (במדבר ח, ב): אֶל מוּל פְּנֵי הַמְּנוֹרָה, הֱוֵי: כִּי אַתָּה תָּאִיר נֵרִי. אָמַר לָהֶם הַקָּדוֹשׁ בָּרוּךְ הוּא",
+          "note_he": "דיוק קודש הם כמקור בלתי משתנה והתאחדות כל שמונת ימי חנוכה"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף",
+          "sefaria_ref": "Etz Yosef on Bamidbar Rabbah 15:5:2",
+          "excerpt_he": "ואתה אומר אל מול פני המנורה כו' הוא לחזק הקושיא. והוא ע\"ד שפרש\"י אל מול פני המנורה שיהיו כולם פונים לאמצעי שלא יאמרו לאורה הוא צריך. וזהו",
+          "note_he": "מבאר קושיית ישראל מדברי רשי ומסביר שהדלקת הנרות נועדה להעלותם בפני האומות"
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "נר מצוה, חלק ב׳ י״ב",
+          "sefaria_ref": "Ner Mitzvah, Volume II 12",
+          "source_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_12",
+          "excerpt_he": "ולא היה בו להדליק אלא יום אחד, ונעשה נס להדליק בו ח' ימים (שבת כא:). כי אלו ח' ימים שנעשה נס באור, דבר זה בא ממעלת קודש הקדשים, ששם לא שלטו היונים במעלתו",
+          "note_he": "המהרל בספר נר מצוה מבאר כי אור שמונת ימי חנוכה נמשך ממעלת קודש הקדשים שלא שלטו בה היוונים, והיא מעבר לשבעת ימי בראשית והטבע. שורש על טבעי זה מסביר היטב את לשון מאמרנו"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "פרי צדיק, חנוכה כ״ה:ג׳",
+          "sefaria_ref": "Peri Tzadik, Chanukah 25:3",
+          "source_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_25.3",
+          "excerpt_he": "...שקבע שכינתו בתחתונים ואז עשה חנוכה. וכן חנוכת המשכן ובהמ\"ק. וכן היה חנוכת החשמונאים שתקנו שכל א' מישראל יעשה חנוכת הבית שהש\"י שוכן בלב בנ\"י. וזה יכולים",
+          "note_he": "השווה לפרי צדיק חנוכה כה ג על דברי המדרש אבל הנרות לעולם כהשראת שכינה בלב ישראל."
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, חנוכה תרפ\"ג",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 79",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_79",
+          "excerpt_he": "...בראשית ושמיני הוא למעלה מן הטבע, והנה בנסים כולם אף שאיננו על דרך הטבע מ\"מ כתב המהר\"ל בס' הגבורות שיש סדר לנסים, ומ\"מ יש לומר שהנסים שנעשו במספר שמונה",
+          "note_he": "במאמר חנוכה תרפ\"ג חוזר הרבי לאותו דיוק מהזוהר בפרשת אמור בין קודש שהוא מילה בפני עצמה לבין קדוש שמשמעו המשכת קדושה מן הקודש, וקושר אותו להיות נס חנוכה במספר שמונה שהוא"
+        }
+      ]
     }
   ]
 }

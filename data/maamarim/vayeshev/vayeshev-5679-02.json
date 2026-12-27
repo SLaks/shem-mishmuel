@@ -178,13 +178,24 @@
             "checksum_3cons": "במד"
           },
           "role_marginals": {
-            "opening": 0.7182,
-            "kushya": 0.1662,
+            "opening": 0.7181,
+            "kushya": 0.1664,
             "mashal": 0.0284,
             "yesod": 0.0357,
-            "tirutz": 0.0385,
+            "tirutz": 0.0386,
             "avodah": 0.0129
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5679-02-01",
+            "par-vayeshev-5679-02-02",
+            "par-vayeshev-5679-02-03"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5679-01-s14-02",
+            "cit-vayeshev-5679-01-s14-03",
+            "cit-iv-vayeshev-5679-02-s01-01",
+            "cit-vayeshev-5679-01-s14-01"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -209,11 +220,11 @@
             "checksum_3cons": "מגר"
           },
           "role_marginals": {
-            "opening": 0.0097,
-            "kushya": 0.9646,
-            "mashal": 0.0072,
-            "yesod": 0.0132,
-            "tirutz": 0.0042,
+            "opening": 0.0089,
+            "kushya": 0.965,
+            "mashal": 0.0076,
+            "yesod": 0.0134,
+            "tirutz": 0.0041,
             "avodah": 0.001
           },
           "hinge_span": {
@@ -465,12 +476,12 @@
             "checksum_3cons": "ונר"
           },
           "role_marginals": {
-            "opening": 0.002,
-            "kushya": 0.6479,
-            "mashal": 0.0674,
-            "yesod": 0.2184,
-            "tirutz": 0.0611,
-            "avodah": 0.0031
+            "opening": 0.0025,
+            "kushya": 0.5646,
+            "mashal": 0.0834,
+            "yesod": 0.2701,
+            "tirutz": 0.0756,
+            "avodah": 0.0039
           }
         },
         {
@@ -497,11 +508,11 @@
           },
           "role_marginals": {
             "opening": 0.0027,
-            "kushya": 0.0538,
-            "mashal": 0.1089,
-            "yesod": 0.5524,
-            "tirutz": 0.2692,
-            "avodah": 0.0129
+            "kushya": 0.0534,
+            "mashal": 0.1068,
+            "yesod": 0.5383,
+            "tirutz": 0.284,
+            "avodah": 0.0149
           },
           "resolves_step_id": "p2-m1"
         },
@@ -529,13 +540,16 @@
           },
           "role_marginals": {
             "opening": 0.0012,
-            "kushya": 0.0309,
+            "kushya": 0.0311,
             "mashal": 0.061,
-            "yesod": 0.3725,
-            "tirutz": 0.5064,
-            "avodah": 0.0279
+            "yesod": 0.3722,
+            "tirutz": 0.5059,
+            "avodah": 0.0286
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-vag-vayeshev-5679-01-15-083"
+          ]
         },
         {
           "step_id": "p2-m4",
@@ -564,10 +578,13 @@
             "kushya": 0.025,
             "mashal": 0.0265,
             "yesod": 0.106,
-            "tirutz": 0.7563,
+            "tirutz": 0.7562,
             "avodah": 0.0854
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5679-01-s15-03"
+          ]
         },
         {
           "step_id": "p2-m5",
@@ -599,7 +616,11 @@
             "tirutz": 0.8199,
             "avodah": 0.1068
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5679-01-s15-04",
+            "cit-vayeshev-5679-01-s15-05"
+          ]
         }
       ]
     }
@@ -1173,7 +1194,13 @@
       "source_license_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_37.2.8",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_37.2.8",
-      "guiding_question_he": "כיצד שימשה שחיטת השעיר הכשרה עצמה עונש מידה כנגד מידה ליוסף לפני ירידתו למצרים"
+      "guiding_question_he": "כיצד שימשה שחיטת השעיר הכשרה עצמה עונש מידה כנגד מידה ליוסף לפני ירידתו למצרים",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5679-02-02",
@@ -1210,7 +1237,13 @@
       "source_license_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_37.31.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_37.31.1",
-      "one_line_note_he": "כדי ליישב את טעיית יעקב בדם השעיר מניח השם משמואל שאכן נתקיימה בשעיר מצות שחיטה ממש"
+      "one_line_note_he": "כדי ליישב את טעיית יעקב בדם השעיר מניח השם משמואל שאכן נתקיימה בשעיר מצות שחיטה ממש",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5679-02-03",
@@ -1246,8 +1279,53 @@
       "source_license_url": "https://www.sefaria.org/Midrash_Sekhel_Tov,_Bereshit_37.2.9",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Midrash_Sekhel_Tov,_Bereshit_37.2.9",
-      "one_line_note_he": "ראו במדרש שכל טוב לבראשית ל״ז ב׳ מקור שלושת עונשי יוסף מידה כנגד מידה"
+      "one_line_note_he": "ראו במדרש שכל טוב לבראשית ל״ז ב׳ מקור שלושת עונשי יוסף מידה כנגד מידה",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "chazal_piyyut_midrash",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5679-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "במדרש פלס ומאזני משפט לה'",
+      "title_he": "התמיהה במה הייתה שחיטת השעיר עונש ליוסף מידה כנגד מידה",
+      "synthesis_he": "מדרש שכל טוב, בראשית ל״ז:ב׳:ט׳: ראו במדרש שכל טוב לבראשית ל״ז ב׳ מקור שלושת עונשי יוסף מידה כנגד מידה · גור אריה על בראשית ל״ז:ב׳:ח׳: שני הספרים דנים במדרש פלס ומאזני משפט ותמהים כיצד מעשה כשר של שחיטת השעיר נעשה עונש ליוסף אף · באר מים חיים, בראשית ל״ז:ל״א:א׳: כדי ליישב את טעיית יעקב בדם השעיר מניח השם משמואל שאכן נתקיימה בשעיר מצות שחיטה ממש",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "מדרש שכל טוב, בראשית ל״ז:ב׳:ט׳",
+          "sefaria_ref": "Midrash Sekhel Tov, Bereshit 37:2:9",
+          "source_url": "https://www.sefaria.org/Midrash_Sekhel_Tov,_Bereshit_37.2.9",
+          "excerpt_he": "איזה דבה הביא ר' מאיר אומר כך אמר חשודין בניך על אבר מן החי, אמר הקב\"ה חייך אפי' בשעת הקלקלה הן שוחטין, שנ' וישחטו שעיר עזים (בראשית לז לא). ר' שמעון אומר",
+          "note_he": "ראו במדרש שכל טוב לבראשית ל״ז ב׳ מקור שלושת עונשי יוסף מידה כנגד מידה"
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "גור אריה על בראשית ל״ז:ב׳:ח׳",
+          "sefaria_ref": "Gur Aryeh on Bereishit 37:2:8",
+          "source_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_37.2.8",
+          "excerpt_he": "וישחטו שעיר עזים. אף על גב שלא לקה באבר מן החי, מכל מקום לקה על מה שאמר שאכלו אבר מן החי, והראה לו השם יתברך כי אינם אוכלים חי אלא שחוט, ובדבר הזה נלקה, כי",
+          "note_he": "שני הספרים דנים במדרש פלס ומאזני משפט ותמהים כיצד מעשה כשר של שחיטת השעיר נעשה עונש ליוסף אף שלא לקה באבר מן החי. המהר״ל בגור אריה מבאר שכדיין המוכיח לנאשם את חטאו קודם"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "באר מים חיים, בראשית ל״ז:ל״א:א׳",
+          "sefaria_ref": "Be'er Mayim Chaim, Genesis 37:31:1",
+          "source_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_37.31.1",
+          "excerpt_he": "ויקחו את כתונת יוסף וישחטו שעיר ויטבלו את הכתונת וגו'. וזה יביאו לאביהם בכדי להכיר כי חיה רעה אכלתהו ויתייאש ממנו ולא יחשוד את ראובן, כי על הריגה לא יחשדנו",
+          "note_he": "כדי ליישב את טעיית יעקב בדם השעיר מניח השם משמואל שאכן נתקיימה בשעיר מצות שחיטה ממש"
+        }
+      ]
+    }
+  ]
 }

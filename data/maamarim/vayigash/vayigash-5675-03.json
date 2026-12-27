@@ -300,7 +300,20 @@
             "yesod": 0.1496,
             "tirutz": 0.0631,
             "avodah": 0.0332
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayigash-5675-03-01",
+            "par-vayigash-5675-03-02"
+          ],
+          "linked_citation_ids": [
+            "cit-vayigash-5675-03-01",
+            "cit-vayigash-5675-03-02",
+            "cit-mem-vayigash-5675-03-s01-01",
+            "cit-vayigash-5675-03-03"
+          ],
+          "sugya_dossier_ids": [
+            "dos-308aba3ff9"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -331,7 +344,22 @@
             "yesod": 0.3942,
             "tirutz": 0.0595,
             "avodah": 0.0202
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vag-vayigash-5675-03-01-016",
+            "cit-vayigash-5675-03-06"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5675-03-s01-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וכידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
         }
       ]
     },
@@ -467,7 +495,11 @@
             "tirutz": 0.426,
             "avodah": 0.0153
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-vayigash-5675-03-07",
+            "cit-vayigash-5675-03-08"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -499,7 +531,33 @@
             "tirutz": 0.8554,
             "avodah": 0.0723
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-mem-vayigash-5675-03-s02-01",
+            "cit-vayigash-5675-03-10",
+            "cit-vayigash-5675-03-11"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayigash-5675-03-s02-046"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5675-03-s02-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
+        },
+        {
+          "note_id": "bn-vayigash-5675-03-s02-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: רב עוד יוסף בני חי אלכה ואראנו בטרם אמות, הנה הם אמרו אליו עוד יוסף חי וכי הוא מושל וגו' ע\"ז אמר כי די באמרכם חי, שתי הוא",
+          "target_seg_index": 1
         }
       ]
     }
@@ -571,7 +629,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "משמעות הליכת יעקב לראות את יוסף",
           "one_line_note_he": "הספורנו מפרש שיעקב התכוון רק ללכת ולראות את יוסף ולא לדור במצרים כדבריו.",
-          "excerpt_he": "רַב אֵלְכָה וְאֶרְאֶנּוּ. לֹא שֶׁאָגוּר שָׁם כִּדְבָרָיו."
+          "excerpt_he": "רַב אֵלְכָה וְאֶרְאֶנּוּ. לֹא שֶׁאָגוּר שָׁם כִּדְבָרָיו.",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Da'at Zekenim on Genesis 45:28:1",
@@ -580,7 +639,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "משמעות אמירת יעקב רב עוד יוסף",
           "one_line_note_he": "דעת זקנים מבאר שיעקב השיב לשבטים די באמרכם שיוסף חי או שאל לרב העגלות.",
-          "excerpt_he": "רב עוד יוסף בני חי. פי' יעקב קרא רב למביא העגלות כמו רב החובל ושאל לו עוד יוסף בני חי כי אותך אני מאמין יותר מהם. ד\"א בניו היו מאריכים בדברים ומספרים לו גדולתו של יוסף לכך אמר להם רב לכם לספר בזה אך אמרו אם בני חי באמת ואם אמת אלכה ואראנו וגו':"
+          "excerpt_he": "רב עוד יוסף בני חי. פי' יעקב קרא רב למביא העגלות כמו רב החובל ושאל לו עוד יוסף בני חי כי אותך אני מאמין יותר מהם. ד\"א בניו היו מאריכים בדברים ומספרים לו גדולתו של יוסף לכך אמר להם רב לכם לספר בזה אך אמרו אם בני חי באמת ואם אמת אלכה ואראנו וגו':",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -644,7 +704,8 @@
       ],
       "angle_id": "ang-66ea44cc",
       "angle_label_he": "תמיהת חוסר האמונה של יעקב וביאור מדרגת יוסף הצדיק",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "ellipsis_tail_he": "בְּכׇל־אֶ֣רֶץ מִצְרָ֑יִם וַיָּ֣פׇג לִבּ֔וֹ כִּ֥י לֹא־הֶאֱמִ֖ין לָהֶֽם׃"
     },
     {
       "citation_id": "cit-mem-vayigash-5675-03-s01-01",
@@ -772,7 +833,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "משמעות ראיית הארץ לפני המות",
           "one_line_note_he": "ההדר זקנים מבאר את בקשת משה לראות את הארץ הטובה לפני מותו ואת מסירות נפשו עבור ישראל.",
-          "excerpt_he": "אעברה נא ואראה את הארץ הטובה. א\"ל הקב\"ה למשה כבר עשיתי לך דבר גדול שמחלתי לישראל עון העגל כי עלה במחשבתי להשמידם לולי מה שאמרת ואם אין מחני נא ועתה אם אתה רוצה שאשמידם אעלה אותך אל הארץ הטובה. השיב לו משה א\"כ ימותו כמה משה כמוני ואל תשמיד אותם:"
+          "excerpt_he": "אעברה נא ואראה את הארץ הטובה. א\"ל הקב\"ה למשה כבר עשיתי לך דבר גדול שמחלתי לישראל עון העגל כי עלה במחשבתי להשמידם לולי מה שאמרת ואם אין מחני נא ועתה אם אתה רוצה שאשמידם אעלה אותך אל הארץ הטובה. השיב לו משה א\"כ ימותו כמה משה כמוני ואל תשמיד אותם:",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -980,7 +1042,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "אבדן השפע והפרנסה בפגם הברית",
           "one_line_note_he": "הרלבג מפרש את הפסוק כי בעד אשה זונה על אבדן ההון והפרנסה ועל חובת הזהירות מפגם זה.",
-          "excerpt_he": "כי בעד אשה זונה. כי בעבור אשה זונה יבא איש עד ככר לחם ר\"ל שלא ישאר לו מהונו כי אם ככר לחם כי יאבד הונו בה כאמרו ורועה זונות יאבד הון והנה ראוי לאדם להשמר מאד מנפול במצודה כי כבר יש לה כח לצוד נפש יקרה מצד קלות התפתות האדם אל המשגל:"
+          "excerpt_he": "כי בעד אשה זונה. כי בעבור אשה זונה יבא איש עד ככר לחם ר\"ל שלא ישאר לו מהונו כי אם ככר לחם כי יאבד הונו בה כאמרו ורועה זונות יאבד הון והנה ראוי לאדם להשמר מאד מנפול במצודה כי כבר יש לה כח לצוד נפש יקרה מצד קלות התפתות האדם אל המשגל:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Immanuel of Rome on Proverbs 6:26:3",
@@ -989,7 +1052,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "אובדן השפע הרוחני מחמת התאוה",
           "one_line_note_he": "עמנואל הרומי מפרש את הפסוק על דרך הנסתר שההתפתות לתאוות החומר מביאה לחסרון השכל ועניות רוחנית.",
-          "excerpt_he": "ועל דרך נסתר יאמר כי מצות השכל שהוא נר והתורה שהיא אור יועילוך להצילך מן החומר ותאוותיו ומתענוגי הנפש המתאוה אשר לא נתעצמת בה רק היא נכריה מעצמותך. ואמר כי בעד אשה זונה עד ככר לחם כלומ' אם תתפתה אל הנפש המתאווה תגיע אל העניות הגמור אשר אין עוני למעלה ממנו והוא חסרון השכל. ואמרו אשת איש נפש יקרה תצוד ר\"ל החומר אשר הוא"
+          "excerpt_he": "ועל דרך נסתר יאמר כי מצות השכל שהוא נר והתורה שהיא אור יועילוך להצילך מן החומר ותאוותיו ומתענוגי הנפש המתאוה אשר לא נתעצמת בה רק היא נכריה מעצמותך. ואמר כי בעד אשה זונה עד ככר לחם כלומ' אם תתפתה אל הנפש המתאווה תגיע אל העניות הגמור אשר אין עוני למעלה ממנו והוא חסרון השכל. ואמרו אשת איש נפש יקרה תצוד ר\"ל החומר אשר הוא",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Chomat Anakh on Proverbs 6:26:1",
@@ -998,7 +1062,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "השפעת עבירה על שפע הפרנסה",
           "one_line_note_he": "חומת אנך מפרש את הפסוק במשלי על הקשר שבין חטא העריות לצורך במזון גשמי והשפע",
-          "excerpt_he": "כי בעד אשה זונה וכו'. אפשר במ\"ש הרב המופלא עיר וקדיש כמהר\"ר חיים ן' עטר ז\"ל בספר אור החיים פרשת שלח שחקרו חכמי האמת כי הנה יש עוף ניזון בלי מזון רק באות נפשה שאפה רוח וברוח מתקיים ומדוע לא עשה ה' ככה לעם סגולתו רוח אחד להם לזונם ולכלכלם ואז היה לב ישראל פנוי לעבודתו כי רוב חטאות הצבור והיחיד נמשכים מצורך האכילה ועל פת"
+          "excerpt_he": "כי בעד אשה זונה וכו'. אפשר במ\"ש הרב המופלא עיר וקדיש כמהר\"ר חיים ן' עטר ז\"ל בספר אור החיים פרשת שלח שחקרו חכמי האמת כי הנה יש עוף ניזון בלי מזון רק באות נפשה שאפה רוח וברוח מתקיים ומדוע לא עשה ה' ככה לעם סגולתו רוח אחד להם לזונם ולכלכלם ואז היה לב ישראל פנוי לעבודתו כי רוב חטאות הצבור והיחיד נמשכים מצורך האכילה ועל פת",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -1268,7 +1333,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "תשוקת יעקב לראות את יוסף",
           "one_line_note_he": "הרשב״ם מפרש כי עיקר שמחת יעקב בבשורה היא עצם חיותו של יוסף ורצונו לראותו.",
-          "excerpt_he": "עוד יוסף חי וכי הוא מושל, רב לי במה שהוא עדיין חי אפילו אינו מושל. אלכה ואראנו בטרם אמות וגו'."
+          "excerpt_he": "עוד יוסף חי וכי הוא מושל, רב לי במה שהוא עדיין חי אפילו אינו מושל. אלכה ואראנו בטרם אמות וגו'.",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -1308,7 +1374,15 @@
       "guiding_question_he": "כיצד מוסבר שם שכלי גשמי שאינו ראוי נפגם מהשפע הרוחני לעומת כוח מתנות עניים?",
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayera_1.6-7",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayera_1.6-7"
+      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayera_1.6-7",
+      "scope": "segment",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-308aba3ff9"
     },
     {
       "parallel_id": "par-vayigash-5675-03-02",
@@ -1343,7 +1417,14 @@
       "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%97%D7%91%D7%93/%D7%9E%D7%92%D7%9F%20%D7%90%D7%91%D7%95%D7%AA%20%D7%97%D7%9C%D7%A7%20%D7%91.txt",
       "guiding_question_he": "כיצד מקשר המגן אבות בין מסירות נפשו של יוסף על שמירת הברית לבין אמירת עוד יוסף בני חי?",
       "source_license_url": "https://github.com/Otzaria/otzaria-library",
-      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%97%D7%91%D7%93/%D7%9E%D7%92%D7%9F%20%D7%90%D7%91%D7%95%D7%AA%20%D7%97%D7%9C%D7%A7%20%D7%91.txt"
+      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%97%D7%91%D7%93/%D7%9E%D7%92%D7%9F%20%D7%90%D7%91%D7%95%D7%AA%20%D7%97%D7%9C%D7%A7%20%D7%91.txt",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-308aba3ff9"
     }
   ],
   "theme_memberships": [
@@ -1374,6 +1455,56 @@
       "shared_source_refs": [
         "Genesis 45:28"
       ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayigash-5675-03-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "רב עוד יוסף בני חי",
+      "title_he": "סוד ראיית הצדיק והתנאי להיות כלי ראוי לקבלת הברכה",
+      "synthesis_he": "בראשית מ״ה:כ״ח: שמירת הברית כהכשרת יוסף לקבלת ברכת ראיית יעקב לפני מותו · ספורנו על בראשית מ״ה:כ״ח:א׳: הספורנו מפרש שיעקב התכוון רק ללכת ולראות את יוסף ולא לדור במצרים כדבריו. · מגן אבות, מגן אבות חלק שישי לחתונה: מאשר את פירוש עוד יוסף בני חי כשמירת הברית במצרים · שם משמואל, וירא תרע\"א: מבאר בדברי המחבר עצמו את כוח ההשקפה ומתנות עניים בכלים",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית מ״ה:כ״ח",
+          "sefaria_ref": "Genesis 45:28",
+          "source_url": "https://www.sefaria.org/Genesis_45.28",
+          "excerpt_he": "וַיֹּ֙אמֶר֙ יִשְׂרָאֵ֔ל רַ֛ב עוֹד־יוֹסֵ֥ף בְּנִ֖י חָ֑י אֵֽלְכָ֥ה וְאֶרְאֶ֖נּוּ בְּטֶ֥רֶם אָמֽוּת׃",
+          "note_he": "שמירת הברית כהכשרת יוסף לקבלת ברכת ראיית יעקב לפני מותו"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "ספורנו על בראשית מ״ה:כ״ח:א׳",
+          "sefaria_ref": "Sforno on Genesis 45:28:1",
+          "source_url": "https://www.sefaria.org/Sforno_on_Genesis_45.28.1",
+          "excerpt_he": "רַב אֵלְכָה וְאֶרְאֶנּוּ. לֹא שֶׁאָגוּר שָׁם כִּדְבָרָיו.",
+          "note_he": "הספורנו מפרש שיעקב התכוון רק ללכת ולראות את יוסף ולא לדור במצרים כדבריו."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מגן אבות, מגן אבות חלק שישי לחתונה",
+          "sefaria_ref": "Otzaria:מגן אבות חלק ב#2979",
+          "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%97%D7%91%D7%93/%D7%9E%D7%92%D7%9F%20%D7%90%D7%91%D7%95%D7%AA%20%D7%97%D7%9C%D7%A7%20%D7%91.txt",
+          "excerpt_he": "...והענין כי הנה יוסף כשנפטר מיעקב כתיב בו יוסף בן י\"ז שנה והוא נער שהי' במדרגת טו\"ב ונער. ואח\"כ כשהי' במצרים והי' לו מס\"נ על שמירת הברית כו' אז אמר יעקב",
+          "note_he": "מאשר את פירוש עוד יוסף בני חי כשמירת הברית במצרים"
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, וירא תרע\"א",
+          "sefaria_ref": "Shem MiShmuel, Vayera 1:6-7",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayera_1.6-7",
+          "excerpt_he": "...דהשקפה הוא חיבור, וכענין שכתוב תוסף רוחם יגועון, חוץ מהשקיפה כו' מתנות עניים כו' דכתיב אני את דכא אשכון ועני באשר יש לו לב נשבר הרי הוא כלי לקבל כח",
+          "note_he": "מבאר בדברי המחבר עצמו את כוח ההשקפה ומתנות עניים בכלים"
+        }
+      ],
+      "sugya_dossier_id": "dos-308aba3ff9",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת ויגש תרע\"ב אות א׳"
     }
   ]
 }

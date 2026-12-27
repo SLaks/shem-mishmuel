@@ -291,7 +291,17 @@
             "yesod": 0.1164,
             "tirutz": 0.0482,
             "avodah": 0.0263
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5672-03-01",
+            "par-vayeshev-5672-03-02"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5672-01-s10-01",
+            "cit-vayeshev-5672-01-s10-02",
+            "cit-vayeshev-5672-01-s10-03",
+            "cit-vayeshev-5672-01-s10-04"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -322,7 +332,12 @@
             "yesod": 0.362,
             "tirutz": 0.0489,
             "avodah": 0.0183
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5672-01-s10-05",
+            "cit-vayeshev-5672-01-s10-06",
+            "cit-vag-vayeshev-5672-01-10-055"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -354,7 +369,10 @@
             "tirutz": 0.2631,
             "avodah": 0.0232
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5672-01-s10-08"
+          ]
         },
         {
           "step_id": "p1-m4",
@@ -908,7 +926,15 @@
       "source_license_url": "https://www.sefaria.org/Yismach_Moshe,_Vayeshev_16.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Yismach_Moshe,_Vayeshev_16.1",
-      "guiding_question_he": "מה בין לימוד הזכות של הישמח משה שהאחים התירו לעצמם לשנוא את יוסף כדין חוטא לבין דרישת השם משמואל לעזוב את השנאה קודם הדין?"
+      "guiding_question_he": "מה בין לימוד הזכות של הישמח משה שהאחים התירו לעצמם לשנוא את יוסף כדין חוטא לבין דרישת השם משמואל לעזוב את השנאה קודם הדין?",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "beshtian_chabad_general",
+      "shared_kushya_he": "מדוע בעצת הריגת יוסף נאמר בלשון לכו, בעוד שלשון זירוז והתעוררות למעשה במקרא ובמשנה היא עמידה או ביאה?",
+      "divergent_terutz_he": "במאמרנו נדרש הדיוק בלשון לכו ונהרגהו שדרשו מן האחים להתרחק ולצאת מרגש השנאה, כי דיין הפועל מתוך כעס או פגיעה רגשית פסול מן הדין ועליו לעמוד",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5672-03-02",
@@ -944,8 +970,44 @@
       "source_license_url": "https://www.sefaria.org/Kli_Yakar_on_Genesis_37.26.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Kli_Yakar_on_Genesis_37.26.2",
-      "one_line_note_he": "השם משמואל מדקדק בלשון לכו שלא נאמרה כזירוז חיצוני אלא כעקירת עצמם מתוך השנאה קודם שישפטו את יוסף"
+      "one_line_note_he": "השם משמואל מדקדק בלשון לכו שלא נאמרה כזירוז חיצוני אלא כעקירת עצמם מתוך השנאה קודם שישפטו את יוסף",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5672-03-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "ועתה לכו ונהרגהו, יש לדקדק",
+      "title_he": "ביאור לשון לכו שעיקרו הסתלקות מהשנאה ולבישת רצון נקי לדון",
+      "synthesis_he": "כלי יקר על בראשית ל״ז:כ״ו:ב׳: השם משמואל מדקדק בלשון לכו שלא נאמרה כזירוז חיצוני אלא כעקירת עצמם מתוך השנאה קודם שישפטו את · ישמח משה, וישב ט״ז:א׳: במאמרנו נדרש הדיוק בלשון לכו ונהרגהו שדרשו מן האחים להתרחק ולצאת מרגש השנאה, כי דיין הפועל מתוך",
+      "steps": [
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "כלי יקר על בראשית ל״ז:כ״ו:ב׳",
+          "sefaria_ref": "Kli Yakar on Genesis 37:26:2",
+          "source_url": "https://www.sefaria.org/Kli_Yakar_on_Genesis_37.26.2",
+          "excerpt_he": "...וְעוֹד אָמְרוּ רַבּוֹתֵינוּ זִכְרוֹנָם לִבְרָכָה (דברים רבה ה י) ״לָשׁוֹן הָרָע תְּלָתָא קָטִיל״ כוּ׳. עַל כֵּן נֶאֱמַר ״וּבְטֶרֶם יִקְרַב אֲלֵיהֶם",
+          "note_he": "השם משמואל מדקדק בלשון לכו שלא נאמרה כזירוז חיצוני אלא כעקירת עצמם מתוך השנאה קודם שישפטו את יוסף"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "ישמח משה, וישב ט״ז:א׳",
+          "sefaria_ref": "Yismach Moshe, Vayeshev 16:1",
+          "source_url": "https://www.sefaria.org/Yismach_Moshe,_Vayeshev_16.1",
+          "excerpt_he": "ויראו אותו מרחוק וגו' ויתנכלו אותו להמיתו (בראשית לז יח), ויאמרו איש אל אחיו הנה בעל החלומות הלזה בא (בראשית לז יט), ועתה לכו ונהרגהו (בראשית לז כ). הנה",
+          "note_he": "במאמרנו נדרש הדיוק בלשון לכו ונהרגהו שדרשו מן האחים להתרחק ולצאת מרגש השנאה, כי דיין הפועל מתוך כעס או פגיעה רגשית פסול מן הדין ועליו לעמוד ברצון טהור לשם שמים. לעומת זאת"
+        }
+      ]
+    }
+  ]
 }

@@ -280,7 +280,21 @@
             "yesod": 0.039,
             "tirutz": 0.0182,
             "avodah": 0.008
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5681-05-03",
+            "par-chanukah-5681-05-04",
+            "par-chanukah-5681-05-05",
+            "par-chanukah-5681-05-06"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5681-05-s02-01",
+            "cit-cue-chanukah-5681-05-s02-077",
+            "cit-cue-chanukah-5681-05-s02-090"
+          ],
+          "sugya_dossier_ids": [
+            "dos-123b9dbedc"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -318,7 +332,15 @@
               50
             ],
             "checksum_3cons": "למה"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5681-05-s02-04"
+          ],
+          "linked_self_ref_ids": [
+            "sref-chanukah-5681-05-s02-178",
+            "sref-chanukah-5681-05-s02-180",
+            "sref-chanukah-5681-05-s02-det04"
+          ]
         }
       ]
     },
@@ -449,7 +471,14 @@
             "tirutz": 0.0513,
             "avodah": 0.0042
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5681-05-s03-02",
+            "cit-chanukah-5681-05-s03-01",
+            "cit-chanukah-5681-05-s03-03",
+            "cit-chanukah-5681-05-s03-04",
+            "cit-chanukah-5681-05-s03-05"
+          ]
         }
       ]
     },
@@ -586,7 +615,16 @@
             "tirutz": 0.2507,
             "avodah": 0.0507
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5681-05-s04-01",
+            "cit-chanukah-5681-05-s04-02",
+            "cit-chanukah-5681-05-s04-03",
+            "cit-chanukah-5681-05-s04-05"
+          ],
+          "linked_self_ref_ids": [
+            "sref-chanukah-5681-05-s04-181"
+          ]
         }
       ]
     },
@@ -690,7 +728,11 @@
             "tirutz": 0.5881,
             "avodah": 0.208
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-mem-chanukah-5681-05-s05-01",
+            "cit-chanukah-5681-05-s05-01"
+          ]
         }
       ]
     },
@@ -799,10 +841,26 @@
             "kushya": 0.0159,
             "mashal": 0.0138,
             "yesod": 0.0237,
-            "tirutz": 0.6258,
-            "avodah": 0.3189
+            "tirutz": 0.6257,
+            "avodah": 0.319
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5681-05-s06-01",
+            "cit-chanukah-5681-05-s06-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5681-05-s06-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5681-05-s06-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: קושיא בלשון ימים טובים בחנוכה וצורך איסור מלאכה לשמירת האור",
+          "target_seg_index": 2
         }
       ]
     }
@@ -1237,7 +1295,8 @@
       ],
       "angle_id": "ang-bd45a817",
       "angle_label_he": "מאמר הזוהר על כוח צלם אלוקים המטיל אימה ומציל מחיות",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "עַ֚ל כׇּל־חַיַּ֣ת הָאָ֔רֶץ וְעַ֖ל כׇּל־ע֣וֹף הַשָּׁמָ֑יִם בְּכֹל֩ אֲשֶׁ֨ר תִּרְמֹ֧שׂ הָֽאֲדָמָ֛ה וּֽבְכׇל־דְּגֵ֥י"
     },
     {
       "citation_id": "cit-chanukah-5681-05-s03-04",
@@ -1872,7 +1931,15 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_7.20",
       "guiding_question_he": "כיצד מתבהר תנאי השמירה על האור הגנוז מן החיצונים במאמר מקץ לעומת כוח צלם אלקים של שני המשיחים במאמרנו?",
-      "target_maamar_id": "miketz-5676-05"
+      "target_maamar_id": "miketz-5676-05",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-123b9dbedc"
     },
     {
       "parallel_id": "par-chanukah-5681-05-04",
@@ -1909,7 +1976,14 @@
       "source_license_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah,_Chanuka_2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah,_Chanuka_2",
-      "guiding_question_he": "כיצד שורש הארת אור הגנוז ביום טוב דרך הלל והודאה בחידושי הרי\"ם מתפתח בדרשת נכדו להסבר ביטול איסור המלאכה?"
+      "guiding_question_he": "כיצד שורש הארת אור הגנוז ביום טוב דרך הלל והודאה בחידושי הרי\"ם מתפתח בדרשת נכדו להסבר ביטול איסור המלאכה?",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-123b9dbedc"
     },
     {
       "parallel_id": "par-chanukah-5681-05-05",
@@ -1945,7 +2019,14 @@
       "source_license_url": "https://www.sefaria.org/Arukh_HaShulchan,_Orach_Chaim_670.8",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Arukh_HaShulchan,_Orach_Chaim_670.8",
-      "one_line_note_he": "בהבחנה ההלכתית של ערוך השולחן בין יום טוב ממש לבין ימי שמחה בהקבלה לגמרא במגילה."
+      "one_line_note_he": "בהבחנה ההלכתית של ערוך השולחן בין יום טוב ממש לבין ימי שמחה בהקבלה לגמרא במגילה.",
+      "scope": "segment",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-123b9dbedc"
     },
     {
       "parallel_id": "par-chanukah-5681-05-06",
@@ -1983,7 +2064,15 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_58.9-10",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_58.9-10",
-      "one_line_note_he": "בהסבר נוסף להשפעת היתר המלאכה בחנוכה על קביעות האורות לדורות בהבדל משבת ויום טוב."
+      "one_line_note_he": "בהסבר נוסף להשפעת היתר המלאכה בחנוכה על קביעות האורות לדורות בהבדל משבת ויום טוב.",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-123b9dbedc"
     }
   ],
   "theme_memberships": [
@@ -2064,6 +2153,27 @@
       "shared_source_refs": [
         "I Samuel 14:13-15"
       ]
+    },
+    {
+      "self_ref_id": "sref-knal-chanukah-5681-05-s06-0",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 67:2",
+      "target_maamar_id": "chanukah-5681-05",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.67",
+      "target_excerpt_he": "קבעום ועשאום ימים טובים בהלל והודאה, וברש\"י לא שאסורים במלאכה שלא נקבעו אלא לקרות הלל ולומר על הנסים בהודאה, ויש להבין הלשון ימים טובים דבכל מקום יו\"ט הוא אסור במלאכה וכבש\"ס מגילה (ה:)",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "קושיא בלשון ימים טובים בחנוכה וצורך איסור מלאכה לשמירת האור",
+      "target_summary_he": "קושיא בלשון ימים טובים בחנוכה וצורך איסור מלאכה לשמירת האור"
     }
   ],
   "correspondences": [
@@ -2085,6 +2195,55 @@
           "anchor_text_he": "שלא נקבעו אלא לקרות הלל"
         }
       ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5681-05-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "קבעום ועשאום ימים טובים בהלל",
+      "title_he": "קושיא בלשון ימים טובים בחנוכה וצורך איסור מלאכה לשמירת האור",
+      "synthesis_he": "ערוך השולחן תר״ע:ח׳: בהבחנה ההלכתית של ערוך השולחן בין יום טוב ממש לבין ימי שמחה בהקבלה לגמרא במגילה. · חידושי הרי\"ם על התורה, חנוכה ב׳: חידושי הרי\"ם מבאר על פי הזוהר בפרשת אמור כי משמעות התואר ימים טובים היא הארת הטוב הגנוז לצדיקים · שם משמואל, חנוכה תר\"פ: בהסבר נוסף להשפעת היתר המלאכה בחנוכה על קביעות האורות לדורות בהבדל משבת ויום טוב. · שם משמואל, מקץ תרע\"ו: שני המאמרים פותחים באותה קושיה עצמה מן ההשוואה למסכת מגילה כי שם יום טוב תלוי באיסור מלאכה",
+      "steps": [
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "ערוך השולחן תר״ע:ח׳",
+          "sefaria_ref": "Arukh HaShulchan, Orach Chaim 670:8",
+          "source_url": "https://www.sefaria.org/Arukh_HaShulchan%2C_Orach_Chaim_670.8",
+          "excerpt_he": "חנוכה מותר בעשיית מלאכה. והגמרא שם שאמרה \"ועשאום ימים טובים בהלל והודאה\" – לאו ימים טובים ממש הוא, אלא כלומר: ימי שמחה. והרי אפילו פורים לא קבלו יום טוב",
+          "note_he": "בהבחנה ההלכתית של ערוך השולחן בין יום טוב ממש לבין ימי שמחה בהקבלה לגמרא במגילה."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "חידושי הרי\"ם על התורה, חנוכה ב׳",
+          "sefaria_ref": "Chiddushei HaRim on Torah, Chanuka 2",
+          "source_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah,_Chanuka_2",
+          "excerpt_he": "ימים טובים בהלל והודאה. שקרא ה' לאור יום. וכ' בזה\"ק אמור שנקרא י\"ט שמאיר מטוב שגנז הקב\"ה לעולם הבא. ובנס דחנוכה קבעו חז\"ל ועשאום יו\"ט בהלל והודאה שיאיר",
+          "note_he": "חידושי הרי\"ם מבאר על פי הזוהר בפרשת אמור כי משמעות התואר ימים טובים היא הארת הטוב הגנוז לצדיקים לעולם הבא, וקובע כי חז\"ל תקנו את הלל והודאה כדי שאור גנוז זה יאיר בנקודה"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, חנוכה תר\"פ",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 58:9-10",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_58.9-10",
+          "excerpt_he": "קבעום ועשאן ימים טובים בהלל והודאה, נראה מלשון קבעום דאורות שישראל משיגים בחנוכה יש להם קביעות ואינם מסתלקים אחר החנוכה, ואינם כמו שבתות וימים טובים שאין",
+          "note_he": "בהסבר נוסף להשפעת היתר המלאכה בחנוכה על קביעות האורות לדורות בהבדל משבת ויום טוב."
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, מקץ תרע\"ו",
+          "sefaria_ref": "Shem MiShmuel, Miketz 7:20",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_7.20",
+          "excerpt_he": "ועשאום ימים טובים בהלל והודאה, ויש להבין כי יו\"ט הוא רק באיסור מלאכה כבש\"ס מגילה מלאכה לא קבילו עלייהו דמעיקרא כתיב יו\"ט ולבסוף משתה ושמחה כתיב יו\"ט לא",
+          "note_he": "שני המאמרים פותחים באותה קושיה עצמה מן ההשוואה למסכת מגילה כי שם יום טוב תלוי באיסור מלאכה, ושואלים כיצד מאיר בחנוכה אור של יום טוב בלא איסור מלאכה אף שהרשעים אינם כדאיים"
+        }
+      ],
+      "sugya_dossier_id": "dos-123b9dbedc"
     }
   ]
 }

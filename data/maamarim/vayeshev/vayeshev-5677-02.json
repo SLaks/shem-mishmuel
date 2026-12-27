@@ -476,7 +476,17 @@
             "yesod": 0.0221,
             "tirutz": 0.0197,
             "avodah": 0.0112
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5677-02-01",
+            "par-vayeshev-5677-02-02"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5677-01-s15-01",
+            "cit-vayeshev-5677-01-s15-02",
+            "cit-vayeshev-5677-01-s15-03",
+            "cit-vayeshev-5677-01-s15-04"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -507,7 +517,11 @@
             "yesod": 0.1067,
             "tirutz": 0.0513,
             "avodah": 0.0104
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-vayeshev-5677-02-s01-01",
+            "cit-cue-vayeshev-5677-02-s01-128"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -538,7 +552,10 @@
             "yesod": 0.1271,
             "tirutz": 0.0797,
             "avodah": 0.0171
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5677-01-s15-07"
+          ]
         },
         {
           "step_id": "p1-m4",
@@ -569,7 +586,11 @@
             "yesod": 0.2184,
             "tirutz": 0.0854,
             "avodah": 0.0202
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5677-01-s15-08",
+            "cit-vayeshev-5677-01-s15-09"
+          ]
         },
         {
           "step_id": "p1-m5",
@@ -925,7 +946,11 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p1-m4"
+          "resolves_step_id": "p1-m4",
+          "linked_citation_ids": [
+            "cit-vayeshev-5677-01-s16-01",
+            "cit-vayeshev-5677-01-s16-02"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -956,7 +981,13 @@
             "yesod": 0.3593,
             "tirutz": 0.2025,
             "avodah": 0.0231
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5677-01-s16-03",
+            "cit-vayeshev-5677-01-s16-04",
+            "cit-vayeshev-5677-01-s16-05",
+            "cit-vayeshev-5677-01-s16-06"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -1020,7 +1051,13 @@
             "tirutz": 0.5466,
             "avodah": 0.0267
           },
-          "resolves_step_id": "p1-m4"
+          "resolves_step_id": "p1-m4",
+          "linked_citation_ids": [
+            "cit-iv-vayeshev-5677-02-s02-01",
+            "cit-vayeshev-5677-01-s16-08",
+            "cit-vayeshev-5677-01-s16-09",
+            "cit-vayeshev-5677-01-s16-10"
+          ]
         }
       ]
     },
@@ -1334,7 +1371,11 @@
             "tirutz": 0.2046,
             "avodah": 0.0463
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5677-01-s17-01",
+            "cit-vayeshev-5677-01-s17-02"
+          ]
         },
         {
           "step_id": "p3-m3",
@@ -1398,7 +1439,30 @@
             "tirutz": 0.3384,
             "avodah": 0.035
           },
-          "resolves_step_id": "p1-m4"
+          "resolves_step_id": "p1-m4",
+          "linked_citation_ids": [
+            "cit-vayeshev-5677-01-s17-04"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5677-02-s03-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (דעת)",
+          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
+          "root_ref": "Tanya, Likutei Amarim 3",
+          "root_display_he": "תניא ליקוטי אמרים פרק ג",
+          "musag_id": "daat"
+        },
+        {
+          "note_id": "bn-vayeshev-5677-02-s03-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (דביקות)",
+          "explanation_he": "קשר חי, תמידי ופנימי עם הקב״ה בתוך התורה, התפילה ואף חיי המעשה, מתוך אהבה ויראה.",
+          "root_ref": "Deuteronomy 11:22",
+          "root_display_he": "דברים יא, כב",
+          "musag_id": "devekut"
         }
       ]
     },
@@ -1611,7 +1675,29 @@
             "tirutz": 0.5001,
             "avodah": 0.07
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_parallel_ids": [
+            "par-vayeshev-5677-02-03"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5677-01-s18-01",
+            "cit-vayeshev-5677-01-s18-02",
+            "cit-vayeshev-5677-01-s18-03",
+            "cit-vayeshev-5677-01-s18-04",
+            "cit-vayeshev-5677-01-s18-05",
+            "cit-ob-vayeshev-5677-02-s04-01"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5677-02-s04-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (דעת)",
+          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
+          "root_ref": "Tanya, Likutei Amarim 3",
+          "root_display_he": "תניא ליקוטי אמרים פרק ג",
+          "musag_id": "daat"
         }
       ]
     },
@@ -1783,7 +1869,13 @@
             "yesod": 0.1431,
             "tirutz": 0.2266,
             "avodah": 0.1063
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5677-01-s19-01",
+            "cit-vayeshev-5677-01-s19-02",
+            "cit-vayeshev-5677-01-s19-03",
+            "cit-vayeshev-5677-01-s19-04"
+          ]
         },
         {
           "step_id": "p5-m2",
@@ -1821,7 +1913,11 @@
               56
             ],
             "checksum_3cons": "ואי"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5677-01-s19-05",
+            "cit-vayeshev-5677-01-s19-06"
+          ]
         }
       ]
     },
@@ -1935,7 +2031,12 @@
               3
             ],
             "checksum_3cons": "וזה"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5677-01-s20-01",
+            "cit-vayeshev-5677-01-s20-04",
+            "cit-vayeshev-5677-01-s20-05"
+          ]
         }
       ]
     }
@@ -3740,7 +3841,8 @@
           117,
           145
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s19-01",
@@ -4343,7 +4445,13 @@
       "source_license_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_37.17.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_37.17.1",
-      "one_line_note_he": "הבאר מים חיים שואל אף הוא כיצד נרמזה הסעת האחוה בתיבת מזה, ומבאר שתיבת זה גימטריא שנים עשר ורומזת לשנים עשר השבטים שהיו "
+      "one_line_note_he": "הבאר מים חיים שואל אף הוא כיצד נרמזה הסעת האחוה בתיבת מזה, ומבאר שתיבת זה גימטריא שנים עשר ורומזת לשנים עשר השבטים שהיו ",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5677-02-02",
@@ -4379,7 +4487,13 @@
       "source_license_url": "https://www.sefaria.org/Akeidat_Yitzchak_26.1.6",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Akeidat_Yitzchak_26.1.6",
-      "one_line_note_he": "בעל עקידת יצחק מוכיח שהאיש שפגש יוסף היה מלאך משמים, שכן מי גילה לו שנסעו מן האחוה, ומבאר שדרך המלאכים לייעץ ולעורר את הצדיקים להכין נפשם לקראת הסכנה כביעקב ויוסף."
+      "one_line_note_he": "בעל עקידת יצחק מוכיח שהאיש שפגש יוסף היה מלאך משמים, שכן מי גילה לו שנסעו מן האחוה, ומבאר שדרך המלאכים לייעץ ולעורר את הצדיקים להכין נפשם לקראת הסכנה כביעקב ויוסף.",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5677-02-03",
@@ -4415,7 +4529,13 @@
       "source_license_url": "https://www.sefaria.org/Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_Their_Jurisdiction_5.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Mishneh_Torah,_The_Sanhedrin_and_the_Penalties_within_Their_Jurisdiction_5.3",
-      "one_line_note_he": "עיין ברמב״ם הלכות סנהדרין ה ג בגדרי עדה שופטת ועדה מצלת לאיזון מוחלט בדיני נפשות."
+      "one_line_note_he": "עיין ברמב״ם הלכות סנהדרין ה ג בגדרי עדה שופטת ועדה מצלת לאיזון מוחלט בדיני נפשות.",
+      "scope": "segment",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -4430,6 +4550,89 @@
           "target_he": "הרמב״ם בהלכות סנהדרין פוסק את הלימוד מהכתובים ושפטו העדה והצילו העדה שמחייבים בבית דין של דיני נפשות עשרה המזכים מול עשרה המחייבים כדי שלא יהיה הדין שקול לרעה. מקור הלכתי זה מאיר",
           "seg_index": 4,
           "anchor_text_he": "ושפטו העדה והצילו העדה"
+        }
+      ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5677-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "ויאמר האיש נסעו מזה כי",
+      "title_he": "ביאור רמז המלאך נסעו מזה ונלכה דותינה בבחינת זה הנצחית",
+      "synthesis_he": "רש\"י על בראשית ל״ז:י״ז:א׳: ביאור רמז המלאך נסעו מזה ונלכה דותינה בבחינת זה הנצחית · מזרחי: המפרש מביא שני קשיים לשוניים בפסוק המכריחים את דברי רשי שהסיעו עצמן מן האחוה · עקידת יצחק כ״ו:א׳:ו׳: בעל עקידת יצחק מוכיח שהאיש שפגש יוסף היה מלאך משמים, שכן מי גילה לו שנסעו מן האחוה, ומבאר שדרך · באר מים חיים, בראשית ל״ז:י״ז:א׳: הבאר מים חיים שואל אף הוא כיצד נרמזה הסעת האחוה בתיבת מזה, ומבאר שתיבת זה גימטריא שנים עשר",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "רש\"י על בראשית ל״ז:י״ז:א׳",
+          "sefaria_ref": "Rashi on Genesis 37:17:1",
+          "source_url": "https://www.sefaria.org/Rashi_on_Genesis_37.17.1",
+          "excerpt_he": "נסעו מזה. הִסִּיעוּ עַצְמָן מִן הָאַחְוָה:",
+          "note_he": "ביאור רמז המלאך נסעו מזה ונלכה דותינה בבחינת זה הנצחית"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מזרחי",
+          "sefaria_ref": "Mizrachi, Genesis 37:17:1",
+          "excerpt_he": "נסעו מזה הסיעו את עצמן מן האחווה. ב\"ר דאל\"כ מאי נסעו מזה דקאמר ליה הרי הוא עצמו רואה שנסעו משם מכיון שלא היו שם ולפיכך היה שואל איפה הם",
+          "note_he": "המפרש מביא שני קשיים לשוניים בפסוק המכריחים את דברי רשי שהסיעו עצמן מן האחוה"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "עקידת יצחק כ״ו:א׳:ו׳",
+          "sefaria_ref": "Akeidat Yitzchak 26:1:6",
+          "source_url": "https://www.sefaria.org/Akeidat_Yitzchak_26.1.6",
+          "excerpt_he": "...שהיו יודעים את אשר עם לבבו וכי הוא הולך לקראתו וכיוונו לעורר את יעקב למלאת ידו בכל מה שצריך מהתפלה והדורון. וכיוצא בזה אמרו במדרש (שוח\"ט תהלים י\"ח)",
+          "note_he": "בעל עקידת יצחק מוכיח שהאיש שפגש יוסף היה מלאך משמים, שכן מי גילה לו שנסעו מן האחוה, ומבאר שדרך המלאכים לייעץ ולעורר את הצדיקים להכין נפשם לקראת הסכנה כביעקב ויוסף."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "באר מים חיים, בראשית ל״ז:י״ז:א׳",
+          "sefaria_ref": "Be'er Mayim Chaim, Genesis 37:17:1",
+          "source_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_37.17.1",
+          "excerpt_he": "ויאמר האיש נסעו מזה וגו'. חז\"ל אמרו (לשון רש\"י על פי בראשית רבה פ\"ד, י\"ד) הסיעו עצמן מן האחוה ולשון מזה לכאורה אינו מובן לפי זה. וגם איך מרומז שנסעו מן",
+          "note_he": "הבאר מים חיים שואל אף הוא כיצד נרמזה הסעת האחוה בתיבת מזה, ומבאר שתיבת זה גימטריא שנים עשר ורומזת לשנים עשר השבטים שהיו"
+        }
+      ]
+    },
+    {
+      "thread_id": "thr-vayeshev-5677-02-s04",
+      "seg_index": 4,
+      "blueprint_step_id": "p4-m1",
+      "dibur_hamatchil_he": "ובטרם יקרב אליהם ויתנכלו אותו",
+      "title_he": "השבטים מנעו מיוסף להתקרב אליהם כדי שלא יוטה דינם מחן תחנוניו",
+      "synthesis_he": "בראשית רבה פ״ד:י״ד: השבטים מנעו מיוסף להתקרב אליהם כדי שלא יוטה דינם מחן · מתנות כהונה: המפרש מבאר שהכינוי זה רומז לקב״ה שדרכיו חסד וחמלה והאחים נהגו בהפך · רמב\"ם, הלכות סנהדרין והעונשין המסורין להם ה׳:ג׳: עיין ברמב״ם הלכות סנהדרין ה ג בגדרי עדה שופטת ועדה מצלת לאיזון מוחלט בדיני נפשות.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה פ״ד:י״ד",
+          "sefaria_ref": "Bereshit Rabbah 84:14",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_84.14",
+          "excerpt_he": "...וַיֹּאמֶר הָאִישׁ. (בראשית לז, יז): נָסְעוּ מִזֶּה, מִמִּדּוֹתָיו שֶׁל מָקוֹם. (בראשית לז, יח): וַיִּרְאוּ אֹתוֹ מֵרָחֹק, אָמְרוּ בּוֹאוּ",
+          "note_he": "השבטים מנעו מיוסף להתקרב אליהם כדי שלא יוטה דינם מחן"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מתנות כהונה",
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 84:14:2",
+          "excerpt_he": "מדותיו של הקב\"ה. שנקרא זה כד\"א זה אלי ואנוהו ומדותיו הם דרכי חסד וחמלה והם נהגו עמו בהפך זה:",
+          "note_he": "המפרש מבאר שהכינוי זה רומז לקב״ה שדרכיו חסד וחמלה והאחים נהגו בהפך"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "רמב\"ם, הלכות סנהדרין והעונשין המסורין להם ה׳:ג׳",
+          "sefaria_ref": "Mishneh Torah, The Sanhedrin and the Penalties within Their Jurisdiction 5:3",
+          "source_url": "https://www.sefaria.org/Mishneh_Torah%2C_The_Sanhedrin_and_the_Penalties_within_Their_Jurisdiction_5.3",
+          "excerpt_he": "הַמּוֹצִיא שֵׁם רַע אֵין דָּנִין אוֹתוֹ תְּחִלָּה אֶלָּא בְּבֵית דִּין שֶׁל עֶשְׂרִים וּשְׁלֹשָׁה מִפְּנֵי שֶׁיֵּשׁ בְּדִינוֹ צַד דִּינֵי נְפָשׁוֹת שֶׁמָּא",
+          "note_he": "עיין ברמב״ם הלכות סנהדרין ה ג בגדרי עדה שופטת ועדה מצלת לאיזון מוחלט בדיני נפשות."
         }
       ]
     }

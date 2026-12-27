@@ -186,13 +186,21 @@
             "checksum_3cons": "ויא"
           },
           "role_marginals": {
-            "opening": 0.4285,
+            "opening": 0.4283,
             "kushya": 0.3388,
-            "mashal": 0.0908,
-            "yesod": 0.0647,
+            "mashal": 0.0909,
+            "yesod": 0.0648,
             "tirutz": 0.0471,
             "avodah": 0.0301
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s28-01",
+            "cit-iv-vayeshev-5678-04-s01-01",
+            "cit-iv-vayeshev-5678-04-s01-02",
+            "cit-iv-vayeshev-5678-04-s01-03",
+            "cit-vayeshev-5678-01-s28-02",
+            "cit-iv-vayeshev-5678-04-s01-04"
+          ]
         }
       ]
     },
@@ -327,12 +335,20 @@
           },
           "role_marginals": {
             "opening": 0.0021,
-            "kushya": 0.0794,
+            "kushya": 0.079,
             "mashal": 0.0524,
-            "yesod": 0.8084,
+            "yesod": 0.8087,
             "tirutz": 0.0494,
             "avodah": 0.0083
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5678-04-01"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s29-01",
+            "cit-vayeshev-5678-01-s29-02",
+            "cit-vayeshev-5678-01-s29-04"
+          ]
         }
       ]
     },
@@ -488,7 +504,7 @@
             "opening": 0.0016,
             "kushya": 0.0126,
             "mashal": 0.0147,
-            "yesod": 0.0983,
+            "yesod": 0.0982,
             "tirutz": 0.8339,
             "avodah": 0.039
           },
@@ -498,7 +514,12 @@
               1
             ],
             "checksum_3cons": "ויל"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s30-01",
+            "cit-vayeshev-5678-01-s30-03",
+            "cit-vayeshev-5678-01-s30-04"
+          ]
         }
       ]
     }
@@ -624,7 +645,8 @@
           34
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "כַּֽחוֹתָם֙ עַל־זְרוֹעֶ֔ךָ כִּֽי־עַזָּ֤ה כַמָּ֙וֶת֙ אַהֲבָ֔ה קָשָׁ֥ה כִשְׁא֖וֹל קִנְאָ֑ה רְשָׁפֶ֕יהָ רִשְׁפֵּ֕י"
     },
     {
       "citation_id": "cit-iv-vayeshev-5678-04-s01-02",
@@ -1285,7 +1307,13 @@
       "source_license_url": "https://www.sefaria.org/Chidushei_Agadot_on_Horayot_10b.16",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Chidushei_Agadot_on_Horayot_10b.16",
-      "guiding_question_he": "מדוע השוו חז״ל בין תמר זינתה לזמרי זינה: לפי המהר״ל כניגוד מוחלט בכוונתם, או לפי האבני נזר שגם זמרי החל לשם שמים?"
+      "guiding_question_he": "מדוע השוו חז״ל בין תמר זינתה לזמרי זינה: לפי המהר״ל כניגוד מוחלט בכוונתם, או לפי האבני נזר שגם זמרי החל לשם שמים?",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
   "theme_memberships": []

@@ -222,7 +222,24 @@
             "yesod": 0.0777,
             "tirutz": 0.0327,
             "avodah": 0.0174
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayigash-5673-03-01",
+            "par-vayigash-5673-03-02",
+            "par-vayigash-5673-03-04",
+            "par-vayigash-5673-03-06",
+            "par-vayigash-5673-03-08"
+          ],
+          "linked_citation_ids": [
+            "cit-iv-vayigash-5673-03-s01-01",
+            "cit-cue-vayigash-5673-03-s01-397",
+            "cit-vag-vayigash-5673-03-01-007",
+            "cit-vc-vayigash-5673-03-s01-01",
+            "cit-vag-vayigash-5673-03-01-008"
+          ],
+          "sugya_dossier_ids": [
+            "dos-22fb641bd8"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -254,6 +271,14 @@
             "tirutz": 0.0381,
             "avodah": 0.0126
           }
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5673-03-s01-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "ג' ענינים",
+          "explanation_he": "סימון המבנה בקטע זה: הצגת דמיון המקדש לצואר ושלושת כליו בעבודת האדם."
         }
       ]
     },
@@ -328,7 +353,10 @@
             "tirutz": 0.3982,
             "avodah": 0.0194
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-vayigash-5673-03-05"
+          ]
         }
       ]
     },
@@ -394,7 +422,21 @@
             "tirutz": 0.2161,
             "avodah": 0.0595
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_self_ref_ids": [
+            "sref-vayigash-5673-03-s03-det01"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5673-03-s03-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (תיקון)",
+          "explanation_he": "השבת הדברים למקומם הראוי וחיבור כוחות מפורדים למבנה הרמוני ומאוזן המסוגל להחזיק קדושה לאורך זמן.",
+          "root_ref": "Etz Chaim 11:1",
+          "root_display_he": "עץ חיים שער התיקון",
+          "musag_id": "tikkun"
         }
       ]
     },
@@ -508,7 +550,10 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-vayigash-5673-03-07"
+          ]
         }
       ]
     }
@@ -582,7 +627,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "כינוי בית המקדש בשם צוואר",
           "one_line_note_he": "הברטנורא מנמק את זיהוי הצוואר עם המקדש מדרשת הפסוק צוארך כמגדל השן.",
-          "excerpt_he": "על צוארי בנימין אחיו ויבך על שני מקדשות וכו' ובנימין בכה על משכן שילה וכו'. קשה מנא לו דבר זה. י\"ל דאשכחן דמקדש נקרא צואר כדכתי' צוארך כמגדל השן בנוי לתלפיות ודרשו בגמ' תל שכל פיות פונין אליו וזהו בית המקדש לכך פי' על צוארי בנימין על שני מקדשים וכו' ובנימין בכה על צואריו על משכן שילה וכו' לפי שצואריו נכתב חסר וי\"ו והוא"
+          "excerpt_he": "על צוארי בנימין אחיו ויבך על שני מקדשות וכו' ובנימין בכה על משכן שילה וכו'. קשה מנא לו דבר זה. י\"ל דאשכחן דמקדש נקרא צואר כדכתי' צוארך כמגדל השן בנוי לתלפיות ודרשו בגמ' תל שכל פיות פונין אליו וזהו בית המקדש לכך פי' על צוארי בנימין על שני מקדשים וכו' ובנימין בכה על צואריו על משכן שילה וכו' לפי שצואריו נכתב חסר וי\"ו והוא",
+          "stance": "agrees"
         }
       ],
       "apparatus_tier": "makor"
@@ -662,7 +708,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "הבכי על חורבן המקדשות בלשון צוואר",
           "one_line_note_he": "רשי על המדרש מבאר את ההבדל הלשוני בין צוארי לצואריו ברמיזה לחורבן המקדשות.",
-          "excerpt_he": "ובנימין בכה על משכן שילה שעתיד ליחרב בחלקו של יוסף וצואריו לשון יחיד הוא כמו בעליו אדוניו אבל צוארי משמע שנים:"
+          "excerpt_he": "ובנימין בכה על משכן שילה שעתיד ליחרב בחלקו של יוסף וצואריו לשון יחיד הוא כמו בעליו אדוניו אבל צוארי משמע שנים:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 93:12:1",
@@ -671,7 +718,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "דרשת צוארי בנימין וצואר יוסף",
           "one_line_note_he": "מבאר את לשון הרבים צואריו במדרש ומדוע נדרשו שני הבכיות של יוסף ובנימין לאותה כוונה.",
-          "excerpt_he": "צואריו. לשון יחיד כד\"א בעליו אדוניו וכן כתיב בסוף הפרשה ויפול על צואריו ויבך על צואריו עוד וכן על חלקת צואריו ומדצואר בנימין אתי לדרשה צוארו של יוסף נמי אתי לדרשה דמסתמא שני הבכיות היו על כוונה אחת גם צואריו מיותר הוא דהל\"ל בכה עליו כדלקמן ויבך עליהם ומהר\"א מזרחי כתב וזה לשונו ולגבי יוסף דכתיב על צוארו בלשון יחיד והל\"ל"
+          "excerpt_he": "צואריו. לשון יחיד כד\"א בעליו אדוניו וכן כתיב בסוף הפרשה ויפול על צואריו ויבך על צואריו עוד וכן על חלקת צואריו ומדצואר בנימין אתי לדרשה צוארו של יוסף נמי אתי לדרשה דמסתמא שני הבכיות היו על כוונה אחת גם צואריו מיותר הוא דהל\"ל בכה עליו כדלקמן ויבך עליהם ומהר\"א מזרחי כתב וזה לשונו ולגבי יוסף דכתיב על צוארו בלשון יחיד והל\"ל",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:12:1",
@@ -680,10 +728,12 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "כינוי בית המקדש בשם צואר",
           "one_line_note_he": "מבאר שבמדרש נקרא בית המקדש צואר על סמך הטעמים שבמדרש חזית לפסוק כמגדל דוד צוארך.",
-          "excerpt_he": "ששני מקדשות דבהמ\"ק איקרי צואר מכל הני טעמי דאי' בחזית פסוק כמגדל דוד צוארך ע\"ש:"
+          "excerpt_he": "ששני מקדשות דבהמ\"ק איקרי צואר מכל הני טעמי דאי' בחזית פסוק כמגדל דוד צוארך ע\"ש:",
+          "stance": "expands"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "בראשית מה, יד): וּבִנְיָמִן בָּכָה עַל צַוָּארָיו, רָאָה שֶׁמִּשְׁכַּן שִׁלֹה עָתִיד לְהֵעָשׂוֹת בְּחֶלְקוֹ שֶׁל"
     },
     {
       "citation_id": "cit-vag-vayigash-5673-03-01-007",
@@ -863,7 +913,8 @@
           0,
           33
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayigash-5673-03-01-008",
@@ -1087,7 +1138,14 @@
       "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%97%D7%91%D7%93/%D7%9E%D7%92%D7%9F%20%D7%90%D7%91%D7%95%D7%AA%20%D7%97%D7%9C%D7%A7%20%D7%91.txt",
       "guiding_question_he": "כיצד שונה ההקבלה במגן אבות בין הקנה הוושט והוורידין לתורה מצוות ותפילה מן ההקבלה בדברי רבינו?",
       "source_license_url": "https://github.com/Otzaria/otzaria-library",
-      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%97%D7%91%D7%93/%D7%9E%D7%92%D7%9F%20%D7%90%D7%91%D7%95%D7%AA%20%D7%97%D7%9C%D7%A7%20%D7%91.txt"
+      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%97%D7%91%D7%93/%D7%9E%D7%92%D7%9F%20%D7%90%D7%91%D7%95%D7%AA%20%D7%97%D7%9C%D7%A7%20%D7%91.txt",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-22fb641bd8"
     },
     {
       "parallel_id": "par-vayigash-5673-03-02",
@@ -1122,7 +1180,14 @@
       "guiding_question_he": "מה מוסיף הפרי צדיק בביאור אכילת הקרבנות בחלק בנימין לעומת בחינת הוושט במאמרנו?",
       "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Vayigash_16.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Vayigash_16.1"
+      "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Vayigash_16.1",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-22fb641bd8"
     },
     {
       "parallel_id": "par-vayigash-5673-03-04",
@@ -1157,7 +1222,14 @@
       "one_line_note_he": "ביאור היות המקדש נקרא צואר המחבר הכל להשם יתברך",
       "source_license_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah,_Bereshit_29.2",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah,_Bereshit_29.2"
+      "source_version_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah,_Bereshit_29.2",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-22fb641bd8"
     },
     {
       "parallel_id": "par-vayigash-5673-03-06",
@@ -1193,7 +1265,14 @@
       "source_license_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_45.14.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_45.14.1",
-      "guiding_question_he": "מדוע נכתב הצואר בלשון רבים אף שהוא איבר יחיד ואיך הדבר מאיר את תפקידו כממוצע?"
+      "guiding_question_he": "מדוע נכתב הצואר בלשון רבים אף שהוא איבר יחיד ואיך הדבר מאיר את תפקידו כממוצע?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-22fb641bd8"
     },
     {
       "parallel_id": "par-vayigash-5673-03-08",
@@ -1232,7 +1311,15 @@
       "shared_anchors": [
         "Bereshit Rabbah 93:12"
       ],
-      "one_line_note_he": "ביאור העץ יוסף שבכית המפגש היתה של שמחה ומתוכה באה הגאולה"
+      "one_line_note_he": "ביאור העץ יוסף שבכית המפגש היתה של שמחה ומתוכה באה הגאולה",
+      "scope": "source",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "chazal_piyyut_midrash",
+      "canonical_source_ref": "Bereshit Rabbah 93:12",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-22fb641bd8"
     }
   ],
   "theme_memberships": [],
@@ -1254,6 +1341,64 @@
       "confidence": 0.85,
       "target_maamar_id": "vayigash-5673-01",
       "target_seg_index": 9
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayigash-5673-03-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "במדרש ויפול על צוארי בנימין",
+      "title_he": "הצגת דמיון המקדש לצואר ושלושת כליו בעבודת האדם",
+      "synthesis_he": "בראשית מ״ה:י״ד: מידת בנימין האמצעית כצוואר המקשר בין ראש יוסף לגוף של אחיו · עץ יוסף על בראשית רבה צ״ג:י״ב:ה׳: ביאור העץ יוסף שבכית המפגש היתה של שמחה ומתוכה באה הגאולה · ברטנורא על התורה מ״ה:י״ד:א׳: הברטנורא מנמק את זיהוי הצוואר עם המקדש מדרשת הפסוק צוארך כמגדל השן. · גור אריה על בראשית מ״ה:י״ד:א׳: בגור אריה מבאר המהר״ל כי שאר האיברים חלוקים לימין ולשמאל ואילו הצואר מחבר את שני הצדדים יחד.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית מ״ה:י״ד",
+          "sefaria_ref": "Genesis 45:14",
+          "source_url": "https://www.sefaria.org/Genesis_45.14",
+          "excerpt_he": "וַיִּפֹּ֛ל עַל־צַוְּארֵ֥י בִנְיָֽמִן־אָחִ֖יו וַיֵּ֑בְךְּ וּבִ֨נְיָמִ֔ן בָּכָ֖ה עַל־צַוָּארָֽיו׃",
+          "note_he": "מידת בנימין האמצעית כצוואר המקשר בין ראש יוסף לגוף של אחיו"
+        },
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף על בראשית רבה צ״ג:י״ב:ה׳",
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:12:5",
+          "source_url": "https://www.sefaria.org/Etz_Yosef_on_Bereishit_Rabbah_93.12.5",
+          "excerpt_he": "ד\"א ויתן את קולו בבכי השם שלא פייס כו'. נ\"ל דה\"ג ד\"א ויפול על צוארי בנימן אחיו ויבך וגו'. וס\"ל שהבכיה זו אינה צער אלא של שמחה וז\"ש כשם שיוסף פייס כו' כלו'",
+          "note_he": "ביאור העץ יוסף שבכית המפגש היתה של שמחה ומתוכה באה הגאולה"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "ברטנורא על התורה מ״ה:י״ד:א׳",
+          "sefaria_ref": "Bartenura on Torah, Genesis 45:14:1",
+          "source_url": "https://www.sefaria.org/Bartenura_on_Torah%2C_Genesis_45.14.1",
+          "excerpt_he": "על צוארי בנימין אחיו ויבך על שני מקדשות וכו' ובנימין בכה על משכן שילה וכו'. קשה מנא לו דבר זה. י\"ל דאשכחן דמקדש נקרא צואר כדכתי' צוארך כמגדל",
+          "note_he": "הברטנורא מנמק את זיהוי הצוואר עם המקדש מדרשת הפסוק צוארך כמגדל השן."
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "גור אריה על בראשית מ״ה:י״ד:א׳",
+          "sefaria_ref": "Gur Aryeh on Bereishit 45:14:1",
+          "source_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_45.14.1",
+          "excerpt_he": "צוארי בנימין על שני מקדשים וכו'. בב\"ר (צג, יב) קאמר שם – וכי כמה צוארים היו לבנימין, אלא על שני מקדשים שעתידין להיות בחלקו ועתידין ליחרב, ובנימן בכה על",
+          "note_he": "בגור אריה מבאר המהר״ל כי שאר האיברים חלוקים לימין ולשמאל ואילו הצואר מחבר את שני הצדדים יחד."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מגן אבות, מגן אבות על שיר השירים",
+          "sefaria_ref": "Otzaria:מגן אבות חלק ב#1549",
+          "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%97%D7%91%D7%93/%D7%9E%D7%92%D7%9F%20%D7%90%D7%91%D7%95%D7%AA%20%D7%97%D7%9C%D7%A7%20%D7%91.txt",
+          "excerpt_he": "וורידין הוא העלאת הדם מהלב למוח מלמטלמ\"ע שר הטבחי' והו\"ע הזיית הדם העלאת ובירור נה\"ב. וושט שר האופים כי לחם בחי' תורה לכו לחמו כו' ממוצע להיות העלאה והמשכה",
+          "note_he": "הוורידים הוושט והקנה שבצוואר מקבילים לתפילה תורה ומצוות ומעלים את הדם מהלב למוח."
+        }
+      ],
+      "sugya_dossier_id": "dos-22fb641bd8"
     }
   ]
 }

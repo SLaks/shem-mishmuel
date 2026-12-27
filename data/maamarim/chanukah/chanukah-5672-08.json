@@ -313,7 +313,16 @@
             "yesod": 0.0581,
             "tirutz": 0.0488,
             "avodah": 0.0253
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5672-08-02"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5672-07-s02-01"
+          ],
+          "sugya_dossier_ids": [
+            "dos-edcd82dff1"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -344,7 +353,17 @@
             "yesod": 0.1071,
             "tirutz": 0.0587,
             "avodah": 0.0136
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5672-08-01"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5672-07-s02-03",
+            "cit-cue-chanukah-5672-08-s02-013"
+          ],
+          "sugya_dossier_ids": [
+            "dos-edcd82dff1"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -375,7 +394,10 @@
             "yesod": 0.186,
             "tirutz": 0.0642,
             "avodah": 0.0131
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5672-07-s02-05"
+          ]
         },
         {
           "step_id": "p2-m4",
@@ -406,7 +428,10 @@
             "yesod": 0.2396,
             "tirutz": 0.0694,
             "avodah": 0.0193
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5672-07-s02-06"
+          ]
         },
         {
           "step_id": "p2-m5",
@@ -686,7 +711,10 @@
             "tirutz": 0.4321,
             "avodah": 0.037
           },
-          "resolves_step_id": "p2-m3"
+          "resolves_step_id": "p2-m3",
+          "linked_citation_ids": [
+            "cit-chanukah-5672-07-s03-01"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -718,7 +746,12 @@
             "tirutz": 0.3605,
             "avodah": 0.0477
           },
-          "resolves_step_id": "p2-m3"
+          "resolves_step_id": "p2-m3",
+          "linked_citation_ids": [
+            "cit-chanukah-5672-07-s03-02",
+            "cit-chanukah-5672-07-s03-03",
+            "cit-chanukah-5672-07-s03-04"
+          ]
         },
         {
           "step_id": "p3-m3",
@@ -750,7 +783,13 @@
             "tirutz": 0.8242,
             "avodah": 0.0666
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5672-07-s03-05",
+            "cit-chanukah-5672-07-s03-06",
+            "cit-chanukah-5672-07-s03-07",
+            "cit-chanukah-5672-07-s03-08"
+          ]
         },
         {
           "step_id": "p3-m4",
@@ -1076,7 +1115,8 @@
       ],
       "angle_id": "ang-fc758bb7",
       "angle_label_he": "אחיזת יון במדת החכמה שאיפשרה את טומאת השמנים שבהיכל",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "כְּב֣וֹד מַלְכוּת֔וֹ וְאֶ֨ת־יְקָ֔ר תִּפְאֶ֖רֶת גְּדוּלָּת֑וֹ יָמִ֣ים רַבִּ֔ים שְׁמוֹנִ֥ים וּמְאַ֖ת יֽוֹם׃"
     },
     {
       "citation_id": "cit-chanukah-5672-07-s03-01",
@@ -1313,7 +1353,7 @@
       "source_license_url": "https://www.sefaria.org/Ramban_on_Exodus_30.12.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Exodus_30.12.1",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5672-07-s03-05",
@@ -1369,7 +1409,8 @@
           78
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "כִּ֥י (תלונו) [תַלִּ֖ינוּ] עָלָֽיו׃"
     },
     {
       "citation_id": "cit-chanukah-5672-07-s03-06",
@@ -1570,7 +1611,15 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_57.1-3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_57.1-3",
-      "guiding_question_he": "כיצד משלים מאמר חנוכה תר\"פ את הביאור בדבר אחיזתם הפנימית של היוונים בחכמה לעומת חוסר גישתם לתעלומות חכמה שבחותם כהן גדול?"
+      "guiding_question_he": "כיצד משלים מאמר חנוכה תר\"פ את הביאור בדבר אחיזתם הפנימית של היוונים בחכמה לעומת חוסר גישתם לתעלומות חכמה שבחותם כהן גדול?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p2-m2"
+      ],
+      "sugya_dossier_id": "dos-edcd82dff1"
     },
     {
       "parallel_id": "par-chanukah-5672-08-02",
@@ -1607,7 +1656,14 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_5.6",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_5.6",
-      "guiding_question_he": "במה משתווים ובמה נבדלים השפת אמת והשם משמואל בהבנת סגולת השמן הניצל מטומאת החכמה היוונית?"
+      "guiding_question_he": "במה משתווים ובמה נבדלים השפת אמת והשם משמואל בהבנת סגולת השמן הניצל מטומאת החכמה היוונית?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-edcd82dff1"
     }
   ],
   "theme_memberships": [],
@@ -1624,6 +1680,38 @@
           "anchor_text_he": "עבודה זרה ל״ה ע״ב; ערכין ו׳ ע״ב; שבת י״ג ע״ב / עירובין י״ג ע"
         }
       ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5672-08-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "כשנכנסו יוונים בהיכל טמאו כל",
+      "title_he": "אחיזת יון במדת החכמה שאיפשרה את טומאת השמנים שבהיכל",
+      "synthesis_he": "שפת אמת, בראשית, לחנוכה תרל\"ה: השפת אמת מפרש את נסיון יון להטעות את ישראל בחכמה חיצונית כהחלפה דקה בין אמת לשקר, ומראה שנקודת · שם משמואל, חנוכה תר\"פ: במאמר המקביל בחנוכה תר\"פ מוסיף השם משמואל לפרש את כח היוונים לטמא דווקא את השמנים בהיכל מצד",
+      "steps": [
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, לחנוכה תרל\"ה",
+          "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 5:6",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_5.6",
+          "excerpt_he": "כתב המהר\"ל כי יון רצו להעביר בני ישראל עפ\"י החכמה להמשיכן לחכמה חיצוניות. ונראה כי יון הוא מלשון אונאה שרצו להטעות את בני ישראל. כי הרבה מקומות יש ביודעי",
+          "note_he": "השפת אמת מפרש את נסיון יון להטעות את ישראל בחכמה חיצונית כהחלפה דקה בין אמת לשקר, ומראה שנקודת הדבקות הפנימית שבישראל נרמזת בשמן שאינו מתערב בשאר משקין ולפיכך לא נטמאה."
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, חנוכה תר\"פ",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 57:1-3",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_57.1-3",
+          "excerpt_he": "...קיים, כי כמו שהיא קלקלה את פנימיותה שנתגלה לאיש זר, כך הי' העונש בפנימיות עכ\"ד, וזה הי' ענין היוונים שהתכוונו לטמאות את פנימיות מקור ישראל, וזהו כשנכנסו",
+          "note_he": "במאמר המקביל בחנוכה תר\"פ מוסיף השם משמואל לפרש את כח היוונים לטמא דווקא את השמנים בהיכל מצד היותם חכמים מכל האומות, ומשום ששורש החכמה הוא בפנימיות השכל יש להם כח פנימי"
+        }
+      ],
+      "sugya_dossier_id": "dos-edcd82dff1",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: חנוכה תרע\"ב אות ב׳"
     }
   ]
 }

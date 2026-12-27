@@ -145,11 +145,11 @@
             "checksum_3cons": "ויח"
           },
           "role_marginals": {
-            "opening": 0.0476,
-            "kushya": 0.9345,
+            "opening": 0.0495,
+            "kushya": 0.9327,
             "mashal": 0.0037,
             "yesod": 0.0084,
-            "tirutz": 0.0041,
+            "tirutz": 0.0042,
             "avodah": 0.0017
           },
           "hinge_span": {
@@ -158,7 +158,14 @@
               4
             ],
             "checksum_3cons": "למה"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-iv-vayechi-5674-01-s02-01",
+            "cit-vayechi-5674-01-02",
+            "cit-vayechi-5674-01-03",
+            "cit-vayechi-5674-01-05",
+            "cit-vc-vayechi-5674-01-s02-01"
+          ]
         }
       ]
     },
@@ -401,8 +408,8 @@
           "move_index": 1,
           "sub_label_he": "ג.1",
           "stage": "kushya",
-          "summary_he": "ונראה דרבי יהודה אינו חולק על רבי יעקב אלא בא לפרש דבריו,",
-          "boundary_hash": "980f988db878",
+          "summary_he": "דרבי יהודה אינו חולק על רבי יעקב אלא בא",
+          "boundary_hash": "96b5671ea1a4",
           "phrase_span": {
             "word_range": [
               0,
@@ -413,18 +420,26 @@
           "extent_span": {
             "word_range": [
               0,
-              471
+              250
             ],
             "checksum_3cons": "ונר"
           },
           "role_marginals": {
-            "opening": 0.024,
-            "kushya": 0.6957,
-            "mashal": 0.0485,
-            "yesod": 0.1913,
-            "tirutz": 0.0365,
-            "avodah": 0.0039
-          }
+            "opening": 0.0299,
+            "kushya": 0.7287,
+            "mashal": 0.0464,
+            "yesod": 0.1578,
+            "tirutz": 0.0337,
+            "avodah": 0.0035
+          },
+          "linked_parallel_ids": [
+            "par-pp-vayechi-5674-01-s03-torah-or-terumah-80a-s",
+            "par-pp-vayechi-5674-01-s03-besht-ur-source-karvah"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5674-01-s03-01",
+            "cit-vayechi-5674-01-06"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -432,38 +447,80 @@
           "move_index": 2,
           "sub_label_he": "ג.2",
           "stage": "yesod",
-          "summary_he": "ומעתה יובן דברי ר' יהודה שבא לפרש דברי ר' יעקב שאמר שנסתם עיניהם של",
-          "boundary_hash": "0df8b6955a75",
+          "summary_he": "שבזמנים מקודשים דהיינו שבתות ויום טוב דכלהו ערקין לנוקבא",
+          "boundary_hash": "8cd32a30ec25",
           "phrase_span": {
             "word_range": [
-              476,
-              491
+              250,
+              268
             ],
-            "checksum_3cons": "ומע"
+            "checksum_3cons": "ולפ"
           },
           "extent_span": {
             "word_range": [
-              471,
-              513
+              250,
+              371
             ],
-            "checksum_3cons": "אין"
+            "checksum_3cons": "ולפ"
           },
           "role_marginals": {
-            "opening": 0.0056,
-            "kushya": 0.2532,
-            "mashal": 0.0962,
-            "yesod": 0.3473,
-            "tirutz": 0.2864,
-            "avodah": 0.0114
+            "opening": 0.0085,
+            "kushya": 0.3291,
+            "mashal": 0.12,
+            "yesod": 0.4506,
+            "tirutz": 0.0775,
+            "avodah": 0.0144
           },
-          "hinge_span": {
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-vc-vayechi-5674-01-s03-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5674-01-s03-1945"
+          ]
+        },
+        {
+          "step_id": "p3-m3",
+          "seg_index": 3,
+          "move_index": 3,
+          "sub_label_he": "ג.3",
+          "stage": "kushya",
+          "summary_he": "דה דהמנהג לבטל מעסק התורה בעת שחל זמן לידת",
+          "boundary_hash": "09430cd610db",
+          "phrase_span": {
             "word_range": [
-              476,
-              478
+              371,
+              386
             ],
-            "checksum_3cons": "ומע"
+            "checksum_3cons": "ולפ"
           },
-          "resolves_step_id": "p3-m1"
+          "extent_span": {
+            "word_range": [
+              371,
+              513
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.005,
+            "kushya": 0.3042,
+            "mashal": 0.1264,
+            "yesod": 0.4084,
+            "tirutz": 0.0908,
+            "avodah": 0.0652
+          },
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5674-01-s03-109"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5674-01-s03-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: פתיחה בסתימת הפרשה וקושיא במחלוקת רבי יעקב ורבי יהודה",
+          "target_seg_index": 2
         }
       ]
     },
@@ -563,14 +620,23 @@
             "checksum_3cons": "ולפ"
           },
           "role_marginals": {
-            "opening": 0.0042,
-            "kushya": 0.2285,
-            "mashal": 0.1288,
-            "yesod": 0.4351,
-            "tirutz": 0.1033,
-            "avodah": 0.1
+            "opening": 0.0033,
+            "kushya": 0.0582,
+            "mashal": 0.1144,
+            "yesod": 0.5871,
+            "tirutz": 0.1702,
+            "avodah": 0.0668
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m3",
+          "linked_citation_ids": [
+            "cit-vc-vayechi-5674-01-s04-01",
+            "cit-cue-vayechi-5674-01-s04-110",
+            "cit-qc-vayechi-5674-01-s04-01",
+            "cit-mem-vayechi-5674-01-s04-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5674-01-s04-0"
+          ]
         }
       ],
       "editorial": {
@@ -586,7 +652,16 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5674-01-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: תועלת סתימת הלב והעיניים בגלות להגן מכוחות חיצוניים",
+          "target_seg_index": 3
+        }
+      ]
     },
     {
       "seg_index": 5,
@@ -758,14 +833,38 @@
             "checksum_3cons": "ויש"
           },
           "role_marginals": {
-            "opening": 0.0036,
-            "kushya": 0.0411,
-            "mashal": 0.0739,
-            "yesod": 0.3713,
-            "tirutz": 0.4869,
-            "avodah": 0.0232
+            "opening": 0.0028,
+            "kushya": 0.0379,
+            "mashal": 0.0688,
+            "yesod": 0.3322,
+            "tirutz": 0.5309,
+            "avodah": 0.0274
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_parallel_ids": [
+            "par-pp-vayechi-5674-01-s05-eglei-tal-borer-weekda"
+          ],
+          "linked_citation_ids": [
+            "cit-qc-vayechi-5674-01-s05-01",
+            "cit-vayechi-5674-01-07",
+            "cit-mem-vayechi-5674-01-s05-01",
+            "cit-vayechi-5674-01-08",
+            "cit-vayechi-5674-01-17",
+            "cit-cue-vayechi-5674-01-s05-112",
+            "cit-vayechi-5674-01-09"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5674-01-s05-289"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5674-01-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: תועלת סתימת הלב והעיניים בגלות להגן מכוחות חיצוניים",
+          "target_seg_index": 3
         }
       ]
     },
@@ -859,7 +958,7 @@
           "seg_index": 6,
           "move_index": 1,
           "sub_label_he": "ו",
-          "stage": "kushya",
+          "stage": "yesod",
           "summary_he": "הקשת פרנסה לגאולה בשני השלבים הסרת המונע והשפעה",
           "boundary_hash": "18c26e70eede",
           "phrase_span": {
@@ -877,13 +976,54 @@
             "checksum_3cons": "ולפ"
           },
           "role_marginals": {
-            "opening": 0.0024,
-            "kushya": 0.1805,
-            "mashal": 0.0663,
-            "yesod": 0.3195,
-            "tirutz": 0.3405,
-            "avodah": 0.0909
-          }
+            "opening": 0.0014,
+            "kushya": 0.1188,
+            "mashal": 0.0501,
+            "yesod": 0.31,
+            "tirutz": 0.3977,
+            "avodah": 0.1221
+          },
+          "resolves_step_id": "p3-m1",
+          "linked_parallel_ids": [
+            "par-pp-vayechi-5674-01-s06-maharal-gevurot-hashem"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5674-01-s06-01",
+            "cit-vag-vayechi-5674-01-06-016",
+            "cit-vayechi-5674-01-10",
+            "cit-cue-vayechi-5674-01-s06-113",
+            "cit-ob-vayechi-5674-01-s06-01",
+            "cit-cue-vayechi-5674-01-s06-114"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5674-01-s06-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5674-01-s06-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (גאולה)",
+          "explanation_he": "יציאה ממיצר, שעבוד והסתר אל חירות רוחנית וגילוי אמת — הן ברמה האישית בכל יום והן ברמה הלאומית-היסטורית.",
+          "root_ref": "Psalms 69:19",
+          "root_display_he": "תהלים סט, יט",
+          "musag_id": "geulah"
+        },
+        {
+          "note_id": "bn-vayechi-5674-01-s06-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (זכור ושמור)",
+          "explanation_he": "שני הקטבים של עבודת השבת והתורה שנאמרו בדיבור אחד: 'זכור' כנגד מצוות עשה ומדת האהבה וההשפעה, ו'שמור' כנגד לא-תעשה ומדת היראה והגדר.",
+          "root_ref": "Rosh Hashanah 27a:3",
+          "root_display_he": "ראש השנה כ״ז ע״א",
+          "musag_id": "zachor_veshamor"
+        },
+        {
+          "note_id": "bn-vayechi-5674-01-s06-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שני ענינים",
+          "explanation_he": "סימון המבנה בקטע זה: הקשת פרנסה לגאולה בשני השלבים הסרת המונע והשפעה."
         }
       ]
     },
@@ -966,7 +1106,7 @@
           "seg_index": 7,
           "move_index": 1,
           "sub_label_he": "ז.1",
-          "stage": "yesod",
+          "stage": "tirutz",
           "summary_he": "מנשה כהסרת המונע ואפרים כהתפשטות הארה אלוקית",
           "boundary_hash": "944d99a945e6",
           "phrase_span": {
@@ -984,14 +1124,25 @@
             "checksum_3cons": "ולפ"
           },
           "role_marginals": {
-            "opening": 0.0022,
-            "kushya": 0.0506,
-            "mashal": 0.1004,
-            "yesod": 0.3266,
-            "tirutz": 0.3724,
-            "avodah": 0.1478
+            "opening": 0.0019,
+            "kushya": 0.042,
+            "mashal": 0.0482,
+            "yesod": 0.0952,
+            "tirutz": 0.461,
+            "avodah": 0.3519
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-iv-vayechi-5674-01-s07-01",
+            "cit-vayechi-5674-01-15",
+            "cit-vayechi-5674-01-12",
+            "cit-cue-vayechi-5674-01-s07-115",
+            "cit-vayechi-5674-01-13",
+            "cit-vayechi-5674-01-14"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5674-01-s07-0"
+          ]
         },
         {
           "step_id": "p7-m2",
@@ -1016,14 +1167,36 @@
             "checksum_3cons": "והנ"
           },
           "role_marginals": {
-            "opening": 0.0018,
-            "kushya": 0.031,
-            "mashal": 0.0368,
-            "yesod": 0.0773,
-            "tirutz": 0.648,
-            "avodah": 0.205
+            "opening": 0.0019,
+            "kushya": 0.0299,
+            "mashal": 0.0332,
+            "yesod": 0.0705,
+            "tirutz": 0.5894,
+            "avodah": 0.275
           },
-          "resolves_step_id": "p6-m1"
+          "resolves_step_id": "p3-m3",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5674-01-s07-01",
+            "cit-cue-vayechi-5674-01-s07-116"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5674-01-s07-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (גאולה)",
+          "explanation_he": "יציאה ממיצר, שעבוד והסתר אל חירות רוחנית וגילוי אמת — הן ברמה האישית בכל יום והן ברמה הלאומית-היסטורית.",
+          "root_ref": "Psalms 69:19",
+          "root_display_he": "תהלים סט, יט",
+          "musag_id": "geulah"
+        },
+        {
+          "note_id": "bn-vayechi-5674-01-s07-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ו׳: הקשת פרנסה לגאולה בשני השלבים הסרת המונע והשפעה",
+          "target_seg_index": 6
         }
       ]
     },
@@ -1188,12 +1361,29 @@
           },
           "role_marginals": {
             "opening": 0.0042,
-            "kushya": 0.0354,
-            "mashal": 0.03,
-            "yesod": 0.0441,
-            "tirutz": 0.3708,
-            "avodah": 0.5156
-          }
+            "kushya": 0.0339,
+            "mashal": 0.0292,
+            "yesod": 0.0433,
+            "tirutz": 0.3632,
+            "avodah": 0.5261
+          },
+          "linked_citation_ids": [
+            "cit-vayechi-5674-01-01",
+            "cit-vayechi-5674-01-16",
+            "cit-mem-vayechi-5674-01-s08-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5674-01-s08-551"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5674-01-s08-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: תועלת סתימת הלב והעיניים בגלות להגן מכוחות חיצוניים",
+          "target_seg_index": 3
         }
       ]
     }
@@ -1515,7 +1705,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Exodus.1.6-8",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Exodus.1.6-8"
+      "source_version_url": "https://www.sefaria.org/Exodus.1.6-8",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayechi-5674-01-s03-01",
@@ -1687,7 +1878,8 @@
         ]
       ],
       "angle_id": "ang-db4f41d0",
-      "angle_label_he": "תועלת סתימת הלב והעיניים בגלות להגן מכוחות חיצוניים"
+      "angle_label_he": "תועלת סתימת הלב והעיניים בגלות להגן מכוחות חיצוניים",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-01-s03-109",
@@ -1914,7 +2106,8 @@
           206,
           221
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayechi-5674-01-s04-01",
@@ -1965,7 +2158,7 @@
       "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_47.28.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_47.28.1",
-      "apparatus_tier": "remez",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
           71,
@@ -2029,7 +2222,8 @@
           66,
           84
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5674-01-07",
@@ -2685,7 +2879,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Beshalach.13.160",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Beshalach.13.160"
+      "source_version_url": "https://www.sefaria.org/Zohar,_Beshalach.13.160",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-01-s06-114",
@@ -3329,7 +3524,8 @@
       "source_license_url": "https://www.sefaria.org/Psalms_34.9",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_34.9",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "יְר֣אוּ אֶת־יְהֹוָ֣ה קְדֹשָׁ֑יו כִּי־אֵ֥ין מַ֝חְס֗וֹר לִירֵאָֽיו׃"
     },
     {
       "citation_id": "cit-mem-vayechi-5674-01-s08-01",
@@ -3393,12 +3589,316 @@
       "apparatus_tier": "remez"
     }
   ],
-  "parallels": [],
+  "parallels": [
+    {
+      "parallel_id": "par-pp-vayechi-5674-01-s03-torah-or-terumah-80a-s",
+      "tier": "iyun",
+      "seg_index": 3,
+      "dibur_hamatchil_he": "ונראה דרבי יהודה אינו חולק",
+      "target_work": {
+        "sefer_he": "תורה אור",
+        "author_he": "רבי שניאור זלמן מלאדי (בעל התניא)",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית",
+        "reliability": "primary",
+        "court_id": "chabad"
+      },
+      "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
+      "sefaria_ref": "Torah Or, Terumah 80a",
+      "sefaria_url": "https://www.sefaria.org/Torah_Or",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל אחר כך החפץ לרשותו.",
+      "relationship_type": "halachic_bridge",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "beshtian_chabad_general",
+      "scope": "segment",
+      "footnote_he": "בעל התניא בתורה אור מבאר את עליית בירורי ששת ימי המעשה לקדושת השבת על פי משל הלכתי מדיני קניין כסף: ירידת הכוחות לברר ניצוצות בחול היא נתינת הדמים שעל ידה נשלם הקניין בשבת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5674-01-s03-torah-or-terumah-80a-s",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
+      },
+      "guiding_question_he": "כיצד משמש משל קניין הכסף בתורה אור לביאור היחס בין עבודת הבירורים בימי המעשה לבין עליית השבת?",
+      "one_line_note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-vayechi-5674-01-s03-besht-ur-source-karvah",
+      "tier": "iyun",
+      "seg_index": 3,
+      "dibur_hamatchil_he": "ונראה דרבי יהודה אינו חולק",
+      "target_work": {
+        "sefer_he": "תולדות יעקב יוסף",
+        "author_he": "רבי יעקב יוסף מפולנאה (בשם הבעש״ט)",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית",
+        "reliability": "primary",
+        "court_id": "besht_maggid"
+      },
+      "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
+      "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+      "sefaria_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית צריך לגאול את נפשו בפרטות.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "oral_ur_source",
+      "stratum": "beshtian_chabad_general",
+      "scope": "segment",
+      "footnote_he": "שורש תורת הבעש״ט המצוטט במקביל בתולדות יעקב יוסף ('כמו ששמעתי') ובדגל מחנה אפרים ('מקובל מאדוני אבי זקני'): הגאולה הפרטית של הנפש משעבוד היצר קודמת ומכינה את הגאולה הכללית.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5674-01-s03-besht-ur-source-karvah",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
+      },
+      "guiding_question_he": "כיצד מתלכדים התולדות יעקב יוסף ודגל מחנה אפרים בשחזור תורת הבעש״ט על גאולת הנפש הפרטית?",
+      "one_line_note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+      "also_in_anthology": [
+        "דגל מחנה אפרים פרשת ויחי",
+        "בעל שם טוב על התורה ויחי"
+      ],
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-vayechi-5674-01-s05-eglei-tal-borer-weekda",
+      "tier": "iyun",
+      "seg_index": 5,
+      "dibur_hamatchil_he": "ויש לפרש דהיינו זכור ושמור",
+      "target_work": {
+        "sefer_he": "אגלי טל",
+        "author_he": "רבי אברהם בורנשטיין מסוכטשוב (בעל האבני נזר)",
+        "intellectual_stream": "sochatchov_avnei_nezer",
+        "stream_label_he": "בית סוכטשוב – אבני נזר",
+        "reliability": "primary",
+        "court_id": "sochatchov"
+      },
+      "display_ref_he": "אגלי טל, מלאכת בורר סעיף א׳",
+      "sefaria_ref": "Otzaria:אגלי טל#12",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "גדר מלאכת בורר בשבת הוא הפרדת הפסולת מתוך האוכל במקום תערובת, מה שאין כן כאשר האוכל מובדל מעצמו ואין הפסולת מעורבת בעצם החפצא.",
+      "relationship_type": "halachic_bridge",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "maamar",
+      "footnote_he": "גשר הלכתי–חסידי מבית אבא: השם משמואל בונה את מהלך עבודת הבירורים של ששת ימי המעשה מול מנוחת השבת על גדר בעל האגלי טל במלאכת בורר – בחול שייכת הפרדת תערובת טוב ורע, ואילו בשבת מתגלה הקדושה בטהרתה בלא תערובת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5674-01-s05-eglei-tal-borer-weekda",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "יסוד בעל האגלי טל בגדר מלאכת בורר כתשתית לעבודת הבירורים בחול מול טהרת השבת."
+      },
+      "source_url": "https://github.com/Sivan22/otzaria-library",
+      "guiding_question_he": "כיצד משתקף גדר מלאכת בורר באגלי טל בחילוק החסידי שבין עבודת הבירורים בימי החול לקדושת השבת?",
+      "one_line_note_he": "יסוד בעל האגלי טל בגדר מלאכת בורר כתשתית לעבודת הבירורים בחול מול טהרת השבת.",
+      "blueprint_step_ids": [
+        "p5-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-vayechi-5674-01-s06-maharal-gevurot-hashem",
+      "tier": "iyun",
+      "seg_index": 6,
+      "dibur_hamatchil_he": "ולפי האמור יש לפרש דברי",
+      "target_work": {
+        "sefer_he": "גבורות ה׳",
+        "author_he": "מהר״ל מפראג",
+        "intellectual_stream": "maharal",
+        "stream_label_he": "מהר״ל מפראג",
+        "reliability": "primary"
+      },
+      "display_ref_he": "גבורות ה׳ למהר״ל, פרק ג׳",
+      "sefaria_ref": "Gevurot Hashem 3:2",
+      "sefaria_url": "https://www.sefaria.org/Gevurot_Hashem.3.2",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "שהיו ישראל במצרים כמו שנבלע העובר בבטן אמו, כי כן היו ישראל במצרים כמו העובר שמתהוה בבטן אמו ולבסוף יוצא כאשר נשלם הוייתו, וכור הברזל מברר את הכסף מן הסיגים עד שנעשו אומה שלמה.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "maharal_shelah_ramchal",
+      "scope": "segment",
+      "footnote_he": "המהר״ל בגבורות ה׳ מבאר את כפילות המשלים של גלות מצרים – 'כור הברזל' המצרף ומזקק את הפסולת, ו'עובר בבטן אמו' המתהווה בהעלם עד גמר צורתו בלידת הגאולה.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5674-01-s06-maharal-gevurot-hashem",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים."
+      },
+      "guiding_question_he": "מה משלימים שני המשלים של כור הברזל ועובר במעי אמו בביאור מהות גלות מצרים לפי המהר״ל?",
+      "one_line_note_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים.",
+      "also_in_anthology": [
+        "ילקוט שמעוני ואתחנן רמז תתכ״ז"
+      ],
+      "blueprint_step_ids": [
+        "p6-m1"
+      ]
+    }
+  ],
   "theme_memberships": [
     {
       "theme_id": "efrayim-umenasheh",
       "centrality": "core",
       "distinctive_contribution_he": "הקדמת ההשפעה והעבודה על הסרת המונע"
+    }
+  ],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vayechi-5674-01-s03-1945",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 1945,
+        "char_end": 1955,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 4:2",
+      "target_maamar_id": "vayechi-5674-01",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.4.1-8",
+      "target_excerpt_he": "ויחי יעקב ברש\"י למה פרשה זו סתומה לפי שכיון שנפטר יעקב אבינו נסתמו עיניהם ולבם של ישראל מצרת השעבוד שהתחילו לשעבדם, ובזוה\"ק (רט\"ז:) רבי יעקב אמר בשעתא דמית יעקב אסתימו עיניהם דישראל ר'",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.483,
+      "target_step_he": "פתיחה בסתימת הפרשה וקושיא במחלוקת רבי יעקב ורבי יהודה",
+      "target_summary_he": "פתיחה בסתימת הפרשה וקושיא במחלוקת רבי יעקב ורבי יהודה"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5674-01-s04-0",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 4:3",
+      "target_maamar_id": "vayechi-5674-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.4.1-8",
+      "target_excerpt_he": "ונראה דרבי יהודה אינו חולק על רבי יעקב אלא בא לפרש דבריו, והיינו דהנה סתימת עיניהם ולבם של ישראל בגלות שזה עיקר הגלות כמובן יש להבין מדוע לא נאמר זה מפורש לא\"א ע\"ה בברית בין הבתרים, מזה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "תועלת סתימת הלב והעיניים בגלות להגן מכוחות חיצוניים",
+      "target_summary_he": "תועלת סתימת הלב והעיניים בגלות להגן מכוחות חיצוניים"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5674-01-s05-289",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 289,
+        "char_end": 293,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 4:3",
+      "target_maamar_id": "vayechi-5674-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.4.1-8",
+      "target_excerpt_he": "ונראה דרבי יהודה אינו חולק על רבי יעקב אלא בא לפרש דבריו, והיינו דהנה סתימת עיניהם ולבם של ישראל בגלות שזה עיקר הגלות כמובן יש להבין מדוע לא נאמר זה מפורש לא\"א ע\"ה בברית בין הבתרים, מזה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "תועלת סתימת הלב והעיניים בגלות להגן מכוחות חיצוניים",
+      "target_summary_he": "תועלת סתימת הלב והעיניים בגלות להגן מכוחות חיצוניים"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5674-01-s06-0",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 4:3",
+      "target_maamar_id": "vayechi-5674-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.4.1-8",
+      "target_excerpt_he": "ונראה דרבי יהודה אינו חולק על רבי יעקב אלא בא לפרש דבריו, והיינו דהנה סתימת עיניהם ולבם של ישראל בגלות שזה עיקר הגלות כמובן יש להבין מדוע לא נאמר זה מפורש לא\"א ע\"ה בברית בין הבתרים, מזה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "תועלת סתימת הלב והעיניים בגלות להגן מכוחות חיצוניים",
+      "target_summary_he": "תועלת סתימת הלב והעיניים בגלות להגן מכוחות חיצוניים"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5674-01-s07-0",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 4:6",
+      "target_maamar_id": "vayechi-5674-01",
+      "target_seg_index": 6,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ו׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.4.1-8",
+      "target_excerpt_he": "ולפי האמור יש לפרש דברי המדרש הקיש פרנסה לגאולה מה גאולה בכפלים אף פרנסה בכפלים, ואינו מובן מהו הכפלים, אך לפי הנ\"ל יש לומר חדא הוא הסרת המונע שהיינו סתימת מוח והלב, והשנית הארות קדושות",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "הקשת פרנסה לגאולה בשני השלבים הסרת המונע והשפעה",
+      "target_summary_he": "הקשת פרנסה לגאולה בשני השלבים הסרת המונע והשפעה"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5674-01-s08-551",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 551,
+        "char_end": 555,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 4:3",
+      "target_maamar_id": "vayechi-5674-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.4.1-8",
+      "target_excerpt_he": "ונראה דרבי יהודה אינו חולק על רבי יעקב אלא בא לפרש דבריו, והיינו דהנה סתימת עיניהם ולבם של ישראל בגלות שזה עיקר הגלות כמובן יש להבין מדוע לא נאמר זה מפורש לא\"א ע\"ה בברית בין הבתרים, מזה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "תועלת סתימת הלב והעיניים בגלות להגן מכוחות חיצוניים",
+      "target_summary_he": "תועלת סתימת הלב והעיניים בגלות להגן מכוחות חיצוניים"
     }
   ]
 }

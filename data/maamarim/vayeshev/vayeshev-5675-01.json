@@ -339,7 +339,14 @@
             "yesod": 0.0526,
             "tirutz": 0.0257,
             "avodah": 0.0109
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-01-s02-01",
+            "cit-vayeshev-5675-01-s02-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5675-01-s02-det01"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -370,7 +377,13 @@
             "yesod": 0.0578,
             "tirutz": 0.0158,
             "avodah": 0.0036
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-01-s02-03",
+            "cit-vayeshev-5675-01-s02-04",
+            "cit-vayeshev-5675-01-s02-05",
+            "cit-vayeshev-5675-01-s02-06"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -401,7 +414,27 @@
             "yesod": 0.1915,
             "tirutz": 0.0308,
             "avodah": 0.004
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-vayeshev-5675-01-s02-111",
+            "cit-vayeshev-5675-01-s02-09",
+            "cit-vayeshev-5675-01-s02-10",
+            "cit-vayeshev-5675-01-s02-11",
+            "cit-vayeshev-5675-01-s02-12",
+            "cit-vayeshev-5675-01-s02-15",
+            "cit-vayeshev-5675-01-s02-16"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5675-01-s02-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "צדיק יסוד עולם",
+          "explanation_he": "מדת היסוד (בחינת יוסף הצדיק) המקשרת בין המדות העליונות לכנסת ישראל וממשיכה שפע וברכה.",
+          "root_ref": "Zohar 1:180a",
+          "root_display_he": "זוהר ח״א ק״פ ע״א",
+          "musag_id": "yesod"
         }
       ]
     },
@@ -526,7 +559,12 @@
             "yesod": 0.2616,
             "tirutz": 0.1303,
             "avodah": 0.0137
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-01-s03-01",
+            "cit-vayeshev-5675-01-s03-04",
+            "cit-cue-vayeshev-5675-01-s03-113"
+          ]
         }
       ]
     },
@@ -835,7 +873,16 @@
             "yesod": 0.2352,
             "tirutz": 0.1123,
             "avodah": 0.0039
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5675-01-04"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-01-s04-01",
+            "cit-vayeshev-5675-01-s04-02",
+            "cit-vayeshev-5675-01-s04-03",
+            "cit-vayeshev-5675-01-s04-04"
+          ]
         },
         {
           "step_id": "p4-m3",
@@ -874,7 +921,15 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-01-s04-05",
+            "cit-vayeshev-5675-01-s04-06",
+            "cit-vayeshev-5675-01-s04-07",
+            "cit-vayeshev-5675-01-s04-08",
+            "cit-vayeshev-5675-01-s04-10",
+            "cit-vayeshev-5675-01-s04-12"
+          ]
         },
         {
           "step_id": "p4-m4",
@@ -906,7 +961,19 @@
             "tirutz": 0.5914,
             "avodah": 0.1291
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5675-01-s04-847"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5675-01-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: קשר הלשון והברית לגלות כחשיפת הנעלם שלא במקומו",
+          "target_seg_index": 3
         }
       ]
     },
@@ -984,9 +1051,31 @@
             "mashal": 0.0146,
             "yesod": 0.0308,
             "tirutz": 0.8162,
-            "avodah": 0.1198
+            "avodah": 0.1199
           },
-          "resolves_step_id": "p2-m3"
+          "resolves_step_id": "p2-m3",
+          "linked_parallel_ids": [
+            "par-vayeshev-5675-01-03"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-01-s05-01",
+            "cit-vayeshev-5675-01-s05-02",
+            "cit-vayeshev-5675-01-s05-03",
+            "cit-vayeshev-5675-01-s05-05",
+            "cit-vayeshev-5675-01-s05-06"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5675-01-s05-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5675-01-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+          "target_seg_index": 2
         }
       ]
     },
@@ -1172,7 +1261,22 @@
             ],
             "checksum_3cons": "למה"
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-cue-vayeshev-5675-01-s06-114"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5675-01-s06-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5675-01-s06-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: קשר הלשון והברית לגלות כחשיפת הנעלם שלא במקומו",
+          "target_seg_index": 3
         }
       ]
     }
@@ -1247,7 +1351,8 @@
       ],
       "angle_id": "ang-13048bf3",
       "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וְיִשְׂרָאֵ֗ל אָהַ֤ב אֶת־יוֹסֵף֙ מִכׇּל־בָּנָ֔יו כִּֽי־בֶן־זְקֻנִ֥ים ה֖וּא ל֑וֹ וְעָ֥שָׂה ל֖וֹ כְּתֹ֥נֶת פַּסִּֽים׃"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s02-02",
@@ -3168,7 +3273,13 @@
       "source_license_url": "https://www.sefaria.org/Netzach_Yisrael_16.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Netzach_Yisrael_16.2",
-      "guiding_question_he": "כיצד הסבר המהר\"ל בספר נצח ישראל על פגיעת שרו של עשו בירך יעקב מבסס את אפשרות הפגם בצדיקים?"
+      "guiding_question_he": "כיצד הסבר המהר\"ל בספר נצח ישראל על פגיעת שרו של עשו בירך יעקב מבסס את אפשרות הפגם בצדיקים?",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p5-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5675-01-04",
@@ -3205,7 +3316,13 @@
       "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Sukkot_51.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Sukkot_51.1",
-      "guiding_question_he": "כיצד פירוש הפרי צדיק לדרשת נדמה לו כתלמיד חכם בהיאבקות יעקב מאיר את אופן ההטעיה שנוצרה אצל הצדיקים?"
+      "guiding_question_he": "כיצד פירוש הפרי צדיק לדרשת נדמה לו כתלמיד חכם בהיאבקות יעקב מאיר את אופן ההטעיה שנוצרה אצל הצדיקים?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p4-m2"
+      ]
     }
   ],
   "theme_memberships": [
@@ -3238,6 +3355,69 @@
       "confidence": 0.969,
       "target_maamar_id": "vayeshev-5673-01",
       "target_seg_index": 4
+    },
+    {
+      "self_ref_id": "sref-knal-vayeshev-5675-01-s04-847",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 847,
+        "char_end": 857,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 5:3",
+      "target_maamar_id": "vayeshev-5675-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.5.1-6",
+      "target_excerpt_he": "ונראה דמה שאנה ה' לידם ענינים אלו ולא פגם אחר, דהנה בענין שני בריתות שמכוונים נראה עפ\"י מאמרם ז\"ל לישנא קילמוסא דליבא, והיינו שמגלה את הנעלם שבלב, וברית המעור מגלה את הנעלם שבמוח כי",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.817,
+      "target_step_he": "קשר הלשון והברית לגלות כחשיפת הנעלם שלא במקומו",
+      "target_summary_he": "קשר הלשון והברית לגלות כחשיפת הנעלם שלא במקומו"
+    },
+    {
+      "self_ref_id": "sref-knal-vayeshev-5675-01-s05-0",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 5:2",
+      "target_maamar_id": "vayeshev-5675-01",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.5.1-6",
+      "target_excerpt_he": "ויבא יוסף את דבתם רעה וגו', הנה כבר אמרנו בענין חטא יוסף והשבטים עפי\"מ שהגיד כ\"ק אבי אדומו\"ר זצללה\"ה פירוש ההגדה אנוס עפ\"י הדיבור, היינו שגלות תחת יד אחר אי אפשר בלתי שום צירוף ביניהם",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "target_summary_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות"
+    },
+    {
+      "self_ref_id": "sref-knal-vayeshev-5675-01-s06-0",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 5:3",
+      "target_maamar_id": "vayeshev-5675-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.5.1-6",
+      "target_excerpt_he": "ונראה דמה שאנה ה' לידם ענינים אלו ולא פגם אחר, דהנה בענין שני בריתות שמכוונים נראה עפ\"י מאמרם ז\"ל לישנא קילמוסא דליבא, והיינו שמגלה את הנעלם שבלב, וברית המעור מגלה את הנעלם שבמוח כי",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "קשר הלשון והברית לגלות כחשיפת הנעלם שלא במקומו",
+      "target_summary_he": "קשר הלשון והברית לגלות כחשיפת הנעלם שלא במקומו"
     }
   ]
 }

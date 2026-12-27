@@ -259,7 +259,16 @@
             "yesod": 0.0667,
             "tirutz": 0.1,
             "avodah": 0.0252
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayigash-5673-02-02",
+            "par-vayigash-5673-02-05",
+            "par-vayigash-5673-02-06"
+          ],
+          "linked_citation_ids": [
+            "cit-cue-vayigash-5673-02-s01-396",
+            "cit-iv-vayigash-5673-02-s01-01"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -291,7 +300,11 @@
             "tirutz": 0.6673,
             "avodah": 0.009
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayigash-5673-02-04",
+            "cit-vayigash-5673-02-06"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -323,7 +336,11 @@
             "tirutz": 0.8529,
             "avodah": 0.0918
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayigash-5673-02-07",
+            "cit-vayigash-5673-02-09"
+          ]
         }
       ]
     }
@@ -495,7 +512,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "דין מכירת גנב כשאין לו",
           "one_line_note_he": "אבן עזרא מפרש את התנאים ההלכתיים למכירת גנב בגניבתו כשאין לו לשלם",
-          "excerpt_he": "ונמכר בית דין ימכרנו, והיה נתכן להמכר כדי גנבתו לולי שהיה קבלה ביד אבותינו כי לא ימכר עד שתהיה גנבתו כנגד שומתו גם הוא הנכון והאמת:"
+          "excerpt_he": "ונמכר בית דין ימכרנו, והיה נתכן להמכר כדי גנבתו לולי שהיה קבלה ביד אבותינו כי לא ימכר עד שתהיה גנבתו כנגד שומתו גם הוא הנכון והאמת:",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -566,7 +584,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "פירוש הפסוק אל יתהלל חכם",
           "one_line_note_he": "האברבנאל דן בפירוש פסוק אל יתהלל חכם בחכמתו ומשווה בין דעת הרמב״ם והרד״ק בהקשר הפרשה.",
-          "excerpt_he": "כה אמר ה' אל יתהלל חכם בחכמתו וכו' עד מאין כמוך ה' וכו'. הרב המורה פירש הפסוקים האלה אל יתהלל חכם בחכמתו וגומר, ואופן פירושו אינו מסכים לענין הפרשה וקשורה, וגם יקשה זכרו לבד חכם גבור ועשיר ולא עניו ולא מכובד כמו שזכרתי בשאלות, ואין ספק שנתישר ה\"ר דוד קמחי בפירושו שכתב אם יש בכם חכמים לא יתהללו בחכמ' כי לא תועילם להנצל"
+          "excerpt_he": "כה אמר ה' אל יתהלל חכם בחכמתו וכו' עד מאין כמוך ה' וכו'. הרב המורה פירש הפסוקים האלה אל יתהלל חכם בחכמתו וגומר, ואופן פירושו אינו מסכים לענין הפרשה וקשורה, וגם יקשה זכרו לבד חכם גבור ועשיר ולא עניו ולא מכובד כמו שזכרתי בשאלות, ואין ספק שנתישר ה\"ר דוד קמחי בפירושו שכתב אם יש בכם חכמים לא יתהללו בחכמ' כי לא תועילם להנצל",
+          "stance": "agrees"
         },
         {
           "sefaria_ref": "Abarbanel on Jeremiah 9:22:2",
@@ -575,10 +594,12 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "חלוקת מעלות החכמה והגבורה והמלכות",
           "one_line_note_he": "אברבנאל מפרש שהפסוק מתאר את שלושת המעמדות במדינה אנשי החכמה המלחמה והעושר.",
-          "excerpt_he": "ולי נראה בפירוש הפסוקים האלה דרך אחר והוא שהנביא שיער שאיזה עם וקבוץ אנשים שיהיה כפי מה שזכרו המדיניים, ותחלק אל שלש חלקים, החלק הראשון מהם הוא אנשי החכמה מעיינים פלוסופים ושופטים וכל בני אדם המתעסקים בספרים, והחלק הב' הוא מאנשי המלחמה ובכללו מלכים ושרים וסגנים ואנשיהם שוטרים הרודים בעם וכל איש המושל בגבורתו, והחלק"
+          "excerpt_he": "ולי נראה בפירוש הפסוקים האלה דרך אחר והוא שהנביא שיער שאיזה עם וקבוץ אנשים שיהיה כפי מה שזכרו המדיניים, ותחלק אל שלש חלקים, החלק הראשון מהם הוא אנשי החכמה מעיינים פלוסופים ושופטים וכל בני אדם המתעסקים בספרים, והחלק הב' הוא מאנשי המלחמה ובכללו מלכים ושרים וסגנים ואנשיהם שוטרים הרודים בעם וכל איש המושל בגבורתו, והחלק",
+          "stance": "expands"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "אַל־יִתְהַלֵּ֥ל עָשִׁ֖יר בְּעׇשְׁרֽוֹ׃"
     },
     {
       "citation_id": "cit-vayigash-5673-02-06",
@@ -699,7 +720,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "תמיהה על דברי יהודה ליוסף",
           "one_line_note_he": "נחלת יעקב שואל כיצד חלק יהודה על פסק יוסף ודיבר אתו קשות לאחר שכבר הודו בדין.",
-          "excerpt_he": "ויגש אליו יהודה וגו' פרש\"י שדבר אתו קשות לכאורה נראה שהוא תמוה שמתחלה פסקו את הדין בעצמם שיהי' כולם עבדים וכמו שאמרו והיינו עבדים לפרעה גם אנחנו גם אשר נמצא הגביע בידו וכו' וכי משום שהטיב עמם ושחרר כולם ולא לקחם לעבדים רק אותו שנמצא הגביע בידו דיבר אתו קשות. ועוד שמתחלה פסקו את הדין שאותו שנמצא הגביע בידו יומת ואחר כך"
+          "excerpt_he": "ויגש אליו יהודה וגו' פרש\"י שדבר אתו קשות לכאורה נראה שהוא תמוה שמתחלה פסקו את הדין בעצמם שיהי' כולם עבדים וכמו שאמרו והיינו עבדים לפרעה גם אנחנו גם אשר נמצא הגביע בידו וכו' וכי משום שהטיב עמם ושחרר כולם ולא לקחם לעבדים רק אותו שנמצא הגביע בידו דיבר אתו קשות. ועוד שמתחלה פסקו את הדין שאותו שנמצא הגביע בידו יומת ואחר כך",
+          "stance": "parallel_reading"
         }
       ],
       "source_url": "https://www.sefaria.org/Genesis_44.17",
@@ -800,7 +822,13 @@
       "guiding_question_he": "מה מוסיף הישמח משה בקושייתו על סתירת דברי יהודה בין הסכמתו לעבדות לבין טענתו מן הדין?",
       "source_license_url": "https://www.sefaria.org/Yismach_Moshe,_Vayigash_4.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yismach_Moshe,_Vayigash_4.1"
+      "source_version_url": "https://www.sefaria.org/Yismach_Moshe,_Vayigash_4.1",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5673-02-05",
@@ -836,7 +864,13 @@
       "source_license_url": "https://www.sefaria.org/Ohel_Ya'akov_on_Torah,_Vayigash_2.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ohel_Ya'akov_on_Torah,_Vayigash_2.1",
-      "guiding_question_he": "כיצד מיישב האוהל יעקב את טענת השבטים מנימוסי התורה מול שליט מצרים בדרך הדין השכלי?"
+      "guiding_question_he": "כיצד מיישב האוהל יעקב את טענת השבטים מנימוסי התורה מול שליט מצרים בדרך הדין השכלי?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5673-02-06",
@@ -876,8 +910,71 @@
       "shared_anchors": [
         "Bereshit Rabbah 93:6"
       ],
-      "one_line_note_he": "הישמח משה מפרש את דברי יהודה כי כמוך כפרעה כחובת השתדלות האדם כפי כוחו, שלאחריה באה העזרה הניסית מאת השם"
+      "one_line_note_he": "הישמח משה מפרש את דברי יהודה כי כמוך כפרעה כחובת השתדלות האדם כפי כוחו, שלאחריה באה העזרה הניסית מאת השם",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Bereshit Rabbah 93:6",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayigash-5673-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "במדרש אמר רבי סימון בנימוסיות",
+      "title_he": "פתיחת יהודה מנימוסי התורה ובטחונו בהשם הנשען על הדין",
+      "synthesis_he": "בראשית רבה צ״ג:ו׳: פתיחת יהודה מנימוסי התורה ובטחונו בהשם הנשען על הדין · עץ יוסף: המפרש מסביר מדוע איים יהודה שיתחיל ביוסף ויסיים בפרעה מפני ששלח פרעה גיבורים להילחם בו · אהל יעקב על התורה, ויגש ב׳:א׳: בעל האוהל יעקב מעורר אותה תמיהה עצמה ומסביר כי השבטים תבעו דין שכלי וישר שגם אומות העולם · ישמח משה, ויגש ד׳:א׳: הקטע מקשה מדוע טען יהודה מדין תורה ומבאר שבדברי יוסף הבין שדן בדיני ישראל ולא כעמים.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה צ״ג:ו׳",
+          "sefaria_ref": "Bereshit Rabbah 93:6",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_93.6",
+          "excerpt_he": "...בִּייָּה אַתְּ מַעֲבִיר עָלֵינוּ אֲדֹנִי, שֶׁכָּךְ אָמַרְתָּ לָנוּ (בראשית מד, כא): הוֹרִדֻהוּ אֵלָי וגו', זוֹ הִיא הַשָּׂמַת עַיִן, נֶהְפַּךְ",
+          "note_he": "פתיחת יהודה מנימוסי התורה ובטחונו בהשם הנשען על הדין"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף",
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:6:10",
+          "excerpt_he": "ממך אני מתחיל כו'. והיינו כי כמוך כפרעה. וזה בעבור ששלח פרעה גבורים מחיילותיו להלחם ביהודה וסייעתו כדלעיל פ' צ\"א:",
+          "note_he": "המפרש מסביר מדוע איים יהודה שיתחיל ביוסף ויסיים בפרעה מפני ששלח פרעה גיבורים להילחם בו"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "אהל יעקב על התורה, ויגש ב׳:א׳",
+          "sefaria_ref": "Ohel Ya'akov on Torah, Vayigash 2:1",
+          "source_url": "https://www.sefaria.org/Ohel_Ya%27akov_on_Torah%2C_Vayigash_2.1",
+          "excerpt_he": "במדרש: אמר ר' סימון בנימוסות שלנו כתיב אם אין לו ונמכר בגנבתו (שמות כ\"ב, ב') וזה יש לו (פרשה צ\"ג, ו'). השאלה הזאת נפלאה מאד מה להם להקשות לו ממה שכתוב",
+          "note_he": "בעל האוהל יעקב מעורר אותה תמיהה עצמה ומסביר כי השבטים תבעו דין שכלי וישר שגם אומות העולם מחויבות לו, בדומה ליסוד דיני בני נח."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "ישמח משה, ויגש ד׳:א׳",
+          "sefaria_ref": "Yismach Moshe, Vayigash 4:1",
+          "source_url": "https://www.sefaria.org/Yismach_Moshe%2C_Vayigash_4.1",
+          "excerpt_he": "עוד במדרש (ב\"ר צ\"ג ו') בי אדוני (בראשית מד יח), בייא את מעביר עלינו, אמר ר' סימון בנימוסינו כתיב (שמות כב ב) ואם אין לו ונמכר בגניבתו, וזה יש לו לשלם, עד",
+          "note_he": "הקטע מקשה מדוע טען יהודה מדין תורה ומבאר שבדברי יוסף הבין שדן בדיני ישראל ולא כעמים."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "ישמח משה, ויגש ב׳:ג׳",
+          "sefaria_ref": "Yismach Moshe, Vayigash 2:3",
+          "source_url": "https://www.sefaria.org/Yismach_Moshe%2C_Vayigash_2.3",
+          "excerpt_he": "או יאמר בי אדוני וגו' כי כמוך כפרעה (בראשית מד יח). כי הנה דרשו במדרש (ב\"ר צ\"ג ו') כי כמוך כפרעה, כלומר אהרוג אותך ואת אדוניך. ועוד דרשו (ב\"ר צ\"ג ו') זקנתו",
+          "note_he": "הישמח משה מפרש את דברי יהודה כי כמוך כפרעה כחובת השתדלות האדם כפי כוחו, שלאחריה באה העזרה הניסית מאת השם"
+        }
+      ]
+    }
+  ]
 }

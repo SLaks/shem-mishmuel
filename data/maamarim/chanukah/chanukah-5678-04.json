@@ -192,13 +192,19 @@
             "checksum_3cons": "בענ"
           },
           "role_marginals": {
-            "opening": 0.0998,
-            "kushya": 0.8216,
-            "mashal": 0.0213,
-            "yesod": 0.0363,
+            "opening": 0.1007,
+            "kushya": 0.8208,
+            "mashal": 0.0212,
+            "yesod": 0.0364,
             "tirutz": 0.0122,
             "avodah": 0.0088
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5678-04-s02-01",
+            "cit-chanukah-5678-04-s02-02",
+            "cit-chanukah-5678-04-s02-03",
+            "cit-iv-chanukah-5678-04-s02-01"
+          ]
         }
       ]
     },
@@ -422,12 +428,12 @@
             "checksum_3cons": "ונר"
           },
           "role_marginals": {
-            "opening": 0.0288,
-            "kushya": 0.1537,
-            "mashal": 0.034,
-            "yesod": 0.7501,
-            "tirutz": 0.0284,
-            "avodah": 0.0051
+            "opening": 0.0322,
+            "kushya": 0.1538,
+            "mashal": 0.0332,
+            "yesod": 0.7467,
+            "tirutz": 0.0291,
+            "avodah": 0.0049
           },
           "hinge_span": {
             "word_range": [
@@ -436,7 +442,15 @@
             ],
             "checksum_3cons": "ונר"
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5678-04-02"
+          ],
+          "linked_citation_ids": [
+            "cit-iv-chanukah-5678-04-s03-01",
+            "cit-chanukah-5678-04-s03-01",
+            "cit-chanukah-5678-04-s03-02"
+          ]
         }
       ]
     },
@@ -670,7 +684,7 @@
           "seg_index": 4,
           "move_index": 1,
           "sub_label_he": "ד.1",
-          "stage": "mashal",
+          "stage": "kushya",
           "summary_he": "דברי הנביא מלאכי בגנות הרואים את עבודת השם כבקשת בצע",
           "boundary_hash": "aeef10d6c0da",
           "phrase_span": {
@@ -688,20 +702,26 @@
             "checksum_3cons": "והנ"
           },
           "role_marginals": {
-            "opening": 0.0105,
-            "kushya": 0.2736,
-            "mashal": 0.3028,
-            "yesod": 0.2325,
-            "tirutz": 0.1411,
-            "avodah": 0.0394
-          }
+            "opening": 0.0106,
+            "kushya": 0.3498,
+            "mashal": 0.2665,
+            "yesod": 0.2082,
+            "tirutz": 0.1304,
+            "avodah": 0.0346
+          },
+          "linked_parallel_ids": [
+            "par-pp-chanukah-5678-04-s04-torah-or-terumah-80a-s"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5678-04-s04-01"
+          ]
         },
         {
           "step_id": "p4-m2",
           "seg_index": 4,
           "move_index": 2,
           "sub_label_he": "ד.2",
-          "stage": "yesod",
+          "stage": "kushya",
           "summary_he": "משל המלך השואל לנעלי איכרים לביאור זלזול העוסקים בתורה לבצע",
           "boundary_hash": "341829d5dc84",
           "phrase_span": {
@@ -719,14 +739,17 @@
             "checksum_3cons": "והמ"
           },
           "role_marginals": {
-            "opening": 0.0068,
-            "kushya": 0.2565,
-            "mashal": 0.3044,
-            "yesod": 0.2858,
-            "tirutz": 0.1027,
-            "avodah": 0.0438
+            "opening": 0.0061,
+            "kushya": 0.3302,
+            "mashal": 0.2792,
+            "yesod": 0.2593,
+            "tirutz": 0.0891,
+            "avodah": 0.0362
           },
-          "resolves_step_id": "p2-m1"
+          "linked_citation_ids": [
+            "cit-chanukah-5678-04-s04-02",
+            "cit-mem-chanukah-5678-04-s04-01"
+          ]
         },
         {
           "step_id": "p4-m3",
@@ -751,13 +774,17 @@
             "checksum_3cons": "ועז"
           },
           "role_marginals": {
-            "opening": 0.0054,
-            "kushya": 0.0747,
-            "mashal": 0.291,
-            "yesod": 0.3997,
-            "tirutz": 0.1913,
-            "avodah": 0.0379
-          }
+            "opening": 0.0053,
+            "kushya": 0.0752,
+            "mashal": 0.2965,
+            "yesod": 0.4046,
+            "tirutz": 0.1841,
+            "avodah": 0.0341
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5678-04-s04-04",
+            "cit-chanukah-5678-04-s04-05"
+          ]
         },
         {
           "step_id": "p4-m4",
@@ -783,13 +810,25 @@
           },
           "role_marginals": {
             "opening": 0.0036,
-            "kushya": 0.0597,
-            "mashal": 0.2628,
-            "yesod": 0.3788,
+            "kushya": 0.0595,
+            "mashal": 0.263,
+            "yesod": 0.38,
             "tirutz": 0.2368,
-            "avodah": 0.0583
+            "avodah": 0.0571
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p4-m2",
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5678-04-s04-1208"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5678-04-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: שאלה מאין בא חטא גזירת יון וכיצד זכו חכמיה לחכמה",
+          "target_seg_index": 2
         }
       ]
     },
@@ -930,10 +969,27 @@
             "kushya": 0.0348,
             "mashal": 0.0743,
             "yesod": 0.3121,
-            "tirutz": 0.4324,
-            "avodah": 0.1446
+            "tirutz": 0.4326,
+            "avodah": 0.1444
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5678-04-s05-01",
+            "cit-iv-chanukah-5678-04-s05-01",
+            "cit-chanukah-5678-04-s05-03"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5678-04-s05-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5678-04-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: עלבון התורה בימי מלאכי כחילול שהעניק את השכל לחכמי יון",
+          "target_seg_index": 4
         }
       ]
     },
@@ -1046,11 +1102,35 @@
             "opening": 0.0012,
             "kushya": 0.0301,
             "mashal": 0.0336,
-            "yesod": 0.0799,
-            "tirutz": 0.5133,
-            "avodah": 0.342
+            "yesod": 0.0798,
+            "tirutz": 0.5132,
+            "avodah": 0.3421
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5678-04-s06-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5678-04-s06-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5678-04-s06-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
+        },
+        {
+          "note_id": "bn-chanukah-5678-04-s06-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: כוח יון לפרוץ לגבול הקדושה ולטמא השמנים בהיכל בשל לקיחת השכל",
+          "target_seg_index": 5
         }
       ]
     },
@@ -1172,7 +1252,24 @@
             "tirutz": 0.6899,
             "avodah": 0.2153
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5678-04-s07-01",
+            "cit-chanukah-5678-04-s07-02",
+            "cit-chanukah-5678-04-s07-03",
+            "cit-chanukah-5678-04-s07-04"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5678-04-s07-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
         }
       ]
     },
@@ -1309,7 +1406,13 @@
             "yesod": 0.0762,
             "tirutz": 0.3584,
             "avodah": 0.512
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5678-04-s08-01",
+            "cit-chanukah-5678-04-s08-03",
+            "cit-chanukah-5678-04-s08-04",
+            "cit-chanukah-5678-04-s08-05"
+          ]
         }
       ]
     }
@@ -1623,7 +1726,8 @@
           82
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וּמְבִיאִ֣ים הָעֲרֵמ֣וֹת וְֽעֹמְסִ֪ים עַל־הַחֲמֹרִ֟ים וְאַף־יַ֜יִן עֲנָבִ֤ים וּתְאֵנִים֙ וְכׇל־מַשָּׂ֔א"
     },
     {
       "citation_id": "cit-chanukah-5678-04-s03-01",
@@ -1739,7 +1843,8 @@
       ],
       "angle_id": "ang-8dd0c227",
       "angle_label_he": "הקשת גניבת השכל האלוקי בחילול התורה לגניבת המנוחה בחילול",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וגו'. רַבִּי חֶלְבּוֹ אָמַר אַלְּלָא וַוי הָיוּ אוֹתָן הַיָּמִים. אָמַר רַב בֵּיבַי הָהֵם, הָהּ לְאוֹתָן הַיָּמִים."
     },
     {
       "citation_id": "cit-chanukah-5678-04-s03-02",
@@ -1868,7 +1973,8 @@
       ],
       "angle_id": "ang-e1eb4499",
       "angle_label_he": "יישום היסוד לנר חנוכה כבדיקת הלב והתחזקות למרות העדר הרגש",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וְכִ֤י הָלַ֙כְנוּ֙ קְדֹ֣רַנִּ֔ית מִפְּנֵ֖י יְהֹוָ֥ה צְבָאֽוֹת׃"
     },
     {
       "citation_id": "cit-chanukah-5678-04-s04-02",
@@ -1975,7 +2081,8 @@
           70,
           115
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5678-04-s04-04",
@@ -2810,7 +2917,56 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_54",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_54",
-      "guiding_question_he": "כיצד משלים המאמר בחנוכה תרע\"ט את ההשלכות ההיסטוריות והרוחניות של גזילת השכל מישראל והשבתו בידי החשמונאים?"
+      "guiding_question_he": "כיצד משלים המאמר בחנוכה תרע\"ט את ההשלכות ההיסטוריות והרוחניות של גזילת השכל מישראל והשבתו בידי החשמונאים?",
+      "scope": "maamar",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-chanukah-5678-04-s04-torah-or-terumah-80a-s",
+      "tier": "iyun",
+      "seg_index": 4,
+      "dibur_hamatchil_he": "והנה (במלאכי ג' י\"ג) כתיב",
+      "target_work": {
+        "sefer_he": "תורה אור",
+        "author_he": "רבי שניאור זלמן מלאדי (בעל התניא)",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית",
+        "reliability": "primary",
+        "court_id": "chabad"
+      },
+      "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
+      "sefaria_ref": "Torah Or, Terumah 80a",
+      "sefaria_url": "https://www.sefaria.org/Torah_Or",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל אחר כך החפץ לרשותו.",
+      "relationship_type": "halachic_bridge",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "beshtian_chabad_general",
+      "scope": "segment",
+      "footnote_he": "בעל התניא בתורה אור מבאר את עליית בירורי ששת ימי המעשה לקדושת השבת על פי משל הלכתי מדיני קניין כסף: ירידת הכוחות לברר ניצוצות בחול היא נתינת הדמים שעל ידה נשלם הקניין בשבת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-chanukah-5678-04-s04-torah-or-terumah-80a-s",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
+      },
+      "guiding_question_he": "כיצד משמש משל קניין הכסף בתורה אור לביאור היחס בין עבודת הבירורים בימי המעשה לבין עליית השבת?",
+      "one_line_note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ]
     }
   ],
   "theme_memberships": [
@@ -2831,6 +2987,109 @@
           "target_he": "עשרה טפחים הם גבול רשות הרבים ('עלמא דפרודא'), והמזוזה מימין שומרת רק שלא יחדור הרע פנימה, ואילו נר חנוכה משמאל ולמטה מעשרה מבטא את התפשטות הקדושה החוצה לכבוש ולזכך את החיצוניות",
           "seg_index": 3,
           "anchor_text_he": "שבת כ״א ע״ב – כ״ב ע״א"
+        }
+      ]
+    }
+  ],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-chanukah-5678-04-s04-1208",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 1208,
+        "char_end": 1212,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 46:2",
+      "target_maamar_id": "chanukah-5678-04",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.46",
+      "target_excerpt_he": "בענין מה שעמדה מלכות יון הרשעה על ישראל יש להבין באיזה חטא הי', והב\"ח כתב שהי' מפני שהתרשלו בעבודה, ולא הראה מקום אנא נמצא כן, ונראה דהנה בעיקר מה שנמצא חכמה באומה\"ע כאמרם ז\"ל יש חכמה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.483,
+      "target_step_he": "שאלה מאין בא חטא גזירת יון וכיצד זכו חכמיה לחכמה",
+      "target_summary_he": "שאלה מאין בא חטא גזירת יון וכיצד זכו חכמיה לחכמה"
+    },
+    {
+      "self_ref_id": "sref-knal-chanukah-5678-04-s05-0",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 46:4",
+      "target_maamar_id": "chanukah-5678-04",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.46",
+      "target_excerpt_he": "והנה (במלאכי ג' י\"ג) כתיב אמרתם שוא עבוד אלקים ומה בצע כי שמרנו משמרתו וגו' והנה זה עלבון התורה מאד, והמשלנו בזה משל לאיש שממליכין אותו על מדינות גדולות, והוא יאמר לממליכיו מה בצע",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.68,
+      "target_step_he": "עלבון התורה בימי מלאכי כחילול שהעניק את השכל לחכמי יון",
+      "target_summary_he": "עלבון התורה בימי מלאכי כחילול שהעניק את השכל לחכמי יון"
+    },
+    {
+      "self_ref_id": "sref-knal-chanukah-5678-04-s06-0",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 46:5",
+      "target_maamar_id": "chanukah-5678-04",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.46",
+      "target_excerpt_he": "ולפי האמור יובן שמאחר שנמסר להם כח השכל כנ\"ל, שוב הי' להם כח גדול לשלוט על ישראל שגמרו את כל זה בסוד תיסרך רעתך, ולא עוד אלא אפי' בזמן שבהמ\"ק הי' קיים וכבמדרש כאשר ינוס איש מפני ארי",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.817,
+      "target_step_he": "כוח יון לפרוץ לגבול הקדושה ולטמא השמנים בהיכל בשל לקיחת השכל",
+      "target_summary_he": "כוח יון לפרוץ לגבול הקדושה ולטמא השמנים בהיכל בשל לקיחת השכל"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5678-04-s03",
+      "seg_index": 3,
+      "blueprint_step_id": "p3-m1",
+      "dibur_hamatchil_he": "ונראה לומר עפי\"מ שהגיד כ\"ק",
+      "title_he": "הקשת גניבת השכל האלוקי בחילול התורה לגניבת המנוחה בחילול שבת",
+      "synthesis_he": "אסתר רבה א׳:י׳: הקשת גניבת השכל האלוקי בחילול התורה לגניבת המנוחה בחילול · מתנות כהונה: המפרש מציע שני ביאורים לניב הארמי ומבהיר שכוונתו להטחת דברים כלפי מעלה · שם משמואל, חנוכה תרע\"ט: בשני המקומות מביא השם משמואל את ביאור אביו האבני נזר למדרש אסתר תנו ימים כנגד ימים, שכל פגם",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "אסתר רבה א׳:י׳",
+          "sefaria_ref": "Esther Rabbah 1:10",
+          "source_url": "https://www.sefaria.org/Esther_Rabbah_1.10",
+          "excerpt_he": "בַּיָּמִים הָהֵם (אסתר א, ב), זֶה הוּא אֶחָד מִן הַמְּקוֹמוֹת שֶׁהָיוּ מַלְאֲכֵי הַשָּׁרֵת מְדַדִּין פִּיתְקִין לִפְנֵי הַקָּדוֹשׁ בָּרוּךְ הוּא",
+          "note_he": "הקשת גניבת השכל האלוקי בחילול התורה לגניבת המנוחה בחילול"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מתנות כהונה",
+          "sefaria_ref": "Matnot Kehunah on Esther Rabbah 1:10:2",
+          "excerpt_he": "מדרין פתקין. זורקין צרורות כד\"א שקל קלא פתק ביה או פי' כותבי גזירות כמו פתקה של חוה פתקה של ירושלים ור\"ל הטיחו דברים כלפי מעלה:",
+          "note_he": "המפרש מציע שני ביאורים לניב הארמי ומבהיר שכוונתו להטחת דברים כלפי מעלה"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "שם משמואל, חנוכה תרע\"ט",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 54",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_54",
+          "excerpt_he": "...האפיקורסות בישראל ואז הי' כח צדוק ובייתוס שכפרו בתורה שבע\"פ, והנה תורה שבכתב היא סתומה וחתומה כתובה על גשם הקלף ותורה שבע\"פ היא החכמה והפנימית של תורה",
+          "note_he": "בשני המקומות מביא השם משמואל את ביאור אביו האבני נזר למדרש אסתר תנו ימים כנגד ימים, שכל פגם בקדושה אצל ישראל מוסר את אור אותה בחינה לידי האומות. בחנוכה תרע\"ט משלים הרבי"
         }
       ]
     }

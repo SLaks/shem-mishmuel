@@ -152,7 +152,15 @@
             "yesod": 0.1016,
             "tirutz": 0.0689,
             "avodah": 0.0425
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5679-02-01",
+            "par-vayechi-5679-02-02"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5679-02-01",
+            "cit-vayechi-5679-02-07"
+          ]
         }
       ]
     },
@@ -308,7 +316,12 @@
             "yesod": 0.5355,
             "tirutz": 0.3276,
             "avodah": 0.016
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayechi-5679-02-08",
+            "cit-vayechi-5679-02-09",
+            "cit-vayechi-5679-02-10"
+          ]
         }
       ]
     },
@@ -376,7 +389,10 @@
             "yesod": 0.038,
             "tirutz": 0.6579,
             "avodah": 0.247
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayechi-5679-02-02"
+          ]
         }
       ]
     }
@@ -450,7 +466,8 @@
           ]
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וּלְקׇדְקֹ֖ד נְזִ֥יר אֶחָֽיו׃ {פ}"
     },
     {
       "citation_id": "cit-vayechi-5679-02-07",
@@ -779,7 +796,14 @@
       "shared_anchors": [
         "Genesis 49:26"
       ],
-      "guiding_question_he": "כיצד קושר שפת אמת ויחי תרל\"ב את ברכת יוסף לנחלת שבת בלי מצרים?"
+      "guiding_question_he": "כיצד קושר שפת אמת ויחי תרל\"ב את ברכת יוסף לנחלת שבת בלי מצרים?",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Genesis 49:26",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayechi-5679-02-02",
@@ -818,8 +842,45 @@
       "shared_anchors": [
         "Genesis 49:26"
       ],
-      "one_line_note_he": "בגבורות ה' מבאר המהר\"ל שברכת התהום של יעקב המתגברת עד גבעות עולם מורה על מקור ברכה נצחי שאין לו הפסק לזרע יעקב"
+      "one_line_note_he": "בגבורות ה' מבאר המהר\"ל שברכת התהום של יעקב המתגברת עד גבעות עולם מורה על מקור ברכה נצחי שאין לו הפסק לזרע יעקב",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "canonical_source_ref": "Genesis 49:26",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayechi-5679-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "ברכות אביך גברו על ברכות",
+      "title_he": "ברכת יעקב כשבת בלי מידה מול תורת האבות",
+      "synthesis_he": "גבורות ה' כ׳:ד׳: בגבורות ה' מבאר המהר\"ל שברכת התהום של יעקב המתגברת עד גבעות עולם מורה על מקור ברכה נצחי שאין לו · שפת אמת, בראשית, ויחי תרל\"ב: בשפת אמת ויחי תרל\"ב מבואר שברכת יעקב ליוסף היא בחינת שבת, כי הדבקות בנקודה הפנימית שמקורה מאין",
+      "steps": [
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "גבורות ה' כ׳:ד׳",
+          "sefaria_ref": "Gevurot Hashem 20:4",
+          "source_url": "https://www.sefaria.org/Gevurot_Hashem_20.4",
+          "excerpt_he": "...וזאת הברכה, שהיא ברכת תהום, היא עליית הבאר. ובאמת כאשר נתברך יעקב בברכה \"עד תאות גבעות עולם\", מזאת הברכה התהום עולה ומתגבר למעלה, כמו שאמר \"ברכת שמים",
+          "note_he": "בגבורות ה' מבאר המהר\"ל שברכת התהום של יעקב המתגברת עד גבעות עולם מורה על מקור ברכה נצחי שאין לו הפסק לזרע יעקב"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "שפת אמת, בראשית, ויחי תרל\"ב",
+          "sefaria_ref": "Sefat Emet, Genesis, Vayechi 2:3",
+          "source_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayechi_2.3",
+          "excerpt_he": "אא\"ז מו\"ר ז\"ל פי' ברכת יוסף הצדיק ברכות אביך גברו כו' זה בחי' שבת שכ' ז\"ל המענג את השבת נותנין לו נחלה בלי מצרים כו'. והפי' ע\"י שיודע כי חיות הכל מהש\"י שיש",
+          "note_he": "בשפת אמת ויחי תרל\"ב מבואר שברכת יעקב ליוסף היא בחינת שבת, כי הדבקות בנקודה הפנימית שמקורה מאין סוף אינה מוגבלת בגבול ומיצר."
+        }
+      ]
+    }
+  ]
 }

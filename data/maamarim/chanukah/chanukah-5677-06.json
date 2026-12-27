@@ -305,7 +305,14 @@
             "yesod": 0.1696,
             "tirutz": 0.1373,
             "avodah": 0.0384
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5677-06-02"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5677-05-s02-01",
+            "cit-chanukah-5677-05-s02-03"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -401,7 +408,11 @@
             "tirutz": 0.6994,
             "avodah": 0.0259
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5677-05-s02-06",
+            "cit-chanukah-5677-05-s02-07"
+          ]
         },
         {
           "step_id": "p2-m5",
@@ -433,7 +444,31 @@
             "tirutz": 0.7359,
             "avodah": 0.156
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5677-05-s02-08",
+            "cit-chanukah-5677-05-s02-09"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5677-06-s02-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "הידוע (תיקון)",
+          "explanation_he": "השבת הדברים למקומם הראוי וחיבור כוחות מפורדים למבנה הרמוני ומאוזן המסוגל להחזיק קדושה לאורך זמן.",
+          "root_ref": "Etz Chaim 11:1",
+          "root_display_he": "עץ חיים שער התיקון",
+          "musag_id": "tikkun"
+        },
+        {
+          "note_id": "bn-chanukah-5677-06-s02-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "הידוע (דעת)",
+          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
+          "root_ref": "Tanya, Likutei Amarim 3",
+          "root_display_he": "תניא ליקוטי אמרים פרק ג",
+          "musag_id": "daat"
         }
       ]
     }
@@ -799,7 +834,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_19",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_19",
-      "guiding_question_he": "כיצד מציג השם משמואל בשני מאמריו לחנוכה את תהליך בירור הזוהמא שהטילו היוונים בישראל לאורך הדורות?"
+      "guiding_question_he": "כיצד מציג השם משמואל בשני מאמריו לחנוכה את תהליך בירור הזוהמא שהטילו היוונים בישראל לאורך הדורות?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
   "theme_memberships": []

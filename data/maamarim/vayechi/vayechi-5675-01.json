@@ -331,7 +331,19 @@
             "yesod": 0.0413,
             "tirutz": 0.0169,
             "avodah": 0.0091
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5675-01-03"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5675-01-03",
+            "cit-mem-vayechi-5675-01-s02-01",
+            "cit-ari-vayechi-5675-01-s02-01",
+            "cit-cue-vayechi-5675-01-s02-145",
+            "cit-vayechi-5675-01-04",
+            "cit-vayechi-5675-01-09",
+            "cit-cue-vayechi-5675-01-s02-146"
+          ]
         }
       ]
     },
@@ -615,7 +627,37 @@
             "yesod": 0.2862,
             "tirutz": 0.1712,
             "avodah": 0.0108
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vag-vayechi-5675-01-03-027",
+            "cit-vayechi-5675-01-10",
+            "cit-cue-vayechi-5675-01-s03-147",
+            "cit-cue-vayechi-5675-01-s03-148",
+            "cit-mem-vayechi-5675-01-s03-01",
+            "cit-mem-vayechi-5675-01-s03-02",
+            "cit-cue-vayechi-5675-01-s03-151"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5675-01-s03-527"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5675-01-s03-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (דעת)",
+          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
+          "root_ref": "Tanya, Likutei Amarim 3",
+          "root_display_he": "תניא ליקוטי אמרים פרק ג",
+          "musag_id": "daat"
+        },
+        {
+          "note_id": "bn-vayechi-5675-01-s03-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: פתיחה בדברי האריז״ל ושאלה מדוע תיקון מאה ושלשים שנה נמסר ליעקב",
+          "target_seg_index": 2
         }
       ]
     },
@@ -859,7 +901,12 @@
             "yesod": 0.2434,
             "tirutz": 0.1229,
             "avodah": 0.0303
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5675-01-s04-02",
+            "cit-mem-vayechi-5675-01-s04-03",
+            "cit-mem-vayechi-5675-01-s04-01"
+          ]
         }
       ]
     },
@@ -995,7 +1042,22 @@
             "yesod": 0.1491,
             "tirutz": 0.0805,
             "avodah": 0.0211
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayechi-5675-01-12"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5675-01-s05-229"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5675-01-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: ביסוס שלימות יעקב בלי פסולת לתיקון מאה ושלשים שנות אדם הראשון",
+          "target_seg_index": 3
         }
       ]
     },
@@ -1126,8 +1188,31 @@
             "mashal": 0.1266,
             "yesod": 0.2151,
             "tirutz": 0.0766,
-            "avodah": 0.0408
-          }
+            "avodah": 0.0409
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5675-01-02"
+          ],
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5675-01-s06-155",
+            "cit-vc-vayechi-5675-01-s06-01",
+            "cit-cue-vayechi-5675-01-s06-153",
+            "cit-cue-vayechi-5675-01-s06-154",
+            "cit-vayechi-5675-01-14",
+            "cit-mem-vayechi-5675-01-s06-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5675-01-s06-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5675-01-s06-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: פתיחה בדברי האריז״ל ושאלה מדוע תיקון מאה ושלשים שנה נמסר ליעקב",
+          "target_seg_index": 2
         }
       ]
     },
@@ -1478,7 +1563,19 @@
             "tirutz": 0.2222,
             "avodah": 0.0138
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5675-01-15",
+            "cit-cue-vayechi-5675-01-s07-156",
+            "cit-vayechi-5675-01-16",
+            "cit-vayechi-5675-01-01",
+            "cit-vayechi-5675-01-17",
+            "cit-vag-vayechi-5675-01-07-029",
+            "cit-vayechi-5675-01-05",
+            "cit-cue-vayechi-5675-01-s07-157",
+            "cit-cue-vayechi-5675-01-s07-158",
+            "cit-cue-vayechi-5675-01-s07-159"
+          ]
         },
         {
           "step_id": "p7-m2",
@@ -1542,7 +1639,11 @@
             "tirutz": 0.5409,
             "avodah": 0.0302
           },
-          "resolves_step_id": "p6-m1"
+          "resolves_step_id": "p6-m1",
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5675-01-s07-160",
+            "cit-iv-vayechi-5675-01-s07-01"
+          ]
         }
       ]
     },
@@ -1648,7 +1749,10 @@
             "tirutz": 0.1746,
             "avodah": 0.0494
           },
-          "resolves_step_id": "p6-m1"
+          "resolves_step_id": "p6-m1",
+          "linked_self_ref_ids": [
+            "sref-vayechi-5675-01-s08-det03"
+          ]
         },
         {
           "step_id": "p8-m2",
@@ -1680,7 +1784,24 @@
             "tirutz": 0.2808,
             "avodah": 0.0269
           },
-          "resolves_step_id": "p6-m1"
+          "resolves_step_id": "p6-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5675-01-18",
+            "cit-mem-vayechi-5675-01-s08-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayechi-5675-01-s08-060",
+            "sref-knal-vayechi-5675-01-s08-444"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5675-01-s08-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ו׳: הצגת המחלוקת בין יוסף ליעקב בברכת מנשה ואפרים ושורש שמותיהם",
+          "target_seg_index": 6
         }
       ]
     },
@@ -1862,7 +1983,13 @@
             "tirutz": 0.1969,
             "avodah": 0.0229
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5675-01-21",
+            "cit-iv-vayechi-5675-01-s09-01",
+            "cit-vayechi-5675-01-20",
+            "cit-vag-vayechi-5675-01-09-030"
+          ]
         },
         {
           "step_id": "p9-m2",
@@ -1894,7 +2021,22 @@
             "tirutz": 0.4507,
             "avodah": 0.1054
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5675-01-s09-161"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5675-01-s09-974"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5675-01-s09-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: יישום משל השבת ליעקב שבירידתו למצרים נתגלה טובו והשפיע ברכה",
+          "target_seg_index": 5
         }
       ]
     },
@@ -2033,7 +2175,15 @@
             "yesod": 0.2093,
             "tirutz": 0.4153,
             "avodah": 0.2431
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5675-01-s10-162",
+            "cit-mem-vayechi-5675-01-s10-01",
+            "cit-mem-vayechi-5675-01-s10-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5675-01-s10-179"
+          ]
         },
         {
           "step_id": "p10-m2",
@@ -2064,7 +2214,28 @@
             "yesod": 0.2026,
             "tirutz": 0.4078,
             "avodah": 0.2977
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vc-vayechi-5675-01-s10-01"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5675-01-s10-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
+        },
+        {
+          "note_id": "bn-vayechi-5675-01-s10-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ט׳: יסוד מאביו ההבדל בין מידות אברהם ויצחק למידת תפארת של יעקב",
+          "target_seg_index": 9
         }
       ]
     },
@@ -2210,7 +2381,27 @@
             "yesod": 0.0433,
             "tirutz": 0.4499,
             "avodah": 0.4432
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5675-01-s11-03",
+            "cit-vayechi-5675-01-02",
+            "cit-mem-vayechi-5675-01-s11-02",
+            "cit-mem-vayechi-5675-01-s11-01",
+            "cit-vc-vayechi-5675-01-s11-01",
+            "cit-qc-vayechi-5675-01-s11-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayechi-5675-01-s11-065"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5675-01-s11-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ו׳: ולפי האמור יש לפרש הענין שבין יעקב ליוסף שיוסף רצה להקדים את מנשה לברכה, ויעקב הקדים את אפרים, דהנה מנשה נקרא ע\"ש כי נשני",
+          "target_seg_index": 6
         }
       ]
     }
@@ -2594,7 +2785,8 @@
       "source_version_url": "https://www.sefaria.org/Eruvin_18b.11",
       "angle_id": "ang-130abf66",
       "angle_label_he": "פתיחה בדברי האריז״ל ושאלה מדוע תיקון מאה ושלשים שנה נמסר",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וְהֶעֱלָה זִרְזֵי תְּאֵנִים עַל בְּשָׂרוֹ מֵאָה שְׁלֹשִׁים שָׁנָה"
     },
     {
       "citation_id": "cit-cue-vayechi-5675-01-s02-146",
@@ -3118,7 +3310,8 @@
         ]
       ],
       "angle_id": "ang-923fbc97",
-      "angle_label_he": "ביאור היראה ככלי לברכת יוסף והשבת וסתימות הפרשה בגלות"
+      "angle_label_he": "ביאור היראה ככלי לברכת יוסף והשבת וסתימות הפרשה בגלות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5675-01-s04-03",
@@ -3168,7 +3361,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Psalms_92.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_92.1"
+      "source_version_url": "https://www.sefaria.org/Psalms_92.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5675-01-s04-01",
@@ -3346,7 +3540,8 @@
         ]
       ],
       "angle_id": "ang-8bed0b5c",
-      "angle_label_he": "הקבלת מנשה ואפרים לשמור וזכור וטעם הקדמת אפרים בקידוש"
+      "angle_label_he": "הקבלת מנשה ואפרים לשמור וזכור וטעם הקדמת אפרים בקידוש",
+      "ellipsis_tail_he": "וְאֵ֖ת כׇּל־בֵּ֥ית אָבִֽי׃"
     },
     {
       "citation_id": "cit-vc-vayechi-5675-01-s06-01",
@@ -4233,7 +4428,7 @@
       "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_96.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_96.3",
-      "apparatus_tier": "remez",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
           489,
@@ -4957,7 +5152,8 @@
       ],
       "angle_id": "ang-28555c80",
       "angle_label_he": "הקבלה בין יוסף כבחינת שבת דליליא ויעקב כבחינת שבת דיממא",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "ellipsis_tail_he": "פִּיו שֶׁלֹא נָשַׁק בַּעֲבֵרָה, (בראשית מא, מ): וְעַל פִּיךָ יִשַּׁק כָּל עַמִּי, גּוּפוֹ שֶׁלֹא נָגַע בַּעֲבֵרָה"
     },
     {
       "citation_id": "cit-mem-vayechi-5675-01-s10-02",
@@ -5125,7 +5321,8 @@
         ]
       ],
       "angle_id": "ang-912c9467",
-      "angle_label_he": "חתימה בהתאמת מנשה ואפרים לשתי בחינות השבת ומעלת התורה כטוב"
+      "angle_label_he": "חתימה בהתאמת מנשה ואפרים לשתי בחינות השבת ומעלת התורה כטוב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5675-01-02",
@@ -5453,7 +5650,14 @@
         "Genesis 41:51",
         "Genesis 41:52"
       ],
-      "guiding_question_he": "באיזה אופן מדגיש בעל קדושת לוי כי הקדמת אפרים למנשה מורה שבישראל הישועה קודמת לצרה?"
+      "guiding_question_he": "באיזה אופן מדגיש בעל קדושת לוי כי הקדמת אפרים למנשה מורה שבישראל הישועה קודמת לצרה?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Genesis 41:51",
+      "blueprint_step_ids": [
+        "p6-m1"
+      ]
     },
     {
       "parallel_id": "par-vayechi-5675-01-03",
@@ -5495,7 +5699,14 @@
         "Bereshit Rabbah 20:11",
         "Eruvin 18b:10"
       ],
-      "guiding_question_he": "כיצד משלים רבי נחמן מברסלב את הקשר שבין גלות מצרים לתיקון מאה ושלשים שנות אדם הראשון?"
+      "guiding_question_he": "כיצד משלים רבי נחמן מברסלב את הקשר שבין גלות מצרים לתיקון מאה ושלשים שנות אדם הראשון?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Bereshit Rabbah 20",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
   "theme_memberships": [
@@ -5506,6 +5717,69 @@
     }
   ],
   "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vayechi-5675-01-s03-527",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 527,
+        "char_end": 531,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 5:2",
+      "target_maamar_id": "vayechi-5675-01",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.5.1-11",
+      "target_excerpt_he": "ויחי יעקב בארץ מצרים שבע עשרה שנה, ובלקוטי תורה מהאריז\"ל שק\"ל שנה שהי' ליעקב קודם ירידתו למצרים שעליהם אמר לפרעה שלשים ומאת שנה מעט ורעים, הם נגד ק\"ל שנה של אדה\"ר טרם הוליד את שת, וי\"ז",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "פתיחה בדברי האריז״ל ושאלה מדוע תיקון מאה ושלשים שנה נמסר ליעקב",
+      "target_summary_he": "פתיחה בדברי האריז״ל ושאלה מדוע תיקון מאה ושלשים שנה נמסר ליעקב"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5675-01-s05-229",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 229,
+        "char_end": 233,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 5:3",
+      "target_maamar_id": "vayechi-5675-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.5.1-11",
+      "target_excerpt_he": "והנה שלשה האבות תקנו חטא של אדה\"ר שבאכילת עץ הדטו\"ר שאיתא בספה\"ק שהי' פתוך בי' ע\"ז וג\"ע ושפ\"ד והיינו משום דהאבות הי' נקיים לגמרי משום שמץ דבר משלשה אלה ואביזרייהו ע\"כ הי' כחם יפה לתקן",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.8,
+      "target_step_he": "ביסוס שלימות יעקב בלי פסולת לתיקון מאה ושלשים שנות אדם הראשון",
+      "target_summary_he": "ביסוס שלימות יעקב בלי פסולת לתיקון מאה ושלשים שנות אדם הראשון"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5675-01-s06-0",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 5:2",
+      "target_maamar_id": "vayechi-5675-01",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.5.1-11",
+      "target_excerpt_he": "ויחי יעקב בארץ מצרים שבע עשרה שנה, ובלקוטי תורה מהאריז\"ל שק\"ל שנה שהי' ליעקב קודם ירידתו למצרים שעליהם אמר לפרעה שלשים ומאת שנה מעט ורעים, הם נגד ק\"ל שנה של אדה\"ר טרם הוליד את שת, וי\"ז",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.483,
+      "target_step_he": "פתיחה בדברי האריז״ל ושאלה מדוע תיקון מאה ושלשים שנה נמסר ליעקב",
+      "target_summary_he": "פתיחה בדברי האריז״ל ושאלה מדוע תיקון מאה ושלשים שנה נמסר ליעקב"
+    },
     {
       "self_ref_id": "sref-vayechi-5675-01-s08-det03",
       "seg_index": 8,
@@ -5542,6 +5816,69 @@
       "shared_source_refs": [
         "Genesis 48:19"
       ]
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5675-01-s08-444",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 444,
+        "char_end": 448,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 5:6",
+      "target_maamar_id": "vayechi-5675-01",
+      "target_seg_index": 6,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ו׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.5.1-11",
+      "target_excerpt_he": "ולפי האמור יש לפרש הענין שבין יעקב ליוסף שיוסף רצה להקדים את מנשה לברכה, ויעקב הקדים את אפרים, דהנה מנשה נקרא ע\"ש כי נשני אלקים את כל עמלי וגו' וברש\"י פ' בלק בפסוק ולא ראה עמל בישראל",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "הצגת המחלוקת בין יוסף ליעקב בברכת מנשה ואפרים ושורש שמותיהם",
+      "target_summary_he": "הצגת המחלוקת בין יוסף ליעקב בברכת מנשה ואפרים ושורש שמותיהם"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5675-01-s09-974",
+      "seg_index": 9,
+      "source_anchor": {
+        "char_start": 974,
+        "char_end": 978,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 5:5",
+      "target_maamar_id": "vayechi-5675-01",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.5.1-11",
+      "target_excerpt_he": "והנה יעקב הוא שבת והוא נמי קבוע וקיימא שמעולם הי' טוב ונקי משום פסולת כמו שבת בשנה כן יעקב בנפש אלא שבאותן ק\"ל שנה נמסר לו לתקן הק\"ל שנה של אדה\"ר והי' נמצא בהם הסתר היינו התפשטות חלק רע",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.817,
+      "target_step_he": "יישום משל השבת ליעקב שבירידתו למצרים נתגלה טובו והשפיע ברכה",
+      "target_summary_he": "יישום משל השבת ליעקב שבירידתו למצרים נתגלה טובו והשפיע ברכה"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5675-01-s10-179",
+      "seg_index": 10,
+      "source_anchor": {
+        "char_start": 179,
+        "char_end": 183,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 5:9",
+      "target_maamar_id": "vayechi-5675-01",
+      "target_seg_index": 9,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ט׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.5.1-11",
+      "target_excerpt_he": "עוד יש לומר בענין מנשה ואפרים, עפ\"י מה שהגיד כ\"ק אבי אדמו\"ר זצללה\"ה לפרש דברי זוה\"ק ויברא אלקים את התנינים הגדולים זה יעקב ועשו, ופירש דהנה צריך להבין מה הפרש בין מדת חו\"ג למדת תפארת",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "יסוד מאביו ההבדל בין מידות אברהם ויצחק למידת תפארת של יעקב",
+      "target_summary_he": "יסוד מאביו ההבדל בין מידות אברהם ויצחק למידת תפארת של יעקב"
     },
     {
       "self_ref_id": "sref-vayechi-5675-01-s11-065",

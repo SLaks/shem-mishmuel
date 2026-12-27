@@ -320,7 +320,14 @@
             "yesod": 0.0838,
             "tirutz": 0.0455,
             "avodah": 0.0148
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5673-05-01"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s19-01",
+            "cit-cue-vayeshev-5673-05-s01-105"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -358,7 +365,10 @@
               22
             ],
             "checksum_3cons": "ויש"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s19-03"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -389,7 +399,10 @@
             "yesod": 0.2955,
             "tirutz": 0.0466,
             "avodah": 0.004
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s19-04"
+          ]
         },
         {
           "step_id": "p1-m4",
@@ -420,7 +433,11 @@
             "yesod": 0.2974,
             "tirutz": 0.0638,
             "avodah": 0.0126
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s19-05",
+            "cit-vayeshev-5673-01-s19-06"
+          ]
         },
         {
           "step_id": "p1-m5",
@@ -452,7 +469,26 @@
             "tirutz": 0.2153,
             "avodah": 0.0106
           },
-          "resolves_step_id": "p1-m4"
+          "resolves_step_id": "p1-m4",
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s19-07",
+            "cit-vayeshev-5673-01-s19-08",
+            "cit-vayeshev-5673-01-s19-09",
+            "cit-vayeshev-5673-01-s19-10",
+            "cit-vayeshev-5673-01-s19-13",
+            "cit-vayeshev-5673-01-s19-12"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5673-05-s01-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "צדיק יסוד עולם",
+          "explanation_he": "מדת היסוד (בחינת יוסף הצדיק) המקשרת בין המדות העליונות לכנסת ישראל וממשיכה שפע וברכה.",
+          "root_ref": "Zohar 1:180a",
+          "root_display_he": "זוהר ח״א ק״פ ע״א",
+          "musag_id": "yesod"
         }
       ]
     },
@@ -687,7 +723,17 @@
             "tirutz": 0.6427,
             "avodah": 0.0123
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_parallel_ids": [
+            "par-vayeshev-5673-05-02"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s20-02",
+            "cit-vayeshev-5673-01-s20-03",
+            "cit-vayeshev-5673-01-s20-01",
+            "cit-vayeshev-5673-01-s20-04",
+            "cit-vayeshev-5673-01-s20-05"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -751,7 +797,10 @@
             "tirutz": 0.8495,
             "avodah": 0.0596
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s20-07"
+          ]
         },
         {
           "step_id": "p2-m4",
@@ -783,7 +832,11 @@
             "tirutz": 0.8165,
             "avodah": 0.1111
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s20-10",
+            "cit-mem-vayeshev-5673-05-s02-01"
+          ]
         }
       ]
     }
@@ -2027,7 +2080,14 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_3.13-16",
       "guiding_question_he": "כיצד הקבלת שרי פרעה לשלושת איברי הצוואר במאמר ויגש מאירה את מגמת יוסף בבירור שר המשקים?",
-      "target_maamar_id": "vayigash-5673-03"
+      "target_maamar_id": "vayigash-5673-03",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5673-05-02",
@@ -2063,8 +2123,52 @@
       "source_license_url": "https://www.sefaria.org/Midrash_Sekhel_Tov,_Bereshit_40.23.6",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Midrash_Sekhel_Tov,_Bereshit_40.23.6",
-      "one_line_note_he": "המקור במדרש שכל טוב ללשון הבשורה במידה כנגד מידה ולטעם שתי שנות המאסר כנגד שתי הזכירות."
+      "one_line_note_he": "המקור במדרש שכל טוב ללשון הבשורה במידה כנגד מידה ולטעם שתי שנות המאסר כנגד שתי הזכירות.",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "chazal_piyyut_midrash",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5673-05-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "ולא זכר שר המשקים את",
+      "title_he": "תמיהה על פניית יוסף לשר המשקים ובירור חלקי הקדושה מפוטיפר",
+      "synthesis_he": "רש\"י על בראשית מ׳:כ״ג:ב׳: תמיהה על פניית יוסף לשר המשקים ובירור חלקי הקדושה מפוטיפר · גור אריה: המפרש מוכיח שהשכחה נאמרה כסיבה אלוקית ומסביר שתי שנים כנגד והזכרתני והוצאתני · שם משמואל, ויגש תרע\"ג: במאמר ויגש מביא השם משמואל מכתבי האר\"י כי שר הטבחים, שר המשקים ושר האופים מכוונים כנגד הוורידים",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "רש\"י על בראשית מ׳:כ״ג:ב׳",
+          "sefaria_ref": "Rashi on Genesis 40:23:2",
+          "source_url": "https://www.sefaria.org/Rashi_on_Genesis_40.23.2",
+          "excerpt_he": "וישכחהו. לְאַחַר מִכָּאן. מִפְּנֵי שֶׁתָּלָה בוֹ יוֹסֵף לְזָכְרוֹ, הֻזְקַק לִהְיוֹת אָסוּר שְׁתֵּי שָׁנִים, שֶׁנֶּאֱמַר אַשְׁרֵי הַגֶּבֶר אֲשֶׁר שָׂם",
+          "note_he": "תמיהה על פניית יוסף לשר המשקים ובירור חלקי הקדושה מפוטיפר"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "גור אריה",
+          "sefaria_ref": "Gur Aryeh on Bereishit 40:23:1",
+          "excerpt_he": "הוזקק להיות עוד אסור שתי שנים. דאם לא כן מאי נפקא מיניה דכתב \"ולא זכר שר המשקים את יוסף וישכחהו\", אם בא לומר שלא עשה אתו חסד – זה נכתב כבר",
+          "note_he": "המפרש מוכיח שהשכחה נאמרה כסיבה אלוקית ומסביר שתי שנים כנגד והזכרתני והוצאתני"
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, ויגש תרע\"ג",
+          "sefaria_ref": "Shem MiShmuel, Vayigash 3:13-16",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayigash_3.13-16",
+          "excerpt_he": "במדרש ויפול על צוארי בנימין אחיו ויבך אמר רבי אלעזר בן פדת יוסף ראה ברוח הקודש ששני מקדשות עתידין לבנות בחלקו של בנימין ועתידין ליחרב וכו', ואיתא במפרשים",
+          "note_he": "במאמר ויגש מביא השם משמואל מכתבי האר\"י כי שר הטבחים, שר המשקים ושר האופים מכוונים כנגד הוורידים, הקנה והוושט המבררים את המזון והרוח ומעלים את הדם אל המוח. הקדמה קבלית זו"
+        }
+      ]
+    }
+  ]
 }

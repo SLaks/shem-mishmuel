@@ -236,7 +236,15 @@
             "yesod": 0.0676,
             "tirutz": 0.0367,
             "avodah": 0.0119
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5672-01-01"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5672-01-02",
+            "cit-vayechi-5672-01-05",
+            "cit-cue-vayechi-5672-01-s02-016"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -274,7 +282,11 @@
               54
             ],
             "checksum_3cons": "ויש"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayechi-5672-01-06",
+            "cit-vayechi-5672-01-07"
+          ]
         }
       ]
     },
@@ -510,7 +522,14 @@
             "tirutz": 0.0565,
             "avodah": 0.0062
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-vayechi-5672-01-08",
+            "cit-iv-vayechi-5672-01-s03-01",
+            "cit-cue-vayechi-5672-01-s03-017",
+            "cit-vayechi-5672-01-12",
+            "cit-vayechi-5672-01-13"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -549,7 +568,31 @@
             ],
             "checksum_3cons": "ובז"
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-vayechi-5672-01-14",
+            "cit-sham-vayechi-5672-01-s03-1165"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5672-01-s03-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (דעת)",
+          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
+          "root_ref": "Tanya, Likutei Amarim 3",
+          "root_display_he": "תניא ליקוטי אמרים פרק ג",
+          "musag_id": "daat"
+        },
+        {
+          "note_id": "bn-vayechi-5672-01-s03-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (דביקות)",
+          "explanation_he": "קשר חי, תמידי ופנימי עם הקב״ה בתוך התורה, התפילה ואף חיי המעשה, מתוך אהבה ויראה.",
+          "root_ref": "Deuteronomy 11:22",
+          "root_display_he": "דברים יא, כב",
+          "musag_id": "devekut"
         }
       ]
     },
@@ -777,7 +820,13 @@
             "yesod": 0.2351,
             "tirutz": 0.071,
             "avodah": 0.0277
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5672-01-s04-023",
+            "cit-mem-vayechi-5672-01-s04-01",
+            "cit-vayechi-5672-01-24",
+            "cit-mem-vayechi-5672-01-s04-02"
+          ]
         },
         {
           "step_id": "p4-m2",
@@ -816,7 +865,10 @@
             ],
             "checksum_3cons": "ובז"
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5672-01-s04-999"
+          ]
         },
         {
           "step_id": "p4-m3",
@@ -848,7 +900,39 @@
             "tirutz": 0.1056,
             "avodah": 0.0485
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5672-01-s04-03"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5672-01-s04-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (דעת)",
+          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
+          "root_ref": "Tanya, Likutei Amarim 3",
+          "root_display_he": "תניא ליקוטי אמרים פרק ג",
+          "musag_id": "daat"
+        },
+        {
+          "note_id": "bn-vayechi-5672-01-s04-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (דביקות)",
+          "explanation_he": "קשר חי, תמידי ופנימי עם הקב״ה בתוך התורה, התפילה ואף חיי המעשה, מתוך אהבה ויראה.",
+          "root_ref": "Deuteronomy 11:22",
+          "root_display_he": "דברים יא, כב",
+          "musag_id": "devekut"
+        },
+        {
+          "note_id": "bn-vayechi-5672-01-s04-mus-3",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
         }
       ]
     },
@@ -937,7 +1021,12 @@
             "tirutz": 0.1592,
             "avodah": 0.0265
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5672-01-s05-026",
+            "cit-mem-vayechi-5672-01-s05-01",
+            "cit-iv-vayechi-5672-01-s05-01"
+          ]
         }
       ]
     },
@@ -1052,7 +1141,26 @@
             "tirutz": 0.3737,
             "avodah": 0.0418
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5672-01-15",
+            "cit-vayechi-5672-01-16",
+            "cit-iv-vayechi-5672-01-s06-01",
+            "cit-vayechi-5672-01-17",
+            "cit-mem-vayechi-5672-01-s06-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5672-01-s06-183"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5672-01-s06-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: שבת כעץ החיים וכמנוחת קבע ובחינת יציבות הקדושה בה",
+          "target_seg_index": 4
         }
       ]
     },
@@ -1177,7 +1285,10 @@
             "tirutz": 0.4796,
             "avodah": 0.0294
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5672-01-s07-030"
+          ]
         }
       ]
     },
@@ -1249,7 +1360,19 @@
             ],
             "checksum_3cons": "ומע"
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5672-01-s08-105"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5672-01-s08-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: הבדל עץ החיים הבלתי משתנה ועץ הדעת המשתנה ולהט החרב",
+          "target_seg_index": 3
         }
       ]
     },
@@ -1415,7 +1538,12 @@
             "tirutz": 0.3856,
             "avodah": 0.0359
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5672-01-18",
+            "cit-cue-vayechi-5672-01-s09-032",
+            "cit-vayechi-5672-01-19"
+          ]
         },
         {
           "step_id": "p9-m2",
@@ -1447,7 +1575,23 @@
             "tirutz": 0.2592,
             "avodah": 0.0344
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5672-01-s09-01",
+            "cit-mem-vayechi-5672-01-s09-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayechi-5672-01-s09-006"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5672-01-s09-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: והנה בזוה\"ק דהא דאין משתמשין באילן בשבת ע\"ד הרמז הוא העץ הדעת טו\"ר, והדבר מובן ששבת הוא עץ החיים עץ הנטוע במקום חיים כידוע",
+          "target_seg_index": 4
         }
       ]
     },
@@ -1627,7 +1771,12 @@
             "tirutz": 0.68,
             "avodah": 0.1456
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5672-01-20",
+            "cit-mem-vayechi-5672-01-s10-01",
+            "cit-cue-vayechi-5672-01-s10-034"
+          ]
         }
       ]
     },
@@ -1869,7 +2018,13 @@
             "tirutz": 0.4619,
             "avodah": 0.331
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_parallel_ids": [
+            "par-pp-vayechi-5672-01-s11-besht-ur-source-karvah"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5672-01-23"
+          ]
         },
         {
           "step_id": "p11-m2",
@@ -1908,7 +2063,24 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5672-01-s11-035",
+            "cit-cue-vayechi-5672-01-s11-036",
+            "cit-mem-vayechi-5672-01-s11-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5672-01-s11-1413"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5672-01-s11-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות י׳: צורך ירידת יעקב למצרים לשבור את קליפת השכחה שבה",
+          "target_seg_index": 10
         }
       ]
     }
@@ -2266,7 +2438,8 @@
       "source_version_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Shabbat,_Kabbalat_Shabbat,_Lekha_Dodi_6",
       "apparatus_tier": "makor",
       "angle_id": "ang-767b4d3b",
-      "angle_label_he": "הבדל עץ החיים הבלתי משתנה ועץ הדעת המשתנה ולהט החרב"
+      "angle_label_he": "הבדל עץ החיים הבלתי משתנה ועץ הדעת המשתנה ולהט החרב",
+      "ellipsis_tail_he": "רַב לָךְ שֶֽׁבֶת בְּעֵֽמֶק הַבָּכָא. וְהוּא יַחְמוֹל עָלַֽיִךְ חֶמְלָה"
     },
     {
       "citation_id": "cit-iv-vayechi-5672-01-s03-01",
@@ -2884,7 +3057,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_31.15.1",
       "angle_id": "ang-22998e4f",
-      "angle_label_he": "שבת כעץ החיים וכמנוחת קבע ובחינת יציבות הקדושה בה"
+      "angle_label_he": "שבת כעץ החיים וכמנוחת קבע ובחינת יציבות הקדושה בה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5672-01-s04-03",
@@ -2944,7 +3118,8 @@
         ]
       ],
       "angle_id": "ang-767b4d3b",
-      "angle_label_he": "הבדל עץ החיים הבלתי משתנה ועץ הדעת המשתנה ולהט החרב"
+      "angle_label_he": "הבדל עץ החיים הבלתי משתנה ועץ הדעת המשתנה ולהט החרב",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayechi-5672-01-s05-026",
@@ -3229,7 +3404,8 @@
       "source_license_url": "https://www.sefaria.org/Genesis_37.9",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_37.9",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וְאַחַ֤ד עָשָׂר֙ כּֽוֹכָבִ֔ים מִֽשְׁתַּחֲוִ֖ים לִֽי׃"
     },
     {
       "citation_id": "cit-iv-vayechi-5672-01-s06-01",
@@ -4240,11 +4416,127 @@
       "shared_anchors": [
         "Genesis 47:28"
       ],
-      "one_line_note_he": "עיין באהל יעקב בביאור השלמת ימי הצדיק בסוף חייו כנגד צער ראשיתו"
+      "one_line_note_he": "עיין באהל יעקב בביאור השלמת ימי הצדיק בסוף חייו כנגד צער ראשיתו",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "canonical_source_ref": "Genesis 47:28",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-vayechi-5672-01-s11-besht-ur-source-karvah",
+      "tier": "iyun",
+      "seg_index": 11,
+      "dibur_hamatchil_he": "עוד יש לומר בפשיטות ועם",
+      "target_work": {
+        "sefer_he": "תולדות יעקב יוסף",
+        "author_he": "רבי יעקב יוסף מפולנאה (בשם הבעש״ט)",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית",
+        "reliability": "primary",
+        "court_id": "besht_maggid"
+      },
+      "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
+      "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+      "sefaria_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית צריך לגאול את נפשו בפרטות.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "oral_ur_source",
+      "stratum": "beshtian_chabad_general",
+      "scope": "segment",
+      "footnote_he": "שורש תורת הבעש״ט המצוטט במקביל בתולדות יעקב יוסף ('כמו ששמעתי') ובדגל מחנה אפרים ('מקובל מאדוני אבי זקני'): הגאולה הפרטית של הנפש משעבוד היצר קודמת ומכינה את הגאולה הכללית.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5672-01-s11-besht-ur-source-karvah",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
+      },
+      "guiding_question_he": "כיצד מתלכדים התולדות יעקב יוסף ודגל מחנה אפרים בשחזור תורת הבעש״ט על גאולת הנפש הפרטית?",
+      "one_line_note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+      "also_in_anthology": [
+        "דגל מחנה אפרים פרשת ויחי",
+        "בעל שם טוב על התורה ויחי"
+      ],
+      "blueprint_step_ids": [
+        "p11-m1"
+      ]
     }
   ],
   "theme_memberships": [],
   "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vayechi-5672-01-s04-999",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 999,
+        "char_end": 1003,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 2:3",
+      "target_maamar_id": "vayechi-5672-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.2.1-11",
+      "target_excerpt_he": "ונראה דהנה בקבלת שבת אנו אומרים מקדש מלך עיר מלוכה קומי צאי מתוך ההפיכה וגו', ויובן זה בהקדם דברי זוה\"ק (רכ\"א:) בענין עץ החיים ועץ הדעת טו\"ר, דעץ החיים הוא אתר דדביקותא יחידאי דלא אשתני",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "הבדל עץ החיים הבלתי משתנה ועץ הדעת המשתנה ולהט החרב",
+      "target_summary_he": "הבדל עץ החיים הבלתי משתנה ועץ הדעת המשתנה ולהט החרב"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5672-01-s06-183",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 183,
+        "char_end": 187,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 2:4",
+      "target_maamar_id": "vayechi-5672-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.2.1-11",
+      "target_excerpt_he": "והנה בזוה\"ק דהא דאין משתמשין באילן בשבת ע\"ד הרמז הוא העץ הדעת טו\"ר, והדבר מובן ששבת הוא עץ החיים עץ הנטוע במקום חיים כידוע ממדת שבת, ולפי דברי הזוה\"ק הנ\"ל הוא אתר דדביקותא יחידאי דלא",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.817,
+      "target_step_he": "שבת כעץ החיים וכמנוחת קבע ובחינת יציבות הקדושה בה",
+      "target_summary_he": "שבת כעץ החיים וכמנוחת קבע ובחינת יציבות הקדושה בה"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5672-01-s08-105",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 105,
+        "char_end": 109,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 2:3",
+      "target_maamar_id": "vayechi-5672-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.2.1-11",
+      "target_excerpt_he": "ונראה דהנה בקבלת שבת אנו אומרים מקדש מלך עיר מלוכה קומי צאי מתוך ההפיכה וגו', ויובן זה בהקדם דברי זוה\"ק (רכ\"א:) בענין עץ החיים ועץ הדעת טו\"ר, דעץ החיים הוא אתר דדביקותא יחידאי דלא אשתני",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.847,
+      "target_step_he": "הבדל עץ החיים הבלתי משתנה ועץ הדעת המשתנה ולהט החרב",
+      "target_summary_he": "הבדל עץ החיים הבלתי משתנה ועץ הדעת המשתנה ולהט החרב"
+    },
     {
       "self_ref_id": "sref-vayechi-5672-01-s09-006",
       "seg_index": 9,
@@ -4265,6 +4557,27 @@
       "shared_source_refs": [
         "Genesis 47:28"
       ]
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5672-01-s11-1413",
+      "seg_index": 11,
+      "source_anchor": {
+        "char_start": 1413,
+        "char_end": 1417,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 2:10",
+      "target_maamar_id": "vayechi-5672-01",
+      "target_seg_index": 10,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות י׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.2.1-11",
+      "target_excerpt_he": "ובמ\"ש יובן צורך ירידת יעקב למצרים אף שלא הי' לו שמה גלות כלל אדרבה זה הי' עיקר שני חייו, דהנה כתב האריז\"ל דקליפת מצרים הוא שכחה, והיינו דקליפה ההיא משכחת להאדם כל התפעלות וכל רעיון טוב",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "צורך ירידת יעקב למצרים לשבור את קליפת השכחה שבה",
+      "target_summary_he": "צורך ירידת יעקב למצרים לשבור את קליפת השכחה שבה"
     }
   ]
 }

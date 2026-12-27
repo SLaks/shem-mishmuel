@@ -201,7 +201,15 @@
             "yesod": 0.0484,
             "tirutz": 0.0254,
             "avodah": 0.0101
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5684-02-s01-04",
+            "cit-vayechi-5684-02-02",
+            "cit-mem-vayechi-5684-02-s01-01",
+            "cit-cue-vayechi-5684-02-s01-300",
+            "cit-mem-vayechi-5684-02-s01-02",
+            "cit-mem-vayechi-5684-02-s01-03"
+          ]
         }
       ]
     },
@@ -372,7 +380,18 @@
             "yesod": 0.0518,
             "tirutz": 0.0143,
             "avodah": 0.0031
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5684-02-02"
+          ],
+          "linked_citation_ids": [
+            "cit-iv-vayechi-5684-02-s02-01",
+            "cit-vayechi-5684-02-04",
+            "cit-vayechi-5684-02-07",
+            "cit-vayechi-5684-02-08",
+            "cit-vayechi-5684-02-09",
+            "cit-cue-vayechi-5684-02-s02-301"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -404,7 +423,13 @@
             "tirutz": 0.242,
             "avodah": 0.0102
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-vayechi-5684-02-01"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5684-02-10"
+          ]
         }
       ]
     },
@@ -488,7 +513,10 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5684-02-11"
+          ]
         }
       ]
     },
@@ -1336,7 +1364,8 @@
       "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_100",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_100",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "אֶלָּא כַּסֵּדֶר הַזֶּה עֲשׂוּ לִי, שְׂאוּ אוֹתִי שְׁלשָׁה מִן הַצָּפוֹן וּשְׁלשָׁה מִן הַדָּרוֹם שְׁלשָׁה מִן"
     },
     {
       "citation_id": "cit-vayechi-5684-02-11",
@@ -1435,7 +1464,14 @@
       "shared_anchors": [
         "Yalkut Shimoni on Torah 156:1"
       ],
-      "one_line_note_he": "בישמח משה מובאת שבועת יעקב ליוסף כראיה שאף באדם שייך דין נעבד לעבודה זרה והפירעון הנובע ממנו"
+      "one_line_note_he": "בישמח משה מובאת שבועת יעקב ליוסף כראיה שאף באדם שייך דין נעבד לעבודה זרה והפירעון הנובע ממנו",
+      "scope": "segment",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Yalkut Shimoni on Torah 156:1",
+      "blueprint_step_ids": [
+        "p2-m2"
+      ]
     },
     {
       "parallel_id": "par-vayechi-5684-02-02",
@@ -1476,8 +1512,46 @@
         "Yalkut Shimoni on Torah 156:1"
       ],
       "guiding_question_he": "כיצד מסביר שם משמואל ויחי תרע״ה את מהות הקבורה של יעקב למרות טהרת גופו?",
-      "target_maamar_id": "vayechi-5675-01"
+      "target_maamar_id": "vayechi-5675-01",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "wwi_refugee_lodz",
+      "canonical_source_ref": "Yalkut Shimoni on Torah 156:1",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayechi-5684-02-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "עוד שם במדרש אל תקברנו",
+      "title_he": "חשש הכינים ועבודה זרה מצד קדושת גוף יעקב כמעון לשכינה",
+      "synthesis_he": "ישמח משה, ויחי כ״ו:א׳: בישמח משה מובאת שבועת יעקב ליוסף כראיה שאף באדם שייך דין נעבד לעבודה זרה והפירעון הנובע ממנו · שם משמואל, ויחי תרע\"ה: בשם משמואל ויחי תרע״ה מבואר שגופו של יעקב היה נקי מפסולת ולכן קבורתו הייתה הטמנה בלבד ולא עיכול",
+      "steps": [
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "ישמח משה, ויחי כ״ו:א׳",
+          "sefaria_ref": "Yismach Moshe, Vayechi 26:1",
+          "source_url": "https://www.sefaria.org/Yismach_Moshe,_Vayechi_26.1",
+          "excerpt_he": "...ואנא אמינא ראיה ממקום אחר דחל שם נעבד על האדם, דהא השביע יעקב ליוסף שישאהו לארץ כנען (בראשית מז כט-לא), ומבואר בילקוט (ילקו\"ש רמז) על הפסוק (בראשית מז ל",
+          "note_he": "בישמח משה מובאת שבועת יעקב ליוסף כראיה שאף באדם שייך דין נעבד לעבודה זרה והפירעון הנובע ממנו"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, ויחי תרע\"ה",
+          "sefaria_ref": "Shem MiShmuel, Vayechi 5:7",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayechi_5.7",
+          "excerpt_he": "...הוֹלֵךְ כְּשֶׁיָּמוּתוּ וְלֹא יָשׁוּב אוֹתוֹ רוּחַ בָּהֶם לעוה\"ב כְּשֶׁיִּחְיוּ אֵין יצה\"ר שׁוֹלֵט בָּהֶם עכ\"ד, וע\"כ יעק\"א ע\"ה שֶׁהָיָ' נָקִי בְּלִי",
+          "note_he": "בשם משמואל ויחי תרע״ה מבואר שגופו של יעקב היה נקי מפסולת ולכן קבורתו הייתה הטמנה בלבד ולא עיכול רע."
+        }
+      ]
+    }
+  ]
 }

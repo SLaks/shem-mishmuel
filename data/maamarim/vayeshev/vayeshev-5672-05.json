@@ -355,7 +355,16 @@
             "yesod": 0.0791,
             "tirutz": 0.0389,
             "avodah": 0.0156
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5672-05-01",
+            "par-vayeshev-5672-05-04"
+          ],
+          "linked_citation_ids": [
+            "cit-iv-vayeshev-5672-05-s01-01",
+            "cit-vayeshev-5672-01-s12-02",
+            "cit-vayeshev-5672-01-s12-01"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -386,7 +395,10 @@
             "yesod": 0.1085,
             "tirutz": 0.0174,
             "avodah": 0.005
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5672-01-s12-04"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -417,7 +429,10 @@
             "yesod": 0.4174,
             "tirutz": 0.0621,
             "avodah": 0.0111
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5672-01-s12-05"
+          ]
         },
         {
           "step_id": "p1-m4",
@@ -449,7 +464,11 @@
             "tirutz": 0.1719,
             "avodah": 0.0234
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5672-01-s12-06",
+            "cit-cue-vayeshev-5672-05-s01-295"
+          ]
         },
         {
           "step_id": "p1-m5",
@@ -481,7 +500,10 @@
             "tirutz": 0.3239,
             "avodah": 0.0357
           },
-          "resolves_step_id": "p1-m3"
+          "resolves_step_id": "p1-m3",
+          "linked_citation_ids": [
+            "cit-vayeshev-5672-01-s12-08"
+          ]
         }
       ]
     },
@@ -630,7 +652,18 @@
             "tirutz": 0.5198,
             "avodah": 0.109
           },
-          "resolves_step_id": "p1-m3"
+          "resolves_step_id": "p1-m3",
+          "linked_parallel_ids": [
+            "par-vayeshev-5672-05-03"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5672-01-s13-01",
+            "cit-vayeshev-5672-01-s13-02",
+            "cit-vayeshev-5672-01-s13-04",
+            "cit-cue-vayeshev-5672-05-s02-296",
+            "cit-vayeshev-5672-01-s13-06",
+            "cit-vayeshev-5672-01-s13-07"
+          ]
         }
       ]
     },
@@ -830,7 +863,31 @@
             "tirutz": 0.8476,
             "avodah": 0.0902
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_parallel_ids": [
+            "par-vayeshev-5672-05-02"
+          ],
+          "linked_citation_ids": [
+            "cit-iv-vayeshev-5672-05-s03-01",
+            "cit-vayeshev-5672-01-s14-01",
+            "cit-vayeshev-5672-01-s14-02",
+            "cit-vayeshev-5672-01-s14-08",
+            "cit-vayeshev-5672-01-s14-03",
+            "cit-vayeshev-5672-01-s14-04",
+            "cit-vayeshev-5672-01-s14-07"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5672-05-s03-530"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5672-05-s03-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: הקושי בסמיכות וירד יהודה ועונש החטא הנגרר אחר הקנאה הראשונה",
+          "target_seg_index": 1
         }
       ]
     }
@@ -914,7 +971,8 @@
         ]
       ],
       "angle_id": "ang-6fe9f028",
-      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית"
+      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s12-02",
@@ -994,7 +1052,8 @@
       ],
       "angle_id": "ang-6ead202b",
       "apparatus_tier": "makor",
-      "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון"
+      "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון",
+      "ellipsis_tail_he": "וַיִּקְנֵ֡הוּ פּוֹטִיפַר֩ סְרִ֨יס פַּרְעֹ֜ה שַׂ֤ר הַטַּבָּחִים֙ אִ֣ישׁ מִצְרִ֔י מִיַּד֙ הַיִּשְׁמְעֵאלִ֔ים אֲשֶׁ֥ר"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s12-01",
@@ -1554,7 +1613,8 @@
           187
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וְהָיְתָה מְהַלֶּכֶת אַחֲרָיו עַל כָּרְחָהּ שֶׁלֹא בְטוֹבָתָהּ. כָּךְ הָיָה יַעֲקֹב אָבִינוּ רָאוּי לֵירֵד"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s13-04",
@@ -2332,7 +2392,13 @@
       "source_license_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_38.1.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_38.1.1",
-      "one_line_note_he": "השם משמואל מבאר שסמיכות וירד יהודה קודם ירידת יוסף נובעת מכך שירידת יהודה שהיה מלך המאחד את אחיו פתחה את הפיזור שהוא שורש הגלות."
+      "one_line_note_he": "השם משמואל מבאר שסמיכות וירד יהודה קודם ירידת יוסף נובעת מכך שירידת יהודה שהיה מלך המאחד את אחיו פתחה את הפיזור שהוא שורש הגלות.",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5672-05-02",
@@ -2367,7 +2433,13 @@
       "source_license_url": "https://www.sefaria.org/Mizrachi,_Genesis_38.1.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Mizrachi,_Genesis_38.1.1",
-      "one_line_note_he": "בפרקנו מסביר השם משמואל שירידת יהודה נכתבה קודם ירידת יוסף מצרימה מפני שהפיזור שפתח יהודה היה הסיבה הרוחנית שאפשרה את הגלות."
+      "one_line_note_he": "בפרקנו מסביר השם משמואל שירידת יהודה נכתבה קודם ירידת יוסף מצרימה מפני שהפיזור שפתח יהודה היה הסיבה הרוחנית שאפשרה את הגלות.",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5672-05-03",
@@ -2403,7 +2475,13 @@
       "source_license_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Vayeshev_15.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Vayeshev_15.3",
-      "one_line_note_he": "ראו במדרש תנחומא את משל הפרה ובנה המקורי שממנו מקשה השם משמואל על סדר הסיבתיות שבין המכירה לגלות."
+      "one_line_note_he": "ראו במדרש תנחומא את משל הפרה ובנה המקורי שממנו מקשה השם משמואל על סדר הסיבתיות שבין המכירה לגלות.",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "chazal_piyyut_midrash",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5672-05-04",
@@ -2439,8 +2517,120 @@
       "source_license_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_39.1.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_39.1.2",
-      "one_line_note_he": "ראו בגור אריה המפרק את שני הטעמים שנתן רש\"י להפסקת פרשת יוסף בפרשת יהודה ותמר."
+      "one_line_note_he": "ראו בגור אריה המפרק את שני הטעמים שנתן רש\"י להפסקת פרשת יוסף בפרשת יהודה ותמר.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vayeshev-5672-05-s03-530",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 530,
+        "char_end": 534,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 2:12",
+      "target_maamar_id": "vayeshev-5672-05",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.2.12-14",
+      "target_excerpt_he": "במד\"ר ויהי בעת ההוא ולא הי' צריך קריי' למימר אלא ויוסף הורד מצרימה וכו' ר\"א אמר כדי לסמוך ירידה לירידה, ולכאורה הי' צריך לכתוב ויוסף הורד מצרימה קודם שהרי זה מוקדם כבמד\"ר לקמן שאמרו",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "הקושי בסמיכות וירד יהודה ועונש החטא הנגרר אחר הקנאה הראשונה",
+      "target_summary_he": "הקושי בסמיכות וירד יהודה ועונש החטא הנגרר אחר הקנאה הראשונה"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5672-05-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "במד\"ר ויהי בעת ההוא ולא",
+      "title_he": "הקושי בסמיכות וירד יהודה ועונש החטא הנגרר אחר הקנאה הראשונה",
+      "synthesis_he": "בראשית רבה פ״ה:ב׳: הקושי בסמיכות וירד יהודה ועונש החטא הנגרר אחר הקנאה · מתנות כהונה: המפרש מחזק את סמיכות ירידה לירידה מן העובדה שנישואי יהודה קדמו למכירת יוסף בשנים רבות · גור אריה על בראשית ל״ט:א׳:ב׳: ראו בגור אריה המפרק את שני הטעמים שנתן רש\"י להפסקת פרשת יוסף בפרשת יהודה ותמר. · באר מים חיים, בראשית ל״ח:א׳:א׳: השם משמואל מבאר שסמיכות וירד יהודה קודם ירידת יוסף נובעת מכך שירידת יהודה שהיה מלך המאחד את",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה פ״ה:ב׳",
+          "sefaria_ref": "Bereshit Rabbah 85:2",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_85.2",
+          "excerpt_he": "וַיְהִי בָּעֵת הַהִוא, וְלֹא הָיָה צָרִיךְ קְרָיָה לְמֵימַר אֶלָּא (בראשית לט, א): וְיוֹסֵף הוּרַד מִצְרָיְמָה, וּמִפְּנֵי מָה הִסְמִיךְ פָּרָשָׁה זוֹ",
+          "note_he": "הקושי בסמיכות וירד יהודה ועונש החטא הנגרר אחר הקנאה"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מתנות כהונה",
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 85:2:1",
+          "excerpt_he": "ירידה לירידה. דאל\"כ הרי נשואי יהודה היו הרבה קודם מכירתו של יוסף כמה שנים כמו שהוכיח יפה מהר\"ר אליהו מזרחי:",
+          "note_he": "המפרש מחזק את סמיכות ירידה לירידה מן העובדה שנישואי יהודה קדמו למכירת יוסף בשנים רבות"
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "גור אריה על בראשית ל״ט:א׳:ב׳",
+          "sefaria_ref": "Gur Aryeh on Bereishit 39:1:2",
+          "source_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_39.1.2",
+          "excerpt_he": "ועוד כדי לסמוך וכו'. הוצרך לשני הטעמים, מפני דאי מטעם ראשון – לא הוי להפסיק רק עד \"וירבו הימים\" (לעיל לח, יב), אבל \"וירבו הימים\" הוא מעשה אחר, והיה לו",
+          "note_he": "ראו בגור אריה המפרק את שני הטעמים שנתן רש\"י להפסקת פרשת יוסף בפרשת יהודה ותמר."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "באר מים חיים, בראשית ל״ח:א׳:א׳",
+          "sefaria_ref": "Be'er Mayim Chaim, Genesis 38:1:1",
+          "source_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_38.1.1",
+          "excerpt_he": "...נשיא להם לעולם. ועל כן בתחילת צמיחת מלוכת יוסף בעת בואו למצרים שהוא תחילת מלכותו שנאמר עליו מבית הסורים יצא למלוך. גילגל הקב\"ה גם כן התחלת צמיחת קרן",
+          "note_he": "השם משמואל מבאר שסמיכות וירד יהודה קודם ירידת יוסף נובעת מכך שירידת יהודה שהיה מלך המאחד את אחיו פתחה את הפיזור שהוא שורש הגלות."
+        }
+      ]
+    },
+    {
+      "thread_id": "thr-vayeshev-5672-05-s03",
+      "seg_index": 3,
+      "blueprint_step_id": "p3-m1",
+      "dibur_hamatchil_he": "והנה במד\"ר ידוע תדע ידוע",
+      "title_he": "ירידת יהודה פתחה את פיזור הגלות ולכן קדמה בסיבה לירידת יוסף",
+      "synthesis_he": "בראשית רבה מ״ד:י״ח: ירידת יהודה פתחה את פיזור הגלות ולכן קדמה בסיבה לירידת · עץ יוסף: המפרש מבאר שקיום הבטחת הפיזור מעיד על קיום הכינוס בהקבלה לעדות אוריה וזכריה במסכת מכות · מזרחי, בראשית ל״ח:א׳:א׳: בפרקנו מסביר השם משמואל שירידת יהודה נכתבה קודם ירידת יוסף מצרימה מפני שהפיזור שפתח יהודה היה",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה מ״ד:י״ח",
+          "sefaria_ref": "Bereshit Rabbah 44:18",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_44.18",
+          "excerpt_he": "וַיֹּאמֶר לְאַבְרָם יָדֹעַ תֵּדַע כִּי גֵר יִהְיֶה זַרְעֲךָ (בראשית טו, יג), יָדֹעַ שֶׁאֲנִי מְפַזְּרָן, תֵּדַע שֶׁאֲנִי מְכַנְסָן. יָדֹעַ שֶׁאֲנִי",
+          "note_he": "ירידת יהודה פתחה את פיזור הגלות ולכן קדמה בסיבה לירידת"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף",
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 44:18:1",
+          "excerpt_he": "תדע שאני מפזרן. ממה שתדע שאני מפזרן תדע ג\"כ שאכנסם. וזה ע\"ד מ\"ש במכות פ\"ג ואעידה לי עדים נאמנים את אוריה הכהן וגו' אם תראה שנתקיימה נבואה זו",
+          "note_he": "המפרש מבאר שקיום הבטחת הפיזור מעיד על קיום הכינוס בהקבלה לעדות אוריה וזכריה במסכת מכות"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "מזרחי, בראשית ל״ח:א׳:א׳",
+          "sefaria_ref": "Mizrachi, Genesis 38:1:1",
+          "source_url": "https://www.sefaria.org/Mizrachi%2C_Genesis_38.1.1",
+          "excerpt_he": "והפסיק בפרשתו של יוסף. אבל לא מפני שהמעשה הזה קדם למכירתו של יוסף קרוב לעשר שנים שהרי משנמכר יוסף עד שירדו למצרים לא עברו אלא כ\"ב שנה בן י\"ז כשנמכר ובן ל\"ט",
+          "note_he": "בפרקנו מסביר השם משמואל שירידת יהודה נכתבה קודם ירידת יוסף מצרימה מפני שהפיזור שפתח יהודה היה הסיבה הרוחנית שאפשרה את הגלות."
+        }
+      ]
+    }
+  ]
 }

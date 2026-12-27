@@ -1,17 +1,17 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-25T19:47:58.426081+00:00",
+  "generated_at": "2026-12-27T13:02:06.019279+00:00",
   "stats": {
-    "total_musagim": 39,
-    "total_root_sources": 49,
-    "verified_root_sources": 11,
-    "total_corpus_occurrences": 2175,
+    "total_musagim": 44,
+    "total_root_sources": 60,
+    "verified_root_sources": 14,
+    "total_corpus_occurrences": 2211,
     "domains": {
       "avodah": 6,
-      "chassidus": 6,
-      "kabbalah": 20,
-      "lomdus": 2,
-      "machshavah": 5
+      "chassidus": 7,
+      "kabbalah": 22,
+      "lomdus": 3,
+      "machshavah": 6
     }
   },
   "musagim": [
@@ -877,7 +877,7 @@
       "translit_en": "Hiyuli",
       "title_en": "Primeval Potential / Unformed Substrate",
       "domain": "machshavah",
-      "difficulty": "intro",
+      "difficulty": "intermediate",
       "aliases_he": [
         "היולא"
       ],
@@ -889,6 +889,16 @@
       "sochatchov_angle_en": "Following Ramban and Maharal, Shem MiShmuel invokes hiyuli to explain radical renewal: returning to pure potential allows a person or nation to be spiritually reborn.",
       "root_sources": [
         {
+          "sefaria_ref": "Ramban on Genesis 1:1:1",
+          "display_ref_he": "רמב״ן על בראשית א׳:א׳",
+          "work_he": "פירוש הרמב״ן על התורה",
+          "work_en": "Ramban on Torah",
+          "note_he": "הוציא מן האפס הגמור יסוד דק מאד אין בו ממש אבל הוא כח ממציא מוכן לקבל הצורה ונקרא ליונים היולי.",
+          "note_en": "Ramban's classical definition of Hyle as prime potentiality created ex nihilo ready to receive form.",
+          "verified_in_sqlite": true,
+          "chronology_tier": 4
+        },
+        {
           "sefaria_ref": "Ramban on Genesis 1:1",
           "display_ref_he": "רמב״ן בראשית א, א",
           "work_he": "רמב״ן על התורה",
@@ -896,6 +906,16 @@
           "note_he": "בריאת החומר ההיולי הדק שאין בו ממש שממנו נברא הכל.",
           "note_en": "Creation of the subtle primordial substrate (hiyuli) from which all physical forms emerged.",
           "verified_in_sqlite": true,
+          "chronology_tier": 4
+        },
+        {
+          "sefaria_ref": "Rabbeinu Bahya, Shemot 35:31:1",
+          "display_ref_he": "רבינו בחיי על שמות ל״ה:ל״א",
+          "work_he": "רבינו בחיי על התורה",
+          "work_en": "Rabbeinu Bahya on Torah",
+          "note_he": "ביאר עניין החומר ההיולאני הקודם לכל צורה פרטית.",
+          "note_en": "Explains prime matter preceding differentiated form.",
+          "verified_in_sqlite": false,
           "chronology_tier": 4
         }
       ],
@@ -3700,7 +3720,7 @@
           "work_en": "Torah",
           "note_he": "לאהבה את ה׳ אלוקיכם ללכת בכל דרכיו ולדבקה בו.",
           "note_en": "To love the Lord your God, walk in all His ways, and cleave to Him.",
-          "verified_in_sqlite": true,
+          "verified_in_sqlite": false,
           "chronology_tier": 1
         },
         {
@@ -4254,7 +4274,7 @@
           "work_en": "Psalms",
           "note_he": "קרבה אל נפשי גאלה — יסוד הגאולה הפרטית של הנפש.",
           "note_en": "Draw near to my soul and redeem it—the biblical anchor of personal spiritual redemption.",
-          "verified_in_sqlite": true,
+          "verified_in_sqlite": false,
           "chronology_tier": 1
         }
       ],
@@ -4564,7 +4584,7 @@
           "work_en": "Ezekiel",
           "note_he": "והחיות רצוא ושוב כמראה הבזק.",
           "note_en": "And the living creatures ran and returned like a flash of lightning.",
-          "verified_in_sqlite": true,
+          "verified_in_sqlite": false,
           "chronology_tier": 1
         },
         {
@@ -4680,6 +4700,412 @@
           "section_id": "vayigash",
           "snippet_he": "… שהי' מעותד לבוא על שונאי ישראל, וע\"כ באשר אריכות הזמן השלים ושוב לא יהי' החבלי לידה כ\"כ קשים, עד בלתי אפשר לסבול, שוב יותר …",
           "step_he": "טעם עיכוב התוודעות יוסף לאחיו וסוד השלמת המירוק באריכות הגלות"
+        }
+      ]
+    },
+    {
+      "musag_id": "igulim_veyosher",
+      "term_he": "עיגולים ויושר",
+      "term_pointed_he": "עִגּוּלִים וְיֹשֶׁר",
+      "translit_en": "Igulim VeYosher",
+      "title_en": "Concentric Circles vs. Linear Hierarchy",
+      "domain": "kabbalah",
+      "difficulty": "deep",
+      "aliases_he": [
+        "עיגול",
+        "עיגולים",
+        "בחינת עיגול"
+      ],
+      "plain_intuition_he": "שני אופני הנהגה: 'יושר' הוא סדר מדורג של מעלה ומטה (משפיע ומקבל), ו'עיגולים' הוא אור הסובב את כל המדרגות בשווה בלא פער מרחק מהמרכז.",
+      "plain_intuition_en": "Two modes of divine order: Yosher (linear hierarchy of higher and lower) versus Igulim (encompassing radiance equidistant from every point on the circle).",
+      "analogy_he": "כסולם בעל שלבים מדורגים לעומת מעגל רוקדים שבו כולם עומדים במרחק שווה ממרכז המעגל.",
+      "analogy_en": "Like a vertical ladder of rungs compared to a circle dance where every participant stands equally close to the center.",
+      "sochatchov_angle_he": "בשם משמואל עבודת ימי המעשה בנויה על הדרגתיות של יושר, ואילו בשבת ולעתיד לבוא מתגלה בחינת עיגולים שבה מתאחדים כל הפרטים בשווה.",
+      "sochatchov_angle_en": "In Shem MiShmuel, weekday avodah climbs the structured ladder of Yosher, whereas Shabbos and the future redemption reveal the equalizing unity of Igulim.",
+      "root_sources": [
+        {
+          "sefaria_ref": "Etz Chaim 1:2",
+          "display_ref_he": "עץ חיים היכל א שער א ענף ג",
+          "work_he": "עץ חיים (האריז״ל)",
+          "work_en": "Etz Chaim (Arizal)",
+          "note_he": "שורש חילוק האורות לעיגולים הסובבים וליושר המשתלשל כקו.",
+          "note_en": "Lurianic source distinguishing encompassing circular lights from linear emanation.",
+          "verified_in_sqlite": false,
+          "chronology_tier": 5
+        },
+        {
+          "sefaria_ref": "Taanit 31a:6",
+          "display_ref_he": "תענית ל״א ע״א",
+          "work_he": "תלמוד בבלי",
+          "work_en": "Talmud Bavli",
+          "note_he": "עתיד הקב״ה לעשות מחול לצדיקים והוא יושב ביניהם.",
+          "note_en": "Talmudic teaching of the future circle dance of the righteous.",
+          "verified_in_sqlite": true,
+          "chronology_tier": 2
+        }
+      ],
+      "related_musag_ids": [
+        "or_makif",
+        "tzimtzum",
+        "hitkalelut"
+      ],
+      "corpus_count": 2,
+      "corpus_occurrences": [
+        {
+          "maamar_id": "vayigash-5677-03",
+          "seg_index": 2,
+          "year_he": "תרע\"ז",
+          "section_id": "vayigash",
+          "snippet_he": "… האמונה שעדיין הוא במדרינת חי, ונראה לפרש ענין העגלות שהוא מלשון עיגול ונקרא ע\"ש האופנים כי האופני העגלה עגולים, וכל דבר עגול המתגלגל …",
+          "step_he": "ביאור סוד העגלות כמשל לגלגל הירידה והעלייה והחייאת רוח יעקב"
+        },
+        {
+          "maamar_id": "vayigash-5681-03",
+          "seg_index": 2,
+          "year_he": "תרפ\"א",
+          "section_id": "vayigash",
+          "snippet_he": "… אופני העגלה הסובבים [שעל שם זה נקרא עגלה ע\"ש האופנים הסובבים] בעיגול מורים שזה שלמעלה בתכלית כרגע יורד למטה, וזה שבתכלית הירידה …",
+          "step_he": "סוד גלגל העגלות והשפלות שיוסף נטל לעצמו גם בשיא גדולתו"
+        }
+      ]
+    },
+    {
+      "musag_id": "kur_habarzel",
+      "term_he": "כור הברזל",
+      "term_pointed_he": "כּוּר הַבַּרְזֶל",
+      "translit_en": "Kur HaBarzel",
+      "title_en": "The Iron Smelting Furnace of Exile",
+      "domain": "machshavah",
+      "difficulty": "intro",
+      "aliases_he": [
+        "כור המצרף",
+        "צירוף הסיגים"
+      ],
+      "plain_intuition_he": "משל המקרא והמדרש לגלות מצרים ככור היתוך של צורף שבו האש מפרידה את הסיגים והפסולת מן הזהב והכסף הטהור.",
+      "plain_intuition_en": "Biblical and Midrashic image of the Egyptian exile as a goldsmith's smelting furnace separating dross from pure metal.",
+      "analogy_he": "כהכנסת מתכת גולמית לאש לא לשם השחתה אלא כדי לזקק ממנה כלי טהור.",
+      "analogy_en": "Like placing raw ore into intense heat not to destroy it, but to refine pure silver.",
+      "sochatchov_angle_he": "השם משמואל משלב את משל כור הברזל עם משל העובר במעי אמו: קושי הגלות אינו עונש מקרי אלא הכנה הכרחית ללידת קומת ישראל.",
+      "sochatchov_angle_en": "Shem MiShmuel pairs the smelting furnace with the fetus in the womb: exile's pressure is the gestational refinement forging Israel into a new creation.",
+      "root_sources": [
+        {
+          "sefaria_ref": "Deuteronomy 4:20",
+          "display_ref_he": "דברים ד׳:כ׳",
+          "work_he": "ספר דברים",
+          "work_en": "Deuteronomy",
+          "note_he": "ואתכם לקח ה׳ ויוצא אתכם מכור הברזל ממצרים.",
+          "note_en": "Scriptural verse describing the Exodus from the iron furnace of Egypt.",
+          "verified_in_sqlite": false,
+          "chronology_tier": 1
+        },
+        {
+          "sefaria_ref": "Gevurot Hashem 3:2",
+          "display_ref_he": "גבורות ה׳ פרק ג׳",
+          "work_he": "גבורות ה׳ (מהר״ל)",
+          "work_en": "Gevurot Hashem (Maharal)",
+          "note_he": "ביאור המשל של כור הברזל והעובר במעי אמו בהתהוות ישראל.",
+          "note_en": "Maharal's exposition of the furnace and gestation parables.",
+          "verified_in_sqlite": true,
+          "chronology_tier": 5
+        }
+      ],
+      "related_musag_ids": [
+        "berur",
+        "geulah",
+        "chomer_vetzurah"
+      ],
+      "corpus_count": 1,
+      "corpus_occurrences": [
+        {
+          "maamar_id": "vayechi-5673-01",
+          "seg_index": 6,
+          "year_he": "תרע\"ג",
+          "section_id": "vayechi",
+          "snippet_he": "… שתנתן לו התורה, אלא שעדיין לא נשלם הס' רבוא מצורפין ומזוקקין בכור הברזל במצרים שתנתן התורה בפועל בס' רבוא אותיות כנ\"ל, ומ\"מ בפנימיות …",
+          "step_he": "סירוב התורה לאבות וזכיית יעקב בשלוות שבע עשרה שנה במצרים"
+        }
+      ]
+    },
+    {
+      "musag_id": "hester_hatzaddik",
+      "term_he": "הסתר הצדיק",
+      "term_pointed_he": "הֶסְתֵּר הַצַּדִּיק",
+      "translit_en": "Hester HaTzaddik",
+      "title_en": "Hidden Righteousness & Inner Silence",
+      "domain": "chassidus",
+      "difficulty": "intro",
+      "aliases_he": [
+        "פלך שתיקה",
+        "הצנע לכת",
+        "מצפין הנגלה"
+      ],
+      "plain_intuition_he": "הנהגת הצדיק המטמין את קדושתו בתוך תהלוכות רגילות ושתיקה, כך שכוחו נשאר פנימי ובלתי חשוף לקטרוג החיצונים.",
+      "plain_intuition_en": "The discipline of concealing spiritual stature within ordinary conduct and silence so inner holiness remains shielded from external interference.",
+      "analogy_he": "כזרע הטמון בעומק האדמה שדווקא בהיותו מכוסה מן העין מצמיח אילן אדיר.",
+      "analogy_en": "Like a seed buried underground whose hiddenness enables it to grow strong roots.",
+      "sochatchov_angle_he": "ממורשת פשיסחא–קוצק–סוכטשוב ביוסף הצדיק ובבניה של רחל שתפסו פלך שתיקה: ההסתר מעצים את הכח הפנימי לפעול בישועה נסתרת.",
+      "sochatchov_angle_en": "Rooted in the Pshischa-Kotzk-Sochatchov reading of Yosef and Rachel's children: inward concealment concentrates spiritual power.",
+      "root_sources": [
+        {
+          "sefaria_ref": "Bereishit Rabbah 71:5",
+          "display_ref_he": "בראשית רבה ע״א:ה׳",
+          "work_he": "בראשית רבה",
+          "work_en": "Bereishit Rabbah",
+          "note_he": "תפסה רחל פלך שתיקה ובניה כולם תפסו פלך שתיקה.",
+          "note_en": "Midrashic teaching that Rachel and her descendants grasped the craft of silence.",
+          "verified_in_sqlite": true,
+          "chronology_tier": 2
+        },
+        {
+          "sefaria_ref": "Sefat Emet, Genesis, Miketz 2:4",
+          "display_ref_he": "שפת אמת מקץ תרל״ב",
+          "work_he": "שפת אמת",
+          "work_en": "Sefat Emet",
+          "note_he": "כח יוסף הצדיק להסתיר עצמו עד שאפילו השבטים לא הכירוהו.",
+          "note_en": "Sefat Emet on Yosef's ability to conceal his essence even before his brothers.",
+          "verified_in_sqlite": true,
+          "chronology_tier": 6
+        }
+      ],
+      "related_musag_ids": [
+        "penimiyut",
+        "hester_panim",
+        "nekudah_penimit"
+      ],
+      "corpus_count": 13,
+      "corpus_occurrences": [
+        {
+          "maamar_id": "miketz-5673-04",
+          "seg_index": 7,
+          "year_he": "תרע\"ג",
+          "section_id": "miketz",
+          "snippet_he": "… עתידין להיות מהעשרה טפין של יוסף וכנודע, והם בני רחל שתפסה פלך שתיקה ע\"כ אין בהם ה\"א האחרונה כנ\"ל:",
+          "step_he": "עתידו של יהונתן מזרע רחל להיות משנה למלך המשיח דוד"
+        },
+        {
+          "maamar_id": "vayigash-5677-01",
+          "seg_index": 10,
+          "year_he": "תרע\"ז",
+          "section_id": "vayigash",
+          "snippet_he": "… שיהי' כחו כח נסתר, ועליון יותר, וכמו שבכלל בני' של רחל תפסו פלך שתיקה, וכן נראה כחו יפה בזה להסתיר עצמו עד להפליא, שאחיו החכמים …",
+          "step_he": "הקבלה בין שתי הנהגות אלו להסתר יוסף הצדיק מול גילוי יהודה"
+        },
+        {
+          "maamar_id": "miketz-5679-01",
+          "seg_index": 6,
+          "year_he": "תרע\"ט",
+          "section_id": "miketz",
+          "snippet_he": "… שיוסף הוא בחי' שבת כידוע שמוסף שבת הוא יוסף, והיינו שרחל תפסה פלך שתיקה לפיכך עמדו כל בני' בעלי מסתורין, וכל שהוא בהעלם ביותר כחו …",
+          "step_he": "ייחוס בחינת שבת הנעלמת ליוסף ובחינת ההמשכה למטה לשבטים"
+        },
+        {
+          "maamar_id": "vayigash-5678-01",
+          "seg_index": 5,
+          "year_he": "תרע\"ח",
+          "section_id": "vayigash",
+          "snippet_he": "… בפרהסיא, כי יוסף הי' לו כח נעלם גבוה מאד והוא בן רחל שתפסה פלך שתיקה ע\"כ כל מעשיו ותהלוכותיו הי' בהסתר ובהצנע לכת ולא הי' נראה …",
+          "step_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי"
+        }
+      ]
+    },
+    {
+      "musag_id": "zachor_veshamor",
+      "term_he": "זכור ושמור",
+      "term_pointed_he": "זָכוֹר וְשָׁמוֹר",
+      "translit_en": "Zachor VeShamor",
+      "title_en": "Positive Remembrance & Protective Guarding",
+      "domain": "kabbalah",
+      "difficulty": "intro",
+      "aliases_he": [
+        "מדת זכור",
+        "מדת שמור"
+      ],
+      "plain_intuition_he": "שני הקטבים של עבודת השבת והתורה שנאמרו בדיבור אחד: 'זכור' כנגד מצוות עשה ומדת האהבה וההשפעה, ו'שמור' כנגד לא-תעשה ומדת היראה והגדר.",
+      "plain_intuition_en": "Dual poles spoken in a single utterance: Zachor (positive mitzvot, love, and active flow) and Shamor (prohibitions, awe, and protective boundary).",
+      "analogy_he": "כשני כנפי הציפור – תנועת המעוף קדימה והשמירה מפני רוחות סוערות – שרק יחד מרוממות.",
+      "analogy_en": "Like two wings working in unison: active propulsion paired with stabilizing restraint.",
+      "sochatchov_angle_he": "בשם משמואל זכור ושמור מתאחדים בשבת לבחינה אחת שמעבר לפירוד ימי החול, שבה סור מרע ועשה טוב נעשים מציאות אחת.",
+      "sochatchov_angle_en": "In Shem MiShmuel, Shabbos fuses Zachor and Shamor into a single higher unity transcending weekday duality.",
+      "root_sources": [
+        {
+          "sefaria_ref": "Rosh Hashanah 27a:3",
+          "display_ref_he": "ראש השנה כ״ז ע״א",
+          "work_he": "תלמוד בבלי",
+          "work_en": "Talmud Bavli",
+          "note_he": "זכור ושמור בדיבור אחד נאמרו מה שאין הפה יכול לדבר.",
+          "note_en": "Talmudic statement that Zachor and Shamor were uttered simultaneously.",
+          "verified_in_sqlite": false,
+          "chronology_tier": 2
+        },
+        {
+          "sefaria_ref": "Ramban on Exodus 20:8:1",
+          "display_ref_he": "רמב״ן על שמות כ׳:ח׳",
+          "work_he": "פירוש הרמב״ן על התורה",
+          "work_en": "Ramban on Torah",
+          "note_he": "זכור במצוות עשה היוצא ממדת האהבה ושמור בלא תעשה ממדת היראה.",
+          "note_en": "Ramban mapping Zachor to love/positive mitzvot and Shamor to awe/prohibitions.",
+          "verified_in_sqlite": true,
+          "chronology_tier": 4
+        }
+      ],
+      "related_musag_ids": [
+        "yirah_ahavah",
+        "chesed_gevurah",
+        "hitkalelut"
+      ],
+      "corpus_count": 18,
+      "corpus_occurrences": [
+        {
+          "maamar_id": "miketz-5674-01",
+          "seg_index": 8,
+          "year_he": "תרע\"ד",
+          "section_id": "miketz",
+          "snippet_he": "והנה בשבת זכור ושמור בדיבור אחד נאמרו, שמור הוא ממצות ל\"ת שלא יחלל את השבת במלאכה, …",
+          "step_he": "האחדות השווה של זכור ושמור בדיבור אחד בשבת קודש"
+        },
+        {
+          "maamar_id": "vaeschanan-5670-04",
+          "seg_index": 3,
+          "year_he": "תר\"ע",
+          "section_id": "vaeschanan",
+          "snippet_he": "וזה ענין שבת שהיא בזכור ושמור דשמור הוא בל\"ת וזכור במ\"ע, ותכלית הכוונה היא זכור רק א\"א לבוא …",
+          "step_he": "החלת היסוד על בחינות זכור ושמור בשבת בשני הלוחות"
+        },
+        {
+          "maamar_id": "vayechi-5671-02",
+          "seg_index": 1,
+          "year_he": "תרע\"א",
+          "section_id": "vayechi",
+          "snippet_he": "… יוסף שרצה שמנשה יתברך בתחילה, ויעקב בירך את אפרים מקודם, דהנה זכור ושמור שמור הוא מדת לילה זכור הוא מדת יום כמבואר בספה\"ק, ושמירה הוא …",
+          "step_he": "הקבלת מנשה ואפרים לשמור וזכור וטעם הקדמת אפרים בקידוש"
+        },
+        {
+          "maamar_id": "vayeshev-5674-03",
+          "seg_index": 1,
+          "year_he": "תרע\"ד",
+          "section_id": "vayeshev",
+          "snippet_he": "… בחי' הי' תולדותיו אז כיוצא בו בבחי' זו עצמה, וזהו בחי' שבת זכור ושמור בדיבור אחד נאמרו, ובאדם הוא המוח והלב, ובכל ימי החול הטרדות …",
+          "step_he": "חיבור שמים וארץ במדת יוסף ובשבת כהיפוך הסתרת הפנים"
+        },
+        {
+          "maamar_id": "vayigash-5673-01",
+          "seg_index": 11,
+          "year_he": "תרע\"ג",
+          "section_id": "vayigash",
+          "snippet_he": "… שבדוגמא זו התאחדות מוח ולב יש גם בכל שבת בצד מה, וזהו ענין זכור ושמור כי שמור הוא בלב וזכור הוא במוח וכל שישנו בשמירה ישנו בזכירה, …",
+          "step_he": "הופעת אחדות המוח והלב בכל שבת בזכור ושמור ובזמירות וקבלת שבת"
+        },
+        {
+          "maamar_id": "miketz-5677-01",
+          "seg_index": 3,
+          "year_he": "תרע\"ז",
+          "section_id": "miketz",
+          "snippet_he": "… בהם מוסף, ומוסף שבת מתייחס ליוסף, ויש להוסיף ולומר דכמו בשבת זכור ושמור זכור הוא במוח המחשבה, ושמור בלב כמו שהביא רש\"י הכתוב כי נעים …",
+          "step_he": "יוסף הוא בחינת שבת הכוללת שלמות המוח והלב כזכור ושמור"
+        },
+        {
+          "maamar_id": "vayechi-5679-01",
+          "seg_index": 14,
+          "year_he": "תרע\"ט",
+          "section_id": "vayechi",
+          "snippet_he": "… ברחמי ה' מאלו כחות הרעות וע\"כ בשבת שהוא עצמו גאולה בכפלים זכור ושמור כנ\"ל אין צורך להזכיר:",
+          "step_he": "גאולה בכל יום כנגד חידוש מעשה בראשית וכוחותיו"
+        },
+        {
+          "maamar_id": "vayeshev-5677-01",
+          "seg_index": 14,
+          "year_he": "תרע\"ז",
+          "section_id": "vayeshev",
+          "snippet_he": "ובמה שאמרנו בענין שני משיחים לעתיד יש לפרש הענין זכור ושמור בשבת, דכמו שתעודת משיח בן יוסף להסיר את עננים חשוכים המסתירים …",
+          "step_he": "הקבלת בחינות משיח בן יוסף ומשיח בן דוד לשמור וזכור בשבת"
+        },
+        {
+          "maamar_id": "vayigash-5675-01",
+          "seg_index": 12,
+          "year_he": "תרע\"ה",
+          "section_id": "vayigash",
+          "snippet_he": "… גורמים נמי באדם עצמו כח התאחדות כל חלקי מדותיו להש\"י, וזה זכור ושמור כי בשמירת שבת מחללו הוא דוגמת מדתו של יוסף כנ\"ל ומדחה מהאדם …",
+          "step_he": "עבודת השבת באיחוד זכור ושמור בסיוע מלאכי השלום"
+        },
+        {
+          "maamar_id": "vayechi-5673-01",
+          "seg_index": 11,
+          "year_he": "תרע\"ג",
+          "section_id": "vayechi",
+          "snippet_he": "… עצמו הוא נותן חיזוק למוח ולב ישראל לקיים ולא תתורו וגו', וזה זכור ושמור שזה במוח וזה בלב, וע\"כ הזמן מסוגל ביותר לתשובה ולקבל עליו …",
+          "step_he": "המשך הארת יעקב בשבת ובגלותנו לשמירה על טהרת המוח והלב"
+        },
+        {
+          "maamar_id": "vayeshev-5681-01",
+          "seg_index": 14,
+          "year_he": "תרפ\"א",
+          "section_id": "vayeshev",
+          "snippet_he": "… יתירה לישראל ממעלה למטה והוא חיבור עלמא עלאה עם עלמא תתאה זכור ושמור בדיבור אחד נאמרו ברכת ה' היא תעשיר ולא יוסיף עצב עמה ממילא …",
+          "step_he": "חיבור העולמות בשבת מתקן את קדושת הדיבור ומבטל את שליטת השעבוד"
+        },
+        {
+          "maamar_id": "vayigash-5674-02",
+          "seg_index": 1,
+          "year_he": "תרע\"ד",
+          "section_id": "vayigash",
+          "snippet_he": "בזמירות נוטרי ליום השביעי זכור ושמור להקם שמחם בבנין שלם באור פניך תבהיקם ירוין מדשן ביתך ונחל …",
+          "step_he": "הקבלת יוסף ויהודה לשלש מצות הארץ והגוף הנפש והשכל"
+        }
+      ]
+    },
+    {
+      "musag_id": "cheftza_vegavra",
+      "term_he": "חפצא וגברא",
+      "term_pointed_he": "חֶפְצָא וְגַבְרָא",
+      "translit_en": "Cheftza VeGavra",
+      "title_en": "Objective Reality vs. Personal Obligation",
+      "domain": "lomdus",
+      "difficulty": "intermediate",
+      "aliases_he": [
+        "חפצא",
+        "גברא",
+        "חלות בחפצא"
+      ],
+      "plain_intuition_he": "הבחנה למדנית בין דין או קדושה החלים בעצם הדבר והמציאות ('חפצא') לבין חיוב או מעלה התלויים באדם הפועל ('גברא').",
+      "plain_intuition_en": "Halachic distinction between a status intrinsic to the object/reality itself (Cheftza) versus a duty or state resting on the person (Gavra).",
+      "analogy_he": "כהבדל בין חדר מואר מצד עצמו לבין אדם הנושא פנס אישי בידו.",
+      "analogy_en": "Like the difference between a room flooded with daylight and a traveler holding a personal lantern.",
+      "sochatchov_angle_he": "כלי ניתוח אופייני לבית סוכטשוב (מבית מדרשו של האבני נזר): השם משמואל מברר האם קדושת הזמן, המקום או המצווה פועלת בעצם מציאות העולם או בנפש האדם.",
+      "sochatchov_angle_en": "A signature Sochatchov operator inherited from the Avnei Nezer, testing whether sanctity transforms objective reality or personal consciousness.",
+      "root_sources": [
+        {
+          "sefaria_ref": "Nedarim 2b:1",
+          "display_ref_he": "נדרים ב׳ ע״ב",
+          "work_he": "תלמוד בבלי",
+          "work_en": "Talmud Bavli",
+          "note_he": "יסוד החילוק בין נדרים דמתסר חפצא עליה לשבועות דאסר נפשו מן החפצא.",
+          "note_en": "Talmudic distinction between vows binding the object and oaths binding the person.",
+          "verified_in_sqlite": false,
+          "chronology_tier": 2
+        }
+      ],
+      "related_musag_ids": [
+        "koach_ufoel",
+        "kedushah",
+        "klal_ufrat"
+      ],
+      "corpus_count": 2,
+      "corpus_occurrences": [
+        {
+          "maamar_id": "miketz-5674-07",
+          "seg_index": 1,
+          "year_he": "תרע\"ד",
+          "section_id": "miketz",
+          "snippet_he": "… ישפה שהי' יודע ושותק, וכן במדרש לקמן במעשה דגביע שרמז להם גברא דיוסף יש כאן, וכאשר ראה את יוסף במעלתו הגדולה בודאי הי' מלא …",
+          "step_he": "סעודת יוסף כמעין שבת והתקרבות האחים באמצעות בנימין הצדיק"
+        },
+        {
+          "maamar_id": "vayigash-5677-04",
+          "seg_index": 2,
+          "year_he": "תרע\"ז",
+          "section_id": "vayigash",
+          "snippet_he": "… צדיק חי עלמין, ובשביל זה הוא אמצעי בינו לבין השבטים ויהי' גברא בחרקאי', ע\"כ מעתה הוא יכול למות ולהסתלק מזה העולם כי אין לו …",
+          "step_he": "תמיהת הזוהר על קבורת יעקב ויישובה בהעמדת יוסף במקומו במצרים"
         }
       ]
     }

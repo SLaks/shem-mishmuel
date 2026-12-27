@@ -149,7 +149,16 @@
             "yesod": 0.0292,
             "tirutz": 0.028,
             "avodah": 0.0123
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5679-01-s02-01",
+            "cit-vayeshev-5679-01-s02-02",
+            "cit-vayeshev-5679-01-s02-03",
+            "cit-vayeshev-5679-01-s02-04"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5679-01-s02-470"
+          ]
         }
       ]
     },
@@ -316,7 +325,14 @@
             "yesod": 0.05,
             "tirutz": 0.0274,
             "avodah": 0.0052
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5679-01-03"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5679-01-s03-01",
+            "cit-vayeshev-5679-01-s03-02"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -354,7 +370,23 @@
               50
             ],
             "checksum_3cons": "למה"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5679-01-s03-03",
+            "cit-vayeshev-5679-01-s03-04",
+            "cit-vayeshev-5679-01-s03-05"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5679-01-s03-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "בית אל",
+          "explanation_he": "חיבור ספירת המלכות ('בית' המקבלת) עם מדת החסד ('אל'), שנעשית מדור להשראת השכינה.",
+          "root_ref": "Shaarei Orah 1",
+          "root_display_he": "שערי אורה שער א׳ ושער ה׳",
+          "musag_id": "malchut"
         }
       ]
     },
@@ -566,7 +598,13 @@
             "tirutz": 0.0566,
             "avodah": 0.0062
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_parallel_ids": [
+            "par-vayeshev-5679-01-05"
+          ],
+          "linked_citation_ids": [
+            "cit-cue-vayeshev-5679-01-s04-132"
+          ]
         },
         {
           "step_id": "p4-m2",
@@ -630,7 +668,13 @@
             "tirutz": 0.0703,
             "avodah": 0.0227
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5679-01-s04-02",
+            "cit-vayeshev-5679-01-s04-03",
+            "cit-vayeshev-5679-01-s04-04",
+            "cit-cue-vayeshev-5679-01-s04-133"
+          ]
         },
         {
           "step_id": "p4-m4",
@@ -669,7 +713,10 @@
             ],
             "checksum_3cons": "ויל"
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-cue-vayeshev-5679-01-s04-134"
+          ]
         }
       ]
     },
@@ -975,7 +1022,12 @@
             "yesod": 0.342,
             "tirutz": 0.1443,
             "avodah": 0.0322
-          }
+          },
+          "linked_citation_ids": [
+            "cit-iv-vayeshev-5679-01-s05-01",
+            "cit-vayeshev-5679-01-s05-01",
+            "cit-vayeshev-5679-01-s05-02"
+          ]
         },
         {
           "step_id": "p5-m2",
@@ -1006,7 +1058,10 @@
             "yesod": 0.3529,
             "tirutz": 0.0858,
             "avodah": 0.0294
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-vayeshev-5679-01-s05-316"
+          ]
         },
         {
           "step_id": "p5-m3",
@@ -1045,7 +1100,16 @@
             ],
             "checksum_3cons": "והנ"
           },
-          "resolves_step_id": "p5-m2"
+          "resolves_step_id": "p5-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5679-01-s05-05",
+            "cit-cue-vayeshev-5679-01-s05-135",
+            "cit-vayeshev-5679-01-s05-06",
+            "cit-cue-vayeshev-5679-01-s05-136"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5679-01-s05-472"
+          ]
         },
         {
           "step_id": "p5-m4",
@@ -1077,7 +1141,10 @@
             "tirutz": 0.2115,
             "avodah": 0.0283
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5679-01-s05-08"
+          ]
         },
         {
           "step_id": "p5-m5",
@@ -1109,7 +1176,32 @@
             "tirutz": 0.2044,
             "avodah": 0.0389
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-cue-vayeshev-5679-01-s05-137",
+            "cit-mem-vayeshev-5679-01-s05-01",
+            "cit-vayeshev-5679-01-s05-11"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5679-01-s05-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (כוונה)",
+          "explanation_he": "כיוון הלב והדעת במצוה או בתפילה אל תכליתה האמיתית — עמידה נוכחת לפני ה׳ ולא עשייה מכנית.",
+          "root_ref": "Rosh Hashanah 28a",
+          "root_display_he": "ראש השנה כח ע״א",
+          "musag_id": "kavanah"
+        },
+        {
+          "note_id": "bn-vayeshev-5679-01-s05-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
         }
       ]
     },
@@ -1252,7 +1344,14 @@
             "tirutz": 0.2933,
             "avodah": 0.0361
           },
-          "resolves_step_id": "p5-m2"
+          "resolves_step_id": "p5-m2",
+          "linked_citation_ids": [
+            "cit-iv-vayeshev-5679-01-s06-01",
+            "cit-vayeshev-5679-01-s06-01",
+            "cit-vayeshev-5679-01-s06-02",
+            "cit-vayeshev-5679-01-s06-03",
+            "cit-cue-vayeshev-5679-01-s06-317"
+          ]
         }
       ]
     },
@@ -1317,7 +1416,10 @@
             "tirutz": 0.1979,
             "avodah": 0.0447
           },
-          "resolves_step_id": "p5-m1"
+          "resolves_step_id": "p5-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5679-01-s07-01"
+          ]
         }
       ]
     },
@@ -1469,7 +1571,44 @@
             "tirutz": 0.1219,
             "avodah": 0.0238
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_parallel_ids": [
+            "par-vayeshev-5679-01-01"
+          ],
+          "linked_citation_ids": [
+            "cit-vag-vayeshev-5679-01-08-085",
+            "cit-vayeshev-5679-01-s08-03"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5679-01-s08-550"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5679-01-s08-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (התכללות)",
+          "explanation_he": "השתלבות של כוחות או מדות מנוגדות זו בזו (כגון חסד בגבורה או פרט בכלל) כך שכל צד משלים ומעדן את חברו.",
+          "root_ref": "Zohar 3:216a",
+          "root_display_he": "זוהר ח״ג רטז ע״א",
+          "musag_id": "hitkalelut"
+        },
+        {
+          "note_id": "bn-vayeshev-5679-01-s08-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (תפארת)",
+          "explanation_he": "הקו האמצעי הממזג בין התפשטות החסד לגבול הגבורה, ומייצג את מידת האמת, הרחמים והתורה (מידתו של יעקב).",
+          "root_ref": "Zohar 3:175b",
+          "root_display_he": "זוהר ח״ג קעה ע״ב",
+          "musag_id": "tiferet"
+        },
+        {
+          "note_id": "bn-vayeshev-5679-01-s08-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: כללות אברהם ויצחק ביעקב והמירוק הכפול בלבן ובעשו לשם ישראל",
+          "target_seg_index": 4
         }
       ]
     },
@@ -1762,7 +1901,15 @@
             "tirutz": 0.208,
             "avodah": 0.0357
           },
-          "resolves_step_id": "p5-m2"
+          "resolves_step_id": "p5-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5679-01-s09-01",
+            "cit-vayeshev-5679-01-s09-02",
+            "cit-vayeshev-5679-01-s09-03"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5679-01-s09-474"
+          ]
         },
         {
           "step_id": "p9-m2",
@@ -1801,7 +1948,14 @@
             ],
             "checksum_3cons": "והנ"
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_parallel_ids": [
+            "par-vayeshev-5679-01-04"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5679-01-s09-04",
+            "cit-vayeshev-5679-01-s09-05"
+          ]
         },
         {
           "step_id": "p9-m3",
@@ -1840,7 +1994,13 @@
             ],
             "checksum_3cons": "ויל"
           },
-          "resolves_step_id": "p5-m2"
+          "resolves_step_id": "p5-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5679-01-s09-07",
+            "cit-iv-vayeshev-5679-01-s09-02",
+            "cit-cue-vayeshev-5679-01-s09-141",
+            "cit-vayeshev-5679-01-s09-09"
+          ]
         },
         {
           "step_id": "p9-m4",
@@ -1872,7 +2032,10 @@
             "tirutz": 0.3233,
             "avodah": 0.0315
           },
-          "resolves_step_id": "p5-m2"
+          "resolves_step_id": "p5-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5679-01-s09-10"
+          ]
         },
         {
           "step_id": "p9-m5",
@@ -1904,7 +2067,36 @@
             "tirutz": 0.2566,
             "avodah": 0.0643
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5679-01-s09-475"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5679-01-s09-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
+        },
+        {
+          "note_id": "bn-vayeshev-5679-01-s09-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
+        },
+        {
+          "note_id": "bn-vayeshev-5679-01-s09-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שלשה דברים",
+          "explanation_he": "סימון המבנה בקטע זה: היטהרות יעקב בצרת דינה כנגד יוון וזכייתו במדרגת לי ראש."
         }
       ]
     },
@@ -2066,9 +2258,26 @@
             "mashal": 0.0429,
             "yesod": 0.0677,
             "tirutz": 0.5986,
-            "avodah": 0.248
+            "avodah": 0.2481
           },
-          "resolves_step_id": "p3-m2"
+          "resolves_step_id": "p3-m2",
+          "linked_citation_ids": [
+            "cit-mem-vayeshev-5679-01-s10-01",
+            "cit-mem-vayeshev-5679-01-s10-02",
+            "cit-vayeshev-5679-01-s10-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5679-01-s10-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5679-01-s10-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: כללות אברהם ויצחק ביעקב והמירוק הכפול בלבן ובעשו לשם ישראל",
+          "target_seg_index": 4
         }
       ]
     },
@@ -2263,11 +2472,18 @@
             "opening": 0.0036,
             "kushya": 0.0662,
             "mashal": 0.0598,
-            "yesod": 0.2181,
+            "yesod": 0.218,
             "tirutz": 0.3619,
             "avodah": 0.2904
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5679-01-s11-01",
+            "cit-vag-vayeshev-5679-01-11-081"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5679-01-s11-476"
+          ]
         },
         {
           "step_id": "p11-m2",
@@ -2299,7 +2515,13 @@
             "tirutz": 0.5464,
             "avodah": 0.1982
           },
-          "resolves_step_id": "p3-m2"
+          "resolves_step_id": "p3-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5679-01-s11-03",
+            "cit-vayeshev-5679-01-s11-04",
+            "cit-vag-vayeshev-5679-01-11-082",
+            "cit-vayeshev-5679-01-s11-06"
+          ]
         },
         {
           "step_id": "p11-m3",
@@ -2364,6 +2586,26 @@
             "avodah": 0.2561
           },
           "resolves_step_id": "p3-m1"
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5679-01-s11-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (התכללות)",
+          "explanation_he": "השתלבות של כוחות או מדות מנוגדות זו בזו (כגון חסד בגבורה או פרט בכלל) כך שכל צד משלים ומעדן את חברו.",
+          "root_ref": "Zohar 3:216a",
+          "root_display_he": "זוהר ח״ג רטז ע״א",
+          "musag_id": "hitkalelut"
+        },
+        {
+          "note_id": "bn-vayeshev-5679-01-s11-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (תיקון)",
+          "explanation_he": "השבת הדברים למקומם הראוי וחיבור כוחות מפורדים למבנה הרמוני ומאוזן המסוגל להחזיק קדושה לאורך זמן.",
+          "root_ref": "Etz Chaim 11:1",
+          "root_display_he": "עץ חיים שער התיקון",
+          "musag_id": "tikkun"
         }
       ]
     },
@@ -2466,9 +2708,26 @@
             "mashal": 0.0157,
             "yesod": 0.0282,
             "tirutz": 0.7593,
-            "avodah": 0.1815
+            "avodah": 0.1816
           },
-          "resolves_step_id": "p5-m1"
+          "resolves_step_id": "p5-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5679-01-s12-01",
+            "cit-cue-vayeshev-5679-01-s12-142",
+            "cit-vayeshev-5679-01-s12-03"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5679-01-s12-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5679-01-s12-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: כללות אברהם ויצחק ביעקב והמירוק הכפול בלבן ובעשו לשם ישראל",
+          "target_seg_index": 4
         }
       ]
     },
@@ -2635,7 +2894,7 @@
             "mashal": 0.0201,
             "yesod": 0.1412,
             "tirutz": 0.4066,
-            "avodah": 0.4036
+            "avodah": 0.4037
           },
           "hinge_span": {
             "word_range": [
@@ -2644,7 +2903,10 @@
             ],
             "checksum_3cons": "ויל"
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5679-01-s13-02"
+          ]
         }
       ]
     }
@@ -3476,7 +3738,7 @@
       "source_license_url": "https://www.sefaria.org/Zohar,_Bereshit_6.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Bereshit_6.3",
-      "apparatus_tier": "makor",
+      "apparatus_tier": "remez",
       "angle_id": "ang-069fc08f",
       "angle_label_he": "הקבלה בין חטא קרח ומים התחתונים לירושת מכירת יוסף"
     },
@@ -3690,7 +3952,8 @@
           "exact_text": "שמחמת שנכנסים בו כחות הטומאה, אין הנשמה יכולה לסבול ומסתלקת"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "מֵהַהוּא צַעֲרָא דְּצִעֵר לִי הַהוּא מְמַנָּא דִילֵיהּ, וּלְבָתַר דְּחִילוּ דְעֵשָׂו. וְלֹא נַחְתִּי, מִן דִּינָה"
     },
     {
       "citation_id": "cit-cue-vayeshev-5679-01-s05-316",
@@ -4201,7 +4464,8 @@
         ]
       ],
       "angle_id": "ang-8a00e937",
-      "angle_label_he": "הקבלת ארבעת יסורי יעקב אבינו לארבע המלכיות והגלויות"
+      "angle_label_he": "הקבלת ארבעת יסורי יעקב אבינו לארבע המלכיות והגלויות",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s05-11",
@@ -4950,7 +5214,7 @@
       "source_license_url": "https://www.sefaria.org/Ramban_on_Job,_Introduction_9",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Job,_Introduction_9",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s09-05",
@@ -5413,7 +5677,8 @@
           299,
           323
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s10-01",
@@ -6154,7 +6419,13 @@
       "source_license_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah,_Vayeshev_10.1-10",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah,_Vayeshev_10.1-10",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p8-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5679-01-03",
@@ -6191,7 +6462,13 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayishlach_6.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayishlach_6.3",
-      "one_line_note_he": "בעוד אצלנו שתי הקריאות בשם ישראל מציגות עלייה מהתכללות ימין ושמאל בצירוף שיר אל אל מדרגת לי ראש שלמעלה מהקווים, בשפת אמת מובא יסוד משלים של חסידות פשיסחה וגור: שמות יעקב וישראל מקבילים לגוף ולנשמה, ויעקב אבינו זיכך את חומר גופו עד שנעשה מרכבה לנשמתו ולשכינה ובכך יכול היה להיאבק עם המלאך ולזכות בשם ישראל."
+      "one_line_note_he": "בעוד אצלנו שתי הקריאות בשם ישראל מציגות עלייה מהתכללות ימין ושמאל בצירוף שיר אל אל מדרגת לי ראש שלמעלה מהקווים, בשפת אמת מובא יסוד משלים של חסידות פשיסחה וגור: שמות יעקב וישראל מקבילים לגוף ולנשמה, ויעקב אבינו זיכך את חומר גופו עד שנעשה מרכבה לנשמתו ולשכינה ובכך יכול היה להיאבק עם המלאך ולזכות בשם ישראל.",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5679-01-04",
@@ -6227,7 +6504,13 @@
       "source_license_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_I_31",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_I_31",
-      "one_line_note_he": "ראו בנר מצוה למהר״ל בביאור מדת העזות המאפיינת את מלכות יוון"
+      "one_line_note_he": "ראו בנר מצוה למהר״ל בביאור מדת העזות המאפיינת את מלכות יוון",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p9-m2"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5679-01-05",
@@ -6263,7 +6546,13 @@
       "source_license_url": "https://www.sefaria.org/Sefer_HaChinukh_510.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefer_HaChinukh_510.4",
-      "one_line_note_he": "ראו בספר החינוך מצוה תק״י על שותפות אברהם ויצחק ויעקב בשם ישראל"
+      "one_line_note_he": "ראו בספר החינוך מצוה תק״י על שותפות אברהם ויצחק ויעקב בשם ישראל",
+      "scope": "segment",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ]
     }
   ],
   "theme_memberships": [
@@ -6318,6 +6607,27 @@
       ]
     },
     {
+      "self_ref_id": "sref-knal-vayeshev-5679-01-s08-550",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 550,
+        "char_end": 554,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 11:4",
+      "target_maamar_id": "vayeshev-5679-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.11.1-13",
+      "target_excerpt_he": "ונראה דהנה בזוה\"ק שיעק\"א ע\"ה כלול הוה, היינו שהי' בו גם כח אברהם וכח יצחק, וכבר הגדנו שהי' המירוק שלו נמי בכפלים, לעומת כח אברהם שהי' בו הי' המירוק צרת לבן, ולעומת כח יצחק שבו צרת עשו",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.847,
+      "target_step_he": "כללות אברהם ויצחק ביעקב והמירוק הכפול בלבן ובעשו לשם ישראל",
+      "target_summary_he": "כללות אברהם ויצחק ביעקב והמירוק הכפול בלבן ובעשו לשם ישראל"
+    },
+    {
       "self_ref_id": "sref-vayeshev-5679-01-s09-474",
       "seg_index": 9,
       "source_anchor": {
@@ -6362,6 +6672,27 @@
       "target_seg_index": 8
     },
     {
+      "self_ref_id": "sref-knal-vayeshev-5679-01-s10-0",
+      "seg_index": 10,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 11:4",
+      "target_maamar_id": "vayeshev-5679-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.11.1-13",
+      "target_excerpt_he": "ונראה דהנה בזוה\"ק שיעק\"א ע\"ה כלול הוה, היינו שהי' בו גם כח אברהם וכח יצחק, וכבר הגדנו שהי' המירוק שלו נמי בכפלים, לעומת כח אברהם שהי' בו הי' המירוק צרת לבן, ולעומת כח יצחק שבו צרת עשו",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "כללות אברהם ויצחק ביעקב והמירוק הכפול בלבן ובעשו לשם ישראל",
+      "target_summary_he": "כללות אברהם ויצחק ביעקב והמירוק הכפול בלבן ובעשו לשם ישראל"
+    },
+    {
       "self_ref_id": "sref-vayeshev-5679-01-s11-476",
       "seg_index": 11,
       "source_anchor": {
@@ -6381,6 +6712,27 @@
         "Isaiah 54:3",
         "Sha'ar HaKavanot, Sermons on Sabbath Night Kiddush 1:2:6"
       ]
+    },
+    {
+      "self_ref_id": "sref-knal-vayeshev-5679-01-s12-0",
+      "seg_index": 12,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 11:4",
+      "target_maamar_id": "vayeshev-5679-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.11.1-13",
+      "target_excerpt_he": "ונראה דהנה בזוה\"ק שיעק\"א ע\"ה כלול הוה, היינו שהי' בו גם כח אברהם וכח יצחק, וכבר הגדנו שהי' המירוק שלו נמי בכפלים, לעומת כח אברהם שהי' בו הי' המירוק צרת לבן, ולעומת כח יצחק שבו צרת עשו",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.847,
+      "target_step_he": "כללות אברהם ויצחק ביעקב והמירוק הכפול בלבן ובעשו לשם ישראל",
+      "target_summary_he": "כללות אברהם ויצחק ביעקב והמירוק הכפול בלבן ובעשו לשם ישראל"
     }
   ]
 }

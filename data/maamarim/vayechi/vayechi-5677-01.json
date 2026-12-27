@@ -310,7 +310,22 @@
             "yesod": 0.0184,
             "tirutz": 0.0194,
             "avodah": 0.0068
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5677-01-01",
+            "par-vayechi-5677-01-02"
+          ],
+          "linked_citation_ids": [
+            "cit-iv-vayechi-5677-01-s02-01",
+            "cit-iv-vayechi-5677-01-s02-02",
+            "cit-cue-vayechi-5677-01-s02-198",
+            "cit-vayechi-5677-01-08",
+            "cit-mem-vayechi-5677-01-s02-04",
+            "cit-mem-vayechi-5677-01-s02-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayechi-5677-01-s02-095"
+          ]
         }
       ]
     },
@@ -425,7 +440,10 @@
             "yesod": 0.0211,
             "tirutz": 0.0124,
             "avodah": 0.0015
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5677-01-s03-01"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -677,7 +695,14 @@
             "yesod": 0.278,
             "tirutz": 0.0342,
             "avodah": 0.0026
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5677-01-s04-201",
+            "cit-cue-vayechi-5677-01-s04-200",
+            "cit-mem-vayechi-5677-01-s04-01",
+            "cit-vayechi-5677-01-10",
+            "cit-vag-vayechi-5677-01-04-045"
+          ]
         }
       ]
     },
@@ -823,7 +848,16 @@
             "yesod": 0.1978,
             "tirutz": 0.0439,
             "avodah": 0.0082
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayechi-5677-01-11",
+            "cit-vayechi-5677-01-44",
+            "cit-cue-vayechi-5677-01-s05-202",
+            "cit-cue-vayechi-5677-01-s05-204",
+            "cit-vayechi-5677-01-13",
+            "cit-vayechi-5677-01-14",
+            "cit-mem-vayechi-5677-01-s05-01"
+          ]
         }
       ]
     },
@@ -959,7 +993,7 @@
           "role_marginals": {
             "opening": 0.0128,
             "kushya": 0.3455,
-            "mashal": 0.1767,
+            "mashal": 0.1768,
             "yesod": 0.2852,
             "tirutz": 0.1395,
             "avodah": 0.0403
@@ -1051,14 +1085,31 @@
             "checksum_3cons": "והנ"
           },
           "role_marginals": {
-            "opening": 0.015,
-            "kushya": 0.2642,
-            "mashal": 0.1152,
-            "yesod": 0.4485,
-            "tirutz": 0.1256,
-            "avodah": 0.0315
+            "opening": 0.0151,
+            "kushya": 0.264,
+            "mashal": 0.115,
+            "yesod": 0.4487,
+            "tirutz": 0.1257,
+            "avodah": 0.0314
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-iv-vayechi-5677-01-s07-01",
+            "cit-vag-vayechi-5677-01-07-046"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayechi-5677-01-s07-det05",
+            "sref-vayechi-5677-01-s07-097"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5677-01-s07-knal",
+          "kind": "knal_premise",
+          "anchor_he": "וכנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ו׳: ויש להוסיף ולומר דמחמת חטא עה\"ד טו\"ר שנעשה פירוד בין עליונים לתחתונים, ובין גשמיות לרוחניות, ומש\"ה נגזר המיתה כן נמי בעת",
+          "target_seg_index": 6
         }
       ]
     },
@@ -1240,13 +1291,40 @@
             "checksum_3cons": "וממ"
           },
           "role_marginals": {
-            "opening": 0.0037,
-            "kushya": 0.6002,
-            "mashal": 0.0518,
-            "yesod": 0.1925,
-            "tirutz": 0.1338,
-            "avodah": 0.0179
-          }
+            "opening": 0.0042,
+            "kushya": 0.6044,
+            "mashal": 0.0503,
+            "yesod": 0.1892,
+            "tirutz": 0.1347,
+            "avodah": 0.0172
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5677-01-03"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5677-01-s08-01",
+            "cit-cue-vayechi-5677-01-s08-205",
+            "cit-iv-vayechi-5677-01-s08-02",
+            "cit-vayechi-5677-01-15",
+            "cit-cue-vayechi-5677-01-s08-206",
+            "cit-vayechi-5677-01-17",
+            "cit-mem-vayechi-5677-01-s08-02",
+            "cit-vayechi-5677-01-19",
+            "cit-vayechi-5677-01-01",
+            "cit-iv-vayechi-5677-01-s08-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5677-01-s08-990"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5677-01-s08-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: הבחנה בין מזון גשמי למוצא פי ה הנצרך לנשמת ישראל הגבוהה",
+          "target_seg_index": 4
         }
       ]
     },
@@ -1312,13 +1390,21 @@
             "checksum_3cons": "ולפ"
           },
           "role_marginals": {
-            "opening": 0.0054,
-            "kushya": 0.2834,
-            "mashal": 0.1703,
-            "yesod": 0.2655,
-            "tirutz": 0.212,
-            "avodah": 0.0634
-          }
+            "opening": 0.0049,
+            "kushya": 0.3594,
+            "mashal": 0.1522,
+            "yesod": 0.2373,
+            "tirutz": 0.1895,
+            "avodah": 0.0567
+          },
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5677-01-s09-01",
+            "cit-vayechi-5677-01-21",
+            "cit-mem-vayechi-5677-01-s09-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5677-01-s09-0"
+          ]
         }
       ],
       "editorial": {
@@ -1334,7 +1420,16 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5677-01-s09-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: הבחנה בין מזון גשמי למוצא פי ה הנצרך לנשמת ישראל הגבוהה",
+          "target_seg_index": 4
+        }
+      ]
     },
     {
       "seg_index": 10,
@@ -1454,14 +1549,34 @@
             "checksum_3cons": "ומה"
           },
           "role_marginals": {
-            "opening": 0.0031,
-            "kushya": 0.046,
-            "mashal": 0.0836,
-            "yesod": 0.5129,
-            "tirutz": 0.3272,
-            "avodah": 0.0273
+            "opening": 0.003,
+            "kushya": 0.0463,
+            "mashal": 0.0855,
+            "yesod": 0.5252,
+            "tirutz": 0.3151,
+            "avodah": 0.0249
           },
-          "resolves_step_id": "p8-m1"
+          "resolves_step_id": "p8-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5677-01-22",
+            "cit-mem-vayechi-5677-01-s10-02",
+            "cit-vayechi-5677-01-24",
+            "cit-mem-vayechi-5677-01-s10-01",
+            "cit-iv-vayechi-5677-01-s10-01",
+            "cit-vayechi-5677-01-02",
+            "cit-cue-vayechi-5677-01-s10-207"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5677-01-s10-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (גאולה)",
+          "explanation_he": "יציאה ממיצר, שעבוד והסתר אל חירות רוחנית וגילוי אמת — הן ברמה האישית בכל יום והן ברמה הלאומית-היסטורית.",
+          "root_ref": "Psalms 69:19",
+          "root_display_he": "תהלים סט, יט",
+          "musag_id": "geulah"
         }
       ]
     },
@@ -1592,13 +1707,29 @@
           },
           "role_marginals": {
             "opening": 0.0015,
-            "kushya": 0.1122,
+            "kushya": 0.1115,
             "mashal": 0.0432,
-            "yesod": 0.1871,
-            "tirutz": 0.6401,
-            "avodah": 0.0159
+            "yesod": 0.1873,
+            "tirutz": 0.6408,
+            "avodah": 0.0156
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5677-01-s11-01",
+            "cit-vayechi-5677-01-26"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayechi-5677-01-s11-099"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5677-01-s11-knal",
+          "kind": "knal_premise",
+          "anchor_he": "לעיל דקדקנו",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: במדרש המלאך הגואל אותי מכל רע וגו' אמ\"ר יוסי בר חלפתא קשה היא הפרנסה כפלים כלידה, בלידה כתיב בעצב תלדי בנים, בפרנסה כתיב",
+          "target_seg_index": 2
         }
       ]
     },
@@ -1758,11 +1889,20 @@
             "opening": 0.004,
             "kushya": 0.0604,
             "mashal": 0.0839,
-            "yesod": 0.4348,
-            "tirutz": 0.3716,
+            "yesod": 0.4347,
+            "tirutz": 0.3717,
             "avodah": 0.0454
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5677-01-27",
+            "cit-cue-vayechi-5677-01-s12-208",
+            "cit-cue-vayechi-5677-01-s12-209",
+            "cit-iv-vayechi-5677-01-s12-01",
+            "cit-ob-vayechi-5677-01-s12-01",
+            "cit-cue-vayechi-5677-01-s12-210",
+            "cit-cue-vayechi-5677-01-s12-211"
+          ]
         },
         {
           "step_id": "p12-m2",
@@ -1794,7 +1934,19 @@
             "tirutz": 0.53,
             "avodah": 0.0215
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_self_ref_ids": [
+            "sref-vayechi-5677-01-s12-102"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5677-01-s12-knal",
+          "kind": "knal_premise",
+          "anchor_he": "וכנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ז׳: והנה פרנסת ישראל אמרנו לעיל בשם האריז\"ל שמעוטף בו מוצא פי ה' שלדברי הרב ז\"ל הוא עוד גבוה ממהות נשמת ישראל, ובודאי שלאו דווקא",
+          "target_seg_index": 7
         }
       ]
     },
@@ -1896,7 +2048,14 @@
             "yesod": 0.2858,
             "tirutz": 0.1986,
             "avodah": 0.0581
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5677-01-s13-01",
+            "cit-vayechi-5677-01-03",
+            "cit-cue-vayechi-5677-01-s13-214",
+            "cit-cue-vayechi-5677-01-s13-212",
+            "cit-cue-vayechi-5677-01-s13-213"
+          ]
         }
       ]
     },
@@ -2020,7 +2179,44 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5677-01-31",
+            "cit-mem-vayechi-5677-01-s14-02",
+            "cit-mem-vayechi-5677-01-s14-01",
+            "cit-iv-vayechi-5677-01-s14-01",
+            "cit-cue-vayechi-5677-01-s14-215"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5677-01-s14-316"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5677-01-s14-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (גאולה)",
+          "explanation_he": "יציאה ממיצר, שעבוד והסתר אל חירות רוחנית וגילוי אמת — הן ברמה האישית בכל יום והן ברמה הלאומית-היסטורית.",
+          "root_ref": "Psalms 69:19",
+          "root_display_he": "תהלים סט, יט",
+          "musag_id": "geulah"
+        },
+        {
+          "note_id": "bn-vayechi-5677-01-s14-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
+        },
+        {
+          "note_id": "bn-vayechi-5677-01-s14-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: הבחנה בין מזון גשמי למוצא פי ה הנצרך לנשמת ישראל הגבוהה",
+          "target_seg_index": 4
         }
       ]
     },
@@ -2104,12 +2300,16 @@
           "role_marginals": {
             "opening": 0.006,
             "kushya": 0.0899,
-            "mashal": 0.1492,
-            "yesod": 0.281,
+            "mashal": 0.1491,
+            "yesod": 0.2809,
             "tirutz": 0.4192,
             "avodah": 0.0547
           },
-          "resolves_step_id": "p9-m1"
+          "resolves_step_id": "p9-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5677-01-33",
+            "cit-vc-vayechi-5677-01-s15-01"
+          ]
         }
       ]
     },
@@ -2286,12 +2486,20 @@
           "role_marginals": {
             "opening": 0.0044,
             "kushya": 0.0751,
-            "mashal": 0.1166,
+            "mashal": 0.1165,
             "yesod": 0.5012,
             "tirutz": 0.1831,
-            "avodah": 0.1196
+            "avodah": 0.1197
           },
-          "resolves_step_id": "p5-m1"
+          "resolves_step_id": "p5-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5677-01-04",
+            "cit-vayechi-5677-01-34",
+            "cit-ari-vayechi-5677-01-s16-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5677-01-s16-0"
+          ]
         },
         {
           "step_id": "p16-m2",
@@ -2323,7 +2531,21 @@
             "tirutz": 0.287,
             "avodah": 0.0757
           },
-          "resolves_step_id": "p8-m1"
+          "resolves_step_id": "p8-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5677-01-s16-01",
+            "cit-vayechi-5677-01-37",
+            "cit-cue-vayechi-5677-01-s16-216"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5677-01-s16-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: הבחנה בין מזון גשמי למוצא פי ה הנצרך לנשמת ישראל הגבוהה",
+          "target_seg_index": 4
         }
       ]
     },
@@ -2522,12 +2744,20 @@
           },
           "role_marginals": {
             "opening": 0.0033,
-            "kushya": 0.0505,
-            "mashal": 0.0564,
+            "kushya": 0.0504,
+            "mashal": 0.0563,
             "yesod": 0.1013,
-            "tirutz": 0.3985,
-            "avodah": 0.3902
-          }
+            "tirutz": 0.3984,
+            "avodah": 0.3903
+          },
+          "linked_citation_ids": [
+            "cit-vayechi-5677-01-38",
+            "cit-vayechi-5677-01-39",
+            "cit-mem-vayechi-5677-01-s17-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5677-01-s17-0"
+          ]
         },
         {
           "step_id": "p17-m2",
@@ -2589,7 +2819,19 @@
             "yesod": 0.1187,
             "tirutz": 0.4207,
             "avodah": 0.3439
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5677-01-s17-02"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5677-01-s17-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ט״ז: תיקון שנות אדם הראשון וקשר שבע עשרה השנים עם יוסף",
+          "target_seg_index": 16
         }
       ]
     },
@@ -2817,7 +3059,14 @@
             "yesod": 0.1034,
             "tirutz": 0.4736,
             "avodah": 0.3726
-          }
+          },
+          "linked_parallel_ids": [
+            "par-pp-vayechi-5677-01-s18-besht-ur-source-karvah"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5677-01-s18-01",
+            "cit-vayechi-5677-01-40"
+          ]
         },
         {
           "step_id": "p18-m2",
@@ -2848,7 +3097,16 @@
             "yesod": 0.0905,
             "tirutz": 0.4093,
             "avodah": 0.453
-          }
+          },
+          "linked_citation_ids": [
+            "cit-iv-vayechi-5677-01-s18-01",
+            "cit-vayechi-5677-01-41",
+            "cit-vayechi-5677-01-42",
+            "cit-mem-vayechi-5677-01-s18-03"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5677-01-s18-984"
+          ]
         },
         {
           "step_id": "p18-m3",
@@ -2879,7 +3137,31 @@
             "yesod": 0.0854,
             "tirutz": 0.2898,
             "avodah": 0.5617
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayechi-5677-01-45",
+            "cit-vc-vayechi-5677-01-s18-02",
+            "cit-mem-vayechi-5677-01-s18-02",
+            "cit-vc-vayechi-5677-01-s18-01"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5677-01-s18-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (גאולה)",
+          "explanation_he": "יציאה ממיצר, שעבוד והסתר אל חירות רוחנית וגילוי אמת — הן ברמה האישית בכל יום והן ברמה הלאומית-היסטורית.",
+          "root_ref": "Psalms 69:19",
+          "root_display_he": "תהלים סט, יט",
+          "musag_id": "geulah"
+        },
+        {
+          "note_id": "bn-vayechi-5677-01-s18-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות י״ד: הקבלה בין פעולת יעקב המעורר למעלה לפעולת יוסף הממשיך למטה",
+          "target_seg_index": 14
         }
       ]
     }
@@ -2964,7 +3246,8 @@
           "source_provider": "sefaria"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "יְבָרֵךְ֮ אֶת־הַנְּעָרִים֒ וְיִקָּרֵ֤א בָהֶם֙ שְׁמִ֔י וְשֵׁ֥ם אֲבֹתַ֖י אַבְרָהָ֣ם וְיִצְחָ֑ק וְיִדְגּ֥וּ לָרֹ֖ב"
     },
     {
       "citation_id": "cit-iv-vayechi-5677-01-s02-02",
@@ -3276,7 +3559,8 @@
         ]
       ],
       "angle_id": "ang-a2f1cb6c",
-      "angle_label_he": "הבאת דברי המדרש בהשוואת הפרנסה ללידה לגאולה ולקריעת ים סוף"
+      "angle_label_he": "הבאת דברי המדרש בהשוואת הפרנסה ללידה לגאולה ולקריעת ים סוף",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayechi-5677-01-s02-02",
@@ -3572,7 +3856,8 @@
         ]
       ],
       "angle_id": "ang-902a05b5",
-      "angle_label_he": "היציאה בבחינת לב וקריעת הים בהשגת השכל"
+      "angle_label_he": "היציאה בבחינת לב וקריעת הים בהשגת השכל",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5677-01-10",
@@ -4378,7 +4663,8 @@
           208
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "יָשְׁבוּ שָׁם. הֵמָּה הַיּוֹצְרִים, עַל שֵׁם (בראשית ב, ז): וַיִּיצֶר ה' אֱלֹהִים אֶת הָאָדָם עָפָר מִן הָאֲדָמָה."
     },
     {
       "citation_id": "cit-iv-vayechi-5677-01-s08-02",
@@ -4552,7 +4838,8 @@
           371
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וְהַהוּא חֵיזוּ דְגוּפָא דְּבַר נָשׁ דְּקָאִים בְּהַאי עַלְמָא, הָכִי קָאִים לְעֵילָא"
     },
     {
       "citation_id": "cit-vayechi-5677-01-17",
@@ -4907,7 +5194,8 @@
           63,
           109
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5677-01-21",
@@ -5255,7 +5543,8 @@
       "source_version_url": "https://www.sefaria.org/Zohar,_Beshalach_28.27",
       "angle_id": "ang-0d12314d",
       "angle_label_he": "כפלי הקושי בפרנסה בהתהוות הכח הרוחני ובאיחודו היומי בגשם",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "קָמֵי קוּדְשָׁא בְּרִיךְ הוּא, עַל מְזוֹנֵי. אָמַר, לָא נַתְקִין סְעוּדָתָא, עַד דְּתִתְיְהִיב מִבֵּי מַלְכָּא."
     },
     {
       "citation_id": "cit-mem-vayechi-5677-01-s10-01",
@@ -5563,7 +5852,7 @@
       "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_97.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_97.3",
-      "apparatus_tier": "remez",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
           63,
@@ -5860,7 +6149,8 @@
         }
       ],
       "angle_id": "ang-3679d0c4",
-      "angle_label_he": "קריעת ים סוף כביטול החומר בזכות ארונו של יוסף"
+      "angle_label_he": "קריעת ים סוף כביטול החומר בזכות ארונו של יוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-ob-vayechi-5677-01-s12-01",
@@ -5936,7 +6226,8 @@
         ]
       ],
       "angle_id": "ang-128ee403",
-      "angle_label_he": "דמיון קושי המזונות לקריעת ים סוף בהתגלות האלוקית לעין"
+      "angle_label_he": "דמיון קושי המזונות לקריעת ים סוף בהתגלות האלוקית לעין",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5677-01-s12-210",
@@ -6118,7 +6409,8 @@
         ]
       ],
       "angle_id": "ang-be8d732b",
-      "angle_label_he": "הבחנה רוחנית בתוך אותו מאכל כמים ויבשה שבקריעת ים סוף"
+      "angle_label_he": "הבחנה רוחנית בתוך אותו מאכל כמים ויבשה שבקריעת ים סוף",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5677-01-03",
@@ -6469,7 +6761,8 @@
         ]
       ],
       "angle_id": "ang-bfd195c1",
-      "angle_label_he": "ביאור כפלות הגאולה מבית ומחוץ וכפלות הפרנסה לנפש ולגוף"
+      "angle_label_he": "ביאור כפלות הגאולה מבית ומחוץ וכפלות הפרנסה לנפש ולגוף",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayechi-5677-01-s14-01",
@@ -6659,7 +6952,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "ellipsis_tail_he": "כְּשֵׁם שֶׁנִּשְׁבַּע לִי זְקֵנְךָ, נִמְצֵאתִי מַשְׁהֶה בְּשִׂמְחַת בָּנַי שִׁבְעָה דוֹרוֹת. רַב הוּנָא אָמַר"
     },
     {
       "citation_id": "cit-vayechi-5677-01-33",
@@ -6775,7 +7069,8 @@
           0,
           34
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5677-01-04",
@@ -6903,7 +7198,8 @@
           34,
           104
         ]
-      ]
+      ],
+      "ellipsis_tail_he": "הָיוּ֙ יְמֵי֙ שְׁנֵ֣י חַיַּ֔י וְלֹ֣א הִשִּׂ֗יגוּ אֶת־יְמֵי֙ שְׁנֵי֙ חַיֵּ֣י אֲבֹתַ֔י בִּימֵ֖י מְגוּרֵיהֶֽם׃"
     },
     {
       "citation_id": "cit-ari-vayechi-5677-01-s16-01",
@@ -7551,7 +7847,8 @@
         ]
       ],
       "angle_id": "ang-22da1fbc",
-      "angle_label_he": "הארת בכורה כהונה ומלכות בשלוש סעודות השבת"
+      "angle_label_he": "הארת בכורה כהונה ומלכות בשלוש סעודות השבת",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5677-01-41",
@@ -7737,7 +8034,8 @@
         ]
       ],
       "angle_id": "ang-3fbaaf7e",
-      "angle_label_he": "ביאור כפלות הגאולה מבית ומחוץ וכפלות הפרנסה לנפש ולגוף"
+      "angle_label_he": "ביאור כפלות הגאולה מבית ומחוץ וכפלות הפרנסה לנפש ולגוף",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5677-01-45",
@@ -8001,7 +8299,14 @@
         "Genesis 48:16",
         "Midrash Tehillim 80:2"
       ],
-      "guiding_question_he": "כיצד מסביר קדושת לוי את ענין גאולה בכפלים לעומת הסברו של בעל שם משמואל?"
+      "guiding_question_he": "כיצד מסביר קדושת לוי את ענין גאולה בכפלים לעומת הסברו של בעל שם משמואל?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Genesis 48:16",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vayechi-5677-01-02",
@@ -8041,7 +8346,14 @@
       "shared_anchors": [
         "Genesis 48:16"
       ],
-      "guiding_question_he": "במה מרחיב הפרי צדיק את ההקבלה שבין פרנסה בכל יום לגאולה בכל יום?"
+      "guiding_question_he": "במה מרחיב הפרי צדיק את ההקבלה שבין פרנסה בכל יום לגאולה בכל יום?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Genesis 48:16",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vayechi-5677-01-03",
@@ -8081,7 +8393,60 @@
       "shared_anchors": [
         "II Kings 5:16"
       ],
-      "one_line_note_he": "השווה לביאור בעל התניא בירידת הנשמה מגילוי אלהות למסתרי העולם הזה ומניעת שפע"
+      "one_line_note_he": "השווה לביאור בעל התניא בירידת הנשמה מגילוי אלהות למסתרי העולם הזה ומניעת שפע",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "II Kings 5:16",
+      "blueprint_step_ids": [
+        "p8-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-vayechi-5677-01-s18-besht-ur-source-karvah",
+      "tier": "iyun",
+      "seg_index": 18,
+      "dibur_hamatchil_he": "והנה שבת הוא נחלת יעקב",
+      "target_work": {
+        "sefer_he": "תולדות יעקב יוסף",
+        "author_he": "רבי יעקב יוסף מפולנאה (בשם הבעש״ט)",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית",
+        "reliability": "primary",
+        "court_id": "besht_maggid"
+      },
+      "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
+      "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+      "sefaria_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית צריך לגאול את נפשו בפרטות.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "oral_ur_source",
+      "stratum": "beshtian_chabad_general",
+      "scope": "segment",
+      "footnote_he": "שורש תורת הבעש״ט המצוטט במקביל בתולדות יעקב יוסף ('כמו ששמעתי') ובדגל מחנה אפרים ('מקובל מאדוני אבי זקני'): הגאולה הפרטית של הנפש משעבוד היצר קודמת ומכינה את הגאולה הכללית.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5677-01-s18-besht-ur-source-karvah",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
+      },
+      "guiding_question_he": "כיצד מתלכדים התולדות יעקב יוסף ודגל מחנה אפרים בשחזור תורת הבעש״ט על גאולת הנפש הפרטית?",
+      "one_line_note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+      "also_in_anthology": [
+        "דגל מחנה אפרים פרשת ויחי",
+        "בעל שם טוב על התורה ויחי"
+      ],
+      "blueprint_step_ids": [
+        "p18-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -8141,6 +8506,48 @@
       "target_seg_index": 6
     },
     {
+      "self_ref_id": "sref-knal-vayechi-5677-01-s08-990",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 990,
+        "char_end": 1000,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 7:4",
+      "target_maamar_id": "vayechi-5677-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.7.1-18",
+      "target_excerpt_he": "ונראה לפרש דהנה מה שאמר קשים מזונותיו של אדם כקריעת י\"ס, בודאי אין הפירוש כפשוטו, דהרי קרי\"ס הי' לישראל לבד וע\"י כמה סוגי זכותים כבמדרש וע\"י זכות אבות, ומ\"מ הי' על זה כמה מקטריגים, עד",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.847,
+      "target_step_he": "הבחנה בין מזון גשמי למוצא פי ה הנצרך לנשמת ישראל הגבוהה",
+      "target_summary_he": "הבחנה בין מזון גשמי למוצא פי ה הנצרך לנשמת ישראל הגבוהה"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5677-01-s09-0",
+      "seg_index": 9,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 7:4",
+      "target_maamar_id": "vayechi-5677-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.7.1-18",
+      "target_excerpt_he": "ונראה לפרש דהנה מה שאמר קשים מזונותיו של אדם כקריעת י\"ס, בודאי אין הפירוש כפשוטו, דהרי קרי\"ס הי' לישראל לבד וע\"י כמה סוגי זכותים כבמדרש וע\"י זכות אבות, ומ\"מ הי' על זה כמה מקטריגים, עד",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "הבחנה בין מזון גשמי למוצא פי ה הנצרך לנשמת ישראל הגבוהה",
+      "target_summary_he": "הבחנה בין מזון גשמי למוצא פי ה הנצרך לנשמת ישראל הגבוהה"
+    },
+    {
       "self_ref_id": "sref-vayechi-5677-01-s11-099",
       "seg_index": 11,
       "source_anchor": {
@@ -8178,6 +8585,120 @@
       "confidence": 0.85,
       "target_maamar_id": "vayechi-5677-01",
       "target_seg_index": 7
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5677-01-s14-316",
+      "seg_index": 14,
+      "source_anchor": {
+        "char_start": 316,
+        "char_end": 320,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 7:4",
+      "target_maamar_id": "vayechi-5677-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.7.1-18",
+      "target_excerpt_he": "ונראה לפרש דהנה מה שאמר קשים מזונותיו של אדם כקריעת י\"ס, בודאי אין הפירוש כפשוטו, דהרי קרי\"ס הי' לישראל לבד וע\"י כמה סוגי זכותים כבמדרש וע\"י זכות אבות, ומ\"מ הי' על זה כמה מקטריגים, עד",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "הבחנה בין מזון גשמי למוצא פי ה הנצרך לנשמת ישראל הגבוהה",
+      "target_summary_he": "הבחנה בין מזון גשמי למוצא פי ה הנצרך לנשמת ישראל הגבוהה"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5677-01-s16-0",
+      "seg_index": 16,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 7:4",
+      "target_maamar_id": "vayechi-5677-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.7.1-18",
+      "target_excerpt_he": "ונראה לפרש דהנה מה שאמר קשים מזונותיו של אדם כקריעת י\"ס, בודאי אין הפירוש כפשוטו, דהרי קרי\"ס הי' לישראל לבד וע\"י כמה סוגי זכותים כבמדרש וע\"י זכות אבות, ומ\"מ הי' על זה כמה מקטריגים, עד",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.847,
+      "target_step_he": "הבחנה בין מזון גשמי למוצא פי ה הנצרך לנשמת ישראל הגבוהה",
+      "target_summary_he": "הבחנה בין מזון גשמי למוצא פי ה הנצרך לנשמת ישראל הגבוהה"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5677-01-s17-0",
+      "seg_index": 17,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 7:16",
+      "target_maamar_id": "vayechi-5677-01",
+      "target_seg_index": 16,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ט״ז)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.7.1-18",
+      "target_excerpt_he": "ולפי האמור יש לפרש הענין שחי יעקב במצרים שבע עשרה שנה, דהנה בלקוטי תורה מהאריז\"ל שיעקב קודם בואו למצרים תיקן הק\"ל שנה של אדה\"ר, וזה שאמר ימי שני מגורי שלשים ומאת שנה מעט ורעים הי' וגו'",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "תיקון שנות אדם הראשון וקשר שבע עשרה השנים עם יוסף",
+      "target_summary_he": "תיקון שנות אדם הראשון וקשר שבע עשרה השנים עם יוסף"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5677-01-s18-984",
+      "seg_index": 18,
+      "source_anchor": {
+        "char_start": 984,
+        "char_end": 988,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 7:14",
+      "target_maamar_id": "vayechi-5677-01",
+      "target_seg_index": 14,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות י״ד)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.7.1-18",
+      "target_excerpt_he": "ויש לומר שיעקב ויוסף שני אלה השפיעו בישראל את שתי אלה, והוא ענין שכתוב והי' בית יעקב אש ובית יוסף להבה, ואמרו ז\"ל אש בלי להבה אינו שולט למרחוק, והיינו כי ענין יעקב הי' לעורר למעלה אורות",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "הקבלה בין פעולת יעקב המעורר למעלה לפעולת יוסף הממשיך למטה",
+      "target_summary_he": "הקבלה בין פעולת יעקב המעורר למעלה לפעולת יוסף הממשיך למטה"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayechi-5677-01-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "במדרש המלאך הגואל אותי מכל",
+      "title_he": "הצגת דברי המדרש על קושי הפרנסה לעומת לידה גאולה וקריעת ים סוף",
+      "synthesis_he": "קדושת לוי, בראשית, ויחי כ״ט: בעל קדושת לוי מבאר כי החטא יוצר קשר כפול בנפש בעולם הזה ובעולם הבא ולכן נדרשת גאולה בכפלים · פרי צדיק, ויחי ג׳:א׳: בפרי צדיק מבואר כי כשם שאדם נזקק לפרנסה בכל יום כך קיימת בכל יום גאולה פרטית מקטרוג היצר הרע",
+      "steps": [
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "קדושת לוי, בראשית, ויחי כ״ט",
+          "sefaria_ref": "Kedushat Levi, Genesis, Vayechi 29",
+          "source_url": "https://www.sefaria.org/Kedushat_Levi%2C_Genesis%2C_Vayechi_29",
+          "excerpt_he": "...ויובן גם כן מה שכתוב במדרש הנ\"ל הקיש הכתוב גאולה לפרנסה ופרנסה לגאולה מה גאולה בכפליים אף כו', הענין שכתוב בראשית חכמה שאדם בחטאו מקנה חלק רע בנפשו לפי",
+          "note_he": "בעל קדושת לוי מבאר כי החטא יוצר קשר כפול בנפש בעולם הזה ובעולם הבא ולכן נדרשת גאולה בכפלים, לעומת דברי הרבי מסוכטשוב המבארים כפל של הוצאה מהחיצונים והכנסה תחת כנפי השכינה"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "פרי צדיק, ויחי ג׳:א׳",
+          "sefaria_ref": "Peri Tzadik, Vayechi 3:1",
+          "source_url": "https://www.sefaria.org/Peri_Tzadik%2C_Vayechi_3.1",
+          "excerpt_he": "...אך כל נפש בפרט ניצול מחבלו של משיח שיש בכל דור (ונת' וישב מא' ה) וז\"ש מה פרנסה בכל יום שצריך בכל יום לפרנסת יומו. אף גאולה בכל יום הגאולה מקטרוג היצה\"ר",
+          "note_he": "בפרי צדיק מבואר כי כשם שאדם נזקק לפרנסה בכל יום כך קיימת בכל יום גאולה פרטית מקטרוג היצר הרע ומחבלי משיח שבכל דור."
+        }
+      ]
     }
   ]
 }

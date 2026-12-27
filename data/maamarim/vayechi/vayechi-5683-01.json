@@ -200,7 +200,14 @@
             "yesod": 0.0423,
             "tirutz": 0.0415,
             "avodah": 0.021
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayechi-5683-01-01",
+            "cit-vayechi-5683-01-06",
+            "cit-cue-vayechi-5683-01-s02-290",
+            "cit-vayechi-5683-01-09",
+            "cit-cue-vayechi-5683-01-s02-291"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -231,7 +238,22 @@
             "yesod": 0.0903,
             "tirutz": 0.0528,
             "avodah": 0.0156
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5683-01-s02-292",
+            "cit-iv-vayechi-5683-01-s02-01"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5683-01-s02-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (יסוד)",
+          "explanation_he": "הספירה המחברת ומזרימה את כל השפע העליון אל המציאות המעשית (מלכות); מידתו של יוסף הצדיק ושמירת הברית.",
+          "root_ref": "Proverbs 10:25",
+          "root_display_he": "משלי י, כה",
+          "musag_id": "yesod"
         }
       ]
     },
@@ -334,7 +356,10 @@
             "yesod": 0.2989,
             "tirutz": 0.1009,
             "avodah": 0.0534
-          }
+          },
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5683-01-s03-0"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -367,6 +392,15 @@
             "avodah": 0.0537
           },
           "resolves_step_id": "p2-m2"
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5683-01-s03-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: תמיהה על דברי האחים ליוסף והסבר הגלות כפיזור הדעות והלבבות",
+          "target_seg_index": 2
         }
       ]
     },
@@ -425,7 +459,15 @@
             "tirutz": 0.7483,
             "avodah": 0.0158
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_parallel_ids": [
+            "par-vayechi-5683-01-01"
+          ],
+          "linked_citation_ids": [
+            "cit-iv-vayechi-5683-01-s04-01",
+            "cit-cue-vayechi-5683-01-s04-293",
+            "cit-mem-vayechi-5683-01-s04-01"
+          ]
         }
       ]
     },
@@ -478,7 +520,10 @@
             "tirutz": 0.5619,
             "avodah": 0.0602
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5683-01-s05-294"
+          ]
         }
       ]
     },
@@ -543,7 +588,10 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-vayechi-5683-01-04"
+          ]
         }
       ]
     },
@@ -634,7 +682,10 @@
             "tirutz": 0.5774,
             "avodah": 0.2893
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5683-01-s07-295"
+          ]
         },
         {
           "step_id": "p7-m2",
@@ -1500,8 +1551,40 @@
       "shared_anchors": [
         "Genesis 50:18"
       ],
-      "one_line_note_he": "בעוד השם משמואל תופס את הצעת העבדות כעצת חכמה לאיחוד השבטים נגד הפיזור, בליקוטי מוהר״ן היא מבוארת כנפילה רוחנית לבחינת עבדות בעקבות ביזוי מלכות יוסף."
+      "one_line_note_he": "בעוד השם משמואל תופס את הצעת העבדות כעצת חכמה לאיחוד השבטים נגד הפיזור, בליקוטי מוהר״ן היא מבוארת כנפילה רוחנית לבחינת עבדות בעקבות ביזוי מלכות יוסף.",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Genesis 50:18",
+      "shared_kushya_he": "כיצד יכלו האחים עדיין לחשוד שיוסף באמת רצה שבנימין יהיה לו לעבד?",
+      "divergent_terutz_he": "בעוד השם משמואל תופס את הצעת העבדות כעצת חכמה לאיחוד השבטים נגד הפיזור, בליקוטי מוהר״ן היא מבוארת כנפילה רוחנית לבחינת עבדות בעקבות ביזוי",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vayechi-5683-01-s03-0",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 13:2",
+      "target_maamar_id": "vayechi-5683-01",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.13",
+      "target_excerpt_he": "וילכו גם אחיו ויפלו לפניו ויאמרו הננו לך לעבדים, ובמדרש אמרו לי' חד בעית לך לעבדא הא כולנו לך לעבדין, וזה תימה גדולה לומר שעדיין היו סבורין שבאמת רצה שבנימין יהי' לו לעבד, ונראה דהנה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "תמיהה על דברי האחים ליוסף והסבר הגלות כפיזור הדעות והלבבות",
+      "target_summary_he": "תמיהה על דברי האחים ליוסף והסבר הגלות כפיזור הדעות והלבבות"
+    }
+  ]
 }

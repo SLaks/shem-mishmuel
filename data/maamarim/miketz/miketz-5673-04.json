@@ -140,7 +140,17 @@
             "yesod": 0.0182,
             "tirutz": 0.0159,
             "avodah": 0.0084
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5673-04-01"
+          ],
+          "linked_citation_ids": [
+            "cit-cue-miketz-5673-04-s01-099",
+            "cit-iv-miketz-5673-04-s01-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-miketz-5673-04-s01-241"
+          ]
         }
       ]
     },
@@ -268,7 +278,11 @@
             "yesod": 0.3371,
             "tirutz": 0.0763,
             "avodah": 0.0097
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-miketz-5673-04-s02-100",
+            "cit-vc-miketz-5673-04-s02-01"
+          ]
         }
       ],
       "editorial": {
@@ -284,7 +298,18 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5673-04-s02-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
+        }
+      ]
     },
     {
       "seg_index": 3,
@@ -499,7 +524,12 @@
             "yesod": 0.2159,
             "tirutz": 0.1006,
             "avodah": 0.0258
-          }
+          },
+          "linked_citation_ids": [
+            "cit-miketz-5673-04-10",
+            "cit-miketz-5673-04-13",
+            "cit-miketz-5673-04-14"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -538,7 +568,32 @@
             ],
             "checksum_3cons": "והנ"
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5673-04-s03-02",
+            "cit-mem-miketz-5673-04-s03-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-miketz-5673-04-s03-242"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5673-04-s03-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
+        },
+        {
+          "note_id": "bn-miketz-5673-04-s03-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: ונראה לפרש דהנה בש\"ס סוטה (יוד:) יוסף שקידש ש\"ש בסתר זכה והוסיפו לו אות אחת משמו של הקב\"ה דכתיב עדות ביהוסף שמו, יהודה שקידש",
+          "target_seg_index": 2
         }
       ]
     },
@@ -697,7 +752,23 @@
             "tirutz": 0.311,
             "avodah": 0.0394
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-miketz-5673-04-02"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-miketz-5673-04-s05-01",
+            "cit-miketz-5673-04-01",
+            "cit-miketz-5673-04-27"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5673-04-s05-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שני אופנים",
+          "explanation_he": "סימון המבנה בקטע זה: ספק השבטים בחלום יוסף בין מלוכה עצמאית לממשלה כפופה למלך."
         }
       ]
     },
@@ -907,7 +978,11 @@
             "tirutz": 0.4235,
             "avodah": 0.049
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_self_ref_ids": [
+            "sref-miketz-5673-04-s06-243",
+            "sref-miketz-5673-04-s06-244"
+          ]
         },
         {
           "step_id": "p6-m2",
@@ -939,7 +1014,22 @@
             "tirutz": 0.4731,
             "avodah": 0.066
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5673-04-s06-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5673-04-s06-478"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5673-04-s06-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: והנה ענין התגלות כבוד ה' זהו תכלית הנרצה מכל הבריאה שיהי' התגלות כבוד ה' למטה בעוה\"ז הגשמי, והאבות הקדושים התחילו להוריד",
+          "target_seg_index": 3
         }
       ]
     },
@@ -1063,9 +1153,15 @@
             "mashal": 0.0485,
             "yesod": 0.0883,
             "tirutz": 0.6302,
-            "avodah": 0.1805
+            "avodah": 0.1806
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-pp-miketz-5673-04-s07-toldot-pshischa-elders"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5673-04-34"
+          ]
         },
         {
           "step_id": "p7-m2",
@@ -1097,7 +1193,22 @@
             "tirutz": 0.4239,
             "avodah": 0.3169
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-idiom-miketz-5673-04-s07-454"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5673-04-s07-494"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5673-04-s07-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ו׳: רצון השבטים להטות פועל חלום יוסף ממלוכה לממשלה תחת יהודה",
+          "target_seg_index": 6
         }
       ]
     },
@@ -1174,83 +1285,32 @@
             "kushya": 0.014,
             "mashal": 0.0131,
             "yesod": 0.0201,
-            "tirutz": 0.7275,
-            "avodah": 0.2234
+            "tirutz": 0.7274,
+            "avodah": 0.2235
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-cue-miketz-5673-04-s08-103",
+            "cit-miketz-5673-04-38",
+            "cit-mem-miketz-5673-04-s08-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5673-04-s08-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5673-04-s08-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ו׳: רצון השבטים להטות פועל חלום יוסף ממלוכה לממשלה תחת יהודה",
+          "target_seg_index": 6
         }
       ]
     }
   ],
   "citations": [
-    {
-      "citation_id": "cit-iv-miketz-5673-04-s01-01",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 9,
-        "char_end": 23,
-        "exact_text": "יהרוס ולא יבנה"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "diyuk_wording",
-      "display_ref_he": "איוב י״ב:י״ד",
-      "sefaria_ref": "Job 12:14",
-      "sefaria_url": "https://www.sefaria.org/Job_12.14",
-      "canonical_excerpt_he": "הֵ֣ן יַ֭הֲרוֹס וְלֹ֣א יִבָּנֶ֑ה יִסְגֹּ֥ר עַל־אִ֝֗ישׁ וְלֹ֣א יִפָּתֵֽחַ׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "יַ֭הֲרוֹס וְלֹ֣א יִבָּנֶ֑ה",
-        "girsa_variant_note_he": "התאמה מילולית מדויקת של חטיבת המילים המצוטטת מתוך הפסוק ללא שינוי",
-        "diyuk_span": [
-          5,
-          31
-        ]
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.94,
-        "audit_id": "aud-cit-iv-miketz-5673-04-s01-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Job_12.14",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Job_12.14",
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-miketz-5673-04-s01-099",
-          "sefaria_ref": "Bereshit Rabbah 91:1",
-          "display_he": "בראשית רבה צ״א:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-62e9cdf9",
-      "angle_label_he": "קושיא על לשון המדרש בעצת השבטים ובבניינה העתידי",
-      "apparatus_tier": "makor"
-    },
     {
       "citation_id": "cit-cue-miketz-5673-04-s01-099",
       "seg_index": 1,
@@ -1326,30 +1386,37 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-vc-miketz-5673-04-s02-01",
-      "seg_index": 2,
+      "citation_id": "cit-iv-miketz-5673-04-s01-01",
+      "seg_index": 1,
       "source_anchor": {
-        "char_start": 96,
-        "char_end": 111,
-        "exact_text": "עדות ביהוסף שמו"
+        "char_start": 9,
+        "char_end": 23,
+        "exact_text": "יהרוס ולא יבנה"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "תהלים פ״א:ו׳",
-      "sefaria_ref": "Psalms 81:6",
-      "canonical_excerpt_he": "עֵד֤וּת ׀ בִּיה֘וֹסֵ֤ף שָׂמ֗וֹ בְּ֭צֵאתוֹ עַל־אֶ֣רֶץ מִצְרָ֑יִם שְׂפַ֖ת לֹא־יָדַ֣עְתִּי אֶשְׁמָֽע׃",
+      "usage_role": "diyuk_wording",
+      "display_ref_he": "איוב י״ב:י״ד",
+      "sefaria_ref": "Job 12:14",
+      "sefaria_url": "https://www.sefaria.org/Job_12.14",
+      "canonical_excerpt_he": "הֵ֣ן יַ֭הֲרוֹס וְלֹ֣א יִבָּנֶ֑ה יִסְגֹּ֥ר עַל־אִ֝֗ישׁ וְלֹ֣א יִפָּתֵֽחַ׃",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "יַ֭הֲרוֹס וְלֹ֣א יִבָּנֶ֑ה",
+        "girsa_variant_note_he": "התאמה מילולית מדויקת של חטיבת המילים המצוטטת מתוך הפסוק ללא שינוי",
+        "diyuk_span": [
+          5,
+          31
+        ]
       },
       "verification": {
         "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.98,
-        "audit_id": "aud-cit-vc-miketz-5673-04-s02-01",
+        "confidence": 0.94,
+        "audit_id": "aud-cit-iv-miketz-5673-04-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9305,
@@ -1369,22 +1436,21 @@
           "recommended_action": "none"
         }
       },
-      "sefaria_url": "https://www.sefaria.org/Psalms_81.6",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_81.6",
+      "source_license_url": "https://www.sefaria.org/Job_12.14",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_81.6",
+      "source_version_url": "https://www.sefaria.org/Job_12.14",
       "cited_via": [
         {
-          "citation_id": "cit-cue-miketz-5673-04-s02-100",
-          "sefaria_ref": "Sotah 10b:9-10",
-          "display_he": "סוטה י׳ ע״ב",
+          "citation_id": "cit-cue-miketz-5673-04-s01-099",
+          "sefaria_ref": "Bereshit Rabbah 91:1",
+          "display_he": "בראשית רבה צ״א:א׳",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-b8aaad97",
-      "angle_label_he": "קידוש השם בסתר של יוסף לעומת מלכות יהודה בפרהסיא",
+      "angle_id": "ang-62e9cdf9",
+      "angle_label_he": "קושיא על לשון המדרש בעצת השבטים ובבניינה העתידי",
       "apparatus_tier": "makor"
     },
     {
@@ -1467,6 +1533,68 @@
           346
         ]
       ]
+    },
+    {
+      "citation_id": "cit-vc-miketz-5673-04-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 96,
+        "char_end": 111,
+        "exact_text": "עדות ביהוסף שמו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים פ״א:ו׳",
+      "sefaria_ref": "Psalms 81:6",
+      "canonical_excerpt_he": "עֵד֤וּת ׀ בִּיה֘וֹסֵ֤ף שָׂמ֗וֹ בְּ֭צֵאתוֹ עַל־אֶ֣רֶץ מִצְרָ֑יִם שְׂפַ֖ת לֹא־יָדַ֣עְתִּי אֶשְׁמָֽע׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.98,
+        "audit_id": "aud-cit-vc-miketz-5673-04-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9305,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "sefaria_url": "https://www.sefaria.org/Psalms_81.6",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_81.6",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_81.6",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-miketz-5673-04-s02-100",
+          "sefaria_ref": "Sotah 10b:9-10",
+          "display_he": "סוטה י׳ ע״ב",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-b8aaad97",
+      "angle_label_he": "קידוש השם בסתר של יוסף לעומת מלכות יהודה בפרהסיא",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5673-04-10",
@@ -1583,7 +1711,8 @@
       ],
       "angle_id": "ang-81a58913",
       "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "יַחְדָּ֔ו כִּ֛י פִּ֥י יְהֹוָ֖ה דִּבֵּֽר׃ {פ}"
     },
     {
       "citation_id": "cit-miketz-5673-04-14",
@@ -1641,7 +1770,8 @@
           150
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וְיֹאמַר כֹּל אֲשֶׁר נְשָׁמָה בְאַפּ\"וֹ (בגי' חנוכ\"ה) יְהֹוָ\"ה אֱלֹהֵ\"י יִשְׂרָאֵ\"ל מֶלֶ\"ךְ וּמַלְכוּת\"וֹ בַּכֹּ\"ל"
     },
     {
       "citation_id": "cit-mem-miketz-5673-04-s03-02",
@@ -1760,7 +1890,8 @@
       ],
       "angle_id": "ang-dcb30f27",
       "angle_label_he": "הבחנה בין מלכות יהודה שבגלוי לכהונה שבחשאי ובחלוקת המידות",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וּמְחֹקֵ֖ק מִבֵּ֣ין רַגְלָ֑יו עַ֚ד כִּֽי־יָבֹ֣א שִׁילֹ֔ה וְל֖וֹ יִקְּהַ֥ת עַמִּֽים׃"
     },
     {
       "citation_id": "cit-mem-miketz-5673-04-s05-01",
@@ -2065,6 +2196,51 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-idiom-miketz-5673-04-s07-454",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 454,
+        "char_end": 469,
+        "exact_text": "שתפסה פלך שתיקה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "implicit_allusion",
+      "apparatus_tier": "remez",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה ע״א:ה׳",
+      "sefaria_ref": "Bereishit Rabbah 71:5",
+      "sefaria_url": "https://www.sefaria.org/Bereishit_Rabbah.71.5",
+      "canonical_excerpt_he": "מה תפסה רחל, תפסה פלך שתיקה, עמדה וראתה סבלונותיה ביד אחותה ושתקה, ובניה כולם תפסו פלך שתיקה, בנימין תפס פלך שתיקה ויוסף תפס פלך שתיקה",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-idiom-miketz-5673-04-s07-454",
+        "accuracy_scores": {
+          "scorer_version": "acc-1.1",
+          "composite_score": 0.92,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
+          "action_flags": [],
+          "recommended_action": "keep",
+          "dimensions": {
+            "lexical_fidelity": 0.88,
+            "relevance": 0.93,
+            "topic_alignment": 0.92,
+            "surrounding_context": 0.87,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.94,
+            "chain_coherence": 0.93,
+            "chronological_plausibility": 1.0
+          }
+        }
+      }
+    },
+    {
       "citation_id": "cit-cue-miketz-5673-04-s08-103",
       "seg_index": 8,
       "source_anchor": {
@@ -2273,7 +2449,15 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_1.2",
       "guiding_question_he": "כיצד מתבאר הדיוק בלשון המדרש שעצת השבטים עתידה עוד להיבנות בהקבלה לשבת וליום טוב?",
-      "target_maamar_id": "miketz-5671-01"
+      "target_maamar_id": "miketz-5671-01",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "self_ref_id": "sref-miketz-5673-04-s01-241",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-miketz-5673-04-02",
@@ -2313,7 +2497,56 @@
       "shared_anchors": [
         "Genesis 37:8"
       ],
-      "guiding_question_he": "מהו היחס בין שני אופני השלטון שמבחין השם משמואל לבין החילוק שבבית יעקב בין מלוכה ברצון לממשלה בהכרח?"
+      "guiding_question_he": "מהו היחס בין שני אופני השלטון שמבחין השם משמואל לבין החילוק שבבית יעקב בין מלוכה ברצון לממשלה בהכרח?",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Genesis 37:8",
+      "blueprint_step_ids": [
+        "p5-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-miketz-5673-04-s07-toldot-pshischa-elders",
+      "tier": "ayen_od",
+      "seg_index": 7,
+      "dibur_hamatchil_he": "והנה מצינו שאמר לו יהונתן",
+      "target_work": {
+        "sefer_he": "שיח שרפי קודש",
+        "author_he": "מסורת בית פשיסחא–קוצק–גור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק–גור–פשיסחא",
+        "reliability": "biographical_tradition",
+        "court_id": "peshischa"
+      },
+      "display_ref_he": "שיח שרפי קודש, מעשה בזקני חסידי פשיסחא",
+      "sefaria_ref": "Otzaria:שיח שרפי קודש#29",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "[מסופר שכשבאו זקני חסידי פשיסחא לתהות על קנקנו, נענה ואמר: הכתוב מספר שהשבטים לא הכירו את יוסף וחשבוהו למצרי, ותמוה שיחשבו את יוסף הצדיק למצרי, אלא שהצדיק האמיתי יכול להסתיר את עצמו עד שאין מכירים בו כלל.]",
+      "relationship_type": "complementary_angle",
+      "rhetorical_stance": "biographical_vignette",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "[מסורת תולדות מבית פשיסחא–גור הממחישה במעשה רב את יסוד הסתר הצדיק ביוסף שלא ניכרה צדקתו בתהלוכותיו החיצוניות בפני אחיו.]",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-miketz-5673-04-s07-toldot-pshischa-elders",
+        "blind_scores": {
+          "shared_anchor": 1,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "[תולדות ומעשה רב: תשובת הרבי לזקני חסידי פשיסחא על הסתרת יוסף הצדיק.]"
+      },
+      "source_url": "https://github.com/Sivan22/otzaria-library",
+      "one_line_note_he": "[תולדות ומעשה רב: תשובת הרבי לזקני חסידי פשיסחא על הסתרת יוסף הצדיק.]",
+      "blueprint_step_ids": [
+        "p7-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -2389,6 +2622,69 @@
       "confidence": 0.85,
       "target_maamar_id": "miketz-5673-04",
       "target_seg_index": 3
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5673-04-s06-478",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 478,
+        "char_end": 482,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 4:19",
+      "target_maamar_id": "miketz-5673-04",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.4.17-24",
+      "target_excerpt_he": "והנה ענין התגלות כבוד ה' זהו תכלית הנרצה מכל הבריאה שיהי' התגלות כבוד ה' למטה בעוה\"ז הגשמי, והאבות הקדושים התחילו להוריד השכינה למטה, ואברהם אע\"ה הקריא שמו של הקב\"ה בפי כל ברי', בא יצחק",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "גמר עבודת האבות במלכות משיח בן דוד כהא אחרונה שבמרכבה",
+      "target_summary_he": "גמר עבודת האבות במלכות משיח בן דוד כהא אחרונה שבמרכבה"
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5673-04-s07-494",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 494,
+        "char_end": 498,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 4:22",
+      "target_maamar_id": "miketz-5673-04",
+      "target_seg_index": 6,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ו׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.4.17-24",
+      "target_excerpt_he": "והנה באשר ידעו שכל ענינם הוא פועל דמיוני על העתיד, ולעתיד הבינו שתכלית הנרצה הוא התגלות ה' כנ\"ל ע\"י משיח ב\"ד, ע\"כ הי' הדבר נדון בקרבם כי אם יוסף יהי' מלך והוא פועל דמיוני על עתיד, בודאי",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "רצון השבטים להטות פועל חלום יוסף ממלוכה לממשלה תחת יהודה",
+      "target_summary_he": "רצון השבטים להטות פועל חלום יוסף ממלוכה לממשלה תחת יהודה"
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5673-04-s08-0",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 4:22",
+      "target_maamar_id": "miketz-5673-04",
+      "target_seg_index": 6,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ו׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.4.17-24",
+      "target_excerpt_he": "והנה באשר ידעו שכל ענינם הוא פועל דמיוני על העתיד, ולעתיד הבינו שתכלית הנרצה הוא התגלות ה' כנ\"ל ע\"י משיח ב\"ד, ע\"כ הי' הדבר נדון בקרבם כי אם יוסף יהי' מלך והוא פועל דמיוני על עתיד, בודאי",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "רצון השבטים להטות פועל חלום יוסף ממלוכה לממשלה תחת יהודה",
+      "target_summary_he": "רצון השבטים להטות פועל חלום יוסף ממלוכה לממשלה תחת יהודה"
     }
   ]
 }

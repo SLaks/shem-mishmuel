@@ -179,7 +179,19 @@
             "yesod": 0.024,
             "tirutz": 0.0197,
             "avodah": 0.0107
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5678-02-01",
+            "par-vayeshev-5678-02-03"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s20-01",
+            "cit-vayeshev-5678-01-s20-02",
+            "cit-vayeshev-5678-01-s20-03"
+          ],
+          "sugya_dossier_ids": [
+            "dos-6624613995"
+          ]
         }
       ]
     },
@@ -361,7 +373,15 @@
             "tirutz": 0.0248,
             "avodah": 0.0058
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-vayeshev-5678-02-02"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s21-01",
+            "cit-vayeshev-5678-01-s21-02",
+            "cit-vayeshev-5678-01-s21-04"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -393,7 +413,23 @@
             "tirutz": 0.1008,
             "avodah": 0.0122
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s21-07",
+            "cit-vayeshev-5678-01-s21-08",
+            "cit-vayeshev-5678-01-s21-09"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5678-02-s02-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "צדיק יסוד עולם",
+          "explanation_he": "מדת היסוד (בחינת יוסף הצדיק) המקשרת בין המדות העליונות לכנסת ישראל וממשיכה שפע וברכה.",
+          "root_ref": "Zohar 1:180a",
+          "root_display_he": "זוהר ח״א ק״פ ע״א",
+          "musag_id": "yesod"
         }
       ]
     },
@@ -566,7 +602,37 @@
             ],
             "checksum_3cons": "ויל"
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s22-01",
+            "cit-vayeshev-5678-01-s22-02",
+            "cit-vayeshev-5678-01-s22-03",
+            "cit-vayeshev-5678-01-s22-04",
+            "cit-iv-vayeshev-5678-02-s03-01",
+            "cit-vayeshev-5678-01-s22-05",
+            "cit-vayeshev-5678-01-s22-06",
+            "cit-vayeshev-5678-01-s22-07"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5678-02-s03-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
+        },
+        {
+          "note_id": "bn-vayeshev-5678-02-s03-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (גאולה)",
+          "explanation_he": "יציאה ממיצר, שעבוד והסתר אל חירות רוחנית וגילוי אמת — הן ברמה האישית בכל יום והן ברמה הלאומית-היסטורית.",
+          "root_ref": "Psalms 69:19",
+          "root_display_he": "תהלים סט, יט",
+          "musag_id": "geulah"
         }
       ]
     },
@@ -656,7 +722,23 @@
             "tirutz": 0.8998,
             "avodah": 0.0416
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s23-01",
+            "cit-iv-vayeshev-5678-02-s04-01",
+            "cit-vayeshev-5678-01-s23-02"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5678-02-s04-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "צדיק יסוד עולם",
+          "explanation_he": "מדת היסוד (בחינת יוסף הצדיק) המקשרת בין המדות העליונות לכנסת ישראל וממשיכה שפע וברכה.",
+          "root_ref": "Zohar 1:180a",
+          "root_display_he": "זוהר ח״א ק״פ ע״א",
+          "musag_id": "yesod"
         }
       ]
     },
@@ -804,7 +886,14 @@
               2
             ],
             "checksum_3cons": "והנ"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5678-01-s24-02",
+            "cit-cue-vayeshev-5678-02-s05-315",
+            "cit-vc-vayeshev-5678-02-s05-01",
+            "cit-vag-vayeshev-5678-01-24-076",
+            "cit-mem-vayeshev-5678-02-s05-02"
+          ]
         }
       ]
     }
@@ -2371,7 +2460,16 @@
       "source_license_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_37.3.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_37.3.2",
-      "one_line_note_he": "המהר״ל בגור אריה מדייק מלשון ועשה לו כתונת פסים שהוא עשה לו צרותיו, כלומר שנהג יעקב שלא כדין בהעדפת יוסף על אחיו וגרם לקנאה ולצרות."
+      "one_line_note_he": "המהר״ל בגור אריה מדייק מלשון ועשה לו כתונת פסים שהוא עשה לו צרותיו, כלומר שנהג יעקב שלא כדין בהעדפת יוסף על אחיו וגרם לקנאה ולצרות.",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "maharal_shelah_ramchal",
+      "shared_kushya_he": "כיצד משמע בדברי רש״י והמדרש שעצם עשיית כתונת הפסים היתה הסיבה לכל פרטי ארבע צרותיו של יוסף?",
+      "divergent_terutz_he": "המהר״ל בגור אריה מדייק מלשון ועשה לו כתונת פסים שהוא עשה לו צרותיו, כלומר שנהג יעקב שלא כדין בהעדפת יוסף על אחיו וגרם לקנאה ולצרות.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-6624613995"
     },
     {
       "parallel_id": "par-vayeshev-5678-02-02",
@@ -2409,7 +2507,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_5.11-15",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_5.11-15",
-      "guiding_question_he": "כיצד מוארת משמעות כתונת הפסים ומדת יוסף כשבת בין היותו ממוצע מאחד בפרשת וישב תרע\"ה לבין הצורך במירוק מאמרנו?"
+      "guiding_question_he": "כיצד מוארת משמעות כתונת הפסים ומדת יוסף כשבת בין היותו ממוצע מאחד בפרשת וישב תרע\"ה לבין הצורך במירוק מאמרנו?",
+      "scope": "maamar",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5678-02-03",
@@ -2445,7 +2550,14 @@
       "source_license_url": "https://www.sefaria.org/Radak_on_Genesis_37.3.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Radak_on_Genesis_37.3.2",
-      "one_line_note_he": "עיין ברד״ק בראשית לז ג המפרש פסים כפסי צבעים שונים ככלי מילת ומקשר לפס ידה בדניאל."
+      "one_line_note_he": "עיין ברד״ק בראשית לז ג המפרש פסים כפסי צבעים שונים ככלי מילת ומקשר לפס ידה בדניאל.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-6624613995"
     }
   ],
   "theme_memberships": [
@@ -2453,6 +2565,82 @@
       "theme_id": "maasar-yosef-yesod",
       "centrality": "core",
       "distinctive_contribution_he": "סוד כתונת הפסים ביוסף כהקבלה לארבע גלויות ולבגדי לבן בשבת"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5678-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "ועשה לו כתונת פסים, וברש\"י",
+      "title_he": "קושית רש״י כיצד כתונת הפסים גרמה לפרטי ארבע צרות יוסף",
+      "synthesis_he": "רש\"י על בראשית ל״ז:ג׳:ב׳: קושית רש״י כיצד כתונת הפסים גרמה לפרטי ארבע צרות יוסף · גור אריה: המפרש מטעים שהדרשה על שם צרותיו עולה מיתור הלשון ועשה לו המלמד שלא ישנה בנו · רד\"ק על בראשית ל״ז:ג׳:ב׳: עיין ברד״ק בראשית לז ג המפרש פסים כפסי צבעים שונים ככלי מילת ומקשר לפס ידה בדניאל.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "רש\"י על בראשית ל״ז:ג׳:ב׳",
+          "sefaria_ref": "Rashi on Genesis 37:3:2",
+          "source_url": "https://www.sefaria.org/Rashi_on_Genesis_37.3.2",
+          "excerpt_he": "פסים. לְשׁוֹן כְּלִי מֵילָת, כְּמוֹ כַּרְפַּס וּתְכֵלֶת, וּכְמוֹ כְּתֹנֶת הַפַּסִּים דְּתָמָר וְאַמְנוֹן, וּמִ\"אַ עַ\"שֵׁ צָרוֹתָיו, שֶׁנִּמְכַּר",
+          "note_he": "קושית רש״י כיצד כתונת הפסים גרמה לפרטי ארבע צרות יוסף"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "גור אריה",
+          "sefaria_ref": "Gur Aryeh on Bereishit 37:3:2",
+          "excerpt_he": "על שם צרותיו. דאם לא כן למה הוצרך למכתב מה שעשה לו, ולא הוי למכתב רק \"וישראל אהב את יוסף מכל אחיו\", אלא בא לומר לך בשביל שהיה מוסיף לו את",
+          "note_he": "המפרש מטעים שהדרשה על שם צרותיו עולה מיתור הלשון ועשה לו המלמד שלא ישנה בנו"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "רד\"ק על בראשית ל״ז:ג׳:ב׳",
+          "sefaria_ref": "Radak on Genesis 37:3:2",
+          "source_url": "https://www.sefaria.org/Radak_on_Genesis_37.3.2",
+          "excerpt_he": "פַּסִּים. מֵעִנְיַן ״פַּס יְדֵהּ״ (דניאל ה:ה), וְהָיְתָה הַכְּתֹנֶת עֲשׂוּיָה פַּס אֶחָד מִצֶּבַע אֶחָד וּפַס אֶחָד מִצֶּבַע אַחֵר, כְּמוֹ כְּלֵי מִילָת",
+          "note_he": "עיין ברד״ק בראשית לז ג המפרש פסים כפסי צבעים שונים ככלי מילת ומקשר לפס ידה בדניאל."
+        }
+      ],
+      "sugya_dossier_id": "dos-6624613995",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת וישב תרע\"ב אות א׳"
+    },
+    {
+      "thread_id": "thr-vayeshev-5678-02-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "ונראה לפרש דהנה בתרגום ירושלמי",
+      "title_he": "מדרגת יוסף ככולל האורות וישראל והצורך במירוק של ארבע צרות",
+      "synthesis_he": "ילקוט שמעוני על התורה קמ״א:ד׳: מדרגת יוסף ככולל האורות וישראל והצורך במירוק של ארבע צרות · מתנות כהונה: מביא את הראיה שתיבת איש רומזת למלאכים מן הפסוק והאיש גבריאל ומפנה לרמבן · שם משמואל, וישב תרע\"ה: בפרשת וישב פרק ה מבאר השם משמואל שיעקב עשה את כתונת הפסים ליוסף כדי לסמן שהוא הממוצע המדביק את",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "ילקוט שמעוני על התורה קמ״א:ד׳",
+          "sefaria_ref": "Yalkut Shimoni on Torah 141:4",
+          "source_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_141.4",
+          "excerpt_he": "(בראשית לז טו-יז) וַיִּמְצָאֵהוּ אִישׁ. שְׁלֹשָׁה מַלְאָכִים נִזְדַּמְּנוּ לוֹ \"וַיִּמְצָאֵהוּ אִישׁ\", \"וַיִּשְׁאָלֵהוּ הָאִישׁ\", \"וַיֹּאמֶר הָאִישׁ\".",
+          "note_he": "מדרגת יוסף ככולל האורות וישראל והצורך במירוק של ארבע צרות"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מתנות כהונה",
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 84:14:1",
+          "excerpt_he": "ג' מלכים כו'. איש דרש לשון מלאכים כדאיתא בפרקי ר\"א וימצאהו איש זה גבריאל המלאך שנאמר והאיש גבריאל אשר מועף ביעף ועיין ברמב\"ן:",
+          "note_he": "מביא את הראיה שתיבת איש רומזת למלאכים מן הפסוק והאיש גבריאל ומפנה לרמבן"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "שם משמואל, וישב תרע\"ה",
+          "sefaria_ref": "Shem MiShmuel, Vayeshev 5:11-15",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayeshev_5.11-15",
+          "excerpt_he": "...ויש לומר דהא דיעקאע\"ה עשה ליוסף כתונת פסים הי' מורה שיוסף הי' הממוצע בין יעקב להשבטים כידוע ליודעים שהשבטים בכנסת ישראל ודיבוקם ביעקב הוא באמצעות צדיק",
+          "note_he": "בפרשת וישב פרק ה מבאר השם משמואל שיעקב עשה את כתונת הפסים ליוסף כדי לסמן שהוא הממוצע המדביק את השבטים ליעקב כמו שבת הממוצעת בין העולם הזה לעולם הבא. כאן הוא משלים את הצד"
+        }
+      ]
     }
   ]
 }

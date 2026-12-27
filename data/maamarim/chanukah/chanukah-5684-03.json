@@ -150,13 +150,23 @@
             "checksum_3cons": "כתי"
           },
           "role_marginals": {
-            "opening": 0.7227,
-            "kushya": 0.1241,
-            "mashal": 0.0429,
-            "yesod": 0.0476,
-            "tirutz": 0.0353,
-            "avodah": 0.0273
-          }
+            "opening": 0.7095,
+            "kushya": 0.1304,
+            "mashal": 0.045,
+            "yesod": 0.0498,
+            "tirutz": 0.037,
+            "avodah": 0.0282
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5684-03-04"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5684-01-s11-01",
+            "cit-chanukah-5684-01-s11-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-chanukah-5684-03-s01-198"
+          ]
         }
       ]
     },
@@ -233,13 +243,19 @@
             "checksum_3cons": "ונר"
           },
           "role_marginals": {
-            "opening": 0.1868,
-            "kushya": 0.4194,
-            "mashal": 0.0632,
-            "yesod": 0.2654,
-            "tirutz": 0.0455,
-            "avodah": 0.0197
-          }
+            "opening": 0.117,
+            "kushya": 0.4554,
+            "mashal": 0.0687,
+            "yesod": 0.2882,
+            "tirutz": 0.0494,
+            "avodah": 0.0214
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5684-01-01"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5684-01-s12-01"
+          ]
         }
       ]
     },
@@ -292,13 +308,16 @@
             "checksum_3cons": "ונר"
           },
           "role_marginals": {
-            "opening": 0.0116,
-            "kushya": 0.4889,
-            "mashal": 0.1506,
-            "yesod": 0.2367,
-            "tirutz": 0.0836,
-            "avodah": 0.0285
-          }
+            "opening": 0.0106,
+            "kushya": 0.4668,
+            "mashal": 0.1559,
+            "yesod": 0.2463,
+            "tirutz": 0.0899,
+            "avodah": 0.0306
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5684-01-s13-01"
+          ]
         }
       ]
     },
@@ -379,11 +398,11 @@
           },
           "role_marginals": {
             "opening": 0.0029,
-            "kushya": 0.1776,
-            "mashal": 0.1676,
-            "yesod": 0.5913,
-            "tirutz": 0.0422,
-            "avodah": 0.0184
+            "kushya": 0.1777,
+            "mashal": 0.1672,
+            "yesod": 0.59,
+            "tirutz": 0.0429,
+            "avodah": 0.0192
           },
           "hinge_span": {
             "word_range": [
@@ -392,7 +411,12 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5684-01-s14-01",
+            "cit-chanukah-5684-01-s14-02",
+            "cit-chanukah-5684-01-s14-03"
+          ]
         }
       ]
     },
@@ -470,11 +494,20 @@
             "opening": 0.0054,
             "kushya": 0.0618,
             "mashal": 0.1113,
-            "yesod": 0.5919,
-            "tirutz": 0.1953,
-            "avodah": 0.0343
+            "yesod": 0.5918,
+            "tirutz": 0.1952,
+            "avodah": 0.0344
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5684-03-02"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5684-01-s15-01",
+            "cit-chanukah-5684-01-s15-02",
+            "cit-chanukah-5684-01-s15-03",
+            "cit-mem-chanukah-5684-03-s05-01"
+          ]
         }
       ]
     },
@@ -605,7 +638,18 @@
             "tirutz": 0.2535,
             "avodah": 0.0631
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5684-03-03",
+            "par-chanukah-5684-03-05"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5684-01-s16-01",
+            "cit-chanukah-5684-01-s16-04",
+            "cit-chanukah-5684-01-s16-05",
+            "cit-chanukah-5684-01-s16-06",
+            "cit-chanukah-5684-01-s16-07"
+          ]
         }
       ]
     },
@@ -713,11 +757,14 @@
             "opening": 0.001,
             "kushya": 0.0308,
             "mashal": 0.0669,
-            "yesod": 0.2772,
+            "yesod": 0.2771,
             "tirutz": 0.5761,
             "avodah": 0.0481
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5684-01-s17-01"
+          ]
         }
       ]
     },
@@ -826,7 +873,23 @@
             "tirutz": 0.7762,
             "avodah": 0.1679
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5684-01-s18-01",
+            "cit-chanukah-5684-01-s18-02",
+            "cit-mem-chanukah-5684-03-s08-01"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5684-03-s08-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
         }
       ]
     },
@@ -952,11 +1015,17 @@
           "role_marginals": {
             "opening": 0.0009,
             "kushya": 0.0156,
-            "mashal": 0.0139,
-            "yesod": 0.0245,
+            "mashal": 0.0138,
+            "yesod": 0.0244,
             "tirutz": 0.1718,
-            "avodah": 0.7733
-          }
+            "avodah": 0.7734
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5684-01-s19-03"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5684-03-s09-0"
+          ]
         },
         {
           "step_id": "p9-m2",
@@ -994,7 +1063,28 @@
               64
             ],
             "checksum_3cons": "ויש"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5684-01-s19-02"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5684-03-s09-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "צדיק יסוד עולם",
+          "explanation_he": "מדת היסוד (בחינת יוסף הצדיק) המקשרת בין המדות העליונות לכנסת ישראל וממשיכה שפע וברכה.",
+          "root_ref": "Zohar 1:180a",
+          "root_display_he": "זוהר ח״א ק״פ ע״א",
+          "musag_id": "yesod"
+        },
+        {
+          "note_id": "bn-chanukah-5684-03-s09-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ז׳: נטילת מידת הקשת על ידי יוון כשישראל עוזבים מידה זו",
+          "target_seg_index": 7
         }
       ]
     }
@@ -1157,7 +1247,7 @@
       "source_license_url": "https://www.sefaria.org/Abarbanel_on_Ezekiel,_Introduction_23",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Abarbanel_on_Ezekiel,_Introduction_23",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5684-01-s13-01",
@@ -1297,7 +1387,8 @@
           34,
           59
         ]
-      ]
+      ],
+      "ellipsis_tail_he": "אמר הקב\"ה חייך אפי' בשעת הקלקלה הן שוחטין, שנ' וישחטו שעיר עזים (בראשית לז לא). ר' שמעון אומר כך אמר תולין בניך"
     },
     {
       "citation_id": "cit-chanukah-5684-01-s14-02",
@@ -1353,7 +1444,8 @@
           32
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "כַּאֲשֶׁר֙ יִ֣יטַב לָ֔ךְ וְעָשִֽׂיתָ־נָּ֥א עִמָּדִ֖י חָ֑סֶד וְהִזְכַּרְתַּ֙נִי֙ אֶל־פַּרְעֹ֔ה וְהוֹצֵאתַ֖נִי"
     },
     {
       "citation_id": "cit-chanukah-5684-01-s14-03",
@@ -2334,7 +2426,15 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_14.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_14.4",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "shared_kushya_he": "מדוע כינה הנביא זכריה את מלחמת החשמונאים ביוון דווקא בדימוי של דריכת קשת וחרב גיבור?",
+      "divergent_terutz_he": "הן ה'שפת אמת' והן ה'שם משמואל' מחברים את נבואת זכריה (\"כי דרכתי לי יהודה קשת... על בניך יוון\") עם ברכת יעקב ליוסף \"בחרבי ובקשתי\" ועומדים על",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5684-03-02",
@@ -2372,7 +2472,15 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_45",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_45",
-      "guiding_question_he": "כיצד מעמיק מאמרנו את משל הקשת של היוונים המבואר במאמר חנוכה תרע\"ח על שליחת חיצי טומאתם אל תוך ההיכל?"
+      "guiding_question_he": "כיצד מעמיק מאמרנו את משל הקשת של היוונים המבואר במאמר חנוכה תרע\"ח על שליחת חיצי טומאתם אל תוך ההיכל?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "wwi_refugee_lodz",
+      "self_ref_id": "sref-chanukah-5684-03-s01-198",
+      "blueprint_step_ids": [
+        "p5-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5684-03-03",
@@ -2408,7 +2516,13 @@
       "source_license_url": "https://www.sefaria.org/Be'er_HaGolah,_Well_1_4.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Be'er_HaGolah,_Well_1_4.2",
-      "guiding_question_he": "כיצד מאיר הסבר המהר\"ל בבאר הגולה על הזכות לנשיאת פנים מתוך הנהגה לפנים משורת הדין את תוכחת מלאכי על נושאים פנים בתורה?"
+      "guiding_question_he": "כיצד מאיר הסבר המהר\"ל בבאר הגולה על הזכות לנשיאת פנים מתוך הנהגה לפנים משורת הדין את תוכחת מלאכי על נושאים פנים בתורה?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p6-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5684-03-04",
@@ -2444,7 +2558,13 @@
       "source_license_url": "https://www.sefaria.org/Midrash_Sekhel_Tov,_Bereshit_28.9.23",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Midrash_Sekhel_Tov,_Bereshit_28.9.23",
-      "one_line_note_he": "ראו במדרש שכל טוב המחבר את שתי נבואות הקשת של חנה וזכריה לעימות מול מלכות יוון."
+      "one_line_note_he": "ראו במדרש שכל טוב המחבר את שתי נבואות הקשת של חנה וזכריה לעימות מול מלכות יוון.",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "chazal_piyyut_midrash",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5684-03-05",
@@ -2481,7 +2601,13 @@
       "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Pesach_50.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Pesach_50.1",
-      "one_line_note_he": "ראו בפרי צדיק המבאר בשם המהרש\"א את עקרון מידה כנגד מדה שבין דקדוק באכילה לנשיאת פנים."
+      "one_line_note_he": "ראו בפרי צדיק המבאר בשם המהרש\"א את עקרון מידה כנגד מדה שבין דקדוק באכילה לנשיאת פנים.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p6-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -2503,6 +2629,27 @@
       "confidence": 0.98,
       "target_maamar_id": "chanukah-5678-03",
       "target_seg_index": 2
+    },
+    {
+      "self_ref_id": "sref-knal-chanukah-5684-03-s09-0",
+      "seg_index": 9,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 80:17",
+      "target_maamar_id": "chanukah-5684-03",
+      "target_seg_index": 7,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ז׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.80.11-19",
+      "target_excerpt_he": "והנה תמול הגדנו פי' כ\"ק אבי אדמו\"ר זצללה\"ה במדרש מגילת אסתר תנו ימים כנגד ימים, שמחמת חטא ישראל במנוחת שבת לקחו אומה\"ע המנוחה עכת\"ד, כן נמי יש לומר שמחמת שלא שמרו ישראל מדתם מדת הקשת",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.62,
+      "target_step_he": "נטילת מידת הקשת על ידי יוון כשישראל עוזבים מידה זו",
+      "target_summary_he": "נטילת מידת הקשת על ידי יוון כשישראל עוזבים מידה זו"
     }
   ],
   "correspondences": [
@@ -2520,6 +2667,36 @@
           "source_he": "מעלת יוסף בקידוש במותר בביקורת אחיו ובחטא כי אם זכרתני",
           "target_he": "היוונים כקשת בתפילת חנה וכניסתם למרחוק אל פנימיות ההיכל",
           "seg_index": 4
+        }
+      ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5684-03-s06",
+      "seg_index": 6,
+      "blueprint_step_id": "p6-m1",
+      "dibur_hamatchil_he": "והנה הכל תמהו מה חטא",
+      "title_he": "חטא ישראל בשליטת יוון כהתרשלות בקידוש במותר ובנשיאת פנים בתורה",
+      "synthesis_he": "באר הגולה ד׳:ב׳: בבאר הגולה ד ב מבאר המהר\"ל את סוגיית הגמרא בברכות בדבר נשיאת פנים לישראל: דווקא משום שישראל · פרי צדיק, פסח נ׳:א׳: ראו בפרי צדיק המבאר בשם המהרש\"א את עקרון מידה כנגד מדה שבין דקדוק באכילה לנשיאת פנים.",
+      "steps": [
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "באר הגולה ד׳:ב׳",
+          "sefaria_ref": "Be'er HaGolah, Well 1 4:2",
+          "source_url": "https://www.sefaria.org/Be%27er_HaGolah%2C_Well_1_4.2",
+          "excerpt_he": "ובפרק מי שמתו* (ברכות כ:) דרש רבי עוירא, זמנין אמר לה משמיה דרב אסי, אמרו מלאכי השרת לפני הקב\"ה, כתיב בתורתך (דברים י, יז) \"אשר לא ישא פנים\", והלא אתה נושא",
+          "note_he": "בבאר הגולה ד ב מבאר המהר\"ל את סוגיית הגמרא בברכות בדבר נשיאת פנים לישראל: דווקא משום שישראל מדקדקים על עצמם עד כזית ועד כביצה ונוהגים לפנים משורת הדין בדביקותם בהשם, ראוי"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "פרי צדיק, פסח נ׳:א׳",
+          "sefaria_ref": "Peri Tzadik, Pesach 50:1",
+          "source_url": "https://www.sefaria.org/Peri_Tzadik%2C_Pesach_50.1",
+          "excerpt_he": "...אביונים לאכילת מצה הלוא על אכילת מצה מברכין אקב\"ו וגם כל הז' ימים שהוא רשות כבר אמרנו (ונת' מא' טז) שהוא מצוה רק מצוה לגבי חובה רשות קר' לי' ומה זה",
+          "note_he": "ראו בפרי צדיק המבאר בשם המהרש\"א את עקרון מידה כנגד מדה שבין דקדוק באכילה לנשיאת פנים."
         }
       ]
     }

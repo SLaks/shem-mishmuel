@@ -266,7 +266,17 @@
             "yesod": 0.023,
             "tirutz": 0.0213,
             "avodah": 0.0098
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vaeschanan-5679-03-02",
+            "par-vaeschanan-5679-03-04"
+          ],
+          "linked_citation_ids": [
+            "cit-vaeschanan-5679-03-01"
+          ],
+          "sugya_dossier_ids": [
+            "dos-cc996fc2e8"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -297,7 +307,10 @@
             "yesod": 0.2286,
             "tirutz": 0.0553,
             "avodah": 0.0097
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-vaeschanan-5679-03-s01-01"
+          ]
         }
       ]
     },
@@ -400,7 +413,14 @@
             "tirutz": 0.3689,
             "avodah": 0.0179
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_parallel_ids": [
+            "par-vaeschanan-5679-03-01"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-vaeschanan-5679-03-s02-01",
+            "cit-vaeschanan-5679-03-07"
+          ]
         }
       ]
     },
@@ -496,7 +516,16 @@
             ],
             "checksum_3cons": "ונר"
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-vaeschanan-5679-03-03",
+            "par-vaeschanan-5679-03-05"
+          ],
+          "linked_citation_ids": [
+            "cit-vaeschanan-5679-03-03",
+            "cit-mem-vaeschanan-5679-03-s03-01",
+            "cit-vaeschanan-5679-03-02"
+          ]
         }
       ]
     },
@@ -581,7 +610,10 @@
             "tirutz": 0.6765,
             "avodah": 0.2351
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vaeschanan-5679-03-04"
+          ]
         }
       ]
     }
@@ -646,7 +678,8 @@
           0,
           81
         ]
-      ]
+      ],
+      "ellipsis_tail_he": "כִּ֥י נִרְצָ֖ה עֲוֺנָ֑הּ כִּ֤י לָֽקְחָה֙ מִיַּ֣ד יְהֹוָ֔ה כִּפְלַ֖יִם בְּכׇל־חַטֹּאתֶֽיהָ׃ {ס}"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5679-03-s01-01",
@@ -707,7 +740,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "אחדות ישראל כאגודה אחת",
           "one_line_note_he": "מדרש תנאים מבאר שיחד שבטי ישראל מלמד שעליהם להיות מאוחדים כאגודה אחת להשראת השכינה",
-          "excerpt_he": "יחד שבטי ישראל שתהו עשויים אגודה אחת ולא עשויים אגודות אגודות:"
+          "excerpt_he": "יחד שבטי ישראל שתהו עשויים אגודה אחת ולא עשויים אגודות אגודות:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Hadar Zekenim on Torah, Deuteronomy 33:5:1",
@@ -716,7 +750,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "ייחוד מלכות השם באסיפת ישראל לחוקיו",
           "one_line_note_he": "הדר זקנים מפרש שכאשר התאספו ישראל יחד וקיבלו חוקיו ייחד השם מלכותו עליהם",
-          "excerpt_he": "ויהי בישורון מלך בהתאסף. כשנתאספו יחד וקבלו חוקיו אז ייחד תחלה מלכותו עליהם. יעקב נקרא ישורון. כי מיעקב עד שמלך דוד יש ישור\"ון שנה וזהו בישורון מלך:"
+          "excerpt_he": "ויהי בישורון מלך בהתאסף. כשנתאספו יחד וקבלו חוקיו אז ייחד תחלה מלכותו עליהם. יעקב נקרא ישורון. כי מיעקב עד שמלך דוד יש ישור\"ון שנה וזהו בישורון מלך:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Rosh on Torah, Deuteronomy 33:5:1",
@@ -725,7 +760,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "השראת מלכות השם מתוך אחדות ישראל",
           "one_line_note_he": "רבנו אשר מבאר שמלכות השם שורה על ישראל דווקא בשעה שהם מאוחדים באחווה ובשלום",
-          "excerpt_he": "ויהי בישורון מלך. כלומר כשישראל יהיו ביחד באחוה ובריעות אז הקב\"ה מלך עליהם אבל בשעת המחלוקת כביכול הם עושים כמי שאין הקב\"ה מלך עליהם:"
+          "excerpt_he": "ויהי בישורון מלך. כלומר כשישראל יהיו ביחד באחוה ובריעות אז הקב\"ה מלך עליהם אבל בשעת המחלוקת כביכול הם עושים כמי שאין הקב\"ה מלך עליהם:",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -846,7 +882,8 @@
       "source_license_url": "https://www.sefaria.org/Sifrei_Devarim_346.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sifrei_Devarim_346.2",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "פֵּרְשׁוּ סְפִינוֹת – אֵין פַּלְטְרִין קַיָּמִים"
     },
     {
       "citation_id": "cit-vaeschanan-5679-03-03",
@@ -914,11 +951,13 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "שליחות אליהו קודם יום המשפט",
           "one_line_note_he": "הרד״ק מבאר שהשם ישיב את נשמת אליהו לגוף וישלחנו לטובת ישראל לפני יום המשפט",
-          "excerpt_he": "הנה אנכי שולח לכם. אע\"פ שאני מזהירכם על תורת משה בכל דור ודור אעפ\"כ לטובתכם אשלח לכם את אליהו הנביא והטעם שישיב נשמתו שעלתה לשמים אל גוף נברא כגופו הראשון כי גופו הראשון שב אל הארץ בעלותו כל יסוד אל יסודו ואחר שיחיה אותו בגוף ישלחנו לישראל לפני יום המשפט והוא יום השם הגדול והנורא והוא יזהיר האבות והבנים יחדיו לשוב בכל"
+          "excerpt_he": "הנה אנכי שולח לכם. אע\"פ שאני מזהירכם על תורת משה בכל דור ודור אעפ\"כ לטובתכם אשלח לכם את אליהו הנביא והטעם שישיב נשמתו שעלתה לשמים אל גוף נברא כגופו הראשון כי גופו הראשון שב אל הארץ בעלותו כל יסוד אל יסודו ואחר שיחיה אותו בגוף ישלחנו לישראל לפני יום המשפט והוא יום השם הגדול והנורא והוא יזהיר האבות והבנים יחדיו לשוב בכל",
+          "stance": "expands"
         }
       ],
       "angle_label_he": "התחלת הגאולה באחדות הלבבות ופתיחת היכל אהבה למעלה מן הטעם",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "לִפְנֵ֗י בּ֚וֹא י֣וֹם יְהֹוָ֔ה הַגָּד֖וֹל וְהַנּוֹרָֽא׃"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5679-03-s03-01",
@@ -979,7 +1018,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "השבת לב אבות ובנים בגאולה",
           "one_line_note_he": "המצודת דוד מבאר שאליהו ישיב לב האבות והבנים אל ה בזמן הגאולה ותחיית המתים",
-          "excerpt_he": "והשיב. הוא ישיב לב האבות למקום ע״י הבנים וכו׳ כי תה״מ יהיה על ידו וכמ״ש רז״ל וכשיחיו בני האבות אשר הם חיים וקיימים בזמן ההוא אז הבנים ההם אשר יעמדו בתחיה יספרו לאבותם אמתת גמול הנפשי ועי״ז ישיבם הנביא אל ה׳ וכן ישיב לה הבנים ע״י אבותם העומדים בתחיה כי הם יספרו לבניהם אמתת הגמול ובזה ישיב אותם לה׳ או ר״ל שישיב האבות עם"
+          "excerpt_he": "והשיב. הוא ישיב לב האבות למקום ע״י הבנים וכו׳ כי תה״מ יהיה על ידו וכמ״ש רז״ל וכשיחיו בני האבות אשר הם חיים וקיימים בזמן ההוא אז הבנים ההם אשר יעמדו בתחיה יספרו לאבותם אמתת גמול הנפשי ועי״ז ישיבם הנביא אל ה׳ וכן ישיב לה הבנים ע״י אבותם העומדים בתחיה כי הם יספרו לבניהם אמתת הגמול ובזה ישיב אותם לה׳ או ר״ל שישיב האבות עם",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Metzudat David on Malachi 3:24:2",
@@ -988,7 +1028,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "שליחות אליהו להכנת לבבות ישראל לגאולה",
           "one_line_note_he": "מצודת דוד מפרש שאליהו נשלח תחילה להשיב את ישראל כדי שיהיו ראויים לגאולה",
-          "excerpt_he": "פן אבוא. ר״ל לזה אשלח את אליהו לפני בוא יום ה׳ כי פן כשאבוא אני ביום ההוא לשלם גמול ועדיין לא שבו אכה את כל יושבי הארץ בחרם ואבדון לכן אשלח מקודם את אליהו להשיב אותם אלי להיות נכונים לקבל הגמול הטוב:"
+          "excerpt_he": "פן אבוא. ר״ל לזה אשלח את אליהו לפני בוא יום ה׳ כי פן כשאבוא אני ביום ההוא לשלם גמול ועדיין לא שבו אכה את כל יושבי הארץ בחרם ואבדון לכן אשלח מקודם את אליהו להשיב אותם אלי להיות נכונים לקבל הגמול הטוב:",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor",
@@ -1064,7 +1105,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "איחוד ישראל לגוי אחד בגאולה",
           "one_line_note_he": "מצודת דוד מבאר שבאחרית הימים יתאחדו יהודה ועשרת השבטים ולא יהיו חלוקים עוד",
-          "excerpt_he": "לגוי אחד בארץ. כשיהיו בארץ וחוזר ומפרש בהרי ישראל שם אעשם לגוי אחד ולא יהיו עוד חלוקים לשנים להיות יהודה עם לבד ועשרת השבטים עם לבד:"
+          "excerpt_he": "לגוי אחד בארץ. כשיהיו בארץ וחוזר ומפרש בהרי ישראל שם אעשם לגוי אחד ולא יהיו עוד חלוקים לשנים להיות יהודה עם לבד ועשרת השבטים עם לבד:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Malbim on Ezekiel 37:22:1",
@@ -1073,7 +1115,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "איחוד ישראל לגוי אחד בגאולה",
           "one_line_note_he": "המלבים מבאר שבגאולה יתבטל הפירוד בין השבטים ויתאחדו ישראל לגוי אחד בעבודת השם",
-          "excerpt_he": "ועשיתי אותם בעת שהיו בארץ יהיו גוי אחד, ויהיה מלך אחד על כולם שתחלה ימלוך משיח בן יוסף על כולם, כמ\"ש ונתתי אותם עליו את עץ יהודה, ולא יהיו עוד כי תחלה היו לשני גוים ע\"י שעשרת השבטים עבדו עכו\"ם ועזבו את מקדש ה', זה לא יהיה עוד כי כולם יעבדו את ה' וגם תחלה היו לשני ממלכות ע\"י חילוק המלכות בין בימי איש בושת בין בימי ירבעם"
+          "excerpt_he": "ועשיתי אותם בעת שהיו בארץ יהיו גוי אחד, ויהיה מלך אחד על כולם שתחלה ימלוך משיח בן יוסף על כולם, כמ\"ש ונתתי אותם עליו את עץ יהודה, ולא יהיו עוד כי תחלה היו לשני גוים ע\"י שעשרת השבטים עבדו עכו\"ם ועזבו את מקדש ה', זה לא יהיה עוד כי כולם יעבדו את ה' וגם תחלה היו לשני ממלכות ע\"י חילוק המלכות בין בימי איש בושת בין בימי ירבעם",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -1176,7 +1219,14 @@
       "shared_anchors": [
         "Deuteronomy 33:5"
       ],
-      "guiding_question_he": "כיצד מבחין השפת אמת בין כוח האסיפה המביא להשראת השכינה לבין התקהלות של פירוד?"
+      "guiding_question_he": "כיצד מבחין השפת אמת בין כוח האסיפה המביא להשראת השכינה לבין התקהלות של פירוד?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Deuteronomy 33:5",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vaeschanan-5679-03-02",
@@ -1215,7 +1265,15 @@
       "shared_anchors": [
         "Ezekiel 37:22"
       ],
-      "one_line_note_he": "המשך חכמה מבאר שמנחה אינה באה בשותפין אלא בציבור, ולכן רק כשיתאחדו ישראל לגוי אחד ביחזקאל תערב מנחת יהודה וירושלים"
+      "one_line_note_he": "המשך חכמה מבאר שמנחה אינה באה בשותפין אלא בציבור, ולכן רק כשיתאחדו ישראל לגוי אחד ביחזקאל תערב מנחת יהודה וירושלים",
+      "scope": "segment",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Ezekiel 37:22",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-cc996fc2e8"
     },
     {
       "parallel_id": "par-vaeschanan-5679-03-03",
@@ -1255,7 +1313,14 @@
         "Malachi 3:23",
         "Malachi 3:24"
       ],
-      "one_line_note_he": "קביעת הרמב״ם שתפקיד אליהו לפני המשיח הוא ליישר את ישראל, להכין לבם ולשים שלום בעולם"
+      "one_line_note_he": "קביעת הרמב״ם שתפקיד אליהו לפני המשיח הוא ליישר את ישראל, להכין לבם ולשים שלום בעולם",
+      "scope": "source",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Malachi 3:23",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     },
     {
       "parallel_id": "par-vaeschanan-5679-03-04",
@@ -1295,7 +1360,15 @@
         "Deuteronomy 33",
         "Deuteronomy 33:5"
       ],
-      "one_line_note_he": "התאספות ראשי העם וקהילות הקודש לעבודת השם כעם אחד מגלה מלכות שמים ומקדשת את השם"
+      "one_line_note_he": "התאספות ראשי העם וקהילות הקודש לעבודת השם כעם אחד מגלה מלכות שמים ומקדשת את השם",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "canonical_source_ref": "Deuteronomy 33",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-cc996fc2e8"
     },
     {
       "parallel_id": "par-vaeschanan-5679-03-05",
@@ -1336,7 +1409,14 @@
         "Malachi 3:23",
         "Malachi 3:24"
       ],
-      "one_line_note_he": "התולדות יעקב יוסף תולה את עיכוב בניין הבית בהתנשאות איש על חברו עד שישיב אליהו את הלבבות"
+      "one_line_note_he": "התולדות יעקב יוסף תולה את עיכוב בניין הבית בהתנשאות איש על חברו עד שישיב אליהו את הלבבות",
+      "scope": "segment",
+      "rhetorical_stance": "oral_ur_source",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Malachi 3:23",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -1357,6 +1437,102 @@
           "target_he": "הרמב״ם בהלכות מלכים מבסס הלכתית את הפסוק במלאכי כשליחות של שלום והכנת הלבבות בתחילת ימות המשיח.",
           "seg_index": 3,
           "anchor_text_he": "והשיב לב אבות על בנים"
+        }
+      ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vaeschanan-5679-03-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "דברו על לב ירושלים וקראו",
+      "title_he": "קושיית השלמת המצוות ופתרונה באחדות ישראל לעומת פירוד הלבבות",
+      "synthesis_he": "דברים ל״ג:ה׳: ביאור חורבן שני הבתים מחמת פירוד הנשיאים והעם במשל הספינות · מדרש תנאים על דברים ל״ג:ה׳:ג׳: מדרש תנאים מבאר שיחד שבטי ישראל מלמד שעליהם להיות מאוחדים כאגודה אחת להשראת השכינה · שערי תשובה ג׳:קס״ח: התאספות ראשי העם וקהילות הקודש לעבודת השם כעם אחד מגלה מלכות שמים ומקדשת את השם · משך חכמה, הפטרת שבת הגדול ג׳: המשך חכמה מבאר שמנחה אינה באה בשותפין אלא בציבור, ולכן רק כשיתאחדו ישראל לגוי אחד ביחזקאל תערב",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "דברים ל״ג:ה׳",
+          "sefaria_ref": "Deuteronomy 33:5",
+          "source_url": "https://www.sefaria.org/Deuteronomy_33.5",
+          "excerpt_he": "וַיְהִ֥י בִישֻׁר֖וּן מֶ֑לֶךְ בְּהִתְאַסֵּף֙ רָ֣אשֵׁי עָ֔ם יַ֖חַד שִׁבְטֵ֥י יִשְׂרָאֵֽל׃",
+          "note_he": "ביאור חורבן שני הבתים מחמת פירוד הנשיאים והעם במשל הספינות"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מדרש תנאים על דברים ל״ג:ה׳:ג׳",
+          "sefaria_ref": "Midrash Tannaim on Deuteronomy 33:5:3",
+          "source_url": "https://www.sefaria.org/Midrash_Tannaim_on_Deuteronomy_33.5.3",
+          "excerpt_he": "יחד שבטי ישראל שתהו עשויים אגודה אחת ולא עשויים אגודות אגודות:",
+          "note_he": "מדרש תנאים מבאר שיחד שבטי ישראל מלמד שעליהם להיות מאוחדים כאגודה אחת להשראת השכינה"
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שערי תשובה ג׳:קס״ח",
+          "sefaria_ref": "Sha'arei Teshuvah 3:168",
+          "source_url": "https://www.sefaria.org/Sha%27arei_Teshuvah_3.168",
+          "excerpt_he": "...נִכְלָל בְּעָנְשֵׁי הַכִּתּוֹת שֶׁהִקְדַּמְנוּ. בְּהִתְאַסֵּף רָאשֵׁי עַם וּקְהִלּוֹת הַקֹּדֶשׁ לַעֲבֹד אֶת השי\"ת. וּמַסְכִּימִים הַסְכָּמוֹת לְהַעֲמִיד",
+          "note_he": "התאספות ראשי העם וקהילות הקודש לעבודת השם כעם אחד מגלה מלכות שמים ומקדשת את השם"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "משך חכמה, הפטרת שבת הגדול ג׳",
+          "sefaria_ref": "Meshekh Chokhmah, Haftarat Shabbat Hagadol 3",
+          "source_url": "https://www.sefaria.org/Meshekh_Chokhmah%2C_Haftarat_Shabbat_Hagadol_3",
+          "excerpt_he": "או יאמר, שמנחה אינה באה בשותפין רק בצבור, ולכך בזמן שהיו ישראל נחלקין לשתי ממלכות לא ערבה מנחת יהודה וירושלים, שהיו מקריבין בבמות והוי יהודה כשותפין, אולם",
+          "note_he": "המשך חכמה מבאר שמנחה אינה באה בשותפין אלא בציבור, ולכן רק כשיתאחדו ישראל לגוי אחד ביחזקאל תערב מנחת יהודה וירושלים"
+        }
+      ],
+      "sugya_dossier_id": "dos-cc996fc2e8",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת ואתחנן תר\"ע אות א׳"
+    },
+    {
+      "thread_id": "thr-vaeschanan-5679-03-s03",
+      "seg_index": 3,
+      "blueprint_step_id": "p3-m1",
+      "dibur_hamatchil_he": "ונראה לומר שזה עצמו תהי'",
+      "title_he": "התחלת הגאולה באחדות הלבבות ופתיחת היכל אהבה למעלה מן הטעם",
+      "synthesis_he": "מלאכי ג׳:כ״ג: התחלת הגאולה באחדות הלבבות ופתיחת היכל אהבה למעלה מן הטעם · רד\"ק על מלאכי ג׳:כ״ג:א׳: הרד״ק מבאר שהשם ישיב את נשמת אליהו לגוף וישלחנו לטובת ישראל לפני יום המשפט · רמב\"ם, הלכות מלכים ומלחמות י״ב:ב׳: קביעת הרמב״ם שתפקיד אליהו לפני המשיח הוא ליישר את ישראל, להכין לבם ולשים שלום בעולם · תולדות יעקב יוסף, בא קכ״ז: התולדות יעקב יוסף תולה את עיכוב בניין הבית בהתנשאות איש על חברו עד שישיב אליהו את הלבבות",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "מלאכי ג׳:כ״ג",
+          "sefaria_ref": "Malachi 3:23",
+          "source_url": "https://www.sefaria.org/Malachi_3.23",
+          "excerpt_he": "הִנֵּ֤ה אָנֹכִי֙ שֹׁלֵ֣חַ לָכֶ֔ם אֵ֖ת אֵלִיָּ֣ה הַנָּבִ֑יא לִפְנֵ֗י בּ֚וֹא י֣וֹם יְהֹוָ֔ה הַגָּד֖וֹל וְהַנּוֹרָֽא׃",
+          "note_he": "התחלת הגאולה באחדות הלבבות ופתיחת היכל אהבה למעלה מן הטעם"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "רד\"ק על מלאכי ג׳:כ״ג:א׳",
+          "sefaria_ref": "Radak on Malachi 3:23:1",
+          "source_url": "https://www.sefaria.org/Radak_on_Malachi_3.23.1",
+          "excerpt_he": "הנה אנכי שולח לכם. אע\"פ שאני מזהירכם על תורת משה בכל דור ודור אעפ\"כ לטובתכם אשלח לכם את אליהו הנביא והטעם שישיב נשמתו שעלתה לשמים אל גוף",
+          "note_he": "הרד״ק מבאר שהשם ישיב את נשמת אליהו לגוף וישלחנו לטובת ישראל לפני יום המשפט"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "רמב\"ם, הלכות מלכים ומלחמות י״ב:ב׳",
+          "sefaria_ref": "Mishneh Torah, Kings and Wars 12:2",
+          "source_url": "https://www.sefaria.org/Mishneh_Torah%2C_Kings_and_Wars_12.2",
+          "excerpt_he": "אָמְרוּ חֲכָמִים אֵין בֵּין הָעוֹלָם הַזֶּה לִימוֹת הַמָּשִׁיחַ אֶלָּא שִׁעְבּוּד מַלְכֻיּוֹת בִּלְבַד. יֵרָאֶה מִפְּשׁוּטָן שֶׁל דִּבְרֵי הַנְּבִיאִים.",
+          "note_he": "קביעת הרמב״ם שתפקיד אליהו לפני המשיח הוא ליישר את ישראל, להכין לבם ולשים שלום בעולם"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "oral_ur_source",
+          "display_ref_he": "תולדות יעקב יוסף, בא קכ״ז",
+          "sefaria_ref": "Toldot Yaakov Yosef, Bo 127",
+          "source_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef%2C_Bo_127",
+          "excerpt_he": "ובזה יבואר ש\"ס הנ\"ל בדרך אחר, על מה אבדה הארץ וכו' על עזבם את תורתי אשר נתתי לפניהם, ר\"ל שעזבו מדריגות ומעלת אנשי התורה שהם לפניהם, רק אחזו מדריגת אנשים",
+          "note_he": "התולדות יעקב יוסף תולה את עיכוב בניין הבית בהתנשאות איש על חברו עד שישיב אליהו את הלבבות"
         }
       ]
     }

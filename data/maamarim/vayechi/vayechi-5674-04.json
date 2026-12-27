@@ -299,7 +299,18 @@
             "yesod": 0.2477,
             "tirutz": 0.088,
             "avodah": 0.0592
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5674-04-01"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5674-04-01",
+            "cit-vayechi-5674-04-02",
+            "cit-vc-vayechi-5674-04-s01-02",
+            "cit-vc-vayechi-5674-04-s01-01",
+            "cit-mem-vayechi-5674-04-s01-01",
+            "cit-cue-vayechi-5674-04-s01-124"
+          ]
         }
       ]
     },
@@ -399,7 +410,12 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5674-04-06",
+            "cit-iv-vayechi-5674-04-s02-01",
+            "cit-mem-vayechi-5674-04-s02-01"
+          ]
         }
       ],
       "editorial": {
@@ -415,7 +431,15 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5674-04-s02-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שלשה מיני",
+          "explanation_he": "סימון המבנה בקטע זה: הקבלת שלוש הבחינות לשבת יום טוב וראש חודש."
+        }
+      ]
     }
   ],
   "citations": [
@@ -607,7 +631,8 @@
         ]
       ],
       "angle_id": "ang-153beac4",
-      "angle_label_he": "יישוב שלוש דעות המדרש ביחס לנשמה נפש וגוף"
+      "angle_label_he": "יישוב שלוש דעות המדרש ביחס לנשמה נפש וגוף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vc-vayechi-5674-04-s01-01",
@@ -953,7 +978,8 @@
           178,
           222
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -995,7 +1021,14 @@
       "shared_anchors": [
         "Genesis 49:1"
       ],
-      "guiding_question_he": "כיצד מפרש אגרא דכלה את שלוש הדעות במדרש על זימון ומינוי אפוטרופוס?"
+      "guiding_question_he": "כיצד מפרש אגרא דכלה את שלוש הדעות במדרש על זימון ומינוי אפוטרופוס?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Genesis 49:1",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
   "theme_memberships": []

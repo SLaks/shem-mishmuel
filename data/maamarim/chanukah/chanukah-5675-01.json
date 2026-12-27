@@ -212,7 +212,28 @@
             "yesod": 0.1667,
             "tirutz": 0.1667,
             "avodah": 0.0853
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5675-01-01",
+            "par-chanukah-5675-01-02",
+            "par-chanukah-5675-01-03",
+            "par-chanukah-5675-01-04",
+            "par-pp-chanukah-5675-01-s02-avnei-nezer-oc-chanuka"
+          ],
+          "linked_citation_ids": [
+            "cit-cue-chanukah-5675-01-s02-032",
+            "cit-chanukah-5675-01-s02-02",
+            "cit-chanukah-5675-01-s02-03",
+            "cit-iv-chanukah-5675-01-s02-01",
+            "cit-chanukah-5675-01-s02-04",
+            "cit-vag-chanukah-5675-01-02-024"
+          ],
+          "linked_self_ref_ids": [
+            "sref-chanukah-5675-01-s02-det01"
+          ],
+          "sugya_dossier_ids": [
+            "dos-edcd82dff1"
+          ]
         }
       ]
     }
@@ -620,7 +641,14 @@
       "source_license_url": "https://www.sefaria.org/Bnei_Yissaschar,_Kislev_and_Tevet_4.94.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bnei_Yissaschar,_Kislev_and_Tevet_4.94.1",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-edcd82dff1"
     },
     {
       "parallel_id": "par-chanukah-5675-01-02",
@@ -656,7 +684,14 @@
       "source_license_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_10",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_10",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-edcd82dff1"
     },
     {
       "parallel_id": "par-chanukah-5675-01-03",
@@ -693,7 +728,14 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_33.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_33.3",
-      "guiding_question_he": "כיצד מקביל השפת אמת את טומאת השמנים בהיכל לפגיעה בטהרת הגוף ובקדושת הנפש לעומת חלוקת שלוש מדרגות המקדש בשם משמואל?"
+      "guiding_question_he": "כיצד מקביל השפת אמת את טומאת השמנים בהיכל לפגיעה בטהרת הגוף ובקדושת הנפש לעומת חלוקת שלוש מדרגות המקדש בשם משמואל?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-edcd82dff1"
     },
     {
       "parallel_id": "par-chanukah-5675-01-04",
@@ -731,7 +773,59 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_61.1-9",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_61.1-9",
-      "guiding_question_he": "כיצד מפרש מאמר חנוכה תר\"פ את ה'נהפוך הוא' של זיכוך השכל וטהרת הלב בלשון תפילת 'על הנסים'?"
+      "guiding_question_he": "כיצד מפרש מאמר חנוכה תר\"פ את ה'נהפוך הוא' של זיכוך השכל וטהרת הלב בלשון תפילת 'על הנסים'?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-edcd82dff1"
+    },
+    {
+      "parallel_id": "par-pp-chanukah-5675-01-s02-avnei-nezer-oc-chanuka",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "ברש\"י פ' בחקותי בזמן שהאומות",
+      "target_work": {
+        "sefer_he": "אבני נזר",
+        "author_he": "רבי אברהם בורנשטיין מסוכטשוב (בעל האבני נזר)",
+        "intellectual_stream": "sochatchov_avnei_nezer",
+        "stream_label_he": "בית סוכטשוב – אבני נזר",
+        "reliability": "primary",
+        "court_id": "sochatchov"
+      },
+      "display_ref_he": "אבני נזר, אורח חיים סימן תק״א",
+      "sefaria_ref": "Otzaria:אבני נזר אורח חיים#4501",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "בעיקר מצות נר חנוכה איש וביתו להאיר פתח הבית מבחוץ עד שתכלה רגל מן השוק, דעיקר תקנת חכמים היא המשכת האור אל מקום החושך ורשות הרבים.",
+      "relationship_type": "halachic_bridge",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "maamar",
+      "footnote_he": "השם משמואל מתרגם את חקירת אביו בשו״ת אבני נזר בגדרי הדלקת נר חנוכה על פתח הבית ורשות הרבים אל עומק החסידות: ייחוד אור חנוכה הוא הארת החוץ והמקומות הנמוכים מתוך נקודת הפנים של בית ישראל.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-chanukah-5675-01-s02-avnei-nezer-oc-chanuka",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים."
+      },
+      "source_url": "https://github.com/Sivan22/otzaria-library",
+      "guiding_question_he": "כיצד מבססת סוגיית האבני נזר בהלכות נר חנוכה את מהלך השם משמואל על המשכת האור מפנים הבית אל רשות הרבים?",
+      "one_line_note_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים.",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-edcd82dff1"
     }
   ],
   "theme_memberships": [],
@@ -753,6 +847,65 @@
       "confidence": 0.85,
       "target_maamar_id": "chanukah-5673-10",
       "target_seg_index": 2
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5675-01-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "ברש\"י פ' בחקותי בזמן שהאומות",
+      "title_he": "טומאת החכמה הפנימית בהיכל והפיכתה להארה אלקית גם בחיצוניות",
+      "synthesis_he": "נר מצוה, חלק ב׳ י׳: המהר\"ל ב'נר מצוה' קובע את היסוד שכוח יוון מיוחד מכל שאר האומות להתגבר על ההיכל ולטמא דווקא את · בני יששכר, מאמרי חדשי כסלו וטבת ד׳:צ״ד:א׳: ה'בני יששכר' נדרש אף הוא לזוהר בפרשת לך לך על הפסוק 'אשרי תבחר ותקרב ישכון חצריך (נה\"י) נשבעה · שפת אמת, בראשית, לחנוכה תרס\"ה: שני הדרושים מתבוננים בכניסת היוונים להיכל וטומאת השמנים כחדירה של זיהום רוחני אל כלי הקדושה · אבני נזר, אורח חיים סימן תק״א: שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים.",
+      "steps": [
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "נר מצוה, חלק ב׳ י׳",
+          "sefaria_ref": "Ner Mitzvah, Volume II 10",
+          "source_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_10",
+          "excerpt_he": "כי היונים היו מטמאים את ההיכל שכך כח יון מיוחד להתגבר על ההיכל יותר מכל האומות. וסימן לדבר 'היכל' עולה למספרו ס\"ה, ו'יון' מספרו ס\"ו, להורות כי יש למלכות",
+          "note_he": "המהר\"ל ב'נר מצוה' קובע את היסוד שכוח יוון מיוחד מכל שאר האומות להתגבר על ההיכל ולטמא דווקא את השמנים המיוחדים לקדושה (ורומז לכך ש'יון' עולה ס\"ו, אחד יותר מ'היכל' העולה"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "בני יששכר, מאמרי חדשי כסלו וטבת ד׳:צ״ד:א׳",
+          "sefaria_ref": "Bnei Yissaschar, Kislev and Tevet 4:94:1",
+          "source_url": "https://www.sefaria.org/Bnei_Yissaschar,_Kislev_and_Tevet_4.94.1",
+          "excerpt_he": "בחצרות קדשך (צב) הלל והודא') בחצרות וכו'. הדברים תמוהים וכי בחצר הית' המנור\"ה עומדת הרי בהיכל הית' ויצדק הדבר עפ\"י האמור בזוהר פ' לך בפסוק אשרי תבחר ותקרב",
+          "note_he": "ה'בני יששכר' נדרש אף הוא לזוהר בפרשת לך לך על הפסוק 'אשרי תבחר ותקרב ישכון חצריך (נה\"י) נשבעה בטוב ביתך (חג\"ת) קדוש היכלך (חב\"ד)' ולכוונת שלושת הייחודים של האריז\"ל העולים"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, לחנוכה תרס\"ה",
+          "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 33:3",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_33.3",
+          "excerpt_he": "בחנוכה יורד קדושה וטהרה לישראל. והיונים טמאו השמנים וממילא פרחה הקדושה כמ\"ש באו בה פריצים וחללוה. כי הטהרה הכנה אל הקדושה. להשכיחם תורתך בחי' הנפש שהיא",
+          "note_he": "שני הדרושים מתבוננים בכניסת היוונים להיכל וטומאת השמנים כחדירה של זיהום רוחני אל כלי הקדושה והחכמה הפנימית של ישראל ('להשכיחם תורתך ולהעבירם מעל חוקי רצונך'). השפת אמת"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "אבני נזר, אורח חיים סימן תק״א",
+          "sefaria_ref": "Otzaria:אבני נזר אורח חיים#4501",
+          "source_url": "https://github.com/Sivan22/otzaria-library",
+          "excerpt_he": "בעיקר מצות נר חנוכה איש וביתו להאיר פתח הבית מבחוץ עד שתכלה רגל מן השוק, דעיקר תקנת חכמים היא המשכת האור אל מקום החושך ורשות הרבים.",
+          "note_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים."
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, חנוכה תר\"פ",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 61:1-9",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_61.1-9",
+          "excerpt_he": "...בגשמיות וברוחניות, יא\"כ לעומת שהי' כח היוונים להחשיך עיניהם של ישראל שהוא במוח ולב כנ\"ל נהפוך הוא ועלו ישראל במדריגה גבוה מאד והאירו עיניהם והשכל נעשה",
+          "note_he": "גם במאמר תר\"פ מפרש בעל השם משמואל את טומאת השמנים שבהיכל כהחשכת השכל והלב בידי חכמת יוון, ואת הישועה כ'נהפוך הוא' המעלה את ישראל למדרגת שכל זך ובהיר. שם הרב מראה כיצד שתי"
+        }
+      ],
+      "sugya_dossier_id": "dos-edcd82dff1",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: חנוכה תרע\"ב אות ב׳"
     }
   ]
 }

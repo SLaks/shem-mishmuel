@@ -332,13 +332,25 @@
             "checksum_3cons": "אור"
           },
           "role_marginals": {
-            "opening": 0.4705,
-            "kushya": 0.2552,
-            "mashal": 0.0437,
-            "yesod": 0.1481,
-            "tirutz": 0.0591,
-            "avodah": 0.0235
-          }
+            "opening": 0.4046,
+            "kushya": 0.2244,
+            "mashal": 0.0391,
+            "yesod": 0.2601,
+            "tirutz": 0.0511,
+            "avodah": 0.0206
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5677-04-06"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5677-04-s02-01",
+            "cit-chanukah-5677-04-s02-02",
+            "cit-chanukah-5677-04-s02-03",
+            "cit-chanukah-5677-04-s02-04"
+          ],
+          "sugya_dossier_ids": [
+            "dos-d08ebfe7ae"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -363,13 +375,16 @@
             "checksum_3cons": "אךע"
           },
           "role_marginals": {
-            "opening": 0.0046,
-            "kushya": 0.9591,
-            "mashal": 0.0061,
-            "yesod": 0.0223,
-            "tirutz": 0.0058,
-            "avodah": 0.002
-          }
+            "opening": 0.0038,
+            "kushya": 0.9387,
+            "mashal": 0.0067,
+            "yesod": 0.0424,
+            "tirutz": 0.0062,
+            "avodah": 0.0022
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5677-04-s02-06"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -394,12 +409,12 @@
             "checksum_3cons": "וכמ"
           },
           "role_marginals": {
-            "opening": 0.0074,
-            "kushya": 0.3118,
-            "mashal": 0.1179,
-            "yesod": 0.5006,
-            "tirutz": 0.0551,
-            "avodah": 0.0072
+            "opening": 0.0045,
+            "kushya": 0.2176,
+            "mashal": 0.0863,
+            "yesod": 0.6511,
+            "tirutz": 0.0353,
+            "avodah": 0.0053
           },
           "resolves_step_id": "p2-m2"
         },
@@ -408,7 +423,7 @@
           "seg_index": 2,
           "move_index": 4,
           "sub_label_he": "ב.4",
-          "stage": "kushya",
+          "stage": "yesod",
           "summary_he": "הקבלה לשלושה חודשי הכרת העובר מתשרי עד כ״ה בכסלו",
           "boundary_hash": "e35e6c05cf50",
           "phrase_span": {
@@ -426,13 +441,20 @@
             "checksum_3cons": "וכמ"
           },
           "role_marginals": {
-            "opening": 0.005,
-            "kushya": 0.307,
-            "mashal": 0.1283,
-            "yesod": 0.4472,
-            "tirutz": 0.0842,
-            "avodah": 0.0283
-          }
+            "opening": 0.0036,
+            "kushya": 0.2295,
+            "mashal": 0.0985,
+            "yesod": 0.5849,
+            "tirutz": 0.0623,
+            "avodah": 0.0212
+          },
+          "resolves_step_id": "p2-m2",
+          "linked_parallel_ids": [
+            "par-chanukah-5677-04-05"
+          ],
+          "sugya_dossier_ids": [
+            "dos-d08ebfe7ae"
+          ]
         },
         {
           "step_id": "p2-m5",
@@ -457,14 +479,17 @@
             "checksum_3cons": "אךב"
           },
           "role_marginals": {
-            "opening": 0.0037,
-            "kushya": 0.0549,
-            "mashal": 0.101,
-            "yesod": 0.6565,
-            "tirutz": 0.1558,
-            "avodah": 0.0282
+            "opening": 0.0023,
+            "kushya": 0.0335,
+            "mashal": 0.0627,
+            "yesod": 0.7785,
+            "tirutz": 0.105,
+            "avodah": 0.018
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5677-04-s02-09"
+          ]
         }
       ]
     },
@@ -683,14 +708,17 @@
             "checksum_3cons": "ויש"
           },
           "role_marginals": {
-            "opening": 0.004,
-            "kushya": 0.0693,
-            "mashal": 0.1302,
-            "yesod": 0.3622,
-            "tirutz": 0.3834,
-            "avodah": 0.051
+            "opening": 0.0039,
+            "kushya": 0.0677,
+            "mashal": 0.1318,
+            "yesod": 0.3504,
+            "tirutz": 0.3986,
+            "avodah": 0.0476
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_parallel_ids": [
+            "par-chanukah-5677-04-04"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -716,13 +744,16 @@
           },
           "role_marginals": {
             "opening": 0.0017,
-            "kushya": 0.0438,
-            "mashal": 0.0826,
-            "yesod": 0.321,
-            "tirutz": 0.4896,
-            "avodah": 0.0612
+            "kushya": 0.0441,
+            "mashal": 0.0825,
+            "yesod": 0.3209,
+            "tirutz": 0.4889,
+            "avodah": 0.0618
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-cue-chanukah-5677-04-s03-027"
+          ]
         },
         {
           "step_id": "p3-m3",
@@ -751,10 +782,18 @@
             "kushya": 0.0296,
             "mashal": 0.0297,
             "yesod": 0.0655,
-            "tirutz": 0.7441,
+            "tirutz": 0.744,
             "avodah": 0.1298
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_parallel_ids": [
+            "par-chanukah-5677-04-03"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-chanukah-5677-04-s03-01",
+            "cit-chanukah-5677-04-s03-03",
+            "cit-chanukah-5677-04-s03-04"
+          ]
         },
         {
           "step_id": "p3-m4",
@@ -786,7 +825,23 @@
             "tirutz": 0.558,
             "avodah": 0.2538
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5677-04-s03-05",
+            "cit-chanukah-5677-04-s03-06",
+            "cit-chanukah-5677-04-s03-07"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5677-04-s03-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "צדיק יסוד עולם",
+          "explanation_he": "מדת היסוד (בחינת יוסף הצדיק) המקשרת בין המדות העליונות לכנסת ישראל וממשיכה שפע וברכה.",
+          "root_ref": "Zohar 1:180a",
+          "root_display_he": "זוהר ח״א ק״פ ע״א",
+          "musag_id": "yesod"
         }
       ]
     },
@@ -967,7 +1022,16 @@
             "tirutz": 0.5527,
             "avodah": 0.2209
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5677-04-s04-01",
+            "cit-chanukah-5677-04-s04-02",
+            "cit-vag-chanukah-5677-04-04-023",
+            "cit-mem-chanukah-5677-04-s04-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-chanukah-5677-04-s04-det01"
+          ]
         }
       ]
     }
@@ -2018,7 +2082,13 @@
       "source_license_url": "https://www.sefaria.org/Zohar_Chadash,_Bereshit_333",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar_Chadash,_Bereshit_333",
-      "guiding_question_he": "כיצד משמש הזוהר החדש המזהה את הצדיק יסוד עולם עם האור הזרוע לצדיק שורש לשני פירושי השם משמואל על שמירת הברית ועל השפעת הצדיק לכל העולם?"
+      "guiding_question_he": "כיצד משמש הזוהר החדש המזהה את הצדיק יסוד עולם עם האור הזרוע לצדיק שורש לשני פירושי השם משמואל על שמירת הברית ועל השפעת הצדיק לכל העולם?",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "kabbalah_zohar_lurianic",
+      "blueprint_step_ids": [
+        "p3-m3"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5677-04-04",
@@ -2055,7 +2125,13 @@
       "source_license_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_1.5.20",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_1.5.20",
-      "guiding_question_he": "איזו זיקה רעיונית קיימת בין הבאר מים חיים לבין השם משמואל בהסבר האור הנזרע לצדיקים כמקור שפע לכלל העולם?"
+      "guiding_question_he": "איזו זיקה רעיונית קיימת בין הבאר מים חיים לבין השם משמואל בהסבר האור הנזרע לצדיקים כמקור שפע לכלל העולם?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5677-04-05",
@@ -2093,7 +2169,15 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_7.12-17",
       "guiding_question_he": "מה מוסיף המבט על אור החוזר במאמר פרשת מקץ על תפקיד שמירת הברית בשלושת החודשים שמתשרי עד חנוכה במאמרנו?",
-      "target_maamar_id": "miketz-5676-02"
+      "target_maamar_id": "miketz-5676-02",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p2-m4"
+      ],
+      "sugya_dossier_id": "dos-d08ebfe7ae"
     },
     {
       "parallel_id": "par-chanukah-5677-04-06",
@@ -2130,7 +2214,15 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Shabbat_Chol_HaMoed_Sukkot_1.13",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Shabbat_Chol_HaMoed_Sukkot_1.13",
-      "one_line_note_he": "פתיחה מקבילה של השם משמואל על נר ה׳ נשמת אדם בראש השנה"
+      "one_line_note_he": "פתיחה מקבילה של השם משמואל על נר ה׳ נשמת אדם בראש השנה",
+      "scope": "segment",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-d08ebfe7ae"
     }
   ],
   "theme_memberships": [],
@@ -2152,6 +2244,82 @@
       "confidence": 0.97,
       "target_maamar_id": "chanukah-5676-05",
       "target_seg_index": 4
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5677-04-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "אור זרוע לצדיק ולישרי לב",
+      "title_he": "זריעת האור בתשרי ושמירת הברית עד הכרתו באורות חנוכה",
+      "synthesis_he": "ויקרא רבה כ״א:ד׳: זריעת האור בתשרי ושמירת הברית עד הכרתו באורות חנוכה · עץ יוסף: מבאר כי אור ראש השנה הוא הוצאת משפטם של ישראל לאור והפיכת הדין לרחמים · שם משמואל, מקץ תרע\"ו: בשני המאמרים משווה השם משמואל את שלושת החודשים מאחד בתשרי עד כ״ה בכסלו להכרת העובר לשלושה חדשים · שם משמואל, שבת חול המועד סוכות תרע\"ג: פתיחה מקבילה של השם משמואל על נר ה׳ נשמת אדם בראש השנה",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "ויקרא רבה כ״א:ד׳",
+          "sefaria_ref": "Vayikra Rabbah 21:4",
+          "source_url": "https://www.sefaria.org/Vayikra_Rabbah_21.4",
+          "excerpt_he": "...ָן פָּתְרִין קְרָא בְּרֹאשׁ הַשָּׁנָה וְיוֹם הַכִּפּוּרִים, אוֹרִי בְּרֹאשׁ הַשָּׁנָה וְיִשְׁעִי בְּיוֹם הַכִּפּוּרִים, מִמִּי אִירָא (שמות טו, ב)",
+          "note_he": "זריעת האור בתשרי ושמירת הברית עד הכרתו באורות חנוכה"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף",
+          "sefaria_ref": "Etz Yosef on Vayikra Rabbah 21:4:1",
+          "excerpt_he": "אורי בראש השנה. שמוציא לאור משפטינו כדאמר לקמן פ' כ\"ט שהופך מדת הדין לרחמים לישראל:",
+          "note_he": "מבאר כי אור ראש השנה הוא הוצאת משפטם של ישראל לאור והפיכת הדין לרחמים"
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, מקץ תרע\"ו",
+          "sefaria_ref": "Shem MiShmuel, Miketz 7:12-17",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_7.12-17",
+          "excerpt_he": "...וכן לדורות שבכל שנה מתעורר הזמן כמאז: ויש עוד לומר דאור שנברא ביום ראשון הי' בחינת זריעה כמ\"ש אור זרוע לצדיק וכלום אדם זורע סאה אלא להכניס כמה כורים",
+          "note_he": "בשני המאמרים משווה השם משמואל את שלושת החודשים מאחד בתשרי עד כ״ה בכסלו להכרת העובר לשלושה חדשים, שבו האור הזרוע מראש השנה מתגלה בפועל בחנוכה. בפרשת מקץ מודגש שמהכרת"
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, שבת חול המועד סוכות תרע\"ג",
+          "sefaria_ref": "Shem MiShmuel, Shabbat Chol HaMoed Sukkot 1:13",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Shabbat_Chol_HaMoed_Sukkot_1.13",
+          "excerpt_he": "כתיב אור זרוע לצדיק ולישרי לב שמחה, ובש\"ס תענית (ט\"ו.) לא הכל לאורה ולא הכל לשמחה אלא צדיקים לאורה וישרים לשמחה ויש לומר דזה ענין כל הזמנים מר\"ה עד סוכות",
+          "note_he": "פתיחה מקבילה של השם משמואל על נר ה׳ נשמת אדם בראש השנה"
+        }
+      ],
+      "sugya_dossier_id": "dos-d08ebfe7ae"
+    },
+    {
+      "thread_id": "thr-chanukah-5677-04-s03",
+      "seg_index": 3,
+      "blueprint_step_id": "p3-m1",
+      "dibur_hamatchil_he": "ויש לפרש עוד לצדיק בשביל",
+      "title_he": "המשכת האור לכל העולם בזכות צדיק יחיד והתעוררות היחיד",
+      "synthesis_he": "זוהר חדש, בראשית של״ג: הזוהר החדש מלמד שהאור הראשון שנזרע ביום בריאת העולם הוא בחינת הצדיק שהוא יסוד העולם וקיומו · באר מים חיים, בראשית א׳:ה׳:כ׳: שני בעלי החסידות קושרים יחד את הפסוקים וצדיק יסוד עולם ואור זרוע לצדיק עם האור הגנוז של יום",
+      "steps": [
+        {
+          "stratum": "kabbalah_zohar_lurianic",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "זוהר חדש, בראשית של״ג",
+          "sefaria_ref": "Zohar Chadash, Bereshit 333",
+          "source_url": "https://www.sefaria.org/Zohar_Chadash,_Bereshit_333",
+          "excerpt_he": "(בראשית א׳:ג׳) וַיֹּאמֶר אֱלֹהִים יְהִי אוֹר וַיְהִי אוֹר. רַבִּי חִיָּיא פָּתַח, (תהילים צ״ז:י״א) אוֹר זָרוּעַ לַצַּדִּיק וּלְיִשְׁרֵי לֵב שִׂמְחָה.",
+          "note_he": "הזוהר החדש מלמד שהאור הראשון שנזרע ביום בריאת העולם הוא בחינת הצדיק שהוא יסוד העולם וקיומו, וממנו יונקים שני הפירושים במאמר השם משמואל: הן פירוש היחיד של שמירת הברית"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "באר מים חיים, בראשית א׳:ה׳:כ׳",
+          "sefaria_ref": "Be'er Mayim Chaim, Genesis 1:5:20",
+          "source_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Genesis_1.5.20",
+          "excerpt_he": "ועל זה אמר הכתוב (משלי י', כ\"ה) וצדיק יסוד עולם. כי כל טובות העמדת קיום העולם מה שתכון תבל בל תמוט ומה שמאיר לארץ ולדרים עליה וכל טובותיה הנעשים בכללות",
+          "note_he": "שני בעלי החסידות קושרים יחד את הפסוקים וצדיק יסוד עולם ואור זרוע לצדיק עם האור הגנוז של יום ראשון, ומבארים שלשון לצדיק פירושה שההשפעה נזרעת בעבור הצדיק ומכוחו מתפשטת"
+        }
+      ]
     }
   ]
 }

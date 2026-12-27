@@ -322,7 +322,11 @@
             "yesod": 0.089,
             "tirutz": 0.1395,
             "avodah": 0.0413
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5677-06-s02-01",
+            "cit-chanukah-5677-06-s02-02"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -392,7 +396,13 @@
             "yesod": 0.2463,
             "tirutz": 0.2617,
             "avodah": 0.0404
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-chanukah-5677-07-s02-01",
+            "cit-chanukah-5677-06-s02-04",
+            "cit-chanukah-5677-06-s02-05",
+            "cit-chanukah-5677-06-s02-06"
+          ]
         },
         {
           "step_id": "p2-m4",
@@ -424,7 +434,11 @@
             "tirutz": 0.4023,
             "avodah": 0.0418
           },
-          "resolves_step_id": "p2-m3"
+          "resolves_step_id": "p2-m3",
+          "linked_citation_ids": [
+            "cit-chanukah-5677-06-s02-07",
+            "cit-mem-chanukah-5677-07-s02-02"
+          ]
         },
         {
           "step_id": "p2-m5",
@@ -456,7 +470,21 @@
             "tirutz": 0.7505,
             "avodah": 0.0253
           },
-          "resolves_step_id": "p2-m3"
+          "resolves_step_id": "p2-m3",
+          "linked_parallel_ids": [
+            "par-chanukah-5677-07-03"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5677-07-s02-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
         }
       ]
     },
@@ -598,7 +626,14 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p2-m3"
+          "resolves_step_id": "p2-m3",
+          "linked_parallel_ids": [
+            "par-chanukah-5677-07-04"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5677-06-s03-01",
+            "cit-cue-chanukah-5677-07-s03-043"
+          ]
         }
       ]
     },
@@ -722,7 +757,13 @@
               2
             ],
             "checksum_3cons": "ויש"
-          }
+          },
+          "linked_parallel_ids": [
+            "par-pp-chanukah-5677-07-s04-torah-or-terumah-80a-s"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5677-06-s04-01"
+          ]
         },
         {
           "step_id": "p4-m2",
@@ -760,7 +801,10 @@
               44
             ],
             "checksum_3cons": "ויש"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5677-06-s04-02"
+          ]
         }
       ]
     }
@@ -1526,7 +1570,13 @@
       "source_license_url": "https://www.sefaria.org/Peri_Megadim_on_Orach_Chayim,_Mishbezot_Zahav_673.8.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Megadim_on_Orach_Chayim,_Mishbezot_Zahav_673.8.1",
-      "guiding_question_he": "כיצד מתרגם השם משמואל את הבחנתו הלמדנית של הפרי מגדים בין מעשה ההדלקה להנחה להשקפה הפולמוסית נגד פילוסופיית יוון?"
+      "guiding_question_he": "כיצד מתרגם השם משמואל את הבחנתו הלמדנית של הפרי מגדים בין מעשה ההדלקה להנחה להשקפה הפולמוסית נגד פילוסופיית יוון?",
+      "scope": "segment",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p2-m5"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5677-07-04",
@@ -1562,7 +1612,55 @@
       "source_license_url": "https://www.sefaria.org/Chidushei_Halachot_on_Shabbat_21b.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Chidushei_Halachot_on_Shabbat_21b.1",
-      "one_line_note_he": "דיוקי המהרש״א במחלוקת רש״י ותוספות במקום ההנחה בשבת כ״א עמוד ב"
+      "one_line_note_he": "דיוקי המהרש״א במחלוקת רש״י ותוספות במקום ההנחה בשבת כ״א עמוד ב",
+      "scope": "segment",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-chanukah-5677-07-s04-torah-or-terumah-80a-s",
+      "tier": "iyun",
+      "seg_index": 4,
+      "dibur_hamatchil_he": "ויש לומר עוד דעולם שנה",
+      "target_work": {
+        "sefer_he": "תורה אור",
+        "author_he": "רבי שניאור זלמן מלאדי (בעל התניא)",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית",
+        "reliability": "primary",
+        "court_id": "chabad"
+      },
+      "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
+      "sefaria_ref": "Torah Or, Terumah 80a",
+      "sefaria_url": "https://www.sefaria.org/Torah_Or",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל אחר כך החפץ לרשותו.",
+      "relationship_type": "halachic_bridge",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "beshtian_chabad_general",
+      "scope": "segment",
+      "footnote_he": "בעל התניא בתורה אור מבאר את עליית בירורי ששת ימי המעשה לקדושת השבת על פי משל הלכתי מדיני קניין כסף: ירידת הכוחות לברר ניצוצות בחול היא נתינת הדמים שעל ידה נשלם הקניין בשבת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-chanukah-5677-07-s04-torah-or-terumah-80a-s",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
+      },
+      "guiding_question_he": "כיצד משמש משל קניין הכסף בתורה אור לביאור היחס בין עבודת הבירורים בימי המעשה לבין עליית השבת?",
+      "one_line_note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ]
     }
   ],
   "theme_memberships": [

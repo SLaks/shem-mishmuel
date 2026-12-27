@@ -331,7 +331,21 @@
             "yesod": 0.3161,
             "tirutz": 0.0468,
             "avodah": 0.0361
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5681-10-01",
+            "par-chanukah-5681-12-02",
+            "par-chanukah-5681-12-03",
+            "par-chanukah-5681-12-04"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5681-10-s05-01",
+            "cit-chanukah-5681-10-s05-02",
+            "cit-chanukah-5681-10-s05-03"
+          ],
+          "sugya_dossier_ids": [
+            "dos-d2ca188f59"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -363,7 +377,11 @@
             "tirutz": 0.043,
             "avodah": 0.0194
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-cue-chanukah-5681-12-s01-082",
+            "cit-iv-chanukah-5681-12-s01-01"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -427,7 +445,10 @@
             "tirutz": 0.6305,
             "avodah": 0.1424
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vag-chanukah-5681-10-05-044"
+          ]
         }
       ]
     }
@@ -508,7 +529,8 @@
       ],
       "angle_id": "ang-62c9df72",
       "angle_label_he": "המלכת אות עין ברוגז ושלטון טובת עין בבניין חודש טבת",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "והמסס בנפש"
     },
     {
       "citation_id": "cit-chanukah-5681-10-s05-02",
@@ -868,7 +890,14 @@
       "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_17.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_17.1",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-d2ca188f59"
     },
     {
       "parallel_id": "par-chanukah-5681-12-02",
@@ -906,7 +935,15 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_7.4-9",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_7.4-9",
-      "guiding_question_he": "כיצד מרחיב מאמר חנוכה תרע\"ב את קישור חודש טבת ועין ימין לדן את יצרו בהבחנה שבין רוגז מבורך לרוגז מקולל?"
+      "guiding_question_he": "כיצד מרחיב מאמר חנוכה תרע\"ב את קישור חודש טבת ועין ימין לדן את יצרו בהבחנה שבין רוגז מבורך לרוגז מקולל?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-d2ca188f59"
     },
     {
       "parallel_id": "par-chanukah-5681-12-03",
@@ -943,7 +980,14 @@
       "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_19.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_19.1",
-      "guiding_question_he": "כיצד מפרש הפרי צדיק את כח הרוגז של חודש טבת כרוגזא דרבנן דטב איהו ומדוע מתאימה אף גירסת השחוק שביצירה?"
+      "guiding_question_he": "כיצד מפרש הפרי צדיק את כח הרוגז של חודש טבת כרוגזא דרבנן דטב איהו ומדוע מתאימה אף גירסת השחוק שביצירה?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-d2ca188f59"
     },
     {
       "parallel_id": "par-chanukah-5681-12-04",
@@ -979,8 +1023,64 @@
       "source_license_url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_5a.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_5a.2",
-      "one_line_note_he": "ראו בחידושי אגדות למהרל ברכות ה המבאר כיצד מידת הרוגז המביאה לחטא מתהפכת לטובה במלחמה ביצר."
+      "one_line_note_he": "ראו בחידושי אגדות למהרל ברכות ה המבאר כיצד מידת הרוגז המביאה לחטא מתהפכת לטובה במלחמה ביצר.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-d2ca188f59"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5681-12-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "בספר יצירה המליך אות עין",
+      "title_he": "המלכת אות עין ברוגז ושלטון טובת עין בבניין חודש טבת",
+      "synthesis_he": "חידושי אגדות על ברכות ה׳ ע״א:ב׳: ראו בחידושי אגדות למהרל ברכות ה המבאר כיצד מידת הרוגז המביאה לחטא מתהפכת לטובה במלחמה ביצר. · פרי צדיק, חנוכה י״ז:א׳: ה'פרי צדיק' עומד אף הוא על מאמר ספר יצירה \"המליך אות עי\"ן ברוגז... גדי בעולם וטבת בשנה\", ומבחין · פרי צדיק, חנוכה י״ט:א׳: גם הפרי צדיק עוסק בספר יצירה הממליך את אות עין ברוגז בחודש טבת ומפרש שאין הכוונה לכעס הפסול אלא · שם משמואל, חנוכה תרע\"ב: בשינוי קל של מוקד הפיתוח דנים שני המאמרים באותו מאמר בספר יצירה על אות עין ברוגז וחודש טבת",
+      "steps": [
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "חידושי אגדות על ברכות ה׳ ע״א:ב׳",
+          "sefaria_ref": "Chidushei Agadot on Berakhot 5a:2",
+          "source_url": "https://www.sefaria.org/Chidushei_Agadot_on_Berakhot_5a.2",
+          "excerpt_he": "לעולם ירגיז אדם יצ\"ט כו'. דלפי משמעו רוגז מלשון כעס הוא היפך הדבר כי הרוגז וכעס ממדות הרעות הוא ומביא לידי חטא כמ\"ש בכ\"מ וע\"כ אמר כי במקום הזה מדת הרוגז",
+          "note_he": "ראו בחידושי אגדות למהרל ברכות ה המבאר כיצד מידת הרוגז המביאה לחטא מתהפכת לטובה במלחמה ביצר."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "פרי צדיק, חנוכה י״ז:א׳",
+          "sefaria_ref": "Peri Tzadik, Chanukah 17:1",
+          "source_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_17.1",
+          "excerpt_he": "איתא בסי\"צ המליך אות ע' ברוגז כו' גדי בעולם וטבת בשנה וכבד בנפש כו' ואי' ברע\"מ (זח\"ג רלד א) דכבד איהו דרגא דעשו הוא כניש כל דמין כו' ולהבין הענין הלא כל",
+          "note_he": "ה'פרי צדיק' עומד אף הוא על מאמר ספר יצירה \"המליך אות עי\"ן ברוגז... גדי בעולם וטבת בשנה\", ומבחין בין רוגז של כעס השייך למדרגת עשיו לבין רוגז דקדושה – שהוא יראת החטא ו\"פחד"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "פרי צדיק, חנוכה י״ט:א׳",
+          "sefaria_ref": "Peri Tzadik, Chanukah 19:1",
+          "source_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_19.1",
+          "excerpt_he": "בס' יצירה המליך אות ע' ברוגז כו' וטבת בשנה כ\"ה לגירסת האריז\"ל. ולגירסת הגאונים (בר\"פ ה) בחשבון י\"ב כחות דחשב שחוק עשירי נמצא לטבת אות ע' בשחוק ובודאי דברי",
+          "note_he": "גם הפרי צדיק עוסק בספר יצירה הממליך את אות עין ברוגז בחודש טבת ומפרש שאין הכוונה לכעס הפסול אלא לכח הקדושה להרגיז יצר טוב על יצר הרע, שהוא רוגזא דרבנן דטב איהו. לעומת"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, חנוכה תרע\"ב",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 7:4-9",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_7.4-9",
+          "excerpt_he": "בספר יצירה פ\"ה מ\"י המליך אות ע' ברוגז וקשר לו כתר וצרפן זה בזה וצר בהם גדי בעולם וטבת בשנה וכבד בנפש זו\"נ, ונראה דהנה לפי האר\"י ז\"ל חודש טבת הוא עין ימין",
+          "note_he": "בשינוי קל של מוקד הפיתוח דנים שני המאמרים באותו מאמר בספר יצירה על אות עין ברוגז וחודש טבת ובזוהר הקדוש על רוגז המבורך מול רוגז המקולל. בחנוכה תרע\"ב מחבר השם משמואל את"
+        }
+      ],
+      "sugya_dossier_id": "dos-d2ca188f59"
+    }
+  ]
 }

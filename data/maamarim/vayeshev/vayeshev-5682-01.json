@@ -289,7 +289,18 @@
             "yesod": 0.1345,
             "tirutz": 0.2083,
             "avodah": 0.0575
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5682-01-02",
+            "par-vayeshev-5682-01-03"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5682-01-s02-02",
+            "cit-vayeshev-5682-01-s02-03"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5682-01-s02-495"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -353,7 +364,14 @@
             "tirutz": 0.7736,
             "avodah": 0.1378
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayeshev-5682-01-s02-01",
+            "cit-vayeshev-5682-01-s02-06",
+            "cit-vayeshev-5682-01-s02-07",
+            "cit-vayeshev-5682-01-s02-09",
+            "cit-vayeshev-5682-01-s02-10"
+          ]
         }
       ]
     }
@@ -807,7 +825,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayishlach_1.7-8",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayishlach_1.7-8",
-      "guiding_question_he": "כיצד מתרחב יסודו של המאמר בפרשת וישלח על צרות יעקב כשביל לארבע הגלויות אל פרטות ההפוגות והכפילויות שבמאמרנו?"
+      "guiding_question_he": "כיצד מתרחב יסודו של המאמר בפרשת וישלח על צרות יעקב כשביל לארבע הגלויות אל פרטות ההפוגות והכפילויות שבמאמרנו?",
+      "scope": "segment",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5682-01-03",
@@ -845,7 +870,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_10.20-27",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_10.20-27",
-      "guiding_question_he": "כיצד נמשך יסוד הקבלת קורות יעקב לארבע המלכויות מכלילותו של יעקב אבינו אל פרטי נסיונותיו האישיים של יוסף במאמר וישב תרע\"ח?"
+      "guiding_question_he": "כיצד נמשך יסוד הקבלת קורות יעקב לארבע המלכויות מכלילותו של יעקב אבינו אל פרטי נסיונותיו האישיים של יוסף במאמר וישב תרע\"ח?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
   "theme_memberships": [
@@ -874,6 +906,36 @@
       "shared_source_refs": [
         "Genesis 32:12",
         "Esther 3:13"
+      ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5682-01-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "צרות יעקב מקביל לד' מלכיות,",
+      "title_he": "הקבלת קורות יעקב מצרות לבן ועד קיבוץ שבטיו לסדר ארבע המלכויות",
+      "synthesis_he": "שם משמואל, וישב תרע\"ח: כאן משתקף סדר ארבע הגלויות בקורותיו הכוללות של יעקב אבינו, מצרות לבן ועשו ועד מנוחת ויבא יעקב · שם משמואל, וישלח תרע\"א: במאמרנו מפנה המחבר בביטוי שכבר הגדנו אל דבריו בפרשת וישלח תרע\"א, שם הונח היסוד שיעקב בחיר האבות",
+      "steps": [
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, וישב תרע\"ח",
+          "sefaria_ref": "Shem MiShmuel, Vayeshev 10:20-27",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayeshev_10.20-27",
+          "excerpt_he": "...הבתרים וצירוף בשעבוד ארבע מלכיות, כן נצרך ליוסף בעצמו ד' מיני צרות מקביל לד' גזירות, וכמו יעקב שסבל כל ד' גזירות של בין הבתרים בעצמו כמו שהגדנו במאמר",
+          "note_he": "כאן משתקף סדר ארבע הגלויות בקורותיו הכוללות של יעקב אבינו, מצרות לבן ועשו ועד מנוחת ויבא יעקב שלם ושנאת האחים בווישב. במאמר שם משמואל וישב תרע\"ח ממשיך המחבר את אותו"
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, וישלח תרע\"א",
+          "sefaria_ref": "Shem MiShmuel, Vayishlach 1:7-8",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayishlach_1.7-8",
+          "excerpt_he": "...נראה שיעקב בחיר שבאבות עשה דרך ושביל לארבע הגליות, ובית לבן הוא כנגד גלות בבל כמ\"ש חז\"ל על גלות בבל היכן אני משגרן לבית אמן פסחים (פ\"ז:) ועשו הוא כנגד",
+          "note_he": "במאמרנו מפנה המחבר בביטוי שכבר הגדנו אל דבריו בפרשת וישלח תרע\"א, שם הונח היסוד שיעקב בחיר האבות סלל דרך לכל ארבע הגלויות, כך שבית לבן הקביל לגלות בבל, עשו לגלות מדי וצרת"
+        }
       ]
     }
   ]

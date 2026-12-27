@@ -227,7 +227,21 @@
             "yesod": 0.4518,
             "tirutz": 0.0883,
             "avodah": 0.0888
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5680-05-03",
+            "par-chanukah-5680-05-04",
+            "par-pp-chanukah-5680-05-s01-torah-or-terumah-80a-s"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5680-03-s09-01",
+            "cit-chanukah-5680-03-s09-02",
+            "cit-chanukah-5680-03-s09-03",
+            "cit-cue-chanukah-5680-05-s01-036"
+          ],
+          "sugya_dossier_ids": [
+            "dos-560b32ef82"
+          ]
         }
       ]
     },
@@ -330,7 +344,11 @@
               2
             ],
             "checksum_3cons": "ויש"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5680-03-s10-01",
+            "cit-chanukah-5680-03-s10-02"
+          ]
         }
       ]
     }
@@ -719,7 +737,15 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_7.20",
       "guiding_question_he": "כיצד שתי הבחינות של היתר מלאכה בחנוכה ובפורים — הצורך לשמור את האור בפרשת מקץ והורדתו לחיי המעשה כאן — משלימות זו את זו?",
-      "target_maamar_id": "miketz-5676-05"
+      "target_maamar_id": "miketz-5676-05",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-560b32ef82"
     },
     {
       "parallel_id": "par-chanukah-5680-05-04",
@@ -755,7 +781,57 @@
       "source_license_url": "https://www.sefaria.org/Ben_Yehoyada_on_Shabbat_21b.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ben_Yehoyada_on_Shabbat_21b.4",
-      "one_line_note_he": "הבן יהוידע במסכת שבת דף כ״א ע״ב מפרש שתיבת קבעום מצביעה על התגלות חוזרת של ההארה העליונה בשנה השנייה, שעל פיה ראו החכמים שנקבע הזמן לדורות בכל שנה."
+      "one_line_note_he": "הבן יהוידע במסכת שבת דף כ״א ע״ב מפרש שתיבת קבעום מצביעה על התגלות חוזרת של ההארה העליונה בשנה השנייה, שעל פיה ראו החכמים שנקבע הזמן לדורות בכל שנה.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-560b32ef82"
+    },
+    {
+      "parallel_id": "par-pp-chanukah-5680-05-s01-torah-or-terumah-80a-s",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "קבעום ועשאן ימים טובים בהלל",
+      "target_work": {
+        "sefer_he": "תורה אור",
+        "author_he": "רבי שניאור זלמן מלאדי (בעל התניא)",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית",
+        "reliability": "primary",
+        "court_id": "chabad"
+      },
+      "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
+      "sefaria_ref": "Torah Or, Terumah 80a",
+      "sefaria_url": "https://www.sefaria.org/Torah_Or",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל אחר כך החפץ לרשותו.",
+      "relationship_type": "halachic_bridge",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "beshtian_chabad_general",
+      "scope": "segment",
+      "footnote_he": "בעל התניא בתורה אור מבאר את עליית בירורי ששת ימי המעשה לקדושת השבת על פי משל הלכתי מדיני קניין כסף: ירידת הכוחות לברר ניצוצות בחול היא נתינת הדמים שעל ידה נשלם הקניין בשבת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-chanukah-5680-05-s01-torah-or-terumah-80a-s",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
+      },
+      "guiding_question_he": "כיצד משמש משל קניין הכסף בתורה אור לביאור היחס בין עבודת הבירורים בימי המעשה לבין עליית השבת?",
+      "one_line_note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-560b32ef82"
     }
   ],
   "theme_memberships": [],
@@ -772,6 +848,46 @@
           "anchor_text_he": "תלמוד בבלי שבת וגיטין ומגילה ותוספות"
         }
       ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5680-05-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "קבעום ועשאן ימים טובים בהלל",
+      "title_he": "ביאור קביעות אורות חנוכה לכל השנה משום היתר המלאכה שבהם",
+      "synthesis_he": "בן יהוידע על שבת כ״א ע״ב:ד׳: הבן יהוידע במסכת שבת דף כ״א ע״ב מפרש שתיבת קבעום מצביעה על התגלות חוזרת של ההארה העליונה בשנה · תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א: משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת. · שם משמואל, מקץ תרע\"ו: בפרשת מקץ תרע\"ו שואל השם משמואל מדוע נקראו ימי חנוכה ימים טובים אף שמותר בהם לעשות מלאכה, ומבאר",
+      "steps": [
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "בן יהוידע על שבת כ״א ע״ב:ד׳",
+          "sefaria_ref": "Ben Yehoyada on Shabbat 21b:4",
+          "source_url": "https://www.sefaria.org/Ben_Yehoyada_on_Shabbat_21b.4",
+          "excerpt_he": "לְשָׁנָה אַחֶרֶת קְבָעוּם וַעֲשָׂאוּם יָמִים טוֹבִים בְּהַלֵּל וְהוֹדָאָה. מקשים, למה לא קבעום משנה הראשונה? ונראה לי בס\"ד בשנה ראשונה עשו ח' ימים טובים",
+          "note_he": "הבן יהוידע במסכת שבת דף כ״א ע״ב מפרש שתיבת קבעום מצביעה על התגלות חוזרת של ההארה העליונה בשנה השנייה, שעל פיה ראו החכמים שנקבע הזמן לדורות בכל שנה."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
+          "sefaria_ref": "Torah Or, Terumah 80a",
+          "source_url": "https://www.sefaria.org/Torah_Or",
+          "excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל",
+          "note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, מקץ תרע\"ו",
+          "sefaria_ref": "Shem MiShmuel, Miketz 7:20",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_7.20",
+          "excerpt_he": "ועשאום ימים טובים בהלל והודאה, ויש להבין כי יו\"ט הוא רק באיסור מלאכה כבש\"ס מגילה מלאכה לא קבילו עלייהו דמעיקרא כתיב יו\"ט ולבסוף משתה ושמחה כתיב יו\"ט לא",
+          "note_he": "בפרשת מקץ תרע\"ו שואל השם משמואל מדוע נקראו ימי חנוכה ימים טובים אף שמותר בהם לעשות מלאכה, ומבאר שהאור הגנוז של יום טוב זקוק לאיסור מלאכה כדי להישמר ממגע חיצוני. במאמר זה"
+        }
+      ],
+      "sugya_dossier_id": "dos-560b32ef82"
     }
   ]
 }

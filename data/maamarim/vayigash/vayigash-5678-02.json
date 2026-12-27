@@ -162,7 +162,14 @@
               3
             ],
             "checksum_3cons": "כיה"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-iv-vayigash-5678-02-s01-01",
+            "cit-cue-vayigash-5678-02-s01-506"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayigash-5678-02-s01-090"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -200,7 +207,11 @@
               45
             ],
             "checksum_3cons": "אינ"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-iv-vayigash-5678-02-s01-02",
+            "cit-vayigash-5678-02-06"
+          ]
         }
       ]
     },
@@ -327,7 +338,14 @@
             "yesod": 0.1828,
             "tirutz": 0.0544,
             "avodah": 0.0049
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayigash-5678-02-03"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-vayigash-5678-02-s02-03",
+            "cit-vayigash-5678-02-07"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -358,7 +376,23 @@
             "yesod": 0.3188,
             "tirutz": 0.1279,
             "avodah": 0.0126
-          }
+          },
+          "linked_citation_ids": [
+            "cit-iv-vayigash-5678-02-s02-01",
+            "cit-mem-vayigash-5678-02-s02-01",
+            "cit-mem-vayigash-5678-02-s02-02"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5678-02-s02-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
         }
       ]
     },
@@ -655,7 +689,39 @@
             "tirutz": 0.6715,
             "avodah": 0.0109
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_parallel_ids": [
+            "par-pp-vayigash-5678-02-s03-mei-hashiloach-vayigas"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-vayigash-5678-02-s03-01",
+            "cit-iv-vayigash-5678-02-s03-01",
+            "cit-vayigash-5678-02-09",
+            "cit-vayigash-5678-02-10",
+            "cit-vayigash-5678-02-11",
+            "cit-vayigash-5678-02-02",
+            "cit-cue-vayigash-5678-02-s03-507"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5678-02-s03-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "שנודע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
+        },
+        {
+          "note_id": "bn-vayigash-5678-02-s03-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "שנודע (כוונה)",
+          "explanation_he": "כיוון הלב והדעת במצוה או בתפילה אל תכליתה האמיתית — עמידה נוכחת לפני ה׳ ולא עשייה מכנית.",
+          "root_ref": "Rosh Hashanah 28a",
+          "root_display_he": "ראש השנה כח ע״א",
+          "musag_id": "kavanah"
         }
       ]
     },
@@ -716,11 +782,23 @@
             "opening": 0.0019,
             "kushya": 0.0517,
             "mashal": 0.0877,
-            "yesod": 0.2979,
+            "yesod": 0.2978,
             "tirutz": 0.4069,
-            "avodah": 0.1539
+            "avodah": 0.154
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_self_ref_ids": [
+            "sref-knal-vayigash-5678-02-s04-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5678-02-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: כוונת יוסף למרק חטאם והתמיהה על עונשם לאחר התשובה וגזירת השמים",
+          "target_seg_index": 2
         }
       ]
     },
@@ -856,10 +934,34 @@
             "kushya": 0.0487,
             "mashal": 0.0127,
             "yesod": 0.0277,
-            "tirutz": 0.7896,
+            "tirutz": 0.7895,
             "avodah": 0.1208
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_parallel_ids": [
+            "par-vayigash-5678-02-08",
+            "par-vayigash-5678-02-09"
+          ],
+          "linked_citation_ids": [
+            "cit-vayigash-5678-02-13",
+            "cit-vayigash-5678-02-14"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayigash-5678-02-s05-0",
+            "sref-vayigash-5678-02-s05-092"
+          ],
+          "sugya_dossier_ids": [
+            "dos-9e496b1599"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5678-02-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: הסברת מטרת יוסף להביאם לביטול הרצון כדי לפוטרם מעשרה הרוגי מלכות",
+          "target_seg_index": 4
         }
       ]
     },
@@ -939,10 +1041,26 @@
             "kushya": 0.065,
             "mashal": 0.0121,
             "yesod": 0.0172,
-            "tirutz": 0.6809,
+            "tirutz": 0.6808,
             "avodah": 0.2232
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-vayigash-5678-02-16",
+            "cit-vayigash-5678-02-18"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayigash-5678-02-s06-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5678-02-s06-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: הסברת מטרת יוסף להביאם לביטול הרצון כדי לפוטרם מעשרה הרוגי מלכות",
+          "target_seg_index": 4
         }
       ]
     }
@@ -1092,7 +1210,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "ויכוח יהודה ויוסף כשני מלכים",
           "one_line_note_he": "מתנות כהונה מפרש את דברי השבטים במדרש שראוי למלך יהודה להתווכח עם מלך כיוסף.",
-          "excerpt_he": "יאי למלך כו'. נאה והגון למלך שידין ויריב עם מלך דוגמתו ואנחנו נשתוק:"
+          "excerpt_he": "יאי למלך כו'. נאה והגון למלך שידין ויריב עם מלך דוגמתו ואנחנו נשתוק:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Ketem Paz on Zohar 409:5",
@@ -1101,7 +1220,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "חיבור שתי המדות יהודה ויוסף",
           "one_line_note_he": "מביא את מדרש בראשית רבה על כי הנה המלכים ומבארו בסוד התקשרות מדות יהודה ויוסף.",
-          "excerpt_he": "רבי יהודה פתח כי הנה המלכים נועדו. הוא משדרז\"ל במדרש רבה כי הנה המלכים זה יהודה ויוסף עברו יחדיו זה נתמלא עברה על זה וזה על זה וכו' אלא שכאן האריך הענין בביאור יותר ומבואר הוא עד\"ה א\"ר יהודה רזא דמהימנותא הכא וכו' יבאר כי בשעת שיופיע הרצון העליון מתחברות ומתקשרות שתי המדות. סוד ועטרת זה לפתוח אוצרו הטו\"ב וזאת ללקט השפע"
+          "excerpt_he": "רבי יהודה פתח כי הנה המלכים נועדו. הוא משדרז\"ל במדרש רבה כי הנה המלכים זה יהודה ויוסף עברו יחדיו זה נתמלא עברה על זה וזה על זה וכו' אלא שכאן האריך הענין בביאור יותר ומבואר הוא עד\"ה א\"ר יהודה רזא דמהימנותא הכא וכו' יבאר כי בשעת שיופיע הרצון העליון מתחברות ומתקשרות שתי המדות. סוד ועטרת זה לפתוח אוצרו הטו\"ב וזאת ללקט השפע",
+          "stance": "parallel_reading"
         },
         {
           "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:2:2",
@@ -1266,7 +1386,8 @@
       ],
       "angle_id": "ang-51772844",
       "angle_label_he": "המדרש על כעס יהודה ויוסף והתמיהה על כעס יוסף מול פיוס",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "פִּיּוּס לְיוֹסֵף, לוֹמַר רְאוּ הֵיךְ הוּא נוֹתֵן נַפְשׁוֹ עַל"
     },
     {
       "citation_id": "cit-mem-vayigash-5678-02-s02-03",
@@ -1393,7 +1514,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "חומרת חטא המכירה למרות ההשגחה",
           "one_line_note_he": "הצרור המור מדגיש שאף שהאלוקים שלח את יוסף למחיה נותר מעשה המכירה חטא חמור הראוי לעונש.",
-          "excerpt_he": "ועתה אל תעצבו. לפי שאתם רואים אותי במעלה וכבוד. ואל יחר בעיניכם כי מכרתם אותי אף על פי שהוא דבר מגונה מאד כי לא אתם שלחתם אותי הנה ולא עשיתם מאומה. כי האלהים אשר לו נתכנו עלילות. וזהו וישלחני אלהים לפניכם. ואמר ועתה אל תעצבו לרמוז להם. כי ענין המכירה היה דבר מגונה מאד והיו ראויים לעונש גדול. והיה ראוי לכם להתעצב ולידאג"
+          "excerpt_he": "ועתה אל תעצבו. לפי שאתם רואים אותי במעלה וכבוד. ואל יחר בעיניכם כי מכרתם אותי אף על פי שהוא דבר מגונה מאד כי לא אתם שלחתם אותי הנה ולא עשיתם מאומה. כי האלהים אשר לו נתכנו עלילות. וזהו וישלחני אלהים לפניכם. ואמר ועתה אל תעצבו לרמוז להם. כי ענין המכירה היה דבר מגונה מאד והיו ראויים לעונש גדול. והיה ראוי לכם להתעצב ולידאג",
+          "stance": "parallel_reading"
         }
       ],
       "apparatus_tier": "remez"
@@ -1730,7 +1852,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "דקדוק הדין עם הצדיקים",
           "one_line_note_he": "הבן יהוידע מבאר על פי התורת חיים מדוע הקדוש ברוך הוא מדקדק עם חסידיו כחוט השערה ומנהיגם במידת הדין.",
-          "excerpt_he": "מְלַמֵּד שֶׁהַקָּדוֹשׁ בָּרוּךְ הוּא מְדַקְדֵּק עִם חֲסִידָיו כְּחוּט הַשַּׂעֲרָה (תהלים נ, ג). פירש תורת חיים דאמרו רבותינו ז\"ל (בראשית רבה יב, טו) עלה במחשבה לברא העולם במדת הדין, ולכן יתנהג עמהם במדת הדין כפי מה שעלה במחשבה עיין שם. ובזה יובן בס\"ד רמז הכתוב עַל כֵּן יֹאמְרוּ הַמֹּשְׁלִים בֹּאוּ חֶשְׁבּוֹן (במדבר כא"
+          "excerpt_he": "מְלַמֵּד שֶׁהַקָּדוֹשׁ בָּרוּךְ הוּא מְדַקְדֵּק עִם חֲסִידָיו כְּחוּט הַשַּׂעֲרָה (תהלים נ, ג). פירש תורת חיים דאמרו רבותינו ז\"ל (בראשית רבה יב, טו) עלה במחשבה לברא העולם במדת הדין, ולכן יתנהג עמהם במדת הדין כפי מה שעלה במחשבה עיין שם. ובזה יובן בס\"ד רמז הכתוב עַל כֵּן יֹאמְרוּ הַמֹּשְׁלִים בֹּאוּ חֶשְׁבּוֹן (במדבר כא",
+          "stance": "parallel_reading"
         }
       ],
       "apparatus_tier": "makor"
@@ -1817,7 +1940,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "דקדוק הדין עם הצדיקים במעלתם",
           "one_line_note_he": "הבאר מים חיים מבאר את מאמר הגמרא שהדקדוק עם הצדיקים כחוט השערה נובע משורש נשמתם העליון.",
-          "excerpt_he": "ויאמר ה' אל משה עשה לך שרף ושים אותו על נס וגו'. כי המה מה שדיברו באלהים ובמשה כאמור לא ידעו אשר וסביביו נשערה מאוד וכמאמר חז\"ל (בבא קמא נ'.) שהקב\"ה מדקדק עם הצדיקים כחוט השערה. וכבר כתבנו בזה במקום אחר באריכות שורש הדבר הזה. כי לפי ששורש נשמת הצדיק בא ממקום גבוה עליון ונורא מאוד וצריכה שתשוב שמה. ושם לפי ערך זכות"
+          "excerpt_he": "ויאמר ה' אל משה עשה לך שרף ושים אותו על נס וגו'. כי המה מה שדיברו באלהים ובמשה כאמור לא ידעו אשר וסביביו נשערה מאוד וכמאמר חז\"ל (בבא קמא נ'.) שהקב\"ה מדקדק עם הצדיקים כחוט השערה. וכבר כתבנו בזה במקום אחר באריכות שורש הדבר הזה. כי לפי ששורש נשמת הצדיק בא ממקום גבוה עליון ונורא מאוד וצריכה שתשוב שמה. ושם לפי ערך זכות",
+          "stance": "parallel_reading"
         }
       ],
       "apparatus_tier": "makor"
@@ -1941,7 +2065,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "מעשי צדיקים הנחשבים כחטא",
           "one_line_note_he": "תעלומות חכמה מבאר בקהלת ט׳ א׳ כיצד ייתכן שצדיקים עושים מעשים הנראים כמעשה הרשעים.",
-          "excerpt_he": "כי את כ\"ז נתתי אל לבי (כי משמש בלשון אשר רק). אמר גם אם אמרתי למעלה שאין טוב לאדם לחקור במופלא ממנו. נתתי אל לבי לברר כ\"ז. היינו מ\"ש למעלה שהצדיקים עושין לפעמים מעשה הרשעים. ואמר תירץ לזה שהוא משום שלא נעשה בבחירתו של צדיק שום דבר להיות שהצדיקים וחכמים ועבדיהם היינו היצה\"ר. והוא מכונה בשם עבד אצל הצדיק. וברשע הוא מכונה"
+          "excerpt_he": "כי את כ\"ז נתתי אל לבי (כי משמש בלשון אשר רק). אמר גם אם אמרתי למעלה שאין טוב לאדם לחקור במופלא ממנו. נתתי אל לבי לברר כ\"ז. היינו מ\"ש למעלה שהצדיקים עושין לפעמים מעשה הרשעים. ואמר תירץ לזה שהוא משום שלא נעשה בבחירתו של צדיק שום דבר להיות שהצדיקים וחכמים ועבדיהם היינו היצה\"ר. והוא מכונה בשם עבד אצל הצדיק. וברשע הוא מכונה",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Ta'alumot Chokhmah on Ecclesiastes 9:1:2",
@@ -1950,7 +2075,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "טבע שנאת השבטים כלפי יוסף",
           "one_line_note_he": "מפרש ששנאת השבטים ליוסף לא נבעה מבחירה וידיעה רגילה אלא מהנהגה נסתרת.",
-          "excerpt_he": "גם האהבה גם שנאה. האהבה שהיה בגדר החטא כגון אהבת יהודה ותמר. ואהבת דוד לבת שבע. וכן שנאת השבטים ליוסף אין יודע האדם. לא היתה בידיעתם וברצונם כלל:"
+          "excerpt_he": "גם האהבה גם שנאה. האהבה שהיה בגדר החטא כגון אהבת יהודה ותמר. ואהבת דוד לבת שבע. וכן שנאת השבטים ליוסף אין יודע האדם. לא היתה בידיעתם וברצונם כלל:",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -2014,7 +2140,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "קבלת הדין באהבה בתיבת הנני",
           "one_line_note_he": "מצודת דוד מפרש כי במילת הנני מביע דוד נכונות לקבל את גזירת ה' באהבה.",
-          "excerpt_he": "הנני. רצה לומר: הנה מוכן אני לקבל באהבה:"
+          "excerpt_he": "הנני. רצה לומר: הנה מוכן אני לקבל באהבה:",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor",
@@ -2161,7 +2288,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "קושיית ולא יכול יוסף להתאפק",
           "one_line_note_he": "הכתב והקבלה דן בדברי הרמב״ן והעקידה בביאור סיבת אי יכולתו של יוסף להתאפק ולחכות ליציאת המצרים.",
-          "excerpt_he": "להתאפק. היו שם מבית פרעה ומן המצריים אנשים רבים וחלו פניו למחול לבנימין, כי נכמרו רחמם על תחנוני יהודה ולא יכול יוסף להתחזק לכולם, לכן קרא לעבדיו הוציאו כל איש נכרי מעלי כי אדבר עמהם (רמב\"ן), ורי\"א השיב עליו לא יעלה על הדעת שלא התודע יוסף אל אחיו רק מפני שהמצריים יחלו פניו, כי כבר השלים להעניש את אחיו מדה כנגד מדה."
+          "excerpt_he": "להתאפק. היו שם מבית פרעה ומן המצריים אנשים רבים וחלו פניו למחול לבנימין, כי נכמרו רחמם על תחנוני יהודה ולא יכול יוסף להתחזק לכולם, לכן קרא לעבדיו הוציאו כל איש נכרי מעלי כי אדבר עמהם (רמב\"ן), ורי\"א השיב עליו לא יעלה על הדעת שלא התודע יוסף אל אחיו רק מפני שהמצריים יחלו פניו, כי כבר השלים להעניש את אחיו מדה כנגד מדה.",
+          "stance": "agrees"
         },
         {
           "sefaria_ref": "Malbim on Genesis 45:1:1",
@@ -2170,10 +2298,12 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "אי יכולת ההתאפקות מול הניצבים",
           "one_line_note_he": "המלבי\"ם מפרש כי הקריאה להוציא כל איש נאמרה בבכי מתוך חוסר יכולת להתאפק.",
-          "excerpt_he": "ולא יכל יוסף להתאפק. מ\"ש ולא עמד איש אתו הוא מאמר מוסגר, ופי' הכתוב בעת שקרא יוסף הוציאו כל איש מעלי [שעי\"כ לא עמד איש אתו בהתודע יוסף אל אחיו] לא יכול יוסף להתאפק מלבכות ויתן את קולו בבכי, ר\"ל קול זה שקרא הוציאו כל איש מעלי קרא בבכי מפני שלא יכול להתאפק מלבכות, ולכן הגם שלא עמד איש אתו בהתודעו אל אחיו בכ\"ז וישמעו"
+          "excerpt_he": "ולא יכל יוסף להתאפק. מ\"ש ולא עמד איש אתו הוא מאמר מוסגר, ופי' הכתוב בעת שקרא יוסף הוציאו כל איש מעלי [שעי\"כ לא עמד איש אתו בהתודע יוסף אל אחיו] לא יכול יוסף להתאפק מלבכות ויתן את קולו בבכי, ר\"ל קול זה שקרא הוציאו כל איש מעלי קרא בבכי מפני שלא יכול להתאפק מלבכות, ולכן הגם שלא עמד איש אתו בהתודעו אל אחיו בכ\"ז וישמעו",
+          "stance": "expands"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וַיִּקְרָ֕א הוֹצִ֥יאוּ כׇל־אִ֖ישׁ מֵעָלָ֑י וְלֹא־עָ֤מַד אִישׁ֙ אִתּ֔וֹ בְּהִתְוַדַּ֥ע יוֹסֵ֖ף אֶל־אֶחָֽיו׃"
     },
     {
       "citation_id": "cit-vayigash-5678-02-14",
@@ -2314,7 +2444,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "התייצבות יהודה כמלך מול יוסף",
           "one_line_note_he": "בעל הטורים מביא את המדרש ומפרש שיהודה ניגש אל יוסף כמלך השווה לו.",
-          "excerpt_he": "ויגש אליו יהודה: ס\"ת שוא. שאמר לו אני שוה לך שכמו שאתה מלך גם אני מלך. ועל זה דורש במדרש (בראשית רבה צ\"ג, ב') כי הנה המלכים נועדו (תהילים מ\"ח, ה'):"
+          "excerpt_he": "ויגש אליו יהודה: ס\"ת שוא. שאמר לו אני שוה לך שכמו שאתה מלך גם אני מלך. ועל זה דורש במדרש (בראשית רבה צ\"ג, ב') כי הנה המלכים נועדו (תהילים מ\"ח, ה'):",
+          "stance": "parallel_reading"
         },
         {
           "sefaria_ref": "Peri Tzadik, Vayigash 2:1",
@@ -2323,7 +2454,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "גישת יהודה למלחמה פיוס ותפילה",
           "one_line_note_he": "הפרי צדיק מבאר את שלוש בחינות ההגשה של יהודה למלחמה לפיוס ולתפילה בהשוואה להכנות יעקב מול עשו.",
-          "excerpt_he": "ויש אליו יהודה במד\"ר רי\"א הגשה למלחמה רנ\"א הגשה לפיוס רבנן אמרו הגשה לתפלה כו' רא\"א פשט להון אם למלחמה אני בא אם לפיוס אני בא אם לתפלה אני בא. והנה ביעקב עם עשו אי' שהתקין עצמו לדורן ולתפלה ומלחמה אך שם דורן ותפלה נזכר בכתוב ומלחמה נרמז במש\"נ והיה המחנה הנשאר לפליטה בעל כרחו. ולא הוצרך לו ולכן לא נזכרה. משא\"כ כאן שנזכר"
+          "excerpt_he": "ויש אליו יהודה במד\"ר רי\"א הגשה למלחמה רנ\"א הגשה לפיוס רבנן אמרו הגשה לתפלה כו' רא\"א פשט להון אם למלחמה אני בא אם לפיוס אני בא אם לתפלה אני בא. והנה ביעקב עם עשו אי' שהתקין עצמו לדורן ולתפלה ומלחמה אך שם דורן ותפלה נזכר בכתוב ומלחמה נרמז במש\"נ והיה המחנה הנשאר לפליטה בעל כרחו. ולא הוצרך לו ולכן לא נזכרה. משא\"כ כאן שנזכר",
+          "stance": "parallel_reading"
         }
       ],
       "apparatus_tier": "makor"
@@ -2420,7 +2552,13 @@
       "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A1%D7%A4%D7%A8%D7%99%20%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA%20%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D/%D7%90%D7%9E%D7%AA%20%D7%95%D7%90%D7%9E%D7%95%D7%A0%D7%94.txt",
       "guiding_question_he": "כיצד מבאר הרבי מקוצק את מניעי השבטים בדין יוסף מול תפיסת המצוה שבעיניהם?",
       "source_license_url": "https://github.com/Otzaria/otzaria-library",
-      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A1%D7%A4%D7%A8%D7%99%20%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA%20%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D/%D7%90%D7%9E%D7%AA%20%D7%95%D7%90%D7%9E%D7%95%D7%A0%D7%94.txt"
+      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A1%D7%A4%D7%A8%D7%99%20%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA%20%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D/%D7%90%D7%9E%D7%AA%20%D7%95%D7%90%D7%9E%D7%95%D7%A0%D7%94.txt",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5678-02-08",
@@ -2458,7 +2596,16 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_1.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_1.4",
-      "guiding_question_he": "מדוע היה נצרך ליוסף להמתין בהתוודעותו אף על פי שידע מצער יעקב אביו?"
+      "guiding_question_he": "מדוע היה נצרך ליוסף להמתין בהתוודעותו אף על פי שידע מצער יעקב אביו?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "self_ref_id": "sref-vayigash-5678-02-s01-090",
+      "blueprint_step_ids": [
+        "p5-m1"
+      ],
+      "sugya_dossier_id": "dos-9e496b1599"
     },
     {
       "parallel_id": "par-vayigash-5678-02-09",
@@ -2498,7 +2645,60 @@
       "shared_anchors": [
         "Genesis 45:1"
       ],
-      "one_line_note_he": "הסבר הישמח משה לחכמת יוסף בעיכוב ובמעבר בין צער לשמחה"
+      "one_line_note_he": "הסבר הישמח משה לחכמת יוסף בעיכוב ובמעבר בין צער לשמחה",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Genesis 45:1",
+      "blueprint_step_ids": [
+        "p5-m1"
+      ],
+      "sugya_dossier_id": "dos-9e496b1599"
+    },
+    {
+      "parallel_id": "par-pp-vayigash-5678-02-s03-mei-hashiloach-vayigas",
+      "tier": "iyun",
+      "seg_index": 3,
+      "dibur_hamatchil_he": "ונראה דהנה איתא בספה\"ק שכל",
+      "target_work": {
+        "sefer_he": "מי השילוח",
+        "author_he": "רבי מרדכי יוסף ליינר מאיזביצא",
+        "intellectual_stream": "izhbitz_radzin_lublin",
+        "stream_label_he": "איזביצא–ראדזין–לובלין",
+        "reliability": "primary",
+        "court_id": "izbica"
+      },
+      "display_ref_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה",
+      "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+      "sefaria_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
+      "relationship_type": "dialectical_contrast",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "פלוגתא רעיונית בבית המדרש הפולני: בעוד מי השילוח מעמיד את יהודה על פריצת הגדר החיצוני מתוך בטחון מוחלט בעומק רצון ה׳, השם משמואל מדגיש שהחיבור השלם בין יהודה ליוסף נעשה דווקא בתוך גדרי ההלכה והעבודה המסודרת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayigash-5678-02-s03-mei-hashiloach-vayigas",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב."
+      },
+      "guiding_question_he": "במה נבדלת תפיסת השם משמואל ביחס שבין יהודה ליוסף מדרכו הרדיקלית של בעל מי השילוח מאיזביצא?",
+      "one_line_note_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
+      "shared_kushya_he": "מהו שורש המחלוקת והחיבור שבין מדת יהודה למדת יוסף בהתגלות הגאולה?",
+      "divergent_terutz_he": "מי השילוח מעמיד את יהודה מעבר לגדר ההלכה הגלוי, ואילו השם משמואל מחבר את התעוררות הלב של יהודה לתוך המסגרת ההלכתית של יוסף.",
+      "disputed_phrase_he": "ויגש אליו יהודה",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -2526,6 +2726,48 @@
       ]
     },
     {
+      "self_ref_id": "sref-knal-vayigash-5678-02-s04-0",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayigash 8:19",
+      "target_maamar_id": "vayigash-5678-02",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.8.18-23",
+      "target_excerpt_he": "ונראה לפרש דהנה איתא בספה\"ק דכל ענין יוסף שציער את אחיו מתחילה ועד סוף הי' כוונתו למירוק חטאם בענין מכירתו ושראה ברוה\"ק שעליו מה שעתיד להגיע להם מעשרה הרוגי מלכות כידוע, אך בעיקר חטא",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "כוונת יוסף למרק חטאם והתמיהה על עונשם לאחר התשובה וגזירת השמים",
+      "target_summary_he": "כוונת יוסף למרק חטאם והתמיהה על עונשם לאחר התשובה וגזירת השמים"
+    },
+    {
+      "self_ref_id": "sref-knal-vayigash-5678-02-s05-0",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayigash 8:21",
+      "target_maamar_id": "vayigash-5678-02",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.8.18-23",
+      "target_excerpt_he": "ולפי האמור י\"ל דכל מעשה יוסף עמהם לא לצער אותם שיהי' להם מירוק עשה עמהם, אלא סיבב להם עד שיאמרו לנפשם דמאחר שנראה שכך הוא רצון ה', ה' הטוב בעיניו יעשה לנו, וזהו הדרוש מהם אחר שבגוף החטא",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "הסברת מטרת יוסף להביאם לביטול הרצון כדי לפוטרם מעשרה הרוגי מלכות",
+      "target_summary_he": "הסברת מטרת יוסף להביאם לביטול הרצון כדי לפוטרם מעשרה הרוגי מלכות"
+    },
+    {
       "self_ref_id": "sref-vayigash-5678-02-s05-092",
       "seg_index": 5,
       "source_anchor": {
@@ -2540,6 +2782,151 @@
       "target_excerpt_he": "אמרו לפני מלכיות כדי שתמלכוני עליכם, נראה הפי' שיקבלו עליהם עול מלכות שמים ויבטלו דעתם ורצונם לרצון הש\"י, היינו שכל מה שבא מהש\"י הן לשבט הן לחסד יהי' נח ומקובל ורצוי להם, כמו שאמר דוד המע\"ה בה' אהלל דבר באלקים דבר שפירש\"י [תהלים נ\"ו] בין שיתנהג עמי במדת רחמים בין שיתנהג עמי ח\"ו במדת הדין בין כך ובין כך אהלל דבר, ובמדרש איכה כל מה דאהני לך אהני לי, זה מעורר את רצון הנעלם שבחר בישראל להיות לו לעם ולמלוך עליהם, וזה הוא רחמים גמורים, וממילא נמתקין כל הדינים ונהפך הכל לרחמים:",
       "resolution_method": "blind_verified",
       "confidence": 0.85
+    },
+    {
+      "self_ref_id": "sref-knal-vayigash-5678-02-s06-0",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayigash 8:21",
+      "target_maamar_id": "vayigash-5678-02",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.8.18-23",
+      "target_excerpt_he": "ולפי האמור י\"ל דכל מעשה יוסף עמהם לא לצער אותם שיהי' להם מירוק עשה עמהם, אלא סיבב להם עד שיאמרו לנפשם דמאחר שנראה שכך הוא רצון ה', ה' הטוב בעיניו יעשה לנו, וזהו הדרוש מהם אחר שבגוף החטא",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "הסברת מטרת יוסף להביאם לביטול הרצון כדי לפוטרם מעשרה הרוגי מלכות",
+      "target_summary_he": "הסברת מטרת יוסף להביאם לביטול הרצון כדי לפוטרם מעשרה הרוגי מלכות"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayigash-5678-02-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "ונראה לפרש דהנה איתא בספה\"ק",
+      "title_he": "כוונת יוסף למרק חטאם והתמיהה על עונשם לאחר התשובה וגזירת השמים",
+      "synthesis_he": "מדרש משלי א׳:ט׳: כוונת יוסף למרק חטאם והתמיהה על עונשם לאחר התשובה וגזירת · צרור המור על התורה, בראשית מ״ה:ה׳:א׳: הצרור המור מדגיש שאף שהאלוקים שלח את יוסף למחיה נותר מעשה המכירה חטא חמור הראוי לעונש. · אמת ואמונה, שסא: מבאר לפי שיטת קוצק את ההכרעה של השבטים בענין מכירת יוסף",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "מדרש משלי א׳:ט׳",
+          "sefaria_ref": "Midrash Mishlei 1:9",
+          "source_url": "https://www.sefaria.org/Midrash_Mishlei_1.9",
+          "excerpt_he": "...בתיהם כסף וזהב מאוצרותיו של יוסף. אמר רבי יהושע בן לוי: לא נמשכו עשרה הרוגי מלכות אלא בחטא מכירתו של יוסף. אמר רבי אבין: הוי אומר: נפרעו עשרה מכל",
+          "note_he": "כוונת יוסף למרק חטאם והתמיהה על עונשם לאחר התשובה וגזירת"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "צרור המור על התורה, בראשית מ״ה:ה׳:א׳",
+          "sefaria_ref": "Tzror HaMor on Torah, Genesis 45:5:1",
+          "source_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah%2C_Genesis_45.5.1",
+          "excerpt_he": "ועתה אל תעצבו. לפי שאתם רואים אותי במעלה וכבוד. ואל יחר בעיניכם כי מכרתם אותי אף על פי שהוא דבר מגונה מאד כי לא אתם שלחתם אותי הנה ולא עשיתם",
+          "note_he": "הצרור המור מדגיש שאף שהאלוקים שלח את יוסף למחיה נותר מעשה המכירה חטא חמור הראוי לעונש."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "אמת ואמונה, שסא",
+          "sefaria_ref": "Otzaria:אמת ואמונה#116",
+          "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A1%D7%A4%D7%A8%D7%99%20%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA%20%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D/%D7%90%D7%9E%D7%AA%20%D7%95%D7%90%D7%9E%D7%95%D7%A0%D7%94.txt",
+          "excerpt_he": "מה בצע כי נהרוג את אחינו, מתחילה הסכימו כולם על מיתתו ולבסוף אמר מה בצע, אך השבטים דנו את יוסף כי חייב מיתה ולא יראו אפילו מיעקב, ולכן גם יהודה היה כמוהם",
+          "note_he": "מבאר לפי שיטת קוצק את ההכרעה של השבטים בענין מכירת יוסף"
+        }
+      ]
+    },
+    {
+      "thread_id": "thr-vayigash-5678-02-s03",
+      "seg_index": 3,
+      "blueprint_step_id": "p3-m1",
+      "dibur_hamatchil_he": "ונראה דהנה איתא בספה\"ק שכל",
+      "title_he": "הדקדוק עם הצדיקים שלא בטלו לרצון ה׳ ומשכו עליהם אונס העבירה",
+      "synthesis_he": "תהלים נ׳:ג׳: יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו · בן יהוידע על בבא קמא נ׳ ע״א:ד׳: הבן יהוידע מבאר על פי התורת חיים מדוע הקדוש ברוך הוא מדקדק עם חסידיו כחוט השערה ומנהיגם במידת · מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה: פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "תהלים נ׳:ג׳",
+          "sefaria_ref": "Psalms 50:3",
+          "source_url": "https://www.sefaria.org/Psalms_50.3",
+          "excerpt_he": "יָ֤בֹ֥א אֱלֹהֵ֗ינוּ וְֽאַל־יֶ֫חֱרַ֥שׁ אֵשׁ־לְפָנָ֥יו תֹּאכֵ֑ל וּ֝סְבִיבָ֗יו נִשְׂעֲרָ֥ה מְאֹֽד׃",
+          "note_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "בן יהוידע על בבא קמא נ׳ ע״א:ד׳",
+          "sefaria_ref": "Ben Yehoyada on Bava Kamma 50a:4",
+          "source_url": "https://www.sefaria.org/Ben_Yehoyada_on_Bava_Kamma_50a.4",
+          "excerpt_he": "מְלַמֵּד שֶׁהַקָּדוֹשׁ בָּרוּךְ הוּא מְדַקְדֵּק עִם חֲסִידָיו כְּחוּט הַשַּׂעֲרָה (תהלים נ, ג). פירש תורת חיים דאמרו רבותינו ז\"ל (בראשית רבה",
+          "note_he": "הבן יהוידע מבאר על פי התורת חיים מדוע הקדוש ברוך הוא מדקדק עם חסידיו כחוט השערה ומנהיגם במידת הדין."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה",
+          "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+          "source_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
+          "excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
+          "note_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב."
+        }
+      ]
+    },
+    {
+      "thread_id": "thr-vayigash-5678-02-s05",
+      "seg_index": 5,
+      "blueprint_step_id": "p5-m1",
+      "dibur_hamatchil_he": "ולפי האמור יתיישב לנו מ\"ש",
+      "title_he": "טעם התאפקות יוסף מול צער יעקב כדי להציל את בניו מעונש מר",
+      "synthesis_he": "בראשית מ״ה:א׳: טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות · הכתב והקבלה, בראשית מ״ה:א׳:א׳: הכתב והקבלה דן בדברי הרמב״ן והעקידה בביאור סיבת אי יכולתו של יוסף להתאפק ולחכות ליציאת המצרים. · ישמח משה, ויגש ט׳:א׳: הסבר הישמח משה לחכמת יוסף בעיכוב ובמעבר בין צער לשמחה · שם משמואל, ויגש תרע\"א: במאמר המקביל בפרשת ויגש מבואר שהמתין יוסף כדי שהתוודעותו תשמש פועל שלם לעתיד קיבוץ גלויות",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית מ״ה:א׳",
+          "sefaria_ref": "Genesis 45:1",
+          "source_url": "https://www.sefaria.org/Genesis_45.1",
+          "excerpt_he": "וְלֹֽא־יָכֹ֨ל יוֹסֵ֜ף לְהִתְאַפֵּ֗ק לְכֹ֤ל הַנִּצָּבִים֙ עָלָ֔יו וַיִּקְרָ֕א הוֹצִ֥יאוּ כׇל־אִ֖ישׁ מֵעָלָ֑י וְלֹא־עָ֤מַד אִישׁ֙ אִתּ֔וֹ בְּהִתְוַדַּ֥ע",
+          "note_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "הכתב והקבלה, בראשית מ״ה:א׳:א׳",
+          "sefaria_ref": "HaKtav VeHaKabalah, Genesis 45:1:1",
+          "source_url": "https://www.sefaria.org/HaKtav_VeHaKabalah%2C_Genesis_45.1.1",
+          "excerpt_he": "להתאפק. היו שם מבית פרעה ומן המצריים אנשים רבים וחלו פניו למחול לבנימין, כי נכמרו רחמם על תחנוני יהודה ולא יכול יוסף להתחזק לכולם, לכן קרא",
+          "note_he": "הכתב והקבלה דן בדברי הרמב״ן והעקידה בביאור סיבת אי יכולתו של יוסף להתאפק ולחכות ליציאת המצרים."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "ישמח משה, ויגש ט׳:א׳",
+          "sefaria_ref": "Yismach Moshe, Vayigash 9:1",
+          "source_url": "https://www.sefaria.org/Yismach_Moshe%2C_Vayigash_9.1",
+          "excerpt_he": "...כמו שנאמר באמת (בראשית מג יד) ואני כאשר שכולתי שכלתי, זה קשה יותר מן הראשונה דמאי להם לידע דבר זה יותר ממנו. וגם מה דאמר (בראשית מה ט) מהרו ועלו אל אבי",
+          "note_he": "הסבר הישמח משה לחכמת יוסף בעיכוב ובמעבר בין צער לשמחה"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, ויגש תרע\"א",
+          "sefaria_ref": "Shem MiShmuel, Vayigash 1:4",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayigash_1.4",
+          "excerpt_he": "...עֶבְרָה עַל יְהוּדָה, דְּאַחַר שֶׁאִם הָיָ' נִכְנָעִים תַּחַת יוֹסֵף בְּעֵת שֶׁסָּבַל הָעִינּוּי הָיָ' גְּמַר הַתִּיקּוּן, א\"כ גַּם עַתָּה אַף שֶׁעָבַר",
+          "note_he": "במאמר המקביל בפרשת ויגש מבואר שהמתין יוסף כדי שהתוודעותו תשמש פועל שלם לעתיד קיבוץ גלויות ולביטול גמור של האחים."
+        }
+      ],
+      "sugya_dossier_id": "dos-9e496b1599",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת ויגש תרע\"ב אות א׳"
     }
   ]
 }

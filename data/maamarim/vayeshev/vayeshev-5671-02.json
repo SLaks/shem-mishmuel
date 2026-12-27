@@ -236,7 +236,34 @@
             "yesod": 0.0622,
             "tirutz": 0.0622,
             "avodah": 0.0622
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5671-01-02",
+            "par-vayeshev-5671-02-02",
+            "par-vayeshev-5671-02-03",
+            "par-vayeshev-5671-02-04",
+            "par-vayeshev-5671-02-05"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5671-01-s04-03",
+            "cit-vayeshev-5671-01-s04-02",
+            "cit-vayeshev-5671-01-s04-05",
+            "cit-vayeshev-5671-01-s04-06"
+          ],
+          "sugya_dossier_ids": [
+            "dos-12d80cffcf"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5671-02-s01-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (ביטול)",
+          "explanation_he": "הסרת תחושת האגו והנפרדות המלאכותית ('ישות') כדי להפוך לכלי שקוף לרצון ה׳ ולאמת.",
+          "root_ref": "Sotah 21b",
+          "root_display_he": "סוטה כא ע״ב",
+          "musag_id": "bittul"
         }
       ]
     }
@@ -534,7 +561,14 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_20.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_20.3",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-12d80cffcf"
     },
     {
       "parallel_id": "par-vayeshev-5671-02-02",
@@ -571,7 +605,15 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Passover_15.1-4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Passover_15.1-4",
-      "one_line_note_he": "במאמר שלפנינו מבחין השם משמואל בין התעלות רגילה הדורשת שבירה והתבטלות לפני כל מדרגה לבין בחינת השבת שבה העליה נמשכת ברצף ובמנוחה."
+      "one_line_note_he": "במאמר שלפנינו מבחין השם משמואל בין התעלות רגילה הדורשת שבירה והתבטלות לפני כל מדרגה לבין בחינת השבת שבה העליה נמשכת ברצף ובמנוחה.",
+      "scope": "segment",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-12d80cffcf"
     },
     {
       "parallel_id": "par-vayeshev-5671-02-03",
@@ -608,7 +650,14 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_1.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_1.5",
-      "guiding_question_he": "כיצד מתקשר הביטול שבבחינת שתיקה אצל השפת אמת להכנעה שלפני העליה בדברי השם משמואל?"
+      "guiding_question_he": "כיצד מתקשר הביטול שבבחינת שתיקה אצל השפת אמת להכנעה שלפני העליה בדברי השם משמואל?",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-12d80cffcf"
     },
     {
       "parallel_id": "par-vayeshev-5671-02-04",
@@ -645,7 +694,14 @@
       "source_license_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_37.7.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_37.7.2",
-      "one_line_note_he": "עיינו בבאר מים חיים המבאר את קמה אלומתי וגם נצבה ככח ההקמה של צדיק יסוד עולם."
+      "one_line_note_he": "עיינו בבאר מים חיים המבאר את קמה אלומתי וגם נצבה ככח ההקמה של צדיק יסוד עולם.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-12d80cffcf"
     },
     {
       "parallel_id": "par-vayeshev-5671-02-05",
@@ -681,8 +737,73 @@
       "source_license_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah,_Genesis_37.7.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah,_Genesis_37.7.1",
-      "one_line_note_he": "ראו בצרור המור המקשר בין קמה אלומתי לסולם יעקב המוצב ארצה ועולה עד השמימה."
+      "one_line_note_he": "ראו בצרור המור המקשר בין קמה אלומתי לסולם יעקב המוצב ארצה ועולה עד השמימה.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-12d80cffcf"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5671-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "קמה אלומתי וגם נצבה, הענין",
+      "title_he": "הבדל ההכנעה בין עליה רגילה לבין העליה הרציפה של בחינת שבת",
+      "synthesis_he": "צרור המור על התורה, בראשית ל״ז:ז׳:א׳: ראו בצרור המור המקשר בין קמה אלומתי לסולם יעקב המוצב ארצה ועולה עד השמימה. · באר מים חיים, בראשית ל״ז:ז׳:ב׳: עיינו בבאר מים חיים המבאר את קמה אלומתי וגם נצבה ככח ההקמה של צדיק יסוד עולם. · שפת אמת, בראשית, וישב תר\"נ: ה'שפת אמת' מבאר אף הוא שעבודת השבטים ב'מאלמים אלומים בתוך השדה' מכוונת כנגד ימי המעשה, שבהם · שפת אמת, בראשית, וישב תרל\"א: השם משמואל רואה את הצורך בהכנעה וביטול כתנאי קודם לכל עליה חדשה של השבטים, בעוד שאצל יוסף נמשכת",
+      "steps": [
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "צרור המור על התורה, בראשית ל״ז:ז׳:א׳",
+          "sefaria_ref": "Tzror HaMor on Torah, Genesis 37:7:1",
+          "source_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah%2C_Genesis_37.7.1",
+          "excerpt_he": "...זהו והנה מלאכי אלהים עולים ויורדים בו להשתחוות לי. ומלאכי אלהים הם השבטים דכתיב ברכו ה' מלאכיו גבורי כח עושי דברו. ופתרון חלום יעקב היה והיה זרעך כעפר",
+          "note_he": "ראו בצרור המור המקשר בין קמה אלומתי לסולם יעקב המוצב ארצה ועולה עד השמימה."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "באר מים חיים, בראשית ל״ז:ז׳:ב׳",
+          "sefaria_ref": "Be'er Mayim Chaim, Genesis 37:7:2",
+          "source_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_37.7.2",
+          "excerpt_he": "וזה אומרו והנה אנחנו מאלמים אלומים בתוך השדה פירוש שאנחנו מקשרים קשרים ומיחדין יחודים וזיווגים בתוך השדה שדה חקל תפוחין, ואמנם כי קמה אלומתי וגם נצבה כי",
+          "note_he": "עיינו בבאר מים חיים המבאר את קמה אלומתי וגם נצבה ככח ההקמה של צדיק יסוד עולם."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, וישב תר\"נ",
+          "sefaria_ref": "Sefat Emet, Genesis, Vayeshev 20:3",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_20.3",
+          "excerpt_he": "בפסוק והנה אנחנו מאלמים אלומים בתוך השדה. כי כל עבודת השבטים הי' לברר תערובות טוב ורע. והוא עבודת השדה להוציא החיות שנמצא גנוז. וצריך חרישה וזריעה. וקצירה",
+          "note_he": "ה'שפת אמת' מבאר אף הוא שעבודת השבטים ב'מאלמים אלומים בתוך השדה' מכוונת כנגד ימי המעשה, שבהם נדרשת יגיעה ומלחמה לברר ניצוצי קדושה מתוך תערובת טוב ורע, ואילו יוסף בבחינת"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "שפת אמת, בראשית, וישב תרל\"א",
+          "sefaria_ref": "Sefat Emet, Genesis, Vayeshev 1:5",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_1.5",
+          "excerpt_he": "מאלמים אלומים בתוך השדה בתרגום מאסרין איסרין. וי\"ל כי שדה פי' הפקר כמו עשו איש שדה. וזה הי' עבודת השבטים לחבר הכל להשורש חיות השי\"ת שיש בכל דבר. ושיתברר זה",
+          "note_he": "השם משמואל רואה את הצורך בהכנעה וביטול כתנאי קודם לכל עליה חדשה של השבטים, בעוד שאצל יוסף נמשכת העליה בבחינת שבת מתוך יציבות. השפת אמת משלים נקודה זו בקשרו את קמה אלומתי"
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, פסח והגדה תרע\"ד",
+          "sefaria_ref": "Shem MiShmuel, Passover 15:1-4",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Passover_15.1-4",
+          "excerpt_he": "...מוגבלים משוער מאת יוצר כל, והנה יתרון שאת להכלים שצותה התורה מהכלים שעשו הראשונים כל אחד לפי הגות לבו תבונות, שמצות התורה הם אלקית וכאשר נצטוינו עליהם",
+          "note_he": "במאמר שלפנינו מבחין השם משמואל בין התעלות רגילה הדורשת שבירה והתבטלות לפני כל מדרגה לבין בחינת השבת שבה העליה נמשכת ברצף ובמנוחה."
+        }
+      ],
+      "sugya_dossier_id": "dos-12d80cffcf"
+    }
+  ]
 }

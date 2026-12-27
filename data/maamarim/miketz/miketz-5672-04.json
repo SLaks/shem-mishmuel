@@ -182,7 +182,18 @@
             "yesod": 0.0923,
             "tirutz": 0.0765,
             "avodah": 0.0393
-          }
+          },
+          "linked_citation_ids": [
+            "cit-iv-miketz-5672-04-s01-01",
+            "cit-miketz-5672-04-06",
+            "cit-mem-miketz-5672-04-s01-01",
+            "cit-mem-miketz-5672-04-s01-03",
+            "cit-miketz-5672-04-08",
+            "cit-vc-miketz-5672-04-s01-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-miketz-5672-04-s01-det03"
+          ]
         }
       ]
     },
@@ -444,7 +455,17 @@
             "yesod": 0.2306,
             "tirutz": 0.1529,
             "avodah": 0.0222
-          }
+          },
+          "linked_parallel_ids": [
+            "par-pp-miketz-5672-04-s02-torah-or-terumah-80a-s"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-miketz-5672-04-s02-01",
+            "cit-mem-miketz-5672-04-s02-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-miketz-5672-04-s02-det04"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -476,7 +497,16 @@
             "tirutz": 0.4047,
             "avodah": 0.0252
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-miketz-5672-04-01"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-miketz-5672-04-s02-03"
+          ],
+          "linked_self_ref_ids": [
+            "sref-miketz-5672-04-s02-225"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -508,7 +538,10 @@
             "tirutz": 0.4359,
             "avodah": 0.0467
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-miketz-5672-04-10"
+          ]
         },
         {
           "step_id": "p2-m4",
@@ -540,7 +573,10 @@
             "tirutz": 0.6616,
             "avodah": 0.1394
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-cue-miketz-5672-04-s02-071"
+          ]
         },
         {
           "step_id": "p2-m5",
@@ -572,7 +608,39 @@
             "tirutz": 0.6774,
             "avodah": 0.2111
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_self_ref_ids": [
+            "sref-miketz-5672-04-s02-226"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5672-04-s02-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כנודע (תיקון)",
+          "explanation_he": "השבת הדברים למקומם הראוי וחיבור כוחות מפורדים למבנה הרמוני ומאוזן המסוגל להחזיק קדושה לאורך זמן.",
+          "root_ref": "Etz Chaim 11:1",
+          "root_display_he": "עץ חיים שער התיקון",
+          "musag_id": "tikkun"
+        },
+        {
+          "note_id": "bn-miketz-5672-04-s02-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כנודע (יסוד)",
+          "explanation_he": "הספירה המחברת ומזרימה את כל השפע העליון אל המציאות המעשית (מלכות); מידתו של יוסף הצדיק ושמירת הברית.",
+          "root_ref": "Proverbs 10:25",
+          "root_display_he": "משלי י, כה",
+          "musag_id": "yesod"
+        },
+        {
+          "note_id": "bn-miketz-5672-04-s02-mus-3",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כנודע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
         }
       ]
     }
@@ -686,7 +754,8 @@
           111
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "לָעוֹלָם הַבָּא. (דניאל ז, ז): בָּאתַר דְּנָא חָזֵה הֲוֵית בְּחֶזְוֵי לֵילְיָא וַאֲרוּ חֵיוָה רְבִיעָאָה דְּחִילָה"
     },
     {
       "citation_id": "cit-mem-miketz-5672-04-s01-01",
@@ -801,7 +870,9 @@
           65,
           142
         ]
-      ]
+      ],
+      "ellipsis_tail_he": "וּלְהַעֲבִירָם מֵחֻקֵּי רְצוֹנֶֽךָ, וְאַתָּה בְּרַחֲמֶֽיךָ הָרַבִּים עָמַֽדְתָּ לָהֶם בְּעֵת צָרָתָם רַֽבְתָּ",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5672-04-08",
@@ -927,7 +998,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5672-04-s02-01",
@@ -1284,7 +1356,56 @@
       "shared_anchors": [
         "Kiddushin 39b:6"
       ],
-      "one_line_note_he": "יישוב המהר״ל בחידושי אגדות קידושין ל״ט בין שכר הרבים לשכר היחיד"
+      "one_line_note_he": "יישוב המהר״ל בחידושי אגדות קידושין ל״ט בין שכר הרבים לשכר היחיד",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "canonical_source_ref": "Kiddushin 39b:6",
+      "blueprint_step_ids": [
+        "p2-m2"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-miketz-5672-04-s02-torah-or-terumah-80a-s",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "והנה יעקב לא ראה טפת",
+      "target_work": {
+        "sefer_he": "תורה אור",
+        "author_he": "רבי שניאור זלמן מלאדי (בעל התניא)",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית",
+        "reliability": "primary",
+        "court_id": "chabad"
+      },
+      "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
+      "sefaria_ref": "Torah Or, Terumah 80a",
+      "sefaria_url": "https://www.sefaria.org/Torah_Or",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל אחר כך החפץ לרשותו.",
+      "relationship_type": "halachic_bridge",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "beshtian_chabad_general",
+      "scope": "segment",
+      "footnote_he": "בעל התניא בתורה אור מבאר את עליית בירורי ששת ימי המעשה לקדושת השבת על פי משל הלכתי מדיני קניין כסף: ירידת הכוחות לברר ניצוצות בחול היא נתינת הדמים שעל ידה נשלם הקניין בשבת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-miketz-5672-04-s02-torah-or-terumah-80a-s",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
+      },
+      "guiding_question_he": "כיצד משמש משל קניין הכסף בתורה אור לביאור היחס בין עבודת הבירורים בימי המעשה לבין עליית השבת?",
+      "one_line_note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -1364,6 +1485,53 @@
       "confidence": 0.85,
       "target_maamar_id": "miketz-5671-02",
       "target_seg_index": 1
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5672-04-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "והנה יעקב לא ראה טפת",
+      "title_he": "תיקון פגם הפנימיות ויישוב שכר יוסף בהבחנה בין מחשבה לרגש הנפש",
+      "synthesis_he": "בראשית רבה ע״ט:א׳: תיקון שלוש העבירות על ידי האבות ומירוק יעקב בשלוש בחינות · עץ יוסף: המפרש מסביר כיצד נלמד מן הפסוק ופקדת נוך ולא תחטא שיעקב לא ראה קרי עד שנתו השמונים וארבע · חידושי אגדות על קידושין ל״ט ע״ב:ב׳: יישוב המהר״ל בחידושי אגדות קידושין ל״ט בין שכר הרבים לשכר היחיד · תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א: משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה ע״ט:א׳",
+          "sefaria_ref": "Bereshit Rabbah 79:1",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_79.1",
+          "excerpt_he": "...וְלֹא תֶחֱטָא, אָבִינוּ יַעֲקֹב בֶּן אַרְבָּעָה וּשְׁמוֹנִים שָׁנָה הָיָה וְלֹא רָאָה טִפַּת קֶרִי מִיָּמָיו, (איוב ה, כה): וְיָדַעְתָּ כִּי רַב",
+          "note_he": "תיקון שלוש העבירות על ידי האבות ומירוק יעקב בשלוש בחינות"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף",
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 79:1:10",
+          "excerpt_he": "בן פ\"ד שנה היה כו'. שהרי בן פ\"ד שנה היה כשנשא את לאה כדלעיל פ\"ע וראובן הי' כחו וראשית אונו. וקדריש הכא בהא ופקדת נוך ולא תחטא שפקד את אשתו",
+          "note_he": "המפרש מסביר כיצד נלמד מן הפסוק ופקדת נוך ולא תחטא שיעקב לא ראה קרי עד שנתו השמונים וארבע"
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "חידושי אגדות על קידושין ל״ט ע״ב:ב׳",
+          "sefaria_ref": "Chidushei Agadot on Kiddushin 39b:2",
+          "source_url": "https://www.sefaria.org/Chidushei_Agadot_on_Kiddushin_39b.2",
+          "excerpt_he": "שכר מצוה בהאי עלמא ליכא כו' הרי שא\"ל אביו עלה לבירה כו' ולא תקשי לך מכל היעודים שבתורה דא\"א לפרש רק בעוה\"ז שאם תשמעו יבואו עליכם כל הברכות והטובות וישבו על",
+          "note_he": "יישוב המהר״ל בחידושי אגדות קידושין ל״ט בין שכר הרבים לשכר היחיד"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
+          "sefaria_ref": "Torah Or, Terumah 80a",
+          "source_url": "https://www.sefaria.org/Torah_Or",
+          "excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל",
+          "note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
+        }
+      ]
     }
   ]
 }

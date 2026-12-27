@@ -237,7 +237,15 @@
             "yesod": 0.0745,
             "tirutz": 0.051,
             "avodah": 0.0313
-          }
+          },
+          "linked_citation_ids": [
+            "cit-iv-vayeshev-5679-05-s01-01",
+            "cit-vayeshev-5679-01-s19-01",
+            "cit-iv-vayeshev-5679-05-s01-02",
+            "cit-cue-vayeshev-5679-05-s01-320",
+            "cit-vayeshev-5679-01-s19-03",
+            "cit-vayeshev-5679-01-s19-04"
+          ]
         }
       ]
     },
@@ -322,7 +330,14 @@
             "tirutz": 0.7582,
             "avodah": 0.0345
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-vayeshev-5679-05-01",
+            "par-vayeshev-5679-05-02"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5679-01-s20-01"
+          ]
         }
       ]
     }
@@ -795,7 +810,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Bereshit_9",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Bereshit_9",
-      "guiding_question_he": "מדוע אין לרוצח דמים כשיצא מעיר מקלטו וכיצד הופך החיבור ללוויים לבריאה חדשה"
+      "guiding_question_he": "מדוע אין לרוצח דמים כשיצא מעיר מקלטו וכיצד הופך החיבור ללוויים לבריאה חדשה",
+      "scope": "segment",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5679-05-02",
@@ -833,7 +855,14 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan_3.28-30",
       "one_line_note_he": "ראו בשם משמואל ואתחנן תרע\"ה מדוע הקדים משה את ערי המקלט לחיזוק ישראל",
-      "target_maamar_id": "vaeschanan-5675-04"
+      "target_maamar_id": "vaeschanan-5675-04",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
   "theme_memberships": []

@@ -259,7 +259,19 @@
             "yesod": 0.1417,
             "tirutz": 0.1104,
             "avodah": 0.0287
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayigash-5675-02-01",
+            "par-vayigash-5675-02-02",
+            "par-vayigash-5675-02-03",
+            "par-vayigash-5675-02-07"
+          ],
+          "linked_citation_ids": [
+            "cit-vayigash-5675-02-01"
+          ],
+          "sugya_dossier_ids": [
+            "dos-c818e24d03"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -291,7 +303,32 @@
             "tirutz": 0.8208,
             "avodah": 0.0349
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-vayigash-5675-02-08",
+            "par-vayigash-5675-02-09"
+          ],
+          "linked_citation_ids": [
+            "cit-vayigash-5675-02-02",
+            "cit-cue-vayigash-5675-02-s01-450",
+            "cit-cue-vayigash-5675-02-s01-449",
+            "cit-cue-vayigash-5675-02-s01-443",
+            "cit-mem-vayigash-5675-02-s01-03",
+            "cit-cue-vayigash-5675-02-s01-448",
+            "cit-cue-vayigash-5675-02-s01-447",
+            "cit-cue-vayigash-5675-02-s01-446",
+            "cit-mem-vayigash-5675-02-s01-04",
+            "cit-mem-vayigash-5675-02-s01-01",
+            "cit-vayigash-5675-02-05",
+            "cit-mem-vayigash-5675-02-s01-02",
+            "cit-cue-vayigash-5675-02-s01-445"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayigash-5675-02-s01-001"
+          ],
+          "sugya_dossier_ids": [
+            "dos-c818e24d03"
+          ]
         }
       ]
     }
@@ -364,7 +401,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "תגובת הבהלה של האחים בהתוודעות",
           "one_line_note_he": "דעת זקנים מפרש שהאחים נבהלו ולא יכלו לענות מחמת הספק אם להאמין שהוא יוסף המושל.",
-          "excerpt_he": "ולא יכלו אחיו לענות אותו. פי' הרב יוסף קרא מאמינים ואינם מאמינים. מאמינים שהרי הזכיר שמו יוסף ואינם מאמינים לשעבר לעבד נמכר יוסף בכבל ענו רגלו ועכשיו הוא מושל בכל ארץ מצרים:"
+          "excerpt_he": "ולא יכלו אחיו לענות אותו. פי' הרב יוסף קרא מאמינים ואינם מאמינים. מאמינים שהרי הזכיר שמו יוסף ואינם מאמינים לשעבר לעבד נמכר יוסף בכבל ענו רגלו ועכשיו הוא מושל בכל ארץ מצרים:",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Beit HaLevi on Torah, Vayigash 5",
@@ -373,7 +411,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "בהלת האחים מתוכחת יוסף",
           "one_line_note_he": "הבית הלוי מתבונן בקושיית שאלת העוד אבי חי ובשתיקת האחים שנבהלו מפניו בעת שהתוודע להם.",
-          "excerpt_he": "אני יוסף העוד אבי חי ולא יכלו אחיו לענות אותו כי נבהלו מפניו. הנה בפסוק זה יש להתבונן בו הרבה. אחד דהרי כל דברי יהודה אליו בויכוחו עם יוסף עתה היה רק שחושש לצערו של אביו וכמו שאמר לו כי איך אעלה אל אבי גו' והנער יעל אל אביו ותוך כדי דיבור שואל ממנו העוד אבי חי. וגם דהרי תיכף בעת ביאתם פעם שני למצרים שאל להם השלום אביכם"
+          "excerpt_he": "אני יוסף העוד אבי חי ולא יכלו אחיו לענות אותו כי נבהלו מפניו. הנה בפסוק זה יש להתבונן בו הרבה. אחד דהרי כל דברי יהודה אליו בויכוחו עם יוסף עתה היה רק שחושש לצערו של אביו וכמו שאמר לו כי איך אעלה אל אבי גו' והנער יעל אל אביו ותוך כדי דיבור שואל ממנו העוד אבי חי. וגם דהרי תיכף בעת ביאתם פעם שני למצרים שאל להם השלום אביכם",
+          "stance": "agrees"
         },
         {
           "sefaria_ref": "Beit HaLevi on Torah, Vayigash 6",
@@ -382,7 +421,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "בהלת השבטים בתוכחה ובדין יוסף",
           "one_line_note_he": "מבאר את מדרש אבא כהן ברדלא על שתיקת האחים ובהלתם מפני תוכחת יוסף כדוגמת יום הדין.",
-          "excerpt_he": "במדרש רבה איתא על פסוק זה אמר אבא כהן ברדלא אוי לנו מיום הדין אוי לנו מיום התוכחה יוסף קטנן של שבטים לא יכלו אחיו לענות אותו כי נבהלו מפניו לכשיבא הקב\"ה ויוכיח לכל אחד לפי מה שהוא שנאמר אוכיחך ואערכה לעיניך על אחת כמה וכמה. וכבר דברו רבים לבאר זה המדרש וכוונתו, גם יש להבין מה תוכחה שהיה כאן להשבטים. רק נבהלו מההודעה"
+          "excerpt_he": "במדרש רבה איתא על פסוק זה אמר אבא כהן ברדלא אוי לנו מיום הדין אוי לנו מיום התוכחה יוסף קטנן של שבטים לא יכלו אחיו לענות אותו כי נבהלו מפניו לכשיבא הקב\"ה ויוכיח לכל אחד לפי מה שהוא שנאמר אוכיחך ואערכה לעיניך על אחת כמה וכמה. וכבר דברו רבים לבאר זה המדרש וכוונתו, גם יש להבין מה תוכחה שהיה כאן להשבטים. רק נבהלו מההודעה",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -448,7 +488,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "דין האחים ביוסף כעיני הדיין",
           "one_line_note_he": "החתם סופר מבאר שאחי יוסף דנוהו כדין על פי מה שעיניהם רואות ולכן לא היה עליהם אשם.",
-          "excerpt_he": "אלקי' חשבה לטובה, יש לפרש שאמר להם יפה דנתם אותי לכו ונהרגהו או נמכרנו כי אתם חשבתם שהוצאתי דבה רעה וחייבתם אותי בדין ואין עליכם אשם כי אין לדיין אלא מה שעיניו רואות, אך האלקי' חשבה לטובה שהיתה כוונתי לטובה דאי לאו הכי לא שמני שליח להחיות עם רב נמצא שנינו צודקי':"
+          "excerpt_he": "אלקי' חשבה לטובה, יש לפרש שאמר להם יפה דנתם אותי לכו ונהרגהו או נמכרנו כי אתם חשבתם שהוצאתי דבה רעה וחייבתם אותי בדין ואין עליכם אשם כי אין לדיין אלא מה שעיניו רואות, אך האלקי' חשבה לטובה שהיתה כוונתי לטובה דאי לאו הכי לא שמני שליח להחיות עם רב נמצא שנינו צודקי':",
+          "stance": "parallel_reading"
         }
       ],
       "quote_spans": [
@@ -681,7 +722,8 @@
         ]
       ],
       "angle_id": "ang-122c26ea",
-      "angle_label_he": "הסרת התירוצים בראיית פני יוסף והתעוררות לתשובה שלימה"
+      "angle_label_he": "הסרת התירוצים בראיית פני יוסף והתעוררות לתשובה שלימה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5675-02-s01-448",
@@ -849,7 +891,8 @@
           159
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "לָרָקִיעַ, לַכּוֹכָבִים, לַבְּרָקִים וּלְשׁוֹשַׁנִּים וְלַמְּנוֹרָה הַטְּהוֹרָה שֶׁהָיְתָה בְּבֵית הַמִּקְדָּשׁ."
     },
     {
       "citation_id": "cit-mem-vayigash-5675-02-s01-04",
@@ -1084,7 +1127,8 @@
           ]
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "אוֹי לָנוּ מִיּוֹם הַתּוֹכֵחָה, בִּלְעָם חָכָם שֶׁל הָעוֹבְדֵי כּוֹכָבִים לֹא יָכוֹל לַעֲמֹד בְּתוֹכַחְתָּהּ שֶׁל"
     },
     {
       "citation_id": "cit-cue-vayigash-5675-02-s01-445",
@@ -1174,7 +1218,15 @@
       "target_maamar_id": "vayigash-5672-03",
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_2.8-9",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_2.8-9"
+      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_2.8-9",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-c818e24d03"
     },
     {
       "parallel_id": "par-vayigash-5675-02-02",
@@ -1210,7 +1262,15 @@
       "guiding_question_he": "כיצד מוסבר כאן שהחטא עצמו מוליד התנצלות והחלקת הדבר המונעת תשובה?",
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_5.17",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_5.17"
+      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_5.17",
+      "scope": "maamar",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "internal_cross_parsha",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-c818e24d03"
     },
     {
       "parallel_id": "par-vayigash-5675-02-03",
@@ -1245,7 +1305,14 @@
       "one_line_note_he": "מקשר את מדרש יום הדין אל ההתבוננות בפנימיות הנשמה בפרשה",
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_21.3",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_21.3"
+      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_21.3",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-c818e24d03"
     },
     {
       "parallel_id": "par-vayigash-5675-02-07",
@@ -1285,7 +1352,15 @@
       "shared_anchors": [
         "Genesis 45:3"
       ],
-      "guiding_question_he": "כיצד מבאר השפת אמת את גילוי אור הצדיק שבמילת מפניו בהשוואה לדברי השם משמואל?"
+      "guiding_question_he": "כיצד מבאר השפת אמת את גילוי אור הצדיק שבמילת מפניו בהשוואה לדברי השם משמואל?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Genesis 45:3",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-c818e24d03"
     },
     {
       "parallel_id": "par-vayigash-5675-02-08",
@@ -1324,7 +1399,15 @@
       "shared_anchors": [
         "Genesis 45:3"
       ],
-      "guiding_question_he": "מדוע מדייק המהר״ל מלשון מפניו שהבהלה נבעה מבושה פנימית ולא מפחד מעונש?"
+      "guiding_question_he": "מדוע מדייק המהר״ל מלשון מפניו שהבהלה נבעה מבושה פנימית ולא מפחד מעונש?",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "maharal_shelah_ramchal",
+      "canonical_source_ref": "Genesis 45:3",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ],
+      "sugya_dossier_id": "dos-c818e24d03"
     },
     {
       "parallel_id": "par-vayigash-5675-02-09",
@@ -1363,7 +1446,17 @@
       "shared_anchors": [
         "Genesis 45:3"
       ],
-      "one_line_note_he": "השווה לפירוש אדרת אליהו הדורש את מילוי המילה מפניו כמורה על גילוי מלאך בשעת ההתוודעות"
+      "one_line_note_he": "השווה לפירוש אדרת אליהו הדורש את מילוי המילה מפניו כמורה על גילוי מלאך בשעת ההתוודעות",
+      "scope": "source",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Genesis 45:3",
+      "shared_kushya_he": "מדוע נאמר שהאחים נבהלו מפניו של יוסף ולא נאמר נבהלו ממנו?",
+      "divergent_terutz_he": "השווה לפירוש אדרת אליהו הדורש את מילוי המילה מפניו כמורה על גילוי מלאך בשעת ההתוודעות",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ],
+      "sugya_dossier_id": "dos-c818e24d03"
     }
   ],
   "theme_memberships": [],
@@ -1388,6 +1481,65 @@
       "shared_source_refs": [
         "Genesis 45:3"
       ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayigash-5675-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "כי נבהלו מפניו, יש להתבונן",
+      "title_he": "הסרת התירוצים בראיית פני יוסף והתעוררות לתשובה שלימה",
+      "synthesis_he": "בראשית מ״ה:ג׳: ביאור תוכחת יוסף ויום הדין כגילוי גדלות הנשמה מול קלקולה · דעת זקנים על בראשית מ״ה:ג׳:א׳: דעת זקנים מפרש שהאחים נבהלו ולא יכלו לענות מחמת הספק אם להאמין שהוא יוסף המושל. · אדרת אליהו (ר' יוסף חיים) ד׳: השווה לפירוש אדרת אליהו הדורש את מילוי המילה מפניו כמורה על גילוי מלאך בשעת ההתוודעות · גור אריה על בראשית מ״ה:ג׳:א׳: הגור אריה מבסס את הדיוק הדקדוקי שפנים מורה על בושה נוכח פני הזולת בניגוד ללשון ממנו המורה על",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית מ״ה:ג׳",
+          "sefaria_ref": "Genesis 45:3",
+          "source_url": "https://www.sefaria.org/Genesis_45.3",
+          "excerpt_he": "וַיֹּ֨אמֶר יוֹסֵ֤ף אֶל־אֶחָיו֙ אֲנִ֣י יוֹסֵ֔ף הַע֥וֹד אָבִ֖י חָ֑י וְלֹֽא־יָכְל֤וּ אֶחָיו֙ לַעֲנ֣וֹת אֹת֔וֹ כִּ֥י נִבְהֲל֖וּ מִפָּנָֽיו׃",
+          "note_he": "ביאור תוכחת יוסף ויום הדין כגילוי גדלות הנשמה מול קלקולה"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "דעת זקנים על בראשית מ״ה:ג׳:א׳",
+          "sefaria_ref": "Da'at Zekenim on Genesis 45:3:1",
+          "source_url": "https://www.sefaria.org/Da%27at_Zekenim_on_Genesis_45.3.1",
+          "excerpt_he": "ולא יכלו אחיו לענות אותו. פי' הרב יוסף קרא מאמינים ואינם מאמינים. מאמינים שהרי הזכיר שמו יוסף ואינם מאמינים לשעבר לעבד נמכר יוסף בכבל ענו",
+          "note_he": "דעת זקנים מפרש שהאחים נבהלו ולא יכלו לענות מחמת הספק אם להאמין שהוא יוסף המושל."
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "אדרת אליהו (ר' יוסף חיים) ד׳",
+          "sefaria_ref": "Aderet Eliyahu (Rabbi Yosef Chaim), Vayigash 4",
+          "source_url": "https://www.sefaria.org/Aderet_Eliyahu_%28Rabbi_Yosef_Chaim%29%2C_Vayigash_4",
+          "excerpt_he": "או יובן בס\"ד לפרש כי נבהלו מפניו והוא כי אותיות המילוי המה גי' צ\"א כמנין מל\"אך וידוע מ\"ש רז\"ל שהיו מלאכים עומדים שם לראות איך מנגחים שור ואריה זע\"ז גם אמרו",
+          "note_he": "השווה לפירוש אדרת אליהו הדורש את מילוי המילה מפניו כמורה על גילוי מלאך בשעת ההתוודעות"
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "גור אריה על בראשית מ״ה:ג׳:א׳",
+          "sefaria_ref": "Gur Aryeh on Bereishit 45:3:1",
+          "source_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_45.3.1",
+          "excerpt_he": "מפני הבושה. אבל לא יתכן לפרש \"כי נבהלו\" שמא יעשה להם רע, שאם כן לא שייך לומר \"נבהלו מפניו\", וזה יתפרש על מי שנבהל מפני הבושה:",
+          "note_he": "הגור אריה מבסס את הדיוק הדקדוקי שפנים מורה על בושה נוכח פני הזולת בניגוד ללשון ממנו המורה על פחד מרעה."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, ויגש תרנ\"ד",
+          "sefaria_ref": "Sefat Emet, Genesis, Vayigash 21:3",
+          "source_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_21.3",
+          "excerpt_he": "בפסוק ולא יכלו אחיו לענות אותו כי נבהלו מפניו אחז\"ל אוי לנו מיום הדין כו' מיום התוכחה ע\"ש במדרש. ונראה הרמז אפילו לאנשים גדולים שמתקנים מעשיהם לטוב מיום",
+          "note_he": "מקשר את מדרש יום הדין אל ההתבוננות בפנימיות הנשמה בפרשה"
+        }
+      ],
+      "sugya_dossier_id": "dos-c818e24d03",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת ויגש תרע\"ב אות א׳"
     }
   ]
 }

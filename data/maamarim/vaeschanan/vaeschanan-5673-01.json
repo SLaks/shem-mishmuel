@@ -250,7 +250,21 @@
             "yesod": 0.0336,
             "tirutz": 0.0181,
             "avodah": 0.006
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vaeschanan-5673-01-01",
+            "par-vaeschanan-5673-01-02",
+            "par-vaeschanan-5673-01-03",
+            "par-vaeschanan-5673-01-04"
+          ],
+          "linked_citation_ids": [
+            "cit-vaeschanan-5673-01-04",
+            "cit-cue-vaeschanan-5673-01-s02-013",
+            "cit-vaeschanan-5673-01-s02-dw01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vaeschanan-5673-01-s02-det01"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -288,7 +302,12 @@
               99
             ],
             "checksum_3cons": "ואי"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vaeschanan-5673-01-02",
+            "cit-iv-vaeschanan-5673-01-s02-01",
+            "cit-cue-vaeschanan-5673-01-s02-014"
+          ]
         }
       ]
     },
@@ -525,7 +544,12 @@
             "tirutz": 0.5272,
             "avodah": 0.0033
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-cue-vaeschanan-5673-01-s03-015",
+            "cit-cue-vaeschanan-5673-01-s03-016",
+            "cit-vaeschanan-5673-01-fts04"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -557,7 +581,11 @@
             "tirutz": 0.8493,
             "avodah": 0.0788
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-cue-vaeschanan-5673-01-s03-017",
+            "cit-cue-vaeschanan-5673-01-s03-018"
+          ]
         }
       ]
     }
@@ -1267,7 +1295,14 @@
       "shared_anchors": [
         "Rashi on Deuteronomy 3:23:1"
       ],
-      "guiding_question_he": "כיצד מסביר השפת אמת את הרצון המתמיד של הצדיק לבקש מתנת חנם אף שיש בידו מעשים טובים?"
+      "guiding_question_he": "כיצד מסביר השפת אמת את הרצון המתמיד של הצדיק לבקש מתנת חנם אף שיש בידו מעשים טובים?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Rashi on Deuteronomy 3:23:1",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vaeschanan-5673-01-02",
@@ -1305,7 +1340,13 @@
       "source_license_url": "https://github.com/Otzaria/otzaria-library",
       "source_version_title": "Otzaria Open Jewish Library",
       "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A1%D7%A4%D7%A8%20%D7%A2%D7%91%D7%95%D7%93%D7%AA%20%D7%99%D7%A9%D7%A8%D7%90%D7%9C%20-%20%D7%9E%D7%A1%D7%9B%D7%AA%20%D7%90%D7%91%D7%95%D7%AA%20-%20%D7%9E%D7%94%D7%9E%D7%92%D7%99%D7%93%20%D7%9E%D7%A7%D7%90%D7%96%D7%A0%D7%99%D7%A5.txt",
-      "guiding_question_he": "מדוע תביעה מן הדין על סמך מעשים טובים מעוררת קטרוג לעומת בקשת מתנת חנם?"
+      "guiding_question_he": "מדוע תביעה מן הדין על סמך מעשים טובים מעוררת קטרוג לעומת בקשת מתנת חנם?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vaeschanan-5673-01-03",
@@ -1344,7 +1385,14 @@
       "shared_anchors": [
         "Rashi on Deuteronomy 3:23:1"
       ],
-      "guiding_question_he": "מהו ההבדל בגור אריה בין תפילת הצדיק על עצמו במתנת חנם לבין הזכרת זכות בתפילה על אחרים?"
+      "guiding_question_he": "מהו ההבדל בגור אריה בין תפילת הצדיק על עצמו במתנת חנם לבין הזכרת זכות בתפילה על אחרים?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "canonical_source_ref": "Rashi on Deuteronomy 3:23:1",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vaeschanan-5673-01-04",
@@ -1381,7 +1429,13 @@
       "source_license_url": "https://www.sefaria.org/Arvei_Nachal,_Shoftim_1.32",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Arvei_Nachal,_Shoftim_1.32",
-      "one_line_note_he": "תמיהת הערבי נחל בדומה לקושיית המאמר מדוע יעדיף בעל זכויות לבקש מתנת חנם"
+      "one_line_note_he": "תמיהת הערבי נחל בדומה לקושיית המאמר מדוע יעדיף בעל זכויות לבקש מתנת חנם",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -1403,6 +1457,62 @@
       "confidence": 0.85,
       "target_maamar_id": "vayeshev-5672-04",
       "target_seg_index": 1
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vaeschanan-5673-01-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "ברש\"י אעפ\"י שיש להם לצדיקים",
+      "title_he": "קושיות על רש״י ועל דברי הרבי מקאצק בענין תליית צדיקים במעשיהם",
+      "synthesis_he": "רש\"י על דברים ג׳:כ״ג:א׳: קושיות על רש״י ועל דברי הרבי מקאצק בענין תליית צדיקים · מזרחי: משווה בין הספרי לדברים רבה ומדגיש שמשה בחר בלשון תחנונים להורות שאין לבריה כלום אצל בוראה · גור אריה על דברים ג׳:כ״ג:ב׳: המהר״ל בגור אריה מבאר שבתפילת הצדיק על עצמו אין לו להתגאות ולתלות בזכותו אלא לבקש מתנת חנם, כפי · ערבי נחל, שופטים א׳:ל״ב: תמיהת הערבי נחל בדומה לקושיית המאמר מדוע יעדיף בעל זכויות לבקש מתנת חנם",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "רש\"י על דברים ג׳:כ״ג:א׳",
+          "sefaria_ref": "Rashi on Deuteronomy 3:23:1",
+          "source_url": "https://www.sefaria.org/Rashi_on_Deuteronomy_3.23.1",
+          "excerpt_he": "ואתחנן. אֵין חִנּוּן בְּכָל מָקוֹם אֶלָּא לְשׁוֹן מַתְּנַת חִנָּם – אַעַ\"פִּ שֶׁיֵּשׁ לָהֶם לַצַּדִּיקִים לִתְלוֹת בְּמַעֲשֵׂיהֶם הַטּוֹבִים אֵין",
+          "note_he": "קושיות על רש״י ועל דברי הרבי מקאצק בענין תליית צדיקים"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מזרחי",
+          "sefaria_ref": "Mizrachi, Deuteronomy 3:23:1",
+          "excerpt_he": "ואתחנן אין חנון בכל מקום אלא לשון מתנת חנם אע\"פ שיש להם לצדיקים לתלות במעשיהם כו' ד\"א זה אחד מעשר' לשונו' שנקרא' תפלה. ואלו הן שועה צעקה",
+          "note_he": "משווה בין הספרי לדברים רבה ומדגיש שמשה בחר בלשון תחנונים להורות שאין לבריה כלום אצל בוראה"
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "גור אריה על דברים ג׳:כ״ג:ב׳",
+          "sefaria_ref": "Gur Aryeh on Devarim 3:23:2",
+          "source_url": "https://www.sefaria.org/Gur_Aryeh_on_Devarim_3.23.2",
+          "excerpt_he": "...מתגאים הצדיקים לומר שיש להם זכות. וכשהם מתפללים על אחרים, אינם מבקשים מתנת חנם, אדרבא, כשהוא מתפלל על אחר – מזכיר זכות אותו האחר שהוא מתפלל עליו, ואין",
+          "note_he": "המהר״ל בגור אריה מבאר שבתפילת הצדיק על עצמו אין לו להתגאות ולתלות בזכותו אלא לבקש מתנת חנם, כפי שלימד הכתוב מאדון הנביאים."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "ערבי נחל, שופטים א׳:ל״ב",
+          "sefaria_ref": "Arvei Nachal, Shoftim 1:32",
+          "source_url": "https://www.sefaria.org/Arvei_Nachal%2C_Shoftim_1.32",
+          "excerpt_he": "ובזה נבא לבאר פסוקי ואתחנן (דברים ג, כג) וזה תוארם, ואתחנן אל ה' בעת ההוא כו' פירש\"י לשון מתנת חינם, אף על פי שיש לצדיקים לתלות במעשיהם הטובים אין מבקשין",
+          "note_he": "תמיהת הערבי נחל בדומה לקושיית המאמר מדוע יעדיף בעל זכויות לבקש מתנת חנם"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, דברים, ואתחנן תרנ\"ד–תרנ\"ה",
+          "sefaria_ref": "Sefat Emet, Deuteronomy, Vaetchanan 20:4",
+          "source_url": "https://www.sefaria.org/Sefat_Emet%2C_Deuteronomy%2C_Vaetchanan_20.4",
+          "excerpt_he": "ברש\"י ואתחנן אף עפ\"י שיש לצדיקים לתלות במעשיהם הטובים אין מבקשים מאת המקום רק מתנת חנם. וקשה שהרי לא הי' המשפט שיכנוס מרע\"ה לא\"י. אבל הפי' כי הצדיק לא תשבע",
+          "note_he": "השפת אמת מבאר שאין עינו של הצדיק שבעה בעבודתו ולעולם הוא חפץ להתקרב לה׳ ולקיים עוד מצוות למעלה ממה שמגיע לו לפי מעשיו."
+        }
+      ]
     }
   ]
 }

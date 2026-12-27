@@ -238,7 +238,15 @@
             "yesod": 0.0543,
             "tirutz": 0.056,
             "avodah": 0.0207
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayigash-5672-04-01",
+            "par-vayigash-5672-04-05",
+            "par-vayigash-5672-04-07"
+          ],
+          "linked_citation_ids": [
+            "cit-vayigash-5672-04-01"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -301,7 +309,13 @@
             "tirutz": 0.4254,
             "avodah": 0.0078
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_parallel_ids": [
+            "par-vayigash-5672-04-06"
+          ],
+          "linked_citation_ids": [
+            "cit-vayigash-5672-04-02"
+          ]
         }
       ]
     },
@@ -412,7 +426,31 @@
             ],
             "checksum_3cons": "ובז"
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-mem-vayigash-5672-04-s02-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayigash-5672-04-s02-192"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5672-04-s02-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "צדיק יסוד עולם",
+          "explanation_he": "מדת היסוד (בחינת יוסף הצדיק) המקשרת בין המדות העליונות לכנסת ישראל וממשיכה שפע וברכה.",
+          "root_ref": "Zohar 1:180a",
+          "root_display_he": "זוהר ח״א ק״פ ע״א",
+          "musag_id": "yesod"
+        },
+        {
+          "note_id": "bn-vayigash-5672-04-s02-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: דיון בדברי הרבי מרוזין והצבת יוסף במקום שר מצרים",
+          "target_seg_index": 1
         }
       ]
     },
@@ -563,7 +601,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "זירוז העליה לארץ ותכלית שליחות יוסף",
           "one_line_note_he": "האברבנאל מבאר שיוסף זירז את אחיו להעלות את אביו כדי לממש את תכלית שליחותו למחיה.",
-          "excerpt_he": "מהרו ועלו אל אבי וגו'. עד ויעלו ממצרים ויבואו וגו'. אחרי שהשלים יוסף טענותיו ודבריו הטובים והנחומים לאחיו השתדל בהגעת התכלית אשר כיון השם בשליחותו למצרים. והוא אמרו מהרו ועלו אל אבי אחרי אשר שולחתי לפניכם למחיה. והרעב כבד בארץ. אין ראוי להתאחר עוד אבל מהרו ועלו אל אבי ואמרתם אליו בשמי שמני אלדים לאדון לכל מצרים לא שאני"
+          "excerpt_he": "מהרו ועלו אל אבי וגו'. עד ויעלו ממצרים ויבואו וגו'. אחרי שהשלים יוסף טענותיו ודבריו הטובים והנחומים לאחיו השתדל בהגעת התכלית אשר כיון השם בשליחותו למצרים. והוא אמרו מהרו ועלו אל אבי אחרי אשר שולחתי לפניכם למחיה. והרעב כבד בארץ. אין ראוי להתאחר עוד אבל מהרו ועלו אל אבי ואמרתם אליו בשמי שמני אלדים לאדון לכל מצרים לא שאני",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Aderet Eliyahu (Rabbi Yosef Chaim), Vayigash 12",
@@ -572,7 +611,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "פרסום הייחוד והשכינה בדברי יוסף",
           "one_line_note_he": "אדרת אליהו מבאר את תחילת הפסוק כה אמר בנך יוסף כרמז לייחוד השכינה.",
-          "excerpt_he": "מהרו ועלו אל אבי ואמרתם אליו כה אמר בנך יוסף. יובן בס\"ד ע\"ד מה שכתבו המפרשים ז\"ל שאמירה ודבור רמז ליחוד כי היחוד יתכנה בשם אמירה ודבור גם ידוע שהשכינה נקראת כה ובזה יובן ואמרתם אליו בה אמר בנך יוסף ר\"ל השכינה שנקראת כה אמר אותה בנך יוסף רמז ליחוד. ובזה יובן בס\"ד עוד מה שסיים ואמר שמני אלהים לאדון וכו' לאד\"ון גי' צ\"א"
+          "excerpt_he": "מהרו ועלו אל אבי ואמרתם אליו כה אמר בנך יוסף. יובן בס\"ד ע\"ד מה שכתבו המפרשים ז\"ל שאמירה ודבור רמז ליחוד כי היחוד יתכנה בשם אמירה ודבור גם ידוע שהשכינה נקראת כה ובזה יובן ואמרתם אליו בה אמר בנך יוסף ר\"ל השכינה שנקראת כה אמר אותה בנך יוסף רמז ליחוד. ובזה יובן בס\"ד עוד מה שסיים ואמר שמני אלהים לאדון וכו' לאד\"ון גי' צ\"א",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Aderet Eliyahu (Rabbi Yosef Chaim), Vayigash 13",
@@ -581,10 +621,12 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "הקלת צער ירידת יעקב למצרים",
           "one_line_note_he": "אדרת אליהו מבאר שיוסף אמר רדה אלי כדי להקל על יעקב את צער הירידה למצרים ולהראות שזמנה מוגבל.",
-          "excerpt_he": "רדה אלי אל תעמד. יובן בס\"ד כי הנה יוסף הע\"ה היה בן שלושים שנה בעמדו לפני פרעה ונמצא שבתשלום ז' שנים של רעב צריך שיהיה בן מ\"ד שנים והנה יוסף הע\"ה לא היה רוצה להבביד הירידה למצרים על יעקב א\"עה ורוצה להבהילה בעיניו באופן שלא ישאר שם לגמרי אלא ישב דוקא עד תום שנות הרעב שאז יהיה יוסף אותו זמן בן מ\"ד שנים וז\"ש רדה אלי אל"
+          "excerpt_he": "רדה אלי אל תעמד. יובן בס\"ד כי הנה יוסף הע\"ה היה בן שלושים שנה בעמדו לפני פרעה ונמצא שבתשלום ז' שנים של רעב צריך שיהיה בן מ\"ד שנים והנה יוסף הע\"ה לא היה רוצה להבביד הירידה למצרים על יעקב א\"עה ורוצה להבהילה בעיניו באופן שלא ישאר שם לגמרי אלא ישב דוקא עד תום שנות הרעב שאז יהיה יוסף אותו זמן בן מ\"ד שנים וז\"ש רדה אלי אל",
+          "stance": "expands"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "רְדָ֥ה אֵלַ֖י אַֽל־תַּעֲמֹֽד׃"
     },
     {
       "citation_id": "cit-vayigash-5672-04-02",
@@ -731,7 +773,13 @@
       "guiding_question_he": "כיצד התעלה יוסף הצדיק בכוחו על שר מצרים שהוא עליון מכל שרי האומות?",
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_26.4",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_26.4"
+      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_26.4",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5672-04-05",
@@ -769,7 +817,13 @@
       "source_license_url": "https://github.com/Otzaria/otzaria-library",
       "source_version_title": "Otzaria Open Jewish Library",
       "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A1%D7%A4%D7%A8%D7%99%20%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA%20%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D/%D7%90%D7%9E%D7%AA%20%D7%95%D7%90%D7%9E%D7%95%D7%A0%D7%94.txt",
-      "guiding_question_he": "איזו משמעות פנימית עולה מקריאת ״שמני״ במשמעות של עשייה והמלכת ה׳ על מצרים?"
+      "guiding_question_he": "איזו משמעות פנימית עולה מקריאת ״שמני״ במשמעות של עשייה והמלכת ה׳ על מצרים?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5672-04-06",
@@ -809,7 +863,14 @@
       "shared_anchors": [
         "Ezekiel 4:13"
       ],
-      "guiding_question_he": "מה בין השפעת הקדושה המיוחדת לישראל לבין יניקה מהשפעת אומות העולם בגלות?"
+      "guiding_question_he": "מה בין השפעת הקדושה המיוחדת לישראל לבין יניקה מהשפעת אומות העולם בגלות?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Ezekiel 4:13",
+      "blueprint_step_ids": [
+        "p1-m3"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5672-04-07",
@@ -849,8 +910,97 @@
       "shared_anchors": [
         "Genesis 45:9"
       ],
-      "one_line_note_he": "הבאר מים חיים תמה מדוע הצדיק ישמח בבשורת המלכות במצרים ומסביר בכך שאין כאן תאוות כבוד אלא תכלית שלמה"
+      "one_line_note_he": "הבאר מים חיים תמה מדוע הצדיק ישמח בבשורת המלכות במצרים ומסביר בכך שאין כאן תאוות כבוד אלא תכלית שלמה",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Genesis 45:9",
+      "shared_kushya_he": "מדוע אין לפרש בדקדוק את תיבת שמני במשמעות שמתי את אלקים לאדון?",
+      "divergent_terutz_he": "הבאר מים חיים תמה מדוע הצדיק ישמח בבשורת המלכות במצרים ומסביר בכך שאין כאן תאוות כבוד אלא תכלית שלמה",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vayigash-5672-04-s02-192",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 192,
+        "char_end": 196,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayigash 2:10",
+      "target_maamar_id": "vayigash-5672-04",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.2.10-12",
+      "target_excerpt_he": "שמני אלקים לאדון לכל מצרים וגו' שמעתי בשם הרה\"ק מרוזין זצללה\"ה שמני כמו שמתי היינו שעשיתי את אלקים לאדון לכל מצרים, והנה לכאורה זה רחוק מהפשט כי שמני הוא במשקל אכלני חורב ולא יתכן לפרשו",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "דיון בדברי הרבי מרוזין והצבת יוסף במקום שר מצרים",
+      "target_summary_he": "דיון בדברי הרבי מרוזין והצבת יוסף במקום שר מצרים"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayigash-5672-04-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "שמני אלקים לאדון לכל מצרים",
+      "title_he": "דיון בדברי הרבי מרוזין והצבת יוסף במקום שר מצרים",
+      "synthesis_he": "בראשית מ״ה:ט׳: דיון בדברי הרבי מרוזין והצבת יוסף במקום שר מצרים · אברבנאל על תורה, בראשית מ״ה:ט׳: האברבנאל מבאר שיוסף זירז את אחיו להעלות את אביו כדי לממש את תכלית שליחותו למחיה. · ליקוטי הלכות ד׳:ט׳:א׳: ליקוטי הלכות מבאר שעיקר השפע יורד בשביל ישראל ורק בנפילתם בגלות הם יונקים מבחינת לחמם טמא · באר מים חיים, בראשית מ״ה:ט׳:א׳: הבאר מים חיים תמה מדוע הצדיק ישמח בבשורת המלכות במצרים ומסביר בכך שאין כאן תאוות כבוד אלא תכלית",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית מ״ה:ט׳",
+          "sefaria_ref": "Genesis 45:9",
+          "source_url": "https://www.sefaria.org/Genesis_45.9",
+          "excerpt_he": "מַהֲרוּ֮ וַעֲל֣וּ אֶל־אָבִי֒ וַאֲמַרְתֶּ֣ם אֵלָ֗יו כֹּ֤ה אָמַר֙ בִּנְךָ֣ יוֹסֵ֔ף שָׂמַ֧נִי אֱלֹהִ֛ים לְאָד֖וֹן לְכׇל־מִצְרָ֑יִם רְדָ֥ה אֵלַ֖י",
+          "note_he": "דיון בדברי הרבי מרוזין והצבת יוסף במקום שר מצרים"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "אברבנאל על תורה, בראשית מ״ה:ט׳",
+          "sefaria_ref": "Abarbanel on Torah, Genesis 45:9",
+          "source_url": "https://www.sefaria.org/Abarbanel_on_Torah,_Genesis_45.9",
+          "excerpt_he": "מהרו ועלו אל אבי וגו'. עד ויעלו ממצרים ויבואו וגו'. אחרי שהשלים יוסף טענותיו ודבריו הטובים והנחומים לאחיו השתדל בהגעת התכלית אשר כיון השם",
+          "note_he": "האברבנאל מבאר שיוסף זירז את אחיו להעלות את אביו כדי לממש את תכלית שליחותו למחיה."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "ליקוטי הלכות ד׳:ט׳:א׳",
+          "sefaria_ref": "Likutei Halakhot, Choshen Mishpat, Laws of Buying and Selling 4:9:1",
+          "source_url": "https://www.sefaria.org/Likutei_Halakhot%2C_Choshen_Mishpat%2C_Laws_of_Buying_and_Selling_4.9.1",
+          "excerpt_he": "...בְּסֻכּוֹת שִׁבְעִים פָּרִים כְּנֶגֶד שִׁבְעִים אֻמּוֹת, כִּי הָעַכּוּ\"ם נִקְרָאִים בְּהֵמוֹת וְיִשְֹרָאֵל נִקְרָאִין אָדָם. כְּמוֹ שֶׁאָמְרוּ",
+          "note_he": "ליקוטי הלכות מבאר שעיקר השפע יורד בשביל ישראל ורק בנפילתם בגלות הם יונקים מבחינת לחמם טמא שבאומה האחרת."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "באר מים חיים, בראשית מ״ה:ט׳:א׳",
+          "sefaria_ref": "Be'er Mayim Chaim, Genesis 45:9:1",
+          "source_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Genesis_45.9.1",
+          "excerpt_he": "מהרו ועלו אל אבי ואמרתם אליו כה אמר בנך יוסף שמני אלהים לאדון לכל מצרים וגו'. הנה נודע לחכמי לב אשר המשכילים לא יתענגו בתענוגי מחמדי הארץ ומלואה ובפרט בדבר",
+          "note_he": "הבאר מים חיים תמה מדוע הצדיק ישמח בבשורת המלכות במצרים ומסביר בכך שאין כאן תאוות כבוד אלא תכלית שלמה"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, ויגש תר\"ס",
+          "sefaria_ref": "Sefat Emet, Genesis, Vayigash 26:4",
+          "source_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_26.4",
+          "excerpt_he": "בפסוק ויאסור יוסף מרכבתו. ואמרו חז\"ל תבוא אסירה זו ותעמוד על אסירה של פרעה דכתיב ויאסור את רכבו. דכ' לאסור שריו בנפשו. כי הנה שר של מצרים למעלה מכל שרי",
+          "note_he": "השפת אמת מבאר כי יוסף הצדיק התעלה בכוחו מעל שר מצרים העומד בראש שרי האומות."
+        }
+      ]
+    }
+  ]
 }

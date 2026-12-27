@@ -220,7 +220,24 @@
               7
             ],
             "checksum_3cons": "ויש"
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5676-05-01",
+            "par-miketz-5676-05-02",
+            "par-miketz-5676-05-03",
+            "par-miketz-5676-05-04"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5676-05-01",
+            "cit-miketz-5676-05-03",
+            "cit-cue-miketz-5676-05-s01-171"
+          ],
+          "linked_self_ref_ids": [
+            "sref-miketz-5676-05-s01-det01"
+          ],
+          "sugya_dossier_ids": [
+            "dos-edcd82dff1"
+          ]
         }
       ]
     }
@@ -440,7 +457,15 @@
       "shared_anchors": [
         "Shabbat 21b 10"
       ],
-      "guiding_question_he": "כיצד מבאר חידושי הרי״ם את תואר יום טוב בימי חנוכה מצד האור הגנוז?"
+      "guiding_question_he": "כיצד מבאר חידושי הרי״ם את תואר יום טוב בימי חנוכה מצד האור הגנוז?",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Shabbat 21b 10",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-edcd82dff1"
     },
     {
       "parallel_id": "par-miketz-5676-05-02",
@@ -478,7 +503,15 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_60.2",
       "guiding_question_he": "על מה מוסב הכינוי ימים טובים בחנוכה לדברי השם משמואל אף שמותרים במלאכה?",
-      "target_maamar_id": "chanukah-5680-07"
+      "target_maamar_id": "chanukah-5680-07",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-edcd82dff1"
     },
     {
       "parallel_id": "par-miketz-5676-05-03",
@@ -518,7 +551,15 @@
       "shared_anchors": [
         "Shabbat 21b 10"
       ],
-      "guiding_question_he": "במה שונה דרך המשכת האור בחנוכה ובפורים מהייחוד של שבת ומועדים?"
+      "guiding_question_he": "במה שונה דרך המשכת האור בחנוכה ובפורים מהייחוד של שבת ומועדים?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Shabbat 21b 10",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-edcd82dff1"
     },
     {
       "parallel_id": "par-miketz-5676-05-04",
@@ -557,7 +598,15 @@
       "shared_anchors": [
         "Megillah 5b"
       ],
-      "one_line_note_he": "דיוק התורה תמימה בהשמטת לשון יום טוב באסתר לאחר שלא קיבלו איסור מלאכה"
+      "one_line_note_he": "דיוק התורה תמימה בהשמטת לשון יום טוב באסתר לאחר שלא קיבלו איסור מלאכה",
+      "scope": "source",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Megillah 5b",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-edcd82dff1"
     }
   ],
   "theme_memberships": [],
@@ -579,6 +628,56 @@
       "confidence": 0.85,
       "target_maamar_id": "chanukah-5676-02",
       "target_seg_index": 2
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5676-05-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "ועשאום ימים טובים בהלל והודאה,",
+      "title_he": "ביאור שם יום טוב בחנוכה בלי איסור מלאכה מחמת גירוש החיצונים",
+      "synthesis_he": "תורה תמימה על אסתר ט׳:כ״ב:ה׳: דיוק התורה תמימה בהשמטת לשון יום טוב באסתר לאחר שלא קיבלו איסור מלאכה · דרך מצותיך ב׳: בעל דרך מצותיך מבאר על פי כתבי האריז״ל כי בחנוכה ופורים ממשיכים הארה מן הייחודים העליונים דווקא · חידושי הרי\"ם על התורה, חנוכה ב׳: חידושי הרי״ם מביא בשם הזוהר כי יום טוב נקרא על שם הארת האור הגנוז, ובחנוכה קבעו הלל והודאה כדי · שם משמואל, חנוכה תר\"פ: המחבר מבאר במקום נוסף כי שם יום טוב בחנוכה מוסב על הנרות עצמם, שדרכם מאיר האור שנברא ביום",
+      "steps": [
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "תורה תמימה על אסתר ט׳:כ״ב:ה׳",
+          "sefaria_ref": "Torah Temimah on Esther 9:22:5",
+          "source_url": "https://www.sefaria.org/Torah_Temimah_on_Esther_9.22.5",
+          "excerpt_he": "משתה ושמחה. משתה – מלמד שאסור בתענית, שמחה – מלמד שאסור בהספד, אבל במלאכה מותר, מאי טעמא, יו\"ט לא קבלו עלייהו כאוע\"פ זה יש לכוין דיוק נמרץ מה שבפסוק זה",
+          "note_he": "דיוק התורה תמימה בהשמטת לשון יום טוב באסתר לאחר שלא קיבלו איסור מלאכה"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "דרך מצותיך ב׳",
+          "sefaria_ref": "Derekh Mitzvotekha, The commandment of kindling the Chanukah candle 2",
+          "source_url": "https://www.sefaria.org/Derekh_Mitzvotekha,_The_commandment_of_kindling_the_Chanukah_candle_2",
+          "excerpt_he": "א) הנה מבואר בפע\"ח בענין ההפרש בין שבת ומועדי ה' לחנוכה ופורים שבשבת ובג' רגלים הוא יחוד זו\"נ פב\"פ דהיינו שעולת עד בחי' כתר שלו ומתייחדת עם הז\"א, אבל",
+          "note_he": "בעל דרך מצותיך מבאר על פי כתבי האריז״ל כי בחנוכה ופורים ממשיכים הארה מן הייחודים העליונים דווקא באמצעות הדלקת הנר ומידת ההודאה."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "חידושי הרי\"ם על התורה, חנוכה ב׳",
+          "sefaria_ref": "Chiddushei HaRim on Torah, Chanuka 2",
+          "source_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah,_Chanuka_2",
+          "excerpt_he": "ימים טובים בהלל והודאה. שקרא ה' לאור יום. וכ' בזה\"ק אמור שנקרא י\"ט שמאיר מטוב שגנז הקב\"ה לעולם הבא. ובנס דחנוכה קבעו חז\"ל ועשאום יו\"ט בהלל והודאה שיאיר",
+          "note_he": "חידושי הרי״ם מביא בשם הזוהר כי יום טוב נקרא על שם הארת האור הגנוז, ובחנוכה קבעו הלל והודאה כדי להאיר מאור זה בנקודה הפנימית שבישראל."
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, חנוכה תר\"פ",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 60:2",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_60.2",
+          "excerpt_he": "קבעום ועשאום ימים טובים בהלל והודאה, בסמ\"ג קבעום היינו הנרות, וכבר הגדנו דהא דעשאן ימים טובים נמי אנרות קאי, שמאיר בהם מאור שנברא ביום ראשון כמו בכל יו\"ט",
+          "note_he": "המחבר מבאר במקום נוסף כי שם יום טוב בחנוכה מוסב על הנרות עצמם, שדרכם מאיר האור שנברא ביום הראשון אף בלא איסור מלאכה."
+        }
+      ],
+      "sugya_dossier_id": "dos-edcd82dff1",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: חנוכה תרע\"ב אות ב׳"
     }
   ]
 }

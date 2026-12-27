@@ -231,7 +231,20 @@
             "yesod": 0.2797,
             "tirutz": 0.1827,
             "avodah": 0.0561
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5673-12-03",
+            "par-chanukah-5673-12-04",
+            "par-chanukah-5673-12-05"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5673-09-s02-01",
+            "cit-chanukah-5673-09-s02-02",
+            "cit-chanukah-5673-09-s02-03"
+          ],
+          "sugya_dossier_ids": [
+            "dos-355fe422d9"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -262,7 +275,18 @@
             "yesod": 0.3243,
             "tirutz": 0.5733,
             "avodah": 0.0159
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5673-09-01",
+            "par-chanukah-5673-09-02"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5673-09-s02-04",
+            "cit-chanukah-5673-09-s02-05"
+          ],
+          "sugya_dossier_ids": [
+            "dos-355fe422d9"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -659,7 +683,14 @@
       "source_license_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_12",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_12",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p2-m2"
+      ],
+      "sugya_dossier_id": "dos-355fe422d9"
     },
     {
       "parallel_id": "par-chanukah-5673-09-02",
@@ -696,7 +727,14 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_29.7",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_29.7",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m2"
+      ],
+      "sugya_dossier_id": "dos-355fe422d9"
     },
     {
       "parallel_id": "par-chanukah-5673-12-03",
@@ -734,7 +772,15 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_2.13",
       "guiding_question_he": "כיצד מרחיב המאמר בפרשת מקץ את ההשוואה בין זאת חנוכת המזבח ליום השמיני של חנוכה מכוח שלוש עשרה מידות הרחמים שבסידור האריזל?",
-      "target_maamar_id": "miketz-5672-06"
+      "target_maamar_id": "miketz-5672-06",
+      "scope": "maamar",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "internal_cross_parsha",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-355fe422d9"
     },
     {
       "parallel_id": "par-chanukah-5673-12-04",
@@ -771,7 +817,14 @@
       "source_license_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Festivals,_Zot_Chanukah_1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Festivals,_Zot_Chanukah_1",
-      "guiding_question_he": "כיצד מאיר ספר תפארת שלמה על זאת חנוכה את הורדת החסדים משמות עב סג מה אל שם בן דעשייה, במקביל לירידת מידת שמונה לתוך שבעה במאמרנו?"
+      "guiding_question_he": "כיצד מאיר ספר תפארת שלמה על זאת חנוכה את הורדת החסדים משמות עב סג מה אל שם בן דעשייה, במקביל לירידת מידת שמונה לתוך שבעה במאמרנו?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-355fe422d9"
     },
     {
       "parallel_id": "par-chanukah-5673-12-05",
@@ -807,7 +860,14 @@
       "source_license_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_28",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_28",
-      "one_line_note_he": "שורש המתח שבין שבעת ימי הטבע לשמיני העל טבעי מתבאר בנר מצוה ב כח."
+      "one_line_note_he": "שורש המתח שבין שבעת ימי הטבע לשמיני העל טבעי מתבאר בנר מצוה ב כח.",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-355fe422d9"
     }
   ],
   "theme_memberships": [
@@ -830,6 +890,64 @@
           "anchor_text_he": "מגילה ל״א ע״א; סידור האריז\"ל"
         }
       ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5673-12-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "במה שרגילין לקרוא את יום",
+      "title_he": "משמעות זאת חנוכה ככינוס האורות והמשכת העל טבעי אל הטבע",
+      "synthesis_he": "נר מצוה, חלק ב׳ י״ב: המהר\"ל ב'נר מצוה' מייסד שהנהגת עולם הטבע עומדת תחת מספר שבעה (כשבעת ימי בראשית), ואילו נס שמונת · נר מצוה, חלק ב׳ כ״ח: שורש המתח שבין שבעת ימי הטבע לשמיני העל טבעי מתבאר בנר מצוה ב כח. · תפארת שלמה, על הזמנים ומועדים, לזאת חנוכה א׳: התפארת שלמה לזאת חנוכה דורש שלהדליק נר חנוכה מרמז לשם נחל של נוצר חסד לאלפים המתגלה ביום השמיני · שפת אמת, בראשית, לחנוכה תרס\"א: ה'שפת אמת' מבאר שכשם שבחנוכת י\"ב הנשיאים נפתחו י\"ג שערי רחמים להמשיך התחדשות מעולם העליון, כך",
+      "steps": [
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "נר מצוה, חלק ב׳ י״ב",
+          "sefaria_ref": "Ner Mitzvah, Volume II 12",
+          "source_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_12",
+          "excerpt_he": "ולא היה בו להדליק אלא יום אחד, ונעשה נס להדליק בו ח' ימים (שבת כא:). כי אלו ח' ימים שנעשה נס באור, דבר זה בא ממעלת קודש הקדשים, ששם לא שלטו היונים במעלתו",
+          "note_he": "המהר\"ל ב'נר מצוה' מייסד שהנהגת עולם הטבע עומדת תחת מספר שבעה (כשבעת ימי בראשית), ואילו נס שמונת ימי חנוכה נמשך ממעלת קודש הקדשים ומספר שמונה שהוא נבדל ולמעלה מן הטבע"
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "נר מצוה, חלק ב׳ כ״ח",
+          "sefaria_ref": "Ner Mitzvah, Volume II 28",
+          "source_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_28",
+          "excerpt_he": "...ולכך אחר היום, ששקעה החמה, ראוי להדליק הנרות על הנס שעשה עמהם, והוא אחר הנהגת הטבע. אבל אם לא הדליק אחר שקיעת החמה, אין זה אחר הנהגת הטבע. וכמו שקבעו",
+          "note_he": "שורש המתח שבין שבעת ימי הטבע לשמיני העל טבעי מתבאר בנר מצוה ב כח."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "תפארת שלמה, על הזמנים ומועדים, לזאת חנוכה א׳",
+          "sefaria_ref": "Tiferet Shlomo, on Festivals, Zot Chanukah 1",
+          "source_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Festivals,_Zot_Chanukah_1",
+          "excerpt_he": "...וזהו הרמז ג\"כ בשם יב\"ק \"יעננו \"ביום \"קראנו \"יחוד \"ברכה \"קדושה שעי\"ז ממשיך עליהם יחוד ברכה קדושה יתירה במעלה יותר כמ\"ש ביעקב אבינו ע\"ה ויעבר את מעבר יב\"ק",
+          "note_he": "התפארת שלמה לזאת חנוכה דורש שלהדליק נר חנוכה מרמז לשם נחל של נוצר חסד לאלפים המתגלה ביום השמיני, שתכליתו להמשיך את החסדים העליונים משמות עב סג מה עד שם בן דעשייה. שתי"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, לחנוכה תרס\"א",
+          "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 29:7",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_29.7",
+          "excerpt_he": "בחנוכה קורין פ' הנשיאים דאיתא שניחם הקב\"ה את אהרן שלא הי' לשבטו חלק בחנוכת הנשיאים וא\"ל שלך לעולם קיימת. דהנה הנשיאים המשיכו דרך חדש מעולם העליון. דכל",
+          "note_he": "ה'שפת אמת' מבאר שכשם שבחנוכת י\"ב הנשיאים נפתחו י\"ג שערי רחמים להמשיך התחדשות מעולם העליון, כך בשמונת ימי חנוכה נפתחות המידות עד המידה השמינית 'נוצר חסד לאלפים' (בחינת כהן"
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "שם משמואל, מקץ תרע\"ב",
+          "sefaria_ref": "Shem MiShmuel, Miketz 2:13",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_2.13",
+          "excerpt_he": "...ויברך אותם משה, כי שורה בו ברכה ממקום היותר עליון, וכן הוא בי\"ב נשיאים אחר הקרבתם נעשה מכולם כלל אחד כמו שהוא בפרשת זאת חנוכת המזבח ואז שרה עליהם י\"ג",
+          "note_he": "בפרשת מקץ מבאר השם משמואל באריכות את המשמעות של שמונת ימי חנוכה בצורת סמיכות ככלל אחד, בדומה לשבעת ימי בראשית ולחנוכת הנשיאים, ומשם הוא מגלה שביום השמיני מאירות כל המידות"
+        }
+      ],
+      "sugya_dossier_id": "dos-355fe422d9"
     }
   ]
 }

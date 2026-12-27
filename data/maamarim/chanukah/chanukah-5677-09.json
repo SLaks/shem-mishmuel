@@ -438,7 +438,10 @@
             "yesod": 0.1695,
             "tirutz": 0.1373,
             "avodah": 0.0384
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5677-08-s02-01"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -470,7 +473,10 @@
             "tirutz": 0.132,
             "avodah": 0.0272
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5677-08-s02-02"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -498,11 +504,18 @@
             "opening": 0.001,
             "kushya": 0.026,
             "mashal": 0.0555,
-            "yesod": 0.4005,
+            "yesod": 0.4006,
             "tirutz": 0.5007,
             "avodah": 0.0163
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5677-09-01"
+          ],
+          "linked_citation_ids": [
+            "cit-cue-chanukah-5677-09-s02-044",
+            "cit-chanukah-5677-08-s02-05"
+          ]
         },
         {
           "step_id": "p2-m4",
@@ -530,11 +543,16 @@
             "opening": 0.0004,
             "kushya": 0.011,
             "mashal": 0.0199,
-            "yesod": 0.1476,
-            "tirutz": 0.8049,
-            "avodah": 0.0163
+            "yesod": 0.1471,
+            "tirutz": 0.8054,
+            "avodah": 0.0162
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5677-08-s02-06",
+            "cit-chanukah-5677-08-s02-07",
+            "cit-chanukah-5677-08-s02-08"
+          ]
         },
         {
           "step_id": "p2-m5",
@@ -560,13 +578,17 @@
           },
           "role_marginals": {
             "opening": 0.0021,
-            "kushya": 0.0207,
+            "kushya": 0.0208,
             "mashal": 0.0161,
             "yesod": 0.0515,
             "tirutz": 0.7677,
             "avodah": 0.1419
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5677-08-s02-10",
+            "cit-chanukah-5677-08-s02-11"
+          ]
         }
       ]
     }
@@ -1165,7 +1187,14 @@
         "Menachot 109b",
         "Menachot 109b:16"
       ],
-      "one_line_note_he": "רש״י מביא את פירוש סדר עולם מול דרשת חז״ל במנחות המייחסת את הפסוק להקמת מזבח בית חוניו"
+      "one_line_note_he": "רש״י מביא את פירוש סדר עולם מול דרשת חז״ל במנחות המייחסת את הפסוק להקמת מזבח בית חוניו",
+      "scope": "source",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Menachot 109b",
+      "blueprint_step_ids": [
+        "p2-m3"
+      ]
     }
   ],
   "theme_memberships": []

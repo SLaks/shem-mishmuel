@@ -195,7 +195,20 @@
             "yesod": 0.0417,
             "tirutz": 0.0438,
             "avodah": 0.0176
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5680-03-01",
+            "par-miketz-5680-03-02"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-miketz-5680-03-s01-01",
+            "cit-cue-miketz-5680-03-s01-266",
+            "cit-miketz-5680-03-05",
+            "cit-cue-miketz-5680-03-s01-267"
+          ],
+          "sugya_dossier_ids": [
+            "dos-bf1c033d93"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -548,7 +561,11 @@
             ],
             "checksum_3cons": "ונר"
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-miketz-5680-03-08",
+            "cit-mem-miketz-5680-03-s02-03"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -587,7 +604,15 @@
             ],
             "checksum_3cons": "והנ"
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-cue-miketz-5680-03-s02-268",
+            "cit-cue-miketz-5680-03-s02-270",
+            "cit-miketz-5680-03-09"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5680-03-s02-654"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -619,7 +644,29 @@
             "tirutz": 0.5938,
             "avodah": 0.0462
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5680-03-s02-01",
+            "cit-mem-miketz-5680-03-s02-02"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5680-03-s02-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
+        },
+        {
+          "note_id": "bn-miketz-5680-03-s02-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: הצגת דברי הרמב״ן בעונש בית חשמונאי ותמיהה על הסכמת החכמים",
+          "target_seg_index": 1
         }
       ]
     },
@@ -770,7 +817,19 @@
             "tirutz": 0.8522,
             "avodah": 0.0889
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5680-03-s03-145"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5680-03-s03-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: הבחנה בין מלכות יהודה שבגלוי לכהונה שבחשאי ובחלוקת המידות",
+          "target_seg_index": 2
         }
       ]
     },
@@ -873,7 +932,23 @@
             "tirutz": 0.498,
             "avodah": 0.4256
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-cue-miketz-5680-03-s04-273"
+          ],
+          "linked_self_ref_ids": [
+            "sref-miketz-5680-03-s04-346",
+            "sref-miketz-5680-03-s04-347"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5680-03-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: ומעתה יש ליתן טעם על החשמונאים שנטלו לעצמן המלוכה, דהנה הם קדשו ש\"ש בפרהסיא ונעשה ע\"י נס גדול מאד עד שנקבע זכר לדורות, ע\"כ",
+          "target_seg_index": 3
         }
       ]
     }
@@ -1732,7 +1807,15 @@
         "Genesis 49:10",
         "Ramban on Genesis 49:10:1"
       ],
-      "guiding_question_he": "כיצד מבאר המהר״ל את הפירוד שבין כתר כהונה לכתר מלכות בהמשך לדברי הרמב״ן?"
+      "guiding_question_he": "כיצד מבאר המהר״ל את הפירוד שבין כתר כהונה לכתר מלכות בהמשך לדברי הרמב״ן?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "canonical_source_ref": "Deuteronomy 17:20",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-bf1c033d93"
     },
     {
       "parallel_id": "par-miketz-5680-03-02",
@@ -1769,11 +1852,60 @@
       "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_1.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_1.2",
-      "guiding_question_he": "במה מקביל הפרי צדיק לתמיהת בעל השם משמואל על עונש החשמונאים למרות הסכמת ישראל?"
+      "guiding_question_he": "במה מקביל הפרי צדיק לתמיהת בעל השם משמואל על עונש החשמונאים למרות הסכמת ישראל?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-bf1c033d93"
     }
   ],
   "theme_memberships": [],
   "self_refs": [
+    {
+      "self_ref_id": "sref-knal-miketz-5680-03-s02-654",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 654,
+        "char_end": 658,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 11:15",
+      "target_maamar_id": "miketz-5680-03",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.11.15-18",
+      "target_excerpt_he": "ברמב\"ן פ' ויחי שהחשמונאים עברו על צוואת הזקן לא יסור שבט מיהודה והיו נוטלים מלכות לעצמם, וע\"כ הגיע להם עונש שעם כל גבורתם והצלחתם נפלו כולם בחרב אויביהם והגיע העונש לפי שאמרו ז\"ל כל מאן",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "הצגת דברי הרמב״ן בעונש בית חשמונאי ותמיהה על הסכמת החכמים",
+      "target_summary_he": "הצגת דברי הרמב״ן בעונש בית חשמונאי ותמיהה על הסכמת החכמים"
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5680-03-s03-145",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 145,
+        "char_end": 149,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 11:16",
+      "target_maamar_id": "miketz-5680-03",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.11.15-18",
+      "target_excerpt_he": "ונראה לומר בטעם שנטלו את המלוכה דהנה בש\"ס סוטה יהודה שקידש ש\"ש בפרהסיא נקרא כולו על שמו של הקב\"ה, ויש לומר שמטעם זה ירש המלוכה על ישראל, שמלכות ישראל היא מרכבה למלכות שמים שיתגלה על ידה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "הבחנה בין מלכות יהודה שבגלוי לכהונה שבחשאי ובחלוקת המידות",
+      "target_summary_he": "הבחנה בין מלכות יהודה שבגלוי לכהונה שבחשאי ובחלוקת המידות"
+    },
     {
       "self_ref_id": "sref-miketz-5680-03-s04-346",
       "seg_index": 4,
@@ -1809,6 +1941,38 @@
       "confidence": 0.85,
       "target_maamar_id": "miketz-5680-03",
       "target_seg_index": 3
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5680-03-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "ברמב\"ן פ' ויחי שהחשמונאים עברו",
+      "title_he": "הצגת דברי הרמב״ן בעונש בית חשמונאי ותמיהה על הסכמת החכמים",
+      "synthesis_he": "דרך חיים ד׳:י״ג:כ״ה: בדרך חיים מפרש כי כתר כהונה היא קדושה גופנית וכתר מלכות היא קדושה נפשית, ולכן שתי בחינות אלו · פרי צדיק, חנוכה א׳:ב׳: בפרי צדיק מקשה אף הוא על דברי הרמב״ן בפרשת ויחי כיצד נענשו החשמונאים בחומרה כשנטלו מלכות בהסכמת",
+      "steps": [
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "דרך חיים ד׳:י״ג:כ״ה",
+          "sefaria_ref": "Derekh Chayyim 4:13:25",
+          "source_url": "https://www.sefaria.org/Derekh_Chayyim_4.13.25",
+          "excerpt_he": "ויש לך להבין דברים גדולים, כי שתים מאלו ג' כתרים אין ראוי שיהיו נמצאים ביחד, והוא כתר כהונה וכתר מלכות. וכך הוא בירושלמי (הוריות פ\"ג ה\"ה), והביאו הרמב\"ן",
+          "note_he": "בדרך חיים מפרש כי כתר כהונה היא קדושה גופנית וכתר מלכות היא קדושה נפשית, ולכן שתי בחינות אלו מחולקות ואינן מתאחדות."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "פרי צדיק, חנוכה א׳:ב׳",
+          "sefaria_ref": "Peri Tzadik, Chanukah 1:2",
+          "source_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_1.2",
+          "excerpt_he": "...זרעם לקחו להם שם מלוכה. והרמב\"ן (פ' ויחי) כתב שמפני זה נענשו החשמונאים אף שהיו חסידי עליון ונעשה נס כזה על ידם ומ\"מ נענשו שלא נשתייר מזרעם כלל עד שאמרו",
+          "note_he": "בפרי צדיק מקשה אף הוא על דברי הרמב״ן בפרשת ויחי כיצד נענשו החשמונאים בחומרה כשנטלו מלכות בהסכמת כל ישראל."
+        }
+      ],
+      "sugya_dossier_id": "dos-bf1c033d93",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: חנוכה תרע\"ב אות ג׳"
     }
   ]
 }

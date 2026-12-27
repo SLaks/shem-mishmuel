@@ -351,7 +351,18 @@
             "yesod": 0.2666,
             "tirutz": 0.0413,
             "avodah": 0.0272
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5679-07-01",
+            "par-chanukah-5679-07-03"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5679-07-s02-01",
+            "cit-chanukah-5679-07-s02-02"
+          ],
+          "sugya_dossier_ids": [
+            "dos-7ff2b73d84"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -382,7 +393,10 @@
             "yesod": 0.4163,
             "tirutz": 0.0564,
             "avodah": 0.0196
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5679-07-s02-03"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -414,7 +428,14 @@
             "tirutz": 0.0567,
             "avodah": 0.0179
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5679-07-s02-04",
+            "cit-chanukah-5679-07-s02-06"
+          ],
+          "linked_self_ref_ids": [
+            "sref-chanukah-5679-07-s02-119"
+          ]
         },
         {
           "step_id": "p2-m4",
@@ -446,7 +467,12 @@
             "tirutz": 0.0602,
             "avodah": 0.0221
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-mem-chanukah-5679-07-s02-01",
+            "cit-chanukah-5679-07-s02-07",
+            "cit-chanukah-5679-07-s02-08"
+          ]
         },
         {
           "step_id": "p2-m5",
@@ -478,7 +504,30 @@
             "tirutz": 0.0981,
             "avodah": 0.0167
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5679-07-s02-10"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5679-07-s02-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
+        },
+        {
+          "note_id": "bn-chanukah-5679-07-s02-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
         }
       ]
     },
@@ -656,7 +705,15 @@
             "tirutz": 0.4896,
             "avodah": 0.0251
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_parallel_ids": [
+            "par-chanukah-5679-07-04"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5679-07-s03-01",
+            "cit-chanukah-5679-07-s03-02",
+            "cit-cue-chanukah-5679-07-s03-057"
+          ]
         }
       ]
     },
@@ -762,7 +819,11 @@
             "tirutz": 0.2381,
             "avodah": 0.1735
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-cue-chanukah-5679-07-s04-058",
+            "cit-chanukah-5679-07-s04-02"
+          ]
         }
       ]
     },
@@ -965,7 +1026,35 @@
             "tirutz": 0.5855,
             "avodah": 0.1979
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5679-07-s06-01",
+            "cit-chanukah-5679-07-s06-02",
+            "cit-chanukah-5679-07-s06-03"
+          ],
+          "linked_self_ref_ids": [
+            "sref-chanukah-5679-07-s06-det02"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5679-07-s06-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (תיקון)",
+          "explanation_he": "השבת הדברים למקומם הראוי וחיבור כוחות מפורדים למבנה הרמוני ומאוזן המסוגל להחזיק קדושה לאורך זמן.",
+          "root_ref": "Etz Chaim 11:1",
+          "root_display_he": "עץ חיים שער התיקון",
+          "musag_id": "tikkun"
+        },
+        {
+          "note_id": "bn-chanukah-5679-07-s06-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
         }
       ]
     },
@@ -1110,7 +1199,12 @@
             "tirutz": 0.8324,
             "avodah": 0.0933
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5679-07-s07-02",
+            "cit-chanukah-5679-07-s07-04",
+            "cit-chanukah-5679-07-s07-05"
+          ]
         }
       ]
     },
@@ -1212,7 +1306,22 @@
             "yesod": 0.0344,
             "tirutz": 0.432,
             "avodah": 0.4816
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5679-07-s08-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5679-07-s08-205"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5679-07-s08-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: קישור ראש חודש טבת ובירור חכמת תורה שבעל פה מיוון",
+          "target_seg_index": 2
         }
       ]
     }
@@ -1729,7 +1838,7 @@
       "source_license_url": "https://www.sefaria.org/Ramban_on_Genesis_9.20.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_9.20.1",
-      "apparatus_tier": "remez",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
           64,
@@ -2450,7 +2559,14 @@
       "source_license_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Festivals,_Chanukah_10",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Festivals,_Chanukah_10",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-7ff2b73d84"
     },
     {
       "parallel_id": "par-chanukah-5679-07-03",
@@ -2488,7 +2604,15 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_14.4-5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_14.4-5",
-      "guiding_question_he": "כיצד מבאר השם משמואל בשני מקומות שונים את תורת האבני נזר על הבלעת ראש חודש טבת בחנוכה?"
+      "guiding_question_he": "כיצד מבאר השם משמואל בשני מקומות שונים את תורת האבני נזר על הבלעת ראש חודש טבת בחנוכה?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-7ff2b73d84"
     },
     {
       "parallel_id": "par-chanukah-5679-07-04",
@@ -2524,7 +2648,13 @@
       "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%94%D7%9C%D7%9B%D7%94/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%9D/%D7%A1%D7%A4%D7%A8%20%D7%94%D7%A2%D7%99%D7%98%D7%95%D7%A8.txt",
       "source_license_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%94%D7%9C%D7%9B%D7%94/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%9D/%D7%A1%D7%A4%D7%A8%20%D7%94%D7%A2%D7%99%D7%98%D7%95%D7%A8.txt",
       "one_line_note_he": "מקור הדרשות בתלמוד על מצוות נר חנוכה וברכת הרואה שתקנו זקנים.",
-      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%94%D7%9C%D7%9B%D7%94/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%9D/%D7%A1%D7%A4%D7%A8%20%D7%94%D7%A2%D7%99%D7%98%D7%95%D7%A8.txt"
+      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%94%D7%9C%D7%9B%D7%94/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%9D/%D7%A1%D7%A4%D7%A8%20%D7%94%D7%A2%D7%99%D7%98%D7%95%D7%A8.txt",
+      "scope": "segment",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     }
   ],
   "theme_memberships": [
@@ -2574,6 +2704,27 @@
       "confidence": 0.88,
       "target_maamar_id": "miketz-5678-01",
       "target_seg_index": 5
+    },
+    {
+      "self_ref_id": "sref-knal-chanukah-5679-07-s08-205",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 205,
+        "char_end": 209,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 54:2",
+      "target_maamar_id": "chanukah-5679-07",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.54",
+      "target_excerpt_he": "כתיב מחצת ראש מבית רשע והגיד כ\"ק אבי אדומו\"ר זצללה\"ה דכך הוא ענין ר\"ח טבת שהוא מירחין דעשו, וראשו של חודש זה מובלע בחנוכה ימי נסים, ונעשה ראשו נפרד מבית רשע וניתוסף על חלק הקדושה עכ\"ד",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.847,
+      "target_step_he": "קישור ראש חודש טבת ובירור חכמת תורה שבעל פה מיוון",
+      "target_summary_he": "קישור ראש חודש טבת ובירור חכמת תורה שבעל פה מיוון"
     }
   ],
   "correspondences": [
@@ -2595,6 +2746,38 @@
           "anchor_text_he": "שאין לה שום עיקר בתורה"
         }
       ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5679-07-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "כתיב מחצת ראש מבית רשע",
+      "title_he": "קישור ראש חודש טבת ובירור חכמת תורה שבעל פה מיוון",
+      "synthesis_he": "תפארת שלמה, למועדים, חנוכה י׳: ה'תפארת שלמה' מבאר באותו יסוד עצמו שכניסת ראש חודש טבת – חודש שליטתו של עשו שתוקפו בתחילתו – · שם משמואל, חנוכה תרע\"ג: בשני המאמרים פותח השם משמואל בדברי אביו האבני נזר שהכתוב מחצת ראש מבית רשע רומז להפרדת ראש חודש",
+      "steps": [
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "תפארת שלמה, למועדים, חנוכה י׳",
+          "sefaria_ref": "Tiferet Shlomo, on Festivals, Chanukah 10",
+          "source_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Festivals,_Chanukah_10",
+          "excerpt_he": "מנחל בדרך ישתה על כן ירים ראש. דהנה הענין מה שנכנס ראש חודש טבת בתוך ימי חנוכה הוא להיות כי בחודש הזה הוא שליטה של עשו ר\"ל כמבואר בסה\"ק. והנה תוקפו הוא",
+          "note_he": "ה'תפארת שלמה' מבאר באותו יסוד עצמו שכניסת ראש חודש טבת – חודש שליטתו של עשו שתוקפו בתחילתו – לתוך ימי חנוכה תופסת ומוחצת את ראשו של עשו (כעניין נפילת ראשו במערת המכפלה"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, חנוכה תרע\"ג",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 14:4-5",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_14.4-5",
+          "excerpt_he": "כ\"ק אבי אדמו\"ר זצללה\"ה הגיד שהכתוב מחצת ראש מבית רשע רמז לר\"ח טבת שהוא מירחין דעשו, ושנים או שלשה ימים הראשונים נבלעים בימי חנוכה עכ\"ד, ונראה להוסיף בה",
+          "note_he": "בשני המאמרים פותח השם משמואל בדברי אביו האבני נזר שהכתוב מחצת ראש מבית רשע רומז להפרדת ראש חודש טבת מירחי עשו והכללתו בקדושת חנוכה. במאמר תרע\"ג הוא מבאר זאת על פי המתקת"
+        }
+      ],
+      "sugya_dossier_id": "dos-7ff2b73d84",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: חנוכה תרע\"ג אות א׳"
     }
   ]
 }

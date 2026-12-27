@@ -301,7 +301,19 @@
             "yesod": 0.0503,
             "tirutz": 0.045,
             "avodah": 0.0221
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5675-09-01"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-03-s08-02",
+            "cit-vayeshev-5675-03-s08-01",
+            "cit-vayeshev-5675-03-s08-03",
+            "cit-vayeshev-5675-03-s08-07",
+            "cit-vayeshev-5675-03-s08-05",
+            "cit-vayeshev-5675-03-s08-06",
+            "cit-vayeshev-5675-03-s08-04"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -332,7 +344,12 @@
             "yesod": 0.1603,
             "tirutz": 0.045,
             "avodah": 0.0139
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-vayeshev-5675-09-s01-122",
+            "cit-vayeshev-5675-03-s08-10",
+            "cit-vayeshev-5675-03-s08-09"
+          ]
         }
       ]
     },
@@ -557,7 +574,10 @@
             "tirutz": 0.0658,
             "avodah": 0.0161
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-03-s09-01"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -589,7 +609,11 @@
             "tirutz": 0.4241,
             "avodah": 0.0156
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-vayeshev-5675-03-s09-04",
+            "cit-vayeshev-5675-03-s09-05"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -653,7 +677,10 @@
             "tirutz": 0.6612,
             "avodah": 0.1129
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5675-09-s02-426"
+          ]
         },
         {
           "step_id": "p2-m5",
@@ -685,6 +712,15 @@
             "tirutz": 0.3392,
             "avodah": 0.3631
           }
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5675-09-s02-knal",
+          "kind": "knal_premise",
+          "anchor_he": "וכנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: במדרש והוא יושב פתח האוהל וגו' ר' ברכי' משם ר' לוי ישב כתיב ביקש לעמוד אמר לו הקב\"ה שב אתה סימן לבניך מה אתה יושב ושכינה",
+          "target_seg_index": 1
         }
       ]
     }
@@ -1653,7 +1689,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Passover_3.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Passover_3.2",
-      "guiding_question_he": "כיצד מתהפך דימוי העמידה והישיבה ממאמר פסח והגדה שבו ישיבת הכסא מבטאת את התגלות המלכות בשירה אל ישיבת הקוראים קריאת שמע כאן?"
+      "guiding_question_he": "כיצד מתהפך דימוי העמידה והישיבה ממאמר פסח והגדה שבו ישיבת הכסא מבטאת את התגלות המלכות בשירה אל ישיבת הקוראים קריאת שמע כאן?",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "internal_cross_parsha",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
   "theme_memberships": [
@@ -1681,6 +1724,44 @@
       "confidence": 0.85,
       "target_maamar_id": "vayeshev-5675-09",
       "target_seg_index": 1
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5675-09-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "במדרש והוא יושב פתח האוהל",
+      "title_he": "ישיבה מבטאת השגת התכלית ועמידה מבטאת טורח והכנה",
+      "synthesis_he": "בראשית רבה מ״ח:ז׳: ישיבה מבטאת השגת התכלית ועמידה מבטאת טורח והכנה · מתנות כהונה: המפרש מצביע על אות היוד המורה על זמן עתיד שישבו בניו והשכינה תעמוד על גבם · שם משמואל, פסח והגדה תרע\"א: במאמרנו ישיבתם של ישראל בעת קריאת שמע לעומת עמידת השכינה מבטאת שקבלת עול מלכות שמים היא עצמה",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה מ״ח:ז׳",
+          "sefaria_ref": "Bereshit Rabbah 48:7",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_48.7",
+          "excerpt_he": "וְהוּא ישֵׁב פֶּתַח הָאֹהֶל כְּחֹם הַיּוֹם (בראשית יח, א), רַבִּי בֶּרֶכְיָה מִשּׁוּם רַבִּי לֵוִי אָמַר יָשַׁב כְּתִיב, בִּקֵּשׁ לַעֲמֹד, אָמַר לוֹ",
+          "note_he": "ישיבה מבטאת השגת התכלית ועמידה מבטאת טורח והכנה"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מתנות כהונה",
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 48:7:2",
+          "excerpt_he": "אתה סימן כו'. יו\"ד האיתן מורה על העתיד שישבו בניו והוא יעמוד:",
+          "note_he": "המפרש מצביע על אות היוד המורה על זמן עתיד שישבו בניו והשכינה תעמוד על גבם"
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "שם משמואל, פסח והגדה תרע\"א",
+          "sefaria_ref": "Shem MiShmuel, Passover 3:2",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Passover_3.2",
+          "excerpt_he": "...כסאך ולא נודעת בעולמך עד שאמרו בניך שירה לכך נאמר נכון כסאך מאז משל למלך כו' מה בין המלך לאגוסטוס אלא המלך עומד על הלוח ואגוסטוס יושב כך אמרו ישראל וגו'",
+          "note_he": "במאמרנו ישיבתם של ישראל בעת קריאת שמע לעומת עמידת השכינה מבטאת שקבלת עול מלכות שמים היא עצמה המנוחה והתכלית ולא רק הכנה לשכר. במאמר פסח והגדה מפרש השם משמואל בדרך מקבילה"
+        }
+      ]
     }
   ]
 }

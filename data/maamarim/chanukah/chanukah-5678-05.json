@@ -159,7 +159,10 @@
               6
             ],
             "checksum_3cons": "למה"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5678-05-s02-01"
+          ]
         }
       ]
     },
@@ -343,7 +346,13 @@
             "tirutz": 0.0406,
             "avodah": 0.0063
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5678-05-s03-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-chanukah-5678-05-s03-109"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -454,7 +463,10 @@
             "tirutz": 0.3641,
             "avodah": 0.0646
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5678-05-s04-01"
+          ]
         }
       ]
     },
@@ -593,7 +605,17 @@
             "tirutz": 0.6126,
             "avodah": 0.226
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5678-05-03",
+            "par-chanukah-5678-05-04",
+            "par-chanukah-5678-05-05",
+            "par-chanukah-5678-05-06"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5678-05-s05-01",
+            "cit-chanukah-5678-05-s05-02"
+          ]
         }
       ]
     }
@@ -719,7 +741,8 @@
           426
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "הַיְּהוּדִים״ — קִיְּימוּ מַה שֶּׁקִּיבְּלוּ כְּבָר"
     },
     {
       "citation_id": "cit-chanukah-5678-05-s04-01",
@@ -921,7 +944,13 @@
       "source_license_url": "https://www.sefaria.org/Divrei_Soferim_38.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Divrei_Soferim_38.5",
-      "guiding_question_he": "במה מתלכדים ובמה חלוקים דברי סופרים והשם משמואל בזיהוי הנס המשלים את כפיית הר כגיגית כקבלה מחודשת של תורה שבעל פה?"
+      "guiding_question_he": "במה מתלכדים ובמה חלוקים דברי סופרים והשם משמואל בזיהוי הנס המשלים את כפיית הר כגיגית כקבלה מחודשת של תורה שבעל פה?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p5-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5678-05-04",
@@ -957,7 +986,13 @@
       "source_license_url": "https://www.sefaria.org/Netzach_Yisrael_11.28",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Netzach_Yisrael_11.28",
-      "guiding_question_he": "כיצד מסביר המהר״ל את פתרון המודעא רבא באמצעות קבלת מצווה חדשה כתוספת, ואיך מאיר יסוד זה את תקנת חנוכה כקבלת תורה שבעל פה?"
+      "guiding_question_he": "כיצד מסביר המהר״ל את פתרון המודעא רבא באמצעות קבלת מצווה חדשה כתוספת, ואיך מאיר יסוד זה את תקנת חנוכה כקבלת תורה שבעל פה?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p5-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5678-05-05",
@@ -993,7 +1028,15 @@
       "source_license_url": "https://www.sefaria.org/Abarbanel_on_Torah,_Deuteronomy_10.12.7",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Abarbanel_on_Torah,_Deuteronomy_10.12.7",
-      "guiding_question_he": "האם כפיית ההר כגיגית הייתה גילוי הכרחי של מצד נותן התורה כבשם משמואל, או חיסרון יסודי של אונס כבאברבנאל?"
+      "guiding_question_he": "האם כפיית ההר כגיגית הייתה גילוי הכרחי של מצד נותן התורה כבשם משמואל, או חיסרון יסודי של אונס כבאברבנאל?",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "rishonim_supercommentaries",
+      "shared_kushya_he": "מה עומק ההקבלה והחילוק בגמרא ביומא בין נס אסתר לנס חנוכה כשני 'סוף כל הנסים' – זה בניתן ליכתב וזה בשלא ניתן ליכתב – וכיצד כולל",
+      "divergent_terutz_he": "האברבנאל מפרש את סוגיית כפה עליהם ההר כגיגית כאונס גמור המונע עבודה לשמה ואין לו קיום כלל, עד שבאו ימי מרדכי ואסתר וקיבלוה מחדש בבחירה",
+      "blueprint_step_ids": [
+        "p5-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5678-05-06",
@@ -1030,7 +1073,13 @@
       "source_license_url": "https://www.sefaria.org/Tzofnat_Paneach,_Terumah_13.18",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Tzofnat_Paneach,_Terumah_13.18",
-      "one_line_note_he": "וראה בצפנת פענח תרומה על מציאת החסד בתוך הדין כמניע לקבלת התורה מאהבת הנס."
+      "one_line_note_he": "וראה בצפנת פענח תרומה על מציאת החסד בתוך הדין כמניע לקבלת התורה מאהבת הנס.",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p5-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -1052,6 +1101,54 @@
       "confidence": 0.85,
       "target_maamar_id": "chanukah-5673-10",
       "target_seg_index": 2
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5678-05-s05",
+      "seg_index": 5,
+      "blueprint_step_id": "p5-m1",
+      "dibur_hamatchil_he": "והנה הא דהדר קבלוהו עליהם",
+      "title_he": "הצורך בקבלת התורה ברצון המקבל וקבלת תורה שבעל פה בחנוכה מאהבה",
+      "synthesis_he": "אברבנאל על התורה, דברים י׳:י״ב:ז׳: האברבנאל מפרש את סוגיית כפה עליהם ההר כגיגית כאונס גמור המונע עבודה לשמה ואין לו קיום כלל, עד · נצח ישראל י״א:כ״ח: המהר״ל בנצח ישראל מתקשה כיצד הועילה אהבת הנס לפטור את אונס הר סיני אם לא רצו בתורה קודם לכן · צפנת פענח, תרומה י״ג:י״ח: וראה בצפנת פענח תרומה על מציאת החסד בתוך הדין כמניע לקבלת התורה מאהבת הנס. · דברי סופרים ל״ח:ה׳: שני המחברים קושרים את סוגיית אסתר סוף כל הניסים ביומא עם מאמר שבת דף פח עמוד א על הדר קבלוה",
+      "steps": [
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "אברבנאל על התורה, דברים י׳:י״ב:ז׳",
+          "sefaria_ref": "Abarbanel on Torah, Deuteronomy 10:12:7",
+          "source_url": "https://www.sefaria.org/Abarbanel_on_Torah%2C_Deuteronomy_10.12.7",
+          "excerpt_he": "...האונסיי ההוא א\"א שיבא בשום צד שתהיה העבודה בו לשמה בזמן מהזמנים. וזהו אמרם ז\"ל במסכת שבת (ד' סח) פרק ר\"ע וריש פ\"ק דע\"א גם (פסחים ד\"נ) א\"ר אבדימי בר חמא",
+          "note_he": "האברבנאל מפרש את סוגיית כפה עליהם ההר כגיגית כאונס גמור המונע עבודה לשמה ואין לו קיום כלל, עד שבאו ימי מרדכי ואסתר וקיבלוה מחדש בבחירה חופשית. לעומתו סובר השם משמואל"
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "נצח ישראל י״א:כ״ח",
+          "sefaria_ref": "Netzach Yisrael 11:28",
+          "source_url": "https://www.sefaria.org/Netzach_Yisrael_11.28",
+          "excerpt_he": "וקאמר (שבת פח.) דאף על פי כן 'הדור קבלוה בימי אחשורוש'. ופירש רש\"י (שם) בשביל אהבת הנס קבלו התורה. וגם בזה לא נחה דעת האדם, שקודם לכן לא היה רוצים בתורה",
+          "note_he": "המהר״ל בנצח ישראל מתקשה כיצד הועילה אהבת הנס לפטור את אונס הר סיני אם לא רצו בתורה קודם לכן, ומיישב שכאשר קיבלו עליהם מרצון מצוות מקרא מגילה שאינה מן החיוב הקודם אלא"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "צפנת פענח, תרומה י״ג:י״ח",
+          "sefaria_ref": "Tzofnat Paneach, Terumah 13:18",
+          "source_url": "https://www.sefaria.org/Tzofnat_Paneach%2C_Terumah_13.18",
+          "excerpt_he": "ולדברינו הנ\"ל אתי שפיר, דנודע כי התורה נק' ימין, כמו שאמר הכתוב (דברים לג, ב) מימינו אש דת למו, גם אורה היא בחינת חסד כנ\"ל. ואורות י\"ט הוא מן בינה אשר",
+          "note_he": "וראה בצפנת פענח תרומה על מציאת החסד בתוך הדין כמניע לקבלת התורה מאהבת הנס."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "דברי סופרים ל״ח:ה׳",
+          "sefaria_ref": "Divrei Soferim 38:5",
+          "source_url": "https://www.sefaria.org/Divrei_Soferim_38.5",
+          "excerpt_he": "...אגרי' אז נסתלקה גם כן הנבואה כי הוצרך להעלים הבהירות גם כן, אבל עוד ידו נטוי' בהסתר פנים לזכות לאור גדול יותר על ידי שאשים דברי בפיך שכל חכמת חכמי תורה",
+          "note_he": "שני המחברים קושרים את סוגיית אסתר סוף כל הניסים ביומא עם מאמר שבת דף פח עמוד א על הדר קבלוה בימי אחשורוש לאחר כפיית ההר כגיגית. אלא שבעוד דברי סופרים רואה בחזרה מאהבה של"
+        }
+      ]
     }
   ]
 }

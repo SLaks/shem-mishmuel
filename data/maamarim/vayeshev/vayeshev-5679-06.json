@@ -218,7 +218,16 @@
             "yesod": 0.0563,
             "tirutz": 0.0448,
             "avodah": 0.0259
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5679-06-02",
+            "par-vayeshev-5679-06-03"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5679-01-s21-01",
+            "cit-iv-vayeshev-5679-06-s01-01",
+            "cit-iv-vayeshev-5679-06-s01-02"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -256,7 +265,10 @@
               83
             ],
             "checksum_3cons": "ויל"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-vayeshev-5679-06-s01-01"
+          ]
         }
       ]
     },
@@ -461,7 +473,17 @@
             "yesod": 0.3519,
             "tirutz": 0.4763,
             "avodah": 0.0244
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5679-06-01"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5679-01-s22-01",
+            "cit-vayeshev-5679-01-s22-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5679-06-s02-det01"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -492,7 +514,12 @@
             "yesod": 0.0223,
             "tirutz": 0.8659,
             "avodah": 0.0783
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5679-01-s22-03",
+            "cit-iv-vayeshev-5679-06-s02-01",
+            "cit-vayeshev-5679-01-s22-04"
+          ]
         }
       ]
     }
@@ -1143,7 +1170,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Mishpatim_12.1-5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Mishpatim_12.1-5",
-      "guiding_question_he": "כיצד אהבת ה׳ המופרזת של השבטים הולידה בה בעת שגיאה חמורה במכירה וזכות לדורות"
+      "guiding_question_he": "כיצד אהבת ה׳ המופרזת של השבטים הולידה בה בעת שגיאה חמורה במכירה וזכות לדורות",
+      "scope": "segment",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5679-06-02",
@@ -1179,7 +1213,13 @@
       "source_license_url": "https://www.sefaria.org/Pesikta_DeRav_Kahana_2.10",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Pesikta_DeRav_Kahana_2.10",
-      "one_line_note_he": "הפסיקתא דרב כהנא מביאה יחדיו את שתי הדרשות שעליהן בנוי המאמר כולו: תביעת חמישה סלעים לפדיון בכור כנגד עשרים כסף, ודרשת מחצית השקל שנפל טבע לכל אחד מן השבטים."
+      "one_line_note_he": "הפסיקתא דרב כהנא מביאה יחדיו את שתי הדרשות שעליהן בנוי המאמר כולו: תביעת חמישה סלעים לפדיון בכור כנגד עשרים כסף, ודרשת מחצית השקל שנפל טבע לכל אחד מן השבטים.",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5679-06-03",
@@ -1216,7 +1256,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Ki_Tisa_12",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Ki_Tisa_12",
-      "one_line_note_he": "ראו בשם משמואל כי תשא תרפ\"ב בביאור נוסף לקשר שבין מחצית השקל למכירת יוסף"
+      "one_line_note_he": "ראו בשם משמואל כי תשא תרפ\"ב בביאור נוסף לקשר שבין מחצית השקל למכירת יוסף",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "internal_cross_parsha",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -1238,6 +1285,72 @@
       "confidence": 0.85,
       "target_maamar_id": "vayechi-5672-05",
       "target_seg_index": 5
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5679-06-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "שם במדרש אמר הקב\"ה אתם",
+      "title_he": "פדיון הבכור נובע משליטת הסטרא אחרא עקב מכירת בכור רחל",
+      "synthesis_he": "פסיקתא דרב כהנא ב׳:י׳: הפסיקתא דרב כהנא מביאה יחדיו את שתי הדרשות שעליהן בנוי המאמר כולו: תביעת חמישה סלעים לפדיון · שם משמואל, כי תשא תרפ\"ב: ראו בשם משמואל כי תשא תרפ\"ב בביאור נוסף לקשר שבין מחצית השקל למכירת יוסף",
+      "steps": [
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "פסיקתא דרב כהנא ב׳:י׳",
+          "sefaria_ref": "Pesikta DeRav Kahana 2:10",
+          "source_url": "https://www.sefaria.org/Pesikta_DeRav_Kahana_2.10",
+          "excerpt_he": "...מחצית השקל, ר' יודה ור' נחמיה. ר' יודה אומ' לפי שחטאו בחצי היום לפיכך יתנו מחצית השקל. ור' נחמי' או' לפי שחטאו בשש שעות ביום לפיכך יתנו מחצית השקל",
+          "note_he": "הפסיקתא דרב כהנא מביאה יחדיו את שתי הדרשות שעליהן בנוי המאמר כולו: תביעת חמישה סלעים לפדיון בכור כנגד עשרים כסף, ודרשת מחצית השקל שנפל טבע לכל אחד מן השבטים."
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "שם משמואל, כי תשא תרפ\"ב",
+          "sefaria_ref": "Shem MiShmuel, Ki Tisa 12",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Ki_Tisa_12",
+          "excerpt_he": "...ימות וזהו כי תשא את ראש בנ\"י ראשון של שבטים, ויש להבין מה ענינו לכאן, ונראה דהנה לקמן רשב\"ל אמר לפי שמכרו בכורה של רחל בעשרים כסף ונטל כאו\"א מטבע [מחצית",
+          "note_he": "ראו בשם משמואל כי תשא תרפ\"ב בביאור נוסף לקשר שבין מחצית השקל למכירת יוסף"
+        }
+      ]
+    },
+    {
+      "thread_id": "thr-vayeshev-5679-06-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "והנה כתיב וברצונם עקרו שור",
+      "title_he": "שגיאת השבטים מאהבה הניבה חלק זכות למחצית השקל לצד עונש המכירה",
+      "synthesis_he": "בראשית רבה פ״ד:י״ז: פירוש שני שיוסף הבין מיד וסמך על זכות המצוה והשגחת · מתנות כהונה: מפרש שתקוה היינו אחרית טובה בהצלת העולם ברעב ומביא את גרסת תקנה ואת סיום התנחומא בזכות השבטים · שם משמואל, משפטים תר\"פ: זהו המקום שאליו רומז המחבר במילים ופרשנו במקומו. בפרשת משפטים תר\"פ מבאר המחבר כי תשוקת השבטים",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה פ״ד:י״ז",
+          "sefaria_ref": "Bereshit Rabbah 84:17",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_84.17",
+          "excerpt_he": "וַיֵּשְׁבוּ לֶאֱכָל לֶחֶם (בראשית לז, כה), אָמַר רַבִּי אַחְוָה בַּר זְעֵירָא עֲבֵרָתָן שֶׁל שְׁבָטִים זְכוּרָה הִיא לְעוֹלָם, תִּקְוָה הִיא לָעוֹלָם.",
+          "note_he": "פירוש שני שיוסף הבין מיד וסמך על זכות המצוה והשגחת"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מתנות כהונה",
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 84:17:3",
+          "excerpt_he": "תקוה. תקוה ואחרית טובה שעל ידי מכירה זו ירד למצרים והציל כל העולם בבר ולחם ורש\"י ז\"ל גרס תקנה ובתנחומא פרשת כי תשא מסיים ביה זכותיהן על אחת",
+          "note_he": "מפרש שתקוה היינו אחרית טובה בהצלת העולם ברעב ומביא את גרסת תקנה ואת סיום התנחומא בזכות השבטים"
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, משפטים תר\"פ",
+          "sefaria_ref": "Shem MiShmuel, Mishpatim 12:1-5",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Mishpatim_12.1-5",
+          "excerpt_he": "...עשרה הרוגי מלכות, ואם ה' סילק הבחירה למה היו נענשים] אבל נראה שכל זה בא להם מחמת גודל רצונם להיות בעלי ברית לאלקים, ובכל לבבם ובכל נפשם ובכל מאידם",
+          "note_he": "זהו המקום שאליו רומז המחבר במילים ופרשנו במקומו. בפרשת משפטים תר\"פ מבאר המחבר כי תשוקת השבטים בכלות הנפש להיות בעלי ברית לאלקים הביאה אותם לידי שגגה בבחינת באהבתם תשגה"
+        }
+      ]
     }
   ]
 }

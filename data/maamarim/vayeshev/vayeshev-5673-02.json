@@ -307,7 +307,13 @@
             "yesod": 0.0582,
             "tirutz": 0.0245,
             "avodah": 0.013
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5673-02-03"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s13-01"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -339,7 +345,17 @@
             "tirutz": 0.0499,
             "avodah": 0.0112
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-vayeshev-5673-02-01",
+            "par-vayeshev-5673-02-02"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s13-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5673-02-s01-387"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -371,7 +387,15 @@
             "tirutz": 0.4577,
             "avodah": 0.0154
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s13-03",
+            "cit-vayeshev-5673-01-s13-04",
+            "cit-vayeshev-5673-01-s13-05"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5673-02-s01-det03"
+          ]
         },
         {
           "step_id": "p1-m4",
@@ -403,7 +427,13 @@
             "tirutz": 0.7111,
             "avodah": 0.1423
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s13-06"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayeshev-5673-02-s01-det02"
+          ]
         }
       ]
     }
@@ -790,7 +820,8 @@
           34,
           59
         ]
-      ]
+      ],
+      "ellipsis_tail_he": "אמר הקב\"ה חייך אפי' בשעת הקלקלה הן שוחטין, שנ' וישחטו שעיר עזים (בראשית לז לא). ר' שמעון אומר כך אמר תולין בניך"
     }
   ],
   "parallels": [
@@ -829,7 +860,15 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayishlach_2.15-17",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayishlach_2.15-17",
-      "guiding_question_he": "כיצד משנה המעבר מהביטוי השלילי של תכונת שכם בפרשת וישלח להדרכה של השבטים ויוסף בעבודת השם בפרשת וישב?"
+      "guiding_question_he": "כיצד משנה המעבר מהביטוי השלילי של תכונת שכם בפרשת וישלח להדרכה של השבטים ויוסף בעבודת השם בפרשת וישב?",
+      "scope": "segment",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "pre_wwi_sochatchov",
+      "self_ref_id": "sref-vayeshev-5673-02-s01-387",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5673-02-02",
@@ -865,7 +904,13 @@
       "source_license_url": "https://www.sefaria.org/Siftei_Kohen_on_Torah,_Genesis_37.13.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Siftei_Kohen_on_Torah,_Genesis_37.13.1",
-      "guiding_question_he": "מה בין זיכרון אברהם שנטה שכמו לעול תורה ומצוות בביאור השפתי כהן לבין בקשת התחזקות והתרוממות הנפש של האחים כאן?"
+      "guiding_question_he": "מה בין זיכרון אברהם שנטה שכמו לעול תורה ומצוות בביאור השפתי כהן לבין בקשת התחזקות והתרוממות הנפש של האחים כאן?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5673-02-03",
@@ -903,7 +948,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_9.1-14",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_9.1-14",
-      "one_line_note_he": "ראו בשם משמואל פרשת וישב תרע\"ז הפותח באותה קושיה על דברי רש\"י ופונה לביאור חלומות יוסף ומלוכתו."
+      "one_line_note_he": "ראו בשם משמואל פרשת וישב תרע\"ז הפותח באותה קושיה על דברי רש\"י ופונה לביאור חלומות יוסף ומלוכתו.",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -959,6 +1011,62 @@
       "confidence": 0.924,
       "target_maamar_id": "vayeshev-5673-01",
       "target_seg_index": 10
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5673-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "ברש\"י נקוד על את שלא",
+      "title_he": "השבטים ויוסף הלכו לשכם להתחזק כנגד הייאוש ולהגביה לבם בקדושה",
+      "synthesis_he": "רש\"י על בראשית ל״ז:י״ב:א׳: שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות · מזרחי: המפרש מבאר על פי כלל הכתב והנקודה כיצד ניקוד תיבת את מנתק את לרעות מן הצאן · שפתי כהן על התורה, בראשית ל״ז:י״ג:א׳: השם משמואל מסביר שהליכת האחים לשכם נועדה להתרומם בקדושה כנגד רפיון הייאוש ויוסף נשלח לשם לרכוש · שם משמואל, וישב תרע\"ז: ראו בשם משמואל פרשת וישב תרע\"ז הפותח באותה קושיה על דברי רש\"י ופונה לביאור חלומות יוסף ומלוכתו.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "רש\"י על בראשית ל״ז:י״ב:א׳",
+          "sefaria_ref": "Rashi on Genesis 37:12:1",
+          "source_url": "https://www.sefaria.org/Rashi_on_Genesis_37.12.1",
+          "excerpt_he": "לרעות את צאן. נָקוּד עַל אֶת, שֶׁלֹּא הָלְכוּ אֶלָּא לִרְעוֹת אֶת עַצְמָן:",
+          "note_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מזרחי",
+          "sefaria_ref": "Mizrachi, Genesis 37:12:1",
+          "excerpt_he": "שלא הלכו אלא לרעות עצמן. ב\"ר ונ\"ל שכך פירושו דכיון דאמר ר' שמעון בן אלעזר כל מקום שאתה מוצא הכתב רבה על הנקודה אתה דורש הכתב כלומר והאותיות",
+          "note_he": "המפרש מבאר על פי כלל הכתב והנקודה כיצד ניקוד תיבת את מנתק את לרעות מן הצאן"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפתי כהן על התורה, בראשית ל״ז:י״ג:א׳",
+          "sefaria_ref": "Siftei Kohen on Torah, Genesis 37:13:1",
+          "source_url": "https://www.sefaria.org/Siftei_Kohen_on_Torah%2C_Genesis_37.13.1",
+          "excerpt_he": "ויאמר ישראל אל יוסף וגו' לכה ואשלחך. יש לשאול מאחר שיעקב היה יודע שאחיו שונאים אותו כמו שאמרו במדרש כשהיה יעקב אבינו זוכר הדברים מעיו מתחתכים אמר יודע אני",
+          "note_he": "השם משמואל מסביר שהליכת האחים לשכם נועדה להתרומם בקדושה כנגד רפיון הייאוש ויוסף נשלח לשם לרכוש אומץ לתוכחה. השפתי כהן על התורה מיישב מדוע שלח יעקב את יוסף לשכם למרות שנאת"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, וישב תרע\"ז",
+          "sefaria_ref": "Shem MiShmuel, Vayeshev 9:1-14",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayeshev_9.1-14",
+          "excerpt_he": "...בשכם, ברש\"י נקוד על את שלא הלכו אלא לרעות את עצמן, ויש להבין וכי הי' חסר להם מזונות בבית אביהם בחברון, ועוד מה נ\"מ אם הי' הכוונה לרעות את עצמן ומה",
+          "note_he": "ראו בשם משמואל פרשת וישב תרע\"ז הפותח באותה קושיה על דברי רש\"י ופונה לביאור חלומות יוסף ומלוכתו."
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, וישלח תרע\"ב",
+          "sefaria_ref": "Shem MiShmuel, Vayishlach 2:15-17",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayishlach_2.15-17",
+          "excerpt_he": "...שכם בן חמור שכתיב בו והוא חפץ בבת יעקב, היינו לא מפאת צורתה רק מפני שהיא בת יעקב, ושכם הוא מלשון חלק כמ\"ש ואני נתתי לך שכם אחד על אחיך, והיא חשב שיש לו",
+          "note_he": "כאן מזכיר השם משמואל את דבריו במקום אחר בשם האבני נזר ששכם משמעו חלק והתנשאות, ומראה כי האחים ויוסף הלכו לשכם כדי להתחזק בהכרת ערכם בקדושה כנגד הייאוש. בפרשת וישלח מופיע"
+        }
+      ]
     }
   ]
 }

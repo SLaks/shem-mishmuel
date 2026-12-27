@@ -276,13 +276,20 @@
             "checksum_3cons": "במש"
           },
           "role_marginals": {
-            "opening": 0.1037,
-            "kushya": 0.3962,
-            "mashal": 0.1138,
-            "yesod": 0.263,
-            "tirutz": 0.0764,
-            "avodah": 0.047
-          }
+            "opening": 0.167,
+            "kushya": 0.3682,
+            "mashal": 0.1057,
+            "yesod": 0.2444,
+            "tirutz": 0.071,
+            "avodah": 0.0437
+          },
+          "linked_parallel_ids": [
+            "par-vaeschanan-5670-06-02",
+            "par-vaeschanan-5670-06-03"
+          ],
+          "linked_citation_ids": [
+            "cit-vaeschanan-5670-06-01"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -307,14 +314,20 @@
             "checksum_3cons": "והנ"
           },
           "role_marginals": {
-            "opening": 0.0019,
-            "kushya": 0.0371,
-            "mashal": 0.0637,
-            "yesod": 0.4971,
-            "tirutz": 0.3839,
-            "avodah": 0.0163
+            "opening": 0.0023,
+            "kushya": 0.0435,
+            "mashal": 0.0658,
+            "yesod": 0.5073,
+            "tirutz": 0.3655,
+            "avodah": 0.0156
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-vaeschanan-5670-06-01"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-vaeschanan-5670-06-s01-01"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -340,13 +353,18 @@
           },
           "role_marginals": {
             "opening": 0.0034,
-            "kushya": 0.0294,
-            "mashal": 0.0285,
-            "yesod": 0.0927,
-            "tirutz": 0.7149,
-            "avodah": 0.1311
+            "kushya": 0.0295,
+            "mashal": 0.0288,
+            "yesod": 0.0939,
+            "tirutz": 0.7164,
+            "avodah": 0.128
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-cue-vaeschanan-5670-06-s01-010",
+            "cit-cue-vaeschanan-5670-06-s01-011",
+            "cit-cue-vaeschanan-5670-06-s01-012"
+          ]
         }
       ]
     }
@@ -419,7 +437,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "מעלת יום הכיפורים ולוחות שניים",
           "one_line_note_he": "הסוד ישרים מבאר מדוע דווקא יום מתן הלוחות השניים נחשב ליום טוב מיוחד לישראל",
-          "excerpt_he": "איתא בגמ' (תענית לא ב\"ב קכא) לא היו ימים טובים לישראל כט\"ו באב וכיום הכפורים בשלמא יוה\"כ משום דאית ביה סליחה ומחילה יום שנתנו בו לוחות האחרונות וכו'. לא אמרו ז\"ל לא היו ימים טובים כיום שנתנו בו לוחות הראשונות אלא יום שנתנו בו לוחות האחרונות כי מלת יום טוב שייך דוקא לומר על יום שנתנו בו לוחות האחרונות והוא כי הפירוש"
+          "excerpt_he": "איתא בגמ' (תענית לא ב\"ב קכא) לא היו ימים טובים לישראל כט\"ו באב וכיום הכפורים בשלמא יוה\"כ משום דאית ביה סליחה ומחילה יום שנתנו בו לוחות האחרונות וכו'. לא אמרו ז\"ל לא היו ימים טובים כיום שנתנו בו לוחות הראשונות אלא יום שנתנו בו לוחות האחרונות כי מלת יום טוב שייך דוקא לומר על יום שנתנו בו לוחות האחרונות והוא כי הפירוש",
+          "stance": "parallel_reading"
         }
       ],
       "apparatus_tier": "makor"
@@ -479,7 +498,8 @@
           "char_end": 421,
           "exact_text": "מרחוק ה' נראה לי"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5670-06-s01-010",
@@ -671,7 +691,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemini_Atzeret_and_Simchat_Torah_5.1-2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemini_Atzeret_and_Simchat_Torah_5.1-2",
-      "guiding_question_he": "כיצד מפתח בעל השם משמואל את יסוד הרמב״ן על הנחת האהבה האלקית בכלי המצוות המעשיות בימים טובים?"
+      "guiding_question_he": "כיצד מפתח בעל השם משמואל את יסוד הרמב״ן על הנחת האהבה האלקית בכלי המצוות המעשיות בימים טובים?",
+      "scope": "segment",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ]
     },
     {
       "parallel_id": "par-vaeschanan-5670-06-02",
@@ -709,7 +736,13 @@
       "source_license_url": "https://github.com/Otzaria/otzaria-library",
       "source_version_title": "Otzaria Open Jewish Library",
       "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%97%D7%91%D7%93/%D7%9C%D7%99%D7%A7%D7%95%D7%98%D7%99%20%D7%90%D7%9E%D7%A8%D7%99%D7%9D%20-%20%D7%AA%D7%A0%D7%99%D7%90.txt",
-      "one_line_note_he": "בספר התניא מבואר שלשמחה הבאה אחר העצב יש יתרון כיתרון האור מן החושך ומכוחה מתגלה קרבת ה׳ ביתר שאת מעלמא דאתכסיא"
+      "one_line_note_he": "בספר התניא מבואר שלשמחה הבאה אחר העצב יש יתרון כיתרון האור מן החושך ומכוחה מתגלה קרבת ה׳ ביתר שאת מעלמא דאתכסיא",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vaeschanan-5670-06-03",
@@ -749,8 +782,63 @@
       "shared_anchors": [
         "Bava Batra 121a:6"
       ],
-      "one_line_note_he": "בסוד ישרים מבאר שגדר יום טוב שייך דווקא ללוחות אחרונות שבאו אחר הריחוק ושבהם ישראל קובעים וממשיכים את הקדושה העליונה אצלם."
+      "one_line_note_he": "בסוד ישרים מבאר שגדר יום טוב שייך דווקא ללוחות אחרונות שבאו אחר הריחוק ושבהם ישראל קובעים וממשיכים את הקדושה העליונה אצלם.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Bava Batra 121a:6",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vaeschanan-5670-06-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "במשנה תענית (כ\"ו:) לא היו",
+      "title_he": "ביאור מעלת ט״ו באב ויוהכ״פ מתוך ריחוק וקליטת האהבה בכלי המצוות",
+      "synthesis_he": "בבא בתרא קכ״א ע״א: ביאור מעלת ט״ו באב ויוהכ״פ מתוך ריחוק וקליטת האהבה בכלי · סוד ישרים, יום כיפור מ״ח:א׳: הסוד ישרים מבאר מדוע דווקא יום מתן הלוחות השניים נחשב ליום טוב מיוחד לישראל · ליקוטי אמרים תניא: בספר התניא מבואר שלשמחה הבאה אחר העצב יש יתרון כיתרון האור מן החושך ומכוחה מתגלה קרבת ה׳ ביתר · שם משמואל, שמיני עצרת ושמחת תורה תרע\"ג: במאמר לשמיני עצרת מרחיב השם משמואל באותו רמב״ן שמקור הימים טובים הוא מאור ואהבה הנצרכים לכלים",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בבא בתרא קכ״א ע״א",
+          "sefaria_ref": "Bava Batra 121a:6",
+          "source_url": "https://www.sefaria.org/Bava_Batra_121a.6",
+          "excerpt_he": "תְּנַן הָתָם, אָמַר רַבָּן שִׁמְעוֹן בֶּן גַּמְלִיאֵל: לֹא הָיוּ יָמִים טוֹבִים לְיִשְׂרָאֵל כַּחֲמִשָּׁה עָשָׂר בְּאָב וּכְיוֹם הַכִּפּוּרִים",
+          "note_he": "ביאור מעלת ט״ו באב ויוהכ״פ מתוך ריחוק וקליטת האהבה בכלי"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "סוד ישרים, יום כיפור מ״ח:א׳",
+          "sefaria_ref": "Sod Yesharim, Yom Kippur 48:1",
+          "source_url": "https://www.sefaria.org/Sod_Yesharim%2C_Yom_Kippur_48.1",
+          "excerpt_he": "איתא בגמ' (תענית לא ב\"ב קכא) לא היו ימים טובים לישראל כט\"ו באב וכיום הכפורים בשלמא יוה\"כ משום דאית ביה סליחה ומחילה יום שנתנו בו לוחות",
+          "note_he": "הסוד ישרים מבאר מדוע דווקא יום מתן הלוחות השניים נחשב ליום טוב מיוחד לישראל"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "ליקוטי אמרים תניא",
+          "sefaria_ref": "Otzaria:ליקוטי אמרים תניא#123",
+          "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%97%D7%91%D7%93/%D7%9C%D7%99%D7%A7%D7%95%D7%98%D7%99%20%D7%90%D7%9E%D7%A8%D7%99%D7%9D%20-%20%D7%AA%D7%A0%D7%99%D7%90.txt",
+          "excerpt_he": "אמיתית בה' הבאה אחר העצב שיש לשמחה זו יתרון כיתרון האור הבא מן החשך דוקא כמ\"ש בזהר על פסוק וראיתי שיש יתרון לחכמה מן הסכלות כיתרון האור כו' ע\"ש וד\"ל ומקרא",
+          "note_he": "בספר התניא מבואר שלשמחה הבאה אחר העצב יש יתרון כיתרון האור מן החושך ומכוחה מתגלה קרבת ה׳ ביתר שאת מעלמא דאתכסיא"
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, שמיני עצרת ושמחת תורה תרע\"ג",
+          "sefaria_ref": "Shem MiShmuel, Shemini Atzeret and Simchat Torah 5:1-2",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Shemini_Atzeret_and_Simchat_Torah_5.1-2",
+          "excerpt_he": "שנת תרע\"ג שמ\"ע יש ליתן טעם למה אין בשמיני עצרת ולא בחג השבועות, שום מצוה מעשיית, אלא שביתה ממלאכה לבד, ונראה דהנה כתב הרמב\"ן בפסוק אם תעירו אם תעוררו את",
+          "note_he": "במאמר לשמיני עצרת מרחיב השם משמואל באותו רמב״ן שמקור הימים טובים הוא מאור ואהבה הנצרכים לכלים של מצוות מעשיות כדי להתקיים."
+        }
+      ]
+    }
+  ]
 }

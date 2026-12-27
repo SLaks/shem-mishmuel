@@ -197,7 +197,15 @@
             "yesod": 0.08,
             "tirutz": 0.1872,
             "avodah": 0.08
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5673-05-01"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5673-05-01",
+            "cit-mem-miketz-5673-05-s01-01",
+            "cit-mem-miketz-5673-05-s01-02"
+          ]
         }
       ]
     }
@@ -420,8 +428,52 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_29.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_29.3",
-      "guiding_question_he": "כיצד האיר אור הגנוז בתוך חשכת יון בזכות מסירות הנפש בעבודת השם?"
+      "guiding_question_he": "כיצד האיר אור הגנוז בתוך חשכת יון בזכות מסירות הנפש בעבודת השם?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5673-05-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "ביוצר של שבת שני' של",
+      "title_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות",
+      "synthesis_he": "בראשית רבה ב׳:ד׳: נקודת האמת בפך הכהן הגדול מול הונאת החכמות של יון · עץ יוסף: מבאר בשם רבינו בחיי שארבעת מצבי הבריאה רומזים לארבע הגלויות ולתכלית ימות המשיח · שפת אמת, בראשית, לחנוכה תרס\"א: השפת אמת מבאר כי דור החשמונאים עבד את הבורא בתוך החושך עצמו ובכך משך את האור הגנוז לדורות.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה ב׳:ד׳",
+          "sefaria_ref": "Bereshit Rabbah 2:4",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
+          "excerpt_he": "...וַיַּבְהִלוּ לְהָבִיא אֶת הָמָן. וְחשֶׁךְ, זֶה גָּלוּת יָוָן, שֶׁהֶחֱשִׁיכָה עֵינֵיהֶם שֶׁל יִשְׂרָאֵל בִּגְזֵרוֹתֵיהֶן, שֶׁהָיְתָה אוֹמֶרֶת לָהֶם",
+          "note_he": "נקודת האמת בפך הכהן הגדול מול הונאת החכמות של יון"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף",
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 2:4:1",
+          "excerpt_he": "רשב\"ל פתר קריא בגליות כו' שתהו ובהו וחשך על פני תהום שהיה בתחלת הבריאה לא היו אלא לסימן על העתיד. ולכן אמר שד' דברים הללו יצאו לפועל אח\"כ",
+          "note_he": "מבאר בשם רבינו בחיי שארבעת מצבי הבריאה רומזים לארבע הגלויות ולתכלית ימות המשיח"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, לחנוכה תרס\"א",
+          "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 29:3",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_29.3",
+          "excerpt_he": "איתא ברוקח כי הל\"ו נרות דחנוכה מול הל\"ו שעות שהאיר אור הגנוז בששת ימי בראשית ע\"ש. א\"כ נראה שנר חנוכה הוא מאור הגנוז והוא מאיר בתוך החושך הגדול זהו שרמזו",
+          "note_he": "השפת אמת מבאר כי דור החשמונאים עבד את הבורא בתוך החושך עצמו ובכך משך את האור הגנוז לדורות."
+        }
+      ]
+    }
+  ]
 }

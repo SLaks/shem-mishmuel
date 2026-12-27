@@ -388,7 +388,17 @@
             "yesod": 0.0494,
             "tirutz": 0.0837,
             "avodah": 0.0225
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5677-03-01",
+            "par-chanukah-5677-03-03",
+            "par-chanukah-5677-03-04",
+            "par-pp-chanukah-5677-03-s02-avnei-nezer-oc-chanuka"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5677-03-s02-01",
+            "cit-chanukah-5677-03-s02-02"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -419,7 +429,12 @@
             "yesod": 0.1906,
             "tirutz": 0.2102,
             "avodah": 0.0241
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5677-03-s02-03",
+            "cit-chanukah-5677-03-s02-04",
+            "cit-cue-chanukah-5677-03-s02-023"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -450,7 +465,12 @@
             "yesod": 0.2504,
             "tirutz": 0.2247,
             "avodah": 0.0377
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5677-03-s02-05",
+            "cit-cue-chanukah-5677-03-s02-024",
+            "cit-chanukah-5677-03-s02-07"
+          ]
         },
         {
           "step_id": "p2-m4",
@@ -482,7 +502,10 @@
             "tirutz": 0.2308,
             "avodah": 0.047
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5677-03-s02-09"
+          ]
         },
         {
           "step_id": "p2-m5",
@@ -514,7 +537,10 @@
             "tirutz": 0.4155,
             "avodah": 0.0461
           },
-          "resolves_step_id": "p2-m3"
+          "resolves_step_id": "p2-m3",
+          "linked_citation_ids": [
+            "cit-cue-chanukah-5677-03-s02-025"
+          ]
         }
       ]
     },
@@ -751,7 +777,11 @@
             "tirutz": 0.1827,
             "avodah": 0.142
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5677-03-s03-01",
+            "cit-chanukah-5677-03-s03-02"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -814,7 +844,12 @@
             "yesod": 0.1766,
             "tirutz": 0.3076,
             "avodah": 0.4424
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5677-03-s03-05",
+            "cit-chanukah-5677-03-s03-07",
+            "cit-chanukah-5677-03-s03-09"
+          ]
         },
         {
           "step_id": "p3-m4",
@@ -845,7 +880,15 @@
             "yesod": 0.0793,
             "tirutz": 0.4909,
             "avodah": 0.3964
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5677-03-02"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5677-03-s03-10",
+            "cit-chanukah-5677-03-s03-12",
+            "cit-chanukah-5677-03-s03-13"
+          ]
         },
         {
           "step_id": "p3-m5",
@@ -2024,7 +2067,13 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz_9.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz_9.4",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5677-03-02",
@@ -2061,7 +2110,13 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_2.8",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_2.8",
-      "guiding_question_he": "האם אור נר החנוכה הוא נקודת החיות הפנימית עצמה המחפשת מקום להאיר בנפש כדברי השפת אמת, או אבן בוחן חיצונית החושפת אם הלב פנימה בריא ומתלהב כדברי השם משמואל?"
+      "guiding_question_he": "האם אור נר החנוכה הוא נקודת החיות הפנימית עצמה המחפשת מקום להאיר בנפש כדברי השפת אמת, או אבן בוחן חיצונית החושפת אם הלב פנימה בריא ומתלהב כדברי השם משמואל?",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p3-m4"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5677-03-03",
@@ -2099,7 +2154,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_70.4-6",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_70.4-6",
-      "guiding_question_he": "כיצד קושר השם משמואל בשני מאמריו את פסוק החיפוש בנרות ואת בדיקת ריש פסחים להדרגת התגלות האור הפנימי בנפש?"
+      "guiding_question_he": "כיצד קושר השם משמואל בשני מאמריו את פסוק החיפוש בנרות ואת בדיקת ריש פסחים להדרגת התגלות האור הפנימי בנפש?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5677-03-04",
@@ -2135,8 +2197,105 @@
       "source_license_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_719.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_719.4",
-      "one_line_note_he": "המדרש המקביל בילקוט על נרות המקדש ועתיד לבוא בפתח המאמר"
+      "one_line_note_he": "המדרש המקביל בילקוט על נרות המקדש ועתיד לבוא בפתח המאמר",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "chazal_piyyut_midrash",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-chanukah-5677-03-s02-avnei-nezer-oc-chanuka",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "בפסיקתא פרשה ח' אמר הקב\"ה",
+      "target_work": {
+        "sefer_he": "אבני נזר",
+        "author_he": "רבי אברהם בורנשטיין מסוכטשוב (בעל האבני נזר)",
+        "intellectual_stream": "sochatchov_avnei_nezer",
+        "stream_label_he": "בית סוכטשוב – אבני נזר",
+        "reliability": "primary",
+        "court_id": "sochatchov"
+      },
+      "display_ref_he": "אבני נזר, אורח חיים סימן תק״א",
+      "sefaria_ref": "Otzaria:אבני נזר אורח חיים#4501",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "בעיקר מצות נר חנוכה איש וביתו להאיר פתח הבית מבחוץ עד שתכלה רגל מן השוק, דעיקר תקנת חכמים היא המשכת האור אל מקום החושך ורשות הרבים.",
+      "relationship_type": "halachic_bridge",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "maamar",
+      "footnote_he": "השם משמואל מתרגם את חקירת אביו בשו״ת אבני נזר בגדרי הדלקת נר חנוכה על פתח הבית ורשות הרבים אל עומק החסידות: ייחוד אור חנוכה הוא הארת החוץ והמקומות הנמוכים מתוך נקודת הפנים של בית ישראל.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-chanukah-5677-03-s02-avnei-nezer-oc-chanuka",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים."
+      },
+      "source_url": "https://github.com/Sivan22/otzaria-library",
+      "guiding_question_he": "כיצד מבססת סוגיית האבני נזר בהלכות נר חנוכה את מהלך השם משמואל על המשכת האור מפנים הבית אל רשות הרבים?",
+      "one_line_note_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים.",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5677-03-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "בפסיקתא פרשה ח' אמר הקב\"ה",
+      "title_he": "השוואת נרות המקדש לחיפוש ירושלים כמבחן להתלהבות פנימיות הלב",
+      "synthesis_he": "ילקוט שמעוני על התורה תשי״ט:ד׳: המדרש המקביל בילקוט על נרות המקדש ועתיד לבוא בפתח המאמר · שפת אמת, בראשית, מקץ תרל\"ט: ה'שפת אמת' מחבר בדיוק את שני המדרשים שעליהם בונה ה'שם משמואל' – הפסיקתא על 'אחפש את ירושלים · אבני נזר, אורח חיים סימן תק״א: שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים. · שם משמואל, חנוכה תרפ\"א: בשני המקומות מפרש השם משמואל את נבואת צפניה ואת סוגיית אור הנר יפה לבדיקה כבחינת תודעה עצמית של",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "ילקוט שמעוני על התורה תשי״ט:ד׳",
+          "sefaria_ref": "Yalkut Shimoni on Torah 719:4",
+          "source_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_719.4",
+          "excerpt_he": "...הַקָּדוֹשׁ בָּרוּךְ הוּא, בָּעוֹלָם הַזֶּה אַף עַל פִּי שֶׁהָיָה בַּמִּשְׁכָּן אוֹרָה, לִכְבוֹדִי הַנֵּרוֹת הָיוּ דּוֹלְקִים לְתוֹכוֹ, אַף לֶעָתִיד",
+          "note_he": "המדרש המקביל בילקוט על נרות המקדש ועתיד לבוא בפתח המאמר"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "שפת אמת, בראשית, מקץ תרל\"ט",
+          "sefaria_ref": "Sefat Emet, Genesis, Miketz 9:4",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz_9.4",
+          "excerpt_he": "בפסיקתא אחפש ירושלים בנרות לשון לחפשי ישלחנו ק\"ו מעבד שיוצא בשן ועין ע\"ש. יש לבאר הענין כי מה חיפוש בנרות לפניו ית' הלא גם חושך לא יחשיך. לילה כיום יאיר.",
+          "note_he": "ה'שפת אמת' מחבר בדיוק את שני המדרשים שעליהם בונה ה'שם משמואל' – הפסיקתא על 'אחפש את ירושלים בנרות' ומדרש רבה בהעלותך ש'לא לאורה הוא צריך אלא לזכותכם': לדרכו, הנרות הן"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "אבני נזר, אורח חיים סימן תק״א",
+          "sefaria_ref": "Otzaria:אבני נזר אורח חיים#4501",
+          "source_url": "https://github.com/Sivan22/otzaria-library",
+          "excerpt_he": "בעיקר מצות נר חנוכה איש וביתו להאיר פתח הבית מבחוץ עד שתכלה רגל מן השוק, דעיקר תקנת חכמים היא המשכת האור אל מקום החושך ורשות הרבים.",
+          "note_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים."
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, חנוכה תרפ\"א",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 70:4-6",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_70.4-6",
+          "excerpt_he": "בפסיקתא דחנוכה לעתיד יהי' מה שכתוב אחפש את ירושלים בנרות, ונראה לפרש דהנה היוונים החשיכו עיניהם של ישראל בגזירתם, ובודאי כחם בגשמיות הי' מפני שהכניסו החושך",
+          "note_he": "בשני המקומות מפרש השם משמואל את נבואת צפניה ואת סוגיית אור הנר יפה לבדיקה כבחינת תודעה עצמית של הלב למרגלות הגאולה. במאמר האחר לחנוכה ההליכה מדרגה לדרגה באור החנוכה"
+        }
+      ]
+    }
+  ]
 }

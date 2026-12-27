@@ -374,7 +374,18 @@
             "yesod": 0.2666,
             "tirutz": 0.0413,
             "avodah": 0.0272
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5678-03-01",
+            "par-chanukah-5678-03-02",
+            "par-chanukah-5678-03-04"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5678-03-s02-01",
+            "cit-chanukah-5678-03-s02-02",
+            "cit-chanukah-5678-03-s02-03",
+            "cit-cue-chanukah-5678-03-s02-049"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -437,7 +448,11 @@
             "tirutz": 0.0563,
             "avodah": 0.018
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-mem-chanukah-5678-03-s02-01",
+            "cit-chanukah-5678-03-s02-06"
+          ]
         },
         {
           "step_id": "p2-m4",
@@ -469,7 +484,10 @@
             "tirutz": 0.0652,
             "avodah": 0.0225
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5678-03-s02-07"
+          ]
         }
       ]
     },
@@ -606,7 +624,16 @@
             "tirutz": 0.1725,
             "avodah": 0.0291
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5678-03-s03-02",
+            "cit-chanukah-5678-03-s03-03",
+            "cit-chanukah-5678-03-s03-dw01",
+            "cit-chanukah-5678-03-s03-04"
+          ],
+          "linked_self_ref_ids": [
+            "sref-chanukah-5678-03-s03-103"
+          ]
         }
       ]
     },
@@ -819,7 +846,11 @@
             "tirutz": 0.5746,
             "avodah": 0.0328
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5678-03-s04-01",
+            "cit-chanukah-5678-03-s04-02"
+          ]
         },
         {
           "step_id": "p4-m2",
@@ -851,7 +882,10 @@
             "tirutz": 0.5609,
             "avodah": 0.0551
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5678-03-s04-03"
+          ]
         },
         {
           "step_id": "p4-m3",
@@ -883,7 +917,10 @@
             "tirutz": 0.4655,
             "avodah": 0.0729
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5678-03-s04-04"
+          ]
         },
         {
           "step_id": "p4-m4",
@@ -915,7 +952,23 @@
             "tirutz": 0.8087,
             "avodah": 0.0893
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5678-03-s04-05",
+            "cit-chanukah-5678-03-s04-06"
+          ],
+          "linked_self_ref_ids": [
+            "sref-chanukah-5678-03-s04-104"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5678-03-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: כתיב (זכרי' ט' י\"ג) כי דרכתי לי יהודה קשת מלאתי אפרים ועוררתי בניך ציון על בניך יון ושמתיך כחרב גבור, וברש\"י סוף שיון יטול",
+          "target_seg_index": 2
         }
       ]
     },
@@ -1055,7 +1108,28 @@
             "tirutz": 0.8531,
             "avodah": 0.0995
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_parallel_ids": [
+            "par-chanukah-5678-03-05"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5678-03-s05-01",
+            "cit-cue-chanukah-5678-03-s05-050",
+            "cit-chanukah-5678-03-s05-03"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5678-03-s05-222",
+            "sref-chanukah-5678-03-s05-106"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5678-03-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: קושיה מניין צמחה התעוררות המלחמה של ישראל מתוך יאושם הגמור",
+          "target_seg_index": 3
         }
       ]
     },
@@ -1204,7 +1278,14 @@
             "yesod": 0.0342,
             "tirutz": 0.425,
             "avodah": 0.489
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5678-03-03"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5678-03-s06-01",
+            "cit-chanukah-5678-03-s06-02"
+          ]
         }
       ]
     }
@@ -1546,7 +1627,8 @@
           323
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "עַד שֶׁרִחֵם עֲלֵיהֶם אֱלֹהֵי אֲבוֹתֵינוּ וְהוֹשִׁיעָם מִיָּדָם וְהִצִּילָם וְגָבְרוּ בְּנֵי חַשְׁמוֹנַאי"
     },
     {
       "citation_id": "cit-chanukah-5678-03-s02-07",
@@ -2553,7 +2635,13 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_14.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_14.4",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "oral_ur_source",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5678-03-02",
@@ -2591,7 +2679,14 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_6.7-8",
       "guiding_question_he": "כיצד משלים המאמר בפרשת מקץ את משל הקשת של האבני נזר ומחבר בין שפלות הבור של יוסף לשפלות ישראל בימי החשמונאים?",
-      "target_maamar_id": "miketz-5675-02"
+      "target_maamar_id": "miketz-5675-02",
+      "scope": "maamar",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "internal_cross_parsha",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5678-03-03",
@@ -2628,7 +2723,13 @@
       "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_7.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_7.1",
-      "one_line_note_he": "הפרי צדיק מבאר שהחשש שמא אין תורתם ומצוותיהם מקובלות בשמים שבר את לב ישראל בגזירות יוון כדמיון שופך קיתון על פניו, ומתוך המרמור הזה גברה בהם הצעקה והתשוקה עד שזכו למנורת שפודי הברזל ככלי קיבול למאור התורה."
+      "one_line_note_he": "הפרי צדיק מבאר שהחשש שמא אין תורתם ומצוותיהם מקובלות בשמים שבר את לב ישראל בגזירות יוון כדמיון שופך קיתון על פניו, ומתוך המרמור הזה גברה בהם הצעקה והתשוקה עד שזכו למנורת שפודי הברזל ככלי קיבול למאור התורה.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p6-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5678-03-04",
@@ -2666,7 +2767,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_80.11-19",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_80.11-19",
-      "one_line_note_he": "עיין שם משמואל חנוכה תרפ\"ד בהבחנה שבין מכת חרב מקרוב לשליטת קשת למרחוק."
+      "one_line_note_he": "עיין שם משמואל חנוכה תרפ\"ד בהבחנה שבין מכת חרב מקרוב לשליטת קשת למרחוק.",
+      "scope": "maamar",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5678-03-05",
@@ -2702,7 +2810,13 @@
       "source_license_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_I_19",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_I_19",
-      "one_line_note_he": "ראה בנר מצוה למהר״ל כי מהות מלכות יוון היא התפשטות החכמה והשכל בכל העולם."
+      "one_line_note_he": "ראה בנר מצוה למהר״ל כי מהות מלכות יוון היא התפשטות החכמה והשכל בכל העולם.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p5-m1"
+      ]
     }
   ],
   "theme_memberships": [
@@ -2755,6 +2869,27 @@
       "target_seg_index": 2
     },
     {
+      "self_ref_id": "sref-knal-chanukah-5678-03-s05-222",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 222,
+        "char_end": 226,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 45:3",
+      "target_maamar_id": "chanukah-5678-03",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.45",
+      "target_excerpt_he": "אך גם התעוררת זו כחץ מקשת לא מהם היתה שהיו כ\"כ נדכאים ושפלים בעיני עצמם עד שנתייאשו בחיים, וכל תקוותם ונחמתם הי' למות על קידוש ה', ושתצא נשמתם בטהרה וכמבואר ביוסיפון, וכבר פרשנו הלשון",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.817,
+      "target_step_he": "קושיה מניין צמחה התעוררות המלחמה של ישראל מתוך יאושם הגמור",
+      "target_summary_he": "קושיה מניין צמחה התעוררות המלחמה של ישראל מתוך יאושם הגמור"
+    },
+    {
       "self_ref_id": "sref-chanukah-5678-03-s05-106",
       "seg_index": 5,
       "source_anchor": {
@@ -2771,6 +2906,45 @@
       "confidence": 0.85,
       "target_maamar_id": "chanukah-5672-02",
       "target_seg_index": 2
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5678-03-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "כתיב (זכרי' ט' י\"ג) כי",
+      "title_he": "ביאור המשל של קשת התפילה בראשית מלחמת החשמונאים בלחץ היוונים",
+      "synthesis_he": "שפת אמת, בראשית, לחנוכה תרמ\"ה: ה'שפת אמת' מבאר על פי זכריה ופרשת 'בחרבי ובקשתי' ש'חרב' היא מלחמת פנים בפנים של הצדיקים הגדולים · שם משמואל, חנוכה תרפ\"ד: עיין שם משמואל חנוכה תרפ\"ד בהבחנה שבין מכת חרב מקרוב לשליטת קשת למרחוק. · שם משמואל, מקץ תרע\"ה: במאמרנו נזכרת התעוררות המלחמה של החשמונאים כחץ מקשת מתוך הייאוש והרצון למות על קידוש השם",
+      "steps": [
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "oral_ur_source",
+          "display_ref_he": "שפת אמת, בראשית, לחנוכה תרמ\"ה",
+          "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 14:4",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_14.4",
+          "excerpt_he": "שמעתי מפי מו\"ז ז\"ל בהלל והודאה הי' בחי' יוסף ויהודה. דהנה כ' רוממות אל בגרונם וחרב פיפיות בידם. ויתכן שזה רומז ליהודה שהוא בחי' הודאה ונעים זמירות ישראל.",
+          "note_he": "ה'שפת אמת' מבאר על פי זכריה ופרשת 'בחרבי ובקשתי' ש'חרב' היא מלחמת פנים בפנים של הצדיקים הגדולים (בחינת יוסף), ואילו 'קשת' היא כוח התפילה וההודאה של יהודה למי שאין בו כוח"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "שם משמואל, חנוכה תרפ\"ד",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 80:11-19",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_80.11-19",
+          "excerpt_he": "...והנה תמול הגדנו פי' כ\"ק אבי אדמו\"ר זצללה\"ה במדרש מגילת אסתר תנו ימים כנגד ימים, שמחמת חטא ישראל במנוחת שבת לקחו אומה\"ע המנוחה עכת\"ד, כן נמי יש לומר",
+          "note_he": "עיין שם משמואל חנוכה תרפ\"ד בהבחנה שבין מכת חרב מקרוב לשליטת קשת למרחוק."
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "שם משמואל, מקץ תרע\"ה",
+          "sefaria_ref": "Shem MiShmuel, Miketz 6:7-8",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_6.7-8",
+          "excerpt_he": "וישלח פרעה ויקרא את יוסף וירצהו מן הבור וגו' ויש להתבונן מאי אשמעינן הא דוירצהו מן הבור שהרי שם הי' נתון ובודאי משם הרצהו, ונראה לפרש ששפלותו הי' בדיוטא",
+          "note_he": "במאמרנו נזכרת התעוררות המלחמה של החשמונאים כחץ מקשת מתוך הייאוש והרצון למות על קידוש השם, ובפרשת מקץ מביא השם משמואל בשלימות את דברי אביו האבני נזר שתפילה נמשלת לקשת שכל"
+        }
+      ]
     }
   ]
 }

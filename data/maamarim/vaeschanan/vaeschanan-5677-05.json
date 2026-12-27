@@ -151,7 +151,17 @@
             "yesod": 0.2137,
             "tirutz": 0.0913,
             "avodah": 0.0913
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vaeschanan-5677-05-01",
+            "par-vaeschanan-5677-05-02",
+            "par-vaeschanan-5677-05-03",
+            "par-vaeschanan-5677-05-04",
+            "par-vaeschanan-5677-05-05"
+          ],
+          "linked_citation_ids": [
+            "cit-vaeschanan-5677-05-01"
+          ]
         }
       ]
     }
@@ -230,7 +240,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "הפיכת עוונות לזכויות באהבה",
           "one_line_note_he": "הבן יהוידע מבאר שחסרון אהבה מאבד טובה רבה כי באהבה נהפכים עוונות לזכויות",
-          "excerpt_he": "כָּאן מֵאַהֲבָה, כָּאן מִיִּרְאָה. בזה פרשתי בס\"ד רמז הכתוב (קהלת ט, יח) 'וְחוֹטֶא אֶחָד יְאַבֵּד טוֹבָה הַרְבֵּה' אֶחָד [13] מספר אַהֲבָה [13] חוֹטֶא לשון חסרון שחסר אהבה הנה זה מְאַבֵּד טוֹבָה הַרְבֵּה כי באהבה נהפכים עונות לְזָכִיּוֹת."
+          "excerpt_he": "כָּאן מֵאַהֲבָה, כָּאן מִיִּרְאָה. בזה פרשתי בס\"ד רמז הכתוב (קהלת ט, יח) 'וְחוֹטֶא אֶחָד יְאַבֵּד טוֹבָה הַרְבֵּה' אֶחָד [13] מספר אַהֲבָה [13] חוֹטֶא לשון חסרון שחסר אהבה הנה זה מְאַבֵּד טוֹבָה הַרְבֵּה כי באהבה נהפכים עונות לְזָכִיּוֹת.",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -275,7 +286,14 @@
       "shared_anchors": [
         "Yoma 86b:3"
       ],
-      "guiding_question_he": "כיצד מתבאר הפיכת העוון עצמו לרצון ה׳ בתשובה מאהבה?"
+      "guiding_question_he": "כיצד מתבאר הפיכת העוון עצמו לרצון ה׳ בתשובה מאהבה?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Yoma 86b:3",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vaeschanan-5677-05-02",
@@ -314,7 +332,16 @@
       "shared_anchors": [
         "Yoma 86b:3"
       ],
-      "guiding_question_he": "כיצד מיישב המהר״ל את התמיהה שמא נמצא חוטא נשכר לעומת ביאור השם משמואל?"
+      "guiding_question_he": "כיצד מיישב המהר״ל את התמיהה שמא נמצא חוטא נשכר לעומת ביאור השם משמואל?",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "maharal_shelah_ramchal",
+      "canonical_source_ref": "Yoma 86b:3",
+      "shared_kushya_he": "כיצד ייתכן שהעוון עצמו יהא נרצה להשי״ת בעת הגאולה?",
+      "divergent_terutz_he": "המהר״ל מפרש כי נרצה עונה מצד ריבוי המעשים הטובים שהשב מאהבה מוסיף יתר על הצורך, בשונה מהיפוך העוון עצמו בהיכל האהבה.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vaeschanan-5677-05-03",
@@ -353,7 +380,14 @@
       "shared_anchors": [
         "Yoma 86b:3"
       ],
-      "one_line_note_he": "השל״ה מבאר את לשון תשובה ומעשים טובים שהשב לוקח את מידותיו ומעשיו הרעים ומטהר אותם לטוב, ובכך זדונות נעשים לו"
+      "one_line_note_he": "השל״ה מבאר את לשון תשובה ומעשים טובים שהשב לוקח את מידותיו ומעשיו הרעים ומטהר אותם לטוב, ובכך זדונות נעשים לו",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "canonical_source_ref": "Yoma 86b:3",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vaeschanan-5677-05-04",
@@ -390,7 +424,13 @@
       "source_license_url": "https://www.sefaria.org/Tanya,_Part_I;_Likkutei_Amarim_7.10",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Tanya,_Part_I;_Likkutei_Amarim_7.10",
-      "one_line_note_he": "קשר שבין תשובה מאהבה רבה לבין עת קץ שבו עולים כל העוונות מהקליפה לגמרי"
+      "one_line_note_he": "קשר שבין תשובה מאהבה רבה לבין עת קץ שבו עולים כל העוונות מהקליפה לגמרי",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vaeschanan-5677-05-05",
@@ -430,8 +470,72 @@
       "shared_anchors": [
         "Yoma 86b"
       ],
-      "one_line_note_he": "תשובת העתיד לבוא שבה כל העוונות נכללים באין סוף ומתהפכים לזכויות ולתורה"
+      "one_line_note_he": "תשובת העתיד לבוא שבה כל העוונות נכללים באין סוף ומתהפכים לזכויות ולתורה",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Yoma 86b",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vaeschanan-5677-05-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "כי נרצה עונה, היינו שמהעון",
+      "title_he": "פתיחת היכל האהבה בגאולה והפיכת העוונות לזכויות בתשובה מאהבה",
+      "synthesis_he": "יומא פ״ו ע״ב: פתיחת היכל האהבה בגאולה והפיכת העוונות לזכויות בתשובה · בן יהוידע על יומא פ״ו ב ג׳: הבן יהוידע מבאר שחסרון אהבה מאבד טובה רבה כי באהבה נהפכים עוונות לזכויות · חידושי אגדות על יומא פ״ו ע״ב:ב׳: המהר״ל מפרש כי נרצה עונה מצד ריבוי המעשים הטובים שהשב מאהבה מוסיף יתר על הצורך, בשונה מהיפוך · שני לוחות הברית, עשרה מאמרות, מאמר ששי ז׳: השל״ה מבאר את לשון תשובה ומעשים טובים שהשב לוקח את מידותיו ומעשיו הרעים ומטהר אותם לטוב, ובכך",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "יומא פ״ו ע״ב",
+          "sefaria_ref": "Yoma 86b:3",
+          "source_url": "https://www.sefaria.org/Yoma_86b.3",
+          "excerpt_he": "אָמַר רֵישׁ לָקִישׁ: גְּדוֹלָה תְּשׁוּבָה שֶׁזְּדוֹנוֹת נַעֲשׂוֹת לוֹ כִּשְׁגָגוֹת, שֶׁנֶּאֱמַר: ״שׁוּבָה יִשְׂרָאֵל עַד ה׳ אֱלֹהֶיךָ כִּי כָשַׁלְתָּ",
+          "note_he": "פתיחת היכל האהבה בגאולה והפיכת העוונות לזכויות בתשובה"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "בן יהוידע על יומא פ״ו ב ג׳",
+          "sefaria_ref": "Ben Yehoyada on Yoma 86b:3",
+          "source_url": "https://www.sefaria.org/Ben_Yehoyada_on_Yoma_86b.3",
+          "excerpt_he": "כָּאן מֵאַהֲבָה, כָּאן מִיִּרְאָה. בזה פרשתי בס\"ד רמז הכתוב (קהלת ט, יח) 'וְחוֹטֶא אֶחָד יְאַבֵּד טוֹבָה הַרְבֵּה' אֶחָד [13] מספר אַהֲבָה",
+          "note_he": "הבן יהוידע מבאר שחסרון אהבה מאבד טובה רבה כי באהבה נהפכים עוונות לזכויות"
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "חידושי אגדות על יומא פ״ו ע״ב:ב׳",
+          "sefaria_ref": "Chidushei Agadot on Yoma 86b:2",
+          "source_url": "https://www.sefaria.org/Chidushei_Agadot_on_Yoma_86b.2",
+          "excerpt_he": "...דוד חטאת נעורי ופשעי אל תזכור כחסדך זכר וגו' ר\"ל אחר שעשה דוד תשובה וקבל עליו יסורין במעשה דבת שבע בקש מהקב\"ה חטאת נעורי ופשעי שהם עונות גדולים אל תזכור",
+          "note_he": "המהר״ל מפרש כי נרצה עונה מצד ריבוי המעשים הטובים שהשב מאהבה מוסיף יתר על הצורך, בשונה מהיפוך העוון עצמו בהיכל האהבה."
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שני לוחות הברית, עשרה מאמרות, מאמר ששי ז׳",
+          "sefaria_ref": "Shenei Luchot HaBerit, Asara Maamarot, Sixth Maamar 7",
+          "source_url": "https://www.sefaria.org/Shenei_Luchot_HaBerit%2C_Asara_Maamarot%2C_Sixth_Maamar_7",
+          "excerpt_he": "ועל ענין כזה בא הרמז בלשון שאמרו רז\"ל (אבות ד, יא) תשובה ומעשים טובים. וקשה מאי קמ\"ל במעשים טובים, פשיטא, דאם לא יהיה לו מעשים טובים מה היא תשובתו, הרי הוא",
+          "note_he": "השל״ה מבאר את לשון תשובה ומעשים טובים שהשב לוקח את מידותיו ומעשיו הרעים ומטהר אותם לטוב, ובכך זדונות נעשים לו"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "אגרא דכלה, ואתחנן מ״ד",
+          "sefaria_ref": "Agra DeKala, Vaetchanan 44",
+          "source_url": "https://www.sefaria.org/Agra_DeKala%2C_Vaetchanan_44",
+          "excerpt_he": "כי נרצה עונה (ישעיה מ ב). היינו כי מן עוונה נעשה רצון, כי מן תשובה מיראה נעשים זדונות כשגגות, ומן תשובה מאהבה נעשים זדונות כזכיות (יומא פ\"ו ע\"ב), ונעשה מן",
+          "note_he": "האגרא דכלה מבאר אף הוא את לשון כי נרצה עונה שמן העוון עצמו נעשה רצון ומצוה בכוח תשובה מאהבה המהפכת זדונות לזכויות."
+        }
+      ]
+    }
+  ]
 }

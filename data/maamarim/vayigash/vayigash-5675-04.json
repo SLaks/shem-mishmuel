@@ -201,13 +201,16 @@
             "checksum_3cons": "ויז"
           },
           "role_marginals": {
-            "opening": 0.1755,
-            "kushya": 0.7682,
+            "opening": 0.1757,
+            "kushya": 0.7681,
             "mashal": 0.0154,
             "yesod": 0.0172,
             "tirutz": 0.0166,
             "avodah": 0.0071
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayigash-5675-04-01"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -232,13 +235,16 @@
             "checksum_3cons": "והנ"
           },
           "role_marginals": {
-            "opening": 0.0044,
-            "kushya": 0.6612,
-            "mashal": 0.105,
-            "yesod": 0.1787,
-            "tirutz": 0.0436,
+            "opening": 0.0045,
+            "kushya": 0.662,
+            "mashal": 0.1043,
+            "yesod": 0.1785,
+            "tirutz": 0.0437,
             "avodah": 0.0071
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayigash-5675-04-06"
+          ]
         }
       ]
     },
@@ -324,14 +330,21 @@
             "checksum_3cons": "והנ"
           },
           "role_marginals": {
-            "opening": 0.0021,
-            "kushya": 0.0618,
-            "mashal": 0.1418,
-            "yesod": 0.4876,
-            "tirutz": 0.288,
-            "avodah": 0.0188
+            "opening": 0.0026,
+            "kushya": 0.0679,
+            "mashal": 0.1515,
+            "yesod": 0.4763,
+            "tirutz": 0.2831,
+            "avodah": 0.0186
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_parallel_ids": [
+            "par-vayigash-5675-04-08"
+          ],
+          "linked_citation_ids": [
+            "cit-cue-vayigash-5675-04-s02-447",
+            "cit-vayigash-5675-04-02"
+          ]
         }
       ]
     },
@@ -413,14 +426,22 @@
             "checksum_3cons": "והנ"
           },
           "role_marginals": {
-            "opening": 0.0007,
-            "kushya": 0.0125,
-            "mashal": 0.0308,
-            "yesod": 0.1105,
-            "tirutz": 0.8082,
-            "avodah": 0.0373
+            "opening": 0.0006,
+            "kushya": 0.0113,
+            "mashal": 0.0277,
+            "yesod": 0.2001,
+            "tirutz": 0.7268,
+            "avodah": 0.0335
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_parallel_ids": [
+            "par-vayigash-5675-04-07"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-vayigash-5675-04-s03-01",
+            "cit-cue-vayigash-5675-04-s03-448",
+            "cit-cue-vayigash-5675-04-s03-449"
+          ]
         }
       ]
     },
@@ -478,13 +499,25 @@
             "checksum_3cons": "ולפ"
           },
           "role_marginals": {
-            "opening": 0.0024,
-            "kushya": 0.0228,
-            "mashal": 0.0186,
-            "yesod": 0.0264,
-            "tirutz": 0.2363,
-            "avodah": 0.6935
-          }
+            "opening": 0.0025,
+            "kushya": 0.0231,
+            "mashal": 0.0199,
+            "yesod": 0.0275,
+            "tirutz": 0.2558,
+            "avodah": 0.6712
+          },
+          "linked_self_ref_ids": [
+            "sref-knal-vayigash-5675-04-s04-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5675-04-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: קישור אכילת שלמים לכלל ישראל והקושי בבני נח הנפרדים",
+          "target_seg_index": 1
         }
       ]
     }
@@ -723,7 +756,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "דברי השבטים ליעקב בפסחים נ\"ו",
           "one_line_note_he": "מבאר את מעמד סילוק השכינה מיעקב ותשובת השבטים בשמע ישראל שממנו נאמר בשכמלו.",
-          "excerpt_he": "או יאמר על פי מה שאמרו רז\"ל (פסחים נ\"ו ע\"א) אצל יעקב שאמר לבניו האספו ואגידה לכם וכו', שביקש לגלות את הק\"ץ ונסתלקה הימנו שכינה כי אין חפץ הש\"י לגלות. ואמרו רז\"ל שאמר יעקב אז שמא יש ח\"ו פסול במטתי, היינו שיש בהם ח\"ו איזה חטאת, ואמרו השבטים שמע ישראל וכו' (דברים ו ד). ואמרו דורשי רשומות שראה בשמותיהם שאין בהם אותיות ח\"ט"
+          "excerpt_he": "או יאמר על פי מה שאמרו רז\"ל (פסחים נ\"ו ע\"א) אצל יעקב שאמר לבניו האספו ואגידה לכם וכו', שביקש לגלות את הק\"ץ ונסתלקה הימנו שכינה כי אין חפץ הש\"י לגלות. ואמרו רז\"ל שאמר יעקב אז שמא יש ח\"ו פסול במטתי, היינו שיש בהם ח\"ו איזה חטאת, ואמרו השבטים שמע ישראל וכו' (דברים ו ד). ואמרו דורשי רשומות שראה בשמותיהם שאין בהם אותיות ח\"ט",
+          "stance": "parallel_reading"
         }
       ],
       "apparatus_tier": "remez"
@@ -932,7 +966,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "ביטול במציאות בעת גילוי השכינה",
           "one_line_note_he": "התניא מבאר שבשעת גילוי האור האלקי מתבטלים הנבראים במציאות ונדרש כוח התורה לקיומם.",
-          "excerpt_he": "וְלָזֶה נָתַן הַקָּדוֹשׁ־בָּרוּךְ־הוּא לְיִשְׂרָאֵל אֶת הַתּוֹרָה, שֶׁנִּקְרֵאת עוֹז וְכֹחַ, וּכְמַאֲמַר רַבּוֹתֵינוּ־זִכְרוֹנָם־לִבְרָכָה, שֶׁהַקָּדוֹשׁ־בָּרוּךְ־הוּא נוֹתֵן כֹּחַ בַּצַּדִּיקִים לְקַבֵּל שְׂכָרָם לֶעָתִיד לָבֹא, שֶׁלֹּא יִתְבַּטְּלוּ בִּמְצִיאוּת מַמָּשׁ בְּאוֹר ה׳ הַנִּגְלֶה לֶעָתִיד בְּלִי שׁוּם"
+          "excerpt_he": "וְלָזֶה נָתַן הַקָּדוֹשׁ־בָּרוּךְ־הוּא לְיִשְׂרָאֵל אֶת הַתּוֹרָה, שֶׁנִּקְרֵאת עוֹז וְכֹחַ, וּכְמַאֲמַר רַבּוֹתֵינוּ־זִכְרוֹנָם־לִבְרָכָה, שֶׁהַקָּדוֹשׁ־בָּרוּךְ־הוּא נוֹתֵן כֹּחַ בַּצַּדִּיקִים לְקַבֵּל שְׂכָרָם לֶעָתִיד לָבֹא, שֶׁלֹּא יִתְבַּטְּלוּ בִּמְצִיאוּת מַמָּשׁ בְּאוֹר ה׳ הַנִּגְלֶה לֶעָתִיד בְּלִי שׁוּם",
+          "stance": "parallel_reading"
         }
       ],
       "apparatus_tier": "makor"
@@ -977,7 +1012,14 @@
       "shared_anchors": [
         "Pesachim 56a"
       ],
-      "guiding_question_he": "כיצד מתיישב ריבוי הנפשות עם ייחודו של יעקב באמירת ברוך שם כבוד מלכותו לעולם ועד?"
+      "guiding_question_he": "כיצד מתיישב ריבוי הנפשות עם ייחודו של יעקב באמירת ברוך שם כבוד מלכותו לעולם ועד?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Pesachim 56a",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5675-04-08",
@@ -1016,8 +1058,113 @@
       "shared_anchors": [
         "Pesachim 56a:7"
       ],
-      "one_line_note_he": "הסבר המהר״ל בחידושי אגדות להבדל שבין קבלת מלכות שמים ללימוד התורה"
+      "one_line_note_he": "הסבר המהר״ל בחידושי אגדות להבדל שבין קבלת מלכות שמים ללימוד התורה",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "maharal_shelah_ramchal",
+      "canonical_source_ref": "Pesachim 56a:7",
+      "shared_kushya_he": "מדוע לא דייק התלמוד מזבחי יעקב בבאר שבע שבני נח הקריבו שלמים כפי שדייק מסיני?",
+      "divergent_terutz_he": "הסבר המהר״ל בחידושי אגדות להבדל שבין קבלת מלכות שמים ללימוד התורה",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vayigash-5675-04-s04-0",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayigash 5:16",
+      "target_maamar_id": "vayigash-5675-04",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.5.16-19",
+      "target_excerpt_he": "ויזבח זבחים לאלקי אביו יצחק, כבר הקשינו למה לא דייק הש\"ס מכאן דהקריבו ב\"נ שלמים כמו שדייק מסיני, כי סתם זבחים הוא שלמים, וכבר אמרנו טעמים בזה, ונראה עוד לומר דהנה בהא דמ\"ד לא הקריבו ב\"נ",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "קישור אכילת שלמים לכלל ישראל והקושי בבני נח הנפרדים",
+      "target_summary_he": "קישור אכילת שלמים לכלל ישראל והקושי בבני נח הנפרדים"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayigash-5675-04-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "והנה כ\"ק אדומו\"ר הכהן הגדול",
+      "title_he": "דברי הרבי מאלכסנדר על אמירת ברוך שם ביעקב ולא במשה",
+      "synthesis_he": "פסחים נ״ו ע״א: דברי הרבי מאלכסנדר על אמירת ברוך שם ביעקב ולא במשה · אגרא דכלה, מטות ו׳: מבאר את מעמד סילוק השכינה מיעקב ותשובת השבטים בשמע ישראל שממנו נאמר בשכמלו. · חידושי אגדות על פסחים נ״ו ע״א:ד׳: הסבר המהר״ל בחידושי אגדות להבדל שבין קבלת מלכות שמים ללימוד התורה",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "פסחים נ״ו ע״א",
+          "sefaria_ref": "Pesachim 56a:7",
+          "source_url": "https://www.sefaria.org/Pesachim_56a.7",
+          "excerpt_he": "דְּאָמַר רַבִּי שִׁמְעוֹן בֶּן לָקִישׁ: ״וַיִּקְרָא יַעֲקֹב אֶל בָּנָיו וַיֹּאמֶר הֵאָסְפוּ וְאַגִּידָה לָכֶם״. בִּיקֵּשׁ יַעֲקֹב לְגַלּוֹת לְבָנָיו",
+          "note_he": "דברי הרבי מאלכסנדר על אמירת ברוך שם ביעקב ולא במשה"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "אגרא דכלה, מטות ו׳",
+          "sefaria_ref": "Agra DeKala, Matot 6",
+          "source_url": "https://www.sefaria.org/Agra_DeKala%2C_Matot_6",
+          "excerpt_he": "או יאמר על פי מה שאמרו רז\"ל (פסחים נ\"ו ע\"א) אצל יעקב שאמר לבניו האספו ואגידה לכם וכו', שביקש לגלות את הק\"ץ ונסתלקה הימנו שכינה כי אין חפץ הש",
+          "note_he": "מבאר את מעמד סילוק השכינה מיעקב ותשובת השבטים בשמע ישראל שממנו נאמר בשכמלו."
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "חידושי אגדות על פסחים נ״ו ע״א:ד׳",
+          "sefaria_ref": "Chidushei Agadot on Pesachim 56a:4",
+          "source_url": "https://www.sefaria.org/Chidushei_Agadot_on_Pesachim_56a.4",
+          "excerpt_he": "פתח הנראה לפי סוגיא דשמעתין כי יעקב אמרו כששמע שהיו בניו מזכירים שם שמים כשאמרו שמע ישראל ה' וגו' וכמ\"ש ביומא כשהזכיר כה\"ג השם ביוה\"כ היו עונין אחריו בשכמל",
+          "note_he": "הסבר המהר״ל בחידושי אגדות להבדל שבין קבלת מלכות שמים ללימוד התורה"
+        }
+      ]
+    },
+    {
+      "thread_id": "thr-vayigash-5675-04-s03",
+      "seg_index": 3,
+      "blueprint_step_id": "p3-m1",
+      "dibur_hamatchil_he": "והנה מובן דכשנתגלה כבוד ה'",
+      "title_he": "התאחדות שבעים נפש בהתגלות הכבוד ותירוץ ההוכחה ממעמד סיני",
+      "synthesis_he": "רמב\"ן על ויקרא ט״ו:י״א:א׳: התאחדות שבעים נפש בהתגלות הכבוד ותירוץ ההוכחה ממעמד סיני · שפתי חכמים: מפקפק במספר ששה שברשי ומעיר שלפי הפסוק היו לעשו חמש נפשות בלבד · רסיסי לילה: בעל רסיסי לילה מבאר כי אמירת ברוך שם אצל יעקב מבטאת ייחוד תחתון שבו פרטי הנפשות מתאחדים לקומת",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "רמב\"ן על ויקרא ט״ו:י״א:א׳",
+          "sefaria_ref": "External:רמב\"ן על ויקרא ט״ו:י״א:א׳",
+          "note_he": "התאחדות שבעים נפש בהתגלות הכבוד ותירוץ ההוכחה ממעמד סיני"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "שפתי חכמים",
+          "sefaria_ref": "Siftei Chakhamim, Genesis 46:26:2",
+          "excerpt_he": "עשו שש נפשות היו לו כו'. כדכתיב לעיל בפ' וישלח (לו ו) ויקח עשו את נשיו וגו' ואת כל נפשו ביתו. וצריך לומר דטעות יש ברש\"י דהא נפשות עשו לא היו",
+          "note_he": "מפקפק במספר ששה שברשי ומעיר שלפי הפסוק היו לעשו חמש נפשות בלבד"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "רסיסי לילה",
+          "sefaria_ref": "Otzaria:רסיסי לילה#262",
+          "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%9C%D7%90%20%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A8%D7%A1%D7%99%D7%A1%D7%99%20%D7%9C%D7%99%D7%9C%D7%94.txt",
+          "excerpt_he": "וכן התחלקותה בנפשות כפי כח התחלקות הנפשות דבנ\"א שגם זה הוא כפי דמות אדם שהוא מוליד בדומה לו ומספר הנפשות הוא כפי התחלקות הקומה שלו בכל פרטי כחותיה וכמ\"ש",
+          "note_he": "בעל רסיסי לילה מבאר כי אמירת ברוך שם אצל יעקב מבטאת ייחוד תחתון שבו פרטי הנפשות מתאחדים לקומת עם אחד מול המלך, לעומת ייחודו העליון של משה."
+        }
+      ]
+    }
+  ]
 }

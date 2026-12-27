@@ -470,7 +470,14 @@
             "yesod": 0.1311,
             "tirutz": 0.0253,
             "avodah": 0.0105
-          }
+          },
+          "linked_parallel_ids": [
+            "par-pp-chanukah-5672-04-s02-avnei-nezer-oc-chanuka"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5672-04-s02-01",
+            "cit-vag-chanukah-5672-04-02-006"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -508,7 +515,11 @@
               25
             ],
             "checksum_3cons": "למה"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5672-04-s02-02",
+            "cit-chanukah-5672-04-s02-03"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -547,7 +558,16 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5672-04-s02-04",
+            "cit-chanukah-5672-04-s02-05",
+            "cit-chanukah-5672-04-s02-07",
+            "cit-chanukah-5672-04-s02-10",
+            "cit-chanukah-5672-04-s02-11",
+            "cit-chanukah-5672-04-s02-13",
+            "cit-cue-chanukah-5672-04-s02-090"
+          ]
         },
         {
           "step_id": "p2-m4",
@@ -579,7 +599,13 @@
             "tirutz": 0.0938,
             "avodah": 0.0139
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5672-04-s02-15",
+            "cit-chanukah-5672-04-s02-16",
+            "cit-cue-chanukah-5672-04-s02-005",
+            "cit-chanukah-5672-04-s02-18"
+          ]
         },
         {
           "step_id": "p2-m5",
@@ -721,7 +747,14 @@
             "tirutz": 0.7041,
             "avodah": 0.0322
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5672-04-04"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5672-04-s03-01",
+            "cit-chanukah-5672-04-s03-03"
+          ]
         }
       ]
     },
@@ -893,7 +926,18 @@
             "tirutz": 0.5803,
             "avodah": 0.1127
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5672-04-03"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5672-04-s04-01",
+            "cit-chanukah-5672-04-s04-02",
+            "cit-cue-chanukah-5672-04-s04-090",
+            "cit-chanukah-5672-04-s04-04",
+            "cit-cue-chanukah-5672-04-s04-006",
+            "cit-cue-chanukah-5672-04-s04-007"
+          ]
         }
       ]
     },
@@ -1029,7 +1073,13 @@
             "tirutz": 0.7887,
             "avodah": 0.1091
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5672-04-s05-01",
+            "cit-chanukah-5672-04-s05-02",
+            "cit-chanukah-5672-04-s05-03",
+            "cit-cue-chanukah-5672-04-s05-008"
+          ]
         }
       ]
     }
@@ -1548,7 +1598,8 @@
           433
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "ומקרא מגילה הלכך פשיטא מלתא דלית הלכתא כרבי יוחנן בלולב ואע״ג דשמואל ור׳ יוחנן הלכה כר״י שאני הכא דסוגיא דאמוראי"
     },
     {
       "citation_id": "cit-chanukah-5672-04-s02-11",
@@ -2367,7 +2418,7 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "apparatus_tier": "remez",
+      "apparatus_tier": "makor",
       "quoted_in_witnesses": [
         {
           "sefaria_ref": "Ramban on Leviticus 23:7:1",
@@ -2703,7 +2754,14 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_7.20",
       "guiding_question_he": "כיצד משלימים דברי השם משמואל פרשת מקץ על שמירת האור הגנוז במצוות הנר את ביאור מאמרנו על קדושת הלל והודאה בלא איסור מלאכה?",
-      "target_maamar_id": "miketz-5676-05"
+      "target_maamar_id": "miketz-5676-05",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5672-04-04",
@@ -2739,7 +2797,56 @@
       "source_license_url": "https://www.sefaria.org/Malbim_on_Deuteronomy_17.10.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Malbim_on_Deuteronomy_17.10.1",
-      "guiding_question_he": "כיצד מהווה הוכחת המלבי\"ם בענין סמכות לשכת הגזית תשתית הלכתית לטעמו של השם משמואל בהמתנה לשנה אחרת?"
+      "guiding_question_he": "כיצד מהווה הוכחת המלבי\"ם בענין סמכות לשכת הגזית תשתית הלכתית לטעמו של השם משמואל בהמתנה לשנה אחרת?",
+      "scope": "segment",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-chanukah-5672-04-s02-avnei-nezer-oc-chanuka",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "לשנה אחרת קבעום ועשאום ימים",
+      "target_work": {
+        "sefer_he": "אבני נזר",
+        "author_he": "רבי אברהם בורנשטיין מסוכטשוב (בעל האבני נזר)",
+        "intellectual_stream": "sochatchov_avnei_nezer",
+        "stream_label_he": "בית סוכטשוב – אבני נזר",
+        "reliability": "primary",
+        "court_id": "sochatchov"
+      },
+      "display_ref_he": "אבני נזר, אורח חיים סימן תק״א",
+      "sefaria_ref": "Otzaria:אבני נזר אורח חיים#4501",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "בעיקר מצות נר חנוכה איש וביתו להאיר פתח הבית מבחוץ עד שתכלה רגל מן השוק, דעיקר תקנת חכמים היא המשכת האור אל מקום החושך ורשות הרבים.",
+      "relationship_type": "halachic_bridge",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "maamar",
+      "footnote_he": "השם משמואל מתרגם את חקירת אביו בשו״ת אבני נזר בגדרי הדלקת נר חנוכה על פתח הבית ורשות הרבים אל עומק החסידות: ייחוד אור חנוכה הוא הארת החוץ והמקומות הנמוכים מתוך נקודת הפנים של בית ישראל.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-chanukah-5672-04-s02-avnei-nezer-oc-chanuka",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים."
+      },
+      "source_url": "https://github.com/Sivan22/otzaria-library",
+      "guiding_question_he": "כיצד מבססת סוגיית האבני נזר בהלכות נר חנוכה את מהלך השם משמואל על המשכת האור מפנים הבית אל רשות הרבים?",
+      "one_line_note_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים.",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
   "theme_memberships": [

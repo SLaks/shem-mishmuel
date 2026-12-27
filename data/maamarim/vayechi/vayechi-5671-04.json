@@ -174,13 +174,25 @@
             "checksum_3cons": "ויה"
           },
           "role_marginals": {
-            "opening": 0.2823,
-            "kushya": 0.3321,
-            "mashal": 0.0769,
-            "yesod": 0.1549,
-            "tirutz": 0.0769,
-            "avodah": 0.0769
-          }
+            "opening": 0.2827,
+            "kushya": 0.3309,
+            "mashal": 0.0771,
+            "yesod": 0.1552,
+            "tirutz": 0.0771,
+            "avodah": 0.0771
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5671-04-02",
+            "par-vayechi-5671-04-03",
+            "par-vayechi-5671-04-04"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5671-04-02",
+            "cit-cue-vayechi-5671-04-s01-013"
+          ],
+          "sugya_dossier_ids": [
+            "dos-3928a3ec71"
+          ]
         }
       ]
     }
@@ -353,7 +365,15 @@
       "shared_anchors": [
         "Genesis 47:28"
       ],
-      "guiding_question_he": "מה הקשר שבין מספר שבע עשרה של שנות מצרים לבין תיקון מידת היסוד?"
+      "guiding_question_he": "מה הקשר שבין מספר שבע עשרה של שנות מצרים לבין תיקון מידת היסוד?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Genesis 47:28",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-3928a3ec71"
     },
     {
       "parallel_id": "par-vayechi-5671-04-03",
@@ -393,7 +413,15 @@
       "shared_anchors": [
         "Genesis 47:28"
       ],
-      "one_line_note_he": "באגרא דכלה מבואר כי יעקב חי טו\"ב שנה במצרים לפי שידע את בשורת הגאולה הטובה על ידי משה שנאמר בו כי טוב הוא"
+      "one_line_note_he": "באגרא דכלה מבואר כי יעקב חי טו\"ב שנה במצרים לפי שידע את בשורת הגאולה הטובה על ידי משה שנאמר בו כי טוב הוא",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Genesis 47:28",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-3928a3ec71"
     },
     {
       "parallel_id": "par-vayechi-5671-04-04",
@@ -432,8 +460,57 @@
       "shared_anchors": [
         "Genesis 47:28"
       ],
-      "one_line_note_he": "מבט אחר באהל יעקב לפירוט שבע עשרה השנים כהשלמת ימי הצער"
+      "one_line_note_he": "מבט אחר באהל יעקב לפירוט שבע עשרה השנים כהשלמת ימי הצער",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "maharal_shelah_ramchal",
+      "canonical_source_ref": "Genesis 47:28",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-3928a3ec71"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayechi-5671-04-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "ויהי יעקב בארץ מצרים שבע",
+      "title_he": "השוואת שנות מצרים לבית עבר ורמז מספר טוב במידת יוסף",
+      "synthesis_he": "אהל יעקב על התורה, ויחי א׳:א׳: מבט אחר באהל יעקב לפירוט שבע עשרה השנים כהשלמת ימי הצער · נחל קדומים על התורה, בראשית מ״ז:כ״ח:א׳: בנחל קדומים מפרש כי ישיבת יעקב טו\"ב שנה בארץ מצרים ערוות הארץ מעידה על תיקון גמור במידת היסוד · אגרא דכלה, ויחי כ״א: באגרא דכלה מבואר כי יעקב חי טו\"ב שנה במצרים לפי שידע את בשורת הגאולה הטובה על ידי משה שנאמר בו",
+      "steps": [
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "אהל יעקב על התורה, ויחי א׳:א׳",
+          "sefaria_ref": "Ohel Ya'akov on Torah, Vayechi 1:1",
+          "source_url": "https://www.sefaria.org/Ohel_Ya%27akov_on_Torah%2C_Vayechi_1.1",
+          "excerpt_he": "ויחי יעקב בארץ מצרים שבע עשרה שנה ויהי ימי יעקב שני חייו שבע שנים וארבעים ומאת שנה (מ\"ז, כ\"ח). הנה מכבר העירו המפרשים עליהם השלום על הפרט הזה ויחי יעקב",
+          "note_he": "מבט אחר באהל יעקב לפירוט שבע עשרה השנים כהשלמת ימי הצער"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "נחל קדומים על התורה, בראשית מ״ז:כ״ח:א׳",
+          "sefaria_ref": "Nachal Kedumim on Torah, Genesis 47:28:1",
+          "source_url": "https://www.sefaria.org/Nachal_Kedumim_on_Torah%2C_Genesis_47.28.1",
+          "excerpt_he": "ויחי יעקב. אין הפסק בין פרשה זו להקודמת. ואפשר דרך רמז דתיבת סיום הפרשה הקודמת מאד ויחי יעקב ואין הפרש ביניהם והוא לרמוז דיעקב אבינו ע\"ה היה גלגול אדה\"ר",
+          "note_he": "בנחל קדומים מפרש כי ישיבת יעקב טו\"ב שנה בארץ מצרים ערוות הארץ מעידה על תיקון גמור במידת היסוד ובשמירת הברית."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "אגרא דכלה, ויחי כ״א",
+          "sefaria_ref": "Agra DeKala, Vayechi 21",
+          "source_url": "https://www.sefaria.org/Agra_DeKala,_Vayechi_21",
+          "excerpt_he": "דבר אחר למה היא סתומה, מפני שביקש יעקב אבינו לגלות את הקץ ונסתם ממנו, עכ\"ל. קאי גם כן אשלמעלה וישב ישראל וכו' ויפרו וירבו מאד (בראשית מז כז), היינו על ידי",
+          "note_he": "באגרא דכלה מבואר כי יעקב חי טו\"ב שנה במצרים לפי שידע את בשורת הגאולה הטובה על ידי משה שנאמר בו כי טוב הוא"
+        }
+      ],
+      "sugya_dossier_id": "dos-3928a3ec71",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת ויחי תרע\"ג אות א׳"
+    }
+  ]
 }

@@ -209,13 +209,23 @@
             "checksum_3cons": "ויה"
           },
           "role_marginals": {
-            "opening": 0.1443,
-            "kushya": 0.8136,
-            "mashal": 0.0078,
+            "opening": 0.1449,
+            "kushya": 0.8128,
+            "mashal": 0.0079,
             "yesod": 0.02,
-            "tirutz": 0.0108,
+            "tirutz": 0.0109,
             "avodah": 0.0035
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5678-01-01"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5678-01-02",
+            "cit-vayechi-5678-01-09",
+            "cit-vayechi-5678-01-04",
+            "cit-vayechi-5678-01-08",
+            "cit-vayechi-5678-01-07"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -532,7 +542,18 @@
             "tirutz": 0.0462,
             "avodah": 0.0057
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5678-01-10",
+            "cit-cue-vayechi-5678-01-s03-231",
+            "cit-vayechi-5678-01-11",
+            "cit-cue-vayechi-5678-01-s03-232",
+            "cit-cue-vayechi-5678-01-s03-233",
+            "cit-mem-vayechi-5678-01-s03-01",
+            "cit-vayechi-5678-01-13",
+            "cit-cue-vayechi-5678-01-s03-234",
+            "cit-mem-vayechi-5678-01-s03-02"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -557,10 +578,10 @@
             "checksum_3cons": "שום"
           },
           "role_marginals": {
-            "opening": 0.0034,
-            "kushya": 0.0679,
-            "mashal": 0.0219,
-            "yesod": 0.877,
+            "opening": 0.0035,
+            "kushya": 0.0678,
+            "mashal": 0.0218,
+            "yesod": 0.8771,
             "tirutz": 0.024,
             "avodah": 0.0059
           },
@@ -571,7 +592,30 @@
             ],
             "checksum_3cons": "ויל"
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vc-vayechi-5678-01-s03-01"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5678-01-s03-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (קליפה)",
+          "explanation_he": "שכבה חיצונית המסתירה את האור האלוקי או מעכבת את גילויו; יש קליפות טמאות גמורות ויש 'קליפת נוגה' הניתנת לזיכוך והעלאה.",
+          "root_ref": "Tanya, Likutei Amarim 6",
+          "root_display_he": "תניא ליקוטי אמרים פרק ו",
+          "musag_id": "kelipah"
+        },
+        {
+          "note_id": "bn-vayechi-5678-01-s03-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (דעת)",
+          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
+          "root_ref": "Tanya, Likutei Amarim 3",
+          "root_display_he": "תניא ליקוטי אמרים פרק ג",
+          "musag_id": "daat"
         }
       ]
     },
@@ -633,13 +677,28 @@
             "checksum_3cons": "ולפ"
           },
           "role_marginals": {
-            "opening": 0.0066,
-            "kushya": 0.2957,
-            "mashal": 0.291,
-            "yesod": 0.1915,
-            "tirutz": 0.1362,
-            "avodah": 0.0789
-          }
+            "opening": 0.0076,
+            "kushya": 0.2996,
+            "mashal": 0.2859,
+            "yesod": 0.1899,
+            "tirutz": 0.1393,
+            "avodah": 0.0776
+          },
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5678-01-s04-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5678-01-s04-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5678-01-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: ביאור מהות עשו כמפוזר ברצונותיו ומפורד מן השכל ומשורשו העליון",
+          "target_seg_index": 3
         }
       ]
     },
@@ -785,12 +844,12 @@
             "checksum_3cons": "ומע"
           },
           "role_marginals": {
-            "opening": 0.0075,
-            "kushya": 0.1839,
-            "mashal": 0.0907,
-            "yesod": 0.3241,
-            "tirutz": 0.368,
-            "avodah": 0.0259
+            "opening": 0.007,
+            "kushya": 0.2422,
+            "mashal": 0.0842,
+            "yesod": 0.3009,
+            "tirutz": 0.3417,
+            "avodah": 0.024
           },
           "hinge_span": {
             "word_range": [
@@ -799,7 +858,34 @@
             ],
             "checksum_3cons": "ומע"
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5678-01-s05-04",
+            "cit-mem-vayechi-5678-01-s05-02",
+            "cit-vayechi-5678-01-14",
+            "cit-mem-vayechi-5678-01-s05-01",
+            "cit-mem-vayechi-5678-01-s05-03",
+            "cit-cue-vayechi-5678-01-s05-238"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayechi-5678-01-s05-119",
+            "sref-vayechi-5678-01-s05-120"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5678-01-s05-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שני דברים",
+          "explanation_he": "סימון המבנה בקטע זה: הגדרת מידת יעקב כאיש תם ויושב אוהלים בהיפוך מעשו."
+        },
+        {
+          "note_id": "bn-vayechi-5678-01-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: ונראה דהנה לעמוד על אופי' של יעקב מובחר שבאבות אי אפשר, אלא להתבונן במהות ההיפוך לו דהיינו עשו, וממנו נבוא להשקפה על מהותו של",
+          "target_seg_index": 3
         }
       ]
     },
@@ -903,13 +989,32 @@
             "checksum_3cons": "והנ"
           },
           "role_marginals": {
-            "opening": 0.0047,
-            "kushya": 0.3335,
-            "mashal": 0.1234,
-            "yesod": 0.38,
-            "tirutz": 0.1053,
-            "avodah": 0.0532
-          }
+            "opening": 0.0049,
+            "kushya": 0.3327,
+            "mashal": 0.124,
+            "yesod": 0.3862,
+            "tirutz": 0.1026,
+            "avodah": 0.0496
+          },
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5678-01-s06-01",
+            "cit-mem-vayechi-5678-01-s06-03",
+            "cit-mem-vayechi-5678-01-s06-02",
+            "cit-cue-vayechi-5678-01-s06-240",
+            "cit-cue-vayechi-5678-01-s06-239"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5678-01-s06-315"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5678-01-s06-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: ביאור מהות עשו כמפוזר ברצונותיו ומפורד מן השכל ומשורשו העליון",
+          "target_seg_index": 3
         }
       ]
     },
@@ -1082,13 +1187,31 @@
           },
           "role_marginals": {
             "opening": 0.0029,
-            "kushya": 0.0459,
-            "mashal": 0.087,
-            "yesod": 0.475,
-            "tirutz": 0.3329,
-            "avodah": 0.0563
+            "kushya": 0.0638,
+            "mashal": 0.0854,
+            "yesod": 0.4661,
+            "tirutz": 0.3274,
+            "avodah": 0.0545
           },
-          "resolves_step_id": "p6-m1"
+          "resolves_step_id": "p6-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5678-01-15",
+            "cit-cue-vayechi-5678-01-s07-241",
+            "cit-mem-vayechi-5678-01-s07-02",
+            "cit-mem-vayechi-5678-01-s07-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5678-01-s07-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5678-01-s07-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: ביאור מהות עשו כמפוזר ברצונותיו ומפורד מן השכל ומשורשו העליון",
+          "target_seg_index": 3
         }
       ]
     },
@@ -1135,13 +1258,25 @@
           },
           "role_marginals": {
             "opening": 0.0039,
-            "kushya": 0.066,
-            "mashal": 0.1094,
-            "yesod": 0.2602,
-            "tirutz": 0.4557,
-            "avodah": 0.1048
+            "kushya": 0.0663,
+            "mashal": 0.1104,
+            "yesod": 0.2635,
+            "tirutz": 0.4528,
+            "avodah": 0.1031
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5678-01-s08-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5678-01-s08-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: ביאור מהות עשו כמפוזר ברצונותיו ומפורד מן השכל ומשורשו העליון",
+          "target_seg_index": 3
         }
       ]
     },
@@ -1373,14 +1508,28 @@
             "checksum_3cons": "ונר"
           },
           "role_marginals": {
-            "opening": 0.0035,
-            "kushya": 0.0618,
+            "opening": 0.0034,
+            "kushya": 0.0617,
             "mashal": 0.0941,
-            "yesod": 0.3422,
-            "tirutz": 0.4605,
-            "avodah": 0.038
+            "yesod": 0.3424,
+            "tirutz": 0.4606,
+            "avodah": 0.0378
           },
-          "resolves_step_id": "p6-m1"
+          "resolves_step_id": "p6-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5678-01-s09-05",
+            "cit-vayechi-5678-01-17",
+            "cit-mem-vayechi-5678-01-s09-01",
+            "cit-vayechi-5678-01-30",
+            "cit-mem-vayechi-5678-01-s09-02",
+            "cit-vayechi-5678-01-19",
+            "cit-cue-vayechi-5678-01-s09-242",
+            "cit-iv-vayechi-5678-01-s09-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5678-01-s09-543",
+            "sref-vayechi-5678-01-s09-125"
+          ]
         },
         {
           "step_id": "p9-m2",
@@ -1408,7 +1557,7 @@
             "opening": 0.0012,
             "kushya": 0.0198,
             "mashal": 0.0294,
-            "yesod": 0.7179,
+            "yesod": 0.7178,
             "tirutz": 0.2167,
             "avodah": 0.0151
           },
@@ -1419,7 +1568,30 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5678-01-s09-03",
+            "cit-mem-vayechi-5678-01-s09-04"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayechi-5678-01-s09-det05",
+            "sref-vayechi-5678-01-s09-127"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5678-01-s09-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שני דברים",
+          "explanation_he": "סימון המבנה בקטע זה: המשכת שתי מידות יעקב ביוסף באסיפת הלב והוספת השכל."
+        },
+        {
+          "note_id": "bn-vayechi-5678-01-s09-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: הגדרת מידת יעקב כאיש תם ויושב אוהלים בהיפוך מעשו",
+          "target_seg_index": 5
         }
       ]
     },
@@ -1538,7 +1710,10 @@
             "tirutz": 0.4918,
             "avodah": 0.0462
           },
-          "resolves_step_id": "p6-m1"
+          "resolves_step_id": "p6-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5678-01-fts37"
+          ]
         }
       ]
     },
@@ -1679,7 +1854,13 @@
             "tirutz": 0.2977,
             "avodah": 0.1127
           },
-          "resolves_step_id": "p6-m1"
+          "resolves_step_id": "p6-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5678-01-22"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5678-01-s11-0"
+          ]
         },
         {
           "step_id": "p11-m2",
@@ -1717,7 +1898,19 @@
               97
             ],
             "checksum_3cons": "כמש"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayechi-5678-01-23"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5678-01-s11-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: ביאור מהות עשו כמפוזר ברצונותיו ומפורד מן השכל ומשורשו העליון",
+          "target_seg_index": 3
         }
       ]
     },
@@ -1912,7 +2105,28 @@
             "tirutz": 0.7605,
             "avodah": 0.0603
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5678-01-25",
+            "cit-mem-vayechi-5678-01-s12-01",
+            "cit-vayechi-5678-01-26",
+            "cit-cue-vayechi-5678-01-s12-243",
+            "cit-mem-vayechi-5678-01-s12-02",
+            "cit-iv-vayechi-5678-01-s12-01",
+            "cit-cue-vayechi-5678-01-s12-244"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5678-01-s12-505"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5678-01-s12-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: ביאור מהות עשו כמפוזר ברצונותיו ומפורד מן השכל ומשורשו העליון",
+          "target_seg_index": 3
         }
       ]
     },
@@ -2026,7 +2240,19 @@
             ],
             "checksum_3cons": "והנ"
           },
-          "resolves_step_id": "p6-m1"
+          "resolves_step_id": "p6-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5678-01-27",
+            "cit-cue-vayechi-5678-01-s13-246"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5678-01-s13-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שני דברים",
+          "explanation_he": "סימון המבנה בקטע זה: שני קיומי הגוף באכילה ובשינה כמזון לגוף ומזון לשכל."
         }
       ]
     },
@@ -2208,7 +2434,23 @@
             "tirutz": 0.6259,
             "avodah": 0.2389
           },
-          "resolves_step_id": "p6-m1"
+          "resolves_step_id": "p6-m1",
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5678-01-s15-247",
+            "cit-vayechi-5678-01-28"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5678-01-s15-90"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5678-01-s15-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ט׳: המשכת שתי מידות יעקב ביוסף באסיפת הלב והוספת השכל",
+          "target_seg_index": 9
         }
       ]
     },
@@ -2350,7 +2592,35 @@
             "yesod": 0.0472,
             "tirutz": 0.3169,
             "avodah": 0.5618
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5678-01-s16-01",
+            "cit-mem-vayechi-5678-01-s16-02",
+            "cit-vayechi-5678-01-29",
+            "cit-iv-vayechi-5678-01-s16-01",
+            "cit-cue-vayechi-5678-01-s16-249"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5678-01-s16-194"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5678-01-s16-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (תפארת)",
+          "explanation_he": "הקו האמצעי הממזג בין התפשטות החסד לגבול הגבורה, ומייצג את מידת האמת, הרחמים והתורה (מידתו של יעקב).",
+          "root_ref": "Zohar 3:175b",
+          "root_display_he": "זוהר ח״ג קעה ע״ב",
+          "musag_id": "tiferet"
+        },
+        {
+          "note_id": "bn-vayechi-5678-01-s16-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: ביאור מהות עשו כמפוזר ברצונותיו ומפורד מן השכל ומשורשו העליון",
+          "target_seg_index": 3
         }
       ]
     }
@@ -2427,7 +2697,8 @@
             ]
           ]
         }
-      ]
+      ],
+      "ellipsis_tail_he": "וַיְהִ֤י יְמֵֽי־יַעֲקֹב֙ שְׁנֵ֣י חַיָּ֔יו שֶׁ֣בַע שָׁנִ֔ים וְאַרְבָּעִ֥ים וּמְאַ֖ת שָׁנָֽה׃"
     },
     {
       "citation_id": "cit-vayechi-5678-01-09",
@@ -3446,7 +3717,8 @@
           22,
           62
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayechi-5678-01-s05-02",
@@ -4190,7 +4462,8 @@
         ]
       ],
       "angle_id": "ang-64c15b04",
-      "angle_label_he": "סילוק השכינה לפי רש״י והזוהר מחמת צער הגלויות"
+      "angle_label_he": "סילוק השכינה לפי רש״י והזוהר מחמת צער הגלויות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5678-01-s07-01",
@@ -5827,7 +6100,8 @@
           0,
           43
         ]
-      ]
+      ],
+      "ellipsis_tail_he": "אֵ֣ת אֲשֶׁר־יָבִ֑יאוּ וְהָיָ֣ה מִשְׁנֶ֔ה עַ֥ל אֲשֶֽׁר־יִלְקְט֖וּ י֥וֹם ׀ יֽוֹם׃"
     },
     {
       "citation_id": "cit-iv-vayechi-5678-01-s16-01",
@@ -5892,7 +6166,8 @@
           59,
           79
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5678-01-s16-249",
@@ -6006,7 +6281,15 @@
         "Rashi on Genesis 47:28:1"
       ],
       "guiding_question_he": "כיצד מוסיפה המקבילה בויחי תרע״ד לביאור השעבוד הרוחני שבסתימת העיניים?",
-      "target_maamar_id": "vayechi-5674-01"
+      "target_maamar_id": "vayechi-5674-01",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "canonical_source_ref": "Genesis 47:28",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
   "theme_memberships": [
@@ -6017,6 +6300,27 @@
     }
   ],
   "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vayechi-5678-01-s04-0",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 8:3",
+      "target_maamar_id": "vayechi-5678-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.8.1-16",
+      "target_excerpt_he": "ונראה דהנה לעמוד על אופי' של יעקב מובחר שבאבות אי אפשר, אלא להתבונן במהות ההיפוך לו דהיינו עשו, וממנו נבוא להשקפה על מהותו של יעקב, והנה בעשו כתיב ויצא הראשון אדמוני כלו כאדרת שער",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.68,
+      "target_step_he": "ביאור מהות עשו כמפוזר ברצונותיו ומפורד מן השכל ומשורשו העליון",
+      "target_summary_he": "ביאור מהות עשו כמפוזר ברצונותיו ומפורד מן השכל ומשורשו העליון"
+    },
     {
       "self_ref_id": "sref-vayechi-5678-01-s05-119",
       "seg_index": 5,
@@ -6060,6 +6364,90 @@
         "Genesis 27:11",
         "Deuteronomy 32:9"
       ]
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5678-01-s06-315",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 315,
+        "char_end": 319,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 8:3",
+      "target_maamar_id": "vayechi-5678-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.8.1-16",
+      "target_excerpt_he": "ונראה דהנה לעמוד על אופי' של יעקב מובחר שבאבות אי אפשר, אלא להתבונן במהות ההיפוך לו דהיינו עשו, וממנו נבוא להשקפה על מהותו של יעקב, והנה בעשו כתיב ויצא הראשון אדמוני כלו כאדרת שער",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "ביאור מהות עשו כמפוזר ברצונותיו ומפורד מן השכל ומשורשו העליון",
+      "target_summary_he": "ביאור מהות עשו כמפוזר ברצונותיו ומפורד מן השכל ומשורשו העליון"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5678-01-s07-0",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 8:3",
+      "target_maamar_id": "vayechi-5678-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.8.1-16",
+      "target_excerpt_he": "ונראה דהנה לעמוד על אופי' של יעקב מובחר שבאבות אי אפשר, אלא להתבונן במהות ההיפוך לו דהיינו עשו, וממנו נבוא להשקפה על מהותו של יעקב, והנה בעשו כתיב ויצא הראשון אדמוני כלו כאדרת שער",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "ביאור מהות עשו כמפוזר ברצונותיו ומפורד מן השכל ומשורשו העליון",
+      "target_summary_he": "ביאור מהות עשו כמפוזר ברצונותיו ומפורד מן השכל ומשורשו העליון"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5678-01-s08-0",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 8:3",
+      "target_maamar_id": "vayechi-5678-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.8.1-16",
+      "target_excerpt_he": "ונראה דהנה לעמוד על אופי' של יעקב מובחר שבאבות אי אפשר, אלא להתבונן במהות ההיפוך לו דהיינו עשו, וממנו נבוא להשקפה על מהותו של יעקב, והנה בעשו כתיב ויצא הראשון אדמוני כלו כאדרת שער",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.847,
+      "target_step_he": "ביאור מהות עשו כמפוזר ברצונותיו ומפורד מן השכל ומשורשו העליון",
+      "target_summary_he": "ביאור מהות עשו כמפוזר ברצונותיו ומפורד מן השכל ומשורשו העליון"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5678-01-s09-543",
+      "seg_index": 9,
+      "source_anchor": {
+        "char_start": 543,
+        "char_end": 547,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 8:5",
+      "target_maamar_id": "vayechi-5678-01",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.8.1-16",
+      "target_excerpt_he": "ומעתה יובן שמהות יעקב שהי' להיפוך מן עשו, הי' היפוך מפוזר והיפוך מפורד, דבזוה\"ק (קמ\"ב.) יעקב כל עובדוי הי' לשמא דקב\"ה וא\"כ לא הי' לו אלא רצון אחד ולב אחד לאביו שבשמים היפוך מן עשו שהי'",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "הגדרת מידת יעקב כאיש תם ויושב אוהלים בהיפוך מעשו",
+      "target_summary_he": "הגדרת מידת יעקב כאיש תם ויושב אוהלים בהיפוך מעשו"
     },
     {
       "self_ref_id": "sref-vayechi-5678-01-s09-125",
@@ -6117,6 +6505,90 @@
       "shared_source_refs": [
         "Rashi on Genesis 47:28:1"
       ]
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5678-01-s11-0",
+      "seg_index": 11,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 8:3",
+      "target_maamar_id": "vayechi-5678-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.8.1-16",
+      "target_excerpt_he": "ונראה דהנה לעמוד על אופי' של יעקב מובחר שבאבות אי אפשר, אלא להתבונן במהות ההיפוך לו דהיינו עשו, וממנו נבוא להשקפה על מהותו של יעקב, והנה בעשו כתיב ויצא הראשון אדמוני כלו כאדרת שער",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.847,
+      "target_step_he": "ביאור מהות עשו כמפוזר ברצונותיו ומפורד מן השכל ומשורשו העליון",
+      "target_summary_he": "ביאור מהות עשו כמפוזר ברצונותיו ומפורד מן השכל ומשורשו העליון"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5678-01-s12-505",
+      "seg_index": 12,
+      "source_anchor": {
+        "char_start": 505,
+        "char_end": 509,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 8:3",
+      "target_maamar_id": "vayechi-5678-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.8.1-16",
+      "target_excerpt_he": "ונראה דהנה לעמוד על אופי' של יעקב מובחר שבאבות אי אפשר, אלא להתבונן במהות ההיפוך לו דהיינו עשו, וממנו נבוא להשקפה על מהותו של יעקב, והנה בעשו כתיב ויצא הראשון אדמוני כלו כאדרת שער",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "ביאור מהות עשו כמפוזר ברצונותיו ומפורד מן השכל ומשורשו העליון",
+      "target_summary_he": "ביאור מהות עשו כמפוזר ברצונותיו ומפורד מן השכל ומשורשו העליון"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5678-01-s15-90",
+      "seg_index": 15,
+      "source_anchor": {
+        "char_start": 90,
+        "char_end": 94,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 8:9",
+      "target_maamar_id": "vayechi-5678-01",
+      "target_seg_index": 9,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ט׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.8.1-16",
+      "target_excerpt_he": "ונראה שזה הוא הענין מ\"ש אחר פטירתו של יעק\"א שהשבטים נפלו לפני יוסף ואמרו הננו לך לעבדים, ויוסף ניחם אותם ודיבר על לבם ואמר להם אנכי אכלכל אתכם ואת טפכם, והיינו דהנה יוסף הי' בו מדות",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "המשכת שתי מידות יעקב ביוסף באסיפת הלב והוספת השכל",
+      "target_summary_he": "המשכת שתי מידות יעקב ביוסף באסיפת הלב והוספת השכל"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5678-01-s16-194",
+      "seg_index": 16,
+      "source_anchor": {
+        "char_start": 194,
+        "char_end": 198,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 8:3",
+      "target_maamar_id": "vayechi-5678-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.8.1-16",
+      "target_excerpt_he": "ונראה דהנה לעמוד על אופי' של יעקב מובחר שבאבות אי אפשר, אלא להתבונן במהות ההיפוך לו דהיינו עשו, וממנו נבוא להשקפה על מהותו של יעקב, והנה בעשו כתיב ויצא הראשון אדמוני כלו כאדרת שער",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "ביאור מהות עשו כמפוזר ברצונותיו ומפורד מן השכל ומשורשו העליון",
+      "target_summary_he": "ביאור מהות עשו כמפוזר ברצונותיו ומפורד מן השכל ומשורשו העליון"
     }
   ]
 }

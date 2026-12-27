@@ -241,7 +241,7 @@
           "seg_index": 1,
           "move_index": 1,
           "sub_label_he": "א",
-          "stage": "kushya",
+          "stage": "opening",
           "summary_he": "שאלת הקדמת אפרים ומנשה וביאור הכפילות והתמידיות שבגאולה ופרנסה",
           "boundary_hash": "b2433b6b7f82",
           "phrase_span": {
@@ -259,13 +259,40 @@
             "checksum_3cons": "בענ"
           },
           "role_marginals": {
-            "opening": 0.2705,
-            "kushya": 0.5451,
-            "mashal": 0.0503,
-            "yesod": 0.0569,
-            "tirutz": 0.0513,
-            "avodah": 0.0259
-          }
+            "opening": 0.3912,
+            "kushya": 0.4549,
+            "mashal": 0.042,
+            "yesod": 0.0475,
+            "tirutz": 0.0428,
+            "avodah": 0.0216
+          },
+          "linked_citation_ids": [
+            "cit-vayechi-5676-02-05",
+            "cit-vayechi-5676-02-07",
+            "cit-iv-vayechi-5676-02-s01-01",
+            "cit-mem-vayechi-5676-02-s01-01",
+            "cit-cue-vayechi-5676-02-s01-181",
+            "cit-cue-vayechi-5676-02-s01-182",
+            "cit-cue-vayechi-5676-02-s01-183",
+            "cit-mem-vayechi-5676-02-s01-02"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5676-02-s01-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (גאולה)",
+          "explanation_he": "יציאה ממיצר, שעבוד והסתר אל חירות רוחנית וגילוי אמת — הן ברמה האישית בכל יום והן ברמה הלאומית-היסטורית.",
+          "root_ref": "Psalms 69:19",
+          "root_display_he": "תהלים סט, יט",
+          "musag_id": "geulah"
+        },
+        {
+          "note_id": "bn-vayechi-5676-02-s01-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שני ענינים",
+          "explanation_he": "סימון המבנה בקטע זה: שאלת הקדמת אפרים ומנשה וביאור הכפילות והתמידיות שבגאולה ופרנסה."
         }
       ]
     },
@@ -335,13 +362,28 @@
             "checksum_3cons": "ונר"
           },
           "role_marginals": {
-            "opening": 0.0615,
-            "kushya": 0.4966,
-            "mashal": 0.16,
-            "yesod": 0.1729,
-            "tirutz": 0.0861,
-            "avodah": 0.023
-          }
+            "opening": 0.0694,
+            "kushya": 0.5287,
+            "mashal": 0.149,
+            "yesod": 0.1588,
+            "tirutz": 0.0742,
+            "avodah": 0.02
+          },
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5676-02-s02-184"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5676-02-s02-54"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5676-02-s02-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: שאלת הקדמת אפרים ומנשה וביאור הכפילות והתמידיות שבגאולה ופרנסה",
+          "target_seg_index": 1
         }
       ]
     },
@@ -549,12 +591,12 @@
             "checksum_3cons": "ונר"
           },
           "role_marginals": {
-            "opening": 0.0149,
-            "kushya": 0.122,
+            "opening": 0.015,
+            "kushya": 0.1228,
             "mashal": 0.0332,
-            "yesod": 0.8001,
-            "tirutz": 0.0224,
-            "avodah": 0.0075
+            "yesod": 0.8005,
+            "tirutz": 0.0216,
+            "avodah": 0.0068
           },
           "hinge_span": {
             "word_range": [
@@ -563,7 +605,15 @@
             ],
             "checksum_3cons": "ונר"
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5676-02-08",
+            "cit-vayechi-5676-02-11",
+            "cit-vag-vayechi-5676-02-03-042"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5676-02-s03-307"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -593,7 +643,7 @@
             "mashal": 0.0236,
             "yesod": 0.866,
             "tirutz": 0.0291,
-            "avodah": 0.0066
+            "avodah": 0.0065
           },
           "hinge_span": {
             "word_range": [
@@ -602,7 +652,37 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-qc-vayechi-5676-02-s03-01"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5676-02-s03-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (יסוד)",
+          "explanation_he": "הספירה המחברת ומזרימה את כל השפע העליון אל המציאות המעשית (מלכות); מידתו של יוסף הצדיק ושמירת הברית.",
+          "root_ref": "Proverbs 10:25",
+          "root_display_he": "משלי י, כה",
+          "musag_id": "yesod"
+        },
+        {
+          "note_id": "bn-vayechi-5676-02-s03-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (גאולה)",
+          "explanation_he": "יציאה ממיצר, שעבוד והסתר אל חירות רוחנית וגילוי אמת — הן ברמה האישית בכל יום והן ברמה הלאומית-היסטורית.",
+          "root_ref": "Psalms 69:19",
+          "root_display_he": "תהלים סט, יט",
+          "musag_id": "geulah"
+        },
+        {
+          "note_id": "bn-vayechi-5676-02-s03-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: שאלת הקדמת אפרים ומנשה וביאור הכפילות והתמידיות שבגאולה ופרנסה",
+          "target_seg_index": 1
         }
       ]
     },
@@ -683,12 +763,18 @@
           },
           "role_marginals": {
             "opening": 0.0101,
-            "kushya": 0.3277,
-            "mashal": 0.2787,
-            "yesod": 0.1818,
-            "tirutz": 0.1615,
-            "avodah": 0.0402
-          }
+            "kushya": 0.3274,
+            "mashal": 0.279,
+            "yesod": 0.182,
+            "tirutz": 0.1614,
+            "avodah": 0.0401
+          },
+          "linked_citation_ids": [
+            "cit-vayechi-5676-02-03",
+            "cit-mem-vayechi-5676-02-s04-01",
+            "cit-mem-vayechi-5676-02-s04-02",
+            "cit-cue-vayechi-5676-02-s04-185"
+          ]
         }
       ],
       "editorial": {
@@ -772,13 +858,28 @@
             "checksum_3cons": "ולפ"
           },
           "role_marginals": {
-            "opening": 0.0091,
-            "kushya": 0.3283,
-            "mashal": 0.181,
-            "yesod": 0.2783,
-            "tirutz": 0.1117,
-            "avodah": 0.0916
-          }
+            "opening": 0.01,
+            "kushya": 0.3284,
+            "mashal": 0.1778,
+            "yesod": 0.2787,
+            "tirutz": 0.1144,
+            "avodah": 0.0907
+          },
+          "linked_citation_ids": [
+            "cit-vayechi-5676-02-14"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5676-02-s05-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5676-02-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: שאלת הקדמת אפרים ומנשה וביאור הכפילות והתמידיות שבגאולה ופרנסה",
+          "target_seg_index": 1
         }
       ]
     },
@@ -875,12 +976,12 @@
             "checksum_3cons": "ויש"
           },
           "role_marginals": {
-            "opening": 0.0043,
-            "kushya": 0.1215,
-            "mashal": 0.0662,
-            "yesod": 0.6437,
-            "tirutz": 0.1421,
-            "avodah": 0.0222
+            "opening": 0.0041,
+            "kushya": 0.1641,
+            "mashal": 0.063,
+            "yesod": 0.6125,
+            "tirutz": 0.1352,
+            "avodah": 0.0211
           },
           "hinge_span": {
             "word_range": [
@@ -889,7 +990,10 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5676-02-s06-01"
+          ]
         },
         {
           "step_id": "p6-m2",
@@ -915,13 +1019,13 @@
           },
           "role_marginals": {
             "opening": 0.0064,
-            "kushya": 0.2197,
-            "mashal": 0.0821,
-            "yesod": 0.2139,
-            "tirutz": 0.4519,
-            "avodah": 0.0261
+            "kushya": 0.2221,
+            "mashal": 0.0835,
+            "yesod": 0.2194,
+            "tirutz": 0.4435,
+            "avodah": 0.0251
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p5-m1"
         }
       ]
     },
@@ -1148,12 +1252,18 @@
           },
           "role_marginals": {
             "opening": 0.0025,
-            "kushya": 0.4025,
-            "mashal": 0.0653,
-            "yesod": 0.187,
-            "tirutz": 0.2795,
-            "avodah": 0.0633
-          }
+            "kushya": 0.4019,
+            "mashal": 0.0655,
+            "yesod": 0.1877,
+            "tirutz": 0.2799,
+            "avodah": 0.0626
+          },
+          "linked_citation_ids": [
+            "cit-vayechi-5676-02-18"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5676-02-s07-0"
+          ]
         },
         {
           "step_id": "p7-m2",
@@ -1181,11 +1291,20 @@
             "opening": 0.0035,
             "kushya": 0.1189,
             "mashal": 0.0868,
-            "yesod": 0.2557,
-            "tirutz": 0.5082,
-            "avodah": 0.0269
+            "yesod": 0.2556,
+            "tirutz": 0.5084,
+            "avodah": 0.0268
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_parallel_ids": [
+            "par-vayechi-5676-02-02"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5676-02-16",
+            "cit-mem-vayechi-5676-02-s07-02",
+            "cit-mem-vayechi-5676-02-s07-01",
+            "cit-vayechi-5676-02-19"
+          ]
         },
         {
           "step_id": "p7-m3",
@@ -1217,7 +1336,22 @@
             "tirutz": 0.5162,
             "avodah": 0.0386
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5676-02-s07-187"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayechi-5676-02-s07-085"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5676-02-s07-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: שאלת הקדמת אפרים ומנשה וביאור הכפילות והתמידיות שבגאולה ופרנסה",
+          "target_seg_index": 1
         }
       ]
     },
@@ -1299,7 +1433,22 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5676-02-s08-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5676-02-s08-103"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5676-02-s08-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: ייחוס הפרנסה לזכות יעקב הכולל והגאולה לזכות יוסף שומר הברית",
+          "target_seg_index": 3
         }
       ]
     },
@@ -1548,7 +1697,13 @@
             "tirutz": 0.5134,
             "avodah": 0.0264
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5676-02-s09-188",
+            "cit-vayechi-5676-02-20",
+            "cit-vayechi-5676-02-22",
+            "cit-mem-vayechi-5676-02-s09-02"
+          ]
         },
         {
           "step_id": "p9-m2",
@@ -1587,7 +1742,15 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p5-m1",
+          "linked_citation_ids": [
+            "cit-vag-vayechi-5676-02-09-044",
+            "cit-mem-vayechi-5676-02-s09-03",
+            "cit-mem-vayechi-5676-02-s09-01",
+            "cit-cue-vayechi-5676-02-s09-189",
+            "cit-iv-vayechi-5676-02-s09-01",
+            "cit-cue-vayechi-5676-02-s09-190"
+          ]
         }
       ]
     },
@@ -1714,7 +1877,32 @@
             "tirutz": 0.568,
             "avodah": 0.1005
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5676-02-s10-01",
+            "cit-vayechi-5676-02-24",
+            "cit-vayechi-5676-02-25",
+            "cit-vayechi-5676-02-26"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5676-02-s10-289",
+            "sref-vayechi-5676-02-s10-088"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5676-02-s10-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שני מיני",
+          "explanation_he": "סימון המבנה בקטע זה: זיהוי מדת הקפיצה בשם מנשה ומדת הצמיחה ההדרגתית בשם אפרים."
+        },
+        {
+          "note_id": "bn-vayechi-5676-02-s10-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ט׳: הבחנה בין עלייה הדרגתית כיעקב לבין דילוג וקפיצה כיוסף",
+          "target_seg_index": 9
         }
       ]
     },
@@ -1823,7 +2011,17 @@
             "tirutz": 0.7631,
             "avodah": 0.1463
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p5-m1",
+          "linked_citation_ids": [
+            "cit-iv-vayechi-5676-02-s11-01",
+            "cit-vayechi-5676-02-27",
+            "cit-vayechi-5676-02-29",
+            "cit-cue-vayechi-5676-02-s11-192",
+            "cit-vayechi-5676-02-32"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayechi-5676-02-s11-det03"
+          ]
         }
       ]
     },
@@ -1949,7 +2147,14 @@
             "yesod": 0.051,
             "tirutz": 0.2272,
             "avodah": 0.6371
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5676-02-03"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5676-02-01",
+            "cit-cue-vayechi-5676-02-s12-193"
+          ]
         }
       ]
     }
@@ -2134,7 +2339,8 @@
         }
       ],
       "angle_id": "ang-c835b413",
-      "angle_label_he": "טעם הגאולה הכפולה מכוח דבקות ישראל בהשם ומתן תורה"
+      "angle_label_he": "טעם הגאולה הכפולה מכוח דבקות ישראל בהשם ומתן תורה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5676-02-s01-01",
@@ -2203,7 +2409,8 @@
         ]
       ],
       "angle_id": "ang-d958373a",
-      "angle_label_he": "טעם הגאולה הכפולה מכוח דבקות ישראל בהשם ומתן תורה"
+      "angle_label_he": "טעם הגאולה הכפולה מכוח דבקות ישראל בהשם ומתן תורה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5676-02-s01-181",
@@ -2433,7 +2640,8 @@
         ]
       ],
       "angle_id": "ang-3fbaaf7e",
-      "angle_label_he": "ביאור כפלות הגאולה מבית ומחוץ וכפלות הפרנסה לנפש ולגוף"
+      "angle_label_he": "ביאור כפלות הגאולה מבית ומחוץ וכפלות הפרנסה לנפש ולגוף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5676-02-s02-184",
@@ -2792,7 +3000,8 @@
       "source_version_url": "https://www.sefaria.org/Genesis_41.51",
       "angle_id": "ang-8bed0b5c",
       "angle_label_he": "הקבלת מנשה ואפרים לשמור וזכור וטעם הקדמת אפרים בקידוש",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וְאֵ֖ת כׇּל־בֵּ֥ית אָבִֽי׃"
     },
     {
       "citation_id": "cit-mem-vayechi-5676-02-s04-01",
@@ -2954,7 +3163,7 @@
       "source_license_url": "https://www.sefaria.org/Isaiah_65.16",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Isaiah_65.16",
-      "apparatus_tier": "remez",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
           126,
@@ -3019,7 +3228,8 @@
       "source_version_url": "https://www.sefaria.org/Genesis_48.19",
       "angle_id": "ang-0bdb7cf3",
       "angle_label_he": "השוואת גדעון שיצא ממנשה ליהושע שיצא מאפרים בדרך ההנהגה",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וְזַרְע֖וֹ יִהְיֶ֥ה מְלֹֽא־הַגּוֹיִֽם׃"
     },
     {
       "citation_id": "cit-mem-vayechi-5676-02-s06-01",
@@ -3834,7 +4044,8 @@
         ]
       ],
       "angle_id": "ang-622ed156",
-      "angle_label_he": "הבחנה בין עלייה הדרגתית כיעקב לבין דילוג וקפיצה כיוסף"
+      "angle_label_he": "הבחנה בין עלייה הדרגתית כיעקב לבין דילוג וקפיצה כיוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5676-02-s09-01",
@@ -4152,7 +4363,8 @@
           100,
           128
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5676-02-24",
@@ -4803,7 +5015,14 @@
         "Genesis 41:51",
         "Genesis 41:52"
       ],
-      "guiding_question_he": "מה מבטאת הקדמת השם אפרים למנשה על סדר הצרה והישועה בישראל?"
+      "guiding_question_he": "מה מבטאת הקדמת השם אפרים למנשה על סדר הצרה והישועה בישראל?",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Genesis 41:51",
+      "blueprint_step_ids": [
+        "p7-m2"
+      ]
     },
     {
       "parallel_id": "par-vayechi-5676-02-03",
@@ -4844,11 +5063,103 @@
         "Bava Kamma 32a:17",
         "Shabbat 33b:8"
       ],
-      "one_line_note_he": "הגדר בשם משמואל שמיני תרע\"ט לזכיה בקדושת שבת דרך דילוג וקפיצה"
+      "one_line_note_he": "הגדר בשם משמואל שמיני תרע\"ט לזכיה בקדושת שבת דרך דילוג וקפיצה",
+      "scope": "segment",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "wwi_refugee_lodz",
+      "canonical_source_ref": "Bava Kamma 32a:17",
+      "blueprint_step_ids": [
+        "p12-m1"
+      ]
     }
   ],
   "theme_memberships": [],
   "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vayechi-5676-02-s02-54",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 54,
+        "char_end": 58,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 6:6",
+      "target_maamar_id": "vayechi-5676-02",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.6.6-17",
+      "target_excerpt_he": "בענין אפרים ומנשה שיוסף הי' מבקש להקדים את מנשה ויעק\"א ע\"ה הקדים את אפרים, יש לומר דהנה במדרש ר' אלעזר אמר הקיש גאולה לפרנסה ופרנסה לגאולה מה גאולה כפלים אף פרנסה כפלים מה פרנסה בכל יום",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "שאלת הקדמת אפרים ומנשה וביאור הכפילות והתמידיות שבגאולה ופרנסה",
+      "target_summary_he": "שאלת הקדמת אפרים ומנשה וביאור הכפילות והתמידיות שבגאולה ופרנסה"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5676-02-s03-307",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 307,
+        "char_end": 311,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 6:6",
+      "target_maamar_id": "vayechi-5676-02",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.6.6-17",
+      "target_excerpt_he": "בענין אפרים ומנשה שיוסף הי' מבקש להקדים את מנשה ויעק\"א ע\"ה הקדים את אפרים, יש לומר דהנה במדרש ר' אלעזר אמר הקיש גאולה לפרנסה ופרנסה לגאולה מה גאולה כפלים אף פרנסה כפלים מה פרנסה בכל יום",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "שאלת הקדמת אפרים ומנשה וביאור הכפילות והתמידיות שבגאולה ופרנסה",
+      "target_summary_he": "שאלת הקדמת אפרים ומנשה וביאור הכפילות והתמידיות שבגאולה ופרנסה"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5676-02-s05-0",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 6:6",
+      "target_maamar_id": "vayechi-5676-02",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.6.6-17",
+      "target_excerpt_he": "בענין אפרים ומנשה שיוסף הי' מבקש להקדים את מנשה ויעק\"א ע\"ה הקדים את אפרים, יש לומר דהנה במדרש ר' אלעזר אמר הקיש גאולה לפרנסה ופרנסה לגאולה מה גאולה כפלים אף פרנסה כפלים מה פרנסה בכל יום",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.817,
+      "target_step_he": "שאלת הקדמת אפרים ומנשה וביאור הכפילות והתמידיות שבגאולה ופרנסה",
+      "target_summary_he": "שאלת הקדמת אפרים ומנשה וביאור הכפילות והתמידיות שבגאולה ופרנסה"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5676-02-s07-0",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 6:6",
+      "target_maamar_id": "vayechi-5676-02",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.6.6-17",
+      "target_excerpt_he": "בענין אפרים ומנשה שיוסף הי' מבקש להקדים את מנשה ויעק\"א ע\"ה הקדים את אפרים, יש לומר דהנה במדרש ר' אלעזר אמר הקיש גאולה לפרנסה ופרנסה לגאולה מה גאולה כפלים אף פרנסה כפלים מה פרנסה בכל יום",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.817,
+      "target_step_he": "שאלת הקדמת אפרים ומנשה וביאור הכפילות והתמידיות שבגאולה ופרנסה",
+      "target_summary_he": "שאלת הקדמת אפרים ומנשה וביאור הכפילות והתמידיות שבגאולה ופרנסה"
+    },
     {
       "self_ref_id": "sref-vayechi-5676-02-s07-085",
       "seg_index": 7,
@@ -4866,6 +5177,48 @@
       "confidence": 0.85,
       "target_maamar_id": "vayechi-5676-02",
       "target_seg_index": 6
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5676-02-s08-103",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 103,
+        "char_end": 107,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 6:8",
+      "target_maamar_id": "vayechi-5676-02",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.6.6-17",
+      "target_excerpt_he": "ונראה לומר דיעקב ויוסף מהם ובזכותם הפרנסה והגאולה בישראל, בזכות יעקב פרנסה וכמ\"ש ביעקב האלקים הרועה אותי מעודי עד היום הזה ע\"כ בזכותו הפרנסה בישראל, וכן כשבא יעקב למצרים כלה הרעב בזכותו",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "ייחוס הפרנסה לזכות יעקב הכולל והגאולה לזכות יוסף שומר הברית",
+      "target_summary_he": "ייחוס הפרנסה לזכות יעקב הכולל והגאולה לזכות יוסף שומר הברית"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5676-02-s10-289",
+      "seg_index": 10,
+      "source_anchor": {
+        "char_start": 289,
+        "char_end": 293,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 6:14",
+      "target_maamar_id": "vayechi-5676-02",
+      "target_seg_index": 9,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ט׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.6.6-17",
+      "target_excerpt_he": "עוד יש לומר בענין מנשה ואפרים דהנה בזוה\"ק (קכ\"ט.) ת\"ח אברהם אתקריב לגבי' וכו' ולא אתקריב אברהם ביומא חדא או בזימנא חדא אלא עובדוי קריבו לי' בכל יומא מדרגא לדרגא עד דאסתליק בדרגוי כד הוה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.65,
+      "target_step_he": "הבחנה בין עלייה הדרגתית כיעקב לבין דילוג וקפיצה כיוסף",
+      "target_summary_he": "הבחנה בין עלייה הדרגתית כיעקב לבין דילוג וקפיצה כיוסף"
     },
     {
       "self_ref_id": "sref-vayechi-5676-02-s10-088",

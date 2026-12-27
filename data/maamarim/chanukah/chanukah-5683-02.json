@@ -378,7 +378,17 @@
             "yesod": 0.3144,
             "tirutz": 0.0471,
             "avodah": 0.0356
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5683-02-04",
+            "par-pp-chanukah-5683-02-s02-besht-ur-source-karvah"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5683-02-s02-01"
+          ],
+          "sugya_dossier_ids": [
+            "dos-14e61506b6"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -410,7 +420,19 @@
             "tirutz": 0.0473,
             "avodah": 0.0188
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5683-02-03"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5683-02-s02-02",
+            "cit-chanukah-5683-02-s02-03",
+            "cit-mem-chanukah-5683-02-s02-01",
+            "cit-chanukah-5683-02-s02-05"
+          ],
+          "sugya_dossier_ids": [
+            "dos-14e61506b6"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -474,7 +496,10 @@
             "tirutz": 0.1464,
             "avodah": 0.0191
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5683-02-s02-07"
+          ]
         },
         {
           "step_id": "p2-m5",
@@ -506,7 +531,12 @@
             "tirutz": 0.2431,
             "avodah": 0.0225
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5683-02-s02-09",
+            "cit-chanukah-5683-02-s02-10",
+            "cit-chanukah-5683-02-s02-11"
+          ]
         }
       ]
     },
@@ -620,7 +650,10 @@
             "tirutz": 0.8738,
             "avodah": 0.0592
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5683-02-s03-01"
+          ]
         }
       ]
     },
@@ -701,7 +734,11 @@
               2
             ],
             "checksum_3cons": "ויש"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5683-02-s04-01",
+            "cit-chanukah-5683-02-s04-02"
+          ]
         }
       ]
     }
@@ -1010,7 +1047,8 @@
           195
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וְהָעוֹמֵד אֵינוֹ יָכוֹל לֵישֵׁב, וּמִי שֶׁהָיָה רוֹבֵץ אֵינוֹ יָכוֹל לִזְקֹף, עֲלֵיהֶן נֶאֱמַר (שמות י, כג): וְלֹא"
     },
     {
       "citation_id": "cit-chanukah-5683-02-s02-07",
@@ -1450,7 +1488,14 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_29.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_29.3",
-      "guiding_question_he": "כיצד מצרף השפת אמת את עמידת הדור במסירות נפש בתוך החושך ליסודו של השם משמואל על אור הבוקע את המחיצות?"
+      "guiding_question_he": "כיצד מצרף השפת אמת את עמידת הדור במסירות נפש בתוך החושך ליסודו של השם משמואל על אור הבוקע את המחיצות?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m2"
+      ],
+      "sugya_dossier_id": "dos-14e61506b6"
     },
     {
       "parallel_id": "par-chanukah-5683-02-04",
@@ -1488,7 +1533,62 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_4.26",
       "guiding_question_he": "מה מוסיף מאמרנו על תופעת הבקיעה של המחיצות על פני ההסבר שבשם משמואל מקץ תרע\"ג בדבר עובי החומר?",
-      "target_maamar_id": "miketz-5673-06"
+      "target_maamar_id": "miketz-5673-06",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-14e61506b6"
+    },
+    {
+      "parallel_id": "par-pp-chanukah-5683-02-s02-besht-ur-source-karvah",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "פתילות ושמנים שאמרו חכמים אין",
+      "target_work": {
+        "sefer_he": "תולדות יעקב יוסף",
+        "author_he": "רבי יעקב יוסף מפולנאה (בשם הבעש״ט)",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית",
+        "reliability": "primary",
+        "court_id": "besht_maggid"
+      },
+      "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
+      "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+      "sefaria_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית צריך לגאול את נפשו בפרטות.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "oral_ur_source",
+      "stratum": "beshtian_chabad_general",
+      "scope": "segment",
+      "footnote_he": "שורש תורת הבעש״ט המצוטט במקביל בתולדות יעקב יוסף ('כמו ששמעתי') ובדגל מחנה אפרים ('מקובל מאדוני אבי זקני'): הגאולה הפרטית של הנפש משעבוד היצר קודמת ומכינה את הגאולה הכללית.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-chanukah-5683-02-s02-besht-ur-source-karvah",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
+      },
+      "guiding_question_he": "כיצד מתלכדים התולדות יעקב יוסף ודגל מחנה אפרים בשחזור תורת הבעש״ט על גאולת הנפש הפרטית?",
+      "one_line_note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+      "also_in_anthology": [
+        "דגל מחנה אפרים פרשת ויחי",
+        "בעל שם טוב על התורה ויחי"
+      ],
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-14e61506b6"
     }
   ],
   "theme_memberships": [],
@@ -1505,6 +1605,63 @@
           "anchor_text_he": "שבת כ״א ע״ב"
         }
       ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5683-02-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "פתילות ושמנים שאמרו חכמים אין",
+      "title_he": "ייחוד חושך יוון הממשי וזכיית ישראל לאור חנוכה הבוקע את המסכים",
+      "synthesis_he": "בראשית רבה ב׳:ד׳: חושך היונים כהסתרת חובת הנפש מול ההתלהבות שבפך כהן גדול · עץ יוסף: המפרש מסביר בשם רבינו בחיי שדברי המדרש על הגלויות מראים שתכלית הבריאה היא לימות המשיח · תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט: שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל. · שפת אמת, בראשית, לחנוכה תרס\"א: השם משמואל והשפת אמת נשענים שניהם על דרשת בראשית רבה כי חושך זה מלכות יוון, ומלמדים שמסירות",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה ב׳:ד׳",
+          "sefaria_ref": "Bereshit Rabbah 2:4",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
+          "excerpt_he": "...לְהָבִיא אֶת הָמָן. וְחשֶׁךְ, זֶה גָּלוּת יָוָן, שֶׁהֶחֱשִׁיכָה עֵינֵיהֶם שֶׁל יִשְׂרָאֵל בִּגְזֵרוֹתֵיהֶן, שֶׁהָיְתָה אוֹמֶרֶת לָהֶם, כִּתְבוּ עַל",
+          "note_he": "חושך היונים כהסתרת חובת הנפש מול ההתלהבות שבפך כהן גדול"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף",
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 2:4:1",
+          "excerpt_he": "רשב\"ל פתר קריא בגליות כו' שתהו ובהו וחשך על פני תהום שהיה בתחלת הבריאה לא היו אלא לסימן על העתיד. ולכן אמר שד' דברים הללו יצאו לפועל אח\"כ",
+          "note_he": "המפרש מסביר בשם רבינו בחיי שדברי המדרש על הגלויות מראים שתכלית הבריאה היא לימות המשיח"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "oral_ur_source",
+          "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
+          "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+          "source_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
+          "excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית",
+          "note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, לחנוכה תרס\"א",
+          "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 29:3",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_29.3",
+          "excerpt_he": "איתא ברוקח כי הל\"ו נרות דחנוכה מול הל\"ו שעות שהאיר אור הגנוז בששת ימי בראשית ע\"ש. א\"כ נראה שנר חנוכה הוא מאור הגנוז והוא מאיר בתוך החושך הגדול זהו שרמזו",
+          "note_he": "השם משמואל והשפת אמת נשענים שניהם על דרשת בראשית רבה כי חושך זה מלכות יוון, ומלמדים שמסירות הנפש של אותו הדור בתוך החושך עצמו זיכתה לאור שלמעלה מן ההסתרה. השפת אמת מפרש"
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, מקץ תרע\"ג",
+          "sefaria_ref": "Shem MiShmuel, Miketz 4:26",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_4.26",
+          "excerpt_he": "פו\"ש שאמרו חכמים אין מדליקין בהם בשבת מדליקין בהם בחנוכה ואיתא בספרים שרומז על אנשים שמגושמים ביותר ע\"ד שאין להם עלי' בשבת מ\"מ יש להם עלי' בחנוכה, ויש לומר",
+          "note_he": "שני המאמרים מפרשים את הרמז של פתילות ושמנים שאין מדליקים בהם בשבת ומדליקים בהם בחנוכה ביחס לנפשות וגופים שאין להם עלייה בשבת. בפרשת מקץ תולה המחבר את המניעה בשבת בעובי"
+        }
+      ],
+      "sugya_dossier_id": "dos-14e61506b6"
     }
   ]
 }

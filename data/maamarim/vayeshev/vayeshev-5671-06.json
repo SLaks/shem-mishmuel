@@ -334,7 +334,17 @@
             "yesod": 0.1667,
             "tirutz": 0.0588,
             "avodah": 0.034
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5671-06-01",
+            "par-vayeshev-5671-06-02",
+            "par-vayeshev-5671-06-03"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5671-01-s09-01",
+            "cit-vayeshev-5671-01-s09-02",
+            "cit-iv-vayeshev-5671-06-s01-01"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -365,7 +375,11 @@
             "yesod": 0.3613,
             "tirutz": 0.3078,
             "avodah": 0.0145
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-vayeshev-5671-06-s01-096",
+            "cit-vayeshev-5671-01-s09-04"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -396,7 +410,11 @@
             "yesod": 0.2191,
             "tirutz": 0.3882,
             "avodah": 0.2258
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5671-01-s09-05",
+            "cit-vayeshev-5671-01-s09-06"
+          ]
         }
       ]
     }
@@ -957,7 +975,13 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_7.7",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_7.7",
-      "guiding_question_he": "במה משיבים השם משמואל והשפת אמת כל אחד בדרכו על הקושי בטענות המדרש של יוסף בעת המיאון?"
+      "guiding_question_he": "במה משיבים השם משמואל והשפת אמת כל אחד בדרכו על הקושי בטענות המדרש של יוסף בעת המיאון?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5671-06-02",
@@ -995,7 +1019,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_2.15",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_2.15",
-      "guiding_question_he": "כיצד מסביר השם משמואל בפרשת וישב תרע\"ב את הטעמים שהציע יוסף לאור ההפסק שבטעם השלשלת והפסיק?"
+      "guiding_question_he": "כיצד מסביר השם משמואל בפרשת וישב תרע\"ב את הטעמים שהציע יוסף לאור ההפסק שבטעם השלשלת והפסיק?",
+      "scope": "maamar",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5671-06-03",
@@ -1031,8 +1062,70 @@
       "source_license_url": "https://www.sefaria.org/Reshit_Chokhmah,_Gate_of_Love_11.110",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Reshit_Chokhmah,_Gate_of_Love_11.110",
-      "one_line_note_he": "ראו בראשית חכמה כיצד אהבת התורה והחכמה משמשת להמתקת האהבה ולטהרת המחשבה."
+      "one_line_note_he": "ראו בראשית חכמה כיצד אהבת התורה והחכמה משמשת להמתקת האהבה ולטהרת המחשבה.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5671-06-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "במ\"ר וימאן ויאמר הן אדוני",
+      "title_he": "שילוב המיאון העצמי של יוסף עם המתקת האהבה באהבת הקדושה",
+      "synthesis_he": "בראשית רבה פ״ז:ה׳: שילוב המיאון העצמי של יוסף עם המתקת האהבה באהבת הקדושה · עץ יוסף: המפרש מבאר שמיוסף נלמד לסרב בעבירה גם כשיש צד היתר או חשש סכנה · ראשית חכמה י״א:ק״י: ראו בראשית חכמה כיצד אהבת התורה והחכמה משמשת להמתקת האהבה ולטהרת המחשבה. · שפת אמת, בראשית, וישב תרל\"ז: שני המקורות עומדים על משמעותו הפנימית של מדרש זה במאבקו של יוסף. השם משמואל מבחין בין עצם",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה פ״ז:ה׳",
+          "sefaria_ref": "Bereshit Rabbah 87:5",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_87.5",
+          "excerpt_he": "...(דברים כה, ז): מֵאֵן יְבָמִי. בִּדְבַר עֲבֵרָה אֵין מְמָאֲנִין: וַיְמָאֵן וַיֹּאמֶר הֵן אֲדֹנִי וגו', אָמַר לָהּ לָמוּד הוּא הַקָּדוֹשׁ בָּרוּךְ",
+          "note_he": "שילוב המיאון העצמי של יוסף עם המתקת האהבה באהבת הקדושה"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף",
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 87:5:1",
+          "excerpt_he": "בדבר מצוה כו'. דהיינו אפילו בדבר מצוה ששאינו חיוב גמור ויש צד היתר אפ\"ה אין מסרבין וממאנין מצד היושר והטוב. ויליף לה מדכתיב מאן יבמי שהיא",
+          "note_he": "המפרש מבאר שמיוסף נלמד לסרב בעבירה גם כשיש צד היתר או חשש סכנה"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "ראשית חכמה י״א:ק״י",
+          "sefaria_ref": "Reshit Chokhmah, Gate of Love 11:110",
+          "source_url": "https://www.sefaria.org/Reshit_Chokhmah%2C_Gate_of_Love_11.110",
+          "excerpt_he": "ועיקר טהרת המחשבה הוא על ידי עסק התורה, כמו שאמרו ז\"ל (קדושין דף ל ע\"ב) בראתי יצר הרע בראתי תבלין כנגדו. וכתב הרמב\"ם בסוף הלכות איסורי ביאה, זה לשונו יתירה",
+          "note_he": "ראו בראשית חכמה כיצד אהבת התורה והחכמה משמשת להמתקת האהבה ולטהרת המחשבה."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, וישב תרל\"ז",
+          "sefaria_ref": "Sefat Emet, Genesis, Vayeshev 7:7",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_7.7",
+          "excerpt_he": "במדרש וימאן ויאמר כו'. דרכו של הקב\"ה לבחור מאוהבי בית אבא לעולה כו'. קשה שהמדרש מחפש טעמים רחוקים כאלה על אשר מיאן לחטוא. רק באמת תגבורת הצדיקים על היצה\"ר",
+          "note_he": "שני המקורות עומדים על משמעותו הפנימית של מדרש זה במאבקו של יוסף. השם משמואל מבחין בין עצם המיאון המוחלט מנקודת הנפש לבין המתקת כח האהבה באהבת הקדושה, ואילו השפת אמת מתרץ"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "שם משמואל, וישב תרע\"ב",
+          "sefaria_ref": "Shem MiShmuel, Vayeshev 2:15",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayeshev_2.15",
+          "excerpt_he": "וימאן ויאמר אל אשת אדוניו, תיבת וימאן היא בשלשלת ובפסיק כדי להפרידו מתיבות ויאמר אל אשת אדוניו, וזה להורות שמיאן לא מצד הטענות אלא שמיאן בפשיטות בלי שום",
+          "note_he": "כאן משלב השם משמואל את מיאונו התקיף של יוסף עם המתקת כח האהבה באהבת השם ובתורתו. בפרשת וישב תרע\"ב מברר המחבר שלב יסודי זה מתוך טעמי המקרא של התיבה וימאן בשלשלת ובפסיק"
+        }
+      ]
+    }
+  ]
 }

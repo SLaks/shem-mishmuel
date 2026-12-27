@@ -145,7 +145,21 @@
             "yesod": 0.034,
             "tirutz": 0.0143,
             "avodah": 0.0078
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5676-01-01",
+            "par-miketz-5676-01-02",
+            "par-pp-miketz-5676-01-s02-ohr-hachaim-miketz-40"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5676-01-02",
+            "cit-cue-miketz-5676-01-s02-146",
+            "cit-cue-miketz-5676-01-s02-147",
+            "cit-cue-miketz-5676-01-s02-148"
+          ],
+          "sugya_dossier_ids": [
+            "dos-51ff974f83"
+          ]
         }
       ]
     },
@@ -402,7 +416,11 @@
             "tirutz": 0.0534,
             "avodah": 0.0079
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-miketz-5676-01-06",
+            "cit-miketz-5676-01-s03-dw01"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -434,7 +452,12 @@
             "tirutz": 0.0917,
             "avodah": 0.0225
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-iv-miketz-5676-01-s03-01",
+            "cit-miketz-5676-01-10",
+            "cit-mem-miketz-5676-01-s03-01"
+          ]
         },
         {
           "step_id": "p3-m3",
@@ -466,7 +489,22 @@
             "tirutz": 0.0658,
             "avodah": 0.0189
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vc-miketz-5676-01-s03-01",
+            "cit-miketz-5676-01-11",
+            "cit-cue-miketz-5676-01-s03-149",
+            "cit-cue-miketz-5676-01-s03-150",
+            "cit-vc-miketz-5676-01-s03-02"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5676-01-s03-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שלשה דברים",
+          "explanation_he": "סימון המבנה בקטע זה: ביאור מדת הזכירה כנגד גזירת השכחה היוונית ותוצאתה בעבודה."
         }
       ]
     },
@@ -616,7 +654,10 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-miketz-5676-01-15"
+          ]
         },
         {
           "step_id": "p4-m2",
@@ -655,7 +696,12 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-cue-miketz-5676-01-s04-152",
+            "cit-miketz-5676-01-17",
+            "cit-cue-miketz-5676-01-s04-153"
+          ]
         },
         {
           "step_id": "p4-m3",
@@ -693,7 +739,22 @@
               144
             ],
             "checksum_3cons": "למה"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-miketz-5676-01-18"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5676-01-s04-771"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5676-01-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: ביאור מדת הזכירה כנגד גזירת השכחה היוונית ותוצאתה בעבודה",
+          "target_seg_index": 3
         }
       ]
     },
@@ -818,7 +879,15 @@
             "tirutz": 0.3024,
             "avodah": 0.0093
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-miketz-5676-01-03"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-miketz-5676-01-s05-01",
+            "cit-miketz-5676-01-20",
+            "cit-miketz-5676-01-21"
+          ]
         },
         {
           "step_id": "p5-m2",
@@ -856,7 +925,19 @@
               53
             ],
             "checksum_3cons": "למה"
-          }
+          },
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5676-01-s05-334"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5676-01-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "לפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: התקררות העבודה כסיבת הגזירה וטובתה לעורר זכירה לדורות",
+          "target_seg_index": 4
         }
       ]
     },
@@ -1034,7 +1115,14 @@
             "tirutz": 0.288,
             "avodah": 0.0217
           },
-          "resolves_step_id": "p4-m3"
+          "resolves_step_id": "p4-m3",
+          "linked_citation_ids": [
+            "cit-miketz-5676-01-24",
+            "cit-iv-miketz-5676-01-s06-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5676-01-s06-193"
+          ]
         },
         {
           "step_id": "p6-m2",
@@ -1066,7 +1154,23 @@
             "tirutz": 0.3481,
             "avodah": 0.0492
           },
-          "resolves_step_id": "p4-m3"
+          "resolves_step_id": "p4-m3",
+          "linked_citation_ids": [
+            "cit-vc-miketz-5676-01-s06-01",
+            "cit-mem-miketz-5676-01-s06-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-miketz-5676-01-s06-det03"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5676-01-s06-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: ביאור מדת הזכירה כנגד גזירת השכחה היוונית ותוצאתה בעבודה",
+          "target_seg_index": 3
         }
       ]
     },
@@ -1174,7 +1278,25 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p4-m3"
+          "resolves_step_id": "p4-m3",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5676-01-s07-01",
+            "cit-cue-miketz-5676-01-s07-154"
+          ],
+          "linked_self_ref_ids": [
+            "sref-miketz-5676-01-s07-276"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5676-01-s07-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
         }
       ]
     },
@@ -1337,7 +1459,23 @@
             "tirutz": 0.6683,
             "avodah": 0.1175
           },
-          "resolves_step_id": "p4-m3"
+          "resolves_step_id": "p4-m3",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5676-01-s08-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5676-01-s08-535",
+            "sref-miketz-5676-01-s08-det04"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5676-01-s08-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: ביאור מדת הזכירה כנגד גזירת השכחה היוונית ותוצאתה בעבודה",
+          "target_seg_index": 3
         }
       ]
     },
@@ -1555,7 +1693,31 @@
             "yesod": 0.0884,
             "tirutz": 0.2855,
             "avodah": 0.2
-          }
+          },
+          "linked_citation_ids": [
+            "cit-miketz-5676-01-36",
+            "cit-miketz-5676-01-37",
+            "cit-miketz-5676-01-38"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5676-01-s09-164",
+            "sref-miketz-5676-01-s09-280"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5676-01-s09-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שני דברים",
+          "explanation_he": "סימון המבנה בקטע זה: שתי הבחינות בשם יוסף ובשמות בניו מנשה ואפרים."
+        },
+        {
+          "note_id": "bn-miketz-5676-01-s09-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: ביאור מדת הזכירה כנגד גזירת השכחה היוונית ותוצאתה בעבודה",
+          "target_seg_index": 3
         }
       ]
     },
@@ -1660,7 +1822,7 @@
             "mashal": 0.0249,
             "yesod": 0.5465,
             "tirutz": 0.2592,
-            "avodah": 0.0821
+            "avodah": 0.0822
           },
           "hinge_span": {
             "word_range": [
@@ -1669,7 +1831,24 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p9-m1"
+          "resolves_step_id": "p9-m1",
+          "linked_citation_ids": [
+            "cit-cue-miketz-5676-01-s10-158",
+            "cit-iv-miketz-5676-01-s10-01",
+            "cit-mem-miketz-5676-01-s10-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5676-01-s10-42"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5676-01-s10-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: התקררות העבודה כסיבת הגזירה וטובתה לעורר זכירה לדורות",
+          "target_seg_index": 4
         }
       ]
     },
@@ -1779,10 +1958,26 @@
             "kushya": 0.0136,
             "mashal": 0.0143,
             "yesod": 0.0396,
-            "tirutz": 0.791,
-            "avodah": 0.1398
+            "tirutz": 0.7909,
+            "avodah": 0.1399
           },
-          "resolves_step_id": "p9-m1"
+          "resolves_step_id": "p9-m1",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5676-01-s11-01",
+            "cit-cue-miketz-5676-01-s11-159"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5676-01-s11-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5676-01-s11-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: התקררות העבודה כסיבת הגזירה וטובתה לעורר זכירה לדורות",
+          "target_seg_index": 4
         }
       ]
     }
@@ -2182,7 +2377,8 @@
           142
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וּלְהַעֲבִירָם מֵחֻקֵּי רְצוֹנֶֽךָ, וְאַתָּה בְּרַחֲמֶֽיךָ הָרַבִּים עָמַֽדְתָּ לָהֶם בְּעֵת צָרָתָם רַֽבְתָּ"
     },
     {
       "citation_id": "cit-miketz-5676-01-s03-dw01",
@@ -2395,7 +2591,7 @@
           "stance_note_he": "מרחיב ומדייק את ניסוח רשי בכוונתו המתמדת של הקדוש ברוך הוא"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-miketz-5676-01-s03-01",
@@ -2512,7 +2708,8 @@
         ]
       ],
       "angle_id": "ang-b458d921",
-      "angle_label_he": "ביאור מדת הזכירה כנגד גזירת השכחה היוונית ותוצאתה בעבודה"
+      "angle_label_he": "ביאור מדת הזכירה כנגד גזירת השכחה היוונית ותוצאתה בעבודה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5676-01-11",
@@ -2726,7 +2923,8 @@
           0,
           40
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5676-01-15",
@@ -2977,7 +3175,8 @@
           138
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "שָׁאַל אַבְנִימוֹס הַגַּרְדִי אֶת רַבּוֹתֵינוּ זִכְרוֹנָם לִבְרָכָה אָמַר לָהֶם הָאָרֶץ הֵיאַךְ נִבְרֵאת תְּחִלָּה."
     },
     {
       "citation_id": "cit-miketz-5676-01-18",
@@ -3086,7 +3285,8 @@
           63,
           104
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5676-01-20",
@@ -3408,7 +3608,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Exodus_20.8",
       "angle_id": "ang-d915ec5d",
-      "angle_label_he": "העלאת מדת השכחה לקדושה ושילובה עם הזכירה בשבת ובחנוכה"
+      "angle_label_he": "העלאת מדת השכחה לקדושה ושילובה עם הזכירה בשבת ובחנוכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5676-01-s06-01",
@@ -4000,7 +4201,8 @@
         }
       ],
       "angle_id": "ang-e3589fd4",
-      "angle_label_he": "הפלא שיוסף מלך במצרים ונותר מרכבה לקדושה כנגד החיצונים"
+      "angle_label_he": "הפלא שיוסף מלך במצרים ונותר מרכבה לקדושה כנגד החיצונים",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-miketz-5676-01-s10-01",
@@ -4220,7 +4422,15 @@
       "shared_anchors": [
         "Bereshit Rabbah 89:1"
       ],
-      "guiding_question_he": "כיצד מאיר השפת אמת את הזיקה שבין הזכירה והשכחה בזוהר לבין אור החנוכה המתחדש?"
+      "guiding_question_he": "כיצד מאיר השפת אמת את הזיקה שבין הזכירה והשכחה בזוהר לבין אור החנוכה המתחדש?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Bereshit Rabbah 89:1",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-51ff974f83"
     },
     {
       "parallel_id": "par-miketz-5676-01-02",
@@ -4260,7 +4470,15 @@
         "Bereshit Rabbah 89:1",
         "Genesis 41:1"
       ],
-      "guiding_question_he": "במה שונה הסברו של אור החיים למניין שתי השנים מהמהלך הפנימי של הזכירה והשכחה?"
+      "guiding_question_he": "במה שונה הסברו של אור החיים למניין שתי השנים מהמהלך הפנימי של הזכירה והשכחה?",
+      "scope": "source",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Bereshit Rabbah 89:1",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-51ff974f83"
     },
     {
       "parallel_id": "par-miketz-5676-01-03",
@@ -4301,11 +4519,124 @@
         "Bereshit Rabbah 31:1",
         "Ezekiel 7:11"
       ],
-      "one_line_note_he": "הסבר הבאר מים חיים לתמיהת המדרש רבה בקימת החמס וביאורו לחיובו של רשע"
+      "one_line_note_he": "הסבר הבאר מים חיים לתמיהת המדרש רבה בקימת החמס וביאורו לחיובו של רשע",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Bereshit Rabbah 31:1",
+      "blueprint_step_ids": [
+        "p5-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-miketz-5676-01-s02-ohr-hachaim-miketz-40",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "ויהי מקץ שנתים ימים, וברש\"י",
+      "target_work": {
+        "sefer_he": "אור החיים",
+        "author_he": "רבי חיים בן עטר",
+        "intellectual_stream": "parshanut_aggadah",
+        "stream_label_he": "פרשנות ואגדה",
+        "reliability": "primary"
+      },
+      "display_ref_he": "אור החיים על בראשית מ׳:י״ד",
+      "sefaria_ref": "Or HaChaim on Genesis 40:14:1",
+      "sefaria_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis.40.14.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "וטעם שנענש יוסף שנתוספו לו שתי שנים, כי טעה בחושבו כי מרצונו ובחירתו של שר המשקים תהיה פקידת יוסף, ולא כן הוא, שאמת כי ה׳ יעשה הדבר על ידו ממילא אבל לא לדעתו ורצונו.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "silent_verbal_source",
+      "stratum": "rishonim_supercommentaries",
+      "scope": "source",
+      "footnote_he": "מקור מילולי שקט ביסוד הפרשייה: אור החיים הקדוש מחלק בין השתדלות שבה האדם תולה את הישועה ברצונו ובחירתו של השליח לבין ידיעה שהגאולה תופיע ממילא מאת ה׳.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-miketz-5676-01-s02-ohr-hachaim-miketz-40",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים."
+      },
+      "guiding_question_he": "מהו החילוק הדק של אור החיים בין ראיית שר המשקים כסיבה ממילא לבין תליית הישועה ברצונו?",
+      "one_line_note_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים.",
+      "canonical_source_ref": "Genesis 41:1",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-51ff974f83"
     }
   ],
   "theme_memberships": [],
   "self_refs": [
+    {
+      "self_ref_id": "sref-knal-miketz-5676-01-s04-771",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 771,
+        "char_end": 781,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 7:3",
+      "target_maamar_id": "miketz-5676-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.7.1-11",
+      "target_excerpt_he": "ונראה דהנה בנוסח על הנסים כשעמדה מלכות יון הרשעה על עמך ישראל להשכיחם תורתך וגו' ואדמו\"ר הרי\"ם זצללה\"ה מגור הגיד שלעומת שהיוונים רצו להכניס בהם מדת השכחה זכו לעומתם לזכירה עכת\"ד, ונראה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "ביאור מדת הזכירה כנגד גזירת השכחה היוונית ותוצאתה בעבודה",
+      "target_summary_he": "ביאור מדת הזכירה כנגד גזירת השכחה היוונית ותוצאתה בעבודה"
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5676-01-s05-334",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 334,
+        "char_end": 343,
+        "exact_text": "לפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 7:4",
+      "target_maamar_id": "miketz-5676-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.7.1-11",
+      "target_excerpt_he": "ויש לומר דהתגברות היוונים עליהם בענין זה עפ\"י מ\"ש הב\"ח שחטאם אז הי' התקררות בעבודה בלי חיות ע\"כ באה עליהם צרה הזאת וכענין ברפידים שרפו ידיהם מן התורה בא עליהם עמלק אשר קרך בדרך כמ\"ש",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "התקררות העבודה כסיבת הגזירה וטובתה לעורר זכירה לדורות",
+      "target_summary_he": "התקררות העבודה כסיבת הגזירה וטובתה לעורר זכירה לדורות"
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5676-01-s06-193",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 193,
+        "char_end": 197,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 7:3",
+      "target_maamar_id": "miketz-5676-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.7.1-11",
+      "target_excerpt_he": "ונראה דהנה בנוסח על הנסים כשעמדה מלכות יון הרשעה על עמך ישראל להשכיחם תורתך וגו' ואדמו\"ר הרי\"ם זצללה\"ה מגור הגיד שלעומת שהיוונים רצו להכניס בהם מדת השכחה זכו לעומתם לזכירה עכת\"ד, ונראה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.847,
+      "target_step_he": "ביאור מדת הזכירה כנגד גזירת השכחה היוונית ותוצאתה בעבודה",
+      "target_summary_he": "ביאור מדת הזכירה כנגד גזירת השכחה היוונית ותוצאתה בעבודה"
+    },
     {
       "self_ref_id": "sref-miketz-5676-01-s06-det03",
       "seg_index": 6,
@@ -4346,6 +4677,27 @@
       ]
     },
     {
+      "self_ref_id": "sref-knal-miketz-5676-01-s08-535",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 535,
+        "char_end": 539,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 7:3",
+      "target_maamar_id": "miketz-5676-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.7.1-11",
+      "target_excerpt_he": "ונראה דהנה בנוסח על הנסים כשעמדה מלכות יון הרשעה על עמך ישראל להשכיחם תורתך וגו' ואדמו\"ר הרי\"ם זצללה\"ה מגור הגיד שלעומת שהיוונים רצו להכניס בהם מדת השכחה זכו לעומתם לזכירה עכת\"ד, ונראה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "ביאור מדת הזכירה כנגד גזירת השכחה היוונית ותוצאתה בעבודה",
+      "target_summary_he": "ביאור מדת הזכירה כנגד גזירת השכחה היוונית ותוצאתה בעבודה"
+    },
+    {
       "self_ref_id": "sref-miketz-5676-01-s08-det04",
       "seg_index": 8,
       "source_anchor": {
@@ -4364,6 +4716,27 @@
       "target_seg_index": 9
     },
     {
+      "self_ref_id": "sref-knal-miketz-5676-01-s09-164",
+      "seg_index": 9,
+      "source_anchor": {
+        "char_start": 164,
+        "char_end": 168,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 7:3",
+      "target_maamar_id": "miketz-5676-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.7.1-11",
+      "target_excerpt_he": "ונראה דהנה בנוסח על הנסים כשעמדה מלכות יון הרשעה על עמך ישראל להשכיחם תורתך וגו' ואדמו\"ר הרי\"ם זצללה\"ה מגור הגיד שלעומת שהיוונים רצו להכניס בהם מדת השכחה זכו לעומתם לזכירה עכת\"ד, ונראה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "ביאור מדת הזכירה כנגד גזירת השכחה היוונית ותוצאתה בעבודה",
+      "target_summary_he": "ביאור מדת הזכירה כנגד גזירת השכחה היוונית ותוצאתה בעבודה"
+    },
+    {
       "self_ref_id": "sref-miketz-5676-01-s09-280",
       "seg_index": 9,
       "source_anchor": {
@@ -4380,6 +4753,105 @@
       "confidence": 0.85,
       "target_maamar_id": "miketz-5676-01",
       "target_seg_index": 6
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5676-01-s10-42",
+      "seg_index": 10,
+      "source_anchor": {
+        "char_start": 42,
+        "char_end": 46,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 7:4",
+      "target_maamar_id": "miketz-5676-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.7.1-11",
+      "target_excerpt_he": "ויש לומר דהתגברות היוונים עליהם בענין זה עפ\"י מ\"ש הב\"ח שחטאם אז הי' התקררות בעבודה בלי חיות ע\"כ באה עליהם צרה הזאת וכענין ברפידים שרפו ידיהם מן התורה בא עליהם עמלק אשר קרך בדרך כמ\"ש",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "התקררות העבודה כסיבת הגזירה וטובתה לעורר זכירה לדורות",
+      "target_summary_he": "התקררות העבודה כסיבת הגזירה וטובתה לעורר זכירה לדורות"
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5676-01-s11-0",
+      "seg_index": 11,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 7:4",
+      "target_maamar_id": "miketz-5676-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.7.1-11",
+      "target_excerpt_he": "ויש לומר דהתגברות היוונים עליהם בענין זה עפ\"י מ\"ש הב\"ח שחטאם אז הי' התקררות בעבודה בלי חיות ע\"כ באה עליהם צרה הזאת וכענין ברפידים שרפו ידיהם מן התורה בא עליהם עמלק אשר קרך בדרך כמ\"ש",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "התקררות העבודה כסיבת הגזירה וטובתה לעורר זכירה לדורות",
+      "target_summary_he": "התקררות העבודה כסיבת הגזירה וטובתה לעורר זכירה לדורות"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5676-01-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "ויהי מקץ שנתים ימים, וברש\"י",
+      "title_he": "דיוק במספר שתי שנות המאסר ובלשון המדרש והזוהר",
+      "synthesis_he": "רש\"י על בראשית מ׳:כ״ג:ב׳: דיוק במספר שתי שנות המאסר ובלשון המדרש והזוהר · גור אריה: מבאר מדוע נזקק רשי לומר שהשכחה היתה עונש משמים ומתייחס למספר השנתיים · אור החיים על בראשית מ״א:א׳:ג׳: בעל אור החיים מפרש שהעונש הוא מידה כנגד מידה של מניעת הזיכרון לשתי שנים בראש השנה כנגד כפל לשון · אור החיים על בראשית מ׳:י״ד: מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "רש\"י על בראשית מ׳:כ״ג:ב׳",
+          "sefaria_ref": "Rashi on Genesis 40:23:2",
+          "source_url": "https://www.sefaria.org/Rashi_on_Genesis_40.23.2",
+          "excerpt_he": "וישכחהו. לְאַחַר מִכָּאן. מִפְּנֵי שֶׁתָּלָה בוֹ יוֹסֵף לְזָכְרוֹ, הֻזְקַק לִהְיוֹת אָסוּר שְׁתֵּי שָׁנִים, שֶׁנֶּאֱמַר אַשְׁרֵי הַגֶּבֶר אֲשֶׁר שָׂם",
+          "note_he": "דיוק במספר שתי שנות המאסר ובלשון המדרש והזוהר"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "גור אריה",
+          "sefaria_ref": "Gur Aryeh on Bereishit 40:23:1",
+          "excerpt_he": "הוזקק להיות עוד אסור שתי שנים. דאם לא כן מאי נפקא מיניה דכתב \"ולא זכר שר המשקים את יוסף וישכחהו\", אם בא לומר שלא עשה אתו חסד – זה נכתב כבר",
+          "note_he": "מבאר מדוע נזקק רשי לומר שהשכחה היתה עונש משמים ומתייחס למספר השנתיים"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "אור החיים על בראשית מ״א:א׳:ג׳",
+          "sefaria_ref": "Or HaChaim on Genesis 41:1:3",
+          "source_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis_41.1.3",
+          "excerpt_he": "...וּבָזֶה הִרְוַחְנוּ גַּם כֵּן תְּחִלַּת זֶה הַחֶשְׁבּוֹן שֶׁל שְׁנָתַיִם שֶׁהוּא לַחֲלוֹמוֹ שֶׁל שַׂר הַמַּשְׁקִים שֶׁהָיָה זְמַן זְכִירַת יוֹסֵף",
+          "note_he": "בעל אור החיים מפרש שהעונש הוא מידה כנגד מידה של מניעת הזיכרון לשתי שנים בראש השנה כנגד כפל לשון זכרתני והזכרתני."
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "silent_verbal_source",
+          "display_ref_he": "אור החיים על בראשית מ׳:י״ד",
+          "sefaria_ref": "Or HaChaim on Genesis 40:14:1",
+          "source_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis.40.14.1",
+          "excerpt_he": "וטעם שנענש יוסף שנתוספו לו שתי שנים, כי טעה בחושבו כי מרצונו ובחירתו של שר המשקים תהיה פקידת יוסף, ולא כן הוא, שאמת כי ה׳ יעשה הדבר על ידו ממילא אבל לא",
+          "note_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, מקץ תרמ\"ג",
+          "sefaria_ref": "Sefat Emet, Genesis, Miketz 13:3",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz_13.3",
+          "excerpt_he": "...כי החושך יש לו זמן וקצבה ואין בו תוספות אבל בחי' האור מתחדש בכל יום ולא שייך בזה זמן כי הברכה היא למעלה מהזמן. רק בעת שיש שליטת סט\"א ויצה\"ר מתכסה האור.",
+          "note_he": "בשפת אמת מבואר שהאור הוא הזכירה המתחדשת תמיד למעלה מן הזמן, ואילו החושך הוא השכחה שפקדה את יוסף כשנשען על זכירת הרשע."
+        }
+      ],
+      "sugya_dossier_id": "dos-51ff974f83"
     }
   ]
 }

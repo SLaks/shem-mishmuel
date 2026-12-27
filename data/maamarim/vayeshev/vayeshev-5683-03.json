@@ -156,7 +156,20 @@
             "yesod": 0.1425,
             "tirutz": 0.1271,
             "avodah": 0.0996
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5683-03-01",
+            "par-vayeshev-5683-03-02"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5683-01-s12-01",
+            "cit-vayeshev-5683-01-s12-02",
+            "cit-vayeshev-5683-01-s12-03",
+            "cit-vayeshev-5683-01-s12-04"
+          ],
+          "sugya_dossier_ids": [
+            "dos-560b32ef82"
+          ]
         }
       ]
     },
@@ -329,7 +342,12 @@
             "tirutz": 0.558,
             "avodah": 0.2052
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayeshev-5683-01-s13-02",
+            "cit-vayeshev-5683-01-s13-03",
+            "cit-vayeshev-5683-01-s13-05"
+          ]
         }
       ]
     }
@@ -778,7 +796,15 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_34",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_34",
-      "guiding_question_he": "כיצד מתפתחת שמועת בעל האבני נזר על תקנת יפת בעין ובפה שבמאמר חנוכה תרע\"ו אל בחינות המוח והלב ושמירת הלב והעיניים שבמאמרנו?"
+      "guiding_question_he": "כיצד מתפתחת שמועת בעל האבני נזר על תקנת יפת בעין ובפה שבמאמר חנוכה תרע\"ו אל בחינות המוח והלב ושמירת הלב והעיניים שבמאמרנו?",
+      "scope": "maamar",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "internal_cross_parsha",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-560b32ef82"
     },
     {
       "parallel_id": "par-vayeshev-5683-03-02",
@@ -814,8 +840,47 @@
       "source_license_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_9.23.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_9.23.2",
-      "guiding_question_he": "כיצד מאירה הבחנת המהר\"ל בין זכיית שם בגופו ונפשו לבין זכיית יפת בגופו בלבד את הסיבה לכך שבני יפת היוונים אחזו בשתי המעלות אך איבדו אותן לישראל?"
+      "guiding_question_he": "כיצד מאירה הבחנת המהר\"ל בין זכיית שם בגופו ונפשו לבין זכיית יפת בגופו בלבד את הסיבה לכך שבני יפת היוונים אחזו בשתי המעלות אך איבדו אותן לישראל?",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-560b32ef82"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5683-03-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "קבעום ועשאן ימים טובים בהלל",
+      "title_he": "מצוות נרות והודאה בחנוכה כנגד אחיזת יפת בראייה והגדה מול חם",
+      "synthesis_he": "גור אריה על בראשית ט׳:כ״ג:ב׳: שני המקורות מייסדים על פרשת שם ויפת וחם בבראשית כי מידת האבות בכבוד אביהם או בביזויו נמשכת · שם משמואל, חנוכה תרע\"ו: שני המאמרים מביאים את אותה שמועה בשם אבי המחבר, בעל האבני נזר, המפרש את פגם חם בכתוב וירא ויגד",
+      "steps": [
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "גור אריה על בראשית ט׳:כ״ג:ב׳",
+          "sefaria_ref": "Gur Aryeh on Bereishit 9:23:2",
+          "source_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_9.23.2",
+          "excerpt_he": "...כמו שהאילן-ענפיו נמשכים אחר העיקר והיסודות. ואשמועינן הכתוב כי חם היה גלוי ערוה ובזוי הגוף בחלקו, שהיה מבזה את אביו, לכך נמשכו אחריו תולדותיו, והוא אשר",
+          "note_he": "שני המקורות מייסדים על פרשת שם ויפת וחם בבראשית כי מידת האבות בכבוד אביהם או בביזויו נמשכת ומורשת לבניהם ולתולדותיהם, ומבחינים בין שותפות יפת לבין מעלת שם. המהר\"ל בגור"
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "שם משמואל, חנוכה תרע\"ו",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 34",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_34",
+          "excerpt_he": "...וכ\"ק אבי אדמו\"ר זצללה\"ה הגיד היות דחם פגם בעין ובפה דכתיב וירא ויגד, ושם ויפת תקנו מעט פגם זה דבמה שכסו את ערות אביהם תקנו מ\"ש בחם ויגד לשני אחיו בחוץ",
+          "note_he": "שני המאמרים מביאים את אותה שמועה בשם אבי המחבר, בעל האבני נזר, המפרש את פגם חם בכתוב וירא ויגד לעומת תיקון שם ויפת שכיסו את ערוות אביהם, ומסבירים בכך את ממשלת בני יפת"
+        }
+      ],
+      "sugya_dossier_id": "dos-560b32ef82",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: חנוכה תר\"פ אות א׳"
+    }
+  ]
 }

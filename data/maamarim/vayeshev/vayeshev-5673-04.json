@@ -441,7 +441,12 @@
             "yesod": 0.0356,
             "tirutz": 0.0385,
             "avodah": 0.013
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s16-01",
+            "cit-vayeshev-5673-01-s16-02",
+            "cit-vayeshev-5673-01-s16-03"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -479,7 +484,10 @@
               23
             ],
             "checksum_3cons": "ויש"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s16-05"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -510,7 +518,10 @@
             "yesod": 0.2821,
             "tirutz": 0.0845,
             "avodah": 0.0083
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s16-06"
+          ]
         },
         {
           "step_id": "p1-m4",
@@ -573,7 +584,14 @@
             "tirutz": 0.3705,
             "avodah": 0.0284
           },
-          "resolves_step_id": "p1-m4"
+          "resolves_step_id": "p1-m4",
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s16-07",
+            "cit-vayeshev-5673-01-s16-08",
+            "cit-vayeshev-5673-01-s16-09",
+            "cit-vayeshev-5673-01-s16-10",
+            "cit-vayeshev-5673-01-s16-11"
+          ]
         }
       ]
     },
@@ -850,7 +868,15 @@
             "tirutz": 0.6379,
             "avodah": 0.0323
           },
-          "resolves_step_id": "p1-m3"
+          "resolves_step_id": "p1-m3",
+          "linked_parallel_ids": [
+            "par-vayeshev-5673-04-01"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s17-04",
+            "cit-vayeshev-5673-01-s17-03",
+            "cit-vayeshev-5673-01-s17-06"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -882,7 +908,10 @@
             "tirutz": 0.6936,
             "avodah": 0.0366
           },
-          "resolves_step_id": "p1-m3"
+          "resolves_step_id": "p1-m3",
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s17-08"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -921,7 +950,19 @@
             ],
             "checksum_3cons": "ובז"
           },
-          "resolves_step_id": "p1-m3"
+          "resolves_step_id": "p1-m3",
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5673-04-s02-1620"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5673-04-s02-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון",
+          "target_seg_index": 1
         }
       ]
     },
@@ -1070,7 +1111,32 @@
             "tirutz": 0.519,
             "avodah": 0.4022
           },
-          "resolves_step_id": "p1-m3"
+          "resolves_step_id": "p1-m3",
+          "linked_parallel_ids": [
+            "par-vayeshev-5673-04-02",
+            "par-vayeshev-5673-04-03"
+          ],
+          "linked_citation_ids": [
+            "cit-vayeshev-5673-01-s18-02",
+            "cit-vayeshev-5673-01-s18-01",
+            "cit-vag-vayeshev-5673-04-03-071",
+            "cit-vayeshev-5673-01-s18-03",
+            "cit-vayeshev-5673-01-s18-04",
+            "cit-vayeshev-5673-01-s18-05",
+            "cit-vayeshev-5673-01-s18-07"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5673-04-s03-498"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayeshev-5673-04-s03-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: שעבוד מלכיות כהגעלה מכשיר הלב לקבלת ליבון אש התורה",
+          "target_seg_index": 2
         }
       ]
     }
@@ -1785,7 +1851,8 @@
           384
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וְהָרוֹפֵא עוֹשֶׂה פִּסְחוֹ, וְרוֹאֶה אֲנִי שֶׁהַדְּבָרִים קַל וָחוֹמֶר"
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s17-06",
@@ -2360,7 +2427,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Purim_3.1-6",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Purim_3.1-6",
-      "guiding_question_he": "כיצד משל העלוקה המוצצת את הדם הרע שבמאמר פורים מאיר את תפקיד שעבוד מלכיות כהגעלה בנפש האדם?"
+      "guiding_question_he": "כיצד משל העלוקה המוצצת את הדם הרע שבמאמר פורים מאיר את תפקיד שעבוד מלכיות כהגעלה בנפש האדם?",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "internal_cross_parsha",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5673-04-02",
@@ -2396,7 +2470,13 @@
       "source_license_url": "https://www.sefaria.org/Kli_Yakar_on_Genesis_15.8.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Kli_Yakar_on_Genesis_15.8.1",
-      "guiding_question_he": "כיצד יישוב השם משמואל בדבר שיעור חטאו של אברהם והתועלת שבגלות משיב על תמיהת הכלי יקר בפרשת בין הבתרים?"
+      "guiding_question_he": "כיצד יישוב השם משמואל בדבר שיעור חטאו של אברהם והתועלת שבגלות משיב על תמיהת הכלי יקר בפרשת בין הבתרים?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5673-04-03",
@@ -2432,7 +2512,13 @@
       "source_license_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis_15.13.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis_15.13.2",
-      "one_line_note_he": "פירוש האור החיים לכפל ידוע תדע לאור הגדרת חז\"ל את אמירת במה אדע כדבר קל."
+      "one_line_note_he": "פירוש האור החיים לכפל ידוע תדע לאור הגדרת חז\"ל את אמירת במה אדע כדבר קל.",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -2448,6 +2534,50 @@
           "seg_index": 1
         }
       ]
+    }
+  ],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vayeshev-5673-04-s02-1620",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1620,
+        "char_end": 1624,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 3:16",
+      "target_maamar_id": "vayeshev-5673-04",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.3.16-18",
+      "target_excerpt_he": "וישלחהו מעמק חברון פירש\"י מעצה עמוקה של אותו צדיק הקבור בחברון לקיים מה שנאמר לאברהם בין הבתרים כי גר יהי' זרעך, ויש להבין לשון עצה העמוקה שבפשטות הי' זה עונש על מה שאמר במה אדע, ולשון",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון",
+      "target_summary_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון"
+    },
+    {
+      "self_ref_id": "sref-knal-vayeshev-5673-04-s03-498",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 498,
+        "char_end": 502,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 3:17",
+      "target_maamar_id": "vayeshev-5673-04",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.3.16-18",
+      "target_excerpt_he": "והנה לעומת שתי אלה תורה ובהמ\"ק הוא גיהנם ושעבוד מלכיות, גיהנם הוא אש שורף את חלקי הרע שבנפש, ושיעבוד מלכיות היינו כי כחות הרעות שבשיעבוד מלכיות מושכות לכל רע ובלבול וטירוף הדעת, ואויר",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.8,
+      "target_step_he": "שעבוד מלכיות כהגעלה מכשיר הלב לקבלת ליבון אש התורה",
+      "target_summary_he": "שעבוד מלכיות כהגעלה מכשיר הלב לקבלת ליבון אש התורה"
     }
   ]
 }

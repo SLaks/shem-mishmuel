@@ -430,7 +430,15 @@
             "yesod": 0.0905,
             "tirutz": 0.0287,
             "avodah": 0.0206
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5681-08-02"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5681-08-s02-01",
+            "cit-chanukah-5681-08-s02-02",
+            "cit-chanukah-5681-08-s02-03"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -494,7 +502,12 @@
             "tirutz": 0.1417,
             "avodah": 0.0263
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5681-08-s02-04",
+            "cit-chanukah-5681-08-s02-05",
+            "cit-chanukah-5681-08-s02-06"
+          ]
         },
         {
           "step_id": "p2-m4",
@@ -526,7 +539,11 @@
             "tirutz": 0.3169,
             "avodah": 0.0388
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5681-08-s02-09",
+            "cit-chanukah-5681-08-s02-11"
+          ]
         },
         {
           "step_id": "p2-m5",
@@ -552,7 +569,7 @@
           },
           "role_marginals": {
             "opening": 0.0008,
-            "kushya": 0.0153,
+            "kushya": 0.0152,
             "mashal": 0.0193,
             "yesod": 0.103,
             "tirutz": 0.7329,
@@ -743,9 +760,27 @@
             "kushya": 0.0285,
             "mashal": 0.0233,
             "yesod": 0.038,
-            "tirutz": 0.3546,
-            "avodah": 0.5525
-          }
+            "tirutz": 0.3545,
+            "avodah": 0.5526
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5681-08-s03-01",
+            "cit-iv-chanukah-5681-08-s03-01",
+            "cit-chanukah-5681-08-s03-02",
+            "cit-chanukah-5681-08-s03-03"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5681-08-s03-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5681-08-s03-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: ביאור לשון עשאום בהעלאת השכל וההלל לבחינת נעשה וקבלת עול שמים",
+          "target_seg_index": 2
         }
       ]
     }
@@ -1444,7 +1479,8 @@
         ]
       ],
       "angle_id": "ang-dcb30f27",
-      "angle_label_he": "הבחנה בין מלכות יהודה שבגלוי לכהונה שבחשאי ובחלוקת המידות"
+      "angle_label_he": "הבחנה בין מלכות יהודה שבגלוי לכהונה שבחשאי ובחלוקת המידות",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-08-s03-02",
@@ -1564,7 +1600,8 @@
       ],
       "apparatus_tier": "makor",
       "angle_id": "ang-27e8e10a",
-      "angle_label_he": "יישוב קושיית הרמב\"ן על מלכות החשמונאים בהיותם מרכבה למלכות"
+      "angle_label_he": "יישוב קושיית הרמב\"ן על מלכות החשמונאים בהיותם מרכבה למלכות",
+      "ellipsis_tail_he": "וְסַפְרָא מִבְּנֵי בְנוֹהִי עַד עָלְמָא עַד דְּיֵיתֵי מְשִׁיחָא דְּדִילֵיהּ הִיא מַלְכוּתָא וְלֵיהּ יִשְׁתַּמְּעוּן"
     }
   ],
   "parallels": [
@@ -1602,7 +1639,13 @@
       "source_license_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_8",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_8",
-      "guiding_question_he": "כיצד שונה קושיית המהרל על עצם תקנת ההלל וההודאה בנס של מצוה מן הקושי הלשוני של השם משמואל על תיבת עשאום?"
+      "guiding_question_he": "כיצד שונה קושיית המהרל על עצם תקנת ההלל וההודאה בנס של מצוה מן הקושי הלשוני של השם משמואל על תיבת עשאום?",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
   "theme_memberships": [
@@ -1615,6 +1658,29 @@
       "theme_id": "kabalat-ol-malchut-shamayim",
       "centrality": "core",
       "distinctive_contribution_he": "עיקר מעלת ישראל מתגלה בקיום המצווה מפאת הציווי עצמו ולא מחמת תועלתה וטעמה"
+    }
+  ],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-chanukah-5681-08-s03-0",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 70:2",
+      "target_maamar_id": "chanukah-5681-08",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.70.1-3",
+      "target_excerpt_he": "ועשאום ימים טובים בהלל והודאה, יש לדקדק בלשון עשאום דמשמע עשי' כמו שכתוב במגילה ועשה אותו יום משתה ושמחה דזהו עשי' בפועל, אבל זה דהתיקון הי' רק לומר בפה הי' לכאורה יותר יוצדק הלשון",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.68,
+      "target_step_he": "ביאור לשון עשאום בהעלאת השכל וההלל לבחינת נעשה וקבלת עול שמים",
+      "target_summary_he": "ביאור לשון עשאום בהעלאת השכל וההלל לבחינת נעשה וקבלת עול שמים"
     }
   ]
 }

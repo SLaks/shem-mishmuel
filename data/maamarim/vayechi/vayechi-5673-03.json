@@ -362,7 +362,24 @@
             "yesod": 0.0336,
             "tirutz": 0.0181,
             "avodah": 0.006
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5673-03-01",
+            "par-pp-vayechi-5673-03-s01-mei-hashiloach-vayigas"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5673-03-03",
+            "cit-vayechi-5673-03-01",
+            "cit-mem-vayechi-5673-03-s01-01",
+            "cit-mem-vayechi-5673-03-s01-02",
+            "cit-cue-vayechi-5673-03-s01-081",
+            "cit-vayechi-5673-03-08",
+            "cit-mem-vayechi-5673-03-s01-03",
+            "cit-cue-vayechi-5673-03-s01-082"
+          ],
+          "sugya_dossier_ids": [
+            "dos-57de2f1e9a"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -400,7 +417,12 @@
               180
             ],
             "checksum_3cons": "למה"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5673-03-s01-084",
+            "cit-cue-vayechi-5673-03-s01-085",
+            "cit-mem-vayechi-5673-03-s01-04"
+          ]
         }
       ]
     },
@@ -622,7 +644,16 @@
             "tirutz": 0.4528,
             "avodah": 0.0035
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-vayechi-5673-03-02"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5673-03-s02-02",
+            "cit-cue-vayechi-5673-03-s02-086",
+            "cit-vayechi-5673-03-02",
+            "cit-cue-vayechi-5673-03-s02-087"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -654,7 +685,11 @@
             "tirutz": 0.6673,
             "avodah": 0.0231
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5673-03-s02-01",
+            "cit-cue-vayechi-5673-03-s02-088"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -686,7 +721,32 @@
             "tirutz": 0.8354,
             "avodah": 0.0922
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vag-vayechi-5673-03-02-013",
+            "cit-mem-vayechi-5673-03-s02-03"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5673-03-s02-1480"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5673-03-s02-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "מפורסם (דעת)",
+          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
+          "root_ref": "Tanya, Likutei Amarim 3",
+          "root_display_he": "תניא ליקוטי אמרים פרק ג",
+          "musag_id": "daat"
+        },
+        {
+          "note_id": "bn-vayechi-5673-03-s02-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: פתיחת הקושיא במדרש והבחנה בין מעלת גדעון לביטול יהושע",
+          "target_seg_index": 1
         }
       ]
     }
@@ -1165,7 +1225,8 @@
       ],
       "angle_id": "ang-8bed0b5c",
       "angle_label_he": "הקבלת מנשה ואפרים לשמור וזכור וטעם הקדמת אפרים בקידוש",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "אֶת־כׇּל־עֲמָלִ֔י וְאֵ֖ת כׇּל־בֵּ֥ית אָבִֽי׃"
     },
     {
       "citation_id": "cit-cue-vayechi-5673-03-s01-082",
@@ -1224,7 +1285,8 @@
       ],
       "apparatus_tier": "makor",
       "angle_id": "ang-329afdd2",
-      "angle_label_he": "פתיחת הקושיא במדרש והבחנה בין מעלת גדעון לביטול יהושע"
+      "angle_label_he": "פתיחת הקושיא במדרש והבחנה בין מעלת גדעון לביטול יהושע",
+      "ellipsis_tail_he": "אֱלֹהִים אֶת כָּל עֲמָלִי, וּלְהַלָּן הוּא אוֹמֵר (משלי טז, כו): נֶפֶשׁ עָמֵל עָמְלָה לּוֹ"
     },
     {
       "citation_id": "cit-cue-vayechi-5673-03-s01-084",
@@ -1952,7 +2014,16 @@
         "Genesis 48:19"
       ],
       "guiding_question_he": "כיצד מחזקת הקושיא בשם משמואל משנת תרע״ה את ההבחנה בין נבואת יוסף לידע יעקב?",
-      "target_maamar_id": "vayechi-5675-02"
+      "target_maamar_id": "vayechi-5675-02",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "wwi_refugee_lodz",
+      "canonical_source_ref": "Bereshit Rabbah 97:4",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-57de2f1e9a"
     },
     {
       "parallel_id": "par-vayechi-5673-03-02",
@@ -1992,7 +2063,60 @@
       "shared_anchors": [
         "Bereshit Rabbah 85"
       ],
-      "one_line_note_he": "בצדקת הצדיק מבואר ענין המלאך הממונה במעשה יהודה להורות שגם דבר הטבע כשמכוון לרצון קונו יש בו מצוה"
+      "one_line_note_he": "בצדקת הצדיק מבואר ענין המלאך הממונה במעשה יהודה להורות שגם דבר הטבע כשמכוון לרצון קונו יש בו מצוה",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Bereshit Rabbah 85",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-vayechi-5673-03-s01-mei-hashiloach-vayigas",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "במדרש וימאן אביו ויאמר ידעתי",
+      "target_work": {
+        "sefer_he": "מי השילוח",
+        "author_he": "רבי מרדכי יוסף ליינר מאיזביצא",
+        "intellectual_stream": "izhbitz_radzin_lublin",
+        "stream_label_he": "איזביצא–ראדזין–לובלין",
+        "reliability": "primary",
+        "court_id": "izbica"
+      },
+      "display_ref_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה",
+      "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+      "sefaria_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
+      "relationship_type": "dialectical_contrast",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "פלוגתא רעיונית בבית המדרש הפולני: בעוד מי השילוח מעמיד את יהודה על פריצת הגדר החיצוני מתוך בטחון מוחלט בעומק רצון ה׳, השם משמואל מדגיש שהחיבור השלם בין יהודה ליוסף נעשה דווקא בתוך גדרי ההלכה והעבודה המסודרת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5673-03-s01-mei-hashiloach-vayigas",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב."
+      },
+      "guiding_question_he": "במה נבדלת תפיסת השם משמואל ביחס שבין יהודה ליוסף מדרכו הרדיקלית של בעל מי השילוח מאיזביצא?",
+      "one_line_note_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
+      "shared_kushya_he": "מהו שורש המחלוקת והחיבור שבין מדת יהודה למדת יוסף בהתגלות הגאולה?",
+      "divergent_terutz_he": "מי השילוח מעמיד את יהודה מעבר לגדר ההלכה הגלוי, ואילו השם משמואל מחבר את התעוררות הלב של יהודה לתוך המסגרת ההלכתית של יוסף.",
+      "disputed_phrase_he": "ויגש אליו יהודה",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-57de2f1e9a"
     }
   ],
   "theme_memberships": [
@@ -2000,6 +2124,61 @@
       "theme_id": "efrayim-umenasheh",
       "centrality": "flagship",
       "distinctive_contribution_he": "מעלת הביטול העצמי של יהושע לעומת כח עצמי"
+    }
+  ],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vayechi-5673-03-s02-1480",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1480,
+        "char_end": 1484,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 3:14",
+      "target_maamar_id": "vayechi-5673-03",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.3.14-15",
+      "target_excerpt_he": "במדרש וימאן אביו ויאמר ידעתי בני ידעתי, ידעתי מעשה ראובן ובלהה מעשה יהודה ותמר מה דברים שלא נתגלה לך נתגלה לי דברים שנתגלה לך על אחת כמה וכמה, ויש להתבונן מה ענין היקש ידיעות אלו כאלו",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.65,
+      "target_step_he": "פתיחת הקושיא במדרש והבחנה בין מעלת גדעון לביטול יהושע",
+      "target_summary_he": "פתיחת הקושיא במדרש והבחנה בין מעלת גדעון לביטול יהושע"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayechi-5673-03-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "במדרש וימאן אביו ויאמר ידעתי",
+      "title_he": "פתיחת הקושיא במדרש והבחנה בין מעלת גדעון לביטול יהושע",
+      "synthesis_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה: פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב. · שם משמואל, ויחי תרע\"ה: בשם משמואל ויחי תרע״ה חוזר אל קושיית המדרש על כפל ידעתי והיקש מעשה ראובן ויהודה אל מעלת גדעון",
+      "steps": [
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה",
+          "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+          "source_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
+          "excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
+          "note_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב."
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, ויחי תרע\"ה",
+          "sefaria_ref": "Shem MiShmuel, Vayechi 5:12",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayechi_5.12",
+          "excerpt_he": "וַיְמָאֵן אָבִיו וַיֹּאמֶר יָדַעְתִּי בְנִי יָדַעְתִּי וגו' בַּמִּדְרָשׁ יָדַעְתִּי מַעֲשֵׂה רְאוּבֵן וּבִלְהָה מַעֲשֵׂה יְהוּדָה וְתָמָר מַה דְּבָרִים",
+          "note_he": "בשם משמואל ויחי תרע״ה חוזר אל קושיית המדרש על כפל ידעתי והיקש מעשה ראובן ויהודה אל מעלת גדעון ויהושע."
+        }
+      ],
+      "sugya_dossier_id": "dos-57de2f1e9a",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת ויחי תרע\"ה אות א׳"
     }
   ]
 }

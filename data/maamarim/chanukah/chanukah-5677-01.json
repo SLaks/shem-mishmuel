@@ -315,13 +315,20 @@
             "checksum_3cons": "בשא"
           },
           "role_marginals": {
-            "opening": 0.4939,
+            "opening": 0.4937,
             "kushya": 0.1903,
             "mashal": 0.0367,
-            "yesod": 0.2197,
+            "yesod": 0.2198,
             "tirutz": 0.0407,
             "avodah": 0.0188
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5677-01-03"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5677-01-s02-01",
+            "cit-chanukah-5677-01-s02-02"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -346,13 +353,16 @@
             "checksum_3cons": "נרא"
           },
           "role_marginals": {
-            "opening": 0.0221,
-            "kushya": 0.8127,
-            "mashal": 0.0196,
-            "yesod": 0.1232,
+            "opening": 0.0222,
+            "kushya": 0.8119,
+            "mashal": 0.0197,
+            "yesod": 0.1237,
             "tirutz": 0.0167,
             "avodah": 0.0058
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vag-chanukah-5677-01-02-028"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -380,11 +390,17 @@
             "opening": 0.0086,
             "kushya": 0.2231,
             "mashal": 0.0846,
-            "yesod": 0.6358,
-            "tirutz": 0.04,
+            "yesod": 0.6357,
+            "tirutz": 0.0401,
             "avodah": 0.0079
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5677-01-s02-03"
+          ],
+          "linked_self_ref_ids": [
+            "sref-chanukah-5677-01-s02-det01"
+          ]
         },
         {
           "step_id": "p2-m4",
@@ -416,7 +432,11 @@
             "tirutz": 0.0611,
             "avodah": 0.0205
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5677-01-s02-05",
+            "cit-chanukah-5677-01-s02-04"
+          ]
         },
         {
           "step_id": "p2-m5",
@@ -455,7 +475,32 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5677-01-s02-06",
+            "cit-chanukah-5677-01-s02-07",
+            "cit-vag-chanukah-5677-01-02-029"
+          ],
+          "linked_self_ref_ids": [
+            "sref-chanukah-5677-01-s02-det02"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5677-01-s02-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
+        },
+        {
+          "note_id": "bn-chanukah-5677-01-s02-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שני ענינים",
+          "explanation_he": "סימון המבנה בקטע זה: שני טעמים בנר חנוכה כלי לאהבת השם או המשכת שכל התורה."
         }
       ]
     },
@@ -695,7 +740,14 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5677-01-s03-02",
+            "cit-chanukah-5677-01-s03-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5677-01-s03-489"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -734,7 +786,19 @@
             ],
             "checksum_3cons": "ויל"
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5677-01-s03-03"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5677-01-s03-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: שני טעמים בנר חנוכה כלי לאהבת השם או המשכת שכל התורה",
+          "target_seg_index": 2
         }
       ]
     },
@@ -889,10 +953,13 @@
             "kushya": 0.0372,
             "mashal": 0.1374,
             "yesod": 0.1667,
-            "tirutz": 0.6078,
+            "tirutz": 0.6077,
             "avodah": 0.0458
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5677-01-s04-0"
+          ]
         },
         {
           "step_id": "p4-m2",
@@ -931,6 +998,15 @@
             ],
             "checksum_3cons": "למה"
           }
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5677-01-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: היסוד למחלוקת אם האדם עושה עצמו כלי או ממשיך אור",
+          "target_seg_index": 3
         }
       ]
     },
@@ -1083,7 +1159,11 @@
             "tirutz": 0.6216,
             "avodah": 0.0216
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5677-01-s05-01",
+            "cit-cue-chanukah-5677-01-s05-040"
+          ]
         },
         {
           "step_id": "p5-m2",
@@ -1122,7 +1202,19 @@
             ],
             "checksum_3cons": "למה"
           },
-          "resolves_step_id": "p4-m2"
+          "resolves_step_id": "p4-m2",
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5677-01-s05-497"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5677-01-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: שני טעמים בנר חנוכה כלי לאהבת השם או המשכת שכל התורה",
+          "target_seg_index": 2
         }
       ]
     },
@@ -1258,7 +1350,12 @@
             "tirutz": 0.7208,
             "avodah": 0.1481
           },
-          "resolves_step_id": "p4-m2"
+          "resolves_step_id": "p4-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5677-01-s06-01",
+            "cit-chanukah-5677-01-s06-02",
+            "cit-chanukah-5677-01-s06-03"
+          ]
         }
       ]
     },
@@ -1366,7 +1463,22 @@
             "tirutz": 0.4943,
             "avodah": 0.4246
           },
-          "resolves_step_id": "p4-m2"
+          "resolves_step_id": "p4-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5677-01-s07-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5677-01-s07-251"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5677-01-s07-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: שני טעמים בנר חנוכה כלי לאהבת השם או המשכת שכל התורה",
+          "target_seg_index": 2
         }
       ]
     }
@@ -2490,7 +2602,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_6",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_6",
-      "guiding_question_he": "באיזה אופן שונה יישוב ההשוואה לפרי החג בחנוכה תרע\"ב מן הביאור הפסיכולוגי של טבע האהבה והחכמה שבמאמרנו?"
+      "guiding_question_he": "באיזה אופן שונה יישוב ההשוואה לפרי החג בחנוכה תרע\"ב מן הביאור הפסיכולוגי של טבע האהבה והחכמה שבמאמרנו?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
   "theme_memberships": [
@@ -2563,6 +2682,90 @@
       "confidence": 0.85,
       "target_maamar_id": "chanukah-5676-02",
       "target_seg_index": 4
+    },
+    {
+      "self_ref_id": "sref-knal-chanukah-5677-01-s03-489",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 489,
+        "char_end": 493,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 35:2",
+      "target_maamar_id": "chanukah-5677-01",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.35",
+      "target_excerpt_he": "בש\"א יום ראשון מדליק שמונה מכאן ואילך פוחת והולך, ובה\"א יום ראשון מדליק אחת מכאן ואילך מוסיף והולך וכו', טעמא דב\"ש כנגד פרי החג וטעמא דב\"ה דמעלין בקודש ואין מורידין, נראה לפרש דהנה יש",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "שני טעמים בנר חנוכה כלי לאהבת השם או המשכת שכל התורה",
+      "target_summary_he": "שני טעמים בנר חנוכה כלי לאהבת השם או המשכת שכל התורה"
+    },
+    {
+      "self_ref_id": "sref-knal-chanukah-5677-01-s04-0",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 35:3",
+      "target_maamar_id": "chanukah-5677-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.35",
+      "target_excerpt_he": "ויש לומר דבזה איפלגו ב\"ש וב\"ה עפ\"י מה שהגיד כ\"ק אבי אדומו\"ר זצללה\"ה שמדת ב\"ש גבוה מאד ע\"כ סברו הקדש טעות הוי הקדש, שלהתרוממות מדתם אין בכח האדם לעורר שמה בכוונתו ע\"כ אחת היא אי כוון או",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "היסוד למחלוקת אם האדם עושה עצמו כלי או ממשיך אור",
+      "target_summary_he": "היסוד למחלוקת אם האדם עושה עצמו כלי או ממשיך אור"
+    },
+    {
+      "self_ref_id": "sref-knal-chanukah-5677-01-s05-497",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 497,
+        "char_end": 501,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 35:2",
+      "target_maamar_id": "chanukah-5677-01",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.35",
+      "target_excerpt_he": "בש\"א יום ראשון מדליק שמונה מכאן ואילך פוחת והולך, ובה\"א יום ראשון מדליק אחת מכאן ואילך מוסיף והולך וכו', טעמא דב\"ש כנגד פרי החג וטעמא דב\"ה דמעלין בקודש ואין מורידין, נראה לפרש דהנה יש",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "שני טעמים בנר חנוכה כלי לאהבת השם או המשכת שכל התורה",
+      "target_summary_he": "שני טעמים בנר חנוכה כלי לאהבת השם או המשכת שכל התורה"
+    },
+    {
+      "self_ref_id": "sref-knal-chanukah-5677-01-s07-251",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 251,
+        "char_end": 255,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 35:2",
+      "target_maamar_id": "chanukah-5677-01",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.35",
+      "target_excerpt_he": "בש\"א יום ראשון מדליק שמונה מכאן ואילך פוחת והולך, ובה\"א יום ראשון מדליק אחת מכאן ואילך מוסיף והולך וכו', טעמא דב\"ש כנגד פרי החג וטעמא דב\"ה דמעלין בקודש ואין מורידין, נראה לפרש דהנה יש",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "שני טעמים בנר חנוכה כלי לאהבת השם או המשכת שכל התורה",
+      "target_summary_he": "שני טעמים בנר חנוכה כלי לאהבת השם או המשכת שכל התורה"
     }
   ]
 }

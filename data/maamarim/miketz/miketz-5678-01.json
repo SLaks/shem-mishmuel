@@ -193,7 +193,25 @@
             "yesod": 0.0315,
             "tirutz": 0.0167,
             "avodah": 0.0058
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5678-01-02",
+            "par-miketz-5678-01-03",
+            "par-pp-miketz-5678-01-s02-ohr-hachaim-miketz-40"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5678-01-05",
+            "cit-miketz-5678-01-11",
+            "cit-cue-miketz-5678-01-s02-205",
+            "cit-vag-miketz-5678-01-02-055",
+            "cit-mem-miketz-5678-01-s02-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-miketz-5678-01-s02-306"
+          ],
+          "sugya_dossier_ids": [
+            "dos-51ff974f83"
+          ]
         }
       ]
     },
@@ -289,7 +307,13 @@
             "yesod": 0.0263,
             "tirutz": 0.0119,
             "avodah": 0.0021
-          }
+          },
+          "linked_citation_ids": [
+            "cit-miketz-5678-01-07",
+            "cit-mem-miketz-5678-01-s03-01",
+            "cit-miketz-5678-01-13",
+            "cit-mem-miketz-5678-01-s03-02"
+          ]
         }
       ]
     },
@@ -538,7 +562,11 @@
             ],
             "checksum_3cons": "דהנ"
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-miketz-5678-01-16",
+            "cit-cue-miketz-5678-01-s04-206"
+          ]
         },
         {
           "step_id": "p4-m2",
@@ -570,7 +598,33 @@
             "tirutz": 0.1395,
             "avodah": 0.0315
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-miketz-5678-01-18",
+            "cit-mem-miketz-5678-01-s04-01",
+            "cit-miketz-5678-01-08",
+            "cit-mem-miketz-5678-01-s04-02"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5678-01-s04-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (קליפה)",
+          "explanation_he": "שכבה חיצונית המסתירה את האור האלוקי או מעכבת את גילויו; יש קליפות טמאות גמורות ויש 'קליפת נוגה' הניתנת לזיכוך והעלאה.",
+          "root_ref": "Tanya, Likutei Amarim 6",
+          "root_display_he": "תניא ליקוטי אמרים פרק ו",
+          "musag_id": "kelipah"
+        },
+        {
+          "note_id": "bn-miketz-5678-01-s04-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
         }
       ]
     },
@@ -793,7 +847,19 @@
             "tirutz": 0.0968,
             "avodah": 0.0298
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_parallel_ids": [
+            "par-pp-miketz-5678-01-s05-imrei-emet-tzafnat-pan"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5678-01-23",
+            "cit-miketz-5678-01-02",
+            "cit-miketz-5678-01-22",
+            "cit-mem-miketz-5678-01-s05-01"
+          ],
+          "sugya_dossier_ids": [
+            "dos-d8c1531ff6"
+          ]
         },
         {
           "step_id": "p5-m2",
@@ -831,7 +897,33 @@
               200
             ],
             "checksum_3cons": "כמש"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-miketz-5678-01-s05-03",
+            "cit-miketz-5678-01-24",
+            "cit-mem-miketz-5678-01-s05-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5678-01-s05-1421"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5678-01-s05-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
+        },
+        {
+          "note_id": "bn-miketz-5678-01-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: ביאור קליפת הגיאות שבעשו והצורך להוציא ממנו את ניצוצות הקדושה",
+          "target_seg_index": 4
         }
       ]
     },
@@ -938,10 +1030,28 @@
             "opening": 0.0044,
             "kushya": 0.6529,
             "mashal": 0.0565,
-            "yesod": 0.2069,
+            "yesod": 0.2068,
             "tirutz": 0.0491,
             "avodah": 0.0303
-          }
+          },
+          "linked_citation_ids": [
+            "cit-iv-miketz-5678-01-s06-01",
+            "cit-miketz-5678-01-28",
+            "cit-cue-miketz-5678-01-s06-208",
+            "cit-mem-miketz-5678-01-s06-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5678-01-s06-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5678-01-s06-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת",
+          "target_seg_index": 5
         }
       ]
     },
@@ -1054,7 +1164,25 @@
             "tirutz": 0.0969,
             "avodah": 0.0211
           },
-          "resolves_step_id": "p6-m1"
+          "resolves_step_id": "p6-m1",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5678-01-s07-01",
+            "cit-miketz-5678-01-32"
+          ],
+          "linked_self_ref_ids": [
+            "sref-miketz-5678-01-s07-det04"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5678-01-s07-sym-1",
+          "kind": "sefirotic_symbol",
+          "anchor_he": "צדיק יסוד עולם",
+          "explanation_he": "מדת היסוד (בחינת יוסף הצדיק) המקשרת בין המדות העליונות לכנסת ישראל וממשיכה שפע וברכה.",
+          "root_ref": "Zohar 1:180a",
+          "root_display_he": "זוהר ח״א ק״פ ע״א",
+          "musag_id": "yesod"
         }
       ]
     },
@@ -1280,7 +1408,45 @@
             "yesod": 0.36,
             "tirutz": 0.0886,
             "avodah": 0.029
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vag-miketz-5678-01-08-026",
+            "cit-mem-miketz-5678-01-s08-01",
+            "cit-mem-miketz-5678-01-s08-02",
+            "cit-mem-miketz-5678-01-s08-03",
+            "cit-mem-miketz-5678-01-s08-04",
+            "cit-mem-miketz-5678-01-s08-05"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5678-01-s08-725"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5678-01-s08-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כנודע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
+        },
+        {
+          "note_id": "bn-miketz-5678-01-s08-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כנודע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
+        },
+        {
+          "note_id": "bn-miketz-5678-01-s08-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: ביאור קליפת הגיאות שבעשו והצורך להוציא ממנו את ניצוצות הקדושה",
+          "target_seg_index": 4
         }
       ]
     },
@@ -1358,7 +1524,22 @@
             ],
             "checksum_3cons": "ויל"
           },
-          "resolves_step_id": "p8-m1"
+          "resolves_step_id": "p8-m1",
+          "linked_citation_ids": [
+            "cit-miketz-5678-01-09",
+            "cit-miketz-5678-01-38"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5678-01-s09-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
         }
       ]
     },
@@ -1444,10 +1625,26 @@
             "kushya": 0.0484,
             "mashal": 0.0926,
             "yesod": 0.4348,
-            "tirutz": 0.3899,
+            "tirutz": 0.39,
             "avodah": 0.0311
           },
-          "resolves_step_id": "p8-m1"
+          "resolves_step_id": "p8-m1",
+          "linked_citation_ids": [
+            "cit-vag-miketz-5678-01-10-027",
+            "cit-cue-miketz-5678-01-s10-210"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5678-01-s10-229"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5678-01-s10-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת",
+          "target_seg_index": 5
         }
       ]
     },
@@ -1546,7 +1743,43 @@
             "tirutz": 0.4253,
             "avodah": 0.1209
           },
-          "resolves_step_id": "p8-m1"
+          "resolves_step_id": "p8-m1",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5678-01-s11-02",
+            "cit-mem-miketz-5678-01-s11-01",
+            "cit-miketz-5678-01-44",
+            "cit-mem-miketz-5678-01-s11-03"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5678-01-s11-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5678-01-s11-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "דידוע (קליפה)",
+          "explanation_he": "שכבה חיצונית המסתירה את האור האלוקי או מעכבת את גילויו; יש קליפות טמאות גמורות ויש 'קליפת נוגה' הניתנת לזיכוך והעלאה.",
+          "root_ref": "Tanya, Likutei Amarim 6",
+          "root_display_he": "תניא ליקוטי אמרים פרק ו",
+          "musag_id": "kelipah"
+        },
+        {
+          "note_id": "bn-miketz-5678-01-s11-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "דידוע (כוונה)",
+          "explanation_he": "כיוון הלב והדעת במצוה או בתפילה אל תכליתה האמיתית — עמידה נוכחת לפני ה׳ ולא עשייה מכנית.",
+          "root_ref": "Rosh Hashanah 28a",
+          "root_display_he": "ראש השנה כח ע״א",
+          "musag_id": "kavanah"
+        },
+        {
+          "note_id": "bn-miketz-5678-01-s11-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת",
+          "target_seg_index": 5
         }
       ]
     },
@@ -1707,7 +1940,15 @@
             "tirutz": 0.4047,
             "avodah": 0.1004
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-iv-miketz-5678-01-s12-01",
+            "cit-cue-miketz-5678-01-s12-211"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5678-01-s12-0",
+            "sref-miketz-5678-01-s12-314"
+          ]
         },
         {
           "step_id": "p12-m2",
@@ -1745,7 +1986,21 @@
               57
             ],
             "checksum_3cons": "למה"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-miketz-5678-01-s12-02",
+            "cit-miketz-5678-01-48",
+            "cit-cue-miketz-5678-01-s12-212"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5678-01-s12-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות י״א: חלוקת תפקידי משיח בן יוסף ומשיח בן דוד בבירור האומות",
+          "target_seg_index": 11
         }
       ]
     },
@@ -1840,7 +2095,23 @@
             "tirutz": 0.2973,
             "avodah": 0.0335
           },
-          "resolves_step_id": "p12-m2"
+          "resolves_step_id": "p12-m2",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5678-01-s13-02",
+            "cit-mem-miketz-5678-01-s13-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5678-01-s13-420"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5678-01-s13-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ח׳: הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה",
+          "target_seg_index": 8
         }
       ]
     },
@@ -1965,7 +2236,24 @@
             "tirutz": 0.6806,
             "avodah": 0.0262
           },
-          "resolves_step_id": "p12-m2"
+          "resolves_step_id": "p12-m2",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5678-01-s14-01",
+            "cit-miketz-5678-01-52"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5678-01-s14-425",
+            "sref-miketz-5678-01-s14-317"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5678-01-s14-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: ביאור קליפת הגיאות שבעשו והצורך להוציא ממנו את ניצוצות הקדושה",
+          "target_seg_index": 4
         }
       ]
     },
@@ -2039,7 +2327,10 @@
             "tirutz": 0.3162,
             "avodah": 0.064
           },
-          "resolves_step_id": "p8-m1"
+          "resolves_step_id": "p8-m1",
+          "linked_citation_ids": [
+            "cit-cue-miketz-5678-01-s15-213"
+          ]
         },
         {
           "step_id": "p15-m2",
@@ -2071,7 +2362,10 @@
             "tirutz": 0.4516,
             "avodah": 0.118
           },
-          "resolves_step_id": "p8-m1"
+          "resolves_step_id": "p8-m1",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5678-01-s15-01"
+          ]
         }
       ]
     },
@@ -2354,7 +2648,53 @@
             "tirutz": 0.7952,
             "avodah": 0.0474
           },
-          "resolves_step_id": "p8-m1"
+          "resolves_step_id": "p8-m1",
+          "linked_citation_ids": [
+            "cit-miketz-5678-01-04",
+            "cit-iv-miketz-5678-01-s16-02",
+            "cit-miketz-5678-01-60",
+            "cit-cue-miketz-5678-01-s16-214",
+            "cit-mem-miketz-5678-01-s16-01",
+            "cit-mem-miketz-5678-01-s16-03",
+            "cit-mem-miketz-5678-01-s16-05",
+            "cit-cue-miketz-5678-01-s16-215",
+            "cit-iv-miketz-5678-01-s16-03",
+            "cit-cue-miketz-5678-01-s16-216",
+            "cit-miketz-5678-01-62",
+            "cit-miketz-5678-01-63",
+            "cit-mem-miketz-5678-01-s16-02",
+            "cit-mem-miketz-5678-01-s16-04",
+            "cit-mem-miketz-5678-01-s16-06"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5678-01-s16-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וכידוע (קליפה)",
+          "explanation_he": "שכבה חיצונית המסתירה את האור האלוקי או מעכבת את גילויו; יש קליפות טמאות גמורות ויש 'קליפת נוגה' הניתנת לזיכוך והעלאה.",
+          "root_ref": "Tanya, Likutei Amarim 6",
+          "root_display_he": "תניא ליקוטי אמרים פרק ו",
+          "musag_id": "kelipah"
+        },
+        {
+          "note_id": "bn-miketz-5678-01-s16-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וכידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
+        },
+        {
+          "note_id": "bn-miketz-5678-01-s16-mus-3",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וכידוע (כוונה)",
+          "explanation_he": "כיוון הלב והדעת במצוה או בתפילה אל תכליתה האמיתית — עמידה נוכחת לפני ה׳ ולא עשייה מכנית.",
+          "root_ref": "Rosh Hashanah 28a",
+          "root_display_he": "ראש השנה כח ע״א",
+          "musag_id": "kavanah"
         }
       ]
     },
@@ -2548,7 +2888,10 @@
             "tirutz": 0.8171,
             "avodah": 0.063
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-miketz-5678-01-66"
+          ]
         },
         {
           "step_id": "p17-m2",
@@ -2580,7 +2923,23 @@
             "tirutz": 0.7994,
             "avodah": 0.0997
           },
-          "resolves_step_id": "p8-m1"
+          "resolves_step_id": "p8-m1",
+          "linked_citation_ids": [
+            "cit-mem-miketz-5678-01-s17-01",
+            "cit-cue-miketz-5678-01-s17-217"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5678-01-s17-1186"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5678-01-s17-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: ביאור קליפת הגיאות שבעשו והצורך להוציא ממנו את ניצוצות הקדושה",
+          "target_seg_index": 4
         }
       ]
     },
@@ -2685,7 +3044,15 @@
             "tirutz": 0.8549,
             "avodah": 0.0807
           },
-          "resolves_step_id": "p8-m1"
+          "resolves_step_id": "p8-m1",
+          "linked_parallel_ids": [
+            "par-miketz-5678-01-01"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-miketz-5678-01-s18-01",
+            "cit-mem-miketz-5678-01-s18-02",
+            "cit-cue-miketz-5678-01-s18-218"
+          ]
         }
       ]
     },
@@ -2759,7 +3126,10 @@
             "yesod": 0.0723,
             "tirutz": 0.2656,
             "avodah": 0.4881
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vag-miketz-5678-01-19-030"
+          ]
         }
       ]
     }
@@ -3419,7 +3789,8 @@
         ]
       ],
       "angle_id": "ang-9fb33eca",
-      "angle_label_he": "שאלת הצורך בלהבת יוסף להכנעת עשו מעבר לאש של יעקב"
+      "angle_label_he": "שאלת הצורך בלהבת יוסף להכנעת עשו מעבר לאש של יעקב",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5678-01-16",
@@ -3681,7 +4052,8 @@
       ],
       "angle_id": "ang-545d64f0",
       "angle_label_he": "הגבלת מלכות אדום החסרת צורה רק מצד חובת החזרת המלכות",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "מִשָּׁ֥ם אוֹרִֽידְךָ֖ נְאֻם־יְהֹוָֽה׃"
     },
     {
       "citation_id": "cit-miketz-5678-01-08",
@@ -4586,7 +4958,8 @@
           113
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "בא להודיע כי כוונת השם יתברך וחפצו היתה בחבור זה, ולפיכך נולדו שניהם תאומים שניהם צדיקים שניהם טהורים כדוגמת שמש"
     },
     {
       "citation_id": "cit-vag-miketz-5678-01-08-026",
@@ -6178,7 +6551,8 @@
         }
       ],
       "angle_id": "ang-b75dd378",
-      "angle_label_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה"
+      "angle_label_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5678-01-60",
@@ -6478,7 +6852,8 @@
         ]
       ],
       "angle_id": "ang-1d95f92f",
-      "angle_label_he": "סוד ראיית הצדיק והתנאי להיות כלי ראוי לקבלת הברכה"
+      "angle_label_he": "סוד ראיית הצדיק והתנאי להיות כלי ראוי לקבלת הברכה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5678-01-s16-215",
@@ -6588,7 +6963,8 @@
         ]
       ],
       "angle_id": "ang-6e176b38",
-      "angle_label_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה"
+      "angle_label_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-miketz-5678-01-s16-216",
@@ -6710,7 +7086,8 @@
       ],
       "apparatus_tier": "makor",
       "angle_id": "ang-599d6f7d",
-      "angle_label_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה"
+      "angle_label_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה",
+      "ellipsis_tail_he": "בְּהַאי. וּבַגֶּפֶן שְׁלשָׁה שָׂרִיגִים, אִלֵּין אִינוּן תְּלָתָא דַרְגִּין עִלָאִין, דְּנָפְקֵי מֵהַאי גֶפֶ"
     },
     {
       "citation_id": "cit-miketz-5678-01-63",
@@ -6936,7 +7313,8 @@
           65,
           94
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5678-01-66",
@@ -6993,7 +7371,8 @@
           217
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "כַּאֲשֶׁר֙ יִ֣יטַב לָ֔ךְ וְעָשִֽׂיתָ־נָּ֥א עִמָּדִ֖י חָ֑סֶד וְהִזְכַּרְתַּ֙נִי֙ אֶל־פַּרְעֹ֔ה וְהוֹצֵאתַ֖נִי"
     },
     {
       "citation_id": "cit-mem-miketz-5678-01-s17-01",
@@ -7112,7 +7491,8 @@
           111
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וְאֵין רָאוּי לִגְדֻלָּה: עברי. אֲפִלּוּ לְשׁוֹנֵנוּ אֵינוֹ מַכִּיר: עבד. וְכָתוּב בְּנִמּוּסֵי מִצְרַיִם שֶׁאֵין"
     },
     {
       "citation_id": "cit-mem-miketz-5678-01-s18-01",
@@ -7383,7 +7763,14 @@
         "Zohar, Miketz 1:7",
         "Zohar, Miketz 1:7-8"
       ],
-      "guiding_question_he": "כיצד מתפרשת בקשת יוסף משר המשקים בבית יעקב מתוך מדרגת הבטחון לעומת עבודת בירור הניצוצות?"
+      "guiding_question_he": "כיצד מתפרשת בקשת יוסף משר המשקים בבית יעקב מתוך מדרגת הבטחון לעומת עבודת בירור הניצוצות?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Genesis 41:1",
+      "blueprint_step_ids": [
+        "p18-m1"
+      ]
     },
     {
       "parallel_id": "par-miketz-5678-01-02",
@@ -7425,7 +7812,16 @@
         "Genesis 41:1"
       ],
       "one_line_note_he": "במאמר אחר על פרשת מקץ מבאר המחבר כי שמו של יוסף מורה על איסוף כל הכוחות לשמים והתחדשות תמידית בעבודה",
-      "target_maamar_id": "miketz-5681-01"
+      "target_maamar_id": "miketz-5681-01",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "canonical_source_ref": "Bereshit Rabbah 89:2",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-51ff974f83"
     },
     {
       "parallel_id": "par-miketz-5678-01-03",
@@ -7466,7 +7862,101 @@
         "Genesis 41:1",
         "Proverbs 14:23"
       ],
-      "one_line_note_he": "מקור הדרשה בתנחומא על צערו של יוסף ותוספת שתי שנות המאסר"
+      "one_line_note_he": "מקור הדרשה בתנחומא על צערו של יוסף ותוספת שתי שנות המאסר",
+      "scope": "source",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "chazal_piyyut_midrash",
+      "canonical_source_ref": "Bereshit Rabbah 89:2",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-51ff974f83"
+    },
+    {
+      "parallel_id": "par-pp-miketz-5678-01-s02-ohr-hachaim-miketz-40",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "ויהי מקץ שנתים ימים, במדרש",
+      "target_work": {
+        "sefer_he": "אור החיים",
+        "author_he": "רבי חיים בן עטר",
+        "intellectual_stream": "parshanut_aggadah",
+        "stream_label_he": "פרשנות ואגדה",
+        "reliability": "primary"
+      },
+      "display_ref_he": "אור החיים על בראשית מ׳:י״ד",
+      "sefaria_ref": "Or HaChaim on Genesis 40:14:1",
+      "sefaria_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis.40.14.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "וטעם שנענש יוסף שנתוספו לו שתי שנים, כי טעה בחושבו כי מרצונו ובחירתו של שר המשקים תהיה פקידת יוסף, ולא כן הוא, שאמת כי ה׳ יעשה הדבר על ידו ממילא אבל לא לדעתו ורצונו.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "silent_verbal_source",
+      "stratum": "rishonim_supercommentaries",
+      "scope": "source",
+      "footnote_he": "מקור מילולי שקט ביסוד הפרשייה: אור החיים הקדוש מחלק בין השתדלות שבה האדם תולה את הישועה ברצונו ובחירתו של השליח לבין ידיעה שהגאולה תופיע ממילא מאת ה׳.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-miketz-5678-01-s02-ohr-hachaim-miketz-40",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים."
+      },
+      "guiding_question_he": "מהו החילוק הדק של אור החיים בין ראיית שר המשקים כסיבה ממילא לבין תליית הישועה ברצונו?",
+      "one_line_note_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים.",
+      "canonical_source_ref": "Genesis 41:1",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-51ff974f83"
+    },
+    {
+      "parallel_id": "par-pp-miketz-5678-01-s05-imrei-emet-tzafnat-pan",
+      "tier": "ayen_od",
+      "seg_index": 5,
+      "dibur_hamatchil_he": "והנה בית יעקב אש הוא",
+      "target_work": {
+        "sefer_he": "אמרי אמת",
+        "author_he": "רבי אברהם מרדכי אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק–גור–פשיסחא",
+        "reliability": "downstream_reception",
+        "court_id": "gur"
+      },
+      "display_ref_he": "אמרי אמת, פרשת מקץ–ויגש ד״ה צפנת פענח",
+      "sefaria_ref": "Otzaria:אמרי אמת#142",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "ויקרא פרעה שם יוסף צפנת פענח, דקדק האמרי אמת שלפי פירוש רש״י מפרש הצפונות היה צריך להיקרא פענח צפונות, אלא שמרמז על כחו של יוסף להסתיר את עצמו, וזהו צפנת פענח שהיה מצפין את הנגלה.",
+      "relationship_type": "complementary_angle",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "downstream_reception",
+      "scope": "segment",
+      "footnote_he": "בהמשך לשיטת פשיסחא וסוכטשוב בהסתר הצדיק, מדייק האמרי אמת מסדר התיבות 'צפנת פענח' (ולא 'פענח צפונות') שעיקר כחו של יוסף היה להצפין ולהסתיר גם את מה שגלוי.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-miketz-5678-01-s05-imrei-emet-tzafnat-pan",
+        "blind_scores": {
+          "shared_anchor": 1,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה."
+      },
+      "source_url": "https://github.com/Sivan22/otzaria-library",
+      "one_line_note_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה.",
+      "blueprint_step_ids": [
+        "p5-m1"
+      ],
+      "sugya_dossier_id": "dos-d8c1531ff6"
     }
   ],
   "theme_memberships": [
@@ -7496,6 +7986,48 @@
       "target_seg_index": 2
     },
     {
+      "self_ref_id": "sref-knal-miketz-5678-01-s05-1421",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 1421,
+        "char_end": 1425,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 9:4",
+      "target_maamar_id": "miketz-5678-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.9.1-19",
+      "target_excerpt_he": "ונראה דהנה ידוע שעשו הי' בו נשמות רמות ונשאות, ומ\"מ לא הועילו לו שלא יצא לתרבות רעות, או שיכניסו בו הרהורי תשובה עכ\"פ, והטעם י\"ל עפ\"י דברי הזוה\"ק ח\"ג (רנ\"א:) דיש עננים חשוכין דמכסיין על",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "ביאור קליפת הגיאות שבעשו והצורך להוציא ממנו את ניצוצות הקדושה",
+      "target_summary_he": "ביאור קליפת הגיאות שבעשו והצורך להוציא ממנו את ניצוצות הקדושה"
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5678-01-s06-0",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 9:5",
+      "target_maamar_id": "miketz-5678-01",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.9.1-19",
+      "target_excerpt_he": "והנה בית יעקב אש הוא כענין שכתוב והי' אור ישראל לאש, שהקדושה והאור שבו הי' כאש שורף כל כחות החיצונים הבאים בגבולו, וכענין אמרם ז\"ל סוכה (כ\"ח.) על יונתן בן עוזיאל כל עוף הפורח עליו מיד",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.513,
+      "target_step_he": "הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת",
+      "target_summary_he": "הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת"
+    },
+    {
       "self_ref_id": "sref-miketz-5678-01-s07-det04",
       "seg_index": 7,
       "source_anchor": {
@@ -7512,6 +8044,90 @@
       "confidence": 0.97,
       "target_maamar_id": "vayeshev-5678-01",
       "target_seg_index": 17
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5678-01-s08-725",
+      "seg_index": 8,
+      "source_anchor": {
+        "char_start": 725,
+        "char_end": 729,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 9:4",
+      "target_maamar_id": "miketz-5678-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.9.1-19",
+      "target_excerpt_he": "ונראה דהנה ידוע שעשו הי' בו נשמות רמות ונשאות, ומ\"מ לא הועילו לו שלא יצא לתרבות רעות, או שיכניסו בו הרהורי תשובה עכ\"פ, והטעם י\"ל עפ\"י דברי הזוה\"ק ח\"ג (רנ\"א:) דיש עננים חשוכין דמכסיין על",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "ביאור קליפת הגיאות שבעשו והצורך להוציא ממנו את ניצוצות הקדושה",
+      "target_summary_he": "ביאור קליפת הגיאות שבעשו והצורך להוציא ממנו את ניצוצות הקדושה"
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5678-01-s10-229",
+      "seg_index": 10,
+      "source_anchor": {
+        "char_start": 229,
+        "char_end": 233,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 9:5",
+      "target_maamar_id": "miketz-5678-01",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.9.1-19",
+      "target_excerpt_he": "והנה בית יעקב אש הוא כענין שכתוב והי' אור ישראל לאש, שהקדושה והאור שבו הי' כאש שורף כל כחות החיצונים הבאים בגבולו, וכענין אמרם ז\"ל סוכה (כ\"ח.) על יונתן בן עוזיאל כל עוף הפורח עליו מיד",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת",
+      "target_summary_he": "הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת"
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5678-01-s11-0",
+      "seg_index": 11,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 9:5",
+      "target_maamar_id": "miketz-5678-01",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.9.1-19",
+      "target_excerpt_he": "והנה בית יעקב אש הוא כענין שכתוב והי' אור ישראל לאש, שהקדושה והאור שבו הי' כאש שורף כל כחות החיצונים הבאים בגבולו, וכענין אמרם ז\"ל סוכה (כ\"ח.) על יונתן בן עוזיאל כל עוף הפורח עליו מיד",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.847,
+      "target_step_he": "הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת",
+      "target_summary_he": "הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת"
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5678-01-s12-0",
+      "seg_index": 12,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 9:11",
+      "target_maamar_id": "miketz-5678-01",
+      "target_seg_index": 11,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות י״א)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.9.1-19",
+      "target_excerpt_he": "ולפי האמור יש לפרש ענין השני משיחים משיח בן יוסף ומשיח בן דוד, דידוע שהמלחמות יהיו נגמרים ע\"י משיח בן יוסף ויכלה את זרעו של עמלק, ויתקיים להבה תלהט רשעים, ולא ישאיר את פליטי האומות שהם",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.817,
+      "target_step_he": "חלוקת תפקידי משיח בן יוסף ומשיח בן דוד בבירור האומות",
+      "target_summary_he": "חלוקת תפקידי משיח בן יוסף ומשיח בן דוד בבירור האומות"
     },
     {
       "self_ref_id": "sref-miketz-5678-01-s12-314",
@@ -7532,6 +8148,48 @@
       "target_seg_index": 2
     },
     {
+      "self_ref_id": "sref-knal-miketz-5678-01-s13-420",
+      "seg_index": 13,
+      "source_anchor": {
+        "char_start": 420,
+        "char_end": 424,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 9:8",
+      "target_maamar_id": "miketz-5678-01",
+      "target_seg_index": 8,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ח׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.9.1-19",
+      "target_excerpt_he": "ולפי דרכינו הנ\"ל יש לומר שלעומת שתי מדות אלו של יעקב ויוסף אש ולהבה הוא נר שבת ונר חנוכה, כי נר שבת הוא משום שלום ביתו, ושבת הוא נחלת יעקב שהוא בבחי' אש שמאיר בתוך גבול הקדושה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.65,
+      "target_step_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה",
+      "target_summary_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה"
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5678-01-s14-425",
+      "seg_index": 14,
+      "source_anchor": {
+        "char_start": 425,
+        "char_end": 429,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 9:4",
+      "target_maamar_id": "miketz-5678-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.9.1-19",
+      "target_excerpt_he": "ונראה דהנה ידוע שעשו הי' בו נשמות רמות ונשאות, ומ\"מ לא הועילו לו שלא יצא לתרבות רעות, או שיכניסו בו הרהורי תשובה עכ\"פ, והטעם י\"ל עפ\"י דברי הזוה\"ק ח\"ג (רנ\"א:) דיש עננים חשוכין דמכסיין על",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "ביאור קליפת הגיאות שבעשו והצורך להוציא ממנו את ניצוצות הקדושה",
+      "target_summary_he": "ביאור קליפת הגיאות שבעשו והצורך להוציא ממנו את ניצוצות הקדושה"
+    },
+    {
       "self_ref_id": "sref-miketz-5678-01-s14-317",
       "seg_index": 14,
       "source_anchor": {
@@ -7548,6 +8206,27 @@
       "confidence": 0.85,
       "target_maamar_id": "miketz-5678-01",
       "target_seg_index": 11
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5678-01-s17-1186",
+      "seg_index": 17,
+      "source_anchor": {
+        "char_start": 1186,
+        "char_end": 1190,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 9:4",
+      "target_maamar_id": "miketz-5678-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.9.1-19",
+      "target_excerpt_he": "ונראה דהנה ידוע שעשו הי' בו נשמות רמות ונשאות, ומ\"מ לא הועילו לו שלא יצא לתרבות רעות, או שיכניסו בו הרהורי תשובה עכ\"פ, והטעם י\"ל עפ\"י דברי הזוה\"ק ח\"ג (רנ\"א:) דיש עננים חשוכין דמכסיין על",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "ביאור קליפת הגיאות שבעשו והצורך להוציא ממנו את ניצוצות הקדושה",
+      "target_summary_he": "ביאור קליפת הגיאות שבעשו והצורך להוציא ממנו את ניצוצות הקדושה"
     }
   ],
   "correspondences": [
@@ -7562,6 +8241,101 @@
           "seg_index": 3
         }
       ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5678-01-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "ויהי מקץ שנתים ימים, במדרש",
+      "title_he": "הצגת קושיות המדרש מדוע נענש יוסף בשנתיים ומה הייתה דעתו",
+      "synthesis_he": "בראשית רבה פ״ט:ב׳: הצגת קושיות המדרש מדוע נענש יוסף בשנתיים ומה הייתה דעתו · מדרש תנחומא (בובר), מקץ ב׳:ג׳: מקור הדרשה בתנחומא על צערו של יוסף ותוספת שתי שנות המאסר · עץ יוסף: המפרש מחבר את משל שותי החמין והצונן אל מוסר הפסוק שבכל עמל יש יתרון לעומת ריבוי דיבור · אור החיים על בראשית מ׳:י״ד: מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה פ״ט:ב׳",
+          "sefaria_ref": "Bereshit Rabbah 89:2",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_89.2",
+          "excerpt_he": "...בְּצִיפּוֹרִין וְאִית דְּאָמְרֵי רַבִּי שִׁמְעוֹן בַּר אַבָּא הֲוָה וּבְשָׁעָה שֶׁהָיָה רוֹאֶה עֲצָמוֹת שְׁחוֹרוֹת הָיָה אוֹמֵר אֵלּוּ שֶׁל שׁוֹתֵי",
+          "note_he": "הצגת קושיות המדרש מדוע נענש יוסף בשנתיים ומה הייתה דעתו"
+        },
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "מדרש תנחומא (בובר), מקץ ב׳:ג׳",
+          "sefaria_ref": "Midrash Tanchuma Buber, Miketz 2:3",
+          "source_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber%2C_Miketz_2.3",
+          "excerpt_he": "ד\"א בכל עצב יהיה מותר, זה היה יוסף שנצטער בבית האסורים, והיה לו יתרון, ויוסף הוא השליט, ודבר שפתים אך למחסור, על ידי שדבר בשפתותיו ואמר כי אם זכרתני אתך, א",
+          "note_he": "מקור הדרשה בתנחומא על צערו של יוסף ותוספת שתי שנות המאסר"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף",
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 89:2:2",
+          "excerpt_he": "כגון בית שותה כו'. בכל עצב וטורח ועמל ימצא האדם יתרון מעט כגון בין שותה חמין לשותה צונן כו' כי השותה חמין על ידי טרחו יש לו יתרון על שותה",
+          "note_he": "המפרש מחבר את משל שותי החמין והצונן אל מוסר הפסוק שבכל עמל יש יתרון לעומת ריבוי דיבור"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "silent_verbal_source",
+          "display_ref_he": "אור החיים על בראשית מ׳:י״ד",
+          "sefaria_ref": "Or HaChaim on Genesis 40:14:1",
+          "source_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis.40.14.1",
+          "excerpt_he": "וטעם שנענש יוסף שנתוספו לו שתי שנים, כי טעה בחושבו כי מרצונו ובחירתו של שר המשקים תהיה פקידת יוסף, ולא כן הוא, שאמת כי ה׳ יעשה הדבר על ידו ממילא אבל לא",
+          "note_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים."
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, מקץ תרפ\"א",
+          "sefaria_ref": "Shem MiShmuel, Miketz 12:2",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_12.2",
+          "excerpt_he": "ויהי מקץ שנתים ימים וגו' ובמדרש בשביל שאמר לשר המשקים כי אם זכרתני וגו' והזכרתני ניתוסף לו שתי שנים, וכבר דברנו בזה בעזהי\"ת בכמה אנפי ולא נשנה אלא בשביל",
+          "note_he": "במאמר אחר על פרשת מקץ מבאר המחבר כי שמו של יוסף מורה על איסוף כל הכוחות לשמים והתחדשות תמידית בעבודה"
+        }
+      ],
+      "sugya_dossier_id": "dos-51ff974f83",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת מקץ תרע\"ו אות ב׳"
+    },
+    {
+      "thread_id": "thr-miketz-5678-01-s05",
+      "seg_index": 5,
+      "blueprint_step_id": "p5-m1",
+      "dibur_hamatchil_he": "והנה בית יעקב אש הוא",
+      "title_he": "הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת",
+      "synthesis_he": "בראשית רבה ע״ה:ה׳: הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת · מתנות כהונה: המפרש מתרגם את הלשון רבהון דרמאי ויהיבתיה בחפתי ומבאר שזה משל לניצחון והכנעה · אמרי אמת, פרשת מקץ–ויגש ד״ה צפנת פענח: המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה ע״ה:ה׳",
+          "sefaria_ref": "Bereshit Rabbah 75:5",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_75.5",
+          "excerpt_he": "...לָבָן גַּרְתִּי, לָבָן, דְּהוּא רַבְּהוֹן דְּרַמָּאֵי יְהִיבְתֵּיהּ בַּחֶפְתִּי לְהַהוּא גַּבְרָא עַל אַחַת כַּמָּה וְכַמָּה, וְלָמָּה עִם לָבָן",
+          "note_he": "הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מתנות כהונה",
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 75:5:4",
+          "excerpt_he": "דהוא רבהון כו'. שהוא הרב על כל הרמאים נתתיו בבית ידי כלומר נצחתיו כפי רצוני והוא משל ממי שמנצח חבירו שאומר הכרחתיו עד שנתתיו בבית ידי כ\"פ",
+          "note_he": "המפרש מתרגם את הלשון רבהון דרמאי ויהיבתיה בחפתי ומבאר שזה משל לניצחון והכנעה"
+        },
+        {
+          "stratum": "downstream_reception",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "אמרי אמת, פרשת מקץ–ויגש ד״ה צפנת פענח",
+          "sefaria_ref": "Otzaria:אמרי אמת#142",
+          "source_url": "https://github.com/Sivan22/otzaria-library",
+          "excerpt_he": "ויקרא פרעה שם יוסף צפנת פענח, דקדק האמרי אמת שלפי פירוש רש״י מפרש הצפונות היה צריך להיקרא פענח צפונות, אלא שמרמז על כחו של יוסף להסתיר את עצמו, וזהו צפנת",
+          "note_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה."
+        }
+      ],
+      "sugya_dossier_id": "dos-d8c1531ff6"
     }
   ]
 }

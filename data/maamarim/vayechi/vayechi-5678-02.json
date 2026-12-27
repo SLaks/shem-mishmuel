@@ -152,7 +152,14 @@
             "yesod": 0.022,
             "tirutz": 0.0205,
             "avodah": 0.009
-          }
+          },
+          "linked_parallel_ids": [
+            "par-pp-vayechi-5678-02-s01-shelah-vayechi-derech"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5678-02-01",
+            "cit-cue-vayechi-5678-02-s01-250"
+          ]
         }
       ]
     },
@@ -297,7 +304,15 @@
             "yesod": 0.2509,
             "tirutz": 0.0443,
             "avodah": 0.0048
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5678-02-02",
+            "par-vayechi-5678-02-03",
+            "par-vayechi-5678-02-04"
+          ],
+          "linked_citation_ids": [
+            "cit-vc-vayechi-5678-02-s02-01"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -328,7 +343,14 @@
             "yesod": 0.114,
             "tirutz": 0.0203,
             "avodah": 0.0046
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5678-02-s02-251",
+            "cit-vayechi-5678-02-03",
+            "cit-vag-vayechi-5678-02-02-049",
+            "cit-vayechi-5678-02-02",
+            "cit-vayechi-5678-02-05"
+          ]
         }
       ]
     },
@@ -546,7 +568,13 @@
             "tirutz": 0.2413,
             "avodah": 0.0088
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5678-02-s03-252",
+            "cit-vayechi-5678-02-16",
+            "cit-vayechi-5678-02-17",
+            "cit-mem-vayechi-5678-02-s03-01"
+          ]
         }
       ]
     },
@@ -703,7 +731,14 @@
             "tirutz": 0.2769,
             "avodah": 0.0439
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5678-02-06",
+            "cit-vayechi-5678-02-19"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5678-02-s04-0"
+          ]
         },
         {
           "step_id": "p4-m2",
@@ -742,7 +777,28 @@
             ],
             "checksum_3cons": "ויל"
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5678-02-08",
+            "cit-vayechi-5678-02-09",
+            "cit-vayechi-5678-02-07",
+            "cit-cue-vayechi-5678-02-s04-253"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5678-02-s04-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שני מיני",
+          "explanation_he": "סימון המבנה בקטע זה: הבחנת לשון מקרה בה״א וקריאה באל״ף ומשל שני מיני הלסטים."
+        },
+        {
+          "note_id": "bn-vayechi-5678-02-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: פתיחה בקושיא על לשון מקרה הנאמר בגילוי הקץ ועתידות ישראל",
+          "target_seg_index": 1
         }
       ]
     },
@@ -966,7 +1022,15 @@
             "tirutz": 0.8891,
             "avodah": 0.0294
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5678-02-10",
+            "cit-mem-vayechi-5678-02-s05-01",
+            "cit-cue-vayechi-5678-02-s05-254"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5678-02-s05-574"
+          ]
         },
         {
           "step_id": "p5-m2",
@@ -999,6 +1063,15 @@
             "avodah": 0.2198
           },
           "resolves_step_id": "p1-m1"
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5678-02-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: הבחנת לשון מקרה בה״א וקריאה באל״ף ומשל שני מיני הלסטים",
+          "target_seg_index": 4
         }
       ]
     }
@@ -1160,7 +1233,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Isaiah_51.21",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Isaiah_51.21"
+      "source_version_url": "https://www.sefaria.org/Isaiah_51.21",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5678-02-s02-251",
@@ -1689,7 +1763,8 @@
         ]
       ],
       "angle_id": "ang-eb9da542",
-      "angle_label_he": "יישוב מחלוקת התנאים בהתעוררות תשובה מלמעלה בבוא הקץ"
+      "angle_label_he": "יישוב מחלוקת התנאים בהתעוררות תשובה מלמעלה בבוא הקץ",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5678-02-06",
@@ -2255,7 +2330,14 @@
       "shared_anchors": [
         "Sanhedrin 97b:14"
       ],
-      "guiding_question_he": "מהו ההבדל לפי המהר\"ל בין תשובה רצונית לתשובה הכרחית במחלוקת רבי אליעזר ורבי יהושע?"
+      "guiding_question_he": "מהו ההבדל לפי המהר\"ל בין תשובה רצונית לתשובה הכרחית במחלוקת רבי אליעזר ורבי יהושע?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "canonical_source_ref": "Sanhedrin 97b:14",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vayechi-5678-02-03",
@@ -2296,7 +2378,14 @@
         "Sanhedrin 97b:14",
         "Sanhedrin 98a:17"
       ],
-      "one_line_note_he": "הבאר מים חיים משלב את פסק הרמב\"ם שאין ישראל נגאלין אלא בתשובה עם ההבחנה בין גאולה מוקדמת ברצון לבין תשובה מוכרחת בעקבי דמשיחא."
+      "one_line_note_he": "הבאר מים חיים משלב את פסק הרמב\"ם שאין ישראל נגאלין אלא בתשובה עם ההבחנה בין גאולה מוקדמת ברצון לבין תשובה מוכרחת בעקבי דמשיחא.",
+      "scope": "segment",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Sanhedrin 97b:14",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vayechi-5678-02-04",
@@ -2336,8 +2425,139 @@
         "Sanhedrin 97b",
         "Sanhedrin 98a"
       ],
-      "one_line_note_he": "עיין בביאור צפית לישועה המיישב ששני הצדדים בגמרא מתקיימים בשני סוגי אנשים בדור האחרון"
+      "one_line_note_he": "עיין בביאור צפית לישועה המיישב ששני הצדדים בגמרא מתקיימים בשני סוגי אנשים בדור האחרון",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "canonical_source_ref": "Sanhedrin 97b",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-vayechi-5678-02-s01-shelah-vayechi-derech",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "ויקרא יעקב אל בניו ויאמר",
+      "target_work": {
+        "sefer_he": "שני לוחות הברית (של״ה)",
+        "author_he": "רבי ישעיה הלוי הורוויץ",
+        "intellectual_stream": "mussar_machshavah",
+        "stream_label_he": "מוסר ומחשבה",
+        "reliability": "primary"
+      },
+      "display_ref_he": "של״ה הקדוש, פרשת ויחי, דרך חיים תוכחת מוסר אות ג׳",
+      "sefaria_ref": "Shnei Luchot HaBrit, Torah Shebikhtav, Vayechi, Derekh Chayim 3",
+      "sefaria_url": "https://www.sefaria.org/Shnei_Luchot_HaBrit,_Torah_Shebikhtav,_Vayechi,_Derekh_Chayim.3",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "האספו ואגידה לכם את אשר יקרא אתכם באחרית הימים, ביקש יעקב לגלות להם את הקץ, ועל כן אמר לשון האספו כי אי אפשר לקץ שיבא כשיש ביניכם שנאת חנם, רק צריכים אתם להיות כולכם באסיפה אחת ובאגודה אחת.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "maharal_shelah_ramchal",
+      "scope": "segment",
+      "footnote_he": "השל״ה הקדוש קושר באופן ישיר בין לשון 'האספו' והקבצו לבין גילוי הקץ: סילוק השכינה והסתר הקץ נובעים מפירוד הלבבות, ותיקון הגלות תלוי בהתאחדות השבטים לאגודה אחת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5678-02-s01-shelah-vayechi-derech",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו."
+      },
+      "guiding_question_he": "כיצד תולה השל״ה הקדוש את גילוי הקץ בלשון 'האספו' ובאחדות הלבבות של בני יעקב?",
+      "one_line_note_he": "תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-vayechi-5678-02-s04-0",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 8:17",
+      "target_maamar_id": "vayechi-5678-02",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.8.17-21",
+      "target_excerpt_he": "ויקרא יעקב אל בניו ויאמר האספו ואגידה לכם את אשר יקרא אתכם באחרית הימים, וברש\"י ביקש לגלות את הקץ, ויש להבין שעתידות ישראל וקץ משיח איננו דרך מקרה ח\"ו אלא בהכנה דרבה, וכל ימות עולם עד",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.483,
+      "target_step_he": "פתיחה בקושיא על לשון מקרה הנאמר בגילוי הקץ ועתידות ישראל",
+      "target_summary_he": "פתיחה בקושיא על לשון מקרה הנאמר בגילוי הקץ ועתידות ישראל"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5678-02-s05-574",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 574,
+        "char_end": 578,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 8:20",
+      "target_maamar_id": "vayechi-5678-02",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.8.17-21",
+      "target_excerpt_he": "ולפי האמור יש לפרש הא דכתיב אשר יקרא אתכם באחרית הימים, עפי\"מ שהגיד כ\"ק אבי אדומו\"ר זצללה\"ה בההפרש שבין ויקר הנאמר בבלעם ובין ויקרא הנאמר במרע\"ה, דהלשון ויקר הוא שהדיבור יצא לחוץ במקום",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "הבחנת לשון מקרה בה״א וקריאה באל״ף ומשל שני מיני הלסטים",
+      "target_summary_he": "הבחנת לשון מקרה בה״א וקריאה באל״ף ומשל שני מיני הלסטים"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayechi-5678-02-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "ונראה לפרש דהנה מפורש בפ'",
+      "title_he": "קושיות על אפשרות התשובה מתוך דווי הלב ומחלוקת הגאולה בייסורים",
+      "synthesis_he": "חידושי אגדות על סנהדרין צ״ז ע״ב:י״א: המהר\"ל בחידושי אגדות מיישב את הסוגיא בכך שרבי אליעזר עוסק בתשובה רצונית מצד עצמם, ואילו רבי · מאמר צפית לישועה א׳:ח׳: עיין בביאור צפית לישועה המיישב ששני הצדדים בגמרא מתקיימים בשני סוגי אנשים בדור האחרון · באר מים חיים, דברים ז׳:י״ב:ח׳: הבאר מים חיים משלב את פסק הרמב\"ם שאין ישראל נגאלין אלא בתשובה עם ההבחנה בין גאולה מוקדמת ברצון",
+      "steps": [
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "חידושי אגדות על סנהדרין צ״ז ע״ב:י״א",
+          "sefaria_ref": "Chidushei Agadot on Sanhedrin 97b:11",
+          "source_url": "https://www.sefaria.org/Chidushei_Agadot_on_Sanhedrin_97b.11",
+          "excerpt_he": "...ושמואל אמר דיו לאבל כו'. ר\"ל דיו שישובו ישראל מצד אבלן וזולתן ויש קץ לדבר כשיבא זמן גאולה מעמיד להן הקב\"ה כו' ומחזירן למוטב שיעשו תשובה וז\"ש אר\"א אם",
+          "note_he": "המהר\"ל בחידושי אגדות מיישב את הסוגיא בכך שרבי אליעזר עוסק בתשובה רצונית מצד עצמם, ואילו רבי יהושע מדבר בתשובה הכרחית על ידי צרה כהמן."
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מאמר צפית לישועה א׳:ח׳",
+          "sefaria_ref": "Ma'amar Tzipita LeYeshuah 1:8",
+          "source_url": "https://www.sefaria.org/Ma%27amar_Tzipita_LeYeshuah_1.8",
+          "excerpt_he": "והנה יש כמה תשובות לבאר הענין (ע\"ש בסנהדרין צ\"ז ע\"ב ודף צ\"ח), אבל ביאור הענין הקרוב לפשוטו הוא כך, דשניהם אמת, דבאחרית זמן הגאולה ימצאו שני סוגי אנשים",
+          "note_he": "עיין בביאור צפית לישועה המיישב ששני הצדדים בגמרא מתקיימים בשני סוגי אנשים בדור האחרון"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "באר מים חיים, דברים ז׳:י״ב:ח׳",
+          "sefaria_ref": "Be'er Mayim Chaim, Deuteronomy 7:12:8",
+          "source_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Deuteronomy_7.12.8",
+          "excerpt_he": "...ועוד אמרו (שם צ\"ז:) מעמיד עליהם מלך כהמן ובעל כרחם יעשו תשובה והרמב\"ם ז\"ל (בפרק ז' מהלכות תשובה הלכה ה') כתב וזה לשונו: אין ישראל נגאלין אלא בתשובה וכבר",
+          "note_he": "הבאר מים חיים משלב את פסק הרמב\"ם שאין ישראל נגאלין אלא בתשובה עם ההבחנה בין גאולה מוקדמת ברצון לבין תשובה מוכרחת בעקבי דמשיחא."
+        }
+      ]
+    }
+  ]
 }

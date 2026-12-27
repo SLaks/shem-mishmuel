@@ -190,7 +190,15 @@
             "yesod": 0.1307,
             "tirutz": 0.0432,
             "avodah": 0.03
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5681-11-01",
+            "par-chanukah-5681-11-02",
+            "par-chanukah-5681-11-03"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5681-10-s02-01"
+          ]
         }
       ]
     },
@@ -338,7 +346,13 @@
             "yesod": 0.2956,
             "tirutz": 0.0904,
             "avodah": 0.0278
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5681-10-s03-01",
+            "cit-iv-chanukah-5681-11-s03-01",
+            "cit-iv-chanukah-5681-11-s03-02",
+            "cit-iv-chanukah-5681-11-s03-03"
+          ]
         }
       ]
     },
@@ -627,7 +641,12 @@
             "tirutz": 0.6224,
             "avodah": 0.0279
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5681-10-s04-01",
+            "cit-chanukah-5681-10-s04-03",
+            "cit-chanukah-5681-10-s04-02"
+          ]
         },
         {
           "step_id": "p4-m3",
@@ -659,7 +678,10 @@
             "tirutz": 0.7258,
             "avodah": 0.0419
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-cue-chanukah-5681-11-s04-081"
+          ]
         },
         {
           "step_id": "p4-m4",
@@ -691,7 +713,12 @@
             "tirutz": 0.8514,
             "avodah": 0.0885
           },
-          "resolves_step_id": "p3-m1"
+          "resolves_step_id": "p3-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5681-10-s04-05",
+            "cit-chanukah-5681-10-s04-06",
+            "cit-chanukah-5681-10-s04-07"
+          ]
         },
         {
           "step_id": "p4-m5",
@@ -723,7 +750,31 @@
             "tirutz": 0.6635,
             "avodah": 0.2466
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-mem-chanukah-5681-11-s04-01",
+            "cit-chanukah-5681-10-s04-09"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5681-11-s04-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ומפורסם (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
+        },
+        {
+          "note_id": "bn-chanukah-5681-11-s04-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ומפורסם (דעת)",
+          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
+          "root_ref": "Tanya, Likutei Amarim 3",
+          "root_display_he": "תניא ליקוטי אמרים פרק ג",
+          "musag_id": "daat"
         }
       ]
     }
@@ -1641,7 +1692,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_22",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_22",
-      "guiding_question_he": "כיצד מתפתח ביאור ההתחדשות שבמאמרנו מעבר לתירוץ האבני נזר המובא בשני המאמרים על מסירת הטבע לישראל?"
+      "guiding_question_he": "כיצד מתפתח ביאור ההתחדשות שבמאמרנו מעבר לתירוץ האבני נזר המובא בשני המאמרים על מסירת הטבע לישראל?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5681-11-02",
@@ -1678,7 +1736,13 @@
       "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Miketz_10.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Miketz_10.1",
-      "guiding_question_he": "מדוע מייחס הפרי צדיק את גזירת החודש דווקא למעשה הקידוש של בית דין בשונה משבת ומילה, לעומת תמיהת האבני נזר?"
+      "guiding_question_he": "מדוע מייחס הפרי צדיק את גזירת החודש דווקא למעשה הקידוש של בית דין בשונה משבת ומילה, לעומת תמיהת האבני נזר?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5681-11-03",
@@ -1714,7 +1778,13 @@
       "source_license_url": "https://www.sefaria.org/Siftei_Kohen_on_Shulchan_Arukh,_Yoreh_De'ah_189.13.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Siftei_Kohen_on_Shulchan_Arukh,_Yoreh_De'ah_189.13.1",
-      "one_line_note_he": "ראו בשך על יורה דעה המבסס הלכתית את חידושי הגוף על פי עיבור בית דין בהסתמך על ירושלמי זה."
+      "one_line_note_he": "ראו בשך על יורה דעה המבסס הלכתית את חידושי הגוף על פי עיבור בית דין בהסתמך על ירושלמי זה.",
+      "scope": "segment",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
   "theme_memberships": [
@@ -1735,6 +1805,45 @@
           "target_he": "השך בדיני וסתות מביא את דברי הרשבא ואת סוגיית הירושלמי על חזרת הבתולים בעיבור השנה כדוגמה מוחשית להלכה שכל מה שבית דין שלמטה קובעים מסכימים עמם מן השמים ואף סדרי הגוף והטבע משתנים",
           "seg_index": 2,
           "anchor_text_he": "עיברו ב\"ד את החודש בתולי' חוזרין"
+        }
+      ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5681-11-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "היוונים גזרו על חודש מילה",
+      "title_he": "תמיהת האבני נזר בגזירת יוון על החודש ושליטת ישראל בטבע",
+      "synthesis_he": "שפתי כהן על שולחן ערוך, יורה דעה קפ״ט:י״ג:א׳: ראו בשך על יורה דעה המבסס הלכתית את חידושי הגוף על פי עיבור בית דין בהסתמך על ירושלמי זה. · פרי צדיק, מקץ י׳:א׳: האבני נזר מתקשה בגזירת יון על החודש מפני שמראהו טבעי ביסודו ומתרץ שאף סדרי הטבע נמסרים לכח · שם משמואל, חנוכה תרע\"ד: שני המאמרים מביאים את דקדוק האבני נזר מדוע גזרו יוון על החודש הנראה כסדר טבעי של חידוש הלבנה",
+      "steps": [
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "שפתי כהן על שולחן ערוך, יורה דעה קפ״ט:י״ג:א׳",
+          "sefaria_ref": "Siftei Kohen on Shulchan Arukh, Yoreh De'ah 189:13:1",
+          "source_url": "https://www.sefaria.org/Siftei_Kohen_on_Shulchan_Arukh%2C_Yoreh_De%27ah_189.13.1",
+          "excerpt_he": "כך קובעת בימי החודש. כתב הרא\"ה בספר ב\"ה שם לא לקידוש החודש ולתקיעת שופר שלנו אלא למולד הלבנה לשעה שנראה שראוי לקבוע חודש על פי הראיה אבל הרשב\"א במ\"ה כתב",
+          "note_he": "ראו בשך על יורה דעה המבסס הלכתית את חידושי הגוף על פי עיבור בית דין בהסתמך על ירושלמי זה."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "פרי צדיק, מקץ י׳:א׳",
+          "sefaria_ref": "Peri Tzadik, Miketz 10:1",
+          "source_url": "https://www.sefaria.org/Peri_Tzadik,_Miketz_10.1",
+          "excerpt_he": "...ושרק הם עיקר המכוון בבריאת העולם דכתיב קודש ישראל לה' וגו' וע\"ז מורה שבת ומילה. וכמו כן ראו בענין קידוש החודש גדלות ישראל בעולם. דזה היה מסור לב\"ד שהש\"י",
+          "note_he": "האבני נזר מתקשה בגזירת יון על החודש מפני שמראהו טבעי ביסודו ומתרץ שאף סדרי הטבע נמסרים לכח התורה של בית דין. רבי צדוק הכהן בפרי צדיק עומד אף הוא על ההבדל בין שבת ומילה"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, חנוכה תרע\"ד",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 22",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_22",
+          "excerpt_he": "יום א' דר\"ח טבת הנה היוונים גזרו על ישראל גזירות רעות, וביחוד על חודש שבת ומילה, וכ\"ק אבי אדומו\"ר זצללה\"ה דקדק בשלמא על שבת ומילה שזה ענין מיוחד לישראל במה",
+          "note_he": "שני המאמרים מביאים את דקדוק האבני נזר מדוע גזרו יוון על החודש הנראה כסדר טבעי של חידוש הלבנה, ואת תירוצו מהירושלמי שהטבע עצמו תלוי בדיני התורה ובקביעת בית דין. בעוד"
         }
       ]
     }

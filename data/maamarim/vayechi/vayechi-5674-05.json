@@ -406,7 +406,27 @@
             "yesod": 0.3328,
             "tirutz": 0.0501,
             "avodah": 0.0319
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5674-05-01",
+            "par-pp-vayechi-5674-05-s01-kotzk-emet-veemunah-ne"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5674-05-01",
+            "cit-cue-vayechi-5674-05-s01-125",
+            "cit-vayechi-5674-05-03",
+            "cit-mem-vayechi-5674-05-s01-03",
+            "cit-vayechi-5674-05-04",
+            "cit-mem-vayechi-5674-05-s01-02",
+            "cit-cue-vayechi-5674-05-s01-126",
+            "cit-cue-vayechi-5674-05-s01-127",
+            "cit-mem-vayechi-5674-05-s01-01",
+            "cit-cue-vayechi-5674-05-s01-128",
+            "cit-iv-vayechi-5674-05-s01-01"
+          ],
+          "sugya_dossier_ids": [
+            "dos-c7f13c32c9"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -438,7 +458,13 @@
             "tirutz": 0.173,
             "avodah": 0.0144
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-vayechi-5674-05-03"
+          ],
+          "sugya_dossier_ids": [
+            "dos-c7f13c32c9"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -470,7 +496,14 @@
             "tirutz": 0.47,
             "avodah": 0.1552
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vag-vayechi-5674-05-01-019",
+            "cit-mem-vayechi-5674-05-s01-04"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayechi-5674-05-s01-050"
+          ]
         }
       ]
     }
@@ -688,7 +721,8 @@
           0,
           72
         ]
-      ]
+      ],
+      "ellipsis_tail_he": "בְּרֹ֣אשׁ הֶהָרִ֔ים וְנִשָּׂ֖א מִגְּבָע֑וֹת וְנָהֲר֥וּ אֵלָ֖יו כׇּל־הַגּוֹיִֽם׃"
     },
     {
       "citation_id": "cit-mem-vayechi-5674-05-s01-03",
@@ -1293,7 +1327,8 @@
         ]
       ],
       "angle_id": "ang-adbb8a39",
-      "angle_label_he": "השוואת קריאת יעקב להשקת המים ולעבודת יום הכיפורים"
+      "angle_label_he": "השוואת קריאת יעקב להשקת המים ולעבודת יום הכיפורים",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [
@@ -1337,7 +1372,16 @@
         "Genesis 49:1"
       ],
       "guiding_question_he": "כיצד מפרש השם משמואל את ההבדל בין אסיפה לקיבוץ בהגעה לפנימיות?",
-      "target_maamar_id": "vayechi-5676-03"
+      "target_maamar_id": "vayechi-5676-03",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "wwi_refugee_lodz",
+      "canonical_source_ref": "Bereshit Rabbah 98:2",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-c7f13c32c9"
     },
     {
       "parallel_id": "par-vayechi-5674-05-03",
@@ -1377,7 +1421,65 @@
       "shared_anchors": [
         "Isaiah 2:2"
       ],
-      "one_line_note_he": "בבית יעקב על התורה מבואר על פי הזוהר כי מאחרית הימים נברר הר בית ה׳ שכולו טוב ואין בו אחיזה לסטרא אחרא ולספיקות"
+      "one_line_note_he": "בבית יעקב על התורה מבואר על פי הזוהר כי מאחרית הימים נברר הר בית ה׳ שכולו טוב ואין בו אחיזה לסטרא אחרא ולספיקות",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Isaiah 2:2",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ],
+      "sugya_dossier_id": "dos-c7f13c32c9"
+    },
+    {
+      "parallel_id": "par-pp-vayechi-5674-05-s01-kotzk-emet-veemunah-ne",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "האספו ואגידה לכם את אשר",
+      "target_work": {
+        "sefer_he": "אמת ואמונה",
+        "author_he": "רבי מנחם מנדל מקוצק",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק–גור–פשיסחא",
+        "reliability": "oral_tradition",
+        "court_id": "kotzk"
+      },
+      "display_ref_he": "אמת ואמונה, נקודת האמת שבלב",
+      "sefaria_ref": "Otzaria:אמת ואמונה#125",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "אמר הרבי מקוצק: הקדוש ברוך הוא מבקש מן האדם נקודת אמת פנימית אחת שאינה משועבדת להרגל ולמנהג מלומדה, ואפילו ניצוץ אמת אחד דוחה חושך רב.",
+      "relationship_type": "dialectical_contrast",
+      "rhetorical_stance": "shared_kushya_divergent_terutz",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "שורש קוצקאי המשותף לקושיא על מצוות אנשים מלומדה: בקוצק הדגש הוא על ביקורת חריפה נגד החיצוניות, ואילו השם משמואל מפתח מכאן דרך עבודה הדרגתית שבה הנקודה הפנימית מחיה ומקדשת גם את הלבושים החיצוניים.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5674-05-s01-kotzk-emet-veemunah-ne",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "תביעת נקודת האמת של הרבי מקוצק מול בניין העבודה ההדרגתי בשם משמואל."
+      },
+      "source_url": "https://github.com/Sivan22/otzaria-library",
+      "guiding_question_he": "כיצד ממתן ובונה השם משמואל את תביעת האמת החריפה של קוצק לכדי בניין עבודה המעלה גם את החיצוניות?",
+      "one_line_note_he": "תביעת נקודת האמת של הרבי מקוצק מול בניין העבודה ההדרגתי בשם משמואל.",
+      "shared_kushya_he": "כיצד ניצלים מעבודה חיצונית של מצוות אנשים מלומדה בשעת הסתר וקטנות?",
+      "divergent_terutz_he": "בקוצק שוללים כל תנועה חיצונית בלא התלהטות אמת, ואילו בסוכטשוב הנקודה הפנימית פועלת מתוך המעשה ההלכתי ומזככת אותו.",
+      "also_in_anthology": [
+        "אהל תורה קוצק",
+        "שיח שרפי קודש קוצק"
+      ],
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-c7f13c32c9"
     }
   ],
   "theme_memberships": [],
@@ -1397,6 +1499,46 @@
       "target_excerpt_he": "הרבי ר\"ב זללה\"ה אמר שבחורבן בהמ\"ק היתה השפלה לכל דבר חוץ להתוה\"ק כמ\"ש ואין לנו שיור רק התורה הזאת, ונראה שגם לשבת וקדושתה לא היתה שום השפלה ח\"ו, והראי' שאין בנין בהמ\"ק דוחה שבת, ואלו הי' בשבת ג\"כ צורך להבהמ\"ק בודאי היתה השבת מועילה להבהמ\"ק וכענין שאחז\"ל אטו שבת למוספין אהני לתמידין לא אהני, בודאי הי' בנין בהמ\"ק דוחה שבת כמו תמידין, והטעם י\"ל דמקדש וכליו היתה הקדושה מתלבשת בהם והם כיסוי אל הקדושה, והנה שבת מגלה הפנימיות בלא לבוש וכמו שאמר כ\"ק אבי אדמו\"ר זצללה\"ה, שע\"כ שבת לאו זמן תפילין, ותפילין הם ג\"כ כענין בהמ\"ק כמ\"ש בזוה\"ק, וזה שאומרים בזמירות אוהבי ה' המחכים בבנין אריאל, שמחכים ומצפים לבנין בהמ\"ק, ביום השבת שישו ושמחו כו' מחמת שבשבת שהיא פנ",
       "resolution_method": "blind_verified",
       "confidence": 0.85
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayechi-5674-05-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "האספו ואגידה לכם את אשר",
+      "title_he": "אחיזת יפת בחיצוניות מפלת גוג ומדרגת הפנימיות של שבת",
+      "synthesis_he": "בית יעקב על התורה, ויחי נ״ה:ב׳: בבית יעקב על התורה מבואר על פי הזוהר כי מאחרית הימים נברר הר בית ה׳ שכולו טוב ואין בו אחיזה · אמת ואמונה, נקודת האמת שבלב: תביעת נקודת האמת של הרבי מקוצק מול בניין העבודה ההדרגתי בשם משמואל. · שם משמואל, ויחי תרע\"ו: בשם משמואל ויחי תרע״ו מתבאר אותו מדרש על פי ההבחנה שלשון אסיפה מורה על התאחדות מחוץ לפנים בלב",
+      "steps": [
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "בית יעקב על התורה, ויחי נ״ה:ב׳",
+          "sefaria_ref": "Beit Yaakov on Torah, Vayechi 55:2",
+          "source_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah%2C_Vayechi_55.2",
+          "excerpt_he": "...היינו שאין דבר בטל כתוב בתורה, אלא שבאמת גילה בעומק לבם של ישראל הכל, רק מה שנסתם ממנו היינו שלא יהיה בתקיפות בגלוי עד אחרית הימים, כדכתיב (ישעיהו ב׳:ב׳",
+          "note_he": "בבית יעקב על התורה מבואר על פי הזוהר כי מאחרית הימים נברר הר בית ה׳ שכולו טוב ואין בו אחיזה לסטרא אחרא ולספיקות"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "shared_kushya_divergent_terutz",
+          "display_ref_he": "אמת ואמונה, נקודת האמת שבלב",
+          "sefaria_ref": "Otzaria:אמת ואמונה#125",
+          "source_url": "https://github.com/Sivan22/otzaria-library",
+          "excerpt_he": "אמר הרבי מקוצק: הקדוש ברוך הוא מבקש מן האדם נקודת אמת פנימית אחת שאינה משועבדת להרגל ולמנהג מלומדה, ואפילו ניצוץ אמת אחד דוחה חושך רב.",
+          "note_he": "תביעת נקודת האמת של הרבי מקוצק מול בניין העבודה ההדרגתי בשם משמואל."
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, ויחי תרע\"ו",
+          "sefaria_ref": "Shem MiShmuel, Vayechi 6:18",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayechi_6.18",
+          "excerpt_he": "...הוא אומר ואחר תאסף [לפי גירסת התנחומא] ויש לפרש דהנה ההפרש בין לשון אסיפה בבני אדם ובין לשון קיבוץ, כי לשון אסיפה הוא יותר התאחדות בלב ונפש מלשון קיבוץ",
+          "note_he": "בשם משמואל ויחי תרע״ו מתבאר אותו מדרש על פי ההבחנה שלשון אסיפה מורה על התאחדות מחוץ לפנים בלב ונפש, בניגוד לקיבוץ גופים בלבד."
+        }
+      ],
+      "sugya_dossier_id": "dos-c7f13c32c9"
     }
   ]
 }

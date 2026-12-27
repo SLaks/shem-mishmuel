@@ -170,7 +170,15 @@
             "yesod": 0.2566,
             "tirutz": 0.2033,
             "avodah": 0.05
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5673-07-01",
+            "par-miketz-5673-07-02",
+            "par-miketz-5673-07-06"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5673-07-ext03"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -296,7 +304,19 @@
             "yesod": 0.1553,
             "tirutz": 0.7365,
             "avodah": 0.0286
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5673-07-03",
+            "par-miketz-5673-07-04",
+            "par-miketz-5673-07-05"
+          ],
+          "linked_citation_ids": [
+            "cit-cue-miketz-5673-07-s02-105",
+            "cit-mem-miketz-5673-07-s02-01"
+          ],
+          "sugya_dossier_ids": [
+            "dos-b44e4a2bec"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -334,7 +354,22 @@
               72
             ],
             "checksum_3cons": "ויש"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-miketz-5673-07-s02-107"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5673-07-s02-443"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5673-07-s02-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: טעם הישארות נרות חנוכה בגבולין מהכשר ההדלקה בזר ובחוץ",
+          "target_seg_index": 1
         }
       ]
     }
@@ -528,7 +563,8 @@
           73,
           88
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-miketz-5673-07-s02-107",
@@ -620,7 +656,17 @@
       "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source_version_title": "Otzaria Library (via Dicta Library)",
       "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%A9%D7%95%D7%AA/%D7%90%D7%97%D7%A8%D7%95%D7%A0%D7%99%D7%9D/%D7%90%D7%91%D7%A0%D7%99%20%D7%A0%D7%96%D7%A8/%D7%90%D7%91%D7%A0%D7%99%20%D7%A0%D7%96%D7%A8%20%D7%90%D7%95%D7%A8%D7%97%20%D7%97%D7%99%D7%99%D7%9D.txt",
-      "guiding_question_he": "כיצד מבאר האבני נזר את גדר עריכת הנרות בכלים לעומת כשרות ההדלקה בחוץ ובזר?"
+      "guiding_question_he": "כיצד מבאר האבני נזר את גדר עריכת הנרות בכלים לעומת כשרות ההדלקה בחוץ ובזר?",
+      "scope": "maamar",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "anchored_segs": [
+        1,
+        2
+      ],
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-miketz-5673-07-02",
@@ -657,7 +703,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Beha'alotcha_5.11",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Beha'alotcha_5.11",
-      "guiding_question_he": "מה בין ההבחנה שבין הלב למוח בבהעלותך לבין ההבחנה שבין לבוש לאור כאן?"
+      "guiding_question_he": "מה בין ההבחנה שבין הלב למוח בבהעלותך לבין ההבחנה שבין לבוש לאור כאן?",
+      "scope": "segment",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-miketz-5673-07-03",
@@ -694,7 +747,16 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Leviticus,_Tzav_13.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Leviticus,_Tzav_13.3",
-      "guiding_question_he": "כיצד נחלקים השפת אמת והשם משמואל בביאור מעלת אהרן לעומת התנדבות הנשיאים?"
+      "guiding_question_he": "כיצד נחלקים השפת אמת והשם משמואל בביאור מעלת אהרן לעומת התנדבות הנשיאים?",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "shared_kushya_he": "מדוע מכל עבודות המקדש לא נשאר זכר בגבולין אלא הדלקת נרות חנוכה בלבד?",
+      "divergent_terutz_he": "השפת אמת תולה את מניעת שבט לוי במדרגה שלמעלה ממלאכת המשכן ובהתחדשות תמידית, בעוד השם משמואל מדגיש בנשיאים גילוי אור בלי לבוש.",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-b44e4a2bec"
     },
     {
       "parallel_id": "par-miketz-5673-07-04",
@@ -731,7 +793,14 @@
       "source_license_url": "https://github.com/Otzaria/otzaria-library",
       "source_version_title": "Otzaria Open Jewish Library",
       "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%9C%D7%90%20%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A8%D7%A1%D7%99%D7%A1%D7%99%20%D7%9C%D7%99%D7%9C%D7%94.txt",
-      "guiding_question_he": "כיצד משלים רבי צדוק הכהן את טעם קביעת נר חנוכה בגבולין לאחר החורבן?"
+      "guiding_question_he": "כיצד משלים רבי צדוק הכהן את טעם קביעת נר חנוכה בגבולין לאחר החורבן?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-b44e4a2bec"
     },
     {
       "parallel_id": "par-miketz-5673-07-05",
@@ -770,7 +839,15 @@
       "shared_anchors": [
         "Shem MiShmuel, Beha'alotcha 2:2"
       ],
-      "one_line_note_he": "מקור המדרש בנחמת אהרן שהקרבנות בטלים והנרות קיימים לעולם"
+      "one_line_note_he": "מקור המדרש בנחמת אהרן שהקרבנות בטלים והנרות קיימים לעולם",
+      "scope": "source",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "chazal_piyyut_midrash",
+      "canonical_source_ref": "Shem MiShmuel, Beha'alotcha 2:2",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-b44e4a2bec"
     },
     {
       "parallel_id": "par-miketz-5673-07-06",
@@ -808,7 +885,13 @@
       "source_license_url": "https://github.com/Otzaria/otzaria-library",
       "source_version_title": "Otzaria Open Jewish Library",
       "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A1%D7%A4%D7%A8%20%D7%A2%D7%91%D7%95%D7%93%D7%AA%20%D7%99%D7%A9%D7%A8%D7%90%D7%9C%20%D7%9E%D7%94%D7%9E%D7%92%D7%99%D7%93%20%D7%9E%D7%A7%D7%90%D7%96%D7%A0%D7%99%D7%A5.txt",
-      "one_line_note_he": "פירוש המגיד מקאזניץ לנשמת אהרן ככלי המקיים את אור הנרות בימי החורבן"
+      "one_line_note_he": "פירוש המגיד מקאזניץ לנשמת אהרן ככלי המקיים את אור הנרות בימי החורבן",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -825,6 +908,114 @@
           "anchor_text_he": "הוציאן לחוץ מותר לזר"
         }
       ]
+    }
+  ],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-miketz-5673-07-s02-443",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 443,
+        "char_end": 447,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 4:27",
+      "target_maamar_id": "miketz-5673-07",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.4.27-28",
+      "target_excerpt_he": "מה שלא נשאר בגבולין מעבודת המקדש רק נרות חנוכה, יש לומר דהנה כל עבודת המקדש הי' ע\"י כהנים, וגם הם אם אין בגדיהם עליהם אין כהונתם עליהם, והטעם ששמעתי מכ\"ק אבי אדומו\"ר זצללה\"ה מפני שהם",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.62,
+      "target_step_he": "טעם הישארות נרות חנוכה בגבולין מהכשר ההדלקה בזר ובחוץ",
+      "target_summary_he": "טעם הישארות נרות חנוכה בגבולין מהכשר ההדלקה בזר ובחוץ"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5673-07-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "מה שלא נשאר בגבולין מעבודת",
+      "title_he": "טעם הישארות נרות חנוכה בגבולין מהכשר ההדלקה בזר ובחוץ",
+      "synthesis_he": "אבני נזר, סימן תצג: באבני נזר מתברר היסוד ההלכתי שקביעת הכלים בפנים היא עבודת הכהן, ואילו פעולת ההדלקה עצמה כשרה גם · עבודת ישראל, פרשת נשא: פירוש המגיד מקאזניץ לנשמת אהרן ככלי המקיים את אור הנרות בימי החורבן · שם משמואל, בהעלותך תרע\"ד: בפרשת בהעלותך מסביר השם משמואל את שרידות נרות חנוכה מצד שייכותם לבחינת מוח ושכל שאינם מוגבלים",
+      "steps": [
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "אבני נזר, סימן תצג",
+          "sefaria_ref": "Otzaria:אבני נזר אורח חיים#4469",
+          "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%A9%D7%95%D7%AA/%D7%90%D7%97%D7%A8%D7%95%D7%A0%D7%99%D7%9D/%D7%90%D7%91%D7%A0%D7%99%20%D7%A0%D7%96%D7%A8/%D7%90%D7%91%D7%A0%D7%99%20%D7%A0%D7%96%D7%A8%20%D7%90%D7%95%D7%A8%D7%97%20%D7%97%D7%99%D7%99%D7%9D.txt",
+          "excerpt_he": "עוד ראי' מהא דכתב הרמב\"ם פרק ח' מהלכות ביאת המקדש הלכה ז' דאם הטיב כהן הנרות והוציאן לחוץ מותר לזר להדליקן עיין שם. ותמוה דבתורת כהנים אמרינן יערוך את",
+          "note_he": "באבני נזר מתברר היסוד ההלכתי שקביעת הכלים בפנים היא עבודת הכהן, ואילו פעולת ההדלקה עצמה כשרה גם מחוץ למקדש ובזר."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עבודת ישראל, פרשת נשא",
+          "sefaria_ref": "Otzaria:ספר עבודת ישראל מהמגיד מקאזניץ#631",
+          "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A1%D7%A4%D7%A8%20%D7%A2%D7%91%D7%95%D7%93%D7%AA%20%D7%99%D7%A9%D7%A8%D7%90%D7%9C%20%D7%9E%D7%94%D7%9E%D7%92%D7%99%D7%93%20%D7%9E%D7%A7%D7%90%D7%96%D7%A0%D7%99%D7%A5.txt",
+          "excerpt_he": "וזהו שאמר המדרש הקרבנות הם בזמן בית המקדש אבל הנרות אינן בטלים לעולם. דלכאורה תמוה היכן הן הנרות בזמן הזה. ואם כוונתו יהא על נרות חנוכה כמ\"ש המפרשים, הלא",
+          "note_he": "פירוש המגיד מקאזניץ לנשמת אהרן ככלי המקיים את אור הנרות בימי החורבן"
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, בהעלותך תרע\"ד",
+          "sefaria_ref": "Shem MiShmuel, Beha'alotcha 5:11",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Beha%27alotcha_5.11",
+          "excerpt_he": "ובזה יש לפרש נמי דברי הרמב\"ן דרומז על נרות חנוכה בגבולין דהנה מה שאין לנו שיור מעבודת כהנים בבהמ\"ק אלא נרות חנוכה ולא בכהנים דווקא אלא נמי בכל ישראל, והטעם",
+          "note_he": "בפרשת בהעלותך מסביר השם משמואל את שרידות נרות חנוכה מצד שייכותם לבחינת מוח ושכל שאינם מוגבלים למקום המקדש."
+        }
+      ]
+    },
+    {
+      "thread_id": "thr-miketz-5673-07-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "ובזה יש לפרש דברי המדרש",
+      "title_he": "נחמת אהרן בהדלקת הנרות שלמעלה מהלבוש כשורש לנרות חנוכה",
+      "synthesis_he": "במדבר רבה ט״ו:ו׳: נחמת אהרן בהדלקת הנרות שלמעלה מהלבוש כשורש לנרות חנוכה · מתנות כהונה: מביא את דברי הרמבן שהבטחת הנרות לעולם רומזת לנרות חנוכה הקיימים לדור דור · שפת אמת, ויקרא, צו תרמ\"ז–תרמ\"ח: השפת אמת תולה את מניעת שבט לוי במדרגה שלמעלה ממלאכת המשכן ובהתחדשות תמידית, בעוד השם משמואל · רסיסי לילה: ברסיסי לילה מבואר ששורש מצות הנרות הוא להאיר גם בחשכת החוץ והגלות, ולכן התקיימה הדלקתם בגבולין",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "במדבר רבה ט״ו:ו׳",
+          "sefaria_ref": "Bamidbar Rabbah 15:6",
+          "source_url": "https://www.sefaria.org/Bamidbar_Rabbah_15.6",
+          "excerpt_he": "...לֵוִי, וְאַהֲרֹן לֹא הִקְרִיב עִם הַנְּשִׂיאִים, וְהָיָה אוֹמֵר אוֹי לִי שֶׁמָּא בִּשְׁבִילִי אֵין הַקָּדוֹשׁ בָּרוּךְ הוּא מְקַבֵּל שִׁבְטוֹ שֶׁל",
+          "note_he": "נחמת אהרן בהדלקת הנרות שלמעלה מהלבוש כשורש לנרות חנוכה"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מתנות כהונה",
+          "sefaria_ref": "Matnot Kehunah on Bamidbar Rabbah 15:6:3",
+          "excerpt_he": "הנרות לעולם. הרמב\"ן ז\"ל הביא מדרש שדרשו על נרות חנוכה הנעשה על ידי כהנים בני אהרן וקיים הוא אותו מצוה לדור דור מה שאין כן חנכת המזבח שברוב",
+          "note_he": "מביא את דברי הרמבן שהבטחת הנרות לעולם רומזת לנרות חנוכה הקיימים לדור דור"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "שפת אמת, ויקרא, צו תרמ\"ז–תרמ\"ח",
+          "sefaria_ref": "Sefat Emet, Leviticus, Tzav 13:3",
+          "source_url": "https://www.sefaria.org/Sefat_Emet%2C_Leviticus%2C_Tzav_13.3",
+          "excerpt_he": "ובמד' זה קרבן אהרן חביב קרבן אהרן כקרבן הנשיאים דכתיב זה קרבן נחשון כו'. והענין הוא כי חנוכת הנשיאים הי' להיות נשאר הארה מהתחדשות שנעשה בהקמת המשכן. דכתיב",
+          "note_he": "השפת אמת תולה את מניעת שבט לוי במדרגה שלמעלה ממלאכת המשכן ובהתחדשות תמידית, בעוד השם משמואל מדגיש בנשיאים גילוי אור בלי לבוש."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "רסיסי לילה",
+          "sefaria_ref": "Otzaria:רסיסי לילה#620",
+          "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%9C%D7%90%20%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A8%D7%A1%D7%99%D7%A1%D7%99%20%D7%9C%D7%99%D7%9C%D7%94.txt",
+          "excerpt_he": "...זכו לנס דשמן שהראה להם הש\"י שהם ראוים להאיר לפניו בבהמ\"ק שמשם האורה יוצאה לעולם. (מ\"ר ר\"פ בהעלותך) וזהו ענין מצות נרות דבהמ\"ק שהוא להאיר לפניו במבואות",
+          "note_he": "ברסיסי לילה מבואר ששורש מצות הנרות הוא להאיר גם בחשכת החוץ והגלות, ולכן התקיימה הדלקתם בגבולין לדורות עולם."
+        }
+      ],
+      "sugya_dossier_id": "dos-b44e4a2bec"
     }
   ]
 }

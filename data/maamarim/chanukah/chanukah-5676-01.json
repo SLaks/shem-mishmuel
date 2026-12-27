@@ -356,7 +356,19 @@
             "yesod": 0.1394,
             "tirutz": 0.0247,
             "avodah": 0.0125
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5676-01-03",
+            "par-chanukah-5676-01-04",
+            "par-chanukah-5676-01-05"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5676-01-s02-01",
+            "cit-chanukah-5676-01-s02-02"
+          ],
+          "sugya_dossier_ids": [
+            "dos-a06fc56d3d"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -387,7 +399,11 @@
             "yesod": 0.2311,
             "tirutz": 0.0256,
             "avodah": 0.0065
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vag-chanukah-5676-01-02-025",
+            "cit-chanukah-5676-01-s02-03"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -451,7 +467,10 @@
             "tirutz": 0.0621,
             "avodah": 0.0215
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-cue-chanukah-5676-01-s02-034"
+          ]
         },
         {
           "step_id": "p2-m5",
@@ -483,7 +502,21 @@
             "tirutz": 0.3053,
             "avodah": 0.0134
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5676-01-s02-07"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5676-01-s02-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (כוונה)",
+          "explanation_he": "כיוון הלב והדעת במצוה או בתפילה אל תכליתה האמיתית — עמידה נוכחת לפני ה׳ ולא עשייה מכנית.",
+          "root_ref": "Rosh Hashanah 28a",
+          "root_display_he": "ראש השנה כח ע״א",
+          "musag_id": "kavanah"
         }
       ]
     },
@@ -558,7 +591,19 @@
             "tirutz": 0.52,
             "avodah": 0.0472
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_self_ref_ids": [
+            "sref-chanukah-5676-01-s03-063"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5676-01-s03-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: הרגיל בנר הויין לי' בנים ת\"ח, הזהיר במזוזה וכו' ומהרש\"א דקדק למה בנר נקיט לשון הרגיל ובמזוזה לשון הזהיר, ונראה דהנה בלקוטי",
+          "target_seg_index": 2
         }
       ]
     },
@@ -664,7 +709,12 @@
             "yesod": 0.2346,
             "tirutz": 0.3865,
             "avodah": 0.0574
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5676-01-s04-01",
+            "cit-mem-chanukah-5676-01-s04-01",
+            "cit-chanukah-5676-01-s04-03"
+          ]
         },
         {
           "step_id": "p4-m2",
@@ -703,7 +753,21 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5676-01-s04-04"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5676-01-s04-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
         }
       ]
     },
@@ -888,7 +952,23 @@
             "tirutz": 0.8182,
             "avodah": 0.1162
           },
-          "resolves_step_id": "p4-m1"
+          "resolves_step_id": "p4-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5676-01-s05-01",
+            "cit-chanukah-5676-01-s05-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5676-01-s05-459"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5676-01-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: ייחוד שם הוי״ה בחיבור מחשבה הרהור קול ומעשה על פי האריז״ל",
+          "target_seg_index": 2
         }
       ]
     }
@@ -1621,7 +1701,14 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_7.6",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_7.6",
-      "one_line_note_he": "בעוד השפת אמת מפרש שהרגילות והקביעות של האדם במצוות הופכת את רמ״ח איבריו לכלי נר המקבל את אור התורה הטבעי בנשמה, השם משמואל מבאר על פי האריז״ל שהרגילות בנר מאחדת את ארבע מדרגות הנפש (מחשבה, הרהור, קול ומעשה) עד שאור השכל מתקבע במידות הלב ועובר גם לתולדות."
+      "one_line_note_he": "בעוד השפת אמת מפרש שהרגילות והקביעות של האדם במצוות הופכת את רמ״ח איבריו לכלי נר המקבל את אור התורה הטבעי בנשמה, השם משמואל מבאר על פי האריז״ל שהרגילות בנר מאחדת את ארבע מדרגות הנפש (מחשבה, הרהור, קול ומעשה) עד שאור השכל מתקבע במידות הלב ועובר גם לתולדות.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-a06fc56d3d"
     },
     {
       "parallel_id": "par-chanukah-5676-01-04",
@@ -1659,7 +1746,15 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_20",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_20",
-      "guiding_question_he": "מה ההבדל בין שתי הדרכים שבהן מיישב השם משמואל את דקדוק המהרש״א בין לשון הרגיל בנר ללשון הזהיר בשאר מצוות?"
+      "guiding_question_he": "מה ההבדל בין שתי הדרכים שבהן מיישב השם משמואל את דקדוק המהרש״א בין לשון הרגיל בנר ללשון הזהיר בשאר מצוות?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-a06fc56d3d"
     },
     {
       "parallel_id": "par-chanukah-5676-01-05",
@@ -1695,7 +1790,14 @@
       "source_license_url": "https://www.sefaria.org/Chidushei_Agadot_on_Shabbat_23b",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Chidushei_Agadot_on_Shabbat_23b",
-      "one_line_note_he": "המהר״ל מפרש את לשון הרגיל כהרגל האיש את אשתו המצווה בעיקר הדלקת הנר."
+      "one_line_note_he": "המהר״ל מפרש את לשון הרגיל כהרגל האיש את אשתו המצווה בעיקר הדלקת הנר.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-a06fc56d3d"
     }
   ],
   "theme_memberships": [
@@ -1728,6 +1830,68 @@
       "confidence": 0.85,
       "target_maamar_id": "chanukah-5676-01",
       "target_seg_index": 2
+    },
+    {
+      "self_ref_id": "sref-knal-chanukah-5676-01-s05-459",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 459,
+        "char_end": 463,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 28:2",
+      "target_maamar_id": "chanukah-5676-01",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.28",
+      "target_excerpt_he": "הרגיל בנר הויין לי' בנים ת\"ח, הזהיר במזוזה וכו' ומהרש\"א דקדק למה בנר נקיט לשון הרגיל ובמזוזה לשון הזהיר, ונראה דהנה בלקוטי התורה מהאריז\"ל בראשית ד\"ה ולמה, וז\"ל כי יש באדם ד' דברים מחשבה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "ייחוד שם הוי״ה בחיבור מחשבה הרהור קול ומעשה על פי האריז״ל",
+      "target_summary_he": "ייחוד שם הוי״ה בחיבור מחשבה הרהור קול ומעשה על פי האריז״ל"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5676-01-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "הרגיל בנר הויין לי' בנים",
+      "title_he": "ייחוד שם הוי״ה בחיבור מחשבה הרהור קול ומעשה על פי האריז״ל",
+      "synthesis_he": "חידושי אגדות על שבת כ״ג ע״ב: המהר״ל מפרש את לשון הרגיל כהרגל האיש את אשתו המצווה בעיקר הדלקת הנר. · שפת אמת, בראשית, לחנוכה תרל\"ז: בעוד השפת אמת מפרש שהרגילות והקביעות של האדם במצוות הופכת את רמ״ח איבריו לכלי נר המקבל את אור · שם משמואל, חנוכה תרע\"ד: במקבילה זו (חנוכה תרע\"ד) דן השם משמואל באותו דקדוק של המהרש״א ומקשה שלשון הרגיל נשמע כמצות",
+      "steps": [
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "חידושי אגדות על שבת כ״ג ע״ב",
+          "sefaria_ref": "Chidushei Agadot on Shabbat 23b",
+          "source_url": "https://www.sefaria.org/Chidushei_Agadot_on_Shabbat_23b",
+          "excerpt_he": "...בכל אינך אמר לשון הזהיר במזוזה בטלית בקידוש משום דבכל הנך האיש מוזהר עליהן ביותר משא\"כ בנר דעיקר המצוה באשה לא קאמר גבי איש רק הרגיל דהיינו מרגיל את",
+          "note_he": "המהר״ל מפרש את לשון הרגיל כהרגל האיש את אשתו המצווה בעיקר הדלקת הנר."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, לחנוכה תרל\"ז",
+          "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 7:6",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_7.6",
+          "excerpt_he": "...ואיתא בזוה\"ק נ\"ר רמ\"ח פקודין עם דחילו ורחימו. דכתיב נר ה' נשמת אדם. פי' הנשמה היא שורש של הרמ\"ח איברים ולכן ע\"י המצות כשאדם מתקן בהם כל האיברים שורה",
+          "note_he": "בעוד השפת אמת מפרש שהרגילות והקביעות של האדם במצוות הופכת את רמ״ח איבריו לכלי נר המקבל את אור התורה הטבעי בנשמה, השם משמואל מבאר על פי האריז״ל שהרגילות בנר מאחדת את ארבע"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, חנוכה תרע\"ד",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 20",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_20",
+          "excerpt_he": "ליל ג' בש\"ס שבת (כ\"ג:) הרגיל בנר הויין לי' בנים ת\"ח, ונראה לפרש ועם זה יתיישב דברי מהרש\"א למה בנר אמרו הרגיל ובאינך שם אמרו הזהיר במזוזה הזהיר בקידוש היום",
+          "note_he": "במקבילה זו (חנוכה תרע\"ד) דן השם משמואל באותו דקדוק של המהרש״א ומקשה שלשון הרגיל נשמע כמצות אנשים מלומדה, ומיישב שהרגל של קדושה עומד מול טמטום הלב של יוון ועניינו תשוקת"
+        }
+      ],
+      "sugya_dossier_id": "dos-a06fc56d3d",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: חנוכה תרפ\"ג אות ב׳"
     }
   ]
 }

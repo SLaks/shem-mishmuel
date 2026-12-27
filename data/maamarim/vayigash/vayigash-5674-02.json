@@ -279,7 +279,24 @@
             "yesod": 0.1653,
             "tirutz": 0.0608,
             "avodah": 0.0309
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayigash-5674-02-01",
+            "par-vayigash-5674-02-02",
+            "par-vayigash-5674-02-10",
+            "par-vayigash-5674-02-12"
+          ],
+          "linked_citation_ids": [
+            "cit-vayigash-5674-02-02",
+            "cit-vayigash-5674-02-05",
+            "cit-vayigash-5674-02-06",
+            "cit-vc-vayigash-5674-02-s01-01",
+            "cit-cue-vayigash-5674-02-s01-420",
+            "cit-mem-vayigash-5674-02-s01-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayigash-5674-02-s01-det03"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -310,7 +327,14 @@
             "yesod": 0.3577,
             "tirutz": 0.0489,
             "avodah": 0.0173
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayigash-5674-02-08",
+            "cit-vayigash-5674-02-11",
+            "cit-cue-vayigash-5674-02-s01-421",
+            "cit-mem-vayigash-5674-02-s01-02",
+            "cit-cue-vayigash-5674-02-s01-422"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -349,7 +373,22 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_parallel_ids": [
+            "par-vayigash-5674-02-11"
+          ],
+          "linked_citation_ids": [
+            "cit-vayigash-5674-02-13",
+            "cit-vayigash-5674-02-14"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5674-02-s01-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שלשה מיני",
+          "explanation_he": "סימון המבנה בקטע זה: הקבלת יוסף ויהודה לשלש מצות הארץ והגוף הנפש והשכל."
         }
       ]
     },
@@ -499,7 +538,20 @@
             "tirutz": 0.6844,
             "avodah": 0.0757
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_parallel_ids": [
+            "par-vayigash-5674-02-05",
+            "par-vayigash-5674-02-06",
+            "par-vayigash-5674-02-08",
+            "par-vayigash-5674-02-09"
+          ],
+          "linked_citation_ids": [
+            "cit-vayigash-5674-02-15"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayigash-5674-02-s02-025",
+            "sref-vayigash-5674-02-s02-026"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -531,7 +583,26 @@
             "tirutz": 0.5625,
             "avodah": 0.3524
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-vc-vayigash-5674-02-s02-01",
+            "cit-vayigash-5674-02-16"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayigash-5674-02-s02-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שלשה מיני",
+          "explanation_he": "סימון המבנה בקטע זה: השגת שלשת מיני האחדות בשבת ובניית המקדש הפרטי בלב האדם."
+        },
+        {
+          "note_id": "bn-vayigash-5674-02-s02-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: בזמירות נוטרי ליום השביעי זכור ושמור להקם שמחם בבנין שלם באור פניך תבהיקם ירוין מדשן ביתך ונחל עדניך תשקם, נראה דהנה כבר",
+          "target_seg_index": 1
         }
       ]
     }
@@ -721,7 +792,7 @@
       "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_100.9",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_100.9",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vc-vayigash-5674-02-s01-01",
@@ -893,7 +964,8 @@
           254,
           280
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5674-02-08",
@@ -960,7 +1032,8 @@
           "relationship_tier": "parallel_drasha",
           "angle_label_he": "נפילת עשו ביד בני רחל",
           "one_line_note_he": "עבודת הקודש מביא את מדרש תנחומא שביד בני רחל עשו נופל ועד מחייתו אין השם שלם.",
-          "excerpt_he": "ובמדרש ילמדנו מסורת אגדה הוא שביד בניה של רחל עשו נופל, שנאמר אם לא יסחבום צעירי הצאן שהם קטניהם של שבטים, וזו שורת הדין שהבנים יקחו נקמת אמן, ורז\"ל אמרו אין הכסא שלם ואין השם שלם עד שימחה שמו של עמלק ומשימחה שמו יהיה השם שלם והכסא שלם שנאמר האויב תמו חרבות. וכתיב אחריו ויי' לעולם ישב כונן למשפט כסאו. והכוונה כי עמלק"
+          "excerpt_he": "ובמדרש ילמדנו מסורת אגדה הוא שביד בניה של רחל עשו נופל, שנאמר אם לא יסחבום צעירי הצאן שהם קטניהם של שבטים, וזו שורת הדין שהבנים יקחו נקמת אמן, ורז\"ל אמרו אין הכסא שלם ואין השם שלם עד שימחה שמו של עמלק ומשימחה שמו יהיה השם שלם והכסא שלם שנאמר האויב תמו חרבות. וכתיב אחריו ויי' לעולם ישב כונן למשפט כסאו. והכוונה כי עמלק",
+          "stance": "parallel_reading"
         }
       ],
       "apparatus_tier": "makor"
@@ -1128,7 +1201,8 @@
         ]
       ],
       "angle_id": "ang-e3acb05f",
-      "angle_label_he": "הקבלת יוסף ויהודה לשלש מצות הארץ והגוף הנפש והשכל"
+      "angle_label_he": "הקבלת יוסף ויהודה לשלש מצות הארץ והגוף הנפש והשכל",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5674-02-s01-422",
@@ -1304,7 +1378,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "ברית שלום ואחדות יהודה ויוסף",
           "one_line_note_he": "אברבנאל מפרש ביחזקאל שברית השלום מבטיחה שלא תהיה קטטה בתוך ישראל עצמם וברכה בטבע.",
-          "excerpt_he": "ואמר שגם לא יהיה להם קטטה ומלחמה עם שכניהם מסביב ולא בינם לבין עצמם כי אכרות להם ברית שלום ברית עולם וברית שלום הוא מהאויבים אבל ברית עולם הוא ממה שבטבע שיביא גשמיהם בעתם ונתנה הארץ יבולה ועץ השדה יתן פריו (ויקרא כו, ד) כי זהו הנכלל באומרו ברית עולם יהיה אותם, ואמנם אומרו ונתתים והרבתי אותם פירשו המפרשים ונתתים בארצו"
+          "excerpt_he": "ואמר שגם לא יהיה להם קטטה ומלחמה עם שכניהם מסביב ולא בינם לבין עצמם כי אכרות להם ברית שלום ברית עולם וברית שלום הוא מהאויבים אבל ברית עולם הוא ממה שבטבע שיביא גשמיהם בעתם ונתנה הארץ יבולה ועץ השדה יתן פריו (ויקרא כו, ד) כי זהו הנכלל באומרו ברית עולם יהיה אותם, ואמנם אומרו ונתתים והרבתי אותם פירשו המפרשים ונתתים בארצו",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Aderet Eliyahu (Rabbi Yosef Chaim), Vayigash 20",
@@ -1313,7 +1388,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "ריבוי ישראל בעת גילוי השכינה",
           "one_line_note_he": "האדרת אליהו מבאר את סמיכות ההבטחה והרביתי אותם להשראת השכינה במקדש בהפטרת ויגש.",
-          "excerpt_he": "הפטרת ויגש והרביתי אותם ונתתי את מקדשי בתוכם. יובן בס\"ד קישור הדבדים דידוע דע\"י גילוי שכינה יהיה חרדה וידוע דחרדה מסלקת הדמים וידוע דכל אשה שדמיה מרובים בניה מרובים וא\"כ יש לחוש שמן גילוי שכינ' לא יהיה רבוי ח\"ו ולזה הבטיחם הקב\"ה והרביתי אותם ונתתי את מקדשי וכו' שיהיה גילוי שכינה ויהיה רבוי בנים:"
+          "excerpt_he": "הפטרת ויגש והרביתי אותם ונתתי את מקדשי בתוכם. יובן בס\"ד קישור הדבדים דידוע דע\"י גילוי שכינה יהיה חרדה וידוע דחרדה מסלקת הדמים וידוע דכל אשה שדמיה מרובים בניה מרובים וא\"כ יש לחוש שמן גילוי שכינ' לא יהיה רבוי ח\"ו ולזה הבטיחם הקב\"ה והרביתי אותם ונתתי את מקדשי וכו' שיהיה גילוי שכינה ויהיה רבוי בנים:",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -1424,7 +1500,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Exodus_25.8",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Exodus_25.8"
+      "source_version_url": "https://www.sefaria.org/Exodus_25.8",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5674-02-16",
@@ -1485,7 +1562,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "תענוג הנשמות והשגת האל",
           "one_line_note_he": "הרד״ק מפרש ש״ירויון מדשן ביתך״ מוסב על עולם הנשמות והשגת ידיעת ה׳.",
-          "excerpt_he": "ירויון מדשן ביתך כל זה לעולם הבא, ולעולם הנשמות והמלאכים. והוא בית יי' כמו שנקרא היכל יי', והר קדשו, והר יי', ונועם יי', כמו שפרשנו (תהלים יא ד; טו א; כז ד). והדשן והעדן השגת ידיעת האל, יתברך. והיא הטובה שאין אחריה רעה, והשבע שאין אחריו רעב וצמא. וטעם"
+          "excerpt_he": "ירויון מדשן ביתך כל זה לעולם הבא, ולעולם הנשמות והמלאכים. והוא בית יי' כמו שנקרא היכל יי', והר קדשו, והר יי', ונועם יי', כמו שפרשנו (תהלים יא ד; טו א; כז ד). והדשן והעדן השגת ידיעת האל, יתברך. והיא הטובה שאין אחריה רעה, והשבע שאין אחריו רעב וצמא. וטעם",
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Romemot El on Psalms 36:9:1",
@@ -1494,7 +1572,8 @@
           "relationship_tier": "primary_expounder",
           "angle_label_he": "שפע רוחני לנפש ולרוח מעדני ה'",
           "one_line_note_he": "האלשיך ברוממות אל מפרש את השפעת הטוב האלקי בפסוק כהשקיה ושובע לנפש ולרוח בגן עדן.",
-          "excerpt_he": "כי האנשים ההם ירויון מדשן ביתך בע\"ה ומנחל עדניך בג\"ע עליון וג\"ע של מטה תשקם שהוא לנפשם ולרוחם ומי בער לא ימיר טובות העה\"ז ומאכליו ומשקיו באלה אשר לאוהבי יסורין:"
+          "excerpt_he": "כי האנשים ההם ירויון מדשן ביתך בע\"ה ומנחל עדניך בג\"ע עליון וג\"ע של מטה תשקם שהוא לנפשם ולרוחם ומי בער לא ימיר טובות העה\"ז ומאכליו ומשקיו באלה אשר לאוהבי יסורין:",
+          "stance": "expands"
         }
       ],
       "apparatus_tier": "makor"
@@ -1534,7 +1613,13 @@
       "one_line_note_he": "דגל מחנה אפרים מפרש את הזמר נוטרי ליום השביעי כרמז לראש השנה יום הכיפורים והושענא רבה",
       "source_license_url": "https://www.sefaria.org/Degel_Machaneh_Ephraim,_Addenda_47",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Degel_Machaneh_Ephraim,_Addenda_47"
+      "source_version_url": "https://www.sefaria.org/Degel_Machaneh_Ephraim,_Addenda_47",
+      "scope": "segment",
+      "rhetorical_stance": "oral_ur_source",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5674-02-02",
@@ -1569,7 +1654,13 @@
       "guiding_question_he": "כיצד משלימים יהודה המלך ויוסף המעלה את השבטים זה את זה כעניין הלב והראש?",
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_23.3",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_23.3"
+      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_23.3",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5674-02-05",
@@ -1604,7 +1695,13 @@
       "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%97%D7%91%D7%93/%D7%9E%D7%92%D7%9F%20%D7%90%D7%91%D7%95%D7%AA%20%D7%97%D7%9C%D7%A7%20%D7%90.txt",
       "one_line_note_he": "מקשר את מאמר זכור ושמור בדיבור אחד להארת מדרגה עליונה בשבת שבה המשפיע והמקבל שווים.",
       "source_license_url": "https://github.com/Otzaria/otzaria-library",
-      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%97%D7%91%D7%93/%D7%9E%D7%92%D7%9F%20%D7%90%D7%91%D7%95%D7%AA%20%D7%97%D7%9C%D7%A7%20%D7%90.txt"
+      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%97%D7%91%D7%93/%D7%9E%D7%92%D7%9F%20%D7%90%D7%91%D7%95%D7%AA%20%D7%97%D7%9C%D7%A7%20%D7%90.txt",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5674-02-06",
@@ -1639,7 +1736,13 @@
       "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%91%D7%A8%D7%A1%D7%9C%D7%91/%D7%9C%D6%B4%D7%A7%D6%BC%D7%95%D6%BC%D7%98%D6%B5%D7%99%20%D7%94%D6%B2%D7%9C%D6%B8%D7%9B%D7%95%D6%B9%D7%AA/%D7%9C%D7%99%D7%A7%D7%95%D7%98%D7%99%20%D7%94%D7%9C%D7%9B%D7%95%D7%AA%20%D7%97%D7%95%D7%A9%D7%9F%20%D7%9E%D7%A9%D7%A4%D7%98%20%D7%91.txt",
       "one_line_note_he": "מפרש כי עיקר השמירה נמשכת מן הזיכרון ובכך מתאחדים זכור ושמור לבחינה אחת.",
       "source_license_url": "https://github.com/Otzaria/otzaria-library",
-      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%91%D7%A8%D7%A1%D7%9C%D7%91/%D7%9C%D6%B4%D7%A7%D6%BC%D7%95%D6%BC%D7%98%D6%B5%D7%99%20%D7%94%D6%B2%D7%9C%D6%B8%D7%9B%D7%95%D6%B9%D7%AA/%D7%9C%D7%99%D7%A7%D7%95%D7%98%D7%99%20%D7%94%D7%9C%D7%9B%D7%95%D7%AA%20%D7%97%D7%95%D7%A9%D7%9F%20%D7%9E%D7%A9%D7%A4%D7%98%20%D7%91.txt"
+      "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%91%D7%A8%D7%A1%D7%9C%D7%91/%D7%9C%D6%B4%D7%A7%D6%BC%D7%95%D6%BC%D7%98%D6%B5%D7%99%20%D7%94%D6%B2%D7%9C%D6%B8%D7%9B%D7%95%D6%B9%D7%AA/%D7%9C%D7%99%D7%A7%D7%95%D7%98%D7%99%20%D7%94%D7%9C%D7%9B%D7%95%D7%AA%20%D7%97%D7%95%D7%A9%D7%9F%20%D7%9E%D7%A9%D7%A4%D7%98%20%D7%91.txt",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5674-02-08",
@@ -1679,7 +1782,14 @@
       "shared_anchors": [
         "Ezekiel 37:16-19"
       ],
-      "guiding_question_he": "כיצד מאחדת הארת השבת בין בחינת עץ החיים של יוסף לבחינת עץ הדעת של יהודה?"
+      "guiding_question_he": "כיצד מאחדת הארת השבת בין בחינת עץ החיים של יוסף לבחינת עץ הדעת של יהודה?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Ezekiel 37:16-19",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5674-02-09",
@@ -1720,7 +1830,14 @@
         "Ezekiel 37:16",
         "Ezekiel 37:16-19"
       ],
-      "guiding_question_he": "מדוע בעולם הזה נדרשים בירורים מתמידים עד שיתאחדו יוסף ויהודה למנוחה שלמה?"
+      "guiding_question_he": "מדוע בעולם הזה נדרשים בירורים מתמידים עד שיתאחדו יוסף ויהודה למנוחה שלמה?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Ezekiel 37:16",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5674-02-10",
@@ -1758,7 +1875,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_3.1-11",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_3.1-11",
-      "guiding_question_he": "מהו תפקידו המיוחד של יהודה בהכנעת הלב לעומת בחינת הראש והתבונה של יוסף?"
+      "guiding_question_he": "מהו תפקידו המיוחד של יהודה בהכנעת הלב לעומת בחינת הראש והתבונה של יוסף?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5674-02-11",
@@ -1798,7 +1922,14 @@
       "shared_anchors": [
         "Ezekiel 37:16-19"
       ],
-      "guiding_question_he": "מדוע מוכרחת הנהגת יוסף להקדים ולהכין את הדרך למלכות יהודה?"
+      "guiding_question_he": "מדוע מוכרחת הנהגת יוסף להקדים ולהכין את הדרך למלכות יהודה?",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Ezekiel 37:16-19",
+      "blueprint_step_ids": [
+        "p1-m3"
+      ]
     },
     {
       "parallel_id": "par-vayigash-5674-02-12",
@@ -1838,7 +1969,14 @@
         "Ezekiel 37:16-19",
         "Ezekiel 37:26"
       ],
-      "one_line_note_he": "פריסת יסודות קיבוץ השבטים, מלך אחד והשראת השכינה בנבואת יחזקאל על שני העצים"
+      "one_line_note_he": "פריסת יסודות קיבוץ השבטים, מלך אחד והשראת השכינה בנבואת יחזקאל על שני העצים",
+      "scope": "source",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Ezekiel 37:16-19",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -1901,6 +2039,118 @@
       "target_seg_index": 1,
       "shared_source_refs": [
         "Psalms 36:9"
+      ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayigash-5674-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "בזמירות נוטרי ליום השביעי זכור",
+      "title_he": "הקבלת יוסף ויהודה לשלש מצות הארץ והגוף הנפש והשכל",
+      "synthesis_he": "מדרש תנחומא, כי תצא י״א:א׳: הקבלת יוסף ויהודה לשלש מצות הארץ והגוף הנפש והשכל · עבודת הקודש (גבאי) ג׳:מ״א:ז׳: עבודת הקודש מביא את מדרש תנחומא שביד בני רחל עשו נופל ועד מחייתו אין השם שלם. · משמיע ישועה ז׳:י״א: פריסת יסודות קיבוץ השבטים, מלך אחד והשראת השכינה בנבואת יחזקאל על שני העצים · דגל מחנה אפרים, לקוטים מ״ז: דגל מחנה אפרים מפרש את הזמר נוטרי ליום השביעי כרמז לראש השנה יום הכיפורים והושענא רבה",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "מדרש תנחומא, כי תצא י״א:א׳",
+          "sefaria_ref": "Midrash Tanchuma, Ki Teitzei 11:1",
+          "source_url": "https://www.sefaria.org/Midrash_Tanchuma,_Ki_Teitzei_11.1",
+          "excerpt_he": "וְהָיָה בְּהָנִיחַ ה' אֱלֹהֶיךָ לְךָ. רַבִּי עֲזַרְיָה וְרַבִּי יְהוּדָה בַּר סִימוֹן בְּשֵׁם רַבִּי יְהוּדָה בַּר אִלְעַאי אוֹמֵר, עַל שְׁלֹשָה",
+          "note_he": "הקבלת יוסף ויהודה לשלש מצות הארץ והגוף הנפש והשכל"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עבודת הקודש (גבאי) ג׳:מ״א:ז׳",
+          "sefaria_ref": "Avodat HaKodesh (Ibn Gabbai) 3:41:7",
+          "source_url": "https://www.sefaria.org/Avodat_HaKodesh_%28Ibn_Gabbai%29_3.41.7",
+          "excerpt_he": "ובמדרש ילמדנו מסורת אגדה הוא שביד בניה של רחל עשו נופל, שנאמר אם לא יסחבום צעירי הצאן שהם קטניהם של שבטים, וזו שורת הדין שהבנים יקחו נקמת",
+          "note_he": "עבודת הקודש מביא את מדרש תנחומא שביד בני רחל עשו נופל ועד מחייתו אין השם שלם."
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "משמיע ישועה ז׳:י״א",
+          "sefaria_ref": "Mashmia Yeshuah, The Fifth Herald (Ezekiel) 7:11",
+          "source_url": "https://www.sefaria.org/Mashmia_Yeshuah%2C_The_Fifth_Herald_%28Ezekiel%29_7.11",
+          "excerpt_he": "הנה התבארו בנבואה הזאת ששה עיקרים: האחד – תשועת ישראל וגאולתם העתידה, כמו שאמר: \"הנה אני לוקח את בני ישראל מבין הגוים אשר הלכו שם, וקבצתי אותם מסביב",
+          "note_he": "פריסת יסודות קיבוץ השבטים, מלך אחד והשראת השכינה בנבואת יחזקאל על שני העצים"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "oral_ur_source",
+          "display_ref_he": "דגל מחנה אפרים, לקוטים מ״ז",
+          "sefaria_ref": "Degel Machaneh Ephraim, Addenda 47",
+          "source_url": "https://www.sefaria.org/Degel_Machaneh_Ephraim%2C_Addenda_47",
+          "excerpt_he": "נוטרי ליום השביעי זכור ושמור להקם שמחם בבנין שלם באור פניך תבהיקם ירויון מדשן ביתך ונחל עדניך תשקם: י\"ל בזה בדרך רמז שזה תפלה לשומרי שבת כראוי שמחם בבנין",
+          "note_he": "דגל מחנה אפרים מפרש את הזמר נוטרי ליום השביעי כרמז לראש השנה יום הכיפורים והושענא רבה"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "באר מים חיים, בראשית ל״ח:א׳:א׳",
+          "sefaria_ref": "Be'er Mayim Chaim, Genesis 38:1:1",
+          "source_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_38.1.1",
+          "excerpt_he": "...... ...מכל מקום התחלת תיקון המלוכה מוכרח להיות מבניה של רחל כמו שאול קודם לדוד ומשיח בן יוסף קודם למשיח בן דוד. (כידוע כוונתו למארי קבלה בסוד (שמות ט\"ז",
+          "note_he": "הבאר מים חיים מביא בשם השל״ה כי יסוד הוא ההכנה למלכות, כסוד ערב שבת המכין את אחדות שני העצים."
+        }
+      ]
+    },
+    {
+      "thread_id": "thr-vayigash-5674-02-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "והנה שבת זכור ושמור בדבור",
+      "title_he": "השגת שלשת מיני האחדות בשבת ובניית המקדש הפרטי בלב האדם",
+      "synthesis_he": "תהלים ל״ו:ט׳: הקבלת יוסף ויהודה לשלש מצות הארץ והגוף הנפש והשכל · רד\"ק על תהלים ל״ו:ט׳:א׳: הרד״ק מפרש ש״ירויון מדשן ביתך״ מוסב על עולם הנשמות והשגת ידיעת ה׳. · מגן אבות, פרשת בראשית: מקשר את מאמר זכור ושמור בדיבור אחד להארת מדרגה עליונה בשבת שבה המשפיע והמקבל שווים. · ליקוטי הלכות, אות ב: מפרש כי עיקר השמירה נמשכת מן הזיכרון ובכך מתאחדים זכור ושמור לבחינה אחת.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "תהלים ל״ו:ט׳",
+          "sefaria_ref": "Psalms 36:9",
+          "source_url": "https://www.sefaria.org/Psalms_36.9",
+          "excerpt_he": "יִ֭רְוְיֻן מִדֶּ֣שֶׁן בֵּיתֶ֑ךָ וְנַ֖חַל עֲדָנֶ֣יךָ תַשְׁקֵֽם׃",
+          "note_he": "הקבלת יוסף ויהודה לשלש מצות הארץ והגוף הנפש והשכל"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "רד\"ק על תהלים ל״ו:ט׳:א׳",
+          "sefaria_ref": "Radak on Psalms 36:9:1",
+          "source_url": "https://www.sefaria.org/Radak_on_Psalms_36.9.1",
+          "excerpt_he": "ירויון מדשן ביתך כל זה לעולם הבא, ולעולם הנשמות והמלאכים. והוא בית יי' כמו שנקרא היכל יי', והר קדשו, והר יי', ונועם יי', כמו שפרשנו (תהלים",
+          "note_he": "הרד״ק מפרש ש״ירויון מדשן ביתך״ מוסב על עולם הנשמות והשגת ידיעת ה׳."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מגן אבות, פרשת בראשית",
+          "sefaria_ref": "Otzaria:מגן אבות חלק א#68",
+          "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%97%D7%91%D7%93/%D7%9E%D7%92%D7%9F%20%D7%90%D7%91%D7%95%D7%AA%20%D7%97%D7%9C%D7%A7%20%D7%90.txt",
+          "excerpt_he": "ובחי' אדם הוא מחכמה ולמטה ושם שייך לומר זכור ושמור דו\"נ דהיינו שהמקבל רחוק בערך מהמשפיע. אבל בבחי' כי לא אדם הוא דהיינו בעתיקא שם שניהם שוין וזהו זכור",
+          "note_he": "מקשר את מאמר זכור ושמור בדיבור אחד להארת מדרגה עליונה בשבת שבה המשפיע והמקבל שווים."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "ליקוטי הלכות, אות ב",
+          "sefaria_ref": "Otzaria:ליקוטי הלכות חושן משפט ב#2740",
+          "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%91%D7%A8%D7%A1%D7%9C%D7%91/%D7%9C%D6%B4%D7%A7%D6%BC%D7%95%D6%BC%D7%98%D6%B5%D7%99%20%D7%94%D6%B2%D7%9C%D6%B8%D7%9B%D7%95%D6%B9%D7%AA/%D7%9C%D7%99%D7%A7%D7%95%D7%98%D7%99%20%D7%94%D7%9C%D7%9B%D7%95%D7%AA%20%D7%97%D7%95%D7%A9%D7%9F%20%D7%9E%D7%A9%D7%A4%D7%98%20%D7%91.txt",
+          "excerpt_he": "נִמְצָא שֶׁעִקַּר הַשְּׁמִירָה עַל יְדֵי הַזִכָּרוֹן וְזֶהוּ בְּחִינַת זָכוֹר וְשָׁמוֹר בְּדִבּוּר אֶחָד כְּמוֹ שֶׁאָמְרוּ רַבּוֹתֵינוּ זִכְרוֹנָם",
+          "note_he": "מפרש כי עיקר השמירה נמשכת מן הזיכרון ובכך מתאחדים זכור ושמור לבחינה אחת."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, ויגש תרמ\"ח",
+          "sefaria_ref": "Sefat Emet, Genesis, Vayigash 16:4",
+          "source_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_16.4",
+          "excerpt_he": "ובהפטרה קח לך עץ כו' והיו לאחדים בידך. נראה כי יהודה ויוסף הם ב' העצים עץ החיים הוא בחי' יוסף הצדיק כמ\"ש בן איש חי. ולכן כתיב למחי' שלחני. להחיות עם רב.",
+          "note_he": "השפת אמת מבאר כי בשבת מתנוצצת הארה מעץ החיים שבה יוסף ויהודה נעשים לאחדים ממש כזכור ושמור."
+        }
       ]
     }
   ]

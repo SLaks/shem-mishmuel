@@ -352,7 +352,14 @@
             "yesod": 0.1892,
             "tirutz": 0.059,
             "avodah": 0.0379
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5677-05-01",
+            "par-chanukah-5677-05-02"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5677-04-s05-01"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -383,7 +390,15 @@
             "yesod": 0.4363,
             "tirutz": 0.0541,
             "avodah": 0.0227
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5677-05-03"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5677-04-s05-02",
+            "cit-chanukah-5677-04-s05-03",
+            "cit-cue-chanukah-5677-05-s01-041"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -447,7 +462,21 @@
             "tirutz": 0.6984,
             "avodah": 0.1412
           },
-          "resolves_step_id": "p1-m2"
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-cue-chanukah-5677-05-s01-042"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5677-05-s01-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "דמפורסם (ביטול)",
+          "explanation_he": "הסרת תחושת האגו והנפרדות המלאכותית ('ישות') כדי להפוך לכלי שקוף לרצון ה׳ ולאמת.",
+          "root_ref": "Sotah 21b",
+          "root_display_he": "סוטה כא ע״ב",
+          "musag_id": "bittul"
         }
       ]
     }
@@ -811,7 +840,13 @@
       "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_11.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_11.1",
-      "guiding_question_he": "במה נבדלת תשובת הפרי צדיק מתשובת השם משמואל לקושיית הגמרא ותיבטל איהי ותיבטול מצותה על קדושת חנוכה?"
+      "guiding_question_he": "במה נבדלת תשובת הפרי צדיק מתשובת השם משמואל לקושיית הגמרא ותיבטל איהי ותיבטול מצותה על קדושת חנוכה?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5677-05-02",
@@ -849,7 +884,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_43",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_43",
-      "one_line_note_he": "בשנה זו מיישב השם משמואל את סוגיית ראש השנה בכך שפרסום הנס מפעיל גם את חומר האדם והטבע בדומה לתורה שממנה נברא העולם, ואילו בשנה הבאה חוזר הרבי אל אותה גמרא ואל לשון רש״י והחזיקו בו כשל תורה ומבסס את הנצחיות על הקבלת שלושת החודשים שמתשרי עד חנוכה לשלושת החודשים שמניסן עד מתן תורה בעצרת."
+      "one_line_note_he": "בשנה זו מיישב השם משמואל את סוגיית ראש השנה בכך שפרסום הנס מפעיל גם את חומר האדם והטבע בדומה לתורה שממנה נברא העולם, ואילו בשנה הבאה חוזר הרבי אל אותה גמרא ואל לשון רש״י והחזיקו בו כשל תורה ומבסס את הנצחיות על הקבלת שלושת החודשים שמתשרי עד חנוכה לשלושת החודשים שמניסן עד מתן תורה בעצרת.",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5677-05-03",
@@ -885,8 +927,72 @@
       "source_license_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_28",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_28",
-      "one_line_note_he": "השוואת תפיסת הטבע והתורה אצל המהר״ל מול השם משמואל"
+      "one_line_note_he": "השוואת תפיסת הטבע והתורה אצל המהר״ל מול השם משמואל",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "maharal_shelah_ramchal",
+      "shared_kushya_he": "אם ימי מגילת תענית בטלו, מדוע לא נאמר ותיבטל איהו ותבטול מצותה גם לגבי מצוות נר חנוכה?",
+      "divergent_terutz_he": "השוואת תפיסת הטבע והתורה אצל המהר״ל מול השם משמואל",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5677-05-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "בש\"ס ר\"ה (יח:) [אפי' למ\"ד",
+      "title_he": "הסבר נצחיות חנוכה מכוח פרסום הנס הפועל בחומר הגוף",
+      "synthesis_he": "בראשית רבה א׳:א׳: הסבר נצחיות חנוכה מכוח פרסום הנס הפועל בחומר הגוף · עץ יוסף: המפרש מסביר שמחמת ענוותנותה כינתה התורה עצמה כלי אומנות אף שבאמת היא גם האומן עצמו · נר מצוה, חלק ב׳ כ״ח: השוואת תפיסת הטבע והתורה אצל המהר״ל מול השם משמואל · פרי צדיק, חנוכה י״א:א׳: שניהם עומדים על אותו קושי בסוגיית ראש השנה י״ח עמוד ב ועל דברי רש״י בפירוש מפורסם ניסא, ומשווים",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה א׳:א׳",
+          "sefaria_ref": "Bereshit Rabbah 1:1",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_1.1",
+          "excerpt_he": "...שֶׁל הַקָּדוֹשׁ בָּרוּךְ הוּא, בְּנֹהַג שֶׁבָּעוֹלָם מֶלֶךְ בָּשָׂר וָדָם בּוֹנֶה פָּלָטִין, אֵינוֹ בּוֹנֶה אוֹתָהּ מִדַּעַת עַצְמוֹ אֶלָּא",
+          "note_he": "הסבר נצחיות חנוכה מכוח פרסום הנס הפועל בחומר הגוף"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עץ יוסף",
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 1:1:10",
+          "excerpt_he": "ד\"א אמון אומן כו' כי הקשה להם שמהראוי יאמר אמונה בחט\"ף האל\"ף שהיתה מגודלת אצלו יתב'. על כן אמר כי אמון הוא כאומרו אומן. ומפני שהרגיש שהו\"ל",
+          "note_he": "המפרש מסביר שמחמת ענוותנותה כינתה התורה עצמה כלי אומנות אף שבאמת היא גם האומן עצמו"
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "נר מצוה, חלק ב׳ כ״ח",
+          "sefaria_ref": "Ner Mitzvah, Volume II 28",
+          "source_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_28",
+          "excerpt_he": "...ולכך אחר היום, ששקעה החמה, ראוי להדליק הנרות על הנס שעשה עמהם, והוא אחר הנהגת הטבע. אבל אם לא הדליק אחר שקיעת החמה, אין זה אחר הנהגת הטבע. וכמו שקבעו",
+          "note_he": "השוואת תפיסת הטבע והתורה אצל המהר״ל מול השם משמואל"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "פרי צדיק, חנוכה י״א:א׳",
+          "sefaria_ref": "Peri Tzadik, Chanukah 11:1",
+          "source_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_11.1",
+          "excerpt_he": "...האהבה עד מיצוי הנפש קיים לעולמי עד כמו שראו שמסרו נפשם אף קלי עולם על קדושת שמו ית' שזה ממה שנטוע בלב ישראל מהאבות הקדושים לאהבה את ה\"א בכל נפשכם. וכן",
+          "note_he": "שניהם עומדים על אותו קושי בסוגיית ראש השנה י״ח עמוד ב ועל דברי רש״י בפירוש מפורסם ניסא, ומשווים זאת לנצחיות התורה בפסוק כי לא תשכח מפי זרעו. הפרי צדיק תולה את נצחיות"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, חנוכה תרע\"ח",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 43",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_43",
+          "excerpt_he": "...בניסן נברא העולם עשה הבל קיים עד עצרת, משמע דחנוכה לתשרי כערך עצרת לניסן, ויש לפרש דהנה עצרת תלה הכתוב משום שהוא חודש השלישי לצאת בנ\"י מארץ מצרים",
+          "note_he": "בשנה זו מיישב השם משמואל את סוגיית ראש השנה בכך שפרסום הנס מפעיל גם את חומר האדם והטבע בדומה לתורה שממנה נברא העולם, ואילו בשנה הבאה חוזר הרבי אל אותה גמרא ואל לשון רש״י"
+        }
+      ]
+    }
+  ]
 }

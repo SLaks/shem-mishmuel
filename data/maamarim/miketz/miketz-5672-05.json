@@ -145,7 +145,15 @@
             "yesod": 0.0913,
             "tirutz": 0.2137,
             "avodah": 0.0913
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5672-05-01",
+            "par-miketz-5672-05-02"
+          ],
+          "linked_citation_ids": [
+            "cit-cue-miketz-5672-05-s01-072",
+            "cit-mem-miketz-5672-05-s01-01"
+          ]
         }
       ]
     }
@@ -302,7 +310,14 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_9.20",
       "guiding_question_he": "כיצד מתקשרים אחדות שנות השבע ופירוד שנות הרעב גם לחילוק שבין חריש וקציר ובין יהודה ליוסף?",
-      "target_maamar_id": "miketz-5678-02"
+      "target_maamar_id": "miketz-5678-02",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-miketz-5672-05-02",
@@ -339,8 +354,44 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz_4.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz_4.3",
-      "guiding_question_he": "מדוע מוגדרת שליטת הרעב כהסתר של שנות השבע, ומהו תפקידו של יוסף בפתיחת נקודת הפנימיות?"
+      "guiding_question_he": "מדוע מוגדרת שליטת הרעב כהסתר של שנות השבע, ומהו תפקידו של יוסף בפתיחת נקודת הפנימיות?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5672-05-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "מה שבפתרון פרות הטובות ושבלים",
+      "title_he": "ביאור אחדות שנות השבע כאיסוף הניצוצות מול פירוד הרעב",
+      "synthesis_he": "שפת אמת, בראשית, מקץ תרל\"ד: השפת אמת מסביר כי לרעב ולחושך אין קיום עצמי אלא העלם האור הפנימי, ויוסף פותח מחדש את אוצר · שם משמואל, מקץ תרע\"ח: השם משמואל במאמר מקביל לפרשת מקץ חוזר ליסוד האחדות שבקדושה מול פירוד הסטרא אחרא ומוסיף את",
+      "steps": [
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, בראשית, מקץ תרל\"ד",
+          "sefaria_ref": "Sefat Emet, Genesis, Miketz 4:3",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz_4.3",
+          "excerpt_he": "במדרש קץ שם לחשך כל זמן שיצה\"ר בעוה\"ז אבן אופל כו'. כי אין קיום לסט\"א רק בהסתלקות הארת הקדושה כמו חושך ע\"י העדר אור כן יש קליפה והסתר. ולכן כשמסלקין משמים",
+          "note_he": "השפת אמת מסביר כי לרעב ולחושך אין קיום עצמי אלא העלם האור הפנימי, ויוסף פותח מחדש את אוצר האחדות שמתחת להסתר."
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, מקץ תרע\"ח",
+          "sefaria_ref": "Shem MiShmuel, Miketz 9:20",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_9.20",
+          "excerpt_he": "שבע פרות הטובות שבע שנים הנה ושבע השבלים הטובות שבע שנים הנה חלום אחד הוא, ויש להבין למה לא סיים יהיו שבע שני שבע כמו שמסיים בהרעות יהי' שבע שני רעב, והרמב",
+          "note_he": "השם משמואל במאמר מקביל לפרשת מקץ חוזר ליסוד האחדות שבקדושה מול פירוד הסטרא אחרא ומוסיף את בחינות החורש והקוצר."
+        }
+      ]
+    }
+  ]
 }

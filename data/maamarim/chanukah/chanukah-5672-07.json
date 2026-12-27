@@ -353,13 +353,23 @@
             "checksum_3cons": "בספ"
           },
           "role_marginals": {
-            "opening": 0.7118,
+            "opening": 0.7117,
             "kushya": 0.1358,
             "mashal": 0.0316,
             "yesod": 0.0743,
             "tirutz": 0.028,
             "avodah": 0.0186
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5672-06-01",
+            "par-chanukah-5672-07-03"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5672-06-s04-01"
+          ],
+          "sugya_dossier_ids": [
+            "dos-d2ca188f59"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -384,13 +394,19 @@
             "checksum_3cons": "ונר"
           },
           "role_marginals": {
-            "opening": 0.2826,
-            "kushya": 0.4422,
-            "mashal": 0.0538,
-            "yesod": 0.1713,
+            "opening": 0.2828,
+            "kushya": 0.4418,
+            "mashal": 0.0539,
+            "yesod": 0.1715,
             "tirutz": 0.037,
             "avodah": 0.013
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5672-06-s04-02",
+            "cit-chanukah-5672-06-s04-03",
+            "cit-chanukah-5672-06-s04-05",
+            "cit-chanukah-5672-06-s04-06"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -415,13 +431,19 @@
             "checksum_3cons": "אךב"
           },
           "role_marginals": {
-            "opening": 0.0236,
-            "kushya": 0.4257,
-            "mashal": 0.1206,
-            "yesod": 0.3598,
-            "tirutz": 0.0541,
-            "avodah": 0.0162
-          }
+            "opening": 0.0258,
+            "kushya": 0.4242,
+            "mashal": 0.1177,
+            "yesod": 0.3607,
+            "tirutz": 0.0557,
+            "avodah": 0.0159
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5672-06-s04-07",
+            "cit-chanukah-5672-06-s04-08",
+            "cit-chanukah-5672-06-s04-09",
+            "cit-chanukah-5672-06-s04-10"
+          ]
         }
       ]
     },
@@ -550,14 +572,30 @@
             "checksum_3cons": "והנ"
           },
           "role_marginals": {
-            "opening": 0.0038,
-            "kushya": 0.1602,
-            "mashal": 0.0907,
-            "yesod": 0.6706,
-            "tirutz": 0.0556,
-            "avodah": 0.019
+            "opening": 0.0036,
+            "kushya": 0.213,
+            "mashal": 0.085,
+            "yesod": 0.6284,
+            "tirutz": 0.0521,
+            "avodah": 0.0179
           },
-          "resolves_step_id": "p1-m3"
+          "resolves_step_id": "p1-m3",
+          "linked_citation_ids": [
+            "cit-chanukah-5672-06-s05-01",
+            "cit-chanukah-5672-06-s05-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5672-07-s02-474"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5672-07-s02-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו",
+          "target_seg_index": 1
         }
       ]
     },
@@ -674,14 +712,20 @@
             "checksum_3cons": "וכע"
           },
           "role_marginals": {
-            "opening": 0.004,
+            "opening": 0.0039,
             "kushya": 0.0635,
-            "mashal": 0.1229,
-            "yesod": 0.5886,
-            "tirutz": 0.1889,
-            "avodah": 0.0322
+            "mashal": 0.1233,
+            "yesod": 0.596,
+            "tirutz": 0.1827,
+            "avodah": 0.0305
           },
-          "resolves_step_id": "p1-m3"
+          "resolves_step_id": "p1-m3",
+          "linked_citation_ids": [
+            "cit-chanukah-5672-06-s06-01",
+            "cit-chanukah-5672-06-s06-02",
+            "cit-chanukah-5672-06-s06-03",
+            "cit-chanukah-5672-06-s06-04"
+          ]
         }
       ]
     },
@@ -779,13 +823,28 @@
           },
           "role_marginals": {
             "opening": 0.0022,
-            "kushya": 0.0443,
+            "kushya": 0.0441,
             "mashal": 0.0839,
-            "yesod": 0.4746,
-            "tirutz": 0.3622,
-            "avodah": 0.0329
+            "yesod": 0.4747,
+            "tirutz": 0.3626,
+            "avodah": 0.0325
           },
-          "resolves_step_id": "p1-m3"
+          "resolves_step_id": "p1-m3",
+          "linked_citation_ids": [
+            "cit-chanukah-5672-06-s07-01",
+            "cit-chanukah-5672-06-s07-02"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5672-07-s04-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
         }
       ]
     },
@@ -1021,11 +1080,15 @@
             "opening": 0.0007,
             "kushya": 0.0229,
             "mashal": 0.0442,
-            "yesod": 0.3256,
+            "yesod": 0.3255,
             "tirutz": 0.5784,
-            "avodah": 0.0283
+            "avodah": 0.0282
           },
-          "resolves_step_id": "p1-m3"
+          "resolves_step_id": "p1-m3",
+          "linked_citation_ids": [
+            "cit-chanukah-5672-06-s08-01",
+            "cit-chanukah-5672-06-s08-02"
+          ]
         },
         {
           "step_id": "p5-m2",
@@ -1057,7 +1120,16 @@
             "tirutz": 0.8379,
             "avodah": 0.0626
           },
-          "resolves_step_id": "p1-m3"
+          "resolves_step_id": "p1-m3",
+          "linked_citation_ids": [
+            "cit-chanukah-5672-06-s08-03",
+            "cit-chanukah-5672-06-s08-04",
+            "cit-chanukah-5672-06-s08-05",
+            "cit-chanukah-5672-06-s08-07"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5672-07-s05-511"
+          ]
         },
         {
           "step_id": "p5-m3",
@@ -1089,7 +1161,20 @@
             "tirutz": 0.8334,
             "avodah": 0.0977
           },
-          "resolves_step_id": "p1-m3"
+          "resolves_step_id": "p1-m3",
+          "linked_citation_ids": [
+            "cit-chanukah-5672-06-s08-12",
+            "cit-chanukah-5672-06-s08-13"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5672-07-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו",
+          "target_seg_index": 1
         }
       ]
     },
@@ -1183,7 +1268,23 @@
             "yesod": 0.0731,
             "tirutz": 0.3627,
             "avodah": 0.5094
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5672-06-s09-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-chanukah-5672-07-s06-018",
+            "sref-knal-chanukah-5672-07-s06-106"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5672-07-s06-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ה׳: ומעתה דברי הספר יצירה מבואר שהמליך את אות ע' ברוגז היינו אות ע' ע\"י עין טובה מתהפך מרע לטוב מעון לענו [ויצדק הלשון המליך עפ\"י",
+          "target_seg_index": 5
         }
       ]
     }
@@ -1821,7 +1922,7 @@
           "exact_text": "שבכלל דבריו דבריכם"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s06-01",
@@ -2750,7 +2851,14 @@
       "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_18.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_18.1",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-d2ca188f59"
     },
     {
       "parallel_id": "par-chanukah-5672-07-03",
@@ -2788,7 +2896,15 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_72.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_72.5",
-      "guiding_question_he": "כיצד משלימים שני פירושי השם משמואל לספר יצירה בחודש טבת זה את זה בין תיקון הרוגז כנגד היצר הרע לתיקונו על ידי עין טובה?"
+      "guiding_question_he": "כיצד משלימים שני פירושי השם משמואל לספר יצירה בחודש טבת זה את זה בין תיקון הרוגז כנגד היצר הרע לתיקונו על ידי עין טובה?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-d2ca188f59"
     }
   ],
   "theme_memberships": [
@@ -2799,6 +2915,48 @@
     }
   ],
   "self_refs": [
+    {
+      "self_ref_id": "sref-knal-chanukah-5672-07-s02-474",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 474,
+        "char_end": 478,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 7:4",
+      "target_maamar_id": "chanukah-5672-07",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.7.4-9",
+      "target_excerpt_he": "בספר יצירה פ\"ה מ\"י המליך אות ע' ברוגז וקשר לו כתר וצרפן זה בזה וצר בהם גדי בעולם וטבת בשנה וכבד בנפש זו\"נ, ונראה דהנה לפי האר\"י ז\"ל חודש טבת הוא עין ימין דז\"א, ויש להקדים מאמר הזוה\"ק",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.483,
+      "target_step_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו",
+      "target_summary_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו"
+    },
+    {
+      "self_ref_id": "sref-knal-chanukah-5672-07-s05-511",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 511,
+        "char_end": 515,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 7:4",
+      "target_maamar_id": "chanukah-5672-07",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.7.4-9",
+      "target_excerpt_he": "בספר יצירה פ\"ה מ\"י המליך אות ע' ברוגז וקשר לו כתר וצרפן זה בזה וצר בהם גדי בעולם וטבת בשנה וכבד בנפש זו\"נ, ונראה דהנה לפי האר\"י ז\"ל חודש טבת הוא עין ימין דז\"א, ויש להקדים מאמר הזוה\"ק",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו",
+      "target_summary_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו"
+    },
     {
       "self_ref_id": "sref-chanukah-5672-07-s06-018",
       "seg_index": 6,
@@ -2816,6 +2974,59 @@
       "confidence": 0.85,
       "target_maamar_id": "chanukah-5672-07",
       "target_seg_index": 5
+    },
+    {
+      "self_ref_id": "sref-knal-chanukah-5672-07-s06-106",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 106,
+        "char_end": 110,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 7:8",
+      "target_maamar_id": "chanukah-5672-07",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.7.4-9",
+      "target_excerpt_he": "ומעתה דברי הספר יצירה מבואר שהמליך את אות ע' ברוגז היינו אות ע' ע\"י עין טובה מתהפך מרע לטוב מעון לענו [ויצדק הלשון המליך עפ\"י דברי הש\"ס נדרים לאו מלכא אנא דקא מתהנית מנאי ולא קא אהני",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.8,
+      "target_step_he": "סיכום המלכת העין הטובה המהפכת את עשו בקדושה בכל המישורים",
+      "target_summary_he": "סיכום המלכת העין הטובה המהפכת את עשו בקדושה בכל המישורים"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5672-07-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "בספר יצירה פ\"ה מ\"י המליך",
+      "title_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו",
+      "synthesis_he": "פרי צדיק, חנוכה י״ח:א׳: ב'פרי צדיק' מופיעה הקבלה מפליאה בכל מרכיבי הביאור של משנת 'ספר יצירה': אף הוא מדייק שהכבד · שם משמואל, חנוכה תרפ\"א: במאמר המקביל בסוף חנוכה פותח השם משמואל באותה משנה של ספר יצירה ובאותו מאמר זוהר על רוגז",
+      "steps": [
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "פרי צדיק, חנוכה י״ח:א׳",
+          "sefaria_ref": "Peri Tzadik, Chanukah 18:1",
+          "source_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_18.1",
+          "excerpt_he": "בסי\"צ המליך אות ע' ברוגז כו' גדי בעולם וטבת בשנה וכבד בנפש. ובגמ' (ברכו' סא:) אי' כבד כועס ולמה לא אמר אות ע' בכעס. אך באמת לשון רוגז נמצא במקרא על הרוב על",
+          "note_he": "ב'פרי צדיק' מופיעה הקבלה מפליאה בכל מרכיבי הביאור של משנת 'ספר יצירה': אף הוא מדייק שהכבד והשעיר (הגדי) מתייחסים למדרגת עשו הכועס, ואילו 'המליך אות ע' ברוגז' מכוון לרוגז"
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, חנוכה תרפ\"א",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 72:5",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_72.5",
+          "excerpt_he": "בספר יצירה המליך אות עין ברוגז וכו' וטבת בשנה, נראה לפרש עפמ\"ש הזוה\"ק אית רוגזא דאיתברכא מעילא ותתא ואית רוגזא דאתלטיא מעילא ותתא, ונראה דשורש רוגזא",
+          "note_he": "במאמר המקביל בסוף חנוכה פותח השם משמואל באותה משנה של ספר יצירה ובאותו מאמר זוהר על רוגז דמתברכא ורוגז דאתלטיא, ומבאר שם שרוגז הקדושה הוא כעס האדם על יצרו הרע כדי לגבור"
+        }
+      ],
+      "sugya_dossier_id": "dos-d2ca188f59",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: חנוכה תרפ\"א אות א׳"
     }
   ]
 }

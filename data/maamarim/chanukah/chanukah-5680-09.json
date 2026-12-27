@@ -222,7 +222,18 @@
             "yesod": 0.4009,
             "tirutz": 0.1016,
             "avodah": 0.0848
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5680-06-s10-01",
+            "cit-chanukah-5680-06-s10-02",
+            "cit-chanukah-5680-06-s10-03",
+            "cit-chanukah-5680-06-s10-04",
+            "cit-chanukah-5680-06-s10-05",
+            "cit-chanukah-5680-06-s10-07",
+            "cit-chanukah-5680-06-s10-08",
+            "cit-chanukah-5680-06-s10-09",
+            "cit-chanukah-5680-06-s10-10"
+          ]
         }
       ]
     },
@@ -342,7 +353,17 @@
             "yesod": 0.0761,
             "tirutz": 0.8027,
             "avodah": 0.0657
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5680-09-01",
+            "par-chanukah-5680-09-02"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5680-06-s11-01",
+            "cit-chanukah-5680-06-s11-02",
+            "cit-chanukah-5680-06-s11-03",
+            "cit-chanukah-5680-06-s11-05"
+          ]
         }
       ]
     }
@@ -1176,7 +1197,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Shavuot_6.25-29",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Shavuot_6.25-29",
-      "guiding_question_he": "כיצד שמועת האבני נזר על תגובת בלעם והבחנתו בין ציווי גלוי לכוונה פנימית מאירה הן את מעלת נעשה ונשמע בשבועות והן את שני חלקי גזירת יוון בחנוכה?"
+      "guiding_question_he": "כיצד שמועת האבני נזר על תגובת בלעם והבחנתו בין ציווי גלוי לכוונה פנימית מאירה הן את מעלת נעשה ונשמע בשבועות והן את שני חלקי גזירת יוון בחנוכה?",
+      "scope": "segment",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5680-09-02",
@@ -1214,8 +1242,45 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_58.1-8",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_58.1-8",
-      "one_line_note_he": "בביאור נוסף לכפל גזירת יוון להשכיחם תורתך ולהעבירם מחוקי רצונך בחנוכה תר\"פ."
+      "one_line_note_he": "בביאור נוסף לכפל גזירת יוון להשכיחם תורתך ולהעבירם מחוקי רצונך בחנוכה תר\"פ.",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5680-09-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "והנה במה שנאמר בפירוש בתורה",
+      "title_he": "הבחנה בין להשכיחם בדיבור המפורש לבין להעבירם מכוונת הרצון",
+      "synthesis_he": "שם משמואל, חנוכה תר\"פ: בביאור נוסף לכפל גזירת יוון להשכיחם תורתך ולהעבירם מחוקי רצונך בחנוכה תר\"פ. · שם משמואל, שבועות תרע\"ה: שתי הדרשות מביאות את ביאור האבני נזר לדברי בלעם לא אוכל לעבור את פי ה', שהקפיד רק על המאמר",
+      "steps": [
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, חנוכה תר\"פ",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 58:1-8",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_58.1-8",
+          "excerpt_he": "...בהם נכנעו ותיכף כשסר המכה חזרו לסורם, וכך הוא בכלל אומה\"ע, אבל ישראל הם עזים וקשים אפי' בשעה שהם נרדפים מזולתם אינם מניחין את שלהם, או יהודאי או צלב",
+          "note_he": "בביאור נוסף לכפל גזירת יוון להשכיחם תורתך ולהעבירם מחוקי רצונך בחנוכה תר\"פ."
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, שבועות תרע\"ה",
+          "sefaria_ref": "Shem MiShmuel, Shavuot 6:25-29",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Shavuot_6.25-29",
+          "excerpt_he": "ונראה דנשמע כולל שני ענינים, שמיעה בשטחיות הענין לידע הציווי לנכון בלי שינוי, ושמיעה בפנימיות הדבר להיות רודף כוונת התורה ותכלית הדבר מה שהתורה דורשת ממנו",
+          "note_he": "שתי הדרשות מביאות את ביאור האבני נזר לדברי בלעם לא אוכל לעבור את פי ה', שהקפיד רק על המאמר הגלוי והמפורש היוצא מן הפה אך התעלם מכוונתו הפנימית של הציווי. במאמר דשבועות"
+        }
+      ]
+    }
+  ]
 }

@@ -213,7 +213,25 @@
             "yesod": 0.0894,
             "tirutz": 0.035,
             "avodah": 0.0204
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5675-01-02",
+            "par-miketz-5675-01-03",
+            "par-miketz-5675-01-04",
+            "par-miketz-5675-01-05",
+            "par-pp-miketz-5675-01-s02-ohr-hachaim-miketz-40"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5675-01-04",
+            "cit-miketz-5675-01-03",
+            "cit-vag-miketz-5675-01-02-017",
+            "cit-mem-miketz-5675-01-s02-01",
+            "cit-iv-miketz-5675-01-s02-01",
+            "cit-cue-miketz-5675-01-s02-135"
+          ],
+          "sugya_dossier_ids": [
+            "dos-26528074fb"
+          ]
         }
       ]
     },
@@ -288,7 +306,10 @@
             "tirutz": 0.0453,
             "avodah": 0.0097
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-cue-miketz-5675-01-s03-136"
+          ]
         }
       ]
     },
@@ -476,7 +497,14 @@
             "yesod": 0.2325,
             "tirutz": 0.1729,
             "avodah": 0.0302
-          }
+          },
+          "linked_citation_ids": [
+            "cit-miketz-5675-01-11",
+            "cit-cue-miketz-5675-01-s04-137"
+          ],
+          "linked_self_ref_ids": [
+            "sref-miketz-5675-01-s04-det01"
+          ]
         },
         {
           "step_id": "p4-m2",
@@ -514,7 +542,10 @@
               46
             ],
             "checksum_3cons": "מדו"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-miketz-5675-01-s04-138"
+          ]
         },
         {
           "step_id": "p4-m3",
@@ -552,7 +583,12 @@
               95
             ],
             "checksum_3cons": "למה"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-cue-miketz-5675-01-s04-139",
+            "cit-mem-miketz-5675-01-s04-01",
+            "cit-cue-miketz-5675-01-s04-140"
+          ]
         },
         {
           "step_id": "p4-m4",
@@ -580,7 +616,7 @@
             "opening": 0.0006,
             "kushya": 0.0191,
             "mashal": 0.0449,
-            "yesod": 0.7952,
+            "yesod": 0.7951,
             "tirutz": 0.1311,
             "avodah": 0.0092
           },
@@ -591,7 +627,14 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p4-m3"
+          "resolves_step_id": "p4-m3",
+          "linked_parallel_ids": [
+            "par-miketz-5675-01-06",
+            "par-miketz-5675-01-07"
+          ],
+          "sugya_dossier_ids": [
+            "dos-9d4a0195e2"
+          ]
         }
       ]
     },
@@ -799,10 +842,32 @@
             "kushya": 0.0094,
             "mashal": 0.0126,
             "yesod": 0.0469,
-            "tirutz": 0.8563,
-            "avodah": 0.0745
+            "tirutz": 0.8562,
+            "avodah": 0.0746
           },
-          "resolves_step_id": "p4-m3"
+          "resolves_step_id": "p4-m3",
+          "linked_parallel_ids": [
+            "par-miketz-5675-01-01"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5675-01-14",
+            "cit-iv-miketz-5675-01-s05-01",
+            "cit-miketz-5675-01-17",
+            "cit-mem-miketz-5675-01-s05-01",
+            "cit-cue-miketz-5675-01-s05-142"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5675-01-s05-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5675-01-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ד׳: מידת הביטחון המוחלטת שבה זכה יוסף להיות מרכבה לשכינה",
+          "target_seg_index": 4
         }
       ]
     },
@@ -901,9 +966,26 @@
             "mashal": 0.0159,
             "yesod": 0.0445,
             "tirutz": 0.6057,
-            "avodah": 0.3105
+            "avodah": 0.3106
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-miketz-5675-01-01",
+            "cit-cue-miketz-5675-01-s06-143",
+            "cit-iv-miketz-5675-01-s06-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5675-01-s06-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5675-01-s06-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: טעם טומאת מת ישראל בכניסת כוחות חיצוניים למקום הקדושה",
+          "target_seg_index": 3
         }
       ]
     }
@@ -1333,7 +1415,8 @@
         }
       ],
       "angle_id": "ang-c9030967",
-      "angle_label_he": "הצגת קושיות המדרש מדוע נענש יוסף בשנתיים ומה הייתה דעתו"
+      "angle_label_he": "הצגת קושיות המדרש מדוע נענש יוסף בשנתיים ומה הייתה דעתו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5675-01-s02-135",
@@ -2297,7 +2380,8 @@
           51,
           62
         ]
-      ]
+      ],
+      "ellipsis_tail_he": "חטא חטאה ירושלים, ולקו בכפלים כי לקתה מיד ה' כפלים בכל חטאתיה, ומתנחמים בכפלים נחמו נחמו עמי. רבי ברכיה בשם רבי לוי"
     },
     {
       "citation_id": "cit-iv-miketz-5675-01-s06-01",
@@ -2392,7 +2476,14 @@
         "Bereshit Rabbah 89:3",
         "Psalms 40"
       ],
-      "guiding_question_he": "מהו ההבדל שמציב הבעל שם טוב בין בטחון הנזקק לסיבה לבין אמונה עיקרית?"
+      "guiding_question_he": "מהו ההבדל שמציב הבעל שם טוב בין בטחון הנזקק לסיבה לבין אמונה עיקרית?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Bereshit Rabbah 89:3",
+      "blueprint_step_ids": [
+        "p5-m1"
+      ]
     },
     {
       "parallel_id": "par-miketz-5675-01-02",
@@ -2433,7 +2524,17 @@
         "Zohar, Miketz 1:7-8",
         "Zohar, Miketz 1:8"
       ],
-      "guiding_question_he": "מדוע בחטא יוסף הביא הפגם בזכירה לכלל שכחה ואילו בחנוכה הפך הרצון להשכיח ליתרון זכרון?"
+      "guiding_question_he": "מדוע בחטא יוסף הביא הפגם בזכירה לכלל שכחה ואילו בחנוכה הפך הרצון להשכיח ליתרון זכרון?",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Zohar, Miketz 1:7-8",
+      "shared_kushya_he": "מדוע נענש יוסף על שביקש משר המשקים להזכירו הרי חובת השתדלות היא דרך העולם?",
+      "divergent_terutz_he": "השפת אמת מבאר את הזוהר שפניית יוסף לשר המשקים פגמה בזכרון והמשיכה שכחה, ומעמיד לעומתה את נס חנוכה שבו ניסיון ההשכחה הוליד תוספת זכרון.",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-26528074fb"
     },
     {
       "parallel_id": "par-miketz-5675-01-03",
@@ -2475,7 +2576,15 @@
         "Zohar, Miketz 1:7",
         "Zohar, Miketz 1:7-8"
       ],
-      "guiding_question_he": "כיצד מסביר הבית יעקב את טעותו של יוסף אף ששיער כי ישועתו עתידה לבוא על ידי שר המשקים?"
+      "guiding_question_he": "כיצד מסביר הבית יעקב את טעותו של יוסף אף ששיער כי ישועתו עתידה לבוא על ידי שר המשקים?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Genesis 41:1",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-26528074fb"
     },
     {
       "parallel_id": "par-miketz-5675-01-04",
@@ -2515,7 +2624,15 @@
         "Zohar, Miketz 1:7",
         "Zohar, Miketz 1:7-8"
       ],
-      "guiding_question_he": "מהו השורש הקבלי שמגלה המקדש מלך בפניית יוסף לשר המשקים ובעמידת כוח השכחה כנגדו?"
+      "guiding_question_he": "מהו השורש הקבלי שמגלה המקדש מלך בפניית יוסף לשר המשקים ובעמידת כוח השכחה כנגדו?",
+      "scope": "source",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "rishonim_supercommentaries",
+      "canonical_source_ref": "Zohar, Miketz 1:7",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-26528074fb"
     },
     {
       "parallel_id": "par-miketz-5675-01-05",
@@ -2557,7 +2674,16 @@
         "Genesis 41:1"
       ],
       "one_line_note_he": "הקבלה פנימית בשם משמואל המבארת את שתי שנות העיכוב מצד מהות שמו של יוסף",
-      "target_maamar_id": "miketz-5681-01"
+      "target_maamar_id": "miketz-5681-01",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "canonical_source_ref": "Bereshit Rabbah 89:2",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-26528074fb"
     },
     {
       "parallel_id": "par-miketz-5675-01-06",
@@ -2598,7 +2724,15 @@
         "Genesis 41:1",
         "Shemot Rabbah 7:1"
       ],
-      "one_line_note_he": "הגדרת הפרי צדיק לדקות החטא במדרגת יוסף בנגיעה עצמית של הנאת הגוף אף שראה ברוח הקודש"
+      "one_line_note_he": "הגדרת הפרי צדיק לדקות החטא במדרגת יוסף בנגיעה עצמית של הנאת הגוף אף שראה ברוח הקודש",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Genesis 41:1",
+      "blueprint_step_ids": [
+        "p4-m4"
+      ],
+      "sugya_dossier_id": "dos-9d4a0195e2"
     },
     {
       "parallel_id": "par-miketz-5675-01-07",
@@ -2636,7 +2770,57 @@
       "source_license_url": "https://github.com/Otzaria/otzaria-library",
       "source_version_title": "Otzaria Open Jewish Library",
       "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A1%D7%A4%D7%A8%D7%99%20%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA%20%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D/%D7%90%D7%9E%D7%AA%20%D7%95%D7%90%D7%9E%D7%95%D7%A0%D7%94.txt",
-      "one_line_note_he": "דברי האמת ואמונה בביאור דעת הרמב״ן שדי היה ליוסף להתבונן בסיבוב הסיבות בלא לדבר"
+      "one_line_note_he": "דברי האמת ואמונה בביאור דעת הרמב״ן שדי היה ליוסף להתבונן בסיבוב הסיבות בלא לדבר",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p4-m4"
+      ],
+      "sugya_dossier_id": "dos-9d4a0195e2"
+    },
+    {
+      "parallel_id": "par-pp-miketz-5675-01-s02-ohr-hachaim-miketz-40",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "במדרש אשרי הגבר אשר שם",
+      "target_work": {
+        "sefer_he": "אור החיים",
+        "author_he": "רבי חיים בן עטר",
+        "intellectual_stream": "parshanut_aggadah",
+        "stream_label_he": "פרשנות ואגדה",
+        "reliability": "primary"
+      },
+      "display_ref_he": "אור החיים על בראשית מ׳:י״ד",
+      "sefaria_ref": "Or HaChaim on Genesis 40:14:1",
+      "sefaria_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis.40.14.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "וטעם שנענש יוסף שנתוספו לו שתי שנים, כי טעה בחושבו כי מרצונו ובחירתו של שר המשקים תהיה פקידת יוסף, ולא כן הוא, שאמת כי ה׳ יעשה הדבר על ידו ממילא אבל לא לדעתו ורצונו.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "silent_verbal_source",
+      "stratum": "rishonim_supercommentaries",
+      "scope": "source",
+      "footnote_he": "מקור מילולי שקט ביסוד הפרשייה: אור החיים הקדוש מחלק בין השתדלות שבה האדם תולה את הישועה ברצונו ובחירתו של השליח לבין ידיעה שהגאולה תופיע ממילא מאת ה׳.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-miketz-5675-01-s02-ohr-hachaim-miketz-40",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים."
+      },
+      "guiding_question_he": "מהו החילוק הדק של אור החיים בין ראיית שר המשקים כסיבה ממילא לבין תליית הישועה ברצונו?",
+      "one_line_note_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים.",
+      "canonical_source_ref": "Psalms 40:5",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-26528074fb"
     }
   ],
   "theme_memberships": [],
@@ -2658,6 +2842,152 @@
       "confidence": 0.97,
       "target_maamar_id": "miketz-5672-01",
       "target_seg_index": 5
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5675-01-s05-0",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 6:4",
+      "target_maamar_id": "miketz-5675-01",
+      "target_seg_index": 4,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ד׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.6.1-6",
+      "target_excerpt_he": "והנה כבר אמרנו מה חטא הי' ליוסף שעשה השתדלות ע\"י שר המשקים הלא כך הוא מנהגו של עולם לעשות השתדלות ולהתפלל להשי\"ת שיצליח בהשתדלותו, וכן כתיב וברכך ה' בכל אשר תעשה, ובספרי יכול אפי' יושב",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "מידת הביטחון המוחלטת שבה זכה יוסף להיות מרכבה לשכינה",
+      "target_summary_he": "מידת הביטחון המוחלטת שבה זכה יוסף להיות מרכבה לשכינה"
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5675-01-s06-0",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 6:3",
+      "target_maamar_id": "miketz-5675-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.6.1-6",
+      "target_excerpt_he": "ונראה לפרש עפ\"י מ\"ש הזוה\"ק בטעם טומאת מת דמת ישראל מטמא ומת גוי אינו מטמא [היינו באוהל] משום דכל מקום שהי' שורה קדושה עליונה ונתרוקן מהקדושה שורה בו לעומתו כחות חיצונים, וע\"כ ישראל שהי'",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.847,
+      "target_step_he": "טעם טומאת מת ישראל בכניסת כוחות חיצוניים למקום הקדושה",
+      "target_summary_he": "טעם טומאת מת ישראל בכניסת כוחות חיצוניים למקום הקדושה"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5675-01-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "במדרש אשרי הגבר אשר שם",
+      "title_he": "תמיהת המפרשים על עונש יוסף וביאור הזוהר בשכחה וזכירה",
+      "synthesis_he": "בראשית רבה פ״ט:ג׳: תמיהת המפרשים על עונש יוסף וביאור הזוהר בשכחה וזכירה · מתנות כהונה: מבאר את משמעות המלה רהבים במצרים ומוסיף פירושים וגירסאות בהמשך אותו מדרש · מקדש מלך על הזוהר ח״א, דף קצ״ג ע״ב:ה׳: המקדש מלך מבאר על פי הזוהר כי יוסף הוא מידת הזכור ובקשתו משר המשקים שבסוד הטומאה עוררה נגדו את · אור החיים על בראשית מ׳:י״ד: מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה פ״ט:ג׳",
+          "sefaria_ref": "Bereshit Rabbah 89:3",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_89.3",
+          "excerpt_he": "אַשְׁרֵי הַגֶּבֶר אֲשֶׁר שָׂם ה' מִבְטַחוֹ (תהלים מ, ה), זֶה יוֹסֵף. (תהלים מ, ה): וְלֹא פָנָה אֶל רְהָבִים, עַל יְדֵי שֶׁאָמַר לְשַׂר הַמַּשְׁקִים",
+          "note_he": "תמיהת המפרשים על עונש יוסף וביאור הזוהר בשכחה וזכירה"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מתנות כהונה",
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 89:3",
+          "excerpt_he": "רהבים. המצריים נקראו רהב: המון ריבי רברביא. נראה פירושו כמו ריבי רבבות ודריש רהבים בלשון נוטריקון: ה\"ג אי לו למי. פירוש אוי לו למי שבוטח כו'",
+          "note_he": "מבאר את משמעות המלה רהבים במצרים ומוסיף פירושים וגירסאות בהמשך אותו מדרש"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "מקדש מלך על הזוהר ח״א, דף קצ״ג ע״ב:ה׳",
+          "sefaria_ref": "Mikdash Melekh on Zohar 1:193b:5",
+          "source_url": "https://www.sefaria.org/Mikdash_Melekh_on_Zohar_1.193b.5",
+          "excerpt_he": "דהא בית בק\"בה וכו' פי' שכל אותו הסוד שנרמז בחלום שר המשקה היה דוקא בעולם הקדושה סוד מ' דקדושה שנתייחדה בבעלה והבשילו אשכלותיה ענבי' סוד נשמות הצדיקים. אבל",
+          "note_he": "המקדש מלך מבאר על פי הזוהר כי יוסף הוא מידת הזכור ובקשתו משר המשקים שבסוד הטומאה עוררה נגדו את כוח השכחה העצמית שבקליפה."
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "silent_verbal_source",
+          "display_ref_he": "אור החיים על בראשית מ׳:י״ד",
+          "sefaria_ref": "Or HaChaim on Genesis 40:14:1",
+          "source_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis.40.14.1",
+          "excerpt_he": "וטעם שנענש יוסף שנתוספו לו שתי שנים, כי טעה בחושבו כי מרצונו ובחירתו של שר המשקים תהיה פקידת יוסף, ולא כן הוא, שאמת כי ה׳ יעשה הדבר על ידו ממילא אבל לא",
+          "note_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "שפת אמת, בראשית, מקץ תר\"מ",
+          "sefaria_ref": "Sefat Emet, Genesis, Miketz 10:4",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz_10.4",
+          "excerpt_he": "בזוהר כתב על פסוק ולא זכר שר המשקים את יוסף וישכחהו דמיותר וישכחהו. ומפרש שע\"י שנעשה פגם בזכרון שאמר יוסף לשר המשקים שיזכרנו. לכן הביא את יוסף לשכחה והי'",
+          "note_he": "השפת אמת מבאר את הזוהר שפניית יוסף לשר המשקים פגמה בזכרון והמשיכה שכחה, ומעמיד לעומתה את נס חנוכה שבו ניסיון ההשכחה הוליד תוספת זכרון."
+        }
+      ],
+      "sugya_dossier_id": "dos-26528074fb",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת מקץ תרע\"א אות ד׳"
+    },
+    {
+      "thread_id": "thr-miketz-5675-01-s04",
+      "seg_index": 4,
+      "blueprint_step_id": "p4-m1",
+      "dibur_hamatchil_he": "והנה כבר אמרנו מה חטא",
+      "title_he": "מידת הביטחון המוחלטת שבה זכה יוסף להיות מרכבה לשכינה",
+      "synthesis_he": "רש\"י על בראשית ל״ז:ל״ג:ב׳: הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל · גור אריה: מסביר את ההכרח בלשון רשי ומיישב את ההבדל בין שריית השכינה לבין נצנוץ בלבד · פרי צדיק, מקץ א׳:א׳: הגדרת הפרי צדיק לדקות החטא במדרגת יוסף בנגיעה עצמית של הנאת הגוף אף שראה ברוח הקודש · אמת ואמונה, שסז: דברי האמת ואמונה בביאור דעת הרמב״ן שדי היה ליוסף להתבונן בסיבוב הסיבות בלא לדבר",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "רש\"י על בראשית ל״ז:ל״ג:ב׳",
+          "sefaria_ref": "Rashi on Genesis 37:33:2",
+          "source_url": "https://www.sefaria.org/Rashi_on_Genesis_37.33.2",
+          "excerpt_he": "חיה רעה אכלתהו. נִצְנְצָה בוֹ רוּחַ הַקֹּדֶשׁ, סוֹפוֹ שֶׁתִּתְגָּרֶה בוֹ אֵשֶׁת פּוֹטִיפַר. וְלָמָּה לֹא גִלָּה לוֹ הַקָּבָּ\"ה? לְפִי שֶׁהֶחֱרִימוּ",
+          "note_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "גור אריה",
+          "sefaria_ref": "Gur Aryeh on Bereishit 37:33:1",
+          "excerpt_he": "נצנצה בו רוח הקודש. דאם לא כן הרי כבר כתיב \"טרוף טרף יוסף\", למה לי \"חיה רעה אכלתהו\" (כ\"ה ברא\"ם). ואף על גב דרוח הקודש היה מסתלק ממנו, כדכתיב",
+          "note_he": "מסביר את ההכרח בלשון רשי ומיישב את ההבדל בין שריית השכינה לבין נצנוץ בלבד"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "פרי צדיק, מקץ א׳:א׳",
+          "sefaria_ref": "Peri Tzadik, Miketz 1:1",
+          "source_url": "https://www.sefaria.org/Peri_Tzadik,_Miketz_1.1",
+          "excerpt_he": "...הרע בעולם אופל וצלמות בעולם דכ' אבן אפל וצלמות נעקר יצה\"ר מן העולם אין אופל וצלמות בעולם ד\"א קץ שם לחשך זמן נתן ליוסף כמה שנים יעשה באפלה כו'. הענין",
+          "note_he": "הגדרת הפרי צדיק לדקות החטא במדרגת יוסף בנגיעה עצמית של הנאת הגוף אף שראה ברוח הקודש"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "אמת ואמונה, שסז",
+          "sefaria_ref": "Otzaria:אמת ואמונה#118",
+          "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A1%D7%A4%D7%A8%D7%99%20%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA%20%D7%A0%D7%95%D7%A1%D7%A4%D7%99%D7%9D/%D7%90%D7%9E%D7%AA%20%D7%95%D7%90%D7%9E%D7%95%D7%A0%D7%94.txt",
+          "excerpt_he": "על ידי שאמר והזכרתני נתווסף לו שתי שנים, והלא כולם יודעים שהשם הוא המושיע, וכל זה צריך לעשות איזה סיבה, כי אפשר שעל ידי זאת הסיבה יהיה נעזר, אך איתא ברמב\"ן",
+          "note_he": "דברי האמת ואמונה בביאור דעת הרמב״ן שדי היה ליוסף להתבונן בסיבוב הסיבות בלא לדבר"
+        }
+      ],
+      "sugya_dossier_id": "dos-9d4a0195e2"
     }
   ]
 }

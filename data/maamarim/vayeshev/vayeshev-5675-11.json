@@ -216,7 +216,17 @@
               4
             ],
             "checksum_3cons": "למה"
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayeshev-5675-11-01",
+            "par-vayeshev-5675-11-02",
+            "par-vayeshev-5675-11-03"
+          ],
+          "linked_citation_ids": [
+            "cit-vag-vayeshev-5675-03-11-070",
+            "cit-vayeshev-5675-03-s11-01",
+            "cit-vayeshev-5675-03-s11-03"
+          ]
         }
       ]
     }
@@ -496,7 +506,13 @@
       "source_license_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_18.1.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_18.1.2",
-      "guiding_question_he": "כיצד מסביר פירוש הגור אריה את ההבדל הגופני שבין היום הראשון ליום השלישי למילה כיסוד לתפיסת המאמר שבקדושה ביום השלישי מתפשטת החיות בכל האיברים?"
+      "guiding_question_he": "כיצד מסביר פירוש הגור אריה את ההבדל הגופני שבין היום הראשון ליום השלישי למילה כיסוד לתפיסת המאמר שבקדושה ביום השלישי מתפשטת החיות בכל האיברים?",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5675-11-02",
@@ -532,7 +548,13 @@
       "source_license_url": "https://www.sefaria.org/Kli_Yakar_on_Genesis_18.1.5",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Kli_Yakar_on_Genesis_18.1.5",
-      "one_line_note_he": "ראו בכלי יקר המפרש שדחיית ההתגלות ליום השלישי נבעה מעוצמת הכאב המיוחדת לאותו יום."
+      "one_line_note_he": "ראו בכלי יקר המפרש שדחיית ההתגלות ליום השלישי נבעה מעוצמת הכאב המיוחדת לאותו יום.",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayeshev-5675-11-03",
@@ -569,8 +591,53 @@
       "source_license_url": "https://www.sefaria.org/Yismach_Moshe,_Vayera_3.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Yismach_Moshe,_Vayera_3.1",
-      "one_line_note_he": "ראו בישמח משה המברר את המתח שבין סכנת הימים הראשונים לחולשה והכאב שביום השלישי."
+      "one_line_note_he": "ראו בישמח משה המברר את המתח שבין סכנת הימים הראשונים לחולשה והכאב שביום השלישי.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayeshev-5675-11-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "יש ליתן טעם למה סעודת",
+      "title_he": "גילוי סעודת השלישי לעומת רמז יום השמיני כמידת התפשטות הקדושה",
+      "synthesis_he": "כלי יקר על בראשית י״ח:א׳:ה׳: ראו בכלי יקר המפרש שדחיית ההתגלות ליום השלישי נבעה מעוצמת הכאב המיוחדת לאותו יום. · גור אריה על בראשית י״ח:א׳:ב׳: המהר\"ל בגור אריה מבאר שבתחילה המילה אינה אלא חולשת אבר אחד ורק ביום השלישי נעשה כל הגוף חולה · ישמח משה, וירא ג׳:א׳: ראו בישמח משה המברר את המתח שבין סכנת הימים הראשונים לחולשה והכאב שביום השלישי.",
+      "steps": [
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "כלי יקר על בראשית י״ח:א׳:ה׳",
+          "sefaria_ref": "Kli Yakar on Genesis 18:1:5",
+          "source_url": "https://www.sefaria.org/Kli_Yakar_on_Genesis_18.1.5",
+          "excerpt_he": "...אֶלָּא וַדַּאי שֶׁבְּיוֹם רִאשׁוֹן לַמִּילָה לֹא נִגְלָה אֵלָיו ה׳. וְאִם כֵּן קָשֶׁה, לָמָּה לֹא נִגְלָה אֵלָיו בְּיוֹם רִאשׁוֹן? אֶלָּא וַדַּאי",
+          "note_he": "ראו בכלי יקר המפרש שדחיית ההתגלות ליום השלישי נבעה מעוצמת הכאב המיוחדת לאותו יום."
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "גור אריה על בראשית י״ח:א׳:ב׳",
+          "sefaria_ref": "Gur Aryeh on Bereishit 18:1:2",
+          "source_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_18.1.2",
+          "excerpt_he": "...וכן דרך כל מכה, שמתחלה אין כל הגוף מרגיש עד איזה ימים, ובמילה עיקר הרגש ביום שלישי, כדכתיב (להלן לד, כה) \"ויהי ביום השלישי בהיותם כואבים\", והטעם שאז",
+          "note_he": "המהר\"ל בגור אריה מבאר שבתחילה המילה אינה אלא חולשת אבר אחד ורק ביום השלישי נעשה כל הגוף חולה ומורגש בכאב, ועל כן נחשב אברהם חולה רק ביום השלישי. על בסיס הבחנה זו מייסד"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "ישמח משה, וירא ג׳:א׳",
+          "sefaria_ref": "Yismach Moshe, Vayera 3:1",
+          "source_url": "https://www.sefaria.org/Yismach_Moshe,_Vayera_3.1",
+          "excerpt_he": "...פירש רש\"י (ד\"ה וירא) לבקר את החולה, אמר רבי חמא בר חנינא יום שלישי למילתו היה ובא הקב\"ה ושאל בשלומו, והוא בגמרא ב\"מ (דף פ\"ו:) עיין שם. והקשה באור החיים",
+          "note_he": "ראו בישמח משה המברר את המתח שבין סכנת הימים הראשונים לחולשה והכאב שביום השלישי."
+        }
+      ]
+    }
+  ]
 }

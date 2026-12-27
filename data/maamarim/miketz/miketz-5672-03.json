@@ -268,7 +268,20 @@
             "yesod": 0.4782,
             "tirutz": 0.0755,
             "avodah": 0.0482
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5672-03-01"
+          ],
+          "linked_citation_ids": [
+            "cit-vc-miketz-5672-03-s01-01",
+            "cit-cue-miketz-5672-03-s01-067",
+            "cit-miketz-5672-03-06",
+            "cit-allusion-d218ab97",
+            "cit-cue-miketz-5672-03-s01-068",
+            "cit-cue-miketz-5672-03-s01-069",
+            "cit-miketz-5672-03-07",
+            "cit-miketz-5672-03-09"
+          ]
         }
       ]
     },
@@ -470,7 +483,19 @@
             "yesod": 0.1259,
             "tirutz": 0.6846,
             "avodah": 0.0867
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5672-03-02",
+            "par-miketz-5672-03-03"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5672-03-11",
+            "cit-mem-miketz-5672-03-s02-01",
+            "cit-cue-miketz-5672-03-s02-070",
+            "cit-miketz-5672-03-02",
+            "cit-miketz-5672-03-13",
+            "cit-mem-miketz-5672-03-s02-02"
+          ]
         }
       ]
     }
@@ -775,7 +800,8 @@
           309
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "הֵיךְ מָה דְאַתְּ אָמַר (במדבר טו, לח): וְנָתְנוּ עַל צִיצִת הַכָּנָף פְּתִיל תְּכֵלֶת, וּמְתַרְגְּמִינַן חוּטָא"
     },
     {
       "citation_id": "cit-cue-miketz-5672-03-s01-069",
@@ -1127,7 +1153,8 @@
       ],
       "apparatus_tier": "makor",
       "angle_id": "ang-8aab85da",
-      "angle_label_he": "הארת שבת כצירוף שיר אל והארת חנוכה כמעלת לי ראש"
+      "angle_label_he": "הארת שבת כצירוף שיר אל והארת חנוכה כמעלת לי ראש",
+      "ellipsis_tail_he": "וְלָא יָכִיל לְקָרְבָא וּלְאַבְאָשָׁא לֵיהּ, וְנָפִיק בַּר נָשׁ וְאִשְׁתְּזִיב מִנֵּיהּ"
     },
     {
       "citation_id": "cit-miketz-5672-03-02",
@@ -1340,7 +1367,14 @@
       "shared_anchors": [
         "Menachot 43b:12"
       ],
-      "one_line_note_he": "הפרי צדיק מבאר את הגמרא במנחות שהחוט המשולש מורה על חיזוק קדושת שלושת האבות, ואף מצוות נר חנוכה עם המזוזה והציצית מצטרפות יחד לבחינת יעקב חבל נחלתו המשולש."
+      "one_line_note_he": "הפרי צדיק מבאר את הגמרא במנחות שהחוט המשולש מורה על חיזוק קדושת שלושת האבות, ואף מצוות נר חנוכה עם המזוזה והציצית מצטרפות יחד לבחינת יעקב חבל נחלתו המשולש.",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Menachot 43b:12",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-miketz-5672-03-02",
@@ -1377,7 +1411,15 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_1.6",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_1.6",
-      "guiding_question_he": "מהו ההבדל שבין המצווה הקבועה בימין כעיקר הקדושה לבין מצוות נר חנוכה שנקבעה בשמאל כדי להכניע את החושך?"
+      "guiding_question_he": "מהו ההבדל שבין המצווה הקבועה בימין כעיקר הקדושה לבין מצוות נר חנוכה שנקבעה בשמאל כדי להכניע את החושך?",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "shared_kushya_he": "מדוע נקבעה המזוזה בימין הפתח ונר חנוכה בשמאל, וכיצד שניהם מצילים מדינה של גיהינום?",
+      "divergent_terutz_he": "השפת אמת מבאר כי המזוזה היא בימין המורה על עיקר החשיבות ואורך ימים, ואילו נר חנוכה בשמאל נועד לדחות את ההסתר ולהפוך גם את בחינת השמאל עצמה",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-miketz-5672-03-03",
@@ -1417,7 +1459,15 @@
       "shared_anchors": [
         "Zohar, Vayechi 60:597-607"
       ],
-      "guiding_question_he": "כיצד מכוונים שני מיני המירוק של אש ושלג כנגד שתי מידות הפגם שבעבודת האדם, ומהו הכוח המגן מפניהם?"
+      "guiding_question_he": "כיצד מכוונים שני מיני המירוק של אש ושלג כנגד שתי מידות הפגם שבעבודת האדם, ומהו הכוח המגן מפניהם?",
+      "scope": "segment",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "era_band": "pre_wwi_sochatchov",
+      "canonical_source_ref": "Zohar, Vayechi 60:597-607",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
   "theme_memberships": [
@@ -1425,6 +1475,36 @@
       "theme_id": "ner-shabbos-ner-chanukah-mezuzah",
       "centrality": "core",
       "distinctive_contribution_he": "שמאל דוחה וימין מקרבת"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5672-03-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "ובמ\"ש דמזוזה היא ע\"י מדתו",
+      "title_he": "ביאור מיקום המזוזה והנר כשמאל דוחה וימין מקרבת המצילים מגיהינום",
+      "synthesis_he": "שפת אמת, בראשית, לחנוכה תרל\"א: השפת אמת מבאר כי המזוזה היא בימין המורה על עיקר החשיבות ואורך ימים, ואילו נר חנוכה בשמאל נועד · שם משמואל, סוכות תרע\"ט: בדרשתו לסוכות מפרש השם משמואל את מאמר הזוהר על גיהינום של אש ושל שלג, הממרקים בהתאמה עבירות",
+      "steps": [
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "שפת אמת, בראשית, לחנוכה תרל\"א",
+          "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 1:6",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_1.6",
+          "excerpt_he": "......ומזוזה בימין כי כל מצוה צריך להיות בימין שהוא עיקר החשיבות. ולכך חד מ\"ד סובר שגם נ\"ח בימין. אבל הלכתא נר חנוכה משמאל כי עיקר ענין נר חנוכה הוא להיות",
+          "note_he": "השפת אמת מבאר כי המזוזה היא בימין המורה על עיקר החשיבות ואורך ימים, ואילו נר חנוכה בשמאל נועד לדחות את ההסתר ולהפוך גם את בחינת השמאל עצמה לימין."
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, סוכות תרע\"ט",
+          "sefaria_ref": "Shem MiShmuel, Sukkot 9:18",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Sukkot_9.18",
+          "excerpt_he": "ונראה עוד לומר שהם מקבילים לעומת מירוק הגיהנם של אש וגיהנם של שלג, דבזוה\"ק ח\"א (רל\"ח:) דחייבי גיהנם תריסר ירחין פלגא מינייהו בחמה ופלגא מינייהו בתלגא וכו'",
+          "note_he": "בדרשתו לסוכות מפרש השם משמואל את מאמר הזוהר על גיהינום של אש ושל שלג, הממרקים בהתאמה עבירות שבחמימות היצר ועבירות שבקרירות ועצלות, וכיצד המצוות מגינות משניהם."
+        }
+      ]
     }
   ]
 }

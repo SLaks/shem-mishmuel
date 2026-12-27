@@ -180,7 +180,19 @@
             "yesod": 0.0222,
             "tirutz": 0.0134,
             "avodah": 0.0103
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5675-02-03",
+            "par-pp-chanukah-5675-02-s02-avnei-nezer-oc-chanuka"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5675-02-s02-01",
+            "cit-cue-chanukah-5675-02-s02-020",
+            "cit-chanukah-5675-02-s02-03"
+          ],
+          "sugya_dossier_ids": [
+            "dos-560b32ef82"
+          ]
         }
       ]
     },
@@ -396,7 +408,19 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5675-02-02"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5675-02-s03-01",
+            "cit-chanukah-5675-02-s03-02",
+            "cit-chanukah-5675-02-s03-03",
+            "cit-chanukah-5675-02-s03-04",
+            "cit-chanukah-5675-02-s03-05",
+            "cit-iv-chanukah-5675-02-s03-01",
+            "cit-cue-chanukah-5675-02-s03-033"
+          ]
         }
       ]
     },
@@ -950,7 +974,8 @@
       ],
       "angle_id": "ang-b1071d6f",
       "angle_label_he": "הכנעת תרמוד שיא החיצוניות בכוח אור החכמה של נר חנוכה",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "רַבִּי יוּדָן וְרַבִּי חֲנִינָא, חַד מִנְּהוֹן אָמַר בְּחֻרְבַּן בַּיִת רִאשׁוֹן הֶעֱמִידָה שְׁמוֹנִים אֶלֶף"
     },
     {
       "citation_id": "cit-iv-chanukah-5675-02-s03-01",
@@ -1113,7 +1138,13 @@
       "source_license_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Talmud,_Shabbat_21b.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Talmud,_Shabbat_21b.2",
-      "guiding_question_he": "כיצד משלימים זה את זה המי השילוח והשם משמואל בביאור דברי הגמרא 'עד דכליא רגלי דתרמודאי' ובניית שלמה את תדמור?"
+      "guiding_question_he": "כיצד משלימים זה את זה המי השילוח והשם משמואל בביאור דברי הגמרא 'עד דכליא רגלי דתרמודאי' ובניית שלמה את תדמור?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5675-02-03",
@@ -1151,8 +1182,92 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_41",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_41",
-      "guiding_question_he": "כיצד מאיר מאמר חנוכה תרע\"ז את הפרדוקס שבהנחת נר חנוכה 'מבחוץ' אף שכרגיל הצניעות והסתר עדיפים?"
+      "guiding_question_he": "כיצד מאיר מאמר חנוכה תרע\"ז את הפרדוקס שבהנחת נר חנוכה 'מבחוץ' אף שכרגיל הצניעות והסתר עדיפים?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "wwi_refugee_lodz",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-560b32ef82"
+    },
+    {
+      "parallel_id": "par-pp-chanukah-5675-02-s02-avnei-nezer-oc-chanuka",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "קבעום ועשאום יו\"ט בהלל והודאה,",
+      "target_work": {
+        "sefer_he": "אבני נזר",
+        "author_he": "רבי אברהם בורנשטיין מסוכטשוב (בעל האבני נזר)",
+        "intellectual_stream": "sochatchov_avnei_nezer",
+        "stream_label_he": "בית סוכטשוב – אבני נזר",
+        "reliability": "primary",
+        "court_id": "sochatchov"
+      },
+      "display_ref_he": "אבני נזר, אורח חיים סימן תק״א",
+      "sefaria_ref": "Otzaria:אבני נזר אורח חיים#4501",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "בעיקר מצות נר חנוכה איש וביתו להאיר פתח הבית מבחוץ עד שתכלה רגל מן השוק, דעיקר תקנת חכמים היא המשכת האור אל מקום החושך ורשות הרבים.",
+      "relationship_type": "halachic_bridge",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "maamar",
+      "footnote_he": "השם משמואל מתרגם את חקירת אביו בשו״ת אבני נזר בגדרי הדלקת נר חנוכה על פתח הבית ורשות הרבים אל עומק החסידות: ייחוד אור חנוכה הוא הארת החוץ והמקומות הנמוכים מתוך נקודת הפנים של בית ישראל.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-chanukah-5675-02-s02-avnei-nezer-oc-chanuka",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים."
+      },
+      "source_url": "https://github.com/Sivan22/otzaria-library",
+      "guiding_question_he": "כיצד מבססת סוגיית האבני נזר בהלכות נר חנוכה את מהלך השם משמואל על המשכת האור מפנים הבית אל רשות הרבים?",
+      "one_line_note_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים.",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "sugya_dossier_id": "dos-560b32ef82"
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5675-02-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "קבעום ועשאום יו\"ט בהלל והודאה,",
+      "title_he": "קושית לשון קבעום בנרות וביסוסה בחובת פרסומי ניסא לחיצונים",
+      "synthesis_he": "אבני נזר, אורח חיים סימן תק״א: שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים. · שם משמואל, חנוכה תרע\"ז: בדומה למאמרנו מפרש בעל השם משמואל במאמר תרע\"ז את התיבה 'קבעום' (על פי הסמ\"ג) כתקנת הדלקת הנרות",
+      "steps": [
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "אבני נזר, אורח חיים סימן תק״א",
+          "sefaria_ref": "Otzaria:אבני נזר אורח חיים#4501",
+          "source_url": "https://github.com/Sivan22/otzaria-library",
+          "excerpt_he": "בעיקר מצות נר חנוכה איש וביתו להאיר פתח הבית מבחוץ עד שתכלה רגל מן השוק, דעיקר תקנת חכמים היא המשכת האור אל מקום החושך ורשות הרבים.",
+          "note_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים."
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, חנוכה תרע\"ז",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 41",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_41",
+          "excerpt_he": "...וב\"ד של חשמונאים התבוננו בה בינה ותקנו לעומתם לדורות שמונת ימי חנוכה, וזהו שבזמר לחנוכה בני בינה ימי שמונה קבעו שיר ורננים, קבעו הוא נרות חנוכה כמו שפי'",
+          "note_he": "בדומה למאמרנו מפרש בעל השם משמואל במאמר תרע\"ז את התיבה 'קבעום' (על פי הסמ\"ג) כתקנת הדלקת הנרות, ומשיב על הפליאה מדוע הניחו את הנר על פתח הבית מבחוץ חרף הכלל שכל הנסתר"
+        }
+      ],
+      "sugya_dossier_id": "dos-560b32ef82",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: חנוכה תר\"פ אות א׳"
+    }
+  ]
 }

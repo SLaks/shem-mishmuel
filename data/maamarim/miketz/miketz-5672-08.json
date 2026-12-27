@@ -224,7 +224,14 @@
             "yesod": 0.0584,
             "tirutz": 0.055,
             "avodah": 0.0244
-          }
+          },
+          "linked_parallel_ids": [
+            "par-miketz-5672-08-02",
+            "par-miketz-5672-08-03"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5672-08-01"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -447,7 +454,13 @@
             "tirutz": 0.6033,
             "avodah": 0.0071
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-miketz-5672-08-01"
+          ],
+          "linked_citation_ids": [
+            "cit-miketz-5672-08-ext02"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -634,7 +647,14 @@
       "shared_anchors": [
         "Vayikra Rabbah 7:3"
       ],
-      "guiding_question_he": "איך פועל אור התורה של הקרבנות לזיכוך הרהורי הלב לפי השפת אמת?"
+      "guiding_question_he": "איך פועל אור התורה של הקרבנות לזיכוך הרהורי הלב לפי השפת אמת?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Vayikra Rabbah 7:3",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-miketz-5672-08-02",
@@ -671,7 +691,13 @@
       "source_license_url": "https://github.com/Otzaria/otzaria-library",
       "source_version_title": "Otzaria Open Jewish Library",
       "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%9E%D7%93%D7%A8%D7%A9%D7%99%D7%9D/%D7%A4%D7%A1%D7%99%D7%A7%D7%AA%D7%90%20%D7%A8%D7%91%D7%AA%D7%99.txt",
-      "one_line_note_he": "בפסיקתא רבתי מובאים דברי רבי יוסי שהתינוקות הטהורים מתחילים בתורת כהנים ושהעיסוק בצורת הבית נחשב כבניינו"
+      "one_line_note_he": "בפסיקתא רבתי מובאים דברי רבי יוסי שהתינוקות הטהורים מתחילים בתורת כהנים ושהעיסוק בצורת הבית נחשב כבניינו",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-miketz-5672-08-03",
@@ -711,8 +737,45 @@
       "shared_anchors": [
         "Vayikra Rabbah 7:3"
       ],
-      "one_line_note_he": "הרחבה בבאר מים חיים על תפקיד קרבן העולה בהגברת השכל על הנטיות הטבעיות"
+      "one_line_note_he": "הרחבה בבאר מים חיים על תפקיד קרבן העולה בהגברת השכל על הנטיות הטבעיות",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Vayikra Rabbah 7:3",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-miketz-5672-08-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "במד\"ר ויקרא פ' ז' אמר",
+      "title_he": "התחלת התינוקות בתורת כהנים כמעין תיקון הקרבנות שלעתיד לבוא",
+      "synthesis_he": "פסיקתא רבתי: בפסיקתא רבתי מובאים דברי רבי יוסי שהתינוקות הטהורים מתחילים בתורת כהנים ושהעיסוק בצורת הבית · באר מים חיים, ויקרא א׳:ב׳:י׳: הרחבה בבאר מים חיים על תפקיד קרבן העולה בהגברת השכל על הנטיות הטבעיות",
+      "steps": [
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "פסיקתא רבתי",
+          "sefaria_ref": "Otzaria:פסיקתא רבתי#336",
+          "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%9E%D7%93%D7%A8%D7%A9%D7%99%D7%9D/%D7%A4%D7%A1%D7%99%D7%A7%D7%AA%D7%90%20%D7%A8%D7%91%D7%AA%D7%99.txt",
+          "excerpt_he": "לו אתם מקריבים קרבנות ושמואל אומר ואם נכלמו מכל אשר עשה צורת הבית ותכונתו וגו' (יחזקאל מ\"ג י\"א) וכי יש צורת הבית עכשיו אלא אמר הקדוש ברוך הוא הואיל ואתם",
+          "note_he": "בפסיקתא רבתי מובאים דברי רבי יוסי שהתינוקות הטהורים מתחילים בתורת כהנים ושהעיסוק בצורת הבית נחשב כבניינו"
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "באר מים חיים, ויקרא א׳:ב׳:י׳",
+          "sefaria_ref": "Be'er Mayim Chaim, Leviticus 1:2:10",
+          "source_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Leviticus_1.2.10",
+          "excerpt_he": "...מן הבהמה מן הבקר ומן הצאן תקריבו וגו' אני מתיר לו לשחוט בעלי חיים בשביל זה, כי כל העולם לא נברא אלא בשביל ישראל ובשביל התורה כמאמר חז\"ל (בראשית רבה א'",
+          "note_he": "הרחבה בבאר מים חיים על תפקיד קרבן העולה בהגברת השכל על הנטיות הטבעיות"
+        }
+      ]
+    }
+  ]
 }

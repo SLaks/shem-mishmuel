@@ -233,7 +233,16 @@
             "yesod": 0.3699,
             "tirutz": 0.0568,
             "avodah": 0.037
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5674-07-02"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5674-07-01",
+            "cit-cue-vayechi-5674-07-s01-134",
+            "cit-vag-vayechi-5674-07-01-020",
+            "cit-cue-vayechi-5674-07-s01-135"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -272,7 +281,47 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-vayechi-5674-07-01"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5674-07-s01-01",
+            "cit-mem-vayechi-5674-07-s01-03",
+            "cit-cue-vayechi-5674-07-s01-136",
+            "cit-cue-vayechi-5674-07-s01-137",
+            "cit-cue-vayechi-5674-07-s01-138",
+            "cit-mem-vayechi-5674-07-s01-04"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5674-07-s01-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
+        },
+        {
+          "note_id": "bn-vayechi-5674-07-s01-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (דעת)",
+          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
+          "root_ref": "Tanya, Likutei Amarim 3",
+          "root_display_he": "תניא ליקוטי אמרים פרק ג",
+          "musag_id": "daat"
+        },
+        {
+          "note_id": "bn-vayechi-5674-07-s01-mus-3",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
         }
       ]
     }
@@ -901,7 +950,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi_3.20-24",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi_3.20-24",
-      "guiding_question_he": "כיצד מקשר השם משמואל את שלוש המעלות של ראובן למושג הממוצע והחיבור בשכל, בנפש ובגוף?"
+      "guiding_question_he": "כיצד מקשר השם משמואל את שלוש המעלות של ראובן למושג הממוצע והחיבור בשכל, בנפש ובגוף?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "pre_wwi_sochatchov",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ]
     },
     {
       "parallel_id": "par-vayechi-5674-07-02",
@@ -941,8 +997,46 @@
       "shared_anchors": [
         "Genesis 49:3"
       ],
-      "guiding_question_he": "האם אובדן שלוש המעלות של ראובן הוא סופי או זמני בלבד, וכיצד שבות המעלות להיות קניין של קיימא?"
+      "guiding_question_he": "האם אובדן שלוש המעלות של ראובן הוא סופי או זמני בלבד, וכיצד שבות המעלות להיות קניין של קיימא?",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Genesis 49:3",
+      "divergent_terutz_he": "בבית יעקב מבואר שנטילת שלוש המעלות מראובן אינה אלא לפי שעה, ומתוך כך מתעוררת תפלה ויגיעה שעל ידן הן חוזרות לו בקביעות כגרעין הנזרע.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayechi-5674-07-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "יתר שאת ויתר עז, ובתרגום",
+      "title_he": "הקבלת שלוש מתנות ראובן ושלושת פגמיו לשכל נפש וגוף",
+      "synthesis_he": "בית יעקב על התורה, ויחי ס״א:א׳: בבית יעקב מבואר שנטילת שלוש המעלות מראובן אינה אלא לפי שעה, ומתוך כך מתעוררת תפלה ויגיעה שעל · שם משמואל, ויחי תרע\"ג: בשם משמואל ויחי תרע\"ג מבואר שאלו שלוש מעלות של חיבור וממוצע, וממקביל מלוכה לגוף, כהונה לנפש",
+      "steps": [
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "בית יעקב על התורה, ויחי ס״א:א׳",
+          "sefaria_ref": "Beit Yaakov on Torah, Vayechi 61:1",
+          "source_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah%2C_Vayechi_61.1",
+          "excerpt_he": "ראובן בכורי אתה כחי וראשית אוני יתר שאת ויתר עז. הנה בשעה שאמר לו בכורי אתה כחי וראשית אוני בזה נתן לו כל השלשה, בכורה כהונה ומלכות, אך כשאמר לו אחר כך פחז",
+          "note_he": "בבית יעקב מבואר שנטילת שלוש המעלות מראובן אינה אלא לפי שעה, ומתוך כך מתעוררת תפלה ויגיעה שעל ידן הן חוזרות לו בקביעות כגרעין הנזרע."
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, ויחי תרע\"ג",
+          "sefaria_ref": "Shem MiShmuel, Vayechi 3:20-24",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayechi_3.20-24",
+          "excerpt_he": "ראובן בכורי אתה כחי וראשית אוני יתר שאת ויתר עז, פחז כמים אל תותר וגו', נראה לפרש הוא דאבד כל השלשה דברים, בכורה, כהונה ומלכות ע\"י הכעס, דהנה בכור כתב",
+          "note_he": "בשם משמואל ויחי תרע\"ג מבואר שאלו שלוש מעלות של חיבור וממוצע, וממקביל מלוכה לגוף, כהונה לנפש ובכורה לשכל, ואובדנן בא על ידי הכעס."
+        }
+      ]
+    }
+  ]
 }

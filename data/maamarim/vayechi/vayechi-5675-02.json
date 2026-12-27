@@ -202,7 +202,24 @@
             "yesod": 0.0177,
             "tirutz": 0.019,
             "avodah": 0.0065
-          }
+          },
+          "linked_parallel_ids": [
+            "par-pp-vayechi-5675-02-s01-sefat-emet-miketz-5632",
+            "par-pp-vayechi-5675-02-s01-pri-tzaddik-vayigash-1",
+            "par-pp-vayechi-5675-02-s01-torah-or-terumah-80a-s",
+            "par-pp-vayechi-5675-02-s01-mei-hashiloach-vayigas"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5675-02-04",
+            "cit-vayechi-5675-02-02",
+            "cit-cue-vayechi-5675-02-s01-163"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayechi-5675-02-s01-066"
+          ],
+          "sugya_dossier_ids": [
+            "dos-57de2f1e9a"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -240,7 +257,14 @@
               72
             ],
             "checksum_3cons": "ויש"
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5675-02-s01-01",
+            "cit-cue-vayechi-5675-02-s01-164",
+            "cit-mem-vayechi-5675-02-s01-02",
+            "cit-mem-vayechi-5675-02-s01-03",
+            "cit-mem-vayechi-5675-02-s01-04"
+          ]
         }
       ]
     },
@@ -527,7 +551,17 @@
             "yesod": 0.0546,
             "tirutz": 0.0181,
             "avodah": 0.0015
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5675-02-s02-02",
+            "cit-vayechi-5675-02-09",
+            "cit-iv-vayechi-5675-02-s02-01",
+            "cit-vayechi-5675-02-10",
+            "cit-iv-vayechi-5675-02-s02-02",
+            "cit-vayechi-5675-02-12",
+            "cit-cue-vayechi-5675-02-s02-165",
+            "cit-vayechi-5675-02-03"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -558,7 +592,12 @@
             "yesod": 0.156,
             "tirutz": 0.0422,
             "avodah": 0.0067
-          }
+          },
+          "linked_citation_ids": [
+            "cit-vayechi-5675-02-16",
+            "cit-vayechi-5675-02-15",
+            "cit-mem-vayechi-5675-02-s02-01"
+          ]
         }
       ]
     },
@@ -724,7 +763,10 @@
             "tirutz": 0.0707,
             "avodah": 0.0082
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-vayechi-5675-02-25"
+          ]
         },
         {
           "step_id": "p3-m2",
@@ -756,7 +798,11 @@
             "tirutz": 0.2734,
             "avodah": 0.016
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5675-02-17",
+            "cit-vag-vayechi-5675-02-03-033"
+          ]
         }
       ]
     },
@@ -809,7 +855,22 @@
             "tirutz": 0.7111,
             "avodah": 0.059
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-vayechi-5675-02-18"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5675-02-s04-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5675-02-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: השוואת סדר הטבע לסדר התורה והבחנה בין ניסי מצרים המפורשים",
+          "target_seg_index": 3
         }
       ]
     },
@@ -1006,7 +1067,10 @@
             "tirutz": 0.6743,
             "avodah": 0.1227
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5675-02-s05-01"
+          ]
         },
         {
           "step_id": "p5-m2",
@@ -1045,7 +1109,15 @@
             ],
             "checksum_3cons": "ויש"
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-vayechi-5675-02-20",
+            "cit-vayechi-5675-02-26"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5675-02-s05-810",
+            "sref-vayechi-5675-02-s05-070"
+          ]
         }
       ],
       "editorial": {
@@ -1061,7 +1133,16 @@
             "text": "“"
           }
         ]
-      }
+      },
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5675-02-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: השוואת סדר הטבע לסדר התורה והבחנה בין ניסי מצרים המפורשים",
+          "target_seg_index": 3
+        }
+      ]
     },
     {
       "seg_index": 6,
@@ -1222,7 +1303,28 @@
             "tirutz": 0.8125,
             "avodah": 0.0753
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-iv-vayechi-5675-02-s06-01",
+            "cit-cue-vayechi-5675-02-s06-168",
+            "cit-iv-vayechi-5675-02-s06-02",
+            "cit-vag-vayechi-5675-02-06-035",
+            "cit-mem-vayechi-5675-02-s06-01",
+            "cit-cue-vayechi-5675-02-s06-166",
+            "cit-cue-vayechi-5675-02-s06-167"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayechi-5675-02-s06-072"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5675-02-s06-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: וימאן אביו ויאמר ידעתי בני ידעתי וגו' במדרש ידעתי מעשה ראובן ובלהה מעשה יהודה ותמר מה דברים שלא נתגלה לך נתגלה לי דברים",
+          "target_seg_index": 1
         }
       ]
     }
@@ -1298,7 +1400,8 @@
       "source_version_url": "https://www.sefaria.org/Genesis_48.19",
       "angle_id": "ang-0bdb7cf3",
       "angle_label_he": "השוואת גדעון שיצא ממנשה ליהושע שיצא מאפרים בדרך ההנהגה",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "גַּם־ה֥וּא יִֽהְיֶה־לְּעָ֖ם וְגַם־ה֣וּא יִגְדָּ֑ל וְאוּלָ֗ם אָחִ֤יו הַקָּטֹן֙ יִגְדַּ֣ל מִמֶּ֔נּוּ וְזַרְע֖וֹ"
     },
     {
       "citation_id": "cit-vayechi-5675-02-02",
@@ -2032,7 +2135,8 @@
         ]
       ],
       "angle_id": "ang-f03a383b",
-      "angle_label_he": "השוואת סנגוריית גדעון לחטא עכן וביאור יסוד עקירת דבר"
+      "angle_label_he": "השוואת סנגוריית גדעון לחטא עכן וביאור יסוד עקירת דבר",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5675-02-12",
@@ -2328,7 +2432,8 @@
       "source_license_url": "https://www.sefaria.org/Siddur_Sefard,_Torah_Readings,_Torah_Reading_for_Shabbat_Mincha_&_Monday,_Thursday_104",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Siddur_Sefard,_Torah_Readings,_Torah_Reading_for_Shabbat_Mincha_&_Monday,_Thursday_104",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "אֶת בְּרִית יְהֹוָה אֱלֹהֵי אֲבֹתָם אֲשֶׁר כָּרַת עִמָּם בְּהוֹצִיאוֹ אֹתָם מֵאֶרֶץ מִצְרָיִם: וַיֵּלְכוּ"
     },
     {
       "citation_id": "cit-mem-vayechi-5675-02-s02-01",
@@ -2685,7 +2790,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Judges_6.6",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Judges_6.6"
+      "source_version_url": "https://www.sefaria.org/Judges_6.6",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5675-02-20",
@@ -3044,7 +3150,8 @@
         ]
       ],
       "angle_id": "ang-c72939fd",
-      "angle_label_he": "ביאור דברי יעקב על ראובן ויהודה וגילוי הסוד הנסתר מיוסף"
+      "angle_label_he": "ביאור דברי יעקב על ראובן ויהודה וגילוי הסוד הנסתר מיוסף",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vag-vayechi-5675-02-06-035",
@@ -3273,7 +3380,183 @@
       "apparatus_tier": "makor"
     }
   ],
-  "parallels": [],
+  "parallels": [
+    {
+      "parallel_id": "par-pp-vayechi-5675-02-s01-sefat-emet-miketz-5632",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "וימאן אביו ויאמר ידעתי בני",
+      "target_work": {
+        "sefer_he": "שפת אמת",
+        "author_he": "רבי יהודה אריה ליב אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק–גור–פשיסחא",
+        "reliability": "primary",
+        "court_id": "gur"
+      },
+      "display_ref_he": "שפת אמת, בראשית, מקץ תרל״ב ד״ה מה שלא הכירו",
+      "sefaria_ref": "Sefat Emet, Genesis, Miketz 2:4",
+      "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz.2.4",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "מה שלא הכירו בו השבטים שהוא יוסף, כי זה כח יוסף הצדיק ויהי בבית אדוניו כו', שיכול להסתיר עצמו שלא יהיה ניכר על פניו את מהותו וקדושתו.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "השפת אמת מעמיד את אי-זיהויו של יוסף על ידי אחיו לא כחסרון בהבחנת השבטים אלא כמעלת הצדיק המסוגל להצניע את מהותו הפנימית בתוך תהלוכותיו החיצוניות.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5675-02-s01-sefat-emet-miketz-5632",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו."
+      },
+      "guiding_question_he": "כיצד מבאר השפת אמת את יכולתו של יוסף להסתיר את צדקתו בפני אחיו הקדושים?",
+      "one_line_note_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-57de2f1e9a"
+    },
+    {
+      "parallel_id": "par-pp-vayechi-5675-02-s01-pri-tzaddik-vayigash-1",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "וימאן אביו ויאמר ידעתי בני",
+      "target_work": {
+        "sefer_he": "פרי צדיק",
+        "author_he": "רבי צדוק הכהן מלובלין",
+        "intellectual_stream": "izhbitz_radzin_lublin",
+        "stream_label_he": "איזביצא–ראדזין–לובלין",
+        "reliability": "primary",
+        "court_id": "lublin_kozhnitz"
+      },
+      "display_ref_he": "פרי צדיק, בראשית, ויגש אות י״ג",
+      "sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
+      "sefaria_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "וירא יוסף את אחיו ויכירם ויתנכר אליהם, יש לומר שמפני שעלה על דעתו פן יכירוהו אחיו שהיו קדושי עליון על ידי הזיו מאור פניו שלו, ועל זה התגבר שהטמין והסתיר את המאור פנים שלו בקרבו שלא יכירוהו.",
+      "relationship_type": "parallel_synthesis",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "רבי צדוק הכהן מלובלין מבאר ש'ויתנכר אליהם' היינו פעולה פנימית של הטמנת זיו הקדושה שבעצם פניו, כי לפני אחים קדושי עליון נדרשה התגברות מיוחדת להעלים את מאור צדקתו.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5675-02-s01-pri-tzaddik-vayigash-1",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון."
+      },
+      "guiding_question_he": "מהו פירוש 'ויתנכר אליהם' לפי הפרי צדיק ומדוע נצרכה התגברות להסתיר את מאור פניו?",
+      "one_line_note_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-57de2f1e9a"
+    },
+    {
+      "parallel_id": "par-pp-vayechi-5675-02-s01-torah-or-terumah-80a-s",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "וימאן אביו ויאמר ידעתי בני",
+      "target_work": {
+        "sefer_he": "תורה אור",
+        "author_he": "רבי שניאור זלמן מלאדי (בעל התניא)",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית",
+        "reliability": "primary",
+        "court_id": "chabad"
+      },
+      "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
+      "sefaria_ref": "Torah Or, Terumah 80a",
+      "sefaria_url": "https://www.sefaria.org/Torah_Or",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל אחר כך החפץ לרשותו.",
+      "relationship_type": "halachic_bridge",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "beshtian_chabad_general",
+      "scope": "segment",
+      "footnote_he": "בעל התניא בתורה אור מבאר את עליית בירורי ששת ימי המעשה לקדושת השבת על פי משל הלכתי מדיני קניין כסף: ירידת הכוחות לברר ניצוצות בחול היא נתינת הדמים שעל ידה נשלם הקניין בשבת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5675-02-s01-torah-or-terumah-80a-s",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
+      },
+      "guiding_question_he": "כיצד משמש משל קניין הכסף בתורה אור לביאור היחס בין עבודת הבירורים בימי המעשה לבין עליית השבת?",
+      "one_line_note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-57de2f1e9a"
+    },
+    {
+      "parallel_id": "par-pp-vayechi-5675-02-s01-mei-hashiloach-vayigas",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "וימאן אביו ויאמר ידעתי בני",
+      "target_work": {
+        "sefer_he": "מי השילוח",
+        "author_he": "רבי מרדכי יוסף ליינר מאיזביצא",
+        "intellectual_stream": "izhbitz_radzin_lublin",
+        "stream_label_he": "איזביצא–ראדזין–לובלין",
+        "reliability": "primary",
+        "court_id": "izbica"
+      },
+      "display_ref_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה",
+      "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+      "sefaria_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
+      "relationship_type": "dialectical_contrast",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "פלוגתא רעיונית בבית המדרש הפולני: בעוד מי השילוח מעמיד את יהודה על פריצת הגדר החיצוני מתוך בטחון מוחלט בעומק רצון ה׳, השם משמואל מדגיש שהחיבור השלם בין יהודה ליוסף נעשה דווקא בתוך גדרי ההלכה והעבודה המסודרת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-vayechi-5675-02-s01-mei-hashiloach-vayigas",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב."
+      },
+      "guiding_question_he": "במה נבדלת תפיסת השם משמואל ביחס שבין יהודה ליוסף מדרכו הרדיקלית של בעל מי השילוח מאיזביצא?",
+      "one_line_note_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
+      "shared_kushya_he": "מהו שורש המחלוקת והחיבור שבין מדת יהודה למדת יוסף בהתגלות הגאולה?",
+      "divergent_terutz_he": "מי השילוח מעמיד את יהודה מעבר לגדר ההלכה הגלוי, ואילו השם משמואל מחבר את התעוררות הלב של יהודה לתוך המסגרת ההלכתית של יוסף.",
+      "disputed_phrase_he": "ויגש אליו יהודה",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "sugya_dossier_id": "dos-57de2f1e9a"
+    }
+  ],
   "theme_memberships": [],
   "self_refs": [
     {
@@ -3296,6 +3579,48 @@
       "shared_source_refs": [
         "Rashi on Genesis 48:19:3"
       ]
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5675-02-s04-0",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 5:14",
+      "target_maamar_id": "vayechi-5675-02",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.5.12-17",
+      "target_excerpt_he": "ויש להוסיף ולומר עפ\"י מה שהגיד כ\"ק אבי אדמו\"ר זצללה\"ה דכל סדר הטבע הוא סדר התורה כאמרם ז\"ל הביט בתורה וברא את העולם, וכל הנסים והנפלאות שעשו הנביאים היוצאים מהיקש הטבע חשוב עקירת דבר מן",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "השוואת סדר הטבע לסדר התורה והבחנה בין ניסי מצרים המפורשים",
+      "target_summary_he": "השוואת סדר הטבע לסדר התורה והבחנה בין ניסי מצרים המפורשים"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5675-02-s05-810",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 810,
+        "char_end": 814,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 5:14",
+      "target_maamar_id": "vayechi-5675-02",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.5.12-17",
+      "target_excerpt_he": "ויש להוסיף ולומר עפ\"י מה שהגיד כ\"ק אבי אדמו\"ר זצללה\"ה דכל סדר הטבע הוא סדר התורה כאמרם ז\"ל הביט בתורה וברא את העולם, וכל הנסים והנפלאות שעשו הנביאים היוצאים מהיקש הטבע חשוב עקירת דבר מן",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "השוואת סדר הטבע לסדר התורה והבחנה בין ניסי מצרים המפורשים",
+      "target_summary_he": "השוואת סדר הטבע לסדר התורה והבחנה בין ניסי מצרים המפורשים"
     },
     {
       "self_ref_id": "sref-vayechi-5675-02-s05-070",
@@ -3332,6 +3657,55 @@
       "confidence": 0.85,
       "target_maamar_id": "vayechi-5675-02",
       "target_seg_index": 1
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayechi-5675-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "וימאן אביו ויאמר ידעתי בני",
+      "title_he": "פתיחה בברכת יעקב למנשה ואפרים ותמיהה על השוואת גדעון ליהושע",
+      "synthesis_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א: משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת. · שפת אמת, בראשית, מקץ תרל״ב ד״ה מה שלא הכירו: כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו. · פרי צדיק, בראשית, ויגש אות י״ג: הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון. · מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה: פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
+      "steps": [
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
+          "sefaria_ref": "Torah Or, Terumah 80a",
+          "source_url": "https://www.sefaria.org/Torah_Or",
+          "excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל",
+          "note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "שפת אמת, בראשית, מקץ תרל״ב ד״ה מה שלא הכירו",
+          "sefaria_ref": "Sefat Emet, Genesis, Miketz 2:4",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz.2.4",
+          "excerpt_he": "מה שלא הכירו בו השבטים שהוא יוסף, כי זה כח יוסף הצדיק ויהי בבית אדוניו כו', שיכול להסתיר עצמו שלא יהיה ניכר על פניו את מהותו וקדושתו.",
+          "note_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "פרי צדיק, בראשית, ויגש אות י״ג",
+          "sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
+          "source_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
+          "excerpt_he": "וירא יוסף את אחיו ויכירם ויתנכר אליהם, יש לומר שמפני שעלה על דעתו פן יכירוהו אחיו שהיו קדושי עליון על ידי הזיו מאור פניו שלו, ועל זה התגבר שהטמין והסתיר את",
+          "note_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה",
+          "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+          "source_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
+          "excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
+          "note_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב."
+        }
+      ],
+      "sugya_dossier_id": "dos-57de2f1e9a"
     }
   ]
 }

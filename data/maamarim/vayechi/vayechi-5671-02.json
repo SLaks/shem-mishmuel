@@ -181,7 +181,38 @@
             "yesod": 0.12,
             "tirutz": 0.0513,
             "avodah": 0.0513
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5671-02-01",
+            "par-vayechi-5671-02-02",
+            "par-vayechi-5671-02-03",
+            "par-vayechi-5671-02-04"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-vayechi-5671-02-s01-01",
+            "cit-vayechi-5671-02-01",
+            "cit-vayechi-5671-02-02"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5671-02-s01-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כנודע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
+        },
+        {
+          "note_id": "bn-vayechi-5671-02-s01-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כנודע (זכור ושמור)",
+          "explanation_he": "שני הקטבים של עבודת השבת והתורה שנאמרו בדיבור אחד: 'זכור' כנגד מצוות עשה ומדת האהבה וההשפעה, ו'שמור' כנגד לא-תעשה ומדת היראה והגדר.",
+          "root_ref": "Rosh Hashanah 27a:3",
+          "root_display_he": "ראש השנה כ״ז ע״א",
+          "musag_id": "zachor_veshamor"
         }
       ]
     }
@@ -245,7 +276,8 @@
         ]
       ],
       "angle_id": "ang-8eddb349",
-      "angle_label_he": "הקבלת מנשה ואפרים לשמור וזכור וטעם הקדמת אפרים בקידוש"
+      "angle_label_he": "הקבלת מנשה ואפרים לשמור וזכור וטעם הקדמת אפרים בקידוש",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5671-02-01",
@@ -304,7 +336,8 @@
       "source_version_url": "https://www.sefaria.org/Genesis_41.51",
       "angle_id": "ang-8bed0b5c",
       "angle_label_he": "הקבלת מנשה ואפרים לשמור וזכור וטעם הקדמת אפרים בקידוש",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וְאֵ֖ת כׇּל־בֵּ֥ית אָבִֽי׃"
     },
     {
       "citation_id": "cit-vayechi-5671-02-02",
@@ -404,7 +437,14 @@
       "shared_anchors": [
         "Genesis 41:51"
       ],
-      "guiding_question_he": "כיצד מקשר שפת אמת לחנוכה תרנ\"ד בין ברכת אפרים ומנשה למחלוקת בית שמאי ובית הלל?"
+      "guiding_question_he": "כיצד מקשר שפת אמת לחנוכה תרנ\"ד בין ברכת אפרים ומנשה למחלוקת בית שמאי ובית הלל?",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Genesis 41:51",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayechi-5671-02-02",
@@ -445,7 +485,15 @@
         "Genesis 41:51"
       ],
       "guiding_question_he": "מה מוסיף שם משמואל ויחי תרע\"ה בהשוואת מנשה ואפרים לשבת דליליא ושבת דיממא?",
-      "target_maamar_id": "vayechi-5675-01"
+      "target_maamar_id": "vayechi-5675-01",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "wwi_refugee_lodz",
+      "canonical_source_ref": "Genesis 41:51",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayechi-5671-02-03",
@@ -485,7 +533,14 @@
       "shared_anchors": [
         "Genesis 41:51"
       ],
-      "guiding_question_he": "למה מצד תפיסת הבריאה הקדים יעקב את הארת אפרים על הארת מנשה בבית יעקב?"
+      "guiding_question_he": "למה מצד תפיסת הבריאה הקדים יעקב את הארת אפרים על הארת מנשה בבית יעקב?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Genesis 41:51",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayechi-5671-02-04",
@@ -525,8 +580,63 @@
       "shared_anchors": [
         "Genesis 41:51"
       ],
-      "guiding_question_he": "כיצד מפרש בעל הקדושת לוי את הקדמת אפרים למנשה כקדימת הישועה לצרה?"
+      "guiding_question_he": "כיצד מפרש בעל הקדושת לוי את הקדמת אפרים למנשה כקדימת הישועה לצרה?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "beshtian_chabad_general",
+      "canonical_source_ref": "Genesis 41:51",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-vayechi-5671-02-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "להבין ענין וכוונת יוסף שרצה",
+      "title_he": "הקבלת מנשה ואפרים לשמור וזכור וטעם הקדמת אפרים בקידוש",
+      "synthesis_he": "קדושת לוי, בראשית, ויחי ב׳: בקדושת לוי מתבאר שמנשה רומז לצרה ואפרים לישועה, ואצל ישראל הישועה היא העיקר הקודם ובשבילה נוצר · שפת אמת, בראשית, לחנוכה תרנ\"ד: בשפת אמת לחנוכה תרנ\"ד מבואר שמנשה הוא דרך סור מרע ופוחת והולך ואילו אפרים הוא תוספת אור ומוסיף · בית יעקב על התורה, ויחי ל״ח:ז׳: בבית יעקב על התורה מבואר שהארת מנשה מתחילה בלילה למעלה מן ההרגשה ואילו הארת אפרים מאירה ביום · שם משמואל, ויחי תרע\"ה: בשם משמואל ויחי תרע\"ה חוזר הרב ומבאר שמנשה הוא בחינת בריחה מעבירה כשבת דליליא ואילו אפרים הוא",
+      "steps": [
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "קדושת לוי, בראשית, ויחי ב׳",
+          "sefaria_ref": "Kedushat Levi, Genesis, Vayechi 2",
+          "source_url": "https://www.sefaria.org/Kedushat_Levi%2C_Genesis%2C_Vayechi_2",
+          "excerpt_he": "לפי זה יבואר הפסוק הנ\"ל, כי יש בכאן דקדוק למה כתב זאת בברכה וישם את אפרים לפני מנשה, הלא אנו רואין בברכה ששם אפרים לפני מנשה. ולפי חכמינו ז\"ל יבואר, שגם זה",
+          "note_he": "בקדושת לוי מתבאר שמנשה רומז לצרה ואפרים לישועה, ואצל ישראל הישועה היא העיקר הקודם ובשבילה נוצר הכלי."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "שפת אמת, בראשית, לחנוכה תרנ\"ד",
+          "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 22:10",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_22.10",
+          "excerpt_he": "בשם אמו\"ז ז\"ל שביאר מחלוקת ב\"ש וב\"ה אי מוסיף והולך או פוחת. ואמר דיש בנר ענין המאיר והשורף והוא לשרוף הפסולת ולהבעיר הפנימיות אש התשוקה אליו ית' וב\"ש ס\"ל",
+          "note_he": "בשפת אמת לחנוכה תרנ\"ד מבואר שמנשה הוא דרך סור מרע ופוחת והולך ואילו אפרים הוא תוספת אור ומוסיף והולך המטהר את הגוף ממילא."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "בית יעקב על התורה, ויחי ל״ח:ז׳",
+          "sefaria_ref": "Beit Yaakov on Torah, Vayechi 38:7",
+          "source_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah%2C_Vayechi_38.7",
+          "excerpt_he": "...וכן מצינו בנסים שנעשו לגדעון (שופטים ו ז) היה בלילה כמו שנאמר שם, ויהי בלילה ההוא ויבא גדעון וגו' ראש אשמורה התיכונה. והארת אפרים מתחיל ביום, היינו שכבר",
+          "note_he": "בבית יעקב על התורה מבואר שהארת מנשה מתחילה בלילה למעלה מן ההרגשה ואילו הארת אפרים מאירה ביום ומתפשטת בכל האברים."
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, ויחי תרע\"ה",
+          "sefaria_ref": "Shem MiShmuel, Vayechi 5:11",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayechi_5.11",
+          "excerpt_he": "וְנִרְאֶה דִּלְעוּמַּת שְׁתֵּי אֵלֶּה הֵם מְנַשֶּׁה וְאֶפְרַיִם, מְנַשֶּׁה ע\"ש כִּי נַשַּׁנִי אֶת כׇּל עֲמָלִי, וְהַיְינוּ שֶׁמֵּחֲמַת בְּרִיחָתוֹ מִן",
+          "note_he": "בשם משמואל ויחי תרע\"ה חוזר הרב ומבאר שמנשה הוא בחינת בריחה מעבירה כשבת דליליא ואילו אפרים הוא התפשטות הקדושה בעצם כשבת דיממא."
+        }
+      ]
+    }
+  ]
 }

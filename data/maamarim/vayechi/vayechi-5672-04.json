@@ -358,7 +358,19 @@
             "yesod": 0.3019,
             "tirutz": 0.0521,
             "avodah": 0.0269
-          }
+          },
+          "linked_parallel_ids": [
+            "par-vayechi-5672-04-01"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5672-04-02",
+            "cit-iv-vayechi-5672-04-s01-01",
+            "cit-cue-vayechi-5672-04-s01-051",
+            "cit-mem-vayechi-5672-04-s01-01",
+            "cit-vayechi-5672-04-08",
+            "cit-vc-vayechi-5672-04-s01-01",
+            "cit-vc-vayechi-5672-04-s01-02"
+          ]
         },
         {
           "step_id": "p1-m2",
@@ -397,7 +409,10 @@
             ],
             "checksum_3cons": "למה"
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-cue-vayechi-5672-04-s01-055"
+          ]
         }
       ]
     },
@@ -474,7 +489,25 @@
             "tirutz": 0.5747,
             "avodah": 0.151
           },
-          "resolves_step_id": "p1-m1"
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-vayechi-5672-04-02"
+          ],
+          "linked_citation_ids": [
+            "cit-vayechi-5672-04-06"
+          ],
+          "linked_self_ref_ids": [
+            "sref-vayechi-5672-04-s02-015"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5672-04-s02-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: במד\"ר אקרא לאלקים עליון לאל גומר עלי, אקרא לאלקים עליון בר\"ה לאל שגמר עלי ביוהכ\"פ לידע איזה לשם ואיזה לגזירה, ד\"א זה אבינו",
+          "target_seg_index": 1
         }
       ]
     }
@@ -772,7 +805,8 @@
         ]
       ],
       "angle_id": "ang-adbb8a39",
-      "angle_label_he": "השוואת קריאת יעקב להשקת המים ולעבודת יום הכיפורים"
+      "angle_label_he": "השוואת קריאת יעקב להשקת המים ולעבודת יום הכיפורים",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5672-04-08",
@@ -1084,7 +1118,16 @@
       "shared_anchors": [
         "Psalms 57:3"
       ],
-      "guiding_question_he": "מהו ההבדל בין פירוש מי השילוח לבקשת יעקב לברך את בניו לבין דרכו של השם משמואל בביאור השקת הנפשות?"
+      "guiding_question_he": "מהו ההבדל בין פירוש מי השילוח לבקשת יעקב לברך את בניו לבין דרכו של השם משמואל בביאור השקת הנפשות?",
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "canonical_source_ref": "Psalms 57:3",
+      "shared_kushya_he": "מהו הקשר שבין קריאת יעקב לבניו לבין יום הכיפורים ושני השעירים?",
+      "divergent_terutz_he": "במי השילוח מתבאר שיעקב היה מסופק אם לברך את בניו מחמת צער מכירת יוסף ותלה עניינו בהשם שיגמור בעדו.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-vayechi-5672-04-02",
@@ -1124,7 +1167,14 @@
         "Shabbat 118b",
         "Shabbat 118b:3"
       ],
-      "one_line_note_he": "טעם נוסף למחילת העוונות בשבת מצד היותה מעין עולם הבא ועדות על דבקות בתורה"
+      "one_line_note_he": "טעם נוסף למחילת העוונות בשבת מצד היותה מעין עולם הבא ועדות על דבקות בתורה",
+      "scope": "source",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "chazal_piyyut_midrash",
+      "canonical_source_ref": "Shabbat 118b",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
   "theme_memberships": [],

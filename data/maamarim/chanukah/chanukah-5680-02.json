@@ -507,7 +507,17 @@
               6
             ],
             "checksum_3cons": "ואי"
-          }
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5680-02-03",
+            "par-pp-chanukah-5680-02-s02-kotzk-emet-veemunah-ne"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5680-02-s02-01",
+            "cit-cue-chanukah-5680-02-s02-061",
+            "cit-chanukah-5680-02-s02-03",
+            "cit-chanukah-5680-02-s02-04"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -539,7 +549,12 @@
             "tirutz": 0.031,
             "avodah": 0.0065
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5680-02-s02-05",
+            "cit-chanukah-5680-02-s02-08",
+            "cit-chanukah-5680-02-s02-07"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -571,7 +586,13 @@
             "tirutz": 0.0979,
             "avodah": 0.0175
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5680-02-02"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-chanukah-5680-02-s02-01"
+          ]
         },
         {
           "step_id": "p2-m4",
@@ -597,13 +618,19 @@
           },
           "role_marginals": {
             "opening": 0.0007,
-            "kushya": 0.0169,
-            "mashal": 0.038,
-            "yesod": 0.5715,
-            "tirutz": 0.3526,
+            "kushya": 0.0168,
+            "mashal": 0.0379,
+            "yesod": 0.5716,
+            "tirutz": 0.3527,
             "avodah": 0.0203
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5680-02-s02-12",
+            "cit-chanukah-5680-02-s02-13",
+            "cit-chanukah-5680-02-s02-14",
+            "cit-chanukah-5680-02-s02-15"
+          ]
         },
         {
           "step_id": "p2-m5",
@@ -628,14 +655,47 @@
             "checksum_3cons": "ומו"
           },
           "role_marginals": {
-            "opening": 0.0006,
-            "kushya": 0.0097,
-            "mashal": 0.0137,
-            "yesod": 0.139,
-            "tirutz": 0.7015,
-            "avodah": 0.1356
+            "opening": 0.0005,
+            "kushya": 0.0085,
+            "mashal": 0.0127,
+            "yesod": 0.1368,
+            "tirutz": 0.7047,
+            "avodah": 0.1367
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5680-02-s02-17",
+            "cit-iv-chanukah-5680-02-s02-01"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5680-02-s02-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (מלכות)",
+          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
+          "root_ref": "Zohar 1:181a",
+          "root_display_he": "זוהר ח״א קפא ע״א",
+          "musag_id": "malchut"
+        },
+        {
+          "note_id": "bn-chanukah-5680-02-s02-mus-2",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (כוונה)",
+          "explanation_he": "כיוון הלב והדעת במצוה או בתפילה אל תכליתה האמיתית — עמידה נוכחת לפני ה׳ ולא עשייה מכנית.",
+          "root_ref": "Rosh Hashanah 28a",
+          "root_display_he": "ראש השנה כח ע״א",
+          "musag_id": "kavanah"
+        },
+        {
+          "note_id": "bn-chanukah-5680-02-s02-mus-3",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "וידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
         }
       ]
     },
@@ -737,12 +797,33 @@
           },
           "role_marginals": {
             "opening": 0.002,
-            "kushya": 0.0175,
-            "mashal": 0.0149,
-            "yesod": 0.0482,
-            "tirutz": 0.1535,
-            "avodah": 0.764
-          }
+            "kushya": 0.0179,
+            "mashal": 0.0152,
+            "yesod": 0.0245,
+            "tirutz": 0.1573,
+            "avodah": 0.7831
+          },
+          "linked_parallel_ids": [
+            "par-chanukah-5680-02-01",
+            "par-chanukah-5680-02-04"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5680-02-s03-01",
+            "cit-chanukah-5680-02-s03-02",
+            "cit-chanukah-5680-02-s03-04"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5680-02-s03-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5680-02-s03-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: ביאור אחיזת יון בפנימיות והתפשטות אור הקדושה לחוץ בחצרות קדשך",
+          "target_seg_index": 2
         }
       ]
     }
@@ -1859,7 +1940,13 @@
       "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_24.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_24.3",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5680-02-02",
@@ -1895,7 +1982,13 @@
       "source_license_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_10",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_10",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p2-m3"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5680-02-03",
@@ -1933,7 +2026,14 @@
       "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_80.1-3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_80.1-3",
-      "guiding_question_he": "באיזה אופן שונה יישוב הקושיא על הדלקה בחצרות קדשך בין מאמר זה לבין מאמר תרפ\"ד בחנוכה?"
+      "guiding_question_he": "באיזה אופן שונה יישוב הקושיא על הדלקה בחצרות קדשך בין מאמר זה לבין מאמר תרפ\"ד בחנוכה?",
+      "scope": "maamar",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_same_parsha_cross_year",
+      "era_band": "post_wwi_poland_otwock",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5680-02-04",
@@ -1970,8 +2070,142 @@
       "source_license_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah,_Chanuka_2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah,_Chanuka_2",
-      "guiding_question_he": "כיצד מבארים חידושי הרי״ם והשם משמואל את הקשר שבין הלל להודאה בעניין גילוי טוב שיתר על הגבול הרגיל?"
+      "guiding_question_he": "כיצד מבארים חידושי הרי״ם והשם משמואל את הקשר שבין הלל להודאה בעניין גילוי טוב שיתר על הגבול הרגיל?",
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-pp-chanukah-5680-02-s02-kotzk-emet-veemunah-ne",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "והדליקו נרות בחצרות קדשך, ואינו",
+      "target_work": {
+        "sefer_he": "אמת ואמונה",
+        "author_he": "רבי מנחם מנדל מקוצק",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק–גור–פשיסחא",
+        "reliability": "oral_tradition",
+        "court_id": "kotzk"
+      },
+      "display_ref_he": "אמת ואמונה, נקודת האמת שבלב",
+      "sefaria_ref": "Otzaria:אמת ואמונה#125",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "אמר הרבי מקוצק: הקדוש ברוך הוא מבקש מן האדם נקודת אמת פנימית אחת שאינה משועבדת להרגל ולמנהג מלומדה, ואפילו ניצוץ אמת אחד דוחה חושך רב.",
+      "relationship_type": "dialectical_contrast",
+      "rhetorical_stance": "shared_kushya_divergent_terutz",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "שורש קוצקאי המשותף לקושיא על מצוות אנשים מלומדה: בקוצק הדגש הוא על ביקורת חריפה נגד החיצוניות, ואילו השם משמואל מפתח מכאן דרך עבודה הדרגתית שבה הנקודה הפנימית מחיה ומקדשת גם את הלבושים החיצוניים.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-chanukah-5680-02-s02-kotzk-emet-veemunah-ne",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "תביעת נקודת האמת של הרבי מקוצק מול בניין העבודה ההדרגתי בשם משמואל."
+      },
+      "source_url": "https://github.com/Sivan22/otzaria-library",
+      "guiding_question_he": "כיצד ממתן ובונה השם משמואל את תביעת האמת החריפה של קוצק לכדי בניין עבודה המעלה גם את החיצוניות?",
+      "one_line_note_he": "תביעת נקודת האמת של הרבי מקוצק מול בניין העבודה ההדרגתי בשם משמואל.",
+      "shared_kushya_he": "כיצד ניצלים מעבודה חיצונית של מצוות אנשים מלומדה בשעת הסתר וקטנות?",
+      "divergent_terutz_he": "בקוצק שוללים כל תנועה חיצונית בלא התלהטות אמת, ואילו בסוכטשוב הנקודה הפנימית פועלת מתוך המעשה ההלכתי ומזככת אותו.",
+      "also_in_anthology": [
+        "אהל תורה קוצק",
+        "שיח שרפי קודש קוצק"
+      ],
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-chanukah-5680-02-s03-0",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 57:2",
+      "target_maamar_id": "chanukah-5680-02",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.57.1-3",
+      "target_excerpt_he": "והדליקו נרות בחצרות קדשך, ואינו מובן שהדלקה בפנים בהיכל היתה, ונראה דהנה כל האומות העומדין כנגד ישראל אינם מבקשים אלא מה שבגלוי כברש\"י ויקרא כ\"ו י\"ז שנא' והי' אם זרע ישראל ועלה מדין",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.847,
+      "target_step_he": "ביאור אחיזת יון בפנימיות והתפשטות אור הקדושה לחוץ בחצרות קדשך",
+      "target_summary_he": "ביאור אחיזת יון בפנימיות והתפשטות אור הקדושה לחוץ בחצרות קדשך"
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5680-02-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "והדליקו נרות בחצרות קדשך, ואינו",
+      "title_he": "ביאור אחיזת יון בפנימיות והתפשטות אור הקדושה לחוץ בחצרות קדשך",
+      "synthesis_he": "רש\"י על ויקרא כ״ו:י״ז:י׳: ביאור אחיזת יון בפנימיות והתפשטות אור הקדושה לחוץ בחצרות · מזרחי: המפרש מבאר את דיוק היתור במלת בכם מתורת כהנים שהביא רשי בפירוש מכם ובכם · נר מצוה, חלק ב׳ י׳: המהר\"ל ב'נר מצוה' מדגיש שלמלכות יוון ניתן כוח ייחודי להתגבר על ההיכל הפנימי יותר מלכל שאר · אמת ואמונה, נקודת האמת שבלב: תביעת נקודת האמת של הרבי מקוצק מול בניין העבודה ההדרגתי בשם משמואל.",
+      "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "רש\"י על ויקרא כ״ו:י״ז:י׳",
+          "sefaria_ref": "Rashi on Leviticus 26:17:10",
+          "source_url": "https://www.sefaria.org/Rashi_on_Leviticus_26.17.10",
+          "excerpt_he": "ורדו בכם שנאיכם. שֶׁאֵינִי מַעֲמִיד שׂוֹנְאִים אֶלָּא מִכֶּם וּבָכֶם, שֶׁבְּשָׁעָה שֶׁאֻמּוֹת הָעוֹלָם עוֹמְדִים עַל יִשְׂרָאֵל, אֵינָם מְבַקְּשִׁים",
+          "note_he": "ביאור אחיזת יון בפנימיות והתפשטות אור הקדושה לחוץ בחצרות"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מזרחי",
+          "sefaria_ref": "Mizrachi, Leviticus 26:17:2",
+          "excerpt_he": "ורדו בכם שונאיכם שאיני מעמיד שונאים אלא מכם ובכם שבשעת שאומות העולם כו'. בתורת כהנים ומייתורא דבכם קא דרשי ליה דה\"ל למכתב ורדו שונאיכם",
+          "note_he": "המפרש מבאר את דיוק היתור במלת בכם מתורת כהנים שהביא רשי בפירוש מכם ובכם"
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "נר מצוה, חלק ב׳ י׳",
+          "sefaria_ref": "Ner Mitzvah, Volume II 10",
+          "source_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_10",
+          "excerpt_he": "כי היונים היו מטמאים את ההיכל שכך כח יון מיוחד להתגבר על ההיכל יותר מכל האומות. וסימן לדבר 'היכל' עולה למספרו ס\"ה, ו'יון' מספרו ס\"ו, להורות כי יש למלכות",
+          "note_he": "המהר\"ל ב'נר מצוה' מדגיש שלמלכות יוון ניתן כוח ייחודי להתגבר על ההיכל הפנימי יותר מלכל שאר האומות (ורמז לדבר: 'היכל' בגימטריא ס\"ה ו'יון' ס\"ו), ולכן פגעה דווקא בשמנים שבהם"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "shared_kushya_divergent_terutz",
+          "display_ref_he": "אמת ואמונה, נקודת האמת שבלב",
+          "sefaria_ref": "Otzaria:אמת ואמונה#125",
+          "source_url": "https://github.com/Sivan22/otzaria-library",
+          "excerpt_he": "אמר הרבי מקוצק: הקדוש ברוך הוא מבקש מן האדם נקודת אמת פנימית אחת שאינה משועבדת להרגל ולמנהג מלומדה, ואפילו ניצוץ אמת אחד דוחה חושך רב.",
+          "note_he": "תביעת נקודת האמת של הרבי מקוצק מול בניין העבודה ההדרגתי בשם משמואל."
+        },
+        {
+          "stratum": "internal_same_parsha_cross_year",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, חנוכה תרפ\"ד",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 80:1-3",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_80.1-3",
+          "excerpt_he": "...הנרות אלא והדליקו נרות בחצרות קדשיך ולא נזכר שהי' בנס, ועוד דסתם הלשון איננו משמע על נרות המנורה שהוא בפנים אלא בחצרות, ומשמע שהדליקו בחצרות קבל עם",
+          "note_he": "בשני המאמרים שואל השם משמואל על נוסח ההודאה והדליקו נרות בחצרות קדשך, שהרי המנורה הודלקה בפנים בהיכל ולא בחצרות. במאמר תרפ\"ד הוא מפרש את הלשון כפשוטה על הדלקת נרות שמחה"
+        }
+      ]
+    }
+  ]
 }

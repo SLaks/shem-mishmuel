@@ -263,7 +263,10 @@
             "yesod": 0.0205,
             "tirutz": 0.0172,
             "avodah": 0.0104
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5683-01-s02-01"
+          ]
         },
         {
           "step_id": "p2-m2",
@@ -294,7 +297,11 @@
             "yesod": 0.1185,
             "tirutz": 0.0591,
             "avodah": 0.0095
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5683-01-s02-03",
+            "cit-chanukah-5683-01-s02-04"
+          ]
         },
         {
           "step_id": "p2-m3",
@@ -325,7 +332,11 @@
             "yesod": 0.1728,
             "tirutz": 0.0522,
             "avodah": 0.0158
-          }
+          },
+          "linked_citation_ids": [
+            "cit-chanukah-5683-01-s02-05",
+            "cit-chanukah-5683-01-s02-06"
+          ]
         }
       ]
     },
@@ -441,7 +452,15 @@
             "tirutz": 0.0781,
             "avodah": 0.0269
           },
-          "resolves_step_id": "p2-m3"
+          "resolves_step_id": "p2-m3",
+          "linked_parallel_ids": [
+            "par-chanukah-5683-01-04"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5683-01-s03-01",
+            "cit-chanukah-5683-01-s03-02",
+            "cit-chanukah-5683-01-s03-03"
+          ]
         }
       ]
     },
@@ -644,7 +663,31 @@
             "tirutz": 0.5544,
             "avodah": 0.0665
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5683-01-02",
+            "par-chanukah-5683-01-05"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5683-01-s04-01",
+            "cit-chanukah-5683-01-s04-04",
+            "cit-chanukah-5683-01-s04-05"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5683-01-s04-0"
+          ],
+          "sugya_dossier_ids": [
+            "dos-e2e189f1cd"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5683-01-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: שבעת הרועים כהשפעת האמונה וביטול שבע המידות בהקבלה למנורה",
+          "target_seg_index": 2
         }
       ]
     },
@@ -803,9 +846,15 @@
             "mashal": 0.1044,
             "yesod": 0.2955,
             "tirutz": 0.4459,
-            "avodah": 0.0802
+            "avodah": 0.0803
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5683-01-03"
+          ],
+          "linked_citation_ids": [
+            "cit-chanukah-5683-01-s05-01"
+          ]
         },
         {
           "step_id": "p5-m2",
@@ -837,7 +886,10 @@
             "tirutz": 0.4582,
             "avodah": 0.0742
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-chanukah-5683-01-s05-02"
+          ]
         },
         {
           "step_id": "p5-m3",
@@ -869,7 +921,13 @@
             "tirutz": 0.8654,
             "avodah": 0.073
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-chanukah-5683-01-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-chanukah-5683-01-s05-191"
+          ]
         },
         {
           "step_id": "p5-m4",
@@ -901,7 +959,28 @@
             "tirutz": 0.6648,
             "avodah": 0.2451
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-chanukah-5683-01-s05-04"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5683-01-s05-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "כידוע (קדושה)",
+          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
+          "root_ref": "Ramban on Leviticus 19:2",
+          "root_display_he": "רמב״ן ויקרא יט, ב",
+          "musag_id": "kedushah"
+        },
+        {
+          "note_id": "bn-chanukah-5683-01-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: הנה במנורה הי' שבעה נרות ובחנוכה שמונה, ולא תקנו דומיא דמנורה משום דהנס הי' שמונה ימים, אך גם זה בוודאי לא הי' במקרה שיהיו",
+          "target_seg_index": 2
         }
       ]
     }
@@ -1566,7 +1645,7 @@
       "source_license_url": "https://www.sefaria.org/Ramban_on_Genesis_18.1.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_18.1.1",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5683-01-s05-02",
@@ -1732,7 +1811,13 @@
       "source_license_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_3",
-      "tier": "iyun"
+      "tier": "iyun",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p5-m3"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5683-01-02",
@@ -1769,7 +1854,14 @@
       "source_license_url": "https://www.sefaria.org/Likkutei_Torah,_Beha'alotcha_6.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Likkutei_Torah,_Beha'alotcha_6.1",
-      "guiding_question_he": "כיצד מאיר ביאור לקוטי תורה על שבעת הרועים כשבעת נרות המנורה המשפיעים אלקות את תיאור השם משמואל על השגת החכמה מתוך ביטול?"
+      "guiding_question_he": "כיצד מאיר ביאור לקוטי תורה על שבעת הרועים כשבעת נרות המנורה המשפיעים אלקות את תיאור השם משמואל על השגת החכמה מתוך ביטול?",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "beshtian_chabad_general",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ],
+      "sugya_dossier_id": "dos-e2e189f1cd"
     },
     {
       "parallel_id": "par-chanukah-5683-01-03",
@@ -1805,7 +1897,13 @@
       "source_license_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_I_31",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_I_31",
-      "guiding_question_he": "כיצד מסביר המהרל מדוע הנמר העז משוחרר מכובד הטבע כמשל אש, ואיך זה מבהיר את מהפך העזות בקדושת חנוכה?"
+      "guiding_question_he": "כיצד מסביר המהרל מדוע הנמר העז משוחרר מכובד הטבע כמשל אש, ואיך זה מבהיר את מהפך העזות בקדושת חנוכה?",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "maharal_shelah_ramchal",
+      "blueprint_step_ids": [
+        "p5-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5683-01-04",
@@ -1841,7 +1939,13 @@
       "source_license_url": "https://www.sefaria.org/Marpeh_la'Nefesh,_Third_Treatise_on_Service_of_God_3.35",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Marpeh_la'Nefesh,_Third_Treatise_on_Service_of_God_3.35",
-      "guiding_question_he": "במה נפגש תיאור החסיד המנהיג את חושיו שבספר מרפא לנפש בשם הכוזרי עם הגדרת שמונת נסיכי אדם שבמאמרנו?"
+      "guiding_question_he": "במה נפגש תיאור החסיד המנהיג את חושיו שבספר מרפא לנפש בשם הכוזרי עם הגדרת שמונת נסיכי אדם שבמאמרנו?",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "rishonim_supercommentaries",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     },
     {
       "parallel_id": "par-chanukah-5683-01-05",
@@ -1878,7 +1982,14 @@
       "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_7.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_7.1",
-      "one_line_note_he": "ראו בפרי צדיק המבאר ששברון הלב והתשוקה בימי גזירת יוון הכשירו כלי קיבול לשבעת נרות המנורה."
+      "one_line_note_he": "ראו בפרי צדיק המבאר ששברון הלב והתשוקה בימי גזירת יוון הכשירו כלי קיבול לשבעת נרות המנורה.",
+      "scope": "segment",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ],
+      "sugya_dossier_id": "dos-e2e189f1cd"
     }
   ],
   "theme_memberships": [
@@ -1889,6 +2000,27 @@
     }
   ],
   "self_refs": [
+    {
+      "self_ref_id": "sref-knal-chanukah-5683-01-s04-0",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 73:2",
+      "target_maamar_id": "chanukah-5683-01",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.73",
+      "target_excerpt_he": "הנה במנורה הי' שבעה נרות ובחנוכה שמונה, ולא תקנו דומיא דמנורה משום דהנס הי' שמונה ימים, אך גם זה בוודאי לא הי' במקרה שיהיו נזקקים לנס שמונה ימים, ונראה דהנה כתיב לעתיד והקימוני עליו",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "שבעת הרועים כהשפעת האמונה וביטול שבע המידות בהקבלה למנורה",
+      "target_summary_he": "שבעת הרועים כהשפעת האמונה וביטול שבע המידות בהקבלה למנורה"
+    },
     {
       "self_ref_id": "sref-chanukah-5683-01-s05-191",
       "seg_index": 5,
@@ -1909,6 +2041,38 @@
       "shared_source_refs": [
         "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving 6"
       ]
+    }
+  ],
+  "composite_threads": [
+    {
+      "thread_id": "thr-chanukah-5683-01-s04",
+      "seg_index": 4,
+      "blueprint_step_id": "p4-m1",
+      "dibur_hamatchil_he": "ולפי האמור י\"ל שאלו ואלו",
+      "title_he": "שבעת נרות המנורה כהכנעה וביטול שבע המידות במקדש לשם חכמה",
+      "synthesis_he": "ליקוטי תורה, בהעלותך ו׳:א׳: בעל התניא בלקוטי תורה מייסד ששבעת נרות המנורה הם נשמות שבעת הרועים הממשיכים אלקות לכלל נשמות · פרי צדיק, חנוכה ז׳:א׳: ראו בפרי צדיק המבאר ששברון הלב והתשוקה בימי גזירת יוון הכשירו כלי קיבול לשבעת נרות המנורה.",
+      "steps": [
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "ליקוטי תורה, בהעלותך ו׳:א׳",
+          "sefaria_ref": "Likkutei Torah, Beha'alotcha 6:1",
+          "source_url": "https://www.sefaria.org/Likkutei_Torah%2C_Beha%27alotcha_6.1",
+          "excerpt_he": "ראיתי והנה מנורת זהב כולה וגולה על ראשה ושבעה נרותיה עליה כו׳. הנה נרות נק׳ נשמות כמ״ש נר ה׳ נשמת אדם, ושבעה נרותיה הם נשמות השבעה רועים שהם המשפיעים אלקות",
+          "note_he": "בעל התניא בלקוטי תורה מייסד ששבעת נרות המנורה הם נשמות שבעת הרועים הממשיכים אלקות לכלל נשמות ישראל כי אין השגה אלא על ידם. השם משמואל משלים זאת במאמרנו: המנורה ושבעת"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "mashal_isomorphism",
+          "display_ref_he": "פרי צדיק, חנוכה ז׳:א׳",
+          "sefaria_ref": "Peri Tzadik, Chanukah 7:1",
+          "source_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_7.1",
+          "excerpt_he": "...ועי\"ז נתמרמרו וגדלה התשוקה בלבם לעסוק בתורה בסתר. וגם אותם שלא יכלו להצניע א\"ע ולעסוק בתורה עוד יותר גדלה הצעקה והתשוקה בלבם לזכות למאור התורה ועי\"ז זכו",
+          "note_he": "ראו בפרי צדיק המבאר ששברון הלב והתשוקה בימי גזירת יוון הכשירו כלי קיבול לשבעת נרות המנורה."
+        }
+      ],
+      "sugya_dossier_id": "dos-e2e189f1cd",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: חנוכה תרפ\"ג אות ב׳"
     }
   ]
 }
