@@ -1,0 +1,50 @@
+# 90 — Print-Parity Critical Apparatus, Zero-Token Residual Parallel Funnel, Sugya Dossier Deduplication & Classic 3-Band Sefer Folio
+
+## Summary
+
+Benchmarks the *Shem MiShmuel* digital corpus against critical print editions of *Sefat Emet* (Vayechi 5642, Miketz 5632, Vayeshev 5649) and the 3-band elucidated *Ohev Yisrael* (Vayechi & Vayetzei), closing 11 partial and missing apparatus layers while scaling multi-granularity parallel discovery (`source` x `segment` x `maamar`) at zero additional LLM token cost.
+
+Adds `scripts/smlib/print_parity_apparatus.py`, strict JSON Schemas and frozen Pydantic v2 models (`schema/sugya-dossiers.schema.json`, `schema/blueprint-matches.schema.json`, `schema/maamar.schema.json`, `schema/manifest.schema.json`, `scripts/smlib/schemas.py`), 4 new `adaptive_patterns_seed.json` groups (`epistemic_axiom_cues_he`, `intra_maamar_anaphora_cues_he`, `oral_ur_reception_cues_he`, `ellipsis_truncation_markers_he`), a zero-token Quote-Masked Residual Stem & Anchor-Projection Vector Subtraction novelty gate (`scripts/parallel_retriever.py`), anthology-to-primary lineage collapse (`also_in_anthology`) and `Maamar > Segment > Source` cross-granularity subsumption, cross-maamar `SugyaDossier` deduplication (`וראה שם הערה`, `data/indexes/sugya_dossiers.json`), whole-discourse `BlueprintMatches` structural arc matching (`data/indexes/blueprint_matches.json`), expanded root-locked `biurei_musagim.json` primers (preserving the permanent ban on running `biur_he` prose), and a 3-axis parallel taxonomy + Classic 3-Band Sefer Folio (`צורת הדף המבואר`) screen and print mode in strict TypeScript React 19 (`web/src/lib/printParityTaxonomy.ts`, `SeferReader.tsx`, `SegmentCard.tsx`, `CitationSlip.tsx`, `ArgumentBlueprint.tsx`, `PrintModal.tsx`, `CompassEgoGraph.tsx`).
+
+---
+
+## Details
+
+### 1. Head-to-Head Print Benchmark & Root-Cause Gaps
+
+Auditing `data/maamarim/vayigash/vayigash-5677-01.json` (`seg_index: 10`) directly against footnote `[מח]` of the critical *Sefat Emet* edition (Miketz 5632, pp. 174–175 — which quotes *Shem MiShmuel Vayigash 5677 p. 296* verbatim) alongside *Sefat Emet* Vayechi 5642 / Vayeshev 5649 and the 3-band *Ohev Yisrael* folio exposed concrete structural gaps across the 331-maamar corpus:
+
+- **Silent Chazal Idioms Left as Lexical Glosses**: On `vayigash-5677-01` seg 10, `תפסו פלך שתיקה` was annotated only in `glosses_he` without a citation to *Bereshit Rabbah 71:5*, and seg 10 had `0` parallels despite sharing its core thesis with *Sefat Emet* (Vayigash 5634 & 5656), *Pri Tzaddik* (Vayigash 13), `[תולדות רבינו השפת אמת עמ' כט]`, and downstream *Imrei Emet* (`צפנת פענח = מצפין הנגלה`).
+- **Truncated `כו'` / `וגו'` Tails & Multi-Verse Context**: `389/1,443` segments truncate quotes right before the decisive *diyuk* tail (such as *1 Samuel 9:2* `"משכמו ומעלה גבוה מכל העם"` or *Genesis 47:29–30*).
+- **Intra-Maamar `כנ"ל` / `כאמור` Under-Resolution**: Only `70` `same_maamar` self-references were resolved across `447` segments containing intra-maamar back-reference cues.
+- **Presupposed `כידוע` / `כנודע` Epistemic Axioms & Band-2 Decoding**: `288/1,443` segments invoke unstated Beit Midrash axioms (such as `מחול לצדיקים`, `עיגולים ויושר`, `רפ"ח ניצוצין`, `גר שנתגייר כקטן שנולד`, or philosophical `היולי`) without Band-2 local decoding, while full sentence paraphrase (`biur_he`) remains permanently prohibited per `docs/proposals/remove-biur-he.md`.
+- **Shared-Anchor Echoes & Cross-Maamar Footnote Duplication**: Standard BM25 and dense segment embeddings were dominated by quoted verse tokens, causing passages that merely cite the same verse to crowd out true *terutz* counterparts, while recurring *sugyot* repeated full parallel lists instead of consolidating into a primary essay with `וראה שם הערה` cross-references.
+
+### 2. Zero-Token Residual Novelty Funnel, Lineage Collapse & Subsumption
+
+To expand parallel coverage across sources, paragraphs, and whole discourses without token waste or redundant cards:
+
+1. **Quote-Masked Residual Stems & Anchor-Projection Subtraction**: `extract_quote_masked_residual_stems()` excises all `citations[].source_anchor` spans from `source_raw` before stemming so lexical overlap measures the author's *chiddush* rather than the shared biblical/Talmudic quote. For dense vectors, `subtract_anchor_projection()` projects out the normalized subspace spanned by cited anchor vectors (`v_res = normalize(v_seg - sum proj_u(v_seg))`), and `passes_residual_novelty_gate()` requires at least 2 distinct residual conceptual stems (or high residual ratio) outside the shared quote.
+2. **Anthology-to-Primary Lineage & 3-Shingle Collapse**: `collapse_anthology_and_shingle_duplicates()` ranks primary works (*Sefat Emet*, *Avnei Nezer*, *Torah Or*, *Toldot Yaakov Yosef*, *Degel Machaneh Ephraim*, *Ohr HaChaim*, *Maharal*, *Shelah*) ahead of secondary anthologies (*Likkutei Yehudah*, *Baal Shem Tov al HaTorah*, *Sefer HaLikkutim*). Whenever 3-word consonantal shingle containment is `>= 0.55`, the secondary anthology card collapses into `also_in_anthology[]` on the primary parallel.
+3. **Cross-Granularity Subsumption (`Maamar > Segment > Source`)**: `apply_cross_granularity_subsumption()` suppresses narrower source-level or segment-level cards when the same target work/locus is already represented at a higher discourse scope on the same shard.
+
+### 3. Fourteen-Category Print-Parity Apparatus & Multi-Granularity Indexes
+
+- **Quote-Tail Spotlight & `+1` Verse Context (`populate_citation_ellipsis_tails`)**: Detects trailing `כו'`/`וכו'`/`וגו'` markers via `ellipsis_truncation_markers_he`, extracts the unquoted remainder from `canonical_excerpt_he`, and appends the `+1` verse via chunked `WHERE sefaria_ref IN (...)` point lookups when the discourse builds on the continuation.
+- **Idiom Gloss Promotion (`promote_idiom_glosses_to_citations`)**: Promotes unattributed Chazal/liturgical idioms (`תפסו פלך שתיקה`, `בשבת לא כתיב ערב`, `מקרני ראמים עד ביצי כנים`, `גר שנתגייר כקטן שנולד`, `קבץ נדחינו`, `מחול לצדיקים`) into `verified_paraphrase` citations with word-boundary-aligned `source_anchor` spans and audit entries.
+- **Intra-Maamar `כנ"ל` Back-References (`resolve_intra_maamar_knal_selfrefs`)**: Resolves `כנ"ל`/`כאמור`/`כנזכר לעיל` cues to the best antecedent segment by residual stem overlap without overlapping any citation anchor, emitting schema-compliant `sref-knal-*` (`resolution_method: "same_maamar_scan"`) links.
+- **Surgical Band-2 `biur_notes` (`annotate_segment_band2_biur_notes`)**: Attaches compact typed Band-2 decoding notes (`kiyzua_axiom`, `sefirotic_symbol`, `philosophical_term`, `enumerated_referent`, `knal_premise`) with root citations (*Sha'arei Orah*, *Pardes Rimonim*, *Ramban*, *Rabbeinu Bachya*, *Maor VaShemesh*, *Ta'anit 31a*) while keeping `0` `biur_he` fields.
+- **Segregated Chronology & Biographical Brackets**: Supports `[מסורת תולדות]` (`reliability: "biographical_tradition"`) for hagiographical *Toldot* stories and a strictly segregated `downstream_reception` stratum (*Imrei Emet*) validated in `scripts/validate_data.py` so post-author reception never pollutes `lineage_root` ancestry.
+- **Cross-Maamar `SugyaDossier` Registry & `CompositeSugyaThread` Essays**: `build_sugya_dossiers_and_composite_threads()` emits `data/indexes/sugya_dossiers.json` (`schema/sugya-dossiers.schema.json`) and attaches multi-stratum woven essays (`Chazal -> Rishonim/Supercommentaries -> Kabbalah/Maharal/Shelah -> Classic Chassidus -> Polish Beit Midrash`) to the primary *maamar*, while secondary occurrences carry concise `וראה עוד ב...` (`see_dossier_ref_he`) pointers.
+- **Whole-Piece `BlueprintMatches` Index**: `build_blueprint_matches_index()` compares Structural CRF move sequences (`kushya -> yesod -> mashal -> tirutz -> avodah`), shared anchor loci, and semantic themes across all shards to emit `data/indexes/blueprint_matches.json` (`schema/blueprint-matches.schema.json`), guarded by `sugya_dossiers_raw_ceiling` and `blueprint_matches_raw_ceiling` in `scripts/smlib/scale_budgets.py`.
+
+### 4. Three-Axis Taxonomy & Classic 3-Band Sefer Folio UI
+
+- **3-Axis Parallel Taxonomy (`web/src/lib/printParityTaxonomy.ts`)**: Categorizes every parallel along `scope` (`source` | `segment` | `maamar`), `rhetorical_stance` (10 Beit Midrash stances including `yesod_lineage`, `oral_ur_source`, `silent_verbal_source`, `shared_kushya_divergent_terutz`, `plugta_counter_thesis`, `mashal_isomorphism`, `halachic_aggadic_bridge`, `biographical_vignette`), and `stratum` (9 strata).
+- **Zero Chip Overload**: `SegmentCard.tsx` summarizes segment apparatus into `<= 4` grouped stance hairline counters (`2 שורש · 1 פלוגתא · 1 גשר הלכתי`) plus compact Band-2 `biur_notes`; `CitationSlip.tsx` renders `ellipsis_tail_he` spotlights, groups the `Parallels` tab by rhetorical stance, and folds `also_in_anthology` notes; `ArgumentBlueprint.tsx` displays move-level parallel and dossier tether counts; `CompassEgoGraph.tsx` adds `+N more` overflow expansion; and `chazarahAndTable.ts` generates `"plugta"` and `"kiyzua_axiom"` Leitner review cards.
+- **Classic 3-Band Folio (`צורת הדף המבואר`)**: `SeferReader.tsx` and `PrintModal.tsx` (`"folio"` preset) add an authentic *Ohev Yisrael* / *Sefat Emet* 3-band layout featuring centered `step_he` sub-headers inside the vocalized *Makor* band, double-ruled Two-Ink dividers, Band-2 *Biurei Shem MiShmuel* local decoding, and 2-column desktop/print Band-3 *Tziyunei & Iyunei Shem MiShmuel* with full-span multi-stratum `CompositeSugyaThread` essays and `BlueprintMatches` cards.
+
+### 5. Verification
+
+- **Python**: `tests/python/test_print_parity_apparatus.py` + all repository guardrails (`test_watchdog_and_codebase_guards.py`, `test_scale_budgets_and_manual_utilities.py`, `test_ssot_and_adaptive_learning_unification.py`, `validate_data.py`, `audit_corpus_health.py`).
+- **TypeScript & Live UI**: `tests/js/print-parity-taxonomy.test.ts`, `tests/js/corpus-smoke.contract.ts`, and `tests/ui/print-parity-folio.spec.ts`.

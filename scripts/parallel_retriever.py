@@ -74,6 +74,12 @@ from smlib.citation_matcher import (
     check_parallel_thesis_relevance,
     is_quote_only_parallel,
 )
+from smlib.print_parity_apparatus import (
+    classify_parallel_three_axes,
+    extract_quote_masked_residual_stems,
+    passes_residual_novelty_gate,
+    subtract_anchor_projection,
+)
 from smlib.hebrew_text import strip_diacritics, trim_word_boundary
 from smlib.io import (
     atomic_write_json,
@@ -615,9 +621,16 @@ def build_unit_profile(unit: dict[str, Any], max_toks: int = 16) -> dict[str, An
             steps_all.append(sub_steps)
         expanded_raw = rtr.expand_unambiguous_acronyms_for_search(raw)
         raws_all.append(expanded_raw[:500])
-        sq = f"{step} {sub_steps} {expanded_raw[:700]}".strip()
+        seg_cited_ex = [
+            str(c.get("canonical_excerpt_he") or "")
+            for c in unit.get("citations", [])
+            if int(c.get("seg_index") or 0) == sidx and c.get("canonical_excerpt_he")
+        ]
+        residual_stems = extract_quote_masked_residual_stems(expanded_raw[:700], seg_cited_ex)
+        residual_tail = " ".join(residual_stems[:28]) if residual_stems else expanded_raw[:700]
+        sq = f"{step} {sub_steps} {residual_tail}".strip()
         seg_queries[sidx] = sq
-        seg_tokens[sidx] = he_stem_tokens(sq)
+        seg_tokens[sidx] = he_stem_tokens(sq) | set(residual_stems)
 
         for m_sr in SELF_REF_RE.finditer(raw):
             phrase = m_sr.group(1)
@@ -1619,6 +1632,32 @@ def _apply_prefilter_and_enrich(
                     idf_ratio >= min(cfg.prefilter_fallback_ratio_min, s_ratio_min)
                 )
 
+        if (
+            keep_cand
+            and strict_prefilter
+            and not cross_reg_exempt
+            and cand_register != "aramaic"
+            and unit_cited_excerpts
+        ):
+            best_seg_raw = next(
+                (
+                    str(s.get("source_raw") or "")
+                    for s in (unit.get("segments") or [])
+                    if int(s.get("seg_index") or 0) == best_seg
+                ),
+                "",
+            )
+            if (
+                best_seg_raw
+                and not passes_residual_novelty_gate(
+                    best_seg_raw,
+                    excerpt,
+                    unit_cited_excerpts,
+                    min_shared_stems=2,
+                    min_novel_ratio=0.18,
+                )[0]
+            ):
+                keep_cand = False
         if not keep_cand:
             dropped_cnt += 1
             continue
@@ -1970,6 +2009,31 @@ def _retrieve_candidates_with_con(
         embedded_keys = {(r[0], r[1]) for r in con.execute("SELECT source_table, ref_key FROM passage_embeddings")}
         q_full_vecs = se.encode_queries([p["q_global"] for p in profiles], config=emb_cfg, prompt_kind="parallels")
         q_thesis_vecs = se.encode_queries([p["q_kushya"] for p in profiles], config=emb_cfg, prompt_kind="parallels")
+        flat_anc_txts: list[str] = []
+        anc_slices_by_qi: list[tuple[int, int, int]] = []
+        for qi, prof_q in enumerate(profiles):
+            if qi >= len(q_thesis_vecs):
+                break
+            u_q = unit_by_mid.get(prof_q["maamar_id"], {})
+            anc_txts = [
+                str(c.get("canonical_excerpt_he") or "")[:240]
+                for c in (u_q.get("citations") or [])[:3]
+                if c.get("canonical_excerpt_he")
+            ]
+            if anc_txts:
+                s0 = len(flat_anc_txts)
+                flat_anc_txts.extend(anc_txts)
+                anc_slices_by_qi.append((qi, s0, len(flat_anc_txts)))
+        if flat_anc_txts:
+            all_anc_vecs = se.encode_queries(flat_anc_txts, config=emb_cfg, prompt_kind="parallels")
+            for qi, s0, s1 in anc_slices_by_qi:
+                sub_v = subtract_anchor_projection(
+                    list(q_thesis_vecs[qi]),
+                    [list(av) for av in all_anc_vecs[s0:s1]],
+                )
+                if hasattr(q_thesis_vecs[qi], "__setitem__"):
+                    for vi_k, vv_k in enumerate(sub_v):
+                        q_thesis_vecs[qi][vi_k] = vv_k
         excl_per_q = [p["cited_refs"] | p["existing_par_refs"] for p in profiles]
         dense_ext_results = se.search_dual_dense_batch(
             con,
@@ -3427,6 +3491,11 @@ def cmd_merge(
             par_obj["explicit_author_self_ref"] = True
             if cand.get("self_ref_cue_he"):
                 par_obj["self_ref_cue_he"] = cand["self_ref_cue_he"]
+
+        p_scope, p_stance, p_stratum = classify_parallel_three_axes(par_obj, doc)
+        par_obj["scope"] = p_scope
+        par_obj["rhetorical_stance"] = p_stance
+        par_obj["stratum"] = p_stratum
 
         if final_tier == "iyun":
             par_obj["guiding_question_he"] = prop["guiding_question_he"].strip()

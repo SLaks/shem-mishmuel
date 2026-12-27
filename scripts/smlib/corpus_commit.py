@@ -2604,6 +2604,8 @@ def rebuild_and_commit_corpus_indexes(
     eps["era_and_lineage"] = "data/indexes/era_and_lineage.json"
     eps["graph_topology"] = "data/indexes/graph_topology.json"
     eps["graph_details_pattern"] = "data/indexes/graph_details/{section_id}.json"
+    eps["sugya_dossiers"] = "data/indexes/sugya_dossiers.json"
+    eps["blueprint_matches"] = "data/indexes/blueprint_matches.json"
     if topics_doc is not None or topics_path.exists():
         eps["topic_index"] = "data/indexes/topics.json"
     if themes_doc is not None or themes_path.exists():
@@ -2694,6 +2696,8 @@ def rebuild_and_commit_corpus_indexes(
     era_and_lineage_path = d_dir / "indexes" / "era_and_lineage.json"
     topology_path = d_dir / "indexes" / "graph_topology.json"
     graph_details_dir = d_dir / "indexes" / "graph_details"
+    sugya_dossiers_path = d_dir / "indexes" / "sugya_dossiers.json"
+    blueprint_matches_path = d_dir / "indexes" / "blueprint_matches.json"
 
     kushya_model = build_kushya_index(
         shard_docs,
@@ -2756,7 +2760,32 @@ def rebuild_and_commit_corpus_indexes(
     index_writes.append((cross_year_path, cross_year_model.model_dump(mode="json", exclude_none=True)))
     index_writes.append((biurei_musagim_path, biurei_musagim_model.model_dump(mode="json", exclude_none=True)))
     index_writes.append((era_and_lineage_path, era_and_lineage_model.model_dump(mode="json", exclude_none=True)))
+    from .print_parity_apparatus import (
+        build_blueprint_matches_index,
+        build_sugya_dossiers_and_composite_threads,
+    )
+
+    has_shard_commits = (
+        len(changed_shard_writes) > 0 if isinstance(changed_shard_writes, (Mapping, tuple, list, set)) else True
+    )
+    import copy as _copy_mod
+
+    dossier_input_docs: dict[str, dict[str, object]] = {
+        k: (v if (has_shard_commits and isinstance(v, dict)) else _copy_mod.deepcopy(dict(v)))
+        for k, v in shard_docs.items()
+    }
+    sugya_dossiers_model = build_sugya_dossiers_and_composite_threads(
+        dossier_input_docs,
+        generated_at=now_iso,
+    )
+    blueprint_matches_model = build_blueprint_matches_index(
+        dossier_input_docs,
+        generated_at=now_iso,
+    )
+
     index_writes.append((topology_path, topology_model.model_dump(mode="json", exclude_none=True)))
+    index_writes.append((sugya_dossiers_path, sugya_dossiers_model.model_dump(mode="json", exclude_none=True)))
+    index_writes.append((blueprint_matches_path, blueprint_matches_model.model_dump(mode="json", exclude_none=True)))
     for sec_id, detail_model in sorted(section_details_map.items()):
         index_writes.append(
             (graph_details_dir / f"{sec_id}.json", detail_model.model_dump(mode="json", exclude_none=True))
@@ -2767,6 +2796,21 @@ def rebuild_and_commit_corpus_indexes(
     vs["citations_verified_deterministic"] = det_total
     vs["citations_verified_blind_agent"] = blind_total
     vs["citations_unconfirmed_marked"] = unconf_total
+    par_t1 = sum(
+        1
+        for _d_vs in shard_docs.values()
+        for _p_vs in (_d_vs.get("parallels") or ())
+        if isinstance(_p_vs, Mapping) and _p_vs.get("tier") == "iyun"
+    )
+    par_t2 = sum(
+        1
+        for _d_vs in shard_docs.values()
+        for _p_vs in (_d_vs.get("parallels") or ())
+        if isinstance(_p_vs, Mapping) and _p_vs.get("tier") == "ayen_od"
+    )
+    vs["parallels_verified_blind_agent"] = par_t1 + par_t2
+    vs["parallels_tier1_iyun"] = par_t1
+    vs["parallels_tier2_ayen_od"] = par_t2
     if eff_themes_doc is not None and isinstance(eff_themes_doc.get("themes"), list):
         vs["themes_verified_blind_agent"] = len(eff_themes_doc["themes"])
     if local_db_indexed_segments is not None:

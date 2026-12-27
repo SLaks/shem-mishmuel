@@ -188,6 +188,34 @@ SCALE_BUDGET_RULES: tuple[ScaleBudgetRule, ...] = (
             "local_db/pipeline_learning/{pipeline_id}.json + local_db/pipeline_learning/manifest.json with per-pipeline locks."
         ),
     ),
+    ScaleBudgetRule(
+        budget_id="sugya_dossiers_raw_ceiling",
+        target_glob="data/indexes/sugya_dossiers.json",
+        metric="raw_bytes",
+        warn_threshold=3_500_000,
+        hard_limit=5_500_000,
+        optional_target=True,
+        superseded_when_path_exists="data/indexes/sugya_dossiers/manifest.json",
+        remediation_skill=".agents/skills/shem-mishmuel-python-dev/SKILL.md#scale-budgets",
+        remediation_action=(
+            "Shard data/indexes/sugya_dossiers.json by canonical anchor corpus in scripts/smlib/corpus_commit.py "
+            "into data/indexes/sugya_dossiers/{corpus_id}.json + data/indexes/sugya_dossiers/manifest.json."
+        ),
+    ),
+    ScaleBudgetRule(
+        budget_id="blueprint_matches_raw_ceiling",
+        target_glob="data/indexes/blueprint_matches.json",
+        metric="raw_bytes",
+        warn_threshold=2_500_000,
+        hard_limit=4_000_000,
+        optional_target=True,
+        superseded_when_path_exists="data/indexes/blueprint_matches/manifest.json",
+        remediation_skill=".agents/skills/shem-mishmuel-python-dev/SKILL.md#scale-budgets",
+        remediation_action=(
+            "Shard data/indexes/blueprint_matches.json by section_id in scripts/smlib/corpus_commit.py "
+            "into data/indexes/blueprint_matches/{section_id}.json + data/indexes/blueprint_matches/manifest.json."
+        ),
+    ),
 )
 
 RULES_BY_ID: dict[str, ScaleBudgetRule] = {r.budget_id: r for r in SCALE_BUDGET_RULES}

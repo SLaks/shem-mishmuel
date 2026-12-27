@@ -29,6 +29,9 @@ export interface BlueprintStageNode {
   readonly moveSpec?: BlueprintMoveSpec;
   readonly kushyaId?: string;
   readonly targetSegs?: readonly number[];
+  readonly linkedParallelCount?: number;
+  readonly linkedCitationCount?: number;
+  readonly sugyaDossierCount?: number;
 }
 
 export interface ArgumentBlueprintProps {
@@ -268,6 +271,26 @@ export const ArgumentBlueprint = memo(function ArgumentBlueprint({
                 >
                   {isVeiled ? dict.blueprintVeiledLabel : node.summaryHe}
                 </div>
+                {!isVeiled &&
+                  ((node.linkedParallelCount ?? 0) > 0 ||
+                    (node.sugyaDossierCount ?? 0) > 0) && (
+                    <div className="blueprint-move-tethers" dir={dir}>
+                      {(node.linkedParallelCount ?? 0) > 0 && (
+                        <span className="blueprint-tether-chip">
+                          {uiLang === "en"
+                            ? `${String(node.linkedParallelCount)} par.`
+                            : `${String(node.linkedParallelCount)} מקב׳`}
+                        </span>
+                      )}
+                      {(node.sugyaDossierCount ?? 0) > 0 && (
+                        <span className="blueprint-tether-chip is-dossier">
+                          {uiLang === "en"
+                            ? `${String(node.sugyaDossierCount)} sugya`
+                            : `${String(node.sugyaDossierCount)} סוגיא`}
+                        </span>
+                      )}
+                    </div>
+                  )}
               </button>
             </div>
           );

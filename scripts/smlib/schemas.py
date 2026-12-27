@@ -17,6 +17,7 @@ from pydantic import (
     BaseModel,
     ConfigDict,
     Field,
+    StrictBool,
     StrictInt,
     field_validator,
     model_validator,
@@ -2808,6 +2809,10 @@ class BlueprintMoveEntry(_StrictSchemaModel):
     extent_span: BlueprintTokenSpan
     resolves_step_id: str | None = Field(default=None, pattern=r"^p\d+-m\d+$")
     role_marginals: dict[str, float] | None = None
+    linked_parallel_ids: tuple[str, ...] | None = None
+    linked_citation_ids: tuple[str, ...] | None = None
+    linked_self_ref_ids: tuple[str, ...] | None = None
+    sugya_dossier_ids: tuple[str, ...] | None = None
 
 
 class ThemeExemplarEntry(_StrictSchemaModel):
@@ -2846,6 +2851,10 @@ class SelfRefEntryDict(TypedDict):
     confidence: NotRequired[float]
     target_maamar_id: NotRequired[str]
     target_seg_index: NotRequired[int]
+    target_same_maamar: NotRequired[bool]
+    target_summary_he: NotRequired[str]
+    target_step_he: NotRequired[str]
+    shared_source_refs: NotRequired[list[str]]
 
 
 class TextTypoNoteDict(TypedDict):
@@ -2857,3 +2866,200 @@ class TextTypoNoteDict(TypedDict):
     kind: str
     note_he: str
     detection_source: NotRequired[str]
+
+
+ParallelScope = Literal["source", "segment", "maamar"]
+
+RhetoricalStance = Literal[
+    "yesod_lineage",
+    "oral_ur_source",
+    "silent_verbal_source",
+    "shared_kushya_divergent_terutz",
+    "plugta_counter_thesis",
+    "mashal_isomorphism",
+    "halachic_aggadic_bridge",
+    "longitudinal_evolution",
+    "biographical_vignette",
+    "complementary_elaboration",
+]
+
+BeitMidrashStratum = Literal[
+    "chazal_piyyut_midrash",
+    "rishonim_supercommentaries",
+    "kabbalah_zohar_lurianic",
+    "maharal_shelah_ramchal",
+    "beshtian_chabad_general",
+    "polish_pshischa_kotzk_sochatchov",
+    "internal_same_parsha_cross_year",
+    "internal_cross_parsha",
+    "downstream_reception",
+]
+
+ParallelReliability = Literal[
+    "primary",
+    "oral_tradition",
+    "biographical_tradition",
+    "downstream_reception",
+]
+
+SegmentBiurNoteKind = Literal[
+    "sefirotic_symbol",
+    "philosophical_term",
+    "kiyzua_axiom",
+    "enumerated_referent",
+    "knal_premise",
+]
+
+
+class SegmentBiurNote(_StrictSchemaModel):
+    """Band-2 surgical local elucidation entry (`ביאורי החסידות`) without full-sentence `biur_he` overhead."""
+
+    note_id: str = Field(min_length=1)
+    kind: SegmentBiurNoteKind
+    anchor_he: str = Field(min_length=1)
+    explanation_he: str = Field(min_length=1)
+    root_ref: str | None = None
+    root_display_he: str | None = None
+    musag_id: str | None = None
+    target_seg_index: StrictInt | None = Field(default=None, ge=1)
+
+
+class CompositeSugyaStep(_StrictSchemaModel):
+    """One stratum step inside a woven multi-stratum `CompositeSugyaThread` footnote essay."""
+
+    stratum: BeitMidrashStratum
+    rhetorical_stance: RhetoricalStance
+    display_ref_he: str = Field(min_length=1)
+    sefaria_ref: str = Field(min_length=1)
+    source_url: str | None = None
+    excerpt_he: str | None = None
+    note_he: str = Field(min_length=1)
+    is_biographical_bracket: StrictBool | None = None
+
+
+class CompositeSugyaThread(_StrictSchemaModel):
+    """Multi-stratum composite sugya footnote synthesis weaving Midrash, supercommentary, Kabbalah/Maharal, Halacha, and Chassidus."""
+
+    thread_id: str = Field(min_length=1)
+    seg_index: StrictInt = Field(ge=1)
+    blueprint_step_id: str | None = None
+    dibur_hamatchil_he: str = Field(min_length=1)
+    title_he: str = Field(min_length=1)
+    synthesis_he: str = Field(min_length=1)
+    sugya_dossier_id: str | None = None
+    see_dossier_ref_he: str | None = None
+    steps: tuple[CompositeSugyaStep, ...] = Field(min_length=2)
+
+
+class SugyaDossierWitness(_StrictSchemaModel):
+    """Canonical witness entry inside a cross-maamar reusable `SugyaDossierEntry`."""
+
+    stratum: BeitMidrashStratum
+    rhetorical_stance: RhetoricalStance
+    display_ref_he: str = Field(min_length=1)
+    sefaria_ref: str = Field(min_length=1)
+    source_url: str | None = None
+    excerpt_he: str | None = None
+    role_note_he: str = Field(min_length=1)
+
+
+class SugyaDossierOccurrence(_StrictSchemaModel):
+    """One maamar occurrence pointing to a shared `SugyaDossierEntry` (`וראה שם הערה` deduplication)."""
+
+    maamar_id: str = Field(min_length=1)
+    section_id: str = Field(min_length=1)
+    year_he: str = ""
+    seg_index: StrictInt = Field(ge=1)
+    dibur_hamatchil_he: str | None = None
+    local_delta_he: str | None = None
+    is_primary_note: StrictBool
+
+
+class SugyaDossierEntry(_StrictSchemaModel):
+    """Reusable cross-maamar sugya dossier preventing duplicate composite footnotes across recurring motifs."""
+
+    dossier_id: str = Field(min_length=1)
+    anchor_ref: str = Field(min_length=1)
+    anchor_display_he: str = Field(min_length=1)
+    title_he: str = Field(min_length=1)
+    synthesis_he: str = Field(min_length=1)
+    primary_maamar_id: str = Field(min_length=1)
+    primary_seg_index: StrictInt = Field(ge=1)
+    musag_ids: tuple[str, ...] = ()
+    witnesses: tuple[SugyaDossierWitness, ...] = ()
+    occurrences: tuple[SugyaDossierOccurrence, ...] = ()
+
+
+class SugyaDossiersStats(_StrictSchemaModel):
+    """Summary counts for `data/indexes/sugya_dossiers.json`."""
+
+    dossier_count: StrictInt = Field(ge=0)
+    total_occurrences: StrictInt = Field(ge=0)
+    deduplicated_occurrence_count: StrictInt = Field(ge=0)
+    multi_stratum_count: StrictInt = Field(ge=0)
+
+
+class SugyaDossiersDocument(_StrictSchemaModel):
+    """Top-level `data/indexes/sugya_dossiers.json` contract."""
+
+    schema_version: str = Field(pattern=r"^\d+\.\d+\.\d+$")
+    generated_at: str = Field(min_length=1)
+    stats: SugyaDossiersStats
+    dossiers: tuple[SugyaDossierEntry, ...] = ()
+
+
+class BlueprintStageAlignment(_StrictSchemaModel):
+    """Aligned structural stage pair between two whole discourses (`Opening -> Kushya -> Yesod -> Tirutz`)."""
+
+    stage: Literal["opening", "kushya", "mashal", "yesod", "tirutz", "avodah"]
+    source_step_id: str | None = None
+    target_step_id: str | None = None
+    source_summary_he: str
+    target_summary_he: str
+
+
+class BlueprintMatchPair(_StrictSchemaModel):
+    """O(1) whole-piece blueprint and conceptual isomorphism counterpart."""
+
+    match_id: str = Field(min_length=1)
+    source_maamar_id: str = Field(min_length=1)
+    target_kind: Literal["shem_mishmuel_maamar", "external_discourse"]
+    target_id: str = Field(min_length=1)
+    target_maamar_id: str | None = None
+    target_sefaria_ref: str | None = None
+    target_display_he: str = Field(min_length=1)
+    is_cross_parsha: StrictBool | None = None
+    arc_signature: str = Field(min_length=1)
+    arc_similarity: float = Field(ge=0.0, le=1.0)
+    concept_similarity: float = Field(ge=0.0, le=1.0)
+    combined_score: float = Field(ge=0.0, le=1.0)
+    rhetorical_stance: Literal[
+        "yesod_lineage",
+        "shared_kushya_divergent_terutz",
+        "plugta_counter_thesis",
+        "halachic_aggadic_bridge",
+        "longitudinal_evolution",
+        "complementary_elaboration",
+    ]
+    shared_operators: tuple[str, ...] = ()
+    shared_musag_ids: tuple[str, ...] = ()
+    stage_alignments: tuple[BlueprintStageAlignment, ...] = ()
+    summary_he: str = Field(min_length=1)
+
+
+class BlueprintMatchesStats(_StrictSchemaModel):
+    """Summary counts for `data/indexes/blueprint_matches.json`."""
+
+    total_maamarim_indexed: StrictInt = Field(ge=0)
+    pair_count: StrictInt = Field(ge=0)
+    cross_parsha_pair_count: StrictInt = Field(ge=0)
+    external_piece_pair_count: StrictInt = Field(ge=0)
+
+
+class BlueprintMatchesDocument(_StrictSchemaModel):
+    """Top-level `data/indexes/blueprint_matches.json` contract."""
+
+    schema_version: str = Field(pattern=r"^\d+\.\d+\.\d+$")
+    generated_at: str = Field(min_length=1)
+    stats: BlueprintMatchesStats
+    matches: tuple[BlueprintMatchPair, ...] = ()

@@ -10,7 +10,7 @@ import type { Maamar, UiLang } from "../types/corpus.ts";
    1. Quiet Pre-Shabbos Spaced Chazarah (Leitner Engine)
    -------------------------------------------------------------------------- */
 
-export type ChazarahCardKind = "kushya" | "yesod" | "mashal";
+export type ChazarahCardKind = "kushya" | "yesod" | "mashal" | "plugta" | "lineage" | "kiyzua_axiom";
 
 export type ChazarahBox = 0 | 1 | 2 | 3;
 
@@ -129,7 +129,64 @@ export function generateChazarahCardsForMaamar(
     });
   }
 
-  return cards.slice(0, 3);
+  // 4. Dialectical Plugta card (if a parallel carries plugta_counter_thesis or shared_kushya_divergent_terutz)
+  const plugtaPar = (maamar.parallels ?? []).find(
+    (p) =>
+      p.rhetorical_stance === "plugta_counter_thesis" ||
+      p.rhetorical_stance === "shared_kushya_divergent_terutz" ||
+      p.relationship_type === "dialectical_contrast",
+  );
+  if (plugtaPar !== undefined && cards.length < 4) {
+    const pWork = plugtaPar.display_ref_he || plugtaPar.target_work.sefer_he;
+    const pAns = (
+      plugtaPar.divergent_terutz_he ||
+      plugtaPar.one_line_note_he ||
+      plugtaPar.footnote_he ||
+      ""
+    ).trim();
+    if (pAns !== "") {
+      cards.push({
+        cardId: `${maamar.maamar_id}:plugta:${plugtaPar.parallel_id}`,
+        maamarId: maamar.maamar_id,
+        maamarTitleHe: titleHe,
+        sectionId,
+        segIndex: plugtaPar.seg_index,
+        kind: "plugta",
+        promptHe:
+          plugtaPar.shared_kushya_he?.trim() ||
+          `במה חולק או נבדל ${pWork} ממהלך השם משמואל במאמר ״${titleHe}״?`,
+        answerHe: pAns,
+        box: 0,
+        dueAt,
+        lastReviewedAt: null,
+        createdAt: nowIso,
+      });
+    }
+  }
+
+  // 5. Kiyzua Axiom / Lineage card (if a segment has a Band-2 kiyzua_axiom note or halachic bridge)
+  const kiyzuaSeg = maamar.segments.find((s) =>
+    (s.biur_notes ?? []).some((bn) => bn.kind === "kiyzua_axiom"),
+  );
+  const kiyzuaNote = kiyzuaSeg?.biur_notes?.find((bn) => bn.kind === "kiyzua_axiom");
+  if (kiyzuaSeg !== undefined && kiyzuaNote !== undefined && cards.length < 4) {
+    cards.push({
+      cardId: `${maamar.maamar_id}:kiyzua:${kiyzuaNote.note_id}`,
+      maamarId: maamar.maamar_id,
+      maamarTitleHe: titleHe,
+      sectionId,
+      segIndex: kiyzuaSeg.seg_index,
+      kind: "kiyzua_axiom",
+      promptHe: `מהו היסוד המובלע בלשון ״${kiyzuaNote.anchor_he}״ באות ${String(kiyzuaSeg.seg_index)}?`,
+      answerHe: kiyzuaNote.explanation_he,
+      box: 0,
+      dueAt,
+      lastReviewedAt: null,
+      createdAt: nowIso,
+    });
+  }
+
+  return cards.slice(0, 4);
 }
 
 /** Advance or gently reset a Leitner *Chazarah* card with zero gamification. */
@@ -181,6 +238,7 @@ export interface StudyTableItem {
   readonly textHe: string;
   readonly sourceRef?: string;
   readonly sourceRefHe?: string;
+  readonly rhetoricalStanceLabel?: string;
   readonly url?: string;
   /** Desktop pinboard X coordinate (0..1000 RTL workspace units; higher X = further right). */
   readonly x: number;
@@ -232,7 +290,9 @@ export function exportStudyTableMarkdown(
   for (let i = 0; i < ordered.length; i += 1) {
     const item = ordered[i];
     if (item === undefined) continue;
-    const refPart = item.sourceRefHe || item.sourceRef || "";
+    const refPart = [item.sourceRefHe || item.sourceRef || "", item.rhetoricalStanceLabel || ""]
+      .filter(Boolean)
+      .join(" · ");
     const heading = refPart ? `${String(i + 1)}. ${item.titleHe} (${refPart})` : `${String(i + 1)}. ${item.titleHe}`;
     lines.push(`## ${heading}`);
     lines.push("");

@@ -89,8 +89,9 @@ def inspect_disk_and_ram(work_dir: Path | None = None) -> dict[str, int | bool |
             elif line.startswith("MemAvailable:"):
                 mem_avail = int(line.split()[1]) * 1024
 
+    eff_breaker = effective_emergency_breaker_bytes(int(du_work.total))
     passes_20gib = int(du_work.free) >= HARD_20_GIB_BYTES
-    above_8gib = int(du_work.free) >= EMERGENCY_8_GIB_BYTES
+    above_8gib = int(du_work.free) >= eff_breaker
     return {
         "checked_at": _utc_now(),
         "work_dir": str(target),
@@ -102,25 +103,33 @@ def inspect_disk_and_ram(work_dir: Path | None = None) -> dict[str, int | bool |
         "ram_total_bytes": mem_total,
         "ram_available_bytes": mem_avail,
         "hard_20gib_gate_bytes": HARD_20_GIB_BYTES,
-        "emergency_8gib_breaker_bytes": EMERGENCY_8_GIB_BYTES,
+        "emergency_8gib_breaker_bytes": eff_breaker,
         "passes_hard_20gib_gate": passes_20gib,
         "above_8gib_circuit_breaker": above_8gib,
         "gate_verdict": "PASS_20GIB" if passes_20gib else "BELOW_20GIB_GATE_LOCAL_SEED_MODE",
     }
 
 
+def effective_emergency_breaker_bytes(total_bytes: int) -> int:
+    """Return 8 GiB on full workstations (>25 GiB disk) and a proportional 10% (>=512 MiB) reserve on small containers."""
+    if total_bytes > 25 * 1024 * 1024 * 1024:
+        return EMERGENCY_8_GIB_BYTES
+    return min(EMERGENCY_8_GIB_BYTES, max(512 * 1024 * 1024, int(total_bytes * 0.10)))
+
+
 def check_emergency_circuit_breaker(work_dir: Path, temp_paths: tuple[Path, ...] = ()) -> None:
-    """Abort and clean temp staging files immediately if free space drops below 8 GiB."""
-    free_b = int(shutil.disk_usage(work_dir).free)
-    if free_b < EMERGENCY_8_GIB_BYTES:
+    """Abort and clean temp staging files immediately if free space drops below the emergency reserve."""
+    du = shutil.disk_usage(work_dir)
+    free_b = int(du.free)
+    limit_b = effective_emergency_breaker_bytes(int(du.total))
+    if free_b < limit_b:
         for tp in temp_paths:
             if tp.is_file():
                 tp.unlink(missing_ok=True)
             elif tp.is_dir():
                 shutil.rmtree(tp, ignore_errors=True)
         raise RuntimeError(
-            f"8 GiB emergency disk circuit-breaker tripped ({free_b:,} B < {EMERGENCY_8_GIB_BYTES:,} B); "
-            "cleaned staging files safely."
+            f"Emergency disk circuit-breaker tripped ({free_b:,} B < {limit_b:,} B); cleaned staging files safely."
         )
 
 
@@ -426,6 +435,30 @@ def seed_sqlite_from_tracked_witnesses(
                     samp = str(ent.get("sample_he") or "")
                     if sref_q and samp and sref_q not in seg_rows:
                         _register_witness(sref_q, sref_q, samp, "", "sefaria")
+
+    from smlib.print_parity_apparatus import (
+        CURATED_BEIT_MIDRASH_PARALLELS,
+        CURATED_CLASSICAL_IDIOM_WITNESSES,
+    )
+
+    for idm_w in CURATED_CLASSICAL_IDIOM_WITNESSES:
+        _register_witness(
+            idm_w.sefaria_ref,
+            idm_w.display_ref_he,
+            idm_w.canonical_excerpt_he,
+            idm_w.category,
+            "sefaria",
+            idm_w.sefaria_url,
+        )
+    for par_w in CURATED_BEIT_MIDRASH_PARALLELS:
+        _register_witness(
+            par_w.sefaria_ref,
+            par_w.display_ref_he,
+            par_w.target_excerpt_he,
+            "acharonim_chassidus",
+            par_w.source_provider,
+            par_w.source_url,
+        )
 
     if dry_run:
         return {

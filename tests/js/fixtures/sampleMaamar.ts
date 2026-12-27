@@ -8,7 +8,12 @@
  * All character offsets are derived via `spanOf()` so anchors and highlight
  * spans can never drift out of alignment.
  */
-import type { GraphDocument, Maamar } from "../../../web/src/types/corpus.ts";
+import type {
+  BlueprintMatchesDocument,
+  GraphDocument,
+  Maamar,
+  SugyaDossiersDocument,
+} from "../../../web/src/types/corpus.ts";
 
 function spanOf(haystack: string, needle: string): readonly [number, number] {
   const start = haystack.indexOf(needle);
@@ -107,6 +112,16 @@ export const SAMPLE_MAAMAR: Maamar = {
           gloss_he: "חיבור הפרטים לכלל אחד",
         },
       ],
+      biur_notes: [
+        {
+          note_id: "bn-sample-2-1",
+          kind: "sefirotic_symbol",
+          anchor_he: "יוסף",
+          explanation_he: "מדריגת צדיק יסוד עולם המאחד ומקשר את כל השבטים למלכות.",
+          root_ref: "Shaarei Orah, Sixth Gate",
+          root_display_he: "שערי אורה שער ו׳",
+        },
+      ],
       editorial: {
         punct_edits: [
           { raw_pos: CIT1_START, replace_len: 0, text: "”" },
@@ -146,6 +161,7 @@ export const SAMPLE_MAAMAR: Maamar = {
         exact_text: CIT1_ANCHOR,
       },
       canonical_excerpt_he: CIT1_EXCERPT,
+      ellipsis_tail_he: "וְהָאָרֶץ וְכָל־צְבָאָם",
       quote_spans: [spanOf(CIT1_EXCERPT, "וַיְכֻלּוּ הַשָּׁמַיִם")],
       diyuk_check: {
         has_verbal_diyuk: true,
@@ -226,6 +242,9 @@ export const SAMPLE_MAAMAR: Maamar = {
     {
       parallel_id: "par-sample-1",
       seg_index: 2,
+      scope: "segment",
+      rhetorical_stance: "yesod_lineage",
+      stratum: "polish_pshischa_kotzk_sochatchov",
       target_work: {
         sefer_he: "שפת אמת",
         author_he: "רבי יהודה אריה לייב אלתר מגור",
@@ -236,6 +255,7 @@ export const SAMPLE_MAAMAR: Maamar = {
       relationship_type: "parallel_synthesis",
       tier: "iyun",
       one_line_note_he: "השפת אמת מקשר בין אחדות ישראל לאור השבת וחנוכה.",
+      also_in_anthology: ["ליקוטי יהודה וישב"],
     },
   ],
   self_refs: [
@@ -244,6 +264,110 @@ export const SAMPLE_MAAMAR: Maamar = {
       seg_index: 2,
       target_maamar_id: "bereishis-5670-01",
       display_ref_he: "בראשית תער״א",
+    },
+  ],
+  composite_threads: [
+    {
+      thread_id: "ct-sample-1",
+      seg_index: 3,
+      dibur_hamatchil_he: "דשכם מקום מוכן לפורענות",
+      title_he: "סוגיית שכם ואחדות השבטים תחת בחינת יוסף ושבת",
+      synthesis_he: "שכם לשון חלוקה לעומת התכללות השבטים בבחינת יוסף ושבת.",
+      sugya_dossier_id: "dos-bereshit-rabbah-84-5",
+      steps: [
+        {
+          stratum: "chazal_piyyut_midrash",
+          rhetorical_stance: "yesod_lineage",
+          display_ref_he: "בראשית רבה פ״ד:ה׳",
+          sefaria_ref: "Bereshit Rabbah 84:5",
+          note_he: "שכם מקום מוכן לפורענות.",
+        },
+        {
+          stratum: "polish_pshischa_kotzk_sochatchov",
+          rhetorical_stance: "complementary_elaboration",
+          display_ref_he: 'שפת אמת, בראשית, לחנוכה תרל"ד',
+          sefaria_ref: "Sefat Emet, Genesis, For Chanuka 4:12",
+          note_he: "אחדות השבטים בבחינת שבת.",
+        },
+      ],
+    },
+  ],
+};
+
+export const SAMPLE_SUGYA_DOSSIERS: SugyaDossiersDocument = {
+  schema_version: "1.0.0",
+  generated_at: "2026-12-26T00:00:00Z",
+  stats: {
+    dossier_count: 1,
+    total_occurrences: 2,
+    deduplicated_occurrence_count: 1,
+    multi_stratum_count: 1,
+  },
+  dossiers: [
+    {
+      dossier_id: "dos-bereshit-rabbah-84-5",
+      title_he: "שכם מקום מוכן לפורענות ואחדות השבטים",
+      anchor_ref: "Bereshit Rabbah 84:5",
+      anchor_display_he: "בראשית רבה פ״ד:ה׳",
+      primary_maamar_id: "vayeshev-5671-01",
+      primary_seg_index: 3,
+      synthesis_he: "שכם לשון חלוקה מול התכללות השבת ויוסף.",
+      witnesses: [
+        {
+          stratum: "chazal_piyyut_midrash",
+          rhetorical_stance: "yesod_lineage",
+          display_ref_he: "בראשית רבה פ״ד:ה׳",
+          sefaria_ref: "Bereshit Rabbah 84:5",
+          role_note_he: "שכם מקום מוכן לפורענות.",
+        },
+      ],
+      occurrences: [
+        {
+          maamar_id: "vayeshev-5671-01",
+          section_id: "vayeshev",
+          year_he: 'תרע"א',
+          seg_index: 3,
+          is_primary_note: true,
+        },
+        {
+          maamar_id: "vayeshev-5674-01",
+          section_id: "vayeshev",
+          year_he: 'תרע"ד',
+          seg_index: 2,
+          is_primary_note: false,
+        },
+      ],
+    },
+  ],
+};
+
+export const SAMPLE_BLUEPRINT_MATCHES: BlueprintMatchesDocument = {
+  schema_version: "1.0.0",
+  generated_at: "2026-12-26T00:00:00Z",
+  stats: {
+    total_maamarim_indexed: 2,
+    pair_count: 1,
+    cross_parsha_pair_count: 1,
+    external_piece_pair_count: 0,
+  },
+  matches: [
+    {
+      match_id: "bpm-vayeshev-5671-01-chanukah-5671-01",
+      source_maamar_id: "vayeshev-5671-01",
+      target_kind: "shem_mishmuel_maamar",
+      target_id: "chanukah-5671-01",
+      target_maamar_id: "chanukah-5671-01",
+      target_display_he: "חנוכה תרע״א מאמר א׳",
+      is_cross_parsha: true,
+      arc_signature: "kushya->yesod->tirutz",
+      arc_similarity: 0.9,
+      concept_similarity: 0.85,
+      combined_score: 0.88,
+      rhetorical_stance: "complementary_elaboration",
+      shared_operators: [],
+      shared_musag_ids: [],
+      stage_alignments: [],
+      summary_he: "מבנה טיעון מקביל המקשר בין התכללות השבת לאחדות השבטים.",
     },
   ],
 };

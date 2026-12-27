@@ -59,6 +59,14 @@ from smlib.hybrid_witness import (
 )
 from smlib.io import atomic_write_json, ensure_utf8_stdio, fast_loads
 from smlib.paths import DATA_DIR, LOCAL_DB_DIR, MAAMARIM_DIR, PIPELINE_LEARNING_PATH, SEFARIA_SQLITE_PATH
+from smlib.print_parity_apparatus import (
+    bind_apparatus_to_blueprint_moves,
+    build_merged_curated_musagim_payload,
+    build_sugya_dossiers_and_composite_threads,
+    discover_curated_multigranularity_parallels,
+    enrich_shard_print_parity,
+    record_print_parity_pattern_feedback,
+)
 from smlib.structural_crf import (
     annotate_shard_blueprint_moves,
     check_structural_crf_distribution_health,
@@ -355,7 +363,9 @@ def run_wp6_backfill(
                     run_id="wp6_backfill",
                 )
             )
+        pp_fb = record_print_parity_pattern_feedback(store, shard_docs, run_id="wp6_backfill")
         return {
+            "print_parity_pattern_feedback": pp_fb,
             "ocr_confusions": n_ocr,
             "homograph_priors": n_homo,
             "witness_rt_expansions": n_rt,
@@ -379,7 +389,77 @@ def run_wp6_backfill(
 
         AdaptiveLearningStore.locked_update(learning_path, _apply_learners)
 
-    # 4. Per-shard Two-Tier Makor/Remez + Affine Gloss Slicing + Closed-Loop Structural CRF Blueprint Moves
+    # 4. Print-Parity Apparatus, Multi-Granularity Curated Parallels, Two-Tier Makor/Remez & Structural CRF
+    bm_curated_path = ldb_dir / "biurei_musagim_curated.json"
+    bm_raw_doc = (
+        fast_loads(bm_curated_path.read_bytes())
+        if bm_curated_path.is_file()
+        else {"schema_version": "1.0.0", "musagim": []}
+    )
+    merged_bm_doc = build_merged_curated_musagim_payload(
+        bm_raw_doc if isinstance(bm_raw_doc, dict) else {"musagim": []}
+    )
+    if not dry_run and bm_curated_path.parent.is_dir():
+        atomic_write_json(bm_curated_path, merged_bm_doc)
+    raw_musagim_field = merged_bm_doc.get("musagim")
+    musagim_entries_list: list[dict[str, object]] = (
+        list(raw_musagim_field) if isinstance(raw_musagim_field, list) else []
+    )
+
+    needed_next_verse_refs: list[str] = []
+    _seen_next_refs: set[str] = set()
+    for _doc_v in shard_docs.values():
+        for _cit_v in _doc_v.get("citations") or []:
+            if not isinstance(_cit_v, dict) or _cit_v.get("category") != "tanach":
+                continue
+            _sref_raw = str(_cit_v.get("sefaria_ref") or "").strip()
+            if ":" not in _sref_raw or "-" in _sref_raw.rsplit(":", 1)[-1]:
+                continue
+            _prefix_v, _v_str = _sref_raw.rsplit(":", 1)
+            if _v_str.isdigit():
+                _cand_next = f"{_prefix_v}:{int(_v_str) + 1}"
+                if _cand_next not in _seen_next_refs:
+                    _seen_next_refs.add(_cand_next)
+                    needed_next_verse_refs.append(_cand_next)
+
+    adjacent_verse_lookup: dict[str, str] = {}
+    if sqlite_path.is_file() and needed_next_verse_refs:
+        with blws.open_sqlite(sqlite_path, readonly=True) as _vcon:
+            for _chunk_i in range(0, len(needed_next_verse_refs), 400):
+                _chunk_refs = needed_next_verse_refs[_chunk_i : _chunk_i + 400]
+                _ph = ",".join("?" for _ in _chunk_refs)
+                for sref_v, txt_v in _vcon.execute(
+                    f"SELECT sefaria_ref, he_text FROM segments WHERE sefaria_ref IN ({_ph})",
+                    _chunk_refs,
+                ).fetchall():
+                    if sref_v and txt_v:
+                        adjacent_verse_lookup[str(sref_v)] = str(txt_v)
+
+    audits_list_mut: list[dict[str, object]] = list(audits_doc.get("audits") or [])
+    existing_audit_ids_set: set[str] = set(audits_by_id.keys())
+    curated_parallels_added = discover_curated_multigranularity_parallels(
+        shard_docs,
+        audits_list_mut,
+        existing_audit_ids_set,
+    )
+    print_parity_totals: Counter[str] = Counter()
+    for _mid_pp, doc_pp in sorted(shard_docs.items()):
+        sec_id_pp = str(doc_pp.get("section_id") or "")
+        annotate_shard_blueprint_moves(doc_pp, is_moed=(sec_id_pp in _MOED_SECTIONS))
+        pp_stats = enrich_shard_print_parity(
+            doc_pp,
+            adjacent_verse_lookup=adjacent_verse_lookup,
+            musagim_entries=musagim_entries_list,
+            audits_list=audits_list_mut,
+            existing_audit_ids=existing_audit_ids_set,
+        )
+        print_parity_totals.update(pp_stats)
+
+    audits_doc["audits"] = audits_list_mut
+    for _anew in audits_list_mut:
+        if isinstance(_anew, dict) and _anew.get("audit_id"):
+            audits_by_id[str(_anew["audit_id"])] = _anew
+
     makor_count = 0
     remez_count = 0
     split_gloss_citations = 0
@@ -420,13 +500,15 @@ def run_wp6_backfill(
                 else:
                     makor_count += 1
 
-        sec_id = str(doc.get("section_id") or "")
-        if not dry_run:
+        if anchors_split or has_ed_drift:
+            sec_id = str(doc.get("section_id") or "")
             annotate_shard_blueprint_moves(doc, is_moed=(sec_id in _MOED_SECTIONS))
+        bind_apparatus_to_blueprint_moves(doc)
         for seg in doc.get("segments") or []:
             if isinstance(seg, dict):
                 blueprint_moves_total += len(seg.get("blueprint_moves") or [])
 
+    sugya_dossiers_preview = build_sugya_dossiers_and_composite_threads(shard_docs)
     crf_warnings = check_structural_crf_distribution_health(shard_docs)
     gate(
         len(crf_warnings) == 0,
@@ -478,6 +560,9 @@ def run_wp6_backfill(
         "remez_citations": remez_count,
         "split_inline_gloss_citations": split_gloss_citations,
         "blueprint_moves_total": blueprint_moves_total,
+        "curated_parallels_added": curated_parallels_added,
+        "print_parity_stats": dict(print_parity_totals),
+        "sugya_dossiers_count": sugya_dossiers_preview.stats.dossier_count,
         "renamed_theme_slugs": slug_map,
         "generalized_themes_count": generalized_count,
         "contrastive_themes_count": contrastive_count,

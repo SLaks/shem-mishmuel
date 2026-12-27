@@ -27,11 +27,22 @@ import {
 } from "../../../study-store.ts";
 import { getNumberedCitations } from "../../../ui-helpers.ts";
 import {
+  blueprintMatchesQueryOptions,
   crossYearMatrixQueryOptions,
   graphDetailsQueryOptions,
   graphTopologyQueryOptions,
   hasDataModule,
+  sugyaDossiersQueryOptions,
 } from "../../data/queries.ts";
+import {
+  biurNoteKindLabelUi,
+  formatArcSignatureUi,
+  formatBiographicalBracket,
+  resolveParallelStance,
+  scopeLabelUi,
+  stanceLabelUi,
+  stratumLabelUi,
+} from "../../lib/printParityTaxonomy.ts";
 import {
   REL_LABELS,
   authorNameUi,
@@ -95,11 +106,15 @@ import {
   type AppBridgeActions,
 } from "../../state/appBridge.ts";
 import type {
+  BlueprintMatchPair,
   Citation,
+  CompositeSugyaThread,
   LineageTriadItem,
   Maamar,
   Parallel,
+  RhetoricalStance,
   SelfRef,
+  SugyaDossierEntry,
   ThemeItem,
   TocEntry,
   UiLang,
@@ -348,6 +363,8 @@ interface BiurimEntryItem {
   readonly key: string;
   readonly segIndex: number;
   readonly glossId?: string;
+  readonly kindBadge?: string;
+  readonly rootRefHe?: string;
   readonly headHe: string;
   readonly bodyHe: string;
 }
@@ -380,9 +397,21 @@ const BiurimSection = memo(function BiurimSection({
           bodyHe: g.gloss_he.trim(),
         });
       }
+      for (const bn of seg.biur_notes ?? []) {
+        list.push({
+          key: `bn-${bn.note_id}`,
+          segIndex: seg.seg_index,
+          kindBadge: biurNoteKindLabelUi(uiLang, bn.kind),
+          ...(bn.root_display_he !== undefined && bn.root_display_he !== ""
+            ? { rootRefHe: bn.root_display_he }
+            : {}),
+          headHe: bn.anchor_he,
+          bodyHe: bn.explanation_he,
+        });
+      }
     }
     return list;
-  }, [maamar]);
+  }, [maamar, uiLang]);
 
   if (items.length === 0) return null;
   const dict = getUiStrings(uiLang);
@@ -413,9 +442,13 @@ const BiurimSection = memo(function BiurimSection({
               dir="rtl"
             >
               <span className="biur-item-head">
-                {segLbl} · {item.headHe}:
+                {segLbl}
+                {item.kindBadge !== undefined ? ` · [${item.kindBadge}]` : ""} · {item.headHe}:
               </span>{" "}
               <span>{item.bodyHe}</span>
+              {item.rootRefHe !== undefined && (
+                <span className="biur-note-root-ref"> ({item.rootRefHe})</span>
+              )}
             </div>
           );
         })}
@@ -565,6 +598,15 @@ const HearotSection = memo(function HearotSection({
                 </div>
               )}
 
+              {c.ellipsis_tail_he !== undefined && c.ellipsis_tail_he !== "" && (
+                <div className="heara-ellipsis-tail" data-heara-ellipsis-tail="1" dir={dir}>
+                  <bdi dir={dir}>
+                    <strong>{uiLang === "en" ? "Full tail:" : "המשך הלשון:"}</strong>
+                  </bdi>{" "}
+                  <span dir="rtl">…{c.ellipsis_tail_he}</span>
+                </div>
+              )}
+
               {c.attribution_note_he !== undefined &&
                 c.attribution_note_he !== "" && (
                   <div
@@ -644,6 +686,9 @@ const HearotSection = memo(function HearotSection({
 interface IyunimSectionProps {
   readonly maamar: Maamar;
   readonly tier1Pars: readonly Parallel[];
+  readonly compositeThreads: readonly CompositeSugyaThread[];
+  readonly dossiersById: Readonly<Record<string, SugyaDossierEntry>>;
+  readonly blueprintMatches: readonly BlueprintMatchPair[];
   readonly triad: LineageTriadItem | undefined;
   readonly tocById: Readonly<Record<string, TocEntry>>;
   readonly uiLang: UiLang;
@@ -653,6 +698,9 @@ interface IyunimSectionProps {
 const IyunimSection = memo(function IyunimSection({
   maamar,
   tier1Pars,
+  compositeThreads,
+  dossiersById,
+  blueprintMatches,
   triad,
   tocById,
   uiLang,
@@ -660,11 +708,18 @@ const IyunimSection = memo(function IyunimSection({
 }: IyunimSectionProps): ReactNode {
   const iyunStreamFilter = useAppSelector((s) => s.iyunStreamFilter);
   const iyunCourtFilter = useAppSelector((s) => s.iyunCourtFilter);
+  const [stanceFilter, setStanceFilter] = useState<"all" | RhetoricalStance>("all");
   const [openDisputationIds, setOpenDisputationIds] = useState<ReadonlySet<string>>(
     () => new Set(),
   );
 
-  if (tier1Pars.length === 0) return null;
+  if (
+    tier1Pars.length === 0 &&
+    compositeThreads.length === 0 &&
+    blueprintMatches.length === 0
+  ) {
+    return null;
+  }
 
   const dict = getUiStrings(uiLang);
   const dir = getUiDir(uiLang);
@@ -695,6 +750,17 @@ const IyunimSection = memo(function IyunimSection({
     iyunCourtFilter === "all" || seenCourts.has(iyunCourtFilter)
       ? iyunCourtFilter
       : "all";
+  const tier1Stances: [RhetoricalStance, string][] = [];
+  const seenStances = new Set<RhetoricalStance>();
+  for (const p of tier1Pars) {
+    const st = resolveParallelStance(p);
+    if (!seenStances.has(st)) {
+      seenStances.add(st);
+      tier1Stances.push([st, stanceLabelUi(uiLang, st, true)]);
+    }
+  }
+  const activeStanceFilter =
+    stanceFilter === "all" || seenStances.has(stanceFilter) ? stanceFilter : "all";
 
   return (
     <section className="iyunim-box" aria-label={dict.iyunimHeading}>
@@ -756,7 +822,136 @@ const IyunimSection = memo(function IyunimSection({
             ))}
           </div>
         )}
+
+        {tier1Stances.length >= 2 && (
+          <div className="iyun-stance-filters no-print" data-stance-filter-bar="1" dir={dir}>
+            <button
+              type="button"
+              className={`iyun-filter-btn${activeStanceFilter === "all" ? " active" : ""}`}
+              data-iyun-stance="all"
+              aria-pressed={activeStanceFilter === "all"}
+              onClick={() => { setStanceFilter("all"); }}
+            >
+              {uiLang === "en" ? "All Stances" : "כל הזיקות"}
+            </button>
+            {tier1Stances.map(([stKey, stLbl]) => (
+              <button
+                key={stKey}
+                type="button"
+                className={`iyun-filter-btn${activeStanceFilter === stKey ? " active" : ""}`}
+                data-iyun-stance={stKey}
+                aria-pressed={activeStanceFilter === stKey}
+                onClick={() => { setStanceFilter(stKey); }}
+              >
+                {stLbl}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
+
+      {compositeThreads.length > 0 && (
+        <div className="composite-threads-grid" data-composite-threads="1" dir="rtl">
+          <div className="composite-threads-heading" dir={dir}>
+            {uiLang === "en"
+              ? "Multi-Stratum Sugya Essays (Chazal → Rishonim → Beit Midrash)"
+              : "עיונים משולבים בסוגיא (מן המקור בחז״ל והמפרשים עד בית המדרש החסידי)"}
+          </div>
+          {compositeThreads.map((thr) => {
+            const linkedDossier =
+              thr.sugya_dossier_id !== undefined
+                ? dossiersById[thr.sugya_dossier_id]
+                : undefined;
+            const primaryMid = linkedDossier?.primary_maamar_id;
+            const primaryHref =
+              primaryMid !== undefined && primaryMid !== maamar.maamar_id
+                ? actions.buildMaamarUrl?.(primaryMid, {
+                    seg: linkedDossier?.primary_seg_index ?? 1,
+                  }) ?? `/maamar/${primaryMid}`
+                : "";
+            return (
+              <div key={thr.thread_id} className="composite-thread-card" dir="rtl">
+                <div className="composite-thread-head">
+                  <strong>
+                    אות {intToGematria(thr.seg_index)} · ד״ה {thr.dibur_hamatchil_he}
+                  </strong>
+                  <span className="composite-thread-sub">{thr.title_he}</span>
+                </div>
+                {thr.see_dossier_ref_he !== undefined && thr.see_dossier_ref_he !== "" && (
+                  <div className="dossier-crossref-banner" data-dossier-pointer="1">
+                    {primaryHref !== "" ? (
+                      <a href={primaryHref} className="dossier-pointer-link" dir="rtl">
+                        {thr.see_dossier_ref_he} ←
+                      </a>
+                    ) : (
+                      <span dir="rtl">{thr.see_dossier_ref_he}</span>
+                    )}
+                  </div>
+                )}
+                <ol className="composite-thread-steps">
+                  {thr.steps.map((step, sIdx) => (
+                    <li
+                      key={`${thr.thread_id}-${String(sIdx)}`}
+                      className={
+                        step.is_biographical_bracket === true
+                          ? "composite-step is-biographical"
+                          : "composite-step"
+                      }
+                    >
+                      <span className="composite-step-stratum">
+                        {stratumLabelUi(uiLang, step.stratum)}
+                      </span>
+                      {" · "}
+                      <strong>{step.display_ref_he}:</strong>{" "}
+                      <span>
+                        {formatBiographicalBracket(
+                          step.note_he,
+                          step.is_biographical_bracket === true,
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {blueprintMatches.length > 0 && (
+        <div className="blueprint-matches-strip no-print" data-blueprint-matches="1" dir={dir}>
+          <div className="composite-threads-heading" dir={dir}>
+            {uiLang === "en"
+              ? "Whole-Discourse Structural Counterparts"
+              : "מקבילות מבניות לכלל מהלך המאמר"}
+          </div>
+          <div className="blueprint-matches-cards">
+            {blueprintMatches.slice(0, 3).map((bm) => {
+              const targetHref =
+                bm.target_maamar_id !== undefined && bm.target_maamar_id !== ""
+                  ? actions.buildMaamarUrl?.(bm.target_maamar_id) ??
+                    `/maamar/${bm.target_maamar_id}`
+                  : "";
+              return (
+                <div key={bm.match_id} className="blueprint-match-card" dir="rtl">
+                  <div className="blueprint-match-top">
+                    <strong dir="rtl">{bm.target_display_he}</strong>
+                    <span className="blueprint-arc-badge" dir={dir}>
+                      {formatArcSignatureUi(bm.arc_signature, uiLang)}
+                    </span>
+                  </div>
+                  <div className="blueprint-match-summary" dir="rtl">{bm.summary_he}</div>
+                  {targetHref !== "" && (
+                    <a href={targetHref} className="dossier-pointer-link" dir={dir}>
+                      {uiLang === "en" ? "Open Counterpart Discourse →" : "פתח מאמר מקביל ←"}
+                    </a>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {triad !== undefined && (
         <div className="triad-diagram" dir={dir}>
@@ -901,13 +1096,24 @@ const IyunimSection = memo(function IyunimSection({
             : "";
         const auditId = p.verification?.audit_id ?? "";
         const auditHref = actions.buildAuditUrl?.(auditId) ?? "#";
+        const resolvedStance = resolveParallelStance(p);
+        const stanceLbl = stanceLabelUi(uiLang, resolvedStance, false);
+        const scopeLbl = scopeLabelUi(uiLang, p.scope);
+        const isBioTrad = p.target_work.reliability === "biographical_tradition";
+        const isDownstream =
+          p.stratum === "downstream_reception" ||
+          p.target_work.reliability === "downstream_reception";
         const hiddenByFilter =
           (activeStreamFilter !== "all" && streamKey !== activeStreamFilter) ||
-          (activeCourtFilter !== "all" && courtId !== activeCourtFilter);
+          (activeCourtFilter !== "all" && courtId !== activeCourtFilter) ||
+          (activeStanceFilter !== "all" && resolvedStance !== activeStanceFilter);
         const relType = p.relationship_type ?? "";
         const relLabel = relMap[relType] ?? relType;
         const blindTotal = p.verification?.blind_scores?.total ?? 0;
-        const isDialecticalContrast = relType === "dialectical_contrast";
+        const isDialecticalContrast =
+          relType === "dialectical_contrast" ||
+          resolvedStance === "plugta_counter_thesis" ||
+          resolvedStance === "shared_kushya_divergent_terutz";
         const isDisputationOpen = openDisputationIds.has(p.parallel_id);
         const provingSeg = isDialecticalContrast
           ? maamar.segments.find((seg) => seg.seg_index === p.seg_index)
@@ -975,8 +1181,23 @@ const IyunimSection = memo(function IyunimSection({
                   </span>
                 )}
                 <span className="seg-role-tag" dir={dir}>
-                  {relLabel}
+                  {stanceLbl || relLabel}
                 </span>
+                {scopeLbl !== "" && p.scope === "maamar" && (
+                  <span className="scope-maamar-badge" dir={dir}>
+                    {scopeLbl}
+                  </span>
+                )}
+                {isBioTrad && (
+                  <span className="biographical-tradition-badge" dir={dir}>
+                    {uiLang === "en" ? "[Biographical Tradition]" : "[מסורת תולדות]"}
+                  </span>
+                )}
+                {isDownstream && (
+                  <span className="downstream-reception-badge" dir={dir}>
+                    {uiLang === "en" ? "Downstream Reception" : "המשך השיטה בדור שאחריו"}
+                  </span>
+                )}
                 {isDialecticalContrast && (
                   <span className="stance-chip is-disagrees" dir={dir}>
                     {dict.stanceDisagrees}
@@ -1022,8 +1243,13 @@ const IyunimSection = memo(function IyunimSection({
                 </div>
               ))}
 
-            <blockquote className="iyun-quote" dir="rtl">
-              ”{p.target_excerpt_he ?? ""}“
+            <blockquote
+              className={`iyun-quote${isBioTrad ? " is-biographical-quote" : ""}`}
+              dir="rtl"
+            >
+              {isBioTrad
+                ? formatBiographicalBracket(p.target_excerpt_he ?? "", true)
+                : `”${p.target_excerpt_he ?? ""}“`}
             </blockquote>
 
             {isDialecticalContrast && isDisputationOpen && (
@@ -1048,10 +1274,20 @@ const IyunimSection = memo(function IyunimSection({
                     : {}),
                   ...(extHref !== "" ? { externalUrl: extHref } : {}),
                 }}
-                {...(p.guiding_question_he !== undefined && p.guiding_question_he !== ""
-                  ? { stanceNoteHe: p.guiding_question_he }
+                {...((p.divergent_terutz_he ?? p.guiding_question_he ?? "") !== ""
+                  ? { stanceNoteHe: p.divergent_terutz_he ?? p.guiding_question_he ?? "" }
+                  : {})}
+                {...(p.disputed_phrase_he !== undefined && p.disputed_phrase_he !== ""
+                  ? { disputedPhraseHe: p.disputed_phrase_he }
                   : {})}
               />
+            )}
+
+            {(p.also_in_anthology?.length ?? 0) > 0 && (
+              <div className="anthology-collapse-note" dir={dir}>
+                <bdi dir={dir}>{uiLang === "en" ? "Also cited in:" : "נדפס גם ב:"}</bdi>{" "}
+                <span dir="rtl">{(p.also_in_anthology ?? []).join(" · ")}</span>
+              </div>
             )}
 
             <SourceLicenseBar item={p} uiLang={uiLang} compact />
@@ -1455,6 +1691,32 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
     ...crossYearMatrixQueryOptions(crossYearPath),
     enabled: readingLens >= 2 && hasCrossYearFile,
   });
+
+  const sugyaDossiersPath =
+    manifest?.entrypoints.sugya_dossiers ?? "data/indexes/sugya_dossiers.json";
+  const hasSugyaDossiersFile = hasDataModule(sugyaDossiersPath);
+  const sugyaDossiersQuery = useQuery({
+    ...sugyaDossiersQueryOptions(sugyaDossiersPath),
+    enabled: readingLens >= 3 && hasSugyaDossiersFile,
+  });
+
+  const blueprintMatchesPath =
+    manifest?.entrypoints.blueprint_matches ?? "data/indexes/blueprint_matches.json";
+  const hasBlueprintMatchesFile = hasDataModule(blueprintMatchesPath);
+  const blueprintMatchesQuery = useQuery({
+    ...blueprintMatchesQueryOptions(blueprintMatchesPath),
+    enabled: readingLens >= 3 && hasBlueprintMatchesFile,
+  });
+
+  const [classicFolioMode, setClassicFolioMode] = useState(false);
+
+  const dossiersById = useMemo<Readonly<Record<string, SugyaDossierEntry>>>(() => {
+    const out: Record<string, SugyaDossierEntry> = {};
+    for (const d of sugyaDossiersQuery.data?.dossiers ?? []) {
+      out[d.dossier_id] = d;
+    }
+    return out;
+  }, [sugyaDossiersQuery.data]);
 
   const crossYearSiblings = useMemo(
     () =>
@@ -2811,6 +3073,22 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
         </div>
 
         {readingLens >= 1 && !isKinyan && (
+          <div className="folio-band-mode-bar no-print" dir={dir}>
+            <button
+              type="button"
+              className={`subtle-btn${classicFolioMode ? " active" : ""}`}
+              data-toggle-classic-folio="1"
+              aria-pressed={classicFolioMode}
+              onClick={() => { setClassicFolioMode((v) => !v); }}
+            >
+              {uiLang === "en"
+                ? "Classic 3-Band Sefer Folio"
+                : "צורת הדף המבואר (ג׳ מדורים)"}
+            </button>
+          </div>
+        )}
+
+        {readingLens >= 1 && !isKinyan && (
           <BiurimSection maamar={m} uiLang={uiLang} />
         )}
 
@@ -2828,6 +3106,13 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
             <IyunimSection
               maamar={m}
               tier1Pars={tier1Pars}
+              compositeThreads={m.composite_threads ?? []}
+              dossiersById={dossiersById}
+              blueprintMatches={(blueprintMatchesQuery.data?.matches ?? []).filter(
+                (bm) =>
+                  bm.source_maamar_id === m.maamar_id ||
+                  bm.target_maamar_id === m.maamar_id,
+              )}
               triad={triad}
               tocById={tocById}
               uiLang={uiLang}
@@ -2884,7 +3169,8 @@ export const SeferReader = memo(function SeferReader(): ReactNode {
         {/* eslint-disable-next-line jsx-a11y-x/no-noninteractive-element-interactions */}
         <article
           id="sefer-sheet"
-          className="sefer-sheet"
+          className={`sefer-sheet${classicFolioMode ? " is-classic-folio" : ""}`}
+          data-classic-folio={classicFolioMode ? "1" : undefined}
           ref={sheetRef}
           onPointerOver={handlePointerOver}
           onPointerOut={handlePointerOut}

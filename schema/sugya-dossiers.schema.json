@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shem-mishmuel.app/schema/sugya-dossiers.schema.json",
+  "title": "Shem MiShmuel Cross-Maamar Sugya Dossiers Index",
+  "description": "Content-addressed cross-maamar reusable multi-stratum sugya syntheses (digital וראה שם הערה deduplication registry).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "stats",
+    "dossiers"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dossier_count",
+        "total_occurrences",
+        "deduplicated_occurrence_count",
+        "multi_stratum_count"
+      ],
+      "properties": {
+        "dossier_count": { "type": "integer", "minimum": 0 },
+        "total_occurrences": { "type": "integer", "minimum": 0 },
+        "deduplicated_occurrence_count": { "type": "integer", "minimum": 0 },
+        "multi_stratum_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "dossiers": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/SugyaDossierEntry" }
+    }
+  },
+  "$defs": {
+    "SugyaDossierWitness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stratum",
+        "rhetorical_stance",
+        "display_ref_he",
+        "sefaria_ref",
+        "role_note_he"
+      ],
+      "properties": {
+        "stratum": {
+          "type": "string",
+          "enum": [
+            "chazal_piyyut_midrash",
+            "rishonim_supercommentaries",
+            "kabbalah_zohar_lurianic",
+            "maharal_shelah_ramchal",
+            "beshtian_chabad_general",
+            "polish_pshischa_kotzk_sochatchov",
+            "internal_same_parsha_cross_year",
+            "internal_cross_parsha",
+            "downstream_reception"
+          ]
+        },
+        "rhetorical_stance": {
+          "type": "string",
+          "enum": [
+            "yesod_lineage",
+            "oral_ur_source",
+            "silent_verbal_source",
+            "shared_kushya_divergent_terutz",
+            "plugta_counter_thesis",
+            "mashal_isomorphism",
+            "halachic_aggadic_bridge",
+            "longitudinal_evolution",
+            "biographical_vignette",
+            "complementary_elaboration"
+          ]
+        },
+        "display_ref_he": { "type": "string", "minLength": 1 },
+        "sefaria_ref": { "type": "string", "minLength": 1 },
+        "source_url": { "type": "string" },
+        "excerpt_he": { "type": "string" },
+        "role_note_he": { "type": "string", "minLength": 1 }
+      }
+    },
+    "SugyaDossierOccurrence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maamar_id",
+        "section_id",
+        "year_he",
+        "seg_index",
+        "is_primary_note"
+      ],
+      "properties": {
+        "maamar_id": { "type": "string", "minLength": 1 },
+        "section_id": { "type": "string", "minLength": 1 },
+        "year_he": { "type": "string" },
+        "seg_index": { "type": "integer", "minimum": 1 },
+        "dibur_hamatchil_he": { "type": "string" },
+        "local_delta_he": { "type": "string" },
+        "is_primary_note": { "type": "boolean" }
+      }
+    },
+    "SugyaDossierEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dossier_id",
+        "anchor_ref",
+        "anchor_display_he",
+        "title_he",
+        "synthesis_he",
+        "primary_maamar_id",
+        "primary_seg_index",
+        "witnesses",
+        "occurrences"
+      ],
+      "properties": {
+        "dossier_id": { "type": "string", "minLength": 1 },
+        "anchor_ref": { "type": "string", "minLength": 1 },
+        "anchor_display_he": { "type": "string", "minLength": 1 },
+        "title_he": { "type": "string", "minLength": 1 },
+        "synthesis_he": { "type": "string", "minLength": 1 },
+        "primary_maamar_id": { "type": "string", "minLength": 1 },
+        "primary_seg_index": { "type": "integer", "minimum": 1 },
+        "musag_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "witnesses": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/SugyaDossierWitness" }
+        },
+        "occurrences": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/SugyaDossierOccurrence" }
+        }
+      }
+    }
+  }
+}

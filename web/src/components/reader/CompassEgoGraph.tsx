@@ -237,6 +237,7 @@ export const CompassEgoGraph = memo(function CompassEgoGraph({
   const centerCardRef = useRef<HTMLButtonElement | null>(null);
 
   const [hoveredNodeId, setHoveredNodeId] = useState<string | null>(null);
+  const [expandedQuads, setExpandedQuads] = useState<ReadonlySet<CompassQuadrant>>(() => new Set());
   const [openPopup, setOpenPopup] = useState<OpenPopupState | null>(null);
   const [overlay, setOverlay] = useState<GridOverlaySize>({ width: 0, height: 0, lines: [] });
 
@@ -295,10 +296,10 @@ export const CompassEgoGraph = memo(function CompassEgoGraph({
 
     const cRect = center.getBoundingClientRect();
     const quads: readonly { readonly quad: CompassQuadrant; readonly items: readonly CompassNodeItem[] }[] = [
-      { quad: "top", items: quadrants.topRoots.slice(0, 6) },
-      { quad: "right", items: quadrants.rightPredecessors.slice(0, 6) },
-      { quad: "left", items: quadrants.leftEvolutions.slice(0, 6) },
-      { quad: "bottom", items: quadrants.bottomConcepts.slice(0, 6) },
+      { quad: "top", items: quadrants.topRoots.slice(0, expandedQuads.has("top") ? 8 : 5) },
+      { quad: "right", items: quadrants.rightPredecessors.slice(0, expandedQuads.has("right") ? 8 : 5) },
+      { quad: "left", items: quadrants.leftEvolutions.slice(0, expandedQuads.has("left") ? 8 : 5) },
+      { quad: "bottom", items: quadrants.bottomConcepts.slice(0, expandedQuads.has("bottom") ? 8 : 5) },
     ];
 
     const lines: ComputedEdgeLine[] = [];
@@ -328,7 +329,7 @@ export const CompassEgoGraph = memo(function CompassEgoGraph({
       });
     }
     setOverlay({ width: gRect.width, height: gRect.height, lines });
-  }, [quadrants]);
+  }, [quadrants, expandedQuads]);
 
   useLayoutEffect(() => {
     if (!isOpen) return;
@@ -410,9 +411,12 @@ export const CompassEgoGraph = memo(function CompassEgoGraph({
         </div>
       );
     }
+    const isExpandedQuad = expandedQuads.has(quad);
+    const visibleItems = items.slice(0, isExpandedQuad ? 8 : 5);
+    const hiddenCount = Math.max(0, Math.min(8, items.length) - visibleItems.length);
     return (
       <div className="compass-node-list">
-        {items.slice(0, 6).map((item) => {
+        {visibleItems.map((item) => {
           const isSelected = activePopup?.item.id === item.id;
           const isHovered = hoveredNodeId === item.id;
           const cls = `compass-node-chip quad-${quad} ${item.edgeKind === "inferred" ? "is-inferred" : "is-verified"}${isSelected ? " is-selected" : ""}${isHovered ? " is-hovered" : ""}`;
@@ -493,6 +497,23 @@ export const CompassEgoGraph = memo(function CompassEgoGraph({
             </button>
           );
         })}
+        {hiddenCount > 0 && (
+          <button
+            type="button"
+            className="subtle-btn compass-more-btn"
+            data-compass-more={quad}
+            dir={dir}
+            onClick={() => {
+              setExpandedQuads((prev) => {
+                const next = new Set(prev);
+                next.add(quad);
+                return next;
+              });
+            }}
+          >
+            {uiLang === "en" ? `+${String(hiddenCount)} more` : `+${String(hiddenCount)} עוד`}
+          </button>
+        )}
       </div>
     );
   };

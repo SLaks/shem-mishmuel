@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shem-mishmuel.app/schema/blueprint-matches.schema.json",
+  "title": "Shem MiShmuel Whole-Piece Blueprint Isomorphism Index",
+  "description": "O(1) whole-discourse structural and conceptual counterparts computed from CRF stage arcs, halachic operator bitmasks, and residual centroids.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "stats",
+    "matches"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_maamarim_indexed",
+        "pair_count",
+        "cross_parsha_pair_count",
+        "external_piece_pair_count"
+      ],
+      "properties": {
+        "total_maamarim_indexed": { "type": "integer", "minimum": 0 },
+        "pair_count": { "type": "integer", "minimum": 0 },
+        "cross_parsha_pair_count": { "type": "integer", "minimum": 0 },
+        "external_piece_pair_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "matches": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/BlueprintMatchPair" }
+    }
+  },
+  "$defs": {
+    "BlueprintStageAlignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stage",
+        "source_summary_he",
+        "target_summary_he"
+      ],
+      "properties": {
+        "stage": {
+          "type": "string",
+          "enum": ["opening", "kushya", "mashal", "yesod", "tirutz", "avodah"]
+        },
+        "source_step_id": { "type": "string" },
+        "target_step_id": { "type": "string" },
+        "source_summary_he": { "type": "string" },
+        "target_summary_he": { "type": "string" }
+      }
+    },
+    "BlueprintMatchPair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "match_id",
+        "source_maamar_id",
+        "target_kind",
+        "target_id",
+        "target_display_he",
+        "arc_signature",
+        "arc_similarity",
+        "concept_similarity",
+        "combined_score",
+        "rhetorical_stance",
+        "shared_operators",
+        "shared_musag_ids",
+        "stage_alignments",
+        "summary_he"
+      ],
+      "properties": {
+        "match_id": { "type": "string", "minLength": 1 },
+        "source_maamar_id": { "type": "string", "minLength": 1 },
+        "target_kind": {
+          "type": "string",
+          "enum": ["shem_mishmuel_maamar", "external_discourse"]
+        },
+        "target_id": { "type": "string", "minLength": 1 },
+        "target_maamar_id": { "type": "string" },
+        "target_sefaria_ref": { "type": "string" },
+        "target_display_he": { "type": "string", "minLength": 1 },
+        "is_cross_parsha": { "type": "boolean" },
+        "arc_signature": { "type": "string", "minLength": 1 },
+        "arc_similarity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "concept_similarity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "combined_score": { "type": "number", "minimum": 0, "maximum": 1 },
+        "rhetorical_stance": {
+          "type": "string",
+          "enum": [
+            "yesod_lineage",
+            "shared_kushya_divergent_terutz",
+            "plugta_counter_thesis",
+            "halachic_aggadic_bridge",
+            "longitudinal_evolution",
+            "complementary_elaboration"
+          ]
+        },
+        "shared_operators": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "shared_musag_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "stage_alignments": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/BlueprintStageAlignment" }
+        },
+        "summary_he": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

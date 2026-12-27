@@ -27,6 +27,7 @@ export function PrintModal(): ReactNode {
       setIncludeHearot(false);
       setIncludeIyunim(false);
       setIncludeNotes(false);
+      setTwoColumn(false);
       setDualBand(false);
     } else if (nextPreset === "5m") {
       setIncludeMavo(true);
@@ -34,6 +35,15 @@ export function PrintModal(): ReactNode {
       setIncludeHearot(true);
       setIncludeIyunim(false);
       setIncludeNotes(false);
+      setTwoColumn(false);
+      setDualBand(true);
+    } else if (nextPreset === "folio") {
+      setIncludeMavo(false);
+      setIncludeGlosses(true);
+      setIncludeHearot(true);
+      setIncludeIyunim(true);
+      setIncludeNotes(false);
+      setTwoColumn(true);
       setDualBand(true);
     } else {
       setIncludeMavo(true);
@@ -41,6 +51,7 @@ export function PrintModal(): ReactNode {
       setIncludeHearot(true);
       setIncludeIyunim(true);
       setIncludeNotes(true);
+      setTwoColumn(false);
       setDualBand(true);
     }
   };
@@ -72,6 +83,12 @@ export function PrintModal(): ReactNode {
               ["1m", dict.printPreset1m],
               ["5m", dict.printPreset5m],
               ["30m", dict.printPreset30m],
+              [
+                "folio",
+                uiLang === "en"
+                  ? "Classic 3-Band Folio"
+                  : "צורת הדף המבואר (ג׳ מדורים)",
+              ],
             ] as const
           ).map(([id, label]) => (
             <button

@@ -9,7 +9,7 @@ export type FontFamily = "sbl" | "david" | "frank";
 export type Density = "compact" | "standard" | "spacious";
 export type StudyMode = "elucidated" | "pure" | "kinyan";
 export type ReadingLensLevel = 0 | 1 | 2 | 3 | 4;
-export type PrintPreset = "1m" | "5m" | "30m" | "custom";
+export type PrintPreset = "1m" | "5m" | "30m" | "folio" | "custom";
 export type TocAxis = "parsha" | "year" | "occasions" | "headers";
 export type ActiveView = "reader" | "topics" | "sources" | "themes";
 export type TopicSubtab =
@@ -109,6 +109,8 @@ export interface ManifestEntrypoints {
   readonly cross_year_matrix?: string;
   readonly biurei_musagim?: string;
   readonly era_and_lineage?: string;
+  readonly sugya_dossiers?: string;
+  readonly blueprint_matches?: string;
 }
 
 export interface Manifest {
@@ -309,6 +311,10 @@ export interface BlueprintMove {
   readonly extent_span: BlueprintWordSpan;
   readonly resolves_step_id?: string;
   readonly role_marginals?: Readonly<Record<string, number>>;
+  readonly linked_parallel_ids?: readonly string[];
+  readonly linked_citation_ids?: readonly string[];
+  readonly linked_self_ref_ids?: readonly string[];
+  readonly sugya_dossier_ids?: readonly string[];
 }
 
 export interface Segment {
@@ -326,6 +332,7 @@ export interface Segment {
   readonly glosses_he?: readonly TermGloss[];
   readonly correspondences?: readonly CorrespondenceItem[];
   readonly blueprint_moves?: readonly BlueprintMove[];
+  readonly biur_notes?: readonly SegmentBiurNote[];
 }
 
 export interface Kushya {
@@ -456,6 +463,8 @@ export interface Citation {
   readonly sefaria_url?: string;
   readonly source_url?: string;
   readonly canonical_excerpt_he?: string | null;
+  readonly ellipsis_tail_he?: string;
+  readonly sugya_dossier_id?: string;
   readonly girsa_note_he?: string;
   readonly biur_note_he?: string;
   readonly diyuk_check?: CitationDiyukCheck;
@@ -528,6 +537,19 @@ export interface Parallel {
   readonly explicit_author_self_ref?: boolean;
   readonly self_ref_cue_he?: string;
   readonly shared_anchors?: readonly string[];
+  readonly scope?: ParallelScope;
+  readonly rhetorical_stance?: RhetoricalStance;
+  readonly stratum?: BeitMidrashStratum;
+  readonly blueprint_step_ids?: readonly string[];
+  readonly anchored_segs?: readonly number[];
+  readonly canonical_source_ref?: string;
+  readonly shared_kushya_he?: string;
+  readonly divergent_terutz_he?: string;
+  readonly disputed_phrase_he?: string;
+  readonly era_band?: string;
+  readonly self_ref_id?: string;
+  readonly sugya_dossier_id?: string;
+  readonly also_in_anthology?: readonly string[];
   readonly verification?: ParallelVerification;
 }
 
@@ -593,6 +615,7 @@ export interface Maamar {
   readonly self_refs?: readonly SelfRef[];
   readonly theme_memberships?: readonly ThemeMembership[];
   readonly correspondences?: readonly CorrespondenceItem[];
+  readonly composite_threads?: readonly CompositeSugyaThread[];
 }
 
 export interface AuditEntry {
@@ -1096,4 +1119,159 @@ export interface SharedStandoffPack {
   readonly titleHe?: string;
   readonly authorLabel?: string;
   readonly items: readonly SharedStandoffAnnotation[];
+}
+
+
+/* --------------------------------------------------------------------------
+   Print-Parity Apparatus, 3-Axis Parallel Taxonomy, SugyaDossiers & BlueprintMatches
+   -------------------------------------------------------------------------- */
+
+export type ParallelScope = "source" | "segment" | "maamar";
+
+export type RhetoricalStance =
+  | "yesod_lineage"
+  | "oral_ur_source"
+  | "silent_verbal_source"
+  | "shared_kushya_divergent_terutz"
+  | "plugta_counter_thesis"
+  | "mashal_isomorphism"
+  | "halachic_aggadic_bridge"
+  | "longitudinal_evolution"
+  | "biographical_vignette"
+  | "complementary_elaboration";
+
+export type BeitMidrashStratum =
+  | "chazal_piyyut_midrash"
+  | "rishonim_supercommentaries"
+  | "kabbalah_zohar_lurianic"
+  | "maharal_shelah_ramchal"
+  | "beshtian_chabad_general"
+  | "polish_pshischa_kotzk_sochatchov"
+  | "internal_same_parsha_cross_year"
+  | "internal_cross_parsha"
+  | "downstream_reception";
+
+export type SegmentBiurNoteKind =
+  | "kiyzua_axiom"
+  | "sefirotic_symbol"
+  | "philosophical_term"
+  | "enumerated_referent"
+  | "knal_premise";
+
+export interface SegmentBiurNote {
+  readonly note_id: string;
+  readonly kind: SegmentBiurNoteKind;
+  readonly anchor_he: string;
+  readonly explanation_he: string;
+  readonly root_ref?: string;
+  readonly root_display_he?: string;
+  readonly musag_id?: string;
+  readonly target_seg_index?: number;
+}
+
+export interface CompositeSugyaStep {
+  readonly stratum: BeitMidrashStratum;
+  readonly rhetorical_stance: RhetoricalStance;
+  readonly display_ref_he: string;
+  readonly sefaria_ref: string;
+  readonly source_url?: string;
+  readonly excerpt_he?: string;
+  readonly note_he: string;
+  readonly is_biographical_bracket?: boolean;
+}
+
+export interface CompositeSugyaThread {
+  readonly thread_id: string;
+  readonly seg_index: number;
+  readonly blueprint_step_id?: string;
+  readonly dibur_hamatchil_he: string;
+  readonly title_he: string;
+  readonly synthesis_he: string;
+  readonly sugya_dossier_id?: string;
+  readonly see_dossier_ref_he?: string;
+  readonly steps: readonly CompositeSugyaStep[];
+}
+
+export interface SugyaDossierWitness {
+  readonly stratum: BeitMidrashStratum;
+  readonly rhetorical_stance: RhetoricalStance;
+  readonly display_ref_he: string;
+  readonly sefaria_ref: string;
+  readonly source_url?: string;
+  readonly excerpt_he?: string;
+  readonly role_note_he: string;
+}
+
+export interface SugyaDossierOccurrence {
+  readonly maamar_id: string;
+  readonly section_id: string;
+  readonly year_he: string;
+  readonly seg_index: number;
+  readonly dibur_hamatchil_he?: string;
+  readonly local_delta_he?: string;
+  readonly is_primary_note: boolean;
+}
+
+export interface SugyaDossierEntry {
+  readonly dossier_id: string;
+  readonly anchor_ref: string;
+  readonly anchor_display_he: string;
+  readonly title_he: string;
+  readonly synthesis_he: string;
+  readonly primary_maamar_id: string;
+  readonly primary_seg_index: number;
+  readonly witnesses: readonly SugyaDossierWitness[];
+  readonly occurrences: readonly SugyaDossierOccurrence[];
+}
+
+export interface SugyaDossiersDocument {
+  readonly schema_version: string;
+  readonly generated_at: string;
+  readonly stats: {
+    readonly dossier_count: number;
+    readonly total_occurrences: number;
+    readonly deduplicated_occurrence_count: number;
+    readonly multi_stratum_count: number;
+  };
+  readonly dossiers: readonly SugyaDossierEntry[];
+}
+
+export interface BlueprintStageAlignment {
+  readonly stage: BlueprintStageKind;
+  readonly source_step_id?: string;
+  readonly target_step_id?: string;
+  readonly source_summary_he: string;
+  readonly target_summary_he: string;
+}
+
+export interface BlueprintMatchPair {
+  readonly match_id: string;
+  readonly source_maamar_id: string;
+  readonly target_kind: "shem_mishmuel_maamar" | "external_discourse";
+  readonly target_id: string;
+  readonly target_maamar_id?: string;
+  readonly target_sefaria_ref?: string;
+  readonly target_display_he: string;
+  readonly is_cross_parsha?: boolean;
+  readonly arc_signature: string;
+  readonly arc_similarity: number;
+  readonly concept_similarity: number;
+  readonly combined_score: number;
+  readonly rhetorical_stance: RhetoricalStance;
+  readonly shared_operators: readonly string[];
+  readonly shared_musag_ids: readonly string[];
+  readonly stage_alignments: readonly BlueprintStageAlignment[];
+  readonly summary_he: string;
+}
+
+export interface BlueprintMatchesDocument {
+  readonly schema_version: string;
+  readonly generated_at: string;
+  readonly stats: {
+    readonly total_maamarim_indexed: number;
+    readonly pair_count: number;
+    readonly cross_parsha_pair_count: number;
+    readonly external_piece_pair_count: number;
+  };
+  readonly matches: readonly BlueprintMatchPair[];
 }

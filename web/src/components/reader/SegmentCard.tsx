@@ -30,6 +30,12 @@ import type {
   TocEntry,
   UiLang,
 } from "../../types/corpus.ts";
+import {
+  biurNoteKindLabelUi,
+  resolveParallelStance,
+  stanceLabelUi,
+  summarizeSegmentStanceCounts,
+} from "../../lib/printParityTaxonomy.ts";
 import { intToGematria, safeHttpUrl, toSefariaUrl } from "../../utils/format.ts";
 import {
   BookmarkIcon,
@@ -288,6 +294,11 @@ export const SegmentCard = memo(function SegmentCard({
   const segBlockActive = isActiveSeg && activeSubSegIndex === null;
   const hasSharedLayer = (sharedAnnotations?.length ?? 0) > 0;
   const sefariaSegUrl = toSefariaUrl(segment.sefaria_segment_ref);
+  const stanceHairline =
+    !isYearHdr && readingLens >= 3
+      ? summarizeSegmentStanceCounts(tier2Pars, selfRefs, uiLang)
+      : [];
+  const biurNotes = !isYearHdr && readingLens >= 1 && opened ? (segment.biur_notes ?? []) : [];
 
   return (
     <div
@@ -521,6 +532,35 @@ export const SegmentCard = memo(function SegmentCard({
           </div>
         )}
 
+      {biurNotes.length > 0 && (
+        <div className="seg-biur-notes-strip no-print" data-seg-biur-notes="1" dir="rtl">
+          {biurNotes.map((bn) => (
+            <span key={bn.note_id} className={`seg-biur-note-pill kind-${bn.kind}`}>
+              <strong className="biur-note-kind-tag">
+                {biurNoteKindLabelUi(uiLang, bn.kind)} · {bn.anchor_he}:
+              </strong>{" "}
+              <span>{bn.explanation_he}</span>
+              {bn.root_display_he !== undefined && bn.root_display_he !== "" && (
+                <span className="biur-note-root-ref"> ({bn.root_display_he})</span>
+              )}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {!isYearHdr && readingLens >= 3 && stanceHairline.length > 0 && (
+        <div className="stance-hairline-row no-print" data-stance-hairline="1" dir={dir}>
+          {stanceHairline.map((bucket) => (
+            <span
+              key={bucket.tone}
+              className={`stance-hairline-chip tone-${bucket.tone}`}
+            >
+              {String(bucket.count)} {bucket.label}
+            </span>
+          ))}
+        </div>
+      )}
+
       {!isYearHdr && readingLens >= 3 && tier2Pars.length > 0 && (
         <div className="ayen-od-strip no-print" dir={dir}>
           <span className="ayen-od-label" dir={dir}>
@@ -530,10 +570,11 @@ export const SegmentCard = memo(function SegmentCard({
             {tier2Pars.map((p, idx) => {
               const pRefUi = formatRefUi(p.sefaria_ref, p.display_ref_he);
               const slbl = streamLabelUi(uiLang, p.target_work);
+              const stanceShort = stanceLabelUi(uiLang, resolveParallelStance(p), true);
               const tip =
                 p.one_line_note_he !== undefined && p.one_line_note_he !== ""
-                  ? `${slbl}: ${p.one_line_note_he}`
-                  : slbl;
+                  ? `${stanceShort} · ${slbl}: ${p.one_line_note_he}`
+                  : `${stanceShort} · ${slbl}`;
               return (
                 <span key={p.parallel_id} className="ayen-od-entry">
                   {idx > 0 && (

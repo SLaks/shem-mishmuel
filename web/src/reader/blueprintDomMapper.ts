@@ -34,6 +34,10 @@ export interface BlueprintMoveSpec {
   readonly extent_span: BlueprintWordSpanSpec;
   readonly resolves_step_id?: string;
   readonly role_marginals?: Readonly<Record<string, number>>;
+  readonly linked_parallel_ids?: readonly string[];
+  readonly linked_citation_ids?: readonly string[];
+  readonly linked_self_ref_ids?: readonly string[];
+  readonly sugya_dossier_ids?: readonly string[];
 }
 
 export interface MappedDomWordToken {

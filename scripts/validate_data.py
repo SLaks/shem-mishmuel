@@ -45,6 +45,7 @@ from smlib.adaptive_patterns import load_effective_pattern_tuple_from_disk
 from smlib.io import ensure_utf8_stdio, fast_loads
 from smlib.schemas import (
     BiureiMusagimDocument,
+    BlueprintMatchesDocument,
     ConcordanceTermsDocument,
     CrossYearMatrixDocument,
     EraAndLineageDocument,
@@ -52,6 +53,7 @@ from smlib.schemas import (
     GraphTopologyDocument,
     KushyaIndexDocument,
     SourcesManifestDocument,
+    SugyaDossiersDocument,
 )
 from smlib.works_registry import get_works_registry
 
@@ -754,6 +756,57 @@ def validate_sharded_indexes(
                 for mid in master.sample_maamar_ids:
                     if mid not in maamarim_by_id:
                         errs.add(f"era_and_lineage.{master.master_id}", f"Unknown sample_maamar_id {mid!r}")
+
+    # 8. Cross-Maamar Sugya Dossiers (`data/indexes/sugya_dossiers.json`)
+    sd_rel = eps.get("sugya_dossiers")
+    sd_path = (root_dir / sd_rel) if sd_rel else (indexes_dir / "sugya_dossiers.json")
+    if sd_rel and not sd_path.is_file():
+        errs.add("manifest.entrypoints", f"Missing sugya_dossiers file: {sd_path}")
+    elif sd_path.is_file():
+        sd_raw = load_json(sd_path)
+        if "sugya_dossiers" in schemas:
+            validate_against_schema(
+                sd_raw, schemas["sugya_dossiers"], schemas["sugya_dossiers"], "sugya_dossiers", errs
+            )
+        try:
+            sd_doc = SugyaDossiersDocument.model_validate(sd_raw)
+        except ValidationError as exc:
+            errs.add("sugya_dossiers", f"Pydantic schema error: {exc.errors()[0]['msg']}")
+            sd_doc = None
+        if sd_doc is not None:
+            if sd_doc.stats.dossier_count != len(sd_doc.dossiers):
+                errs.add("sugya_dossiers", "stats.dossier_count != len(dossiers)")
+            for dos in sd_doc.dossiers:
+                if dos.primary_maamar_id not in maamarim_by_id:
+                    errs.add(f"sugya_dossiers.{dos.dossier_id}", f"Unknown primary_maamar_id {dos.primary_maamar_id!r}")
+                for occ in dos.occurrences:
+                    if occ.maamar_id not in maamarim_by_id:
+                        errs.add(f"sugya_dossiers.{dos.dossier_id}", f"Unknown occurrence maamar_id {occ.maamar_id!r}")
+
+    # 9. Whole-Piece Blueprint Isomorphism Matches (`data/indexes/blueprint_matches.json`)
+    bpm_rel = eps.get("blueprint_matches")
+    bpm_path = (root_dir / bpm_rel) if bpm_rel else (indexes_dir / "blueprint_matches.json")
+    if bpm_rel and not bpm_path.is_file():
+        errs.add("manifest.entrypoints", f"Missing blueprint_matches file: {bpm_path}")
+    elif bpm_path.is_file():
+        bpm_raw = load_json(bpm_path)
+        if "blueprint_matches" in schemas:
+            validate_against_schema(
+                bpm_raw, schemas["blueprint_matches"], schemas["blueprint_matches"], "blueprint_matches", errs
+            )
+        try:
+            bpm_doc = BlueprintMatchesDocument.model_validate(bpm_raw)
+        except ValidationError as exc:
+            errs.add("blueprint_matches", f"Pydantic schema error: {exc.errors()[0]['msg']}")
+            bpm_doc = None
+        if bpm_doc is not None:
+            if bpm_doc.stats.pair_count != len(bpm_doc.matches):
+                errs.add("blueprint_matches", "stats.pair_count != len(matches)")
+            for mp in bpm_doc.matches:
+                if mp.source_maamar_id not in maamarim_by_id:
+                    errs.add("blueprint_matches", f"Unknown source_maamar_id {mp.source_maamar_id!r}")
+                if mp.target_kind == "shem_mishmuel_maamar" and mp.target_maamar_id not in maamarim_by_id:
+                    errs.add("blueprint_matches", f"Unknown target_maamar_id {mp.target_maamar_id!r}")
     _ = json  # keep stdlib import active if extended
 
 
@@ -815,6 +868,8 @@ def main(argv: list[str] | None = None) -> int:
         ("biurei_musagim", "biurei-musagim.schema.json"),
         ("era_and_lineage", "era-and-lineage.schema.json"),
         ("gold_overrides", "gold-overrides.schema.json"),
+        ("sugya_dossiers", "sugya-dossiers.schema.json"),
+        ("blueprint_matches", "blueprint-matches.schema.json"),
     ):
         opt_p = SCHEMA_DIR / opt_filename
         if opt_p.exists():
@@ -1903,9 +1958,17 @@ def main(argv: list[str] | None = None) -> int:
                             if p_sref.startswith("Shem MiShmuel")
                             else ("segments" if p_prov == "sefaria" else "external_segments")
                         )
-                        if works_reg.is_post_1926_or_copyrighted(
-                            p_sref, source_table=p_src_tbl
-                        ) or works_reg.is_circular(p_sref, source_table=p_src_tbl):
+                        w_ent_gate = works_reg.lookup_any(p_src_tbl, p_sref)
+                        is_segregated_downstream = (
+                            par.get("stratum") == "downstream_reception"
+                            and (par.get("target_work") or {}).get("reliability") == "downstream_reception"
+                            and par.get("relationship_type") != "lineage_root"
+                            and (w_ent_gate is None or w_ent_gate.license_class != "copyrighted")
+                        )
+                        if works_reg.is_circular(p_sref, source_table=p_src_tbl) or (
+                            not is_segregated_downstream
+                            and works_reg.is_post_1926_or_copyrighted(p_sref, source_table=p_src_tbl)
+                        ):
                             errs.add(
                                 f"maamar({mid}).par({pid})",
                                 f"Disallowed circular or post-1926/copyrighted source '{p_sref}'",

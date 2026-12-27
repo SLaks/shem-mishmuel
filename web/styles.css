@@ -9549,3 +9549,308 @@ button.graph-node-related-chip {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+
+/* ==========================================================================
+   Print-Parity Apparatus, 3-Axis Stance Hairline & Classic 3-Band Sefer Folio
+   ========================================================================== */
+
+.folio-band-mode-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin: var(--s4) 0 var(--s2);
+}
+
+.stance-hairline-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-top: var(--s2);
+  padding-top: var(--s1);
+  border-top: 1px dashed var(--rule-1);
+  font-family: var(--font-biur);
+  font-size: var(--fs-micro);
+}
+
+.stance-hairline-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--s2);
+  border-radius: var(--r3);
+  background: var(--paper-2);
+  color: var(--ink-3);
+  font-weight: 600;
+}
+
+.stance-hairline-chip.tone-plugta {
+  color: var(--rubric);
+  background: var(--rubric-wash);
+}
+
+.stance-hairline-chip.tone-bridge {
+  color: var(--slate);
+  background: var(--slate-wash);
+}
+
+.stance-hairline-chip.tone-lineage,
+.stance-hairline-chip.tone-ur {
+  color: var(--ink-2);
+  background: color-mix(in srgb, var(--crest-gold) 16%, var(--paper-1));
+}
+
+.seg-biur-notes-strip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  margin-top: var(--s2);
+  padding: var(--s2) var(--s3);
+  border-inline-start: 2px solid var(--rule-2);
+  background: var(--paper-2);
+  border-radius: var(--r1);
+  font-family: var(--font-biur);
+  font-size: var(--fs-ui);
+  line-height: 1.5;
+}
+
+.biur-note-kind-tag {
+  color: var(--slate);
+}
+
+.biur-note-root-ref {
+  color: var(--ink-3);
+  font-size: var(--fs-micro);
+}
+
+.ellipsis-tail-spotlight,
+.heara-ellipsis-tail {
+  margin-top: var(--s2);
+  padding: var(--s2) var(--s3);
+  border-radius: var(--r1);
+  border-inline-start: 3px solid var(--crest-gold);
+  background: color-mix(in srgb, var(--crest-gold) 12%, var(--paper-1));
+  font-family: var(--font-makor);
+  font-size: var(--fs-ui);
+  line-height: 1.55;
+}
+
+.slip-stance-group + .slip-stance-group {
+  margin-top: var(--s3);
+  padding-top: var(--s2);
+  border-top: 1px solid var(--rule-1);
+}
+
+.slip-stance-heading {
+  font-family: var(--font-biur);
+  font-size: var(--fs-micro);
+  font-weight: 700;
+  color: var(--ink-3);
+  margin-bottom: var(--s1);
+}
+
+.anthology-collapse-note {
+  margin-top: var(--s1);
+  font-family: var(--font-biur);
+  font-size: var(--fs-micro);
+  color: var(--ink-3);
+}
+
+.biographical-tradition-badge,
+.downstream-reception-badge,
+.scope-maamar-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--s2);
+  border-radius: var(--r1);
+  font-family: var(--font-biur);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+}
+
+.biographical-tradition-badge {
+  background: var(--paper-2);
+  color: var(--ink-3);
+}
+
+.downstream-reception-badge {
+  background: var(--slate-wash);
+  color: var(--slate);
+}
+
+.scope-maamar-badge {
+  background: color-mix(in srgb, var(--crest-gold) 15%, var(--paper-1));
+  color: var(--ink-2);
+}
+
+.is-biographical-quote {
+  font-style: normal;
+  border-inline-start-style: dashed;
+}
+
+.composite-threads-grid,
+.blueprint-matches-strip {
+  margin: var(--s3) 0 var(--s4);
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--rule-1);
+  border-radius: var(--r2);
+  background: var(--paper-2);
+}
+
+.composite-threads-heading {
+  font-family: var(--font-biur);
+  font-size: var(--fs-ui);
+  font-weight: 700;
+  color: var(--slate);
+  margin-bottom: var(--s2);
+}
+
+.composite-thread-card {
+  padding: var(--s2) 0;
+}
+
+.composite-thread-card + .composite-thread-card {
+  border-top: 1px dashed var(--rule-1);
+}
+
+.composite-thread-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  align-items: baseline;
+  font-family: var(--font-makor);
+  font-size: var(--fs-note);
+}
+
+.composite-thread-sub {
+  color: var(--ink-3);
+  font-family: var(--font-biur);
+  font-size: var(--fs-micro);
+}
+
+.dossier-crossref-banner {
+  margin: var(--s1) 0;
+  font-family: var(--font-biur);
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.dossier-pointer-link {
+  color: var(--slate);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule-2);
+  font-size: var(--fs-micro);
+}
+
+.dossier-pointer-link:hover {
+  border-bottom-color: var(--slate);
+}
+
+.composite-thread-steps {
+  margin: var(--s2) 0 0;
+  padding-inline-start: var(--s5);
+  font-family: var(--font-biur);
+  font-size: var(--fs-ui);
+  line-height: 1.55;
+}
+
+.composite-step + .composite-step {
+  margin-top: var(--s1);
+}
+
+.composite-step-stratum {
+  color: var(--ink-3);
+  font-size: var(--fs-micro);
+}
+
+.blueprint-matches-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: var(--s3);
+}
+
+.blueprint-match-card {
+  padding: var(--s2) var(--s3);
+  border: 1px solid var(--rule-1);
+  border-radius: var(--r2);
+  background: var(--paper-1);
+  font-family: var(--font-biur);
+  font-size: var(--fs-ui);
+}
+
+.blueprint-match-top {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s2);
+  align-items: center;
+  margin-bottom: var(--s1);
+}
+
+.blueprint-arc-badge {
+  font-size: var(--fs-micro);
+  padding: 2px var(--s2);
+  border-radius: var(--r1);
+  background: var(--slate-wash);
+  color: var(--slate);
+}
+
+.blueprint-move-tethers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  margin: var(--s1) 0;
+}
+
+.blueprint-tether-chip {
+  font-size: var(--fs-micro);
+  padding: 1px var(--s2);
+  border-radius: var(--r3);
+  background: color-mix(in srgb, var(--crest-gold) 16%, var(--paper-1));
+  color: var(--ink-2);
+}
+
+.blueprint-tether-chip.is-dossier {
+  background: var(--slate-wash);
+  color: var(--slate);
+}
+
+.iyun-stance-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-top: var(--s2);
+}
+
+/* Classic 3-Band Elucidated Sefer Folio (צורת הדף המבואר — Ohev Yisrael / Sefat Emet layout) */
+.sefer-sheet.is-classic-folio .inline-step-subheading {
+  text-align: center;
+  font-weight: 700;
+  border-bottom: 1px solid var(--rule-1);
+  padding-bottom: var(--s1);
+  margin: var(--s3) auto var(--s2);
+}
+
+.sefer-sheet.is-classic-folio .biurim-section,
+.sefer-sheet.is-classic-folio .hearot-section,
+.sefer-sheet.is-classic-folio .iyunim-box {
+  border-top: 3px double var(--rule-2);
+  padding-top: var(--s4);
+}
+
+@media (min-width: 780px) {
+  .sefer-sheet.is-classic-folio .iyunim-box {
+    column-count: 2;
+    column-gap: var(--s5);
+  }
+
+  .sefer-sheet.is-classic-folio .iyunim-box > .iyunim-box-header,
+  .sefer-sheet.is-classic-folio .iyunim-box > .composite-threads-grid,
+  .sefer-sheet.is-classic-folio .iyunim-box > .blueprint-matches-strip,
+  .sefer-sheet.is-classic-folio .iyunim-box > .triad-diagram {
+    column-span: all;
+  }
+
+  .sefer-sheet.is-classic-folio .iyun-card {
+    break-inside: avoid;
+    margin-bottom: var(--s3);
+  }
+}

@@ -1255,6 +1255,67 @@
         "מאי נפקא מינה",
         "בכמה מקומות"
       ]
+    },
+    "epistemic_axiom_cues_he": {
+      "kind": "phrase_tuple",
+      "description": "Prefix-free epistemic shorthand cues (כידוע, כנודע, ליודעי חן) invoking unstated Kabbalistic, Maharalian, or Chassidic axioms.",
+      "proclitic_aware": true,
+      "min_count": 2,
+      "min_distinct_sources": 2,
+      "min_rate": 0.9,
+      "seeds": [
+        "ידוע",
+        "נודע",
+        "מפורסם",
+        "יודעי חן",
+        "מקובל בידנו"
+      ]
+    },
+    "intra_maamar_anaphora_cues_he": {
+      "kind": "phrase_tuple",
+      "description": "Intra-discourse anaphoric back-reference cues (כנ\"ל, כאמור, בתחלת הדבור) resolved deterministically against preceding paragraphs.",
+      "proclitic_aware": true,
+      "min_count": 2,
+      "min_distinct_sources": 2,
+      "min_rate": 0.9,
+      "seeds": [
+        "כנ\"ל",
+        "כאמור",
+        "על פי האמור",
+        "לפי האמור",
+        "כמו שנתבאר",
+        "מבואר לעיל",
+        "תחלת הדבור"
+      ]
+    },
+    "oral_ur_reception_cues_he": {
+      "kind": "phrase_tuple",
+      "description": "Oral disciple-transmission markers signaling a shared Beshtian, Maggidic, or Pshischa/Kotzk oral Ur-source across sibling works.",
+      "proclitic_aware": false,
+      "min_count": 2,
+      "min_distinct_sources": 2,
+      "min_rate": 0.9,
+      "seeds": [
+        "שמעתי",
+        "מקובלני",
+        "מאדוני אבי זקני",
+        "מאא\"ז",
+        "בשם מו\"ר",
+        "אמר הרבי"
+      ]
+    },
+    "ellipsis_truncation_markers_he": {
+      "kind": "token_set",
+      "description": "Rabbinic quote-truncation markers triggering canonical continuation tail extraction (ellipsis_tail_he) and adjacent-verse context windowing.",
+      "proclitic_aware": true,
+      "min_count": 2,
+      "min_distinct_sources": 2,
+      "min_rate": 0.95,
+      "seeds": [
+        "כו'",
+        "וגו'",
+        "גומר"
+      ]
     }
   }
 }

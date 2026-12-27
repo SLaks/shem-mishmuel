@@ -374,3 +374,21 @@ WP5 typed scholarly predicates (`resolves_tension`, `builds_on_avnei_nezer`, `ex
 - `smlib.adaptive_learning`: `BASE_RIGHT_EDGE_PARTICLE_STEMS`, `BASE_ANAPHORIC_SECTION_CUES`, `AdaptiveLearningStore.get_learned_right_edge_particles()`, `get_cocitation_partners()`, `get_boundary_pmi_closers()`, `get_learned_witness_upgrades()`, `record_witness_upgrade()`, `record_coordinated_authority_pair()`, `get_coordinated_pair_partners()`, `record_anaphoric_section_cue()`, `get_learned_anaphoric_section_cues()`, and `mine_corpus_nikud_and_rt_consensus(shard_docs, store, *, run_id)` closing open-loop readers/writers across span boundaries, co-citation tie-breakers, coordinated dual-authority pairs, primary witness upgrades, anaphoric section self-ref cues, nikud canonicals, and contextual *rashei tevos* priors.
 - `smlib.editorial_sync`: `propose_long_segment_sub_segments(raw, seg_cits, seg_self_refs, *, threshold_chars=1600)` splitting oversized unsplit paragraphs at depth-0 `long_segment_split_transitions_he` pivots without bisecting anchors, plus `pre_locus_framing_markers_he` Parsha/Book locator trimming in `trim_anchor_token_bounds()`.
 - `smlib.schemas`: `EditorialSubSegmentDict`, `TextTypoNoteDict`, `SelfRefAnchorDict`, and `SelfRefEntryDict` strict `TypedDict` payloads.
+
+
+## `smlib.print_parity_apparatus`
+14-category critical-edition apparatus, zero-token residual retrieval & lineage collapse, three-axis parallel taxonomy, Band-2 `biur_notes`, multi-stratum `CompositeSugyaThread` essays, cross-maamar `SugyaDossiersDocument` (`data/indexes/sugya_dossiers.json`), and whole-piece `BlueprintMatchesDocument` (`data/indexes/blueprint_matches.json`):
+- `populate_citation_ellipsis_tails(doc, adjacent_verse_lookup)`
+- `resolve_intra_maamar_knal_selfrefs(doc)`
+- `promote_idiom_glosses_to_citations(doc, audits_list, existing_audit_ids)`
+- `annotate_segment_band2_biur_notes(doc, musagim_entries)`
+- `extract_quote_masked_residual_stems(text_he, cited_excerpts)`, `subtract_anchor_projection(query_vec, anchor_vecs)`
+- `passes_residual_novelty_gate(sm_text_he, target_text_he, cited_excerpts, *, min_shared_stems=2, min_novel_ratio=0.25)`
+- `collapse_anthology_and_shingle_duplicates(parallels, cited_excerpts)`
+- `classify_parallel_three_axes(par, doc)`, `apply_cross_granularity_subsumption(parallels, citations, self_refs)`
+- `backfill_expounder_stances(doc)`, `bind_apparatus_to_blueprint_moves(doc)`
+- `discover_curated_multigranularity_parallels(shard_docs, audits_list, existing_audit_ids)`
+- `enrich_shard_print_parity(doc, *, adjacent_verse_lookup, musagim_entries, audits_list, existing_audit_ids)`
+- `build_sugya_dossiers_and_composite_threads(shard_docs, *, generated_at="") -> SugyaDossiersDocument`
+- `build_blueprint_matches_index(shard_docs, *, generated_at="") -> BlueprintMatchesDocument`
+- `record_print_parity_pattern_feedback(store, shard_docs, *, run_id="print_parity_apparatus")`

@@ -24,12 +24,14 @@ import {
 import type { SourcesManifestLookupDoc } from "../lib/sourceSnippetLookup.ts";
 import type {
   AuditEntry,
+  BlueprintMatchesDocument,
   CollectiveMotifsDocument,
   GraphDocument,
   Maamar,
   Manifest,
   SourceCorpus,
   SourcesDocument,
+  SugyaDossiersDocument,
   ThemesDocument,
   TocDocument,
   TocEntry,
@@ -237,6 +239,10 @@ export const queryKeys = {
     ["corpus", "biureiMusagim", normalizeDataPath(path)] as const,
   eraAndLineage: (path = "data/indexes/era_and_lineage.json") =>
     ["corpus", "eraAndLineage", normalizeDataPath(path)] as const,
+  sugyaDossiers: (path = "data/indexes/sugya_dossiers.json") =>
+    ["corpus", "sugyaDossiers", normalizeDataPath(path)] as const,
+  blueprintMatches: (path = "data/indexes/blueprint_matches.json") =>
+    ["corpus", "blueprintMatches", normalizeDataPath(path)] as const,
   collectiveMotifs: (path: string) =>
     ["corpus", "collectiveMotifs", normalizeDataPath(path)] as const,
   unresolved: (path: string) =>
@@ -413,6 +419,24 @@ export function eraAndLineageQueryOptions<T = unknown>(
   return queryOptions({
     queryKey: queryKeys.eraAndLineage(path),
     queryFn: () => loadData<T>(path),
+  });
+}
+
+export function sugyaDossiersQueryOptions(
+  path = "data/indexes/sugya_dossiers.json",
+): CorpusQueryOptions<SugyaDossiersDocument, ReturnType<typeof queryKeys.sugyaDossiers>> {
+  return queryOptions({
+    queryKey: queryKeys.sugyaDossiers(path),
+    queryFn: () => loadData<SugyaDossiersDocument>(path),
+  });
+}
+
+export function blueprintMatchesQueryOptions(
+  path = "data/indexes/blueprint_matches.json",
+): CorpusQueryOptions<BlueprintMatchesDocument, ReturnType<typeof queryKeys.blueprintMatches>> {
+  return queryOptions({
+    queryKey: queryKeys.blueprintMatches(path),
+    queryFn: () => loadData<BlueprintMatchesDocument>(path),
   });
 }
 

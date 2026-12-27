@@ -24,6 +24,7 @@ Modules:
 - `smlib.paths`             Canonical repo, data, local_db, SQLite, and registry path constants.
 - `smlib.phase3_indexes`    Deterministic Phase 3 index builders (`biurei_musagim.json` and `era_and_lineage.json`).
 - `smlib.pipeline_manifest` Declarative pipeline stage DAG, manual utility registry, and exhaustive script classification.
+- `smlib.print_parity_apparatus` 14-category print-parity micro-resolvers, residual novelty gate, lineage collapse, SugyaDossiers & BlueprintMatches.
 - `smlib.quote_worthiness` Adaptive quote-worthiness, 68-vol *Shem MiShmuel* contrastive prose log-odds, and concept-vs-glue classification.
 - `smlib.red_flags`         Stop-the-Line red-flag clustering, circuit breakers, and pause reporting.
 - `smlib.scale_budgets`     Declarative data, index, learning-store, and frontend bundle scale ratchets & sharding playbooks.
@@ -76,6 +77,7 @@ __all__ = [
     "paths",
     "phase3_indexes",
     "pipeline_manifest",
+    "print_parity_apparatus",
     "quote_worthiness",
     "red_flags",
     "scale_budgets",

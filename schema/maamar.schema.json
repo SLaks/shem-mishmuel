@@ -22,77 +22,168 @@
     "theme_memberships"
   ],
   "properties": {
-    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
-    "maamar_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-    "volume_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-    "section_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-    "sequence_in_year": { "type": "integer", "minimum": 1 },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "maamar_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "volume_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "section_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "sequence_in_year": {
+      "type": "integer",
+      "minimum": 1
+    },
     "year": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["hebrew", "numeric", "historical_era", "era_label_he"],
+      "required": [
+        "hebrew",
+        "numeric",
+        "historical_era",
+        "era_label_he"
+      ],
       "properties": {
-        "hebrew": { "type": "string" },
-        "numeric": { "type": "integer", "minimum": 5665, "maximum": 5687 },
+        "hebrew": {
+          "type": "string"
+        },
+        "numeric": {
+          "type": "integer",
+          "minimum": 5665,
+          "maximum": 5687
+        },
         "historical_era": {
           "type": "string",
-          "enum": ["pre_wwi_sochatchov", "wwi_refugee_lodz", "post_wwi_poland_otwock"]
+          "enum": [
+            "pre_wwi_sochatchov",
+            "wwi_refugee_lodz",
+            "post_wwi_poland_otwock"
+          ]
         },
-        "era_label_he": { "type": "string" }
+        "era_label_he": {
+          "type": "string"
+        }
       }
     },
     "occasion": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["tags", "label_he"],
+      "required": [
+        "tags",
+        "label_he"
+      ],
       "properties": {
         "tags": {
           "type": "array",
           "minItems": 1,
-          "items": { "type": "string" }
+          "items": {
+            "type": "string"
+          }
         },
-        "label_he": { "type": "string" },
-        "arba_parshiyos_or_special_he": { "type": "string" }
+        "label_he": {
+          "type": "string"
+        },
+        "arba_parshiyos_or_special_he": {
+          "type": "string"
+        }
       }
     },
     "title": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["header_he", "dibur_hamatchil_he"],
+      "required": [
+        "header_he",
+        "dibur_hamatchil_he"
+      ],
       "properties": {
-        "header_he": { "type": "string" },
-        "subtitle_he": { "type": "string" },
-        "dibur_hamatchil_he": { "type": "string" }
+        "header_he": {
+          "type": "string"
+        },
+        "subtitle_he": {
+          "type": "string"
+        },
+        "dibur_hamatchil_he": {
+          "type": "string"
+        }
       }
     },
     "provenance": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["sefaria_ref", "sefaria_url", "source_version_title"],
+      "required": [
+        "sefaria_ref",
+        "sefaria_url",
+        "source_version_title"
+      ],
       "properties": {
-        "sefaria_ref": { "type": "string" },
-        "sefaria_url": { "type": "string", "pattern": "^https://www\\.sefaria\\.org/" },
-        "source_version_title": { "type": "string" },
-        "source_chapter_ref": { "type": "string" },
-        "maamar_index_in_chapter": { "type": "integer", "minimum": 1 },
-        "chapter_maamar_count": { "type": "integer", "minimum": 1 }
+        "sefaria_ref": {
+          "type": "string"
+        },
+        "sefaria_url": {
+          "type": "string",
+          "pattern": "^https://www\\.sefaria\\.org/"
+        },
+        "source_version_title": {
+          "type": "string"
+        },
+        "source_chapter_ref": {
+          "type": "string"
+        },
+        "maamar_index_in_chapter": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "chapter_maamar_count": {
+          "type": "integer",
+          "minimum": 1
+        }
       }
     },
     "mavo": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["summary_he", "opening_anchor", "kushyos", "core_yesod", "avodah_takeaway_he"],
+      "required": [
+        "summary_he",
+        "opening_anchor",
+        "kushyos",
+        "core_yesod",
+        "avodah_takeaway_he"
+      ],
       "properties": {
-        "summary_he": { "type": "string" },
+        "summary_he": {
+          "type": "string"
+        },
         "opening_anchor": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["display_ref_he", "sefaria_ref", "sefaria_url", "focus_quote_he"],
+          "required": [
+            "display_ref_he",
+            "sefaria_ref",
+            "sefaria_url",
+            "focus_quote_he"
+          ],
           "properties": {
-            "display_ref_he": { "type": "string" },
-            "sefaria_ref": { "type": "string" },
-            "sefaria_url": { "type": "string", "pattern": "^https://www\\.sefaria\\.org/" },
-            "focus_quote_he": { "type": "string" }
+            "display_ref_he": {
+              "type": "string"
+            },
+            "sefaria_ref": {
+              "type": "string"
+            },
+            "sefaria_url": {
+              "type": "string",
+              "pattern": "^https://www\\.sefaria\\.org/"
+            },
+            "focus_quote_he": {
+              "type": "string"
+            }
           }
         },
         "kushyos": {
@@ -100,16 +191,35 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["kushya_id", "label_he", "question_he", "raised_in_seg", "resolved_in_segs"],
+            "required": [
+              "kushya_id",
+              "label_he",
+              "question_he",
+              "raised_in_seg",
+              "resolved_in_segs"
+            ],
             "properties": {
-              "kushya_id": { "type": "string", "pattern": "^k\\d+$" },
-              "label_he": { "type": "string" },
-              "question_he": { "type": "string" },
-              "raised_in_seg": { "type": "integer", "minimum": 1 },
+              "kushya_id": {
+                "type": "string",
+                "pattern": "^k\\d+$"
+              },
+              "label_he": {
+                "type": "string"
+              },
+              "question_he": {
+                "type": "string"
+              },
+              "raised_in_seg": {
+                "type": "integer",
+                "minimum": 1
+              },
               "resolved_in_segs": {
                 "type": "array",
                 "minItems": 1,
-                "items": { "type": "integer", "minimum": 1 }
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                }
               }
             }
           }
@@ -117,63 +227,116 @@
         "core_yesod": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["statement_he", "intellectual_roots"],
+          "required": [
+            "statement_he",
+            "intellectual_roots"
+          ],
           "properties": {
-            "statement_he": { "type": "string" },
+            "statement_he": {
+              "type": "string"
+            },
             "intellectual_roots": {
               "type": "array",
-              "items": { "type": "string" }
+              "items": {
+                "type": "string"
+              }
             },
             "halacha_to_chassidus_bridge": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["halachic_topic_he", "source_ref_he", "conceptual_translation_he"],
+              "required": [
+                "halachic_topic_he",
+                "source_ref_he",
+                "conceptual_translation_he"
+              ],
               "properties": {
-                "halachic_topic_he": { "type": "string" },
-                "source_ref_he": { "type": "string" },
-                "sefaria_ref": { "type": "string" },
-                "conceptual_translation_he": { "type": "string" }
+                "halachic_topic_he": {
+                  "type": "string"
+                },
+                "source_ref_he": {
+                  "type": "string"
+                },
+                "sefaria_ref": {
+                  "type": "string"
+                },
+                "conceptual_translation_he": {
+                  "type": "string"
+                }
               }
             }
           }
         },
-        "avodah_takeaway_he": { "type": "string" }
+        "avodah_takeaway_he": {
+          "type": "string"
+        }
       }
     },
     "segments": {
       "type": "array",
       "minItems": 1,
-      "items": { "$ref": "#/$defs/MaamarSegment" }
+      "items": {
+        "$ref": "#/$defs/MaamarSegment"
+      }
     },
     "citations": {
       "type": "array",
-      "items": { "$ref": "#/$defs/CitationEntry" }
+      "items": {
+        "$ref": "#/$defs/CitationEntry"
+      }
     },
     "self_refs": {
       "type": "array",
       "description": "Verified inline author self-references (e.g. כבר ביארנו, במק\"א, בש\"ק) pointing to earlier Shem MiShmuel passages.",
-      "items": { "$ref": "#/$defs/SelfCrossRef" }
+      "items": {
+        "$ref": "#/$defs/SelfCrossRef"
+      }
     },
     "parallels": {
       "type": "array",
-      "items": { "$ref": "#/$defs/ParallelFootnote" }
+      "items": {
+        "$ref": "#/$defs/ParallelFootnote"
+      }
     },
     "correspondences": {
       "type": "array",
       "description": "Structured Halacha<->Chassidus or Mashal<->Nimshal correspondence tables with segment-anchored pairs.",
-      "items": { "$ref": "#/$defs/CorrespondenceCard" }
+      "items": {
+        "$ref": "#/$defs/CorrespondenceCard"
+      }
     },
     "theme_memberships": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["theme_id", "centrality", "distinctive_contribution_he"],
+        "required": [
+          "theme_id",
+          "centrality",
+          "distinctive_contribution_he"
+        ],
         "properties": {
-          "theme_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-          "centrality": { "type": "string", "enum": ["flagship", "core", "supporting"] },
-          "distinctive_contribution_he": { "type": "string" }
+          "theme_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "centrality": {
+            "type": "string",
+            "enum": [
+              "flagship",
+              "core",
+              "supporting"
+            ]
+          },
+          "distinctive_contribution_he": {
+            "type": "string"
+          }
         }
+      }
+    },
+    "composite_threads": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/CompositeSugyaThread"
       }
     }
   },
@@ -181,15 +344,24 @@
     "BlueprintWordSpan": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["word_range", "checksum_3cons"],
+      "required": [
+        "word_range",
+        "checksum_3cons"
+      ],
       "properties": {
         "word_range": {
           "type": "array",
           "minItems": 2,
           "maxItems": 2,
-          "items": { "type": "integer", "minimum": 0 }
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
         },
-        "checksum_3cons": { "type": "string", "pattern": "^[א-ת]{0,3}$" }
+        "checksum_3cons": {
+          "type": "string",
+          "pattern": "^[א-ת]{0,3}$"
+        }
       }
     },
     "BlueprintMove": {
@@ -206,23 +378,84 @@
         "extent_span"
       ],
       "properties": {
-        "step_id": { "type": "string", "pattern": "^p[1-9][0-9]*-m[1-9][0-9]*$" },
-        "seg_index": { "type": "integer", "minimum": 1 },
-        "move_index": { "type": "integer", "minimum": 1 },
-        "sub_label_he": { "type": "string", "minLength": 1 },
+        "step_id": {
+          "type": "string",
+          "pattern": "^p[1-9][0-9]*-m[1-9][0-9]*$"
+        },
+        "seg_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "move_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sub_label_he": {
+          "type": "string",
+          "minLength": 1
+        },
         "stage": {
           "type": "string",
-          "enum": ["opening", "kushya", "mashal", "yesod", "tirutz", "avodah"]
+          "enum": [
+            "opening",
+            "kushya",
+            "mashal",
+            "yesod",
+            "tirutz",
+            "avodah"
+          ]
         },
-        "summary_he": { "type": "string", "minLength": 1 },
-        "boundary_hash": { "type": "string" },
-        "hinge_span": { "$ref": "#/$defs/BlueprintWordSpan" },
-        "phrase_span": { "$ref": "#/$defs/BlueprintWordSpan" },
-        "extent_span": { "$ref": "#/$defs/BlueprintWordSpan" },
-        "resolves_step_id": { "type": "string", "pattern": "^p[1-9][0-9]*-m[1-9][0-9]*$" },
+        "summary_he": {
+          "type": "string",
+          "minLength": 1
+        },
+        "boundary_hash": {
+          "type": "string"
+        },
+        "hinge_span": {
+          "$ref": "#/$defs/BlueprintWordSpan"
+        },
+        "phrase_span": {
+          "$ref": "#/$defs/BlueprintWordSpan"
+        },
+        "extent_span": {
+          "$ref": "#/$defs/BlueprintWordSpan"
+        },
+        "resolves_step_id": {
+          "type": "string",
+          "pattern": "^p[1-9][0-9]*-m[1-9][0-9]*$"
+        },
         "role_marginals": {
           "type": "object",
-          "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 }
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "linked_parallel_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "linked_citation_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "linked_self_ref_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sugya_dossier_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       }
     },
@@ -238,8 +471,13 @@
         "rashei_tevos"
       ],
       "properties": {
-        "seg_index": { "type": "integer", "minimum": 1 },
-        "sefaria_segment_ref": { "type": "string" },
+        "seg_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sefaria_segment_ref": {
+          "type": "string"
+        },
         "discourse_role": {
           "type": "string",
           "enum": [
@@ -257,21 +495,43 @@
         },
         "resolves_kushya_ids": {
           "type": "array",
-          "items": { "type": "string", "pattern": "^k\\d+$" }
+          "items": {
+            "type": "string",
+            "pattern": "^k\\d+$"
+          }
         },
-        "source_raw": { "type": "string" },
-        "source_nikud": { "type": "string" },
+        "source_raw": {
+          "type": "string"
+        },
+        "source_nikud": {
+          "type": "string"
+        },
         "rashei_tevos": {
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["char_start", "char_end", "abbr", "expanded_he"],
+            "required": [
+              "char_start",
+              "char_end",
+              "abbr",
+              "expanded_he"
+            ],
             "properties": {
-              "char_start": { "type": "integer", "minimum": 0 },
-              "char_end": { "type": "integer", "minimum": 1 },
-              "abbr": { "type": "string" },
-              "expanded_he": { "type": "string" }
+              "char_start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "char_end": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "abbr": {
+                "type": "string"
+              },
+              "expanded_he": {
+                "type": "string"
+              }
             }
           }
         },
@@ -287,12 +547,29 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["char_start", "char_end", "phrase_he", "gloss_he"],
+            "required": [
+              "char_start",
+              "char_end",
+              "phrase_he",
+              "gloss_he"
+            ],
             "properties": {
-              "char_start": { "type": "integer", "minimum": 0 },
-              "char_end": { "type": "integer", "minimum": 1 },
-              "phrase_he": { "type": "string", "minLength": 1 },
-              "gloss_he": { "type": "string", "minLength": 3 }
+              "char_start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "char_end": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "phrase_he": {
+                "type": "string",
+                "minLength": 1
+              },
+              "gloss_he": {
+                "type": "string",
+                "minLength": 3
+              }
             }
           }
         },
@@ -303,17 +580,23 @@
         "typos": {
           "type": "array",
           "description": "Verified print/OCR typographical errors in the Piotrków source text, marked non-destructively with suggested Rabbinic Hebrew corrections (צ\"ל).",
-          "items": { "$ref": "#/$defs/TextTypoNote" }
+          "items": {
+            "$ref": "#/$defs/TextTypoNote"
+          }
         },
         "correspondences": {
           "type": "array",
           "description": "Segment-scoped Halacha<->Chassidus or Mashal<->Nimshal correspondence tables.",
-          "items": { "$ref": "#/$defs/CorrespondenceCard" }
+          "items": {
+            "$ref": "#/$defs/CorrespondenceCard"
+          }
         },
         "blueprint_moves": {
           "type": "array",
           "description": "Intra-paragraph Three-Span argument blueprint sub-moves (hinge_span, phrase_span, extent_span) with 3-consonant checksums.",
-          "items": { "$ref": "#/$defs/BlueprintMove" }
+          "items": {
+            "$ref": "#/$defs/BlueprintMove"
+          }
         },
         "editorial": {
           "type": "object",
@@ -325,11 +608,23 @@
               "items": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["raw_pos", "replace_len", "text"],
+                "required": [
+                  "raw_pos",
+                  "replace_len",
+                  "text"
+                ],
                 "properties": {
-                  "raw_pos": { "type": "integer", "minimum": 0 },
-                  "replace_len": { "type": "integer", "minimum": 0 },
-                  "text": { "type": "string" }
+                  "raw_pos": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "replace_len": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "text": {
+                    "type": "string"
+                  }
                 }
               }
             },
@@ -338,15 +633,38 @@
               "items": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["sub_index", "raw_start", "raw_end", "step_he"],
+                "required": [
+                  "sub_index",
+                  "raw_start",
+                  "raw_end",
+                  "step_he"
+                ],
                 "properties": {
-                  "sub_index": { "type": "integer", "minimum": 1 },
-                  "raw_start": { "type": "integer", "minimum": 0 },
-                  "raw_end": { "type": "integer", "minimum": 1 },
-                  "step_he": { "type": "string", "minLength": 4 }
+                  "sub_index": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "raw_start": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "raw_end": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "step_he": {
+                    "type": "string",
+                    "minLength": 4
+                  }
                 }
               }
             }
+          }
+        },
+        "biur_notes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SegmentBiurNote"
           }
         }
       }
@@ -368,16 +686,35 @@
         "verification"
       ],
       "properties": {
-        "citation_id": { "type": "string", "pattern": "^cit-[a-z0-9-]+$" },
-        "seg_index": { "type": "integer", "minimum": 1 },
+        "citation_id": {
+          "type": "string",
+          "pattern": "^cit-[a-z0-9-]+$"
+        },
+        "seg_index": {
+          "type": "integer",
+          "minimum": 1
+        },
         "source_anchor": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["char_start", "char_end", "exact_text"],
+          "required": [
+            "char_start",
+            "char_end",
+            "exact_text"
+          ],
           "properties": {
-            "char_start": { "type": "integer", "minimum": 0 },
-            "char_end": { "type": "integer", "minimum": 1 },
-            "exact_text": { "type": "string", "minLength": 1 }
+            "char_start": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "char_end": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "exact_text": {
+              "type": "string",
+              "minLength": 1
+            }
           }
         },
         "category": {
@@ -398,11 +735,20 @@
         },
         "citation_mode": {
           "type": "string",
-          "enum": ["direct_quote", "paraphrase", "explicit_locus", "implicit_allusion", "composite_quote"]
+          "enum": [
+            "direct_quote",
+            "paraphrase",
+            "explicit_locus",
+            "implicit_allusion",
+            "composite_quote"
+          ]
         },
         "apparatus_tier": {
           "type": "string",
-          "enum": ["makor", "remez"],
+          "enum": [
+            "makor",
+            "remez"
+          ],
           "description": "Two-tier UI routing: makor renders inline quote highlights; remez routes span-less paraphrases/allusions to the רמזים ומקבילות apparatus strip."
         },
         "usage_role": {
@@ -416,18 +762,32 @@
             "supporting_illustration"
           ]
         },
-        "display_ref_he": { "type": "string", "minLength": 1 },
-        "sefaria_ref": { "type": "string" },
-        "sefaria_url": { "type": "string", "pattern": "^(|https://www\\.sefaria\\.org/.*)$" },
-        "canonical_excerpt_he": { "type": "string" },
+        "display_ref_he": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sefaria_ref": {
+          "type": "string"
+        },
+        "sefaria_url": {
+          "type": "string",
+          "pattern": "^(|https://www\\.sefaria\\.org/.*)$"
+        },
+        "canonical_excerpt_he": {
+          "type": "string"
+        },
         "quote_spans": {
           "type": "array",
           "description": "Precomputed non-overlapping [start, end] spans into canonical_excerpt_he highlighting the quoted or closely referenced phrase(s) inside longer citations.",
           "minItems": 1,
           "maxItems": 5,
-          "items": { "$ref": "#/$defs/ExcerptSpan" }
+          "items": {
+            "$ref": "#/$defs/ExcerptSpan"
+          }
         },
-        "source_text_available": { "type": "boolean" },
+        "source_text_available": {
+          "type": "boolean"
+        },
         "source_provider": {
           "type": "string",
           "enum": [
@@ -447,12 +807,30 @@
             "unavailable"
           ]
         },
-        "source_url": { "type": "string", "pattern": "^https?://" },
-        "source_license": { "type": "string", "minLength": 1 },
-        "source_license_url": { "type": "string", "pattern": "^https?://" },
-        "source_version_title": { "type": "string", "minLength": 1 },
-        "source_version_url": { "type": "string", "pattern": "^https?://" },
-        "unresolved_source_id": { "type": "string", "pattern": "^unres-[a-z0-9-]+$" },
+        "source_url": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "source_license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_license_url": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "source_version_title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_version_url": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "unresolved_source_id": {
+          "type": "string",
+          "pattern": "^unres-[a-z0-9-]+$"
+        },
         "attribution_note_he": {
           "type": "string",
           "description": "Scholarly identification note when resolving a vague reference such as בספרים, חכמי האמת, or המפרשים."
@@ -466,7 +844,9 @@
           "type": "array",
           "maxItems": 8,
           "description": "Additional verified classical witnesses sharing this collective attribution or kushya.",
-          "items": { "$ref": "#/$defs/CollectiveWitnessSummary" }
+          "items": {
+            "$ref": "#/$defs/CollectiveWitnessSummary"
+          }
         },
         "quoted_in_witnesses": {
           "type": "array",
@@ -475,12 +855,28 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["sefaria_ref", "display_he", "relationship_note_he", "source_text_available"],
+            "required": [
+              "sefaria_ref",
+              "display_he",
+              "relationship_note_he",
+              "source_text_available"
+            ],
             "properties": {
-              "sefaria_ref": { "type": "string", "minLength": 1 },
-              "display_he": { "type": "string", "minLength": 1 },
-              "relationship_note_he": { "type": "string", "minLength": 1 },
-              "source_text_available": { "type": "boolean" }
+              "sefaria_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "display_he": {
+                "type": "string",
+                "minLength": 1
+              },
+              "relationship_note_he": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_text_available": {
+                "type": "boolean"
+              }
             }
           }
         },
@@ -500,20 +896,56 @@
               "excerpt_he"
             ],
             "properties": {
-              "sefaria_ref": { "type": "string", "minLength": 1 },
-              "display_he": { "type": "string", "minLength": 1 },
-              "sefaria_url": { "type": "string" },
-              "relationship_tier": { "type": "string", "enum": ["primary_expounder", "parallel_drasha"] },
-              "angle_label_he": { "type": "string", "minLength": 1 },
-              "one_line_note_he": { "type": "string", "minLength": 1 },
-              "excerpt_he": { "type": "string" },
+              "sefaria_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "display_he": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sefaria_url": {
+                "type": "string"
+              },
+              "relationship_tier": {
+                "type": "string",
+                "enum": [
+                  "primary_expounder",
+                  "parallel_drasha"
+                ]
+              },
+              "angle_label_he": {
+                "type": "string",
+                "minLength": 1
+              },
+              "one_line_note_he": {
+                "type": "string",
+                "minLength": 1
+              },
+              "excerpt_he": {
+                "type": "string"
+              },
               "stance": {
                 "type": "string",
-                "enum": ["agrees", "expands", "disagrees", "parallel_reading"]
+                "enum": [
+                  "agrees",
+                  "expands",
+                  "disagrees",
+                  "parallel_reading"
+                ]
               },
-              "supercommentary_of": { "type": "string", "minLength": 1 },
-              "stance_note_he": { "type": "string", "minLength": 1 },
-              "disputed_phrase_he": { "type": "string", "minLength": 1 }
+              "supercommentary_of": {
+                "type": "string",
+                "minLength": 1
+              },
+              "stance_note_he": {
+                "type": "string",
+                "minLength": 1
+              },
+              "disputed_phrase_he": {
+                "type": "string",
+                "minLength": 1
+              }
             }
           }
         },
@@ -531,18 +963,36 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["char_start", "char_end", "exact_text"],
+            "required": [
+              "char_start",
+              "char_end",
+              "exact_text"
+            ],
             "properties": {
-              "char_start": { "type": "integer", "minimum": 0 },
-              "char_end": { "type": "integer", "minimum": 1 },
-              "exact_text": { "type": "string", "minLength": 1 },
-              "excerpt_he": { "type": "string", "minLength": 1 },
+              "char_start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "char_end": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "exact_text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "excerpt_he": {
+                "type": "string",
+                "minLength": 1
+              },
               "quote_spans": {
                 "type": "array",
                 "description": "Precomputed non-overlapping [start, end] spans into extra_anchors[i].excerpt_he (or canonical_excerpt_he when excerpt_he is omitted) highlighting the quoted phrase(s) inside longer citations.",
                 "minItems": 1,
                 "maxItems": 3,
-                "items": { "$ref": "#/$defs/ExcerptSpan" }
+                "items": {
+                  "$ref": "#/$defs/ExcerptSpan"
+                }
               }
             }
           }
@@ -550,36 +1000,61 @@
         "cited_via": {
           "type": "array",
           "description": "Parent or intermediary links through which this citation is brought (preserved even when intermediary source text is unavailable).",
-          "items": { "$ref": "#/$defs/CitationChainNode" }
+          "items": {
+            "$ref": "#/$defs/CitationChainNode"
+          }
         },
         "chain_children": {
           "type": "array",
           "description": "Inner source citations embedded inside or brought by this outer citation.",
-          "items": { "$ref": "#/$defs/CitationChainNode" }
+          "items": {
+            "$ref": "#/$defs/CitationChainNode"
+          }
         },
         "diyuk_check": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["has_verbal_diyuk", "diyuk_phrase_in_sefaria"],
+          "required": [
+            "has_verbal_diyuk",
+            "diyuk_phrase_in_sefaria"
+          ],
           "properties": {
-            "has_verbal_diyuk": { "type": "boolean" },
-            "diyuk_phrase_he": { "type": "string" },
-            "diyuk_phrase_in_sefaria": { "type": "boolean" },
+            "has_verbal_diyuk": {
+              "type": "boolean"
+            },
+            "diyuk_phrase_he": {
+              "type": "string"
+            },
+            "diyuk_phrase_in_sefaria": {
+              "type": "boolean"
+            },
             "diyuk_span": {
               "$ref": "#/$defs/ExcerptSpan",
               "description": "Precomputed [start, end] span into canonical_excerpt_he highlighting the exact verbal diyuk phrase."
             },
-            "girsa_variant_note_he": { "type": "string" },
+            "girsa_variant_note_he": {
+              "type": "string"
+            },
             "girsa_variant_kind": {
               "type": "string",
-              "enum": ["memory_paraphrase", "alternative_girsa", "intentional_reframe", "exact_match"]
+              "enum": [
+                "memory_paraphrase",
+                "alternative_girsa",
+                "intentional_reframe",
+                "exact_match"
+              ]
             }
           }
         },
         "verification": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["status", "method", "confidence", "audit_id"],
+          "required": [
+            "status",
+            "method",
+            "confidence",
+            "audit_id"
+          ],
           "properties": {
             "status": {
               "type": "string",
@@ -592,10 +1067,20 @@
             },
             "method": {
               "type": "string",
-              "enum": ["deterministic_ngram", "sefaria_link_plus_ngram", "context_free_verifier_agent"]
+              "enum": [
+                "deterministic_ngram",
+                "sefaria_link_plus_ngram",
+                "context_free_verifier_agent"
+              ]
             },
-            "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
-            "audit_id": { "type": "string" },
+            "confidence": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "audit_id": {
+              "type": "string"
+            },
             "accuracy_scores": {
               "type": "object",
               "additionalProperties": false,
@@ -608,8 +1093,15 @@
                 "action_flags"
               ],
               "properties": {
-                "scorer_version": { "type": "string", "minLength": 1 },
-                "composite_score": { "type": "number", "minimum": 0, "maximum": 1 },
+                "scorer_version": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "composite_score": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
                 "weakest_dimension": {
                   "type": "string",
                   "enum": [
@@ -623,12 +1115,24 @@
                     "chronological_plausibility"
                   ]
                 },
-                "triage_tier": { "type": "string", "enum": ["high", "review", "escalate"] },
+                "triage_tier": {
+                  "type": "string",
+                  "enum": [
+                    "high",
+                    "review",
+                    "escalate"
+                  ]
+                },
                 "action_flags": {
                   "type": "array",
-                  "items": { "type": "string", "minLength": 1 }
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
                 },
-                "recommended_action": { "type": "string" },
+                "recommended_action": {
+                  "type": "string"
+                },
                 "dimensions": {
                   "type": "object",
                   "additionalProperties": false,
@@ -643,31 +1147,84 @@
                     "chronological_plausibility"
                   ],
                   "properties": {
-                    "lexical_fidelity": { "type": "number", "minimum": 0, "maximum": 1 },
-                    "relevance": { "type": "number", "minimum": 0, "maximum": 1 },
-                    "topic_alignment": { "type": "number", "minimum": 0, "maximum": 1 },
-                    "surrounding_context": { "type": "number", "minimum": 0, "maximum": 1 },
-                    "work_authority_match": { "type": "number", "minimum": 0, "maximum": 1 },
-                    "span_boundary_integrity": { "type": "number", "minimum": 0, "maximum": 1 },
-                    "chain_coherence": { "type": "number", "minimum": 0, "maximum": 1 },
-                    "chronological_plausibility": { "type": "number", "minimum": 0, "maximum": 1 }
+                    "lexical_fidelity": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "relevance": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "topic_alignment": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "surrounding_context": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "work_authority_match": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "span_boundary_integrity": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "chain_coherence": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "chronological_plausibility": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
                   }
                 }
               }
             }
           }
+        },
+        "ellipsis_tail_he": {
+          "type": "string",
+          "description": "Zero-token canonical continuation immediately following a כו'/וכו'/וגו' truncated quote."
+        },
+        "sugya_dossier_id": {
+          "type": "string"
         }
       }
     },
     "CollectiveWitnessSummary": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["sefaria_ref", "display_ref_he", "relation_to_primary"],
+      "required": [
+        "sefaria_ref",
+        "display_ref_he",
+        "relation_to_primary"
+      ],
       "properties": {
-        "sefaria_ref": { "type": "string", "minLength": 1 },
-        "display_ref_he": { "type": "string", "minLength": 1 },
-        "era_year": { "type": "integer" },
-        "stream": { "type": "string" },
+        "sefaria_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "display_ref_he": {
+          "type": "string",
+          "minLength": 1
+        },
+        "era_year": {
+          "type": "integer"
+        },
+        "stream": {
+          "type": "string"
+        },
         "source_provider": {
           "type": "string",
           "enum": [
@@ -687,16 +1244,32 @@
             "unavailable"
           ]
         },
-        "source_url": { "type": "string", "pattern": "^https?://" },
-        "sefaria_url": { "type": "string", "pattern": "^(|https://www\\.sefaria\\.org/.*)$" },
+        "source_url": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "sefaria_url": {
+          "type": "string",
+          "pattern": "^(|https://www\\.sefaria\\.org/.*)$"
+        },
         "relation_to_primary": {
           "type": "string",
-          "enum": ["originator", "independent", "echoes_earlier", "same_lineage"]
+          "enum": [
+            "originator",
+            "independent",
+            "echoes_earlier",
+            "same_lineage"
+          ]
         },
-        "note_he": { "type": "string" },
+        "note_he": {
+          "type": "string"
+        },
         "also_in_refs": {
           "type": "array",
-          "items": { "type": "string", "minLength": 1 }
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       }
     },
@@ -705,44 +1278,104 @@
       "description": "Zero-based [start, end] BMP character offset pair (0 <= start < end) into the target excerpt string.",
       "minItems": 2,
       "maxItems": 2,
-      "items": { "type": "integer", "minimum": 0 }
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
     },
     "CorrespondencePair": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["source_he", "target_he", "seg_index"],
+      "required": [
+        "source_he",
+        "target_he",
+        "seg_index"
+      ],
       "properties": {
-        "source_he": { "type": "string", "minLength": 1 },
-        "target_he": { "type": "string", "minLength": 1 },
-        "seg_index": { "type": "integer", "minimum": 1 },
-        "anchor_text_he": { "type": "string", "minLength": 1 }
+        "source_he": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_he": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seg_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "anchor_text_he": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     "CorrespondenceCard": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["kind", "title_he", "verified_by", "pairs"],
+      "required": [
+        "kind",
+        "title_he",
+        "verified_by",
+        "pairs"
+      ],
       "properties": {
-        "kind": { "type": "string", "enum": ["halacha_chassidus", "mashal_nimshal"] },
-        "title_he": { "type": "string", "minLength": 1 },
-        "verified_by": { "type": "string", "minLength": 1 },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "halacha_chassidus",
+            "mashal_nimshal"
+          ]
+        },
+        "title_he": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verified_by": {
+          "type": "string",
+          "minLength": 1
+        },
         "pairs": {
           "type": "array",
           "minItems": 1,
-          "items": { "$ref": "#/$defs/CorrespondencePair" }
+          "items": {
+            "$ref": "#/$defs/CorrespondencePair"
+          }
         }
       }
     },
     "TextTypoNote": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["char_start", "char_end", "original_he", "suggested_he", "kind", "note_he"],
+      "required": [
+        "char_start",
+        "char_end",
+        "original_he",
+        "suggested_he",
+        "kind",
+        "note_he"
+      ],
       "properties": {
-        "char_start": { "type": "integer", "minimum": 0 },
-        "char_end": { "type": "integer", "minimum": 1 },
-        "original_he": { "type": "string", "minLength": 1 },
-        "suggested_he": { "type": "string", "minLength": 1 },
-        "suggested_nikud": { "type": "string", "minLength": 1 },
+        "char_start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "char_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "original_he": {
+          "type": "string",
+          "minLength": 1
+        },
+        "suggested_he": {
+          "type": "string",
+          "minLength": 1
+        },
+        "suggested_nikud": {
+          "type": "string",
+          "minLength": 1
+        },
         "kind": {
           "type": "string",
           "enum": [
@@ -755,7 +1388,10 @@
             "dittography"
           ]
         },
-        "note_he": { "type": "string", "minLength": 4 },
+        "note_he": {
+          "type": "string",
+          "minLength": 4
+        },
         "detection_source": {
           "type": "string",
           "enum": [
@@ -776,12 +1412,27 @@
     "CitationChainNode": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["sefaria_ref", "display_he", "source_text_available"],
+      "required": [
+        "sefaria_ref",
+        "display_he",
+        "source_text_available"
+      ],
       "properties": {
-        "citation_id": { "type": "string", "pattern": "^cit-[a-z0-9-]+$" },
-        "sefaria_ref": { "type": "string", "minLength": 1 },
-        "display_he": { "type": "string", "minLength": 1 },
-        "source_text_available": { "type": "boolean" },
+        "citation_id": {
+          "type": "string",
+          "pattern": "^cit-[a-z0-9-]+$"
+        },
+        "sefaria_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "display_he": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_text_available": {
+          "type": "boolean"
+        },
         "source_provider": {
           "type": "string",
           "enum": [
@@ -801,7 +1452,10 @@
             "unavailable"
           ]
         },
-        "unresolved_source_id": { "type": "string", "pattern": "^unres-[a-z0-9-]+$" }
+        "unresolved_source_id": {
+          "type": "string",
+          "pattern": "^unres-[a-z0-9-]+$"
+        }
       }
     },
     "ParallelFootnote": {
@@ -822,17 +1476,40 @@
         "verification"
       ],
       "properties": {
-        "parallel_id": { "type": "string", "pattern": "^par-[a-z0-9-]+$" },
-        "tier": { "type": "string", "enum": ["iyun", "ayen_od"] },
-        "seg_index": { "type": "integer", "minimum": 1 },
-        "dibur_hamatchil_he": { "type": "string" },
+        "parallel_id": {
+          "type": "string",
+          "pattern": "^par-[a-z0-9-]+$"
+        },
+        "tier": {
+          "type": "string",
+          "enum": [
+            "iyun",
+            "ayen_od"
+          ]
+        },
+        "seg_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "dibur_hamatchil_he": {
+          "type": "string"
+        },
         "target_work": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["sefer_he", "author_he", "intellectual_stream", "stream_label_he"],
+          "required": [
+            "sefer_he",
+            "author_he",
+            "intellectual_stream",
+            "stream_label_he"
+          ],
           "properties": {
-            "sefer_he": { "type": "string" },
-            "author_he": { "type": "string" },
+            "sefer_he": {
+              "type": "string"
+            },
+            "author_he": {
+              "type": "string"
+            },
             "intellectual_stream": {
               "type": "string",
               "enum": [
@@ -848,7 +1525,9 @@
                 "intra_shem_mishmuel"
               ]
             },
-            "stream_label_he": { "type": "string" },
+            "stream_label_he": {
+              "type": "string"
+            },
             "court_id": {
               "type": "string",
               "enum": [
@@ -867,15 +1546,33 @@
             },
             "reliability": {
               "type": "string",
-              "enum": ["primary", "oral_tradition"]
+              "enum": [
+                "primary",
+                "oral_tradition",
+                "biographical_tradition",
+                "downstream_reception"
+              ]
             }
           }
         },
-        "display_ref_he": { "type": "string" },
-        "sefaria_ref": { "type": "string" },
-        "sefaria_url": { "type": "string", "pattern": "^(|https://www\\.sefaria\\.org/.*)$" },
-        "source_url": { "type": "string", "pattern": "^https?://" },
-        "target_maamar_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "display_ref_he": {
+          "type": "string"
+        },
+        "sefaria_ref": {
+          "type": "string"
+        },
+        "sefaria_url": {
+          "type": "string",
+          "pattern": "^(|https://www\\.sefaria\\.org/.*)$"
+        },
+        "source_url": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "target_maamar_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
         "source_provider": {
           "type": "string",
           "enum": [
@@ -894,11 +1591,25 @@
             "curated_print"
           ]
         },
-        "source_license": { "type": "string", "minLength": 1 },
-        "source_license_url": { "type": "string", "pattern": "^https?://" },
-        "source_version_title": { "type": "string", "minLength": 1 },
-        "source_version_url": { "type": "string", "pattern": "^https?://" },
-        "target_excerpt_he": { "type": "string" },
+        "source_license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_license_url": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "source_version_title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_version_url": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "target_excerpt_he": {
+          "type": "string"
+        },
         "relationship_type": {
           "type": "string",
           "enum": [
@@ -911,34 +1622,163 @@
             "self_cross_reference"
           ]
         },
-        "guiding_question_he": { "type": "string" },
-        "one_line_note_he": { "type": "string", "minLength": 6 },
-        "footnote_he": { "type": "string" },
-        "explicit_author_self_ref": { "type": "boolean" },
-        "self_ref_cue_he": { "type": "string" },
+        "guiding_question_he": {
+          "type": "string"
+        },
+        "one_line_note_he": {
+          "type": "string",
+          "minLength": 6
+        },
+        "footnote_he": {
+          "type": "string"
+        },
+        "explicit_author_self_ref": {
+          "type": "boolean"
+        },
+        "self_ref_cue_he": {
+          "type": "string"
+        },
         "shared_anchors": {
           "type": "array",
-          "items": { "type": "string", "minLength": 1 }
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         },
         "verification": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["status", "audit_id", "blind_scores", "blind_target_thesis_he"],
+          "required": [
+            "status",
+            "audit_id",
+            "blind_scores",
+            "blind_target_thesis_he"
+          ],
           "properties": {
-            "status": { "type": "string", "const": "verified" },
-            "audit_id": { "type": "string" },
+            "status": {
+              "type": "string",
+              "const": "verified"
+            },
+            "audit_id": {
+              "type": "string"
+            },
             "blind_scores": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["shared_anchor", "conceptual_depth", "pedagogical_value", "total"],
+              "required": [
+                "shared_anchor",
+                "conceptual_depth",
+                "pedagogical_value",
+                "total"
+              ],
               "properties": {
-                "shared_anchor": { "type": "integer", "minimum": 0, "maximum": 2 },
-                "conceptual_depth": { "type": "integer", "minimum": 2, "maximum": 5 },
-                "pedagogical_value": { "type": "integer", "minimum": 2, "maximum": 3 },
-                "total": { "type": "integer", "minimum": 6, "maximum": 10 }
+                "shared_anchor": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2
+                },
+                "conceptual_depth": {
+                  "type": "integer",
+                  "minimum": 2,
+                  "maximum": 5
+                },
+                "pedagogical_value": {
+                  "type": "integer",
+                  "minimum": 2,
+                  "maximum": 3
+                },
+                "total": {
+                  "type": "integer",
+                  "minimum": 6,
+                  "maximum": 10
+                }
               }
             },
-            "blind_target_thesis_he": { "type": "string" }
+            "blind_target_thesis_he": {
+              "type": "string"
+            }
+          }
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "source",
+            "segment",
+            "maamar"
+          ]
+        },
+        "rhetorical_stance": {
+          "type": "string",
+          "enum": [
+            "yesod_lineage",
+            "oral_ur_source",
+            "silent_verbal_source",
+            "shared_kushya_divergent_terutz",
+            "plugta_counter_thesis",
+            "mashal_isomorphism",
+            "halachic_aggadic_bridge",
+            "longitudinal_evolution",
+            "biographical_vignette",
+            "complementary_elaboration"
+          ]
+        },
+        "stratum": {
+          "type": "string",
+          "enum": [
+            "chazal_piyyut_midrash",
+            "rishonim_supercommentaries",
+            "kabbalah_zohar_lurianic",
+            "maharal_shelah_ramchal",
+            "beshtian_chabad_general",
+            "polish_pshischa_kotzk_sochatchov",
+            "internal_same_parsha_cross_year",
+            "internal_cross_parsha",
+            "downstream_reception"
+          ]
+        },
+        "blueprint_step_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "anchored_segs": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "canonical_source_ref": {
+          "type": "string"
+        },
+        "shared_kushya_he": {
+          "type": "string"
+        },
+        "divergent_terutz_he": {
+          "type": "string"
+        },
+        "disputed_phrase_he": {
+          "type": "string"
+        },
+        "era_band": {
+          "type": "string",
+          "enum": [
+            "pre_wwi_sochatchov",
+            "wwi_refugee_lodz",
+            "post_wwi_poland_otwock"
+          ]
+        },
+        "self_ref_id": {
+          "type": "string"
+        },
+        "sugya_dossier_id": {
+          "type": "string"
+        },
+        "also_in_anthology": {
+          "type": "array",
+          "items": {
+            "type": "string"
           }
         }
       }
@@ -959,36 +1799,261 @@
         "confidence"
       ],
       "properties": {
-        "self_ref_id": { "type": "string", "pattern": "^sref-[a-z0-9-]+$" },
-        "seg_index": { "type": "integer", "minimum": 1 },
+        "self_ref_id": {
+          "type": "string",
+          "pattern": "^sref-[a-z0-9-]+$"
+        },
+        "seg_index": {
+          "type": "integer",
+          "minimum": 1
+        },
         "source_anchor": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["char_start", "char_end", "exact_text"],
+          "required": [
+            "char_start",
+            "char_end",
+            "exact_text"
+          ],
           "properties": {
-            "char_start": { "type": "integer", "minimum": 0 },
-            "char_end": { "type": "integer", "minimum": 1 },
-            "exact_text": { "type": "string", "minLength": 1 }
+            "char_start": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "char_end": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "exact_text": {
+              "type": "string",
+              "minLength": 1
+            }
           }
         },
         "cue_kind": {
           "type": "string",
-          "enum": ["named_section", "prev_parsha", "prior_maamar", "prev_year", "same_maamar", "generic_self"]
+          "enum": [
+            "named_section",
+            "prev_parsha",
+            "prior_maamar",
+            "prev_year",
+            "same_maamar",
+            "generic_self"
+          ]
         },
-        "target_unit_ref": { "type": "string", "minLength": 1 },
-        "target_maamar_id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-        "target_seg_index": { "type": "integer", "minimum": 1 },
-        "display_ref_he": { "type": "string", "minLength": 1 },
-        "sefaria_url": { "type": "string", "pattern": "^(|https://www\\.sefaria\\.org/.*)$" },
-        "target_excerpt_he": { "type": "string", "minLength": 1 },
+        "target_unit_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_maamar_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "target_seg_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "display_ref_he": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sefaria_url": {
+          "type": "string",
+          "pattern": "^(|https://www\\.sefaria\\.org/.*)$"
+        },
+        "target_excerpt_he": {
+          "type": "string",
+          "minLength": 1
+        },
         "resolution_method": {
           "type": "string",
-          "enum": ["same_maamar_scan", "shared_source_plus_e5", "temporal_e5_hybrid", "blind_verified"]
+          "enum": [
+            "same_maamar_scan",
+            "shared_source_plus_e5",
+            "temporal_e5_hybrid",
+            "blind_verified"
+          ]
         },
-        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
         "shared_source_refs": {
           "type": "array",
-          "items": { "type": "string", "minLength": 1 }
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "target_same_maamar": {
+          "type": "boolean"
+        },
+        "target_summary_he": {
+          "type": "string"
+        },
+        "target_step_he": {
+          "type": "string"
+        }
+      }
+    },
+    "SegmentBiurNote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "note_id",
+        "kind",
+        "anchor_he",
+        "explanation_he"
+      ],
+      "properties": {
+        "note_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "sefirotic_symbol",
+            "philosophical_term",
+            "kiyzua_axiom",
+            "enumerated_referent",
+            "knal_premise"
+          ]
+        },
+        "anchor_he": {
+          "type": "string",
+          "minLength": 1
+        },
+        "explanation_he": {
+          "type": "string",
+          "minLength": 1
+        },
+        "root_ref": {
+          "type": "string"
+        },
+        "root_display_he": {
+          "type": "string"
+        },
+        "musag_id": {
+          "type": "string"
+        },
+        "target_seg_index": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "CompositeSugyaStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stratum",
+        "rhetorical_stance",
+        "display_ref_he",
+        "sefaria_ref",
+        "note_he"
+      ],
+      "properties": {
+        "stratum": {
+          "type": "string",
+          "enum": [
+            "chazal_piyyut_midrash",
+            "rishonim_supercommentaries",
+            "kabbalah_zohar_lurianic",
+            "maharal_shelah_ramchal",
+            "beshtian_chabad_general",
+            "polish_pshischa_kotzk_sochatchov",
+            "internal_same_parsha_cross_year",
+            "internal_cross_parsha",
+            "downstream_reception"
+          ]
+        },
+        "rhetorical_stance": {
+          "type": "string",
+          "enum": [
+            "yesod_lineage",
+            "oral_ur_source",
+            "silent_verbal_source",
+            "shared_kushya_divergent_terutz",
+            "plugta_counter_thesis",
+            "mashal_isomorphism",
+            "halachic_aggadic_bridge",
+            "longitudinal_evolution",
+            "biographical_vignette",
+            "complementary_elaboration"
+          ]
+        },
+        "display_ref_he": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sefaria_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "excerpt_he": {
+          "type": "string"
+        },
+        "note_he": {
+          "type": "string",
+          "minLength": 1
+        },
+        "is_biographical_bracket": {
+          "type": "boolean"
+        }
+      }
+    },
+    "CompositeSugyaThread": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "thread_id",
+        "seg_index",
+        "dibur_hamatchil_he",
+        "title_he",
+        "synthesis_he",
+        "steps"
+      ],
+      "properties": {
+        "thread_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seg_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "blueprint_step_id": {
+          "type": "string"
+        },
+        "dibur_hamatchil_he": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title_he": {
+          "type": "string",
+          "minLength": 1
+        },
+        "synthesis_he": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sugya_dossier_id": {
+          "type": "string"
+        },
+        "see_dossier_ref_he": {
+          "type": "string"
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/CompositeSugyaStep"
+          }
         }
       }
     }

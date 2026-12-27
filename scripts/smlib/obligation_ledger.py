@@ -25,7 +25,7 @@ if _SCRIPTS_ROOT not in sys.path:
 
 from .adaptive_learning import AdaptiveLearningStore
 from .schemas import ExplicitQuoteCueWindow
-from .adaptive_patterns import load_effective_pattern_tuple_from_disk
+from .adaptive_patterns import compile_adaptive_regex, load_effective_pattern_tuple_from_disk
 from .io import search_segments_by_prefix
 from .logging_utils import get_logger
 from .hebrew_norm import (
@@ -795,6 +795,34 @@ def extract_segment_obligations(
             idx_a = run_end
         else:
             idx_a += 1
+
+    # 3c. Layer F: Presupposed `כידוע` / `כנודע` epistemic-axiom cues (Tier 2 lookup obligations)
+    axiom_rx = compile_adaptive_regex("epistemic_axiom_cues_he", store)
+    for m_ax in axiom_rx.finditer(raw):
+        ax_cs, ax_ce = m_ax.start(), m_ax.end()
+        while ax_cs < ax_ce and raw[ax_cs].isspace():
+            ax_cs += 1
+        while ax_ce > ax_cs and raw[ax_ce - 1].isspace():
+            ax_ce -= 1
+        if ax_ce <= ax_cs:
+            continue
+        if not any(max(ax_cs, int(o["char_start"])) < min(ax_ce, int(o["char_end"])) for o in obligations):
+            obligations.append(
+                {
+                    "seg_index": si,
+                    "char_start": ax_cs,
+                    "char_end": ax_ce,
+                    "surface_he": raw[ax_cs:ax_ce],
+                    "expanded_he": "",
+                    "channel": "epistemic_axiom",
+                    "tier": "tier2",
+                    "authority_id": "epistemic_axiom",
+                    "category": "",
+                    "sefaria_book_prefixes": [],
+                    "locator_he": "",
+                    "is_anaphoric": False,
+                }
+            )
 
     # 4. Layer D: Sefaria/berel-linker-ner + he_subref_ner spans (`Cit` / `Per`)
     eff_ner = ner_spans if ner_spans is not None else list(seg.get("_linker_ner_spans") or [])

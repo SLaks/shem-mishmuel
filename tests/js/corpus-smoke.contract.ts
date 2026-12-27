@@ -49,6 +49,12 @@ import {
   resolveSourceShardForRef,
   type SourcesManifestLookupDoc,
 } from "../../web/src/lib/sourceSnippetLookup.ts";
+import {
+  BIUR_NOTE_KIND_LABELS,
+  RHETORICAL_STANCE_META,
+  resolveParallelStance,
+  stanceLabelUi,
+} from "../../web/src/lib/printParityTaxonomy.ts";
 import { buildAnnotatedMakorNodes } from "../../web/src/reader/makorSegments.ts";
 import type {
   GraphDocument,
@@ -350,5 +356,53 @@ describe("Live corpus contract smoke checks (structural invariants only)", () =>
       }
     }
     assert.ok(scoredCount > 0, "Expected scored citations with verification.accuracy_scores");
+  });
+
+  it("enforces print-parity 3-axis parallel taxonomy, Band-2 biur_notes, and optional dossier/blueprint index contracts", () => {
+    const files = listJsonFiles(CORPUS_DIR);
+    const maamarIdSet = new Set<string>();
+    for (const file of files) {
+      const doc = JSON.parse(fs.readFileSync(file, "utf8")) as Maamar;
+      maamarIdSet.add(doc.maamar_id);
+      for (const seg of doc.segments) {
+        for (const bn of seg.biur_notes ?? []) {
+          assert.ok(bn.kind in BIUR_NOTE_KIND_LABELS, `Invalid biur_note kind ${bn.kind} in ${doc.maamar_id}`);
+          assert.ok(bn.anchor_he.trim().length > 0, `Empty biur_note anchor in ${doc.maamar_id}`);
+          assert.ok(bn.explanation_he.trim().length > 0, `Empty biur_note explanation in ${doc.maamar_id}`);
+        }
+      }
+      for (const par of doc.parallels ?? []) {
+        const stance = resolveParallelStance(par);
+        assert.ok(stance in RHETORICAL_STANCE_META, `Invalid stance ${stance} in ${doc.maamar_id}`);
+        assert.equal(stanceLabelUi("he", stance).includes("_"), false);
+        assert.equal(stanceLabelUi("en", stance).includes("_"), false);
+        if (par.target_work.reliability === "downstream_reception") {
+          assert.notEqual(
+            par.relationship_type,
+            "lineage_root",
+            `downstream_reception must never be marked lineage_root (${doc.maamar_id} ${par.parallel_id})`,
+          );
+        }
+      }
+    }
+
+    const repoRoot = path.resolve(import.meta.dirname, "../..");
+    const dossiersPath = path.join(DATA_DIR, "indexes", "sugya_dossiers.json");
+    const bpMatchesPath = path.join(DATA_DIR, "indexes", "blueprint_matches.json");
+    if (fs.existsSync(dossiersPath) && fs.existsSync(bpMatchesPath)) {
+      const pyCheck = [
+        "import json, sys",
+        "from pathlib import Path",
+        "from smlib.schemas import BlueprintMatchesDocument, SugyaDossiersDocument",
+        "d_doc = SugyaDossiersDocument.model_validate(json.loads(Path(sys.argv[1]).read_text(encoding='utf-8')))",
+        "b_doc = BlueprintMatchesDocument.model_validate(json.loads(Path(sys.argv[2]).read_text(encoding='utf-8')))",
+        "print(json.dumps({'dossiers': d_doc.stats.dossier_count, 'matches': b_doc.stats.pair_count}))",
+      ].join("; ");
+      const out = JSON.parse(runVenvPython(repoRoot, pyCheck, [dossiersPath, bpMatchesPath]).trim()) as {
+        readonly dossiers: number;
+        readonly matches: number;
+      };
+      assert.ok(out.dossiers >= 0 && out.matches >= 0);
+    }
   });
 });

@@ -386,6 +386,15 @@ export function buildMaamarBlueprintNodes(
       moveSpec: mv,
       ...(mv.resolves_step_id !== undefined ? { resolvesStepId: mv.resolves_step_id } : {}),
       ...(primaryKushya !== undefined ? { kushyaId: primaryKushya } : {}),
+      ...((mv.linked_parallel_ids?.length ?? 0) > 0
+        ? { linkedParallelCount: mv.linked_parallel_ids?.length ?? 0 }
+        : {}),
+      ...((mv.linked_citation_ids?.length ?? 0) > 0
+        ? { linkedCitationCount: mv.linked_citation_ids?.length ?? 0 }
+        : {}),
+      ...((mv.sugya_dossier_ids?.length ?? 0) > 0
+        ? { sugyaDossierCount: mv.sugya_dossier_ids?.length ?? 0 }
+        : {}),
     };
   });
 }
@@ -572,7 +581,7 @@ export function buildCompassQuadrants(
     compileGraphTopology({ nodes: [], edges: [] });
   const ego = buildCompassEgoGraph(compiled, maamar.maamar_id, {
     maamar,
-    maxPerQuadrant: 6,
+    maxPerQuadrant: 8,
   });
 
   const topRoots = ego.top.map((n) =>

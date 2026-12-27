@@ -70,6 +70,10 @@ import {
   computeNoteToNotePointers,
   isLiturgyCitation,
 } from "../../reader/engineAdapters.ts";
+import {
+  formatBiographicalBracket,
+  groupParallelsByStance,
+} from "../../lib/printParityTaxonomy.ts";
 import { getCitationSealStatus } from "../../utils/sealStatus.ts";
 import { ChainChips } from "../common/ChainChips.tsx";
 import { HighlightedExcerpt } from "../common/HighlightedExcerpt.tsx";
@@ -1712,6 +1716,22 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
                     diyukSpan={activeDiyukSpan}
                   />
                 </div>
+                {c.ellipsis_tail_he !== undefined && c.ellipsis_tail_he.trim() !== "" && (
+                  <div
+                    className="ellipsis-tail-spotlight"
+                    data-ellipsis-tail="1"
+                    dir={dir}
+                  >
+                    <bdi dir={dir}>
+                      <strong>
+                        {uiLang === "en"
+                          ? "Completed Omitted Tail («etc.»):"
+                          : "השלמת המשך הלשון («וכו׳»):"}
+                      </strong>
+                    </bdi>{" "}
+                    <span dir="rtl">…{c.ellipsis_tail_he}</span>
+                  </div>
+                )}
                 {longExcerpt && (
                   <button
                     type="button"
@@ -2053,52 +2073,74 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
               )}
 
               {activeCitTab === "parallels" &&
-                relatedParallels.map((p) => {
-                  const pRefUi = formatRefUi(p.sefaria_ref, p.display_ref_he);
-                  const slbl = streamLabelUi(uiLang, p.target_work);
-                  const href =
-                    currentMaamar !== null
-                      ? actions.buildMaamarUrl?.(currentMaamar.maamar_id, {
-                          seg: p.seg_index,
-                          parallel: p.parallel_id,
-                        }) ?? "#"
-                      : "#";
-                  return (
-                    <div key={p.parallel_id} className={styles["row"] ?? ""}>
-                      <div className={styles["rowHead"] ?? ""}>
-                        <a
-                          className={styles["rowLink"] ?? ""}
-                          href={href}
-                          dir="rtl"
-                          onClick={(e) => {
-                            if (isPlainLeftClick(e)) {
-                              pushNestedFromCard(entry, `par:${p.parallel_id}`);
-                            }
-                          }}
-                        >
-                          {pRefUi}
-                        </a>
-                        <span className={styles["rowMeta"] ?? ""}>{slbl}</span>
-                      </div>
-                      {(p.one_line_note_he ?? p.guiding_question_he ?? "") !== "" && (
-                        <div className={styles["rowNote"] ?? ""} dir="rtl">
-                          {p.one_line_note_he ?? p.guiding_question_he}
-                        </div>
-                      )}
-                      {(p.target_excerpt_he ?? "").trim() !== "" && (
-                        <details
-                          className={styles["detailsBlock"] ?? ""}
-                          onToggle={recomputePosition}
-                        >
-                          <summary>{dict.showExcerptLabel}</summary>
-                          <div className={styles["detailsExcerpt"] ?? ""} dir="rtl">
-                            {p.target_excerpt_he}
-                          </div>
-                        </details>
-                      )}
+                groupParallelsByStance(relatedParallels, uiLang).map((group) => (
+                  <div
+                    key={group.stance}
+                    className="slip-stance-group"
+                    data-slip-stance-group={group.stance}
+                  >
+                    <div className={`slip-stance-heading tone-${group.tone}`} dir={dir}>
+                      {group.label} ({String(group.items.length)})
                     </div>
-                  );
-                })}
+                    {group.items.map((p) => {
+                      const pRefUi = formatRefUi(p.sefaria_ref, p.display_ref_he);
+                      const slbl = streamLabelUi(uiLang, p.target_work);
+                      const isBio = p.target_work.reliability === "biographical_tradition";
+                      const href =
+                        currentMaamar !== null
+                          ? actions.buildMaamarUrl?.(currentMaamar.maamar_id, {
+                              seg: p.seg_index,
+                              parallel: p.parallel_id,
+                            }) ?? "#"
+                          : "#";
+                      const noteTxt = formatBiographicalBracket(
+                        p.one_line_note_he ?? p.guiding_question_he ?? "",
+                        isBio,
+                      );
+                      return (
+                        <div key={p.parallel_id} className={styles["row"] ?? ""}>
+                          <div className={styles["rowHead"] ?? ""}>
+                            <a
+                              className={styles["rowLink"] ?? ""}
+                              href={href}
+                              dir="rtl"
+                              onClick={(e) => {
+                                if (isPlainLeftClick(e)) {
+                                  pushNestedFromCard(entry, `par:${p.parallel_id}`);
+                                }
+                              }}
+                            >
+                              {pRefUi}
+                            </a>
+                            <span className={styles["rowMeta"] ?? ""}>{slbl}</span>
+                          </div>
+                          {noteTxt !== "" && (
+                            <div className={styles["rowNote"] ?? ""} dir="rtl">
+                              {noteTxt}
+                            </div>
+                          )}
+                          {(p.also_in_anthology?.length ?? 0) > 0 && (
+                            <div className="anthology-collapse-note" dir={dir}>
+                              <bdi dir={dir}>{uiLang === "en" ? "Also cited in:" : "נדפס גם ב:"}</bdi>{" "}
+                              <span dir="rtl">{(p.also_in_anthology ?? []).join(" · ")}</span>
+                            </div>
+                          )}
+                          {(p.target_excerpt_he ?? "").trim() !== "" && (
+                            <details
+                              className={styles["detailsBlock"] ?? ""}
+                              onToggle={recomputePosition}
+                            >
+                              <summary>{dict.showExcerptLabel}</summary>
+                              <div className={styles["detailsExcerpt"] ?? ""} dir="rtl">
+                                {formatBiographicalBracket(p.target_excerpt_he ?? "", isBio)}
+                              </div>
+                            </details>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                ))}
 
               {activeCitTab === "insefer" && (
                 <>
