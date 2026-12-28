@@ -1807,12 +1807,14 @@ def apply_phase2_blind_verdicts(
                 *,
                 out_path: Path | None = None,
                 citation_graph_path: Path | None = None,
+                themes_doc: Mapping[str, Any] | None = None,
             ) -> dict[str, Any]:
                 return bbmg.build_graph(
                     docs,
                     db_path=eff_sqlite,
                     out_path=out_path,
                     citation_graph_path=citation_graph_path,
+                    themes_doc=themes_doc,
                 )
 
             rebuild_and_commit_corpus_indexes(

@@ -20,7 +20,14 @@ import type {
 } from "../types/corpus.ts";
 
 function isHebrewMarkCode(code: number): boolean {
-  return code >= 0x0591 && code <= 0x05c7 && code !== 0x05be;
+  return (
+    code >= 0x0591 &&
+    code <= 0x05c7 &&
+    code !== 0x05be &&
+    code !== 0x05c0 &&
+    code !== 0x05c3 &&
+    code !== 0x05c6
+  );
 }
 
 const RAW_TO_POINTED_CACHE = new WeakMap<

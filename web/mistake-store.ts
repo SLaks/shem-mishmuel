@@ -230,9 +230,9 @@ function normalizeLocation(loc: unknown): MistakeLocation {
   };
 }
 
-const HEB_DIACRITICS_NO_MAQAF_RE = /[\u0591-\u05BD\u05BF-\u05C7]/;
+const HEB_DIACRITICS_NO_MAQAF_RE = /[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/;
 const WORD_CHAR_RE = /[\u05D0-\u05EAA-Za-z0-9]/;
-const SPACE_LIKE_RE = /[\s\u05BE\-\u2013\u2014]/;
+const SPACE_LIKE_RE = /[\s\u05BE\u05C0\u05C3\u05C6\-\u2013\u2014]/;
 
 function buildNormWithMap(text: string | null | undefined): { norm: string; map: number[] } {
   const src = text || "";

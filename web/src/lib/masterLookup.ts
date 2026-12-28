@@ -8,9 +8,9 @@
 
 import type { DynastyMasterNode, EraAndLineageDocument } from "./biureiMusagim.ts";
 
-const NIKUD_AND_CANTILLATION_RE = /[\u0591-\u05C7]/g;
+const NIKUD_AND_CANTILLATION_RE = /[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/g;
 const QUOTES_RE = /["״׳'`]+/g;
-const PUNCT_RE = /[.,;:()[\]{}/\\–—-]+/g;
+const PUNCT_RE = /[.,;:()[\]{}/\\–—\u05BE\u05C0\u05C3\u05C6-]+/g;
 
 export function normalizeHebrewLookupKey(raw: string): string {
   return raw

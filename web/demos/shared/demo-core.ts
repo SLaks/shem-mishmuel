@@ -155,8 +155,8 @@ export const DEMO_MAAMARIM: readonly DemoMaamarMeta[] = [
   },
 ];
 
-const NIKUD_RE = /[\u0591-\u05C7]/g;
-const NIKUD_CHAR_RE = /[\u0591-\u05C7]/;
+const NIKUD_RE = /[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/g;
+const NIKUD_CHAR_RE = /[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/;
 const HEBREW_LETTERS = "אבגדהוזחטיכלמנסעפצקרשת";
 const DEMO_SIGIL_BY_CIT = new WeakMap<DemoCitation, string>();
 
@@ -242,7 +242,12 @@ export function stripNikud(text: string | null | undefined): string {
 export function getSealStatus(cit: DemoCitation | null | undefined): SealStatus {
   if (!cit) return "unconfirmed";
   if (cit.source_text_available === false || !cit.canonical_excerpt_he) return "unavailable";
-  if (cit.verification?.status === "unconfirmed") return "unconfirmed";
+  if (
+    cit.verification?.status === "unconfirmed" ||
+    cit.verification?.status === "unconfirmed_marked_circle"
+  ) {
+    return "unconfirmed";
+  }
   if (cit.verification?.method === "deterministic_ngram") return "deterministic";
   return "blind";
 }

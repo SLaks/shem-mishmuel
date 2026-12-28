@@ -17,6 +17,7 @@ import re
 import sys
 from collections import Counter
 from pathlib import Path
+from collections.abc import Callable, Sequence
 from typing import Any, TypeGuard
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
@@ -35,6 +36,7 @@ from smlib.hebrew_text import DIACRITICS_RE, is_valid_unpointed_he, strip_diacri
 from smlib.io import ensure_utf8_stdio
 from smlib.schemas import (
     BlindCitationVerdict,
+    JsonObject,
     CorrespondenceBlindVerdict,
     CrossYearBlindVerdict,
     CueAuthorDecision,
@@ -85,7 +87,7 @@ def _is_int(val: Any) -> TypeGuard[int]:
     return isinstance(val, int) and not isinstance(val, bool)
 
 
-def _load_json_list(path: Path, wrapper_key: str | None = None) -> tuple[list[Any] | None, str | None]:
+def _load_json_list(path: Path, wrapper_key: str | None = None) -> tuple[list[object] | None, str | None]:
     if not path.exists():
         return None, f"File does not exist: {path}"
     try:
@@ -102,12 +104,12 @@ def _load_json_list(path: Path, wrapper_key: str | None = None) -> tuple[list[An
 
 def _check_id_parity(
     expected_ids: list[str],
-    out_items: list[Any],
-    id_getter: Any,
+    out_items: Sequence[object],
+    id_getter: Callable[[JsonObject], object],
     label: str,
     errors: list[str],
-) -> dict[str, dict[str, Any]]:
-    out_map: dict[str, dict[str, Any]] = {}
+) -> dict[str, JsonObject]:
+    out_map: dict[str, JsonObject] = {}
     for idx, item in enumerate(out_items):
         if not isinstance(item, dict):
             errors.append(f"[{label}#{idx}] Output element must be a JSON object, got {type(item).__name__}")
@@ -132,7 +134,7 @@ def _check_id_parity(
     return out_map
 
 
-def validate_split(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+def validate_split(in_items: Sequence[object], out_items: Sequence[object]) -> tuple[int, list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
     exp_by_k = {it["k"]: it for it in in_items if isinstance(it, dict) and it.get("k")}
@@ -203,7 +205,7 @@ def _has_forbidden_nikud_marks(pointed: str, base_he: str) -> str | None:
     return None
 
 
-def _reconstruct_option_c_seg_texts(seg_in: dict[str, Any]) -> tuple[list[str], int | None]:
+def _reconstruct_option_c_seg_texts(seg_in: JsonObject) -> tuple[list[str], int | None]:
     """Return `(candidate_raw_forms, token_count_if_toks)` for verbatim gloss checks."""
     if isinstance(seg_in.get("txt"), str):
         txt = seg_in["txt"]
@@ -230,7 +232,7 @@ def _reconstruct_option_c_seg_texts(seg_in: dict[str, Any]) -> tuple[list[str], 
     return [], None
 
 
-def validate_option_c(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+def validate_option_c(in_items: Sequence[object], out_items: Sequence[object]) -> tuple[int, list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
     exp_by_id = {it["id"]: it for it in in_items if isinstance(it, dict) and it.get("id")}
@@ -368,7 +370,7 @@ def validate_option_c(in_items: list[Any], out_items: list[Any]) -> tuple[int, l
         if not isinstance(segs_out, list):
             errors.append(f"[{mid}] Missing 'segs' list")
             continue
-        by_s: dict[int, dict[str, Any]] = {}
+        by_s: dict[int, JsonObject] = {}
         for x in segs_out:
             if not isinstance(x, dict):
                 errors.append(f"[{mid}] Each segment entry must be an object")
@@ -383,7 +385,7 @@ def validate_option_c(in_items: list[Any], out_items: list[Any]) -> tuple[int, l
                 continue
             by_s[s_key] = x
         seen_gl_keys: set[str] = set()
-        rt_cache_by_form: dict[str, list[dict[str, Any]]] = {}
+        rt_cache_by_form: dict[str, list[JsonObject]] = {}
 
         for seg_in in src.get("segs", []):
             s_i = int(seg_in["s"])
@@ -496,7 +498,7 @@ def validate_option_c(in_items: list[Any], out_items: list[Any]) -> tuple[int, l
     return len(exp_by_id), errors, warnings
 
 
-def validate_parallel(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+def validate_parallel(in_items: Sequence[object], out_items: Sequence[object]) -> tuple[int, list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
     exp_by_id = {it["id"]: it for it in in_items if isinstance(it, dict) and it.get("id")}
@@ -586,7 +588,9 @@ def validate_parallel(in_items: list[Any], out_items: list[Any]) -> tuple[int, l
     return len(exp_by_id), errors, warnings
 
 
-def validate_parallel_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+def validate_parallel_blind(
+    in_items: Sequence[object], out_items: Sequence[object]
+) -> tuple[int, list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
     exp_ids: list[str] = []
@@ -645,7 +649,7 @@ def validate_parallel_blind(in_items: list[Any], out_items: list[Any]) -> tuple[
     return len(exp_ids), errors, warnings
 
 
-def validate_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+def validate_blind(in_items: Sequence[object], out_items: Sequence[object]) -> tuple[int, list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
     exp_cls: dict[str, str] = {}
@@ -696,12 +700,12 @@ def validate_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int, list
     return len(exp_cls), errors, warnings
 
 
-def validate_vague_author(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+def validate_vague_author(in_items: Sequence[object], out_items: Sequence[object]) -> tuple[int, list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
     exp_by_id = {str(it["vague_id"]): it for it in in_items if isinstance(it, dict) and it.get("vague_id")}
 
-    expanded_out: list[dict[str, Any]] = []
+    expanded_out: list[JsonObject] = []
     for row in out_items:
         if not isinstance(row, dict):
             continue
@@ -767,7 +771,7 @@ def validate_vague_author(in_items: list[Any], out_items: list[Any]) -> tuple[in
     return len(exp_by_id), errors, warnings
 
 
-def validate_vague_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+def validate_vague_blind(in_items: Sequence[object], out_items: Sequence[object]) -> tuple[int, list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
     exp_ids = [str(it["blind_id"]) for it in in_items if isinstance(it, dict) and it.get("blind_id")]
@@ -787,7 +791,7 @@ def validate_vague_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int
     return len(exp_ids), errors, warnings
 
 
-def validate_cue_author(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+def validate_cue_author(in_items: Sequence[object], out_items: Sequence[object]) -> tuple[int, list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
     exp_by_id = {str(it["cue_id"]): it for it in in_items if isinstance(it, dict) and it.get("cue_id")}
@@ -824,7 +828,7 @@ def validate_cue_author(in_items: list[Any], out_items: list[Any]) -> tuple[int,
     return len(exp_by_id), errors, warnings
 
 
-def validate_cue_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+def validate_cue_blind(in_items: Sequence[object], out_items: Sequence[object]) -> tuple[int, list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
     exp_ids = [str(it["blind_id"]) for it in in_items if isinstance(it, dict) and it.get("blind_id")]
@@ -844,7 +848,9 @@ def validate_cue_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int, 
     return len(exp_ids), errors, warnings
 
 
-def validate_selfref_author(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+def validate_selfref_author(
+    in_items: Sequence[object], out_items: Sequence[object]
+) -> tuple[int, list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
     exp_by_id = {str(it["sref_id"]): it for it in in_items if isinstance(it, dict) and it.get("sref_id")}
@@ -871,7 +877,7 @@ def validate_selfref_author(in_items: list[Any], out_items: list[Any]) -> tuple[
     return len(exp_by_id), errors, warnings
 
 
-def validate_selfref_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+def validate_selfref_blind(in_items: Sequence[object], out_items: Sequence[object]) -> tuple[int, list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
     exp_ids = [str(it["blind_id"]) for it in in_items if isinstance(it, dict) and it.get("blind_id")]
@@ -893,7 +899,9 @@ def validate_selfref_blind(in_items: list[Any], out_items: list[Any]) -> tuple[i
     return len(exp_ids), errors, warnings
 
 
-def validate_nikud_homograph(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+def validate_nikud_homograph(
+    in_items: Sequence[object], out_items: Sequence[object]
+) -> tuple[int, list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
     exp_by_id = {str(it["item_id"]): it for it in in_items if isinstance(it, dict) and it.get("item_id")}
@@ -931,7 +939,7 @@ def validate_nikud_homograph(in_items: list[Any], out_items: list[Any]) -> tuple
     return len(exp_by_id), errors, warnings
 
 
-def validate_cbatch(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+def validate_cbatch(in_items: Sequence[object], out_items: Sequence[object]) -> tuple[int, list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
     exp_by_id = {str(it["id"]): it for it in in_items if isinstance(it, dict) and it.get("id")}
@@ -948,7 +956,7 @@ def validate_cbatch(in_items: list[Any], out_items: list[Any]) -> tuple[int, lis
         if not isinstance(raw_out_segs, list):
             errors.append(f"[{mid}] Missing 'segs' list")
             continue
-        out_segs: dict[int, dict[str, Any]] = {}
+        out_segs: dict[int, JsonObject] = {}
         for os_obj in raw_out_segs:
             if not isinstance(os_obj, dict) or not _is_int(os_obj.get("s")):
                 errors.append(f"[{mid}] Segment entry must be dict with int 's'")
@@ -999,7 +1007,7 @@ def validate_cbatch(in_items: list[Any], out_items: list[Any]) -> tuple[int, lis
     return len(exp_by_id), errors, warnings
 
 
-def validate_rtbatch(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+def validate_rtbatch(in_items: Sequence[object], out_items: Sequence[object]) -> tuple[int, list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
     corrupt_substrings = load_effective_pattern_tuple_from_disk("corrupt_rt_prefixes")
@@ -1037,7 +1045,7 @@ def validate_rtbatch(in_items: list[Any], out_items: list[Any]) -> tuple[int, li
     return len(exp_by_id), errors, warnings
 
 
-def validate_hyde_expand(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+def validate_hyde_expand(in_items: Sequence[object], out_items: Sequence[object]) -> tuple[int, list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
     exp_by_id = {str(it["uid"]): it for it in in_items if isinstance(it, dict) and it.get("uid")}
@@ -1064,7 +1072,9 @@ def validate_hyde_expand(in_items: list[Any], out_items: list[Any]) -> tuple[int
     return len(exp_by_id), errors, warnings
 
 
-def validate_unresolved_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+def validate_unresolved_blind(
+    in_items: Sequence[object], out_items: Sequence[object]
+) -> tuple[int, list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
     exp_ids: list[str] = []
@@ -1125,10 +1135,10 @@ def _has_double_vowel_mark(text: str) -> bool:
     return False
 
 
-def validate_typo_triage(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+def validate_typo_triage(in_items: Sequence[object], out_items: Sequence[object]) -> tuple[int, list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
-    exp_by_id: dict[str, dict[str, Any]] = {}
+    exp_by_id: dict[str, JsonObject] = {}
     for env in in_items:
         if not isinstance(env, dict):
             continue
@@ -1202,10 +1212,10 @@ def validate_typo_triage(in_items: list[Any], out_items: list[Any]) -> tuple[int
     return len(exp_by_id), errors, warnings
 
 
-def validate_typo_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+def validate_typo_blind(in_items: Sequence[object], out_items: Sequence[object]) -> tuple[int, list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
-    exp_by_id: dict[str, dict[str, Any]] = {}
+    exp_by_id: dict[str, JsonObject] = {}
     for env in in_items:
         if not isinstance(env, dict):
             continue
@@ -1262,7 +1272,7 @@ def validate_typo_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int,
     return len(exp_by_id), errors, warnings
 
 
-def validate_expounder_s1(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+def validate_expounder_s1(in_items: Sequence[object], out_items: Sequence[object]) -> tuple[int, list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
     exp_ids = [
@@ -1290,7 +1300,7 @@ def validate_expounder_s1(in_items: list[Any], out_items: list[Any]) -> tuple[in
     return len(exp_ids), errors, warnings
 
 
-def validate_expounder_s2(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+def validate_expounder_s2(in_items: Sequence[object], out_items: Sequence[object]) -> tuple[int, list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
     exp_ids = [
@@ -1324,15 +1334,15 @@ def validate_expounder_s2(in_items: list[Any], out_items: list[Any]) -> tuple[in
 
 
 def _validate_pydantic_blind_batch(
-    in_items: list[Any],
-    out_items: list[Any],
+    in_items: Sequence[object],
+    out_items: Sequence[object],
     model_cls: type[Any],
     label: str,
 ) -> tuple[int, list[str], list[str]]:
     errors: list[str] = []
     warnings: list[str] = []
     exp_ids = [str(it.get("blind_id") or "") for it in in_items if isinstance(it, dict) and it.get("blind_id")]
-    out_by_id: dict[str, dict[str, Any]] = {}
+    out_by_id: dict[str, JsonObject] = {}
     for row in out_items:
         if isinstance(row, dict):
             bid_val = str(row.get("blind_id") or row.get("bid") or "").strip()
@@ -1351,23 +1361,33 @@ def _validate_pydantic_blind_batch(
     return len(exp_ids), errors, warnings
 
 
-def validate_cross_year_blind(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+def validate_cross_year_blind(
+    in_items: Sequence[object], out_items: Sequence[object]
+) -> tuple[int, list[str], list[str]]:
     return _validate_pydantic_blind_batch(in_items, out_items, CrossYearBlindVerdict, "cross_year_blind")
 
 
-def validate_phase2_expounders2(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+def validate_phase2_expounders2(
+    in_items: Sequence[object], out_items: Sequence[object]
+) -> tuple[int, list[str], list[str]]:
     return _validate_pydantic_blind_batch(in_items, out_items, ExpounderV2BlindVerdict, "phase2_expounders2")
 
 
-def validate_phase2_girsa_diff(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+def validate_phase2_girsa_diff(
+    in_items: Sequence[object], out_items: Sequence[object]
+) -> tuple[int, list[str], list[str]]:
     return _validate_pydantic_blind_batch(in_items, out_items, GirsaVariantBlindVerdict, "phase2_girsa_diff")
 
 
-def validate_phase2_scite_allusions(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+def validate_phase2_scite_allusions(
+    in_items: Sequence[object], out_items: Sequence[object]
+) -> tuple[int, list[str], list[str]]:
     return _validate_pydantic_blind_batch(in_items, out_items, ImplicitAllusionBlindVerdict, "phase2_scite_allusions")
 
 
-def validate_phase2_correspondences(in_items: list[Any], out_items: list[Any]) -> tuple[int, list[str], list[str]]:
+def validate_phase2_correspondences(
+    in_items: Sequence[object], out_items: Sequence[object]
+) -> tuple[int, list[str], list[str]]:
     return _validate_pydantic_blind_batch(in_items, out_items, CorrespondenceBlindVerdict, "phase2_correspondences")
 
 

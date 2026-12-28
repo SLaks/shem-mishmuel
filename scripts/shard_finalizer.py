@@ -6,8 +6,13 @@ Consolidates the per-shard post-mutation finalization sequence shared by both
   1. Citation chains, anaphora context stitching, and verbal diyuk (`citation_chain_builder`).
   2. Editorial punctuation / sub-segment parity sync (`smlib.editorial_sync`).
   3. Inline citation span highlighting (`citation_highlighter`).
-  4. 8-dimension citation accuracy scoring (`smlib.citation_scorer`).
-  5. Source license & version metadata enrichment (`source_license_resolver`).
+  4. 8-dimension citation accuracy scoring (`smlib.citation_scorer`) & severe status-lattice downgrades.
+  5. Teacher-Student Structural CRF `blueprint_moves` (`smlib.structural_crf`).
+  6. Print-parity apparatus enrichment (`smlib.print_parity_apparatus`: idiom gloss promotion,
+     adjacent-verse ellipsis tails, intra-maamar knal self-refs, expounder stances, 3-axis
+     parallel taxonomy & subsumption, Band-2 biur notes, and apparatus-to-blueprint binding).
+  7. Two-tier `Makor` / `Remez` classification & inline authorial gloss splitting.
+  8. Source license & version metadata enrichment (`source_license_resolver`).
 
 Kept as a top-level script (outside `scripts/smlib/`) to preserve strict downward dependency
 direction inside `smlib`.
@@ -18,7 +23,7 @@ from __future__ import annotations
 from pathlib import Path
 import sqlite3
 import sys
-from typing import Any
+from typing import Any, TypedDict
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(SCRIPTS_DIR) not in sys.path:
@@ -27,6 +32,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 import citation_chain_builder as ccb
 import citation_expounder_pipeline as cep
 import citation_highlighter as ch
+from smlib.catalog import is_moed_section
 from smlib.citation_scorer import (
     SCORER_VERSION,
     CitationCorpusContext,
@@ -36,6 +42,14 @@ from smlib.citation_scorer import (
 from smlib.editorial_sync import sync_shard_editorial
 from smlib.hebrew_text import strip_raw_chunk_suffix
 from smlib.hybrid_witness import slice_quote_affine_smith_waterman
+from smlib.io import serialize_json_bytes
+from smlib.paths import LOCAL_DB_DIR
+from smlib.print_parity_apparatus import (
+    bind_apparatus_to_blueprint_moves,
+    build_adjacent_verse_lookup_for_docs,
+    enrich_shard_print_parity,
+    load_merged_curated_musagim_entries,
+)
 from smlib.structural_crf import annotate_shard_blueprint_moves
 import source_license_resolver as slr
 
@@ -46,6 +60,33 @@ _SEVERE_DOWNGRADE_FLAGS: frozenset[str] = frozenset(
         "SUPERCOMMENTARY_OVER_BASE",
     }
 )
+
+_MUSAGIM_CACHE: tuple[tuple[int, int], list[dict[str, object]]] | None = None
+
+
+class FinalizeShardResult(TypedDict):
+    chains_changed: bool
+    expounders_changed: bool
+    editorial_changed: bool
+    rescored: bool
+    licenses_changed: bool
+    changed: bool
+
+
+def _get_cached_musagim_entries() -> list[dict[str, object]]:
+    global _MUSAGIM_CACHE
+    target = LOCAL_DB_DIR / "biurei_musagim_curated.json"
+    try:
+        st = target.stat()
+        sig = (int(st.st_mtime_ns), int(st.st_size))
+    except OSError:
+        sig = (-1, -1)
+    cached = _MUSAGIM_CACHE
+    if cached is not None and cached[0] == sig:
+        return cached[1]
+    entries = load_merged_curated_musagim_entries(musagim_path=target, write_back=False)
+    _MUSAGIM_CACHE = (sig, entries)
+    return entries
 
 
 def enforce_severe_escalate_downgrades(
@@ -231,8 +272,8 @@ def finalize_shard(
     close_spans: bool = True,
     create_editorial_if_missing: bool = False,
     re_score: bool = False,
-) -> dict[str, bool]:
-    """Run deterministic chain/editorial/highlight/score/license finalization idempotently on one shard."""
+) -> FinalizeShardResult:
+    """Run deterministic chain/editorial/highlight/score/apparatus/CRF/license finalization idempotently."""
     ch_chain = ccb.process_shard_chains_and_diyuk(
         doc,
         sqlite_cur=sqlite_cur,
@@ -259,35 +300,56 @@ def finalize_shard(
         if sync_shard_editorial(doc, create_if_missing=create_editorial_if_missing):
             ch_ed = True
         ch.annotate_shard_citations(doc)
+
+    is_moed_sec = is_moed_section(str(doc.get("section_id") or ""))
+    ch_bp = annotate_shard_blueprint_moves(doc, is_moed=is_moed_sec)
+
+    pp_before_bytes = serialize_json_bytes(doc)
+    adj_verses = build_adjacent_verse_lookup_for_docs(sqlite_cur, (doc,))
+    pp_audits: list[dict[str, object]] = []
+    existing_aids = set(audits_by_id.keys())
+    pp_stats = enrich_shard_print_parity(
+        doc,
+        adjacent_verse_lookup=adj_verses,
+        musagim_entries=_get_cached_musagim_entries(),
+        audits_list=pp_audits,
+        existing_audit_ids=existing_aids,
+    )
+    for new_aud in pp_audits:
+        aid_new = str(new_aud.get("audit_id") or "")
+        if aid_new:
+            audits_by_id[aid_new] = new_aud
+    ch_pp = serialize_json_bytes(doc) != pp_before_bytes
+    ch_pp_cit = int(pp_stats.get("idiom_citations_added", 0)) > 0
+    ch_pp_sref = int(pp_stats.get("knal_selfrefs_added", 0)) > 0
+
     ch_tier, ch_split = assign_two_tier_makor_remez(doc)
-    if ch_split:
+    if ch_split or ch_pp_cit or ch_pp_sref:
         if sync_shard_editorial(doc, create_if_missing=create_editorial_if_missing):
             ch_ed = True
         ch.annotate_shard_citations(doc)
-    sec_slug = str(doc.get("section_id") or "")
-    is_moed_sec = sec_slug in {
-        "chanukah",
-        "purim",
-        "pesach",
-        "shavuot",
-        "rosh-hashanah",
-        "erev-rosh-hashanah",
-        "shabbat-shuvah",
-        "yom-kippur",
-        "sukkot",
-        "shabbat-chol-hamoed-sukkot",
-        "hoshana-rabbah",
-        "shemini-atzeret",
-    }
-    ch_bp = annotate_shard_blueprint_moves(doc, is_moed=is_moed_sec)
+        if annotate_shard_blueprint_moves(doc, is_moed=is_moed_sec):
+            ch_bp = True
+        bind_apparatus_to_blueprint_moves(doc)
+
     ch_lic = slr.enrich_shard_licenses(doc, lic_resolver)
     return {
-        "chains_changed": bool(ch_chain or ch_cw or ch_down or ch_split),
+        "chains_changed": bool(ch_chain or ch_cw or ch_down or ch_split or ch_pp_cit),
         "expounders_changed": bool(ch_exp),
-        "editorial_changed": bool(ch_ed or ch_typg or ch_bp),
+        "editorial_changed": bool(ch_ed or ch_typg or ch_bp or (ch_pp and not ch_pp_cit)),
         "rescored": did_score,
         "licenses_changed": bool(ch_lic),
         "changed": bool(
-            ch_chain or ch_cw or ch_typg or ch_down or ch_exp or ch_ed or did_score or ch_lic or ch_tier or ch_bp
+            ch_chain
+            or ch_cw
+            or ch_typg
+            or ch_down
+            or ch_exp
+            or ch_ed
+            or did_score
+            or ch_lic
+            or ch_tier
+            or ch_bp
+            or ch_pp
         ),
     }

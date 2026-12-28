@@ -47,23 +47,78 @@ def _extract_ts_interface_fields(ts_text: str, interface_name: str) -> set[str]:
     return set(re.findall(r"^\s*(?:readonly\s+)?([A-Za-z_][A-Za-z0-9_]*)\??:", body, re.MULTILINE))
 
 
+BIUREI_MUSAGIM_TS_PATH = REPO_ROOT / "web" / "src" / "lib" / "biureiMusagim.ts"
+
+ALL_21_ROOT_SCHEMA_TO_TS: dict[str, tuple[Path, str]] = {
+    "biurei-musagim.schema.json": (BIUREI_MUSAGIM_TS_PATH, "BiureiMusagimDocument"),
+    "blueprint-matches.schema.json": (CORPUS_TS_PATH, "BlueprintMatchesDocument"),
+    "collective-motifs.schema.json": (CORPUS_TS_PATH, "CollectiveMotifsDocument"),
+    "concordance-terms.schema.json": (CORPUS_TS_PATH, "ConcordanceTermsDocument"),
+    "cross-year-matrix.schema.json": (CORPUS_TS_PATH, "CrossYearMatrixDocument"),
+    "era-and-lineage.schema.json": (BIUREI_MUSAGIM_TS_PATH, "EraAndLineageDocument"),
+    "gold-overrides.schema.json": (CORPUS_TS_PATH, "GoldOverridesDocument"),
+    "graph-details-shard.schema.json": (CORPUS_TS_PATH, "GraphDetailsShardDocument"),
+    "graph-topology.schema.json": (CORPUS_TS_PATH, "GraphTopologyDocument"),
+    "graph.schema.json": (CORPUS_TS_PATH, "GraphDocument"),
+    "kushya-index.schema.json": (CORPUS_TS_PATH, "KushyaIndexDocument"),
+    "maamar.schema.json": (CORPUS_TS_PATH, "Maamar"),
+    "manifest.schema.json": (CORPUS_TS_PATH, "Manifest"),
+    "source-index.schema.json": (CORPUS_TS_PATH, "SourcesDocument"),
+    "sources-manifest.schema.json": (CORPUS_TS_PATH, "SourcesManifestDocument"),
+    "sugya-dossiers.schema.json": (CORPUS_TS_PATH, "SugyaDossiersDocument"),
+    "themes.schema.json": (CORPUS_TS_PATH, "ThemesDocument"),
+    "toc.schema.json": (CORPUS_TS_PATH, "TocDocument"),
+    "topic-index.schema.json": (CORPUS_TS_PATH, "TopicsDocument"),
+    "unresolved-sources.schema.json": (CORPUS_TS_PATH, "UnresolvedSourcesDocument"),
+    "verification-audit.schema.json": (CORPUS_TS_PATH, "VerificationAuditDocument"),
+}
+
+
 class TestSchemaTypeScriptParity(unittest.TestCase):
-    def test_maamar_schema_defs_present_in_corpus_ts(self) -> None:
+    def test_all_21_json_schemas_and_maamar_defs_present_in_typescript(self) -> None:
+        schema_files = sorted((REPO_ROOT / "schema").glob("*.schema.json"))
+        self.assertEqual(len(schema_files), 21)
+        self.assertEqual(
+            {p.name for p in schema_files},
+            set(ALL_21_ROOT_SCHEMA_TO_TS.keys()),
+        )
+
+        ts_cache: dict[Path, str] = {}
+        for schema_path in schema_files:
+            schema_doc = json.loads(schema_path.read_text(encoding="utf-8"))
+            ts_path, iface_name = ALL_21_ROOT_SCHEMA_TO_TS[schema_path.name]
+            ts_src = ts_cache.setdefault(ts_path, ts_path.read_text(encoding="utf-8"))
+            root_props = set((schema_doc.get("properties") or {}).keys())
+            ts_fields = _extract_ts_interface_fields(ts_src, iface_name)
+            missing_root = sorted(root_props - ts_fields)
+            self.assertEqual(
+                missing_root,
+                [],
+                f"schema/{schema_path.name} root properties missing from TS {iface_name}: {missing_root}",
+            )
+
         schema = json.loads(MAAMAR_SCHEMA_PATH.read_text(encoding="utf-8"))
         defs = schema.get("$defs") or {}
-        ts_text = CORPUS_TS_PATH.read_text(encoding="utf-8")
+        ts_text = ts_cache[CORPUS_TS_PATH]
 
         mapping: tuple[tuple[str, str], ...] = (
-            ("CitationChainNode", "CitationChainNode"),
+            ("BlueprintWordSpan", "BlueprintWordSpan"),
+            ("BlueprintMove", "BlueprintMove"),
+            ("MaamarSegment", "Segment"),
+            ("CitationEntry", "Citation"),
             ("CollectiveWitnessSummary", "CollectiveMotifWitness"),
+            ("CorrespondencePair", "CorrespondencePair"),
             ("CorrespondenceCard", "CorrespondenceItem"),
-            ("ExpoundingSource", "ExpoundingSource"),
-            ("QuotedInWitness", "QuotedInWitness"),
-            ("TypoNote", "TypoCorrectionSpan"),
+            ("TextTypoNote", "TypoCorrectionSpan"),
+            ("CitationChainNode", "CitationChainNode"),
+            ("ParallelFootnote", "Parallel"),
+            ("SelfCrossRef", "SelfRef"),
+            ("SegmentBiurNote", "SegmentBiurNote"),
+            ("CompositeSugyaStep", "CompositeSugyaStep"),
+            ("CompositeSugyaThread", "CompositeSugyaThread"),
         )
         for schema_def, ts_iface in mapping:
-            if schema_def not in defs:
-                continue
+            self.assertIn(schema_def, defs)
             schema_props = set((defs[schema_def].get("properties") or {}).keys())
             ts_fields = _extract_ts_interface_fields(ts_text, ts_iface)
             missing_in_ts = sorted(schema_props - ts_fields)

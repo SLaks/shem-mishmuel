@@ -24,7 +24,7 @@ export {
   type CitationAvailabilityFields,
 };
 
-const HEBREW_DIACRITICS_RE = /[\u0591-\u05BD\u05BF-\u05C7]/g;
+const HEBREW_DIACRITICS_RE = /[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/g;
 
 /** Strip Hebrew cantillation marks and nikud while preserving maqaf (`U+05BE`). */
 export function stripNikudStr(str: string | null | undefined): string {
@@ -41,7 +41,7 @@ export function cssEscapeId(id: string): string {
   return id.replace(/["\\]/g, "\\$&");
 }
 
-const COMBINING_HEBREW_MARK_RE = /[\u0591-\u05BD\u05BF-\u05C7]/;
+const COMBINING_HEBREW_MARK_RE = /[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/;
 
 const FORBIDDEN_SEFARIA_URLS: ReadonlySet<string> = new Set([
   "https://www.sefaria.org/texts",

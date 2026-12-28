@@ -25,7 +25,10 @@ __all__ = [
     "MOVABLE_SAME_YEAR_NEIGHBORS",
     "VIRTUAL_SLICES",
     "VOLUME_META",
+    "MOED_SECTION_IDS",
     "SECTION_META_BY_ID",
+    "SECTION_HOME_ENTITIES",
+    "SECTION_BOUND_TOKENS",
     "SECTION_OPENING_ANCHOR_DEFAULTS",
     "CANONICAL_BOOK_ORDER",
     "SORTED_BOOK_PREFIXES",
@@ -43,6 +46,7 @@ __all__ = [
     "CHASSIDIC_MAHARAL_CATALOG",
     "TOPIC_STOP_PREFIXES",
     "CANONICAL_CONCEPT_ROOTS",
+    "is_moed_section",
     "section_title_he",
     "default_opening_anchor_for_section",
     "build_special_occasions_index",
@@ -376,6 +380,92 @@ SECTION_META_BY_ID: dict[str, dict[str, Any]] = {
         "aliases": list(aliases),
     }
     for sef_key, (sec_id, vol_id, stype, ord_v, title_he, aliases) in NODE_CATALOG.items()
+}
+
+MOED_SECTION_IDS: frozenset[str] = frozenset(
+    sec_id
+    for _sef_key, (sec_id, vol_id, stype, _ord_v, _title_he, _aliases) in NODE_CATALOG.items()
+    if vol_id == "moadim" or stype in ("chag", "shabbos_meyuchad")
+)
+
+
+def is_moed_section(section_id: str) -> bool:
+    """Return True iff `section_id` is one of the 12 canonical Moadim sections in `NODE_CATALOG`."""
+    norm = (section_id or "").strip().lower().replace("_", "-")
+    return norm in MOED_SECTION_IDS
+
+
+# 68-section home typological entity priors so `mask_typological_entities_and_blend` treats in-parashah
+# protagonists as narrative-anchored across all 6 volumes rather than only 4 Bereishis parshiyos.
+SECTION_HOME_ENTITIES: dict[str, frozenset[str]] = {
+    "lech-lecha": frozenset({"ציון"}),
+    "vayera": frozenset({"ציון"}),
+    "toldos": frozenset({"יעקב", "עשו"}),
+    "vayetzei": frozenset({"יעקב"}),
+    "vayishlach": frozenset({"יעקב", "עשו", "שכם"}),
+    "vayeshev": frozenset({"יוסף", "יהודה", "יעקב", "שכם"}),
+    "miketz": frozenset({"יוסף", "פרעה", "מצרים"}),
+    "vayigash": frozenset({"יוסף", "יהודה", "יעקב", "מצרים"}),
+    "vayechi": frozenset({"יעקב", "יוסף", "יהודה", "מצרים"}),
+    "shemos": frozenset({"משה", "אהרן", "פרעה", "מצרים"}),
+    "vaera": frozenset({"משה", "אהרן", "פרעה", "מצרים"}),
+    "bo": frozenset({"משה", "אהרן", "פרעה", "מצרים"}),
+    "beshalach": frozenset({"משה", "פרעה", "מצרים"}),
+    "yisro": frozenset({"משה", "אהרן", "מצרים"}),
+    "terumah": frozenset({"משה", "אהרן"}),
+    "tetzaveh": frozenset({"משה", "אהרן"}),
+    "ki-sisa": frozenset({"משה", "אהרן"}),
+    "vayakhel": frozenset({"משה", "אהרן"}),
+    "pekudei": frozenset({"משה", "אהרן"}),
+    "vayikra": frozenset({"משה", "אהרן"}),
+    "tzav": frozenset({"משה", "אהרן"}),
+    "shemini": frozenset({"משה", "אהרן"}),
+    "acharei-mos": frozenset({"משה", "אהרן"}),
+    "emor": frozenset({"משה", "אהרן"}),
+    "bamidbar": frozenset({"משה", "אהרן"}),
+    "behaalotecha": frozenset({"משה", "אהרן"}),
+    "shelach": frozenset({"משה", "אהרן"}),
+    "korach": frozenset({"משה", "אהרן"}),
+    "chukas": frozenset({"משה", "אהרן"}),
+    "balak": frozenset({"משה"}),
+    "pinchas": frozenset({"משה", "אהרן"}),
+    "devarim": frozenset({"משה", "ציון"}),
+    "vaeschanan": frozenset({"משה", "ציון"}),
+    "pesach": frozenset({"משה", "אהרן", "פרעה", "מצרים"}),
+    "yom-kippur": frozenset({"אהרן"}),
+    "chanukah": frozenset({"אהרן", "ציון"}),
+}
+
+_EXTRA_SECTION_BOUND_TOKENS: dict[str, tuple[str, ...]] = {
+    "erev-rosh-hashanah": ("ערב ראש השנה", "זכור ברית"),
+    "rosh-hashanah": ("ראש השנה", "תקיעת שופר", "מלכויות"),
+    "shabbat-shuvah": ("שבת שובה", "שבת תשובה"),
+    "yom-kippur": ("יום הכיפורים", "יום כיפורים", "סדר העבודה"),
+    "sukkot": ("חג הסוכות", "סוכות", "ארבעת המינים"),
+    "shabbat-chol-hamoed-sukkot": ("חול המועד סוכות",),
+    "hoshana-rabbah": ("הושענא רבה",),
+    "shemini-atzeret": ("שמיני עצרת", "שמחת תורה"),
+    "chanukah": ("חנוכה", "נר חנוכה", "יוונים", "חשמונאים", "מתתיהו"),
+    "purim": ("פורים", "מגילת אסתר", "המן", "מרדכי ואסתר"),
+    "pesach": ("פסח", "ליל הסדר", "יציאת מצרים", "מצה ומרור"),
+    "shavuot": ("חג השבועות", "שבועות", "מתן תורה"),
+    "vayeshev": ("מכירת יוסף", "ראובן", "תמר"),
+    "miketz": ("חלומות פרעה", "שנות הרעב"),
+    "vayigash": ("ויגש אליו יהודה",),
+    "vayechi": ("ברכת יעקב",),
+    "vaeschanan": ("ואתחנן אל ה'",),
+}
+
+SECTION_BOUND_TOKENS: dict[str, tuple[str, ...]] = {
+    sec_id: tuple(
+        dict.fromkeys(
+            [
+                *_EXTRA_SECTION_BOUND_TOKENS.get(sec_id, ()),
+                *(al for al in meta["aliases"] if any("א" <= ch <= "ת" for ch in al) and len(al) >= 3),
+            ]
+        )
+    )
+    for sec_id, meta in SECTION_META_BY_ID.items()
 }
 
 # Canonical opening anchor fallback `(sefaria_ref, display_ref_he)` for EVERY section in `NODE_CATALOG`

@@ -16,19 +16,20 @@ import argparse
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from functools import cache
 import json
 from pathlib import Path
 import re
 import shutil
 import sys
 import time
-from typing import Any
+from typing import Any, TypeVar
 
 if __package__ in (None, ""):
     _SCRIPTS_DIR = Path(__file__).resolve().parents[1]
     if str(_SCRIPTS_DIR) not in sys.path:
         sys.path.insert(0, str(_SCRIPTS_DIR))
-    from collections.abc import Collection, Mapping, Sequence
+    from collections.abc import Callable, Collection, Mapping, Sequence
     from smlib.blind import coerce_verdict
     from pydantic import ValidationError
     from smlib.hebrew_norm import (
@@ -67,7 +68,7 @@ if __package__ in (None, ""):
         ZoneCompatibilityOutcome,
     )
 else:
-    from collections.abc import Collection, Mapping, Sequence
+    from collections.abc import Callable, Collection, Mapping, Sequence
     from pydantic import ValidationError
     from .blind import coerce_verdict
     from .hebrew_norm import (
@@ -488,21 +489,107 @@ def _parse_hebrew_numeral_words(e_words_unfolded: Sequence[str], e_words_folded:
     return total if total > 0 else None
 
 
-def _is_subseq_with_skips(needle: str, haystack: str, max_skips: int = 0) -> bool:
-    """Return True if `needle` appears in order in `haystack` skipping at most `max_skips` chars."""
-    if not needle:
+_T = TypeVar("_T")
+
+_RT_INTERNAL_CONNECTORS: frozenset[str] = frozenset(
+    {"ו", "של", "על", "אל", "מן", "בן", "בר", "אבן", "הרב", "רבי", "רבינו", "מורנו", "לחיי", "העולם", "הבא"}
+)
+
+
+def _word_prefix_align_rt(
+    av: str,
+    ew: list[str],
+    *,
+    max_skips: int,
+    allow_single_word: bool,
+    from_paren: bool,
+) -> bool:
+    """Dynamic-programming word-prefix alignment for Rashei Tevos anti-poisoning.
+
+    Each word in `ew` contributes a contiguous leading prefix (`1..6` letters, optionally after a
+    grammatical proclitic) rather than arbitrary mid-word letters, blocking misaligned witness
+    phrases (`כמ"ש -> מעט כפשוטו לעת`, `א"ר -> אמר לו`, `ע"ה -> ועבודה זרה`, `בא"י -> אמר ליה`).
+    """
+    m = len(av)
+    n = len(ew)
+    if m == 0 or n == 0:
         return False
-    pos = 0
-    skips = 0
-    for ch in needle:
-        idx = haystack.find(ch, pos)
-        if idx == -1:
-            skips += 1
-            if skips > max_skips:
+    if n == 1:
+        if not allow_single_word:
+            return False
+        w0 = ew[0]
+        return len(w0) > m and w0.startswith(av)
+
+    word_cands: list[set[str]] = []
+    for w_idx, w in enumerate(ew):
+        cands: set[str] = set()
+        stems = [w]
+        if len(w) >= 2:
+            if w_idx == 0:
+                if w[0] in ("ו", "ה") or w[0] == w[1]:
+                    stems.append(w[1:])
+            else:
+                if is_valid_proclitic_prefix(w[0]) or w[0] == w[1]:
+                    stems.append(w[1:])
+                if len(w) >= 3 and is_valid_proclitic_prefix(w[:2]):
+                    stems.append(w[2:])
+        for st in stems:
+            for k in range(1, min(6, len(st)) + 1):
+                cands.add(st[:k])
+        word_cands.append(cands)
+
+    @cache
+    def dp(i: int, j: int, skips: int, matched_words: int, skipped_words: int) -> bool:
+        if i == m:
+            if j < n:
+                rem = ew[j:]
+                if len(rem) > 1:
+                    return False
+                if from_paren:
+                    if not (m >= 3 and n >= 3 and len(rem[0]) >= 4):
+                        return False
+                elif not (m >= 3 and rem[0].startswith("מ") and len(rem[0]) >= 4):
+                    return False
+            if matched_words == 0 or (
+                m >= 2
+                and matched_words < 2
+                and not (allow_single_word and matched_words == 1 and len(ew[0]) > m and ew[0].startswith(av))
+            ):
                 return False
-            continue
-        pos = idx + 1
-    return True
+            return skipped_words <= max(1, m - 2)
+        if j == n:
+            if skips + (m - i) <= max_skips and matched_words >= 2:
+                return not (i < m and m <= 4)
+            return False
+
+        cands = word_cands[j]
+        max_k = min(6, m - i)
+        for k in range(1, max_k + 1):
+            seg = av[i : i + k]
+            if seg in cands and dp(i + k, j + 1, skips, matched_words + 1, skipped_words):
+                return True
+            if (
+                i == 0
+                and k == 1
+                and ((seg == "א" and "ה" in cands) or (seg == "ה" and "א" in cands))
+                and dp(1, j + 1, skips, matched_words + 1, skipped_words)
+            ):
+                return True
+
+        if (
+            j < n - 1
+            and skipped_words + 1 <= max(1, m - 2)
+            and (ew[j] in _RT_INTERNAL_CONNECTORS or len(ew[j]) <= 3)
+            and dp(i, j + 1, skips, matched_words, skipped_words + 1)
+        ):
+            return True
+
+        if skips < max_skips and 0 < i < m - 1 and dp(i + 1, j, skips + 1, matched_words, skipped_words):
+            return True
+
+        return False
+
+    return dp(0, 0, 0, 0, 0)
 
 
 def is_plausible_rt_expansion(
@@ -512,16 +599,15 @@ def is_plausible_rt_expansion(
     learning_path: Path | None = None,
     active_rt_idioms: frozenset[str] | None = None,
 ) -> bool:
-    """Reject clearly poisoned Rashei Tevos expansions (wrong acronym initials or unrelated phrases).
+    """Reject clearly poisoned Rashei Tevos expansions using word-prefix DP alignment.
 
     Allows:
+      - Classical Rabbinic RT idioms (`classical_rt_idioms` overlay, including proclitic prefixes)
       - Hebrew numeral / gematria expansions whose parsed value matches the abbreviation gematria
-        (e.g. `כ"ה` -> `עשרים וחמשה`, `ופ"ו` -> `ושמונים ושישה`, rejecting `כמ"ש` -> `אחת עשרה`)
-      - Explicit print-typo or self-cited glosses (`(abbr)` or `דפוס: abbr`)
-      - Honorific/gloss lead-in (`שם ...`, e.g. `אד'` -> `שם אדני`)
-      - Acronym letters appearing in order across `expanded_he` with plausible leading letter
-        (never collapsing 2-letter acronyms to 1 letter via proclitic stripping or dedup;
-        tolerating 1 skipped internal letter only on 4+ letter acronyms like `יצה"ט` or `זלללה"ה`).
+      - Explicit print-typo or self-cited glosses (`(abbr)` or `דפוס: abbr` / proclitic `דפוס: stem`)
+      - Honorific/gloss lead-in (`שם ...`, e.g. `אד'` -> `שם אדני`) and parenthetical author expansions
+      - Word-prefix dynamic-programming alignment across `expanded_he` words (blocking mid-word
+        accidental subsequence matches, unexpanded identities, and mismatched 3-letter proclitics).
     """
     a_raw = strip_diacritics(abbr or "").strip()
     e_raw = strip_diacritics(expanded_he or "").strip()
@@ -533,8 +619,10 @@ def is_plausible_rt_expansion(
     e_ints = {int(tok) for tok in re.findall(r"\d+", e_raw)}
     if not a_cons or (not e_words and not e_ints):
         return False
-    # Classical idiom allowlist (`<abbr>=><expanded_he>`, quote-normalized, overlaying pattern_registry)
-    pair_key = f"{norm_quotes(a_raw)}=>{norm_quotes(e_raw)}"
+
+    a_nq = norm_quotes(a_raw)
+    e_nq = norm_quotes(e_raw)
+    pair_key = f"{a_nq}=>{e_nq}"
     if active_rt_idioms is not None:
         eff_idioms = active_rt_idioms
     else:
@@ -543,20 +631,26 @@ def is_plausible_rt_expansion(
         eff_idioms = load_effective_pattern_set_from_disk("classical_rt_idioms", learning_path=learning_path)
     if pair_key in eff_idioms:
         return True
-    a_nq = norm_quotes(a_raw)
-    e_nq = norm_quotes(e_raw)
     for k_pref in (1, 2):
         if (
             len(a_nq) > k_pref + 2
             and len(e_nq) > k_pref + 2
             and a_nq[:k_pref] == e_nq[:k_pref]
             and is_valid_proclitic_prefix(a_nq[:k_pref])
-            and f"{a_nq[k_pref:]}=>{e_nq[k_pref:]}" in eff_idioms
+            and (f"{a_nq[k_pref:]}=>{e_nq[k_pref:]}" in eff_idioms or f"{a_nq[k_pref:]}=>{e_nq}" in eff_idioms)
         ):
             return True
-    # Explicit print-typo annotations; bare `(abbr)` requires exact anagram of expansion word initials
-    if f"דפוס: {a_raw}" in e_raw or f"בכתיב: {a_raw}" in e_raw:
+
+    if f"דפוס: {a_nq}" in e_nq or f"בכתיב: {a_nq}" in e_nq:
         return True
+    for k_pref in (1, 2):
+        if (
+            len(a_nq) > k_pref + 2
+            and e_nq.startswith(a_nq[:k_pref])
+            and is_valid_proclitic_prefix(a_nq[:k_pref])
+            and (f"דפוס: {a_nq[k_pref:]}" in e_nq or f"בכתיב: {a_nq[k_pref:]}" in e_nq)
+        ):
+            return True
     if f"({a_raw})" in e_raw and len(e_words) <= len(a_cons) <= len(e_words) + 1:
         init_pool = Counter(w[0] for w in e_words)
         for w in e_words:
@@ -564,7 +658,7 @@ def is_plausible_rt_expansion(
                 init_pool[w[1]] += 1
         if all(init_pool[ch] >= cnt for ch, cnt in Counter(a_cons).items()):
             return True
-    # Pure digit expansion or canonical gematria-matched Hebrew numeral words
+
     num_val = _parse_hebrew_numeral_words(e_words_unfolded, e_words)
     if num_val is not None or e_ints:
         a_gem_cands: set[int] = set()
@@ -581,7 +675,6 @@ def is_plausible_rt_expansion(
                 a_gem_cands.add(g_strip2_canon)
         if num_val is not None:
             return num_val in a_gem_cands
-        # Whole-token integer match using canonical gematria only (rejects `וכמ"ש -> שקר 360`, `כ"ה -> דף 15`)
         canon_cands: set[int] = set()
         gc_full = parse_canonical_hebrew_gematria(a_raw)
         if gc_full is not None and gc_full > 0:
@@ -592,30 +685,49 @@ def is_plausible_rt_expansion(
                 canon_cands.add(gc_strip)
         if e_ints & canon_cands:
             return True
-    e_word_lists = [e_words]
-    if len(e_words) >= 2 and e_words_unfolded[0] == "שם":
-        e_word_lists.append(e_words[1:])
+
+    is_geresh_trunc = '"' not in a_nq and a_nq.endswith("'")
     a_vars = [a_cons]
-    if len(a_cons) >= 3 and is_valid_proclitic_prefix(a_cons[0]):
+    if is_valid_proclitic_prefix(a_cons[0]) and (
+        len(a_cons) >= 4 or (len(a_cons) == 3 and bool(e_words) and e_words[0].startswith(a_cons[0]))
+    ):
         a_vars.append(a_cons[1:])
-    # Collapse consecutive duplicate consonants only for 5+ letter emphatic honorifics (`זלללה"ה`)
     if len(a_cons) >= 5:
         a_dedup = re.sub(r"(.)\1+", r"\1", a_cons)
         if a_dedup != a_cons:
             a_vars.append(a_dedup)
-    for ew in e_word_lists:
-        e_joined = "".join(ew)
-        e_w0 = ew[0]
-        e_starts = {e_w0[0]}
-        if len(e_w0) >= 2 and is_valid_proclitic_prefix(e_w0[0]):
-            e_starts.add(e_w0[1])
-        if len(ew) >= 2 and len(e_w0) == 1 and is_valid_proclitic_prefix(e_w0):
-            e_starts.add(ew[1][0])
-        for av in a_vars:
-            a0 = av[0]
-            if a0 not in e_starts and not (a0 == "א" and "ה" in e_starts) and not (a0 == "ה" and "א" in e_starts):
-                continue
-            if _is_subseq_with_skips(av, e_joined, max_skips=1 if len(av) >= 4 else 0):
+
+    e_word_lists: list[tuple[list[str], list[str], bool]] = [(e_words, a_vars, False)]
+    if len(e_words) >= 2 and e_words_unfolded[0] == "שם":
+        e_word_lists.append((e_words[1:], a_vars, False))
+
+    for pm in re.finditer(r"\(([^)]+)\)", e_raw):
+        inner = pm.group(1).strip()
+        if "דפוס" in inner or "בכתיב" in inner:
+            continue
+        p_words = [_HEB_LETTERS_ONLY_RE.sub("", w).translate(_FINAL_FOLD_TRANS) for w in inner.split()]
+        p_words = [w for w in p_words if w]
+        if len(p_words) >= 2:
+            p_avars = list(a_vars)
+            if e_words and a_cons[0] == e_words[0][0]:
+                p_avars.extend(
+                    a_cons[k_strip:]
+                    for k_strip in (1, 2, 3)
+                    if len(a_cons) - k_strip >= 3 and is_valid_proclitic_prefix(a_cons[:k_strip])
+                )
+            elif a_cons.startswith("ה") and len(a_cons) >= 4:
+                p_avars.append(a_cons[1:])
+            e_word_lists.append((p_words, p_avars, True))
+
+    for ew, av_list, from_paren in e_word_lists:
+        for av in av_list:
+            if _word_prefix_align_rt(
+                av,
+                ew,
+                max_skips=1 if len(av) >= 4 else 0,
+                allow_single_word=is_geresh_trunc,
+                from_paren=from_paren,
+            ):
                 return True
     return False
 
@@ -853,7 +965,7 @@ class AdaptiveLearningStore:
             return atomic_write_json(self.path, self.doc, indent=None)
 
     @classmethod
-    def locked_update(cls, path: Path | str | None, updater: Any) -> Any:
+    def locked_update(cls, path: Path | str | None, updater: Callable[[AdaptiveLearningStore], _T]) -> _T:
         """Hold the file lock across `load -> updater(store) -> atomic write` so concurrent writers never clobber updates."""
         target = Path(path) if path is not None else DEFAULT_LEARNING_PATH
         with file_lock(target):
@@ -996,17 +1108,34 @@ class AdaptiveLearningStore:
         example: str = "",
         payload: dict[str, Any] | None = None,
     ) -> tuple[str, str]:
-        """Record an empirical corpus observation into the `empirical_learners` pipeline."""
-        return self.record_observation(
+        """Record a run-idempotent empirical corpus observation into the `empirical_learners` pipeline."""
+        norm_key = str(key or "").strip()
+        if not norm_key:
+            return "observing", "observing"
+        if list_name == "contextual_rt_expansions" and outcome == "accept" and isinstance(payload, Mapping):
+            p_abbr = str(payload.get("abbr") or "")
+            p_exp = str(payload.get("expanded_he") or "")
+            if not is_plausible_rt_expansion(p_abbr, p_exp, learning_path=self.path):
+                return "observing", "observing"
+        emp_run_token = f"{list_name}::{norm_key}::{source_id}::{run_id}" if run_id else ""
+        if emp_run_token and self.has_applied_run("empirical_learners", emp_run_token):
+            bucket = self.doc.get("pipelines", {}).get("empirical_learners", {}).get(list_name, {})
+            ent = bucket.get(norm_key) if isinstance(bucket, Mapping) else None
+            cur_st = str(ent.get("status") or "observing") if isinstance(ent, Mapping) else "observing"
+            return cur_st, cur_st
+        res = self.record_observation(
             "empirical_learners",
             list_name,
-            key,
+            norm_key,
             outcome=outcome,
             source_id=source_id,
             run_id=run_id,
             example=example,
             payload=payload,
         )
+        if emp_run_token:
+            self.mark_run_applied("empirical_learners", emp_run_token)
+        return res
 
     def pin(
         self,
@@ -2088,10 +2217,15 @@ class AdaptiveLearningStore:
                 p_prev = str(pay.get("prev") or "")
                 p_next = str(pay.get("next") or "")
                 exp_emp = str(pay.get("expanded_he") or "").strip()
+                has_lexical_ctx = p_prev not in ("", "^") or p_next not in ("", "$")
+                prev_ok = (p_prev in ("", "^") and not prev_c) or (bool(prev_c) and p_prev == prev_c)
+                next_ok = (p_next in ("", "$") and not next_c) or (bool(next_c) and p_next == next_c)
                 if (
                     exp_emp
-                    and ((prev_c and p_prev == prev_c) or (next_c and p_next == next_c))
-                    and is_plausible_rt_expansion(abbr_norm, exp_emp)
+                    and has_lexical_ctx
+                    and prev_ok
+                    and next_ok
+                    and is_plausible_rt_expansion(abbr_norm, exp_emp, learning_path=self.path)
                     and (allowed is None or exp_emp in allowed)
                 ):
                     return exp_emp

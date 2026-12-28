@@ -1568,12 +1568,19 @@ class TestStaticCodebaseGuards(unittest.TestCase):
         self.assertEqual(unused, [], msg=f"Unused adaptive_patterns_seed.json groups: {unused}")
 
     def test_untyped_dict_str_any_ratchet(self) -> None:
-        """Ratchet untyped dict[str, Any] annotations across active Python modules so count only trends down."""
-        total = sum(p.read_text(encoding="utf-8").count("dict[str, Any]") for p in self._active_py_files())
+        """Ratchet untyped dict[str, Any] and list[Any] annotations across active Python modules downward."""
+        active = self._active_py_files()
+        total_dict = sum(p.read_text(encoding="utf-8").count("dict[str, Any]") for p in active)
         self.assertLessEqual(
-            total,
-            1615,
-            msg=f"dict[str, Any] count ({total}) exceeded ratchet ceiling 1615; prefer Pydantic models in smlib.schemas",
+            total_dict,
+            1057,
+            msg=f"dict[str, Any] count ({total_dict}) exceeded ratchet ceiling 1057; prefer Pydantic models or TypedDict/JsonObject in smlib.schemas",
+        )
+        total_list = sum(p.read_text(encoding="utf-8").count("list[Any]") for p in active)
+        self.assertLessEqual(
+            total_list,
+            33,
+            msg=f"list[Any] count ({total_list}) exceeded ratchet ceiling 33; prefer typed sequences or Pydantic models",
         )
 
     def test_exhaustive_python_script_classification(self) -> None:

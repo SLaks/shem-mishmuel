@@ -12,6 +12,7 @@
  *     Alpheios-style hover tethering in `CitationSlip`.
  */
 
+import lexicon from "../../matching-lexicon.json" with { type: "json" };
 import type { Citation } from "../types/corpus.ts";
 
 /**
@@ -28,84 +29,11 @@ const HEBREW_LETTER_GLOBAL_RE = /[\u05D0-\u05EA]/g;
 const NON_HEBREW_OR_ASCII_WORD_RE = /[^\u05D0-\u05EAA-Za-z0-9\s]/g;
 const INTERNAL_VAV_YOD_RE = /(?<=[\u05D0-\u05EA])[וי](?=[\u05D0-\u05EA])/g;
 
-const FINAL_LETTER_MAP: Readonly<Record<string, string>> = {
-  ך: "כ",
-  ם: "מ",
-  ן: "נ",
-  ף: "פ",
-  ץ: "צ",
-};
+const FINAL_LETTER_MAP: Readonly<Record<string, string>> = lexicon.final_letters;
 
-const SINGLE_PROCLITICS: ReadonlySet<string> = new Set([
-  "ה",
-  "ו",
-  "ב",
-  "ל",
-  "מ",
-  "ש",
-  "כ",
-  "ד",
-]);
-
-const DOUBLE_PROCLITICS: ReadonlySet<string> = new Set([
-  "וה",
-  "וב",
-  "ול",
-  "ומ",
-  "וש",
-  "וכ",
-  "וד",
-  "שב",
-  "של",
-  "שמ",
-  "שה",
-  "שכ",
-  "דב",
-  "דל",
-  "דמ",
-  "דה",
-  "דכ",
-  "כב",
-  "כד",
-  "כה",
-  "כמ",
-  "כש",
-  "בה",
-  "בכ",
-  "בש",
-  "לה",
-  "לכ",
-  "למ",
-  "מה",
-  "מב",
-  "מד",
-  "מל",
-  "מש",
-]);
-
-const TRIPLE_PROCLITICS: ReadonlySet<string> = (() => {
-  const out = new Set<string>([
-    "שבה",
-    "שכה",
-    "שלה",
-    "שמה",
-    "דבה",
-    "דכה",
-    "דלה",
-    "דמה",
-    "כשב",
-    "כשה",
-    "כשל",
-    "כשמ",
-    "לכש",
-  ]);
-  for (const dbl of DOUBLE_PROCLITICS) {
-    if (!dbl.startsWith("ו")) {
-      out.add(`ו${dbl}`);
-    }
-  }
-  return out;
-})();
+const SINGLE_PROCLITICS: ReadonlySet<string> = new Set(lexicon.proclitics.single);
+const DOUBLE_PROCLITICS: ReadonlySet<string> = new Set(lexicon.proclitics.double);
+const TRIPLE_PROCLITICS: ReadonlySet<string> = new Set(lexicon.proclitics.triple);
 
 const PIOTRKOW_TOKEN_EXPANSIONS: Readonly<Record<string, string>> = {
   "שיהי'": "שיהיה",
@@ -337,10 +265,11 @@ export function coreHebrewStem(word: string, options?: { readonly foldFinals?: b
     w = w.slice(1);
   }
 
-  // Strip Hitpael/Nitpael/Hifil verbal/nominalizing prefixes when ≥ 3 root letters remain
-  for (const pref of ["הת", "מת", "נת", "תת", "מש", "הש"]) {
-    if (w.length - pref.length >= 4 && w.startsWith(pref)) {
-      w = w.slice(pref.length);
+  // Strip Hitpael/Nitpael/Histafel verbal/nominalizing prefixes matching smlib.hebrew_norm.core_hebrew_stem
+  for (const pref of ["הת", "מת", "נת", "תת", "משת", "השת"]) {
+    const stripLen = 2;
+    if (w.length - stripLen >= 4 && w.startsWith(pref)) {
+      w = w.slice(stripLen);
       break;
     }
   }
@@ -373,9 +302,6 @@ export function coreHebrewStem(word: string, options?: { readonly foldFinals?: b
           "כמ",
           "כנ",
           "נו",
-          "מ",
-          "נ",
-          "כ",
           "ו",
           "ה",
           "י",
@@ -407,9 +333,6 @@ export function coreHebrewStem(word: string, options?: { readonly foldFinals?: b
           "כם",
           "כן",
           "נו",
-          "ם",
-          "ן",
-          "ך",
           "ו",
           "ה",
           "י",
@@ -513,8 +436,10 @@ interface RawWordToken {
 }
 
 const TOKEN_SEPARATOR_RE = /[\s\u05BE\u05C0\u05C3\u05C6\u2013\u2014]+/g;
-const LEADING_PUNCT_RE = /^[^\u0591-\u05C7\u05D0-\u05EAA-Za-z0-9.…]+/;
-const TRAILING_PUNCT_RE = /[^\u0591-\u05C7\u05D0-\u05EAA-Za-z0-9'"׳״.…]+$/;
+const LEADING_PUNCT_RE =
+  /^[^\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7\u05D0-\u05EAA-Za-z0-9.…]+/;
+const TRAILING_PUNCT_RE =
+  /[^\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7\u05D0-\u05EAA-Za-z0-9'"׳״.…]+$/;
 
 function isSeparatorCode(ch: string): boolean {
   return (
@@ -1009,8 +934,13 @@ export function diffQuoteAgainstSource(
 
   const sharedCount = pairs.length;
   const nonEllipsisQuoteCount = Math.max(0, quoteTokens.length - ellipsisCount);
-  const denom = nonEllipsisQuoteCount + sourceOmittedCount;
-  const similarity = denom === 0 ? (quoteTokens.length === 0 && sourceTokens.length === 0 ? 1 : 0) : (2 * sharedCount) / (nonEllipsisQuoteCount + sourceTokens.length);
+  const diceDenom = nonEllipsisQuoteCount + sourceTokens.length;
+  const similarity =
+    diceDenom === 0
+      ? quoteTokens.length === 0 && sourceTokens.length === 0
+        ? 1
+        : 0
+      : (2 * sharedCount) / diceDenom;
 
   let variantClass: DiyukVariantClass;
   if (authorAddedCount === 0 && sourceOmittedCount === 0 && ellipsisCount === 0) {

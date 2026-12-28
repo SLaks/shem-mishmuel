@@ -133,7 +133,7 @@ describe("Cross-Year Comparative Matrix & Chronological River Engine", () => {
 
     // Calendar bridge auto-detected across Vayeshev <-> Miketz <-> Chanukah
     assert.equal(grp.isCalendarBridge, true);
-    assert.equal(grp.calendarBridgeFamilyId, "kislev_tevet_chanukah");
+    assert.equal(grp.calendarBridgeFamilyId, "chanukah-joseph-cycle");
 
     // Shared vs unique anchor diffing
     assert.deepEqual(grp.universalAnchorRefs, ["Shabbat 21b:2"]);

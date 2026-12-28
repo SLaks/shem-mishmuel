@@ -13,16 +13,19 @@ targets, cross-corpus citation-expounder angles, and Beit Midrash Knowledge Grap
   4. Backfill `self_refs` and `intra_shem_mishmuel` parallel `target_maamar_id` /
      `target_seg_index` across all shards via `temporal_selfref_resolver`.
   5. Atomically rebuild `data/indexes/graph.json`, `toc.json`, `sources.json`,
-     `unresolved_sources.json`, sharded `data/audits/`, and `data/manifest.json`
-     (content-gating shard writes to genuinely changed shards only).
+     `unresolved_sources.json`, `sugya_dossiers.json`, `blueprint_matches.json`,
+     sharded `data/audits/`, and `data/manifest.json` (content-gating shard writes to
+     genuinely changed shards only), ratchet `status_lattice_baseline.json` downward,
+     and sync adaptive learning priors.
 """
 
 from __future__ import annotations
 
 import argparse
+from collections.abc import Mapping
 import hashlib
-import sys
 from pathlib import Path
+import sys
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,7 +36,6 @@ if str(SCRIPTS_DIR) not in sys.path:
 import backfill_discovered_citations as bdc
 import build_beit_midrash_graph as bbmg
 import citation_expounder_pipeline as cep
-import temporal_selfref_resolver as tsr
 from smlib.adaptive_learning import (
     DEFAULT_LEARNING_PATH,
     AdaptiveLearningStore,
@@ -55,6 +57,11 @@ from smlib.io import (
     serialize_json_bytes,
 )
 from smlib.logging_utils import get_logger
+from smlib.print_parity_apparatus import (
+    ratchet_status_lattice_baseline,
+    record_print_parity_pattern_feedback,
+)
+import temporal_selfref_resolver as tsr
 
 log = get_logger("enrich_corpus_post_import")
 
@@ -137,7 +144,7 @@ def enrich_all_existing_works(
                 sqlite_cur=qcon.cursor(),
                 write=True,
             )
-        summary["quote_memory_entries"] = len(qmem_doc.get("quotes") or {})
+        summary["quote_memory_entries"] = len(qmem_doc.get("entries") or ())
 
     # 2. Propagate newly discovered primary citations & witness canonicalizations to all existing shards
     log.info("[enrich 2/4] Running cross-corpus citation backfill (--all-shards)...")
@@ -192,10 +199,22 @@ def enrich_all_existing_works(
     if not dry_run:
         audits_doc = load_audits_doc(eff_audits, root=eff_data.parent)
 
-        def _build_graph(docs: dict[str, dict[str, Any]], *, out_path: Path | None = None) -> dict[str, Any]:
-            return bbmg.build_graph(docs, db_path=eff_sqlite, out_path=out_path, citation_graph_path=eff_graph)
+        def _build_graph(
+            docs: dict[str, dict[str, Any]],
+            *,
+            out_path: Path | None = None,
+            citation_graph_path: Path | None = None,
+            themes_doc: Mapping[str, Any] | None = None,
+        ) -> dict[str, Any]:
+            return bbmg.build_graph(
+                docs,
+                db_path=eff_sqlite,
+                out_path=out_path,
+                citation_graph_path=eff_graph if citation_graph_path is None else citation_graph_path,
+                themes_doc=themes_doc,
+            )
 
-        rebuild_and_commit_corpus_indexes(
+        commit_res = rebuild_and_commit_corpus_indexes(
             data_dir=eff_data,
             shard_docs=shard_docs,
             changed_shard_writes=changed_writes,
@@ -204,6 +223,24 @@ def enrich_all_existing_works(
             build_graph_fn=_build_graph,
             stage="post_import_cross_corpus_enrichment",
         )
+        summary["changed_shards_committed"] = len(commit_res.get("shards_written") or ())
+
+        lat_baseline_path = eff_data.parent / "local_db" / "status_lattice_baseline.json"
+        if lat_baseline_path.is_file():
+            audits_by_id = {
+                str(a["audit_id"]): a
+                for a in (audits_doc.get("audits") or ())
+                if isinstance(a, dict) and a.get("audit_id")
+            }
+            ratcheted = ratchet_status_lattice_baseline(
+                baseline_path=lat_baseline_path,
+                shard_docs=shard_docs,
+                audits_by_id=audits_by_id,
+                dry_run=False,
+            )
+            if ratcheted is not None:
+                summary["status_lattice_warnings_remaining"] = ratcheted
+
         if eff_learning is not None:
             corpus_sig = hashlib.sha1(",".join(sorted(shard_docs.keys())).encode("utf-8")).hexdigest()[:10]
             sync_run_id = f"post_import_enrich_{len(shard_docs)}_{corpus_sig}"
@@ -233,6 +270,11 @@ def enrich_all_existing_works(
                     eff_shards,
                     store,
                     run_id=f"{sync_run_id}:rt_overrides",
+                )
+                sync_stats["print_parity_patterns"] = record_print_parity_pattern_feedback(
+                    store,
+                    shard_docs,
+                    run_id=f"{sync_run_id}:print_parity",
                 )
 
             AdaptiveLearningStore.locked_update(eff_learning, _apply_learning_sync)

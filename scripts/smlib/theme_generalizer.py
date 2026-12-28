@@ -26,7 +26,7 @@ import math
 import re
 
 from .adaptive_learning import AdaptiveLearningStore
-from .catalog import NODE_CATALOG
+from .catalog import NODE_CATALOG, SECTION_BOUND_TOKENS, SECTION_HOME_ENTITIES, is_moed_section
 from .hebrew_norm import STOPWORDS_HE, canonical_prefix_free_stem, fold_final_letters, norm_quotes
 from .hebrew_text import strip_diacritics, strip_edge_punct
 
@@ -102,16 +102,23 @@ _HOLIDAY_FRAMING_REPLACEMENTS: tuple[tuple[str, str], ...] = (
     ("מול מלכות יוון", "מול חכמה חיצונית"),
     ("חכמת יוון מול", "חכמה חיצונית מול"),
     ("גזירות יוון", "גזירות החיצוניות"),
+    ("בראש השנה:", ""),
+    ("ביום הכיפורים:", ""),
+    ("בחג הסוכות:", ""),
+    ("בסוכות:", ""),
+    ("בשמיני עצרת:", ""),
+    ("בפורים:", ""),
+    ("בפסח:", ""),
+    ("בחג הפסח:", ""),
+    ("בחג השבועות:", ""),
+    ("בשבועות:", ""),
+    ("של ראש השנה", "של המלכת ה'"),
+    ("של יום הכיפורים", "של טהרת התשובה"),
+    ("של פסח", "של חירות הקדושה"),
+    ("של שבועות", "של קבלת התורה"),
 )
 
-_SECTION_BOUND_TOKENS: dict[str, tuple[str, ...]] = {
-    "chanukah": ("חנוכה", "נר חנוכה", "יוונים", "חשמונאים", "מתתיהו"),
-    "vayeshev": ("מכירת יוסף", "ראובן", "תמר"),
-    "miketz": ("חלומות פרעה", "שנות הרעב"),
-    "vayigash": ("ויגש אליו יהודה",),
-    "vayechi": ("ברכת יעקב",),
-    "vaeschanan": ("ואתחנן אל ה'",),
-}
+_SECTION_BOUND_TOKENS: dict[str, tuple[str, ...]] = SECTION_BOUND_TOKENS
 
 # Tier-1 Semantic Concept Lexicon for 3-Tier Deterministic Slugger
 _CONCEPT_SLUG_LEXICON: tuple[tuple[str, str], ...] = (
@@ -367,12 +374,7 @@ def mask_typological_entities_and_blend(
         if len(bp_clean) >= 8 and bp_clean in masked:
             masked = masked.replace(bp_clean, " [BASE_PASUK] ")
 
-    home_map = home_entities_by_section or {
-        "vayeshev": frozenset({"יוסף", "יהודה", "יעקב", "שכם"}),
-        "miketz": frozenset({"יוסף", "פרעה", "מצרים"}),
-        "vayigash": frozenset({"יוסף", "יהודה", "מצרים"}),
-        "vayechi": frozenset({"יעקב", "יוסף", "מצרים"}),
-    }
+    home_map = home_entities_by_section if home_entities_by_section is not None else SECTION_HOME_ENTITIES
     home_ents = home_map.get(section_id, frozenset())
 
     posteriors: dict[str, float] = {}
@@ -754,7 +756,8 @@ def generalize_and_reslug_themes_corpus(
 
         dom_sec, ex_share, non_home_secs, mids_by_sec = compute_theme_ex_scope_share(pathway, maamar_sec_by_id)
         was_generalized = bool(th.get("scope_generalized"))
-        has_holiday_cross_scope = "chanukah" in mids_by_sec and non_home_secs >= 1
+        moed_secs_in_theme = [sec_k for sec_k in mids_by_sec if is_moed_section(sec_k)]
+        has_holiday_cross_scope = bool(moed_secs_in_theme) and non_home_secs >= 1
         should_generalize = (ex_share >= promote_ex_scope_min and (non_home_secs >= 2 or has_holiday_cross_scope)) or (
             was_generalized and ex_share >= demote_ex_scope_floor
         )
@@ -770,15 +773,16 @@ def generalize_and_reslug_themes_corpus(
                     if title_he not in aliases:
                         aliases.append(title_he)
                     new_title = re.sub(r"\s+", " ", new_title.replace(old_phr, rep_phr)).strip(" :—–-,")
-            for b_tok in _SECTION_BOUND_TOKENS.get("chanukah", ()):
-                if b_tok in new_title and len(new_title) > len(b_tok) + 8:
-                    if title_he not in aliases:
-                        aliases.append(title_he)
-                    new_title = re.sub(
-                        r"\s+",
-                        " ",
-                        re.sub(rf"(?<![א-ת])[ובכמלהדש]?{re.escape(b_tok)}(?![א-ת])", "", new_title),
-                    ).strip(" :—–-,")
+            for moed_sec in moed_secs_in_theme:
+                for b_tok in _SECTION_BOUND_TOKENS.get(moed_sec, ()):
+                    if b_tok in new_title and len(new_title) > len(b_tok) + 8:
+                        if title_he not in aliases:
+                            aliases.append(title_he)
+                        new_title = re.sub(
+                            r"\s+",
+                            " ",
+                            re.sub(rf"(?<![א-ת])[ובכמלהדש]?{re.escape(b_tok)}(?![א-ת])", "", new_title),
+                        ).strip(" :—–-,")
             if len(new_title) >= 6:
                 th["title_he"] = new_title
                 title_he = new_title
@@ -840,6 +844,7 @@ def generalize_and_reslug_themes_corpus(
         if contrasts:
             th_a["contrasts_with"] = sorted(dict.fromkeys(contrasts))
 
+    themes_doc["schema_version"] = "1.1.0"
     if not slug_map and not dropped_audit_ids:
         return {}
 

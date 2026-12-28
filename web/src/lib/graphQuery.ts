@@ -226,13 +226,13 @@ const LATE_ACHARON_CHASSIDUS_RE =
   /(avnei nezer|sefat emet|sfas emes|chidd?ushei harim|peri tzadik|pri tzaddik|mei hashiloach|beit yaakov|kedushat levi|noam elimelech|tanya|likk?utei moharan|tiferet shlomo|ohev yisrael|bnei yissaschar|be'er mayim chaim|arvei nachal|yismach moshe|toldot yaakov yosef|agra dekala|bat ayin|ben yehoyada|aderet eliyahu|arukh hashulchan|mishnah berurah|ba'al shem tov|mareh yechezkel|irin kadishin|sha'ar haemunah|degel machaneh ephraim|meshekh chokhmah|nefesh hachaim|vilna gaon|אבני נזר|שפת אמת|ח?ידושי הרי["״]ם|פרי צדיק|מי השילוח|בית יעקב|קדושת לוי|נועם אלימלך|תניא|ליקוטי מוהר["״]ן|תפארת שלמה|אוהב ישראל|בני יששכר|באר מים חיים|ערבי נחל|ישמח משה|תולדות יעקב יוסף|אגרא דכלה|בת עין|בן יהוידע|אדרת אליהו|ערוך השולחן|משנה ברורה|בעל שם טוב|מראה יחזקאל|עירין קדישין|שער האמונה|דגל מחנה אפרים|משך חכמה|נפש החיים|הגר["״]א|קוצק|פשיסחא|סוכטשוב|סוכוטשוב)/i;
 
 const RISHONIM_OR_LITURGY_RE =
-  /(rashi|ramban|rambam|mishneh torah|moreh nevukhim|tosafot|ibn ezra|sforno|radak|rabbeinu bachya|kad hakemach|rashba|ritva|ran\b|rosh\b|rif\b|\btur\b|kuzari|chovot halevavot|sefer hachinukh|abarbanel|ralbag|orchot tzadikim|sefer haikkarim|siddur|machzor|haggadah|selichot|kinot|maoz tzur|al hanissim|piyut|zemirot|yotzer|רש["״]י|רמב["״]ן|רמב["״]ם|משנה תורה|מורה נבוכים|תוספות|אבן עזרא|ספורנו|רד["״]ק|רבינו בחיי|כד הקמח|רשב["״]א|ריטב["״]א|כוזרי|חובות הלבבות|ספר החינוך|אברבנאל|רלב["״]ג|אורחות צדיקים|ספר העיקרים|סידור|מחזור|הגדה|סליחות|קינות|מעוז צור|על הניסים|פיוט|זמירות|יוצרות)/i;
+  /(rashi|ramban|rambam|mishneh torah|moreh nevukhim|tosafot|ibn ezra|sforno|radak|rabbeinu bachya|kad hakemach|rashba|ritva|ran\b|rosh\b|rif\b|\btur\b|kuzari|chovot halevavot|sefer hachinukh|abarbanel|ralbag|orchot tzadikim|sefer haikkarim|yalkut shimoni|siddur|machzor|haggadah|selichot|kinot|maoz tzur|al hanissim|piyut|zemirot|yotzer|רש["״]י|רמב["״]ן|רמב["״]ם|משנה תורה|מורה נבוכים|תוספות|אבן עזרא|ספורנו|רד["״]ק|רבינו בחיי|כד הקמח|רשב["״]א|ריטב["״]א|כוזרי|חובות הלבבות|ספר החינוך|אברבנאל|רלב["״]ג|אורחות צדיקים|ספר העיקרים|ילקוט שמעוני|סידור|מחזור|הגדה|סליחות|קינות|מעוז צור|על הניסים|פיוט|זמירות|יוצרות)/i;
 
 const ZOHAR_RE =
   /(zohar|tikk?unei|sefer yetzirah|bahir|זוהר|זוה["״]ק|תיקוני|ספר יצירה|ספר הבהיר)/i;
 
 const CHAZAL_RE =
-  /(rabbah|midrash|tanchuma|sifre|sifra|mekhilta|pesikta|pirkei derabbi eliezer|tanna debe eliyahu|avot derabbi natan|yalkut shimoni|mishnah|tosefta|yerushalmi|pirkei avot|\b(?:berakhot|shabbat|eruvin|pesachim|yoma|sukkah|beitzah|rosh hashanah|taanit|megillah|moed katan|chagigah|yevamot|ketubot|nedarim|nazir|sotah|gittin|kiddushin|bava kamma|bava metzia|bava batra|sanhedrin|makkot|shevuot|avodah zarah|horayot|zevachim|menachot|chullin|bekhorot|arakhin|temurah|keritot|meilah|tamid|niddah)\b|רבה|מדרש|תנחומא|ספרי|ספרא|מכילתא|פסיקתא|פרקי דרבי אליעזר|תנא דבי אליהו|ילקוט שמעוני|משנה|תוספתא|ירושלמי|גמרא|תלמוד|\b(?:ברכות|שבת|עירובין|פסחים|יומא|סוכה|ביצה|תענית|מגילה|חגיגה|יבמות|כתובות|נדרים|נזיר|סוטה|גיטין|קידושין|בבא קמא|בבא מציעא|בבא בתרא|סנהדרין|מכות|שבועות|עבודה זרה|הוריות|זבחים|מנחות|חולין|בכורות|ערכין|תמורה|כריתות|מעילה|תמיד|נדה)\b)/i;
+  /(rabbah|midrash|tanchuma|sifre|sifra|mekhilta|pesikta|pirkei derabbi eliezer|tanna debe eliyahu|avot derabbi natan|mishnah|tosefta|yerushalmi|pirkei avot|\b(?:berakhot|shabbat|eruvin|pesachim|yoma|sukkah|beitzah|rosh hashanah|taanit|megillah|moed katan|chagigah|yevamot|ketubot|nedarim|nazir|sotah|gittin|kiddushin|bava kamma|bava metzia|bava batra|sanhedrin|makkot|shevuot|avodah zarah|horayot|zevachim|menachot|chullin|bekhorot|arakhin|temurah|keritot|meilah|tamid|niddah)\b|רבה|מדרש|תנחומא|ספרי|ספרא|מכילתא|פסיקתא|פרקי דרבי אליעזר|תנא דבי אליהו|משנה|תוספתא|ירושלמי|גמרא|תלמוד|\b(?:ברכות|שבת|עירובין|פסחים|יומא|סוכה|ביצה|תענית|מגילה|חגיגה|יבמות|כתובות|נדרים|נזיר|סוטה|גיטין|קידושין|בבא קמא|בבא מציעא|בבא בתרא|סנהדרין|מכות|שבועות|עבודה זרה|הוריות|זבחים|מנחות|חולין|בכורות|ערכין|תמורה|כריתות|מעילה|תמיד|נדה)\b)/i;
 
 const TANAKH_RE =
   /^(?:genesis|exodus|leviticus|numbers|deuteronomy|joshua|judges|i+\s+samuel|i+\s+kings|isaiah|jeremiah|ezekiel|hosea|joel|amos|obadiah|jonah|micah|nahum|habakkuk|zephaniah|haggai|zechariah|malachi|psalms|proverbs|job|song of songs|ruth|lamentations|ecclesiastes|esther|daniel|ezra|nehemiah|i+\s+chronicles|בראשית|שמות|ויקרא|במדבר|דברים|יהושע|שופטים|שמואל|מלכים|ישעיהו?|ירמיהו?|יחזקאל|הושע|יואל|עמוס|עובדיה|יונה|מיכה|נחום|חבקוק|צפניה|חגי|זכריה|מלאכי|תהי?לים|משלי|איוב|שיר השירים|רות|איכה|קהלת|אסתר|דניאל|עזרא|נחמיה|דברי הימים)\b/i;
@@ -274,6 +274,7 @@ export function inferChronologyTier(
     cat === "midrash_aggadah" ||
     cat === "midrash_halacha"
   ) {
+    if (/yalkut shimoni|ילקוט שמעוני/i.test(combinedText)) return 4;
     return 2;
   }
   if (cat === "zohar_kabbalah") {
@@ -305,7 +306,7 @@ export function inferChronologyTier(
   const refTier = inferTierFromRefOrLabel(combinedText, sefariaRef ?? "");
   if (refTier !== null) return refTier;
 
-  return 2;
+  return 7;
 }
 
 export const CHRONOLOGY_TIER_LABELS: Readonly<

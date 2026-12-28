@@ -28,7 +28,14 @@ from typing import Any
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from smlib.hebrew_norm import norm_quotes, skeleton_vav_yod, strip_proclitic_prefix
+from smlib.hebrew_norm import (
+    DOUBLE_PROCLITICS,
+    SINGLE_PROCLITICS,
+    TRIPLE_PROCLITICS,
+    norm_quotes,
+    skeleton_vav_yod,
+    strip_proclitic_prefix,
+)
 from smlib.hebrew_text import strip_diacritics
 from smlib.io import atomic_write_json, get_sqlite_corpus_epoch
 from smlib.logging_utils import get_logger
@@ -743,6 +750,49 @@ class WorksRegistry:
         }
         return aliases.get(raw, raw)
 
+    def infer_source_provider_from_url(
+        self,
+        provider: str | None = None,
+        url: str | None = None,
+    ) -> str:
+        """Resolve canonical `provider_id` from an explicit provider tag and/or external URL/ref.
+
+        Matches `web/src/i18n/strings.ts:inferSourceProviderFromUrl` 1-to-1 across all 14 providers.
+        """
+        explicit = self.normalize_provider_id(provider or "")
+        if explicit and explicit not in ("sefaria", "unavailable"):
+            return explicit
+        u = (url or "").strip().lower()
+        if u:
+            ref_prov = self.extract_provider_from_ref(u)
+            if ref_prov is not None:
+                return ref_prov
+            if "sefaria.org" in u:
+                return "sefaria"
+            if "wikisource.org" in u:
+                return "wikisource_he"
+            if "dicta.org.il" in u:
+                return "dicta_library"
+            if "jewishbooks.org.il" in u:
+                return "jewishbooks"
+            if "otzaria" in u or "sivan22/otzaria" in u:
+                return "otzaria"
+            if "tashma" in u:
+                return "tashma"
+            if "alhatorah.org" in u:
+                return "alhatorah"
+            if "hebrewbooks.org" in u:
+                return "hebrewbooks"
+            if "chabadlibrary.org" in u:
+                return "chabadlibrary"
+            if "daat.ac.il" in u:
+                return "daat"
+            if "benyehuda.org" in u:
+                return "benyehuda"
+            if "opensiddur.org" in u:
+                return "opensiddur"
+        return explicit or "sefaria"
+
     def get_non_classical_blacklist(self) -> tuple[str, ...]:
         return self.non_classical_blacklist
 
@@ -1050,6 +1100,11 @@ class WorksRegistry:
         if search_abbr.get('מהר"י') == "רבי יעקב":
             search_abbr['מהר"י'] = "מורנו הרב יצחק"
         lex["search_abbreviations"] = search_abbr
+        lex["proclitics"] = {
+            "single": sorted(SINGLE_PROCLITICS),
+            "double": sorted(DOUBLE_PROCLITICS),
+            "triple": sorted(TRIPLE_PROCLITICS),
+        }
         lex["taxonomy"] = self.export_web_taxonomy()
         lex["sefer_aliases"] = self.export_web_sefer_aliases()
 
@@ -1461,6 +1516,11 @@ def get_works_registry(path: str | os.PathLike[str] | None = None) -> WorksRegis
 
 COURT_LABELS_HE: dict[str, str] = get_works_registry().get_court_labels_he()
 COURT_LABELS_EN: dict[str, str] = get_works_registry().get_court_labels_en()
+
+
+def infer_source_provider_from_url(provider: str | None = None, url: str | None = None) -> str:
+    """Module-level convenience wrapper for `WorksRegistry.infer_source_provider_from_url`."""
+    return get_works_registry().infer_source_provider_from_url(provider, url)
 
 
 def main(argv: list[str] | None = None) -> int:

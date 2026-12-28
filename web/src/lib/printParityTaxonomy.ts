@@ -165,28 +165,143 @@ export const BIUR_NOTE_KIND_LABELS: Readonly<
   knal_premise: { he: "קישור «כנ״ל»", en: "Prior Premise" },
 };
 
-/** Resolve an effective `RhetoricalStance` for a parallel (falling back deterministically to `relationship_type`). */
+const ORAL_UR_CUES_HE: readonly string[] = [
+  "שמעתי",
+  "מקובלני",
+  "מאדוני אבי זקני",
+  'מאא"ז',
+  'בשם מו"ר',
+  "אמר הרבי",
+];
+
+function inferParallelStratumForStance(par: Parallel): BeitMidrashStratum {
+  if (par.stratum !== undefined && par.stratum in STRATUM_LABELS) {
+    return par.stratum;
+  }
+  const tw = par.target_work;
+  const stream = tw.intellectual_stream ?? "";
+  const court = tw.court_id ?? "";
+  const reliability = tw.reliability ?? "primary";
+  const seferHe = tw.sefer_he;
+  const relType = par.relationship_type ?? "complementary_angle";
+  const sref = par.sefaria_ref ?? "";
+
+  if (reliability === "downstream_reception") {
+    return "downstream_reception";
+  }
+  if (
+    stream === "intra_shem_mishmuel" ||
+    relType === "self_cross_reference" ||
+    sref.startsWith("Shem MiShmuel")
+  ) {
+    return "internal_cross_parsha";
+  }
+  if (
+    stream === "sochatchov_avnei_nezer" ||
+    stream === "kotzk_gur_peshischa" ||
+    stream === "izhbitz_radzin_lublin" ||
+    court === "sochatchov" ||
+    court === "kotzk" ||
+    court === "peshischa" ||
+    court === "gur" ||
+    court === "izbica" ||
+    court === "radzin" ||
+    court === "lublin_kozhnitz"
+  ) {
+    return "polish_pshischa_kotzk_sochatchov";
+  }
+  if (
+    stream === "classic_chassidus" ||
+    court === "besht_maggid" ||
+    court === "chabad" ||
+    court === "breslov" ||
+    court === "galicia_hungary"
+  ) {
+    return "beshtian_chabad_general";
+  }
+  if (
+    stream === "maharal" ||
+    stream === "mussar_machshavah" ||
+    ["מהר״ל", 'מהר"ל', "גבורות", "נצח ישראל", "תפארת ישראל", "של״ה", 'של"ה', "רמח״ל"].some((k) =>
+      seferHe.includes(k),
+    )
+  ) {
+    return "maharal_shelah_ramchal";
+  }
+  if (
+    stream === "kabbalah_rishonim" &&
+    ["Zohar", "זוהר", "אריז", "עץ חיים", "שערי אורה", "פרדס", "תיקוני"].some(
+      (k) => seferHe.includes(k) || sref.includes(k),
+    )
+  ) {
+    return "kabbalah_zohar_lurianic";
+  }
+  if (
+    ["Rabbah", "רבה", "תנחומא", "ילקוט", "בבלי", "ירושלמי", "מדרש", "סליחות", "סידור"].some(
+      (k) => sref.includes(k) || seferHe.includes(k),
+    ) &&
+    !["רש״י", 'רש"י', "רמב״ן", "אור החיים", "כלי יקר", "יפה תואר"].some((k) => seferHe.includes(k))
+  ) {
+    return "chazal_piyyut_midrash";
+  }
+  return "rishonim_supercommentaries";
+}
+
+/** Resolve an effective `RhetoricalStance` for a parallel matching `smlib.print_parity_apparatus.classify_parallel_three_axes`. */
 export function resolveParallelStance(par: Parallel): RhetoricalStance {
   if (par.rhetorical_stance !== undefined && par.rhetorical_stance in RHETORICAL_STANCE_META) {
     return par.rhetorical_stance;
   }
-  if (par.target_work.reliability === "biographical_tradition") {
+  const tw = par.target_work;
+  const stream = tw.intellectual_stream;
+  const reliability = tw.reliability ?? "primary";
+  const seferHe = tw.sefer_he;
+  const relType = par.relationship_type ?? "complementary_angle";
+  const fnHe = `${par.footnote_he ?? ""} ${par.one_line_note_he ?? ""}`;
+  const exNorm = (par.target_excerpt_he ?? "").replace(/״/g, '"');
+  const stratum = inferParallelStratumForStance(par);
+
+  if (reliability === "biographical_tradition") {
     return "biographical_vignette";
   }
-  switch (par.relationship_type ?? "") {
-    case "lineage_root":
-      return "yesod_lineage";
-    case "dialectical_contrast":
-      return "plugta_counter_thesis";
-    case "halachic_bridge":
-      return "halachic_aggadic_bridge";
-    case "shared_mashal":
-      return "mashal_isomorphism";
-    case "self_cross_reference":
-      return "longitudinal_evolution";
-    default:
-      return "complementary_elaboration";
+  if (
+    relType === "halachic_bridge" ||
+    stream === "lomdus_halacha" ||
+    stream === "sochatchov_avnei_nezer"
+  ) {
+    return "halachic_aggadic_bridge";
   }
+  if (relType === "shared_mashal" || fnHe.includes("משל")) {
+    return "mashal_isomorphism";
+  }
+  if (
+    relType === "self_cross_reference" ||
+    stratum === "internal_same_parsha_cross_year" ||
+    stratum === "internal_cross_parsha"
+  ) {
+    return "longitudinal_evolution";
+  }
+  if (relType === "dialectical_contrast") {
+    return ["קושיא משותפת", "אותה קושיא", "בדרך אחרת"].some((k) => fnHe.includes(k))
+      ? "shared_kushya_divergent_terutz"
+      : "plugta_counter_thesis";
+  }
+  if (
+    ORAL_UR_CUES_HE.some((cue) => exNorm.includes(cue)) ||
+    ["בעש״ט", 'בעש"ט', "תולדות יעקב יוסף", "דגל מחנה"].some((k) => seferHe.includes(k))
+  ) {
+    return "oral_ur_source";
+  }
+  if (relType === "lineage_root") {
+    return stratum === "rishonim_supercommentaries" &&
+      ["אור החיים", "אלשיך", "כלי יקר"].some((k) => seferHe.includes(k))
+      ? "silent_verbal_source"
+      : "yesod_lineage";
+  }
+  if (["מקשה גם", "שואל אותה", "אותה קושיא", "תירוץ אחר"].some((k) => fnHe.includes(k))) {
+    return "shared_kushya_divergent_terutz";
+  }
+  return "complementary_elaboration";
 }
 
 export function stanceLabelUi(lang: UiLang, stance: RhetoricalStance, short = false): string {

@@ -78,6 +78,7 @@ from smlib.red_flags import (
     write_red_flag_pause_report,
 )
 from smlib.schemas import (
+    JsonObject,
     load_range_plan,
     BlindCitationVerdict,
     OptionCBlindVerdict,
@@ -144,7 +145,7 @@ def load_existing_issue_keys() -> set[str]:
     return keys
 
 
-def append_issues(records: list[dict[str, Any]]) -> int:
+def append_issues(records: list[JsonObject]) -> int:
     issues_p, _ = _effective_issues_path()
     issues_p.parent.mkdir(parents=True, exist_ok=True)
     added = 0
@@ -171,7 +172,7 @@ def write_summary_markdown() -> None:
         atomic_write_text(summary_p, "# Pipeline Investigation Log Summary\n\nNo issues logged.\n")
         return
 
-    entries: list[dict[str, Any]] = []
+    entries: list[JsonObject] = []
     for line in issues_p.read_text(encoding="utf-8").splitlines():
         s_line = line.strip()
         if not s_line:
@@ -283,8 +284,8 @@ def _finalize_stage_red_flags(
 
 def check_ingest_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
     plan = load_range_plan(run_dir)
-    retry_items: list[dict[str, Any]] = []
-    issues: list[dict[str, Any]] = []
+    retry_items: list[JsonObject] = []
+    issues: list[JsonObject] = []
     total_checked = 0
 
     for tgt in plan.targets:
@@ -415,8 +416,8 @@ def _is_valid_unpointed_he(text: Any, min_len: int = 4, max_len: int = 140) -> b
     return is_valid_unpointed_he(text, min_len=min_len, max_len=max_len)
 
 
-def _load_authored_map(directory: Path, primary_glob: str, retry_glob: str) -> dict[str, dict[str, Any]]:
-    out: dict[str, dict[str, Any]] = {}
+def _load_authored_map(directory: Path, primary_glob: str, retry_glob: str) -> dict[str, JsonObject]:
+    out: dict[str, JsonObject] = {}
     if not directory.exists():
         return out
     files = [f for f in sorted(directory.glob(primary_glob)) if "_retry_" not in f.name]
@@ -438,7 +439,7 @@ def check_author_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
     authored_by_id = _load_authored_map(run_dir / "authored", "authored_*.json", "authored_retry_*.json")
 
     # Also load original batch items if `existing_option_c_batches` or `author_batches` exists for faithful retry preservation
-    orig_batch_by_id: dict[str, dict[str, Any]] = {}
+    orig_batch_by_id: dict[str, JsonObject] = {}
     for bdir_name in ("existing_option_c_batches", "author_batches"):
         bdir = run_dir / bdir_name
         if bdir.exists():
@@ -447,8 +448,8 @@ def check_author_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
                     if bit.get("id"):
                         orig_batch_by_id[bit["id"]] = bit
 
-    failed_lean_items: list[dict[str, Any]] = []
-    issues: list[dict[str, Any]] = []
+    failed_lean_items: list[JsonObject] = []
+    issues: list[JsonObject] = []
 
     for pkt in pkts:
         mid = pkt["maamar_id"]
@@ -704,10 +705,10 @@ def check_author_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
 
 def check_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
     key_doc = json.loads((run_dir / "blind_internal_key.json").read_text(encoding="utf-8"))
-    internal_mapping: dict[str, dict[str, Any]] = key_doc["internal_mapping"]
+    internal_mapping: dict[str, JsonObject] = key_doc["internal_mapping"]
 
     # Map bid -> original blind item + sm_he from blind_batches/*.json for targeted retry generation
-    orig_by_bid: dict[str, tuple[str, dict[str, Any]]] = {}
+    orig_by_bid: dict[str, tuple[str, JsonObject]] = {}
     for bf in sorted((run_dir / "blind_batches").glob("blind_*.json")):
         for env in json.loads(bf.read_text(encoding="utf-8")):
             sm_he = env["sm_he"]
@@ -717,8 +718,8 @@ def check_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
     v_dir = run_dir / "blind_verdicts"
     verdicts_by_bid = load_verdicts_map(v_dir, pattern="verdicts_*.json") if v_dir.exists() else {}
 
-    retry_envelopes: dict[str, list[dict[str, Any]]] = {}
-    issues: list[dict[str, Any]] = []
+    retry_envelopes: dict[str, list[JsonObject]] = {}
+    issues: list[JsonObject] = []
     missing_unmapped = 0
     accepted_real_cnt = 0
     rejected_real_cnt = 0
@@ -874,9 +875,9 @@ def check_vague_author_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
         return 0
 
     authored_dir = run_dir / "vague_authored"
-    authored: dict[str, dict[str, Any]] = {}
+    authored: dict[str, JsonObject] = {}
 
-    def _ingest_vauth_row(r: dict[str, Any]) -> None:
+    def _ingest_vauth_row(r: JsonObject) -> None:
         if r.get("vague_id"):
             authored[r["vague_id"]] = r
             for mvid in r.get("member_vague_ids") or []:
@@ -929,8 +930,8 @@ def check_vague_author_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
         return False
 
     valid_rels = {"originator", "independent", "echoes_earlier", "same_lineage"}
-    failed_items: list[dict[str, Any]] = []
-    issues: list[dict[str, Any]] = []
+    failed_items: list[JsonObject] = []
+    issues: list[JsonObject] = []
     with open_sqlite(db_path, readonly=True) as conn:
         for it in items:
             vid = it["vague_id"]
@@ -1011,7 +1012,7 @@ def check_vague_author_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
 
     if failed_items:
         retry_dir.mkdir(parents=True, exist_ok=True)
-        cur: list[dict[str, Any]] = []
+        cur: list[JsonObject] = []
         b_idx = 0
         for fit in failed_items:
             if cur and len(json.dumps(cur + [fit], ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > 32_000:
@@ -1052,7 +1053,7 @@ def check_vague_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
         )
         return 2
     key_doc = json.loads(key_path.read_text(encoding="utf-8"))
-    blind_meta: dict[str, dict[str, Any]] = key_doc.get("blind_items_meta", {})
+    blind_meta: dict[str, JsonObject] = key_doc.get("blind_items_meta", {})
 
     retry_dir = run_dir / "retry_vague_blind_batches"
     if retry_dir.exists():
@@ -1062,7 +1063,7 @@ def check_vague_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
         print("VAGUE-BLIND CHECK PASSED: 0 vague blind item(s) to verify.")
         return 0
 
-    orig_by_bid: dict[str, dict[str, Any]] = {}
+    orig_by_bid: dict[str, JsonObject] = {}
     for bf in sorted((run_dir / "vague_blind_batches").glob("blind_*.json")):
         for item in json.loads(bf.read_text(encoding="utf-8")):
             if item.get("blind_id"):
@@ -1071,9 +1072,9 @@ def check_vague_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
     v_dir = run_dir / "vague_blind_verdicts"
     verdicts_by_bid = load_verdicts_map(v_dir, pattern="verdicts_*.json")
 
-    failed_items: list[dict[str, Any]] = []
+    failed_items: list[JsonObject] = []
     missing_unmapped = 0
-    issues: list[dict[str, Any]] = []
+    issues: list[JsonObject] = []
     accepted_real_cnt = 0
     rejected_real_cnt = 0
     for bid, meta in sorted(blind_meta.items()):
@@ -1186,7 +1187,7 @@ def check_selfref_author_stage(run_dir: Path, ack_red_flags: bool = False) -> in
         )
         return 2
     batch_files = sorted(in_dir.glob("srabatch_*.json"))
-    in_items: list[dict[str, Any]] = []
+    in_items: list[JsonObject] = []
     for bf in batch_files:
         in_items.extend(x for x in json.loads(bf.read_text(encoding="utf-8")) if isinstance(x, dict))
 
@@ -1199,7 +1200,7 @@ def check_selfref_author_stage(run_dir: Path, ack_red_flags: bool = False) -> in
         return 0
 
     authored_dir = run_dir / "selfref_authored"
-    authored: dict[str, dict[str, Any]] = {}
+    authored: dict[str, JsonObject] = {}
     if authored_dir.exists():
         non_retry = [
             f for f in sorted(authored_dir.glob("srauthored_*.json")) if not f.name.startswith("srauthored_retry_")
@@ -1215,8 +1216,8 @@ def check_selfref_author_stage(run_dir: Path, ack_red_flags: bool = False) -> in
             except Exception as exc:
                 print(f"Malformed JSON in {af}: {exc}")
 
-    failed_items: list[dict[str, Any]] = []
-    issues: list[dict[str, Any]] = []
+    failed_items: list[JsonObject] = []
+    issues: list[JsonObject] = []
     for it in in_items:
         sid = str(it["sref_id"])
         dec = authored.get(sid)
@@ -1277,7 +1278,7 @@ def check_selfref_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> int
         )
         return 2
     key_doc = json.loads(key_path.read_text(encoding="utf-8"))
-    blind_meta: dict[str, dict[str, Any]] = key_doc.get("blind_items_meta", {})
+    blind_meta: dict[str, JsonObject] = key_doc.get("blind_items_meta", {})
 
     retry_dir = run_dir / "retry_selfref_blind_batches"
     if retry_dir.exists():
@@ -1287,7 +1288,7 @@ def check_selfref_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> int
         print("SELFREF-BLIND CHECK PASSED: 0 self-ref blind item(s) to verify.")
         return 0
 
-    orig_by_bid: dict[str, dict[str, Any]] = {}
+    orig_by_bid: dict[str, JsonObject] = {}
     for bf in sorted((run_dir / "selfref_blind_batches").glob("srbbatch_*.json")):
         for item in json.loads(bf.read_text(encoding="utf-8")):
             if isinstance(item, dict) and item.get("blind_id"):
@@ -1296,9 +1297,9 @@ def check_selfref_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> int
     v_dir = run_dir / "selfref_blind_verdicts"
     verdicts_by_bid = load_verdicts_map(v_dir, pattern="srbverdict_*.json")
 
-    failed_items: list[dict[str, Any]] = []
+    failed_items: list[JsonObject] = []
     missing_unmapped = 0
-    issues: list[dict[str, Any]] = []
+    issues: list[JsonObject] = []
     accepted_real_cnt = 0
     rejected_real_cnt = 0
     for bid, meta in sorted(blind_meta.items()):
@@ -1411,13 +1412,13 @@ def scan_post_merge(
     scholarly follow-up items (unmatched cues, circle-marked refs, rejected Sefaria
     auto-links, girsa variants, and low-nikud segments).
     """
-    issues: list[dict[str, Any]] = []
+    issues: list[JsonObject] = []
     placeholder_errors: list[str] = []
     gloss_errors: list[str] = []
     untracked_unavail_errors: list[str] = []
 
     unres_path = DATA_DIR / "unresolved_sources.json"
-    unres_by_id: dict[str, dict[str, Any]] = {}
+    unres_by_id: dict[str, JsonObject] = {}
     if unres_path.exists():
         unres_doc = json.loads(unres_path.read_text(encoding="utf-8"))
         if not isinstance(unres_doc, dict) or not isinstance(unres_doc.get("entries"), list):
@@ -1442,7 +1443,7 @@ def scan_post_merge(
     uncovered_vague_in_run: list[str] = []
 
     audits = load_audits_doc(DATA_DIR / "audits", root=ROOT).get("audits", [])
-    audits_by_id: dict[str, dict[str, Any]] = {
+    audits_by_id: dict[str, JsonObject] = {
         str(a.get("audit_id") or ""): a for a in audits if isinstance(a, dict) and a.get("audit_id")
     }
     if audits:
@@ -1476,7 +1477,7 @@ def scan_post_merge(
                     }
                 )
 
-    run_docs: list[dict[str, Any]] = []
+    run_docs: list[JsonObject] = []
     sec_by_mid: dict[str, str] = {}
     scoped_cit_refs: set[str] = set()
     motif_sigs: dict[str, set[tuple[str, tuple[str, ...]]]] = {}
@@ -1870,7 +1871,7 @@ def scan_post_merge(
                 store=AdaptiveLearningStore.load(),
                 sqlite_cur=ob_con.cursor(),
             )
-            unres_audit: dict[str, Any] | None = None
+            unres_audit: JsonObject | None = None
             if (ROOT / "local_db" / "sefaria.sqlite").exists():
                 unres_audit = esr.audit_importable_unresolved_works(
                     {str(d.get("maamar_id") or ""): d for d in run_docs if d.get("maamar_id")},
@@ -1899,7 +1900,7 @@ def scan_post_merge(
                 base_rc=2,
             )
 
-        run_strict_errors: list[dict[str, Any]] = []
+        run_strict_errors: list[JsonObject] = []
         if unres_audit is not None:
             for bucket_name in ("already_in_sqlite_needs_recheck", "available_in_open_catalog_not_indexed"):
                 for uwork in unres_audit.get("buckets", {}).get(bucket_name, []):
@@ -1917,7 +1918,7 @@ def scan_post_merge(
                     )
         for rdoc in run_docs:
             rmid = str(rdoc.get("maamar_id") or "")
-            cits_by_seg: dict[int, list[dict[str, Any]]] = {}
+            cits_by_seg: dict[int, list[JsonObject]] = {}
             for rc_item in rdoc.get("citations") or []:
                 cits_by_seg.setdefault(int(rc_item.get("seg_index") or 0), []).append(rc_item)
                 disp_he = str(rc_item.get("display_ref_he") or "")
@@ -1964,7 +1965,7 @@ def scan_post_merge(
                                     "detail": f"Crossing overlap [{acs}:{ace}] vs [{bcs}:{bce}]",
                                 }
                             )
-            srefs_by_seg: dict[int, list[dict[str, Any]]] = {}
+            srefs_by_seg: dict[int, list[JsonObject]] = {}
             for rsr in rdoc.get("self_refs") or []:
                 srefs_by_seg.setdefault(int(rsr.get("seg_index") or 0), []).append(rsr)
             for rseg in rdoc.get("segments") or []:
@@ -2017,7 +2018,7 @@ def scan_post_merge(
         "unexpanded_rashei_tevos",
         "missing_dicta_cache",
     }
-    scoped_red_flag_issues: list[dict[str, Any]] = []
+    scoped_red_flag_issues: list[JsonObject] = []
     for iss in issues:
         if iss.get("issue_type") not in _RED_FLAG_ISSUE_TYPES:
             continue
@@ -2040,7 +2041,7 @@ def scan_post_merge(
 
 
 def _pack_retry_batches(
-    items: list[dict[str, Any]],
+    items: list[JsonObject],
     retry_dir: Path,
     prefix: str,
     max_bytes: int,
@@ -2075,7 +2076,7 @@ def _pack_retry_batches(
 
 
 def check_parallel_author_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
-    in_items: dict[str, dict[str, Any]] = {}
+    in_items: dict[str, JsonObject] = {}
     in_dir = run_dir / "parallel_author_batches"
     if not in_dir.is_dir():
         print(f"PARALLEL-AUTHOR CHECK FAILED: Missing {in_dir}")
@@ -2088,8 +2089,8 @@ def check_parallel_author_stage(run_dir: Path, ack_red_flags: bool = False) -> i
         return 2
     authored = _load_authored_map(run_dir / "parallel_authored", "pauthored_*.json", "pauthored_retry_*.json")
     valid_rels = VALID_RELS
-    failed: list[dict[str, Any]] = []
-    issues: list[dict[str, Any]] = []
+    failed: list[JsonObject] = []
+    issues: list[JsonObject] = []
     for mid, src_it in in_items.items():
         auth = authored.get(mid)
         reasons: list[str] = []
@@ -2156,8 +2157,8 @@ def check_parallel_author_stage(run_dir: Path, ack_red_flags: bool = False) -> i
     )
 
 
-def _iter_pbbatch_entries(batch_data: Any) -> list[tuple[str, str, dict[str, Any]]]:
-    out: list[tuple[str, str, dict[str, Any]]] = []
+def _iter_pbbatch_entries(batch_data: Any) -> list[tuple[str, str, JsonObject]]:
+    out: list[tuple[str, str, JsonObject]] = []
     if not isinstance(batch_data, list):
         return out
     for entry in batch_data:
@@ -2172,8 +2173,8 @@ def _iter_pbbatch_entries(batch_data: Any) -> list[tuple[str, str, dict[str, Any
     return out
 
 
-def _load_pb_verdict_files(files: list[Path]) -> dict[str, dict[str, Any]]:
-    verdicts: dict[str, dict[str, Any]] = {}
+def _load_pb_verdict_files(files: list[Path]) -> dict[str, JsonObject]:
+    verdicts: dict[str, JsonObject] = {}
     for vf in files:
         if not vf.exists():
             continue
@@ -2188,7 +2189,7 @@ def _load_pb_verdict_files(files: list[Path]) -> dict[str, dict[str, Any]]:
     return verdicts
 
 
-def _validate_pb_verdict_row(v: dict[str, Any] | ParallelBlindVerdict | None) -> list[str]:
+def _validate_pb_verdict_row(v: JsonObject | ParallelBlindVerdict | None) -> list[str]:
     if not v:
         return ["missing_verdict"]
     if isinstance(v, ParallelBlindVerdict):
@@ -2210,7 +2211,7 @@ def _validate_pb_verdict_row(v: dict[str, Any] | ParallelBlindVerdict | None) ->
 
 
 def _pack_grouped_pbbatch_retries(
-    failed_entries: list[tuple[str, str, dict[str, Any]]],
+    failed_entries: list[tuple[str, str, JsonObject]],
     retry_dir: Path,
     prefix: str,
 ) -> int:
@@ -2219,7 +2220,7 @@ def _pack_grouped_pbbatch_retries(
             f.unlink()
     if not failed_entries:
         return 0
-    groups: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    groups: dict[tuple[str, str], list[JsonObject]] = {}
     for sm_ref, sm_txt, item in failed_entries:
         gk = (sm_ref, sm_txt)
         groups.setdefault(gk, []).append(
@@ -2244,8 +2245,8 @@ def _pack_grouped_pbbatch_retries(
 
 
 def _eval_pb_canary_stats(
-    key_map: dict[str, dict[str, Any]],
-    verdicts: dict[str, dict[str, Any]],
+    key_map: dict[str, JsonObject],
+    verdicts: dict[str, JsonObject],
 ) -> tuple[int, int, float]:
     canary_tot = 0
     canary_fa = 0
@@ -2270,8 +2271,8 @@ def _resolve_pb_key_path(run_dir: Path, filename: str, legacy_filename: str) -> 
 
 def check_parallel_blind_s1_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
     key_path = _resolve_pb_key_path(run_dir, "parallel_blind_internal_key.json", "blind_internal_key.json")
-    internal_key: dict[str, dict[str, Any]] = json.loads(key_path.read_text(encoding="utf-8"))
-    orig_items: dict[str, tuple[str, str, dict[str, Any]]] = {}
+    internal_key: dict[str, JsonObject] = json.loads(key_path.read_text(encoding="utf-8"))
+    orig_items: dict[str, tuple[str, str, JsonObject]] = {}
     for bf in sorted((run_dir / "parallel_blind_batches").glob("pbbatch_*.json")):
         for sm_ref, sm_txt, it in _iter_pbbatch_entries(json.loads(bf.read_text(encoding="utf-8"))):
             orig_items[it["id"]] = (sm_ref, sm_txt, it)
@@ -2285,8 +2286,8 @@ def check_parallel_blind_s1_stage(run_dir: Path, ack_red_flags: bool = False) ->
         s1_files.extend(sorted(s1_dir.glob("pbverdict_s1_retry_*.json")))
     verdicts = _load_pb_verdict_files(s1_files)
 
-    failed_entries: list[tuple[str, str, dict[str, Any]]] = []
-    issues: list[dict[str, Any]] = []
+    failed_entries: list[tuple[str, str, JsonObject]] = []
+    issues: list[JsonObject] = []
     missing_unmapped = 0
     for bid in internal_key:
         reasons = _validate_pb_verdict_row(verdicts.get(bid))
@@ -2382,12 +2383,12 @@ def check_parallel_blind_s1_stage(run_dir: Path, ack_red_flags: bool = False) ->
 
 def check_parallel_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
     s1_key_path = _resolve_pb_key_path(run_dir, "parallel_blind_internal_key.json", "blind_internal_key.json")
-    internal_key: dict[str, dict[str, Any]] = json.loads(s1_key_path.read_text(encoding="utf-8"))
+    internal_key: dict[str, JsonObject] = json.loads(s1_key_path.read_text(encoding="utf-8"))
     s2_key_path = _resolve_pb_key_path(run_dir, "parallel_blind_internal_key_s2.json", "blind_internal_key_s2.json")
     v_dir = run_dir / "parallel_blind_verdicts"
 
     if s2_key_path.exists():
-        s2_key: dict[str, dict[str, Any]] = json.loads(s2_key_path.read_text(encoding="utf-8")).get("items", {})
+        s2_key: dict[str, JsonObject] = json.loads(s2_key_path.read_text(encoding="utf-8")).get("items", {})
         s1_settled_expected = {bid: meta for bid, meta in internal_key.items() if bid not in s2_key}
         autorej_file = v_dir / "pbverdict_s1_autoreject.json"
         if not autorej_file.exists():
@@ -2406,7 +2407,7 @@ def check_parallel_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> in
             )
             return 2
 
-        orig_s2: dict[str, tuple[str, str, dict[str, Any]]] = {}
+        orig_s2: dict[str, tuple[str, str, JsonObject]] = {}
         for bf in sorted((run_dir / "parallel_blind_batches_s2").glob("pbbatch_s2_*.json")):
             for sm_ref, sm_txt, it in _iter_pbbatch_entries(json.loads(bf.read_text(encoding="utf-8"))):
                 orig_s2[it["id"]] = (sm_ref, sm_txt, it)
@@ -2419,8 +2420,8 @@ def check_parallel_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> in
             s2_files.extend(sorted(v_dir.glob("pbverdict_s2_retry_*.json")))
         s2_verdicts = _load_pb_verdict_files(s2_files)
 
-        failed_s2: list[tuple[str, str, dict[str, Any]]] = []
-        issues_s2: list[dict[str, Any]] = []
+        failed_s2: list[tuple[str, str, JsonObject]] = []
+        issues_s2: list[JsonObject] = []
         missing_s2_unmapped = 0
         for bid in s2_key:
             s2_reasons = _validate_pb_verdict_row(s2_verdicts.get(bid))
@@ -2517,7 +2518,7 @@ def check_parallel_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> in
         )
 
     # Classic single-stage verification (supports both grouped and legacy flat pbbatch_*.json)
-    orig_env_items: dict[str, tuple[str, str, dict[str, Any]]] = {}
+    orig_env_items: dict[str, tuple[str, str, JsonObject]] = {}
     for bf in sorted((run_dir / "parallel_blind_batches").glob("pbbatch_*.json")):
         for sm_ref, sm_txt, it in _iter_pbbatch_entries(json.loads(bf.read_text(encoding="utf-8"))):
             orig_env_items[it["id"]] = (sm_ref, sm_txt, it)
@@ -2532,8 +2533,8 @@ def check_parallel_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> in
         v_files.extend(sorted(v_dir.glob("pbverdict_retry_*.json")))
     verdicts = _load_pb_verdict_files(v_files)
 
-    failed_items: list[tuple[str, str, dict[str, Any]]] = []
-    issues_classic: list[dict[str, Any]] = []
+    failed_items: list[tuple[str, str, JsonObject]] = []
+    issues_classic: list[JsonObject] = []
     missing_unmapped = 0
     for bid in internal_key:
         c_reasons = _validate_pb_verdict_row(verdicts.get(bid))
@@ -2636,8 +2637,8 @@ def check_typo_triage_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
     auth_dir = dt.resolve_typo_triage_authored_dir(run_dir)
     verdicts_map = load_verdicts_map(auth_dir, pattern="tverdict_*.json")
 
-    failed_items: list[dict[str, Any]] = []
-    issues: list[dict[str, Any]] = []
+    failed_items: list[JsonObject] = []
+    issues: list[JsonObject] = []
     dec_counts: Counter[str] = Counter()
 
     for cand in candidates:
@@ -2721,7 +2722,7 @@ def check_typo_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
         return 0
 
     batches_dir = dt.resolve_typo_blind_batches_dir(run_dir)
-    orig_by_bid: dict[str, dict[str, Any]] = {}
+    orig_by_bid: dict[str, JsonObject] = {}
     if batches_dir.is_dir():
         for bf in sorted(batches_dir.glob("tbbatch_*.json")):
             for item in json.loads(bf.read_text(encoding="utf-8")):
@@ -2731,8 +2732,8 @@ def check_typo_blind_stage(run_dir: Path, ack_red_flags: bool = False) -> int:
     verdicts_dir = dt.resolve_typo_blind_verdicts_dir(run_dir)
     verdicts_map = load_verdicts_map(verdicts_dir, pattern="tbverdict_*.json")
 
-    failed_items: list[dict[str, Any]] = []
-    issues: list[dict[str, Any]] = []
+    failed_items: list[JsonObject] = []
+    issues: list[JsonObject] = []
     accepted_cnt = 0
     rejected_cnt = 0
     accepted_real_cnt = 0
@@ -2924,7 +2925,7 @@ def _check_generic_blind_stage(
         return 0
     key_raw = read_json(key_path)
     raw_entries = key_raw.get("entries") or key_raw.get("items") or []
-    entry_pairs: list[tuple[str, dict[str, Any]]] = []
+    entry_pairs: list[tuple[str, JsonObject]] = []
     if isinstance(raw_entries, dict):
         for ek, ev in sorted(raw_entries.items()):
             if isinstance(ev, dict):

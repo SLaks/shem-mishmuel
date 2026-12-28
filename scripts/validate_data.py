@@ -1014,7 +1014,11 @@ def main(argv: list[str] | None = None) -> int:
     }
     expected_unresolved_ids: set[str] = set()
 
+    from collections import Counter
+    from smlib.structural_crf import check_crf_role_collapse, check_structural_crf_distribution_health
+
     maamarim_by_id: dict[str, dict[str, Any]] = {}
+    crf_role_counts: Counter[str] = Counter()
     all_citations_by_id: dict[str, tuple[str, dict[str, Any]]] = {}
     all_parallels_by_id: dict[str, tuple[str, dict[str, Any]]] = {}
     corpus_voc_tokens = 0
@@ -2014,6 +2018,14 @@ def main(argv: list[str] | None = None) -> int:
                             f"maamar({mid}).nikud",
                             f"Vocalization ratio {shard_pointed_tokens}/{shard_voc_tokens} ({shard_pointed_tokens / shard_voc_tokens:.2%}) < 97.0%",
                         )
+                    for crf_shard_err in check_structural_crf_distribution_health({mid: maamar}):
+                        errs.add("structural_crf", crf_shard_err)
+                    for _seg_crf in maamar.get("segments") or ():
+                        if isinstance(_seg_crf, dict):
+                            for _mv_crf in _seg_crf.get("blueprint_moves") or ():
+                                if isinstance(_mv_crf, dict) and _mv_crf.get("stage"):
+                                    crf_role_counts[str(_mv_crf["stage"])] += 1
+
                     # Replace full shard dict with lightweight metadata needed by downstream index/graph checks.
                     maamarim_by_id[mid] = {
                         "maamar_id": mid,
@@ -2123,10 +2135,9 @@ def main(argv: list[str] | None = None) -> int:
             if occ["audit_id"] not in audits_by_id:
                 errs.add(f"topics.{top['topic_id']}", f"Missing audit_id {occ['audit_id']}")
 
-    from smlib.structural_crf import check_structural_crf_distribution_health
     from smlib.theme_generalizer import AUTO_THEME_SLUG_RE
 
-    for crf_err in check_structural_crf_distribution_health(maamarim_by_id):
+    for crf_err in check_crf_role_collapse(crf_role_counts):
         errs.add("structural_crf", crf_err)
 
     enforce_sem_slugs = tuple(int(x) for x in str(themes.get("schema_version") or "1.0.0").split(".")[:2]) >= (1, 1)

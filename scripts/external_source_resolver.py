@@ -75,7 +75,7 @@ from smlib.audits_store import load_audits_doc
 from smlib.blind import gate
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes
 from smlib.hebrew_text import clean_he, trim_word_boundary
-from smlib.schemas import ExternalResolutionFeedback, extract_run_maamar_ids, resolve_run_scope
+from smlib.schemas import JsonObject, ExternalResolutionFeedback, extract_run_maamar_ids, resolve_run_scope
 from smlib.io import (
     atomic_write_json,
     atomic_write_text,
@@ -738,7 +738,7 @@ def recover_legacy_citation_context(
 
 def collect_target_items_from_corpus(
     run_dir: Path | None = None,
-) -> tuple[dict[str, dict[str, Any]], list[dict[str, Any]]]:
+) -> tuple[dict[str, JsonObject], list[JsonObject]]:
     """Scan shards (optionally scoped to `run_dir`) for all unavailable/placeholder citations."""
     scoped_mids: set[str] | None = None
     if run_dir:
@@ -747,8 +747,8 @@ def collect_target_items_from_corpus(
             scoped_mids = {p["maamar_id"] for p in json.loads(det_p.read_text(encoding="utf-8")) if p.get("maamar_id")}
 
     req_by_anchor, _ = recover_legacy_citation_context(run_dir)
-    shard_docs: dict[str, dict[str, Any]] = {}
-    items: list[dict[str, Any]] = []
+    shard_docs: dict[str, JsonObject] = {}
+    items: list[JsonObject] = []
 
     for sp in sorted(SHARDS_DIR.rglob("*.json")):
         doc = json.loads(sp.read_text(encoding="utf-8"))
@@ -792,7 +792,7 @@ def collect_target_items_from_corpus(
     return shard_docs, items
 
 
-def _mw_page_exists(pid: Any, pinfo: dict[str, Any]) -> bool:
+def _mw_page_exists(pid: Any, pinfo: JsonObject) -> bool:
     """True for a real page in a MediaWiki `query.pages` map (missing/invalid pages carry negative
     ids -1, -2, ... in formatversion=1 and a `missing` / `invalid` key)."""
     if not isinstance(pinfo, dict) or "missing" in pinfo or "invalid" in pinfo:
@@ -803,7 +803,7 @@ def _mw_page_exists(pid: Any, pinfo: dict[str, Any]) -> bool:
         return True
 
 
-def _mw_page_missing(pid: Any, pinfo: dict[str, Any]) -> bool:
+def _mw_page_missing(pid: Any, pinfo: JsonObject) -> bool:
     """True when MediaWiki definitively reports the page as missing/invalid."""
     if not isinstance(pinfo, dict):
         return False
@@ -820,7 +820,7 @@ def _mw_query_ok(st: int, data: Any) -> bool:
     return st == 200 and isinstance(data, dict) and "error" not in data and isinstance(data.get("query"), dict)
 
 
-def _mw_title_resolver(query: dict[str, Any]):
+def _mw_title_resolver(query: JsonObject):
     """Build requested-title -> canonical-title mapping from `query.normalized` + `query.redirects`."""
     hops: dict[str, str] = {}
     for key in ("normalized", "redirects"):
@@ -841,7 +841,7 @@ def _mw_title_resolver(query: dict[str, Any]):
     return resolve
 
 
-def _is_stale_wikisource_cache(cached: dict[str, Any]) -> bool:
+def _is_stale_wikisource_cache(cached: JsonObject) -> bool:
     """True when a Wikisource page cache entry is legacy pre-v2 short text or an unresolved redirect stub."""
     txt = str(cached.get("text") or "")
     stripped = txt.lstrip()
@@ -850,7 +850,7 @@ def _is_stale_wikisource_cache(cached: dict[str, Any]) -> bool:
     return int(cached.get("clean_v") or 0) < 2 and len(txt) < 250
 
 
-def _fetch_wikisource_page(title: str) -> dict[str, Any] | None:
+def _fetch_wikisource_page(title: str) -> JsonObject | None:
     WIKI_DIR.mkdir(parents=True, exist_ok=True)
     cpath = WIKI_DIR / f"page_{safe_slug(title)}.json"
     cached = _read_json_cache(cpath, "wikisource_cache_unreadable")
@@ -1000,10 +1000,10 @@ def _fetch_wikisource_subpages(root_title: str, max_pages: int = 120) -> list[st
     return titles
 
 
-def _fetch_wikisource_pages_batch(titles: list[str]) -> list[dict[str, Any]]:
+def _fetch_wikisource_pages_batch(titles: list[str]) -> list[JsonObject]:
     """Batch-fetch Wikisource subpages via MediaWiki revisions (`clean_wikitext`)."""
     WIKI_DIR.mkdir(parents=True, exist_ok=True)
-    results: list[dict[str, Any]] = []
+    results: list[JsonObject] = []
     to_fetch: list[str] = []
     for t in titles:
         t_c = (t or "").strip()
@@ -1036,7 +1036,7 @@ def _fetch_wikisource_pages_batch(titles: list[str]) -> list[dict[str, Any]]:
             continue
         query = data["query"]
         resolve = _mw_title_resolver(query)
-        by_canon: dict[str, dict[str, Any]] = {}
+        by_canon: dict[str, JsonObject] = {}
         missing_titles: set[str] = set()
         for pid, pinfo in (query.get("pages") or {}).items():
             if not isinstance(pinfo, dict):
@@ -1136,7 +1136,7 @@ def _fetch_jewishbooks_subpages(root_title: str, max_pages: int = 400) -> list[s
     return titles
 
 
-def _fetch_jewishbooks_pages_batch(titles: list[str]) -> list[dict[str, Any]]:
+def _fetch_jewishbooks_pages_batch(titles: list[str]) -> list[JsonObject]:
     """Fetch and cache a list of wiki.jewishbooks.org.il pages in batches of 25 via MediaWiki revisions.
 
     Requested titles are mapped to canonical titles via `query.normalized` + `query.redirects`.
@@ -1144,7 +1144,7 @@ def _fetch_jewishbooks_pages_batch(titles: list[str]) -> list[dict[str, Any]]:
     successful response; failed chunks and pages whose content/revisions were omitted write nothing.
     """
     JEWISHBOOKS_DIR.mkdir(parents=True, exist_ok=True)
-    results: list[dict[str, Any]] = []
+    results: list[JsonObject] = []
     to_fetch: list[str] = []
 
     for title in titles:
@@ -1180,7 +1180,7 @@ def _fetch_jewishbooks_pages_batch(titles: list[str]) -> list[dict[str, Any]]:
         query = data["query"]
         resolve = _mw_title_resolver(query)
         pages = query.get("pages") or {}
-        by_canon: dict[str, dict[str, Any]] = {}
+        by_canon: dict[str, JsonObject] = {}
         missing_titles: set[str] = set()
         for pid, pinfo in pages.items():
             if not isinstance(pinfo, dict):
@@ -1276,7 +1276,7 @@ def fetch_jewishbooks_work(title: str, max_pages: int = 400) -> list[str]:
     return found_titles
 
 
-def _fetch_dicta_catalog() -> list[dict[str, Any]]:
+def _fetch_dicta_catalog() -> list[JsonObject]:
     CATALOGS_DIR.mkdir(parents=True, exist_ok=True)
     cpath = CATALOGS_DIR / "dicta_books.json"
     if cpath.exists():
@@ -1302,7 +1302,7 @@ def _fetch_dicta_catalog() -> list[dict[str, Any]]:
     return []
 
 
-def _fetch_otzaria_catalog() -> list[dict[str, Any]]:
+def _fetch_otzaria_catalog() -> list[JsonObject]:
     CATALOGS_DIR.mkdir(parents=True, exist_ok=True)
     cpath = CATALOGS_DIR / "otzaria_catalog.json"
     if cpath.exists():
@@ -1313,7 +1313,7 @@ def _fetch_otzaria_catalog() -> list[dict[str, Any]]:
         except (OSError, ValueError) as e:
             SKIPS.add("otzaria_catalog_cache_unreadable", example=f"{cpath}: {e}")
 
-    entries: list[dict[str, Any]] = []
+    entries: list[JsonObject] = []
     for owner in ("Otzaria", "Sivan22"):
         for branch in ("main", "master"):
             st, tree = http_get_json_or_text(
@@ -1445,7 +1445,7 @@ def _fetch_opensiddur_targets() -> int:
     OPENSIDDUR_DIR.mkdir(parents=True, exist_ok=True)
     CATALOGS_DIR.mkdir(parents=True, exist_ok=True)
     tree_cache = CATALOGS_DIR / "opensiddur_tree.json"
-    tree_items: list[dict[str, Any]] = []
+    tree_items: list[JsonObject] = []
     cached = _read_json_cache(tree_cache, "opensiddur_tree_unreadable")
     if isinstance(cached, list) and cached:
         tree_items = cached
@@ -1609,7 +1609,7 @@ def _sefaria_search_filters_for(display_ref_he: str, requested_refs: list[str]) 
     return []
 
 
-def run_fetch_only(items: list[dict[str, Any]]) -> int:
+def run_fetch_only(items: list[JsonObject]) -> int:
     """Fetch uncached texts from Sefaria Enhanced, Hebrew Wikisource, Dicta Library, and Otzaria."""
     EXT_CACHE_DIR.mkdir(parents=True, exist_ok=True)
     SEF_SEARCH_DIR.mkdir(parents=True, exist_ok=True)
@@ -1639,7 +1639,7 @@ def run_fetch_only(items: list[dict[str, Any]]) -> int:
         ftr.fetch_refs_list(tmp_refs_path)
 
     # 2. Sefaria search-wrapper for unique quote anchors where direct ref wasn't in SQLite
-    unique_items_by_cid: dict[str, dict[str, Any]] = {it["citation_id"]: it for it in items}
+    unique_items_by_cid: dict[str, JsonObject] = {it["citation_id"]: it for it in items}
     sef_search_fetched = 0
     for cid, it in sorted(unique_items_by_cid.items()):
         disp = it["display_ref_he"]
@@ -1659,7 +1659,7 @@ def run_fetch_only(items: list[dict[str, Any]]) -> int:
         if isinstance(cached_sw, list):
             hits_refs = [str(x) for x in cached_sw if str(x).strip()]
         else:
-            payload: dict[str, Any] = {
+            payload: JsonObject = {
                 "query": q_str,
                 "size": 12,
                 "type": "text",
@@ -2355,7 +2355,7 @@ def index_external_caches_into_sqlite(*, force: bool = False) -> int:
     return 0
 
 
-def load_overrides() -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
+def load_overrides() -> tuple[dict[str, JsonObject], dict[str, JsonObject]]:
     if not OVERRIDES_PATH.exists():
         return {}, {}
     try:
@@ -2518,7 +2518,7 @@ def find_cocitation_candidates(
 
 
 def find_intra_sm_citation_memory(
-    shard_docs: dict[str, dict[str, Any]],
+    shard_docs: dict[str, JsonObject],
     claim_text: str,
     display_ref_he: str,
     eff_req_refs: list[str],
@@ -3027,7 +3027,7 @@ class LocalMultiProviderMatcher:
         surrounding_context_he: str = "",
         *,
         max_resolve_seconds: float | None = 15.0,
-    ) -> dict[str, Any]:
+    ) -> JsonObject:
         uid = f"unres-{citation_id}"
         skey = uss.normalize_source_key(display_ref_he)
         eff_req_refs = list(requested_refs) + [
@@ -3090,7 +3090,7 @@ class LocalMultiProviderMatcher:
             and any(re.search(r"\d", r) for r in eff_req_refs)
         )
         best_match: tuple[float, int, str, str, str, str, str, str] | None = None
-        leads: list[dict[str, Any]] = []
+        leads: list[JsonObject] = []
 
         def _cand_rank_key(cand: tuple[float, int, str, str, str, str, str, str]) -> tuple[int, float, int]:
             return (-PROVIDER_PREFERENCE.get(cand[2], 99), round(cand[0], 3), cand[1])
@@ -3340,7 +3340,7 @@ class LocalMultiProviderMatcher:
                 SKIPS.add("dense_rescue_skipped", example=str(exc))
 
         # Deduplicate leads cleanly
-        dedup_leads: list[dict[str, Any]] = []
+        dedup_leads: list[JsonObject] = []
         seen_l: set[tuple[str, str]] = set()
         for ld in sorted(leads, key=lambda x: -x["overlap"]):
             lk = (ld["provider"], ld["ref"])
@@ -3401,19 +3401,19 @@ def resolve_from_local_cache(
     requested_refs: list[str],
     category: str,
     matcher: LocalMultiProviderMatcher,
-) -> dict[str, Any]:
+) -> JsonObject:
     """Convenience wrapper for pipeline scripts to resolve against local overrides + SQLite caches."""
     return matcher.resolve(citation_id, display_ref_he, exact_text, requested_refs, category)
 
 
 def _rebuild_sources_and_manifest(
-    shard_docs: dict[str, dict[str, Any]],
-    audits_doc: dict[str, Any],
-    unresolved_doc: dict[str, Any],
+    shard_docs: dict[str, JsonObject],
+    audits_doc: JsonObject,
+    unresolved_doc: JsonObject,
     *,
-    changed_shard_writes: list[tuple[Path, dict[str, Any]]] | None = None,
-    extra_meta_by_cid: dict[str, dict[str, Any]] | None = None,
-) -> dict[str, Any]:
+    changed_shard_writes: list[tuple[Path, JsonObject]] | None = None,
+    extra_meta_by_cid: dict[str, JsonObject] | None = None,
+) -> JsonObject:
     local_db_cnt: int | None = None
     try:
         with open_sqlite(DB_PATH, readonly=True) as conn_cnt:
@@ -3435,8 +3435,8 @@ def _rebuild_sources_and_manifest(
 
 
 def run_apply(
-    shard_docs: dict[str, dict[str, Any]],
-    items: list[dict[str, Any]],
+    shard_docs: dict[str, JsonObject],
+    items: list[JsonObject],
     run_dir: Path | None = None,
 ) -> int:
     index_external_caches_into_sqlite()
@@ -3471,8 +3471,8 @@ def run_apply(
     wd_apply = ProgressWatchdog(
         "ext_apply", total=len(items) if items else None, heartbeat_s=15.0, warn_item_s=10.0, logger=log
     )
-    promoted: list[dict[str, Any]] = []
-    extra_meta_by_cid: dict[str, dict[str, Any]] = {}
+    promoted: list[JsonObject] = []
+    extra_meta_by_cid: dict[str, JsonObject] = {}
     changed_mids: set[str] = set()
 
     matcher = LocalMultiProviderMatcher()
@@ -3703,7 +3703,7 @@ def _book_present_in_segments(cur: sqlite3.Cursor, book_title: str) -> bool:
 
 
 def audit_importable_unresolved_works(
-    shard_docs: dict[str, dict[str, Any]],
+    shard_docs: dict[str, JsonObject],
     *,
     sqlite_conn: sqlite3.Connection,
     run_dir: Path | None = None,
@@ -3711,7 +3711,7 @@ def audit_importable_unresolved_works(
     otzaria_catalog_path: Path | None = None,
     unresolved_path: Path | None = None,
     out_path: Path | None = None,
-) -> dict[str, Any]:
+) -> JsonObject:
     """
     Audit unresolved citations in `shard_docs`, grouped by canonical Hebrew work title,
     against local `sqlite_conn` (`segments` + `external_segments`), `gcs_catalog.json`,
@@ -3732,7 +3732,7 @@ def audit_importable_unresolved_works(
         )
     )
 
-    checked_by_uid: dict[str, list[dict[str, Any]]] = {}
+    checked_by_uid: dict[str, list[JsonObject]] = {}
     if eff_unres.exists():
         try:
             udoc = fast_loads(eff_unres.read_bytes())
@@ -3752,7 +3752,7 @@ def audit_importable_unresolved_works(
             if k:
                 reg_by_he_norm.setdefault(k, []).append(ent)
 
-    gcs_by_title: dict[str, list[dict[str, Any]]] = {}
+    gcs_by_title: dict[str, list[JsonObject]] = {}
     if eff_gcs.exists():
         try:
             gdoc = fast_loads(eff_gcs.read_bytes())
@@ -3765,7 +3765,7 @@ def audit_importable_unresolved_works(
         except (OSError, ValueError) as exc:
             log.warning("Could not parse GCS catalog %s: %s", eff_gcs, exc)
 
-    otz_by_title: dict[str, list[dict[str, Any]]] = {}
+    otz_by_title: dict[str, list[JsonObject]] = {}
     if eff_otz.exists():
         try:
             odoc = fast_loads(eff_otz.read_bytes())
@@ -3802,7 +3802,7 @@ def audit_importable_unresolved_works(
             if raw_nw:
                 ext_works_norm.add(raw_nw)
 
-    groups: dict[str, dict[str, Any]] = {}
+    groups: dict[str, JsonObject] = {}
     total_unresolved = 0
     for mid in sorted(shard_docs):
         doc = shard_docs[mid]
@@ -3881,7 +3881,7 @@ def audit_importable_unresolved_works(
                 if cr not in grp["candidate_sefaria_refs"]:
                     grp["candidate_sefaria_refs"].append(cr)
 
-    buckets: dict[str, list[dict[str, Any]]] = {
+    buckets: dict[str, list[JsonObject]] = {
         "already_in_sqlite_needs_recheck": [],
         "available_in_open_catalog_not_indexed": [],
         "partial_work_missing_loci": [],
@@ -3889,7 +3889,7 @@ def audit_importable_unresolved_works(
         "oral_or_family_tradition": [],
         "print_only_gap": [],
     }
-    works_list: list[dict[str, Any]] = []
+    works_list: list[JsonObject] = []
 
     for canon_work in sorted(groups):
         grp = groups[canon_work]
@@ -3931,7 +3931,7 @@ def audit_importable_unresolved_works(
 
         book_in_ext_segments = bool(has_ext and (he_aliases & ext_works_norm))
 
-        gcs_matches: list[dict[str, Any]] = []
+        gcs_matches: list[JsonObject] = []
         seen_gcs: set[str] = set()
         for bt in book_titles_en:
             for m in gcs_by_title.get(bt.lower(), []):
@@ -3939,7 +3939,7 @@ def audit_importable_unresolved_works(
                     seen_gcs.add(m["title"])
                     gcs_matches.append(m)
 
-        otz_matches: list[dict[str, Any]] = []
+        otz_matches: list[JsonObject] = []
         seen_otz: set[str] = set()
         for ha in sorted(he_aliases):
             for m in otz_by_title.get(ha, []):

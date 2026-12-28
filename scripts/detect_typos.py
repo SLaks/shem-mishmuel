@@ -63,7 +63,7 @@ from smlib.blind import (
     inject_canary_decoys,
     load_typed_verdicts_map,
 )
-from smlib.schemas import TextTypoNoteDict, TypoBlindVerdict, TypoTriageVerdict, load_range_plan
+from smlib.schemas import JsonObject, TextTypoNoteDict, TypoBlindVerdict, TypoTriageVerdict, load_range_plan
 from smlib.catalog import NODE_CATALOG, SECTION_META_BY_ID
 from smlib.hebrew_norm import (
     int_to_hebrew_gematria,
@@ -706,7 +706,7 @@ def extract_context_window(raw: str, char_start: int, char_end: int, radius_word
     return f"{ellipsis_l}{prefix}【{target}】{suffix}{ellipsis_r}".strip()
 
 
-def _load_all_shards() -> list[tuple[Path, dict[str, Any]]]:
+def _load_all_shards() -> list[tuple[Path, JsonObject]]:
     return [(sp, json.loads(sp.read_text(encoding="utf-8"))) for sp in sorted(SHARDS_DIR.rglob("*.json"))]
 
 
@@ -730,9 +730,9 @@ def generate_edit1_neighbors(
     *,
     min_sm: int = 30,
     min_classical: int = 500,
-) -> list[dict[str, Any]]:
+) -> list[JsonObject]:
     """Generate high-frequency 1-edit and 2-word-split Hebrew neighbors in O(|word| * |alphabet|)."""
-    cands: dict[str, dict[str, Any]] = {}
+    cands: dict[str, JsonObject] = {}
     n = len(word)
 
     def _maybe_add(cand: str, edit_kind: str, ocr_match: bool = False) -> None:
@@ -864,7 +864,7 @@ def _is_valid_proclitic_stack(
     word: str,
     sm_counts: Counter[str] | dict[str, int],
     classical_counts: Counter[str] | dict[str, int],
-    c_neighbors: list[dict[str, Any]],
+    c_neighbors: list[JsonObject],
     cfg: TypoDetectionConfig = DEFAULT_CONFIG,
 ) -> bool:
     """Return True when `word` decomposes into a valid 1-3 char Rabbinic proclitic stack + common stem."""
@@ -901,7 +901,7 @@ def generate_edit2_ocr_neighbors(
     *,
     min_sm: int = 30,
     min_classical: int = 500,
-) -> list[dict[str, Any]]:
+) -> list[JsonObject]:
     """Bounded 2-edit search strictly over OCR-confused substitutions and vav/yod insertions/deletions."""
     if len(word) < 4:
         return []
@@ -922,7 +922,7 @@ def generate_edit2_ocr_neighbors(
         return vars_out
 
     step1 = _step1_variants(word)
-    cands: dict[str, dict[str, Any]] = {}
+    cands: dict[str, JsonObject] = {}
     for mid_w in step1:
         for cand in _step1_variants(mid_w):
             if cand == word or cand in step1:
@@ -1097,14 +1097,14 @@ def resolve_target_scope(
 
 
 def _filter_shards_by_scope(
-    shards: list[tuple[Path, dict[str, Any]]],
+    shards: list[tuple[Path, JsonObject]],
     target_mids: set[str] | None,
     target_secs: set[str] | None,
-) -> list[tuple[Path, dict[str, Any]]]:
+) -> list[tuple[Path, JsonObject]]:
     if target_mids is not None:
         return [(sp, d) for sp, d in shards if d.get("maamar_id") in target_mids]
     if target_secs is not None:
-        out: list[tuple[Path, dict[str, Any]]] = []
+        out: list[tuple[Path, JsonObject]] = []
         for sp, d in shards:
             sec = resolve_section_id(str(d.get("section_id") or "")) or str(d.get("section_id") or "").lower()
             if sec in target_secs:
@@ -1119,8 +1119,8 @@ def _load_scoped_shards(
     sections: list[str] | None = None,
     maamar_ids: list[str] | None = None,
     all_shards: bool = False,
-    shards_override: list[tuple[Path, dict[str, Any]]] | None = None,
-) -> tuple[list[tuple[Path, dict[str, Any]]], list[tuple[Path, dict[str, Any]]]]:
+    shards_override: list[tuple[Path, JsonObject]] | None = None,
+) -> tuple[list[tuple[Path, JsonObject]], list[tuple[Path, JsonObject]]]:
     """Return `(target_shards, all_shards_list)` according to run/CLI scope."""
     all_list = list(shards_override) if shards_override is not None else _load_all_shards()
     t_mids, t_secs = resolve_target_scope(
@@ -1132,10 +1132,10 @@ def _load_scoped_shards(
     return _filter_shards_by_scope(all_list, t_mids, t_secs), all_list
 
 
-def load_typo_overrides(path: Path | None = None) -> dict[tuple[str, int], list[dict[str, Any]]]:
+def load_typo_overrides(path: Path | None = None) -> dict[tuple[str, int], list[JsonObject]]:
     """Load persisted verified typo entries grouped cleanly by `(maamar_id, seg_index)`."""
     eff_path = TYPO_OVERRIDES_PATH if path is None else path
-    by_seg: dict[tuple[str, int], list[dict[str, Any]]] = defaultdict(list)
+    by_seg: dict[tuple[str, int], list[JsonObject]] = defaultdict(list)
     if not eff_path.exists():
         return by_seg
     try:
@@ -1394,8 +1394,8 @@ def apply_known_geresh_ocr_typos_to_shard(doc: dict[str, object], *, learning_pa
 
 
 def apply_persisted_typo_overrides_to_shard(
-    doc: dict[str, Any],
-    overrides_by_seg: dict[tuple[str, int], list[dict[str, Any]]],
+    doc: JsonObject,
+    overrides_by_seg: dict[tuple[str, int], list[JsonObject]],
 ) -> int:
     """Replay validated `typo_overrides.json` entries onto a maamar shard without mutating `source_raw`."""
     mid = doc.get("maamar_id", "")
@@ -1411,7 +1411,7 @@ def apply_persisted_typo_overrides_to_shard(
         replace_edits = [
             pe for pe in (seg.get("editorial") or {}).get("punct_edits", []) if (pe.get("replace_len") or 0) > 0
         ]
-        by_span: dict[tuple[int, int], dict[str, Any]] = {}
+        by_span: dict[tuple[int, int], JsonObject] = {}
         for existing_tp in seg.get("typos", []):
             if isinstance(existing_tp, dict) and "char_start" in existing_tp and "char_end" in existing_tp:
                 by_span[(int(existing_tp["char_start"]), int(existing_tp["char_end"]))] = dict(existing_tp)
@@ -1443,7 +1443,7 @@ def apply_persisted_typo_overrides_to_shard(
                 applied_cnt += 1
             by_span[(ts, te)] = dict(cand_tp)
 
-        merged_sorted: list[dict[str, Any]] = []
+        merged_sorted: list[JsonObject] = []
         prev_end = 0
         for (ts, te), tp in sorted(by_span.items()):
             if ts < prev_end:
@@ -1456,7 +1456,7 @@ def apply_persisted_typo_overrides_to_shard(
 
 
 def apply_persisted_nikud_overrides_to_shard(
-    doc: dict[str, Any],
+    doc: JsonObject,
     ctx_overrides: dict[str, str],
 ) -> int:
     """Replay Layer 4 contextual nikud homograph fixes onto `source_nikud` preserving exact consonants."""
@@ -1500,7 +1500,7 @@ def cmd_fetch_sefaria_live(
     sections: list[str] | None = None,
     maamar_ids: list[str] | None = None,
     all_shards: bool = False,
-    shards_override: list[tuple[Path, dict[str, Any]]] | None = None,
+    shards_override: list[tuple[Path, JsonObject]] | None = None,
 ) -> int:
     """Fetch live Sefaria text JSONs for scoped section(s) into `<run-dir>/typo_sefaria_live/`."""
     live_dir = run_dir / "typo_sefaria_live"
@@ -1574,7 +1574,7 @@ _DEFAULT_SQLITE_PATH = SQLITE_PATH
 
 def _build_or_load_vocab_stats(
     run_dir: Path,
-    shards: list[tuple[Path, dict[str, Any]]],
+    shards: list[tuple[Path, JsonObject]],
     *,
     sqlite_path: Path | None = None,
 ) -> tuple[Counter[str], Counter[str], Counter[str]]:
@@ -1682,9 +1682,9 @@ def _norm_live_compare_word(w: str) -> str:
 
 
 def diff_segment_against_live_sefaria(
-    seg: dict[str, Any],
+    seg: JsonObject,
     live_he_by_sec: dict[str, list[Any]],
-) -> list[dict[str, Any]]:
+) -> list[JsonObject]:
     """Channel B: Compare diplomatic `source_raw` against live Sefaria jagged `he` text."""
     sref = seg.get("sefaria_segment_ref", "")
     m = SEG_REF_RE.match(sref)
@@ -1722,7 +1722,7 @@ def diff_segment_against_live_sefaria(
     if raw_cmp == live_cmp:
         return []
 
-    diffs: list[dict[str, Any]] = []
+    diffs: list[JsonObject] = []
     for op in Levenshtein.opcodes(raw_cmp, live_cmp):
         tag, i1, i2, j1, j2 = op.tag, op.src_start, op.src_end, op.dest_start, op.dest_end
         if tag == "equal":
@@ -1827,8 +1827,8 @@ def _extract_sref_numbers(sref: str) -> tuple[int | None, int | None]:
 
 
 def find_citation_anchor_anomalies(
-    seg: dict[str, Any],
-    citations: list[dict[str, Any]],
+    seg: JsonObject,
+    citations: list[JsonObject],
     tok_spans: list[tuple[int, int, str]],
     berel_scores: list[float],
     sm_counts: Counter[str] | dict[str, int],
@@ -1836,11 +1836,11 @@ def find_citation_anchor_anomalies(
     *,
     sqlite_cur: sqlite3.Cursor,
     cfg: TypoDetectionConfig = DEFAULT_CONFIG,
-) -> list[dict[str, Any]]:
+) -> list[JsonObject]:
     """Channel D: Flag bibliographic name/gematria errors and 1-edit quote mismatches vs canonical excerpts."""
     raw = seg.get("source_raw", "")
     s_idx = seg["seg_index"]
-    anomalies: list[dict[str, Any]] = []
+    anomalies: list[JsonObject] = []
     full_seg_cache: dict[str, str] = {}
 
     for cit in citations:
@@ -2093,14 +2093,14 @@ _CANTILLATION_RAW_RE = re.compile(r"[\u0591-\u05AF]")
 
 
 def find_dittography_and_stray_anomalies(
-    seg: dict[str, Any],
+    seg: JsonObject,
     tok_spans: list[tuple[int, int, str]],
     *,
     extra_reduplications: set[str] | frozenset[str] = frozenset(),
-) -> list[dict[str, Any]]:
+) -> list[JsonObject]:
     """Strategy E: Detect accidental word duplication (dittography), glued punctuation, and stray raw chars."""
     raw = seg.get("source_raw", "")
-    anomalies: list[dict[str, Any]] = []
+    anomalies: list[JsonObject] = []
     seen_spans: set[tuple[int, int]] = set()
     valid_redup = LEGITIMATE_REDUPLICATIONS | frozenset(extra_reduplications)
 
@@ -2207,7 +2207,7 @@ def score_mlm_logodds_for_segment(
     model: Any,
     *,
     cfg: TypoDetectionConfig = DEFAULT_CONFIG,
-) -> list[dict[str, Any]]:
+) -> list[JsonObject]:
     """
     Strategy G: Compute Masked-LM log-odds (`log P(ocr_neighbor | ctx) - log P(orig | ctx)`)
     for tokens with high-frequency 1-edit OCR-group substitutions (supporting both single-token
@@ -2281,10 +2281,10 @@ def score_mlm_logodds_for_segment(
         orig_sub_ids: list[int],
         nbr_cands: list[tuple[str, list[int], int, int]],
         mask_log_probs: list[list[float]],
-    ) -> dict[str, Any] | None:
+    ) -> JsonObject | None:
         sub_k = len(orig_sub_ids)
         orig_lp = sum(float(mask_log_probs[k][orig_sub_ids[k]]) for k in range(sub_k))
-        best_hit: dict[str, Any] | None = None
+        best_hit: JsonObject | None = None
         for nw, alt_sub_ids, nsm, ncl in nbr_cands:
             alt_lp = sum(float(mask_log_probs[k][alt_sub_ids[k]]) for k in range(sub_k))
             log_odds = alt_lp - orig_lp
@@ -2304,7 +2304,7 @@ def score_mlm_logodds_for_segment(
 
     # Sort by context length to minimize padding waste per mini-batch (100% lossless; restored by tok_idx below).
     pending.sort(key=lambda item: len(item[4]))
-    hits: list[dict[str, Any]] = []
+    hits: list[JsonObject] = []
     for b_start in range(0, len(pending), mlm_batch_size):
         chunk = pending[b_start : b_start + mlm_batch_size]
         ctx_batch = [item[4] for item in chunk]
@@ -2381,11 +2381,11 @@ def download_mlm_model(model_id: str = DEFAULT_CONFIG.mlm_model_id) -> int:
 
 
 def _run_mlm_on_shards(
-    shards: list[tuple[Path, dict[str, Any]]],
+    shards: list[tuple[Path, JsonObject]],
     sm_counts: Counter[str] | dict[str, int],
     classical_counts: Counter[str] | dict[str, int],
     cfg: TypoDetectionConfig,
-) -> dict[tuple[str, int], list[dict[str, Any]]]:
+) -> dict[tuple[str, int], list[JsonObject]]:
     """Run opt-in Masked-LM log-odds scoring locally over scoped shard segments."""
     import torch
     from transformers import AutoModelForMaskedLM, AutoTokenizer
@@ -2400,7 +2400,7 @@ def _run_mlm_on_shards(
         ) from exc
     print(f"[MLM] Loaded {cfg.mlm_model_id} for log-odds OCR swap detection", flush=True)
 
-    hits_by_seg: dict[tuple[str, int], list[dict[str, Any]]] = {}
+    hits_by_seg: dict[tuple[str, int], list[JsonObject]] = {}
     for _sp, doc in shards:
         mid = doc["maamar_id"]
         for seg in doc.get("segments", []):
@@ -2420,11 +2420,11 @@ def find_collocation_ocr_anomalies(
     sm_bigrams: Counter[str] | dict[str, int],
     *,
     cfg: TypoDetectionConfig = DEFAULT_CONFIG,
-) -> list[dict[str, Any]]:
+) -> list[JsonObject]:
     """Strategy H: 68-volume SM bigram collocation OCR sieve catching valid-word OCR swaps."""
     if not sm_bigrams:
         return []
-    anomalies: list[dict[str, Any]] = []
+    anomalies: list[JsonObject] = []
     cores = [trim_token_span(raw, ws, we) for ws, we, _ in tok_spans]
     n = len(cores)
 
@@ -2465,7 +2465,7 @@ def find_collocation_ocr_anomalies(
         if not adj_pairs:
             continue
 
-        best: dict[str, Any] | None = None
+        best: JsonObject | None = None
         seen_n: set[str] = set()
         for pos, ch in enumerate(orig):
             for alt_ch in OCR_CONFUSION_MAP.get(ch, ()):
@@ -2538,12 +2538,12 @@ def _bare_he_stem(w: str) -> str:
 
 
 def find_nikud_homograph_anomalies(
-    seg: dict[str, Any],
+    seg: JsonObject,
     tok_spans: list[tuple[int, int, str]],
     nk_words: list[str],
     *,
     suppressed_rules: set[str] | frozenset[str] = frozenset(),
-) -> list[dict[str, Any]]:
+) -> list[JsonObject]:
     """Strategy I: Precision rule sieve for high-risk Rabbinic nikud homograph mispointings."""
     if not tok_spans or len(tok_spans) != len(nk_words):
         return []
@@ -2551,7 +2551,7 @@ def find_nikud_homograph_anomalies(
     cores = [trim_token_span(raw, ws, we) for ws, we, _ in tok_spans]
     nk_cores = [strip_outer_punct(nw)[1] for nw in nk_words]
     n = len(cores)
-    anomalies: list[dict[str, Any]] = []
+    anomalies: list[JsonObject] = []
 
     def _window_bare(idx_center: int, lo_off: int, hi_off: int) -> set[str]:
         out_w: set[str] = set()
@@ -2698,7 +2698,7 @@ def find_nikud_homograph_anomalies(
 
 
 def _run_berel_on_shards(
-    shards: list[tuple[Path, dict[str, Any]]],
+    shards: list[tuple[Path, JsonObject]],
     cfg: TypoDetectionConfig,
 ) -> dict[tuple[str, int], list[float]]:
     """Run Sefaria BEREL 3.0 error detector locally over all shard segments."""
@@ -2736,11 +2736,11 @@ def scan_corpus_candidates(
     *,
     cfg: TypoDetectionConfig = DEFAULT_CONFIG,
     berel_scores_override: dict[tuple[str, int], list[float]] | None = None,
-    shards_override: list[tuple[Path, dict[str, Any]]] | None = None,
+    shards_override: list[tuple[Path, JsonObject]] | None = None,
     sm_counts_override: Counter[str] | None = None,
     classical_counts_override: Counter[str] | None = None,
     sm_bigrams_override: Counter[str] | dict[str, int] | None = None,
-    mlm_hits_override: dict[tuple[str, int], list[dict[str, Any]]] | None = None,
+    mlm_hits_override: dict[tuple[str, int], list[JsonObject]] | None = None,
     sections: list[str] | None = None,
     maamar_ids: list[str] | None = None,
     all_shards: bool = False,
@@ -2750,7 +2750,7 @@ def scan_corpus_candidates(
     ocr_dir: Path | None = None,
     page_images_dir: Path | None = None,
     learning_path: Path | None = None,
-) -> dict[str, Any]:
+) -> JsonObject:
     """Run all offline/witness/ML typo & homograph channels on scoped shards and pack triage batches."""
     eff_typo_overrides_path = TYPO_OVERRIDES_PATH if typo_overrides_path is None else typo_overrides_path
     eff_sqlite_path = SQLITE_PATH if sqlite_path is None else sqlite_path
@@ -2866,7 +2866,7 @@ def scan_corpus_candidates(
                 )
             )
 
-    routed_by_seg: dict[tuple[str, int], list[dict[str, Any]]] = defaultdict(list)
+    routed_by_seg: dict[tuple[str, int], list[JsonObject]] = defaultdict(list)
     if ROUTED_NIKUD_TYPOS_PATH.exists():
         try:
             r_doc = json.loads(ROUTED_NIKUD_TYPOS_PATH.read_text(encoding="utf-8"))
@@ -2876,7 +2876,7 @@ def scan_corpus_candidates(
         except Exception as exc:
             log.debug("Could not read %s: %s", ROUTED_NIKUD_TYPOS_PATH, exc)
 
-    candidates_map: dict[tuple[str, int, int, int], dict[str, Any]] = {}
+    candidates_map: dict[tuple[str, int, int, int], JsonObject] = {}
     chan_counts: Counter[str] = Counter()
     ocr_idx_by_key: dict[tuple[str, int, int, int], int] = {}
     skipped_curated = 0
@@ -2893,7 +2893,7 @@ def scan_corpus_candidates(
         nk_words: list[str],
         tok_spans: list[tuple[int, int, str]],
         berel_p: float,
-    ) -> dict[str, Any]:
+    ) -> JsonObject:
         key = (mid, s_idx, ts, te)
         if key not in candidates_map:
             seg_keys_map[(mid, s_idx)].append(key)
@@ -2930,7 +2930,7 @@ def scan_corpus_candidates(
         return candidates_map[key]
 
     def _add_channel_and_neighbor(
-        cand: dict[str, Any],
+        cand: JsonObject,
         channel: str,
         *,
         word: str | None = None,
@@ -3029,7 +3029,7 @@ def scan_corpus_candidates(
                 ocr_seg_map: dict[int, tuple[int, osw.OcrWordBox]] = (
                     osw.align_ocr_words_to_segment(raw, ocr_index) if ocr_index is not None else {}
                 )
-                ocr_evidence_by_tok: dict[int, tuple[int, dict[str, Any]]] = {}
+                ocr_evidence_by_tok: dict[int, tuple[int, JsonObject]] = {}
                 for t_idx_o, (ocr_s_idx, ocr_box) in ocr_seg_map.items():
                     if not (0 <= t_idx_o < len(tok_spans)):
                         continue
@@ -3126,7 +3126,7 @@ def scan_corpus_candidates(
 
                     # Channel C evaluation
                     c_hit = False
-                    c_neighbors: list[dict[str, Any]] = []
+                    c_neighbors: list[JsonObject] = []
                     if is_plain and MEDIAL_FINAL_RE.search(orig):
                         c_hit = True
                         c_neighbors = generate_edit1_neighbors(
@@ -3318,7 +3318,7 @@ def scan_corpus_candidates(
         candidates_map.values(),
         key=lambda c: (c["maamar_id"], c["seg_index"], c["char_start"]),
     )
-    ordered: list[dict[str, Any]] = []
+    ordered: list[JsonObject] = []
     for c in ordered_raw:
         if (c["maamar_id"], c["seg_index"], c["char_start"], c["char_end"], c["original_he"]) in curated_spans:
             skipped_curated += 1
@@ -3387,12 +3387,12 @@ def prepare_blind_batches(
     run_dir: Path,
     *,
     cfg: TypoDetectionConfig = DEFAULT_CONFIG,
-    shards_override: list[tuple[Path, dict[str, Any]]] | None = None,
+    shards_override: list[tuple[Path, JsonObject]] | None = None,
     sections: list[str] | None = None,
     maamar_ids: list[str] | None = None,
     all_shards: bool = False,
     learning_path: Path | None = None,
-) -> dict[str, Any]:
+) -> JsonObject:
     """Strip triage metadata, inject clean-word Canary Decoys, and emit blind verifier batches."""
     cand_path = resolve_typo_candidates_path(run_dir)
     cand_doc = json.loads(cand_path.read_text(encoding="utf-8"))
@@ -3422,8 +3422,8 @@ def prepare_blind_batches(
     )
     shard_by_mid = {doc["maamar_id"]: doc for _sp, doc in all_shards_list}
 
-    real_items: list[dict[str, Any]] = []
-    nikud_fixes: list[dict[str, Any]] = []
+    real_items: list[JsonObject] = []
+    nikud_fixes: list[JsonObject] = []
     flagged_keys: set[tuple[str, int, int, int]] = set()
 
     for tid, c in cand_by_tid.items():
@@ -3435,7 +3435,7 @@ def prepare_blind_batches(
             seg = next(s for s in doc["segments"] if s["seg_index"] == c["seg_index"])
             raw = seg["source_raw"]
             ctx_wide = extract_context_window(raw, c["char_start"], c["char_end"], radius_words=24)
-            blind_entry: dict[str, Any] = {
+            blind_entry: JsonObject = {
                 "is_canary": False,
                 "tid": tid,
                 "maamar_id": c["maamar_id"],
@@ -3507,9 +3507,9 @@ def prepare_blind_batches(
                 all_vocab[w] += 1
 
     def _collect_clean_pool(
-        source_shards: list[tuple[Path, dict[str, Any]]], min_freq: int, allow_multi_per_seg: bool = False
-    ) -> list[dict[str, Any]]:
-        pool: list[dict[str, Any]] = []
+        source_shards: list[tuple[Path, JsonObject]], min_freq: int, allow_multi_per_seg: bool = False
+    ) -> list[JsonObject]:
+        pool: list[JsonObject] = []
         seen_spans: set[tuple[str, int, int, int]] = set()
         for _sp, doc in source_shards:
             mid = doc["maamar_id"]
@@ -3564,12 +3564,12 @@ def prepare_blind_batches(
             f"Cannot build blind batches for {len(real_items)} real item(s): clean canary pool is empty",
         )
 
-    def _sample_canaries(rng: Any, count: int) -> list[dict[str, Any]]:
+    def _sample_canaries(rng: Any, count: int) -> list[JsonObject]:
         if not clean_pool:
             return []
         k = min(count, len(clean_pool))
         picked = rng.sample(clean_pool, k)
-        out_c: list[dict[str, Any]] = []
+        out_c: list[JsonObject] = []
         for idx_c, p in enumerate(picked, 1):
             out_c.append(
                 {
@@ -3595,12 +3595,12 @@ def prepare_blind_batches(
         min_decoys=cfg.min_canaries,
     )
 
-    key_entries: list[dict[str, Any]] = []
-    public_items: list[dict[str, Any]] = []
+    key_entries: list[JsonObject] = []
+    public_items: list[JsonObject] = []
     for idx, item in enumerate(combined, 1):
         bid = f"tb-{idx:04d}"
         key_entries.append({**item, "bid": bid})
-        pub: dict[str, Any] = {
+        pub: JsonObject = {
             "bid": bid,
             "maamar_id": item["maamar_id"],
             "seg_index": item["seg_index"],
@@ -3648,7 +3648,7 @@ def prepare_blind_batches(
     }
 
 
-def _build_corpus_pointed_lookup(shards: list[tuple[Path, dict[str, Any]]]) -> dict[str, str]:
+def _build_corpus_pointed_lookup(shards: list[tuple[Path, JsonObject]]) -> dict[str, str]:
     """Build unpointed_core -> most frequent valid pointed form from corpus source_nikud."""
     counts: dict[str, Counter[str]] = defaultdict(Counter)
     for _sp, doc in shards:
@@ -3752,18 +3752,18 @@ def apply_verified_typos_and_nikud(
     run_dir: Path,
     *,
     cfg: TypoDetectionConfig = DEFAULT_CONFIG,
-    shards_override: list[tuple[Path, dict[str, Any]]] | None = None,
+    shards_override: list[tuple[Path, JsonObject]] | None = None,
     sqlite_path: Path | None = None,
     typo_overrides_path: Path | None = None,
     contextual_overrides_path: Path | None = None,
     manifest_path: Path | None = None,
     audit_log_path: Path | None = None,
-    extra_nikud_fixes: list[dict[str, Any]] | None = None,
+    extra_nikud_fixes: list[JsonObject] | None = None,
     sections: list[str] | None = None,
     maamar_ids: list[str] | None = None,
     all_shards: bool = False,
     learning_path: Path | None = None,
-) -> dict[str, Any]:
+) -> JsonObject:
     """Enforce Canary gate, write persistent overrides, and update scoped shards with verified typos & nikud fixes."""
     eff_sqlite_path = SQLITE_PATH if sqlite_path is None else sqlite_path
     eff_typo_overrides_path = TYPO_OVERRIDES_PATH if typo_overrides_path is None else typo_overrides_path
@@ -3842,7 +3842,7 @@ def apply_verified_typos_and_nikud(
 
     use_sqlite_db = (shards_override is None or eff_sqlite_path != SQLITE_PATH) and eff_sqlite_path.exists()
     ctx_apply_sql = open_sqlite(eff_sqlite_path, readonly=True) if use_sqlite_db else nullcontext(None)
-    accepted_by_seg: dict[tuple[str, int], list[dict[str, Any]]] = defaultdict(list)
+    accepted_by_seg: dict[tuple[str, int], list[JsonObject]] = defaultdict(list)
     kind_counts: Counter[str] = Counter()
     rejected_real = 0
 
@@ -3905,7 +3905,7 @@ def apply_verified_typos_and_nikud(
             ts, te = int(it["char_start"]), int(it["char_end"])
             orig_he = it["original_he"]
 
-            tp_obj: dict[str, Any] = {
+            tp_obj: JsonObject = {
                 "char_start": ts,
                 "char_end": te,
                 "original_he": orig_he,
@@ -3922,7 +3922,7 @@ def apply_verified_typos_and_nikud(
 
     # Load existing persistent typo overrides if present (failing loudly if corrupt), then upsert newly verified ones
     curated_by_seg = load_typo_overrides(eff_typo_overrides_path)
-    persisted_typos: dict[str, dict[str, Any]] = {}
+    persisted_typos: dict[str, JsonObject] = {}
     if eff_typo_overrides_path.exists():
         old_t = json.loads(eff_typo_overrides_path.read_text(encoding="utf-8"))
         persisted_typos = dict(old_t.get("overrides", {}))
@@ -4094,7 +4094,7 @@ def apply_verified_typos_and_nikud(
         atomic_write_json(eff_manifest_path, m_doc)
 
     # Record verified triage + blind outcomes strictly AFTER Canary gate passed
-    learning_updates: dict[str, Any] = {}
+    learning_updates: JsonObject = {}
     eff_lrn_path = resolve_learning_path(run_dir, learning_path=learning_path, repo_root=ROOT)
     if eff_lrn_path is not None:
         cand_path_lrn = resolve_typo_candidates_path(run_dir)
@@ -4111,8 +4111,8 @@ def apply_verified_typos_and_nikud(
         )
         if (total_decoys > 0 and cands_lrn and tverdicts_lrn) or applied_nikud_fixes > 0:
 
-            def _apply_typo_and_nikud_learning(lstore: AdaptiveLearningStore) -> dict[str, Any]:
-                out_lu: dict[str, Any] = {}
+            def _apply_typo_and_nikud_learning(lstore: AdaptiveLearningStore) -> JsonObject:
+                out_lu: JsonObject = {}
                 if total_decoys > 0 and cands_lrn and tverdicts_lrn:
                     out_lu = record_typo_run_feedback(
                         lstore,

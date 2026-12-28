@@ -86,7 +86,8 @@ def _entry_active_for_spec(
     srcs = entry.get("distinct_sources") or []
     src_cnt = len(srcs) if isinstance(srcs, list) else int(srcs or 0)
     target_cnt = acc if mode == "accept" else rej
-    return target_cnt >= spec.min_count and src_cnt >= spec.min_distinct_sources and (target_cnt / tot) >= spec.min_rate
+    eff_min_rate = max(0.0, spec.min_rate - 0.04) if (st == "promoted" and spec.min_rate < 1.0) else spec.min_rate
+    return target_cnt >= spec.min_count and src_cnt >= spec.min_distinct_sources and (target_cnt / tot) >= eff_min_rate
 
 
 def _extract_overlay_tokens(
@@ -182,8 +183,31 @@ def get_seed_pattern_tuple(pattern_id: str, *, seed_path: Path | None = None) ->
     return tuple(out)
 
 
-_EFFECTIVE_SET_CACHE: dict[tuple[str, int, str, int, int, str, str], frozenset[str]] = {}
-_EFFECTIVE_TUPLE_CACHE: dict[tuple[str, int, str, int, int, str, str], tuple[str, ...]] = {}
+_EFFECTIVE_SET_CACHE: dict[
+    tuple[str, int, str, tuple[tuple[str, str, int, int], ...], tuple[tuple[str, str, int, int], ...], str, str],
+    frozenset[str],
+] = {}
+_EFFECTIVE_TUPLE_CACHE: dict[
+    tuple[str, int, str, tuple[tuple[str, str, int, int], ...], tuple[tuple[str, str, int, int], ...], str, str],
+    tuple[str, ...],
+] = {}
+
+
+def _bucket_pattern_sig(bucket_map: object, prefix: str) -> tuple[tuple[str, str, int, int], ...]:
+    if not isinstance(bucket_map, dict):
+        return ()
+    rows: list[tuple[str, str, int, int]] = []
+    for k, ent in sorted(bucket_map.items()):
+        if isinstance(k, str) and k.startswith(prefix) and isinstance(ent, dict):
+            rows.append(
+                (
+                    k,
+                    str(ent.get("status") or "observing"),
+                    int(ent.get("accepts", 0) or 0),
+                    int(ent.get("rejects", 0) or 0),
+                )
+            )
+    return tuple(rows)
 
 
 def _pattern_store_cache_key(
@@ -191,17 +215,18 @@ def _pattern_store_cache_key(
     store: AdaptiveLearningStore,
     target_path: Path,
     seed_path: Path | None,
-) -> tuple[str, int, str, int, int, str, str]:
+) -> tuple[str, int, str, tuple[tuple[str, str, int, int], ...], tuple[tuple[str, str, int, int], ...], str, str]:
     bucket = (store.doc.get("pipelines") or {}).get(PATTERN_PIPELINE_NAME, {})
-    add_len = len(bucket.get(ADDITIONS_LIST_NAME, {})) if isinstance(bucket, dict) else 0
-    sup_len = len(bucket.get(SUPPRESSIONS_LIST_NAME, {})) if isinstance(bucket, dict) else 0
+    prefix = f"{pattern_id}::"
+    add_sig = _bucket_pattern_sig(bucket.get(ADDITIONS_LIST_NAME) if isinstance(bucket, dict) else None, prefix)
+    sup_sig = _bucket_pattern_sig(bucket.get(SUPPRESSIONS_LIST_NAME) if isinstance(bucket, dict) else None, prefix)
     sp_key = "" if seed_path is None else str(seed_path)
     return (
         str(target_path.resolve()),
         id(store),
         str(store.doc.get("updated_at") or ""),
-        add_len,
-        sup_len,
+        add_sig,
+        sup_sig,
         sp_key,
         pattern_id,
     )
@@ -355,7 +380,15 @@ def record_pattern_feedback(
     if action not in ("add", "suppress"):
         raise ValueError(f"Unsupported pattern feedback action {action!r}; expected 'add' or 'suppress'")
     spec = get_pattern_spec(pattern_id, seed_path=seed_path)
-    if run_id and store.has_applied_run(PATTERN_PIPELINE_NAME, run_id):
+    scoped_run_key = (
+        f"{pattern_id}::{source_id}::{run_id}"
+        if (run_id and source_id)
+        else (f"{pattern_id}::{run_id}" if run_id else "")
+    )
+    if run_id and (
+        store.has_applied_run(PATTERN_PIPELINE_NAME, scoped_run_key)
+        or store.has_applied_run(PATTERN_PIPELINE_NAME, run_id)
+    ):
         return {"recorded": 0, "promoted": 0, "skipped_already_applied": 1}
 
     list_name = ADDITIONS_LIST_NAME if action == "add" else SUPPRESSIONS_LIST_NAME
@@ -414,8 +447,8 @@ def record_pattern_feedback(
         if not was_active and is_active:
             promoted += 1
 
-    if run_id:
-        store.mark_run_applied(PATTERN_PIPELINE_NAME, run_id)
+    if scoped_run_key:
+        store.mark_run_applied(PATTERN_PIPELINE_NAME, scoped_run_key)
     return {"recorded": recorded, "promoted": promoted, "skipped_already_applied": 0}
 
 

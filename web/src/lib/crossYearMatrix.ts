@@ -135,47 +135,105 @@ export interface CalendarBridgeFamily {
   readonly sectionIds: readonly string[];
 }
 
+const BRIDGE_SECTION_SLUG_ALIASES: Readonly<Record<string, string>> = {
+  "ki-tisa": "ki-sisa",
+  "acharei-mot": "acharei-mos",
+  naso: "nasso",
+  shavuos: "shavuot",
+  "shabbos-shuvah": "shabbat-shuvah",
+  sukkos: "sukkot",
+  "shemini-atzeres": "shemini-atzeret",
+  "vezot-haberakhah": "vezos-haberachah",
+  bereshit: "bereishis",
+  vaetchanan: "vaeschanan",
+  bechukotai: "bechukosai",
+  matot: "matos",
+};
+
+function normalizeBridgeSectionSlug(raw: string): string {
+  const slug = raw.trim().toLowerCase().replace(/_/g, "-");
+  return BRIDGE_SECTION_SLUG_ALIASES[slug] ?? slug;
+}
+
 export const CALENDAR_BRIDGE_FAMILIES: readonly CalendarBridgeFamily[] = [
   {
-    familyId: "kislev_tevet_chanukah",
-    labelHe: "גשר חנוכה (וישב ↔ חנוכה ↔ מקץ ↔ ויגש)",
-    labelEn: "גשר חנוכה (וישב ↔ חנוכה ↔ מקץ ↔ ויגש)",
-    sectionIds: ["vayeshev", "chanukah", "miketz", "vayigash", "rosh_chodesh_teves"],
+    familyId: "chanukah-joseph-cycle",
+    labelHe: "גשר וישב · חנוכה · מקץ · ויגש",
+    labelEn: "Bridge: וישב · חנוכה · מקץ · ויגש",
+    sectionIds: ["vayeshev", "chanukah", "miketz", "vayigash"],
   },
   {
-    familyId: "adar_purim_arba_parshiyos",
-    labelHe: "גשר אדר ופורים (תצוה ↔ זכור ↔ פורים ↔ פרה)",
-    labelEn: "גשר אדר ופורים (תצוה ↔ זכור ↔ פורים ↔ פרה)",
-    sectionIds: ["tetzaveh", "ki_tisa", "vayakhel", "pekudei", "zachor", "purim", "parah", "shekalim"],
+    familyId: "purim-adar-cycle",
+    labelHe: "גשר תצוה · פורים · כי תשא · ויקהל־פקודי",
+    labelEn: "Bridge: תצוה · פורים · כי תשא · ויקהל־פקודי",
+    sectionIds: ["tetzaveh", "purim", "ki-sisa", "vayakhel", "pekudei"],
   },
   {
-    familyId: "nisan_pesach",
-    labelHe: "גשר ניסן ופסח (צו ↔ החודש ↔ שבת הגדול ↔ פסח)",
-    labelEn: "גשר ניסן ופסח (צו ↔ החודש ↔ שבת הגדול ↔ פסח)",
-    sectionIds: ["tzav", "shemini", "hachodesh", "shabbos_hagadol", "pesach", "pesach_sheini"],
+    familyId: "pesach-nisan-cycle",
+    labelHe: "גשר צו · פסח · שמיני",
+    labelEn: "Bridge: צו · פסח · שמיני",
+    sectionIds: ["tzav", "pesach", "shemini", "tazria", "metzora"],
   },
   {
-    familyId: "sivan_shavuos",
-    labelHe: "גשר סיון ושבועות (במדבר ↔ שבועות ↔ נשא)",
-    labelEn: "גשר סיון ושבועות (במדבר ↔ שבועות ↔ נשא)",
-    sectionIds: ["bamidbar", "shavuos", "shavuot", "naso"],
+    familyId: "shavuot-sivan-cycle",
+    labelHe: "גשר בחקותי · במדבר · שבועות · נשא",
+    labelEn: "Bridge: בחקותי · במדבר · שבועות · נשא",
+    sectionIds: ["bechukosai", "bamidbar", "shavuot", "nasso"],
   },
   {
-    familyId: "tishrei_yamim_noraim_sukkos",
-    labelHe: "גשר תשרי (נצבים ↔ ר״ה ↔ יוה״כ ↔ סוכות)",
-    labelEn: "גשר תשרי (נצבים ↔ ר״ה ↔ יוה״כ ↔ סוכות)",
+    familyId: "tishrei-teshuvah-cycle",
+    labelHe: "גשר ימי תשובה · ראש השנה · סוכות · שמיני עצרת",
+    labelEn: "Bridge: ימי תשובה · ראש השנה · סוכות · שמיני עצרת",
     sectionIds: [
       "nitzavim",
       "vayeilech",
+      "erev-rosh-hashanah",
+      "rosh-hashanah",
+      "shabbat-shuvah",
+      "yom-kippur",
       "haazinu",
-      "rosh_hashanah",
-      "shabbos_shuvah",
-      "yom_kippur",
-      "sukkos",
       "sukkot",
-      "shemini_atzeres",
-      "simchas_torah",
+      "shabbat-chol-hamoed-sukkot",
+      "hoshana-rabbah",
+      "shemini-atzeret",
+      "vezos-haberachah",
+      "bereishis",
     ],
+  },
+  {
+    familyId: "three-weeks-nachamu-cycle",
+    labelHe: "גשר בין המצרים · תשעה באב · נחמו",
+    labelEn: "Bridge: בין המצרים · תשעה באב · נחמו",
+    sectionIds: ["pinchas", "matos", "masei", "devarim", "vaeschanan", "eikev"],
+  },
+  {
+    familyId: "arba-parshiyos-cycle",
+    labelHe: "גשר ארבע פרשיות · פורים · פסח",
+    labelEn: "Bridge: ארבע פרשיות · פורים · פסח",
+    sectionIds: ["shekalim", "zachor", "parah", "hachodesh", "purim", "pesach"],
+  },
+  {
+    familyId: "sefirat-haomer-cycle",
+    labelHe: "גשר ימי ספירת העומר · פסח · שבועות",
+    labelEn: "Bridge: ימי ספירת העומר · פסח · שבועות",
+    sectionIds: ["pesach", "acharei-mos", "kedoshim", "emor", "behar", "bechukosai", "shavuot"],
+  },
+];
+
+/** Movable same-year liturgical neighbors supplementing CALENDAR_BRIDGE_FAMILIES (smlib.catalog.MOVABLE_SAME_YEAR_NEIGHBORS). */
+const MOVABLE_NEIGHBOR_BRIDGES: readonly {
+  readonly a: string;
+  readonly b: string;
+  readonly familyId: string;
+  readonly labelHe: string;
+  readonly labelEn: string;
+}[] = [
+  {
+    a: "purim",
+    b: "vayikra",
+    familyId: "purim-adar-cycle",
+    labelHe: "גשר פורים · ויקרא",
+    labelEn: "Bridge: פורים · ויקרא",
   },
 ];
 
@@ -183,7 +241,7 @@ const SECTION_TO_BRIDGE_FAMILIES: ReadonlyMap<string, readonly CalendarBridgeFam
   const m = new Map<string, CalendarBridgeFamily[]>();
   for (const fam of CALENDAR_BRIDGE_FAMILIES) {
     for (const sec of fam.sectionIds) {
-      const norm = sec.toLowerCase();
+      const norm = normalizeBridgeSectionSlug(sec);
       let arr = m.get(norm);
       if (arr === undefined) {
         arr = [];
@@ -207,8 +265,8 @@ export function detectCalendarBridgePair(
   sectionA: string,
   sectionB: string,
 ): CalendarBridgeMatch {
-  const a = sectionA.trim().toLowerCase();
-  const b = sectionB.trim().toLowerCase();
+  const a = normalizeBridgeSectionSlug(sectionA);
+  const b = normalizeBridgeSectionSlug(sectionB);
   if (a === "" || b === "" || a === b) {
     return { isBridge: false };
   }
@@ -223,6 +281,16 @@ export function detectCalendarBridgePair(
           labelEn: fam.labelEn,
         };
       }
+    }
+  }
+  for (const extra of MOVABLE_NEIGHBOR_BRIDGES) {
+    if ((a === extra.a && b === extra.b) || (a === extra.b && b === extra.a)) {
+      return {
+        isBridge: true,
+        familyId: extra.familyId,
+        labelHe: extra.labelHe,
+        labelEn: extra.labelEn,
+      };
     }
   }
   return { isBridge: false };

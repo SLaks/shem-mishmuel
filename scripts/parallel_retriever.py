@@ -89,7 +89,7 @@ from smlib.io import (
     open_sqlite,
 )
 from smlib.logging_utils import get_logger, record_pipeline_issue
-from smlib.schemas import ParallelBlindVerdict, load_range_plan
+from smlib.schemas import JsonObject, ParallelBlindVerdict, load_range_plan
 from smlib.sefaria_client import join_jagged_text
 from smlib.theme_generalizer import (
     HALACHIC_OPERATORS,
@@ -317,9 +317,9 @@ def _trim_at_word_boundary(text: str, max_chars: int) -> str:
     return base.rstrip() + "..."
 
 
-def _iter_pbbatch_items(batch_data: Any) -> list[tuple[str, str, dict[str, Any]]]:
+def _iter_pbbatch_items(batch_data: Any) -> list[tuple[str, str, JsonObject]]:
     """Yield `(sm_ref, sm_txt, item_dict)` for both grouped envelopes and legacy flat arrays."""
-    out: list[tuple[str, str, dict[str, Any]]] = []
+    out: list[tuple[str, str, JsonObject]] = []
     if not isinstance(batch_data, list):
         return out
     for entry in batch_data:
@@ -334,9 +334,7 @@ def _iter_pbbatch_items(batch_data: Any) -> list[tuple[str, str, dict[str, Any]]
     return out
 
 
-def _build_corpus_stem_idf(
-    con: sqlite3.Connection, units: list[dict[str, Any]], has_sm_table: bool
-) -> dict[str, float]:
+def _build_corpus_stem_idf(con: sqlite3.Connection, units: list[JsonObject], has_sm_table: bool) -> dict[str, float]:
     """Build length/corpus-invariant stem IDF weights normalized to canonical log(160) scale."""
     df: Counter[str] = Counter()
     n_docs = 0
@@ -542,9 +540,9 @@ def classify_candidate(
     )
 
 
-def load_assembled_shard_index() -> tuple[dict[str, list[dict[str, Any]]], dict[str, tuple[int, int]]]:
+def load_assembled_shard_index() -> tuple[dict[str, list[JsonObject]], dict[str, tuple[int, int]]]:
     """Map `source_chapter_ref` -> list of `{maamar_id, start_seg, end_seg}` for internal intra-SM linking."""
-    by_ch: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    by_ch: dict[str, list[JsonObject]] = defaultdict(list)
     if not SHARDS_DIR.exists():
         return by_ch, {}
     for sp in sorted(SHARDS_DIR.rglob("*.json")):
@@ -566,7 +564,7 @@ def load_assembled_shard_index() -> tuple[dict[str, list[dict[str, Any]]], dict[
 
 
 def resolve_target_maamar_id(
-    unit_ref: str, start_seg: int, end_seg: int, assembled_by_ch: dict[str, list[dict[str, Any]]]
+    unit_ref: str, start_seg: int, end_seg: int, assembled_by_ch: dict[str, list[JsonObject]]
 ) -> str | None:
     ch_ref = re.sub(r":\d+(?:-\d+)?$", "", unit_ref)
     for ent in assembled_by_ch.get(ch_ref, []):
@@ -585,8 +583,8 @@ for _sec_id, _v, _st, _o, _title_he, _aliases in NODE_CATALOG.values():
     )
 
 
-def _load_shards_by_mid(*, with_paths: bool = False) -> dict[str, Any]:
-    out: dict[str, Any] = {}
+def _load_shards_by_mid(*, with_paths: bool = False) -> JsonObject:
+    out: JsonObject = {}
     for sp in sorted(SHARDS_DIR.rglob("*.json")):
         d = json.loads(sp.read_text(encoding="utf-8"))
         mid = d["maamar_id"]
@@ -594,7 +592,7 @@ def _load_shards_by_mid(*, with_paths: bool = False) -> dict[str, Any]:
     return out
 
 
-def build_unit_profile(unit: dict[str, Any], max_toks: int = 16) -> dict[str, Any]:
+def build_unit_profile(unit: JsonObject, max_toks: int = 16) -> JsonObject:
     """Extract Rosetta Stone global, kushya, and per-segment Hebrew queries from a maamar dict/unit."""
     mid = unit["maamar_id"]
     hdr = unit.get("title", {}).get("header_he", "")
@@ -882,8 +880,8 @@ def _score_cocitation_channel(
 def _score_kushya_parshanut_channel(
     con: sqlite3.Connection,
     add_score: Any,
-    prof: dict[str, Any],
-    unit: dict[str, Any],
+    prof: JsonObject,
+    unit: JsonObject,
     excluded_refs: set[str],
     cfg: RetrievalConfig,
 ) -> None:
@@ -1044,7 +1042,7 @@ def _score_beit_abba_and_bm25_channel(
 def _score_opening_anchor_channel(
     con: sqlite3.Connection,
     add_score: Any,
-    prof: dict[str, Any],
+    prof: JsonObject,
     excluded_refs: set[str],
     has_ext_meta: bool,
     cfg: RetrievalConfig,
@@ -1119,8 +1117,8 @@ def _score_opening_anchor_channel(
 def _score_calendar_anchored_channel(
     con: sqlite3.Connection,
     add_score: Any,
-    prof: dict[str, Any],
-    unit: dict[str, Any],
+    prof: JsonObject,
+    unit: JsonObject,
     excluded_refs: set[str],
     has_ext_meta: bool,
     cfg: RetrievalConfig,
@@ -1202,7 +1200,7 @@ def _score_calendar_anchored_channel(
 def _score_halacha_bridge_channel(
     con: sqlite3.Connection,
     add_score: Any,
-    prof: dict[str, Any],
+    prof: JsonObject,
     excluded_refs: set[str],
     has_ext_meta: bool,
     cfg: RetrievalConfig,
@@ -1284,7 +1282,7 @@ def _score_halacha_bridge_channel(
 def _score_topic_graph_channel(
     con: sqlite3.Connection,
     add_score: Any,
-    prof: dict[str, Any],
+    prof: JsonObject,
     excluded_refs: set[str],
     cfg: RetrievalConfig,
 ) -> None:
@@ -1345,8 +1343,8 @@ def _score_dense_e5_channel(
 def _score_intra_sm_channel(
     con: sqlite3.Connection,
     add_score: Any,
-    prof: dict[str, Any],
-    unit: dict[str, Any],
+    prof: JsonObject,
+    unit: JsonObject,
     unit_plain_all: str,
     fts_q: str,
     dense_sm_rows: list[tuple[float, str, str, str, str]],
@@ -1448,11 +1446,11 @@ def _score_intra_sm_channel(
 
 def _apply_prefilter_and_enrich(
     con: sqlite3.Connection,
-    unit: dict[str, Any],
-    prof: dict[str, Any],
-    pool: dict[tuple[str, str], dict[str, Any]],
+    unit: JsonObject,
+    prof: JsonObject,
+    pool: dict[tuple[str, str], JsonObject],
     stem_idf: dict[str, float],
-    assembled_by_ch: dict[str, list[dict[str, Any]]],
+    assembled_by_ch: dict[str, list[JsonObject]],
     lic_resolver: slr.SourceLicenseResolver,
     strict_prefilter: bool,
     emb_ready: bool,
@@ -1464,8 +1462,8 @@ def _apply_prefilter_and_enrich(
     noisy_anchors: set[str] | frozenset[str] = frozenset(),
     calibrated_solo_min: float | None = None,
     calibrated_hybrid_min: float | None = None,
-) -> tuple[list[dict[str, Any]], int, int]:
-    enriched: list[dict[str, Any]] = []
+) -> tuple[list[JsonObject], int, int]:
+    enriched: list[JsonObject] = []
     seen_ext_text_sigs: set[tuple[str, str]] = set()
     kept_cnt = 0
     dropped_cnt = 0
@@ -1671,7 +1669,7 @@ def _apply_prefilter_and_enrich(
             eff_base_score = round(eff_base_score * 0.25, 4)
 
         lic_info = lic_resolver.resolve(prov, sefaria_ref=rkey, source_url=ext_url, sefaria_url=s_url)
-        cand_rec: dict[str, Any] = {
+        cand_rec: JsonObject = {
             "source_table": stbl,
             "sefaria_ref": rkey,
             "sefaria_url": s_url,
@@ -1715,13 +1713,13 @@ def _apply_prefilter_and_enrich(
 def _select_mmr_slate(
     idx: int,
     mid: str,
-    unit: dict[str, Any],
-    prof: dict[str, Any],
-    enriched: list[dict[str, Any]],
+    unit: JsonObject,
+    prof: JsonObject,
+    enriched: list[JsonObject],
     target_k: int,
     cfg: RetrievalConfig,
-) -> tuple[list[dict[str, Any]], dict[str, Any] | None]:
-    selected: list[dict[str, Any]] = []
+) -> tuple[list[JsonObject], JsonObject | None]:
+    selected: list[JsonObject] = []
     used_families: set[str] = set()
     used_courts: set[str] = set()
     bucket_counts: Counter[str] = Counter()
@@ -1804,7 +1802,7 @@ def _select_mmr_slate(
         chosen.pop("_tokens", None)
 
     distinct_non_d = sum(1 for b in ("A", "B", "C") if bucket_counts[b] > 0)
-    sparse_item: dict[str, Any] | None = None
+    sparse_item: JsonObject | None = None
     if distinct_non_d < 2 or len(selected) < 5:
         missing_buckets = [b for b in ("A", "B", "C", "D") if bucket_counts[b] == 0]
         sparse_item = {
@@ -1892,16 +1890,16 @@ def derive_segment_anchored_dh(
 
 
 def retrieve_candidates_for_units(
-    units: list[dict[str, Any]],
+    units: list[JsonObject],
     *,
     run_dir: Path | None = None,
     require_embeddings: bool = False,
     target_k: int = 8,
     strict_prefilter: bool = True,
     cfg: RetrievalConfig = DEFAULT_RETRIEVAL_CONFIG,
-    out_pools: dict[str, list[dict[str, Any]]] | None = None,
+    out_pools: dict[str, list[JsonObject]] | None = None,
     learning_path: Path | None = None,
-) -> tuple[dict[str, list[dict[str, Any]]], list[dict[str, Any]]]:
+) -> tuple[dict[str, list[JsonObject]], list[JsonObject]]:
     """
     Run all 6 retrieval channels + empirically calibrated pre-filter + MMR stream-quota
     selection for `units`. Returns `(candidates_by_maamar_id, sparse_maamar_propose_items)`.
@@ -1924,16 +1922,16 @@ def retrieve_candidates_for_units(
 
 def _retrieve_candidates_with_con(
     con: sqlite3.Connection,
-    units: list[dict[str, Any]],
+    units: list[JsonObject],
     *,
     run_dir: Path | None = None,
     require_embeddings: bool = False,
     target_k: int = 8,
     cfg: RetrievalConfig = DEFAULT_RETRIEVAL_CONFIG,
     strict_prefilter: bool = True,
-    out_pools: dict[str, list[dict[str, Any]]] | None = None,
+    out_pools: dict[str, list[JsonObject]] | None = None,
     learning_path: Path | None = None,
-) -> tuple[dict[str, list[dict[str, Any]]], list[dict[str, Any]]]:
+) -> tuple[dict[str, list[JsonObject]], list[JsonObject]]:
     con.row_factory = None
     has_sm_table = bool(
         con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='shem_mishmuel_corpus'").fetchone()
@@ -2057,8 +2055,8 @@ def _retrieve_candidates_with_con(
 
     reg = get_works_registry()
     cal_cache: dict[tuple[str, str], list[tuple[str, str, str]]] = {}
-    candidates_by_mid: dict[str, list[dict[str, Any]]] = {}
-    sparse_propose_items: list[dict[str, Any]] = []
+    candidates_by_mid: dict[str, list[JsonObject]] = {}
+    sparse_propose_items: list[JsonObject] = []
     prefilter_kept_cnt = 0
     prefilter_dropped_cnt = 0
 
@@ -2069,7 +2067,7 @@ def _retrieve_candidates_with_con(
         unit = unit_by_mid[mid]
         excluded_refs = prof["cited_refs"] | prof["existing_par_refs"]
         expanded_cites = expand_anchor_refs_for_cocitations(prof["cited_refs"])
-        pool: dict[tuple[str, str], dict[str, Any]] = {}
+        pool: dict[tuple[str, str], JsonObject] = {}
 
         def _add_score(
             stbl: str,
@@ -2083,8 +2081,8 @@ def _retrieve_candidates_with_con(
             max_anchor_iaf: float | None = None,
             *,
             _excl_refs: set[str] = excluded_refs,
-            _prof: dict[str, Any] = prof,
-            _pool: dict[tuple[str, str], dict[str, Any]] = pool,
+            _prof: JsonObject = prof,
+            _pool: dict[tuple[str, str], JsonObject] = pool,
         ) -> None:
             if not rkey or rkey in _excl_refs or hrr.is_non_classical_ref(rkey):
                 return
@@ -2164,7 +2162,7 @@ def _retrieve_candidates_with_con(
             dense_min_hybrid_raw=calibrated_hybrid_min,
         )
 
-        learn_kwargs: dict[str, Any] = {}
+        learn_kwargs: JsonObject = {}
         if rejected_pairs or noisy_refs or noisy_anchors:
             learn_kwargs = {
                 "rejected_pairs": rejected_pairs,
@@ -2249,12 +2247,12 @@ def _retrieve_candidates_with_con(
     return candidates_by_mid, sparse_propose_items
 
 
-def _batch_bytes(items: list[dict[str, Any]]) -> int:
+def _batch_bytes(items: list[JsonObject]) -> int:
     return len(json.dumps(items, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
 
 
 def _write_compact_batches(
-    items: list[dict[str, Any]],
+    items: list[JsonObject],
     out_dir: Path,
     prefix: str,
     max_bytes: int,
@@ -2344,7 +2342,7 @@ def cmd_retrieve(
             f"[scope] Restricting --retrieve to run sections {sorted(run_sections)} (pass --all-shards to scan full corpus)",
             flush=True,
         )
-    units: list[dict[str, Any]] = []
+    units: list[JsonObject] = []
     for sp in sorted(SHARDS_DIR.rglob("*.json")):
         doc = json.loads(sp.read_text(encoding="utf-8"))
         if run_sections is not None and doc.get("section_id") not in run_sections:
@@ -2411,7 +2409,7 @@ def cmd_retrieve(
 
 def cmd_ground_proposals(run_dir: Path, fetch_proposed: bool = False) -> int:
     cand_path = run_dir / "candidates.json"
-    cands_by_mid: dict[str, list[dict[str, Any]]] = json.loads(cand_path.read_text(encoding="utf-8"))
+    cands_by_mid: dict[str, list[JsonObject]] = json.loads(cand_path.read_text(encoding="utf-8"))
     prop_dir = run_dir / "proposed_authored"
     if not prop_dir.exists():
         print("No proposed_authored/ directory found; skipping Channel-6 grounding.")
@@ -2577,10 +2575,8 @@ def cmd_ground_proposals(run_dir: Path, fetch_proposed: bool = False) -> int:
 
 
 def cmd_prepare_author_batches(run_dir: Path) -> int:
-    cands_by_mid: dict[str, list[dict[str, Any]]] = json.loads(
-        (run_dir / "candidates.json").read_text(encoding="utf-8")
-    )
-    items: list[dict[str, Any]] = []
+    cands_by_mid: dict[str, list[JsonObject]] = json.loads((run_dir / "candidates.json").read_text(encoding="utf-8"))
+    items: list[JsonObject] = []
 
     for sp in sorted(SHARDS_DIR.rglob("*.json")):
         d = json.loads(sp.read_text(encoding="utf-8"))
@@ -2675,9 +2671,9 @@ def _format_framed_target(head_he: str, locus_he: str, max_locus_chars: int = 68
 
 
 def _inject_grouped_canaries(
-    groups: dict[tuple[str, str], list[dict[str, Any]]],
-    group_shard_meta: dict[tuple[str, str], tuple[dict[str, Any], int]],
-    internal_key: dict[str, dict[str, Any]],
+    groups: dict[tuple[str, str], list[JsonObject]],
+    group_shard_meta: dict[tuple[str, str], tuple[JsonObject, int]],
+    internal_key: dict[str, JsonObject],
     *,
     n_canary: int,
     id_prefix: str,
@@ -2730,10 +2726,8 @@ def _inject_grouped_canaries(
 
 
 def cmd_prepare_blind_batches(run_dir: Path, canary_ratio: float = 0.14) -> int:
-    cands_by_mid: dict[str, list[dict[str, Any]]] = json.loads(
-        (run_dir / "candidates.json").read_text(encoding="utf-8")
-    )
-    cand_lookup: dict[tuple[str, str], dict[str, Any]] = {
+    cands_by_mid: dict[str, list[JsonObject]] = json.loads((run_dir / "candidates.json").read_text(encoding="utf-8"))
+    cand_lookup: dict[tuple[str, str], JsonObject] = {
         (mid, c["cand_id"]): c for mid, clist in cands_by_mid.items() for c in clist
     }
     shards_by_mid = _load_shards_by_mid(with_paths=False)
@@ -2742,17 +2736,17 @@ def cmd_prepare_blind_batches(run_dir: Path, canary_ratio: float = 0.14) -> int:
     auth_files = [f for f in sorted(auth_dir.glob("pauthored_*.json")) if not f.name.startswith("pauthored_retry_")]
     auth_files.extend(sorted(auth_dir.glob("pauthored_retry_*.json")))
 
-    proposed_real: dict[str, dict[str, Any]] = {}
-    groups: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
-    group_shard_meta: dict[tuple[str, str], tuple[dict[str, Any], int]] = {}
-    internal_key: dict[str, dict[str, Any]] = {}
+    proposed_real: dict[str, JsonObject] = {}
+    groups: dict[tuple[str, str], list[JsonObject]] = defaultdict(list)
+    group_shard_meta: dict[tuple[str, str], tuple[JsonObject, int]] = {}
+    internal_key: dict[str, JsonObject] = {}
     per_mid_cnt: Counter[str] = Counter()
     dense_struct_dropped = 0
     cap_dropped = 0
 
     with open_readonly_or_empty_sqlite(DB_PATH) as con:
-        authored_by_mid: dict[str, dict[str, Any]] = {}
-        authored_pars_by_mid: dict[str, dict[str, dict[str, Any]]] = defaultdict(dict)
+        authored_by_mid: dict[str, JsonObject] = {}
+        authored_pars_by_mid: dict[str, dict[str, JsonObject]] = defaultdict(dict)
         for af in auth_files:
             for item in json.loads(af.read_text(encoding="utf-8")):
                 mid = str(item.get("id") or "")
@@ -2869,7 +2863,7 @@ def cmd_prepare_blind_batches(run_dir: Path, canary_ratio: float = 0.14) -> int:
             flush=True,
         )
 
-    envelopes: list[dict[str, Any]] = []
+    envelopes: list[JsonObject] = []
     for (sm_ref, sm_txt), g_items in groups.items():
         rng.shuffle(g_items)
         envelopes.append({"sm_ref": sm_ref, "sm_txt": sm_txt, "items": g_items})
@@ -2919,10 +2913,10 @@ def cmd_prepare_blind_stage2(run_dir: Path, canary_ratio: float = 0.14, canary_a
     if not key_path.exists():
         print(f"Missing {key_path}; run --prepare-blind-batches first.")
         return 2
-    internal_key: dict[str, dict[str, Any]] = json.loads(key_path.read_text(encoding="utf-8"))
+    internal_key: dict[str, JsonObject] = json.loads(key_path.read_text(encoding="utf-8"))
 
     # Rehydrate Stage 1 passage groups & candidate payloads from parallel_blind_batches
-    input_items: dict[str, tuple[str, str, dict[str, Any]]] = {}
+    input_items: dict[str, tuple[str, str, JsonObject]] = {}
     for bf in sorted((run_dir / "parallel_blind_batches").glob("pbbatch_*.json")):
         bdata = json.loads(bf.read_text(encoding="utf-8"))
         for sm_ref, sm_txt, it in _iter_pbbatch_items(bdata):
@@ -2970,15 +2964,13 @@ def cmd_prepare_blind_stage2(run_dir: Path, canary_ratio: float = 0.14, canary_a
         return 3
 
     shards_by_mid = _load_shards_by_mid(with_paths=False)
-    proposed_real: dict[str, dict[str, Any]] = json.loads(
-        (run_dir / "proposed_parallels.json").read_text(encoding="utf-8")
-    )
+    proposed_real: dict[str, JsonObject] = json.loads((run_dir / "proposed_parallels.json").read_text(encoding="utf-8"))
 
-    s1_settled: list[dict[str, Any]] = []
+    s1_settled: list[JsonObject] = []
     real_autoreject_cnt = 0
-    s2_groups: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
-    s2_group_meta: dict[tuple[str, str], tuple[dict[str, Any], int]] = {}
-    s2_key_items: dict[str, dict[str, Any]] = {}
+    s2_groups: dict[tuple[str, str], list[JsonObject]] = defaultdict(list)
+    s2_group_meta: dict[tuple[str, str], tuple[JsonObject, int]] = {}
+    s2_key_items: dict[str, JsonObject] = {}
     s1_canary_refs: set[str] = set()
 
     for bid, meta in internal_key.items():
@@ -3045,7 +3037,7 @@ def cmd_prepare_blind_stage2(run_dir: Path, canary_ratio: float = 0.14, canary_a
             con=s2_con,
         )
 
-    s2_envelopes: list[dict[str, Any]] = []
+    s2_envelopes: list[JsonObject] = []
     for (sm_ref, sm_txt), g_items in s2_groups.items():
         rng.shuffle(g_items)
         s2_envelopes.append({"sm_ref": sm_ref, "sm_txt": sm_txt, "items": g_items})
@@ -3113,7 +3105,7 @@ def cmd_prepare_blind_stage2(run_dir: Path, canary_ratio: float = 0.14, canary_a
 
 
 def _evaluate_canary_gate(
-    key_map: dict[str, dict[str, Any]],
+    key_map: dict[str, JsonObject],
     verdicts: Mapping[str, ParallelBlindVerdict],
     *,
     label: str,
@@ -3163,12 +3155,12 @@ def _evaluate_canary_gate(
 def record_parallel_run_feedback(
     store: AdaptiveLearningStore,
     run_id: str,
-    proposed_real: dict[str, dict[str, Any]],
+    proposed_real: dict[str, JsonObject],
     verdicts: Mapping[str, ParallelBlindVerdict | Mapping[str, Any]],
     *,
-    internal_key: dict[str, dict[str, Any]] | None = None,
-    s2_key: dict[str, dict[str, Any]] | None = None,
-) -> dict[str, Any]:
+    internal_key: dict[str, JsonObject] | None = None,
+    s2_key: dict[str, JsonObject] | None = None,
+) -> JsonObject:
     """Record Canary-verified parallel blind accept/reject decisions into `store`."""
     if store.has_applied_run("parallel", run_id):
         return {"skipped_already_applied": True, "run_id": run_id}
@@ -3220,14 +3212,12 @@ def cmd_merge(
 ) -> int:
     import assemble_and_merge as aam
 
-    proposed_real: dict[str, dict[str, Any]] = json.loads(
-        (run_dir / "proposed_parallels.json").read_text(encoding="utf-8")
-    )
-    internal_key: dict[str, dict[str, Any]] = json.loads(
+    proposed_real: dict[str, JsonObject] = json.loads((run_dir / "proposed_parallels.json").read_text(encoding="utf-8"))
+    internal_key: dict[str, JsonObject] = json.loads(
         (run_dir / "parallel_blind_internal_key.json").read_text(encoding="utf-8")
     )
     s2_key_path = run_dir / "parallel_blind_internal_key_s2.json"
-    s2_key: dict[str, dict[str, Any]] = (
+    s2_key: dict[str, JsonObject] = (
         json.loads(s2_key_path.read_text(encoding="utf-8")).get("items", {}) if s2_key_path.exists() else {}
     )
 
@@ -3268,10 +3258,10 @@ def cmd_merge(
 
     # 2. Load existing audits & shards (supports both sharded data/audits/index.json and legacy monolith)
     audits_doc = load_audits_doc(AUDITS_PATH.parent, root=ROOT)
-    audits_list: list[dict[str, Any]] = audits_doc.get("audits", [])
+    audits_list: list[JsonObject] = audits_doc.get("audits", [])
     existing_audit_ids = {a["audit_id"] for a in audits_list}
 
-    shards_by_mid: dict[str, tuple[Path, dict[str, Any]]] = {}
+    shards_by_mid: dict[str, tuple[Path, JsonObject]] = {}
     for sp in sorted(SHARDS_DIR.rglob("*.json")):
         d = json.loads(sp.read_text(encoding="utf-8"))
         shards_by_mid[d["maamar_id"]] = (sp, d)
@@ -3438,7 +3428,7 @@ def cmd_merge(
                 if reg_ent and reg_ent.author_death_year is not None and reg_ent.author_death_year >= maamar_yr_ce:
                     rel_type = "parallel_synthesis"
 
-        target_work_obj: dict[str, Any] = {
+        target_work_obj: JsonObject = {
             "sefer_he": cand["sefer_he"],
             "author_he": cand["author_he"],
             "intellectual_stream": cand["intellectual_stream"],
@@ -3454,7 +3444,7 @@ def cmd_merge(
         if not clean_disp_he:
             clean_disp_he = str(cand["display_ref_he"] or "")
 
-        par_obj: dict[str, Any] = {
+        par_obj: JsonObject = {
             "parallel_id": pid,
             "tier": final_tier,
             "seg_index": prop["seg_index"],

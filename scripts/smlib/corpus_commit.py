@@ -2765,15 +2765,32 @@ def rebuild_and_commit_corpus_indexes(
         build_sugya_dossiers_and_composite_threads,
     )
 
-    has_shard_commits = (
-        len(changed_shard_writes) > 0 if isinstance(changed_shard_writes, (Mapping, tuple, list, set)) else True
-    )
     import copy as _copy_mod
 
-    dossier_input_docs: dict[str, dict[str, object]] = {
-        k: (v if (has_shard_commits and isinstance(v, dict)) else _copy_mod.deepcopy(dict(v)))
-        for k, v in shard_docs.items()
-    }
+    if isinstance(changed_shard_writes, Mapping):
+        changed_map = cast(Mapping[PathLike, Mapping[str, Any]], changed_shard_writes)
+        effective_shard_writes: list[tuple[Path, Mapping[str, Any]]] = [(Path(k), v) for k, v in changed_map.items()]
+    else:
+        effective_shard_writes = [(Path(p), obj) for p, obj in changed_shard_writes]
+
+    queued_mids: set[str] = set()
+    for q_path, q_doc in effective_shard_writes:
+        queued_mids.add(q_path.stem)
+        if isinstance(q_doc, Mapping) and q_doc.get("maamar_id"):
+            queued_mids.add(str(q_doc["maamar_id"]))
+
+    dossier_input_docs: dict[str, dict[str, object]] = {k: _copy_mod.deepcopy(dict(v)) for k, v in shard_docs.items()}
+    on_disk_candidates: dict[str, tuple[Path, bytes]] = {}
+    for mid_k, doc_k in dossier_input_docs.items():
+        if mid_k in queued_mids:
+            continue
+        sec_k = str(doc_k.get("section_id") or "")
+        if not sec_k:
+            continue
+        cand_p = d_dir / "maamarim" / sec_k / f"{mid_k}.json"
+        if cand_p.is_file():
+            on_disk_candidates[mid_k] = (cand_p, serialize_json_bytes(doc_k))
+
     sugya_dossiers_model = build_sugya_dossiers_and_composite_threads(
         dossier_input_docs,
         generated_at=now_iso,
@@ -2782,6 +2799,15 @@ def rebuild_and_commit_corpus_indexes(
         dossier_input_docs,
         generated_at=now_iso,
     )
+
+    refreshed_shard_writes: list[tuple[Path, Mapping[str, Any]]] = []
+    for q_path, q_doc in effective_shard_writes:
+        q_mid = str(q_doc.get("maamar_id") or q_path.stem) if isinstance(q_doc, Mapping) else q_path.stem
+        refreshed_shard_writes.append((q_path, dossier_input_docs.get(q_mid, q_doc)))
+    for mid_k, (cand_p, pre_bytes) in sorted(on_disk_candidates.items()):
+        mut_doc = dossier_input_docs[mid_k]
+        if serialize_json_bytes(mut_doc) != pre_bytes:
+            refreshed_shard_writes.append((cand_p, mut_doc))
 
     index_writes.append((topology_path, topology_model.model_dump(mode="json", exclude_none=True)))
     index_writes.append((sugya_dossiers_path, sugya_dossiers_model.model_dump(mode="json", exclude_none=True)))
@@ -2834,13 +2860,20 @@ def rebuild_and_commit_corpus_indexes(
         checks.append(_check_audits_complete)
 
     result = commit_corpus_files(
-        shard_writes=changed_shard_writes,
+        shard_writes=refreshed_shard_writes,
         index_writes=index_writes,
         manifest_write=(manifest_path, manifest_doc),
         pre_checks=checks,
         stage=stage,
         log_path=log_path,
     )
+    committed_mids = {p.stem for p, _ in refreshed_shard_writes}
+    for mid_sync in committed_mids:
+        orig_doc = shard_docs.get(mid_sync)
+        mut_doc_sync = dossier_input_docs.get(mid_sync)
+        if isinstance(orig_doc, dict) and mut_doc_sync is not None:
+            orig_doc.clear()
+            orig_doc.update(mut_doc_sync)
     legacy_monolith = d_dir / "audits" / LEGACY_MONOLITHIC_FILENAME
     legacy_monolith.unlink(missing_ok=True)
     if sources_shards_dir.is_dir():

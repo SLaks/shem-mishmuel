@@ -581,6 +581,30 @@ export async function streamPathsToOfflineCache(
       ? await caches.open(OFFLINE_CACHE_NAME).catch(() => null)
       : null;
 
+  const cachedVersionedUrls = new Set<string>();
+  const requestsByPathname = new Map<string, Request[]>();
+  if (cache !== null) {
+    try {
+      const existingKeys = await cache.keys();
+      for (const reqKey of existingKeys) {
+        try {
+          const parsed = new URL(reqKey.url);
+          cachedVersionedUrls.add(`${parsed.pathname}${parsed.search}`);
+          const bucket = requestsByPathname.get(parsed.pathname);
+          if (bucket !== undefined) {
+            bucket.push(reqKey);
+          } else {
+            requestsByPathname.set(parsed.pathname, [reqKey]);
+          }
+        } catch {
+          // Ignore malformed Request key URL
+        }
+      }
+    } catch {
+      // Fall back to cache.match on individual entries if cache.keys fails
+    }
+  }
+
   let done = 0;
   let cachedCount = 0;
   let idx = 0;
@@ -594,31 +618,33 @@ export async function streamPathsToOfflineCache(
       try {
         const versionedUrl = resolveHashedUrl(relPath);
         if (cache !== null) {
-          const hit = await cache.match(versionedUrl);
-          if (hit !== undefined) {
+          const alreadyIndexed = cachedVersionedUrls.has(versionedUrl);
+          const hit = alreadyIndexed ? true : (await cache.match(versionedUrl)) !== undefined;
+          if (hit) {
             cachedCount += 1;
           } else {
             const res = await hashedFetch(relPath);
             if (res.ok) {
               await cache.put(versionedUrl, res);
+              cachedVersionedUrls.add(versionedUrl);
               const normTargetPath = versionedUrl.split("?", 1)[0] ?? "";
               if (normTargetPath.startsWith("/data/")) {
-                const existingKeys = await cache.keys();
-                await Promise.all(
-                  existingKeys
-                    .filter((reqKey) => {
-                      try {
-                        const parsed = new URL(reqKey.url);
-                        return (
-                          parsed.pathname === normTargetPath &&
-                          `${parsed.pathname}${parsed.search}` !== versionedUrl
-                        );
-                      } catch {
-                        return false;
-                      }
-                    })
-                    .map((staleReq) => cache.delete(staleReq)),
-                );
+                const samePathReqs = requestsByPathname.get(normTargetPath);
+                if (samePathReqs !== undefined && samePathReqs.length > 0) {
+                  requestsByPathname.delete(normTargetPath);
+                  await Promise.all(
+                    samePathReqs
+                      .filter((reqKey) => {
+                        try {
+                          const parsed = new URL(reqKey.url);
+                          return `${parsed.pathname}${parsed.search}` !== versionedUrl;
+                        } catch {
+                          return false;
+                        }
+                      })
+                      .map((staleReq) => cache.delete(staleReq)),
+                  );
+                }
               }
               cachedCount += 1;
             }

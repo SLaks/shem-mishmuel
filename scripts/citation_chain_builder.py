@@ -45,6 +45,7 @@ from smlib.logging_utils import get_logger
 from smlib.quote_worthiness import evaluate_citation_worthiness, has_local_explicit_cue
 from smlib.work_matcher import zohar_daf_to_parsha_refs
 from smlib.works_registry import get_works_registry
+from smlib.schemas import JsonObject
 
 log = get_logger("citation_chain_builder")
 
@@ -184,7 +185,7 @@ def _parse_ref_range(sref: str) -> tuple[str, int, int] | None:
     return pref, a, b
 
 
-def _span_containment_ratio(a: dict[str, Any], b: dict[str, Any]) -> float:
+def _span_containment_ratio(a: JsonObject, b: JsonObject) -> float:
     sa, ea = int(a["char_start"]), int(a["char_end"])
     sb, eb = int(b["char_start"]), int(b["char_end"])
     inter = max(0, min(ea, eb) - max(sa, sb))
@@ -211,7 +212,7 @@ def _same_work_prefix(r1: str, r2: str) -> bool:
 
 
 def _fetch_full_source_text(
-    cit: dict[str, Any],
+    cit: JsonObject,
     sqlite_cur: sqlite3.Cursor | None,
 ) -> str:
     if sqlite_cur is None:
@@ -248,9 +249,9 @@ def _fetch_full_source_text(
 
 
 def normalize_spaced_sefaria_refs(
-    doc: dict[str, Any],
+    doc: JsonObject,
     sqlite_cur: sqlite3.Cursor,
-    audits_by_id: dict[str, dict[str, Any]],
+    audits_by_id: dict[str, JsonObject],
 ) -> bool:
     """Fix malformed space-separated segment refs (e.g. `Shabbat 22a 4` -> `Shabbat 22a:4`)."""
     changed = False
@@ -284,17 +285,17 @@ def normalize_spaced_sefaria_refs(
     return changed
 
 
-def _cit_dedup_key(cit: dict[str, Any]) -> tuple[int, str]:
+def _cit_dedup_key(cit: JsonObject) -> tuple[int, str]:
     """Group key for deduplicating repeated references within one segment."""
     seg_idx = int(cit["seg_index"])
     sref = (cit.get("sefaria_ref") or "").strip()
     return (seg_idx, sref)
 
 
-def _merge_non_overlapping_anchors(anchors: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def _merge_non_overlapping_anchors(anchors: list[JsonObject]) -> list[JsonObject]:
     """Sort spans by start position and merge or drop strict overlapping duplicates."""
     ordered = sorted(anchors, key=lambda a: (int(a["char_start"]), int(a["char_end"])))
-    merged: list[dict[str, Any]] = []
+    merged: list[JsonObject] = []
     for anc in ordered:
         cs = int(anc["char_start"])
         ce = int(anc["char_end"])
@@ -325,8 +326,8 @@ def _merge_non_overlapping_anchors(anchors: list[dict[str, Any]]) -> list[dict[s
     return merged
 
 
-def _pick_primary_citation(group: list[dict[str, Any]]) -> dict[str, Any]:
-    def _rank(c: dict[str, Any]) -> tuple[int, int, int, int, int, int]:
+def _pick_primary_citation(group: list[JsonObject]) -> JsonObject:
+    def _rank(c: JsonObject) -> tuple[int, int, int, int, int, int]:
         avail_rank = 0 if c.get("source_text_available", True) else 1
         meth_rank = 0 if c.get("verification", {}).get("method") == "context_free_verifier_agent" else 1
         # Prefer broader range (e.g. 43-45 over 43) and longer anchor span
@@ -341,7 +342,7 @@ def _pick_primary_citation(group: list[dict[str, Any]]) -> dict[str, Any]:
     return min(group, key=_rank)
 
 
-def _should_merge_same_seg_citations(a: dict[str, Any], b: dict[str, Any]) -> bool:
+def _should_merge_same_seg_citations(a: JsonObject, b: JsonObject) -> bool:
     ra = (a.get("sefaria_ref") or "").strip()
     rb = (b.get("sefaria_ref") or "").strip()
     if not ra or not rb:
@@ -364,7 +365,7 @@ def _should_merge_same_seg_citations(a: dict[str, Any], b: dict[str, Any]) -> bo
     return False
 
 
-def deduplicate_same_segment_citations(doc: dict[str, Any]) -> bool:
+def deduplicate_same_segment_citations(doc: JsonObject) -> bool:
     """
     Consolidate multiple citations sharing `(seg_index, sefaria_ref)` or range/span subsumption
     into one primary CitationEntry whose `extra_anchors[]` records all additional spans in that segment.
@@ -375,7 +376,7 @@ def deduplicate_same_segment_citations(doc: dict[str, Any]) -> bool:
         return False
 
     segs_by_idx = {int(s["seg_index"]): s for s in doc.get("segments", [])}
-    by_seg: dict[int, list[dict[str, Any]]] = {}
+    by_seg: dict[int, list[JsonObject]] = {}
     seg_order: list[int] = []
     for c in cits:
         si = int(c["seg_index"])
@@ -384,9 +385,9 @@ def deduplicate_same_segment_citations(doc: dict[str, Any]) -> bool:
             seg_order.append(si)
         by_seg[si].append(c)
 
-    groups: list[list[dict[str, Any]]] = []
+    groups: list[list[JsonObject]] = []
     for si in seg_order:
-        seg_groups: list[list[dict[str, Any]]] = []
+        seg_groups: list[list[JsonObject]] = []
         for c in by_seg[si]:
             placed = False
             for grp in seg_groups:
@@ -401,7 +402,7 @@ def deduplicate_same_segment_citations(doc: dict[str, Any]) -> bool:
     if len(groups) == len(cits):
         return False
 
-    new_cits: list[dict[str, Any]] = []
+    new_cits: list[JsonObject] = []
     for grp in groups:
         if len(grp) == 1:
             new_cits.append(grp[0])
@@ -428,7 +429,7 @@ def deduplicate_same_segment_citations(doc: dict[str, Any]) -> bool:
                     primary["diyuk_check"] = copy.deepcopy(g["diyuk_check"])
                     break
 
-        raw_anchors: list[dict[str, Any]] = []
+        raw_anchors: list[JsonObject] = []
         for g in grp:
             if g.get("source_anchor"):
                 raw_anchors.append(g["source_anchor"])
@@ -461,12 +462,12 @@ def deduplicate_same_segment_citations(doc: dict[str, Any]) -> bool:
     return True
 
 
-def _to_chain_node(cit: dict[str, Any]) -> dict[str, Any]:
+def _to_chain_node(cit: JsonObject) -> JsonObject:
     avail = bool(cit.get("source_text_available", True))
     prov = cit.get("source_provider") or ("sefaria" if avail else "unavailable")
     if not avail:
         prov = "unavailable"
-    node: dict[str, Any] = {
+    node: JsonObject = {
         "citation_id": cit["citation_id"],
         "sefaria_ref": cit["sefaria_ref"],
         "display_he": cit["display_ref_he"],
@@ -576,10 +577,10 @@ def detect_polarity_flip_variant(anchor_text: str, canonical_excerpt_he: str) ->
 
 
 def _are_chained_outer_inner(
-    outer: dict[str, Any],
-    inner: dict[str, Any],
+    outer: JsonObject,
+    inner: JsonObject,
     seg_raw: str,
-    seg_cits: list[dict[str, Any]] | None = None,
+    seg_cits: list[JsonObject] | None = None,
 ) -> bool:
     """
     Determine whether `outer` quotes/introduces `inner` in the same segment.
@@ -659,7 +660,7 @@ def _are_chained_outer_inner(
     return False
 
 
-def link_citation_chains(doc: dict[str, Any]) -> bool:
+def link_citation_chains(doc: JsonObject) -> bool:
     """
     Build `cited_via` (parent intermediaries) and `chain_children` (nested inner quotes)
     within each segment, always preserving unavailable intermediary links.
@@ -669,15 +670,15 @@ def link_citation_chains(doc: dict[str, Any]) -> bool:
         return False
 
     segs_by_idx = {int(s["seg_index"]): s for s in doc.get("segments", [])}
-    by_seg: dict[int, list[dict[str, Any]]] = {}
+    by_seg: dict[int, list[JsonObject]] = {}
     for c in cits:
         by_seg.setdefault(int(c["seg_index"]), []).append(c)
 
     changed = False
     for seg_idx, seg_cits in by_seg.items():
         seg_raw = (segs_by_idx.get(seg_idx) or {}).get("source_raw", "")
-        parents_by_cid: dict[str, list[dict[str, Any]]] = {c["citation_id"]: [] for c in seg_cits}
-        children_by_cid: dict[str, list[dict[str, Any]]] = {c["citation_id"]: [] for c in seg_cits}
+        parents_by_cid: dict[str, list[JsonObject]] = {c["citation_id"]: [] for c in seg_cits}
+        children_by_cid: dict[str, list[JsonObject]] = {c["citation_id"]: [] for c in seg_cits}
 
         for outer in seg_cits:
             for inner in seg_cits:
@@ -708,9 +709,9 @@ def link_citation_chains(doc: dict[str, Any]) -> bool:
     return changed
 
 
-def _dedup_chain_nodes(nodes: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def _dedup_chain_nodes(nodes: list[JsonObject]) -> list[JsonObject]:
     seen: set[tuple[str, str]] = set()
-    out: list[dict[str, Any]] = []
+    out: list[JsonObject] = []
     for n in nodes:
         k = (str(n.get("citation_id") or ""), str(n["sefaria_ref"]))
         if k in seen:
@@ -796,7 +797,7 @@ def _phrase_in_canonical(phrase_he: str, excerpt_he: str) -> bool:
     return False
 
 
-def _extract_focus_diyuk_phrase(cit: dict[str, Any], surrounding_he: str) -> str:
+def _extract_focus_diyuk_phrase(cit: JsonObject, surrounding_he: str) -> str:
     existing = (cit.get("diyuk_check") or {}).get("diyuk_phrase_he") or ""
     if existing.strip():
         return existing.strip()
@@ -913,7 +914,7 @@ def _center_excerpt_for_anchor(target_he: str, query_text: str, max_len: int = 6
     return f"{prefix}{slice_t.strip()}{suffix}".strip()
 
 
-def trim_tail_swallow_anchors(doc: dict[str, Any], sqlite_cur: sqlite3.Cursor) -> bool:
+def trim_tail_swallow_anchors(doc: JsonObject, sqlite_cur: sqlite3.Cursor) -> bool:
     """
     Trim outer citation anchors when `outer` (s1 < s2, e1 == e2) accidentally swallowed a distinct
     trailing `inner` citation whose distinctive words do not appear in `outer`'s full source text.
@@ -922,14 +923,14 @@ def trim_tail_swallow_anchors(doc: dict[str, Any], sqlite_cur: sqlite3.Cursor) -
     if len(cits) <= 1:
         return False
     segs_by_idx = {int(s["seg_index"]): s for s in doc.get("segments", [])}
-    by_seg: dict[int, list[dict[str, Any]]] = {}
+    by_seg: dict[int, list[JsonObject]] = {}
     for c in cits:
         by_seg.setdefault(int(c["seg_index"]), []).append(c)
 
     changed = False
     full_text_cache: dict[str, str] = {}
 
-    def _get_full(c: dict[str, Any]) -> str:
+    def _get_full(c: JsonObject) -> str:
         cid = c["citation_id"]
         if cid not in full_text_cache:
             full_text_cache[cid] = _fetch_full_source_text(c, sqlite_cur)
@@ -948,7 +949,7 @@ def trim_tail_swallow_anchors(doc: dict[str, Any], sqlite_cur: sqlite3.Cursor) -
             return any(int(sb["raw_start"]) <= cs and ce <= int(sb["raw_end"]) for sb in subs_val)
 
         # Collect all (cit, anchor_dict) pairs
-        entries: list[tuple[dict[str, Any], dict[str, Any]]] = []
+        entries: list[tuple[JsonObject, JsonObject]] = []
         for c in seg_cits:
             entries.append((c, c["source_anchor"]))
             entries.extend((c, ea) for ea in (c.get("extra_anchors") or []))
@@ -996,7 +997,7 @@ def trim_tail_swallow_anchors(doc: dict[str, Any], sqlite_cur: sqlite3.Cursor) -
     return changed
 
 
-def populate_extra_anchor_excerpts(doc: dict[str, Any], sqlite_cur: sqlite3.Cursor) -> bool:
+def populate_extra_anchor_excerpts(doc: JsonObject, sqlite_cur: sqlite3.Cursor) -> bool:
     """
     When a citation carries `extra_anchors[]`, ensure any extra anchor whose tokens have low
     coverage (<55%) in `canonical_excerpt_he` gets its own bigram-centered `excerpt_he`.
@@ -1042,7 +1043,7 @@ def populate_extra_anchor_excerpts(doc: dict[str, Any], sqlite_cur: sqlite3.Curs
 
 def _find_verse_subspan_in_anchor(
     seg_raw: str,
-    anc: dict[str, Any],
+    anc: JsonObject,
     verse_he: str,
 ) -> tuple[int, int, str, float] | None:
     """Locate a contiguous sub-span inside `anc` matching >=2 non-stopword tokens of `verse_he`."""
@@ -1130,9 +1131,9 @@ def _find_verse_subspan_in_anchor(
 
 
 def harvest_inner_tanach_citations(
-    doc: dict[str, Any],
+    doc: JsonObject,
     sqlite_cur: sqlite3.Cursor,
-    audits_by_id: dict[str, dict[str, Any]],
+    audits_by_id: dict[str, JsonObject],
     lic_resolver: Any,
 ) -> bool:
     """
@@ -1147,7 +1148,7 @@ def harvest_inner_tanach_citations(
     mid = doc["maamar_id"]
     segs_by_idx = {int(s["seg_index"]): s for s in doc.get("segments", [])}
     existing_ids = {c["citation_id"] for c in cits}
-    new_cits: list[dict[str, Any]] = []
+    new_cits: list[JsonObject] = []
     changed = False
     seq_by_seg: dict[int, int] = {}
 
@@ -1234,7 +1235,7 @@ def harvest_inner_tanach_citations(
                 disp_he = hrr.resolve_hebrew_ref(vref, v_href or "")
                 sm_ref = f"{doc['provenance']['sefaria_ref']}:{si}"
                 excerpt_he = _center_excerpt_for_anchor(v_he, ex, max_len=560)
-                new_cit: dict[str, Any] = {
+                new_cit: JsonObject = {
                     "citation_id": cid,
                     "seg_index": si,
                     "source_anchor": {"char_start": cs, "char_end": ce, "exact_text": ex},
@@ -1291,7 +1292,7 @@ def harvest_inner_tanach_citations(
     return changed
 
 
-def run_semantic_diyuk_check(doc: dict[str, Any]) -> bool:
+def run_semantic_diyuk_check(doc: JsonObject) -> bool:
     """
     Deterministically detect and verify verbal diyuk phrases (comparing normalized
     consonantal + vav/yod + Aramaic stems + proclitics between citation anchor and canonical source),
@@ -1328,7 +1329,7 @@ def run_semantic_diyuk_check(doc: dict[str, Any]) -> bool:
                 if not in_sef and is_auto_boilerplate:
                     # Do not raise false variant alarm when phrase is an unverified meta-gloss
                     in_sef = any(mk in phrase for mk in ("לשון", "מלשון", "מיותר", " - ", "מדוע"))
-            new_dc: dict[str, Any] = {
+            new_dc: JsonObject = {
                 "has_verbal_diyuk": has_vd,
                 "diyuk_phrase_in_sefaria": in_sef,
             }
@@ -1452,9 +1453,9 @@ def _extend_left_causal_conjunction(seg_raw: str, cs: int) -> int:
 
 
 def repair_wrong_witness_citations(
-    doc: dict[str, Any],
+    doc: JsonObject,
     sqlite_cur: sqlite3.Cursor,
-    audits_by_id: dict[str, dict[str, Any]],
+    audits_by_id: dict[str, JsonObject],
     lic_resolver: Any,
     *,
     learning_path: Path | None = None,
@@ -2134,10 +2135,10 @@ def repair_wrong_witness_citations(
     return changed
 
 
-_SHARED_QUOTE_MEMORY_CACHE: tuple[int, dict[str, Any]] | None = None
+_SHARED_QUOTE_MEMORY_CACHE: tuple[int, JsonObject] | None = None
 
 
-def _cached_quote_memory() -> dict[str, Any]:
+def _cached_quote_memory() -> JsonObject:
     global _SHARED_QUOTE_MEMORY_CACHE
     try:
         mt = DEFAULT_MEMORY_PATH.stat().st_mtime_ns if DEFAULT_MEMORY_PATH.exists() else -1
@@ -2149,7 +2150,7 @@ def _cached_quote_memory() -> dict[str, Any]:
 
 
 def _apply_sefaria_witness_update(
-    cit: dict[str, Any],
+    cit: JsonObject,
     *,
     new_ref: str,
     new_url: str,
@@ -2157,7 +2158,7 @@ def _apply_sefaria_witness_update(
     new_text: str,
     new_href: str,
     exact_text: str,
-    audits_by_id: dict[str, dict[str, Any]],
+    audits_by_id: dict[str, JsonObject],
     lic_resolver: Any,
 ) -> None:
     """Update a citation's Sefaria witness fields, excerpt, license, and audit record in place."""
@@ -2194,9 +2195,9 @@ def _apply_sefaria_witness_update(
 
 
 def _unify_witnesses_within_maamar(
-    doc: dict[str, Any],
+    doc: JsonObject,
     sqlite_cur: sqlite3.Cursor,
-    audits_by_id: dict[str, dict[str, Any]],
+    audits_by_id: dict[str, JsonObject],
     lic_resolver: Any,
 ) -> bool:
     """
@@ -2220,7 +2221,7 @@ def _unify_witnesses_within_maamar(
         ]
 
     # Pass A: Upgrade unattributed Midrash Tanchuma (Buber) to matching Midrash Rabbah
-    by_seg: dict[int, list[dict[str, Any]]] = {}
+    by_seg: dict[int, list[JsonObject]] = {}
     for c in cits:
         by_seg.setdefault(int(c.get("seg_index") or 0), []).append(c)
 
@@ -2402,7 +2403,7 @@ _ANAPHORIC_OPEN_RE = re.compile(
 
 
 def _stitch_anaphoric_context(
-    doc: dict[str, Any],
+    doc: JsonObject,
     sqlite_cur: sqlite3.Cursor,
 ) -> bool:
     """
@@ -2491,12 +2492,12 @@ _stitch_anaphoric_zohar_verse = _stitch_anaphoric_context
 
 
 def backfill_known_distinctive_citations(
-    doc: dict[str, Any],
+    doc: JsonObject,
     sqlite_cur: sqlite3.Cursor,
-    audits_by_id: dict[str, dict[str, Any]],
+    audits_by_id: dict[str, JsonObject],
     lic_resolver: Any,
     *,
-    memory_doc: dict[str, Any] | None = None,
+    memory_doc: JsonObject | None = None,
 ) -> bool:
     """
     Backfill verified high-IDF corpus-memory citations (auto-mined into `corpus_quote_memory.json`
@@ -2508,7 +2509,7 @@ def backfill_known_distinctive_citations(
     mid = doc["maamar_id"]
     cits = list(doc.get("citations") or [])
     existing_ids = {c["citation_id"] for c in cits}
-    new_cits: list[dict[str, Any]] = []
+    new_cits: list[JsonObject] = []
     changed = False
 
     for seg in doc.get("segments") or []:
@@ -2582,7 +2583,7 @@ def backfill_known_distinctive_citations(
             excerpt_he = _center_excerpt_for_anchor(t_he, ex, max_len=560)
             sm_ref = f"{doc['provenance']['sefaria_ref']}:{si}"
 
-            new_cit: dict[str, Any] = {
+            new_cit: JsonObject = {
                 "citation_id": cid,
                 "seg_index": si,
                 "source_anchor": {"char_start": cs, "char_end": ce, "exact_text": ex},
@@ -2640,9 +2641,9 @@ def backfill_known_distinctive_citations(
 
 
 def resolve_coarse_tanach_citations(
-    doc: dict[str, Any],
+    doc: JsonObject,
     sqlite_cur: sqlite3.Cursor,
-    audits_by_id: dict[str, dict[str, Any]],
+    audits_by_id: dict[str, JsonObject],
     lic_resolver: Any,
 ) -> bool:
     """Upgrade coarse Tanach chapter/parsha container refs (`Genesis 44`, `Genesis 41:1-44:17`)
@@ -2731,9 +2732,9 @@ def _resolve_singleton_zohar_daf(
 
 
 def canonicalize_zohar_and_repeated_quotes(
-    doc: dict[str, Any],
+    doc: JsonObject,
     sqlite_cur: sqlite3.Cursor,
-    audits_by_id: dict[str, dict[str, Any]],
+    audits_by_id: dict[str, JsonObject],
     lic_resolver: Any,
 ) -> bool:
     """
@@ -2895,7 +2896,7 @@ def _token_idf_weight(sqlite_cur: sqlite3.Cursor, word: str, cache: dict[str, fl
 
 
 def trim_kushya_anchors_and_recenter(
-    doc: dict[str, Any],
+    doc: JsonObject,
     sqlite_cur: sqlite3.Cursor,
     *,
     idf_cache: dict[str, float],
@@ -2987,8 +2988,8 @@ def close_shard_citation_spans(doc: MutableMapping[str, Any]) -> bool:
 
 
 def normalize_bavli_amud_citations(
-    doc: dict[str, Any],
-    audits_by_id: dict[str, dict[str, Any]],
+    doc: JsonObject,
+    audits_by_id: dict[str, JsonObject],
 ) -> bool:
     """Convert 1-indexed Bavli amud refs (`Pesachim 111:7`) to canonical `<daf>[ab]` (`Pesachim 56a:7`)."""
     changed = False
@@ -3044,7 +3045,7 @@ _EXPLICIT_WORK_LOCUS_RE = re.compile(
 )
 
 
-def _normalize_otzaria_display(cits: list[dict[str, Any]]) -> bool:
+def _normalize_otzaria_display(cits: list[JsonObject]) -> bool:
     """Strip raw Otzaria `(קטע ...)` / `#N` chunk artifacts from `display_ref_he`."""
     changed = False
     for cit in cits:
@@ -3116,7 +3117,7 @@ def _token_matches_source_word(word: str, src_stems: set[str], raw_src_words: se
 
 
 def _extend_trailing_matched_word(
-    cit: dict[str, Any],
+    cit: JsonObject,
     seg_raw: str,
     full_source_he: str,
     *,
@@ -3209,7 +3210,7 @@ def _extend_trailing_matched_word(
 
 
 def _extend_leading_matched_words(
-    cit: dict[str, Any],
+    cit: JsonObject,
     seg_raw: str,
     full_source_he: str,
     *,
@@ -3278,7 +3279,7 @@ def _extend_leading_matched_words(
     return False
 
 
-def _trim_non_source_trailing_clause(cit: dict[str, Any], seg_raw: str, full_source_he: str) -> bool:
+def _trim_non_source_trailing_clause(cit: JsonObject, seg_raw: str, full_source_he: str) -> bool:
     """Trim trailing non-canonical clauses like `, שעדיין` / `, עד שבא` or outer quotes."""
     if not full_source_he or cit.get("citation_mode") not in ("direct_quote", "paraphrase"):
         return False
@@ -3312,7 +3313,7 @@ def _trim_non_source_trailing_clause(cit: dict[str, Any], seg_raw: str, full_sou
     return False
 
 
-def _trim_leading_introducer_from_anchor(cit: dict[str, Any], seg_raw: str, full_source_he: str) -> bool:
+def _trim_leading_introducer_from_anchor(cit: JsonObject, seg_raw: str, full_source_he: str) -> bool:
     """Trim swallowed leading introducer/locator tokens (e.g., `בטלה כבמדרש`, `במה שבהגדה`, `מאמרם ז"ל`, `דברי הש"ס ב"ק פרק המניח`)."""
     if not full_source_he or cit.get("citation_mode") not in ("direct_quote", "paraphrase"):
         return False
@@ -3408,7 +3409,7 @@ _MULTISEGMENT_CATEGORIES: frozenset[str] = frozenset(
 )
 
 
-def expand_multisegment_citations(doc: dict[str, Any], sqlite_cur: sqlite3.Cursor) -> bool:
+def expand_multisegment_citations(doc: JsonObject, sqlite_cur: sqlite3.Cursor) -> bool:
     """Expand single-segment leaf citations across Bavli/Tanach/Midrash/Zohar/Rishonim when anchor spans neighbors."""
     changed = False
     for cit in doc.get("citations") or []:
@@ -3690,13 +3691,13 @@ def align_and_snap_citation_anchor(
     return any_changed
 
 
-def consolidate_intrasegment_verse_reuses(doc: dict[str, Any], sqlite_cur: sqlite3.Cursor) -> bool:
+def consolidate_intrasegment_verse_reuses(doc: JsonObject, sqlite_cur: sqlite3.Cursor) -> bool:
     """Re-target uncued non-Tanach quotes whose text is >=80% covered by an already-cited Tanach verse in the same segment."""
     cits = doc.get("citations") or []
     if len(cits) < 2:
         return False
     segs_by_idx = {int(s["seg_index"]): s for s in doc.get("segments", []) if s.get("seg_index") is not None}
-    by_seg: dict[int, list[dict[str, Any]]] = {}
+    by_seg: dict[int, list[JsonObject]] = {}
     for c in cits:
         by_seg.setdefault(int(c.get("seg_index") or 0), []).append(c)
 
@@ -3751,7 +3752,7 @@ def consolidate_intrasegment_verse_reuses(doc: dict[str, Any], sqlite_cur: sqlit
 
 
 def enforce_laminar_citation_spans(
-    doc: dict[str, Any],
+    doc: JsonObject,
     sqlite_cur: sqlite3.Cursor,
 ) -> bool:
     """Enforce quote-worthiness, first-occurrence concept dedup, boundary precision, and Laminar nesting."""
@@ -3803,11 +3804,11 @@ def enforce_laminar_citation_spans(
                 changed = True
 
     # 2. Concept-vs-glue worthiness gate + first-occurrence concept dedup per paragraph
-    by_seg: dict[int, list[dict[str, Any]]] = {}
+    by_seg: dict[int, list[JsonObject]] = {}
     for c in cits:
         by_seg.setdefault(int(c.get("seg_index") or 0), []).append(c)
 
-    kept_cits: list[dict[str, Any]] = []
+    kept_cits: list[JsonObject] = []
     for si in sorted(by_seg.keys()):
         seg_raw = str((segs_by_idx.get(si) or {}).get("source_raw") or "")
         seg_list = sorted(
@@ -3818,7 +3819,7 @@ def enforce_laminar_citation_spans(
             ),
         )
         seen_concept_keys: set[str] = set()
-        seg_kept: list[dict[str, Any]] = []
+        seg_kept: list[JsonObject] = []
         for cit in seg_list:
             dec = evaluate_citation_worthiness(
                 cit,
@@ -4091,9 +4092,9 @@ def enforce_laminar_citation_spans(
 
 
 def resolve_anaphoric_sham_citations(
-    doc: dict[str, Any],
+    doc: JsonObject,
     sqlite_cur: sqlite3.Cursor,
-    audits_by_id: dict[str, dict[str, Any]],
+    audits_by_id: dict[str, JsonObject],
     lic_resolver: Any,
 ) -> bool:
     """Resolve `ברש\"י שם`, `הרמב\"ן שם`, `והרשב\"א בתשובה ח\"ד` using a maamar-wide work stack."""
@@ -4104,7 +4105,7 @@ def resolve_anaphoric_sham_citations(
     reg = get_works_registry()
     store = _get_cached_learning_store()
     cits = list(doc.get("citations") or [])
-    by_seg: dict[int, list[dict[str, Any]]] = {}
+    by_seg: dict[int, list[JsonObject]] = {}
     for c in cits:
         by_seg.setdefault(int(c.get("seg_index") or 0), []).append(c)
 
@@ -4155,7 +4156,7 @@ def resolve_anaphoric_sham_citations(
                     work_stack[wk_en] = sref
 
         # Check uncovered `<work> שם` or explicit `הרשב"א בתשובה ח"ד` / `בטור` cues
-        def _is_covered(s_pos: int, e_pos: int, cur_seg_cits: list[dict[str, Any]] = seg_cits) -> bool:
+        def _is_covered(s_pos: int, e_pos: int, cur_seg_cits: list[JsonObject] = seg_cits) -> bool:
             for c in cur_seg_cits:
                 for a in [c.get("source_anchor") or {}] + list(c.get("extra_anchors") or []):
                     if max(s_pos, int(a.get("char_start") or 0)) < min(e_pos, int(a.get("char_end") or 0)):
@@ -4346,7 +4347,7 @@ def resolve_anaphoric_sham_citations(
             conf_val = round(min(1.0, ov), 2)
             sm_ref_prov = str((doc.get("provenance") or {}).get("sefaria_ref") or mid)
             sm_ref_full = f"{sm_ref_prov}:{si}" if si else sm_ref_prov
-            new_cit: dict[str, Any] = {
+            new_cit: JsonObject = {
                 "citation_id": new_cid,
                 "seg_index": si,
                 "source_anchor": {"char_start": sp_cs, "char_end": full_ce, "exact_text": anchor_txt},
@@ -4462,13 +4463,13 @@ def resolve_anaphoric_sham_citations(
     return changed
 
 
-def unify_intra_maamar_unresolved(doc: dict[str, Any], lic_resolver: Any) -> bool:
+def unify_intra_maamar_unresolved(doc: JsonObject, lic_resolver: Any) -> bool:
     """Propagate resolved primary citations across segments of the same maamar when siblings are `External:`/unavailable."""
     cits = doc.get("citations") or []
     if len(cits) < 2:
         return False
     reg = get_works_registry()
-    resolved_by_norm_key: dict[str, dict[str, Any]] = {}
+    resolved_by_norm_key: dict[str, JsonObject] = {}
     for c in cits:
         sref = str(c.get("sefaria_ref") or "").strip()
         if c.get("source_text_available") is False or reg.is_external_ref(sref):
@@ -4510,9 +4511,9 @@ def unify_intra_maamar_unresolved(doc: dict[str, Any], lic_resolver: Any) -> boo
 
 
 def enforce_primary_source_honesty(
-    doc: dict[str, Any],
+    doc: JsonObject,
     sqlite_cur: sqlite3.Cursor,
-    audits_by_id: dict[str, dict[str, Any]],
+    audits_by_id: dict[str, JsonObject],
 ) -> bool:
     """Ensure unavailable primary works (e.g. Arizal) carry `quoted_in_witnesses[]` and synced audits."""
     cits = doc.get("citations") or []
@@ -4589,8 +4590,8 @@ def enforce_primary_source_honesty(
 
 
 def sync_shard_citation_invariants(
-    doc: dict[str, Any],
-    audits_by_id: dict[str, dict[str, Any]],
+    doc: JsonObject,
+    audits_by_id: dict[str, JsonObject],
 ) -> bool:
     """Enforce non-overlapping `extra_anchors`, live `cited_via`/`chain_children` IDs, and audit parity."""
     cits = list(doc.get("citations") or [])
@@ -4622,7 +4623,7 @@ def sync_shard_citation_invariants(
             if len(merged) != 1 + len(extras) or merged[0] != sa_cur:
                 cit["source_anchor"] = merged[0]
                 if len(merged) > 1:
-                    new_extras: list[dict[str, Any]] = []
+                    new_extras: list[JsonObject] = []
                     for m_anc in merged[1:]:
                         key = (int(m_anc["char_start"]), int(m_anc["char_end"]))
                         if key in excerpt_by_span:
@@ -4774,7 +4775,7 @@ _COPULA_DISCOURSE_STOPS: frozenset[str] = frozenset(
 def repair_postpositive_misattached_citations(
     doc: MutableMapping[str, Any],
     sqlite_cur: sqlite3.Cursor,
-    audits_by_id: dict[str, dict[str, Any]],
+    audits_by_id: dict[str, JsonObject],
     lic_resolver: Any,
 ) -> bool:
     """Re-anchor postpositive `<clause> [ו]כמ"ש <Authority>,` citations slapped onto the post-comma clause and rescue primary witnesses."""
@@ -4805,7 +4806,7 @@ def repair_postpositive_misattached_citations(
     )
 
     segs_by_idx = {int(s["seg_index"]): s for s in raw_segs if isinstance(s, dict) and s.get("seg_index") is not None}
-    by_seg: dict[int, list[dict[str, Any]]] = {}
+    by_seg: dict[int, list[JsonObject]] = {}
     for c in raw_cits:
         if isinstance(c, dict):
             by_seg.setdefault(int(c.get("seg_index") or 0), []).append(c)
@@ -5216,7 +5217,7 @@ def _emit_harvested_citation(
     source_provider: str,
     existing_ids: set[str],
     seq_by_key: dict[tuple[str, int], int],
-    audits_by_id: dict[str, dict[str, Any]],
+    audits_by_id: dict[str, JsonObject],
     lic_resolver: Any,
 ) -> dict[str, object]:
     key_seq = (cid_prefix, si)
@@ -5512,7 +5513,7 @@ def _extract_post_cue_clause(raw: str, cue_ce: int, *, max_chars: int = 185) -> 
 def harvest_uncovered_cue_obligations(
     doc: MutableMapping[str, Any],
     sqlite_cur: sqlite3.Cursor,
-    audits_by_id: dict[str, dict[str, Any]],
+    audits_by_id: dict[str, JsonObject],
     lic_resolver: Any,
     *,
     scopes: tuple[str, ...] = ("tanach_quote_cue", "multi_stratum_quote_cue", "indirect_witness", "named_authority"),
@@ -5552,7 +5553,7 @@ def harvest_uncovered_cue_obligations(
     raw_segs = doc.get("segments")
     if not isinstance(raw_segs, list):
         return False
-    cits: list[dict[str, Any]] = list(raw_cits) if isinstance(raw_cits, list) else []
+    cits: list[JsonObject] = list(raw_cits) if isinstance(raw_cits, list) else []
     mid = str(doc.get("maamar_id") or "")
     prov = doc.get("provenance")
     prov_ref = str(prov.get("sefaria_ref") or mid) if isinstance(prov, dict) else mid
@@ -5573,7 +5574,7 @@ def harvest_uncovered_cue_obligations(
     }
 
     existing_ids = {str(c.get("citation_id") or "") for c in cits}
-    new_cits: list[dict[str, Any]] = []
+    new_cits: list[JsonObject] = []
     seq_by_key: dict[tuple[str, int], int] = {}
     changed = False
 
@@ -6496,7 +6497,7 @@ def harvest_uncovered_cue_obligations(
 def harvest_explicit_verse_cue_citations(
     doc: MutableMapping[str, Any],
     sqlite_cur: sqlite3.Cursor,
-    audits_by_id: dict[str, dict[str, Any]],
+    audits_by_id: dict[str, JsonObject],
     lic_resolver: Any,
 ) -> bool:
     """Backward-compatible Tanach quote-cue slice delegating to `harvest_uncovered_cue_obligations`."""
@@ -6512,7 +6513,7 @@ def harvest_explicit_verse_cue_citations(
 def harvest_uncovered_arizal_witness_citations(
     doc: MutableMapping[str, Any],
     sqlite_cur: sqlite3.Cursor,
-    audits_by_id: dict[str, dict[str, Any]],
+    audits_by_id: dict[str, JsonObject],
     lic_resolver: Any,
 ) -> bool:
     """Backward-compatible indirect/parallel-redaction slice delegating to `harvest_uncovered_cue_obligations`."""
@@ -6526,9 +6527,9 @@ def harvest_uncovered_arizal_witness_citations(
 
 
 def process_shard_chains_and_diyuk(
-    doc: dict[str, Any],
+    doc: JsonObject,
     sqlite_cur: sqlite3.Cursor,
-    audits_by_id: dict[str, dict[str, Any]],
+    audits_by_id: dict[str, JsonObject],
     lic_resolver: Any,
     *,
     close_spans: bool = False,

@@ -2907,21 +2907,55 @@ export function providerLabelUi(lang: UiLang, provider: string | null | undefine
   return lang === "en" ? row.en : row.he;
 }
 
+const PROVIDER_ID_ALIASES: Readonly<Record<string, string>> = {
+  dicta: "dicta_library",
+  wikisource: "wikisource_he",
+  external: "otzaria",
+  curated: "curated_print",
+};
+
+const REF_PREFIX_PROVIDER_ENTRIES: readonly (readonly [string, string])[] = [
+  ["chabadlibrary:", "chabadlibrary"],
+  ["jewishbooks:", "jewishbooks"],
+  ["hebrewbooks:", "hebrewbooks"],
+  ["wikisource:", "wikisource_he"],
+  ["opensiddur:", "opensiddur"],
+  ["alhatorah:", "alhatorah"],
+  ["benyehuda:", "benyehuda"],
+  ["external:", "otzaria"],
+  ["otzaria:", "otzaria"],
+  ["curated:", "curated_print"],
+  ["tashma:", "tashma"],
+  ["dicta:", "dicta_library"],
+  ["daat:", "daat"],
+];
+
+function normalizeProviderId(provider: string | null | undefined): string {
+  const raw = (provider ?? "").trim().toLowerCase();
+  return PROVIDER_ID_ALIASES[raw] ?? raw;
+}
+
 export function inferSourceProviderFromUrl(
   provider?: string | null,
   url?: string | null,
 ): string {
-  const explicit = (provider ?? "").trim().toLowerCase();
+  const explicit = normalizeProviderId(provider);
   if (explicit !== "" && explicit !== "sefaria" && explicit !== "unavailable") {
     return explicit;
   }
   const u = (url ?? "").trim().toLowerCase();
   if (u !== "") {
+    for (const [pfx, pid] of REF_PREFIX_PROVIDER_ENTRIES) {
+      if (u.startsWith(pfx)) return pid;
+    }
     if (u.includes("sefaria.org")) return "sefaria";
     if (u.includes("wikisource.org")) return "wikisource_he";
     if (u.includes("dicta.org.il")) return "dicta_library";
     if (u.includes("jewishbooks.org.il")) return "jewishbooks";
     if (u.includes("otzaria") || u.includes("sivan22/otzaria")) return "otzaria";
+    if (u.includes("tashma")) return "tashma";
+    if (u.includes("alhatorah.org")) return "alhatorah";
+    if (u.includes("hebrewbooks.org")) return "hebrewbooks";
     if (u.includes("chabadlibrary.org")) return "chabadlibrary";
     if (u.includes("daat.ac.il")) return "daat";
     if (u.includes("benyehuda.org")) return "benyehuda";

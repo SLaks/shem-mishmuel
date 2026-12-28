@@ -1002,13 +1002,21 @@ def learn_witness_aligned_rt_expansions(
             k_words = len(letters)
             if k_words < 2:
                 continue
+            prev_w = a_toks[idx - 1] if idx >= 1 else "^"
+            next_w = a_toks[idx + 1] if idx + 1 < len(a_toks) else "$"
+            if prev_w == "^" and next_w == "$":
+                continue
             for w_i in range(max(0, len(w_toks) - k_words + 1)):
+                prev_aligned = (prev_w == "^" and w_i == 0) or (w_i >= 1 and w_toks[w_i - 1] == prev_w)
+                next_aligned = (next_w == "$" and w_i + k_words == len(w_toks)) or (
+                    w_i + k_words < len(w_toks) and w_toks[w_i + k_words] == next_w
+                )
+                if not (prev_aligned and next_aligned):
+                    continue
                 cand_exp = " ".join(w_toks[w_i : w_i + k_words])
                 if '"' in cand_exp:
                     continue
                 if is_plausible_rt_expansion(atok, cand_exp):
-                    prev_w = a_toks[idx - 1] if idx >= 1 else "^"
-                    next_w = a_toks[idx + 1] if idx + 1 < len(a_toks) else "$"
                     ctx_key = f"{prev_w}|{atok}|{next_w}"
                     learned[ctx_key] = cand_exp
                     store.record_empirical_learner_observation(

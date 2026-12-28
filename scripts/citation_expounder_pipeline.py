@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import argparse
 from collections import defaultdict
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 import hashlib
 from pathlib import Path
 import re
@@ -1072,8 +1072,20 @@ def merge_s2(
             audits_dir = data_root / "audits"
             audits_doc = load_audits_doc(audits_dir, manifest={}, root=ROOT) if audits_dir.exists() else {}
 
-            def _build_exp_graph(docs: dict[str, dict[str, Any]], *, out_path: Path | None = None) -> dict[str, Any]:
-                return bbmg.build_graph(docs, db_path=DEFAULT_DB_PATH, out_path=out_path)
+            def _build_exp_graph(
+                docs: dict[str, dict[str, Any]],
+                *,
+                out_path: Path | None = None,
+                citation_graph_path: Path | None = None,
+                themes_doc: Mapping[str, Any] | None = None,
+            ) -> dict[str, Any]:
+                return bbmg.build_graph(
+                    docs,
+                    db_path=DEFAULT_DB_PATH,
+                    out_path=out_path,
+                    citation_graph_path=citation_graph_path,
+                    themes_doc=themes_doc,
+                )
 
             rebuild_and_commit_corpus_indexes(
                 data_dir=data_root,

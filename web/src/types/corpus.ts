@@ -983,6 +983,7 @@ export interface MashalIndexItem {
 
 export interface LineageTriadNode {
   readonly parallel_id?: string;
+  readonly citation_id?: string;
   readonly source_text_available?: boolean;
   readonly target_sefer_he?: string;
   readonly author_he?: string;
@@ -1048,14 +1049,46 @@ export interface LongitudinalEvolutionChain {
   readonly similarity_score: number;
 }
 
+export interface BeitAbbaEchoOccurrence {
+  readonly maamar_id: string;
+  readonly section_id?: string;
+  readonly year_he?: string;
+  readonly title_he?: string;
+  readonly seg_index: number;
+  readonly cue_he?: string;
+  readonly excerpt_he?: string;
+}
+
+export interface BeitAbbaEchoItem {
+  readonly cluster_id: string;
+  readonly cue_summary_he: string;
+  readonly shared_stems?: readonly string[];
+  readonly corpus_spans_count: number;
+  readonly occurrences: readonly BeitAbbaEchoOccurrence[];
+}
+
+export interface GraphStats {
+  readonly maamarim_indexed: number;
+  readonly kushya_clusters: number;
+  readonly mashal_clusters: number;
+  readonly lineage_triads_count: number;
+  readonly rare_pair_bridges_count: number;
+  readonly halacha_bridges_count: number;
+  readonly beit_abba_clusters_count?: number;
+  readonly citation_expounder_loci_count?: number;
+  readonly longitudinal_chains_count?: number;
+}
+
 export interface GraphDocument {
   readonly schema_version?: string;
   readonly generated_at?: string;
+  readonly stats?: GraphStats;
   readonly kushya_matrix?: readonly KushyaMatrixItem[];
   readonly halacha_bridge_graph?: readonly HalachaBridgeGraphItem[];
   readonly rare_pair_bridges?: readonly RarePairBridgeItem[];
   readonly mashal_index?: readonly MashalIndexItem[];
   readonly lineage_triads?: readonly LineageTriadItem[];
+  readonly beit_abba_echoes?: readonly BeitAbbaEchoItem[];
   readonly citation_expounder_graph?: readonly CitationExpounderGraphItem[];
   readonly longitudinal_chains?: readonly LongitudinalEvolutionChain[];
 }
@@ -1274,4 +1307,239 @@ export interface BlueprintMatchesDocument {
     readonly external_piece_pair_count: number;
   };
   readonly matches: readonly BlueprintMatchPair[];
+}
+
+/* --------------------------------------------------------------------------
+   Complete 21-Schema Canonical Index & Store Contracts
+   -------------------------------------------------------------------------- */
+
+export type {
+  BiurMusagEntry,
+  BiureiMusagimDocument,
+  DynastyMasterNode,
+  EraAndLineageDocument,
+} from "../lib/biureiMusagim.ts";
+
+export interface ConcordanceTermsDocument {
+  readonly schema_version: string;
+  readonly generated_at?: string;
+  readonly stats?: Readonly<Record<string, number>>;
+  readonly maamar_ids?: readonly string[];
+  readonly maamarim?: readonly Readonly<Record<string, string | number>>[];
+  readonly terms: Readonly<Record<string, unknown>> | readonly unknown[];
+}
+
+export interface CrossYearAnchorSchemaEntry {
+  readonly sefaria_ref: string;
+  readonly display_he?: string;
+}
+
+export interface CrossYearEdgeSchemaEntry {
+  readonly from_maamar_id: string;
+  readonly to_maamar_id: string;
+  readonly relation: string;
+  readonly provenance?: string;
+  readonly shared_refs?: readonly string[];
+  readonly note_he?: string;
+  readonly confidence?: number;
+}
+
+export interface CrossYearRowSchemaEntry {
+  readonly maamar_id: string;
+  readonly section_id: string;
+  readonly section_title_he?: string;
+  readonly header_he?: string;
+  readonly year_num: number;
+  readonly year_he?: string;
+  readonly historical_era?: string;
+  readonly opening_catalyst_he?: string;
+  readonly kushya_he?: string;
+  readonly core_yesod_he?: string;
+  readonly avodah_he?: string;
+  readonly shared_anchors?: readonly CrossYearAnchorSchemaEntry[];
+  readonly unique_anchors?: readonly CrossYearAnchorSchemaEntry[];
+  readonly evolution_edges?: readonly CrossYearEdgeSchemaEntry[];
+}
+
+export interface CrossYearGroupSchemaEntry {
+  readonly group_id: string;
+  readonly title_he: string;
+  readonly basis?: string;
+  readonly anchor_ref?: string;
+  readonly anchor_display_he?: string;
+  readonly section_ids?: readonly string[];
+  readonly year_span?: number;
+  readonly distinct_year_count?: number;
+  readonly is_calendar_bridge?: boolean;
+  readonly rows: readonly CrossYearRowSchemaEntry[];
+}
+
+export interface CrossYearCalendarBridgeSchemaEntry {
+  readonly bridge_id: string;
+  readonly pair_key: string;
+  readonly section_ids: readonly string[];
+  readonly label_he: string;
+  readonly group_ids?: readonly string[];
+  readonly maamar_ids?: readonly string[];
+  readonly shared_anchors?: readonly CrossYearAnchorSchemaEntry[];
+}
+
+export interface CrossYearMatrixStatsSchema {
+  readonly total_maamarim: number;
+  readonly grouped_maamarim: number;
+  readonly group_count: number;
+  readonly calendar_bridge_count: number;
+  readonly evolution_edge_count: number;
+  readonly verified_evolution_edge_count?: number;
+  readonly year_min?: number;
+  readonly year_max?: number;
+}
+
+export interface HistoricalEraBandSchema {
+  readonly era_id: string;
+  readonly label_he: string;
+  readonly short_label_he: string;
+  readonly start_year: number;
+  readonly end_year: number;
+}
+
+export interface CrossYearMatrixDocument {
+  readonly schema_version: string;
+  readonly generated_at: string;
+  readonly era_bands: readonly HistoricalEraBandSchema[];
+  readonly stats: CrossYearMatrixStatsSchema;
+  readonly groups: readonly CrossYearGroupSchemaEntry[];
+  readonly calendar_bridges: readonly CrossYearCalendarBridgeSchemaEntry[];
+  readonly maamar_to_groups: Readonly<Record<string, readonly string[]>>;
+}
+
+export interface GoldOverrideEntry {
+  readonly key: string;
+  readonly category: string;
+  readonly pipeline: string;
+  readonly list_name?: string;
+  readonly action: string;
+  readonly payload?: Readonly<Record<string, unknown>>;
+  readonly note?: string;
+  readonly provenance?: string;
+}
+
+export interface GoldOverridesDocument {
+  readonly schema_version: string;
+  readonly updated_at: string;
+  readonly entries: readonly GoldOverrideEntry[];
+}
+
+export interface GraphDetailsMaamarCard {
+  readonly maamar_id: string;
+  readonly section_id: string;
+  readonly header_he: string;
+  readonly dibur_hamatchil_he: string;
+  readonly year_he: string;
+  readonly year_num: number;
+  readonly historical_era: string;
+  readonly occasion_he: string;
+  readonly opening_anchor_ref: string;
+  readonly opening_anchor_he: string;
+  readonly summary_he: string;
+  readonly core_yesod_he: string;
+  readonly avodah_takeaway_he: string;
+  readonly citation_count: number;
+  readonly parallel_count: number;
+  readonly kushya_count: number;
+}
+
+export interface GraphDetailsShardDocument {
+  readonly schema_version: string;
+  readonly generated_at: string;
+  readonly section_id: string;
+  readonly section_title_he: string;
+  readonly maamar_cards: readonly GraphDetailsMaamarCard[];
+  readonly halacha_bridge_graph: readonly HalachaBridgeGraphItem[];
+  readonly rare_pair_bridges: readonly RarePairBridgeItem[];
+  readonly mashal_index: readonly MashalIndexItem[];
+  readonly lineage_triads: readonly LineageTriadItem[];
+  readonly citation_expounder_graph: readonly CitationExpounderGraphItem[];
+  readonly beit_abba_echoes?: readonly BeitAbbaEchoItem[];
+}
+
+export interface GraphTopologyNodeSchema {
+  readonly idx: number;
+  readonly id: string;
+  readonly kind: number;
+  readonly label_he: string;
+  readonly df?: number;
+  readonly year?: number;
+  readonly seq?: number;
+  readonly tier?: number;
+  readonly stream?: string;
+  readonly court?: string;
+  readonly section_id?: string;
+  readonly sefaria_ref?: string;
+  readonly base_ref?: string;
+  readonly is_halachic?: boolean;
+  readonly is_ghost?: boolean;
+  readonly unresolved_id?: string;
+  readonly bridge_weight?: number;
+}
+
+export interface GraphTopologyEdgeSchema {
+  readonly src: number;
+  readonly dst: number;
+  readonly kind: number;
+  readonly weight?: number;
+  readonly seg_index?: number;
+  readonly angle_id?: string;
+  readonly verified?: boolean;
+}
+
+export interface GraphTopologyDocument {
+  readonly schema_version: string;
+  readonly generated_at: string;
+  readonly total_maamarim: number;
+  readonly detail_sections: readonly string[];
+  readonly node_kinds: readonly string[];
+  readonly edge_kinds: readonly string[];
+  readonly stats: Readonly<Record<string, number>>;
+  readonly nodes: readonly GraphTopologyNodeSchema[];
+  readonly edges: readonly GraphTopologyEdgeSchema[];
+}
+
+export interface KushyaIndexDocument {
+  readonly schema_version: string;
+  readonly generated_at: string;
+  readonly stats: Readonly<Record<string, number>>;
+  readonly kushya_matrix?: readonly KushyaMatrixItem[];
+  readonly questions?: readonly unknown[];
+}
+
+export interface SourcesManifestCorpusMeta {
+  readonly corpus_id: string;
+  readonly title_he: string;
+  readonly shard_path: string;
+  readonly book_count: number;
+  readonly locus_count: number;
+  readonly appearance_count: number;
+}
+
+export interface SourcesManifestDocument {
+  readonly schema_version: string;
+  readonly generated_at: string;
+  readonly total_books: number;
+  readonly total_loci: number;
+  readonly total_appearances: number;
+  readonly corpora: readonly SourcesManifestCorpusMeta[];
+}
+
+export interface UnresolvedSourcesDocument {
+  readonly schema_version: string;
+  readonly generated_at: string;
+  readonly description?: string;
+  readonly summary: Readonly<Record<string, unknown>>;
+  readonly entries: readonly UnresolvedEntry[];
+}
+
+export interface VerificationAuditDocument {
+  readonly schema_version: string;
+  readonly audits: readonly AuditEntry[];
 }

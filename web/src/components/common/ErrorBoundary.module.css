@@ -1,0 +1,43 @@
+.fallbackCard {
+  margin-block: 1.5rem;
+  margin-inline: auto;
+  padding-block: 1.25rem;
+  padding-inline: 1.5rem;
+  max-width: 36rem;
+  border: 1px solid var(--border-subtle, #d8d0c0);
+  border-radius: 0.75rem;
+  background-color: var(--surface-elevated, #faf7f0);
+  color: var(--ink-primary, #1f1b16);
+  text-align: center;
+}
+
+.heading {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.detail {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: var(--ink-muted, #5c5346);
+  word-break: break-word;
+}
+
+.retryBtn {
+  padding-block: 0.45rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--accent-gold, #9a7b38);
+  border-radius: 0.5rem;
+  background-color: transparent;
+  color: var(--ink-primary, #1f1b16);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.retryBtn:hover {
+  background-color: var(--surface-hover, #f0eadc);
+}

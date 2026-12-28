@@ -702,6 +702,14 @@ def extract_maamar_structural_blueprint(
     return out_moves
 
 
+_BOUND_APPARATUS_MOVE_KEYS: tuple[str, ...] = (
+    "linked_parallel_ids",
+    "linked_citation_ids",
+    "linked_self_ref_ids",
+    "sugya_dossier_ids",
+)
+
+
 def annotate_shard_blueprint_moves(
     maamar_doc: dict[str, object],
     *,
@@ -724,6 +732,19 @@ def annotate_shard_blueprint_moves(
         si = int(si_raw) if isinstance(si_raw, (int, float)) else 0
         target_list = by_seg.get(si)
         if target_list:
+            prev_moves_raw = seg.get("blueprint_moves")
+            if isinstance(prev_moves_raw, list):
+                prev_by_key = {
+                    (str(pm.get("step_id") or ""), str(pm.get("boundary_hash") or "")): pm
+                    for pm in prev_moves_raw
+                    if isinstance(pm, Mapping)
+                }
+                for t_mv in target_list:
+                    pm_match = prev_by_key.get((str(t_mv.get("step_id") or ""), str(t_mv.get("boundary_hash") or "")))
+                    if pm_match is not None:
+                        for b_key in _BOUND_APPARATUS_MOVE_KEYS:
+                            if b_key not in t_mv and pm_match.get(b_key):
+                                t_mv[b_key] = pm_match[b_key]
             if seg.get("blueprint_moves") != target_list:
                 seg["blueprint_moves"] = target_list
                 changed = True
@@ -855,14 +876,21 @@ def check_structural_crf_distribution_health(
                             f"{mid} {mv.get('step_id')}: {span_key} checksum mismatch {chk!r} != {actual_chk!r}"
                         )
 
-    # Corpus-level distribution drift watchdog: prevent degenerate single-role collapse (> 78%)
-    if total_moves >= 25:
-        top_role, top_cnt = role_counts.most_common(1)[0]
-        if (top_cnt / total_moves) > 0.78:
-            errors.append(
-                f"CRF role collapse detected: {top_role!r} accounts for {top_cnt}/{total_moves} ({top_cnt / total_moves:.1%}) > 78%"
-            )
+    errors.extend(check_crf_role_collapse(role_counts))
     return errors
+
+
+def check_crf_role_collapse(role_counts: Mapping[str, int]) -> list[str]:
+    """Corpus-level distribution drift watchdog: prevent degenerate single-role collapse (> 78%)."""
+    total_moves = sum(int(v) for v in role_counts.values() if int(v) > 0)
+    if total_moves < 25:
+        return []
+    top_role, top_cnt = max(role_counts.items(), key=lambda kv: (int(kv[1]), kv[0]))
+    if (int(top_cnt) / total_moves) > 0.78:
+        return [
+            f"CRF role collapse detected: {top_role!r} accounts for {top_cnt}/{total_moves} ({int(top_cnt) / total_moves:.1%}) > 78%"
+        ]
+    return []
 
 
 __all__ = [
@@ -870,6 +898,7 @@ __all__ = [
     "BlueprintSubMove",
     "WordSpanWithChecksum",
     "annotate_shard_blueprint_moves",
+    "check_crf_role_collapse",
     "check_structural_crf_distribution_health",
     "compute_3cons_checksum",
     "compute_boundary_consonantal_hash",

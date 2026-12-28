@@ -51,7 +51,7 @@ export interface HebrewLookupCandidate {
 }
 
 const OUTER_NON_WORD_RE =
-  /^[^\u0591-\u05C7\u05D0-\u05EA]+|[^\u0591-\u05C7\u05D0-\u05EA'"׳״]+$/g;
+  /^[^\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7\u05D0-\u05EA]+|[^\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7\u05D0-\u05EA'"׳״]+$/g;
 const COMBINING_NIKUD_DETECT_RE = /[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/;
 
 /**
@@ -248,7 +248,7 @@ function extractConcordanceSnippetFromSegment(
   }
 
   const raw = seg.source_raw;
-  const wordRegex = /[\u0591-\u05BD\u05BF-\u05C7\u05D0-\u05EA'"׳״]+/g;
+  const wordRegex = /[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7\u05D0-\u05EA'"׳״]+/g;
   let matchStart = -1;
   let matchEnd = -1;
 

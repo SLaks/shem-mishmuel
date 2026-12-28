@@ -48,6 +48,7 @@ from smlib.hebrew_text import (
 )
 from smlib.io import atomic_write_json, get_sqlite_corpus_epoch, open_sqlite, safe_slug
 from smlib.logging_utils import get_logger
+from smlib.schemas import JsonObject
 
 log = get_logger("repair_nikud_and_homographs")
 
@@ -233,7 +234,7 @@ def overlay_shadow_idioms(
     cur_choices: list[str],
     layer_tags: list[str],
     *,
-    provenance_out: dict[str, Any] | None = None,
+    provenance_out: JsonObject | None = None,
     prov_prefix: str = "",
 ) -> int:
     """Overlay canonical Tanach/Siddur 2-word idiom vocalization (`סוּר מֵרָע`, `עֲשֵׂה טוֹב`) with exact consonant safety."""
@@ -325,7 +326,7 @@ MODERN_DOUBLED_PAIRS: dict[str, list[str]] = {
 }
 
 
-def build_segment_hint(raw_text: str, context_hint_he: str) -> tuple[str, list[dict[str, Any]]]:
+def build_segment_hint(raw_text: str, context_hint_he: str) -> tuple[str, list[JsonObject]]:
     """
     Tokenize raw_text into whitespace tokens and construct Layer 2 + geresh hint text
     using Option C mavo/step/gloss context and static Rabbinic homograph rules.
@@ -336,7 +337,7 @@ def build_segment_hint(raw_text: str, context_hint_he: str) -> tuple[str, list[d
     raw_stripped = [na.strip_nikud(t[2]).strip(na.PUNCT_TRIM) for t in raw_spans]
 
     pieces: list[str] = []
-    records: list[dict[str, Any]] = []
+    records: list[JsonObject] = []
     raw_cursor = 0
     hint_cursor = 0
 
@@ -400,7 +401,7 @@ def build_segment_hint(raw_text: str, context_hint_he: str) -> tuple[str, list[d
 _DICTA_RATE_LIMITER = smnet.HostRateLimiter(rate_per_sec=3.0, burst=5)
 
 
-def post_dicta(endpoint: str, text: str, retries: int = 5) -> list[dict[str, Any]]:
+def post_dicta(endpoint: str, text: str, retries: int = 5) -> list[JsonObject]:
     body = {
         "task": "nakdan",
         "genre": "rabbinic",
@@ -511,7 +512,7 @@ def _decode_dicta_analyses(word_with_pipes: str, analyses: Any) -> dict[str, str
     return meta
 
 
-def _extract_opt_and_morph(raw_o: Any, span_item: dict[str, Any] | None = None) -> tuple[str, dict[str, str]]:
+def _extract_opt_and_morph(raw_o: Any, span_item: JsonObject | None = None) -> tuple[str, dict[str, str]]:
     """Extract pointed string and optional Dicta morph/pos/lex metadata from an option entry."""
     meta: dict[str, str] = {}
     if isinstance(raw_o, dict):
@@ -546,12 +547,12 @@ def _extract_opt_and_morph(raw_o: Any, span_item: dict[str, Any] | None = None) 
 
 def map_dicta_to_records_with_morph(
     hint_text: str,
-    records: list[dict[str, Any]],
-    dicta_res: list[dict[str, Any]],
+    records: list[JsonObject],
+    dicta_res: list[JsonObject],
 ) -> tuple[list[list[str]], list[list[dict[str, str]]]]:
     """Align Dicta response tokens by whitespace-group consonant matching back onto each hint record."""
-    groups: list[list[dict[str, Any]]] = []
-    cur_g: list[dict[str, Any]] = []
+    groups: list[list[JsonObject]] = []
+    cur_g: list[JsonObject] = []
     for it in dicta_res:
         if not isinstance(it, dict):
             continue
@@ -583,7 +584,7 @@ def map_dicta_to_records_with_morph(
     r_strs = [na.strip_nikud(r["hint_tok"]) for r in records]
     g_strs = [na.strip_nikud("".join(it.get("word", "") for it in g)) for g in groups]
 
-    aligned_groups: list[list[dict[str, Any]]] = [[] for _ in records]
+    aligned_groups: list[list[JsonObject]] = [[] for _ in records]
     if g_strs == r_strs:
         aligned_groups = groups
     else:
@@ -657,9 +658,7 @@ def map_dicta_to_records_with_morph(
     return all_tok_opts, all_tok_morph
 
 
-def map_dicta_to_records(
-    hint_text: str, records: list[dict[str, Any]], dicta_res: list[dict[str, Any]]
-) -> list[list[str]]:
+def map_dicta_to_records(hint_text: str, records: list[JsonObject], dicta_res: list[JsonObject]) -> list[list[str]]:
     """Backward-compatible wrapper returning aligned candidate option strings per record."""
     opts, _ = map_dicta_to_records_with_morph(hint_text, records, dicta_res)
     return opts
@@ -672,7 +671,7 @@ def cmd_fetch_dicta(limit: int = 0, refresh_morph: bool = False) -> int:
     if limit > 0:
         shard_files = shard_files[:limit]
 
-    todo: list[tuple[Path, dict[str, Any]]] = []
+    todo: list[tuple[Path, JsonObject]] = []
     for sp in shard_files:
         doc = json.loads(sp.read_text(encoding="utf-8"))
         cpath = CACHE_DIR / f"{doc['maamar_id']}.json"
@@ -701,10 +700,10 @@ def cmd_fetch_dicta(limit: int = 0, refresh_morph: bool = False) -> int:
     if not todo:
         return 0
 
-    def process_maamar(item: tuple[Path, dict[str, Any]]) -> tuple[str, int]:
+    def process_maamar(item: tuple[Path, JsonObject]) -> tuple[str, int]:
         cpath, doc = item
         mid = doc["maamar_id"]
-        seg_payloads: list[tuple[int, str, list[dict[str, Any]]]] = []
+        seg_payloads: list[tuple[int, str, list[JsonObject]]] = []
         mavo_txt = " ".join(
             [
                 doc.get("mavo", {}).get("summary_he", ""),
@@ -721,9 +720,9 @@ def cmd_fetch_dicta(limit: int = 0, refresh_morph: bool = False) -> int:
             htxt, recs = build_segment_hint(seg["source_raw"], ctx_h)
             seg_payloads.append((seg["seg_index"], htxt, recs))
 
-        seg_results: dict[str, Any] = {}
-        chunks: list[list[tuple[int, str, list[dict[str, Any]]]]] = []
-        cur: list[tuple[int, str, list[dict[str, Any]]]] = []
+        seg_results: JsonObject = {}
+        chunks: list[list[tuple[int, str, list[JsonObject]]]] = []
+        cur: list[tuple[int, str, list[JsonObject]]] = []
         cur_len = 0
         for sp_it in seg_payloads:
             add_len = len(sp_it[1]) + 2
@@ -744,8 +743,8 @@ def cmd_fetch_dicta(limit: int = 0, refresh_morph: bool = False) -> int:
             batch_mapped_ok = False
             try:
                 d_res = post_dicta(endpoint, batch_text)
-                flat_recs: list[dict[str, Any]] = []
-                seg_slices: list[tuple[int, int, int, list[dict[str, Any]]]] = []
+                flat_recs: list[JsonObject] = []
+                seg_slices: list[tuple[int, int, int, list[JsonObject]]] = []
                 for s_idx, _htxt, recs in ch:
                     st_i = len(flat_recs)
                     flat_recs.extend(recs)
@@ -811,7 +810,7 @@ _OVERLAY_STOPWORDS = {"את", "על", "אל", "כל", "כי", "לא", "הוא", 
 
 
 def _fetch_citation_source_text(
-    cit: dict[str, Any],
+    cit: JsonObject,
     sqlite_cur: sqlite3.Cursor | None,
 ) -> str:
     """Fetch canonical vocalized Hebrew text for a verified citation (single ref, range, or external)."""
@@ -1014,7 +1013,7 @@ def _pausal_positions_in_raw_source(raw_source: str) -> list[bool]:
 
 def hydrate_maamar_nakdan_cache(
     maamar_id: str,
-    doc: dict[str, Any],
+    doc: JsonObject,
     *,
     cache_dir: Path | None = None,
     nakdan_raw_dir: Path | None = None,
@@ -1044,7 +1043,7 @@ def hydrate_maamar_nakdan_cache(
             except (OSError, json.JSONDecodeError):
                 continue
 
-    segs_out: dict[str, dict[str, Any]] = {}
+    segs_out: dict[str, JsonObject] = {}
     for seg in doc.get("segments") or []:
         s_idx = int(seg.get("seg_index") or 0)
         raw = str(seg.get("source_raw") or "")
@@ -1161,7 +1160,7 @@ def overlay_uncited_shingles(
     layer_tags: list[str],
     *,
     all_opts: list[list[str]] | None = None,
-    provenance_out: dict[str, Any] | None = None,
+    provenance_out: JsonObject | None = None,
     prov_prefix: str = "",
 ) -> int:
     """Overlay canonical Masoretic vocalization onto uncited Tanach 3-grams via `skeleton_vav_yod`."""
@@ -1224,10 +1223,10 @@ def _extract_proclitic_stripped_pointed_stem(core: str, ch_core: str) -> tuple[s
 
 
 def propagate_canonical_vocalization_in_maamar(
-    seg_records: list[dict[str, Any]],
+    seg_records: list[JsonObject],
     *,
     mid: str = "",
-    provenance_out: dict[str, Any] | None = None,
+    provenance_out: JsonObject | None = None,
 ) -> int:
     """Propagate canonical-overlay vocalization to same-stem and proclitic-variant repeats in the maamar."""
     bigram_map: dict[tuple[str, str], set[str]] = defaultdict(set)
@@ -1347,15 +1346,15 @@ def propagate_canonical_vocalization_in_maamar(
 
 
 def overlay_sefaria_citations(
-    doc: dict[str, Any],
-    seg: dict[str, Any],
+    doc: JsonObject,
+    seg: JsonObject,
     tok_spans: list[tuple[int, int, str]],
     sqlite_cur: sqlite3.Cursor,
     cur_choices: list[str],
     layer_tags: list[str],
     *,
     all_opts: list[list[str]] | None = None,
-    provenance_out: dict[str, Any] | None = None,
+    provenance_out: JsonObject | None = None,
 ) -> None:
     """Layer 3: overlay pointed Sefaria words inside verified citations[].source_anchor and extra_anchors."""
     s_idx = seg["seg_index"]
@@ -1422,7 +1421,7 @@ def overlay_sefaria_citations(
                         }
 
 
-def load_rabbinic_nikud_rules(path: Path | None = None) -> list[dict[str, Any]]:
+def load_rabbinic_nikud_rules(path: Path | None = None) -> list[JsonObject]:
     """Load declarative Rabbinic nikud collocation rules and verify strict consonant locking."""
     target = Path(path) if path is not None else RABBINIC_RULES_PATH
     if not target.exists():
@@ -1443,19 +1442,19 @@ def load_rabbinic_nikud_rules(path: Path | None = None) -> list[dict[str, Any]]:
 
 
 @lru_cache(maxsize=2)
-def _cached_rabbinic_rules(resolved_path: str) -> tuple[dict[str, Any], ...]:
+def _cached_rabbinic_rules(resolved_path: str) -> tuple[JsonObject, ...]:
     return tuple(load_rabbinic_nikud_rules(Path(resolved_path)))
 
 
 _LEARNED_NIKUD_CACHE: dict[
     tuple[str, int, int],
-    tuple[list[dict[str, Any]], set[str], dict[str, dict[str, Any]], dict[str, str]],
+    tuple[list[JsonObject], set[str], dict[str, JsonObject], dict[str, str]],
 ] = {}
 
 
 def _load_learned_nikud_full(
     learning_path: Path | None = None,
-) -> tuple[list[dict[str, Any]], set[str], dict[str, dict[str, Any]], dict[str, str]]:
+) -> tuple[list[JsonObject], set[str], dict[str, JsonObject], dict[str, str]]:
     lp = Path(learning_path) if learning_path is not None else DEFAULT_LEARNING_PATH
     if not lp.exists():
         return [], set(), {}, {}
@@ -1472,7 +1471,7 @@ def _load_learned_nikud_full(
     except (OSError, ValueError) as exc:
         log.warning("Could not load nikud adaptive learning state from %s: %s", lp, exc)
         return [], set(), {}, {}
-    bigrams: list[dict[str, Any]] = []
+    bigrams: list[JsonObject] = []
     for pay in store.get_active_payloads("nikud", "learned_bigram_overrides").values():
         if pay.get("core_cons") and pay.get("target_pointed"):
             if strip_diacritics(str(pay["target_pointed"])) == str(pay["core_cons"]):
@@ -1493,7 +1492,7 @@ def _load_learned_nikud_full(
                         "match_proclitics": False,
                     }
                 )
-    malformed: dict[str, dict[str, Any]] = {}
+    malformed: dict[str, JsonObject] = {}
     for pay in store.get_active_payloads("nikud", "learned_malformed_repairs").values():
         bad_p = canonicalize_pointed_hebrew_key(str(pay.get("bad_pointed") or "").strip())
         good_p = canonicalize_pointed_hebrew_key(str(pay.get("good_pointed") or "").strip())
@@ -1513,7 +1512,7 @@ def _load_learned_nikud_full(
 
 def _load_learned_nikud_state(
     learning_path: Path | None = None,
-) -> tuple[list[dict[str, Any]], set[str]]:
+) -> tuple[list[JsonObject], set[str]]:
     bigrams, suppressed, _malformed, _canonicals = _load_learned_nikud_full(learning_path)
     return bigrams, suppressed
 
@@ -1674,9 +1673,9 @@ def apply_collocation_guardrails(
     choices: list[str],
     layer_tags: list[str],
     *,
-    rules: list[dict[str, Any]] | None = None,
-    learned_bigrams: list[dict[str, Any]] | None = None,
-    learned_malformed: dict[str, dict[str, Any]] | None = None,
+    rules: list[JsonObject] | None = None,
+    learned_bigrams: list[JsonObject] | None = None,
+    learned_malformed: dict[str, JsonObject] | None = None,
     learned_canonicals: dict[str, str] | None = None,
     learning_path: Path | None = None,
 ) -> None:
@@ -1693,12 +1692,12 @@ def apply_collocation_guardrails(
         if learned_canonicals is None:
             learned_canonicals = l_can
 
-    rules_by_stem: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    rules_by_stem: dict[str, list[JsonObject]] = defaultdict(list)
     for r in active_rules:
         rules_by_stem[str(r["stem"])].append(r)
     rule_stems = set(rules_by_stem.keys())
 
-    bigrams_by_cons: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    bigrams_by_cons: dict[str, list[JsonObject]] = defaultdict(list)
     for bg in learned_bigrams:
         bigrams_by_cons[str(bg["core_cons"])].append(bg)
 
@@ -2792,8 +2791,8 @@ def run_layers_1_to_3(
     sqlite_conn: sqlite3.Connection,
     *,
     scope_mids: set[str] | None = None,
-    provenance_out: dict[str, Any] | None = None,
-) -> tuple[dict[str, dict[int, dict[str, Any]]], dict[str, int]]:
+    provenance_out: JsonObject | None = None,
+) -> tuple[dict[str, dict[int, JsonObject]], dict[str, int]]:
     """Run Layers 1-3 + existing/contextual overrides across all shards and return rich state per segment."""
     overrides = na.load_overrides(OVERRIDES_PATH)
     ctx_overrides = load_contextual_overrides()
@@ -2812,7 +2811,7 @@ def run_layers_1_to_3(
         "colloc_fixes": 0,
         "ctx_overrides_applied": 0,
     }
-    shard_state: dict[str, dict[int, dict[str, Any]]] = {}
+    shard_state: dict[str, dict[int, JsonObject]] = {}
 
     for sp in sorted(SHARDS_DIR.rglob("*.json")):
         doc = json.loads(sp.read_text(encoding="utf-8"))
@@ -3021,9 +3020,9 @@ def cmd_prepare_homograph_batches(run_dir: Path | None = None) -> int:
                 cnt_by_core[core][_skeleton_signature(ch)] += 1
         dominant_sig_by_mid[mid] = {c: cnt.most_common(1)[0][0] for c, cnt in cnt_by_core.items() if len(cnt) >= 2}
 
-    oov_items: list[dict[str, Any]] = []
-    seen_oov_ctx: dict[tuple[str, str], dict[str, Any]] = {}
-    homograph_items: list[dict[str, Any]] = []
+    oov_items: list[JsonObject] = []
+    seen_oov_ctx: dict[tuple[str, str], JsonObject] = {}
+    homograph_items: list[JsonObject] = []
     rule_counts: Counter[str] = Counter()
 
     item_seq = 0
@@ -3102,8 +3101,8 @@ def cmd_prepare_homograph_batches(run_dir: Path | None = None) -> int:
     )
     print("  Per-rule counts:", dict(sorted(rule_counts.items())))
 
-    batches: list[list[dict[str, Any]]] = []
-    cur_b: list[dict[str, Any]] = []
+    batches: list[list[JsonObject]] = []
+    cur_b: list[JsonObject] = []
     for it in all_items:
         trial = cur_b + [it]
         if (
@@ -3204,19 +3203,19 @@ def _apply_universal_phonological_and_aramaic_cleanup(
 
 
 def apply_post_merge_overlay_to_doc(
-    doc: dict[str, Any],
+    doc: JsonObject,
     sqlite_cur: sqlite3.Cursor,
     ctx_overrides: dict[str, str],
     *,
     shingle_index: dict[tuple[str, ...], list[tuple[str, list[str]]]],
-    provenance_out: dict[str, Any] | None = None,
+    provenance_out: JsonObject | None = None,
 ) -> bool:
     """Apply Sefaria citation overlay, shingle overlay, repeat propagation, collocation guardrails, and overrides."""
     mid = doc.get("maamar_id", "")
     changed = False
     idiom_idx = build_shadow_idiom_index(sqlite_cur)
 
-    seg_records: list[dict[str, Any]] = []
+    seg_records: list[JsonObject] = []
     for seg in doc.get("segments", []):
         raw = seg.get("source_raw", "")
         old_nk = seg.get("source_nikud", "")
@@ -3312,7 +3311,7 @@ def cmd_overlay_only() -> int:
     updated = 0
     shards = sorted(SHARDS_DIR.rglob("*.json"))
     ctx_overrides = load_contextual_overrides()
-    provenance_out: dict[str, Any] = {}
+    provenance_out: JsonObject = {}
     with open_sqlite(SQLITE_PATH, readonly=True) as conn:
         cur = conn.cursor()
         shingle_index = build_tanach_shingle_index(cur)
@@ -3340,12 +3339,12 @@ def cmd_apply(run_dir: Path | None = None) -> int:
 
     batch_dir = (run_dir / "nikud_batches") if run_dir is not None else BATCH_DIR
     authored_dir = (run_dir / "nikud_authored") if run_dir is not None else AUTHORED_DIR
-    queue_by_id: dict[str, dict[str, Any]] = {}
+    queue_by_id: dict[str, JsonObject] = {}
     for bp in sorted(batch_dir.glob("nhbatch_*.json")):
         for it in json.loads(bp.read_text(encoding="utf-8")):
             queue_by_id[it["item_id"]] = it
 
-    authored_by_id: dict[str, dict[str, Any]] = {}
+    authored_by_id: dict[str, JsonObject] = {}
     if authored_dir.exists():
         for ap in sorted(authored_dir.glob("nhauthored_*.json")):
             for row in json.loads(ap.read_text(encoding="utf-8")):

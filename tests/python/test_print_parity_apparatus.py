@@ -353,9 +353,20 @@ def test_full_print_parity_enrichment_on_vayigash_5677_and_schema_validation(tmp
         "era_label_he": "אוטבוצק",
     }
 
+    cross_doc = _make_sample_vayigash_5677_shard()
+    cross_doc["maamar_id"] = "miketz-5680-01"
+    cross_doc["section_id"] = "miketz"
+    cross_doc["year"] = {
+        "hebrew": 'תר"פ',
+        "numeric": 5680,
+        "historical_era": "post_wwi_poland_otwock",
+        "era_label_he": "אוטבוצק",
+    }
+
     shard_docs = {
         "vayigash-5677-01": doc,
         "vayigash-5680-01": other_doc,
+        "miketz-5680-01": cross_doc,
     }
     audits_list: list[dict[str, object]] = []
     existing_audit_ids: set[str] = set()
@@ -388,6 +399,13 @@ def test_full_print_parity_enrichment_on_vayigash_5677_and_schema_validation(tmp
     )
     enrich_shard_print_parity(
         other_doc,
+        adjacent_verse_lookup={"Genesis 42:8": "וַיַּכֵּר יוֹסֵף אֶת־אֶחָיו וְהֵם לֹא הִכִּרֻהוּ"},
+        musagim_entries=musagim_list,
+        audits_list=audits_list,
+        existing_audit_ids=existing_audit_ids,
+    )
+    enrich_shard_print_parity(
+        cross_doc,
         adjacent_verse_lookup={"Genesis 42:8": "וַיַּכֵּר יוֹסֵף אֶת־אֶחָיו וְהֵם לֹא הִכִּרֻהוּ"},
         musagim_entries=musagim_list,
         audits_list=audits_list,

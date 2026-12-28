@@ -41,6 +41,7 @@ import {
   PinBesideIcon,
 } from "./components/common/Icons.tsx";
 import { DisplayPrefsPopover } from "./components/common/DisplayPrefsPopover.tsx";
+import { ErrorBoundary } from "./components/common/ErrorBoundary.tsx";
 import { GlobalEntityPopupHost } from "./components/common/GlobalEntityPopupHost.tsx";
 import { ToastBanner } from "./components/common/ToastBanner.tsx";
 import { SourceDrawerRoot } from "./components/drawer/SourceDrawerRoot.tsx";
@@ -3833,7 +3834,11 @@ export function App(): ReactNode {
           id="view-reader"
           className={`view-panel${activeView === "reader" ? " active" : ""}`}
         >
-          {(activeView === "reader" || visitedViews.reader) && <SeferReader />}
+          {(activeView === "reader" || visitedViews.reader) && (
+            <ErrorBoundary uiLang={uiLang} resetKey={`reader:${activeView}`}>
+              <SeferReader />
+            </ErrorBoundary>
+          )}
         </div>
 
         <div
@@ -3842,7 +3847,9 @@ export function App(): ReactNode {
         >
           {(activeView === "topics" || visitedViews.topics) && (
             <div className="index-page-container">
-              <TopicsView />
+              <ErrorBoundary uiLang={uiLang} resetKey={`topics:${activeView}`}>
+                <TopicsView />
+              </ErrorBoundary>
             </div>
           )}
         </div>
@@ -3853,7 +3860,9 @@ export function App(): ReactNode {
         >
           {(activeView === "sources" || visitedViews.sources) && (
             <div className="index-page-container">
-              <SourcesView />
+              <ErrorBoundary uiLang={uiLang} resetKey={`sources:${activeView}`}>
+                <SourcesView />
+              </ErrorBoundary>
             </div>
           )}
         </div>
@@ -3864,7 +3873,9 @@ export function App(): ReactNode {
         >
           {(activeView === "themes" || visitedViews.themes) && (
             <div className="index-page-container">
-              <ThemesView />
+              <ErrorBoundary uiLang={uiLang} resetKey={`themes:${activeView}`}>
+                <ThemesView />
+              </ErrorBoundary>
             </div>
           )}
         </div>

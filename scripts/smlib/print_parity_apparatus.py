@@ -17,12 +17,14 @@ Implements the 14-category critical-edition apparatus and multi-granularity para
 from __future__ import annotations
 
 from collections import Counter, defaultdict
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime, timezone
 import hashlib
 import math
+from pathlib import Path
 import re
+import sqlite3
 from typing import Literal, cast
 
 from .adaptive_learning import AdaptiveLearningStore
@@ -33,6 +35,7 @@ from .adaptive_patterns import (
     record_pattern_feedback,
 )
 from .catalog import era_for_year, section_title_he
+from .citation_scorer import SCORER_VERSION, check_status_lattice
 from .hebrew_norm import (
     STOPWORDS_HE,
     extract_conceptual_stems,
@@ -40,6 +43,8 @@ from .hebrew_norm import (
     norm_quotes,
 )
 from .hebrew_text import strip_diacritics, trim_word_boundary
+from .io import atomic_write_json, fast_loads, fetch_segments_map_by_refs, get_segments_schema_meta
+from .paths import LOCAL_DB_DIR
 from .schemas import (
     BeitMidrashStratum,
     BlueprintMatchesDocument,
@@ -72,6 +77,7 @@ __all__ = [
     "apply_cross_granularity_subsumption",
     "backfill_expounder_stances",
     "bind_apparatus_to_blueprint_moves",
+    "build_adjacent_verse_lookup_for_docs",
     "build_blueprint_matches_index",
     "build_merged_curated_musagim_payload",
     "build_sugya_dossiers_and_composite_threads",
@@ -81,9 +87,11 @@ __all__ = [
     "discover_curated_multigranularity_parallels",
     "enrich_shard_print_parity",
     "extract_quote_masked_residual_stems",
+    "load_merged_curated_musagim_entries",
     "passes_residual_novelty_gate",
     "populate_citation_ellipsis_tails",
     "promote_idiom_glosses_to_citations",
+    "ratchet_status_lattice_baseline",
     "record_print_parity_pattern_feedback",
     "resolve_intra_maamar_knal_selfrefs",
     "subtract_anchor_projection",
@@ -1199,6 +1207,16 @@ def classify_parallel_three_axes(
     return (scope, stance, stratum)
 
 
+def _parallel_chapter_group_key(ref_str: str) -> str:
+    low_ref = ref_str.lower()
+    if low_ref.startswith(("otzaria:", "wikisource:", "dicta:", "curated:", "external:")):
+        if "#" in ref_str:
+            work_part, loc_part = ref_str.split("#", 1)
+            return f"{work_part}#{loc_part.rsplit(':', 1)[0]}" if ":" in loc_part else ref_str
+        return ref_str.rsplit("/", 1)[0] if "/" in ref_str else ref_str
+    return ref_str.rsplit(":", 1)[0] if ":" in ref_str else ref_str
+
+
 def apply_cross_granularity_subsumption(
     parallels: list[dict[str, object]],
     citations: Sequence[Mapping[str, object]],
@@ -1246,7 +1264,7 @@ def apply_cross_granularity_subsumption(
         sref = str(par.get("sefaria_ref") or "")
         if not sref or sref.startswith("Shem MiShmuel"):
             continue
-        chap_key = sref.rsplit(":", 1)[0] if ":" in sref else sref
+        chap_key = _parallel_chapter_group_key(sref)
         chapter_groups[chap_key].append(idx)
 
     drop_indices: set[int] = set()
@@ -1655,7 +1673,7 @@ def promote_idiom_glosses_to_citations(
                     "confidence": 0.92,
                     "audit_id": aid,
                     "accuracy_scores": {
-                        "scorer_version": "acc-1.1",
+                        "scorer_version": SCORER_VERSION,
                         "composite_score": 0.92,
                         "weakest_dimension": "surrounding_context",
                         "triage_tier": "high",
@@ -2402,7 +2420,8 @@ def enrich_shard_print_parity(
 
     subsumed_pars = apply_cross_granularity_subsumption(collapsed_pars, citations, self_refs)
     stats["subsumption_rolled_up"] += max(0, len(collapsed_pars) - len(subsumed_pars))
-    doc["parallels"] = subsumed_pars
+    if "parallels" in doc or subsumed_pars:
+        doc["parallels"] = subsumed_pars
 
     stats["band2_biur_notes"] += annotate_segment_band2_biur_notes(doc, musagim_entries)
     stats["blueprint_moves_bound"] += bind_apparatus_to_blueprint_moves(doc)
@@ -2660,7 +2679,13 @@ def build_sugya_dossiers_and_composite_threads(
                     if not is_prim:
                         thr["see_dossier_ref_he"] = see_ref_label
             for par in cast(Sequence[dict[str, object]], odoc.get("parallels") or ()):
-                if isinstance(par, dict) and int(cast(int, par.get("seg_index") or 0)) == osidx:
+                if not isinstance(par, dict) or int(cast(int, par.get("seg_index") or 0)) != osidx:
+                    continue
+                p_ref = str(par.get("sefaria_ref") or "").strip()
+                p_canon = str(par.get("canonical_source_ref") or "").strip()
+                p_shared = par.get("shared_anchors")
+                has_shared_anchor = isinstance(p_shared, list) and anchor_ref in [str(x) for x in p_shared]
+                if p_ref in witness_map or p_canon == anchor_ref or has_shared_anchor:
                     par["sugya_dossier_id"] = dos_id
             touched_dossier_mids.add(omid)
 
@@ -2892,7 +2917,7 @@ def build_blueprint_matches_index(
                         stage_alignments=tuple(alignments),
                         summary_he=(
                             f"הקבלה מבנית בין {section_title_he(sk_a.section_id)} ל{section_title_he(sk_b.section_id)} "
-                            f"({' ← '.join(_stage_he_map.get(s, s) for s in sk_a.arc_sig.split('->') if s)})."
+                            f"({' ← '.join(_stage_he_map.get(s, s) for s in sk_a.arc_seq if s)})."
                         ),
                     )
                 )
@@ -3020,13 +3045,105 @@ def build_merged_curated_musagim_payload(existing_seed_doc: Mapping[str, object]
     }
 
 
+def build_adjacent_verse_lookup_for_docs(
+    sqlite_cur: sqlite3.Connection | sqlite3.Cursor,
+    docs: Iterable[Mapping[str, object]],
+) -> dict[str, str]:
+    """Batch-fetch `+1` adjacent Tanach verses from SQLite for `populate_citation_ellipsis_tails`."""
+    needed_next_refs: list[str] = []
+    seen_refs: set[str] = set()
+    for doc_v in docs:
+        for cit_v in cast(Sequence[object], doc_v.get("citations") or ()):
+            if not isinstance(cit_v, Mapping) or cit_v.get("category") != "tanach":
+                continue
+            sref_raw = str(cit_v.get("sefaria_ref") or "").strip()
+            if ":" not in sref_raw or "-" in sref_raw.rsplit(":", 1)[-1]:
+                continue
+            prefix_v, v_str = sref_raw.rsplit(":", 1)
+            if v_str.isdigit():
+                cand_next = f"{prefix_v}:{int(v_str) + 1}"
+                if cand_next not in seen_refs:
+                    seen_refs.add(cand_next)
+                    needed_next_refs.append(cand_next)
+    if not needed_next_refs:
+        return {}
+    cols, _, _ = get_segments_schema_meta(sqlite_cur)
+    if not cols:
+        return {}
+    return {k: row[3] for k, row in fetch_segments_map_by_refs(sqlite_cur, needed_next_refs).items() if row[3]}
+
+
+def load_merged_curated_musagim_entries(
+    *,
+    musagim_path: Path | None = None,
+    write_back: bool = False,
+) -> list[dict[str, object]]:
+    """Load `biurei_musagim_curated.json`, merge `SUPPLEMENTAL_CURATED_MUSAGIM`, and optionally persist."""
+    target = (LOCAL_DB_DIR / "biurei_musagim_curated.json") if musagim_path is None else Path(musagim_path)
+    raw_doc = fast_loads(target.read_bytes()) if target.is_file() else {"schema_version": "1.0.0", "musagim": []}
+    merged_doc = build_merged_curated_musagim_payload(raw_doc if isinstance(raw_doc, Mapping) else {"musagim": []})
+    if write_back and target.parent.is_dir() and merged_doc != raw_doc:
+        atomic_write_json(target, merged_doc)
+    raw_list = merged_doc.get("musagim")
+    return [dict(m) for m in raw_list if isinstance(m, Mapping)] if isinstance(raw_list, list) else []
+
+
+def ratchet_status_lattice_baseline(
+    *,
+    baseline_path: Path,
+    shard_docs: Mapping[str, Mapping[str, object]],
+    audits_by_id: Mapping[str, Mapping[str, object]],
+    dry_run: bool = False,
+) -> int | None:
+    """Monotonically ratchet `status_lattice_baseline.json` downward when legacy warnings decrease."""
+    if not baseline_path.is_file():
+        return None
+    lat_doc = fast_loads(baseline_path.read_bytes())
+    if not isinstance(lat_doc, dict) or not isinstance(lat_doc.get("entries"), dict):
+        return None
+    prev_entries: dict[str, set[str]] = {
+        str(k): {str(x) for x in v} for k, v in lat_doc["entries"].items() if isinstance(v, list)
+    }
+    prev_max = int(lat_doc.get("max_total_warnings", sum(len(v) for v in prev_entries.values())))
+    remaining_entries: dict[str, list[str]] = {}
+    remaining_total = 0
+    for mid, doc in sorted(shard_docs.items()):
+        for cit in cast(Sequence[object], doc.get("citations") or ()):
+            if not isinstance(cit, dict):
+                continue
+            cid = str(cit.get("citation_id") or "")
+            issues = check_status_lattice(cit, cast(dict[str, dict[str, object]], audits_by_id))
+            if issues:
+                key = f"{mid}::{cid}"
+                allowed = prev_entries.get(key)
+                if allowed is None or not set(issues).issubset(allowed):
+                    return None
+                remaining_entries[key] = sorted(issues)
+                remaining_total += len(issues)
+    if not dry_run and (remaining_total < prev_max or len(remaining_entries) < len(prev_entries)):
+        updated_doc: dict[str, object] = {
+            "schema_version": str(lat_doc.get("schema_version") or "1.0.0"),
+            "description": str(
+                lat_doc.get("description")
+                or (
+                    "Frozen status-lattice warning ratchet baseline. Zero net-new citation status-lattice "
+                    "warnings may be introduced; existing warnings may only decrease as legacy citations are tightened."
+                )
+            ),
+            "max_total_warnings": remaining_total,
+            "entries": remaining_entries,
+        }
+        atomic_write_json(baseline_path, updated_doc)
+    return remaining_total
+
+
 def record_print_parity_pattern_feedback(
     store: AdaptiveLearningStore,
     shard_docs: Mapping[str, Mapping[str, object]],
     *,
     run_id: str = "print_parity_apparatus",
 ) -> int:
-    """Record post-gate empirical hit feedback for all 4 print-parity adaptive pattern groups."""
+    """Record post-gate empirical hit feedback using the actual matched cue tokens per shard."""
     recorded = 0
     for pid in (
         "epistemic_axiom_cues_he",
@@ -3035,24 +3152,36 @@ def record_print_parity_pattern_feedback(
         "ellipsis_truncation_markers_he",
     ):
         seeds = get_effective_pattern_tuple(pid, store)
+        if not seeds:
+            continue
         rx = compile_adaptive_regex(pid, store)
-        matched_mids: list[str] = []
-        for mid, doc in shard_docs.items():
+        matched_rows: list[tuple[str, tuple[str, ...]]] = []
+        for mid, doc in sorted(shard_docs.items()):
+            hit_tokens: list[str] = []
             for seg in cast(Sequence[Mapping[str, object]], doc.get("segments") or ()):
-                if isinstance(seg, Mapping) and rx.search(str(seg.get("source_raw") or "")):
-                    matched_mids.append(mid)
+                if not isinstance(seg, Mapping):
+                    continue
+                sraw = norm_quotes(strip_diacritics(str(seg.get("source_raw") or "")))
+                if not sraw or not rx.search(sraw):
+                    continue
+                for tok in seeds:
+                    if tok in sraw and tok not in hit_tokens:
+                        hit_tokens.append(tok)
+                if hit_tokens:
                     break
-            if len(matched_mids) >= 4:
+            if hit_tokens:
+                matched_rows.append((mid, tuple(hit_tokens[:3])))
+            if len(matched_rows) >= 4:
                 break
-        if len(matched_mids) >= 2 and seeds:
-            for mid_hit in matched_mids[:3]:
-                record_pattern_feedback(
+        if len(matched_rows) >= 2:
+            for mid_hit, hit_toks in matched_rows[:3]:
+                fb = record_pattern_feedback(
                     store,
                     pattern_id=pid,
-                    tokens=(seeds[0],),
+                    tokens=hit_toks,
                     action="add",
                     source_id=mid_hit,
                     run_id=run_id,
                 )
-                recorded += 1
+                recorded += int(fb.get("recorded", 0))
     return recorded

@@ -37,6 +37,7 @@ from smlib.io import atomic_write_json, fast_loads, hashed_slug
 from smlib.net import HostRateLimiter, HttpResult, http_get_json, http_post_json
 
 __all__ = [
+    "NON_SEFARIA_URL_PREFIXES",
     "SEFARIA_API",
     "CACHE_SCHEMA_VERSION",
     "TextPayload",
@@ -159,7 +160,8 @@ def encode_sefaria_ref(ref: str) -> str:
     return urllib.parse.quote((ref or "").strip().replace(" ", "_"), safe=_REF_SAFE_CHARS)
 
 
-_NON_SEFARIA_URL_PREFIXES: tuple[str, ...] = (
+NON_SEFARIA_URL_PREFIXES: tuple[str, ...] = (
+    "curated:",
     "external:",
     "otzaria:",
     "dicta:",
@@ -190,7 +192,7 @@ def sefaria_web_url(ref: str) -> str:
         .replace("%27", "'")
         .replace("%20", "_")
     )
-    if decoded.lower().startswith(_NON_SEFARIA_URL_PREFIXES) or decoded.lower() in ("texts", "texts/"):
+    if decoded.lower().startswith(NON_SEFARIA_URL_PREFIXES) or decoded.lower() in ("texts", "texts/"):
         return ""
     r = re.sub(r"\s+", "_", decoded).replace(":", ".")
     return f"https://www.sefaria.org/{r}" if r else ""

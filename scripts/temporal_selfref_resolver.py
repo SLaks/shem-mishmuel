@@ -66,7 +66,7 @@ from smlib.io import (
     serialize_json_bytes,
 )
 from smlib.logging_utils import get_logger
-from smlib.schemas import SelfRefBlindVerdict, SelfRefEntryDict
+from smlib.schemas import JsonObject, SelfRefBlindVerdict, SelfRefEntryDict
 
 DATA_DIR = ROOT / "data"
 SHARDS_DIR = DATA_DIR / "maamarim"
@@ -299,7 +299,7 @@ class TemporalCue:
     exact_text: str = ""
 
 
-def resolve_retroactive_cross_section_selfrefs(shard_docs: dict[str, dict[str, Any]]) -> int:
+def resolve_retroactive_cross_section_selfrefs(shard_docs: dict[str, JsonObject]) -> int:
     """Bind `target_maamar_id` & `target_seg_index` on existing unit-level `self_refs` when target sections land."""
     unit_to_maamar: dict[str, tuple[str, int]] = {}
     for mid, doc in sorted(shard_docs.items()):
@@ -704,7 +704,7 @@ def resolve_self_refs_for_unit(
     chapter: int,
     unit_text: str,
     top_k: int = 8,
-) -> list[dict[str, Any]]:
+) -> list[JsonObject]:
     """
     Resolve chronological & temporal self-references against `shem_mishmuel_corpus`
     across ALL 68 sections using cue-guided section filtering + rare-IDF stem overlap.
@@ -739,7 +739,7 @@ def resolve_self_refs_for_unit(
     generic_cues = [c for c in cues if not c.explicit]
     active_cues = (explicit_cues + generic_cues)[:6]
 
-    best_by_ref: dict[str, dict[str, Any]] = {}
+    best_by_ref: dict[str, JsonObject] = {}
     has_fts = _sqlite_table_exists(conn, "shem_mishmuel_corpus_fts")
     bae_refs = _beit_abba_echo_boost_refs(conn, unit_ref, unit_text)
 
@@ -801,7 +801,7 @@ def _score_unit_rows_for_cue(
     q_total_w: float,
     fts_scores: dict[str, float],
     bae_refs: set[str],
-    best_by_ref: dict[str, dict[str, Any]],
+    best_by_ref: dict[str, JsonObject],
     allow_fallback: bool,
 ) -> bool:
     """Score `all_rows` for a single `TemporalCue`, updating `best_by_ref` and returning True if any matched."""
@@ -887,10 +887,10 @@ def _score_unit_rows_for_cue(
 
 def _load_assembled_map(
     shards_dir: Path | None = None,
-) -> tuple[dict[str, tuple[Path, dict[str, Any]]], dict[str, tuple[str, int]]]:
+) -> tuple[dict[str, tuple[Path, JsonObject]], dict[str, tuple[str, int]]]:
     """Map Sefaria ref -> `(maamar_id, seg_index)` for all assembled shards."""
     base_dir = Path(shards_dir) if shards_dir is not None else SHARDS_DIR
-    shards: dict[str, tuple[Path, dict[str, Any]]] = {}
+    shards: dict[str, tuple[Path, JsonObject]] = {}
     ref_to_shard: dict[str, tuple[str, int]] = {}
     if not base_dir.exists():
         return shards, ref_to_shard
@@ -956,7 +956,7 @@ def _resolve_run_scope(
     return None, None
 
 
-def _find_shared_citation_refs(doc: dict[str, Any], seg_idx: int, cue_ce: int, follow_len: int = 240) -> list[str]:
+def _find_shared_citation_refs(doc: JsonObject, seg_idx: int, cue_ce: int, follow_len: int = 240) -> list[str]:
     out: list[str] = []
     for c in doc.get("citations") or []:
         if int(c["seg_index"]) != seg_idx or c.get("source_text_available") is False:
@@ -1075,7 +1075,7 @@ def _score_candidate_pool_for_cue(
     unit_by_ref: dict[str, tuple[Any, ...]],
     rejected_selfref_pairs: set[str],
     ref_to_shard: dict[str, tuple[str, int]],
-    shards: dict[str, tuple[Path, dict[str, Any]]],
+    shards: dict[str, tuple[Path, JsonObject]],
     shared_mids: set[str],
     cocite_refs: set[str],
     local_bae_refs: set[str],
@@ -1163,7 +1163,7 @@ def _prepare_candidates_with_con(
     run_dir: Path,
     non_selfref_phrases: set[str],
     rejected_selfref_pairs: set[str],
-    shards: dict[str, tuple[Path, dict[str, Any]]],
+    shards: dict[str, tuple[Path, JsonObject]],
     ref_to_shard: dict[str, tuple[str, int]],
     all_units: list[tuple[Any, ...]],
     target_mids: set[str] | None = None,
@@ -1194,8 +1194,8 @@ def _prepare_candidates_with_con(
             if sr:
                 ref_to_sh_mids[sr].add(mid)
 
-    candidates_out: list[dict[str, Any]] = []
-    missed_cues: list[dict[str, Any]] = []
+    candidates_out: list[JsonObject] = []
+    missed_cues: list[JsonObject] = []
     scoped_mids: list[str] = []
     seq = 0
     eff_lp_prep = _effective_learning_path(run_dir)
@@ -1451,7 +1451,7 @@ def _prepare_candidates_with_con(
                     )
                     continue
 
-                top_slate: list[dict[str, Any]] = []
+                top_slate: list[JsonObject] = []
                 for rank_idx, (c_sc, c_ref, c_meth, c_prior) in enumerate(
                     combined_scored[: config.top_k_candidates], 1
                 ):
@@ -1459,7 +1459,7 @@ def _prepare_candidates_with_con(
                     c_mid, c_seg = _resolve_target_shard(c_ref, ref_to_shard, shards, c_row)
                     c_disp = _resolve_sm_display_ref(c_ref, c_row[2], c_row[6])
                     c_exc = (c_row[9] or "")[:650]
-                    cand_entry: dict[str, Any] = {
+                    cand_entry: JsonObject = {
                         "rank": rank_idx,
                         "target_unit_ref": c_ref,
                         "display_ref_he": c_disp,
@@ -1476,7 +1476,7 @@ def _prepare_candidates_with_con(
 
                 top_c = top_slate[0]
                 seq += 1
-                item: dict[str, Any] = {
+                item: JsonObject = {
                     "sref_id": f"sref-{mid}-s{si:02d}-{seq:03d}",
                     "maamar_id": mid,
                     "seg_index": si,
@@ -1538,7 +1538,7 @@ def _resolve_sm_display_ref(unit_ref: str, section_title_he: str, year_he: str) 
 def _resolve_target_shard(
     unit_ref: str,
     ref_to_shard: dict[str, tuple[str, int]],
-    shards: dict[str, tuple[Path, dict[str, Any]]],
+    shards: dict[str, tuple[Path, JsonObject]],
     unit_row: tuple[Any, ...],
 ) -> tuple[str | None, int | None]:
     if unit_ref in ref_to_shard:
@@ -1558,10 +1558,10 @@ def _resolve_target_shard(
     return None, None
 
 
-def _load_author_selections(run_dir: Path) -> dict[str, dict[str, Any]]:
+def _load_author_selections(run_dir: Path) -> dict[str, JsonObject]:
     """Load `pick` selections from `run_dir / selfref_authored / srauthored_*.json` if present."""
     authored_dir = run_dir / "selfref_authored"
-    out: dict[str, dict[str, Any]] = {}
+    out: dict[str, JsonObject] = {}
     if not authored_dir.exists():
         return out
     for af in sorted(authored_dir.glob("srauthored_*.json")):
@@ -1590,9 +1590,9 @@ def prepare_selfref_author_batches(
     for f in author_dir.glob("*.json"):
         f.unlink()
 
-    author_items: list[dict[str, Any]] = []
+    author_items: list[JsonObject] = []
     for it in items:
-        cands: list[dict[str, Any]] = it.get("candidates") or [
+        cands: list[JsonObject] = it.get("candidates") or [
             {
                 "rank": 1,
                 "target_unit_ref": it["target_unit_ref"],
@@ -1645,7 +1645,7 @@ def prepare_selfref_author_batches(
     return 0
 
 
-def _pick_candidate_for_item(it: dict[str, Any], sel: dict[str, Any] | None) -> tuple[dict[str, Any] | None, str]:
+def _pick_candidate_for_item(it: JsonObject, sel: JsonObject | None) -> tuple[JsonObject | None, str]:
     cands = it.get("candidates") or []
     if sel is not None:
         pick = sel.get("pick")
@@ -1694,12 +1694,12 @@ def prepare_selfref_blind(
 
     seed = canary_seed if canary_seed is not None else derive_run_seed(run_dir.name, "selfref_blind")
     rng = random.Random(seed)
-    blind_meta: dict[str, dict[str, Any]] = {}
-    blind_items: list[dict[str, Any]] = []
-    chosen_by_sref: dict[str, dict[str, Any]] = {}
-    author_rejected: list[dict[str, Any]] = []
+    blind_meta: dict[str, JsonObject] = {}
+    blind_items: list[JsonObject] = []
+    chosen_by_sref: dict[str, JsonObject] = {}
+    author_rejected: list[JsonObject] = []
 
-    selected_pairs: list[tuple[dict[str, Any], dict[str, Any]]] = []
+    selected_pairs: list[tuple[JsonObject, JsonObject]] = []
     for it in items:
         chosen, rej_reason = _pick_candidate_for_item(it, author_sels.get(it["sref_id"]))
         if chosen is None:
@@ -1776,10 +1776,10 @@ def record_selfref_feedback(
     store: AdaptiveLearningStore,
     run_id: str,
     *,
-    by_sid: dict[str, dict[str, Any]],
-    blind_meta: dict[str, dict[str, Any]],
+    by_sid: dict[str, JsonObject],
+    blind_meta: dict[str, JsonObject],
     verdicts: Mapping[str, SelfRefBlindVerdict | Mapping[str, Any]],
-) -> dict[str, Any]:
+) -> JsonObject:
     """Record post-Canary self-reference blind verdicts into `store`."""
     if store.has_applied_run("selfref", run_id):
         return {"skipped": True, "reason": "already_applied"}
@@ -1931,7 +1931,7 @@ def _extract_year_from_excerpt(excerpt_he: str) -> int:
     return 0
 
 
-def backfill_assembled_selfref_targets(shard_docs: dict[str, dict[str, Any]]) -> dict[str, Any]:
+def backfill_assembled_selfref_targets(shard_docs: dict[str, JsonObject]) -> JsonObject:
     """
     Deterministically link `self_refs` (and `intra_shem_mishmuel` parallels) across `shard_docs`
     to assembled `target_maamar_id` and exact `target_seg_index` in O(N) time.
@@ -2095,7 +2095,7 @@ def backfill_assembled_selfref_targets(shard_docs: dict[str, dict[str, Any]]) ->
 
 
 def harvest_high_confidence_selfrefs(
-    shard_docs: dict[str, dict[str, Any]],
+    shard_docs: dict[str, JsonObject],
     con: sqlite3.Connection,
     *,
     store: AdaptiveLearningStore,
@@ -2263,7 +2263,7 @@ def harvest_high_confidence_selfrefs(
     return added, changed_mids
 
 
-def run_backfill_targets(shards_dir: Path | None = None) -> dict[str, Any]:
+def run_backfill_targets(shards_dir: Path | None = None) -> JsonObject:
     """Load all assembled shards, backfill `target_maamar_id`/`target_seg_index`, and write diffs atomically."""
     shards, _ = _load_assembled_map(shards_dir)
     docs_by_mid = {mid: doc for mid, (_sp, doc) in shards.items()}
@@ -2279,14 +2279,14 @@ def run_backfill_targets(shards_dir: Path | None = None) -> dict[str, Any]:
     return res
 
 
-def load_selfref_overrides(overrides_path: Path | None = None) -> dict[str, list[dict[str, Any]]]:
+def load_selfref_overrides(overrides_path: Path | None = None) -> dict[str, list[JsonObject]]:
     """Load curated `local_db/selfref_overrides.json` entries grouped by `maamar_id`."""
     p = Path(overrides_path) if overrides_path is not None else DEFAULT_OVERRIDES_PATH
     if not p.exists():
         return {}
     raw = json.loads(p.read_text(encoding="utf-8"))
     rows = raw.get("overrides", raw) if isinstance(raw, dict) else raw
-    out: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    out: dict[str, list[JsonObject]] = defaultdict(list)
     if isinstance(rows, list):
         for row in rows:
             if isinstance(row, dict) and row.get("maamar_id"):
@@ -2341,10 +2341,10 @@ def merge_selfref_verdicts(
         if scoped_from_cand and len(scoped_from_cand) < len(shards):
             target_mids = scoped_from_cand
 
-    by_mid: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    by_mid: dict[str, list[JsonObject]] = defaultdict(list)
     accepted = 0
     rejected = 0
-    blind_rejected_audit: list[dict[str, Any]] = []
+    blind_rejected_audit: list[JsonObject] = []
 
     for bid, meta in sorted(blind_meta.items()):
         if meta["is_canary"]:
@@ -2381,7 +2381,7 @@ def merge_selfref_verdicts(
         exc = (chosen.get("target_excerpt_he") or "").strip() or (chosen.get("display_ref_he") or "").strip()
         if not exc:
             continue
-        entry: dict[str, Any] = {
+        entry: JsonObject = {
             "self_ref_id": it["sref_id"],
             "seg_index": it["seg_index"],
             "source_anchor": anc,
@@ -2403,7 +2403,7 @@ def merge_selfref_verdicts(
         accepted += 1
 
     overrides_by_mid = load_selfref_overrides(overrides_path)
-    docs_by_mid: dict[str, dict[str, Any]] = {}
+    docs_by_mid: dict[str, JsonObject] = {}
     prior_bytes: dict[str, bytes] = {mid: serialize_json_bytes(doc) for mid, (_sp, doc) in shards.items()}
     scoped_written_mids: set[str] = set()
 
@@ -2428,7 +2428,7 @@ def merge_selfref_verdicts(
             raw_o = seg_o.get("source_raw", "")
             if not (0 <= cs_o < ce_o <= len(raw_o)) or raw_o[cs_o:ce_o] != ex_o:
                 continue
-            ov_entry: dict[str, Any] = {
+            ov_entry: JsonObject = {
                 "self_ref_id": str(ov.get("self_ref_id") or f"sref-{mid}-ov-{len(raw_srefs) + 1:02d}"),
                 "seg_index": int(ov["seg_index"]),
                 "source_anchor": {"char_start": cs_o, "char_end": ce_o, "exact_text": ex_o},
@@ -2446,13 +2446,13 @@ def merge_selfref_verdicts(
                 ov_entry["target_seg_index"] = int(ov["target_seg_index"])
             raw_srefs.append(ov_entry)
 
-        by_seg: dict[int, list[dict[str, Any]]] = defaultdict(list)
+        by_seg: dict[int, list[JsonObject]] = defaultdict(list)
         for sr in raw_srefs:
             by_seg[int(sr["seg_index"])].append(sr)
-        kept_srefs: list[dict[str, Any]] = []
+        kept_srefs: list[JsonObject] = []
         for _s_idx, group in sorted(by_seg.items()):
             ordered = sorted(group, key=lambda x: (-float(x["confidence"]), x["source_anchor"]["char_start"]))
-            chosen_seg: list[dict[str, Any]] = []
+            chosen_seg: list[JsonObject] = []
             for cand in ordered:
                 c_s = int(cand["source_anchor"]["char_start"])
                 c_e = int(cand["source_anchor"]["char_end"])
@@ -2574,7 +2574,7 @@ def _minhash64_signature(features: set[str]) -> tuple[int, ...]:
     return tuple(sig)
 
 
-def cluster_beit_abba_echoes(con: sqlite3.Connection) -> list[dict[str, Any]]:
+def cluster_beit_abba_echoes(con: sqlite3.Connection) -> list[JsonObject]:
     """
     Cluster `אבי אדמו\"ר` / `אאמו\"ר` / `אבני נזר` teachings across all units
     in `shem_mishmuel_corpus` via 64-permutation MinHash LSH (16 bands x 4 rows),
@@ -2588,7 +2588,7 @@ def cluster_beit_abba_echoes(con: sqlite3.Connection) -> list[dict[str, Any]]:
         if any(k in str(r[9] or "") for k in ("אבי אדמו", "אבי אדומו", "אאמו", "אבא מארי", "אבני נזר", "אגלי טל"))
     ]
 
-    spans: list[dict[str, Any]] = []
+    spans: list[JsonObject] = []
     for uref, sec_id, sec_he, ch, yr_he, yr_num, _href, txt in rows:
         for cue, span in extract_beit_abba_spans(txt or ""):
             stems, feats = _beit_abba_features(span)
@@ -2670,13 +2670,13 @@ def cluster_beit_abba_echoes(con: sqlite3.Connection) -> list[dict[str, Any]]:
                 ):
                     _union(ai, bi)
 
-    comps: dict[int, list[dict[str, Any]]] = defaultdict(list)
+    comps: dict[int, list[JsonObject]] = defaultdict(list)
     for sp in spans:
         comps[_find(sp["idx"])].append(sp)
 
-    clusters: list[dict[str, Any]] = []
+    clusters: list[JsonObject] = []
     for members in comps.values():
-        by_uref: dict[str, dict[str, Any]] = {}
+        by_uref: dict[str, JsonObject] = {}
         for m in members:
             if m["unit_ref"] not in by_uref:
                 by_uref[m["unit_ref"]] = m
@@ -2782,7 +2782,7 @@ def cluster_beit_abba_echoes(con: sqlite3.Connection) -> list[dict[str, Any]]:
     return clusters
 
 
-def build_beit_abba_echo_clusters(db_path: Path | None = None) -> list[dict[str, Any]]:
+def build_beit_abba_echo_clusters(db_path: Path | None = None) -> list[JsonObject]:
     """Connect to `db_path`, rebuild `beit_abba_echo_clusters`, and close cleanly."""
     eff_db_path = SQLITE_PATH if db_path is None else db_path
     with open_sqlite(eff_db_path) as con:

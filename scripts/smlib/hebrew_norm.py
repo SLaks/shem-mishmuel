@@ -13,7 +13,7 @@ import re
 from collections.abc import Collection, Iterable, Mapping, Sequence
 from functools import lru_cache
 from pathlib import Path
-from typing import Any
+from typing import Any, TypedDict
 
 from .hebrew_text import clean_he, clean_html, norm_search_consonants, strip_diacritics
 
@@ -21,6 +21,10 @@ __all__ = [
     "LEXICON_PATH",
     "FINAL_LETTER_TRANS",
     "STOPWORDS_HE",
+    "SINGLE_PROCLITICS",
+    "DOUBLE_PROCLITICS",
+    "TRIPLE_PROCLITICS",
+    "ClientQueryTokenDict",
     "STOPWORDS_SKEL",
     "ARAMAIC_STOPWORDS_SKEL",
     "load_matching_lexicon",
@@ -377,7 +381,15 @@ def norm_search_text(
     return s
 
 
-def norm_client_query(text: str | None) -> list[dict[str, Any]]:
+class ClientQueryTokenDict(TypedDict):
+    raw: str
+    is_acronym: bool
+    cons: str
+    skel: str
+    expanded_cons: str
+
+
+def norm_client_query(text: str | None) -> list[ClientQueryTokenDict]:
     """Tokenize a client search query preserving acronym identity (`רש\"י`) alongside expanded forms.
 
     Never mutates `norm_search_text()` defaults; provides explicit cross-runtime parity with
@@ -391,7 +403,7 @@ def norm_client_query(text: str | None) -> list[dict[str, Any]]:
     cm = _compiled_maps()
     abbr_map: dict[str, str] = cm["abbr_map"]
     piot_map: dict[str, str] = cm["piot_map"]
-    tokens: list[dict[str, Any]] = []
+    tokens: list[ClientQueryTokenDict] = []
     for raw_tok in cleaned.split():
         tok = raw_tok.strip(".,;:?!()[]–—- ")
         if not tok:
@@ -404,11 +416,14 @@ def norm_client_query(text: str | None) -> list[dict[str, Any]]:
         expanded_cons = ""
         if has_quote:
             exp = abbr_map.get(tok) or piot_map.get(tok)
-            if not exp and len(tok) >= 4 and tok[0] in _SINGLE_PROCLITICS:
-                rest = tok[1:]
-                sub_exp = abbr_map.get(rest) or piot_map.get(rest)
-                if sub_exp:
-                    exp = f"{tok[0]}{sub_exp}"
+            if not exp:
+                for k in (1, 2, 3):
+                    if len(tok) - k >= 3 and is_valid_proclitic_prefix(tok[:k]):
+                        rest = tok[k:]
+                        sub_exp = abbr_map.get(rest) or piot_map.get(rest)
+                        if sub_exp:
+                            exp = f"{tok[:k]}{sub_exp}"
+                            break
             if exp:
                 expanded_cons = norm_search_text(exp, expand_abbr=False)
         tokens.append(
@@ -480,6 +495,9 @@ _TRIPLE_PROCLITICS = frozenset(
 )
 _GUTTURALS = frozenset({"א", "ה", "ח", "ע", "ר"})
 _BUMAP = frozenset({"ב", "ו", "מ", "פ"})
+SINGLE_PROCLITICS: frozenset[str] = _SINGLE_PROCLITICS
+DOUBLE_PROCLITICS: frozenset[str] = _DOUBLE_PROCLITICS
+TRIPLE_PROCLITICS: frozenset[str] = _TRIPLE_PROCLITICS
 _SHIN_SIN_CONFLICT_LETTERS = frozenset({"א", "ה", "ח", "ע", "ר"})
 
 
@@ -840,15 +858,21 @@ def core_hebrew_stem(word: str, *, fold_finals: bool = False) -> str:
         w = fold_final_letters(w)
     if len(w) <= 3:
         return w
-    if len(w) >= 6 and w[0] in ("ו", "ש") and w[1:3] in ("הת", "מת", "מש", "הש", "נת"):
-        w = w[1:]
-    for pref in ("הת", "מת", "נת", "תת", "מש", "הש"):
-        if len(w) - len(pref) >= 4 and w.startswith(pref):
-            w = w[len(pref) :]
+    w = strip_proclitics(w, max_strip=2, min_stem_len=3)
+    for pref in ("הת", "מת", "נת", "תת", "משת", "השת"):
+        strip_len = 2
+        if len(w) - strip_len >= 4 and w.startswith(pref):
+            w = w[strip_len:]
             break
-    else:
-        w = strip_proclitics(w, max_strip=2, min_stem_len=3)
     sufs = (
+        "ותיהם",
+        "ותיהן",
+        "ותיכם",
+        "ותיכן",
+        "ותיו",
+        "ותם",
+        "ותן",
+        "ותי",
         "יהון",
         "יכון",
         "יהו",

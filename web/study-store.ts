@@ -263,9 +263,28 @@ export function removeSegmentHighlight(maamarId: string, segIndex: number, text:
   return next;
 }
 
+function parseLastRead(raw: unknown): LastRead | null {
+  if (!isPlainRecord(raw)) return null;
+  const maamarId = raw["maamarId"];
+  const segIndex = raw["segIndex"];
+  if (typeof maamarId !== "string" || maamarId.trim() === "") return null;
+  if (typeof segIndex !== "number" || !Number.isFinite(segIndex) || segIndex < 1) return null;
+  const rawSub = raw["subIndex"];
+  const subIndex =
+    typeof rawSub === "number" && Number.isFinite(rawSub) ? Math.trunc(rawSub) : null;
+  const titleHe = typeof raw["titleHe"] === "string" ? raw["titleHe"] : "";
+  const updatedAt = typeof raw["updatedAt"] === "string" ? raw["updatedAt"] : "";
+  return {
+    maamarId,
+    segIndex: Math.trunc(segIndex),
+    subIndex,
+    titleHe,
+    updatedAt,
+  };
+}
+
 export function getLastRead(): LastRead | null {
-  const raw = readJson(KEYS.lastRead);
-  return isPlainRecord(raw) ? (raw as unknown as LastRead) : null;
+  return parseLastRead(readJson(KEYS.lastRead));
 }
 
 export function setLastRead({

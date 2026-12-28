@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from pathlib import Path
-from typing import Any, Literal, NotRequired, TypedDict
+from typing import Any, Literal, NotRequired, TypedDict, TypeAlias
 
 from pydantic import (
     AliasChoices,
@@ -25,7 +25,16 @@ from pydantic import (
 
 from .hebrew_text import trim_word_boundary
 
+JsonPrimitive: TypeAlias = str | int | float | bool | None
+JsonValue: TypeAlias = JsonPrimitive | list["JsonValue"] | dict[str, "JsonValue"]
+JsonObject = dict[str, Any]
+JsonArray = list[JsonObject]
+
 __all__ = [
+    "JsonPrimitive",
+    "JsonValue",
+    "JsonObject",
+    "JsonArray",
     "BlindCitationVerdict",
     "ParallelScores",
     "ParallelBlindVerdict",

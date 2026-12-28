@@ -58,11 +58,8 @@ export type Numbered<T> = T & { _num: number };
  * fractional inputs are truncated; anything below 1 renders as `""`
  * (fractions previously spun forever in the subtraction loop).
  */
-export function intToGematria(n: unknown): string {
-  const num = Number(n);
-  if (!Number.isFinite(num)) return "";
-  let rem = Math.trunc(num);
-  if (rem < 1) return "";
+function formatSub1000GematriaLetters(value: number): string {
+  let rem = value;
   let out = "";
   while (rem > 0) {
     if (rem === 15) {
@@ -81,7 +78,26 @@ export function intToGematria(n: unknown): string {
       }
     }
   }
-  return out.length === 1 ? `${out}׳` : `${out.slice(0, -1)}״${out.slice(-1)}`;
+  return out;
+}
+
+export function intToGematria(n: unknown): string {
+  const num = Number(n);
+  if (!Number.isFinite(num)) return "";
+  const whole = Math.trunc(num);
+  if (whole < 1) return "";
+  if (whole >= 10_000) return String(whole);
+  const thousands = Math.trunc(whole / 1000);
+  const rem = whole % 1000;
+  let prefix = "";
+  if (thousands > 0) {
+    prefix = `${formatSub1000GematriaLetters(thousands)}׳`;
+    if (rem === 0) return prefix;
+  }
+  const out = formatSub1000GematriaLetters(rem);
+  return out.length === 1
+    ? `${prefix}${out}׳`
+    : `${prefix}${out.slice(0, -1)}״${out.slice(-1)}`;
 }
 
 /** Return the trimmed URL only when it is an absolute `http(s)://` URL; otherwise `""`. */

@@ -64,10 +64,12 @@ const SKIPPED_BADGE_SELECTOR =
   ".typo-inline-corr, .rt-inline-exp, .self-ref-inline-badge, .cit-sup, .cit-sup-group";
 
 const HE_CONSONANT_ONLY_RE = /[^א-ת]+/g;
+const HEBREW_PRESENTATION_FORMS_RE = /[\uFB1D-\uFB4F]/;
 
 /** Extract only Hebrew base consonants (`א-ת`), stripping nikud, cantillation, and punctuation. */
 export function extractHebrewConsonants(text: string): string {
-  return text.normalize("NFKC").replace(HE_CONSONANT_ONLY_RE, "");
+  const normalized = HEBREW_PRESENTATION_FORMS_RE.test(text) ? text.normalize("NFKC") : text;
+  return normalized.replace(HE_CONSONANT_ONLY_RE, "");
 }
 
 /** Compute the 3-letter Hebrew consonantal checksum matching Python `compute_3cons_checksum`. */

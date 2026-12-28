@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 from collections import defaultdict
+from collections.abc import Mapping
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -443,6 +444,8 @@ def build_corpus_quote_memory(
         "skipgram_postings": skipgram_postings,
     }
     if write and eff_out is not None:
+        if eff_out.exists() and is_degraded_quote_memory(load_corpus_quote_memory(eff_out)) and not entries:
+            raise RuntimeError(f"Refusing to overwrite degraded corpus quote memory {eff_out} with empty entries.")
         atomic_write_json(eff_out, mem_doc, indent=2)
     return mem_doc
 
@@ -470,12 +473,16 @@ def load_corpus_quote_memory(memory_path: Path | None = None) -> dict[str, Any]:
     }
 
 
+def is_degraded_quote_memory(memory_doc: Mapping[str, object]) -> bool:
+    """Return True if `memory_doc` was flagged degraded due to an I/O or JSON parse error."""
+    return bool(memory_doc.get("_degraded"))
+
+
 _QUOTE_INDEX_CACHE: dict[
     int,
     tuple[
-        int,
-        int,
-        int,
+        dict[str, Any],
+        tuple[int, int, int, str],
         dict[str, tuple[dict[str, Any], ...]],
         dict[str, tuple[tuple[dict[str, Any], frozenset[str]], ...]],
         dict[str, tuple[str, ...]],
@@ -495,10 +502,10 @@ def _get_compiled_quote_memory_index(
     core_entries = memory_doc.get("core_stem_entries") or []
     raw_skip = memory_doc.get("skipgram_postings") or {}
     doc_id = id(memory_doc)
-    sig = (len(entries), len(core_entries), len(raw_skip))
+    sig = (len(entries), len(core_entries), len(raw_skip), str(memory_doc.get("generated_at") or ""))
     cached = _QUOTE_INDEX_CACHE.get(doc_id)
-    if cached is not None and (cached[0], cached[1], cached[2]) == sig:
-        return cached[3], cached[4], cached[5]
+    if cached is not None and cached[0] is memory_doc and cached[1] == sig:
+        return cached[2], cached[3], cached[4]
 
     by_anchor_tmp: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for ent in entries:
@@ -521,7 +528,7 @@ def _get_compiled_quote_memory_index(
     }
     if len(_QUOTE_INDEX_CACHE) >= _QUOTE_INDEX_MAX:
         _QUOTE_INDEX_CACHE.clear()
-    _QUOTE_INDEX_CACHE[doc_id] = (sig[0], sig[1], sig[2], by_anchor_stem, by_rare_core, by_skipgram)
+    _QUOTE_INDEX_CACHE[doc_id] = (memory_doc, sig, by_anchor_stem, by_rare_core, by_skipgram)
     return by_anchor_stem, by_rare_core, by_skipgram
 
 

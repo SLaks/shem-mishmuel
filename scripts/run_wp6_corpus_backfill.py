@@ -46,7 +46,8 @@ import shard_finalizer as sf
 from smlib.adaptive_learning import AdaptiveLearningStore
 from smlib.audits_store import load_audits_doc
 from smlib.blind import gate
-from smlib.citation_scorer import DIMENSIONS, check_status_lattice
+from smlib.catalog import is_moed_section
+from smlib.citation_scorer import DIMENSIONS
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes
 from smlib.editorial_sync import sync_shard_editorial
 from smlib.hebrew_text import strip_diacritics, strip_edge_punct
@@ -57,14 +58,16 @@ from smlib.hybrid_witness import (
     learn_witness_ocr_confusions,
     mine_boundary_pmi_delimiters,
 )
-from smlib.io import atomic_write_json, ensure_utf8_stdio, fast_loads
+from smlib.io import ensure_utf8_stdio, fast_loads
 from smlib.paths import DATA_DIR, LOCAL_DB_DIR, MAAMARIM_DIR, PIPELINE_LEARNING_PATH, SEFARIA_SQLITE_PATH
 from smlib.print_parity_apparatus import (
     bind_apparatus_to_blueprint_moves,
-    build_merged_curated_musagim_payload,
+    build_adjacent_verse_lookup_for_docs,
     build_sugya_dossiers_and_composite_threads,
     discover_curated_multigranularity_parallels,
     enrich_shard_print_parity,
+    load_merged_curated_musagim_entries,
+    ratchet_status_lattice_baseline,
     record_print_parity_pattern_feedback,
 )
 from smlib.structural_crf import (
@@ -78,72 +81,6 @@ from smlib.theme_generalizer import (
     detect_sochatchov_halachic_operators,
     generalize_and_reslug_themes_corpus,
 )
-
-_MOED_SECTIONS: frozenset[str] = frozenset(
-    {
-        "chanukah",
-        "purim",
-        "pesach",
-        "shavuot",
-        "rosh-hashanah",
-        "erev-rosh-hashanah",
-        "shabbat-shuvah",
-        "yom-kippur",
-        "sukkot",
-        "shabbat-chol-hamoed-sukkot",
-        "hoshana-rabbah",
-        "shemini-atzeret",
-    }
-)
-
-
-def _ratchet_status_lattice_baseline(
-    *,
-    baseline_path: Path,
-    shard_docs: dict[str, dict[str, Any]],
-    audits_by_id: dict[str, dict[str, Any]],
-) -> int | None:
-    """Monotonically ratchet `status_lattice_baseline.json` downward when legacy warnings decrease."""
-    if not baseline_path.is_file():
-        return None
-    lat_doc = fast_loads(baseline_path.read_bytes())
-    if not isinstance(lat_doc, dict) or not isinstance(lat_doc.get("entries"), dict):
-        return None
-    prev_entries: dict[str, set[str]] = {
-        str(k): {str(x) for x in v} for k, v in lat_doc["entries"].items() if isinstance(v, list)
-    }
-    prev_max = int(lat_doc.get("max_total_warnings", sum(len(v) for v in prev_entries.values())))
-    remaining_entries: dict[str, list[str]] = {}
-    remaining_total = 0
-    for mid, doc in sorted(shard_docs.items()):
-        for cit in doc.get("citations") or []:
-            if not isinstance(cit, dict):
-                continue
-            cid = str(cit.get("citation_id") or "")
-            issues = check_status_lattice(cit, audits_by_id)
-            if issues:
-                key = f"{mid}::{cid}"
-                allowed = prev_entries.get(key)
-                if allowed is None or not set(issues).issubset(allowed):
-                    # Never silently widen the baseline with unapproved warnings
-                    return None
-                remaining_entries[key] = sorted(issues)
-                remaining_total += len(issues)
-    if remaining_total < prev_max or len(remaining_entries) < len(prev_entries):
-        updated_doc: dict[str, Any] = {
-            "schema_version": str(lat_doc.get("schema_version") or "1.0.0"),
-            "description": str(
-                lat_doc.get("description")
-                or (
-                    "Frozen status-lattice warning ratchet baseline. Zero net-new citation status-lattice "
-                    "warnings may be introduced; existing warnings may only decrease as legacy citations are tightened."
-                )
-            ),
-            "max_total_warnings": remaining_total,
-            "entries": remaining_entries,
-        }
-        atomic_write_json(baseline_path, updated_doc)
-    return remaining_total
 
 
 def run_wp6_backfill(
@@ -281,7 +218,7 @@ def run_wp6_backfill(
     crf_move_clauses: list[tuple[str, str, str]] = []
     for mid, doc in sorted(shard_docs.items()):
         sec_id = str(doc.get("section_id") or "")
-        annotate_shard_blueprint_moves(doc, is_moed=(sec_id in _MOED_SECTIONS))
+        annotate_shard_blueprint_moves(doc, is_moed=is_moed_section(sec_id))
         for seg in doc.get("segments") or []:
             if not isinstance(seg, dict):
                 continue
@@ -390,50 +327,15 @@ def run_wp6_backfill(
         AdaptiveLearningStore.locked_update(learning_path, _apply_learners)
 
     # 4. Print-Parity Apparatus, Multi-Granularity Curated Parallels, Two-Tier Makor/Remez & Structural CRF
-    bm_curated_path = ldb_dir / "biurei_musagim_curated.json"
-    bm_raw_doc = (
-        fast_loads(bm_curated_path.read_bytes())
-        if bm_curated_path.is_file()
-        else {"schema_version": "1.0.0", "musagim": []}
+    musagim_entries_list = load_merged_curated_musagim_entries(
+        musagim_path=ldb_dir / "biurei_musagim_curated.json",
+        write_back=(not dry_run),
     )
-    merged_bm_doc = build_merged_curated_musagim_payload(
-        bm_raw_doc if isinstance(bm_raw_doc, dict) else {"musagim": []}
-    )
-    if not dry_run and bm_curated_path.parent.is_dir():
-        atomic_write_json(bm_curated_path, merged_bm_doc)
-    raw_musagim_field = merged_bm_doc.get("musagim")
-    musagim_entries_list: list[dict[str, object]] = (
-        list(raw_musagim_field) if isinstance(raw_musagim_field, list) else []
-    )
-
-    needed_next_verse_refs: list[str] = []
-    _seen_next_refs: set[str] = set()
-    for _doc_v in shard_docs.values():
-        for _cit_v in _doc_v.get("citations") or []:
-            if not isinstance(_cit_v, dict) or _cit_v.get("category") != "tanach":
-                continue
-            _sref_raw = str(_cit_v.get("sefaria_ref") or "").strip()
-            if ":" not in _sref_raw or "-" in _sref_raw.rsplit(":", 1)[-1]:
-                continue
-            _prefix_v, _v_str = _sref_raw.rsplit(":", 1)
-            if _v_str.isdigit():
-                _cand_next = f"{_prefix_v}:{int(_v_str) + 1}"
-                if _cand_next not in _seen_next_refs:
-                    _seen_next_refs.add(_cand_next)
-                    needed_next_verse_refs.append(_cand_next)
 
     adjacent_verse_lookup: dict[str, str] = {}
-    if sqlite_path.is_file() and needed_next_verse_refs:
+    if sqlite_path.is_file():
         with blws.open_sqlite(sqlite_path, readonly=True) as _vcon:
-            for _chunk_i in range(0, len(needed_next_verse_refs), 400):
-                _chunk_refs = needed_next_verse_refs[_chunk_i : _chunk_i + 400]
-                _ph = ",".join("?" for _ in _chunk_refs)
-                for sref_v, txt_v in _vcon.execute(
-                    f"SELECT sefaria_ref, he_text FROM segments WHERE sefaria_ref IN ({_ph})",
-                    _chunk_refs,
-                ).fetchall():
-                    if sref_v and txt_v:
-                        adjacent_verse_lookup[str(sref_v)] = str(txt_v)
+            adjacent_verse_lookup = build_adjacent_verse_lookup_for_docs(_vcon.cursor(), shard_docs.values())
 
     audits_list_mut: list[dict[str, object]] = list(audits_doc.get("audits") or [])
     existing_audit_ids_set: set[str] = set(audits_by_id.keys())
@@ -445,7 +347,7 @@ def run_wp6_backfill(
     print_parity_totals: Counter[str] = Counter()
     for _mid_pp, doc_pp in sorted(shard_docs.items()):
         sec_id_pp = str(doc_pp.get("section_id") or "")
-        annotate_shard_blueprint_moves(doc_pp, is_moed=(sec_id_pp in _MOED_SECTIONS))
+        annotate_shard_blueprint_moves(doc_pp, is_moed=is_moed_section(sec_id_pp))
         pp_stats = enrich_shard_print_parity(
             doc_pp,
             adjacent_verse_lookup=adjacent_verse_lookup,
@@ -502,7 +404,7 @@ def run_wp6_backfill(
 
         if anchors_split or has_ed_drift:
             sec_id = str(doc.get("section_id") or "")
-            annotate_shard_blueprint_moves(doc, is_moed=(sec_id in _MOED_SECTIONS))
+            annotate_shard_blueprint_moves(doc, is_moed=is_moed_section(sec_id))
         bind_apparatus_to_blueprint_moves(doc)
         for seg in doc.get("segments") or []:
             if isinstance(seg, dict):
@@ -598,10 +500,11 @@ def run_wp6_backfill(
         local_db_dir=ldb_dir,
         stage="wp6_corpus_backfill",
     )
-    ratcheted_lat = _ratchet_status_lattice_baseline(
+    ratcheted_lat = ratchet_status_lattice_baseline(
         baseline_path=ldb_dir / "status_lattice_baseline.json",
         shard_docs=shard_docs,
         audits_by_id=audits_by_id,
+        dry_run=dry_run,
     )
     if ratcheted_lat is not None:
         summary["status_lattice_warnings_remaining"] = ratcheted_lat

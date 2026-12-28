@@ -63,33 +63,17 @@ const PIOTRKOW_MAP: Readonly<Record<string, string>> = lexicon.piotrkow_contract
 const ABBR_MAP: Readonly<Record<string, string>> = lexicon.search_abbreviations;
 const ARAM_MAP: Readonly<Record<string, string>> = lexicon.aramaic_hebrew_equivalents;
 
-const DOUBLE_PROCLITICS: ReadonlySet<string> = new Set([
-  "וה",
-  "וב",
-  "ול",
-  "ומ",
-  "וש",
-  "וכ",
-  "וד",
-  "שב",
-  "של",
-  "שמ",
-  "שה",
-  "שכ",
-  "דב",
-  "דל",
-  "דמ",
-  "דה",
-  "דכ",
-  "כב",
-  "בה",
-  "לה",
-  "מה",
-  "מב",
-  "מל",
-  "כש",
-]);
-const SINGLE_PROCLITICS: ReadonlySet<string> = new Set(["ה", "ו", "ב", "ל", "מ", "ש", "כ", "ד"]);
+const SINGLE_PROCLITICS: ReadonlySet<string> = new Set(lexicon.proclitics.single);
+const DOUBLE_PROCLITICS: ReadonlySet<string> = new Set(lexicon.proclitics.double);
+const TRIPLE_PROCLITICS: ReadonlySet<string> = new Set(lexicon.proclitics.triple);
+
+function isValidProcliticPrefix(prefix: string): boolean {
+  if (prefix.length === 0) return true;
+  if (prefix.length === 1) return SINGLE_PROCLITICS.has(prefix);
+  if (prefix.length === 2) return DOUBLE_PROCLITICS.has(prefix);
+  if (prefix.length === 3) return TRIPLE_PROCLITICS.has(prefix);
+  return false;
+}
 
 function escapeRegExp(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -326,10 +310,16 @@ export function tokenizeClientQuery(rawText: string | null | undefined): ClientQ
     let expandedCons = "";
     if (hasQuote) {
       let exp = ABBR_LOOKUP.get(tok);
-      const firstChar = tok[0];
-      if (exp === undefined && tok.length >= 4 && firstChar !== undefined && SINGLE_PROCLITICS.has(firstChar)) {
-        const subExp = ABBR_LOOKUP.get(tok.slice(1));
-        if (subExp !== undefined) exp = `${firstChar}${subExp}`;
+      if (exp === undefined) {
+        for (const k of [1, 2, 3] as const) {
+          if (tok.length - k >= 3 && isValidProcliticPrefix(tok.slice(0, k))) {
+            const subExp = ABBR_LOOKUP.get(tok.slice(k));
+            if (subExp !== undefined) {
+              exp = `${tok.slice(0, k)}${subExp}`;
+              break;
+            }
+          }
+        }
       }
       if (exp !== undefined) {
         expandedCons = normHebrewConsUnfolded(exp);
@@ -390,7 +380,10 @@ function tokenEquivForms(rawTok: string): Set<string> {
   addHebVariants(n);
   let stem = n;
   const firstChar = stem[0];
-  if (stem.length >= 4 && DOUBLE_PROCLITICS.has(stem.slice(0, 2))) {
+  if (stem.length >= 5 && TRIPLE_PROCLITICS.has(stem.slice(0, 3))) {
+    stem = stem.slice(3);
+    addHebVariants(stem);
+  } else if (stem.length >= 4 && DOUBLE_PROCLITICS.has(stem.slice(0, 2))) {
     stem = stem.slice(2);
     addHebVariants(stem);
   } else if (stem.length >= 3 && firstChar !== undefined && SINGLE_PROCLITICS.has(firstChar)) {
