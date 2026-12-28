@@ -66,7 +66,7 @@ from smlib.hebrew_norm import (
 )
 from smlib.hebrew_text import trim_word_boundary
 from smlib.adaptive_patterns import load_effective_pattern_tuple_from_disk
-from smlib.io import atomic_write_json, open_readonly_or_empty_sqlite, open_sqlite
+from smlib.io import atomic_write_json, get_sqlite_corpus_epoch, open_readonly_or_empty_sqlite, open_sqlite
 from smlib.logging_utils import get_logger
 from smlib.obligation_ledger import (
     fold_construct_he,
@@ -604,18 +604,35 @@ def _extract_clause_span(
         start = max(sub_start, cs - 16) + m_pre.start()
 
     end = sub_end
-    for p_sep in (".", ";", "?", "—"):
-        idx = seg_raw.find(p_sep, cs + 2, sub_end)
-        if idx != -1 and idx < end:
-            end = idx
-    # Also stop at next major cue if it's >= 28 chars after cs
-    for nxt_cs in all_cue_starts:
-        if nxt_cs >= cs + 28 and nxt_cs < end:
-            cm = seg_raw.rfind(",", cs + 10, nxt_cs)
-            end = cm if cm != -1 else nxt_cs
+    min_break = max(cs + 2, eff_ce)
+    p_depth = 0
+    b_depth = 0
+    for i in range(start, sub_end):
+        ch_cur = seg_raw[i]
+        if ch_cur == "(":
+            p_depth += 1
+        elif ch_cur == ")":
+            p_depth = max(0, p_depth - 1)
+        elif ch_cur == "[":
+            b_depth += 1
+        elif ch_cur == "]":
+            b_depth = max(0, b_depth - 1)
+        elif ch_cur in (".", ";", "?", "—") and i >= min_break and p_depth == 0 and b_depth == 0:
+            if ch_cur == "." and i + 1 < sub_end and seg_raw[i + 1] in ")]":
+                continue
+            end = i
             break
+    # Also stop at next major cue if it's >= 28 chars after cs and outside open parens/brackets
+    nxt_min = max(cs + 28, eff_ce + 12)
+    for nxt_cs in all_cue_starts:
+        if nxt_min <= nxt_cs < end:
+            pre_nxt = seg_raw[start:nxt_cs]
+            if pre_nxt.count("(") <= pre_nxt.count(")") and pre_nxt.count("[") <= pre_nxt.count("]"):
+                cm = seg_raw.rfind(",", max(cs + 10, eff_ce), nxt_cs)
+                end = cm if cm != -1 else nxt_cs
+                break
     end = min(end, start + 260)
-    return start, max(start + 8, end)
+    return start, max(min(sub_end, max(start + 8, eff_ce)), end)
 
 
 def _search_candidates_for_clause(
@@ -978,6 +995,25 @@ def scan_uncovered_cues(
                 }
     with ExitStack() as stack:
         con = stack.enter_context(open_sqlite(SQLITE_PATH, readonly=True))
+        cur_epoch = get_sqlite_corpus_epoch(con)
+        prev_cands_by_key: dict[tuple[str, int, str, int, int, str], list[dict[str, Any]]] = {}
+        inv_path = run_dir / "cue_inventory.json"
+        if inv_path.is_file():
+            try:
+                prev_inv = json.loads(inv_path.read_text(encoding="utf-8"))
+                if int(prev_inv.get("corpus_epoch") or -1) == cur_epoch:
+                    for pit in prev_inv.get("items") or []:
+                        pkey = (
+                            str(pit.get("maamar_id") or ""),
+                            int(pit.get("seg_index") or 0),
+                            str(pit.get("authority_id") or ""),
+                            int(pit.get("clause_cs") or 0),
+                            int(pit.get("clause_ce") or 0),
+                            str(pit.get("clause_he") or ""),
+                        )
+                        prev_cands_by_key[pkey] = list(pit.get("candidates") or [])
+            except (OSError, ValueError, TypeError) as exc:
+                log.warning("Ignoring unreadable previous cue_inventory.json (%s): %s", inv_path, exc)
         ext_matcher = esr.LocalMultiProviderMatcher()
         stack.callback(ext_matcher.close)
 
@@ -1110,23 +1146,28 @@ def scan_uncovered_cues(
                     ]
                     if len(c_toks) < 2:
                         continue
-                    cands = _search_candidates_for_clause(
-                        con,
-                        clause_raw,
-                        auth.get("sefaria_book_prefixes", []),
-                        ext_matcher,
-                        memory_shingles,
-                        auth_alias=rtok,
-                        auth_category=auth["category"],
-                    )
-                    if not cands:
-                        cands = rescue_core_sefaria_work_ref(
-                            rtok,
+                    ckey = (mid, si, str(auth["authority_id"]), cl_cs, cl_ce, clause_raw)
+                    cached_cands = prev_cands_by_key.get(ckey)
+                    if cached_cands is not None:
+                        cands = list(cached_cands)
+                    else:
+                        cands = _search_candidates_for_clause(
+                            con,
                             clause_raw,
-                            con.cursor(),
-                            book_prefixes=auth.get("sefaria_book_prefixes", []),
-                            context_book=str(doc.get("section_id") or "").replace("-", " ").title(),
+                            auth.get("sefaria_book_prefixes", []),
+                            ext_matcher,
+                            memory_shingles,
+                            auth_alias=rtok,
+                            auth_category=auth["category"],
                         )
+                        if not cands:
+                            cands = rescue_core_sefaria_work_ref(
+                                rtok,
+                                clause_raw,
+                                con.cursor(),
+                                book_prefixes=auth.get("sefaria_book_prefixes", []),
+                                context_book=str(doc.get("section_id") or "").replace("-", " ").title(),
+                            )
                     if rejected_cue_refs:
                         cands = [c for c in cands if str(c.get("sefaria_ref") or "") not in rejected_cue_refs]
                     cue_seq += 1
@@ -1155,7 +1196,14 @@ def scan_uncovered_cues(
             indent=None,
         )
     inv_path = run_dir / "cue_inventory.json"
-    atomic_write_json(inv_path, {"generated_at": datetime.now(timezone.utc).isoformat(), "items": cue_items})
+    atomic_write_json(
+        inv_path,
+        {
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "corpus_epoch": cur_epoch,
+            "items": cue_items,
+        },
+    )
 
     slim_items = [
         {

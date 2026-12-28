@@ -291,6 +291,25 @@ class TestNote93AccuracyReliabilitySpeedFixes(unittest.TestCase):
             ch.TIER_CHAZAL,
         )
 
+    def test_extract_clause_span_does_not_break_on_amud_alef_period_inside_parens(self) -> None:
+        import authority_cue_scanner as acs
+
+        raw = 'ועפ"י מה שכתב התוס\' בר"ה (כ"ז.) דקול הברה אינו מעכב, וכן בזוה"ק (ח"ב כ\'.) שכתב דקול ודיבור צריכין להיות ביחד.'
+        cs1 = raw.index("התוס'")
+        ce1 = cs1 + len("התוס'")
+        s1, e1 = acs._extract_clause_span(raw, cs1, [], [cs1], cue_ce=ce1)
+        clause1 = raw[s1:e1]
+        self.assertIn('(כ"ז.)', clause1)
+        self.assertIn("דקול הברה אינו מעכב", clause1)
+
+        tok2 = 'בזוה"ק (ח"ב כ\'.) שכתב'
+        cs2 = raw.index(tok2)
+        ce2 = cs2 + len(tok2)
+        s2, e2 = acs._extract_clause_span(raw, cs2, [], [cs1, cs2], cue_ce=ce2)
+        clause2 = raw[s2:e2]
+        self.assertGreaterEqual(len(clause2), len(tok2))
+        self.assertIn("דקול ודיבור צריכין להיות ביחד", clause2)
+
 
 if __name__ == "__main__":
     unittest.main()
