@@ -34,6 +34,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 from smlib import citation_graph as cg
 from smlib.adaptive_patterns import load_compiled_adaptive_regex_from_disk
 from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics
+from smlib.schemas import JsonObject
 from smlib.io import atomic_write_json, open_sqlite
 from collections.abc import Mapping
 from smlib.graph_predicates import derive_maamar_typed_predicate_edges
@@ -1088,6 +1089,82 @@ def build_graph(
     return doc
 
 
+GRAPH_PILLARS_SUBDIR = "graph_pillars"
+GRAPH_PILLAR_NAMES: tuple[str, ...] = ("bridges", "meshalim", "lineage", "expounders", "echoes")
+
+
+def build_graph_pillars_shards(graph_doc: Mapping[str, Any]) -> dict[str, JsonObject]:
+    """Split a Beit Midrash graph document into per-study-goal pillar shards plus `manifest.json`."""
+    schema_v = str(graph_doc.get("schema_version") or "1.0.0")
+    gen_at = str(graph_doc.get("generated_at") or datetime.now(timezone.utc).isoformat())
+    stats = dict(graph_doc.get("stats") or {})
+
+    halacha = list(graph_doc.get("halacha_bridge_graph") or [])
+    rare = list(graph_doc.get("rare_pair_bridges") or [])
+    chains = list(graph_doc.get("longitudinal_chains") or [])
+    kushya = list(graph_doc.get("kushya_matrix") or [])
+    meshalim = list(graph_doc.get("mashal_index") or [])
+    lineage = list(graph_doc.get("lineage_triads") or [])
+    expounders = list(graph_doc.get("citation_expounder_graph") or [])
+    echoes = list(graph_doc.get("beit_abba_echoes") or [])
+
+    shards: dict[str, JsonObject] = {
+        "bridges.json": {
+            "schema_version": schema_v,
+            "generated_at": gen_at,
+            "pillar": "bridges",
+            "halacha_bridge_graph": halacha,
+            "rare_pair_bridges": rare,
+            "longitudinal_chains": chains,
+            "kushya_matrix": kushya,
+        },
+        "meshalim.json": {
+            "schema_version": schema_v,
+            "generated_at": gen_at,
+            "pillar": "meshalim",
+            "mashal_index": meshalim,
+        },
+        "lineage.json": {
+            "schema_version": schema_v,
+            "generated_at": gen_at,
+            "pillar": "lineage",
+            "lineage_triads": lineage,
+        },
+        "expounders.json": {
+            "schema_version": schema_v,
+            "generated_at": gen_at,
+            "pillar": "expounders",
+            "citation_expounder_graph": expounders,
+        },
+        "echoes.json": {
+            "schema_version": schema_v,
+            "generated_at": gen_at,
+            "pillar": "echoes",
+            "beit_abba_echoes": echoes,
+        },
+    }
+    counts: dict[str, int] = {
+        "bridges": len(halacha) + len(rare),
+        "meshalim": len(meshalim),
+        "lineage": len(lineage),
+        "expounders": len(expounders),
+        "echoes": len(echoes),
+    }
+    shards["manifest.json"] = {
+        "schema_version": schema_v,
+        "generated_at": gen_at,
+        "stats": stats,
+        "pillars": {
+            name: {
+                "path": f"data/indexes/{GRAPH_PILLARS_SUBDIR}/{name}.json",
+                "count": counts[name],
+            }
+            for name in GRAPH_PILLAR_NAMES
+        },
+    }
+    return shards
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Build Beit Midrash Knowledge Graph (data/indexes/graph.json)")
     grp = ap.add_mutually_exclusive_group(required=True)
@@ -1121,6 +1198,9 @@ def main() -> int:
             TopicIndexDocument.model_validate(topics_doc),
         )
     atomic_write_json(GRAPH_PATH, graph_doc)
+    pillars_dir = idx_dir / GRAPH_PILLARS_SUBDIR
+    for p_fname, p_payload in build_graph_pillars_shards(graph_doc).items():
+        atomic_write_json(pillars_dir / p_fname, p_payload)
     cm_doc = fast_loads(cm_p.read_bytes()) if cm_p.is_file() else None
     now_iso = str(graph_doc["generated_at"])
     topo = build_graph_topology(

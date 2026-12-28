@@ -10,7 +10,9 @@ import {
 } from "react";
 import { matchesQuery } from "../../../search-matcher.ts";
 import {
+  GRAPH_PILLAR_PATHS,
   crossYearMatrixQueryOptions,
+  graphPillarQueryOptions,
   graphTopologyQueryOptions,
   hasDataModule,
   kushyaIndexQueryOptions,
@@ -1381,6 +1383,15 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
     enabled: topicSubtab === "expounders" && hasSourcesIndexFile,
   });
 
+  const hasExpoundersPillar = hasDataModule(GRAPH_PILLAR_PATHS.expounders);
+  const { data: expoundersPillarDoc, isLoading: expoundersLoading } = useQuery({
+    ...graphPillarQueryOptions("expounders"),
+    enabled:
+      topicSubtab === "expounders" &&
+      graph?.citation_expounder_graph === undefined &&
+      hasExpoundersPillar,
+  });
+
   const searchClusters = useMemo(() => {
     if (graph === null || topicSubtab !== "bridges") return [];
     const raw = graph.halacha_bridge_graph ?? [];
@@ -1740,8 +1751,12 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
 
   // Expounders
   const searchExpounders = useMemo(() => {
-    if (graph === null || topicSubtab !== "expounders") return [];
-    const raw = graph.citation_expounder_graph ?? [];
+    if (topicSubtab !== "expounders") return [];
+    const raw =
+      graph?.citation_expounder_graph ??
+      expoundersPillarDoc?.citation_expounder_graph ??
+      [];
+    if (raw.length === 0) return [];
     if (q === "") return raw;
     return raw.filter((entry) =>
       matchesQuery(
@@ -1758,7 +1773,7 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
         { domain: "topic" },
       ),
     );
-  }, [graph, topicSubtab, q]);
+  }, [expoundersPillarDoc, graph, topicSubtab, q]);
 
   const expKeyFor = useCallback(
     (entry: (typeof searchExpounders)[number]): string => {
@@ -1901,6 +1916,15 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
   }
 
   if (topicSubtab === "expounders") {
+    if (graph.citation_expounder_graph === undefined && hasExpoundersPillar && expoundersLoading) {
+      return (
+        <section data-topics-section="expounders">
+          <div className="loading-state" dir={dir}>
+            {dict.loadingCorpus}
+          </div>
+        </section>
+      );
+    }
     const isCompact = expParams.density === "compact";
     const activeFilterLabel =
       expParams.activeCat !== null
@@ -3382,18 +3406,40 @@ export const TopicsView = memo(function TopicsView(): ReactNode {
     return hints;
   }, [collectiveMotifs, dict, graph, q, topicSubtab, topics]);
 
+  const hasGraphExpoundersPillar = hasDataModule(GRAPH_PILLAR_PATHS.expounders);
+  const { data: graphExplorerExpounders } = useQuery({
+    ...graphPillarQueryOptions("expounders"),
+    enabled:
+      isGraphOpen &&
+      graph?.citation_expounder_graph === undefined &&
+      hasGraphExpoundersPillar,
+  });
+  const graphWithExpounders = useMemo(() => {
+    if (graph === null) return graphExplorerExpounders ?? null;
+    if (
+      graph.citation_expounder_graph !== undefined ||
+      graphExplorerExpounders?.citation_expounder_graph === undefined
+    ) {
+      return graph;
+    }
+    return {
+      ...graph,
+      citation_expounder_graph: graphExplorerExpounders.citation_expounder_graph,
+    };
+  }, [graph, graphExplorerExpounders]);
+
   const sciteItems = useMemo(
-    () => (isGraphOpen ? buildSciteExplorerItems(graph, q) : []),
-    [graph, isGraphOpen, q],
+    () => (isGraphOpen ? buildSciteExplorerItems(graphWithExpounders, q) : []),
+    [graphWithExpounders, isGraphOpen, q],
   );
   const genealogyRoots = useMemo(
-    () => (isGraphOpen ? buildGenealogyRoots(graph, q) : []),
-    [graph, isGraphOpen, q],
+    () => (isGraphOpen ? buildGenealogyRoots(graphWithExpounders, q) : []),
+    [graphWithExpounders, isGraphOpen, q],
   );
   const computeShortestBridges = useCallback(
     (fromMid: string, toMid: string) =>
-      findShortestBridges(fromMid, toMid, graph, tocById, topologyDoc),
-    [graph, tocById, topologyDoc],
+      findShortestBridges(fromMid, toMid, graphWithExpounders, tocById, topologyDoc),
+    [graphWithExpounders, tocById, topologyDoc],
   );
 
   const subtabs: readonly {

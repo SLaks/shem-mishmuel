@@ -1442,6 +1442,14 @@ def record_cue_rescan_feedback(
                         f"{inv_mid}:{int(inv_si)}:{surf_key}",
                         note=f"verified non_citational in cue_rescan ({run_id})",
                     )
+                    for part_w in surf_key.split():
+                        if len(part_w) >= 3:
+                            store.pin(
+                                "obligation_ledger",
+                                "waived_obligations",
+                                f"{inv_mid}:{int(inv_si)}:{part_w}",
+                                note=f"verified non_citational token in cue_rescan ({run_id})",
+                            )
             recorded += 1
         elif res in ("sefaria_match", "external_print"):
             store.record_observation(
@@ -1623,7 +1631,61 @@ def merge_cue_rescan(
                 "verdict": verd,
             }
             if not v.is_accepted:
-                counts["rejected"] += 1
+                emitted_circle = False
+                inv_m = inv_by_id.get(str(meta.get("cue_id") or ""), {})
+                doc_u = shard_docs.get(str(meta.get("maamar_id") or ""))
+                if verd == "marked_unconfirmed" and doc_u is not None and inv_m:
+                    seg_u = next(
+                        (s for s in doc_u.get("segments") or [] if int(s["seg_index"]) == int(meta["seg_index"])),
+                        None,
+                    )
+                    anc_u = meta.get("source_anchor") or {}
+                    subs_u = (seg_u.get("editorial") or {}).get("sub_segments") or [] if seg_u else []
+                    in_sub = not subs_u or any(
+                        int(sb["raw_start"]) <= int(anc_u.get("char_start") or 0)
+                        and int(anc_u.get("char_end") or 0) <= int(sb["raw_end"])
+                        for sb in subs_u
+                    )
+                    if seg_u is not None and anc_u.get("exact_text") and in_sub:
+                        disp_u = str(inv_m.get("cue_token") or meta.get("display_ref_he") or "").strip(" ,.;:?!")
+                        uid_u = f"unres-{cid}"
+                        u_role_u, _ = classify_citation_usage(
+                            len(doc_u["citations"]) + 1, seg_u, int(anc_u["char_start"]), str(anc_u["exact_text"])
+                        )
+                        doc_u["citations"].append(
+                            {
+                                "citation_id": cid,
+                                "seg_index": int(meta["seg_index"]),
+                                "source_anchor": anc_u,
+                                "category": str(inv_m.get("category") or "acharonim_chassidus"),
+                                "citation_mode": "paraphrase",
+                                "usage_role": u_role_u,
+                                "display_ref_he": disp_u,
+                                "sefaria_ref": f"External:{disp_u}",
+                                "sefaria_url": "",
+                                "canonical_excerpt_he": "",
+                                "source_text_available": False,
+                                "source_provider": "unavailable",
+                                "unresolved_source_id": uid_u,
+                                "diyuk_check": {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": False},
+                                "verification": {
+                                    "status": "unconfirmed_marked_circle",
+                                    "method": "context_free_verifier_agent",
+                                    "confidence": 0.5,
+                                    "audit_id": aid,
+                                },
+                            }
+                        )
+                        extra_meta_by_cid[cid] = {
+                            "requested_refs": [disp_u],
+                            "candidate_leads": [],
+                            "pipeline_origin": "cue_rescan_pipeline",
+                        }
+                        touched_mids.add(str(doc_u["maamar_id"]))
+                        counts["external_circle"] += 1
+                        emitted_circle = True
+                if not emitted_circle:
+                    counts["rejected"] += 1
                 continue
 
             sref = meta["candidate_sefaria_ref"]

@@ -216,6 +216,9 @@ def rebuild_indexes(
         details_dir = g_idx_dir / "graph_details"
         if not dry_run:
             atomic_write_json(GRAPH_PATH, new_graph, indent=2)
+            pillars_dir = g_idx_dir / bbmg.GRAPH_PILLARS_SUBDIR
+            for p_fname, p_payload in bbmg.build_graph_pillars_shards(new_graph).items():
+                atomic_write_json(pillars_dir / p_fname, p_payload, indent=2)
             atomic_write_json(
                 g_idx_dir / "kushya_index.json",
                 kushya_model.model_dump(mode="json", exclude_none=True),
@@ -294,6 +297,7 @@ def rebuild_indexes(
                     eps["sources_shard_pattern"] = "data/indexes/sources/{category}.json"
                 if "graph" in targets:
                     eps["beit_midrash_graph"] = "data/indexes/graph.json"
+                    eps["beit_midrash_graph_pillars"] = f"data/indexes/{bbmg.GRAPH_PILLARS_SUBDIR}/manifest.json"
                     eps["graph_topology"] = "data/indexes/graph_topology.json"
                     eps["graph_details_pattern"] = "data/indexes/graph_details/{section_id}.json"
                     eps["kushya_index"] = "data/indexes/kushya_index.json"

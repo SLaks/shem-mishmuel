@@ -39,6 +39,7 @@ from .hebrew_norm import (
     skeleton_vav_yod,
     is_valid_proclitic_prefix,
     strip_proclitic_prefix,
+    strip_proclitics,
 )
 from . import hebrew_ref_data as hrd
 
@@ -480,6 +481,7 @@ def extract_segment_obligations(
 
     obligations: list[dict[str, Any]] = []
     seen_spans: set[tuple[int, int, str]] = set()
+    disambiguated_non_auth_rt_spans: set[tuple[int, int]] = set()
 
     # 1. Layer A: rashei_tevos expansions (e.g. תקה"ז -> תיקוני הזוהר, ביע"ד -> ביערות דבש, יש"מ -> ישמח משה)
     #    and explicit syntactic quote markers (וגו', וז"ל, עכ"ל, כמ"ש)
@@ -491,9 +493,35 @@ def extract_segment_obligations(
         if not abbr or abbr in non_src or abbr in non_citational:
             continue
 
-        auth_hit = match_authority_with_folding(abbr, alias_lookup) or (
-            match_authority_with_folding(exp, alias_lookup) if exp else None
-        )
+        auth_hit = match_authority_with_folding(exp, alias_lookup) if exp else None
+        if auth_hit is None:
+            cand_abbr_hit = match_authority_with_folding(abbr, alias_lookup)
+            if cand_abbr_hit is not None:
+                cand_ent = cand_abbr_hit[0]
+                abbr_norm = re.sub(r"\s+", "", norm_search_text(abbr, expand_abbr=False))
+                matched_alias_lens = [
+                    len(al_n)
+                    for t in (cand_ent.get("canonical_he") or "", *(cand_ent.get("aliases_he") or ()))
+                    if (al_n := re.sub(r"\s+", "", norm_search_text(str(t), expand_abbr=False)))
+                    and abbr_norm.endswith(al_n)
+                ]
+                base_len = max(matched_alias_lens) if matched_alias_lens else len(abbr_norm)
+                if not exp or base_len >= 3:
+                    auth_hit = cand_abbr_hit
+                else:
+                    exp_norm = norm_search_text(exp, expand_abbr=False)
+                    ent_terms = [
+                        norm_search_text(str(t), expand_abbr=False)
+                        for t in (
+                            cand_ent.get("canonical_he") or "",
+                            *(cand_ent.get("aliases_he") or ()),
+                        )
+                        if len(norm_search_text(str(t), expand_abbr=False)) >= 3
+                    ]
+                    if any(term in exp_norm for term in ent_terms):
+                        auth_hit = cand_abbr_hit
+        if auth_hit is None and exp:
+            disambiguated_non_auth_rt_spans.add((cs, ce))
         if auth_hit is not None:
             ent, loc_in_phrase = auth_hit
             has_frame, post_loc = _has_bibliographic_frame(raw, cs, ce)
@@ -572,6 +600,8 @@ def extract_segment_obligations(
             ent, loc_in_phrase = auth_hit
             ts = raw_toks[i][0]
             te = raw_toks[i + span_len - 1][1]
+            if span_len == 1 and (ts, te) in disambiguated_non_auth_rt_spans:
+                continue
             key = (ts // 6, te // 6, str(ent["authority_id"]))
             for k in range(span_len):
                 consumed.add(i + k)
@@ -708,8 +738,18 @@ def extract_segment_obligations(
         if not has_corpus_word and gl_auth is None:
             continue
 
-        is_specific = bool(_SPECIFIC_TRACTATE_OR_BOOK_RE.search(gloss_he)) or (
-            gl_auth is not None and gl_auth.get("authority_id") not in ("zohar", "midrash")
+        is_def_gloss = gloss_he.lstrip().startswith(("כינוי", "סעודת", "לשון", "מונח", "ביטוי", "שם "))
+        has_real_tractate = False
+        for m_spec in _SPECIFIC_TRACTATE_OR_BOOK_RE.finditer(gloss_he):
+            m_norm = norm_search_text(m_spec.group(0), expand_abbr=False)
+            if is_def_gloss and matches_with_proclitics(m_norm, frozenset({"שבת"})):
+                if not re.search(r"(?:מסכת|במסכת|בגמרא|דף)\s+שבת", gloss_he):
+                    continue
+            has_real_tractate = True
+            break
+        is_specific = has_real_tractate or (
+            gl_auth is not None
+            and gl_auth.get("authority_id") not in ("zohar", "midrash", "bavli", "yerushalmi", "chazal")
         )
         # Check whether a non-specific stratum gloss (`בזוהר`) is a ubiquitous register idiom
         is_register_idiom = False
@@ -1002,8 +1042,22 @@ def _is_obligation_covered(
             if prefixes and channel in ("rt_authority", "raw_authority"):
                 cat = str(cit.get("category") or "")
                 ob_cat = str(ob.get("category") or "")
+                is_ext_prov = str(cit.get("source_provider") or "sefaria") != "sefaria"
                 matches_pref = any(sref_low.startswith(pref) for pref in prefixes)
                 if not matches_pref and not is_unres:
+                    if is_ext_prov and ob_cat and cat == ob_cat:
+                        if not aid or aid in _GENERIC_STRATUM_AUTHORITY_IDS:
+                            return "discharged_by_citation"
+                        cit_title_norm = norm_search_text(
+                            f"{cit.get('display_ref_he') or ''} {cit.get('sefaria_ref') or ''}",
+                            expand_abbr=False,
+                        )
+                        ob_title_toks = [
+                            strip_proclitics(norm_search_text(w, expand_abbr=False))
+                            for w in f"{ob.get('surface_he') or ''} {ob.get('expanded_he') or ''}".split()
+                        ]
+                        if any(len(t) >= 3 and t not in STOPWORDS_HE and t in cit_title_norm for t in ob_title_toks):
+                            return "discharged_by_citation"
                     # Named individual authors/works (e.g. `ari`, `maharal`, `ramban`) cannot be discharged by Zohar/Midrash
                     if aid and aid not in _GENERIC_STRATUM_AUTHORITY_IDS:
                         continue

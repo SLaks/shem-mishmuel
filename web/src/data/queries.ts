@@ -27,6 +27,9 @@ import type {
   BlueprintMatchesDocument,
   CollectiveMotifsDocument,
   GraphDocument,
+  GraphPillarName,
+  GraphPillarShardDoc,
+  GraphPillarsManifest,
   Maamar,
   Manifest,
   SourceCorpus,
@@ -221,6 +224,10 @@ export const queryKeys = {
   sources: ["corpus", "sources"] as const,
   themes: ["corpus", "themes"] as const,
   graph: (path: string) => ["corpus", "graph", normalizeDataPath(path)] as const,
+  graphPillarsManifest: (path = "data/indexes/graph_pillars/manifest.json") =>
+    ["corpus", "graphPillarsManifest", normalizeDataPath(path)] as const,
+  graphPillar: (pillar: GraphPillarName, path: string) =>
+    ["corpus", "graphPillar", pillar, normalizeDataPath(path)] as const,
   graphTopology: (path = "data/indexes/graph_topology.json") =>
     ["corpus", "graphTopology", normalizeDataPath(path)] as const,
   graphDetails: (sectionId: string, path: string) =>
@@ -295,6 +302,82 @@ export function fetchGraph(path: string): Promise<GraphDocument> {
     queryKey: queryKeys.graph(path),
     queryFn: () => loadData<GraphDocument>(path),
   });
+}
+
+export const GRAPH_PILLAR_PATHS: Readonly<Record<GraphPillarName, string>> = {
+  bridges: "data/indexes/graph_pillars/bridges.json",
+  meshalim: "data/indexes/graph_pillars/meshalim.json",
+  lineage: "data/indexes/graph_pillars/lineage.json",
+  expounders: "data/indexes/graph_pillars/expounders.json",
+  echoes: "data/indexes/graph_pillars/echoes.json",
+};
+
+export function graphPillarQueryOptions(
+  pillar: GraphPillarName,
+  path: string = GRAPH_PILLAR_PATHS[pillar],
+): CorpusQueryOptions<GraphPillarShardDoc, ReturnType<typeof queryKeys.graphPillar>> {
+  return queryOptions({
+    queryKey: queryKeys.graphPillar(pillar, path),
+    queryFn: () => loadData<GraphPillarShardDoc>(path),
+    gcTime: SHARD_GC_TIME_MS,
+  });
+}
+
+/**
+ * Load lightweight core graph pillars (`bridges`, `meshalim`, `lineage`, `echoes`),
+ * deferring the heavy `expounders.json` shard until `/topics/expounders` or a source popup opens.
+ */
+export async function fetchGraphCoreFromPillars(
+  manifestPath = "data/indexes/graph_pillars/manifest.json",
+): Promise<GraphDocument> {
+  const manifestDoc = await queryClient.query({
+    queryKey: queryKeys.graphPillarsManifest(manifestPath),
+    queryFn: () => loadData<GraphPillarsManifest>(manifestPath),
+  });
+  const corePillars: readonly GraphPillarName[] = ["bridges", "meshalim", "lineage", "echoes"];
+  const loaded = await Promise.all(
+    corePillars.map(async (pillar) => {
+      const ref = manifestDoc.pillars[pillar];
+      const shardPath = ref?.path ?? GRAPH_PILLAR_PATHS[pillar];
+      if (!hasDataModule(shardPath)) return null;
+      return queryClient.query({
+        queryKey: queryKeys.graphPillar(pillar, shardPath),
+        queryFn: () => loadData<GraphPillarShardDoc>(shardPath),
+        gcTime: SHARD_GC_TIME_MS,
+      });
+    }),
+  );
+  const [bridgesDoc, meshalimDoc, lineageDoc, echoesDoc] = loaded;
+  return {
+    ...(manifestDoc.schema_version !== undefined
+      ? { schema_version: manifestDoc.schema_version }
+      : {}),
+    ...(manifestDoc.generated_at !== undefined
+      ? { generated_at: manifestDoc.generated_at }
+      : {}),
+    ...(manifestDoc.stats !== undefined ? { stats: manifestDoc.stats } : {}),
+    ...(bridgesDoc?.kushya_matrix !== undefined
+      ? { kushya_matrix: bridgesDoc.kushya_matrix }
+      : {}),
+    ...(bridgesDoc?.halacha_bridge_graph !== undefined
+      ? { halacha_bridge_graph: bridgesDoc.halacha_bridge_graph }
+      : {}),
+    ...(bridgesDoc?.rare_pair_bridges !== undefined
+      ? { rare_pair_bridges: bridgesDoc.rare_pair_bridges }
+      : {}),
+    ...(bridgesDoc?.longitudinal_chains !== undefined
+      ? { longitudinal_chains: bridgesDoc.longitudinal_chains }
+      : {}),
+    ...(meshalimDoc?.mashal_index !== undefined
+      ? { mashal_index: meshalimDoc.mashal_index }
+      : {}),
+    ...(lineageDoc?.lineage_triads !== undefined
+      ? { lineage_triads: lineageDoc.lineage_triads }
+      : {}),
+    ...(echoesDoc?.beit_abba_echoes !== undefined
+      ? { beit_abba_echoes: echoesDoc.beit_abba_echoes }
+      : {}),
+  };
 }
 
 export function fetchCollectiveMotifs(

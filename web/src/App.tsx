@@ -56,6 +56,7 @@ import {
   fetchAuditShard,
   fetchCollectiveMotifs,
   fetchGraph,
+  fetchGraphCoreFromPillars,
   fetchMaamar,
   fetchManifest,
   fetchSources,
@@ -1002,12 +1003,20 @@ export function App(): ReactNode {
     const ensureGraphLoaded = (): Promise<void> => {
       if (st.graphLoaded) return Promise.resolve();
       if (st.graphPromise !== null) return st.graphPromise;
+      const pillarsPath = st.manifest?.entrypoints.beit_midrash_graph_pillars;
       const graphPath = st.manifest?.entrypoints.beit_midrash_graph;
-      if (graphPath === undefined || graphPath === "") {
+      const usePillars =
+        pillarsPath !== undefined &&
+        pillarsPath !== "" &&
+        hasDataModule(pillarsPath);
+      if (!usePillars && (graphPath === undefined || graphPath === "")) {
         st.graphLoaded = true;
         return Promise.resolve();
       }
-      st.graphPromise = fetchGraph(graphPath)
+      const loader = usePillars
+        ? fetchGraphCoreFromPillars(pillarsPath)
+        : fetchGraph(graphPath ?? "data/indexes/graph.json");
+      st.graphPromise = loader
         .then((gDoc) => {
           if (!mounted) return;
           st.graph = gDoc;

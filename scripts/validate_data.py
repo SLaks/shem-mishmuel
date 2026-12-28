@@ -976,6 +976,47 @@ def main(argv: list[str] | None = None) -> int:
     if graph_doc is not None and "graph" in schemas:
         validate_against_schema(graph_doc, schemas["graph"], schemas["graph"], "graph", errs)
 
+    gp_rel = manifest.get("entrypoints", {}).get("beit_midrash_graph_pillars")
+    gp_manifest_path = (ROOT / gp_rel) if gp_rel else (DATA_DIR / "indexes" / "graph_pillars" / "manifest.json")
+    if gp_rel and not gp_manifest_path.exists():
+        errs.add("manifest.entrypoints", f"Missing beit_midrash_graph_pillars file: {gp_manifest_path}")
+    elif gp_manifest_path.exists():
+        gp_manifest = load_json(gp_manifest_path)
+        pillars_map = gp_manifest.get("pillars")
+        if not isinstance(pillars_map, dict):
+            errs.add("graph_pillars", "manifest.json missing pillars object")
+        else:
+            req_pillar_keys: dict[str, tuple[str, ...]] = {
+                "bridges": ("halacha_bridge_graph", "rare_pair_bridges"),
+                "meshalim": ("mashal_index",),
+                "lineage": ("lineage_triads",),
+                "expounders": ("citation_expounder_graph",),
+                "echoes": ("beit_abba_echoes",),
+            }
+            for req_p, payload_keys in req_pillar_keys.items():
+                p_ent = pillars_map.get(req_p)
+                if not isinstance(p_ent, dict) or not p_ent.get("path"):
+                    errs.add("graph_pillars", f"manifest.json missing pillar '{req_p}'")
+                    continue
+                p_file = ROOT / str(p_ent["path"])
+                if not p_file.exists():
+                    errs.add("graph_pillars", f"Missing graph pillar shard: {p_file}")
+                else:
+                    p_doc = load_json(p_file)
+                    if p_doc.get("pillar") != req_p:
+                        errs.add("graph_pillars", f"{p_file.name} pillar={p_doc.get('pillar')!r} != {req_p!r}")
+                    total_items = 0
+                    for pk in payload_keys:
+                        if not isinstance(p_doc.get(pk), list):
+                            errs.add("graph_pillars", f"{p_file.name} missing list key '{pk}'")
+                        else:
+                            total_items += len(p_doc[pk])
+                    if isinstance(p_ent.get("count"), int) and int(p_ent["count"]) != total_items:
+                        errs.add(
+                            "graph_pillars",
+                            f"{p_file.name} count mismatch: manifest={p_ent['count']} != actual={total_items}",
+                        )
+
     collective_motifs_doc: dict[str, Any] | None = None
     cm_rel = manifest.get("entrypoints", {}).get("collective_motifs")
     if cm_rel:

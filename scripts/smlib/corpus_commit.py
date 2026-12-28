@@ -2652,6 +2652,8 @@ def rebuild_and_commit_corpus_indexes(
             eps["beit_midrash_graph"] = "data/indexes/graph.json"
     elif graph_path.exists():
         eps["beit_midrash_graph"] = "data/indexes/graph.json"
+        if (d_dir / "indexes" / "graph_pillars" / "manifest.json").exists():
+            eps["beit_midrash_graph_pillars"] = "data/indexes/graph_pillars/manifest.json"
 
     eff_graph_doc: Mapping[str, Any] | None = graph_doc
     if eff_graph_doc is None and graph_path.exists():
@@ -2700,6 +2702,17 @@ def rebuild_and_commit_corpus_indexes(
         )
         if not any(wp == graph_path for wp, _ in index_writes):
             index_writes.append((graph_path, eff_graph_doc))
+
+    if isinstance(eff_graph_doc, Mapping) and (
+        any(wp == graph_path for wp, _ in index_writes)
+        or not (d_dir / "indexes" / "graph_pillars" / "manifest.json").exists()
+    ):
+        import build_beit_midrash_graph as _bbmg_pil
+
+        pillars_dir = d_dir / "indexes" / _bbmg_pil.GRAPH_PILLARS_SUBDIR
+        for p_fname, p_payload in _bbmg_pil.build_graph_pillars_shards(eff_graph_doc).items():
+            index_writes.append((pillars_dir / p_fname, p_payload))
+        eps["beit_midrash_graph_pillars"] = f"data/indexes/{_bbmg_pil.GRAPH_PILLARS_SUBDIR}/manifest.json"
 
     kushya_index_path = d_dir / "indexes" / "kushya_index.json"
     concordance_path = d_dir / "indexes" / "concordance_terms.json"

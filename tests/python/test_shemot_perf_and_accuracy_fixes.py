@@ -310,6 +310,139 @@ class TestNote93AccuracyReliabilitySpeedFixes(unittest.TestCase):
         self.assertGreaterEqual(len(clause2), len(tok2))
         self.assertIn("דקול ודיבור צריכין להיות ביחד", clause2)
 
+    def test_close_citation_spans_trims_trailing_unmatched_open_paren_after_balanced_pair(self) -> None:
+        from smlib import citation_matcher as cm
+
+        raw = "(ישעיהו מ׳:כ״ו) המוציא במספר צבאם לכולם בשם יקראו וכתוב אחד אומר (תהילים קמז) מונה מספר לכוכבים"
+        cs = 0
+        ce = raw.index(" קמז")
+        cits = [
+            {
+                "citation_id": "cit-trailing-paren",
+                "seg_index": 4,
+                "sefaria_ref": "Shemot Rabbah 1:3",
+                "canonical_excerpt_he": "המוציא במספר צבאם לכולם בשם יקראו וכתוב אחד אומר",
+                "source_text_available": True,
+                "source_anchor": {"char_start": cs, "char_end": ce, "exact_text": raw[cs:ce]},
+            }
+        ]
+        cm.close_citation_spans(raw, cits, seg_index=4)
+        exact = cits[0]["source_anchor"]["exact_text"]
+        self.assertEqual(exact.count("("), exact.count(")"))
+        self.assertIn("המוציא במספר צבאם", exact)
+
+        # Also verify trimming when the unmatched `(` has no close within 24 chars
+        raw_far = (
+            "(ישעיהו מ׳:כ״ו) המוציא במספר צבאם לכולם בשם יקראו וכתוב אחד אומר (תהילים פרק קמז פסוק ד ועוד הרבה מילים)"
+        )
+        ce_far = raw_far.index(" פרק")
+        cits_far = [
+            {
+                "citation_id": "cit-trailing-paren-far",
+                "seg_index": 4,
+                "sefaria_ref": "Shemot Rabbah 1:3",
+                "canonical_excerpt_he": "המוציא במספר צבאם לכולם בשם יקראו וכתוב אחד אומר",
+                "source_text_available": True,
+                "source_anchor": {"char_start": 0, "char_end": ce_far, "exact_text": raw_far[:ce_far]},
+            }
+        ]
+        cm.close_citation_spans(raw_far, cits_far, seg_index=4)
+        exact_far = cits_far[0]["source_anchor"]["exact_text"]
+        self.assertEqual(exact_far.count("("), exact_far.count(")"))
+        self.assertNotIn("(תהילים", exact_far)
+
+    def test_obligation_ledger_rt_disambiguation_and_external_provider_discharge(self) -> None:
+        import sqlite3
+        from smlib import obligation_ledger as ol
+        from smlib.adaptive_learning import AdaptiveLearningStore
+
+        alias_lookup = {
+            'ר"י': {
+                "authority_id": "rabbeinu_yonah",
+                "canonical_he": "רבינו יונה",
+                "aliases_he": ["רבינו יונה", 'ר"י'],
+                "category": "rishonim",
+                "sefaria_book_prefixes": ["Sha'arei Teshuvah%"],
+            },
+            'הזוה"ק': {
+                "authority_id": "zohar",
+                "canonical_he": "זוהר הקדוש",
+                "aliases_he": ["זוהר", 'הזוה"ק'],
+                "category": "zohar_kabbalah",
+                "sefaria_book_prefixes": ["Zohar%"],
+            },
+        }
+        store = AdaptiveLearningStore(Path("_unused_learning.json"), {"schema_version": "1.0.0", "pipelines": {}})
+        con = sqlite3.connect(":memory:")
+        try:
+            seg = {
+                "seg_index": 1,
+                "source_raw": 'ור"י אמר דאין זה כן',
+                "rashei_tevos": [{"abbr": 'ור"י', "expanded_he": "ורבי יהושע", "char_start": 0, "char_end": 4}],
+                "glosses_he": [
+                    {
+                        "phrase_he": "רעוא דרעוין",
+                        "gloss_he": "כינוי בזוהר לעת רצון בסעודה שלישית בשבת",
+                        "char_start": 0,
+                        "char_end": 5,
+                    }
+                ],
+            }
+            obs = ol.extract_segment_obligations(seg, alias_lookup=alias_lookup, store=store, sqlite_cur=con.cursor())
+            self.assertFalse(any(o["authority_id"] == "rabbeinu_yonah" for o in obs))
+            self.assertFalse(any(o["channel"] == "gloss_source_ref" and o["tier"] == "tier1" for o in obs))
+
+            ob_zohar = {
+                "char_start": 10,
+                "char_end": 16,
+                "surface_he": 'הזוה"ק',
+                "expanded_he": "הזוהר הקדוש",
+                "channel": "rt_authority",
+                "authority_id": "zohar",
+                "category": "zohar_kabbalah",
+                "sefaria_book_prefixes": ["Zohar%"],
+            }
+            ext_cit = {
+                "citation_id": "cit-cue-1",
+                "category": "zohar_kabbalah",
+                "sefaria_ref": "Otzaria:פירוש מאמר הזוהר",
+                "source_provider": "otzaria",
+                "source_text_available": True,
+                "source_anchor": {"char_start": 10, "char_end": 28, "exact_text": 'הזוה"ק ריש פרשה'},
+            }
+            cov = ol._is_obligation_covered(ob_zohar, [ext_cit], [], set(), seg_raw='0123456789הזוה"ק ריש פרשה זו')
+            self.assertEqual(cov, "discharged_by_citation")
+        finally:
+            con.close()
+
+    def test_build_graph_pillars_shards_emits_all_five_pillars_and_manifest(self) -> None:
+        import build_beit_midrash_graph as bbmg
+
+        gdoc = {
+            "schema_version": "1.0.0",
+            "generated_at": "2026-12-28T00:00:00Z",
+            "stats": {"maamarim_indexed": 2},
+            "kushya_matrix": [{"k": 1}],
+            "halacha_bridge_graph": [{"h": 1}],
+            "rare_pair_bridges": [{"r": 1}],
+            "longitudinal_chains": [{"l": 1}],
+            "mashal_index": [{"m": 1}],
+            "lineage_triads": [{"t": 1}],
+            "citation_expounder_graph": [{"e": 1}],
+            "beit_abba_echoes": [{"b": 1}],
+        }
+        shards = bbmg.build_graph_pillars_shards(gdoc)
+        self.assertEqual(
+            set(shards.keys()),
+            {"manifest.json", "bridges.json", "meshalim.json", "lineage.json", "expounders.json", "echoes.json"},
+        )
+        self.assertEqual(shards["expounders.json"]["pillar"], "expounders")
+        self.assertEqual(shards["expounders.json"]["citation_expounder_graph"], [{"e": 1}])
+        self.assertEqual(
+            shards["manifest.json"]["pillars"]["expounders"]["path"],
+            "data/indexes/graph_pillars/expounders.json",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

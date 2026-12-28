@@ -9,7 +9,12 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
-import { hasDataModule, maamarQueryOptions } from "../../data/queries.ts";
+import {
+  GRAPH_PILLAR_PATHS,
+  graphPillarQueryOptions,
+  hasDataModule,
+  maamarQueryOptions,
+} from "../../data/queries.ts";
 import { useLazySourceLocus } from "../../data/useLazySourceLocus.ts";
 import {
   formatHebrewYearDisplay,
@@ -303,15 +308,27 @@ export const EntitySnippetPopup = memo(function EntitySnippetPopup({
     [compiledTopology, currentMaamarId, isMaamar, targetMaamarId],
   );
 
+  const hasExpoundersPillar = hasDataModule(GRAPH_PILLAR_PATHS.expounders);
+  const { data: expoundersPillarDoc } = useQuery({
+    ...graphPillarQueryOptions("expounders"),
+    enabled:
+      item.nodeKind === "CanonicalSource" &&
+      Boolean(item.sefariaRef) &&
+      graphDoc?.citation_expounder_graph === undefined &&
+      hasExpoundersPillar,
+  });
+
   const expounderAngles = useMemo(() => {
-    if (item.nodeKind !== "CanonicalSource" || graphDoc === null || !item.sefariaRef) {
+    if (item.nodeKind !== "CanonicalSource" || !item.sefariaRef) {
       return [];
     }
-    const found = (graphDoc.citation_expounder_graph ?? []).find(
-      (e) => e.base_ref === item.sefariaRef,
-    );
+    const list =
+      graphDoc?.citation_expounder_graph ??
+      expoundersPillarDoc?.citation_expounder_graph ??
+      [];
+    const found = list.find((e) => e.base_ref === item.sefariaRef);
     return found?.angles.slice(0, 3) ?? [];
-  }, [graphDoc, item.nodeKind, item.sefariaRef]);
+  }, [expoundersPillarDoc, graphDoc, item.nodeKind, item.sefariaRef]);
 
   const targetFragmentHe = useMemo(() => {
     if (!isMaamar || targetMaamar === undefined) return undefined;

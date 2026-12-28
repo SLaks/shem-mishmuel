@@ -2,7 +2,9 @@ import { useQuery } from "@tanstack/react-query";
 import { memo, useMemo, type ReactNode } from "react";
 import {
   collectiveMotifsQueryOptions,
+  GRAPH_PILLAR_PATHS,
   graphDetailsQueryOptions,
+  graphPillarQueryOptions,
   graphTopologyQueryOptions,
   hasDataModule,
   maamarQueryOptions,
@@ -95,7 +97,31 @@ export const GraphNodeView = memo(function GraphNodeView({
     enabled: hasSectionGraph,
   });
 
-  const effectiveGraph = graph ?? sectionGraphDoc ?? null;
+  const needsExpoundersPillar =
+    nodeId.startsWith("angle:") ||
+    nodeId.startsWith("src:") ||
+    nodeId.startsWith("source:");
+  const hasExpoundersPillar = hasDataModule(GRAPH_PILLAR_PATHS.expounders);
+  const { data: expoundersPillarDoc, isLoading: expoundersLoading } = useQuery({
+    ...graphPillarQueryOptions("expounders"),
+    enabled:
+      needsExpoundersPillar &&
+      graph?.citation_expounder_graph === undefined &&
+      hasExpoundersPillar,
+  });
+
+  const effectiveGraph = useMemo(() => {
+    const base = graph ?? sectionGraphDoc ?? expoundersPillarDoc ?? null;
+    if (base === null) return null;
+    const expList =
+      base.citation_expounder_graph ??
+      expoundersPillarDoc?.citation_expounder_graph ??
+      sectionGraphDoc?.citation_expounder_graph;
+    if (expList === undefined || expList === base.citation_expounder_graph) {
+      return base;
+    }
+    return { ...base, citation_expounder_graph: expList };
+  }, [expoundersPillarDoc, graph, sectionGraphDoc]);
   const effectiveMotifs = collectiveMotifs ?? fetchedMotifs ?? null;
 
   const detail = useMemo(() => {
@@ -130,7 +156,9 @@ export const GraphNodeView = memo(function GraphNodeView({
       ? (actions.buildMaamarUrl?.(fromMaamarId) ?? `/maamar/${fromMaamarId}`)
       : null;
 
-  const isLoading = hasTopology && topoLoading && !detail.found;
+  const isLoading =
+    ((hasTopology && topoLoading) || (needsExpoundersPillar && hasExpoundersPillar && expoundersLoading)) &&
+    !detail.found;
   const isNotFound = !isLoading && (nodeId.trim() === "" || !detail.found);
 
   const hasSummary =

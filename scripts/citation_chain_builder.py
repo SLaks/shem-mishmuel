@@ -1483,7 +1483,7 @@ def repair_wrong_witness_citations(
     all_doc_cits = list(doc.get("citations") or [])
     for cit in all_doc_cits:
         cid = cit.get("citation_id", "")
-        if cid.startswith("cit-vag-") or cit.get("source_provider", "sefaria") != "sefaria":
+        if cid.startswith(("cit-vag-", "cit-cue-")) or cit.get("source_provider", "sefaria") != "sefaria":
             continue
         if cit.get("citation_mode") == "explicit_locus":
             continue

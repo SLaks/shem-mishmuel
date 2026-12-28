@@ -99,6 +99,7 @@ export interface ManifestEntrypoints {
   readonly audits_global?: string;
   readonly unresolved_sources: string;
   readonly beit_midrash_graph?: string;
+  readonly beit_midrash_graph_pillars?: string;
   readonly collective_motifs?: string;
   readonly graph_topology?: string;
   readonly graph_details_pattern?: string;
@@ -1091,6 +1092,24 @@ export interface GraphDocument {
   readonly beit_abba_echoes?: readonly BeitAbbaEchoItem[];
   readonly citation_expounder_graph?: readonly CitationExpounderGraphItem[];
   readonly longitudinal_chains?: readonly LongitudinalEvolutionChain[];
+}
+
+export type GraphPillarName = "bridges" | "meshalim" | "lineage" | "expounders" | "echoes";
+
+export interface GraphPillarShardRef {
+  readonly path: string;
+  readonly count: number;
+}
+
+export interface GraphPillarsManifest {
+  readonly schema_version?: string;
+  readonly generated_at?: string;
+  readonly stats?: GraphStats;
+  readonly pillars: Readonly<Partial<Record<GraphPillarName, GraphPillarShardRef>>>;
+}
+
+export interface GraphPillarShardDoc extends GraphDocument {
+  readonly pillar: GraphPillarName;
 }
 
 export interface GraphTrailStop {

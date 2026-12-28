@@ -1587,8 +1587,19 @@ def close_citation_spans(
             #    inside the same sub_segment; otherwise pick the witness-aligned side.
             span_slice = raw[new_cs:new_ce]
             for open_ch, close_ch in (("[", "]"), ("(", ")")):
-                if close_ch in span_slice and open_ch not in span_slice:
-                    c_pos = span_slice.find(close_ch)
+                # Stack-based scan locates the true unmatched delimiter even when earlier balanced pairs exist.
+                open_stack: list[int] = []
+                unmatched_close_pos = -1
+                for idx_ch, ch_s in enumerate(span_slice):
+                    if ch_s == open_ch:
+                        open_stack.append(idx_ch)
+                    elif ch_s == close_ch:
+                        if open_stack:
+                            open_stack.pop()
+                        elif unmatched_close_pos == -1:
+                            unmatched_close_pos = idx_ch
+                if unmatched_close_pos >= 0:
+                    c_pos = unmatched_close_pos
                     cand_right_cs = min(new_ce, new_cs + c_pos + 1)
                     while cand_right_cs < new_ce and raw[cand_right_cs] in " ,.;:?!":
                         cand_right_cs += 1
@@ -1612,7 +1623,7 @@ def close_citation_spans(
                     elif left_frag:
                         new_ce = new_cs + c_pos
                     span_slice = raw[new_cs:new_ce]
-                elif open_ch in span_slice and close_ch not in span_slice:
+                elif open_stack:
                     look_ahead = raw[new_ce : min(len(raw), new_ce + 24)]
                     close_rel = look_ahead.find(close_ch)
                     cand_ce = new_ce + close_rel + 1
@@ -1624,7 +1635,7 @@ def close_citation_spans(
                     ):
                         new_ce = cand_ce
                     else:
-                        o_pos = span_slice.find(open_ch)
+                        o_pos = open_stack[-1]
                         left_frag = span_slice[:o_pos].strip(" ,.;:?!")
                         cand_right_cs = min(new_ce, new_cs + o_pos + 1)
                         while cand_right_cs < new_ce and raw[cand_right_cs] in " ,.;:?!":
