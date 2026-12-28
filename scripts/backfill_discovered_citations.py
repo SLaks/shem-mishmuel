@@ -419,10 +419,21 @@ def backfill_shard_citations(
     )
     mem_cids = set(mem_res.get("canonicalized_cids") or [])
     ch_mem = int(mem_res["canonicalized"]) > 0
+    ch_backfill = (
+        ccb.backfill_known_distinctive_citations(
+            doc,
+            sqlite_cur,
+            audits_by_id=audits_by_id,
+            lic_resolver=lic_resolver,
+            memory_doc=memory_doc,
+        )
+        if memory_doc is not None
+        else False
+    )
     post_upgrade_refs = {
         str(c.get("citation_id") or ""): str(c.get("sefaria_ref") or "").strip() for c in doc.get("citations") or []
     }
-    if finalize_unchanged or ch_bridge or ch_mem or re_score:
+    if finalize_unchanged or ch_bridge or ch_mem or ch_backfill or re_score:
         fin_res = sf.finalize_shard(
             doc,
             sqlite_cur=sqlite_cur,
@@ -432,7 +443,7 @@ def backfill_shard_citations(
             ctx=ctx,
             close_spans=close_spans,
             create_editorial_if_missing=False,
-            re_score=bool(ch_bridge or ch_mem or re_score),
+            re_score=bool(ch_bridge or ch_mem or ch_backfill or re_score),
         )
     else:
         fin_res = {"changed": False, "chains_changed": False, "rescored": False, "highlighted": 0}
@@ -581,7 +592,7 @@ def backfill_shard_citations(
             pass
 
     return {
-        "changed": bool(ch_bridge or ch_mem or fin_res["changed"]),
+        "changed": bool(ch_bridge or ch_mem or ch_backfill or fin_res["changed"]),
         "upgraded": upgraded,
         "archived_expounders": archived_expounders,
         "bridges_recorded": bridges_recorded,
@@ -664,6 +675,7 @@ def main(argv: list[str] | None = None) -> int:
                 ctx=ctx,
                 memory_doc=memory_doc,
                 dry_run=bool(args.dry_run),
+                finalize_unchanged=not bool(args.all_shards),
             )
             totals["upgraded"] += int(res["upgraded"])
             totals["archived_expounders"] += int(res["archived_expounders"])
