@@ -703,6 +703,67 @@ class TestNote93AccuracyReliabilitySpeedFixes(unittest.TestCase):
         self.assertTrue(changed)
         self.assertEqual(cits[0]["source_anchor"]["exact_text"], 'וביפ"ת שם')
 
+    def test_audit_importable_unresolved_respects_all_non_oral_checked_on_exact_locus(self) -> None:
+        import sqlite3
+        import tempfile
+
+        import external_source_resolver as esr
+
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            unres_p = td_p / "unresolved_sources.json"
+            unres_p.write_text(
+                json.dumps(
+                    {
+                        "schema_version": "1.0.0",
+                        "entries": [
+                            {
+                                "unresolved_id": "unres-cit-1",
+                                "citation_id": "cit-1",
+                                "checked_providers": [{"provider": "sefaria", "status": "no_confident_match"}],
+                            }
+                        ],
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+            con = sqlite3.connect(":memory:")
+            try:
+                con.execute("CREATE TABLE segments (sefaria_ref TEXT PRIMARY KEY, he_text TEXT, category TEXT)")
+                con.execute("INSERT INTO segments VALUES ('Shemot Rabbah 1:1', 'טקסט', 'midrash_aggadah')")
+                docs = {
+                    "shemos-test": {
+                        "maamar_id": "shemos-test",
+                        "segments": [{"seg_index": 1, "source_raw": "שמות רבה א׳:א׳"}],
+                        "citations": [
+                            {
+                                "citation_id": "cit-1",
+                                "seg_index": 1,
+                                "display_ref_he": "שמות רבה",
+                                "sefaria_ref": "External:שמות רבה",
+                                "requested_refs": ["Shemot Rabbah 1:1"],
+                                "source_text_available": False,
+                                "source_provider": "unavailable",
+                                "unresolved_source_id": "unres-cit-1",
+                                "source_anchor": {"char_start": 0, "char_end": 8, "exact_text": "שמות רבה"},
+                                "verification": {"status": "unconfirmed_marked_circle"},
+                            }
+                        ],
+                    }
+                }
+                rep = esr.audit_importable_unresolved_works(
+                    docs,
+                    sqlite_conn=con,
+                    run_dir=td_p,
+                    unresolved_path=unres_p,
+                    out_path=td_p / "audit.json",
+                )
+                self.assertEqual(rep["buckets"]["already_in_sqlite_needs_recheck"], [])
+                self.assertEqual([w["work_title_he"] for w in rep["buckets"]["checked_no_exact_match"]], ["שמות רבה"])
+            finally:
+                con.close()
+
 
 if __name__ == "__main__":
     unittest.main()

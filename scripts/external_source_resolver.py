@@ -3611,9 +3611,19 @@ def run_apply(
                         }
                     ch.annotate_citation(cit, segs_by_idx.get(cit["seg_index"]), maamar_id=mid)
                     changed_mids.add(mid)
+                    eff_checked = list(checked_by_cid.get(cid) or [])
+                    if not any(cp.get("status") == "no_confident_match" for cp in eff_checked):
+                        eff_checked.append(
+                            {
+                                "provider": "sefaria",
+                                "query": str(cit.get("display_ref_he") or sref or "").strip(),
+                                "status": "no_confident_match",
+                                "detail": "Checked local sefaria.sqlite, external_segments, and dense matcher (Step 6C --apply).",
+                            }
+                        )
                     extra_meta_by_cid[cid] = {
                         "requested_refs": req_refs or ([sref] if sref else []),
-                        "checked_providers": checked_by_cid.get(cid),
+                        "checked_providers": eff_checked,
                         "candidate_leads": res.get("candidate_leads") or [],
                     }
     finally:
@@ -3627,6 +3637,26 @@ def run_apply(
             continue
         if slr.enrich_shard_licenses(doc, lic_resolver):
             changed_mids.add(mid)
+
+    # Score newly promoted citations and enforce status-lattice invariants before commit
+    if promoted and DB_PATH.exists():
+        from smlib.citation_scorer import CitationCorpusContext
+        import shard_finalizer as sf
+
+        promoted_mids = sorted({str(p["maamar_id"]) for p in promoted if p.get("maamar_id")})
+        needed_refs = {
+            str(c.get("sefaria_ref") or "").strip()
+            for m_id in promoted_mids
+            for c in (shard_docs[m_id].get("citations") or [])
+            if str(c.get("sefaria_ref") or "").strip() and not _REG_ESR.is_external_ref(str(c.get("sefaria_ref") or ""))
+        }
+        score_ctx = CitationCorpusContext.from_sqlite(DB_PATH, needed_refs=needed_refs)
+        with open_sqlite(DB_PATH, readonly=True) as sc_con:
+            for m_id in promoted_mids:
+                sf.score_and_enforce_status_lattice(
+                    shard_docs[m_id], score_ctx, sqlite_conn=sc_con, audits_by_id=audits_by_id
+                )
+                changed_mids.add(m_id)
 
     changed_shard_writes = [
         (SHARDS_DIR / shard_docs[mid]["section_id"] / f"{mid}.json", shard_docs[mid]) for mid in sorted(changed_mids)
@@ -3959,9 +3989,7 @@ def audit_importable_unresolved_works(
         all_non_oral_checked = grp["non_oral_count"] > 0 and grp["already_searched_count"] >= grp["non_oral_count"]
         if grp["oral_count"] == grp["citation_count"]:
             bucket = "oral_or_family_tradition"
-        elif exact_locus_in_sqlite:
-            bucket = "already_in_sqlite_needs_recheck"
-        elif (book_in_sqlite_segments and not cand_srefs) or book_in_ext_segments:
+        elif exact_locus_in_sqlite or (book_in_sqlite_segments and not cand_srefs) or book_in_ext_segments:
             bucket = "checked_no_exact_match" if all_non_oral_checked else "already_in_sqlite_needs_recheck"
         elif book_in_sqlite_segments and cand_srefs and not exact_locus_in_sqlite:
             bucket = "partial_work_missing_loci"
