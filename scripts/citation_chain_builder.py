@@ -4490,11 +4490,31 @@ def unify_intra_maamar_unresolved(doc: JsonObject, lic_resolver: Any) -> bool:
     changed = False
     for c in cits:
         sref = str(c.get("sefaria_ref") or "").strip()
+        # Never overwrite already-resolved citations (including Otzaria/Wikisource/Dicta with live text)
+        if c.get("source_text_available") is True and not sref.startswith("External:"):
+            continue
         if c.get("source_text_available", True) and not reg.is_external_ref(sref):
             continue
         disp = str(c.get("display_ref_he") or "").split(",")[0].strip()
         ex_key = " ".join(czm.norm_cons(str((c.get("source_anchor") or {}).get("exact_text") or "")).split()[:4])
-        donor = resolved_by_norm_key.get(f"text:{ex_key}") or resolved_by_norm_key.get(f"work:{disp}")
+        c_cat = str(c.get("category") or "")
+        c_si = int(c.get("seg_index") or 0)
+        c_anc = c.get("source_anchor") or {}
+        c_cs, c_ce = int(c_anc.get("char_start") or 0), int(c_anc.get("char_end") or 0)
+        donor = None
+        for cand_donor in (resolved_by_norm_key.get(f"work:{disp}"), resolved_by_norm_key.get(f"text:{ex_key}")):
+            if cand_donor is None or cand_donor is c:
+                continue
+            d_cat = str(cand_donor.get("category") or "")
+            if c_cat and d_cat and c_cat != d_cat:
+                continue
+            d_si = int(cand_donor.get("seg_index") or 0)
+            d_anc = cand_donor.get("source_anchor") or {}
+            d_cs, d_ce = int(d_anc.get("char_start") or 0), int(d_anc.get("char_end") or 0)
+            if d_si == c_si and max(c_cs, d_cs) < min(c_ce, d_ce):
+                continue
+            donor = cand_donor
+            break
         if donor is None:
             continue
         for k in ("sefaria_ref", "sefaria_url", "display_ref_he", "category", "canonical_excerpt_he"):

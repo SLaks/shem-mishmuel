@@ -588,6 +588,50 @@ class TestNote93AccuracyReliabilitySpeedFixes(unittest.TestCase):
         finally:
             con.close()
 
+    def test_unify_intra_maamar_unresolved_never_overwrites_otzaria_or_cross_category_commentary(self) -> None:
+        import citation_chain_builder as ccb
+
+        doc = {
+            "maamar_id": "shemos-test",
+            "segments": [{"seg_index": 1, "source_raw": 'בבעה"ט בני ישראל הבאים מצרימה ס"ת מילה'}],
+            "citations": [
+                {
+                    "citation_id": "cit-verse",
+                    "seg_index": 1,
+                    "source_anchor": {"char_start": 7, "char_end": 29, "exact_text": "בני ישראל הבאים מצרימה"},
+                    "category": "tanach",
+                    "display_ref_he": "שמות א׳:א׳",
+                    "sefaria_ref": "Exodus 1:1",
+                    "source_text_available": True,
+                    "source_provider": "sefaria",
+                },
+                {
+                    "citation_id": "cit-otz",
+                    "seg_index": 1,
+                    "source_anchor": {"char_start": 7, "char_end": 38, "exact_text": 'בני ישראל הבאים מצרימה ס"ת מילה'},
+                    "category": "rishonim",
+                    "display_ref_he": "בעל הטורים על שמות",
+                    "sefaria_ref": "Otzaria:שמות - בעל הטורים (קטע א׳)",
+                    "source_text_available": True,
+                    "source_provider": "otzaria",
+                },
+                {
+                    "citation_id": "cit-ext-rashi",
+                    "seg_index": 2,
+                    "source_anchor": {"char_start": 7, "char_end": 29, "exact_text": "בני ישראל הבאים מצרימה"},
+                    "category": "rishonim",
+                    "display_ref_he": "רש״י על שמות",
+                    "sefaria_ref": "External:רש״י על שמות",
+                    "source_text_available": False,
+                    "source_provider": "unavailable",
+                },
+            ],
+        }
+        changed = ccb.unify_intra_maamar_unresolved(doc, lic_resolver=None)
+        self.assertFalse(changed)
+        self.assertEqual(doc["citations"][1]["sefaria_ref"], "Otzaria:שמות - בעל הטורים (קטע א׳)")
+        self.assertEqual(doc["citations"][2]["sefaria_ref"], "External:רש״י על שמות")
+
 
 if __name__ == "__main__":
     unittest.main()
