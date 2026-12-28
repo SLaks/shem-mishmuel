@@ -554,6 +554,14 @@ COMMENTATOR_PREFIXES_HE: dict[str, str] = {
     "Chiddushei HaRa'ah": 'חידושי הרא"ה',
     "Chiddushei HaRaah": 'חידושי הרא"ה',
     "Chiddushei HaRitva": 'חידושי הריטב"א',
+    "Rosh": 'רא"ש',
+    "Minchat Ani": "מנחת עני",
+    "Minchat Shai": "מנחת שי",
+    "Minei Targuma": "מיני תרגומא",
+    "Rav Hirsch": 'רש"ר הירש',
+    "Tiferet Yehonatan": "תפארת יהונתן",
+    "Tzafnat Pa'neach": "צפנת פענח",
+    "Yeriot Shlomo": "יריעות שלמה",
 }
 
 SHEM_MISHMUEL_NODES_HE: dict[str, str] = {
@@ -862,6 +870,14 @@ CANONICAL_PREFIX_HE: dict[str, str] = {
     "Ohel Ya'akov on Torah": "אהל יעקב על התורה",
     "Birkat Asher on Torah": "ברכת אשר על התורה",
     "Ralbag Beur HaMilot on Torah": 'רלב"ג ביאור המלות על התורה',
+    "Rosh on Torah": 'רא"ש על התורה',
+    "Minchat Ani on Torah": "מנחת עני על התורה",
+    "Minchat Shai on Torah": "מנחת שי על התורה",
+    "Minei Targuma on Torah": "מיני תרגומא על התורה",
+    "Rav Hirsch on Torah": 'רש"ר הירש על התורה',
+    "Tiferet Yehonatan on Torah": "תפארת יהונתן על התורה",
+    "Tzafnat Pa'neach on Torah": "צפנת פענח על התורה",
+    "Yeriot Shlomo on Torah": "יריעות שלמה על התורה",
     "Mechokekei Yehudah; Yahel Ohr": "מחוקקי יהודה, יהל אור",
     "Mechokekei Yehudah; Karnei Ohr": "מחוקקי יהודה, קרני אור",
     # Maharal
