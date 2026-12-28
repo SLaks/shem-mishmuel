@@ -20,6 +20,7 @@ from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from functools import lru_cache
 import hashlib
 import math
 from pathlib import Path
@@ -905,7 +906,8 @@ def _now_iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
-def _tokenize_he_stems(text: str) -> list[str]:
+@lru_cache(maxsize=8192)
+def _tokenize_he_stems_cached(text: str) -> tuple[str, ...]:
     clean = norm_quotes(strip_diacritics(text or ""))
     out: list[str] = []
     for m in _WORD_RE.finditer(clean):
@@ -913,7 +915,26 @@ def _tokenize_he_stems(text: str) -> list[str]:
         if len(tok) >= 2 and tok not in STOPWORDS_HE:
             stems = extract_conceptual_stems(tok)
             out.append(next(iter(stems)) if stems else tok)
-    return out
+    return tuple(out)
+
+
+def _tokenize_he_stems(text: str) -> list[str]:
+    return list(_tokenize_he_stems_cached(text or ""))
+
+
+@lru_cache(maxsize=256)
+def _quote_sets_cached(cited_excerpts_key: tuple[str, ...]) -> tuple[frozenset[str], frozenset[tuple[str, str, str]]]:
+    quote_stems: set[str] = set()
+    quote_trigrams: set[tuple[str, str, str]] = set()
+    for ex in cited_excerpts_key:
+        if not ex:
+            continue
+        q_toks = _tokenize_he_stems_cached(ex)
+        if len(q_toks) >= 3:
+            for idx in range(len(q_toks) - 2):
+                quote_trigrams.add((q_toks[idx], q_toks[idx + 1], q_toks[idx + 2]))
+        quote_stems.update(q_toks)
+    return frozenset(quote_stems), frozenset(quote_trigrams)
 
 
 def extract_quote_masked_residual_stems(
@@ -921,18 +942,9 @@ def extract_quote_masked_residual_stems(
     cited_excerpts: Sequence[str],
 ) -> tuple[str, ...]:
     """Strip stems belonging to verbatim cited verses/Chazal quotes so scoring measures interpretive chiddush."""
-    quote_stems: set[str] = set()
-    quote_trigrams: set[tuple[str, str, str]] = set()
-    for ex in cited_excerpts:
-        if not ex:
-            continue
-        q_toks = _tokenize_he_stems(ex)
-        if len(q_toks) >= 3:
-            for idx in range(len(q_toks) - 2):
-                quote_trigrams.add((q_toks[idx], q_toks[idx + 1], q_toks[idx + 2]))
-        quote_stems.update(q_toks)
+    quote_stems, quote_trigrams = _quote_sets_cached(tuple(cited_excerpts))
 
-    raw_toks = _tokenize_he_stems(text_he)
+    raw_toks = _tokenize_he_stems_cached(text_he or "")
     if not raw_toks:
         return ()
 
