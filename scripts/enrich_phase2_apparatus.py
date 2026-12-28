@@ -57,7 +57,7 @@ from smlib.blind import (
     inject_canary_decoys,
     load_typed_verdicts_map,
 )
-from smlib.citation_scorer import CitationCorpusContext, score_maamar_citations
+from smlib.citation_scorer import CitationCorpusContext
 from smlib.corpus_commit import classify_scite_citation_intent, rebuild_and_commit_corpus_indexes
 from smlib.editorial_sync import sync_shard_editorial
 from smlib.hebrew_norm import (
@@ -1769,6 +1769,23 @@ def apply_phase2_blind_verdicts(
                 needed_refs=needed_refs,
                 idf_cache_path=idf_path,
             )
+            eff_audits_dir: Path | None = audits_dir
+            if eff_audits_dir is None:
+                shards_root = SHARDS_DIR.resolve()
+                if any(work_map[m][0].resolve().is_relative_to(shards_root) for m in allusion_modified_mids):
+                    eff_audits_dir = DATA_DIR / "audits"
+            audits_by_id: dict[str, dict[str, Any]] = {}
+            if eff_audits_dir is not None and eff_audits_dir.is_dir():
+                loaded_aud_doc = load_audits_doc(eff_audits_dir, root=ROOT)
+                for a_ent in loaded_aud_doc.get("audits") or []:
+                    if isinstance(a_ent, dict) and a_ent.get("audit_id"):
+                        audits_by_id[str(a_ent["audit_id"])] = a_ent
+            for p_aud in pending_allusion_audits:
+                if isinstance(p_aud, dict) and p_aud.get("audit_id"):
+                    audits_by_id[str(p_aud["audit_id"])] = p_aud
+
+            import shard_finalizer as sf
+
             with open_readonly_or_empty_sqlite(eff_sqlite) as score_con:
                 score_cur = score_con.cursor()
                 for mid in sorted(allusion_modified_mids):
@@ -1776,16 +1793,15 @@ def apply_phase2_blind_verdicts(
                     citation_chain_builder.enforce_laminar_citation_spans(s_doc, score_cur)
                     sync_shard_editorial(s_doc, create_if_missing=False)
                     citation_highlighter.annotate_shard_citations(s_doc, learning_path=eff_lrn)
-                    score_maamar_citations(s_doc, score_ctx, sqlite_conn=score_con, write_into_doc=True)
+                    if sf.score_and_enforce_status_lattice(
+                        s_doc, score_ctx, sqlite_conn=score_con, audits_by_id=audits_by_id
+                    ):
+                        sync_shard_editorial(s_doc, create_if_missing=False)
+                        citation_highlighter.annotate_shard_citations(s_doc, learning_path=eff_lrn)
             lic_resolver = source_license_resolver.SourceLicenseResolver()
             for mid in sorted(allusion_modified_mids):
                 _sp, s_doc = work_map[mid]
                 source_license_resolver.enrich_shard_licenses(s_doc, lic_resolver)
-            eff_audits_dir: Path | None = audits_dir
-            if eff_audits_dir is None:
-                shards_root = SHARDS_DIR.resolve()
-                if any(work_map[m][0].resolve().is_relative_to(shards_root) for m in allusion_modified_mids):
-                    eff_audits_dir = DATA_DIR / "audits"
             if eff_audits_dir is not None and pending_allusion_audits:
                 _append_allusion_audits(eff_audits_dir, pending_allusion_audits)
         shards_root_res = SHARDS_DIR.resolve()

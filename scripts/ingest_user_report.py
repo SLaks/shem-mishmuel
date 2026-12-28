@@ -769,7 +769,7 @@ def audit_corpus_process(
         "right_edge_swallowed_dangling_anchors": 0,
     }
     nikud_trap_re = re.compile(
-        r"(?:י\u05b4ח\u05b0?י\u05b6'\s+או\u05b9?תו\u05b9|ה\u05b2ד\u05b8ח\u05b8ה\s+א\u05b6ת|נ\u05b5ר\u05b0ד|"
+        r"(?:י\u05b4ח\u05b0?י\u05b6'\s+או\u05b9?תו\u05b9|ה\u05b2ד\u05b8ח\u05b8ה\s+א\u05b6ת|(?:^|\s)נ\u05b5ר\u05b0ד[\u05bc\u05b0]*(?=\s|[.,;:?!]|$)|"
         r"ל\u05b9א\s+נ\u05b9אמ\u05b7ר|ת\u05bcו\u05b9א\u05b4ר|ה\u05b8א\u05b1ד\u05b9ם|מ\u05b4י\u05bc\u05b8ד\u05b8ן|"
         r"וכו'\s+ו\u05b7י\u05bc|ב\u05bc\u05b0ש\u05c1\u05b7ב\u05bc\u05b8ת\s+ב\u05bc\u05b8ר\u05b0כו\u05bc|"
         r"מ\u05b4כ\u05bc\u05b4ל\u05bc\u05b8ה|א\u05b5ינו\u05b9\s+מ\u05b7נ\u05bc\u05b4יח\u05b7|א\u05b7ח\u05b7ר\s+ה\u05b4ת\u05b0ו\u05b7ד\u05bc\u05b0עו\u05bc|"

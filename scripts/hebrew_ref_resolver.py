@@ -444,24 +444,38 @@ def _load_sqlite_he_refs() -> int:
 
 
 _CACHE_LOCK = threading.RLock()
+_RESOLVED_PATH_CACHE: dict[tuple[Path, Path], tuple[Path, Path]] = {}
 
 
 def _db_stat_sig(db_path: Path, raw_dir: Path) -> tuple[Any, ...]:
-    """Fast `os.stat` + in-process epoch sequence signature so `_load_local_cache` avoids reopening SQLite."""
+    """Fast thread-safe `os.stat` + in-process epoch sequence signature so `_load_local_cache` avoids reopening SQLite."""
+    epoch_seq = get_process_corpus_epoch_seq()
+    pair_key = (db_path, raw_dir)
+    with _CACHE_LOCK:
+        resolved_pair = _RESOLVED_PATH_CACHE.get(pair_key)
+        if resolved_pair is None:
+            resolved_pair = (
+                db_path if db_path.is_absolute() else db_path.resolve(),
+                raw_dir if raw_dir.is_absolute() else raw_dir.resolve(),
+            )
+            if len(_RESOLVED_PATH_CACHE) > 32:
+                _RESOLVED_PATH_CACHE.clear()
+            _RESOLVED_PATH_CACHE[pair_key] = resolved_pair
+    db_res, raw_res = resolved_pair
     db_sig: tuple[int, int] | None = None
     wal_sig: tuple[int, int] | None = None
     try:
-        st = db_path.stat()
+        st = db_res.stat()
         db_sig = (int(st.st_mtime_ns), int(st.st_size))
     except OSError:
         db_sig = None
     if db_sig is not None:
         try:
-            wst = Path(f"{db_path}-wal").stat()
+            wst = Path(f"{db_res}-wal").stat()
             wal_sig = (int(wst.st_mtime_ns), int(wst.st_size))
         except OSError:
             wal_sig = None
-    return (db_path.resolve(), raw_dir.resolve(), db_sig, wal_sig, get_process_corpus_epoch_seq())
+    return (db_res, raw_res, db_sig, wal_sig, epoch_seq)
 
 
 def _load_local_cache(force: bool = False) -> None:
@@ -1128,7 +1142,6 @@ def resolve_book_meta(sefaria_ref: str, fallback_category: str = "") -> tuple[st
     with strict longest-prefix word/delimiter boundary matching (so 'Ruth Rabbah' NEVER
     matches 'Ruth' as Tanach!).
     """
-    _load_local_cache()
     sref = (sefaria_ref or "").strip()
     ext_prov, ext_body = strip_external_ref_prefix(sref)
     if ext_prov is not None:
@@ -1156,7 +1169,10 @@ def resolve_book_meta(sefaria_ref: str, fallback_category: str = "") -> tuple[st
             if pref in ("Jerusalem Talmud ", "Mishnah "):
                 tract_en = sref[len(pref) :].split(",")[0].strip()
                 tract_en = re.split(r"\s+\d", tract_en)[0].strip()
-                tract_he = BAVLI_TRACTATES_HE.get(tract_en) or _resolve_prefix_he(f"{pref}{tract_en}") or bk_he
+                tract_he = BAVLI_TRACTATES_HE.get(tract_en)
+                if not tract_he:
+                    _load_local_cache()
+                    tract_he = _resolve_prefix_he(f"{pref}{tract_en}") or bk_he
                 if pref == "Jerusalem Talmud " and tract_he.startswith("ירושלמי "):
                     tract_he = tract_he.removeprefix("ירושלמי ").strip()
                 full_he = tract_he if tract_he.startswith(bk_he) else f"{bk_he} {tract_he}"
@@ -1164,6 +1180,7 @@ def resolve_book_meta(sefaria_ref: str, fallback_category: str = "") -> tuple[st
             return corp_id, slug_ovr or slugify_book(pref), bk_he, bk_ord
 
     # Dynamic commentary or fallback book lookup (always 100% Hebrew book_title_he!)
+    _load_local_cache()
     en_prefix, _ = _split_prefix_and_locator(sref)
     top_book_en = en_prefix.split(",")[0].strip()
     he_title = _resolve_prefix_he(top_book_en) or _resolve_prefix_he(en_prefix) or ""

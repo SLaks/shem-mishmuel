@@ -261,6 +261,20 @@ def _shard_needs_rescore(doc: dict[str, Any]) -> bool:
     )
 
 
+def score_and_enforce_status_lattice(
+    doc: dict[str, Any],
+    ctx: CitationCorpusContext,
+    *,
+    sqlite_conn: sqlite3.Connection,
+    audits_by_id: dict[str, dict[str, Any]],
+) -> bool:
+    """Rescore all citations on `doc` and immediately enforce severe status-lattice downgrades."""
+    if not doc.get("citations"):
+        return False
+    score_maamar_citations(doc, ctx, sqlite_conn=sqlite_conn, write_into_doc=True)
+    return enforce_severe_escalate_downgrades(doc, audits_by_id=audits_by_id)
+
+
 def finalize_shard(
     doc: dict[str, Any],
     *,
@@ -325,6 +339,10 @@ def finalize_shard(
 
     ch_tier, ch_split = assign_two_tier_makor_remez(doc)
     if ch_split or ch_pp_cit or ch_pp_sref:
+        if (ch_split or ch_pp_cit) and doc.get("citations"):
+            if score_and_enforce_status_lattice(doc, ctx, sqlite_conn=sqlite_conn, audits_by_id=audits_by_id):
+                ch_down = True
+            did_score = True
         if sync_shard_editorial(doc, create_if_missing=create_editorial_if_missing):
             ch_ed = True
         ch.annotate_shard_citations(doc)

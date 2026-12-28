@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 import sys
 import tempfile
 from typing import cast
 import unittest
+from unittest import mock
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PIPELINE_SCRIPTS_DIR = REPO_ROOT / ".agents" / "skills" / "shem-mishmuel-pipeline" / "scripts"
@@ -57,6 +59,12 @@ class TestAntiPoisoningAndAdaptiveLearning(unittest.TestCase):
             ('בלוק"ד', "בלשון קדשו"),
             ('אדה"ר', "אדם הראשון"),
             ('ובאדה"ר', "ובאדם הראשון"),
+            ('נ"נ', "נבוכדנצר"),
+            ('כ"ך', 'כף וכף סופית (מנצפ"ך)'),
+            ('צ"ץ', 'צדי וצדי סופית (מנצפ"ך)'),
+            ('בהאר"י', 'בכתבי האר"י הקדוש (רבי יצחק לוריא)'),
+            ('ובעש"ט', "ובעל שם טוב (רבי ישראל בעל שם טוב)"),
+            ('מרש"י', 'מדברי רש"י (רבי שלמה יצחקי)'),
         ]
         for token, expansion in valid_pairs:
             self.assertTrue(
@@ -307,6 +315,44 @@ class TestCatalog68AndPipelinePreservation(unittest.TestCase):
         self.assertNotIn("$x$", stripped)
         self.assertNotIn("$y$", stripped)
         self.assertEqual(vdocs.main(), 0)
+
+    def test_run_apply_rejects_preexisting_implausible_override(self) -> None:
+        import rashei_tevos_resolver as rtr
+        import repair_rashei_tevos as rrt
+
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            ov_path = tmp / "rashei_tevos_contextual_overrides.json"
+            batches_dir = tmp / "rt_disambig_batches"
+            authored_dir = tmp / "rt_disambig_authored"
+            shards_dir = tmp / "shards"
+            batches_dir.mkdir()
+            authored_dir.mkdir()
+            shards_dir.mkdir()
+            (batches_dir / "rtbatch_meta.json").write_text(json.dumps({"count": 0, "items": {}}), encoding="utf-8")
+            ov_payload = {
+                "schema_version": "1.0.0",
+                "count": 1,
+                "overrides": {'vayechi-5672-01:11:1359:בא"י': "אמר ליה"},
+            }
+            ov_path.write_text(json.dumps(ov_payload, ensure_ascii=False), encoding="utf-8")
+            import io
+            from contextlib import redirect_stdout
+
+            buf = io.StringIO()
+            with (
+                mock.patch.object(rrt, "BATCHES_DIR", batches_dir),
+                mock.patch.object(rrt, "AUTHORED_DIR", authored_dir),
+                mock.patch.object(rrt, "SHARDS_DIR", shards_dir),
+                mock.patch.object(rrt, "DATA_DIR", tmp / "data"),
+                mock.patch.object(rtr, "CONTEXTUAL_OVERRIDES_PATH", ov_path),
+                redirect_stdout(buf),
+            ):
+                rc = rrt.run_apply()
+            self.assertEqual(rc, 1)
+            self.assertIn("existing(", buf.getvalue())
+            self.assertIn("implausible", buf.getvalue())
+            self.assertEqual(json.loads(ov_path.read_text(encoding="utf-8")), ov_payload)
 
 
 if __name__ == "__main__":

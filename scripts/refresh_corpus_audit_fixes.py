@@ -538,16 +538,10 @@ def _run_refresh(
             f"Missing audits directory: {audits_dir_pre}",
         )
         assert_audits_doc = audits_doc if audits_doc is not None else {}
-        # Commit shard fixes before Stage 0 reads shard files, then rebuild indexes/manifest AFTER Stage 0
-        # so citation angle updates written by run_stage0 never leave indexes/manifest stale.
-        rebuild_and_commit_corpus_indexes(
-            data_dir=DATA_DIR,
-            shard_docs=all_shard_docs,
-            audits_doc=assert_audits_doc,
-            sqlite_path=sqlite_path,
-            changed_shard_writes=changed_writes,
-            stage="refresh_corpus_audit_fixes",
-        )
+        # Run Stage 0 in memory BEFORE the single atomic corpus commit so citation angles
+        # and all shard/index/manifest updates land together in one pass.
+        loaded_by_path = {sp: doc for sp, doc in loaded}
+        changed_by_path = {sp: doc for sp, doc in changed_writes}
         if graph_db_path.parent.is_dir():
             with open_sqlite(sqlite_path, readonly=True) as s_con:
                 with open_citation_graph(graph_db_path) as g_con:
@@ -556,27 +550,30 @@ def _run_refresh(
                         shard_paths,
                         sqlite_cur=s_con.cursor(),
                         graph_conn=g_con,
-                        write_shards=True,
+                        write_shards=False,
                         learning_path=learning_path,
+                        shard_docs_by_path=loaded_by_path,
                     )
-                    print(f"[citation-graph] stage0: {stage0_res}")
-            for sp in shard_paths:
-                d_post = fast_loads(sp.read_text(encoding="utf-8"))
-                all_shard_docs[str(d_post.get("maamar_id") or sp.stem)] = d_post
-            rebuild_and_commit_corpus_indexes(
-                data_dir=DATA_DIR,
-                shard_docs=all_shard_docs,
-                audits_doc=assert_audits_doc,
-                sqlite_path=sqlite_path,
-                changed_shard_writes=[],
-                stage="refresh_corpus_audit_fixes_post_stage0",
-            )
+                    for cp in stage0_res.get("changed_paths") or ():
+                        if cp in loaded_by_path:
+                            changed_by_path[cp] = loaded_by_path[cp]
+                    print(f"[citation-graph] stage0: { {k: v for k, v in stage0_res.items() if k != 'changed_paths'} }")
         else:
             log.warning("Graph DB directory missing (%s); skipped citation_graph stage0 re-clustering.", graph_db_path)
 
+        final_writes = list(changed_by_path.items())
+        rebuild_and_commit_corpus_indexes(
+            data_dir=DATA_DIR,
+            shard_docs=all_shard_docs,
+            audits_doc=assert_audits_doc,
+            sqlite_path=sqlite_path,
+            changed_shard_writes=final_writes,
+            stage="refresh_corpus_audit_fixes",
+        )
+
         after_issues = []
         for sp in shard_paths:
-            d_now = fast_loads(sp.read_text(encoding="utf-8"))
+            d_now = loaded_by_path.get(sp) or fast_loads(sp.read_text(encoding="utf-8"))
             after_issues.extend(pcrp.audit_shard_deterministic(d_now))
     else:
         after_issues = []

@@ -772,7 +772,16 @@ def evaluate_citation_worthiness(
         return WorthinessDecision(False, orig_mode, False, False, False, 0.0, "post_1926_anachronism")
 
     explicit_cue = _has_local_explicit_cue_with_reg(cit, segment_raw, reg=reg) or is_disciple_witness
-    log_odds, sm_df, canon_df = compute_prose_log_odds(exact, sqlite_cur=sqlite_cur)
+    log_odds, sm_df, canon_df = 0.0, 0, 0
+    _log_odds_loaded = False
+
+    def _ensure_log_odds() -> tuple[float, int, int]:
+        nonlocal log_odds, sm_df, canon_df, _log_odds_loaded
+        if not _log_odds_loaded:
+            log_odds, sm_df, canon_df = compute_prose_log_odds(exact, sqlite_cur=sqlite_cur)
+            _log_odds_loaded = True
+        return log_odds, sm_df, canon_df
+
     is_glue = _is_syntactic_discourse_glue(exact)
     ver_flags = {
         str(f) for f in (((cit.get("verification") or {}).get("accuracy_scores") or {}).get("action_flags") or [])
@@ -804,9 +813,10 @@ def evaluate_citation_worthiness(
         w_ent = reg.lookup_sefaria(sref)
         w_key = w_ent.work_id if w_ent is not None else sref.split(",", 1)[0].strip()
         prec, obs_tot = store.get_work_unattributed_precision(w_key)
-        is_concept = (
-            orig_mode == "implicit_allusion" and not is_glue and canon_df >= 1 and prec >= 0.70 and obs_tot >= 2
-        )
+        is_concept = False
+        if orig_mode == "implicit_allusion" and not is_glue and prec >= 0.70 and obs_tot >= 2:
+            _ensure_log_odds()
+            is_concept = canon_df >= 1
         if not is_concept:
             return WorthinessDecision(
                 False,
@@ -833,14 +843,10 @@ def evaluate_citation_worthiness(
     if not explicit_cue and tier >= TIER_RISHONIM:
         if is_glue:
             return WorthinessDecision(False, orig_mode, False, False, False, log_odds, "syntactic_discourse_glue")
-        if (
-            sm_df >= 5
-            and log_odds >= 0.8
-            and canon_df == 0
-            and orig_mode != "implicit_allusion"
-            and (not can_excerpt or ordered_token_coverage(exact, can_excerpt) < 0.55)
-        ):
-            return WorthinessDecision(False, orig_mode, False, False, False, log_odds, "high_sm_prose_log_odds")
+        if orig_mode != "implicit_allusion" and (not can_excerpt or ordered_token_coverage(exact, can_excerpt) < 0.55):
+            _ensure_log_odds()
+            if sm_df >= 5 and log_odds >= 0.8 and canon_df == 0:
+                return WorthinessDecision(False, orig_mode, False, False, False, log_odds, "high_sm_prose_log_odds")
 
     # 4. Prune single-word non-Tanach fragments (`direct_quote`/`paraphrase` < 2 words when digitized or unattributed),
     # while preserving grounded `explicit_locus` authority cues (`ובזוה"ק`, `כברש"י`, `כבמדרש`) and `implicit_allusion`.

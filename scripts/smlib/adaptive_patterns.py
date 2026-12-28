@@ -220,9 +220,12 @@ def _pattern_store_cache_key(
     prefix = f"{pattern_id}::"
     add_sig = _bucket_pattern_sig(bucket.get(ADDITIONS_LIST_NAME) if isinstance(bucket, dict) else None, prefix)
     sup_sig = _bucket_pattern_sig(bucket.get(SUPPRESSIONS_LIST_NAME) if isinstance(bucket, dict) else None, prefix)
+    import os
+
     sp_key = "" if seed_path is None else str(seed_path)
+    tp_key = os.path.normpath(str(target_path)) if target_path.is_absolute() else str(target_path.resolve())
     return (
-        str(target_path.resolve()),
+        tp_key,
         id(store),
         str(store.doc.get("updated_at") or ""),
         add_sig,

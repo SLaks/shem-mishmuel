@@ -256,14 +256,13 @@ def build_corpus_quote_memory(
                     continue
                 if store is not None and store.is_non_citational_phrase(ex):
                     continue
-                toks = [st for _, _, _, st in _tokenize_with_spans(ex) if st]
+                tok_spans = _tokenize_with_spans(ex)
+                toks = [st for _, _, _, st in tok_spans if st]
                 if len(toks) < 2:
                     continue
                 if not is_secondary_witness:
                     c_stems = list(
-                        dict.fromkeys(
-                            cs for _, _, raw_w, _ in _tokenize_with_spans(ex) if (cs := _core_stem_for_tok(raw_w))
-                        )
+                        dict.fromkeys(cs for _, _, raw_w, _ in tok_spans if (cs := _core_stem_for_tok(raw_w)))
                     )
                     if 3 <= len(c_stems) <= 6:
                         for i_cs in range(max(0, len(c_stems) - 3 + 1)):
@@ -333,17 +332,19 @@ def build_corpus_quote_memory(
                 continue  # Same-tier / same-category ties remain uncollapsed
             canonical_over = sorted(or_ref for _, _, _, or_ref, _ in scored[1:])
         mid_cnt = len(info["mids"])
+        if len(sig) == 2 and mid_cnt < 2:
+            continue
         min_df = min((_sqlite_rare_df(sqlite_cur, st, df_cache) for st in sig), default=9999)
+        # Keep if repeated across >= 2 maamarim OR (rare lexical token df < 40 and >= 3 content words or 2 rare)
+        qualifies = (len(sig) >= 3 and (mid_cnt >= 2 or min_df < 40)) or (
+            len(sig) == 2 and min_df < 30 and mid_cnt >= 2
+        )
+        if not qualifies:
+            continue
         if min_df >= 50:
             log_odds, _sm_df, canon_df = compute_prose_log_odds(str(info.get("sample") or ""), sqlite_cur=sqlite_cur)
             if log_odds >= 1.5 and canon_df <= 2:
                 continue
-        # Keep if repeated across >= 2 maamarim OR (rare lexical token df < 40 and >= 3 content words or 2 rare)
-        qualifies = False
-        if (len(sig) >= 3 and (mid_cnt >= 2 or min_df < 40)) or (len(sig) == 2 and min_df < 30 and mid_cnt >= 2):
-            qualifies = True
-        if not qualifies:
-            continue
         # Prefer shortest 3-word signature over longer 4-word extensions if same ref already covered
         if len(sig) == 4 and (sig[:3] in seen_sigs or sig[1:] in seen_sigs):
             continue

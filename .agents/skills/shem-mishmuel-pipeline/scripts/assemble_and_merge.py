@@ -74,7 +74,7 @@ from smlib.editorial_sync import solve_sub_segment_boundaries
 from smlib.hebrew_ref_data import SHARED_TITLES_HE
 from smlib.hebrew_text import trim_word_boundary
 from smlib.sefaria_client import sefaria_web_url
-from smlib.io import fast_loads
+from smlib.io import fast_loads, serialize_json_bytes
 from smlib.schemas import JsonObject, OptionCBlindVerdict, resolve_citation_mode_and_status
 from smlib.print_parity_apparatus import discover_curated_multigranularity_parallels
 from smlib.theme_generalizer import generalize_and_reslug_themes_corpus
@@ -2076,7 +2076,8 @@ def upgrade_and_rebuild_global_indexes(
                     re_score=(mid in shards_needing_score),
                 )
             else:
-                # Automatically backfill existing corpus shards whenever new discoveries/memory entries land
+                # Automatically backfill existing corpus shards when new discoveries/memory entries land,
+                # skipping full 29-pass re-finalization when an existing shard had zero backfill mutations.
                 bdc.backfill_shard_citations(
                     doc,
                     sqlite_cur=cur_score,
@@ -2088,15 +2089,16 @@ def upgrade_and_rebuild_global_indexes(
                     memory_doc=corpus_memory_doc,
                     close_spans=False,
                     re_score=(mid in shards_needing_score),
+                    finalize_unchanged=False,
                 )
-            candidate_serialized = json.dumps(doc, ensure_ascii=False, indent=2)
-            prior_serialized: str | None = None
+            candidate_bytes = serialize_json_bytes(doc)
+            prior_bytes: bytes | None = None
             if sp.exists():
                 try:
-                    prior_serialized = sp.read_text(encoding="utf-8")
+                    prior_bytes = sp.read_bytes()
                 except OSError:
-                    prior_serialized = None
-            if prior_serialized != candidate_serialized:
+                    prior_bytes = None
+            if prior_bytes != candidate_bytes:
                 changed_shard_writes.append((sp, doc))
 
             sec_id = doc["section_id"]

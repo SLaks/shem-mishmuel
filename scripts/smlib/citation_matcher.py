@@ -1579,25 +1579,41 @@ def close_citation_spans(
             while new_ce > new_cs and raw[new_ce - 1] in ",.;:?! ":
                 new_ce -= 1
 
-            # Balance bracket/parenthesis boundaries cleanly:
-            # 1) Extend rightward up to 4 chars if an unclosed `(` / `[` closes right after `new_ce` inside same sub_segment.
-            # 2) Trim an orphan leading `)` / `]` within the first 8 chars (e.g. `ואו,) בפסוק`).
-            # 3) Otherwise clip before the unmatched `]` / `[` / `)` / `(`.
+            # Balance bracket/parenthesis boundaries cleanly using witness-aligned side selection:
+            # 1) On orphan close (`]` / `)`), compare matched witness stems on left vs. right side (with strong
+            #    preference for right when the matching open bracket appears shortly before `new_cs`, confirming
+            #    the left fragment is a swallowed editorial bracket tail like `[של הבה נתחכמה]`).
+            # 2) On orphan open (`[` / `(`), extend rightward up to 24 chars if a short parenthetical closes cleanly
+            #    inside the same sub_segment; otherwise pick the witness-aligned side.
             span_slice = raw[new_cs:new_ce]
             for open_ch, close_ch in (("[", "]"), ("(", ")")):
                 if close_ch in span_slice and open_ch not in span_slice:
                     c_pos = span_slice.find(close_ch)
-                    if c_pos < 8:
-                        cand_cs = min(new_ce, new_cs + c_pos + 1)
-                        while cand_cs < new_ce and raw[cand_cs] in " ,.;:?!":
-                            cand_cs += 1
-                        if new_ce - cand_cs >= 4:
-                            new_cs = cand_cs
-                    else:
+                    cand_right_cs = min(new_ce, new_cs + c_pos + 1)
+                    while cand_right_cs < new_ce and raw[cand_right_cs] in " ,.;:?!":
+                        cand_right_cs += 1
+                    left_frag = raw[new_cs : new_cs + c_pos].strip(" ,.;:?!")
+                    right_frag = raw[cand_right_cs:new_ce].strip(" ,.;:?!")
+                    look_back = raw[max(0, new_cs - 24) : new_cs]
+                    opened_before = open_ch in look_back and close_ch not in look_back[look_back.rfind(open_ch) :]
+                    right_hits = len(set(extract_content_words(right_frag)) & anc_stems)
+                    left_hits = len(set(extract_content_words(left_frag)) & anc_stems)
+                    if len(right_frag) >= 4 and (
+                        right_hits > left_hits
+                        or (
+                            right_hits == left_hits and (c_pos < 8 or opened_before or len(right_frag) > len(left_frag))
+                        )
+                    ):
+                        new_cs = cand_right_cs
+                    elif len(left_frag) >= 4:
+                        new_ce = new_cs + c_pos
+                    elif len(right_frag) >= len(left_frag) and right_frag:
+                        new_cs = cand_right_cs
+                    elif left_frag:
                         new_ce = new_cs + c_pos
                     span_slice = raw[new_cs:new_ce]
                 elif open_ch in span_slice and close_ch not in span_slice:
-                    look_ahead = raw[new_ce : min(len(raw), new_ce + 4)]
+                    look_ahead = raw[new_ce : min(len(raw), new_ce + 24)]
                     close_rel = look_ahead.find(close_ch)
                     cand_ce = new_ce + close_rel + 1
                     if (
@@ -1609,8 +1625,22 @@ def close_citation_spans(
                         new_ce = cand_ce
                     else:
                         o_pos = span_slice.find(open_ch)
-                        if o_pos >= 6:
+                        left_frag = span_slice[:o_pos].strip(" ,.;:?!")
+                        cand_right_cs = min(new_ce, new_cs + o_pos + 1)
+                        while cand_right_cs < new_ce and raw[cand_right_cs] in " ,.;:?!":
+                            cand_right_cs += 1
+                        right_frag = raw[cand_right_cs:new_ce].strip(" ,.;:?!")
+                        if len(left_frag) >= 6 and (
+                            len(set(extract_content_words(left_frag)) & anc_stems)
+                            >= len(set(extract_content_words(right_frag)) & anc_stems)
+                        ):
                             new_ce = new_cs + o_pos
+                        elif len(right_frag) >= 6:
+                            new_cs = cand_right_cs
+                        elif len(left_frag) >= len(right_frag) and left_frag:
+                            new_ce = new_cs + o_pos
+                        elif right_frag:
+                            new_cs = cand_right_cs
                     span_slice = raw[new_cs:new_ce]
             while new_ce > new_cs and raw[new_ce - 1] in ",.;:?! ":
                 new_ce -= 1
@@ -1736,17 +1766,16 @@ def close_citation_spans(
                 )
                 if rec_ce > new_ce and _same_sub(new_cs, rec_ce):
                     new_ce = rec_ce
-                else:
-                    trim_ce = trim_trailing_dangling_anchor_tail(
-                        raw,
-                        new_cs,
-                        new_ce,
-                        anc_ex,
-                        citation_mode=cit_mode,
-                        preloaded_right_sets=preloaded_right_sets,
-                    )
-                    if trim_ce < new_ce and _same_sub(new_cs, trim_ce):
-                        new_ce = trim_ce
+                trim_ce = trim_trailing_dangling_anchor_tail(
+                    raw,
+                    new_cs,
+                    new_ce,
+                    anc_ex,
+                    citation_mode=cit_mode,
+                    preloaded_right_sets=preloaded_right_sets,
+                )
+                if trim_ce < new_ce and _same_sub(new_cs, trim_ce):
+                    new_ce = trim_ce
 
             while new_cs > 0 and "\u05d0" <= raw[new_cs - 1] <= "\u05ea" and "\u05d0" <= raw[new_cs] <= "\u05ea":
                 if not _same_sub(new_cs - 1, new_ce):

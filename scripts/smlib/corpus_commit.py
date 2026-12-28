@@ -2514,13 +2514,25 @@ def rebuild_and_commit_corpus_indexes(
         index_writes.append((toc_path, prebuilt_toc_doc))
     elif toc_path.exists():
         toc_doc = fast_loads(toc_path.read_bytes())
+        par_stats_by_mid: dict[str, tuple[int, int, int]] = {}
+        for mid_p, doc_p in shard_docs.items():
+            pars_p = doc_p.get("parallels") or ()
+            iyun_p = sum(1 for p in pars_p if isinstance(p, Mapping) and (p.get("tier") or "iyun") == "iyun")
+            ayen_p = sum(1 for p in pars_p if isinstance(p, Mapping) and p.get("tier") == "ayen_od")
+            par_stats_by_mid[mid_p] = (len(pars_p), iyun_p, ayen_p)
         for vol in toc_doc.get("volumes", []):
             for sec in vol.get("sections", []):
                 for yr in sec.get("years", []):
                     for m_entry in yr.get("maamarim", []):
                         mid = m_entry["maamar_id"]
+                        st_obj = m_entry.setdefault("stats", {})
                         if mid in cit_count_by_mid:
-                            m_entry.setdefault("stats", {})["citation_count"] = cit_count_by_mid[mid]
+                            st_obj["citation_count"] = cit_count_by_mid[mid]
+                        if mid in par_stats_by_mid:
+                            p_tot, p_iyun, p_ayen = par_stats_by_mid[mid]
+                            st_obj["parallel_count"] = p_tot
+                            st_obj["iyun_count"] = p_iyun
+                            st_obj["ayen_od_count"] = p_ayen
         index_writes.append((toc_path, toc_doc))
 
     _LOG.info("[commit:%s] Building sources/unresolved/audits across %d shard(s)...", stage, len(shard_docs))
@@ -2837,6 +2849,12 @@ def rebuild_and_commit_corpus_indexes(
     vs["parallels_verified_blind_agent"] = par_t1 + par_t2
     vs["parallels_tier1_iyun"] = par_t1
     vs["parallels_tier2_ayen_od"] = par_t2
+    if audits_doc is not None and isinstance(audits_doc.get("audits"), list):
+        vs["parallels_rejected_by_verifier"] = sum(
+            1
+            for a_v in audits_doc["audits"]
+            if isinstance(a_v, Mapping) and a_v.get("target_type") == "parallel" and a_v.get("verdict") == "rejected"
+        )
     if eff_themes_doc is not None and isinstance(eff_themes_doc.get("themes"), list):
         vs["themes_verified_blind_agent"] = len(eff_themes_doc["themes"])
     if local_db_indexed_segments is not None:

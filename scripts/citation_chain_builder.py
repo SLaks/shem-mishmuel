@@ -3142,7 +3142,7 @@ def _extend_trailing_matched_word(
     extended = False
     for _step in range(2):
         tail_slice = seg_raw[cur_ce:limit_ce]
-        m_nxt = re.match(r"^\s*([^\s,.;:?!()“”]+)([,;:.?!]?)", tail_slice)
+        m_nxt = re.match(r"^\s*([^\s,.;:?!()\[\]“”]+)([,;:.?!]?)", tail_slice)
         if not m_nxt:
             break
         nxt_word = m_nxt.group(1)
@@ -3158,7 +3158,7 @@ def _extend_trailing_matched_word(
         ):
             break
 
-        m_last = re.search(r"([^\s,.;:?!()“”]+)\s*$", seg_raw[cs:cur_ce])
+        m_last = re.search(r"([^\s,.;:?!()\[\]“”]+)\s*$", seg_raw[cs:cur_ce])
         last_skels = _split_maqaf_skels(m_last.group(1)) if m_last else []
         last_skel = last_skels[-1] if last_skels else ""
         nxt_skels = _split_maqaf_skels(nxt_word)
@@ -3168,7 +3168,7 @@ def _extend_trailing_matched_word(
             if nxt_cons in _EXTEND_STOPWORDS_EXCLUDED:
                 break
             tail_after = tail_slice[m_nxt.end(1) :]
-            m_nxt2 = re.match(r"^\s*([^\s,.;:?!()“”]+)", tail_after)
+            m_nxt2 = re.match(r"^\s*([^\s,.;:?!()\[\]“”]+)", tail_after)
             if m_nxt2:
                 n2_w = m_nxt2.group(1)
                 n2_cons = czm.norm_cons(n2_w)
@@ -3202,10 +3202,12 @@ def _extend_trailing_matched_word(
         cur_ce = nxt_end
         extended = True
     if extended and cur_ce > ce and seg_raw[cs:cur_ce]:
-        anc["char_end"] = cur_ce
-        anc["exact_text"] = seg_raw[cs:cur_ce]
-        cit.pop("quote_spans", None)
-        return True
+        cand_slice = seg_raw[cs:cur_ce]
+        if cand_slice.count("[") == cand_slice.count("]") and cand_slice.count("(") == cand_slice.count(")"):
+            anc["char_end"] = cur_ce
+            anc["exact_text"] = cand_slice
+            cit.pop("quote_spans", None)
+            return True
     return False
 
 
@@ -3234,15 +3236,15 @@ def _extend_leading_matched_words(
     extended = False
     for _step in range(2):
         head_slice = seg_raw[min_cs:cur_cs]
-        m_prv = re.search(r"([^\s,.;:?!()“”]+)\s*$", head_slice)
+        m_prv = re.search(r"([^\s,.;:?!()\[\]“”]+)\s*$", head_slice)
         if not m_prv:
             break
         between = head_slice[m_prv.end(1) :]
-        if any(ch in between for ch in (",", ".", ";", ":", "?", "!")):
+        if any(ch in between for ch in (",", ".", ";", ":", "?", "!", "[", "]", "(", ")")):
             break
         prv_word = m_prv.group(1)
         prv_cons = czm.norm_cons(prv_word)
-        m_first = re.match(r"^\s*([^\s,.;:?!()“”]+)", seg_raw[cur_cs:ce])
+        m_first = re.match(r"^\s*([^\s,.;:?!()\[\]“”]+)", seg_raw[cur_cs:ce])
         first_skels = _split_maqaf_skels(m_first.group(1)) if m_first else []
         first_skel = first_skels[0] if first_skels else ""
         prv_skels = _split_maqaf_skels(prv_word)
@@ -3272,10 +3274,12 @@ def _extend_leading_matched_words(
         cur_cs = min_cs + m_prv.start(1)
         extended = True
     if extended and cur_cs < cs and seg_raw[cur_cs:ce]:
-        anc["char_start"] = cur_cs
-        anc["exact_text"] = seg_raw[cur_cs:ce]
-        cit.pop("quote_spans", None)
-        return True
+        cand_slice = seg_raw[cur_cs:ce]
+        if cand_slice.count("[") == cand_slice.count("]") and cand_slice.count("(") == cand_slice.count(")"):
+            anc["char_start"] = cur_cs
+            anc["exact_text"] = cand_slice
+            cit.pop("quote_spans", None)
+            return True
     return False
 
 
@@ -3661,18 +3665,17 @@ def align_and_snap_citation_anchor(
         ):
             new_ce = rec_ce
             changed_anc = True
-        else:
-            trim_ce = trim_trailing_dangling_anchor_tail(
-                seg_raw,
-                new_cs,
-                new_ce,
-                anc_wit,
-                citation_mode=mode,
-                learning_path=store_lp,
-            )
-            if trim_ce < new_ce and trim_ce - new_cs >= 6:
-                new_ce = trim_ce
-                changed_anc = True
+        trim_ce = trim_trailing_dangling_anchor_tail(
+            seg_raw,
+            new_cs,
+            new_ce,
+            anc_wit,
+            citation_mode=mode,
+            learning_path=store_lp,
+        )
+        if trim_ce < new_ce and trim_ce - new_cs >= 6:
+            new_ce = trim_ce
+            changed_anc = True
 
         if changed_anc and new_ce > new_cs:
             anc["char_start"] = new_cs

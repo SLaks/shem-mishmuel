@@ -19,6 +19,7 @@ Key Token & Accuracy Optimizations:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sqlite3
@@ -46,10 +47,13 @@ from smlib.io import (
     bump_sqlite_corpus_epoch,
     ensure_external_content_fts_schema,
     ensure_sefaria_indexes,
+    fast_loads,
     fetch_existing_refs,
+    get_sqlite_corpus_epoch,
     is_external_content_fts,
     open_sqlite,
     safe_slug,
+    serialize_json_bytes,
 )
 from smlib.logging_utils import SkipCounter, get_logger
 from smlib.sefaria_client import join_jagged_text
@@ -688,9 +692,13 @@ def _build_packets_with_conn(
         return cand_cits
 
     rt_overrides = rtr.load_contextual_overrides()
+    corpus_epoch = get_sqlite_corpus_epoch(conn)
+    rt_ov_sha = hashlib.sha256(serialize_json_bytes(rt_overrides)).hexdigest()[:16]
+    packet_cache_dir = run_dir / "packet_cache"
     if split_units:
         sec_links_cache: dict[str, dict[str, list[dict[str, Any]]]] = {}
         wd_pkts = ProgressWatchdog("build_packets", total=len(split_units), heartbeat_s=10.0, warn_item_s=15.0)
+        cache_hits = 0
         for u in split_units:
             mid_u = u["maamar_id"]
             wd_pkts.start_item(mid_u)
@@ -698,6 +706,30 @@ def _build_packets_with_conn(
             if sec_id not in sec_links_cache:
                 sec_links_cache[sec_id] = _load_section_links(safe_slug(sec_id))
             ch_num = int(u["chapter"])
+            ch_links = sec_links_cache[sec_id].get(str(ch_num), [])
+            u_sha = hashlib.sha256(
+                serialize_json_bytes({"u": u, "links": ch_links, "rt_sha": rt_ov_sha, "epoch": corpus_epoch})
+            ).hexdigest()[:24]
+            cache_fp = packet_cache_dir / f"{safe_slug(mid_u)}.json"
+            cached_pkt: dict[str, Any] | None = None
+            if cache_fp.is_file():
+                try:
+                    c_doc = fast_loads(cache_fp.read_bytes())
+                    if (
+                        isinstance(c_doc, dict)
+                        and c_doc.get("input_sha256") == u_sha
+                        and c_doc.get("corpus_epoch") == corpus_epoch
+                        and isinstance(c_doc.get("packet"), dict)
+                    ):
+                        cached_pkt = c_doc["packet"]
+                except (OSError, ValueError, TypeError):
+                    cached_pkt = None
+            if cached_pkt is not None:
+                full_packets.append(cached_pkt)
+                cache_hits += 1
+                wd_pkts.end_item(mid_u, extra=f"cits={len(cached_pkt.get('candidate_citations') or ())} (cached)")
+                continue
+
             orig_map = {int(s["orig_seg_index"]): int(s["seg_index"]) for s in u["segments"]}
             built_segs = [
                 {
@@ -712,39 +744,47 @@ def _build_packets_with_conn(
                 }
                 for s in u["segments"]
             ]
-            cand_cits = _extract_unit_citations(
-                built_segs, sec_links_cache[sec_id].get(str(ch_num), []), orig_seg_to_new=orig_map
-            )
+            cand_cits = _extract_unit_citations(built_segs, ch_links, orig_seg_to_new=orig_map)
             first_body = next((s for s in u["segments"] if not s.get("is_year_header")), u["segments"][0])
             dh_he = trim_word_boundary(" ".join(first_body["raw"].split()[:10]), 68)
             raw_list = [s["raw"] for s in u["segments"]]
             maamar_cons = norm_cons(" ".join(raw_list))
-            full_packets.append(
-                {
-                    "maamar_id": u["maamar_id"],
-                    "volume_id": u["volume_id"],
-                    "section_id": sec_id,
-                    "section_type": u["section_type"],
-                    "section_title_he": u["section_title_he"],
-                    "section_order": u["section_order"],
-                    "sefaria_book_ref": u["sefaria_book_ref"],
-                    "sequence_in_year": u["sequence_in_year"],
-                    "year": u["year"],
-                    "occasion": u["occasion"],
-                    "dibur_hamatchil_he": dh_he,
-                    "sefaria_ref": u["sefaria_ref"],
-                    "sefaria_url": u["sefaria_url"],
-                    "source_chapter_ref": u["source_chapter_ref"],
-                    "maamar_index_in_chapter": u["maamar_index_in_chapter"],
-                    "chapter_maamar_count": u["chapter_maamar_count"],
-                    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
-                    "word_count": len(maamar_cons.split()),
-                    "segments": built_segs,
-                    "candidate_citations": cand_cits,
-                    "candidate_parallels": [],
-                }
+            pkt_out = {
+                "maamar_id": u["maamar_id"],
+                "volume_id": u["volume_id"],
+                "section_id": sec_id,
+                "section_type": u["section_type"],
+                "section_title_he": u["section_title_he"],
+                "section_order": u["section_order"],
+                "sefaria_book_ref": u["sefaria_book_ref"],
+                "sequence_in_year": u["sequence_in_year"],
+                "year": u["year"],
+                "occasion": u["occasion"],
+                "dibur_hamatchil_he": dh_he,
+                "sefaria_ref": u["sefaria_ref"],
+                "sefaria_url": u["sefaria_url"],
+                "source_chapter_ref": u["source_chapter_ref"],
+                "maamar_index_in_chapter": u["maamar_index_in_chapter"],
+                "chapter_maamar_count": u["chapter_maamar_count"],
+                "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+                "word_count": len(maamar_cons.split()),
+                "segments": built_segs,
+                "candidate_citations": cand_cits,
+                "candidate_parallels": [],
+            }
+            full_packets.append(pkt_out)
+            packet_cache_dir.mkdir(parents=True, exist_ok=True)
+            atomic_write_json(
+                cache_fp,
+                {"maamar_id": mid_u, "input_sha256": u_sha, "corpus_epoch": corpus_epoch, "packet": pkt_out},
+                indent=None,
             )
             wd_pkts.end_item(mid_u, extra=f"cits={len(cand_cits)}")
+        if cache_hits:
+            print(
+                f"[build_packets] Resumed {cache_hits}/{len(split_units)} packet(s) from {packet_cache_dir}.",
+                flush=True,
+            )
     else:
         typed_plan = plan if isinstance(plan, RangePlan) else RangePlan.model_validate(plan)
         for tgt_model in typed_plan.targets:

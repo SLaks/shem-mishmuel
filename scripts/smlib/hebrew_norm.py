@@ -904,6 +904,7 @@ def core_hebrew_stem(word: str, *, fold_finals: bool = False) -> str:
     return w
 
 
+@lru_cache(maxsize=16384)
 def aramaic_stem_norm(word: str) -> str:
     """Normalize a single Hebrew/Aramaic word to its skeleton/equivalent stem."""
     w_clean = re.sub(r"[^\u05D0-\u05EA]", "", word or "")
@@ -2051,9 +2052,9 @@ def extract_conceptual_stems(
                     out.add(acro_skel)
 
     # 5. Adaptive Aramaic/Hebrew & Rabbinic conceptual equivalences (`conceptual_equivalence_pairs_he`)
-    from .adaptive_patterns import load_effective_pattern_set_from_disk
+    from .adaptive_patterns import load_effective_pattern_tuple_from_disk
 
-    eq_pairs = tuple(sorted(load_effective_pattern_set_from_disk("conceptual_equivalence_pairs_he")))
+    eq_pairs = load_effective_pattern_tuple_from_disk("conceptual_equivalence_pairs_he")
     if eq_pairs and out:
         norm_s = norm_search_text(s, expand_abbr=False)
         # Also include raw Aramaic emphatic skeletons (`ירחא`, `סיהרא`) for single-token lookup

@@ -777,7 +777,9 @@ def _search_candidates_for_clause(
     max_sc = max((c["score"] for c in cand_map.values()), default=0.0)
     if len(cand_map) < 3 or max_sc < 0.72:
         cue_disp = (auth_alias or trim_word_boundary(clause_raw, 40)).strip()
-        ext_res = ext_matcher.resolve("cue-probe", cue_disp, expanded_clause, [cue_disp], auth_category)
+        ext_res = ext_matcher.resolve(
+            "cue-probe", cue_disp, expanded_clause, [cue_disp], auth_category, max_resolve_seconds=3.0
+        )
         if ext_res.get("resolved"):
             _add_cand(
                 ext_res["sefaria_ref"],
@@ -1001,7 +1003,7 @@ def scan_uncovered_cues(
 
         shard_items = sorted(shards.items())
         for s_pos, (mid, (_sp, doc)) in enumerate(shard_items, 1):
-            if s_pos % 40 == 0 or s_pos == len(shard_items):
+            if s_pos % 10 == 0 or s_pos == len(shard_items):
                 print(
                     f"  [cue-scan] {s_pos}/{len(shard_items)} shards ({len(cue_items)} uncovered cues so far)",
                     flush=True,
@@ -1793,7 +1795,7 @@ def merge_cue_rescan(
                 touched_mids.add(mid)
 
         # 3. Post-merge chain/inner-verse/diyuk/punct/license/accuracy enrichment scoped to touched shards
-        from smlib.citation_scorer import CitationCorpusContext, score_maamar_citations
+        from smlib.citation_scorer import CitationCorpusContext
 
         needed_refs = {
             str(c.get("sefaria_ref") or "").strip()
@@ -1818,7 +1820,9 @@ def merge_cue_rescan(
                 rnh.apply_post_merge_overlay_to_doc(doc, cur, rnh_ctx_overrides, shingle_index=rnh_shingle_index)
                 slr.enrich_shard_licenses(doc, lic_resolver)
                 if score_ctx is not None and (doc.get("citations") or []):
-                    score_maamar_citations(doc, score_ctx, sqlite_conn=con, write_into_doc=True)
+                    import shard_finalizer as sf
+
+                    sf.score_and_enforce_status_lattice(doc, score_ctx, sqlite_conn=con, audits_by_id=audits_by_id)
             for c in doc.get("citations") or []:
                 used_cit_aids.add(c["verification"]["audit_id"])
 

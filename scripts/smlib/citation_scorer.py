@@ -131,7 +131,12 @@ _KETIV_PARENS_RE = re.compile(r"\([^()]{1,30}\)")
 _EDITORIAL_META_STEMS: frozenset[str] = frozenset(
     {
         "וגו",
+        "וגומר",
+        "וגמר",
         "וכו",
+        "וכולי",
+        "וכל",
+        "שאמר",
         "עכל",
         "עכד",
         "עכ",

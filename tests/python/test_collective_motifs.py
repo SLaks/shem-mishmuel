@@ -552,7 +552,7 @@ class TestCollectiveMotifsAndAdaptiveCues(unittest.TestCase):
         }
         shard_docs = {"chanukah-5672-04": doc}
         scored = mvc.score_scoped_vague_shards(
-            shard_docs, {"chanukah-5672-04"}, sqlite_path=Path("nonexistent_db.sqlite")
+            shard_docs, {"chanukah-5672-04"}, audits_by_id={}, sqlite_path=Path("nonexistent_db.sqlite")
         )
         self.assertEqual(scored, 1)
         cits = doc["citations"]

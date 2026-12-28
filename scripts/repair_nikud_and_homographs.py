@@ -3295,7 +3295,18 @@ def apply_post_merge_overlay_to_doc(
                     if proj and na.has_vowel(proj) and na.matches_printer_vowels(rtok, proj):
                         choices[idx] = proj
                         tags[idx] = "ctx_override"
-        sef_prot = frozenset(idx_t for idx_t, tg in enumerate(tags) if tg == "sefaria_overlay")
+        tanach_spans = [
+            (int(anc.get("char_start") or 0), int(anc.get("char_end") or 0))
+            for c_t in (doc.get("citations") or [])
+            if int(c_t.get("seg_index") or 0) == int(seg.get("seg_index") or 0) and c_t.get("category") == "tanach"
+            for anc in (c_t.get("source_anchor"), *(c_t.get("extra_anchors") or ()))
+            if isinstance(anc, dict)
+        ]
+        sef_prot = frozenset(
+            idx_t
+            for idx_t, tg in enumerate(tags)
+            if tg == "sefaria_overlay" and any(ts <= tok_spans[idx_t][0] < te for ts, te in tanach_spans)
+        )
         new_nk = _apply_universal_phonological_and_aramaic_cleanup(
             reconstruct_segment_nikud(raw, tok_spans, choices),
             sefaria_protected_indices=sef_prot,

@@ -265,6 +265,8 @@ def _classify_mashal_motif(plain_window: str) -> tuple[str, str, list[str]]:
 def _build_mashal_index(shard_docs: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
     clusters: dict[str, dict[str, Any]] = {}
     seen_occ: set[tuple[str, str, int]] = set()
+    mashal_trigger_re = _get_mashal_trigger_re()
+    liturgical_non_mashal_re = _get_liturgical_non_mashal_re()
 
     for mid, doc in sorted(shard_docs.items()):
         yr_he = (doc.get("year") or {}).get("hebrew", "")
@@ -298,9 +300,9 @@ def _build_mashal_index(shard_docs: dict[str, dict[str, Any]]) -> list[dict[str,
             s_idx = int(seg["seg_index"])
             raw = seg.get("source_raw", "")
             plain = _NIKUD_RE.sub("", raw)
-            for m in _get_mashal_trigger_re().finditer(plain):
+            for m in mashal_trigger_re.finditer(plain):
                 win = plain[max(0, m.start() - 30) : min(len(plain), m.end() + 180)]
-                if _get_liturgical_non_mashal_re().search(win):
+                if liturgical_non_mashal_re.search(win):
                     continue
                 m_key, m_title, kws = _classify_mashal_motif(win)
                 if (m_key, mid, s_idx) in seen_occ:

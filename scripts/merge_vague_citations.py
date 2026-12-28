@@ -37,7 +37,7 @@ from smlib.catalog import (
     classify_citation_usage,
 )
 from smlib.chronology import classify_witness_chronology
-from smlib.citation_scorer import CitationCorpusContext, score_maamar_citations
+from smlib.citation_scorer import CitationCorpusContext
 from smlib.collective_motifs import (
     canonicalize_source_url,
     classify_cue_multiplicity,
@@ -162,9 +162,10 @@ def score_scoped_vague_shards(
     shard_docs: Mapping[str, dict[str, Any]],
     scoped_mids: set[str] | None,
     *,
+    audits_by_id: dict[str, dict[str, Any]],
     sqlite_path: Path | None = None,
 ) -> int:
-    """Attach 8-dimension `verification.accuracy_scores` onto all scoped shards after Step 6B merging."""
+    """Attach 8-dimension `verification.accuracy_scores` & enforce status-lattice downgrades on scoped shards."""
     eff_sqlite_path = SQLITE_PATH if sqlite_path is None else sqlite_path
     target_docs = [doc for mid, doc in sorted(shard_docs.items()) if scoped_mids is None or mid in scoped_mids]
     if not target_docs:
@@ -184,7 +185,7 @@ def score_scoped_vague_shards(
     with open_readonly_or_empty_sqlite(eff_sqlite_path) as score_con:
         for doc in target_docs:
             if doc.get("citations"):
-                score_maamar_citations(doc, scorer_ctx, sqlite_conn=score_con, write_into_doc=True)
+                sf.score_and_enforce_status_lattice(doc, scorer_ctx, sqlite_conn=score_con, audits_by_id=audits_by_id)
                 scored_docs += 1
     return scored_docs
 
@@ -469,8 +470,14 @@ def main() -> int:
                 str(erow[2] or ""),
             )
 
-        ext_matcher = esr.LocalMultiProviderMatcher(db_path=SQLITE_PATH)
-        stack.callback(ext_matcher.close)
+        ext_matcher: esr.LocalMultiProviderMatcher | None = None
+
+        def _get_ext_matcher() -> esr.LocalMultiProviderMatcher:
+            nonlocal ext_matcher
+            if ext_matcher is None:
+                ext_matcher = esr.LocalMultiProviderMatcher(db_path=SQLITE_PATH)
+                stack.callback(ext_matcher.close)
+            return ext_matcher
 
         for vid, inv_it in sorted(inv_by_id.items()):
             dec = authored_by_id[vid]
@@ -508,7 +515,7 @@ def main() -> int:
                 u_role, _ = classify_citation_usage(
                     len(doc["citations"]) + 1, seg_obj, anc["char_start"], anc["exact_text"]
                 )
-                ext_res = ext_matcher.resolve(cid, ext_he, anc["exact_text"], [ext_he], cat)
+                ext_res = _get_ext_matcher().resolve(cid, ext_he, anc["exact_text"], [ext_he], cat, collect_leads=False)
                 if ext_res["resolved"]:
                     prov = ext_res["source_provider"]
                     ext_cit_entry: dict[str, Any] = {
@@ -876,26 +883,25 @@ def main() -> int:
     changed_shard_writes: list[tuple[Path, dict[str, Any]]] = []
 
     for mid, doc in sorted(shard_docs.items()):
-        lic_changed = slr.enrich_shard_licenses(doc, lic_resolver)
-        cw_changed = sf.scrub_collective_witness_chunks(doc)
-        if scoped_mids is None or mid in scoped_mids:
-            doc["citations"].sort(
-                key=lambda c: (
-                    c["seg_index"],
-                    c["source_anchor"]["char_end"],
-                    c["source_anchor"]["char_start"],
-                    c["sefaria_ref"],
-                )
+        if scoped_mids is not None and mid not in scoped_mids:
+            continue
+        slr.enrich_shard_licenses(doc, lic_resolver)
+        sf.scrub_collective_witness_chunks(doc)
+        doc["citations"].sort(
+            key=lambda c: (
+                c["seg_index"],
+                c["source_anchor"]["char_end"],
+                c["source_anchor"]["char_start"],
+                c["sefaria_ref"],
             )
-            _validate_no_duplicate_citations(mid, doc["citations"])
-            sync_shard_editorial(doc, create_if_missing=True)
-        hl_changed = ch.annotate_shard_citations(doc) > 0
-        if scoped_mids is None or mid in scoped_mids or lic_changed or cw_changed or hl_changed:
-            changed_shard_writes.append((shard_paths[mid], doc))
-
-    score_scoped_vague_shards(shard_docs, scoped_mids, sqlite_path=SQLITE_PATH)
+        )
+        _validate_no_duplicate_citations(mid, doc["citations"])
+        sync_shard_editorial(doc, create_if_missing=True)
+        ch.annotate_shard_citations(doc)
+        changed_shard_writes.append((shard_paths[mid], doc))
 
     by_aid = {a["audit_id"]: a for a in base_audits + new_audits}
+    score_scoped_vague_shards(shard_docs, scoped_mids, sqlite_path=SQLITE_PATH, audits_by_id=by_aid)
     audits_doc["audits"] = sorted(by_aid.values(), key=lambda x: x["audit_id"])
     commit_summary = rebuild_and_commit_corpus_indexes(
         data_dir=DATA_DIR,

@@ -56,6 +56,36 @@ DEFAULT_DB_PATH = ROOT / "local_db" / "sefaria.sqlite"
 log = get_logger("backfill_discovered_citations")
 
 
+_ANCESTOR_BRIDGE_CACHE: dict[tuple[str, int, str], tuple[str, float] | None] = {}
+
+
+def _cached_primary_ancestor(sqlite_cur: sqlite3.Cursor, exact: str) -> tuple[str, float] | None:
+    from smlib.io import get_sqlite_corpus_epoch
+
+    conn = sqlite_cur.connection
+    db_file = ""
+    try:
+        for row_db in conn.execute("PRAGMA database_list").fetchall():
+            if str(row_db[1]) == "main":
+                db_file = str(row_db[2] or "").strip()
+                break
+    except sqlite3.Error:
+        db_file = ""
+    if not db_file or db_file == ":memory:":
+        anc_nc = czm.trace_primary_ancestor_from_late_hits(sqlite_cur, exact, "")
+        return (str(anc_nc[0]), float(anc_nc[4])) if anc_nc is not None else None
+    epoch = get_sqlite_corpus_epoch(conn)
+    key = (db_file, epoch, czm.norm_cons(exact))
+    if key in _ANCESTOR_BRIDGE_CACHE:
+        return _ANCESTOR_BRIDGE_CACHE[key]
+    anc = czm.trace_primary_ancestor_from_late_hits(sqlite_cur, exact, "")
+    val = (str(anc[0]), float(anc[4])) if anc is not None else None
+    if len(_ANCESTOR_BRIDGE_CACHE) > 4096:
+        _ANCESTOR_BRIDGE_CACHE.clear()
+    _ANCESTOR_BRIDGE_CACHE[key] = val
+    return val
+
+
 def _try_upgrade_unavailable_via_bridge(
     doc: dict[str, Any],
     sqlite_cur: sqlite3.Cursor,
@@ -91,9 +121,9 @@ def _try_upgrade_unavailable_via_bridge(
             and old_tier < TIER_EARLY_ACHARONIM
             and not has_arizal
         ):
-            anc = czm.trace_primary_ancestor_from_late_hits(sqlite_cur, exact, "")
-            if anc is not None and anc[4] >= 0.78:
-                cand_ref = anc[0]
+            anc_hit = _cached_primary_ancestor(sqlite_cur, exact)
+            if anc_hit is not None and anc_hit[1] >= 0.78:
+                cand_ref = anc_hit[0]
 
         # 3. Upgrade Otzaria Rashi/Bavli fallback to newly indexed `Rashi on <Tractate>` in Sefaria SQLite
         if not cand_ref and is_otzaria_fallback and ("רשי" in sref or 'רש"י' in sref):
@@ -353,6 +383,7 @@ def backfill_shard_citations(
     close_spans: bool = True,
     re_score: bool = False,
     dry_run: bool = False,
+    finalize_unchanged: bool = True,
 ) -> dict[str, Any]:
     """Run deterministic upgrades + primary-source discovery on one shard and update graph bridges."""
     before_map: dict[str, tuple[str, int, int, int, int, str, str, bool]] = {}
@@ -391,17 +422,20 @@ def backfill_shard_citations(
     post_upgrade_refs = {
         str(c.get("citation_id") or ""): str(c.get("sefaria_ref") or "").strip() for c in doc.get("citations") or []
     }
-    fin_res = sf.finalize_shard(
-        doc,
-        sqlite_cur=sqlite_cur,
-        sqlite_conn=sqlite_conn,
-        audits_by_id=audits_by_id,
-        lic_resolver=lic_resolver,
-        ctx=ctx,
-        close_spans=close_spans,
-        create_editorial_if_missing=False,
-        re_score=bool(ch_bridge or ch_mem or re_score),
-    )
+    if finalize_unchanged or ch_bridge or ch_mem or re_score:
+        fin_res = sf.finalize_shard(
+            doc,
+            sqlite_cur=sqlite_cur,
+            sqlite_conn=sqlite_conn,
+            audits_by_id=audits_by_id,
+            lic_resolver=lic_resolver,
+            ctx=ctx,
+            close_spans=close_spans,
+            create_editorial_if_missing=False,
+            re_score=bool(ch_bridge or ch_mem or re_score),
+        )
+    else:
+        fin_res = {"changed": False, "chains_changed": False, "rescored": False, "highlighted": 0}
 
     after_cits = doc.get("citations") or []
     before_cnt = len(before_map)

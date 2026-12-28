@@ -223,7 +223,7 @@ uv run python scripts/repair_nikud_and_homographs.py --apply --run-dir local_db/
 uv run python scripts/repair_rashei_tevos.py --prepare-batches
 # Run shem-author (Model: flash, --kind rtbatch) -> local_db/rt_disambig_authored/rtauthored_*.json
 uv run python scripts/repair_rashei_tevos.py --apply
-uv run python scripts/apply_external_source_fixes.py --index --repair
+uv run python scripts/apply_external_source_fixes.py
 uv run python scripts/backfill_discovered_citations.py --run-dir local_db/runs/<run_id>
 uv run python scripts/citation_expounder_pipeline.py --stage0 --run-dir local_db/runs/<run_id>
 uv run python scripts/citation_expounder_pipeline.py --prepare-s1 --run-dir local_db/runs/<run_id>

@@ -906,16 +906,30 @@ def _now_iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
+@lru_cache(maxsize=32768)
+def _single_tok_stem_cached(tok: str, eq_pairs: tuple[str, ...]) -> str:
+    # Keyed on live `eq_pairs` so adaptive pattern updates invalidate automatically without stale snapshots.
+    _ = eq_pairs
+    stems = extract_conceptual_stems(tok)
+    return next(iter(stems)) if stems else tok
+
+
 @lru_cache(maxsize=8192)
-def _tokenize_he_stems_cached(text: str) -> tuple[str, ...]:
+def _tokenize_he_stems_cached_with_eq(text: str, eq_pairs: tuple[str, ...]) -> tuple[str, ...]:
     clean = norm_quotes(strip_diacritics(text or ""))
     out: list[str] = []
     for m in _WORD_RE.finditer(clean):
         tok = m.group(0).strip("\"'״׳")
         if len(tok) >= 2 and tok not in STOPWORDS_HE:
-            stems = extract_conceptual_stems(tok)
-            out.append(next(iter(stems)) if stems else tok)
+            out.append(_single_tok_stem_cached(tok, eq_pairs))
     return tuple(out)
+
+
+def _tokenize_he_stems_cached(text: str) -> tuple[str, ...]:
+    from .adaptive_patterns import load_effective_pattern_tuple_from_disk
+
+    eq_pairs = load_effective_pattern_tuple_from_disk("conceptual_equivalence_pairs_he")
+    return _tokenize_he_stems_cached_with_eq(text or "", eq_pairs)
 
 
 def _tokenize_he_stems(text: str) -> list[str]:

@@ -240,7 +240,21 @@ class TestCitationWitnessAndChainRefinements(unittest.TestCase):
                 "citations": [],
             }
             aud2: dict[str, dict[str, Any]] = {}
-            bf = ccb.backfill_known_distinctive_citations(doc2, cur, audits_by_id=aud2, lic_resolver=None)
+            mem_doc: dict[str, Any] = {
+                "entries": [
+                    {
+                        "stems": ["תבעל", "טפסר", "תחלה"],
+                        "sefaria_ref": "Rashi on Shabbat 23a:2:1",
+                        "default_role": "proof_text",
+                        "distinct_maamarim": 5,
+                        "min_sqlite_df": 1,
+                        "sample_he": "שתבעל לטפסר תחילה",
+                    }
+                ]
+            }
+            bf = ccb.backfill_known_distinctive_citations(
+                doc2, cur, audits_by_id=aud2, lic_resolver=None, memory_doc=mem_doc
+            )
             self.assertTrue(bf)
             self.assertEqual(len(doc2["citations"]), 1)
             self.assertEqual(doc2["citations"][0]["sefaria_ref"], "Rashi on Shabbat 23a:2:1")

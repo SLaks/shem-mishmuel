@@ -70,6 +70,25 @@ _UMBRELLA_WORK_IDS = frozenset({"parshanut_aggadah_works", "lomdus_halacha_works
 # classified as TIER_RISHONIM (4) so primary Chazal witnesses (Midrash Rabbah, Talmud) supersede unattributed anthology hits.
 _MEDIEVAL_MIDRASH_ANTHOLOGY_PREFIXES: tuple[str, ...] = ("Yalkut Shimoni",)
 
+# Primary Chazal Midrash collections whose Sefaria titles legitimately contain `" on "`.
+_CLASSICAL_MIDRASH_ON_PREFIXES: tuple[str, ...] = ("Midrash Tannaim on ", "Sifrei Aggadah on ")
+# Modern academic footnote streams mis-bucketed under classical Sefaria categories.
+_ACADEMIC_FOOTNOTE_PREFIXES: tuple[str, ...] = ("Notes and Corrections on ", "Buber footnotes on ", "Footnotes on ")
+# Classical Rishonim commentaries on Midrash/Tanakh whose SQLite bucket may be `midrash_*`.
+_RISHON_ON_PREFIXES: tuple[str, ...] = ("Rabbeinu Chananel on ", "Ra'avad on ")
+# Late Acharonim commentaries on Midrash/Seder Olam whose SQLite bucket is `midrash_aggadah`.
+_LATE_ACHARON_ON_PREFIXES: tuple[str, ...] = (
+    "Perush Maharzu on ",
+    "Chiddushei HaRadal on ",
+    "Chidushei HaRadal on ",
+    "Beur HaRadal on ",
+    "Harchev Davar on ",
+    "Vilna Gaon on ",
+    "Yaakov Emden on ",
+    "Par Echad on ",
+    "Meir Ayin on ",
+)
+
 # Exact ref prefixes whose Sefaria SQLite `category` mislabels post-1500 works under
 # `rishonim`, `mishnah_tosefta`, or `midrash_aggadah`, plus major Rishonim on Mishnah/Talmud
 # when SQLite groups them under `mishnah_tosefta`.
@@ -125,6 +144,15 @@ def classify_witness_chronology(sefaria_ref: str, sql_category: str = "") -> tup
         if is_boundary_prefix_match(sref, pref):
             return tier, yr
 
+    if sref.startswith(_ACADEMIC_FOOTNOTE_PREFIXES):
+        return TIER_LATE_ACHARONIM, 1906
+    if sref.startswith(_RISHON_ON_PREFIXES):
+        return TIER_RISHONIM, 1150
+    if sref.startswith(_LATE_ACHARON_ON_PREFIXES):
+        return TIER_LATE_ACHARONIM, 1850
+    if sref.startswith("Midrash Shmuel on "):
+        return TIER_EARLY_ACHARONIM, 1602
+
     reg = get_works_registry()
     if sref and (hrr.is_non_classical_ref(sref) or reg.is_non_classical_text(sref)):
         return TIER_MODERN_OR_SELF, 1980
@@ -159,6 +187,11 @@ def classify_witness_chronology(sefaria_ref: str, sql_category: str = "") -> tup
     if cand_cat == "tanach":
         return TIER_TANAKH, -400
     if cand_cat in ("bavli", "yerushalmi", "mishnah_tosefta", "midrash_halacha"):
+        if " on " in sref and not sref.startswith(_CLASSICAL_MIDRASH_ON_PREFIXES):
+            _, _, _, ord_n = hrr.resolve_book_meta(sref, "")
+            if 0 < ord_n < 12:
+                return TIER_RISHONIM, 1300
+            return TIER_EARLY_ACHARONIM, 1700
         if cand_cat == "mishnah_tosefta" and not hrr.is_canonical_mishnah_tosefta_ref(sref):
             # Non-Mishnah/Tosefta row stored inside SQLite's `mishnah_tosefta` bucket: treat conservatively as Tier 5.
             return TIER_EARLY_ACHARONIM, 1700
@@ -166,6 +199,11 @@ def classify_witness_chronology(sefaria_ref: str, sql_category: str = "") -> tup
     if " on pesach haggadah" in sref.lower() or sref.startswith("Midrash BeChiddush"):
         return TIER_EARLY_ACHARONIM, 1740
     if cand_cat == "midrash_aggadah":
+        if " on " in sref and not sref.startswith(_CLASSICAL_MIDRASH_ON_PREFIXES):
+            _, _, _, ord_n = hrr.resolve_book_meta(sref, "")
+            if 0 < ord_n < 12:
+                return TIER_RISHONIM, 1300
+            return TIER_EARLY_ACHARONIM, 1700
         return TIER_CHAZAL, 500
     if cand_cat == "zohar_kabbalah":
         if sref.startswith(("Zohar", "Tikkunei Zohar", "Sefer Yetzirah")):

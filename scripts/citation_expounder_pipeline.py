@@ -422,6 +422,7 @@ def run_stage0(
     graph_conn: sqlite3.Connection,
     write_shards: bool = True,
     learning_path: Path | None = None,
+    shard_docs_by_path: Mapping[Path, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Populate `citation_graph.sqlite`, encode delta vectors, and cluster interpretive angles."""
     tbls = {
@@ -447,9 +448,13 @@ def run_stage0(
     base_refs_touched: set[str] = set()
     surface_phrases_by_rel: dict[str, str] = {}
     loaded_docs: list[tuple[Path, dict[str, Any]]] = []
+    changed_paths: list[Path] = []
 
     for sp in shard_paths:
-        doc = fast_loads(sp.read_text(encoding="utf-8"))
+        if shard_docs_by_path is not None and sp in shard_docs_by_path:
+            doc = shard_docs_by_path[sp]
+        else:
+            doc = fast_loads(sp.read_text(encoding="utf-8"))
         loaded_docs.append((sp, doc))
         mid = str(doc.get("maamar_id") or "")
         segs_by_idx = {int(s["seg_index"]): s for s in doc.get("segments", []) if s.get("seg_index") is not None}
@@ -659,8 +664,10 @@ def run_stage0(
                     cit.pop("angle_id", None)
                     doc_changed = True
 
-        if doc_changed and write_shards:
-            atomic_write_json(sp, doc)
+        if doc_changed:
+            changed_paths.append(sp)
+            if write_shards:
+                atomic_write_json(sp, doc)
 
     bump_sqlite_corpus_epoch(graph_conn)
     graph_conn.commit()
@@ -670,6 +677,7 @@ def run_stage0(
         "edges_upserted": edges_added,
         "base_refs_clustered": len(base_refs_touched),
         "angles_stamped": angles_stamped,
+        "changed_paths": changed_paths,
     }
 
 

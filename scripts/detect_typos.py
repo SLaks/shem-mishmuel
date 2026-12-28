@@ -2207,6 +2207,7 @@ def score_mlm_logodds_for_segment(
     model: Any,
     *,
     cfg: TypoDetectionConfig = DEFAULT_CONFIG,
+    berel_scores: list[float] | None = None,
 ) -> list[JsonObject]:
     """
     Strategy G: Compute Masked-LM log-odds (`log P(ocr_neighbor | ctx) - log P(orig | ctx)`)
@@ -2233,6 +2234,15 @@ def score_mlm_logodds_for_segment(
         _, core, _ = strip_outer_punct(raw_tok)
         if not PLAIN_HEB_RE.match(core) or len(core) < 3:
             continue
+        orig_sm = int(sm_counts.get(core, 0))
+        orig_cl = int(classical_counts.get(core, 0))
+        berel_p = float(berel_scores[idx]) if (berel_scores is not None and idx < len(berel_scores)) else 0.0
+        # Rarity/BEREL pre-filter: skip frequent/well-attested Hebrew/Aramaic words unless corroborated by BEREL,
+        # preventing MLM log-odds precision collapse (observed 10/131 -> 5/6 = 83.3% precision on live runs).
+        if orig_sm >= 15:
+            continue
+        if orig_cl >= 50 and berel_p < 0.35:
+            continue
         orig_sub_ids = _encode_word_subtokens(tokenizer, core, max_subtokens=max_sub)
         if not orig_sub_ids:
             continue
@@ -2241,6 +2251,8 @@ def score_mlm_logodds_for_segment(
         # Collect high-frequency 1-edit OCR-group substitution neighbors with matching subtoken count
         nbr_cands: list[tuple[str, list[int], int, int]] = []
         seen_n: set[str] = set()
+        min_nsm = max(10, orig_sm * 10)
+        min_ncl = max(200, orig_cl * 10)
         for pos, ch in enumerate(core):
             for alt_ch in OCR_CONFUSION_MAP.get(ch, ()):
                 if alt_ch == ch:
@@ -2251,7 +2263,7 @@ def score_mlm_logodds_for_segment(
                 seen_n.add(nw)
                 nsm = int(sm_counts.get(nw, 0))
                 ncl = int(classical_counts.get(nw, 0))
-                if nsm < 10 and ncl < 200:
+                if nsm < min_nsm and ncl < min_ncl:
                     continue
                 alt_sub_ids = _encode_word_subtokens(tokenizer, nw, max_subtokens=max_sub)
                 if alt_sub_ids is not None and len(alt_sub_ids) == sub_k:
@@ -2385,6 +2397,8 @@ def _run_mlm_on_shards(
     sm_counts: Counter[str] | dict[str, int],
     classical_counts: Counter[str] | dict[str, int],
     cfg: TypoDetectionConfig,
+    *,
+    berel_scores_by_seg: dict[tuple[str, int], list[float]] | None = None,
 ) -> dict[tuple[str, int], list[JsonObject]]:
     """Run opt-in Masked-LM log-odds scoring locally over scoped shard segments."""
     import torch
@@ -2406,7 +2420,10 @@ def _run_mlm_on_shards(
         for seg in doc.get("segments", []):
             raw = seg.get("source_raw", "")
             tok_words = [m.group(0) for m in re.finditer(r"\S+", raw)]
-            res = score_mlm_logodds_for_segment(tok_words, sm_counts, classical_counts, tok, mdl, cfg=cfg)
+            seg_berel = berel_scores_by_seg.get((mid, seg["seg_index"])) if berel_scores_by_seg is not None else None
+            res = score_mlm_logodds_for_segment(
+                tok_words, sm_counts, classical_counts, tok, mdl, cfg=cfg, berel_scores=seg_berel
+            )
             if res:
                 hits_by_seg[(mid, seg["seg_index"])] = res
     return hits_by_seg
@@ -2700,34 +2717,108 @@ def find_nikud_homograph_anomalies(
 def _run_berel_on_shards(
     shards: list[tuple[Path, JsonObject]],
     cfg: TypoDetectionConfig,
+    *,
+    batch_size: int = 32,
 ) -> dict[tuple[str, int], list[float]]:
-    """Run Sefaria BEREL 3.0 error detector locally over all shard segments."""
+    """Run Sefaria BEREL 3.0 error detector locally over all shard segments using length-sorted mini-batching."""
     import torch
     from transformers import AutoModelForTokenClassification, AutoTokenizer
 
     torch.set_num_threads(max(1, min(12, torch.get_num_threads())))
-    tok = AutoTokenizer.from_pretrained(cfg.berel_model_id, local_files_only=True, use_fast=True)
-    mdl = AutoModelForTokenClassification.from_pretrained(cfg.berel_model_id, local_files_only=True).eval()
+    tok: Any = AutoTokenizer.from_pretrained(cfg.berel_model_id, local_files_only=True, use_fast=True)
+    mdl: Any = AutoModelForTokenClassification.from_pretrained(cfg.berel_model_id, local_files_only=True).eval()
     err_id = _resolve_berel_error_label_id(getattr(mdl.config, "id2label", None))
     print(f"[BEREL] Loaded {cfg.berel_model_id} (err_label_id={err_id}, id2label={mdl.config.id2label})", flush=True)
 
     scores_by_seg: dict[tuple[str, int], list[float]] = {}
-    for idx_s, (_sp, doc) in enumerate(shards, 1):
+    # Pre-plan overlapping sliding windows across all segments so CPU matmuls run in length-sorted batches
+    # (falls back transparently to single-window coverage stepping if any window truncates short of its end).
+    planned_windows: list[tuple[tuple[str, int], list[str], list[int], int]] = []
+    raw_by_key: dict[tuple[str, int], str] = {}
+    for _sp, doc in shards:
         mid = doc["maamar_id"]
         for seg in doc.get("segments", []):
+            key = (mid, seg["seg_index"])
             raw = seg.get("source_raw", "")
+            raw_by_key[key] = raw
             tok_words = [m.group(0) for m in re.finditer(r"\S+", raw)]
-            scores_by_seg[(mid, seg["seg_index"])] = score_berel_windows_for_tokens(
-                tok_words,
-                tok,
-                mdl,
-                error_label_id=err_id,
-                window_words=cfg.window_words,
-                window_stride=cfg.window_stride,
+            scores_by_seg[key] = [0.0] * len(tok_words)
+            sub_words: list[str] = []
+            parent_idx: list[int] = []
+            for idx, w in enumerate(tok_words):
+                cleaned = strip_diacritics(clean_html(w)).strip()
+                if not cleaned:
+                    continue
+                for part in cleaned.replace("\u05be", " ").split():
+                    if part:
+                        sub_words.append(part)
+                        parent_idx.append(idx)
+            if not sub_words:
+                continue
+            m = len(sub_words)
+            start = 0
+            while start < m:
+                end = min(m, start + cfg.window_words)
+                planned_windows.append((key, sub_words[start:end], parent_idx, start))
+                if end >= m:
+                    break
+                start += max(1, cfg.window_stride)
+
+    # Sort windows by token length so padding overhead inside each mini-batch is minimal
+    planned_windows.sort(key=lambda x: len(x[1]))
+    truncated_keys: set[tuple[str, int]] = set()
+    eff_bs = max(1, int(batch_size))
+    with torch.inference_mode():
+        for b_start in range(0, len(planned_windows), eff_bs):
+            chunk = planned_windows[b_start : b_start + eff_bs]
+            wins = [c[1] for c in chunk]
+            enc = tok(
+                wins,
+                is_split_into_words=True,
+                truncation=True,
+                padding=True,
                 max_length=cfg.max_length,
+                return_tensors="pt",
             )
-        if idx_s % 30 == 0 or idx_s == len(shards):
-            print(f"[BEREL] Scored {idx_s}/{len(shards)} maamarim...", flush=True)
+            model_inputs = {k: v for k, v in enc.items() if k != "offset_mapping"}
+            logits = mdl(**model_inputs).logits
+            probs_batch = torch.softmax(logits, dim=-1)[:, :, err_id].tolist()
+            for bi, (key, win, parent_idx, w_start) in enumerate(chunk):
+                word_ids = enc.word_ids(batch_index=bi) if hasattr(enc, "word_ids") else []
+                probs = probs_batch[bi]
+                seg_scores = scores_by_seg[key]
+                max_local = -1
+                for pos, local_w in enumerate(word_ids):
+                    if local_w is None:
+                        continue
+                    if local_w > max_local:
+                        max_local = local_w
+                    orig_tok_i = parent_idx[w_start + local_w]
+                    p_err = float(probs[pos])
+                    if p_err > seg_scores[orig_tok_i]:
+                        seg_scores[orig_tok_i] = p_err
+                if max_local + 1 < len(win):
+                    truncated_keys.add(key)
+            if (b_start // eff_bs + 1) % 8 == 0 or b_start + eff_bs >= len(planned_windows):
+                done_w = min(len(planned_windows), b_start + eff_bs)
+                print(
+                    f"[BEREL] Scored {done_w}/{len(planned_windows)} windows across {len(shards)} maamarim...",
+                    flush=True,
+                )
+
+    # Exact adaptive-stride fallback for any rare subword-heavy segment that hit WordPiece max_length truncation
+    for key in sorted(truncated_keys):
+        raw_seg = raw_by_key.get(key, "")
+        tok_words = [m.group(0) for m in re.finditer(r"\S+", raw_seg)]
+        scores_by_seg[key] = score_berel_windows_for_tokens(
+            tok_words,
+            tok,
+            mdl,
+            error_label_id=err_id,
+            window_words=cfg.window_words,
+            window_stride=cfg.window_stride,
+            max_length=cfg.max_length,
+        )
     return scores_by_seg
 
 
@@ -2851,7 +2942,9 @@ def scan_corpus_candidates(
         log.warning("Auto-throttling collapsed mlm_logodds channel (%s)", mlm_red_flags[0])
         mlm_hits_by_seg = {}
     else:
-        mlm_hits_by_seg = _run_mlm_on_shards(target_shards, sm_counts, classical_counts, cfg)
+        mlm_hits_by_seg = _run_mlm_on_shards(
+            target_shards, sm_counts, classical_counts, cfg, berel_scores_by_seg=berel_scores_by_seg
+        )
 
     curated_spans: set[tuple[str, int, int, int, str]] = set()
     for (cmid, cs_idx), tp_list in load_typo_overrides(eff_typo_overrides_path).items():

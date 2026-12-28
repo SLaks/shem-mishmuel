@@ -3027,6 +3027,7 @@ class LocalMultiProviderMatcher:
         surrounding_context_he: str = "",
         *,
         max_resolve_seconds: float | None = 15.0,
+        collect_leads: bool = True,
     ) -> JsonObject:
         uid = f"unres-{citation_id}"
         skey = uss.normalize_source_key(display_ref_he)
@@ -3309,8 +3310,16 @@ class LocalMultiProviderMatcher:
                         ext_cat = (getattr(self, "ext_cat_by_ref", None) or {}).get(er, "rishonim")
                         _consider(prov, er, u, work_he, ht, hr, ext_cat)
 
-        # 4(c). Optional local dense rescue passes (leads-only for review; never auto-promoted unverified)
-        if best_match is None and can_auto_verify and len(exact_text.strip()) >= 12:
+        # 4(c). Optional local dense rescue passes (leads-only for review; never auto-promoted unverified).
+        # Skipped when caller does not consume `candidate_leads` or on `cue-probe` (where authority_cue_scanner
+        # already executed book-scoped dense retrieval immediately prior).
+        if (
+            collect_leads
+            and citation_id != "cue-probe"
+            and best_match is None
+            and can_auto_verify
+            and len(exact_text.strip()) >= 12
+        ):
             try:
                 import semantic_embeddings as sem_emb
 

@@ -968,24 +968,53 @@ def check_otzaria_targets_coverage(
     dry_run: bool = False,
 ) -> OtzariaTargetPreflightReport:
     """Verify `works_registry.iter_otzaria_targets()` coverage in `external_segments`, auto-indexing cached files."""
+    import urllib.parse
+
     import external_source_resolver as esr
     import ingest_otzaria_parallels as iop
 
     eff_db = DB_PATH if db_path is None else db_path
     eff_otz_dir = esr.OTZARIA_DIR if otzaria_dir is None else otzaria_dir
     targets = get_works_registry().iter_otzaria_targets()
-    indexed_works: set[str] = set()
-    if eff_db.is_file():
-        with open_sqlite(eff_db, readonly=True) as rcon:
+
+    def _load_indexed_otzaria(db_p: Path) -> tuple[set[str], set[str]]:
+        works: set[str] = set()
+        urls: set[str] = set()
+        if not db_p.is_file():
+            return works, urls
+        with open_sqlite(db_p, readonly=True) as rcon:
             has_tbl = rcon.execute(
                 "SELECT 1 FROM sqlite_master WHERE type='table' AND name='external_segments'"
             ).fetchone()
             if has_tbl is not None:
-                indexed_works = {
-                    str(r[0]).strip()
-                    for r in rcon.execute("SELECT DISTINCT work_he FROM external_segments WHERE provider = 'otzaria'")
-                    if r[0]
-                }
+                cols = {str(r[1]) for r in rcon.execute("PRAGMA table_info(external_segments)")}
+                if "source_url" in cols:
+                    for row_w, row_u in rcon.execute(
+                        "SELECT DISTINCT work_he, source_url FROM external_segments WHERE provider = 'otzaria'"
+                    ):
+                        if row_w:
+                            works.add(str(row_w).strip())
+                        if row_u:
+                            u_str = str(row_u).strip()
+                            urls.add(u_str)
+                            urls.add(urllib.parse.unquote(u_str))
+                else:
+                    for (row_w,) in rcon.execute(
+                        "SELECT DISTINCT work_he FROM external_segments WHERE provider = 'otzaria'"
+                    ):
+                        if row_w:
+                            works.add(str(row_w).strip())
+        return works, urls
+
+    def _is_target_indexed(w_ent: Any, repo_path: str, works: set[str], urls: set[str]) -> bool:
+        cand_names = {w_ent.sefer_he, *w_ent.aliases_he, *w_ent.external_work_he_aliases}
+        if any(nm in works for nm in cand_names if nm):
+            return True
+        if repo_path and any(repo_path in u for u in urls):
+            return True
+        return False
+
+    indexed_works, indexed_urls = _load_indexed_otzaria(eff_db)
 
     cached_cnt = 0
     unindexed_cached = 0
@@ -993,7 +1022,7 @@ def check_otzaria_targets_coverage(
     for w_ent, repo_path in targets:
         cache_fp = eff_otz_dir / f"{esr.safe_slug(repo_path)}.json"
         is_cached = cache_fp.is_file()
-        is_indexed = w_ent.sefer_he in indexed_works
+        is_indexed = _is_target_indexed(w_ent, repo_path, indexed_works, indexed_urls)
         if is_cached:
             cached_cnt += 1
             if not is_indexed:
@@ -1005,14 +1034,9 @@ def check_otzaria_targets_coverage(
     if unindexed_cached > 0 and not dry_run and eff_db.is_file() and eff_db.resolve() == DB_PATH.resolve():
         idx_res = iop.index_gap_works()
         added_segs = int(idx_res.get("added_segments") or 0)
-        with open_sqlite(eff_db, readonly=True) as rcon2:
-            indexed_works = {
-                str(r[0]).strip()
-                for r in rcon2.execute("SELECT DISTINCT work_he FROM external_segments WHERE provider = 'otzaria'")
-                if r[0]
-            }
+        indexed_works, indexed_urls = _load_indexed_otzaria(eff_db)
 
-    indexed_cnt = sum(1 for w_ent, _rp in targets if w_ent.sefer_he in indexed_works)
+    indexed_cnt = sum(1 for w_ent, rp in targets if _is_target_indexed(w_ent, rp, indexed_works, indexed_urls))
     if missing_uncached:
         log.warning(
             "Otzaria preflight: %d/%d registered Otzaria target(s) are neither indexed nor cached on disk "

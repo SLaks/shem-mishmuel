@@ -47,7 +47,6 @@ from smlib.citation_actions import execute_citation_action
 from smlib.citation_scorer import (
     SCORER_VERSION,
     CitationCorpusContext,
-    score_maamar_citations,
 )
 from smlib.corpus_commit import rebuild_and_commit_corpus_indexes
 from smlib.editorial_sync import sync_shard_editorial
@@ -391,7 +390,9 @@ def run_repair(*, run_dir: Path | None = None) -> int:
                 )
                 if needs_score:
                     if doc.get("citations") or []:
-                        score_maamar_citations(doc, score_ctx, sqlite_conn=conn, write_into_doc=True)
+                        import shard_finalizer as sf
+
+                        sf.score_and_enforce_status_lattice(doc, score_ctx, sqlite_conn=conn, audits_by_id=audits_by_id)
                     if sync_shard_editorial(doc, create_if_missing=True):
                         ch_punct = True
                         ch_hl = ch.annotate_shard_citations(doc) or ch_hl

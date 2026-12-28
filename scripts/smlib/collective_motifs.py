@@ -1093,12 +1093,26 @@ def _center_witness_excerpt(raw_he: str, query_text: str, max_len: int = 440) ->
     words = [(m.group(0), m.start(), m.end()) for m in re.finditer(r"\S+", clean)]
     if not words:
         return clean[:max_len]
-    best_i = 0
-    best_hits = -1
     win = 32
-    for i in range(max(1, len(words) - 6)):
-        chunk = " ".join(w[0] for w in words[i : i + win])
-        hits = len(set(motif_content_stems(chunk)) & stems)
+    # Precompute matched query stems per word once in O(W) instead of re-running regexes per 32-word window
+    word_hits = [frozenset(motif_content_stems(w[0])) & stems for w in words]
+    active: Counter[str] = Counter()
+    init_end = min(len(words), win)
+    for k in range(init_end):
+        for st in word_hits[k]:
+            active[st] += 1
+    best_i = 0
+    best_hits = len(active)
+    for i in range(1, max(1, len(words) - 6)):
+        for st in word_hits[i - 1]:
+            active[st] -= 1
+            if active[st] <= 0:
+                del active[st]
+        add_idx = i + win - 1
+        if add_idx < len(words):
+            for st in word_hits[add_idx]:
+                active[st] += 1
+        hits = len(active)
         if hits > best_hits:
             best_hits = hits
             best_i = i

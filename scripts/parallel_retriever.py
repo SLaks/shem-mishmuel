@@ -59,7 +59,7 @@ from smlib import hebrew_text as ht
 from smlib import topic_matcher as tm
 from smlib import work_matcher as wm
 from smlib.adaptive_learning import AdaptiveLearningStore, get_cached_learning_store, resolve_learning_path
-from smlib.audits_store import load_audits_doc, save_sharded_audits
+from smlib.audits_store import load_audits_doc
 from smlib.batching import derive_run_seed, pack_batches
 from smlib.blind import (
     GateError,
@@ -3210,8 +3210,6 @@ def cmd_merge(
     *,
     learning_path: Path | None = None,
 ) -> int:
-    import assemble_and_merge as aam
-
     proposed_real: dict[str, JsonObject] = json.loads((run_dir / "proposed_parallels.json").read_text(encoding="utf-8"))
     internal_key: dict[str, JsonObject] = json.loads(
         (run_dir / "parallel_blind_internal_key.json").read_text(encoding="utf-8")
@@ -3532,27 +3530,41 @@ def cmd_merge(
         )
         accepted_cnt += 1
 
-    # Normalize any legacy provider strings, save updated shards & audits, and rebuild indexes
-    for mid_s, (sp, doc) in shards_by_mid.items():
+    # Normalize any legacy provider strings, enrich licenses/labels on touched shards, and commit atomically
+    from smlib.corpus_commit import rebuild_and_commit_corpus_indexes
+
+    changed_shard_writes: list[tuple[Path, dict[str, Any]]] = []
+    for mid_s, (sp, doc) in sorted(shards_by_mid.items()):
         changed = mid_s in dirty_mids
         for par in doc.get("parallels", []):
             norm_p = normalize_source_provider(par.get("source_provider"))
             if par.get("source_provider") != norm_p:
                 par["source_provider"] = norm_p
                 changed = True
+            p_sref = str(par.get("sefaria_ref") or "").strip()
+            if p_sref and not p_sref.startswith("curated:"):
+                disp_p = str(par.get("display_ref_he") or "").strip()
+                try:
+                    resolved_disp = hrr.resolve_hebrew_ref(p_sref, disp_p or p_sref, allow_book_fallback=True)
+                    if resolved_disp and resolved_disp != disp_p and not get_works_registry().is_external_ref(p_sref):
+                        par["display_ref_he"] = resolved_disp
+                        changed = True
+                except ValueError:
+                    pass
         if changed:
             slr.enrich_shard_licenses(doc, resolver=lic_resolver)
-            atomic_write_json(sp, doc)
+            changed_shard_writes.append((sp, doc))
     audits_doc["audits"] = audits_list
-    known_secs = {
-        str((d.get("parsha") or {}).get("id") or d.get("section_id") or "").strip()
-        for _sp, d in shards_by_mid.values()
-        if (d.get("parsha") or {}).get("id") or d.get("section_id")
-    }
-    save_sharded_audits(audits_doc, audits_dir=AUDITS_PATH.parent, root=ROOT, known_sections=known_secs)
 
-    # Invoke global index rebuild
-    aam.upgrade_and_rebuild_global_indexes([], [])
+    # Atomic single-pass global index & shard commit (avoids redundant 381-shard backfill_shard_citations sweep)
+    rebuild_and_commit_corpus_indexes(
+        data_dir=DATA_DIR,
+        shard_docs={mid_k: doc_k for mid_k, (_sp_k, doc_k) in shards_by_mid.items()},
+        changed_shard_writes=changed_shard_writes,
+        audits_doc=audits_doc,
+        stage="parallel_merge",
+        sqlite_path=DB_PATH,
+    )
 
     # Record verified parallel feedback strictly after both Stage 1 & Stage 2 Canary gates passed
     eff_lrn_path = (

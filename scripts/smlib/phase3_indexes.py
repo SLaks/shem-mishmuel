@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter, defaultdict
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -130,12 +130,11 @@ def _extract_centered_snippet(clean_text: str, pos: int, match_len: int, *, radi
     return f"{prefix}{core}{suffix}"
 
 
-def _find_musag_match_in_clean(clean: str, stems: tuple[str, ...]) -> tuple[int, int] | None:
-    """Locate the first word-boundary, proclitic-aware match for multi-word or single-word stems in `clean`."""
-    if not clean:
-        return None
-
-    tokens = [(m.group(0), m.start(), m.end()) for m in _HE_WORD_RE.finditer(clean)]
+def _find_musag_match_in_tokens(
+    tokens: Sequence[tuple[str, int, int]],
+    stems: tuple[str, ...],
+) -> tuple[int, int] | None:
+    """Locate the first word-boundary, proclitic-aware match in pre-tokenized `(tok, start, end)` spans."""
     if not tokens:
         return None
 
@@ -146,10 +145,11 @@ def _find_musag_match_in_clean(clean: str, stems: tuple[str, ...]) -> tuple[int,
         if plen < 2 or plen > len(tokens):
             continue
         first_set = frozenset((parts[0],))
+        tail_sets = [frozenset((p,)) for p in parts[1:]]
         for idx in range(len(tokens) - plen + 1):
             if not matches_with_proclitics(tokens[idx][0], first_set):
                 continue
-            if all(matches_with_proclitics(tokens[idx + j][0], frozenset((parts[j],))) for j in range(1, plen)):
+            if all(matches_with_proclitics(tokens[idx + j][0], tail_sets[j - 1]) for j in range(1, plen)):
                 return tokens[idx][1], tokens[idx + plen - 1][2] - tokens[idx][1]
 
     # 2. Single-word stems matched via proclitic-aware `matches_with_proclitics`
@@ -163,6 +163,14 @@ def _find_musag_match_in_clean(clean: str, stems: tuple[str, ...]) -> tuple[int,
         if matches_with_proclitics(tok, single_stems):
             return start, end - start
     return None
+
+
+def _find_musag_match_in_clean(clean: str, stems: tuple[str, ...]) -> tuple[int, int] | None:
+    """Locate the first word-boundary, proclitic-aware match for multi-word or single-word stems in `clean`."""
+    if not clean:
+        return None
+    tokens = [(m.group(0), m.start(), m.end()) for m in _HE_WORD_RE.finditer(clean)]
+    return _find_musag_match_in_tokens(tokens, stems)
 
 
 def build_biurei_musagim_index(
@@ -212,6 +220,55 @@ def build_biurei_musagim_index(
         ),
     )
 
+    # Pre-clean & tokenize every non-year_header segment ONCE and build a superset inverted index
+    # of proclitic-stripped token suffixes so each of the 54 musagim scans only candidate segments.
+    prepared_segs: list[tuple[str, str, str, str, int, str, str, tuple[tuple[str, int, int], ...]]] = []
+    postings_by_form: dict[str, list[int]] = defaultdict(list)
+    for doc in sorted_shards:
+        m_id = str(doc.get("maamar_id") or "")
+        sec_id = str(doc.get("section_id") or "")
+        yr_obj = doc.get("year") or {}
+        yr_he = str(yr_obj.get("hebrew") or yr_obj.get("he") or "")
+        yr_num = int(yr_obj.get("numeric") or 0)
+        era_b = "pre_wwi" if yr_num <= 5674 else ("wwi" if yr_num <= 5678 else "post_wwi")
+        for seg in doc.get("segments") or []:
+            if not isinstance(seg, Mapping) or seg.get("discourse_role") == "year_header":
+                continue
+            clean = _clean_consonants(str(seg.get("source_raw") or ""))
+            if not clean:
+                continue
+            tokens = tuple((m.group(0), m.start(), m.end()) for m in _HE_WORD_RE.finditer(clean))
+            if not tokens:
+                continue
+            p_idx = len(prepared_segs)
+            prepared_segs.append(
+                (
+                    m_id,
+                    sec_id,
+                    yr_he,
+                    era_b,
+                    int(seg.get("seg_index") or 1),
+                    str(seg.get("step_he") or "").strip(),
+                    clean,
+                    tokens,
+                )
+            )
+            seg_forms: set[str] = set()
+            for tok, _s, _e in tokens:
+                tlen = len(tok)
+                if tlen < 2:
+                    continue
+                seg_forms.add(tok)
+                max_strip = min(3, tlen - 1)
+                for k_st in range(1, max_strip + 1):
+                    rest = tok[k_st:]
+                    if len(rest) >= 2:
+                        seg_forms.add(rest)
+                        if tok[k_st - 1] in ("ב", "כ", "ל"):
+                            seg_forms.add("ה" + rest)
+            for fm in seg_forms:
+                postings_by_form[fm].append(p_idx)
+
     built_entries: list[BiurMusagEntry] = []
     domain_counts: Counter[str] = Counter()
     total_root_sources = 0
@@ -232,35 +289,32 @@ def build_biurei_musagim_index(
         )
         seen_maamar_ids: set[str] = set()
 
-        for doc in sorted_shards:
-            m_id = str(doc.get("maamar_id") or "")
-            sec_id = str(doc.get("section_id") or "")
-            yr_obj = doc.get("year") or {}
-            yr_he = str(yr_obj.get("hebrew") or yr_obj.get("he") or "")
-            yr_num = int(yr_obj.get("numeric") or 0)
-            era_b = "pre_wwi" if yr_num <= 5674 else ("wwi" if yr_num <= 5678 else "post_wwi")
-            for seg in doc.get("segments") or []:
-                if not isinstance(seg, Mapping) or seg.get("discourse_role") == "year_header":
-                    continue
-                clean = _clean_consonants(str(seg.get("source_raw") or ""))
-                hit = _find_musag_match_in_clean(clean, stems)
-                if hit is None:
-                    continue
-                corpus_count += 1
-                if m_id not in seen_maamar_ids:
-                    seen_maamar_ids.add(m_id)
-                    pos, mlen = hit
-                    snippet = _extract_centered_snippet(clean, pos, mlen)
-                    candidates_by_sec_era[sec_id][era_b].append(
-                        MusagCorpusOccurrence(
-                            maamar_id=m_id,
-                            seg_index=int(seg.get("seg_index") or 1),
-                            year_he=yr_he,
-                            section_id=sec_id,
-                            snippet_he=snippet,
-                            step_he=str(seg.get("step_he") or "").strip(),
-                        )
+        cand_seg_indices: set[int] = set()
+        for st in stems:
+            lead = st.split()[0] if " " in st else st
+            if lead:
+                cand_seg_indices.update(postings_by_form.get(lead, ()))
+
+        for p_idx in sorted(cand_seg_indices):
+            m_id, sec_id, yr_he, era_b, seg_index, step_he, clean, tokens = prepared_segs[p_idx]
+            hit = _find_musag_match_in_tokens(tokens, stems)
+            if hit is None:
+                continue
+            corpus_count += 1
+            if m_id not in seen_maamar_ids:
+                seen_maamar_ids.add(m_id)
+                pos, mlen = hit
+                snippet = _extract_centered_snippet(clean, pos, mlen)
+                candidates_by_sec_era[sec_id][era_b].append(
+                    MusagCorpusOccurrence(
+                        maamar_id=m_id,
+                        seg_index=seg_index,
+                        year_he=yr_he,
+                        section_id=sec_id,
+                        snippet_he=snippet,
+                        step_he=step_he,
                     )
+                )
 
         # Flatten each section's hits interleaved across historical eras, then round-robin across sections
         per_sec_queues: dict[str, list[MusagCorpusOccurrence]] = {}

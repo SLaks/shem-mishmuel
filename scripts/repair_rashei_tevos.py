@@ -353,6 +353,9 @@ def run_prepare_batches(
     BATCHES_DIR.mkdir(parents=True, exist_ok=True)
     for old in BATCHES_DIR.glob("rtbatch_*.json"):
         old.unlink()
+    AUTHORED_DIR.mkdir(parents=True, exist_ok=True)
+    for old_auth in AUTHORED_DIR.glob("rtauthored_*.json"):
+        old_auth.unlink()
 
     if not items:
         atomic_write_json(BATCHES_DIR / "rtbatch_meta.json", {"count": 0, "items": {}})
@@ -497,23 +500,35 @@ def run_apply() -> int:
             print(f"ERROR: Missing {len(missing)} authored item_ids: {missing[:15]}")
             return 1
 
+    def _check_rt_expansion(label: str, abbr: str, exp: str) -> str | None:
+        if "/" in exp and "דפוס:" not in exp:
+            return f"{label} ({abbr}): slash in '{exp}'"
+        if any(bad in exp for bad in corrupt_subs):
+            return f"{label} ({abbr}): corrupt '{exp}'"
+        if not any("\u05d0" <= ch <= "\u05ea" for ch in exp):
+            return f"{label} ({abbr}): non-Hebrew '{exp}'"
+        if not is_plausible_rt_expansion(abbr, exp):
+            return f"{label} ({abbr}): implausible '{exp}'"
+        return None
+
+    corrupt_subs = _get_corrupt_substrings()
     bad_rows = []
     for iid, exp in sorted(resolutions.items()):
         it = expected_items[iid]
-        if "/" in exp and "דפוס:" not in exp:
-            bad_rows.append(f"{iid} ({it['abbr']}): slash in '{exp}'")
-            continue
-        if any(bad in exp for bad in _get_corrupt_substrings()):
-            bad_rows.append(f"{iid} ({it['abbr']}): corrupt '{exp}'")
-            continue
-        if not any("\u05d0" <= ch <= "\u05ea" for ch in exp):
-            bad_rows.append(f"{iid} ({it['abbr']}): non-Hebrew '{exp}'")
-            continue
-        if not is_plausible_rt_expansion(str(it["abbr"]), exp):
-            bad_rows.append(f"{iid} ({it['abbr']}): implausible '{exp}'")
+        err = _check_rt_expansion(iid, str(it["abbr"]), exp)
+        if err:
+            bad_rows.append(err)
             continue
         ov_key = f"{it['maamar_id']}:{it['seg_index']}:{it['char_start']}:{it['abbr']}"
         overrides[ov_key] = exp
+
+    for ov_k, exp in sorted(overrides.items()):
+        parts = ov_k.split(":", 3)
+        if len(parts) != 4:
+            continue
+        err = _check_rt_expansion(f"existing({ov_k})", parts[3], exp)
+        if err:
+            bad_rows.append(err)
 
     if bad_rows:
         print(f"ERROR: {len(bad_rows)} invalid authored resolutions:")

@@ -2827,7 +2827,7 @@ def main() -> int:
     )
     grp.add_argument("--build", action="store_true", help="Encode unembedded SQLite passages using local HF cache")
     grp.add_argument(
-        "--build-citation-works", action="store_true", help="Encode 100% of priority citation works & chunked passages"
+        "--build-citation-works", action="store_true", help="Encode 100%% of priority citation works & chunked passages"
     )
     grp.add_argument(
         "--build-citation-fast",

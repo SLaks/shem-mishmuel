@@ -281,8 +281,12 @@ def get_zone_registry(
     learning_path: Path | None = None,
 ) -> ZoneRegistry:
     """Return cached `ZoneRegistry` backed by `authority_cues_registry.json` and `AdaptiveLearningStore`."""
-    rp = (Path(registry_path) if registry_path is not None else DEFAULT_REGISTRY_PATH).resolve()
-    lp = (Path(learning_path) if learning_path is not None else DEFAULT_LEARNING_PATH).resolve()
+    rp = Path(registry_path) if registry_path is not None else DEFAULT_REGISTRY_PATH
+    lp = Path(learning_path) if learning_path is not None else DEFAULT_LEARNING_PATH
+    if not rp.is_absolute():
+        rp = rp.resolve()
+    if not lp.is_absolute():
+        lp = lp.resolve()
     r_mtime = rp.stat().st_mtime_ns if rp.is_file() else -1
     l_mtime = lp.stat().st_mtime_ns if lp.is_file() else -1
     key = (str(rp), r_mtime, str(lp), l_mtime)
@@ -798,16 +802,27 @@ def _stem_variants(stem: str) -> set[str]:
     """Return morphological suffix variants (`-ות/-ים/-ה/-ו`) of a normalized skeleton stem."""
     out = {stem}
     if len(stem) >= 4 and stem.endswith(("ות", "ים")):
-        out.add(hn.skeleton_vav_yod(stem[:-2]))
+        out.add(hn.skeleton_word_clean(stem[:-2]))
     if len(stem) >= 3 and stem.endswith(("ה", "ו")):
-        out.add(hn.skeleton_vav_yod(stem[:-1]))
+        out.add(hn.skeleton_word_clean(stem[:-1]))
     return out
+
+
+@functools.lru_cache(maxsize=2048)
+def _proclitic_target_toks_cached(target_he: str) -> tuple[tuple[str, ...], dict[str, frozenset[str]]]:
+    t_toks = tuple(
+        hn.skeleton_word_clean(hn.strip_proclitics(w, max_strip=2, min_stem_len=3))
+        for w in norm_cons(rtr.expand_unambiguous_acronyms_for_search((target_he or "").replace("\u05be", " "))).split()
+        if len(w) >= 2
+    )
+    tw_variants_map = {tw: frozenset(_stem_variants(tw)) for tw in set(t_toks)}
+    return t_toks, tw_variants_map
 
 
 def _proclitic_stem_overlap(phrase_text: str, target_he: str) -> float:
     """Sliding-window localized overlap allowing proclitics, vav/yod plene, and plural/fem suffixes."""
     p_toks = [
-        hn.skeleton_vav_yod(hn.strip_proclitics(w, max_strip=2, min_stem_len=3))
+        hn.skeleton_word_clean(hn.strip_proclitics(w, max_strip=2, min_stem_len=3))
         for w in norm_cons(
             rtr.expand_unambiguous_acronyms_for_search((phrase_text or "").replace("\u05be", " "))
         ).split()
@@ -815,11 +830,7 @@ def _proclitic_stem_overlap(phrase_text: str, target_he: str) -> float:
     ]
     if len(p_toks) < 3:
         return 0.0
-    t_toks = [
-        hn.skeleton_vav_yod(hn.strip_proclitics(w, max_strip=2, min_stem_len=3))
-        for w in norm_cons(rtr.expand_unambiguous_acronyms_for_search((target_he or "").replace("\u05be", " "))).split()
-        if len(w) >= 2
-    ]
+    t_toks, tw_variants_map = _proclitic_target_toks_cached(target_he or "")
     if not t_toks:
         return 0.0
 
@@ -836,11 +847,10 @@ def _proclitic_stem_overlap(phrase_text: str, target_he: str) -> float:
     p_variants = [(pw, _stem_variants(pw)) for pw in p_toks]
     best_hits = 0
     for ws in win_starts:
-        w_toks = t_toks[ws : ws + win_len]
-        w_set = set(w_toks)
+        w_set = set(t_toks[ws : ws + win_len])
         w_variants: set[str] = set()
         for tw in w_set:
-            w_variants.update(_stem_variants(tw))
+            w_variants.update(tw_variants_map[tw])
         hits = sum(
             1
             for pw, pvars in p_variants
@@ -910,6 +920,8 @@ def trace_primary_ancestor_from_late_hits(
     late_he_text: str,
     *,
     local_context_he: str = "",
+    phase2_cache: dict[tuple[str, str], tuple[str, str, str, str, float] | None] | None = None,
+    phase2_fts_cache: dict[str, list[tuple[Any, ...]]] | None = None,
 ) -> tuple[str, str, str, str, float] | None:
     """When FTS hits a Tier >= 4 secondary work, trace parenthetical refs or Tier 1-4 FTS rows."""
     clean_phrase = re.sub(r"\b(?:וכו|וגו)['\"״׳]*", " ", (phrase_raw or "").replace("\u05be", " "))
@@ -958,7 +970,15 @@ def trace_primary_ancestor_from_late_hits(
                     if t_tier <= chron.TIER_RISHONIM:
                         return row[0], str(row[1] or ""), canon_cat, str(row[3]), ov
 
-    # 2. Query Tier 1-4 rows directly with core content terms (+ middle/tail & proclitic-stripped fallbacks)
+    # 2. Query Tier 1-4 rows directly with core content terms (+ middle/tail & proclitic-stripped fallbacks).
+    # Phase 2 depends only on (clean_phrase, local_context_he, liturgical_hint), NOT on which late witness matched!
+    ctx_all = f"{late_he_text} {local_context_he}"
+    liturgical_hint = any(
+        cue in ctx_all for cue in ("אומרים", "במנחה", "בשחרית", "בערבית", "במוסף", "בסדור", "בסידור", "תפלה", "תפלות")
+    )
+    p2_key = (norm_cons(clean_phrase), f"{local_context_he}|L{int(liturgical_hint)}")
+    if phase2_cache is not None and p2_key in phase2_cache:
+        return phase2_cache[p2_key]
     queries_to_try: list[str] = [f"NEAR({' '.join(chr(34) + w + chr(34) for w in q_words[:4])}, 10)"]
     stripped_all = [hn.strip_proclitics(w, max_strip=1, min_stem_len=3) for w in q_words]
     if stripped_all[:4] != q_words[:4]:
@@ -985,10 +1005,6 @@ def trace_primary_ancestor_from_late_hits(
         if len(stripped_core) >= 2:
             queries_to_try.append(f"NEAR({' '.join(chr(34) + w + chr(34) for w in stripped_core)}, 14)")
 
-    ctx_all = f"{late_he_text} {local_context_he}"
-    liturgical_hint = any(
-        cue in ctx_all for cue in ("אומרים", "במנחה", "בשחרית", "בערבית", "במוסף", "בסדור", "בסידור", "תפלה", "תפלות")
-    )
     named_prefs = _detect_named_work_prefixes(local_context_he)
 
     wc_cond = "AND s.word_count <= 2500" if "word_count" in cols else ""
@@ -1028,26 +1044,31 @@ def trace_primary_ancestor_from_late_hits(
                     continue
 
     for nq in queries_to_try:
-        try:
-            hits_nq = conn.execute(
-                f"""
-                SELECT s.sefaria_ref, {he_ref_expr}, s.category, s.he_text
-                FROM segments_fts f
-                JOIN segments s ON s.rowid = f.rowid
-                WHERE f.he_consonants MATCH ? {wc_cond}
-                  AND s.category != 'shem_mishmuel'
-                  AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%'
-                  {tier_cond}
-                LIMIT 20
-                """,
-                (nq,),
-            ).fetchall()
-            for r_hit in hits_nq:
-                if r_hit[0] not in seen_rs:
-                    seen_rs.add(r_hit[0])
-                    rows.append(r_hit)
-        except sqlite3.Error:
-            continue
+        if phase2_fts_cache is not None and nq in phase2_fts_cache:
+            hits_nq = phase2_fts_cache[nq]
+        else:
+            try:
+                hits_nq = conn.execute(
+                    f"""
+                    SELECT s.sefaria_ref, {he_ref_expr}, s.category, s.he_text
+                    FROM segments_fts f
+                    JOIN segments s ON s.rowid = f.rowid
+                    WHERE f.he_consonants MATCH ? {wc_cond}
+                      AND s.category != 'shem_mishmuel'
+                      AND s.sefaria_ref NOT LIKE 'Shem MiShmuel%'
+                      {tier_cond}
+                    LIMIT 20
+                    """,
+                    (nq,),
+                ).fetchall()
+                if phase2_fts_cache is not None:
+                    phase2_fts_cache[nq] = hits_nq
+            except sqlite3.Error:
+                continue
+        for r_hit in hits_nq:
+            if r_hit[0] not in seen_rs:
+                seen_rs.add(r_hit[0])
+                rows.append(r_hit)
         if len(rows) >= 12 and not liturgical_hint and not named_prefs:
             break
 
@@ -1085,7 +1106,10 @@ def trace_primary_ancestor_from_late_hits(
         )
         if best is None or skey > best[0]:
             best = (skey, (rs, str(rhs or ""), canon_cat, str(rhe), eff_ov))
-    return best[1] if best else None
+    res_p2 = best[1] if best else None
+    if phase2_cache is not None:
+        phase2_cache[p2_key] = res_p2
+    return res_p2
 
 
 def scan_fts_candidates_in_segment(
@@ -1159,10 +1183,14 @@ def scan_fts_candidates_in_segment(
     from smlib.adaptive_learning import get_cached_learning_store
 
     cocite_store = get_cached_learning_store(learning_path)
+    zone_reg = get_zone_registry(learning_path=learning_path)
     matched_seg_refs: set[str] = set()
     cocite_partners: set[str] = set()
     coord_partners: set[str] = set()
+    ref_meta_cache: dict[tuple[str, str], tuple[str, int, int | None]] = {}
     ancestor_cache: dict[tuple[str, str], tuple[str, str, str, str, float] | None] = {}
+    ancestor_phase2_cache: dict[tuple[str, str], tuple[str, str, str, str, float] | None] = {}
+    ancestor_p2_fts_cache: dict[str, list[tuple[Any, ...]]] = {}
     coarse_tanach_cache: dict[tuple[str, str], tuple[str, str, str, float] | None] = {}
     for z in zones:
         if wd.check_item_deadline():
@@ -1218,6 +1246,7 @@ def scan_fts_candidates_in_segment(
 
             best_hit = None
             best_key = (0.0, -99)
+            best_primary_ov = 0.0
             for r_sref, r_he_ref, r_cat, r_he in rows:
                 if not r_he or len(r_he) > 20000:
                     continue
@@ -1225,8 +1254,14 @@ def scan_fts_candidates_in_segment(
                     continue
                 if hrr.is_non_classical_ref(r_sref):
                     continue
-                canon_cat = hrr.citation_category_for_ref(r_sref, r_cat)
-                tier, era_year = chron.classify_witness_chronology(r_sref, r_cat or canon_cat)
+                meta_key = (r_sref, r_cat)
+                meta_hit = ref_meta_cache.get(meta_key)
+                if meta_hit is None:
+                    c_cat = hrr.citation_category_for_ref(r_sref, r_cat)
+                    c_tier, c_era = chron.classify_witness_chronology(r_sref, r_cat or c_cat)
+                    meta_hit = (c_cat, c_tier, c_era)
+                    ref_meta_cache[meta_key] = meta_hit
+                canon_cat, tier, era_year = meta_hit
                 if era_year is not None and era_year > 1926:
                     continue
                 eff_sref, eff_he_ref, eff_he = r_sref, r_he_ref, r_he
@@ -1234,11 +1269,20 @@ def scan_fts_candidates_in_segment(
                 # Fast-reject low-overlap hits BEFORE expensive inner-loop SQL ancestor/coarse-Tanach queries
                 if raw_ov < 0.60 and not (canon_cat == "tanach" and cm.is_coarse_tanach_ref(eff_sref)):
                     continue
-                # Inverse quotation genealogy: if hit is Tier >= 4, check if a Tier 1-3 primary source owns the phrase
+                # Inverse quotation genealogy: if hit is Tier >= 4, check if a Tier 1-3 primary source owns the phrase.
+                # Skip only when a zone-compatible Tier <= 4 primary witness in this same batch already matched >= 0.85!
                 if tier >= chron.TIER_EARLY_ACHARONIM:
+                    if best_primary_ov >= 0.85:
+                        continue
                     anc_key = (exp_cons, r_sref)
                     if anc_key not in ancestor_cache:
-                        ancestor_cache[anc_key] = trace_primary_ancestor_from_late_hits(conn, phrase_raw, str(r_he))
+                        ancestor_cache[anc_key] = trace_primary_ancestor_from_late_hits(
+                            conn,
+                            phrase_raw,
+                            str(r_he),
+                            phase2_cache=ancestor_phase2_cache,
+                            phase2_fts_cache=ancestor_p2_fts_cache,
+                        )
                     anc_hit = ancestor_cache[anc_key]
                     if anc_hit is not None:
                         eff_sref, eff_he_ref, canon_cat, eff_he, _anc_ov = anc_hit
@@ -1247,7 +1291,7 @@ def scan_fts_candidates_in_segment(
                     canon_cat == "acharonim_chassidus" or tier >= chron.TIER_LATE_ACHARONIM
                 ):
                     continue
-                if not compatible_zone_for_ref(z, eff_sref, overlap=0.90 if canon_cat == "tanach" else 0.0):
+                if not zone_reg.is_compatible(z, eff_sref, overlap=0.90 if canon_cat == "tanach" else 0.0):
                     continue
                 if canon_cat == "tanach" and cm.is_coarse_tanach_ref(eff_sref):
                     ct_key = (exp_cons, eff_sref)
@@ -1259,12 +1303,14 @@ def scan_fts_candidates_in_segment(
                     elif len(eff_he.split()) > 120:
                         continue
                 ov = raw_ov if eff_he is r_he else asymmetric_word_overlap(phrase_raw, eff_he)
-                if not compatible_zone_for_ref(z, eff_sref, overlap=ov):
+                if not zone_reg.is_compatible(z, eff_sref, overlap=ov):
                     continue
                 # Strict threshold: >= 0.72 for Tanach/Bavli/Rashi/Midrash, or >= 0.80 in discourse zone
                 min_thr = 0.72 if z["cue_kind"] not in ("opening", "discourse") else 0.78
                 if ov < min_thr:
                     continue
+                if tier < chron.TIER_EARLY_ACHARONIM and ov > best_primary_ov:
+                    best_primary_ov = ov
                 norm_cat = _REG.normalize_citation_category(canon_cat)
                 cocite_boost = (
                     0.06
