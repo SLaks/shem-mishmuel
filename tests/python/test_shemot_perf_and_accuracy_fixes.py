@@ -632,6 +632,57 @@ class TestNote93AccuracyReliabilitySpeedFixes(unittest.TestCase):
         self.assertEqual(doc["citations"][1]["sefaria_ref"], "Otzaria:שמות - בעל הטורים (קטע א׳)")
         self.assertEqual(doc["citations"][2]["sefaria_ref"], "External:רש״י על שמות")
 
+    def test_extract_clause_span_never_slices_mid_word_and_cue_is_covered_checks_authority(self) -> None:
+        import authority_cue_scanner as acs
+
+        # 1. _extract_clause_span must snap the 260-char cap to a whole-word boundary
+        raw = "במדרש " + ("שומר ונשמר " * 25) + "המשלח גדול מן הנשלח."
+        _s_i, e_i = acs._extract_clause_span(raw, 0, [], [0], cue_ce=5)
+        if e_i < len(raw):
+            self.assertTrue(
+                raw[e_i].isspace() or raw[e_i] in ",.;:?!" or raw[e_i - 1].isspace(),
+                f"Expected whole-word boundary at {e_i}, got ...{raw[e_i - 6 : e_i + 6]!r}",
+            )
+
+        # 2. _cue_is_covered must not treat an unrelated work as covering a named authority cue
+        seg_raw = 'ניטלה בכורה מראובן וניתנה ליוסף דהוא משום שהמהר"ל כתב שמעלת הבכורה'
+        cue_cs = seg_raw.index('שהמהר"ל')
+        cue_ce = cue_cs + len('שהמהר"ל')
+        unrelated_cit = {
+            "citation_id": "cit-mem-1",
+            "category": "midrash_aggadah",
+            "sefaria_ref": "Bereshit Rabbati, Parashat Vayechi 9",
+            "source_anchor": {"char_start": 0, "char_end": cue_ce + 10, "exact_text": seg_raw[: cue_ce + 10]},
+        }
+        self.assertFalse(
+            acs._cue_is_covered(
+                cue_cs,
+                cue_ce,
+                "maharal",
+                [unrelated_cit],
+                seg_raw,
+                auth_id="maharal",
+                auth_prefixes=["Gevurot Hashem%", "Gur Aryeh%"],
+            )
+        )
+        matching_cit = {
+            "citation_id": "cit-maharal-1",
+            "category": "maharal",
+            "sefaria_ref": "Gevurot Hashem 12:1",
+            "source_anchor": {"char_start": cue_ce + 1, "char_end": len(seg_raw), "exact_text": seg_raw[cue_ce + 1 :]},
+        }
+        self.assertTrue(
+            acs._cue_is_covered(
+                cue_cs,
+                cue_ce,
+                "maharal",
+                [unrelated_cit, matching_cit],
+                seg_raw,
+                auth_id="maharal",
+                auth_prefixes=["Gevurot Hashem%", "Gur Aryeh%"],
+            )
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

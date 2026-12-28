@@ -563,15 +563,43 @@ def build_citation_memory() -> dict[str, Any]:
     return mem_doc
 
 
+_GENERIC_STRATUM_AUTH_IDS: frozenset[str] = frozenset({"zohar", "midrash", "bavli", "yerushalmi", "chazal", "tanach"})
+
+
+def _cit_matches_authority(
+    c: JsonObject,
+    auth_id: str,
+    auth_cat: str,
+    auth_prefixes: list[str] | tuple[str, ...],
+) -> bool:
+    """Return True if citation `c` genuinely discharges authority `auth_id` (matching obligation_ledger)."""
+    sref = str(c.get("sefaria_ref") or "").strip()
+    c_cat = str(c.get("category") or "")
+    if not auth_id or auth_id in _GENERIC_STRATUM_AUTH_IDS or not auth_prefixes:
+        return True
+    if any(is_boundary_prefix_match(sref, pf.rstrip("%")) for pf in auth_prefixes if pf.rstrip("%")):
+        return True
+    # Unconfirmed External: / external provider citations matching the category are accepted
+    if get_works_registry().is_external_ref(sref):
+        if auth_cat and c_cat == auth_cat:
+            return True
+    return False
+
+
 def _cue_is_covered(
     cs: int,
     ce: int,
     auth_cat: str,
-    seg_cits: list[dict[str, Any]],
+    seg_cits: list[JsonObject],
     seg_raw: str,
+    *,
+    auth_id: str = "",
+    auth_prefixes: list[str] | tuple[str, ...] = (),
 ) -> bool:
     is_postpos, post_cue_cs = is_postpositive_authority_span(seg_raw, cs, ce)
     for c in seg_cits:
+        if not _cit_matches_authority(c, auth_id, auth_cat, auth_prefixes):
+            continue
         c_cat = c.get("category", "")
         for anc in [c["source_anchor"]] + list(c.get("extra_anchors") or []):
             acs, ace = int(anc["char_start"]), int(anc["char_end"])
@@ -661,6 +689,20 @@ def _extract_clause_span(
                 end = cm if cm != -1 else nxt_cs
                 break
     end = min(end, start + 260)
+    if (
+        end < sub_end
+        and end > start
+        and ("\u05d0" <= seg_raw[end - 1] <= "\u05ea")
+        and ("\u05d0" <= seg_raw[end] <= "\u05ea")
+    ):
+        # Snap to whole-word boundary so token_spans never slice a Hebrew word mid-word
+        ws_pos = seg_raw.rfind(" ", start, end)
+        if ws_pos > max(start + 8, eff_ce):
+            end = ws_pos
+        else:
+            nxt_ws = seg_raw.find(" ", end, min(sub_end, end + 24))
+            if nxt_ws != -1:
+                end = nxt_ws
     return start, max(min(sub_end, max(start + 8, eff_ce)), end)
 
 
@@ -1161,7 +1203,15 @@ def scan_uncovered_cues(
                         or strip_proclitic_prefix(_norm_cue(rtok), non_citational_cues) is not None
                     ):
                         continue
-                    if _cue_is_covered(cs, ce, auth["category"], scits, raw):
+                    if _cue_is_covered(
+                        cs,
+                        ce,
+                        auth["category"],
+                        scits,
+                        raw,
+                        auth_id=str(auth.get("authority_id") or ""),
+                        auth_prefixes=list(auth.get("sefaria_book_prefixes") or ()),
+                    ):
                         continue
                     cl_cs, cl_ce = _extract_clause_span(raw, cs, subs, all_cue_starts, cue_ce=ce)
                     if (cl_cs // 12, cl_ce // 12) in seen_sub_clauses:

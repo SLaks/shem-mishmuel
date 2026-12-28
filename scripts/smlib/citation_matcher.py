@@ -1655,6 +1655,23 @@ def close_citation_spans(
                     span_slice = raw[new_cs:new_ce]
             while new_ce > new_cs and raw[new_ce - 1] in ",.;:?! ":
                 new_ce -= 1
+            # Heal mid-word right-edge slices (e.g. from capped clause windows): extend to word boundary
+            if (
+                0 < new_ce < len(raw)
+                and ("\u05d0" <= raw[new_ce - 1] <= "\u05ea")
+                and ("\u05d0" <= raw[new_ce] <= "\u05ea")
+            ):
+                sub_cap = len(raw)
+                if seg_subs:
+                    for sb_m in seg_subs:
+                        if int(sb_m["raw_start"]) <= new_cs < int(sb_m["raw_end"]):
+                            sub_cap = int(sb_m["raw_end"])
+                            break
+                ext_ce = new_ce
+                while ext_ce < sub_cap and not raw[ext_ce].isspace() and raw[ext_ce] not in ",.;:?!()[]":
+                    ext_ce += 1
+                if ext_ce <= sub_cap and ext_ce - new_ce <= 16:
+                    new_ce = ext_ce
 
             # Chain-child sequential clipping (e.g. `הראש תבואתה לראש יוסף` -> `תבואתה לראש יוסף`)
             if is_chain_child and anc_idx == 0 and new_ce > new_cs:
