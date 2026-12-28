@@ -156,25 +156,51 @@ def ingest_node(target: RangePlanTarget | dict[str, Any], *, breaker: CircuitBre
     ch_start = tgt_obj.chapter_start or 1
     ch_end = min(tgt_obj.chapter_end or len(he_chapters), len(he_chapters))
 
-    # Single section-wide Sefaria links call (matches fetch_sefaria.py format!)
+    # Sefaria links: `with_text=1` only supports single-section refs (one chapter), so fetch per chapter
+    # for multi-chapter nodes (and fall back per chapter if a single-section call returns that API error).
     links_cache = RAW_DIR / f"shem_mishmuel_{sec_slug}_links.json"
     fetched_links = 0
     if not links_cache.exists():
-        l_res = smnet.http_get_json(
-            f"{SEFARIA_API}/links/{enc_ref}?with_text=1",
-            headers={"User-Agent": "ShemMiShmuelStudyEdition/1.0"},
-            timeout=30.0,
-            rate_limiter=RATE_LIMITER,
-        )
-        if not l_res.ok and l_res.transient:
-            raise RuntimeError(f"Transient Sefaria links error for {book_ref}: status={l_res.status} err={l_res.error}")
-        l_data = l_res.data
-        if isinstance(l_data, dict) and l_data.get("error"):
-            raise RuntimeError(f"Sefaria links error for {book_ref}: {l_data}")
-        all_links = l_data if isinstance(l_data, list) else []
-        if l_res.ok or l_res.status in (400, 404):
-            atomic_write_json(links_cache, all_links)
+
+        def _fetch_links_for_ref(target_ref: str) -> tuple[list[dict[str, Any]], bool, int, str]:
+            enc_target = urllib.parse.quote(target_ref)
+            res = smnet.http_get_json(
+                f"{SEFARIA_API}/links/{enc_target}?with_text=1",
+                headers={"User-Agent": "ShemMiShmuelStudyEdition/1.0"},
+                timeout=30.0,
+                rate_limiter=RATE_LIMITER,
+            )
+            if not res.ok and res.transient:
+                raise RuntimeError(
+                    f"Transient Sefaria links error for {target_ref}: status={res.status} err={res.error}"
+                )
+            payload = res.data
+            if isinstance(payload, dict) and payload.get("error"):
+                err_txt = str(payload.get("error") or "")
+                if "within one section" in err_txt.lower() or "with_text=1" in err_txt.lower():
+                    return [], False, res.status, err_txt
+                raise RuntimeError(f"Sefaria links error for {target_ref}: {payload}")
+            if isinstance(payload, list):
+                return payload, True, res.status, ""
+            if res.status in (400, 404):
+                return [], True, res.status, ""
+            raise RuntimeError(f"Unexpected Sefaria links response for {target_ref}: status={res.status}")
+
+        all_links: list[dict[str, Any]] = []
+        if len(he_chapters) > 1:
+            for ch_i in range(1, len(he_chapters) + 1):
+                ch_lks, ch_ok, _st, ch_err = _fetch_links_for_ref(f"{book_ref} {ch_i}")
+                if not ch_ok:
+                    raise RuntimeError(f"Sefaria links error for {book_ref} {ch_i}: {ch_err}")
+                all_links.extend(ch_lks)
+            fetched_links = len(he_chapters)
+        else:
+            sec_lks, sec_ok, _st, sec_err = _fetch_links_for_ref(book_ref)
+            if not sec_ok:
+                raise RuntimeError(f"Sefaria links error for {book_ref}: {sec_err}")
+            all_links = sec_lks
             fetched_links = 1
+        atomic_write_json(links_cache, all_links)
     else:
         raw_l = json.loads(links_cache.read_text(encoding="utf-8"))
         all_links = raw_l if isinstance(raw_l, list) else [x for sub in raw_l.values() for x in sub]

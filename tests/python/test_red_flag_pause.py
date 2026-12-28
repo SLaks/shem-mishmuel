@@ -360,6 +360,75 @@ class TestIngestAndStageGateRedFlags(unittest.TestCase):
             self.assertFalse((nak_dir / "nakdan_vayeshev_001.json").exists())
             self.assertTrue((run_dir / "red_flag_pause.json").exists())
 
+    def test_ingest_range_fetches_multichapter_links_per_chapter(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            tdir = Path(td)
+            raw_dir = tdir / "raw"
+            nak_dir = raw_dir / "nakdan"
+            cocite_dir = raw_dir / "cocitations"
+            corpus_dir = raw_dir / "corpus"
+            for d in (raw_dir, nak_dir, cocite_dir, corpus_dir):
+                d.mkdir(parents=True)
+
+            (raw_dir / "shem_mishmuel_shemot_text.json").write_text(
+                json.dumps({"he": [["פרק א"], ["פרק ב"]]}, ensure_ascii=False),
+                encoding="utf-8",
+            )
+            (nak_dir / "nakdan_shemot_001.json").write_text(
+                json.dumps({"all_vocalized": True, "pointed": ["פֶּרֶק א"]}, ensure_ascii=False),
+                encoding="utf-8",
+            )
+            (nak_dir / "nakdan_shemot_002.json").write_text(
+                json.dumps({"all_vocalized": True, "pointed": ["פֶּרֶק ב"]}, ensure_ascii=False),
+                encoding="utf-8",
+            )
+
+            seen_urls: list[str] = []
+
+            def _fake_get(url: str, **kwargs: object) -> object:
+                seen_urls.append(url)
+                if "Shemot%201" in url:
+                    return ir.smnet.HttpResult(
+                        status=200,
+                        data=[{"anchorRef": "Shem MiShmuel, Shemot 1:1", "ref": "Genesis 1:1", "category": "Other"}],
+                        transient=False,
+                    )
+                if "Shemot%202" in url:
+                    return ir.smnet.HttpResult(
+                        status=200,
+                        data=[{"anchorRef": "Shem MiShmuel, Shemot 2:1", "ref": "Exodus 1:1", "category": "Other"}],
+                        transient=False,
+                    )
+                return ir.smnet.HttpResult(
+                    status=400,
+                    data={"error": "with_text=1 supports refs within one section"},
+                    transient=False,
+                )
+
+            with (
+                mock.patch.object(ir, "RAW_DIR", raw_dir),
+                mock.patch.object(ir, "NAKDAN_DIR", nak_dir),
+                mock.patch.object(ir, "COCITE_DIR", cocite_dir),
+                mock.patch.object(ir, "CORPUS_DIR", corpus_dir),
+                mock.patch.object(ir.smnet, "http_get_json", side_effect=_fake_get),
+            ):
+                stats = ir.ingest_node(
+                    {
+                        "section_id": "shemot",
+                        "sefaria_book_ref": "Shem MiShmuel, Shemot",
+                        "sefaria_node": "Shemot",
+                        "chapter_start": 1,
+                        "chapter_end": 2,
+                    }
+                )
+
+            self.assertEqual(len(seen_urls), 2)
+            self.assertIn("Shemot%201?with_text=1", seen_urls[0])
+            self.assertIn("Shemot%202?with_text=1", seen_urls[1])
+            cached = json.loads((raw_dir / "shem_mishmuel_shemot_links.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(cached), 2)
+            self.assertEqual(stats["link_sets_fetched"], 2)
+
     def test_verify_stage_outputs_isolated_vs_systemic_and_high_rejection(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             tdir = Path(td)
