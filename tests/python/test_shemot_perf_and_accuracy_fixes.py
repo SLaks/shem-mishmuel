@@ -443,6 +443,151 @@ class TestNote93AccuracyReliabilitySpeedFixes(unittest.TestCase):
             "data/indexes/graph_pillars/expounders.json",
         )
 
+    def test_work_matcher_rejects_unrequested_supercommentaries_and_tanach_for_midrash(self) -> None:
+        from smlib import work_matcher as wm
+
+        # Base work requested -> supercommentary must be rejected
+        self.assertFalse(
+            wm.is_work_consistent(
+                "רמב״ם", ["רמב״ם"], "Migdal Oz on Mishneh Torah, Repentance 8:2:1", "מגדל עוז", "rishonim", "sefaria"
+            )[0]
+        )
+        self.assertFalse(
+            wm.is_work_consistent(
+                "זוהר הקדוש",
+                ["זוהר הקדוש"],
+                "Ohr HaChammah on Zohar 3:290:2",
+                "אור החמה על הזוהר",
+                "zohar_kabbalah",
+                "sefaria",
+            )[0]
+        )
+        self.assertFalse(
+            wm.is_work_consistent(
+                "שמות רבה",
+                ["שמות רבה"],
+                "Etz Yosef on Shemot Rabbah 5:18:9",
+                "עץ יוסף על שמות רבה",
+                "acharonim_chassidus",
+                "sefaria",
+            )[0]
+        )
+        self.assertFalse(
+            wm.is_work_consistent(
+                "שמות רבה",
+                ["שמות רבה"],
+                "Otzaria:עץ יוסף על שמות רבה#12",
+                "עץ יוסף על שמות רבה",
+                "acharonim_chassidus",
+                "otzaria",
+            )[0]
+        )
+        self.assertFalse(wm.is_work_consistent("שמות רבה", ["שמות רבה"], "Exodus 4:30", "שמות", "tanach", "sefaria")[0])
+        # Base work itself, standalone Hebrew commentary queries, & explicitly named commentary remain accepted
+        self.assertTrue(
+            wm.is_work_consistent(
+                "שמות רבה", ["שמות רבה"], "Shemot Rabbah 5:18", "שמות רבה", "midrash_aggadah", "sefaria"
+            )[0]
+        )
+        self.assertTrue(
+            wm.is_work_consistent(
+                "כסף משנה",
+                ["כסף משנה"],
+                "Kessef Mishneh on Mishneh Torah, Repentance 8:2",
+                "כסף משנה",
+                "acharonim_chassidus",
+                "sefaria",
+            )[0]
+        )
+        self.assertTrue(
+            wm.is_work_consistent(
+                "עץ יוסף על שמות רבה",
+                ["עץ יוסף על שמות רבה"],
+                "Etz Yosef on Shemot Rabbah 5:18:9",
+                "עץ יוסף על שמות רבה",
+                "acharonim_chassidus",
+                "sefaria",
+            )[0]
+        )
+        self.assertFalse(
+            wm.is_work_consistent(
+                "עץ יוסף על שמות רבה",
+                ["עץ יוסף על שמות רבה"],
+                "Shemot Rabbah 5:18",
+                "שמות רבה",
+                "midrash_aggadah",
+                "sefaria",
+            )[0]
+        )
+
+    def test_cue_rescan_seeds_all_midrash_prefixes_and_pins_waivers_idempotently(self) -> None:
+        import tempfile
+
+        import authority_cue_scanner as acs
+        from smlib.adaptive_learning import AdaptiveLearningStore
+
+        seeds = {a["authority_id"]: a for a in acs._build_seed_authorities()}
+        midrash_prefs = set(seeds["midrash"]["sefaria_book_prefixes"])
+        self.assertIn("Shemot Rabbah%", midrash_prefs)
+        self.assertIn("Vayikra Rabbah%", midrash_prefs)
+        self.assertIn("Midrash Tanchuma%", midrash_prefs)
+
+        with tempfile.TemporaryDirectory() as td:
+            store = AdaptiveLearningStore(Path(td) / "learning.json", {"schema_version": "1.0.0", "pipelines": {}})
+            store.mark_run_applied("authority_cue", "demo_run")
+            acs.record_cue_rescan_feedback(
+                store,
+                "demo_run",
+                inv_by_id={
+                    "cue-1": {
+                        "cue_id": "cue-1",
+                        "maamar_id": "shemos-5673-01",
+                        "seg_index": 12,
+                        "cue_token": "בזוה\"ק פ' אמור:",
+                        "category": "zohar_kabbalah",
+                    }
+                },
+                authored={"cue-1": {"cue_id": "cue-1", "resolution": "non_citational"}},
+                blind_meta={},
+                verdicts={},
+            )
+            waived = store.get_active_set("obligation_ledger", "waived_obligations")
+            self.assertIn("shemos-5673-01:12:בזוה ק", waived)
+
+    def test_quote_worthiness_preserves_explicit_cue_topical_two_word_anchor(self) -> None:
+        import sqlite3
+        import tempfile
+
+        from smlib.adaptive_learning import AdaptiveLearningStore
+        from smlib.quote_worthiness import evaluate_citation_worthiness
+        from smlib.works_registry import get_works_registry
+
+        reg = get_works_registry()
+        con = sqlite3.connect(":memory:")
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                store = AdaptiveLearningStore(Path(td) / "learning.json", {"schema_version": "1.0.0", "pipelines": {}})
+                raw = 'דסעודת הלילה איתא בכתבי האריז"ל שהיא יצחק, ובמהר"ל שיצחק תיקן'
+                cs = raw.index("שהיא יצחק")
+                ce = cs + len("שהיא יצחק")
+                cit = {
+                    "citation_id": "cit-cue-shemos-5671-02-s01-011",
+                    "seg_index": 1,
+                    "source_anchor": {"char_start": cs, "char_end": ce, "exact_text": "שהיא יצחק"},
+                    "category": "zohar_kabbalah",
+                    "citation_mode": "paraphrase",
+                    "sefaria_ref": "External:כתבי האר״י",
+                    "display_ref_he": "כתבי האר״י",
+                    "source_text_available": False,
+                    "source_provider": "unavailable",
+                }
+                dec = evaluate_citation_worthiness(
+                    cit, raw, seg_citations=[cit], sqlite_cur=con.cursor(), store=store, reg=reg
+                )
+                self.assertTrue(dec.keep, f"Expected explicit cit-cue topical anchor to be kept, got {dec}")
+        finally:
+            con.close()
+
 
 if __name__ == "__main__":
     unittest.main()

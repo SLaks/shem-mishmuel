@@ -75,8 +75,9 @@ from smlib.obligation_ledger import (
     strip_trailing_locator,
 )
 from smlib.schemas import (
-    load_range_plan,
     BlindCitationVerdict,
+    JsonObject,
+    load_range_plan,
     load_scoped_shards,
     resolve_citation_mode_and_status,
     resolve_run_scope,
@@ -108,16 +109,28 @@ MAX_BATCH_BYTES = 41_500
 
 def _build_seed_authorities() -> list[dict[str, Any]]:
     reg_s = get_works_registry()
+    midrash_all_prefs: list[str] = []
+    for w_ent in reg_s.works:
+        if w_ent.category in ("midrash_aggadah", "midrash_halacha") and not w_ent.is_supercommentary_of:
+            for sp in w_ent.sefaria_prefixes:
+                sp_clean = str(sp or "").strip()
+                if sp_clean and f"{sp_clean}%" not in midrash_all_prefs:
+                    midrash_all_prefs.append(f"{sp_clean}%")
     out: list[dict[str, Any]] = []
     for aid, (cat, aliases_he, prefs) in reg_s.get_authority_cue_seeds().items():
         if aid == "non_source_selfrefs":
             continue
+        eff_prefs = list(prefs)
+        if aid == "midrash":
+            for mp in midrash_all_prefs:
+                if mp not in eff_prefs:
+                    eff_prefs.append(mp)
         out.append(
             {
                 "authority_id": aid,
                 "category": reg_s.normalize_citation_category(cat),
                 "aliases_he": list(aliases_he),
-                "sefaria_book_prefixes": list(prefs),
+                "sefaria_book_prefixes": eff_prefs,
                 "status": "active",
             }
         )
@@ -322,6 +335,22 @@ def bootstrap_registry() -> dict[str, Any]:
 
     # Seed from sources.json (strip parenthetical edition notes)
     reg_wr = get_works_registry()
+    # Ensure every `auto_<work_id>` authority carries all Sefaria prefixes registered on its WorksRegistry work
+    works_by_key = {w.work_id: w for w in reg_wr.works}
+    for w in reg_wr.works:
+        if w.book_slug:
+            slug_key = re.sub(r"[^a-z0-9]+", "_", w.book_slug.lower()).strip("_")
+            if slug_key and slug_key not in works_by_key:
+                works_by_key[slug_key] = w
+    for aid, ent in auth_by_id.items():
+        if aid.startswith("auto_"):
+            w_match = works_by_key.get(aid.removeprefix("auto_"))
+            if w_match is not None:
+                for sp in w_match.sefaria_prefixes:
+                    pref_s = f"{str(sp).strip()}%"
+                    if pref_s != "%" and pref_s not in ent["sefaria_book_prefixes"]:
+                        ent["sefaria_book_prefixes"].append(pref_s)
+                        prefix_to_id[pref_s] = aid
     if SOURCES_PATH.exists():
         src_doc = json.loads(SOURCES_PATH.read_text(encoding="utf-8"))
         for corp in src_doc.get("corpora", []):
@@ -1415,6 +1444,35 @@ def record_cue_rescan_feedback(
     verdicts: Mapping[str, BlindCitationVerdict | Mapping[str, Any]],
 ) -> dict[str, Any]:
     """Record post-Canary authority-cue triage and blind verdicts into `store`."""
+    # Always idempotently ensure segment-scoped `non_citational` waivers are pinned even on re-merge
+    from smlib.hebrew_norm import fold_final_letters, norm_search_text
+
+    for cid_key, inv_it in sorted(inv_by_id.items()):
+        dec = authored.get(cid_key)
+        if not dec or str(dec.get("resolution") or "") != "non_citational":
+            continue
+        inv_mid = str(inv_it.get("maamar_id") or "")
+        inv_si = inv_it.get("seg_index")
+        if inv_mid and inv_si is not None:
+            raw_cue_tok = str(inv_it.get("cue_token") or "").strip()
+            surf_key = norm_search_text(fold_final_letters(raw_cue_tok))
+            if surf_key:
+                store.pin(
+                    "obligation_ledger",
+                    "waived_obligations",
+                    f"{inv_mid}:{int(inv_si)}:{surf_key}",
+                    note=f"verified non_citational in cue_rescan ({run_id})",
+                )
+                for raw_part in raw_cue_tok.split():
+                    part_key = norm_search_text(fold_final_letters(raw_part))
+                    if len(part_key.replace(" ", "")) >= 3:
+                        store.pin(
+                            "obligation_ledger",
+                            "waived_obligations",
+                            f"{inv_mid}:{int(inv_si)}:{part_key}",
+                            note=f"verified non_citational token in cue_rescan ({run_id})",
+                        )
+
     if store.has_applied_run("authority_cue", run_id):
         return {"skipped": True, "reason": "already_applied"}
 
@@ -1428,28 +1486,6 @@ def record_cue_rescan_feedback(
         if not cue_norm:
             continue
         if res == "non_citational":
-            # Never auto-suppress canonical authority cues globally (selection bias); pin segment-scoped waiver only.
-            inv_mid = str(inv_it.get("maamar_id") or "")
-            inv_si = inv_it.get("seg_index")
-            if inv_mid and inv_si is not None:
-                from smlib.hebrew_norm import fold_final_letters, norm_search_text
-
-                surf_key = norm_search_text(fold_final_letters(str(inv_it.get("cue_token") or "")))
-                if surf_key:
-                    store.pin(
-                        "obligation_ledger",
-                        "waived_obligations",
-                        f"{inv_mid}:{int(inv_si)}:{surf_key}",
-                        note=f"verified non_citational in cue_rescan ({run_id})",
-                    )
-                    for part_w in surf_key.split():
-                        if len(part_w) >= 3:
-                            store.pin(
-                                "obligation_ledger",
-                                "waived_obligations",
-                                f"{inv_mid}:{int(inv_si)}:{part_w}",
-                                note=f"verified non_citational token in cue_rescan ({run_id})",
-                            )
             recorded += 1
         elif res in ("sefaria_match", "external_print"):
             store.record_observation(
@@ -1564,6 +1600,15 @@ def merge_cue_rescan(
         touched_mids: set[str] = set()
         counts = {"accepted": 0, "external_resolved": 0, "external_circle": 0, "rejected": 0, "non_citational": 0}
 
+        def _upsert_cue_citation(doc_target: JsonObject, new_cit_obj: JsonObject) -> None:
+            tgt_cid = str(new_cit_obj.get("citation_id") or "")
+            cits_list = doc_target.setdefault("citations", [])
+            for idx_c, existing in enumerate(cits_list):
+                if str(existing.get("citation_id") or "") == tgt_cid:
+                    cits_list[idx_c] = new_cit_obj
+                    return
+            cits_list.append(new_cit_obj)
+
         # 1. Process blind-verified sefaria_match entries
         for bid, meta in sorted(blind_meta.items()):
             gate(bid in verdicts, "cue_rescan_merge", "missing_verdict", f"Missing blind verdict for {bid}")
@@ -1652,7 +1697,8 @@ def merge_cue_rescan(
                         u_role_u, _ = classify_citation_usage(
                             len(doc_u["citations"]) + 1, seg_u, int(anc_u["char_start"]), str(anc_u["exact_text"])
                         )
-                        doc_u["citations"].append(
+                        _upsert_cue_citation(
+                            doc_u,
                             {
                                 "citation_id": cid,
                                 "seg_index": int(meta["seg_index"]),
@@ -1674,7 +1720,7 @@ def merge_cue_rescan(
                                     "confidence": 0.5,
                                     "audit_id": aid,
                                 },
-                            }
+                            },
                         )
                         extra_meta_by_cid[cid] = {
                             "requested_refs": [disp_u],
@@ -1757,7 +1803,7 @@ def merge_cue_rescan(
             }
             if girsa_res.girsa_variant_note_he:
                 new_cit["diyuk_check"]["girsa_variant_note_he"] = girsa_res.girsa_variant_note_he
-            doc["citations"].append(new_cit)
+            _upsert_cue_citation(doc, new_cit)
             touched_mids.add(str(doc["maamar_id"]))
             counts["accepted"] += 1
 
@@ -1797,7 +1843,8 @@ def merge_cue_rescan(
             ext_res = ext_matcher.resolve(cid, ext_title, ex, [ext_title], inv_it["category"])
             sm_ref = f"{doc['provenance']['sefaria_ref']}:{si}"
             if ext_res.get("resolved"):
-                doc["citations"].append(
+                _upsert_cue_citation(
+                    doc,
                     {
                         "citation_id": cid,
                         "seg_index": si,
@@ -1822,7 +1869,7 @@ def merge_cue_rescan(
                             "confidence": 0.86,
                             "audit_id": aid,
                         },
-                    }
+                    },
                 )
                 audits_by_id[aid] = {
                     "audit_id": aid,
@@ -1850,7 +1897,8 @@ def merge_cue_rescan(
                 touched_mids.add(mid)
             else:
                 uid = f"unres-{cid}"
-                doc["citations"].append(
+                _upsert_cue_citation(
+                    doc,
                     {
                         "citation_id": cid,
                         "seg_index": si,
@@ -1872,7 +1920,7 @@ def merge_cue_rescan(
                             "confidence": 0.5,
                             "audit_id": aid,
                         },
-                    }
+                    },
                 )
                 extra_meta_by_cid[cid] = {
                     "requested_refs": [ext_title],

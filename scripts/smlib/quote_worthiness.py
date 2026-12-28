@@ -789,11 +789,14 @@ def evaluate_citation_worthiness(
     can_excerpt = str(cit.get("canonical_excerpt_he") or "")
 
     # Reject bare introducer/authority stubs even when explicit cues (`שאמרו ז"ל`, `והנה ידוע`) appear inside them,
-    # unless the span explicitly names a specific work/author or anaphoric `שם` locus.
+    # unless the span explicitly names a specific work/author, anaphoric `שם` locus, or is a non-empty `cit-cue-*`
+    # topical reference immediately after an explicit authority cue (e.g. `בכתבי האריז"ל שהיא יצחק`).
     if is_glue and cat != "tanach":
         stripped_core = _strip_introducer_tokens(exact)
         has_named_work_or_sham = bool(
-            _SHAM_TOKEN_RE.search(exact) or _matches_registry_cue(norm_quotes(exact), sref=sref, reg=reg)
+            _SHAM_TOKEN_RE.search(exact)
+            or _matches_registry_cue(norm_quotes(exact), sref=sref, reg=reg)
+            or (cid.startswith("cit-cue-") and any(s not in _CONNECTOR_STEMS for s in _content_stems(stripped_core)))
         )
         if not has_named_work_or_sham and (
             not stripped_core or len([s for s in _content_stems(stripped_core) if s not in _CONNECTOR_STEMS]) <= 1

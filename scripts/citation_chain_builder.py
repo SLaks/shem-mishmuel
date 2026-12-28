@@ -4000,6 +4000,9 @@ def enforce_laminar_citation_spans(
                 if _extend_leading_matched_words(ec, seg_raw, ft_e, min_cs=min_left):
                     changed = True
 
+        _laminar_explicit_cue_re = re.compile(
+            r"(?:רש[\"״']י|רמב[\"״']ן|רשב[\"״']א|בעה[\"״']ט|בעל\s+הטורים|טור|תוס'|זוה[\"״']ק|מדרש|מד[\"״']ר|מ[\"״']ר|של[\"״']ה|פדר[\"״']א)"
+        )
         # 3B. Strict nesting drop (`a_tier <= b_tier`) + adjacent Tier-1 primary absorption (`0 <= b_cs - a_ce <= 3`)
         for idx, b_cit in enumerate(seg_kept):
             if b_cit.get("_drop_laminar"):
@@ -4022,12 +4025,12 @@ def enforce_laminar_citation_spans(
                 if a_cs <= b_cs and b_ce <= a_ce and a_tier <= b_tier:
                     b_txt = str(ba.get("exact_text") or "")
                     b_win = seg_raw[max(0, b_cs - 40) : min(len(seg_raw), b_cs + 12)]
-                    b_has_own_cue = b_cs > a_cs and bool(
-                        re.search(
-                            r"(?:רש[\"״']י|רמב[\"״']ן|רשב[\"״']א|טור|תוס'|זוה[\"״']ק|מדרש|מד[\"״']ר|של[\"״']ה)",
-                            b_win,
-                        )
+                    b_cid_str = str(b_cit.get("citation_id") or "")
+                    b_cue_hit = bool(_laminar_explicit_cue_re.search(b_win))
+                    b_is_cued_commentary_on_verse = (
+                        a_tier == 1 and b_tier > 1 and (b_cid_str.startswith("cit-cue-") or b_cue_hit)
                     )
+                    b_has_own_cue = b_is_cued_commentary_on_verse or (b_cs > a_cs and b_cue_hit)
                     if not b_has_own_cue and a_full and b_txt:
                         a_full_sp = a_full.replace("\u05be", " ")
                         b_contained = _laminar_overlap(b_txt, a_full_sp) >= 0.65

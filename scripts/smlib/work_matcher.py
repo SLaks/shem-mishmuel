@@ -1238,6 +1238,66 @@ def is_work_consistent(
                 return True, True
             return False, True
 
+    # 1b. Supercommentary guard: ONLY when the query requests a base work itself (without `" על "`
+    # or a named supercommentary), reject `"<Commentary> on <BaseWork>"` and Hebrew `"<Commentary> על <BaseWork>"`
+    # candidates while leaving standalone commentary queries (`"כסף משנה"`, `"מגיד משנה"`, `'רש"י'`) untouched.
+    _super_bases: tuple[tuple[tuple[str, ...], tuple[str, ...], tuple[str, ...]], ...] = (
+        (("זוהר", 'זוה"ק', "zohar"), ("zohar",), ("זוהר", "הזוהר")),
+        (('רמב"ם', "רמבם", "משנה תורה", "mishneh torah"), ("mishneh torah",), ("משנה תורה", 'רמב"ם', "רמבם")),
+        (
+            (
+                "מדרש רבה",
+                "בראשית רבה",
+                "שמות רבה",
+                "ויקרא רבה",
+                "במדבר רבה",
+                "דברים רבה",
+                "שיר השירים רבה",
+                "רות רבה",
+                "איכה רבה",
+                "קהלת רבה",
+                "אסתר רבה",
+                "תנחומא",
+                "פרקי דרבי אליעזר",
+                'פדר"א',
+            ),
+            (
+                "bereshit rabbah",
+                "bereishit rabbah",
+                "shemot rabbah",
+                "vayikra rabbah",
+                "bamidbar rabbah",
+                "devarim rabbah",
+                "shir hashirim rabbah",
+                "ruth rabbah",
+                "eichah rabbah",
+                "eikhah rabbah",
+                "kohelet rabbah",
+                "esther rabbah",
+                "midrash tanchuma",
+                "pirkei derabbi eliezer",
+            ),
+            ("רבה", "תנחומא", "פרקי דרבי אליעזר"),
+        ),
+    )
+    if " על " not in disp_norm:
+        for _q_pats, _en_bases, _he_bases in _super_bases:
+            if any(p in disp_norm or p in req_all or _strip_quotes_lower(p) in disp_sq for p in _q_pats):
+                _en_alt = "|".join(re.escape(b) for b in _en_bases)
+                _he_alt = "|".join(re.escape(b) for b in _he_bases)
+                _m_en = re.match(rf"^([a-z0-9'\" .-]+?)\s+on\s+(?:{_en_alt})\b", cand_ref_l)
+                if _m_en is not None:
+                    _comm_toks = [
+                        t
+                        for t in re.findall(r"[a-z]{3,}", _m_en.group(1).strip())
+                        if t not in ("perush", "commentary", "sefer", "the")
+                    ]
+                    if _comm_toks and not any(t in req_all or t in disp_norm for t in _comm_toks):
+                        return False, False
+                _m_he = re.search(rf"\S+\s+על\s+(?:ה)?(?:\S+\s+)?(?:{_he_alt})", f"{cand_ref_l} {cand_work_l}")
+                if _m_he is not None:
+                    return False, False
+
     # 2. Zohar vs Tikkunei Zohar separation
     if "תיקוני" in disp_norm or "tikkunei" in req_all:
         return ("tikkunei" in cand_ref_l or "תיקוני" in cand_work_l), False
@@ -1465,6 +1525,19 @@ def is_work_consistent(
     # 4. Generic category scoping
     if "תלמוד בבלי" in disp_norm:
         return cand_provider == "sefaria" and cand_cat in ("bavli", "talmud"), True
+    if " על " not in disp_norm:
+        _mr_map = _he_maps()[5]
+        for _mr_he, _mr_en in _mr_map.items():
+            if _mr_he in disp_norm:
+                _mr_en_l = _mr_en.lower()
+                if cand_cat == "tanach":
+                    return False, False
+                return (
+                    _mr_en_l in cand_ref_l
+                    or _mr_he in cand_work_l
+                    or (_mr_en_l.replace("bereshit", "bereishit") in cand_ref_l)
+                    or (_mr_en_l.replace("eikhah", "eichah") in cand_ref_l)
+                ), False
     if any(g in disp_norm for g in ("מדרש רבה", 'מדרש חז"ל', "מדרש אגדה")) or disp_norm == "מדרש":
         is_midrash = (
             cand_provider == "sefaria" and cand_cat in ("midrash", "midrash_aggadah", "midrash_halacha")
@@ -1498,9 +1571,10 @@ def is_work_consistent(
     if wk_disp not in ("unknown",) and wk_disp == wk_cand:
         return True, False
 
+    token_src = disp_sq.split(" על ", 1)[0] if " על " in disp_sq else disp_sq
     w_tokens = [
         w
-        for w in re.findall(r"[\u05D0-\u05EA]{3,}", disp_sq)
+        for w in re.findall(r"[\u05D0-\u05EA]{3,}", token_src)
         if w not in ("על", "ספר", "פירוש", "הלכות", "פרשת", "מדרש")
     ]
     if w_tokens and any(wt in cand_work_sq or wt in cand_ref_sq for wt in w_tokens[:2]):
