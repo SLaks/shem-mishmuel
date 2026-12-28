@@ -18,7 +18,7 @@ import {
   serializeReadingLensToParams,
   type ReadingLensLevel,
 } from "../../web/src/lib/readingLens.ts";
-import { stripHebrewDiacritics } from "../../web/src/lib/diyukDiff.ts";
+import { isHebrewCombiningMarkCode, stripHebrewDiacritics } from "../../web/hebrew-text.ts";
 import type { Citation, Maamar, Segment } from "../../web/src/types/corpus.ts";
 
 describe("5-Level Reading Lens model & backward-compatible URL mapping", () => {
@@ -145,7 +145,7 @@ describe("Consonant-locked Rabbinic discourse-pivot detector", () => {
       // Next character after `sp.end` must NOT be a dangling combining vowel mark
       if (sp.end < samplePointed.length) {
         const nextCode = samplePointed.charCodeAt(sp.end);
-        const isDanglingMark = nextCode >= 0x0591 && nextCode <= 0x05c7 && nextCode !== 0x05be;
+        const isDanglingMark = isHebrewCombiningMarkCode(nextCode);
         assert.equal(isDanglingMark, false, `Dangling nikud mark after ${sp.matchedText}`);
       }
       reconstructed += samplePointed.slice(cursor, sp.start) + sp.matchedText;

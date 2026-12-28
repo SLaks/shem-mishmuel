@@ -3,7 +3,10 @@
  * (`tests/js/ui-helpers.test.ts`).
  */
 
+import { isPlainRecord } from "./hebrew-text.ts";
 import lexicon from "./matching-lexicon.json" with { type: "json" };
+
+export { isPlainRecord };
 
 export const EXTERNAL_REF_PREFIXES: readonly string[] = lexicon.taxonomy.external_ref_prefixes;
 
@@ -43,10 +46,15 @@ const GEMATRIA_VALUES: readonly (readonly [number, string])[] = [
   [1, "א"],
 ];
 
+export type SealStatus = "deterministic" | "blind" | "unconfirmed" | "unavailable";
+
 export interface CitationAvailabilityFields {
   readonly source_text_available?: boolean | null;
   readonly source_provider?: string | null;
-  readonly verification?: { readonly status?: string | null } | null;
+  readonly verification?: {
+    readonly status?: string | null;
+    readonly method?: string | null;
+  } | null;
   readonly canonical_excerpt_he?: string | null;
 }
 
@@ -81,7 +89,7 @@ function formatSub1000GematriaLetters(value: number): string {
   return out;
 }
 
-export function intToGematria(n: unknown): string {
+function renderGematria(n: unknown, punctuate: boolean): string {
   const num = Number(n);
   if (!Number.isFinite(num)) return "";
   const whole = Math.trunc(num);
@@ -91,13 +99,33 @@ export function intToGematria(n: unknown): string {
   const rem = whole % 1000;
   let prefix = "";
   if (thousands > 0) {
-    prefix = `${formatSub1000GematriaLetters(thousands)}׳`;
+    const thLetters = formatSub1000GematriaLetters(thousands);
+    prefix = punctuate ? `${thLetters}׳` : thLetters;
     if (rem === 0) return prefix;
   }
   const out = formatSub1000GematriaLetters(rem);
+  if (!punctuate) {
+    return `${prefix}${out}`;
+  }
   return out.length === 1
     ? `${prefix}${out}׳`
     : `${prefix}${out.slice(0, -1)}״${out.slice(-1)}`;
+}
+
+/**
+ * Render a positive integer (`1..9999`) as Hebrew numerals with geresh / gershayim
+ * (`1 -> א׳`, `15 -> ט״ו`, `115 -> קט״ו`). Single-parameter signature so `.map(intToGematria)` is safe.
+ */
+export function intToGematria(n: unknown): string {
+  return renderGematria(n, true);
+}
+
+/**
+ * Render a positive integer (`1..9999`) as bare unpunctuated Hebrew gematria letters
+ * (`1 -> א`, `15 -> טו`), used by compact footnote badges.
+ */
+export function intToGematriaLetters(n: unknown): string {
+  return renderGematria(n, false);
 }
 
 /** Return the trimmed URL only when it is an absolute `http(s)://` URL; otherwise `""`. */
@@ -139,6 +167,22 @@ export function isSourceTextUnavailable(cit: CitationAvailabilityFields | null |
     cit.verification?.status === "unconfirmed_marked_circle" ||
     !(cit.canonical_excerpt_he || "").trim()
   );
+}
+
+/** Resolve 4-state Verification Seal status (`deterministic` | `blind` | `unconfirmed` | `unavailable`). */
+export function getCitationSealStatus(
+  cit: CitationAvailabilityFields | null | undefined,
+): SealStatus {
+  if (!cit) return "unconfirmed";
+  if (isSourceTextUnavailable(cit)) return "unavailable";
+  if (
+    cit.verification?.status === "unconfirmed" ||
+    cit.verification?.status === "unconfirmed_marked_circle"
+  ) {
+    return "unconfirmed";
+  }
+  if (cit.verification?.method === "deterministic_ngram") return "deterministic";
+  return "blind";
 }
 
 /** Attach 1-based footnote numbers (`_num`) to a maamar's citations in document order. */

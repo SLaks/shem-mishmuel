@@ -6,15 +6,14 @@
  * (e.g. Maggid of Dubno / Kozhnitz, R' Tzaddok HaKohen, R' Yaakov Leiner).
  */
 
+import { stripNikud } from "../../hebrew-text.ts";
 import type { DynastyMasterNode, EraAndLineageDocument } from "./biureiMusagim.ts";
 
-const NIKUD_AND_CANTILLATION_RE = /[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/g;
 const QUOTES_RE = /["״׳'`]+/g;
 const PUNCT_RE = /[.,;:()[\]{}/\\–—\u05BE\u05C0\u05C3\u05C6-]+/g;
 
 export function normalizeHebrewLookupKey(raw: string): string {
-  return raw
-    .replace(NIKUD_AND_CANTILLATION_RE, "")
+  return stripNikud(raw)
     .replace(QUOTES_RE, "")
     .replace(PUNCT_RE, " ")
     .replace(/\s+/g, " ")
@@ -199,6 +198,17 @@ const MASTER_ALIAS_RULES: readonly MasterAliasRule[] = [
 
 // Exclude compound multi-master attribution labels so a single card isn't ambiguous
 const AMBIGUOUS_MULTI_MASTER_MARKERS = ["והמגיד", "and the maggid", "והבעשט"];
+const EXCLUDED_NON_DYNASTY_MARKERS = [
+  "מהרשא",
+  "צדוק",
+  "יעקב ליינר",
+  "שני לוחות הברית",
+  "שלה",
+] as const;
+
+function hasExcludedScholarMarker(norm: string): boolean {
+  return EXCLUDED_NON_DYNASTY_MARKERS.some((m) => norm.includes(m));
+}
 
 function containsWordPhrase(haystack: string, phrase: string): boolean {
   if (haystack === phrase) return true;
@@ -217,13 +227,7 @@ export function resolveAllMasterIdsForText(
   if (raw === undefined || raw === null) return [];
   const norm = normalizeHebrewLookupKey(raw);
   if (norm === "") return [];
-  if (
-    norm.includes("מהרשא") ||
-    norm.includes("צדוק") ||
-    norm.includes("יעקב ליינר") ||
-    norm.includes("שני לוחות הברית") ||
-    norm.includes("שלה")
-  ) {
+  if (hasExcludedScholarMarker(norm)) {
     return [];
   }
   // Handle attached Hebrew conjunctive vav (`והבעשט`, `והמגיד`, `והבעל שם טוב`)
@@ -262,14 +266,7 @@ export function resolveMasterIdForText(raw: string | undefined | null): string |
     if (norm.includes(marker)) return null;
   }
 
-  // Guard against matching unrelated Maharal-like tokens, non-dynasty Lubliners, or Shelah/Mishnah commentaries
-  if (
-    norm.includes("מהרשא") ||
-    norm.includes("צדוק") ||
-    norm.includes("יעקב ליינר") ||
-    norm.includes("שני לוחות הברית") ||
-    norm.includes("שלה")
-  ) {
+  if (hasExcludedScholarMarker(norm)) {
     return null;
   }
 

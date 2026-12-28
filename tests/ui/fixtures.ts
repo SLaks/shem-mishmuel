@@ -1,5 +1,6 @@
 import type { Locator, Page } from "@playwright/test";
 import { test as base, expect } from "@playwright/test";
+import { HEBREW_COMBINING_MARK_CHAR_RE, stripNikud } from "../../web/hebrew-text.ts";
 
 declare global {
   interface Window {
@@ -22,7 +23,8 @@ export interface SelectionRect {
   readonly height: number;
 }
 
-export const HAS_NIKUD_RE = /[\u0591-\u05C7]/;
+export const HAS_NIKUD_RE = HEBREW_COMBINING_MARK_CHAR_RE;
+export { stripNikud };
 
 export function assertDefined<T>(value: T | null | undefined, label = "value"): T {
   if (value === null || value === undefined) {

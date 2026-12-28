@@ -225,3 +225,8 @@ export function buildCenteredExcerptPreviewRuns(
   }
   return runs;
 }
+
+/** Concatenate the plain text of all runs returned by `buildExcerptHighlightRuns`. */
+export function joinExcerptHighlightRuns(runs: readonly ExcerptHighlightRun[]): string {
+  return runs.map((r) => r.text).join("");
+}

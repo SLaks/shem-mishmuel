@@ -11,6 +11,7 @@ import type {
   SciteReverseSourceItem,
   ShortestPathBridgeRoute,
 } from "../components/views/GraphExplorerPanel.tsx";
+import { HEBREW_COMBINING_MARK_CLASS_SOURCE } from "../../hebrew-text.ts";
 import { matchesQuery } from "../../search-matcher.ts";
 import { formatHebrewYearDisplay,
   formatNumericHebrewYear, formatRefUi } from "../i18n/strings.ts";
@@ -1158,7 +1159,7 @@ export async function queryLiveSefariaWords(
   };
 }
 
-const HEBREW_WORD_CHAR_RE = /[\u0591-\u05C7\u05D0-\u05EA"'״׳]/;
+const HEBREW_WORD_CHAR_RE = new RegExp(`[${HEBREW_COMBINING_MARK_CLASS_SOURCE}\\u05D0-\\u05EA"'״׳]`);
 
 export function extractClickedHebrewWord(e: {
   readonly clientX: number;

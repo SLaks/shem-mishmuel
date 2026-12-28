@@ -4,6 +4,13 @@
  * Zero-DOM ES module so it can be unit-tested directly under Node.js.
  */
 
+import {
+  commonPrefixLen,
+  commonSuffixLen,
+  isHebrewCombiningMarkCode,
+  isPlainRecord,
+} from "./hebrew-text.ts";
+
 export type MistakeCategoryId =
   | "nikud"
   | "rashei_tevos"
@@ -201,9 +208,7 @@ function optNonNegInt(val: unknown): number | null {
   return Number.isInteger(n) && n >= 0 ? n : null;
 }
 
-function isPlainRecord(val: unknown): val is Record<string, unknown> {
-  return val !== null && typeof val === "object" && !Array.isArray(val);
-}
+
 
 function normalizeLocation(loc: unknown): MistakeLocation {
   const src = isPlainRecord(loc) ? loc : {};
@@ -230,7 +235,6 @@ function normalizeLocation(loc: unknown): MistakeLocation {
   };
 }
 
-const HEB_DIACRITICS_NO_MAQAF_RE = /[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/;
 const WORD_CHAR_RE = /[\u05D0-\u05EAA-Za-z0-9]/;
 const SPACE_LIKE_RE = /[\s\u05BE\u05C0\u05C3\u05C6\-\u2013\u2014]/;
 
@@ -241,8 +245,8 @@ function buildNormWithMap(text: string | null | undefined): { norm: string; map:
   let prevSpace = true;
 
   for (let i = 0; i < src.length; i++) {
+    if (isHebrewCombiningMarkCode(src.charCodeAt(i))) continue;
     const ch = src[i] ?? "";
-    if (HEB_DIACRITICS_NO_MAQAF_RE.test(ch)) continue;
     if (WORD_CHAR_RE.test(ch)) {
       norm += ch;
       map.push(i);
@@ -260,24 +264,6 @@ function buildNormWithMap(text: string | null | undefined): { norm: string; map:
     map.pop();
   }
   return { norm, map };
-}
-
-function commonSuffixLen(a: string, b: string): number {
-  const max = Math.min(a.length, b.length);
-  let k = 0;
-  while (k < max && a[a.length - 1 - k] === b[b.length - 1 - k]) {
-    k++;
-  }
-  return k;
-}
-
-function commonPrefixLen(a: string, b: string): number {
-  const max = Math.min(a.length, b.length);
-  let k = 0;
-  while (k < max && a[k] === b[k]) {
-    k++;
-  }
-  return k;
 }
 
 export function locateSelectionInSource(
@@ -333,7 +319,10 @@ export function locateSelectionInSource(
   const normStart = matches[chosenIdx] ?? 0;
   const normEnd = normStart + normSel.length;
   const rawCharStart = map[normStart] ?? 0;
-  const rawCharEnd = (map[normEnd - 1] ?? 0) + 1;
+  let rawCharEnd = (map[normEnd - 1] ?? 0) + 1;
+  while (rawCharEnd < rawStr.length && isHebrewCombiningMarkCode(rawStr.charCodeAt(rawCharEnd))) {
+    rawCharEnd++;
+  }
   return {
     rawCharStart,
     rawCharEnd,

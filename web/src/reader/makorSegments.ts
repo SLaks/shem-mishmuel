@@ -8,6 +8,7 @@
  * replacing stable DOM `Text` nodes during hover, bookmark, or drawer updates.
  */
 
+import { buildRawToPointedMap, clampNumber } from "../../hebrew-text.ts";
 import { formatRefUi } from "../../ui-helpers.ts";
 import type {
   Citation,
@@ -19,16 +20,7 @@ import type {
   TypoCorrectionSpan,
 } from "../types/corpus.ts";
 
-function isHebrewMarkCode(code: number): boolean {
-  return (
-    code >= 0x0591 &&
-    code <= 0x05c7 &&
-    code !== 0x05be &&
-    code !== 0x05c0 &&
-    code !== 0x05c3 &&
-    code !== 0x05c6
-  );
-}
+export { buildRawToPointedMap };
 
 const RAW_TO_POINTED_CACHE = new WeakMap<
   Segment,
@@ -195,38 +187,6 @@ interface IndexedTypoSpan extends TypoCorrectionSpan {
   readonly te: number;
 }
 
-/**
- * Align every character index in `raw` (`0..raw.length`) to its starting index
- * in `pointed` (`source_nikud`), preserving maqaf (`U+05BE`) as structural text.
- */
-export function buildRawToPointedMap(raw: string, pointed: string): readonly number[] {
-  const rawLen = raw.length;
-  const pointedLen = pointed.length;
-  const map = new Array<number>(rawLen + 1);
-  if (raw === pointed) {
-    for (let i = 0; i <= rawLen; i++) {
-      map[i] = i;
-    }
-    return map;
-  }
-  let pIdx = 0;
-  for (let rIdx = 0; rIdx < rawLen; rIdx++) {
-    map[rIdx] = pIdx;
-    if (isHebrewMarkCode(raw.charCodeAt(rIdx))) {
-      continue;
-    }
-    while (pIdx < pointedLen && isHebrewMarkCode(pointed.charCodeAt(pIdx))) {
-      pIdx++;
-    }
-    if (pIdx < pointedLen) pIdx++;
-    while (pIdx < pointedLen && isHebrewMarkCode(pointed.charCodeAt(pIdx))) {
-      pIdx++;
-    }
-  }
-  map[rawLen] = pointedLen;
-  return map;
-}
-
 function defaultCitHref(cit: NumberedCitation, anchorIdx: number): string {
   const numStr = encodeURIComponent(String(cit._num));
   return `?footnote=${numStr}${anchorIdx > 0 ? `&anchor=${String(anchorIdx)}` : ""}`;
@@ -255,8 +215,8 @@ export function buildAnnotatedMakorNodes(options: BuildMakorOptions): readonly M
 
   const raw = segment.source_raw;
   const pointed = showNikud && segment.source_nikud ? segment.source_nikud : raw;
-  const rStart = Math.max(0, Math.min(raw.length, options.rangeStart ?? 0));
-  const rEnd = Math.max(rStart, Math.min(raw.length, options.rangeEnd ?? raw.length));
+  const rStart = clampNumber(options.rangeStart ?? 0, 0, raw.length);
+  const rEnd = clampNumber(options.rangeEnd ?? raw.length, rStart, raw.length);
 
   const rawToPointedStart = getCachedRawToPointedMap(segment, raw, pointed);
 
@@ -267,8 +227,8 @@ export function buildAnnotatedMakorNodes(options: BuildMakorOptions): readonly M
     for (let aIdx = 0; aIdx < anchorsList.length; aIdx++) {
       const anc = anchorsList[aIdx];
       if (!anc) continue;
-      const cs = Math.max(rStart, Math.min(rEnd, anc.char_start));
-      const ce = Math.max(cs, Math.min(rEnd, anc.char_end));
+      const cs = clampNumber(anc.char_start, rStart, rEnd);
+      const ce = clampNumber(anc.char_end, cs, rEnd);
       if (ce <= cs) continue;
       // Two-tier UI contract: `remez` citations omit inline phrase underline clutter while keeping footnote sup & Remez drawer
       if (c.apparatus_tier !== "remez") {
@@ -288,8 +248,8 @@ export function buildAnnotatedMakorNodes(options: BuildMakorOptions): readonly M
   for (const sr of selfRefs) {
     const anc = sr.source_anchor;
     if (!anc) continue;
-    const cs = Math.max(rStart, Math.min(rEnd, anc.char_start));
-    const ce = Math.max(cs, Math.min(rEnd, anc.char_end));
+    const cs = clampNumber(anc.char_start, rStart, rEnd);
+    const ce = clampNumber(anc.char_end, cs, rEnd);
     if (ce <= cs) continue;
     normSelfRefs.push({ cs, ce, sr });
   }
@@ -313,8 +273,8 @@ export function buildAnnotatedMakorNodes(options: BuildMakorOptions): readonly M
     .map((g, idx) => ({
       ...g,
       _glossId: `s${segNum}-g${String(idx)}`,
-      gs: Math.max(rStart, Math.min(rEnd, g.char_start)),
-      ge: Math.max(rStart, Math.min(rEnd, g.char_end)),
+      gs: clampNumber(g.char_start, rStart, rEnd),
+      ge: clampNumber(g.char_end, rStart, rEnd),
     }))
     .filter((g) => g.ge > g.gs)
     .sort((a, b) => a.gs - b.gs);
@@ -331,8 +291,8 @@ export function buildAnnotatedMakorNodes(options: BuildMakorOptions): readonly M
     .map((tp, idx) => ({
       ...tp,
       _typoId: `s${segNum}-tp${String(idx)}`,
-      ts: Math.max(rStart, Math.min(rEnd, tp.char_start)),
-      te: Math.max(rStart, Math.min(rEnd, tp.char_end)),
+      ts: clampNumber(tp.char_start, rStart, rEnd),
+      te: clampNumber(tp.char_end, rStart, rEnd),
     }))
     .filter((tp) => tp.te > tp.ts)
     .sort((a, b) => a.ts - b.ts);
@@ -404,8 +364,8 @@ export function buildAnnotatedMakorNodes(options: BuildMakorOptions): readonly M
   if (pivotRanges.length > 0) {
     const sortedPivots = pivotRanges
       .map((pr) => ({
-        start: Math.max(rStart, Math.min(rEnd, pr.start)),
-        end: Math.max(rStart, Math.min(rEnd, pr.end)),
+        start: clampNumber(pr.start, rStart, rEnd),
+        end: clampNumber(pr.end, rStart, rEnd),
       }))
       .filter((pr) => pr.end > pr.start)
       .sort((a, b) => a.start - b.start);

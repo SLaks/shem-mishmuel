@@ -5,9 +5,9 @@
  * React re-renders in `SeferReader`, `SegmentCard`, or `SegmentMakor`.
  */
 
-import { useSyncExternalStore } from "react";
 import { cssEscapeId } from "../utils/format.ts";
 import type { SealStatus } from "../components/common/Icons.tsx";
+import { createExternalStore } from "../state/createExternalStore.ts";
 import { createSlipPulseDispatcher, type OpenSlipTargetRef } from "./slipHelpers.ts";
 
 export interface InlinePopoverMeta {
@@ -97,11 +97,11 @@ const DEFAULT_SEL_TOOLBAR: SelectionToolbarSnapshot = {
   selectedText: "",
 };
 
-let state: PopoverStoreState = {
+const popoverStore = createExternalStore<PopoverStoreState>({
   rt: DEFAULT_RT,
   preview: DEFAULT_PREVIEW,
   selectionToolbar: DEFAULT_SEL_TOOLBAR,
-};
+});
 
 let activeTriggerEl: HTMLElement | null = null;
 let activePopoverKey: string | null = null;
@@ -185,26 +185,8 @@ export function getLastLineAnchorRect(el: Element): DOMRect {
   return rects[rects.length - 1] ?? el.getBoundingClientRect();
 }
 
-const listeners = new Set<() => void>();
-
-function emit(): void {
-  for (const fn of listeners) fn();
-}
-
-export function subscribePopoverStore(fn: () => void): () => void {
-  listeners.add(fn);
-  return () => {
-    listeners.delete(fn);
-  };
-}
-
-export function usePopoverSelector<T>(selector: (s: PopoverStoreState) => T): T {
-  return useSyncExternalStore(
-    subscribePopoverStore,
-    () => selector(state),
-    () => selector(state),
-  );
-}
+export const subscribePopoverStore = popoverStore.subscribe;
+export const usePopoverSelector = popoverStore.useSelector;
 
 export function getInlineAnnotationTarget(
   el: Element | null,
@@ -322,6 +304,7 @@ export function setGroupHighlight(
 }
 
 export function isRtPopoverPinned(): boolean {
+  const state = popoverStore.getSnapshot();
   return state.rt.visible && state.rt.pinned;
 }
 
@@ -334,7 +317,7 @@ export function getSelectionToolbarScrollY(): number | null {
 }
 
 export function getActivePopoverMeta(): InlinePopoverMeta | null {
-  return state.rt.meta;
+  return popoverStore.getSnapshot().rt.meta;
 }
 
 export function hideRtPopover(): void {
@@ -354,9 +337,9 @@ export function hideRtPopover(): void {
   activeGlossId = null;
   activeTypoId = null;
 
+  const state = popoverStore.getSnapshot();
   if (state.rt.visible || state.rt.meta !== null) {
-    state = { ...state, rt: DEFAULT_RT };
-    emit();
+    popoverStore.patchSnapshot({ rt: DEFAULT_RT });
   }
 }
 
@@ -372,6 +355,7 @@ export function showInlinePopover(
   const target = getInlineAnnotationTarget(el);
   if (target === null) return;
 
+  const state = popoverStore.getSnapshot();
   if (
     pin &&
     state.rt.pinned &&
@@ -434,8 +418,7 @@ export function showInlinePopover(
   };
 
   // First render offscreen, then position against the actual anchor rect
-  state = {
-    ...state,
+  popoverStore.patchSnapshot({
     rt: {
       visible: true,
       pinned: pin,
@@ -444,12 +427,12 @@ export function showInlinePopover(
       simpleRtOnly: rowCount === 1 && hasRt && !pin,
       meta,
     },
-  };
-  emit();
+  });
 
   requestAnimationFrame(() => {
     const pop = document.getElementById("rt-popover");
-    if (pop === null || !state.rt.visible) return;
+    const curState = popoverStore.getSnapshot();
+    if (pop === null || !curState.rt.visible) return;
     const elRect = getAnchorRect(target.anchorEl, point);
     const popRect = pop.getBoundingClientRect();
     const pad = 12;
@@ -472,15 +455,13 @@ export function showInlinePopover(
       );
     }
 
-    state = {
-      ...state,
+    popoverStore.patchSnapshot({
       rt: {
-        ...state.rt,
+        ...curState.rt,
         left: Math.round(left),
         top: Math.round(top),
       },
-    };
-    emit();
+    });
   });
 }
 
@@ -514,27 +495,23 @@ export function pulseGlossGroup(glossId: string): void {
 }
 
 export function showPreviewPopover(next: PreviewPopoverSnapshot): void {
-  state = { ...state, preview: next };
-  emit();
+  popoverStore.patchSnapshot({ preview: next });
 }
 
 export function hidePreviewPopover(): void {
-  if (state.preview.visible) {
-    state = { ...state, preview: DEFAULT_PREVIEW };
-    emit();
+  if (popoverStore.getSnapshot().preview.visible) {
+    popoverStore.patchSnapshot({ preview: DEFAULT_PREVIEW });
   }
 }
 
 export function showSelectionToolbar(next: SelectionToolbarSnapshot): void {
   selectionToolbarScrollY = typeof window !== "undefined" ? window.scrollY : null;
-  state = { ...state, selectionToolbar: next };
-  emit();
+  popoverStore.patchSnapshot({ selectionToolbar: next });
 }
 
 export function hideSelectionToolbar(): void {
   selectionToolbarScrollY = null;
-  if (state.selectionToolbar.visible) {
-    state = { ...state, selectionToolbar: DEFAULT_SEL_TOOLBAR };
-    emit();
+  if (popoverStore.getSnapshot().selectionToolbar.visible) {
+    popoverStore.patchSnapshot({ selectionToolbar: DEFAULT_SEL_TOOLBAR });
   }
 }

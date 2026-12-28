@@ -9,10 +9,15 @@
  */
 
 import {
+  clampNumber,
+  commonPrefixLen,
+  commonSuffixLen,
   foldFinalHebrewLetters,
+  isHebrewCombiningMarkCode,
+  isPlainRecord,
   normalizeHebrewQuotes,
   stripHebrewDiacritics,
-} from "./diyukDiff.ts";
+} from "../../hebrew-text.ts";
 import { parseReadingLensToken, type ReadingLensLevel } from "./readingLens.ts";
 
 export const LAYER_HASH_KEY = "layer";
@@ -258,10 +263,6 @@ async function runTransformStream(
    3. Schema Validation & URL `#layer=...` Serialization
    -------------------------------------------------------------------------- */
 
-function isPlainRecord(val: unknown): val is Readonly<Record<string, unknown>> {
-  return typeof val === "object" && val !== null && !Array.isArray(val);
-}
-
 const SAFE_MAAMAR_ID_RE = /^[a-z0-9][a-z0-9_-]{0,95}$/i;
 
 /**
@@ -497,8 +498,8 @@ export function createTextQuoteSelector(
   contextChars = 32,
 ): TextQuoteSelector | null {
   if (!text) return null;
-  const s = Math.max(0, Math.min(text.length, Math.trunc(start)));
-  const e = Math.max(s, Math.min(text.length, Math.trunc(end)));
+  const s = clampNumber(Math.trunc(start), 0, text.length);
+  const e = clampNumber(Math.trunc(end), s, text.length);
   const exact = text.slice(s, e).trim();
   if (!exact || exact.length > MAX_SELECTOR_EXACT_CHARS) return null;
 
@@ -507,7 +508,7 @@ export function createTextQuoteSelector(
   const actualStart = s + (leadTrim >= 0 ? leadTrim : 0);
   const actualEnd = actualStart + exact.length;
 
-  const ctx = Math.max(0, Math.min(MAX_SELECTOR_CONTEXT_CHARS, Math.trunc(contextChars)));
+  const ctx = clampNumber(Math.trunc(contextChars), 0, MAX_SELECTOR_CONTEXT_CHARS);
   const prefix = ctx > 0 && actualStart > 0 ? text.slice(Math.max(0, actualStart - ctx), actualStart) : "";
   const suffix =
     ctx > 0 && actualEnd < text.length
@@ -527,35 +528,6 @@ export interface AnchoredTextQuoteMatch {
   readonly end: number;
   readonly matchedText: string;
   readonly method: "exact" | "consonantal";
-}
-
-function commonSuffixScore(a: string, b: string): number {
-  const limit = Math.min(a.length, b.length);
-  let k = 0;
-  while (k < limit && a[a.length - 1 - k] === b[b.length - 1 - k]) {
-    k++;
-  }
-  return k;
-}
-
-function commonPrefixScore(a: string, b: string): number {
-  const limit = Math.min(a.length, b.length);
-  let k = 0;
-  while (k < limit && a[k] === b[k]) {
-    k++;
-  }
-  return k;
-}
-
-function isHebrewCombiningMarkCode(code: number): boolean {
-  return (
-    code >= 0x0591 &&
-    code <= 0x05c7 &&
-    code !== 0x05be &&
-    code !== 0x05c0 &&
-    code !== 0x05c3 &&
-    code !== 0x05c6
-  );
 }
 
 interface NormalizedConsonantMap {
@@ -643,7 +615,7 @@ export function anchorTextQuoteSelector(
       }
       const leftCtx = targetText.slice(Math.max(0, pos - pref.length - 8), pos);
       const rightCtx = targetText.slice(endPos, Math.min(targetText.length, endPos + suf.length + 8));
-      const score = commonSuffixScore(leftCtx, pref) + commonPrefixScore(rightCtx, suf);
+      const score = commonSuffixLen(leftCtx, pref) + commonPrefixLen(rightCtx, suf);
       if (score > bestScore) {
         bestScore = score;
         bestStart = pos;
@@ -690,7 +662,7 @@ export function anchorTextQuoteSelector(
     const rightNorm = targetMap.norm
       .slice(hitEnd, Math.min(targetMap.norm.length, hitEnd + normSuf.length + 8))
       .trimStart();
-    const score = commonSuffixScore(leftNorm, normPref) + commonPrefixScore(rightNorm, normSuf);
+    const score = commonSuffixLen(leftNorm, normPref) + commonPrefixLen(rightNorm, normSuf);
     if (score > bestNormScore) {
       bestNormScore = score;
       bestNormIdx = hitIdx;

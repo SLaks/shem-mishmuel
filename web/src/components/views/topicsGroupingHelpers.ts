@@ -1,8 +1,8 @@
 import { useCallback, useMemo, useState } from "react";
-import { isLiturgyCitation } from "../../lib/apparatusV2.ts";
+import type { UiStrings } from "../../i18n/strings.ts";
+import { resolveCitationChronologyTier } from "../../lib/apparatusV2.ts";
 import {
   CHRONOLOGY_TIER_LABELS,
-  inferChronologyTier,
   type ChronologyTier,
 } from "../../lib/graphQuery.ts";
 import { inferHistoricalEra, type HistoricalEraId } from "../../lib/crossYearMatrix.ts";
@@ -114,16 +114,23 @@ export function resolveSourceTierBucket(
   displayHe: string | undefined,
   explicitCategory?: string,
 ): ChronologyTier {
-  if (
-    isLiturgyCitation({
-      ...(explicitCategory !== undefined ? { category: explicitCategory } : {}),
-      ...(sefariaRef !== undefined ? { sefaria_ref: sefariaRef } : {}),
-      ...(displayHe !== undefined ? { display_ref_he: displayHe } : {}),
-    })
-  ) {
-    return 4;
-  }
-  return inferChronologyTier(explicitCategory, sefariaRef, displayHe);
+  return resolveCitationChronologyTier({
+    ...(explicitCategory !== undefined ? { category: explicitCategory } : {}),
+    ...(sefariaRef !== undefined ? { sefaria_ref: sefariaRef } : {}),
+    ...(displayHe !== undefined ? { display_ref_he: displayHe } : {}),
+  });
+}
+
+export function buildTopicsSortOptions(
+  dict: Pick<UiStrings, "topicsSortDefault" | "topicsSortCount" | "topicsSortAlpha" | "topicsSortChrono">,
+  includeChrono = false,
+): readonly { readonly id: TopicsSortMode; readonly label: string }[] {
+  return [
+    { id: "default", label: dict.topicsSortDefault },
+    { id: "count", label: dict.topicsSortCount },
+    { id: "alpha", label: dict.topicsSortAlpha },
+    ...(includeChrono ? [{ id: "chrono" as const, label: dict.topicsSortChrono }] : []),
+  ];
 }
 
 export function formatSourceTierLabel(tier: ChronologyTier, uiLang: UiLang): string {

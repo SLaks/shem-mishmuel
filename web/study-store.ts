@@ -82,6 +82,8 @@ interface StorageLike {
   setItem(key: string, value: string): void;
 }
 
+import { clampNumber, isPlainRecord } from "./hebrew-text.ts";
+
 const KEYS = {
   learned: "sm_learned_v1",
   bookmarks: "sm_bookmarks_v1",
@@ -121,9 +123,7 @@ function writeJson(key: string, val: unknown): void {
   }
 }
 
-function isPlainRecord(val: unknown): val is Record<string, unknown> {
-  return val !== null && typeof val === "object" && !Array.isArray(val);
-}
+
 
 export function getLearnedSet(): Set<string> {
   const arr = readJson(KEYS.learned);
@@ -380,8 +380,8 @@ export function removeStudyTableItem(itemId: string): StudyTableItem[] {
 }
 
 export function moveStudyTableItemPosition(itemId: string, x: number, y: number): StudyTableItem[] {
-  const clampedX = Math.max(0, Math.min(900, Math.round(x)));
-  const clampedY = Math.max(0, Math.min(900, Math.round(y)));
+  const clampedX = clampNumber(Math.round(x), 0, 900);
+  const clampedY = clampNumber(Math.round(y), 0, 900);
   const next = getStudyTableItems().map((item) =>
     item.id === itemId ? { ...item, x: clampedX, y: clampedY } : item,
   );
@@ -424,16 +424,15 @@ export function exportStudyData(): string {
 /** @throws {SyntaxError} on malformed JSON; `Error("Invalid study backup JSON")` on non-object roots. */
 export function importStudyData(rawJson: string): void {
   const parsed: unknown = JSON.parse(rawJson);
-  if (parsed === null || typeof parsed !== "object") {
+  if (!isPlainRecord(parsed)) {
     throw new Error("Invalid study backup JSON");
   }
-  const obj = parsed as Record<string, unknown>;
-  if (Array.isArray(obj["learned"])) writeJson(KEYS.learned, obj["learned"]);
-  if (Array.isArray(obj["bookmarks"])) writeJson(KEYS.bookmarks, obj["bookmarks"]);
-  if (obj["notes"] !== null && typeof obj["notes"] === "object") writeJson(KEYS.notes, obj["notes"]);
-  if (obj["highlights"] !== null && typeof obj["highlights"] === "object") {
-    writeJson(KEYS.highlights, obj["highlights"]);
+  if (Array.isArray(parsed["learned"])) writeJson(KEYS.learned, parsed["learned"]);
+  if (Array.isArray(parsed["bookmarks"])) writeJson(KEYS.bookmarks, parsed["bookmarks"]);
+  if (isPlainRecord(parsed["notes"])) writeJson(KEYS.notes, parsed["notes"]);
+  if (isPlainRecord(parsed["highlights"])) {
+    writeJson(KEYS.highlights, parsed["highlights"]);
   }
-  if (Array.isArray(obj["chazarah"])) writeJson(KEYS.chazarah, obj["chazarah"]);
-  if (Array.isArray(obj["studyTable"])) writeJson(KEYS.studyTable, obj["studyTable"]);
+  if (Array.isArray(parsed["chazarah"])) writeJson(KEYS.chazarah, parsed["chazarah"]);
+  if (Array.isArray(parsed["studyTable"])) writeJson(KEYS.studyTable, parsed["studyTable"]);
 }

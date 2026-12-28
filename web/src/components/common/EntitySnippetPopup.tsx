@@ -9,17 +9,14 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
-import {
-  hasDataModule,
-  maamarQueryOptions,
-  sourcesIndexQueryOptions,
-  sourcesManifestQueryOptions,
-  sourcesShardQueryOptions,
-} from "../../data/queries.ts";
+import { hasDataModule, maamarQueryOptions } from "../../data/queries.ts";
+import { useLazySourceLocus } from "../../data/useLazySourceLocus.ts";
 import {
   formatHebrewYearDisplay,
   getUiDir,
   getUiStrings,
+  inferSourceProviderFromUrl,
+  openExternalSourceLabelUi,
   providerLabelUi,
 } from "../../i18n/strings.ts";
 import {
@@ -29,22 +26,12 @@ import {
 } from "../../lib/graphNodeDetail.ts";
 import type { CompiledGraphIndex } from "../../lib/graphQuery.ts";
 import { resolveMasterIdForText } from "../../lib/masterLookup.ts";
-import {
-  lookupSourceLocus,
-  resolveSourceShardForRef,
-  type SourcesManifestLookupDoc,
-} from "../../lib/sourceSnippetLookup.ts";
-import {
-  pushTransientPopupPopHandler,
-  unregisterTransientPopupPopHandler,
-} from "../../reader/popoverStore.ts";
 import { getAppBridgeActions } from "../../state/appBridge.ts";
 import type { EntitySnippetItem } from "../../state/entityPopupStore.ts";
 import type {
   CompassDirection,
   GraphDocument,
   Maamar,
-  SourcesDocument,
   TocEntry,
   UiLang,
 } from "../../types/corpus.ts";
@@ -63,6 +50,7 @@ import {
   VerificationSeal,
 } from "./Icons.tsx";
 import { MasterNameButton } from "./MasterNameButton.tsx";
+import { useTransientPopupLifecycle } from "./useTransientPopupLifecycle.ts";
 
 export interface EntitySnippetPopupProps {
   readonly item: EntitySnippetItem;
@@ -93,8 +81,6 @@ interface PopupCoords {
   readonly placedAbove: boolean;
 }
 
-const DEFAULT_SOURCES_MANIFEST_PATH = "data/indexes/sources_manifest.json";
-
 export const EntitySnippetPopup = memo(function EntitySnippetPopup({
   item,
   anchorEl,
@@ -123,22 +109,13 @@ export const EntitySnippetPopup = memo(function EntitySnippetPopup({
   const isPortaled = containerEl === null;
   const titleId = `${popupId}-title`;
 
-  const closeAndRestoreFocus = (): void => {
-    onClose();
-    anchorEl?.focus({ preventScroll: true });
-  };
-
-  // Register LIFO Escape handler so Escape pops this popup before underlying slips/Compass
-  useEffect(() => {
-    pushTransientPopupPopHandler(popupId, () => {
-      onClose();
-      anchorEl?.focus({ preventScroll: true });
-      return true;
-    });
-    return () => {
-      unregisterTransientPopupPopHandler(popupId);
-    };
-  }, [anchorEl, onClose, popupId]);
+  const { closeAndRestoreFocus } = useTransientPopupLifecycle({
+    popupId,
+    dialogRef: popupRef,
+    anchorEl,
+    focusKey: item.id,
+    onClose,
+  });
 
   // Dismiss on outside click (ignoring clicks when another popup is stacked above us)
   useEffect(() => {
@@ -163,10 +140,6 @@ export const EntitySnippetPopup = memo(function EntitySnippetPopup({
       document.removeEventListener("pointerdown", onPointerDown, true);
     };
   }, [anchorEl, isPortaled, isTopmost, onClose]);
-
-  useEffect(() => {
-    popupRef.current?.focus({ preventScroll: true });
-  }, [item.id]);
 
   // Position anchored to trigger chip (absolute in container or fixed in viewport)
   useLayoutEffect(() => {
@@ -272,51 +245,10 @@ export const EntitySnippetPopup = memo(function EntitySnippetPopup({
   const hasDirectSourceExcerpt =
     (item.fragmentHe ?? "").trim() !== "" ||
     (matchedCitation?.canonical_excerpt_he ?? "").trim() !== "";
-  const shouldFetchSourcesIndex =
-    !isMaamar &&
-    !hasDirectSourceExcerpt &&
-    (item.sefariaRef ?? "").trim() !== "" &&
-    hasDataModule(DEFAULT_SOURCES_MANIFEST_PATH);
-
-  const { data: sourcesManifestDoc, isLoading: manifestLoading } = useQuery({
-    ...sourcesManifestQueryOptions<SourcesManifestLookupDoc>(DEFAULT_SOURCES_MANIFEST_PATH),
-    enabled: shouldFetchSourcesIndex,
-  });
-
-  const targetedSourceShard = useMemo(
-    () =>
-      shouldFetchSourcesIndex
-        ? resolveSourceShardForRef(sourcesManifestDoc, item.sefariaRef)
-        : null,
-    [item.sefariaRef, shouldFetchSourcesIndex, sourcesManifestDoc],
-  );
-
-  const canLoadTargetedShard =
-    targetedSourceShard !== null && hasDataModule(targetedSourceShard.shardPath);
-
-  const { data: targetedSourcesDoc, isLoading: targetedShardLoading } = useQuery({
-    ...sourcesShardQueryOptions<SourcesDocument>(
-      targetedSourceShard?.corpusId ?? "none",
-      targetedSourceShard?.shardPath ?? "none",
-    ),
-    enabled: shouldFetchSourcesIndex && canLoadTargetedShard,
-  });
-
-  const { data: fallbackSourcesDoc, isLoading: fallbackSourcesLoading } = useQuery({
-    ...sourcesIndexQueryOptions(),
-    enabled:
-      shouldFetchSourcesIndex &&
-      sourcesManifestDoc !== undefined &&
-      !canLoadTargetedShard,
-  });
-
-  const sourcesDoc = targetedSourcesDoc ?? fallbackSourcesDoc;
-  const sourcesLoading =
-    manifestLoading || targetedShardLoading || fallbackSourcesLoading;
-
-  const matchedSourceLocus = useMemo(
-    () => (shouldFetchSourcesIndex ? lookupSourceLocus(sourcesDoc, item.sefariaRef) : undefined),
-    [item.sefariaRef, shouldFetchSourcesIndex, sourcesDoc],
+  const shouldFetchSourcesIndex = !isMaamar && !hasDirectSourceExcerpt;
+  const { locus: matchedSourceLocus, isLoading: sourcesLoading } = useLazySourceLocus(
+    item.sefariaRef,
+    shouldFetchSourcesIndex,
   );
 
   // Fallback for external expounders: lazy-load the linked maamar shard to read expounding_sources[].excerpt_he
@@ -778,11 +710,15 @@ export const EntitySnippetPopup = memo(function EntitySnippetPopup({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <span>{dict.compassPopupOpenInSefaria}</span>
+                <span>
+                  {inferSourceProviderFromUrl(effectiveProvider, externalUrl) !== "sefaria"
+                    ? openExternalSourceLabelUi(uiLang, effectiveProvider, externalUrl, false)
+                    : dict.compassPopupOpenInSefaria}
+                </span>
                 <ExternalLinkIcon size={13} />
               </a>
             ) : item.isUnavailable === true ||
-              (effectiveProvider !== undefined && effectiveProvider !== "sefaria") ? (
+              inferSourceProviderFromUrl(effectiveProvider, item.sefariaRef) !== "sefaria" ? (
               <a className="compass-popup-primary-btn" href={sourcesSearchHref} onClick={onClose}>
                 <SearchIcon size={13} />
                 <span>{dict.compassPopupSearchSources}</span>

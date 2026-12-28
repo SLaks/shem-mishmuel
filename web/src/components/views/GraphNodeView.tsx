@@ -6,31 +6,26 @@ import {
   graphTopologyQueryOptions,
   hasDataModule,
   maamarQueryOptions,
-  sourcesIndexQueryOptions,
-  sourcesManifestQueryOptions,
-  sourcesShardQueryOptions,
 } from "../../data/queries.ts";
+import { useLazySourceLocus } from "../../data/useLazySourceLocus.ts";
 import {
   formatHebrewYearDisplay,
   getUiDir,
   getUiStrings,
   graphNodeKindLabel,
+  inferSourceProviderFromUrl,
+  openExternalSourceLabelUi,
   sectionTitleUi,
 } from "../../i18n/strings.ts";
 import { buildGraphNodeDetail } from "../../lib/graphNodeDetail.ts";
 import { resolveMasterIdForText } from "../../lib/masterLookup.ts";
-import {
-  lookupSourceLocus,
-  resolveSourceShardForRef,
-  type SourcesManifestLookupDoc,
-} from "../../lib/sourceSnippetLookup.ts";
 import { getCompiledTopology } from "../../reader/engineAdapters.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import {
   openDynastyMasterPopup,
   openEntitySnippetPopup,
 } from "../../state/entityPopupStore.ts";
-import type { SourcesDocument, UiLang } from "../../types/corpus.ts";
+import type { UiLang } from "../../types/corpus.ts";
 import { intToGematria, normalizeExternalUrl } from "../../utils/format.ts";
 import { handleMaamarChipClick } from "../common/chipPopupHandlers.ts";
 import { ChevronStartIcon, ExternalLinkIcon } from "../common/Icons.tsx";
@@ -118,46 +113,9 @@ export const GraphNodeView = memo(function GraphNodeView({
 
   // Lazy-load only the targeted category source shard when this node has a Primary Graph Source
   const hasParentSourceRef = (detail.parentSource?.sefariaRef ?? "").trim() !== "";
-  const sourcesManifestPath = "data/indexes/sources_manifest.json";
-  const hasSourcesManifest = hasDataModule(sourcesManifestPath);
-  const { data: sourcesManifestDoc, isLoading: sourcesManifestLoading } = useQuery({
-    ...sourcesManifestQueryOptions<SourcesManifestLookupDoc>(sourcesManifestPath),
-    enabled: hasParentSourceRef && hasSourcesManifest,
-  });
-  const targetedParentShard = useMemo(
-    () =>
-      hasParentSourceRef
-        ? resolveSourceShardForRef(sourcesManifestDoc, detail.parentSource?.sefariaRef)
-        : null,
-    [detail.parentSource?.sefariaRef, hasParentSourceRef, sourcesManifestDoc],
-  );
-  const canLoadParentShard =
-    targetedParentShard !== null && hasDataModule(targetedParentShard.shardPath);
-  const { data: targetedParentSourcesDoc, isLoading: parentShardLoading } = useQuery({
-    ...sourcesShardQueryOptions<SourcesDocument>(
-      targetedParentShard?.corpusId ?? "none",
-      targetedParentShard?.shardPath ?? "none",
-    ),
-    enabled: hasParentSourceRef && hasSourcesManifest && canLoadParentShard,
-  });
-  const { data: fallbackParentSourcesDoc, isLoading: fallbackParentLoading } = useQuery({
-    ...sourcesIndexQueryOptions(),
-    enabled:
-      hasParentSourceRef &&
-      hasSourcesManifest &&
-      sourcesManifestDoc !== undefined &&
-      !canLoadParentShard,
-  });
-  const sourcesDoc = targetedParentSourcesDoc ?? fallbackParentSourcesDoc;
-  const sourcesLoading =
-    sourcesManifestLoading || parentShardLoading || fallbackParentLoading;
-
-  const parentSourceLocus = useMemo(
-    () =>
-      hasParentSourceRef
-        ? lookupSourceLocus(sourcesDoc, detail.parentSource?.sefariaRef)
-        : undefined,
-    [detail.parentSource?.sefariaRef, hasParentSourceRef, sourcesDoc],
+  const { locus: parentSourceLocus, isLoading: sourcesLoading } = useLazySourceLocus(
+    detail.parentSource?.sefariaRef,
+    hasParentSourceRef,
   );
 
   const parentSnippetHe = (parentSourceLocus?.canonical_snippet_he ?? "").trim();
@@ -183,6 +141,7 @@ export const GraphNodeView = memo(function GraphNodeView({
   const renderPrimarySourceCard = (): ReactNode => {
     if (detail.parentSource === undefined) return null;
     const ps = detail.parentSource;
+    const effectiveProvider = ps.provider ?? parentSourceLocus?.source_provider;
     const ext = normalizeExternalUrl(
       ps.externalUrl ?? parentSourceLocus?.source_url ?? parentSourceLocus?.sefaria_url,
     );
@@ -207,7 +166,7 @@ export const GraphNodeView = memo(function GraphNodeView({
                   nodeKind: "CanonicalSource",
                   sefariaRef: ps.sefariaRef,
                   externalUrl: ext !== "" ? ext : undefined,
-                  provider: ps.provider ?? parentSourceLocus?.source_provider,
+                  provider: effectiveProvider,
                   fragmentHe: parentSnippetHe !== "" ? parentSnippetHe : undefined,
                 },
                 e.currentTarget,
@@ -224,7 +183,11 @@ export const GraphNodeView = memo(function GraphNodeView({
               rel="noopener noreferrer"
               dir={dir}
             >
-              <span>{dict.compassPopupOpenInSefaria}</span>
+              <span>
+                {inferSourceProviderFromUrl(effectiveProvider, ext) !== "sefaria"
+                  ? openExternalSourceLabelUi(uiLang, effectiveProvider, ext, false)
+                  : dict.compassPopupOpenInSefaria}
+              </span>
               <ExternalLinkIcon size={12} />
             </a>
           )}

@@ -4,7 +4,6 @@
  * incremental migration off `web/app.js`.
  */
 
-import { useSyncExternalStore } from "react";
 import type { MistakeCategoryId, MistakeLocation } from "../../mistake-store.ts";
 import type { LastRead } from "../../study-store.ts";
 import type {
@@ -47,6 +46,7 @@ import type {
   UnresolvedEntry,
   WordLookupTarget,
 } from "../types/corpus.ts";
+import { createExternalStore } from "./createExternalStore.ts";
 
 export interface MistakeDraft {
   readonly editingId: string | null;
@@ -54,6 +54,15 @@ export interface MistakeDraft {
   readonly selectedText: string;
   readonly context: string;
   readonly location: Partial<MistakeLocation>;
+}
+
+export interface OpenMistakeModalOptions {
+  readonly tab?: MistakeModalTab;
+  readonly category?: MistakeCategoryId;
+  readonly selectedText?: string;
+  readonly context?: string;
+  readonly location?: Partial<MistakeLocation>;
+  readonly editingId?: string | null;
 }
 
 export interface ToastState {
@@ -220,14 +229,7 @@ export interface AppBridgeActions {
   readonly buildThemesUrl: (themeId?: string | null) => string;
   readonly buildAuditUrl: (auditId: string) => string;
   readonly findChainTargetHref: (node: { readonly citation_id?: string }) => string | null;
-  readonly openMistakeModal: (opts?: {
-    readonly tab?: MistakeModalTab;
-    readonly category?: MistakeCategoryId;
-    readonly selectedText?: string;
-    readonly context?: string;
-    readonly location?: Partial<MistakeLocation>;
-    readonly editingId?: string | null;
-  }) => void;
+  readonly openMistakeModal: (opts?: OpenMistakeModalOptions) => void;
   readonly buildCurrentMistakeLocation: (overrides?: Partial<MistakeLocation>) => Partial<MistakeLocation>;
   readonly formatMistakeLocationSummary: (loc?: Partial<MistakeLocation>) => string;
   readonly syncMistakeCountBadge: () => void;
@@ -430,65 +432,32 @@ const DEFAULT_SNAPSHOT: AppBridgeSnapshot = {
   actionsReady: false,
 };
 
-let snapshot: AppBridgeSnapshot = DEFAULT_SNAPSHOT;
+const appBridgeStore = createExternalStore<AppBridgeSnapshot>(DEFAULT_SNAPSHOT);
 const actions: Partial<AppBridgeActions> = {};
-const listeners = new Set<() => void>();
 
-function emitChange(): void {
-  for (const listener of listeners) {
-    listener();
-  }
-}
-
-export function subscribeAppBridge(listener: () => void): () => void {
-  listeners.add(listener);
-  return () => {
-    listeners.delete(listener);
-  };
-}
-
-export function getAppBridgeSnapshot(): AppBridgeSnapshot {
-  return snapshot;
-}
+export const subscribeAppBridge = appBridgeStore.subscribe;
+export const getAppBridgeSnapshot = appBridgeStore.getSnapshot;
+export const useAppSelector = appBridgeStore.useSelector;
 
 export function patchAppBridgeSnapshot(patch: Partial<AppBridgeSnapshot>): void {
-  const cur = snapshot as unknown as Record<string, unknown>;
-  const nxt = patch as unknown as Record<string, unknown>;
-  let changed = false;
-  for (const key of Object.keys(nxt)) {
-    if (!Object.is(cur[key], nxt[key])) {
-      changed = true;
-      break;
-    }
-  }
-  if (!changed) return;
-  snapshot = { ...snapshot, ...patch };
-  emitChange();
+  appBridgeStore.patchSnapshot(patch);
 }
 
 export function bumpStudyRevision(): void {
-  snapshot = { ...snapshot, studyRevision: snapshot.studyRevision + 1 };
-  emitChange();
+  const cur = appBridgeStore.getSnapshot();
+  appBridgeStore.patchSnapshot({ studyRevision: cur.studyRevision + 1 });
 }
 
 export function bumpMistakeRevision(): void {
-  snapshot = { ...snapshot, mistakeRevision: snapshot.mistakeRevision + 1 };
-  emitChange();
+  const cur = appBridgeStore.getSnapshot();
+  appBridgeStore.patchSnapshot({ mistakeRevision: cur.mistakeRevision + 1 });
 }
 
 export function registerAppBridgeActions(nextActions: Partial<AppBridgeActions>): void {
   Object.assign(actions, nextActions);
-  patchAppBridgeSnapshot({ actionsReady: true });
+  appBridgeStore.patchSnapshot({ actionsReady: true });
 }
 
 export function getAppBridgeActions(): Partial<AppBridgeActions> {
   return actions;
-}
-
-export function useAppSelector<T>(selector: (state: AppBridgeSnapshot) => T): T {
-  return useSyncExternalStore(
-    subscribeAppBridge,
-    () => selector(snapshot),
-    () => selector(snapshot),
-  );
 }

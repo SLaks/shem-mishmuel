@@ -76,6 +76,7 @@ import {
   decodeChavrusaLayerHash,
   encodeChavrusaLayerHash,
 } from "./reader/engineAdapters.ts";
+import { findSubSegForCitation } from "./reader/slipHelpers.ts";
 import {
   getActivePopoverMeta,
   getActivePopoverScrollY,
@@ -105,6 +106,7 @@ import {
   useAppSelector,
   type AppBridgeSnapshot,
   type MistakeDraft,
+  type OpenMistakeModalOptions,
   type PrintOptions,
 } from "./state/appBridge.ts";
 import type {
@@ -327,26 +329,6 @@ interface ControllerState {
   lastTopicsRoute: RouteInput | null;
   lastSourcesRoute: RouteInput | null;
   lastThemesRoute: RouteInput | null;
-}
-
-function findSubSegForCitation(
-  maamar: Maamar | null,
-  cit: Citation | null,
-  showPunct: boolean,
-): number | null {
-  if (maamar === null || cit === null || !showPunct) return null;
-  const seg = maamar.segments.find((s) => s.seg_index === cit.seg_index);
-  if (
-    seg === undefined ||
-    (seg.discourse_role === "year_header" && seg.source_raw.length < 40)
-  ) {
-    return null;
-  }
-  const subs = seg.editorial?.sub_segments;
-  if (subs === undefined || subs.length < 2) return null;
-  const pos = cit.source_anchor?.char_start ?? 0;
-  const match = subs.find((sub) => pos >= sub.raw_start && pos <= sub.raw_end);
-  return match?.sub_index ?? subs[0]?.sub_index ?? null;
 }
 
 function findSegmentTargetEl(
@@ -1575,16 +1557,7 @@ export function App(): ReactNode {
       );
     };
 
-    const openMistakeModal = (
-      opts: {
-        readonly tab?: MistakeModalTab;
-        readonly category?: MistakeCategoryId;
-        readonly selectedText?: string;
-        readonly context?: string;
-        readonly location?: Partial<MistakeLocation>;
-        readonly editingId?: string | null;
-      } = {},
-    ): void => {
+    const openMistakeModal = (opts: OpenMistakeModalOptions = {}): void => {
       hideSelectionToolbar();
       hidePreviewPopover();
       hideRtPopover();

@@ -1,11 +1,11 @@
-import { assertDefined, expect, test, waitForReaderReady } from "./fixtures.ts";
+import { assertDefined, expect, stripNikud, test, waitForReaderReady } from "./fixtures.ts";
 import { FIRST_MAAMAR_ID, RICH_MAAMAR_ID, loadMaamar } from "./corpus.ts";
 
 const firstMaamar = loadMaamar(FIRST_MAAMAR_ID);
 const richMaamar = loadMaamar(RICH_MAAMAR_ID);
 
 function stripNikudAndPunct(s: string | null | undefined): string {
-  return (s || "").replace(/[\u0591-\u05C7]/g, "");
+  return stripNikud(s);
 }
 
 test.describe("Phase 0 + Phase 1 Learning Experience Upgrades", () => {

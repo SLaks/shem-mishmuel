@@ -20,6 +20,7 @@ import type {
   Maamar,
   SourceLocus,
 } from "../types/corpus.ts";
+import { isPlainRecord, readRecordStringOrNumber } from "../../hebrew-text.ts";
 import { isSourceTextUnavailable } from "../utils/format.ts";
 import { profileMaamarDifficulty } from "./readingLens.ts";
 
@@ -560,10 +561,6 @@ export function classifyCitationSciteIntent(
   return "reinterprets_or_supports";
 }
 
-function isPlainObj(v: unknown): v is Readonly<Record<string, unknown>> {
-  return typeof v === "object" && v !== null && !Array.isArray(v);
-}
-
 const VALID_NODE_KINDS: Readonly<Record<string, GraphNodeKind>> = {
   maamar: "Maamar",
   canonicalsource: "CanonicalSource",
@@ -665,21 +662,8 @@ function isDeterministicVerifiedEdgeKind(kind: GraphEdgeKind): boolean {
  * object-encoded and compact integer/tuple-encoded schemas) into an indexed
  * in-memory `CompiledGraphIndex` ready for O(degree) traversal queries.
  */
-function readStringOrNumberField(
-  obj: Readonly<Record<string, unknown>>,
-  keys: readonly string[],
-  fallback: string,
-): string {
-  for (const k of keys) {
-    const v = obj[k];
-    if (typeof v === "string" && v.trim() !== "") return v.trim();
-    if (typeof v === "number" && Number.isFinite(v)) return String(v);
-  }
-  return fallback;
-}
-
 export function compileGraphTopology(rawDoc: unknown): CompiledGraphIndex {
-  if (!isPlainObj(rawDoc)) {
+  if (!isPlainRecord(rawDoc)) {
     return createEmptyGraphIndex();
   }
 
@@ -702,7 +686,7 @@ export function compileGraphTopology(rawDoc: unknown): CompiledGraphIndex {
 
   for (let i = 0; i < rawNodes.length; i++) {
     const item: unknown = rawNodes[i];
-    if (!isPlainObj(item)) continue;
+    if (!isPlainRecord(item)) continue;
 
     const idx = typeof item["idx"] === "number" ? Math.trunc(item["idx"]) : i;
     const rawKindVal = item["kind"] ?? item["node_type"] ?? item["type"];
@@ -713,12 +697,12 @@ export function compileGraphTopology(rawDoc: unknown): CompiledGraphIndex {
     const kind = coerceNodeKind(kindStr);
     if (kind === "Maamar") maamarCount++;
 
-    const id = readStringOrNumberField(
+    const id = readRecordStringOrNumber(
       item,
       ["node_id", "id", "key"],
       `${kind}:${String(idx)}`,
     );
-    const labelHe = readStringOrNumberField(
+    const labelHe = readRecordStringOrNumber(
       item,
       ["label_he", "title_he", "display_he"],
       id,
@@ -792,7 +776,7 @@ export function compileGraphTopology(rawDoc: unknown): CompiledGraphIndex {
   const origIdxToContig = new Map<number, number>();
   for (let i = 0; i < rawNodes.length; i++) {
     const item: unknown = rawNodes[i];
-    const origIdx = isPlainObj(item) && typeof item["idx"] === "number" ? Math.trunc(item["idx"]) : i;
+    const origIdx = isPlainRecord(item) && typeof item["idx"] === "number" ? Math.trunc(item["idx"]) : i;
     const mapped = nodes[i];
     if (mapped !== undefined) {
       origIdxToContig.set(origIdx, mapped.idx);
@@ -821,7 +805,7 @@ export function compileGraphTopology(rawDoc: unknown): CompiledGraphIndex {
       rawKind = typeof re[2] === "number" ? edgeKindTable[re[2]] : re[2];
       rawWeight = re[3];
       if (typeof re[4] === "number" && re[4] >= 1) segIndex = Math.trunc(re[4]);
-    } else if (isPlainObj(re)) {
+    } else if (isPlainRecord(re)) {
       rawSrc = re["source_idx"] ?? re["src"] ?? re["source"] ?? re["u"];
       rawTgt = re["target_idx"] ?? re["dst"] ?? re["target"] ?? re["v"];
       const rk = re["kind"] ?? re["edge_type"] ?? re["intent"];

@@ -9,7 +9,7 @@
  */
 
 import type { GraphDocument, LineageTriadItem } from "../types/corpus.ts";
-import { toSefariaUrl } from "../utils/format.ts";
+import { toGraphSourceLinkBase } from "./graphNodeDetail.ts";
 import type {
   ChronologyTier,
   CompiledGraphIndex,
@@ -208,16 +208,7 @@ function pushUniqueSource(
 ): void {
   if (node.kind !== "CanonicalSource" || seen.has(node.id)) return;
   seen.add(node.id);
-  const ext =
-    node.sefariaRef !== undefined && !node.sefariaRef.startsWith("External:")
-      ? toSefariaUrl(node.sefariaRef)
-      : "";
-  out.push({
-    nodeId: node.id,
-    labelHe: node.labelHe,
-    ...(node.sefariaRef !== undefined ? { sefariaRef: node.sefariaRef } : {}),
-    ...(ext !== "" ? { externalUrl: ext } : {}),
-  });
+  out.push(toGraphSourceLinkBase(node, { excludeExternalPrefix: true }));
 }
 
 function collectGraphNeighbors(
@@ -383,13 +374,13 @@ function collectTriadFallback(
       if (n.sefaria_ref !== undefined && n.sefaria_ref.trim() !== "") {
         if (!seenSources.has(n.sefaria_ref)) {
           seenSources.add(n.sefaria_ref);
-          const ext = toSefariaUrl(n.sefaria_ref);
-          sources.push({
-            nodeId: `source:${n.sefaria_ref}`,
-            labelHe: n.display_ref_he ?? n.target_sefer_he ?? n.sefaria_ref,
-            sefariaRef: n.sefaria_ref,
-            ...(ext !== "" ? { externalUrl: ext } : {}),
-          });
+          sources.push(
+            toGraphSourceLinkBase({
+              id: `source:${n.sefaria_ref}`,
+              labelHe: n.display_ref_he ?? n.target_sefer_he ?? n.sefaria_ref,
+              sefariaRef: n.sefaria_ref,
+            }),
+          );
         }
       }
       if (!seenDiscourses.has(trd.maamar_id)) {
@@ -482,13 +473,13 @@ export function buildAuthorWorkProfile(
     target.sefariaRef.trim() !== "" &&
     !seenSrcRefs.has(target.sefariaRef)
   ) {
-    const ext = toSefariaUrl(target.sefariaRef);
-    mergedSources.unshift({
-      nodeId: `source:${target.sefariaRef}`,
-      labelHe: target.workLabelHe ?? target.labelHe,
-      sefariaRef: target.sefariaRef,
-      ...(ext !== "" ? { externalUrl: ext } : {}),
-    });
+    mergedSources.unshift(
+      toGraphSourceLinkBase({
+        id: `source:${target.sefariaRef}`,
+        labelHe: target.workLabelHe ?? target.labelHe,
+        sefariaRef: target.sefariaRef,
+      }),
+    );
   }
 
   const mergedDiscourses: AuthorWorkDiscourseItem[] = [...triadData.discourses];

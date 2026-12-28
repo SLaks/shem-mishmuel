@@ -1,9 +1,95 @@
 /**
- * Pure, framework-free helpers for CitationSlip (In Sefer snippet extraction).
+ * Pure, framework-free helpers for CitationSlip, SourceDrawer, and Reader navigation.
  */
 
-import type { Maamar } from "../types/corpus.ts";
+import type {
+  Citation,
+  CollectiveMotif,
+  CollectiveMotifWitness,
+  Maamar,
+  UnresolvedSearchLink,
+} from "../types/corpus.ts";
 import { buildRawToPointedMap } from "./makorSegments.ts";
+
+/**
+ * Build standard Sefaria / Hebrew Wikisource / Google search fallback links for
+ * an unavailable citation when `unresolved.json` has no custom `search_links`.
+ */
+export function fallbackSearchLinksForCit(cit: Citation): readonly UnresolvedSearchLink[] {
+  const q = (cit.display_ref_he ?? "").trim();
+  if (q === "") return [];
+  const enc = encodeURIComponent(q);
+  return [
+    {
+      provider: "sefaria",
+      label_he: "חפש בספריא",
+      label_en: "Search Sefaria",
+      url: `https://www.sefaria.org/search?q=${enc}`,
+    },
+    {
+      provider: "wikisource_he",
+      label_he: "חפש בויקיטקסט",
+      label_en: "Search Hebrew Wikisource",
+      url: `https://he.wikisource.org/w/index.php?search=${enc}`,
+    },
+    {
+      provider: "web_search",
+      label_he: "חיפוש בגוגל",
+      label_en: "Google Search",
+      url: `https://www.google.com/search?q=${encodeURIComponent(`"${q}"`)}`,
+    },
+  ];
+}
+
+/**
+ * Locate the editorial sub-segment (`1..N`) containing a citation's primary
+ * anchor when `showPunct` is active and the segment is split into 2+ sub-segments.
+ */
+export function findSubSegForCitation(
+  maamar: Maamar | null,
+  cit: Citation | null,
+  showPunct: boolean,
+): number | null {
+  if (maamar === null || cit === null || !showPunct) return null;
+  const seg = maamar.segments.find((s) => s.seg_index === cit.seg_index);
+  if (
+    seg === undefined ||
+    (seg.discourse_role === "year_header" && seg.source_raw.length < 40)
+  ) {
+    return null;
+  }
+  const subs = seg.editorial?.sub_segments;
+  if (subs === undefined || subs.length < 2) return null;
+  const pos = cit.source_anchor?.char_start ?? 0;
+  const match = subs.find((sub) => pos >= sub.raw_start && pos <= sub.raw_end);
+  return match?.sub_index ?? subs[0]?.sub_index ?? null;
+}
+
+/**
+ * Merge inline `citation.collective_witnesses` with full witness excerpts and
+ * `quote_spans` from the `collective_motifs` index document.
+ */
+export function mergeCitationCollectiveWitnesses(
+  cit: Citation,
+  motifEntry: CollectiveMotif | undefined,
+): readonly CollectiveMotifWitness[] {
+  const inlineWitnesses = cit.collective_witnesses ?? [];
+  if (inlineWitnesses.length === 0) return [];
+  const indexByRef = new Map<string, CollectiveMotifWitness>();
+  for (const w of motifEntry?.witnesses ?? []) {
+    if (w.sefaria_ref) indexByRef.set(w.sefaria_ref, w);
+  }
+  return inlineWitnesses.map((cw) => {
+    const idxW = cw.sefaria_ref ? indexByRef.get(cw.sefaria_ref) : undefined;
+    const mergedQuoteSpans = idxW?.quote_spans ?? cw.quote_spans;
+    return {
+      ...idxW,
+      ...cw,
+      canonical_excerpt_he: idxW?.canonical_excerpt_he || cw.canonical_excerpt_he || "",
+      ...(mergedQuoteSpans !== undefined ? { quote_spans: mergedQuoteSpans } : {}),
+    };
+  });
+}
 
 export interface InSeferSnippetOptions {
   readonly segIndex: number;

@@ -5,13 +5,11 @@ import {
   el,
   initDemoShell,
   intToGematria,
+  isShortYearHeader,
+  requireMountEl,
 } from "../shared/demo-core.ts";
 
-const stageEl = document.getElementById("d1-stage");
-if (!stageEl) {
-  throw new Error("Missing #d1-stage mount element");
-}
-const stage: HTMLElement = stageEl;
+const stage = requireMountEl("d1-stage");
 const slipCtrl = createSlipController(stage);
 
 function renderCodex(maamar: DemoMaamar, { showNikud }: DemoRenderState): void {
@@ -54,7 +52,7 @@ function renderCodex(maamar: DemoMaamar, { showNikud }: DemoRenderState): void {
   let citCursor = 0;
 
   (maamar.segments ?? []).forEach((seg) => {
-    if (seg.discourse_role === "year_header" && (seg.source_raw || "").length < 40) {
+    if (isShortYearHeader(seg)) {
       col.appendChild(el("div", { class: "d1-year-break", dir: "rtl" }, seg.source_raw || ""));
       return;
     }

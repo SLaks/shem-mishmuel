@@ -14,17 +14,22 @@
  */
 
 import { externalOriginFetch } from "../../hashed-fetch.ts";
-import type { Maamar, TopicItem, TopicsDocument } from "../types/corpus.ts";
-import { buildRawToPointedMap } from "../reader/makorSegments.ts";
 import {
-  coreHebrewStem,
+  buildRawToPointedMap,
   countHebrewLetters,
-  decomposeHebrewProclitics,
-  expandRabbinicToken,
   foldFinalHebrewLetters,
+  hasHebrewCombiningMarks,
+  HEBREW_COMBINING_MARK_CLASS_SOURCE,
   hebrewConsonantSkeleton,
+  isPlainRecord,
   normalizeHebrewQuotes,
   stripHebrewDiacritics,
+} from "../../hebrew-text.ts";
+import type { Maamar, TopicItem, TopicsDocument } from "../types/corpus.ts";
+import {
+  coreHebrewStem,
+  decomposeHebrewProclitics,
+  expandRabbinicToken,
 } from "./diyukDiff.ts";
 
 /* --------------------------------------------------------------------------
@@ -50,9 +55,11 @@ export interface HebrewLookupCandidate {
   readonly kind: HebrewLookupCandidateKind;
 }
 
-const OUTER_NON_WORD_RE =
-  /^[^\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7\u05D0-\u05EA]+|[^\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7\u05D0-\u05EA'"׳״]+$/g;
-const COMBINING_NIKUD_DETECT_RE = /[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/;
+const OUTER_NON_WORD_RE = new RegExp(
+  `^[^${HEBREW_COMBINING_MARK_CLASS_SOURCE}\\u05D0-\\u05EA]+|[^${HEBREW_COMBINING_MARK_CLASS_SOURCE}\\u05D0-\\u05EA'"׳״]+$`,
+  "g",
+);
+const CONCORDANCE_WORD_TOKEN_PATTERN = `[${HEBREW_COMBINING_MARK_CLASS_SOURCE}\u05D0-\u05EA'"׳״]+`;
 
 /**
  * Generate an ordered, deduplicated list of Hebrew/Aramaic lexicon and concordance
@@ -91,7 +98,7 @@ export function generateHebrewLookupCandidates(rawWord: string): readonly Hebrew
   };
 
   const unpointedRaw = normalizeHebrewQuotes(stripHebrewDiacritics(primary));
-  const hasNikud = COMBINING_NIKUD_DETECT_RE.test(primary);
+  const hasNikud = hasHebrewCombiningMarks(primary);
 
   // 1. Unpointed surface form first (broadest headword match in Sefaria Words API)
   const pureConsSurface = unpointedRaw.replace(/[^\u05D0-\u05EA"']/g, "");
@@ -248,7 +255,7 @@ function extractConcordanceSnippetFromSegment(
   }
 
   const raw = seg.source_raw;
-  const wordRegex = /[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7\u05D0-\u05EA'"׳״]+/g;
+  const wordRegex = new RegExp(CONCORDANCE_WORD_TOKEN_PATTERN, "g");
   let matchStart = -1;
   let matchEnd = -1;
 
@@ -841,10 +848,6 @@ export interface SefariaTopicSummary {
   readonly birthYear?: number;
   readonly deathYear?: number;
   readonly sefariaUrl: string;
-}
-
-function isPlainRecord(val: unknown): val is Readonly<Record<string, unknown>> {
-  return typeof val === "object" && val !== null && !Array.isArray(val);
 }
 
 function readSafeString(obj: Readonly<Record<string, unknown>>, key: string): string {

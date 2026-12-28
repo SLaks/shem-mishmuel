@@ -4,11 +4,21 @@
  * Two-Ink tokens, 4-state Verification Seals, and below-span Citation Slips.
  */
 
+import { buildExcerptHighlightRuns } from "../../citation-highlight.ts";
 import { hashedFetch } from "../../hashed-fetch.ts";
-import { safeHttpUrl } from "../../ui-helpers.ts";
+import {
+  buildRawToPointedMap as buildRawToPointedIndices,
+  stripNikud,
+} from "../../hebrew-text.ts";
+import {
+  getCitationSealStatus,
+  intToGematriaLetters,
+  safeHttpUrl,
+  type SealStatus,
+} from "../../ui-helpers.ts";
 
 export type DemoRouteKey = "app" | "gallery" | "d1" | "d2" | "d3";
-export type SealStatus = "deterministic" | "blind" | "unconfirmed" | "unavailable";
+export { intToGematriaLetters as intToGematria, stripNikud, type SealStatus };
 
 export interface DemoMaamarMeta {
   readonly id: string;
@@ -155,13 +165,34 @@ export const DEMO_MAAMARIM: readonly DemoMaamarMeta[] = [
   },
 ];
 
-const NIKUD_RE = /[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/g;
-const NIKUD_CHAR_RE = /[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/;
 const HEBREW_LETTERS = "אבגדהוזחטיכלמנסעפצקרשת";
 const DEMO_SIGIL_BY_CIT = new WeakMap<DemoCitation, string>();
 
 export function getDemoSigil(cit: DemoCitation): string {
   return DEMO_SIGIL_BY_CIT.get(cit) ?? "";
+}
+
+export function requireMountEl(id: string): HTMLElement {
+  const node = document.getElementById(id);
+  if (!node) {
+    throw new Error(`Missing #${id} mount element`);
+  }
+  return node;
+}
+
+export function isShortYearHeader(seg: DemoSegment): boolean {
+  return seg.discourse_role === "year_header" && (seg.source_raw || "").length < 40;
+}
+
+export function demoRefUi(
+  item: {
+    readonly display_ref_he?: string;
+    readonly sefaria_ref?: string | null;
+    readonly target_work?: { readonly sefer_he?: string } | null;
+  },
+  fallback = "",
+): string {
+  return item.display_ref_he || item.sefaria_ref || item.target_work?.sefer_he || fallback;
 }
 
 export function el<K extends keyof HTMLElementTagNameMap>(
@@ -211,45 +242,8 @@ export function svgEl<K extends keyof SVGElementTagNameMap>(
   return node;
 }
 
-export function intToGematria(n: number): string {
-  let num = Math.trunc(n);
-  if (!Number.isFinite(num) || num <= 0) return "";
-  const ones = ["", "א", "ב", "ג", "ד", "ה", "ו", "ז", "ח", "ט"];
-  const tens = ["", "י", "כ", "ל", "מ", "נ", "ס", "ע", "פ", "צ"];
-  const hundreds = ["", "ק", "ר", "ש", "ת"];
-  let out = "";
-  while (num >= 400) {
-    out += "ת";
-    num -= 400;
-  }
-  if (num >= 100) {
-    const h = Math.floor(num / 100);
-    out += hundreds[h] ?? "";
-    num %= 100;
-  }
-  if (num === 15) out += "טו";
-  else if (num === 16) out += "טז";
-  else {
-    out += `${tens[Math.floor(num / 10)] ?? ""}${ones[num % 10] ?? ""}`;
-  }
-  return out;
-}
-
-export function stripNikud(text: string | null | undefined): string {
-  return (text || "").replace(NIKUD_RE, "");
-}
-
 export function getSealStatus(cit: DemoCitation | null | undefined): SealStatus {
-  if (!cit) return "unconfirmed";
-  if (cit.source_text_available === false || !cit.canonical_excerpt_he) return "unavailable";
-  if (
-    cit.verification?.status === "unconfirmed" ||
-    cit.verification?.status === "unconfirmed_marked_circle"
-  ) {
-    return "unconfirmed";
-  }
-  if (cit.verification?.method === "deterministic_ngram") return "deterministic";
-  return "blind";
+  return getCitationSealStatus(cit);
 }
 
 export function createSealSvg(status: SealStatus, size = 14): SVGSVGElement {
@@ -347,27 +341,14 @@ export function createExternalIcon(size = 14): SVGSVGElement {
   );
 }
 
-export function buildRawToPointedMap(
+function alignDemoRawToPointed(
   raw: string,
   pointed: string | null | undefined,
-): { text: string; map: number[] } {
-  const map = new Array<number>(raw.length + 1).fill(0);
+): { text: string; map: readonly number[] } {
   if (!pointed || stripNikud(pointed).length !== stripNikud(raw).length) {
-    for (let i = 0; i <= raw.length; i++) map[i] = i;
-    return { text: raw, map };
+    return { text: raw, map: Array.from({ length: raw.length + 1 }, (_, i) => i) };
   }
-  let pIdx = 0;
-  for (let rIdx = 0; rIdx < raw.length; rIdx++) {
-    while (pIdx < pointed.length && NIKUD_CHAR_RE.test(pointed[pIdx] ?? "")) {
-      pIdx++;
-    }
-    map[rIdx] = pIdx;
-    if (!NIKUD_CHAR_RE.test(raw[rIdx] ?? "")) {
-      pIdx++;
-    }
-  }
-  map[raw.length] = pointed.length;
-  return { text: pointed, map };
+  return { text: pointed, map: buildRawToPointedIndices(raw, pointed) };
 }
 
 type SegmentMarker =
@@ -412,7 +393,7 @@ export function buildSegmentParagraph(
   const raw = seg.source_raw || "";
   const usePointed = showNikud && Boolean(seg.source_nikud);
   const { text, map } = usePointed
-    ? buildRawToPointedMap(raw, seg.source_nikud)
+    ? alignDemoRawToPointed(raw, seg.source_nikud)
     : { text: raw, map: Array.from({ length: raw.length + 1 }, (_, i) => i) };
 
   const segCits = citations.filter((c) => c.seg_index === seg.seg_index && Boolean(c.source_anchor));
@@ -556,22 +537,11 @@ export function buildHighlightedExcerpt(
     wrap.textContent = "טקסט המקור אינו זמין במאגר הפתוח.";
     return wrap;
   }
-  const rawQuoteSpans: readonly (readonly [number, number])[] = Array.isArray(quoteSpans)
-    ? (quoteSpans as readonly (readonly [number, number])[])
-    : [];
-  const spans: (readonly [number, number])[] = rawQuoteSpans.filter(
-    (sp) => sp[1] > sp[0],
-  );
-  spans.sort((a, b) => a[0] - b[0]);
-  let pos = 0;
-  for (const [s, e] of spans) {
-    const cs = Math.max(pos, Math.min(str.length, s));
-    const ce = Math.max(cs, Math.min(str.length, e));
-    if (cs > pos) wrap.appendChild(document.createTextNode(str.slice(pos, cs)));
-    if (ce > cs) wrap.appendChild(el("mark", { class: "quote" }, str.slice(cs, ce)));
-    pos = ce;
+  for (const run of buildExcerptHighlightRuns(str, { quoteSpans })) {
+    wrap.appendChild(
+      run.isQuote ? el("mark", { class: "quote" }, run.text) : document.createTextNode(run.text),
+    );
   }
-  if (pos < str.length) wrap.appendChild(document.createTextNode(str.slice(pos)));
   return wrap;
 }
 
@@ -638,7 +608,7 @@ export function createSlipController(
     anchorEl.classList.add("is-active");
 
     const status = getSealStatus(cit);
-    const refUi = cit.display_ref_he || cit.sefaria_ref || "מקור";
+    const refUi = demoRefUi(cit, "מקור");
     const extUrl = safeHttpUrl(cit.source_url || cit.sefaria_url || "");
 
     const actionBtns: HTMLElement[] = [];
@@ -742,7 +712,7 @@ export function createSlipController(
               el(
                 "strong",
                 { dir: "rtl" },
-                p.display_ref_he || p.sefaria_ref || p.target_work?.sefer_he || "",
+                demoRefUi(p),
               ),
               p.one_line_note_he ? el("div", { dir: "rtl" }, p.one_line_note_he) : null,
             ]),

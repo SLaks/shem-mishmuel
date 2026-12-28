@@ -7,7 +7,7 @@
  *   - Zero React re-render thrash on `<SegmentMakor>` via `useSyncExternalStore`.
  */
 
-import { useSyncExternalStore } from "react";
+import { createExternalStore } from "../state/createExternalStore.ts";
 
 export interface BlueprintUiSnapshot {
   readonly activeStepId: string | null;
@@ -15,72 +15,43 @@ export interface BlueprintUiSnapshot {
   readonly spineSkimActive: boolean;
 }
 
-let state: BlueprintUiSnapshot = {
+const DEFAULT_BLUEPRINT_UI_SNAPSHOT: BlueprintUiSnapshot = {
   activeStepId: null,
   hoveredStepId: null,
   spineSkimActive: false,
 };
 
-const listeners = new Set<() => void>();
+const blueprintStore = createExternalStore<BlueprintUiSnapshot>(
+  DEFAULT_BLUEPRINT_UI_SNAPSHOT,
+);
 
-function emitChange(): void {
-  for (const fn of listeners) {
-    fn();
-  }
-}
-
-export function getBlueprintUiSnapshot(): BlueprintUiSnapshot {
-  return state;
-}
-
-export function subscribeBlueprintUi(listener: () => void): () => void {
-  listeners.add(listener);
-  return () => {
-    listeners.delete(listener);
-  };
-}
-
-export function useBlueprintUiState(): BlueprintUiSnapshot {
-  return useSyncExternalStore(
-    subscribeBlueprintUi,
-    getBlueprintUiSnapshot,
-    getBlueprintUiSnapshot,
-  );
-}
+export const getBlueprintUiSnapshot = blueprintStore.getSnapshot;
+export const subscribeBlueprintUi = blueprintStore.subscribe;
+export const useBlueprintUiState = blueprintStore.useSnapshot;
 
 export function setActiveBlueprintStep(stepId: string | null): void {
-  if (state.activeStepId === stepId) return;
-  state = { ...state, activeStepId: stepId };
-  emitChange();
+  blueprintStore.patchSnapshot({ activeStepId: stepId });
 }
 
 export function setHoveredBlueprintStep(stepId: string | null): void {
-  if (state.hoveredStepId === stepId) return;
-  state = { ...state, hoveredStepId: stepId };
-  emitChange();
+  blueprintStore.patchSnapshot({ hoveredStepId: stepId });
 }
 
 export function toggleBlueprintSpineSkim(force?: boolean): void {
-  const next = force ?? !state.spineSkimActive;
-  if (state.spineSkimActive === next) return;
-  state = { ...state, spineSkimActive: next };
-  emitChange();
+  const cur = blueprintStore.getSnapshot();
+  blueprintStore.patchSnapshot({ spineSkimActive: force ?? !cur.spineSkimActive });
 }
 
 export function resetBlueprintUiState(): void {
+  const cur = blueprintStore.getSnapshot();
   if (
-    state.activeStepId === null &&
-    state.hoveredStepId === null &&
-    !state.spineSkimActive
+    cur.activeStepId === null &&
+    cur.hoveredStepId === null &&
+    !cur.spineSkimActive
   ) {
     return;
   }
-  state = {
-    activeStepId: null,
-    hoveredStepId: null,
-    spineSkimActive: false,
-  };
-  emitChange();
+  blueprintStore.setSnapshot(DEFAULT_BLUEPRINT_UI_SNAPSHOT);
 }
 
 /**

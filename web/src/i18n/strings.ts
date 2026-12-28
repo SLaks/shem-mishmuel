@@ -2816,7 +2816,8 @@ function humanizeSlug(slug: string): string {
   return cleaned.replace(/\b[a-z]/g, (ch) => ch.toUpperCase());
 }
 
-const SECTION_SLUG_ALIASES: Readonly<Record<string, string>> = {
+export const SECTION_SLUG_ALIASES: Readonly<Record<string, string>> = {
+  bereshit: "bereishis",
   bereishit: "bereishis",
   "chayei-sarah": "chayei-sara",
   toldot: "toldos",
@@ -2834,6 +2835,7 @@ const SECTION_SLUG_ALIASES: Readonly<Record<string, string>> = {
   "ki-tetzei": "ki-seitzei",
   "ki-tavo": "ki-savo",
   "vezot-haberachah": "vezos-haberachah",
+  "vezot-haberakhah": "vezos-haberachah",
   "shabbos-shuvah": "shabbat-shuvah",
   sukkos: "sukkot",
   "shabbos-chol-hamoed-sukkos": "shabbat-chol-hamoed-sukkot",
@@ -2856,13 +2858,16 @@ const EXTRA_SECTION_LABELS_HE: Readonly<Record<string, string>> = {
   "simchas-torah": "שמחת תורה",
 };
 
-function normalizeSectionSlug(secId: string): string {
-  const stripped = secId
-    .trim()
-    .toLowerCase()
-    .replace(/[-_]5\d{3}[-_]\d+$/, "")
-    .replace(/_/g, "-");
-  return SECTION_SLUG_ALIASES[stripped] ?? stripped;
+export function normalizeSectionSlug(
+  secId: string,
+  options?: { readonly stripMaamarSuffix?: boolean | undefined },
+): string {
+  let cleaned = secId.trim().toLowerCase();
+  if (options?.stripMaamarSuffix !== false) {
+    cleaned = cleaned.replace(/[-_]5\d{3}[-_]\d+$/, "");
+  }
+  const dashed = cleaned.replace(/_/g, "-");
+  return SECTION_SLUG_ALIASES[dashed] ?? dashed;
 }
 
 export function sectionTitleUi(lang: UiLang, secId: string, fallbackHe: string): string {

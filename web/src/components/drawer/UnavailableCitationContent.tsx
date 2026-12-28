@@ -9,36 +9,11 @@ import {
   getUiStrings,
   providerLabelUi,
 } from "../../i18n/strings.ts";
+import { fallbackSearchLinksForCit } from "../../reader/slipHelpers.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
-import type { Citation, UnresolvedEntry, UnresolvedSearchLink } from "../../types/corpus.ts";
+import type { Citation, UnresolvedEntry } from "../../types/corpus.ts";
 import { formatHebrewYearDisplay, safeHttpUrl } from "../../utils/format.ts";
 import { ChainChips } from "../common/ChainChips.tsx";
-
-function fallbackSearchLinksForCit(cit: Citation): readonly UnresolvedSearchLink[] {
-  const q = (cit.display_ref_he || "").trim();
-  if (!q) return [];
-  const enc = encodeURIComponent(q);
-  return [
-    {
-      provider: "sefaria",
-      label_he: "חפש בספריא",
-      label_en: "Search Sefaria",
-      url: `https://www.sefaria.org/search?q=${enc}`,
-    },
-    {
-      provider: "wikisource_he",
-      label_he: "חפש בויקיטקסט",
-      label_en: "Search Hebrew Wikisource",
-      url: `https://he.wikisource.org/w/index.php?search=${enc}`,
-    },
-    {
-      provider: "web_search",
-      label_he: "חיפוש בגוגל",
-      label_en: "Google Search",
-      url: `https://www.google.com/search?q=${encodeURIComponent(`"${q}"`)}`,
-    },
-  ];
-}
 
 function UnavailableContextExcerpt({
   contextHe,

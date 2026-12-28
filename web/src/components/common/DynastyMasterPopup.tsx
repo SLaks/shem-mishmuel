@@ -1,5 +1,5 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
-import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { memo, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { eraAndLineageQueryOptions, hasDataModule } from "../../data/queries.ts";
 import {
@@ -11,14 +11,11 @@ import {
 } from "../../i18n/strings.ts";
 import type { EraAndLineageDocument } from "../../lib/biureiMusagim.ts";
 import { defaultSefariaLookupClient } from "../../lib/sefariaLookup.ts";
-import {
-  pushTransientPopupPopHandler,
-  unregisterTransientPopupPopHandler,
-} from "../../reader/popoverStore.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import { safeHttpUrl } from "../../utils/format.ts";
 import { handleMaamarChipClick } from "./chipPopupHandlers.ts";
 import { CloseIcon, ExternalLinkIcon } from "./Icons.tsx";
+import { useTransientPopupLifecycle } from "./useTransientPopupLifecycle.ts";
 
 export interface DynastyMasterPopupProps {
   readonly masterId: string;
@@ -78,26 +75,13 @@ export const DynastyMasterPopup = memo(function DynastyMasterPopup({
     enabled: shouldFetchLive,
   });
 
-  // Register LIFO Escape handler so Escape pops this card before underlying modals/slips
-  useEffect(() => {
-    pushTransientPopupPopHandler(POPUP_ID, () => {
-      onClose();
-      anchorEl?.focus({ preventScroll: true });
-      return true;
-    });
-    return () => {
-      unregisterTransientPopupPopHandler(POPUP_ID);
-    };
-  }, [anchorEl, onClose]);
-
-  useEffect(() => {
-    dialogRef.current?.focus({ preventScroll: true });
-  }, [masterId]);
-
-  const closeAndRestore = (): void => {
-    onClose();
-    anchorEl?.focus({ preventScroll: true });
-  };
+  const { closeAndRestoreFocus: closeAndRestore } = useTransientPopupLifecycle({
+    popupId: POPUP_ID,
+    dialogRef,
+    anchorEl,
+    focusKey: masterId,
+    onClose,
+  });
 
   if (typeof document === "undefined") return null;
 

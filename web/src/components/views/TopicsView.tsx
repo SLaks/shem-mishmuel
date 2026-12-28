@@ -80,6 +80,7 @@ import {
   CHRONOLOGY_TIER_ORDER,
   HALACHA_WORK_FAMILY_ORDER,
   MASHAL_FAMILY_ORDER,
+  buildTopicsSortOptions,
   classifyFrequencyBucket,
   classifyIdfRarityBucket,
   classifyMashalFamily,
@@ -100,7 +101,7 @@ import {
   TopicsCategoryFilterBar,
   type CategoryFilterOption,
 } from "./topicsSectionPrimitives.tsx";
-import { useTopicsViewParams, type TopicsSortMode } from "./topicsUrlState.ts";
+import { useTopicsViewParams } from "./topicsUrlState.ts";
 
 function mapCrossYearGroupToView(
   group: CrossYearGroup,
@@ -271,15 +272,6 @@ function formatOccSectionLabel(
     return sectionTitleUi(uiLang, secId, secHe);
   }
   return sectionTitleUi(uiLang, maamarId, "");
-}
-
-function buildSortOptions(dict: UiStrings, includeChrono = false): readonly { readonly id: TopicsSortMode; readonly label: string }[] {
-  return [
-    { id: "default", label: dict.topicsSortDefault },
-    { id: "count", label: dict.topicsSortCount },
-    { id: "alpha", label: dict.topicsSortAlpha },
-    ...(includeChrono ? [{ id: "chrono" as const, label: dict.topicsSortChrono }] : []),
-  ];
 }
 
 interface TopicsConceptsTabProps {
@@ -455,7 +447,7 @@ const TopicsConceptsTab = memo(function TopicsConceptsTab({
     [dict.topicsGroupLabels],
   );
 
-  const sortOptions = useMemo(() => buildSortOptions(dict), [dict]);
+  const sortOptions = useMemo(() => buildTopicsSortOptions(dict), [dict]);
   const activeFilterLabel =
     params.activeCat !== null
       ? filterOptions.find((o) => o.id === params.activeCat)?.label ?? null
@@ -1026,7 +1018,7 @@ const TopicsQuestionsTab = memo(function TopicsQuestionsTab({
     [dict.topicsGroupLabels],
   );
 
-  const sortOptions = useMemo(() => buildSortOptions(dict, true), [dict]);
+  const sortOptions = useMemo(() => buildTopicsSortOptions(dict, true), [dict]);
   const activeCollapse = params.groupBy === "kind" ? kindCollapse : altCollapse;
   const activeFilterOptions = params.groupBy === "kind" ? kindOptions : altFilterOptions;
   const activeFilterLabel =
@@ -1935,7 +1927,7 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
           ]}
           activeGroupId={expParams.groupBy}
           onSelectGroup={expParams.setGroupBy}
-          sortOptions={buildSortOptions(dict)}
+          sortOptions={buildTopicsSortOptions(dict)}
           activeSort={expParams.sortBy}
           onSelectSort={expParams.setSortBy}
           density={expParams.density}
@@ -2293,7 +2285,7 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
           ]}
           activeGroupId={bridgeParams.groupBy}
           onSelectGroup={bridgeParams.setGroupBy}
-          sortOptions={buildSortOptions(dict)}
+          sortOptions={buildTopicsSortOptions(dict)}
           activeSort={bridgeParams.sortBy}
           onSelectSort={bridgeParams.setSortBy}
           density={bridgeParams.density}
@@ -2513,7 +2505,7 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
           ]}
           activeGroupId={mashalParams.groupBy}
           onSelectGroup={mashalParams.setGroupBy}
-          sortOptions={buildSortOptions(dict)}
+          sortOptions={buildTopicsSortOptions(dict)}
           activeSort={mashalParams.sortBy}
           onSelectSort={mashalParams.setSortBy}
           density={mashalParams.density}
@@ -2674,7 +2666,7 @@ const TopicsGraphSubtab = memo(function TopicsGraphSubtab({
         ]}
         activeGroupId={lineageParams.groupBy}
         onSelectGroup={lineageParams.setGroupBy}
-        sortOptions={buildSortOptions(dict, true)}
+        sortOptions={buildTopicsSortOptions(dict, true)}
         activeSort={lineageParams.sortBy}
         onSelectSort={lineageParams.setSortBy}
         jumpSections={groupedTriads.map((g) => ({
@@ -3062,7 +3054,7 @@ const TopicsMotifsTab = memo(function TopicsMotifsTab({
         ]}
         activeGroupId={params.groupBy}
         onSelectGroup={params.setGroupBy}
-        sortOptions={buildSortOptions(dict)}
+        sortOptions={buildTopicsSortOptions(dict)}
         activeSort={params.sortBy}
         onSelectSort={params.setSortBy}
         density={params.density}

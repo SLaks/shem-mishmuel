@@ -71,6 +71,7 @@ import {
   useBlueprintUiState,
 } from "../../reader/blueprintStore.ts";
 import type { NumberedCitation } from "../../reader/makorSegments.ts";
+import { findSubSegForCitation } from "../../reader/slipHelpers.ts";
 import {
   buildBacklinksForMaamar,
   buildCompassQuadrants,
@@ -107,7 +108,6 @@ import {
 } from "../../state/appBridge.ts";
 import type {
   BlueprintMatchPair,
-  Citation,
   CompositeSugyaThread,
   LineageTriadItem,
   Maamar,
@@ -169,26 +169,6 @@ function getQrPathForUrl(url: string): ReturnType<typeof buildQrSvgPathData> {
   if (qrPathCache.size > 64) qrPathCache.clear();
   qrPathCache.set(url, computed);
   return computed;
-}
-
-function findSubSegForCitation(
-  maamar: Maamar,
-  cit: Citation,
-  showPunct: boolean,
-): number | null {
-  if (!showPunct) return null;
-  const seg = maamar.segments.find((s) => s.seg_index === cit.seg_index);
-  if (
-    seg === undefined ||
-    (seg.discourse_role === "year_header" && seg.source_raw.length < 40)
-  ) {
-    return null;
-  }
-  const subs = seg.editorial?.sub_segments;
-  if (subs === undefined || subs.length < 2) return null;
-  const pos = cit.source_anchor?.char_start ?? 0;
-  const match = subs.find((sub) => pos >= sub.raw_start && pos <= sub.raw_end);
-  return match?.sub_index ?? subs[0]?.sub_index ?? null;
 }
 
 interface MavoSectionProps {

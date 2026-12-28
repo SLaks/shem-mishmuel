@@ -8,8 +8,9 @@ import {
   sectionTitleUi,
   yearDisplayUi,
 } from "../../i18n/strings.ts";
+import { mergeCitationCollectiveWitnesses } from "../../reader/slipHelpers.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
-import type { Citation, CollectiveMotifWitness } from "../../types/corpus.ts";
+import type { Citation } from "../../types/corpus.ts";
 import {
   computeCitationOverlapPct,
   intToGematria,
@@ -73,21 +74,7 @@ export const CitationDrawerContent = memo(function CitationDrawerContent({
       : dict.methodBlindAgent;
 
   const motifEntry = cit.motif_id ? collectiveMotifsById[cit.motif_id] : undefined;
-  const inlineWitnesses = cit.collective_witnesses ?? [];
-  const indexWitnessByRef = new Map<string, CollectiveMotifWitness>();
-  for (const w of motifEntry?.witnesses ?? []) {
-    if (w.sefaria_ref) indexWitnessByRef.set(w.sefaria_ref, w);
-  }
-  const mergedAdditionalWitnesses: CollectiveMotifWitness[] = inlineWitnesses.map((cw) => {
-    const idxW = cw.sefaria_ref ? indexWitnessByRef.get(cw.sefaria_ref) : undefined;
-    const mergedQuoteSpans = idxW?.quote_spans ?? cw.quote_spans;
-    return {
-      ...idxW,
-      ...cw,
-      canonical_excerpt_he: idxW?.canonical_excerpt_he || cw.canonical_excerpt_he || "",
-      ...(mergedQuoteSpans !== undefined ? { quote_spans: mergedQuoteSpans } : {}),
-    };
-  });
+  const mergedAdditionalWitnesses = mergeCitationCollectiveWitnesses(cit, motifEntry);
   const totalWitnessCount = 1 + mergedAdditionalWitnesses.length;
   const motifCrossOccs = (motifEntry?.occurrences ?? []).filter(
     (occ) => !(occ.maamar_id === currentMaamarId && occ.citation_id === cit.citation_id),

@@ -5,9 +5,9 @@
  * `SegmentCard`, `TopicsView`, and `SourcesView`.
  */
 
-import { useSyncExternalStore } from "react";
 import type { AuthorWorkPopupTarget } from "../lib/authorWorkLookup.ts";
 import type { CompassQuadrant, GraphEdgeKind, GraphNodeKind } from "../lib/graphQuery.ts";
+import { createExternalStore } from "./createExternalStore.ts";
 
 export interface EntityExpounderContext {
   readonly maamarId: string;
@@ -67,36 +67,17 @@ const DEFAULT_STATE: EntityPopupState = {
   order: [],
 };
 
-let state: EntityPopupState = DEFAULT_STATE;
-const listeners = new Set<() => void>();
+const entityPopupStore = createExternalStore<EntityPopupState>(DEFAULT_STATE);
 
-function emit(): void {
-  for (const fn of listeners) fn();
-}
-
-export function subscribeEntityPopupStore(fn: () => void): () => void {
-  listeners.add(fn);
-  return () => {
-    listeners.delete(fn);
-  };
-}
-
-export function getEntityPopupSnapshot(): EntityPopupState {
-  return state;
-}
-
-export function useEntityPopupSelector<T>(selector: (s: EntityPopupState) => T): T {
-  return useSyncExternalStore(
-    subscribeEntityPopupStore,
-    () => selector(state),
-    () => selector(state),
-  );
-}
+export const subscribeEntityPopupStore = entityPopupStore.subscribe;
+export const getEntityPopupSnapshot = entityPopupStore.getSnapshot;
+export const useEntityPopupSelector = entityPopupStore.useSelector;
 
 export function openEntitySnippetPopup(
   item: EntitySnippetItem,
   anchorEl: HTMLElement | null,
 ): void {
+  const state = entityPopupStore.getSnapshot();
   // Toggle closed if re-clicking the exact same chip
   if (state.entitySnippet !== null && state.entitySnippet.item.id === item.id) {
     closeEntitySnippetPopup();
@@ -104,22 +85,21 @@ export function openEntitySnippetPopup(
   }
   const nextOrder: EntityPopupSlotKind[] = state.order.filter((k) => k !== "entity");
   nextOrder.push("entity");
-  state = {
+  entityPopupStore.setSnapshot({
     ...state,
     entitySnippet: { item, anchorEl },
     order: nextOrder,
-  };
-  emit();
+  });
 }
 
 export function closeEntitySnippetPopup(): void {
+  const state = entityPopupStore.getSnapshot();
   if (state.entitySnippet === null) return;
-  state = {
+  entityPopupStore.setSnapshot({
     ...state,
     entitySnippet: null,
     order: state.order.filter((k) => k !== "entity"),
-  };
-  emit();
+  });
 }
 
 export function openDynastyMasterPopup(
@@ -127,28 +107,28 @@ export function openDynastyMasterPopup(
   anchorEl: HTMLElement | null,
 ): void {
   if (masterId.trim() === "") return;
+  const state = entityPopupStore.getSnapshot();
   if (state.dynastyMaster !== null && state.dynastyMaster.masterId === masterId) {
     closeDynastyMasterPopup();
     return;
   }
   const nextOrder: EntityPopupSlotKind[] = state.order.filter((k) => k !== "dynasty");
   nextOrder.push("dynasty");
-  state = {
+  entityPopupStore.setSnapshot({
     ...state,
     dynastyMaster: { masterId, anchorEl },
     order: nextOrder,
-  };
-  emit();
+  });
 }
 
 export function closeDynastyMasterPopup(): void {
+  const state = entityPopupStore.getSnapshot();
   if (state.dynastyMaster === null) return;
-  state = {
+  entityPopupStore.setSnapshot({
     ...state,
     dynastyMaster: null,
     order: state.order.filter((k) => k !== "dynasty"),
-  };
-  emit();
+  });
 }
 
 export function openAuthorWorkPopup(
@@ -156,31 +136,32 @@ export function openAuthorWorkPopup(
   anchorEl: HTMLElement | null,
 ): void {
   if (target.labelHe.trim() === "") return;
+  const state = entityPopupStore.getSnapshot();
   if (state.authorWork !== null && state.authorWork.target.id === target.id) {
     closeAuthorWorkPopup();
     return;
   }
   const nextOrder: EntityPopupSlotKind[] = state.order.filter((k) => k !== "authorWork");
   nextOrder.push("authorWork");
-  state = {
+  entityPopupStore.setSnapshot({
     ...state,
     authorWork: { target, anchorEl },
     order: nextOrder,
-  };
-  emit();
+  });
 }
 
 export function closeAuthorWorkPopup(): void {
+  const state = entityPopupStore.getSnapshot();
   if (state.authorWork === null) return;
-  state = {
+  entityPopupStore.setSnapshot({
     ...state,
     authorWork: null,
     order: state.order.filter((k) => k !== "authorWork"),
-  };
-  emit();
+  });
 }
 
 export function closeAllEntityPopups(): void {
+  const state = entityPopupStore.getSnapshot();
   if (
     state.entitySnippet === null &&
     state.dynastyMaster === null &&
@@ -188,6 +169,5 @@ export function closeAllEntityPopups(): void {
   ) {
     return;
   }
-  state = DEFAULT_STATE;
-  emit();
+  entityPopupStore.setSnapshot(DEFAULT_STATE);
 }

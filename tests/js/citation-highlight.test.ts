@@ -4,15 +4,12 @@ import { test } from "node:test";
 import {
   buildCenteredExcerptPreviewRuns,
   buildExcerptHighlightRuns,
+  joinExcerptHighlightRuns as joinRuns,
   normalizeDiyukSpan,
   normalizeExcerptSpans,
 } from "../../web/citation-highlight.ts";
 import type { ExcerptHighlightRun } from "../../web/citation-highlight.ts";
 import { SAMPLE_MAAMAR } from "./fixtures/sampleMaamar.ts";
-
-function joinRuns(runs: readonly ExcerptHighlightRun[]): string {
-  return runs.map((r) => r.text).join("");
-}
 
 function assertNonEmptyRuns(runs: readonly ExcerptHighlightRun[], label: string): void {
   for (const run of runs) {

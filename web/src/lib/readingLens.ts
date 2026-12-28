@@ -22,10 +22,11 @@ import type {
 import { intToGematria } from "../utils/format.ts";
 import {
   countHebrewLetters,
-  HEBREW_DIACRITICS_NO_MAQAF_RE,
+  isHebrewCombiningMark,
   normalizeHebrewQuotes,
+  SINGLE_PROCLITICS,
   stripHebrewDiacritics,
-} from "./diyukDiff.ts";
+} from "../../hebrew-text.ts";
 
 /* --------------------------------------------------------------------------
    1. 5-Level Reading Lens Model & Backward-Compatible URL / Mode Mapping
@@ -519,18 +520,6 @@ const COMPILED_PIVOT_PATTERNS: readonly CompiledPivotPattern[] = (() => {
   return flat;
 })();
 
-function isCombiningHebrewMark(ch: string): boolean {
-  const code = ch.charCodeAt(0);
-  return (
-    code >= 0x0591 &&
-    code <= 0x05c7 &&
-    code !== 0x05be &&
-    code !== 0x05c0 &&
-    code !== 0x05c3 &&
-    code !== 0x05c6
-  );
-}
-
 function isHebrewWordChar(ch: string): boolean {
   const code = ch.charCodeAt(0);
   return (code >= 0x05d0 && code <= 0x05ea) || ch === '"' || ch === "'";
@@ -556,7 +545,7 @@ export function detectDiscoursePivots(text: string): readonly DiscoursePivotSpan
   let i = 0;
   while (i < text.length) {
     const ch = text[i] ?? "";
-    if (isCombiningHebrewMark(ch)) {
+    if (isHebrewCombiningMark(ch)) {
       // Extend the end offset of the preceding base character so slicing never splits a letter from its nikud
       if (normToOrigEnd.length > 0) {
         normToOrigEnd[normToOrigEnd.length - 1] = i + 1;
@@ -581,7 +570,7 @@ export function detectDiscoursePivots(text: string): readonly DiscoursePivotSpan
     // Handle doubled ASCII apostrophe '' -> "
     if (ch === "'" && text[i + 1] === "'") {
       let endIdx = i + 2;
-      while (endIdx < text.length && isCombiningHebrewMark(text[endIdx] ?? "")) {
+      while (endIdx < text.length && isHebrewCombiningMark(text[endIdx] ?? "")) {
         endIdx++;
       }
       norm += '"';
@@ -594,7 +583,7 @@ export function detectDiscoursePivots(text: string): readonly DiscoursePivotSpan
 
     const mapped = normalizeHebrewQuotes(ch);
     let endIdx = i + 1;
-    while (endIdx < text.length && isCombiningHebrewMark(text[endIdx] ?? "")) {
+    while (endIdx < text.length && isHebrewCombiningMark(text[endIdx] ?? "")) {
       endIdx++;
     }
     norm += mapped;
@@ -802,7 +791,6 @@ export function profileSegmentDifficulty(
     };
   }
 
-  HEBREW_DIACRITICS_NO_MAQAF_RE.lastIndex = 0;
   const unpointed = normalizeHebrewQuotes(stripHebrewDiacritics(segment.source_raw)).replace(
     /\u05BE/g,
     " ",
@@ -839,7 +827,7 @@ export function profileSegmentDifficulty(
 
     // Strip 1 leading proclitic for lexical marker detection
     const stripped1 =
-      pureLetters.length >= 4 && "הובלמשכד".includes(pureLetters[0] ?? "")
+      pureLetters.length >= 4 && SINGLE_PROCLITICS.has(pureLetters[0] ?? "")
         ? pureLetters.slice(1)
         : pureLetters;
 

@@ -14,7 +14,10 @@
  *     until the reader reveals the segment).
  */
 
+import { clampNumber, extractHebrewConsonants } from "../../hebrew-text.ts";
 import type { BlueprintStageKind } from "../types/corpus.ts";
+
+export { extractHebrewConsonants };
 
 export interface BlueprintWordSpanSpec {
   readonly word_range: readonly [number, number];
@@ -63,13 +66,32 @@ export interface MarginZoneRailBar {
 const SKIPPED_BADGE_SELECTOR =
   ".typo-inline-corr, .rt-inline-exp, .self-ref-inline-badge, .cit-sup, .cit-sup-group";
 
-const HE_CONSONANT_ONLY_RE = /[^א-ת]+/g;
-const HEBREW_PRESENTATION_FORMS_RE = /[\uFB1D-\uFB4F]/;
+const SNAP_DELTA_CANDIDATES = [0, -1, 1, -2, 2] as const;
 
-/** Extract only Hebrew base consonants (`א-ת`), stripping nikud, cantillation, and punctuation. */
-export function extractHebrewConsonants(text: string): string {
-  const normalized = HEBREW_PRESENTATION_FORMS_RE.test(text) ? text.normalize("NFKC") : text;
-  return normalized.replace(HE_CONSONANT_ONLY_RE, "");
+function snapWordRangeWithChecksum(
+  totalWords: number,
+  spec: BlueprintWordSpanSpec,
+  computeSliceChecksum: (start: number, end: number) => string,
+): { readonly start: number; readonly end: number; readonly matched: boolean } {
+  const [rawStart, rawEnd] = spec.word_range;
+  const spanLen = Math.max(1, rawEnd - rawStart);
+  let chosenStart = clampNumber(rawStart, 0, totalWords - 1);
+  let chosenEnd = clampNumber(chosenStart + spanLen, chosenStart + 1, totalWords);
+  let matched = false;
+
+  for (const delta of SNAP_DELTA_CANDIDATES) {
+    const probeStart = rawStart + delta;
+    if (probeStart < 0 || probeStart >= totalWords) continue;
+    const probeEnd = Math.min(totalWords, probeStart + spanLen);
+    if (probeEnd <= probeStart) continue;
+    if (spec.checksum_3cons === "" || computeSliceChecksum(probeStart, probeEnd) === spec.checksum_3cons) {
+      chosenStart = probeStart;
+      chosenEnd = probeEnd;
+      matched = true;
+      break;
+    }
+  }
+  return { start: chosenStart, end: chosenEnd, matched };
 }
 
 /** Compute the 3-letter Hebrew consonantal checksum matching Python `compute_3cons_checksum`. */
@@ -109,27 +131,11 @@ export function resolveWordSpanInText(
   }
   if (words.length === 0) return null;
 
-  const [rawStart, rawEnd] = spec.word_range;
-  const spanLen = Math.max(1, rawEnd - rawStart);
-  const candidates = [0, -1, 1, -2, 2];
-
-  let chosenStart = Math.max(0, Math.min(words.length - 1, rawStart));
-  let chosenEnd = Math.max(chosenStart + 1, Math.min(words.length, chosenStart + spanLen));
-  let matched = false;
-
-  for (const delta of candidates) {
-    const probeStart = rawStart + delta;
-    if (probeStart < 0 || probeStart >= words.length) continue;
-    const probeEnd = Math.min(words.length, probeStart + spanLen);
-    if (probeEnd <= probeStart) continue;
-    const sliceWords = words.slice(probeStart, probeEnd).map((w) => w.word);
-    if (spec.checksum_3cons === "" || compute3ConsChecksum(sliceWords) === spec.checksum_3cons) {
-      chosenStart = probeStart;
-      chosenEnd = probeEnd;
-      matched = true;
-      break;
-    }
-  }
+  const { start: chosenStart, end: chosenEnd, matched } = snapWordRangeWithChecksum(
+    words.length,
+    spec,
+    (pStart, pEnd) => compute3ConsChecksum(words.slice(pStart, pEnd).map((w) => w.word)),
+  );
 
   const firstTok = words[chosenStart];
   const lastTok = words[chosenEnd - 1];
@@ -230,27 +236,16 @@ export function mapWordSpanToDomRange(
   const tokens = cachedTokens ?? collectSegmentDomWords(segmentContainer);
   if (tokens.length === 0) return null;
 
-  const [rawStart, rawEnd] = spec.word_range;
-  const spanLen = Math.max(1, rawEnd - rawStart);
-  let bestStart = Math.max(0, Math.min(tokens.length - 1, rawStart));
-  let bestEnd = Math.max(bestStart + 1, Math.min(tokens.length, bestStart + spanLen));
-
-  for (const delta of [0, -1, 1, -2, 2]) {
-    const pStart = rawStart + delta;
-    if (pStart < 0 || pStart >= tokens.length) continue;
-    const pEnd = Math.min(tokens.length, pStart + spanLen);
-    if (pEnd <= pStart) continue;
-    const chk = tokens
-      .slice(pStart, pEnd)
-      .map((t) => t.consonants)
-      .join("")
-      .slice(0, 3);
-    if (spec.checksum_3cons === "" || chk === spec.checksum_3cons) {
-      bestStart = pStart;
-      bestEnd = pEnd;
-      break;
-    }
-  }
+  const { start: bestStart, end: bestEnd } = snapWordRangeWithChecksum(
+    tokens.length,
+    spec,
+    (pStart, pEnd) =>
+      tokens
+        .slice(pStart, pEnd)
+        .map((t) => t.consonants)
+        .join("")
+        .slice(0, 3),
+  );
 
   const firstTok = tokens[bestStart];
   const lastTok = tokens[bestEnd - 1];

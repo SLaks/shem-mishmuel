@@ -1,4 +1,4 @@
-import { assertDefined, expect, test, waitForReaderReady } from "./fixtures.ts";
+import { assertDefined, expect, stripNikud, test, waitForReaderReady } from "./fixtures.ts";
 import { FIRST_MAAMAR_ID, loadMaamar } from "./corpus.ts";
 
 const firstMaamar = loadMaamar(FIRST_MAAMAR_ID);
@@ -112,7 +112,7 @@ test.describe("Inline Annotations: Rashei Tevos, Term Glosses & Hover Previews",
     page,
   }) => {
     const stripNk = (s: string | null | undefined): string =>
-      (s || "").replace(/[\u0591-\u05C7]/g, "");
+      stripNikud(s).replace(/\u05BE/g, "");
 
     await page.goto(`/maamar/${FIRST_MAAMAR_ID}`);
     await waitForReaderReady(page, firstMaamar.title.header_he);

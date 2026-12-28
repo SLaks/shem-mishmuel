@@ -17,6 +17,13 @@
  * loaded `Maamar` shards so the UI works seamlessly before a full corpus load.
  */
 
+import {
+  clampNumber,
+  isPlainRecord,
+  readRecordInt,
+  readRecordString,
+} from "../../hebrew-text.ts";
+import { normalizeSectionSlug } from "../i18n/strings.ts";
 import type { Maamar } from "../types/corpus.ts";
 import { formatHebrewYearDisplay, formatNumericHebrewYear, stripNikudStr } from "../utils/format.ts";
 
@@ -120,7 +127,7 @@ export function computeRtlYearPositionPct(
   maxYear = TIMELINE_MAX_YEAR,
 ): number {
   const span = Math.max(1, maxYear - minYear);
-  const clamped = Math.min(maxYear, Math.max(minYear, yearNum));
+  const clamped = clampNumber(yearNum, minYear, maxYear);
   return Number((((clamped - minYear) / span) * 100).toFixed(2));
 }
 
@@ -135,24 +142,8 @@ export interface CalendarBridgeFamily {
   readonly sectionIds: readonly string[];
 }
 
-const BRIDGE_SECTION_SLUG_ALIASES: Readonly<Record<string, string>> = {
-  "ki-tisa": "ki-sisa",
-  "acharei-mot": "acharei-mos",
-  naso: "nasso",
-  shavuos: "shavuot",
-  "shabbos-shuvah": "shabbat-shuvah",
-  sukkos: "sukkot",
-  "shemini-atzeres": "shemini-atzeret",
-  "vezot-haberakhah": "vezos-haberachah",
-  bereshit: "bereishis",
-  vaetchanan: "vaeschanan",
-  bechukotai: "bechukosai",
-  matot: "matos",
-};
-
 function normalizeBridgeSectionSlug(raw: string): string {
-  const slug = raw.trim().toLowerCase().replace(/_/g, "-");
-  return BRIDGE_SECTION_SLUG_ALIASES[slug] ?? slug;
+  return normalizeSectionSlug(raw, { stripMaamarSuffix: false });
 }
 
 export const CALENDAR_BRIDGE_FAMILIES: readonly CalendarBridgeFamily[] = [
@@ -558,26 +549,6 @@ export function diffGroupCitationAnchors(
    5. Parser & Compiler for `data/indexes/cross_year_matrix.json`
    -------------------------------------------------------------------------- */
 
-function isPlainObj(v: unknown): v is Readonly<Record<string, unknown>> {
-  return typeof v === "object" && v !== null && !Array.isArray(v);
-}
-
-function readStr(obj: Readonly<Record<string, unknown>>, keys: readonly string[]): string {
-  for (const k of keys) {
-    const v = obj[k];
-    if (typeof v === "string" && v.trim() !== "") return v.trim();
-  }
-  return "";
-}
-
-function readNum(obj: Readonly<Record<string, unknown>>, keys: readonly string[]): number | undefined {
-  for (const k of keys) {
-    const v = obj[k];
-    if (typeof v === "number" && Number.isFinite(v)) return Math.trunc(v);
-  }
-  return undefined;
-}
-
 function coerceEvolutionKind(raw: unknown): CrossYearEvolutionKind {
   if (typeof raw === "string") {
     const k = raw.trim().toLowerCase();
@@ -613,9 +584,9 @@ function parseAnchorList(raw: unknown): readonly CrossYearAnchorRef[] {
     if (typeof item === "string") {
       ref = item.trim();
       display = ref;
-    } else if (isPlainObj(item)) {
-      ref = readStr(item, ["sefaria_ref", "sefariaRef", "ref", "anchor_ref"]);
-      display = readStr(item, ["display_he", "display_ref_he", "displayHe", "label_he"]) || ref;
+    } else if (isPlainRecord(item)) {
+      ref = readRecordString(item, ["sefaria_ref", "sefariaRef", "ref", "anchor_ref"]);
+      display = readRecordString(item, ["display_he", "display_ref_he", "displayHe", "label_he"]) || ref;
     }
     if (ref !== "" && !seen.has(ref)) {
       seen.add(ref);
@@ -626,38 +597,38 @@ function parseAnchorList(raw: unknown): readonly CrossYearAnchorRef[] {
 }
 
 function parseRawRow(raw: unknown): Omit<CrossYearRow, "sharedAnchorRefs" | "uniqueAnchorRefs"> | null {
-  if (!isPlainObj(raw)) return null;
-  const maamarId = readStr(raw, ["maamar_id", "maamarId", "id"]);
+  if (!isPlainRecord(raw)) return null;
+  const maamarId = readRecordString(raw, ["maamar_id", "maamarId", "id"]);
   if (maamarId === "") return null;
 
-  const yearNum = readNum(raw, ["year_num", "year_numeric", "yearNum", "year"]) ?? TIMELINE_MIN_YEAR;
-  const yearHe = formatHebrewYearDisplay(readStr(raw, ["year_he", "yearHe"])) || formatNumericHebrewYear(yearNum);
+  const yearNum = readRecordInt(raw, ["year_num", "year_numeric", "yearNum", "year"]) ?? TIMELINE_MIN_YEAR;
+  const yearHe = formatHebrewYearDisplay(readRecordString(raw, ["year_he", "yearHe"])) || formatNumericHebrewYear(yearNum);
   const historicalEra = inferHistoricalEra(
     yearNum,
-    readStr(raw, ["historical_era", "historicalEra", "era"]),
+    readRecordString(raw, ["historical_era", "historicalEra", "era"]),
   );
   const eraMeta = getHistoricalEraMeta(historicalEra);
   const sectionId =
-    readStr(raw, ["section_id", "parsha_id", "sectionId"]) ||
+    readRecordString(raw, ["section_id", "parsha_id", "sectionId"]) ||
     (maamarId.split("-")[0] ?? "");
-  const sectionTitleHe = readStr(raw, ["section_title_he", "sectionTitleHe"]) || sectionId;
-  const sequenceInYear = readNum(raw, ["sequence_in_year", "sequenceInYear", "seq"]) ?? 1;
-  const titleHe = readStr(raw, ["title_he", "header_he", "titleHe"]) || maamarId;
+  const sectionTitleHe = readRecordString(raw, ["section_title_he", "sectionTitleHe"]) || sectionId;
+  const sequenceInYear = readRecordInt(raw, ["sequence_in_year", "sequenceInYear", "seq"]) ?? 1;
+  const titleHe = readRecordString(raw, ["title_he", "header_he", "titleHe"]) || maamarId;
 
-  const openingAnchorRef = readStr(raw, [
+  const openingAnchorRef = readRecordString(raw, [
     "opening_anchor_ref",
     "openingAnchorRef",
     "opening_catalyst_ref",
   ]);
-  const openingCatalystHe = readStr(raw, [
+  const openingCatalystHe = readRecordString(raw, [
     "opening_catalyst_he",
     "openingCatalystHe",
     "opening_anchor_he",
     "dibur_hamatchil_he",
   ]);
-  const kushyaHe = readStr(raw, ["kushya_he", "kushyaHe", "question_he"]);
-  const coreYesodHe = readStr(raw, ["core_yesod_he", "coreYesodHe", "yesod_he"]);
-  const avodahHe = readStr(raw, ["avodah_he", "avodahHe", "avodah_takeaway_he"]);
+  const kushyaHe = readRecordString(raw, ["kushya_he", "kushyaHe", "question_he"]);
+  const coreYesodHe = readRecordString(raw, ["core_yesod_he", "coreYesodHe", "yesod_he"]);
+  const avodahHe = readRecordString(raw, ["avodah_he", "avodahHe", "avodah_takeaway_he"]);
 
   const anchors: CrossYearAnchorRef[] = [];
   const seenAnchors = new Set<string>();
@@ -687,7 +658,7 @@ function parseRawRow(raw: unknown): Omit<CrossYearRow, "sharedAnchorRefs" | "uni
     yearNum,
     yearHe,
     historicalEra,
-    eraLabelHe: readStr(raw, ["era_label_he", "eraLabelHe"]) || eraMeta.labelHe,
+    eraLabelHe: readRecordString(raw, ["era_label_he", "eraLabelHe"]) || eraMeta.labelHe,
     sequenceInYear,
     openingCatalystHe,
     ...(openingAnchorRef !== "" ? { openingAnchorRef } : {}),
@@ -703,15 +674,15 @@ function parseRawEdges(raw: unknown): readonly CrossYearEvolutionEdge[] {
   const out: CrossYearEvolutionEdge[] = [];
   const seen = new Set<string>();
   for (const item of raw) {
-    if (!isPlainObj(item)) continue;
-    const fromMaamarId = readStr(item, [
+    if (!isPlainRecord(item)) continue;
+    const fromMaamarId = readRecordString(item, [
       "from_maamar_id",
       "source_maamar_id",
       "fromMaamarId",
       "src",
       "from",
     ]);
-    const toMaamarId = readStr(item, [
+    const toMaamarId = readRecordString(item, [
       "to_maamar_id",
       "target_maamar_id",
       "toMaamarId",
@@ -741,7 +712,7 @@ function parseRawEdges(raw: unknown): readonly CrossYearEvolutionEdge[] {
               rawProvenance === "blind_verified" ||
               kind === "explicit_self_ref";
     const strokeStyle = resolveStrokeStyle(kind, explicitVerified);
-    const noteHe = readStr(item, ["note_he", "evolution_note_he", "noteHe", "summary_he"]);
+    const noteHe = readRecordString(item, ["note_he", "evolution_note_he", "noteHe", "summary_he"]);
     const sharedAnchors = [
       ...new Set([
         ...parseAnchorList(item["shared_refs"]).map((a) => a.sefariaRef),
@@ -944,34 +915,34 @@ function buildFinalizedGroup(params: {
  * indexed `CompiledCrossYearMatrix` with era stats and anchor diffs.
  */
 export function compileCrossYearMatrix(rawDoc: unknown): CompiledCrossYearMatrix {
-  if (!isPlainObj(rawDoc)) {
+  if (!isPlainRecord(rawDoc)) {
     return finalizeCompiledMatrix("2.0.0", undefined, []);
   }
-  const schemaVersion = readStr(rawDoc, ["schema_version", "schemaVersion"]) || "2.0.0";
-  const generatedAt = readStr(rawDoc, ["generated_at", "generatedAt"]) || undefined;
+  const schemaVersion = readRecordString(rawDoc, ["schema_version", "schemaVersion"]) || "2.0.0";
+  const generatedAt = readRecordString(rawDoc, ["generated_at", "generatedAt"]) || undefined;
   const rawGroupsField = rawDoc["groups"] ?? rawDoc["matrix_groups"] ?? rawDoc["clusters"];
   const rawGroups: readonly unknown[] = Array.isArray(rawGroupsField) ? rawGroupsField : [];
 
   const groups: CrossYearGroup[] = [];
   for (let idx = 0; idx < rawGroups.length; idx++) {
     const rg: unknown = rawGroups[idx];
-    if (!isPlainObj(rg)) continue;
+    if (!isPlainRecord(rg)) continue;
 
     const groupId =
-      readStr(rg, ["group_id", "groupId", "id", "cluster_id"]) || `cy-group-${String(idx + 1)}`;
-    const anchorRef = readStr(rg, [
+      readRecordString(rg, ["group_id", "groupId", "id", "cluster_id"]) || `cy-group-${String(idx + 1)}`;
+    const anchorRef = readRecordString(rg, [
       "anchor_ref",
       "opening_anchor_ref",
       "base_ref",
       "sefaria_ref",
     ]);
-    const anchorDisplayHe = readStr(rg, [
+    const anchorDisplayHe = readRecordString(rg, [
       "anchor_display_he",
       "display_ref_he",
       "display_he",
     ]);
     const titleHe =
-      readStr(rg, ["title_he", "label_he", "titleHe"]) ||
+      readRecordString(rg, ["title_he", "label_he", "titleHe"]) ||
       anchorDisplayHe ||
       anchorRef ||
       groupId;
@@ -984,7 +955,7 @@ export function compileCrossYearMatrix(rawDoc: unknown): CompiledCrossYearMatrix
     for (const rr of rawRowsArr) {
       const pr = parseRawRow(rr);
       if (pr !== null) parsedRows.push(pr);
-      if (isPlainObj(rr) && Array.isArray(rr["evolution_edges"])) {
+      if (isPlainRecord(rr) && Array.isArray(rr["evolution_edges"])) {
         rowNestedEdges.push(...parseRawEdges(rr["evolution_edges"]));
       }
     }
@@ -1010,7 +981,7 @@ export function compileCrossYearMatrix(rawDoc: unknown): CompiledCrossYearMatrix
           : undefined;
 
     const basis = typeof rg["basis"] === "string" ? rg["basis"].trim() : "";
-    const explicitDistinctYearCount = readNum(rg, ["distinct_year_count", "distinctYearCount"]);
+    const explicitDistinctYearCount = readRecordInt(rg, ["distinct_year_count", "distinctYearCount"]);
     const finalized = buildFinalizedGroup({
       groupId,
       titleHe,

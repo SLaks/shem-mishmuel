@@ -39,6 +39,8 @@ import {
   clampSlipSize,
   computeSlipScrollDelta,
   extractPointedAnchorText,
+  fallbackSearchLinksForCit,
+  mergeCitationCollectiveWitnesses,
   resolveSlipCardHeightStyle,
   shouldPulseOpenSlip,
   type OpenSlipTargetRef,
@@ -48,10 +50,8 @@ import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import type {
   Citation,
   CitationChainNode,
-  CollectiveMotifWitness,
   Parallel,
   SelfRef,
-  UnresolvedSearchLink,
 } from "../../types/corpus.ts";
 import {
   cssEscapeId,
@@ -76,6 +76,7 @@ import {
 } from "../../lib/printParityTaxonomy.ts";
 import { getCitationSealStatus } from "../../utils/sealStatus.ts";
 import { ChainChips } from "../common/ChainChips.tsx";
+import { isPlainLeftClick } from "../common/chipPopupHandlers.ts";
 import { HighlightedExcerpt } from "../common/HighlightedExcerpt.tsx";
 import { MasterNameButton } from "../common/MasterNameButton.tsx";
 import {
@@ -158,42 +159,12 @@ interface SlipCoords {
 const MOBILE_SLIP_BREAKPOINT = 720;
 const MAX_STACK_PARENTS = 4;
 
-function isPlainLeftClick(e: MouseEvent<HTMLElement>): boolean {
-  return e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
-}
-
 function firstWordsSnippet(text: string | null | undefined, maxWords = 4): string {
   const cleaned = (text ?? "").replace(/\s+/g, " ").trim();
   if (cleaned === "") return "";
   const words = cleaned.split(" ");
   if (words.length <= maxWords) return cleaned;
   return `${words.slice(0, maxWords).join(" ")}…`;
-}
-
-function fallbackSearchLinksForCit(cit: Citation): readonly UnresolvedSearchLink[] {
-  const q = (cit.display_ref_he ?? "").trim();
-  if (q === "") return [];
-  const enc = encodeURIComponent(q);
-  return [
-    {
-      provider: "sefaria",
-      label_he: "חפש בספריא",
-      label_en: "Search Sefaria",
-      url: `https://www.sefaria.org/search?q=${enc}`,
-    },
-    {
-      provider: "wikisource_he",
-      label_he: "חפש בויקיטקסט",
-      label_en: "Search Hebrew Wikisource",
-      url: `https://he.wikisource.org/w/index.php?search=${enc}`,
-    },
-    {
-      provider: "web_search",
-      label_he: "חיפוש בגוגל",
-      label_en: "Google Search",
-      url: `https://www.google.com/search?q=${encodeURIComponent(`"${q}"`)}`,
-    },
-  ];
 }
 
 function findFallbackAnchorEl(
@@ -1171,21 +1142,7 @@ export const CitationSlip = memo(function CitationSlip(): ReactNode {
     const motifEntry =
       c.motif_id !== undefined && c.motif_id !== "" ? collectiveMotifsById[c.motif_id] : undefined;
 
-    const inlineWitnesses = c.collective_witnesses ?? [];
-    const indexByRef = new Map<string, CollectiveMotifWitness>();
-    for (const w of motifEntry?.witnesses ?? []) {
-      if (w.sefaria_ref) indexByRef.set(w.sefaria_ref, w);
-    }
-    const mergedAdditionalWitnesses = inlineWitnesses.map((cw) => {
-      const idxW = cw.sefaria_ref ? indexByRef.get(cw.sefaria_ref) : undefined;
-      const mergedQuoteSpans = idxW?.quote_spans ?? cw.quote_spans;
-      return {
-        ...idxW,
-        ...cw,
-        canonical_excerpt_he: idxW?.canonical_excerpt_he || cw.canonical_excerpt_he || "",
-        ...(mergedQuoteSpans !== undefined ? { quote_spans: mergedQuoteSpans } : {}),
-      };
-    });
+    const mergedAdditionalWitnesses = mergeCitationCollectiveWitnesses(c, motifEntry);
 
     const motifCrossOccs = (motifEntry?.occurrences ?? []).filter(
       (occ) => !(occ.maamar_id === currentMaamarId && occ.citation_id === c.citation_id),

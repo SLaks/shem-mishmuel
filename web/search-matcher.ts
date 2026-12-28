@@ -11,6 +11,20 @@
  *   - Full-Text Search modal (with exact raw-offset `<mark>` spans)
  */
 
+import {
+  DOUBLE_PROCLITICS,
+  escapeRegExp,
+  FINAL_LETTER_MAP,
+  foldFinalHebrewLetters,
+  hebrewConsonantSkeleton,
+  INTERNAL_VAV_YOD_RE,
+  isHebrewCombiningMarkCode,
+  isValidProcliticPrefix,
+  MASORETIC_SEPARATORS_RE,
+  SINGLE_PROCLITICS,
+  stripNikud,
+  TRIPLE_PROCLITICS,
+} from "./hebrew-text.ts";
 import lexicon from "./matching-lexicon.json" with { type: "json" };
 
 export type SearchDomain = "all" | "sefer" | "sources" | "toc" | "topic";
@@ -50,49 +64,25 @@ export interface FullTextMatch {
   matchEnd: number;
 }
 
-const NIKUD_CANT_RE = /[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/g;
-const SEARCH_SEP_RE = /[\u05BE\u05C0\u05C3\u05C6]/g;
 const HTML_TAG_RE = /<[^>]+>/g;
 const NON_WORD_RE = /[^0-9A-Za-z\u05D0-\u05EA\s"]/g;
-const INTERNAL_VAV_YOD_RE = /(?<=[\u05D0-\u05EA])[וי]+(?=[\u05D0-\u05EA])/g;
 const WS_RE = /\s+/g;
 
-const FINAL_MAP: Readonly<Record<string, string>> = lexicon.final_letters;
 const DIVINE_MAP: Readonly<Record<string, string>> = lexicon.divine_name_tokens;
 const PIOTRKOW_MAP: Readonly<Record<string, string>> = lexicon.piotrkow_contractions;
 const ABBR_MAP: Readonly<Record<string, string>> = lexicon.search_abbreviations;
 const ARAM_MAP: Readonly<Record<string, string>> = lexicon.aramaic_hebrew_equivalents;
 
-const SINGLE_PROCLITICS: ReadonlySet<string> = new Set(lexicon.proclitics.single);
-const DOUBLE_PROCLITICS: ReadonlySet<string> = new Set(lexicon.proclitics.double);
-const TRIPLE_PROCLITICS: ReadonlySet<string> = new Set(lexicon.proclitics.triple);
-
-function isValidProcliticPrefix(prefix: string): boolean {
-  if (prefix.length === 0) return true;
-  if (prefix.length === 1) return SINGLE_PROCLITICS.has(prefix);
-  if (prefix.length === 2) return DOUBLE_PROCLITICS.has(prefix);
-  if (prefix.length === 3) return TRIPLE_PROCLITICS.has(prefix);
-  return false;
-}
-
-function escapeRegExp(s: string): string {
-  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
 function normQuotes(str: string | null | undefined): string {
   return (str || "").replace(/\u05F4/g, '"').replace(/\u05F3/g, "'");
 }
 
-function foldFinals(str: string | null | undefined): string {
-  return (str || "").replace(/[ךםןףץ]/g, (ch) => FINAL_MAP[ch] ?? ch);
-}
+const foldFinals = foldFinalHebrewLetters;
 
 /**
  * Strip Hebrew nikud & cantillation only, keeping maqaf (`\u05BE`), quotes, and raw offsets intact.
  */
-export function stripDiacriticsOnly(str: string | null | undefined): string {
-  return (str || "").replace(NIKUD_CANT_RE, "");
-}
+export const stripDiacriticsOnly = stripNikud;
 
 function normBasicChars(str: string | null | undefined): string {
   let s = (str || "")
@@ -100,9 +90,8 @@ function normBasicChars(str: string | null | undefined): string {
     .replace(/&nbsp;/g, " ")
     .replace(/&thinsp;/g, " ");
   s = normQuotes(s);
-  s = s.replace(SEARCH_SEP_RE, " ");
-  s = s.replace(NIKUD_CANT_RE, "");
-  return s;
+  s = s.replace(MASORETIC_SEPARATORS_RE, " ");
+  return stripNikud(s);
 }
 
 const STOPWORDS: ReadonlySet<string> = new Set(lexicon.stopwords_he.map((w) => normBasicChars(w)));
@@ -187,7 +176,7 @@ export function skeletonVavYod(text: string): string {
   const cons = normSearchHebrew(text, { expandAbbr: false, foldFinalsOpt: true });
   return cons
     .split(" ")
-    .map((w) => (w.length >= 3 && /[\u05D0-\u05EA]/.test(w) ? w.replace(INTERNAL_VAV_YOD_RE, "") : w))
+    .map((w) => hebrewConsonantSkeleton(w, { foldFinals: false }))
     .filter(Boolean)
     .join(" ");
 }
@@ -271,7 +260,7 @@ for (const [k, v] of Object.entries(ARAM_MAP)) {
 function skeletonVavYodUnfolded(consText: string): string {
   return (consText || "")
     .split(" ")
-    .map((w) => (w.length >= 3 && /[\u05D0-\u05EA]/.test(w) ? w.replace(INTERNAL_VAV_YOD_RE, "") : w))
+    .map((w) => hebrewConsonantSkeleton(w, { foldFinals: false }))
     .filter(Boolean)
     .join(" ");
 }
@@ -621,15 +610,7 @@ function buildMappedNormText(
     const ch = raw[i];
     if (ch === undefined) continue;
     // Skip nikud/cantillation marks
-    if (
-      (ch >= "\u0591" && ch <= "\u05BD") ||
-      ch === "\u05BF" ||
-      ch === "\u05C1" ||
-      ch === "\u05C2" ||
-      ch === "\u05C4" ||
-      ch === "\u05C5" ||
-      ch === "\u05C7"
-    ) {
+    if (isHebrewCombiningMarkCode(raw.charCodeAt(i))) {
       continue;
     }
     // Skip quotes (`"`, `'`, gershayim `\u05F4`, geresh `\u05F3`) inside acronyms (`מהר"ל` -> `מהרל`)
@@ -653,7 +634,7 @@ function buildMappedNormText(
     prevSpace = false;
     let mapped = ch.toLowerCase();
     if (foldFinalsOpt) {
-      mapped = FINAL_MAP[mapped] ?? mapped;
+      mapped = FINAL_LETTER_MAP[mapped] ?? mapped;
     }
     outChars.push(mapped);
     toRawIdx.push(i);
@@ -671,13 +652,7 @@ function extendEndOverMarks(raw: string, rawIdx: number): number {
     const c = raw[end];
     if (
       c !== undefined &&
-      ((c >= "\u0591" && c <= "\u05BD") ||
-        c === "\u05BF" ||
-        c === "\u05C1" ||
-        c === "\u05C2" ||
-        c === "\u05C4" ||
-        c === "\u05C5" ||
-        c === "\u05C7" ||
+      (isHebrewCombiningMarkCode(raw.charCodeAt(end)) ||
         c === "\u05F3" ||
         c === "\u05F4" ||
         c === '"' ||

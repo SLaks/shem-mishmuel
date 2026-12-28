@@ -12,28 +12,31 @@
  *     Alpheios-style hover tethering in `CitationSlip`.
  */
 
-import lexicon from "../../matching-lexicon.json" with { type: "json" };
+import {
+  clampNumber,
+  countHebrewLetters,
+  DOUBLE_PROCLITICS,
+  foldFinalHebrewLetters,
+  HEBREW_COMBINING_MARK_CLASS_SOURCE,
+  hebrewConsonantSkeleton,
+  isValidProcliticPrefix,
+  MASORETIC_AND_DASH_SEPARATORS_RE,
+  normalizeHebrewQuotes,
+  SINGLE_PROCLITICS,
+  stripHebrewDiacritics,
+} from "../../hebrew-text.ts";
 import type { Citation } from "../types/corpus.ts";
 
-/**
- * Points + cantillation marks on Hebrew letters, explicitly excluding Masoretic
- * punctuation separators (`U+05BE` maqaf, `U+05C0` paseq, `U+05C3` sof pasuq,
- * `U+05C6` nun hafukha).
- */
-export const HEBREW_DIACRITICS_NO_MAQAF_RE = /[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/g;
+export {
+  countHebrewLetters,
+  foldFinalHebrewLetters,
+  hebrewConsonantSkeleton,
+  isValidProcliticPrefix,
+  normalizeHebrewQuotes,
+  stripHebrewDiacritics,
+};
 
-const HEBREW_PRESENTATION_FORMS_RE = /[\uFB1D-\uFB4F]/;
-const MASORETIC_WORD_SEPARATORS_RE = /[\u05BE\u05C0\u05C3\u05C6\u2013\u2014]/g;
-const ZERO_WIDTH_BIDI_RE = /[\u200B-\u200F\u202A-\u202E\u2060\u2066-\u2069\uFEFF]/g;
-const HEBREW_LETTER_GLOBAL_RE = /[\u05D0-\u05EA]/g;
 const NON_HEBREW_OR_ASCII_WORD_RE = /[^\u05D0-\u05EAA-Za-z0-9\s]/g;
-const INTERNAL_VAV_YOD_RE = /(?<=[\u05D0-\u05EA])[וי](?=[\u05D0-\u05EA])/g;
-
-const FINAL_LETTER_MAP: Readonly<Record<string, string>> = lexicon.final_letters;
-
-const SINGLE_PROCLITICS: ReadonlySet<string> = new Set(lexicon.proclitics.single);
-const DOUBLE_PROCLITICS: ReadonlySet<string> = new Set(lexicon.proclitics.double);
-const TRIPLE_PROCLITICS: ReadonlySet<string> = new Set(lexicon.proclitics.triple);
 
 const PIOTRKOW_TOKEN_EXPANSIONS: Readonly<Record<string, string>> = {
   "שיהי'": "שיהיה",
@@ -107,46 +110,7 @@ const ELLIPSIS_TOKENS: ReadonlySet<string> = new Set([
   "…",
 ]);
 
-/** Decompose Hebrew presentation forms (`U+FB1D..U+FB4F`) and strip nikud/taamim while preserving maqaf (`U+05BE`). */
-export function stripHebrewDiacritics(text: string | null | undefined): string {
-  if (!text) return "";
-  const base = HEBREW_PRESENTATION_FORMS_RE.test(text) ? text.normalize("NFKC") : text;
-  return base.replace(ZERO_WIDTH_BIDI_RE, "").replace(HEBREW_DIACRITICS_NO_MAQAF_RE, "");
-}
 
-/** Normalize Hebrew gershayim/geresh and typographic quotes to ASCII `"` and `'`. */
-export function normalizeHebrewQuotes(text: string | null | undefined): string {
-  if (!text) return "";
-  return text
-    .replace(/[\u05F4\u201C\u201D\u201E\u201F]/g, '"')
-    .replace(/''/g, '"')
-    .replace(/[\u05F3\u2018\u2019`]/g, "'");
-}
-
-/** Fold Hebrew final letters (`ךםןףץ`) into their medial forms (`כמנפצ`). */
-export function foldFinalHebrewLetters(text: string | null | undefined): string {
-  if (!text) return "";
-  let out = "";
-  for (const ch of text) {
-    out += FINAL_LETTER_MAP[ch] ?? ch;
-  }
-  return out;
-}
-
-/** Return true when `prefix` is empty or a valid 1-3 letter Hebrew/Aramaic proclitic stack. */
-export function isValidProcliticPrefix(prefix: string): boolean {
-  if (prefix.length === 0) return true;
-  if (prefix.length === 1) return SINGLE_PROCLITICS.has(prefix);
-  if (prefix.length === 2) return DOUBLE_PROCLITICS.has(prefix);
-  if (prefix.length === 3) return TRIPLE_PROCLITICS.has(prefix);
-  return false;
-}
-
-/** Count Hebrew consonant letters (`א-ת`) in `token`. */
-export function countHebrewLetters(token: string): number {
-  const matches = token.match(HEBREW_LETTER_GLOBAL_RE);
-  return matches !== null ? matches.length : 0;
-}
 
 /**
  * Expand standalone & proclitic Divine-Name tokens (`ה'`, `בה'`, `וה'`, `אלקים`)
@@ -185,7 +149,7 @@ export function normalizeHebrewSearchConsonants(
 ): string {
   if (!text) return "";
   const spaced = normalizeHebrewQuotes(stripHebrewDiacritics(text)).replace(
-    MASORETIC_WORD_SEPARATORS_RE,
+    MASORETIC_AND_DASH_SEPARATORS_RE,
     " ",
   );
   const rawParts = spaced.split(/\s+/);
@@ -202,15 +166,7 @@ export function normalizeHebrewSearchConsonants(
   return normParts.join(" ");
 }
 
-/**
- * Ktiv malei/chaser tolerant skeleton: strips internal `ו` and `י` on
- * consonantal tokens of length >= 3 while keeping initial/final matres lectionis.
- */
-export function hebrewConsonantSkeleton(word: string): string {
-  const folded = foldFinalHebrewLetters(word);
-  if (folded.length < 3) return folded;
-  return folded.replace(INTERNAL_VAV_YOD_RE, "");
-}
+
 
 /**
  * Strip up to `maxStrip` (1..3) valid proclitic letters from a normalized Hebrew token,
@@ -251,6 +207,41 @@ export function decomposeHebrewProclitics(
  * Morphological core stem stripping proclitics, hitpael/nitpael verbal prefixes,
  * and common Hebrew/Aramaic plural/possessive suffixes (porting `core_hebrew_stem`).
  */
+const CORE_STEM_SUFFIXES_UNFOLDED: readonly string[] = [
+  "ותיהם",
+  "ותיהן",
+  "ותיכם",
+  "ותיכן",
+  "ותיו",
+  "ותם",
+  "ותן",
+  "ותי",
+  "יהון",
+  "יכון",
+  "יהו",
+  "יים",
+  "יהם",
+  "יהן",
+  "יכם",
+  "יכן",
+  "ות",
+  "ים",
+  "ין",
+  "יה",
+  "הם",
+  "הן",
+  "כם",
+  "כן",
+  "נו",
+  "ו",
+  "ה",
+  "י",
+  "א",
+];
+const CORE_STEM_SUFFIXES_FOLDED: readonly string[] = CORE_STEM_SUFFIXES_UNFOLDED.map((s) =>
+  foldFinalHebrewLetters(s),
+);
+
 export function coreHebrewStem(word: string, options?: { readonly foldFinals?: boolean | undefined }): string {
   let w = stripHebrewDiacritics(word).replace(/[^\u05D0-\u05EA]/g, "");
   if (options?.foldFinals === true) {
@@ -274,70 +265,7 @@ export function coreHebrewStem(word: string, options?: { readonly foldFinals?: b
     }
   }
 
-  const suffixes =
-    options?.foldFinals === true
-      ? [
-          "ותיהמ",
-          "ותיהנ",
-          "ותיכמ",
-          "ותיכנ",
-          "ותיו",
-          "ותמ",
-          "ותנ",
-          "ותי",
-          "יהונ",
-          "יכונ",
-          "יהו",
-          "יימ",
-          "יהמ",
-          "יהנ",
-          "יכמ",
-          "יכנ",
-          "ות",
-          "ימ",
-          "ינ",
-          "יה",
-          "המ",
-          "הנ",
-          "כמ",
-          "כנ",
-          "נו",
-          "ו",
-          "ה",
-          "י",
-          "א",
-        ]
-      : [
-          "ותיהם",
-          "ותיהן",
-          "ותיכם",
-          "ותיכן",
-          "ותיו",
-          "ותם",
-          "ותן",
-          "ותי",
-          "יהון",
-          "יכון",
-          "יהו",
-          "יים",
-          "יהם",
-          "יהן",
-          "יכם",
-          "יכן",
-          "ות",
-          "ים",
-          "ין",
-          "יה",
-          "הם",
-          "הן",
-          "כם",
-          "כן",
-          "נו",
-          "ו",
-          "ה",
-          "י",
-          "א",
-        ];
+  const suffixes = options?.foldFinals === true ? CORE_STEM_SUFFIXES_FOLDED : CORE_STEM_SUFFIXES_UNFOLDED;
 
   for (const suf of suffixes) {
     if (w.length - suf.length >= 3 && w.endsWith(suf)) {
@@ -435,11 +363,12 @@ interface RawWordToken {
   readonly skelDecomps: readonly ProcliticDecomposition[];
 }
 
-const TOKEN_SEPARATOR_RE = /[\s\u05BE\u05C0\u05C3\u05C6\u2013\u2014]+/g;
-const LEADING_PUNCT_RE =
-  /^[^\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7\u05D0-\u05EAA-Za-z0-9.…]+/;
-const TRAILING_PUNCT_RE =
-  /[^\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7\u05D0-\u05EAA-Za-z0-9'"׳״.…]+$/;
+const LEADING_PUNCT_RE = new RegExp(
+  `^[^${HEBREW_COMBINING_MARK_CLASS_SOURCE}\\u05D0-\\u05EAA-Za-z0-9.…]+`,
+);
+const TRAILING_PUNCT_RE = new RegExp(
+  `[^${HEBREW_COMBINING_MARK_CLASS_SOURCE}\\u05D0-\\u05EAA-Za-z0-9'"׳״.…]+$`,
+);
 
 function isSeparatorCode(ch: string): boolean {
   return (
@@ -484,7 +413,6 @@ function normalizeSingleTokenKey(core: string): {
 
 function tokenizeForDiyuk(text: string, baseOffset = 0): readonly RawWordToken[] {
   if (!text) return [];
-  TOKEN_SEPARATOR_RE.lastIndex = 0;
 
   const chunks: { start: number; end: number }[] = [];
   let cursor = 0;
@@ -687,8 +615,8 @@ function resolveSourceWindow(
   let minStart = sourceText.length;
   let maxEnd = 0;
   for (const sp of quoteSpans) {
-    const s = Math.max(0, Math.min(sourceText.length, Math.trunc(sp[0])));
-    const e = Math.max(s, Math.min(sourceText.length, Math.trunc(sp[1])));
+    const s = clampNumber(Math.trunc(sp[0]), 0, sourceText.length);
+    const e = clampNumber(Math.trunc(sp[1]), s, sourceText.length);
     if (e > s) {
       if (s < minStart) minStart = s;
       if (e > maxEnd) maxEnd = e;
@@ -966,7 +894,7 @@ export function diffQuoteAgainstSource(
       authorAddedCount,
       sourceOmittedCount,
       ellipsisCount,
-      similarity: Math.min(1, Math.max(0, Number(similarity.toFixed(4)))),
+      similarity: clampNumber(Number(similarity.toFixed(4)), 0, 1),
       variantClass,
     },
   };

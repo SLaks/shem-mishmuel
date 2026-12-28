@@ -37,6 +37,15 @@ from smlib import schemas as sm_schemas
 from smlib.hebrew_norm import is_valid_proclitic_prefix
 from smlib.watchdog import ProgressWatchdog, WatchdogTimeoutError
 
+_TS_TOKEN_OR_COMMENT_RE = re.compile(
+    r"""("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|(/\*[\s\S]*?\*/|//[^\n]*)"""
+)
+
+
+def _strip_ts_comments(source: str) -> str:
+    """Strip // and /* */ comments while preserving string/template literals intact."""
+    return _TS_TOKEN_OR_COMMENT_RE.sub(lambda m: m.group(1) if m.group(1) is not None else " ", source)
+
 
 class TestWatchdog(unittest.TestCase):
     def test_heartbeat_slow_warning_and_self_healing_deadline(self) -> None:
@@ -1632,7 +1641,7 @@ class TestStaticCodebaseGuards(unittest.TestCase):
             if rel in allowed_raw_fetch_files:
                 continue
             # Strip comments before scanning so docstrings mentioning `fetch()` do not false-positive
-            stripped = re.sub(r"/\*[\s\S]*?\*/|//.*", "", ts_path.read_text(encoding="utf-8"))
+            stripped = _strip_ts_comments(ts_path.read_text(encoding="utf-8"))
             if raw_fetch_call_re.search(stripped):
                 fetch_offenders.append(rel)
         self.assertEqual(
@@ -1743,6 +1752,125 @@ class TestStaticCodebaseGuards(unittest.TestCase):
             offenders,
             [],
             msg=f"PIPELINE_STAGES are forbidden from mutating data/gold_overrides.json: {offenders}",
+        )
+
+    def test_zero_raw_nul_bytes_in_source_and_docs(self) -> None:
+        """Forbid literal NUL (0x00) bytes in source, stylesheet, config, and documentation files."""
+        ignored_dirs = {
+            ".git",
+            "node_modules",
+            "dist",
+            "playwright-report",
+            "test-results",
+            ".venv",
+            "data",
+            "local_db",
+            "__pycache__",
+            ".pytest_cache",
+            ".ruff_cache",
+            ".mypy_cache",
+            ".hypothesis",
+        }
+        checked_suffixes = {".ts", ".tsx", ".css", ".py", ".md", ".html", ".json"}
+        offenders: list[str] = []
+
+        def _walk(curr: Path) -> None:
+            for entry in sorted(curr.iterdir(), key=lambda p: p.name):
+                if entry.name in ignored_dirs:
+                    continue
+                if entry.is_dir():
+                    _walk(entry)
+                elif entry.is_file() and entry.suffix in checked_suffixes and b"\x00" in entry.read_bytes():
+                    offenders.append(entry.relative_to(ROOT).as_posix())
+
+        _walk(ROOT)
+        self.assertEqual(offenders, [], msg=f"Raw NUL (0x00) bytes found (use \\u0000 escape instead): {offenders}")
+
+    def test_typescript_ssot_no_duplicate_hebrew_or_ui_primitives(self) -> None:
+        """Enforce single canonical TypeScript SSOT definitions across web/, scripts/*.ts, and tests/."""
+        ts_files = sorted(
+            [
+                *(ROOT / "web").rglob("*.ts"),
+                *(ROOT / "web").rglob("*.tsx"),
+                *(ROOT / "scripts").glob("*.ts"),
+                *(ROOT / "tests" / "js").rglob("*.ts"),
+                *(ROOT / "tests" / "ui").rglob("*.ts"),
+            ]
+        )
+        self.assertGreaterEqual(len(ts_files), 150)
+
+        mark_range_re = re.compile(
+            r"\\u0591-\\u05[0-9a-f]{2}|0x0591\b|[\u0591-\u05bd]-[\u0591-\u05c7]",
+            re.IGNORECASE,
+        )
+        allowed_mark_range_files = {"web/hebrew-text.ts", "tests/js/hebrew-text-ssot.test.ts"}
+        ssot_owners = {
+            "stripNikud": "web/hebrew-text.ts",
+            "stripHebrewDiacritics": "web/hebrew-text.ts",
+            "isHebrewCombiningMarkCode": "web/hebrew-text.ts",
+            "isHebrewCombiningMark": "web/hebrew-text.ts",
+            "hasHebrewCombiningMarks": "web/hebrew-text.ts",
+            "buildRawToPointedMap": "web/hebrew-text.ts",
+            "isValidProcliticPrefix": "web/hebrew-text.ts",
+            "normalizeHebrewQuotes": "web/hebrew-text.ts",
+            "foldFinalHebrewLetters": "web/hebrew-text.ts",
+            "hebrewConsonantSkeleton": "web/hebrew-text.ts",
+            "isPlainRecord": "web/hebrew-text.ts",
+            "escapeRegExp": "web/hebrew-text.ts",
+            "intToGematria": "web/ui-helpers.ts",
+            "intToGematriaLetters": "web/ui-helpers.ts",
+            "getCitationSealStatus": "web/ui-helpers.ts",
+            "createExternalStore": "web/src/state/createExternalStore.ts",
+            "isPlainLeftClick": "web/src/components/common/chipPopupHandlers.ts",
+            "fallbackSearchLinksForCit": "web/src/reader/slipHelpers.ts",
+            "findSubSegForCitation": "web/src/reader/slipHelpers.ts",
+            "mergeCitationCollectiveWitnesses": "web/src/reader/slipHelpers.ts",
+            "useLazySourceLocus": "web/src/data/useLazySourceLocus.ts",
+            "useTransientPopupLifecycle": "web/src/components/common/useTransientPopupLifecycle.ts",
+            "joinExcerptHighlightRuns": "web/citation-highlight.ts",
+        }
+        banned_legacy_helpers = (
+            "isPlainObj",
+            "joinRuns",
+            "isHebrewMarkCode",
+            "isCombiningHebrewMark",
+        )
+
+        mark_offenders: list[str] = []
+        owner_offenders: list[str] = []
+        missing_owners = set(ssot_owners)
+
+        for ts_path in ts_files:
+            rel = ts_path.relative_to(ROOT).as_posix()
+            stripped = _strip_ts_comments(ts_path.read_text(encoding="utf-8"))
+            if rel not in allowed_mark_range_files and mark_range_re.search(stripped):
+                mark_offenders.append(rel)
+            for fn_name, expected_rel in ssot_owners.items():
+                fn_pat = rf"\bfunction\s+{re.escape(fn_name)}\s*[<(]|\bconst\s+{re.escape(fn_name)}\s*=\s*(?:<[^>]+>\s*)?\([^)]*\)\s*(?::[^=]+)?=>"
+                if re.search(fn_pat, stripped):
+                    if rel == expected_rel:
+                        missing_owners.discard(fn_name)
+                    else:
+                        owner_offenders.append(f"{rel} defines {fn_name} (SSOT is {expected_rel})")
+            for banned_name in banned_legacy_helpers:
+                banned_pat = rf"\bfunction\s+{re.escape(banned_name)}\s*[<(]|\bconst\s+{re.escape(banned_name)}\s*="
+                if re.search(banned_pat, stripped):
+                    owner_offenders.append(f"{rel} defines banned duplicate helper {banned_name}")
+
+        self.assertEqual(
+            mark_offenders,
+            [],
+            msg=f"Import Hebrew combining-mark helpers from web/hebrew-text.ts instead of duplicating U+0591..U+05C7 ranges: {mark_offenders}",
+        )
+        self.assertEqual(
+            sorted(missing_owners),
+            [],
+            msg=f"Expected canonical SSOT definitions missing from owning modules: {sorted(missing_owners)}",
+        )
+        self.assertEqual(
+            owner_offenders,
+            [],
+            msg=f"Duplicate TypeScript SSOT helper definitions detected: {owner_offenders}",
         )
 
 

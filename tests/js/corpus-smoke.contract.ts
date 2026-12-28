@@ -33,7 +33,7 @@ import { tokenizeClientQuery } from "../../web/search-matcher.ts";
 
 import {
   buildExcerptHighlightRuns,
-  type ExcerptHighlightRun,
+  joinExcerptHighlightRuns as joinRuns,
 } from "../../web/citation-highlight.ts";
 import { buildCrossYearMatrixFromMaamarim } from "../../web/src/lib/crossYearMatrix.ts";
 import {
@@ -75,10 +75,6 @@ function listJsonFiles(dir: string): string[] {
     .readdirSync(dir, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile() && entry.name.endsWith(".json"))
     .map((entry) => path.join(entry.parentPath, entry.name));
-}
-
-function joinRuns(runs: readonly ExcerptHighlightRun[]): string {
-  return runs.map((r) => r.text).join("");
 }
 
 function runVenvPython(

@@ -7,7 +7,9 @@ import {
 } from "../../i18n/strings.ts";
 import { getAppBridgeActions } from "../../state/appBridge.ts";
 import type { TocEntry, UiLang } from "../../types/corpus.ts";
+import { isPlainLeftClick } from "../common/chipPopupHandlers.ts";
 import {
+  buildTopicsSortOptions,
   dominantValue,
   shouldHideSingleMatchedHeader,
   sortItemsByMode,
@@ -19,7 +21,7 @@ import {
   TopicsCategoryFilterBar,
   type CategoryFilterOption,
 } from "./topicsSectionPrimitives.tsx";
-import { useTopicsViewParams, type TopicsSortMode } from "./topicsUrlState.ts";
+import { useTopicsViewParams } from "./topicsUrlState.ts";
 
 export type CrossYearEraBandId =
   | "pre_wwi_sochatchov"
@@ -225,10 +227,6 @@ function resolveGroupBasis(grp: CrossYearGroupView): string {
   return grp.isCalendarBridge ? "calendar_bridge" : "opening_anchor";
 }
 
-function isPlainLeftClick(e: MouseEvent<HTMLElement>): boolean {
-  return e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey;
-}
-
 export const CrossYearMatrixView = memo(function CrossYearMatrixView({
   uiLang,
   groups,
@@ -393,15 +391,7 @@ export const CrossYearMatrixView = memo(function CrossYearMatrixView({
     [dict.topicsGroupLabels],
   );
 
-  const sortOptions = useMemo<readonly { readonly id: TopicsSortMode; readonly label: string }[]>(
-    () => [
-      { id: "default", label: dict.topicsSortDefault },
-      { id: "count", label: dict.topicsSortCount },
-      { id: "alpha", label: dict.topicsSortAlpha },
-      { id: "chrono", label: dict.topicsSortChrono },
-    ],
-    [dict.topicsSortAlpha, dict.topicsSortChrono, dict.topicsSortCount, dict.topicsSortDefault],
-  );
+  const sortOptions = useMemo(() => buildTopicsSortOptions(dict, true), [dict]);
 
   const activeFilterLabel =
     params.activeCat !== null

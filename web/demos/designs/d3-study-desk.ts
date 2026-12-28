@@ -11,21 +11,18 @@ import {
   createCloseIcon,
   createSealSvg,
   createSlipController,
+  demoRefUi,
   el,
   getSealStatus,
   initDemoShell,
   intToGematria,
+  isShortYearHeader,
+  requireMountEl,
 } from "../shared/demo-core.ts";
 
-const railNode = document.getElementById("d3-rail");
-const centerNode = document.getElementById("d3-center");
-const ledgerNode = document.getElementById("d3-ledger");
-if (!railNode || !centerNode || !ledgerNode) {
-  throw new Error("Missing D3 mount elements");
-}
-const railEl: HTMLElement = railNode;
-const centerEl: HTMLElement = centerNode;
-const ledgerEl: HTMLElement = ledgerNode;
+const railEl = requireMountEl("d3-rail");
+const centerEl = requireMountEl("d3-center");
+const ledgerEl = requireMountEl("d3-ledger");
 
 interface HandoffState {
   readonly tabId: SlipTabId;
@@ -50,7 +47,7 @@ function renderLedger(): void {
     ...(pinnedCit ? {} : { hidden: "" }),
   });
   if (pinnedCit) {
-    const refUi = pinnedCit.display_ref_he || pinnedCit.sefaria_ref || "";
+    const refUi = demoRefUi(pinnedCit);
     pinSlot.appendChild(
       el("div", { class: "d3-pin-head" }, [
         el("span", { class: "d3-pin-ref", dir: "rtl" }, [
@@ -82,7 +79,7 @@ function renderLedger(): void {
     const { tabId, cit, segParallels } = handoffState;
     const handoffBlock = el("div", { class: "d3-ledger-block", id: "d3-handoff-panel" }, [
       el("div", { class: "d3-ledger-title" }, [
-        el("span", null, `פירוט מתוך המובאה: ${cit.display_ref_he || cit.sefaria_ref || ""}`),
+        el("span", null, `פירוט מתוך המובאה: ${demoRefUi(cit)}`),
         el(
           "button",
           {
@@ -114,7 +111,7 @@ function renderLedger(): void {
             el(
               "strong",
               { dir: "rtl" },
-              p.display_ref_he || p.sefaria_ref || p.target_work?.sefer_he || "",
+              demoRefUi(p),
             ),
             p.one_line_note_he ? el("div", { dir: "rtl" }, p.one_line_note_he) : null,
           ]),
@@ -180,7 +177,7 @@ function renderLedger(): void {
   } else {
     const list = el("div", { class: "d3-ledger-list" });
     segCits.forEach((cit) => {
-      const refUi = cit.display_ref_he || cit.sefaria_ref || "";
+      const refUi = demoRefUi(cit);
       list.appendChild(
         el(
           "button",
@@ -215,7 +212,7 @@ function renderLedger(): void {
           el(
             "strong",
             { dir: "rtl", style: "font-size:var(--fs-micro);" },
-            p.display_ref_he || p.target_work?.sefer_he || "",
+            demoRefUi(p),
           ),
           p.one_line_note_he
             ? el(
@@ -263,9 +260,7 @@ function renderDesk(maamar: DemoMaamar, { showNikud }: DemoRenderState): void {
   railEl.textContent = "";
   centerEl.textContent = "";
 
-  const bodySegs = (maamar.segments ?? []).filter(
-    (s) => !(s.discourse_role === "year_header" && (s.source_raw || "").length < 40),
-  );
+  const bodySegs = (maamar.segments ?? []).filter((s) => !isShortYearHeader(s));
   activeSegIdx = bodySegs[0]?.seg_index ?? 1;
 
   railEl.appendChild(el("div", { class: "d3-rail-heading" }, "מבנה המאמר"));

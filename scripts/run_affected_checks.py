@@ -112,6 +112,7 @@ def _is_contract_trigger(rel: str) -> bool:
         "web/src/types/corpus.ts",
         "web/src/i18n/strings.ts",
         "web/src/utils/sealStatus.ts",
+        "web/hebrew-text.ts",
         "web/ui-helpers.ts",
         "web/matching-lexicon.json",
         "web/citation-highlight.ts",

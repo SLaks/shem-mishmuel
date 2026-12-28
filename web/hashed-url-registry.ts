@@ -9,6 +9,8 @@
  * SHA-256 content hash (`?v=<sha256_8>`) embedded in the HTML document.
  */
 
+import { escapeRegExp, isPlainRecord } from "./hebrew-text.ts";
+
 export const URL_HASH_SCRIPT_ID = "sm-url-hashes";
 
 export const SHA256_8_PATTERN = /^[0-9a-f]{8}$/;
@@ -216,12 +218,12 @@ export function parseUrlHashMapJson(rawJson: string): Readonly<Record<string, st
   } catch (err: unknown) {
     throw new Error("Failed to parse embedded #sm-url-hashes JSON.", { cause: err });
   }
-  if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+  if (!isPlainRecord(parsed)) {
     throw new Error("Embedded #sm-url-hashes payload must be a JSON object.");
   }
 
   const out: Record<string, string> = {};
-  for (const [key, val] of Object.entries(parsed as Record<string, unknown>)) {
+  for (const [key, val] of Object.entries(parsed)) {
     if (!key.startsWith("/")) {
       throw new Error(`Invalid key in #sm-url-hashes (must start with '/'): "${key}"`);
     }
@@ -232,13 +234,8 @@ export function parseUrlHashMapJson(rawJson: string): Readonly<Record<string, st
       out[key] = val;
       continue;
     }
-    if (
-      key.endsWith("/") &&
-      typeof val === "object" &&
-      val !== null &&
-      !Array.isArray(val)
-    ) {
-      for (const [fileName, childHash] of Object.entries(val as Record<string, unknown>)) {
+    if (key.endsWith("/") && isPlainRecord(val)) {
+      for (const [fileName, childHash] of Object.entries(val)) {
         if (fileName === "" || fileName.includes("/")) {
           throw new Error(
             `Invalid grouped filename "${fileName}" under "${key}" in #sm-url-hashes.`,
@@ -306,10 +303,6 @@ const HTML_HASHABLE_STATIC_ATTR_URLS: readonly string[] = [
   REGISTERED_STATIC_URLS.icon512,
   REGISTERED_STATIC_URLS.iconMaskable512,
 ];
-
-function escapeRegExp(literal: string): string {
-  return literal.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
 
 /**
  * Stamp `?v=<sha256_8>` onto non-Vite-bundled static asset attributes in an HTML document

@@ -74,12 +74,34 @@ export interface GraphNodeDetailModel {
   readonly found: boolean;
 }
 
-export interface SharedGraphBridgeItem {
+export interface GraphSourceLinkBase {
   readonly nodeId: string;
-  readonly kind: GraphNodeKind;
   readonly labelHe: string;
   readonly sefariaRef?: string;
   readonly externalUrl?: string;
+}
+
+export interface SharedGraphBridgeItem extends GraphSourceLinkBase {
+  readonly kind: GraphNodeKind;
+}
+
+/** Build the canonical `{ nodeId, labelHe, sefariaRef?, externalUrl? }` fields for a graph source/work node. */
+export function toGraphSourceLinkBase(
+  node: Pick<GraphNode, "id" | "labelHe" | "sefariaRef">,
+  options?: { readonly excludeExternalPrefix?: boolean | undefined },
+): GraphSourceLinkBase {
+  const ref = node.sefariaRef;
+  const allowUrl =
+    ref !== undefined &&
+    ref !== "" &&
+    !(options?.excludeExternalPrefix === true && ref.startsWith("External:"));
+  const ext = allowUrl ? toSefariaUrl(ref) : "";
+  return {
+    nodeId: node.id,
+    labelHe: node.labelHe,
+    ...(ref !== undefined ? { sefariaRef: ref } : {}),
+    ...(ext !== "" ? { externalUrl: ext } : {}),
+  };
 }
 
 export interface PopupGraphContext {
@@ -309,12 +331,8 @@ export function buildGraphNodeDetail({
           edgeKind: inc.kind,
         });
       } else if (nb.kind === "CanonicalSource" || nb.kind === "Work") {
-        const ext = nb.sefariaRef !== undefined ? toSefariaUrl(nb.sefariaRef) : "";
         const srcLink: GraphNodeSourceLink = {
-          nodeId: nb.id,
-          labelHe: nb.labelHe,
-          ...(nb.sefariaRef !== undefined ? { sefariaRef: nb.sefariaRef } : {}),
-          ...(ext !== "" ? { externalUrl: ext } : {}),
+          ...toGraphSourceLinkBase(nb),
           sharedCount: 1,
           isDirect: true,
         };
@@ -661,17 +679,11 @@ export function buildGraphNodeDetail({
     .slice(0, 18);
 
   const sharedSources: GraphNodeSourceLink[] = [...sharedSourceAcc.values()]
-    .map(({ node, sharedCount }) => {
-      const ext = node.sefariaRef !== undefined ? toSefariaUrl(node.sefariaRef) : "";
-      return {
-        nodeId: node.id,
-        labelHe: node.labelHe,
-        ...(node.sefariaRef !== undefined ? { sefariaRef: node.sefariaRef } : {}),
-        ...(ext !== "" ? { externalUrl: ext } : {}),
-        sharedCount,
-        isDirect: false,
-      };
-    })
+    .map(({ node, sharedCount }) => ({
+      ...toGraphSourceLinkBase(node),
+      sharedCount,
+      isDirect: false,
+    }))
     .sort((a, b) => {
       const diff = b.sharedCount - a.sharedCount;
       return diff !== 0 ? diff : a.labelHe.localeCompare(b.labelHe, "he");
@@ -749,16 +761,10 @@ export function findSharedGraphBridgesBetweenMaamarim(
   return shared
     .sort((a, b) => b.score - a.score)
     .slice(0, limit)
-    .map(({ node }) => {
-      const ext = node.sefariaRef !== undefined ? toSefariaUrl(node.sefariaRef) : "";
-      return {
-        nodeId: node.id,
-        kind: node.kind,
-        labelHe: node.labelHe,
-        ...(node.sefariaRef !== undefined ? { sefariaRef: node.sefariaRef } : {}),
-        ...(ext !== "" ? { externalUrl: ext } : {}),
-      };
-    });
+    .map(({ node }) => ({
+      ...toGraphSourceLinkBase(node),
+      kind: node.kind,
+    }));
 }
 
 /**
@@ -819,12 +825,8 @@ export function getPopupGraphContext(
     } else if (nb.kind === "CanonicalSource" || nb.kind === "Work") {
       if (seenSrc.has(nb.id)) continue;
       seenSrc.add(nb.id);
-      const ext = nb.sefariaRef !== undefined ? toSefariaUrl(nb.sefariaRef) : "";
       connectedSources.push({
-        nodeId: nb.id,
-        labelHe: nb.labelHe,
-        ...(nb.sefariaRef !== undefined ? { sefariaRef: nb.sefariaRef } : {}),
-        ...(ext !== "" ? { externalUrl: ext } : {}),
+        ...toGraphSourceLinkBase(nb),
         sharedCount: 1,
         isDirect: true,
       });

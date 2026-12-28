@@ -3,10 +3,16 @@
  */
 
 import {
+  clampNumber,
+  isHebrewCombiningMark,
+  stripNikud as stripNikudStr,
+} from "../../hebrew-text.ts";
+import {
   EXTERNAL_REF_PREFIXES,
   formatHebrewYearDisplay,
   formatNumericHebrewYear,
   intToGematria,
+  isPlainRecord,
   isSourceTextUnavailable,
   safeHttpUrl,
   stripExtPrefix,
@@ -18,19 +24,13 @@ export {
   formatHebrewYearDisplay,
   formatNumericHebrewYear,
   intToGematria,
+  isPlainRecord,
   isSourceTextUnavailable,
   safeHttpUrl,
   stripExtPrefix,
+  stripNikudStr,
   type CitationAvailabilityFields,
 };
-
-const HEBREW_DIACRITICS_RE = /[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/g;
-
-/** Strip Hebrew cantillation marks and nikud while preserving maqaf (`U+05BE`). */
-export function stripNikudStr(str: string | null | undefined): string {
-  if (!str) return "";
-  return str.replace(HEBREW_DIACRITICS_RE, "");
-}
 
 /** Escape an arbitrary identifier for safe use inside a CSS attribute or ID selector. */
 export function cssEscapeId(id: string): string {
@@ -40,8 +40,6 @@ export function cssEscapeId(id: string): string {
   }
   return id.replace(/["\\]/g, "\\$&");
 }
-
-const COMBINING_HEBREW_MARK_RE = /[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/;
 
 const FORBIDDEN_SEFARIA_URLS: ReadonlySet<string> = new Set([
   "https://www.sefaria.org/texts",
@@ -147,7 +145,7 @@ export function truncateAtWordBoundary(
 
   let end = maxLen;
   // Never leave trailing combining marks detached or cut in the middle of a mark cluster.
-  while (end > 0 && COMBINING_HEBREW_MARK_RE.test(trimmed[end] ?? "")) {
+  while (end > 0 && isHebrewCombiningMark(trimmed[end] ?? "")) {
     end -= 1;
   }
   const slice = trimmed.slice(0, end);
@@ -202,5 +200,5 @@ export function computeCitationOverlapPct(
       effective = lexFid;
     }
   }
-  return Math.max(0, Math.min(100, Math.round(effective * 100)));
+  return clampNumber(Math.round(effective * 100), 0, 100);
 }

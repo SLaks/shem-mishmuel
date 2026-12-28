@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { memo, useEffect, useMemo, useRef, type ReactNode } from "react";
+import { memo, useMemo, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { eraAndLineageQueryOptions, hasDataModule } from "../../data/queries.ts";
 import {
@@ -18,10 +18,6 @@ import {
 import type { EraAndLineageDocument } from "../../lib/biureiMusagim.ts";
 import type { CompiledGraphIndex } from "../../lib/graphQuery.ts";
 import { resolveMasterIdForText } from "../../lib/masterLookup.ts";
-import {
-  pushTransientPopupPopHandler,
-  unregisterTransientPopupPopHandler,
-} from "../../reader/popoverStore.ts";
 import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import {
   openAuthorWorkPopup,
@@ -32,6 +28,7 @@ import type { GraphDocument, TocEntry } from "../../types/corpus.ts";
 import { normalizeExternalUrl } from "../../utils/format.ts";
 import { handleMaamarChipClick } from "./chipPopupHandlers.ts";
 import { CloseIcon, ExternalLinkIcon } from "./Icons.tsx";
+import { useTransientPopupLifecycle } from "./useTransientPopupLifecycle.ts";
 
 export interface AuthorWorkPopupProps {
   readonly target: AuthorWorkPopupTarget;
@@ -76,25 +73,13 @@ export const AuthorWorkPopup = memo(function AuthorWorkPopup({
     enabled: needsEra,
   });
 
-  useEffect(() => {
-    pushTransientPopupPopHandler(POPUP_ID, () => {
-      onClose();
-      anchorEl?.focus({ preventScroll: true });
-      return true;
-    });
-    return () => {
-      unregisterTransientPopupPopHandler(POPUP_ID);
-    };
-  }, [anchorEl, onClose]);
-
-  useEffect(() => {
-    dialogRef.current?.focus({ preventScroll: true });
-  }, [target.id]);
-
-  const closeAndRestore = (): void => {
-    onClose();
-    anchorEl?.focus({ preventScroll: true });
-  };
+  const { closeAndRestoreFocus: closeAndRestore } = useTransientPopupLifecycle({
+    popupId: POPUP_ID,
+    dialogRef,
+    anchorEl,
+    focusKey: target.id,
+    onClose,
+  });
 
   if (typeof document === "undefined") return null;
 

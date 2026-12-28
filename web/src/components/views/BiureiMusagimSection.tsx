@@ -23,6 +23,7 @@ import {
 import {
   CHRONOLOGY_TIER_ORDER,
   PRIMER_DIFFICULTY_ORDER,
+  buildTopicsSortOptions,
   classifyPrimerFrequencyBucket,
   formatSourceTierLabel,
   shouldHideSingleMatchedHeader,
@@ -35,7 +36,7 @@ import {
   TopicsCategoryFilterBar,
   type CategoryFilterOption,
 } from "./topicsSectionPrimitives.tsx";
-import { useTopicsViewParams, type TopicsSortMode } from "./topicsUrlState.ts";
+import { useTopicsViewParams } from "./topicsUrlState.ts";
 
 const DOMAIN_ORDER: readonly MusagDomain[] = [
   "kabbalah",
@@ -175,14 +176,7 @@ export const BiureiMusagimSection = memo(function BiureiMusagimSection({
     [dict.topicsGroupLabels],
   );
 
-  const sortOptions = useMemo<readonly { readonly id: TopicsSortMode; readonly label: string }[]>(
-    () => [
-      { id: "default", label: dict.topicsSortDefault },
-      { id: "count", label: dict.topicsSortCount },
-      { id: "alpha", label: dict.topicsSortAlpha },
-    ],
-    [dict.topicsSortAlpha, dict.topicsSortCount, dict.topicsSortDefault],
-  );
+  const sortOptions = useMemo(() => buildTopicsSortOptions(dict), [dict]);
 
   const activeFilterLabel =
     params.activeCat !== null

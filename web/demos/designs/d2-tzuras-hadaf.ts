@@ -3,18 +3,17 @@ import {
   buildSegmentParagraph,
   createSealSvg,
   createSlipController,
+  demoRefUi,
   el,
   getDemoSigil,
   getSealStatus,
   initDemoShell,
   intToGematria,
+  isShortYearHeader,
+  requireMountEl,
 } from "../shared/demo-core.ts";
 
-const stageEl = document.getElementById("d2-stage");
-if (!stageEl) {
-  throw new Error("Missing #d2-stage mount element");
-}
-const stage: HTMLElement = stageEl;
+const stage = requireMountEl("d2-stage");
 const slipCtrl = createSlipController(stage);
 
 function setPairHover(root: HTMLElement, citId: string, on: boolean): void {
@@ -84,7 +83,7 @@ function renderDaf(maamar: DemoMaamar, { showNikud }: DemoRenderState): void {
   const allCits = maamar.citations ?? [];
 
   (maamar.segments ?? []).forEach((seg) => {
-    if (seg.discourse_role === "year_header" && (seg.source_raw || "").length < 40) return;
+    if (isShortYearHeader(seg)) return;
     const gem = intToGematria(seg.seg_index);
     const segWrap = el("section", { class: "d2-seg-wrap", "data-seg": seg.seg_index }, [
       el("div", { class: "d2-seg-badge" }, `אות ${gem}`),
@@ -114,7 +113,7 @@ function renderDaf(maamar: DemoMaamar, { showNikud }: DemoRenderState): void {
 
     const segCits = allCits.filter((c) => c.seg_index === seg.seg_index && Boolean(c.source_anchor));
     segCits.forEach((cit) => {
-      const refUi = cit.display_ref_he || cit.sefaria_ref || "";
+      const refUi = demoRefUi(cit);
       const sigil = getDemoSigil(cit);
       const emBtn = el(
         "div",

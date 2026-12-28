@@ -30,7 +30,7 @@ import type {
   ReadingLensLevel,
   Segment,
 } from "../types/corpus.ts";
-import { stripNikudStr } from "../utils/format.ts";
+import { stripNikudStr, truncateAtWordBoundary } from "../utils/format.ts";
 import {
   classifyGirsaVariantKind,
   diffCitationDiyuk,
@@ -745,10 +745,7 @@ export interface DisputationPair {
 function getSegmentSnippet(maamar: Phase2Maamar | null | undefined, segIndex: number): string {
   const seg = maamar?.segments.find((s) => s.seg_index === segIndex);
   if (seg === undefined) return "";
-  const raw = seg.source_raw.trim();
-  if (raw.length <= 240) return raw;
-  const cut = raw.lastIndexOf(" ", 240);
-  return `${raw.slice(0, cut > 120 ? cut : 240).trim()}…`;
+  return truncateAtWordBoundary(seg.source_raw, 240);
 }
 
 /**
@@ -928,10 +925,7 @@ function coerceCorrespondenceKind(raw: string): CorrespondenceKind {
 }
 
 function trimClause(text: string, maxLen = 190): string {
-  const clean = text.replace(/\s+/g, " ").trim();
-  if (clean.length <= maxLen) return clean;
-  const cut = clean.lastIndexOf(" ", maxLen);
-  return `${clean.slice(0, cut > 80 ? cut : maxLen).trim()}…`;
+  return truncateAtWordBoundary(text.replace(/\s+/g, " "), maxLen);
 }
 
 const MASHAL_NIMSHAL_SPLIT_RE =

@@ -1,3 +1,4 @@
+import { stripNikud } from "../../web/hebrew-text.ts";
 import { assertDefined, expect, test, waitForReaderReady } from "./fixtures.ts";
 import {
   EXT_PROVIDER_MAAMAR_ID,
@@ -340,7 +341,7 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
 
     // Per-anchor excerpt on extra_anchors (Bereshit Rabbah 44:21 -> ר' יודן / רב הונא)
     const stripNk = (s: string | null | undefined): string =>
-      (s || "").replace(/[\u0591-\u05C7]/g, "");
+      stripNikud(s).replace(/\u05BE/g, "");
     const m5673Cits = m5673.citations ?? [];
     const br44Idx =
       m5673Cits.findIndex(
@@ -477,9 +478,7 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     page,
   }) => {
     const stripNk = (s: string | null | undefined): string =>
-      (s || "")
-        .replace(/[\u0591-\u05BD\u05BF\u05C1-\u05C2\u05C4-\u05C7]/g, "")
-        .replace(/\u05BE/g, " ");
+      stripNikud(s).replace(/\u05BE/g, " ");
 
     // Longer citation without diyuk: vayeshev-5680-01 footnote=3 (Bereshit Rabbah 84:18)
     const richCits = richMaamar.citations ?? [];

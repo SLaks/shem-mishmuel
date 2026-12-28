@@ -19,6 +19,7 @@ import type {
   ChronologyTier,
   GraphEdgeKind,
   GraphNodeKind,
+  LineageGenealogyNodeView,
 } from "../../lib/graphQuery.ts";
 import { resolveMasterIdForText } from "../../lib/masterLookup.ts";
 import { getAppBridgeActions } from "../../state/appBridge.ts";
@@ -76,21 +77,7 @@ export interface SciteReverseSourceItem {
   }[];
 }
 
-export interface GenealogyTreeNodeView {
-  readonly id: string;
-  readonly tier: number;
-  readonly tierLabelHe: string;
-  readonly displayHe: string;
-  readonly isGhost: boolean;
-  readonly nodeKind?: "CanonicalSource" | "Work" | "Maamar" | undefined;
-  readonly maamarId?: string | undefined;
-  readonly segIndex?: number | undefined;
-  readonly sefariaRef?: string | undefined;
-  readonly workLabelHe?: string | undefined;
-  readonly authorHe?: string | undefined;
-  readonly oneLineNoteHe?: string | undefined;
-  readonly children: readonly GenealogyTreeNodeView[];
-}
+export type GenealogyTreeNodeView = LineageGenealogyNodeView;
 
 export interface ShortestPathBridgeRoute {
   readonly pathId: string;
