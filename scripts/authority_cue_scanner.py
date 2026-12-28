@@ -1107,6 +1107,11 @@ def scan_uncovered_cues(
 
         cue_items: list[dict[str, Any]] = []
         cue_seq = 0
+        for _sp_s, doc_s in shards.values():
+            for c_s in doc_s.get("citations") or []:
+                m_seq = re.match(r"^cit-cue-.*-(\d+)(?:-r\d+)?$", str(c_s.get("citation_id") or ""))
+                if m_seq:
+                    cue_seq = max(cue_seq, int(m_seq.group(1)))
 
         shard_items = sorted(shards.items())
         for s_pos, (mid, (_sp, doc)) in enumerate(shard_items, 1):
@@ -1653,10 +1658,42 @@ def merge_cue_rescan(
         def _upsert_cue_citation(doc_target: JsonObject, new_cit_obj: JsonObject) -> None:
             tgt_cid = str(new_cit_obj.get("citation_id") or "")
             cits_list = doc_target.setdefault("citations", [])
+            new_si = int(new_cit_obj.get("seg_index") or 0)
+            new_anc = new_cit_obj.get("source_anchor") or {}
+            ncs, nce = int(new_anc.get("char_start") or 0), int(new_anc.get("char_end") or 0)
+            used_cids = {str(x.get("citation_id") or "") for x in cits_list}
             for idx_c, existing in enumerate(cits_list):
-                if str(existing.get("citation_id") or "") == tgt_cid:
+                if str(existing.get("citation_id") or "") != tgt_cid:
+                    continue
+                ex_si = int(existing.get("seg_index") or 0)
+                ex_anc = existing.get("source_anchor") or {}
+                ecs, ece = int(ex_anc.get("char_start") or 0), int(ex_anc.get("char_end") or 0)
+                if ex_si == new_si and (
+                    max(ncs, ecs) < min(nce, ece)
+                    or str(existing.get("sefaria_ref") or "") == str(new_cit_obj.get("sefaria_ref") or "")
+                ):
                     cits_list[idx_c] = new_cit_obj
                     return
+                # Distinct anchor/segment collided on sequence ID from an earlier round: allocate fresh ID
+                rev = 2
+                while f"{tgt_cid}-r{rev}" in used_cids:
+                    rev += 1
+                fresh_cid = f"{tgt_cid}-r{rev}"
+                old_aid = str((new_cit_obj.get("verification") or {}).get("audit_id") or "")
+                new_aid = f"aud-{fresh_cid}"
+                new_cit_obj["citation_id"] = fresh_cid
+                if isinstance(new_cit_obj.get("verification"), dict):
+                    new_cit_obj["verification"]["audit_id"] = new_aid
+                if new_cit_obj.get("unresolved_source_id"):
+                    new_cit_obj["unresolved_source_id"] = f"unres-{fresh_cid}"
+                if old_aid and old_aid in audits_by_id:
+                    aud_copy = copy.deepcopy(audits_by_id[old_aid])
+                    aud_copy["audit_id"] = new_aid
+                    aud_copy["target_object_id"] = fresh_cid
+                    audits_by_id[new_aid] = aud_copy
+                if tgt_cid in extra_meta_by_cid:
+                    extra_meta_by_cid[fresh_cid] = extra_meta_by_cid.pop(tgt_cid)
+                break
             cits_list.append(new_cit_obj)
 
         # 1. Process blind-verified sefaria_match entries

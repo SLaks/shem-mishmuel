@@ -1443,6 +1443,33 @@ def close_citation_spans(
         if seg_index is not None and int(cit.get("seg_index") or 0) != seg_index:
             continue
         if cit.get("source_text_available") is False:
+            # Balance orphan edge brackets/parentheses on unavailable (`External:`) anchors too
+            for u_anc in [cit.get("source_anchor")] + list(cit.get("extra_anchors") or []):
+                if not isinstance(u_anc, dict):
+                    continue
+                ucs = int(u_anc.get("char_start") or 0)
+                uce = int(u_anc.get("char_end") or 0)
+                if not (0 <= ucs < uce <= len(raw)):
+                    continue
+                u_cs, u_ce = ucs, uce
+                for o_ch, c_ch in (("[", "]"), ("(", ")")):
+                    while (
+                        u_ce > u_cs
+                        and raw[u_cs:u_ce].count(c_ch) > raw[u_cs:u_ce].count(o_ch)
+                        and raw[u_ce - 1] == c_ch
+                    ):
+                        u_ce -= 1
+                        while u_ce > u_cs and raw[u_ce - 1] in " ,.;:?!":
+                            u_ce -= 1
+                    while u_ce > u_cs and raw[u_cs:u_ce].count(o_ch) > raw[u_cs:u_ce].count(c_ch) and raw[u_cs] == o_ch:
+                        u_cs += 1
+                        while u_cs < u_ce and raw[u_cs] in " ,.;:?!":
+                            u_cs += 1
+                if (u_cs, u_ce) != (ucs, uce) and u_ce > u_cs:
+                    u_anc["char_start"] = u_cs
+                    u_anc["char_end"] = u_ce
+                    u_anc["exact_text"] = raw[u_cs:u_ce]
+                    changed = True
             continue
         excerpt = str(cit.get("canonical_excerpt_he") or "").strip()
         if not excerpt:

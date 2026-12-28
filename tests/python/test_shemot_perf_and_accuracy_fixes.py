@@ -683,6 +683,26 @@ class TestNote93AccuracyReliabilitySpeedFixes(unittest.TestCase):
             )
         )
 
+    def test_close_citation_spans_trims_orphan_brackets_on_unavailable_external_anchors(self) -> None:
+        from smlib import citation_matcher as cm
+
+        raw = 'נטבע [ועיין במד"ר פ"ט סי\' י\' וביפ"ת שם] ונלקה במים'
+        cs = raw.index('וביפ"ת')
+        ce = raw.index("]") + 1
+        cits = [
+            {
+                "citation_id": "cit-cue-ext-1",
+                "seg_index": 2,
+                "sefaria_ref": 'External:וביפ"ת',
+                "canonical_excerpt_he": "",
+                "source_text_available": False,
+                "source_anchor": {"char_start": cs, "char_end": ce, "exact_text": raw[cs:ce]},
+            }
+        ]
+        changed = cm.close_citation_spans(raw, cits, seg_index=2)
+        self.assertTrue(changed)
+        self.assertEqual(cits[0]["source_anchor"]["exact_text"], 'וביפ"ת שם')
+
 
 if __name__ == "__main__":
     unittest.main()
