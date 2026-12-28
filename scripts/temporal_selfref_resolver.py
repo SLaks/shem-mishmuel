@@ -695,6 +695,60 @@ def _predecessor_sections(section_id: str) -> list[str]:
     return list(dict.fromkeys(out))
 
 
+_SM_CORPUS_STEM_CACHE: dict[
+    tuple[str, int, int, int],
+    tuple[list[tuple[Any, ...]], dict[str, int], dict[str, set[str]]],
+] = {}
+
+
+def _get_sm_corpus_stem_index(
+    conn: sqlite3.Connection,
+    *,
+    min_words: int = 25,
+) -> tuple[list[tuple[Any, ...]], dict[str, int], dict[str, set[str]]]:
+    """Cache `shem_mishmuel_corpus` rows and IDF stem sets per `(db_file, corpus_epoch, row_count, min_words)`."""
+    db_file = ""
+    try:
+        db_row = conn.execute("PRAGMA database_list").fetchone()
+        db_file = str(db_row[2] or "").strip() if db_row and len(db_row) >= 3 else ""
+    except sqlite3.Error:
+        db_file = ""
+
+    cache_key: tuple[str, int, int, int] | None = None
+    if db_file:
+        try:
+            epoch_val = 0
+            if _sqlite_table_exists(conn, "corpus_meta"):
+                erow = conn.execute("SELECT value FROM corpus_meta WHERE key = 'corpus_epoch'").fetchone()
+                epoch_val = int(erow[0]) if erow and erow[0] is not None else 0
+            cnt_row = conn.execute("SELECT COUNT(*) FROM shem_mishmuel_corpus").fetchone()
+            n_rows = int(cnt_row[0]) if cnt_row else 0
+            cache_key = (db_file, epoch_val, n_rows, int(min_words))
+            cached = _SM_CORPUS_STEM_CACHE.get(cache_key)
+            if cached is not None:
+                return cached
+        except (sqlite3.Error, ValueError, TypeError):
+            cache_key = None
+
+    rows_13, _ = _load_sm_corpus_units_adaptive(conn, min_words=min_words, exclude_unit_ref="")
+    all_rows = [(r[0], r[1], r[2], r[3], r[6], r[7], "", r[8], r[9], r[10], r[11], r[12]) for r in rows_13]
+    df: dict[str, int] = {}
+    doc_stems: dict[str, set[str]] = {}
+    for row in all_rows:
+        u_r = row[0]
+        stems = _selfref_stem_set(row[8] or row[9] or "")
+        doc_stems[u_r] = stems
+        for st in stems:
+            df[st] = df.get(st, 0) + 1
+
+    result = (all_rows, df, doc_stems)
+    if cache_key is not None:
+        if len(_SM_CORPUS_STEM_CACHE) >= 4:
+            _SM_CORPUS_STEM_CACHE.clear()
+        _SM_CORPUS_STEM_CACHE[cache_key] = result
+    return result
+
+
 def resolve_self_refs_for_unit(
     conn: sqlite3.Connection,
     *,
@@ -719,20 +773,10 @@ def resolve_self_refs_for_unit(
         # Even without explicit verbal cues, keep lightweight prev-year/prev-parsha thematic check off
         return []
 
-    rows_13, _ = _load_sm_corpus_units_adaptive(conn, min_words=25, exclude_unit_ref=unit_ref)
-    all_rows = [(r[0], r[1], r[2], r[3], r[6], r[7], "", r[8], r[9], r[10], r[11], r[12]) for r in rows_13]
+    cached_rows, df, doc_stems = _get_sm_corpus_stem_index(conn, min_words=25)
+    all_rows = [r for r in cached_rows if r[0] != unit_ref] if unit_ref else cached_rows
     if not all_rows:
         return []
-
-    # Build corpus IDF over stemmed consonants for sharp cue-following matching
-    df: dict[str, int] = {}
-    doc_stems: dict[str, set[str]] = {}
-    for row in all_rows:
-        u_r = row[0]
-        stems = _selfref_stem_set(row[8] or row[9] or "")
-        doc_stems[u_r] = stems
-        for st in stems:
-            df[st] = df.get(st, 0) + 1
     n_docs = max(1, len(all_rows))
 
     explicit_cues = [c for c in cues if c.explicit]
