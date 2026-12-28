@@ -465,6 +465,16 @@
             "text": "."
           },
           {
+            "raw_pos": 397,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 419,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 424,
             "replace_len": 0,
             "text": "”"
@@ -607,6 +617,7 @@
           "resolves_step_id": "p1-m2",
           "linked_citation_ids": [
             "cit-cue-miketz-5680-03-s02-268",
+            "cit-ob-miketz-5680-03-s02-01",
             "cit-cue-miketz-5680-03-s02-270",
             "cit-miketz-5680-03-09"
           ],
@@ -819,7 +830,8 @@
           },
           "resolves_step_id": "p1-m2",
           "linked_self_ref_ids": [
-            "sref-knal-miketz-5680-03-s03-145"
+            "sref-knal-miketz-5680-03-s03-145",
+            "sref-knal-miketz-5680-03-s03-597"
           ]
         }
       ],
@@ -982,7 +994,7 @@
         "audit_id": "aud-cit-mem-miketz-5680-03-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -999,10 +1011,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_49.10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_49.10",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-cue-miketz-5680-03-s01-266",
@@ -1065,12 +1077,12 @@
         "audit_id": "aud-cit-cue-miketz-5680-03-s01-266",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7354,
+          "composite_score": 0.7418,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.7088,
-            "relevance": 0.9,
+            "lexical_fidelity": 0.7612,
+            "relevance": 0.909,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1084,8 +1096,8 @@
           "recommended_action": "snap_or_trim_anchor_span"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ramban_on_Genesis_49.10.1",
+      "source_license": "CC-BY",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
       "chain_children": [
         {
           "citation_id": "cit-mem-miketz-5680-03-s01-01",
@@ -1101,7 +1113,6 @@
           310
         ]
       ],
-      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_49.10.1",
       "apparatus_tier": "makor"
     },
@@ -1133,12 +1144,12 @@
         "audit_id": "aud-cit-miketz-5680-03-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1146,14 +1157,16 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Deuteronomy_17.20",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Deuteronomy_17.20",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-cue-miketz-5680-03-s01-267",
@@ -1260,7 +1273,7 @@
         "audit_id": "aud-cit-miketz-5680-03-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7579,
+          "composite_score": 0.7577,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1279,10 +1292,10 @@
           "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Sotah_36b.10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sotah_36b.10",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
       "extra_anchors": [
         {
           "char_start": 211,
@@ -1302,8 +1315,8 @@
           289
         ]
       ],
-      "angle_id": "ang-35658ad0",
-      "angle_label_he": "קידוש השם בסתר של יוסף לעומת מלכות יהודה בפרהסיא",
+      "angle_id": "ang-3fddc416",
+      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
       "apparatus_tier": "makor"
     },
     {
@@ -1325,8 +1338,7 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "alternative_girsa"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1335,12 +1347,12 @@
         "audit_id": "aud-cit-mem-miketz-5680-03-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8254,
+          "composite_score": 0.8299,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7275,
-            "relevance": 0.7333,
+            "relevance": 0.7743,
             "topic_alignment": 0.8075,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1352,10 +1364,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Isaiah_40.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Isaiah_40.5",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           11,
@@ -1395,13 +1407,13 @@
         "audit_id": "aud-cit-cue-miketz-5680-03-s02-268",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5615,
+          "composite_score": 0.5596,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.45,
             "relevance": 0.9,
-            "topic_alignment": 0.1209,
+            "topic_alignment": 0.1181,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1433,9 +1445,73 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
+      ]
+    },
+    {
+      "citation_id": "cit-ob-miketz-5680-03-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 397,
+        "char_end": 419,
+        "exact_text": "אין מושחין מלכים כהנים"
+      },
+      "category": "yerushalmi",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ירושלמי הוריות ג׳:ב׳:כ״ד",
+      "sefaria_ref": "Jerusalem Talmud Horayot 3:2:24",
+      "canonical_excerpt_he": "...בַּלְסָמוֹן נִמְשְׁחוּ. יוּאָחָז מִפְּנֵי יְהוֹיָקִים אָחִיו שֶׁהָיָה גָדוֹל מִמֶּנּוּ שְׁתֵּי שָׁנִים. אֵין מוֹשְׁחִין מְלָכִים אֶלָּא מִן הַקֶּרֶן. שָׁאוּל וְיֵהוּא נִמְשְׁחוּ מִן הַפָּךְ הָיְתָה מַלְכוּתָן מַלְכוּת עוֹבֶרֶת. דָּוִד וּשְׁלֹמֹה נִמְשְׁחוּ מִן הַקֶּרֶן הָיְתָה מַלְכוּתָן מַלְכוּת קַיֶימֶת. אֵין מוֹשְׁחִין מְלָכִים כֹּהֲנִים. רִבִּי יוּדָה עַנְתּוֹדְרַיָיה. עַל שֵׁם לֹא יָסוּר שֵׁבֶט מִיהוּדָה. אָמַר רִבִּי חִיָיה בַּר בָּא. לְמַעַן יַאֲרִיךְ יָמִים עַל מַמְלַכְתּוֹ הוּא וּבָנָיו בְּקֶרֶב כָּל יִשְׂרָאֵל. מַה כְתִיב בַּתְרֵיהּ. לֹא יִהְיֶה לַכֹּהֲנִים הַלְוִיִּם.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.96,
+        "audit_id": "aud-cit-ob-miketz-5680-03-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "sefaria_url": "https://www.sefaria.org/Jerusalem_Talmud_Horayot_3.2.24",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Jerusalem_Talmud_Horayot_3.2.24",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Jerusalem_Talmud_Horayot_3.2.24",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-miketz-5680-03-s02-270",
+          "sefaria_ref": "Ramban on Genesis 49:10:1",
+          "display_he": "רמב\"ן על בראשית מ״ט:י׳:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
       ],
-      "angle_id": "ang-39b3bb4f",
-      "angle_label_he": "הבחנה בין מלכות יהודה שבגלוי לכהונה שבחשאי ובחלוקת המידות"
+      "quote_spans": [
+        [
+          311,
+          345
+        ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-miketz-5680-03-s02-270",
@@ -1466,11 +1542,11 @@
         "audit_id": "aud-cit-cue-miketz-5680-03-s02-270",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6536,
+          "composite_score": 0.6449,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.975,
+            "lexical_fidelity": 0.8914,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -1485,18 +1561,18 @@
           "recommended_action": "re_retrieve_with_context_constraint"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ramban_on_Genesis_49.10.1",
+      "source_license": "CC-BY",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
       "extra_anchors": [
         {
           "char_start": 467,
           "char_end": 566,
           "exact_text": "כתב שמכ\"ש שאר השבטים שאין בהם ענין משיחה לעולם, ורבותא אשמעינן בכהנים אעפ\"י שהם בעצמם ראויין למשיחה",
-          "excerpt_he": "...קָאָתֵינָא עַבְדָּא הוּא\", שֶׁנִּכְרְתוּ כֻּלָּם בֶּעָוֹן הַזֶּה. וְאַף עַל פִּי שֶׁהָיָה... ... ...הַהוּא. וּלְפִיכָךְ אַף עַל פִּי שֶׁיִּשְׂרָאֵל מְקִימִים עֲלֵיהֶם מֶלֶךְ מִשְּׁאָר הַשְּׁבָטִים כְּפִי צֹרֶךְ הַשָּׁעָה, אֵין מוֹשְׁחִים אוֹתָן, שֶׁלֹּא יִהְיֶה עֲלֵיהֶם הוֹד מַלְכוּת, אֶלָּא כְּמוֹ שׁוֹפְטִים וְשׁוֹטְרִים יִהְיוּ. וְהִזְכִּירוּ הַכֹּהֲנִים, שֶׁאַף עַל פִּי שֶׁהֵן בְּעַצְמָן רְאוּיִים לִמְשִׁיחָה, אֵין מוֹשְׁחִין אוֹתָן לְשֵׁם מַלְכוּת, וְכָל שֶׁכֵּן שְׁאָר הַשְּׁבָטִים, וּכְמוֹ שֶׁאָמְרוּ בַּגְּמָרָא (הוריות יא) שֶׁאֵין מוֹשְׁחִין אֶלָּא מַלְכֵי בֵּית דָּוִד. וְרַבִּי חִיָּא בַּר אַבָּא פֵּרֵשׁ, שֶׁהוּא מָנוּעַ מִן הַתּוֹרָה שֶׁלֹּא...",
+          "excerpt_he": "...וּלְפִיכָךְ אַף עַל פִּי שֶׁיִּשְׂרָאֵל מְקִימִים עֲלֵיהֶם מֶלֶךְ מִשְּׁאָר הַשְּׁבָטִים כְּפִי צֹרֶךְ הַשָּׁעָה, אֵין מוֹשְׁחִים אוֹתָן, שֶׁלֹּא יִהְיֶה עֲלֵיהֶם הוֹד מַלְכוּת, אֶלָּא כְּמוֹ שׁוֹפְטִים וְשׁוֹטְרִים יִהְיוּ. וְהִזְכִּירוּ הַכֹּהֲנִים, שֶׁאַף עַל פִּי שֶׁהֵן בְּעַצְמָן רְאוּיִים לִמְשִׁיחָה, אֵין מוֹשְׁחִין אוֹתָן לְשֵׁם מַלְכוּת, וְכָל שֶׁכֵּן שְׁאָר הַשְּׁבָטִים, וּכְמוֹ שֶׁאָמְרוּ בַּגְּמָרָא (הוריות יא) שֶׁאֵין מוֹשְׁחִין אֶלָּא מַלְכֵי בֵּית דָּוִד. וְרַבִּי חִיָּא בַּר אַבָּא פֵּרֵשׁ, שֶׁהוּא מָנוּעַ מִן הַתּוֹרָה שֶׁלֹּא יִהְיֶה לַכֹּהֲנִים הַלְוִיִּם כָּל שֵׁבֶט לֵוִי חֵלֶק וְנַחֲלָה בַּמַּלְכוּת, וְהוּא דָּבָר רָאוּי וְהָגוּן.",
           "quote_spans": [
             [
-              350,
-              418
+              242,
+              310
             ]
           ]
         }
@@ -1510,6 +1586,13 @@
           "source_provider": "sefaria"
         },
         {
+          "citation_id": "cit-ob-miketz-5680-03-s02-01",
+          "sefaria_ref": "Jerusalem Talmud Horayot 3:2:24",
+          "display_he": "ירושלמי הוריות ג׳:ב׳:כ״ד",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
           "citation_id": "cit-miketz-5680-03-09",
           "sefaria_ref": "Genesis 49:10",
           "display_he": "בראשית מ״ט:י׳",
@@ -1517,7 +1600,6 @@
           "source_provider": "sefaria"
         }
       ],
-      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_49.10.1",
       "apparatus_tier": "makor",
       "quote_spans": [
@@ -1555,7 +1637,7 @@
         "audit_id": "aud-cit-miketz-5680-03-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1572,10 +1654,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_49.10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_49.10",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "source_url": "https://www.sefaria.org/Genesis_49.10",
       "cited_via": [
         {
@@ -1624,7 +1706,7 @@
         "audit_id": "aud-cit-mem-miketz-5680-03-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1641,17 +1723,17 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Deuteronomy_17.20",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Deuteronomy_17.20",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           93,
           121
         ]
       ],
-      "angle_id": "ang-ac391efe",
+      "angle_id": "ang-c7aa26f1",
       "angle_label_he": "הבחנה בין מלכות יהודה שבגלוי לכהונה שבחשאי ובחלוקת המידות",
       "apparatus_tier": "makor"
     },
@@ -1683,7 +1765,7 @@
         "audit_id": "aud-cit-mem-miketz-5680-03-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1700,11 +1782,11 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Deuteronomy_33.10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Deuteronomy_33.10",
-      "angle_id": "ang-a1d22519",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-c79ec1da",
       "angle_label_he": "בחינת תעלומות חכמה והאין שבענוות הכהנים שבה ניצול פך השמן",
       "apparatus_tier": "makor"
     },
@@ -1737,13 +1819,13 @@
         "audit_id": "aud-cit-cue-miketz-5680-03-s04-273",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7999,
+          "composite_score": 0.8006,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6388,
             "relevance": 0.9,
-            "topic_alignment": 0.7383,
+            "topic_alignment": 0.7513,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1754,15 +1836,14 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ramban_on_Genesis_49.10.1",
+      "source_license": "CC-BY",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
       "quote_spans": [
         [
           462,
           517
         ]
       ],
-      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_49.10.1",
       "apparatus_tier": "makor"
     }
@@ -1784,7 +1865,7 @@
       "sefaria_ref": "Derekh Chayyim 4:13:25",
       "sefaria_url": "https://www.sefaria.org/Derekh_Chayyim_4.13.25",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "ויש לך להבין דברים גדולים, כי שתים מאלו ג' כתרים אין ראוי שיהיו נמצאים ביחד, והוא כתר כהונה וכתר מלכות. וכך הוא בירושלמי (הוריות פ\"ג ה\"ה), והביאו הרמב\"ן ז\"ל בפרשת ויחי (בראשית מט, י); אין מושחין מלכים כהנים. אמר רב יהודה ענתורי, על שם (שם) \"לא יסור שבט מיהודה\". אמר רבי חייא בר אבא, (דברים יז, כ) \"למען יאריך ימים על ממלכתו הוא ובניו בקרב ישראל\", וכתיב בתריה (דברים יח, א) \"לא יהיה לכהנים הלוים וגו'\", כלומר שאין לכהנים חלק במלכות אשר זכר הכתוב לפני זה. ויש לשאול, דמה טעם זה, כל שכן שיותר עדיף, דמה טוב ומה נעים שבת אחים גם יחד (עפ\"י תהלים קלג, א) אלו שתי כתרים. אבל הפירוש הברור בזה, כי אלו שתי כתרים אין זה כזה, והם מחולקים. כי הכתר של כהונה קדושה גופנית, וכתר של מלכות קדושה נפשית, והרי הם מחולקים. והמוכן לאחד מהם אינו מוכן אל השני, שהוא כנגדו, כאשר הם מחולקים.",
       "relationship_type": "complementary_angle",
       "footnote_he": "בדרך חיים מפרש כי כתר כהונה היא קדושה גופנית וכתר מלכות היא קדושה נפשית, ולכן שתי בחינות אלו מחולקות ואינן מתאחדות.",
@@ -1799,8 +1880,8 @@
         },
         "blind_target_thesis_he": "מהר\"ל בדרך חיים מביא אותו ירושלמי ורמב\"ן ומסביר שכתר כהונה וכתר מלכות סותרים זה את זה."
       },
-      "source_license_url": "https://www.sefaria.org/Derekh_Chayyim_4.13.25",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Derech Chaim, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2005-2010",
       "source_version_url": "https://www.sefaria.org/Derekh_Chayyim_4.13.25",
       "shared_anchors": [
         "Deuteronomy 17:20",
@@ -1834,7 +1915,7 @@
       "sefaria_ref": "Peri Tzadik, Chanukah 1:2",
       "sefaria_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_1.2",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "...זרעם לקחו להם שם מלוכה. והרמב\"ן (פ' ויחי) כתב שמפני זה נענשו החשמונאים אף שהיו חסידי עליון ונעשה נס כזה על ידם ומ\"מ נענשו שלא נשתייר מזרעם כלל עד שאמרו (קידושין ע:) כל דאמר מבית חשמונאי מלכא קאתינא עבדא הוא דלא אשתייר מיניהו אלא ההוא רביתא כו' נפלה מאיגרא ומיתה ולא נשתייר מהם אף נקבות. וכתב שעונשם היה משום שעברו על מש\"נ לא יסור שבט מיהודה וגו' והם לקחו להם מלוכה ע\"ש. וזה לא מצינו להם רק אחר כמה דורות ובעת הנס היו רק כהנים ומתתיהו היה כה\"ג ויש להבין למה אמרו בגמ' הלשון וכשגברה בית מלכות חשמונאי. גם כל הענין יפלא שאף שמצינו בירבעם שהיה מלך אף שהיה משבט יוסף הלא היה עפ\"י נביא. אבל כאן הלא היה עפ\"י הסכמת כל ישראל ליתן להם כתר מלכות ואף לינאי מלכא אמרו רב לך כתר מלכות הנח כתר כהונה כו' (כמ\"ש קידושין סו.) והרי על המלכות הסכימו כל ישראל ואיך עברו על מש\"נ לא יסור שבט מיהודה וגו'. גם יש להבין למה יהיה עונש חמור כזה...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "בפרי צדיק מקשה אף הוא על דברי הרמב״ן בפרשת ויחי כיצד נענשו החשמונאים בחומרה כשנטלו מלכות בהסכמת כל ישראל.",
@@ -1849,8 +1930,8 @@
         },
         "blind_target_thesis_he": "פרי צדיק מצטט את הרמב\"ן והגמרא על עונש החשמונאים ותמה מדוע זכו לנס וקיבלו הסכמת ישראל."
       },
-      "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_1.2",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pri Tzaddik, Lublin, 1901",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_1.2",
       "guiding_question_he": "במה מקביל הפרי צדיק לתמיהת בעל השם משמואל על עונש החשמונאים למרות הסכמת ישראל?",
       "scope": "segment",
@@ -1905,6 +1986,27 @@
       "confidence": 0.83,
       "target_step_he": "הבחנה בין מלכות יהודה שבגלוי לכהונה שבחשאי ובחלוקת המידות",
       "target_summary_he": "הבחנה בין מלכות יהודה שבגלוי לכהונה שבחשאי ובחלוקת המידות"
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5680-03-s03-597",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 597,
+        "char_end": 601,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 11:15",
+      "target_maamar_id": "miketz-5680-03",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.11.15-18",
+      "target_excerpt_he": "ברמב\"ן פ' ויחי שהחשמונאים עברו על צוואת הזקן לא יסור שבט מיהודה והיו נוטלים מלכות לעצמם, וע\"כ הגיע להם עונש שעם כל גבורתם והצלחתם נפלו כולם בחרב אויביהם והגיע העונש לפי שאמרו ז\"ל כל מאן",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "הצגת דברי הרמב״ן בעונש בית חשמונאי ותמיהה על הסכמת החכמים",
+      "target_summary_he": "הצגת דברי הרמב״ן בעונש בית חשמונאי ותמיהה על הסכמת החכמים"
     },
     {
       "self_ref_id": "sref-miketz-5680-03-s04-346",

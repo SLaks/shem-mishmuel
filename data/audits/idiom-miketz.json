@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0.0",
+  "audits": [
+    {
+      "audit_id": "aud-cit-idiom-miketz-5673-04-s07-454",
+      "connection_class": "citation",
+      "target_object_id": "cit-idiom-miketz-5673-04-s07-454",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 4:23",
+        "candidate_sefaria_ref": "Bereishit Rabbah 71:5",
+        "input_payload_sha256": "cf3876541930b4bfc424744162f0ca6cce4798f2a2c46786d2140beeffbf5712"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.75
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-idiom-miketz-5679-01-s06-96",
+      "connection_class": "citation",
+      "target_object_id": "cit-idiom-miketz-5679-01-s06-96",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 10:6",
+        "candidate_sefaria_ref": "Bereishit Rabbah 71:5",
+        "input_payload_sha256": "8d48b00637b4129398fc298672e1c15844618825bcbc79fe02bb7678c5f8dc19"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.75
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-idiom-miketz-5679-01-s10-549",
+      "connection_class": "citation",
+      "target_object_id": "cit-idiom-miketz-5679-01-s10-549",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 10:10",
+        "candidate_sefaria_ref": "Bereishit Rabbah 71:5",
+        "input_payload_sha256": "4eeeba63709675f6764f42e11186d74ef88a7520d05fab910568787e5bbc26de"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.75
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-idiom-miketz-5679-01-s11-1251",
+      "connection_class": "citation",
+      "target_object_id": "cit-idiom-miketz-5679-01-s11-1251",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 10:11",
+        "candidate_sefaria_ref": "Bereishit Rabbah 71:5",
+        "input_payload_sha256": "1a3ff8d684bb6c8f85f58017e305090cef248e650162a33bb1e80b573f650bbb"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.75
+      },
+      "verdict": "accepted"
+    }
+  ]
+}

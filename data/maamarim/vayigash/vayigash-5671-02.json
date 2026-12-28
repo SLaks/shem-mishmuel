@@ -475,6 +475,7 @@
             "cit-cue-vayigash-5671-02-s01-342",
             "cit-cue-vayigash-5671-02-s01-343",
             "cit-mem-vayigash-5671-02-s01-02",
+            "cit-mem-vayigash-5671-02-s01-01",
             "cit-cue-vayigash-5671-02-s01-346"
           ]
         },
@@ -561,7 +562,7 @@
         "audit_id": "aud-cit-iv-vayigash-5671-02-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -578,10 +579,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_48.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_48.5",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-cue-vayigash-5671-02-s01-347",
@@ -591,7 +592,7 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-59f8eb68",
+      "angle_id": "ang-b1ce83a8",
       "angle_label_he": "תמיהת המדרש על כעס יוסף כלפי יהודה בעת פיוסו על בנימין",
       "apparatus_tier": "remez"
     },
@@ -624,7 +625,7 @@
         "audit_id": "aud-cit-cue-vayigash-5671-02-s01-347",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -679,10 +680,10 @@
           "source_provider": "sefaria"
         }
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_93.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.2",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "quote_spans": [
         [
           65,
@@ -755,12 +756,12 @@
         "audit_id": "aud-cit-iv-vayigash-5671-02-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.709,
+          "composite_score": 0.6189,
           "weakest_dimension": "relevance",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.565,
-            "relevance": 0.5287,
+            "relevance": 0.3331,
             "topic_alignment": 0.6807,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -768,19 +769,21 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
           "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_45.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_45.1",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-cue-vayigash-5671-02-s01-338",
-          "sefaria_ref": "Yalkut Shimoni on Torah 151:1",
-          "display_he": "ילקוט שמעוני על התורה קנ״א:א׳",
+          "sefaria_ref": "Midrash Sekhel Tov, Bereshit 44:34:1",
+          "display_he": "מדרש שכל טוב, בראשית מ״ד:ל״ד:א׳",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
@@ -832,10 +835,10 @@
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "ילקוט שמעוני על התורה קנ״א:א׳",
-      "sefaria_ref": "Yalkut Shimoni on Torah 151:1",
-      "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_151.1",
-      "canonical_excerpt_he": "...מְבַקֵּשׁ. (בראשית מד כ) וַנֹּאמֶר אֶל אֲדֹנִי וְגוֹ'. אֶפְשָׁר אָדָם כִּיהוּדָה מְדַבֵּר דָּבָר שֶׁאֵינוֹ בָּרוּר לוֹ וְאָחִיו מֵת אֶלָּא כָּךְ אָמַר יְהוּדָה, אִם אֲנִי אוֹמֵר לוֹ שֶׁהוּא חַי הוּא אוֹמֵר לִי הֲבִיאֵהוּ אֵלַי כְּדֶרֶךְ שֶׁאָמַר עַל בִּנְיָמִין, לְפִיכָךְ אָמַר וְאָחִיו מֵת. אָמַר רַבִּי חִיָּא בַּר אַבָּא, כָּל הַדְּבָרִים שֶׁאַתָּה קוֹרֵא מְדַבֵּר יְהוּדָה לְיוֹסֵף עַד (בראשית מה, א) \"וְלֹא יָכֹל לְהִתְאַפֵּק\". הָיָה בָּהֶן פִּיּוּס לְיוֹסֵף, פִּיּוּס לְבִנְיָמִין, פִּיּוּס לְאֶחָיו. פִּיּוּס לְיוֹסֵף, רְאוּ הֵיאַךְ נָתַן נַפְשׁוֹ עַל בָּנֶיהָ שֶׁל...",
+      "display_ref_he": "מדרש שכל טוב, בראשית מ״ד:ל״ד:א׳",
+      "sefaria_ref": "Midrash Sekhel Tov, Bereshit 44:34:1",
+      "sefaria_url": "https://www.sefaria.org/Midrash_Sekhel_Tov,_Bereshit_44.34.1",
+      "canonical_excerpt_he": "...את אבי ח\"ו שמא יאבד עצמו מדעת על צערו, ונמצא שאנו מונעין ממנו שלא לכבדו, ולא לסופדו, ולא לחלוץ, ולא לקרוע עליו, לכך הוא אומר שאולה, שכל המאבד עצמו לדעת יורד לגיהנם, כל כך היה סודר את דבריו, כדי להודיע אהבתו שעל בנימין ויראתו את השבועה אשר נשבע לאביו, וחיבת אבא על בניו מרחל, דא\"ר חייא רבא כל הדברים שאתה קורא שדיבר יהודה ליוסף בפני אחיו עד שאתה מגיע ולא יכול יוסף להתאפק, לא היו בהן אלא פיוס, פיוס ליוסף לומר היאך נותן אבא נפשו על בניו של רחל, פיוס לאחיו, לומר היאך נותן אני נפשי על אחי, פיוס לבנימין, לומר ראה כשם שאני נותן נפשי על אחיך כך אני נותן נפשי עליך:",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -850,13 +853,13 @@
         "audit_id": "aud-cit-cue-vayigash-5671-02-s01-338",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8545,
+          "composite_score": 0.8973,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7486,
-            "relevance": 0.9,
-            "topic_alignment": 0.8239,
+            "lexical_fidelity": 0.8305,
+            "relevance": 0.9234,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -877,16 +880,10 @@
         }
       ],
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_151.1",
+      "source_license_url": "https://www.sefaria.org/Midrash_Sekhel_Tov,_Bereshit_44.34.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_151.1",
-      "quote_spans": [
-        [
-          334,
-          467
-        ]
-      ],
-      "angle_id": "ang-eae10df8",
+      "source_version_url": "https://www.sefaria.org/Midrash_Sekhel_Tov,_Bereshit_44.34.1",
+      "angle_id": "ang-5c0b6789",
       "angle_label_he": "בירור כעס יוסף ורצונו להמתין בהכנעת השבטים להשלמת תיקון",
       "expounding_sources": [
         {
@@ -901,7 +898,17 @@
         }
       ],
       "apparatus_tier": "makor",
-      "ellipsis_tail_he": "פִּיּוּס לְבִנְיָמִין, פִּיּוּס לְאֶחָיו. פִּיּוּס לְיוֹסֵף, רְאוּ הֵיאַךְ נָתַן נַפְשׁוֹ עַל בָּנֶיהָ שֶׁל"
+      "ellipsis_tail_he": "לומר היאך נותן אבא נפשו על בניו של רחל, פיוס לאחיו, לומר היאך נותן אני נפשי על אחי, פיוס לבנימין, לומר ראה כשם שאני",
+      "quote_spans": [
+        [
+          295,
+          373
+        ],
+        [
+          396,
+          406
+        ]
+      ]
     },
     {
       "citation_id": "cit-cue-vayigash-5671-02-s01-344",
@@ -932,7 +939,7 @@
         "audit_id": "aud-cit-cue-vayigash-5671-02-s01-344",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9361,
+          "composite_score": 0.936,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -949,10 +956,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_84.11",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.11",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "extra_anchors": [
         {
           "char_start": 1509,
@@ -972,7 +979,9 @@
           309
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-b157e0dd",
+      "angle_label_he": "בירור כעס יוסף ורצונו להמתין בהכנעת השבטים להשלמת תיקון"
     },
     {
       "citation_id": "cit-cue-vayigash-5671-02-s01-340",
@@ -1003,13 +1012,13 @@
         "audit_id": "aud-cit-cue-vayigash-5671-02-s01-340",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6,
+          "composite_score": 0.6004,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3789,
-            "relevance": 0.6152,
-            "topic_alignment": 0.3084,
+            "relevance": 0.6067,
+            "topic_alignment": 0.3124,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1020,11 +1029,11 @@
           "recommended_action": "blind_review_topic_alignment"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ramban_on_Exodus_2.23.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Exodus_2.23.1",
-      "angle_id": "ang-3be4fb21",
+      "source_license": "CC0",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/",
+      "angle_id": "ang-90db82e2",
       "angle_label_he": "בירור כעס יוסף ורצונו להמתין בהכנעת השבטים להשלמת תיקון",
       "apparatus_tier": "remez"
     },
@@ -1164,7 +1173,7 @@
         "audit_id": "aud-cit-mem-vayigash-5671-02-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8073,
+          "composite_score": 0.8071,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1181,13 +1190,87 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_37.36",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_37.36",
-      "angle_id": "ang-d32376bc",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-8a473e56",
       "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון",
       "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-mem-vayigash-5671-02-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 1575,
+        "char_end": 1589,
+        "exact_text": "הארבע מאות שנה"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ט״ו:י״ג",
+      "sefaria_ref": "Genesis 15:13",
+      "sefaria_url": "https://www.sefaria.org/Genesis_15.13",
+      "canonical_excerpt_he": "וַיֹּ֣אמֶר לְאַבְרָ֗ם יָדֹ֨עַ תֵּדַ֜ע כִּי־גֵ֣ר ׀ יִהְיֶ֣ה זַרְעֲךָ֗ בְּאֶ֙רֶץ֙ לֹ֣א לָהֶ֔ם וַעֲבָד֖וּם וְעִנּ֣וּ אֹתָ֑ם אַרְבַּ֥ע מֵא֖וֹת שָׁנָֽה׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayigash-5671-02-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7571,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.825,
+            "relevance": 0.55,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 1981,
+          "char_end": 1995,
+          "exact_text": "הארבע מאות שנה",
+          "quote_spans": [
+            [
+              121,
+              146
+            ]
+          ]
+        }
+      ],
+      "quote_spans": [
+        [
+          121,
+          146
+        ]
+      ],
+      "apparatus_tier": "makor",
+      "angle_id": "ang-72d85a7c",
+      "angle_label_he": "טעם נוסף לירידת יעקב לקיום גזירת בארץ לא להם"
     },
     {
       "citation_id": "cit-cue-vayigash-5671-02-s01-346",
@@ -1256,7 +1339,7 @@
       "sefaria_ref": "Sefat Emet, Genesis, Vayigash 9:4",
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_9.4",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "ועיקר הפי' ויגש אליו ליוסף כי באמת אז סרה קנאת השבטים על יוסף. וידע יהודה כי כבר תיקנו החטא של מכירת יוסף. ולכן יש לומר שאמר ואחיו מת. שעל ידי שידע שכבר נתקן החטא. א\"כ אם עודנו בחיים. הי' מתגלה להם. וראי' שמיד כתיב ולא יכול יוסף להתאפק כו': במדרש אנכי ארד עמך כו' על מנת ויוסף ישית כו'. עפ\"י דברי אדוני מו\"ז ז\"ל על המדרש ראוי הי' יעקב לירד בשלשלאות של ברזל כו'. ופי' כי הי' צריך לירד כמה ירידות ממדריגה שלו עד שירד למצרים. ולחביבות אבינו יעקב עשה הבורא ית' שיוכל לירד בלי השתנות. וז\"ש אנכי ארד שלא יצטרך ליפול ממדריגתו וגם כמו שיורד למצרים הוא מרכבה אליו ית' ואנכי ארד כו' גם עלה. כביכול עלי' הכתיב לעצמו. כשיש עלי' ליעקב ולזרעו אחריו. והכנה זו עשה יוסף שיוכל להיות ירידת כל המרכבה לשם. ואות זה נתן הבורא ית' בכל איש ישראל. לכן נקרא אות. אלה המצות שיש להם כח להאיר גם בתוך החושך. והוא אות. כי במקום הנגלה א\"צ אות. וז\"ש...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "שפת אמת מבאר שבניגשת יהודה נתקן החטא ולכן לא יכול יוסף להתאפק.",
@@ -1272,8 +1355,8 @@
         "blind_target_thesis_he": "שפת אמת מבאר שבניגשת יהודה נתקן החטא ולכן לא יכול יוסף להתאפק."
       },
       "guiding_question_he": "כיצד מתיישבת דעת השפת אמת שתיקון המכירה כבר הושלם מול הסבר השם משמואל שיוסף כעס על הפסקת ההכנעה?",
-      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_9.4",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_9.4",
       "scope": "segment",
       "rhetorical_stance": "complementary_elaboration",
@@ -1342,7 +1425,7 @@
       "sefaria_ref": "Shem MiShmuel, Vayigash 3:2",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayigash_3.2",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "...עמוקים עצה בלב איש דא יהודה וכו' ואיש תבונות ידלנה זה יוסף, ונראה לפרש דמר אמר חדא ומר אמר חדא ולא פליגי ושניהם צודקים, דהנה במדרש לעיל מיני' כי הנה המלכים נועדו עברו יחדיו כי הנה המלכים זה יהודה ויוסף, ויש לדקדק שמשמע שבשביל שהי' מלכים הי' ההגשה, והלא אף בלתי היותם מלכים נמי, ובמדרש הנה ימים באים נאום ה' ונגש חורש בקוצר חורש זה יהודה [ובילקוט מסיים בה שנאמר ארכיב אפרים יחרוש יהודה], בקוצר זה יוסף והנה אנחנו מאלמים אלומים, ויש להבין הענין מהו שזה נקרא חורש וזה קוצר, וכ\"ק אבי אדומו\"ר זצל\"ה הגיד עפ\"י מאמר הש\"ס מ\"ק מה דרכו של חורש לרפויי ארעא שלעומתו בנפש האדם לרפות ולרכך את קשיות לבו והוא כענין שאמר הכתוב והסירותי את לב האבן מבשרכם ונתתי לכם לב בשר, וכמו שריפוי הארץ הוא צורך שתוכל לקבל לתוכה את גרעוני הזריעה, כן בנפש ריפוי וריכוך קשיות הלב הוא צורך לקבלת הארה אלקית והוא...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמר אחר בפרשה מבאר השם משמואל את מדרש המלכים על דרך החורש המרכך את קשיות הלב לפני פעולת הקוצר.",
@@ -1357,8 +1440,8 @@
         },
         "blind_target_thesis_he": "מאמר נוסף בשם משמואל תמה מדוע במדרש המלכים תלויים דברי ההגשה דווקא בהיותם מלכים."
       },
-      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_3.2",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_3.2",
       "shared_anchors": [
         "Yalkut Shimoni on Torah 150:2"
@@ -1391,7 +1474,7 @@
       "sefaria_ref": "Shenei Luchot HaBerit, Torah Shebikhtav, Vayeshev, Miketz, Vayigash, Torah Ohr 112",
       "sefaria_url": "https://www.sefaria.org/Shenei_Luchot_HaBerit,_Torah_Shebikhtav,_Vayeshev,_Miketz,_Vayigash,_Torah_Ohr_112",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "נחזור לענין, השבטים שהיו מתחלה חושדין את יוסף שהוא מבקש כתר מלוכה, ודבר זה רמוז בבראשית רבה פרשת ויגש (צג, ב) זה לשונו, כי הנה המלכים נועדו עברו יחדיו (תהלים מח, ה-ז). כי הנה המלכים, זה יהודה ויוסף. עברו יחדיו, זה נתמלא עברה על זה, וזה נתמלא עברה על זה. המה ראו כן תמהו, ויתמהו האנשים איש על רעהו (בראשית מג, לג). נבהלו נחפזו, ולא יכלו אחיו לענות וגו' (שם מה, ג). רעדה אחזתם שם, אלו השבטים. אמרו, מלכים מדיינים אלו עם אלו מה איכפת לנו, יאי למלך מדיין עם מלך, עד כאן לשונו:",
       "relationship_type": "lineage_root",
       "footnote_he": "השל״ה הקדוש תולה את דרשת המלכים המדיינים זה עם זה בחשד הראשוני של השבטים שיוסף ביקש כתר מלוכה.",
@@ -1406,8 +1489,8 @@
         },
         "blind_target_thesis_he": "השלה מביא את המדרש על כעס המלכים יהודה ויוסף בהקשר חשד השבטים שיוסף מבקש מלוכה."
       },
-      "source_license_url": "https://www.sefaria.org/Shenei_Luchot_HaBerit,_Torah_Shebikhtav,_Vayeshev,_Miketz,_Vayigash,_Torah_Ohr_112",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Shenei Luchot HaBrit, based on Amsterdam, 1698 ed. Part III",
       "source_version_url": "https://www.sefaria.org/Shenei_Luchot_HaBerit,_Torah_Shebikhtav,_Vayeshev,_Miketz,_Vayigash,_Torah_Ohr_112",
       "one_line_note_he": "השל״ה הקדוש תולה את דרשת המלכים המדיינים זה עם זה בחשד הראשוני של השבטים שיוסף ביקש כתר מלוכה",
       "scope": "segment",
@@ -1431,12 +1514,12 @@
         "reliability": "primary",
         "court_id": "lublin_kozhnitz"
       },
-      "display_ref_he": "פרי צדיק, בראשית, ויגש אות י״ג",
+      "display_ref_he": "פרי צדיק, בראשית, ויגש י״ג:א׳",
       "sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
       "sefaria_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
       "target_excerpt_he": "וירא יוסף את אחיו ויכירם ויתנכר אליהם, יש לומר שמפני שעלה על דעתו פן יכירוהו אחיו שהיו קדושי עליון על ידי הזיו מאור פניו שלו, ועל זה התגבר שהטמין והסתיר את המאור פנים שלו בקרבו שלא יכירוהו.",
       "relationship_type": "parallel_synthesis",
       "rhetorical_stance": "complementary_elaboration",
@@ -1459,7 +1542,9 @@
       "blueprint_step_ids": [
         "p1-m1"
       ],
-      "sugya_dossier_id": "dos-1a5f92dbd9"
+      "sugya_dossier_id": "dos-1a5f92dbd9",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1"
     },
     {
       "parallel_id": "par-pp-vayigash-5671-02-s01-besht-ur-source-karvah",
@@ -1478,8 +1563,8 @@
       "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
       "sefaria_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "target_excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית צריך לגאול את נפשו בפרטות.",
       "relationship_type": "lineage_root",
       "rhetorical_stance": "oral_ur_source",
@@ -1506,7 +1591,9 @@
       "blueprint_step_ids": [
         "p1-m1"
       ],
-      "sugya_dossier_id": "dos-1a5f92dbd9"
+      "sugya_dossier_id": "dos-1a5f92dbd9",
+      "source_version_title": "Eichen edition. Jerusalem, 2011",
+      "source_version_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4"
     }
   ],
   "theme_memberships": [],

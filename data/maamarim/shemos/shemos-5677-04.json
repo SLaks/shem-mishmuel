@@ -1,0 +1,544 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "shemos-5677-04",
+  "volume_id": "shemos",
+  "section_id": "shemos",
+  "sequence_in_year": 4,
+  "year": {
+    "hebrew": "תרע\"ז",
+    "numeric": 5677,
+    "historical_era": "wwi_refugee_lodz",
+    "era_label_he": "שנות המלחמה והגלות ללודז׳ (תרע\"ה–תרע\"ח)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_shemos",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תרע\"ז"
+  },
+  "title": {
+    "header_he": "טעם תלישת משה מבית אביו וייחוד עדות נבואתו",
+    "subtitle_he": "מדוע לא הספיקה עדות אהרן הנביא על משה",
+    "dibur_hamatchil_he": "במדרש כ' ה' בן שתים עשרה שנה נתלש משה מבית"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Shemot 8:24",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot.8.24",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Shemot 8",
+    "maamar_index_in_chapter": 4,
+    "chapter_maamar_count": 5
+  },
+  "mavo": {
+    "summary_he": "המאמר דן במדרש מדוע נתלש משה מבית אביו והרי בא עם אהרן ומבאר ייחוד נבואתו של משה.",
+    "opening_anchor": {
+      "display_ref_he": "שמות רבה ה׳:ב׳",
+      "sefaria_ref": "Shemot Rabbah 5:2",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_5.2",
+      "focus_quote_he": "מסרם לו לפי שיוסף מסרה ללוי ולוי לקהת וקהת לעמרם, ולכך נתלש מבית אביו וכשהלך והגיד לישראל"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "מדוע הוצרך משה להיתלש מבית אביו מחשש חשד והלא בא בצירוף אהרן הנביא?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          1
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "נביא מעיד רק על מי שהשיג מדרגתו במראה הנבואה ואין נביא יכול להשיג שורש נבואת משה.",
+      "intellectual_roots": [
+        "תורת סוכטשוב",
+        "מדרש שמות רבה"
+      ]
+    },
+    "avodah_takeaway_he": "להכיר במדרגה הנשגבה של נבואת משה רבינו שאין לה השגה ודוגמה בשאר הנביאים."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Shemot 8:24",
+      "discourse_role": "tirutz",
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "source_raw": "במדרש כ' ה' בן שתים עשרה שנה נתלש משה מבית אביו, למה כן שאלו גדל בבית אביו ובא ואמר להן לישראל המעשים לא הי' מאמינים בו שהי' אומרים אביו מסרם לו לפי שיוסף מסרה ללוי ולוי לקהת וקהת לעמרם, ולכך נתלש מבית אביו וכשהלך והגיד לישראל כל הדברים האלה לפיכך האמינו בו שנא' ויאמן העם, ויש לדקדק התינח אם בא לבדו מארץ מדין אבל מאחר שבא בצירוף אהרן שגדל בבית אביו עדיין לא יצאנו מידי החשד שמא עמרם מסר לאהרן ואהרן מסר לו, אך בזה יש לומר שעל אהרן לא הי' אפשר להיות חשד כי הי' נאמן לנביא מאז ואין לחשוד אותו שעשה קנוניא עם משה. אך לפי\"ז יש להבין הלא אמרו ז\"ל נביא מאן קא מסהיד עלי' נביא חברי', וא\"כ למה הי' נצרך להתלש מבית אביו כלל אותן השנים, הלא אהרן שהי' נאמן לנביא הי' לו להעיד על משה, ויש לומר דהא דנביא מסהיד על נביא חברי', היינו שראה במראה הנבואה נביאתו של זה ואיך קיבל זה את נביאתו, אך משה שהי' נביאתו למעלה מכל הנביאים ומובן שאין שום נביא יכול לראות, איך, ומה ומאין קיבל משה נביאתו, ע\"כ לא הי' יכול שם נביא להעיד עליו:",
+      "source_nikud": "בַּמִּדְרָשׁ כ' ה' בֶּן שְׁתֵּים עֶשְׂרֵה שָׁנָה נִתְלַשׁ משֶׁה מִבֵּית אָבִיו, לָמָּה כֵּן שֶׁאִלּוּ גָּדַל בְּבֵית אָבִיו וּבָא וְאָמַר לָהֶן לְיִשְׂרָאֵל הַמַּעֲשִׂים לֹא הָיָ' מַאֲמִינִים בּוֹ שֶׁהָיָ' אוֹמְרִים אָבִיו מְסָרָם לוֹ לְפִי שֶׁיּוֹסֵף מְסָרָהּ לְלֵוִי וְלֵוִי לִקְהָת וּקְהָת לְעַמְרָם, וּלְכָךְ נִתְלַשׁ מִבֵּית אָבִיו וּכְשֶׁהָלַךְ וְהִגִּיד לְיִשְׂרָאֵל כָּל הַדְּבָרִים הָאֵלֶּה לְפִיכָךְ הֶאֱמִינוּ בּוֹ שנא' וַיַּאֲמֵן הָעָם, וְיֵשׁ לְדַקְדֵּק הַתֵּינַח אִם בָּא לְבַדּוֹ מֵאֶרֶץ מִדְיָן אֲבָל מֵאַחַר שֶׁבָּא בְּצֵירוּף אַהֲרֹן שֶׁגָּדַל בְּבֵית אָבִיו עֲדַיִין לֹא יָצָאנוּ מִידֵי הַחֲשָׁד שֶׁמָּא עַמְרָם מָסַר לְאַהֲרֹן וְאַהֲרֹן מָסַר לוֹ, אַךְ בָּזֶה יֵשׁ לוֹמַר שֶׁעַל אַהֲרֹן לֹא הָיָ' אֶפְשָׁר לִהְיוֹת חֲשָׁד כִּי הָיָ' נֶאֱמָן לַנָּבִיא מֵאָז וְאֵין לַחֲשׁוֹד אוֹתוֹ שֶׁעָשָׂה קְנוּנְיָא עִם משֶׁה. אַךְ לפי\"ז יֵשׁ לְהָבִין הֲלֹא אָמְרוּ ז\"ל נָבִיא מַאן קָא מַסְהִיד עָלֶי' נָבִיא חַבְרֵי', וא\"כ לָמָּה הָיָ' נִצְרָךְ לְהִתָּלֵשׁ מִבֵּית אָבִיו כְּלָל אוֹתָן הַשָּׁנִים, הֲלֹא אַהֲרֹן שֶׁהָיָ' נֶאֱמָן לַנָּבִיא הָיָ' לוֹ לְהָעִיד עַל משֶׁה, וְיֵשׁ לוֹמַר דְּהָא דְּנָבִיא מַסְהִיד עַל נָבִיא חַבְרֵי', הַיְינוּ שֶׁרָאָה בְּמַרְאֵה הַנְּבוּאָה נְבִיאָתוֹ שֶׁל זֶה וְאֵיךְ קִיבֵּל זֶה אֶת נְבִיאָתוֹ, אַךְ משֶׁה שֶׁהָיָ' נְבִיאָתוֹ לְמַעְלָה מִכָּל הַנְּבִיאִים וּמוּבָן שֶׁאֵין שׁוּם נָבִיא יָכוֹל לִרְאוֹת, אֵיךְ, וּמַה וּמֵאַיִן קִיבֵּל משֶׁה נְבִיאָתוֹ, ע\"כ לֹא הָיָ' יָכוֹל שָׁם נָבִיא לְהָעִיד עָלָיו:",
+      "rashei_tevos": [
+        {
+          "char_start": 258,
+          "char_end": 262,
+          "abbr": "שנא'",
+          "expanded_he": "שנאמר"
+        },
+        {
+          "char_start": 516,
+          "char_end": 521,
+          "abbr": "לפי\"ז",
+          "expanded_he": "לפי זה"
+        },
+        {
+          "char_start": 540,
+          "char_end": 543,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 579,
+          "char_end": 583,
+          "abbr": "וא\"כ",
+          "expanded_he": "ואם כן"
+        },
+        {
+          "char_start": 877,
+          "char_end": 880,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        }
+      ],
+      "step_he": "דיוק במדרש תלישת משה וביאור ייחוד מדרגת נבואתו",
+      "glosses_he": [
+        {
+          "char_start": 498,
+          "char_end": 504,
+          "phrase_he": "קנוניא",
+          "gloss_he": "הסכם סתר ותחבולה משותפת לשם הטעיה"
+        },
+        {
+          "char_start": 553,
+          "char_end": 561,
+          "phrase_he": "קא מסהיד",
+          "gloss_he": "מעיד בארמית כלומר מאמת את אמיתות נבואתו"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "במדרש כ' ה' בן שתים עשרה שנה נתלש משה מבית אביו,",
+          "boundary_hash": "8ea9fc84072c",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              50
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.1453,
+            "kushya": 0.6536,
+            "mashal": 0.0396,
+            "yesod": 0.0516,
+            "tirutz": 0.0908,
+            "avodah": 0.0191
+          },
+          "linked_parallel_ids": [
+            "par-pp-shemos-5677-04-s01-ohr-hachaim-miketz-40"
+          ],
+          "linked_citation_ids": [
+            "cit-shemos-5677-04-01",
+            "cit-mem-shemos-5677-04-s01-01"
+          ]
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "tirutz",
+          "summary_he": "ויש לדקדק התינח אם בא לבדו מארץ מדין אבל מאחר שבא בצירוף אהרן שגדל",
+          "boundary_hash": "b59b881420fd",
+          "phrase_span": {
+            "word_range": [
+              55,
+              73
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              50,
+              116
+            ],
+            "checksum_3cons": "האמ"
+          },
+          "role_marginals": {
+            "opening": 0.0024,
+            "kushya": 0.445,
+            "mashal": 0.0327,
+            "yesod": 0.1176,
+            "tirutz": 0.3977,
+            "avodah": 0.0046
+          },
+          "hinge_span": {
+            "word_range": [
+              55,
+              57
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-shemos-5677-04-02"
+          ]
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "tirutz",
+          "summary_he": "למה הי' נצרך להתלש מבית אביו כלל אותן השנים,",
+          "boundary_hash": "5ecd5301aeff",
+          "phrase_span": {
+            "word_range": [
+              121,
+              130
+            ],
+            "checksum_3cons": "למה"
+          },
+          "extent_span": {
+            "word_range": [
+              116,
+              187
+            ],
+            "checksum_3cons": "מסה"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.3606,
+            "mashal": 0.0175,
+            "yesod": 0.0264,
+            "tirutz": 0.5444,
+            "avodah": 0.0493
+          },
+          "hinge_span": {
+            "word_range": [
+              121,
+              122
+            ],
+            "checksum_3cons": "למה"
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 9,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 47,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 125,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 236,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-shemos-5677-04-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 9,
+        "char_end": 47,
+        "exact_text": "ה' בן שתים עשרה שנה נתלש משה מבית אביו"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "שמות רבה ה׳:ב׳",
+      "sefaria_ref": "Shemot Rabbah 5:2",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_5.2",
+      "canonical_excerpt_he": "אָמַר רַבִּי חָמָא בֶּן שְׁתֵּים עֶשְׂרֵה שָׁנָה נִתְלַשׁ משֶׁה רַבֵּינוּ מִבֵּית אָבִיו, לָמָּה כֵן, שֶׁאִלּוּ גָּדַל בְּבֵית אָבִיו וּבָא וְאָמַר לָהֶן לְיִשְׂרָאֵל הַמַּעֲשִׂים לֹא הָיוּ מַאֲמִינִים בּוֹ, שֶׁהָיוּ אוֹמְרִים אָבִיו מְסָרָהּ לוֹ, לְפִי שֶׁיּוֹסֵף מְסָרָהּ לְלֵוִי וְלֵוִי לִקְהָת וּקְהָת לְעַמְרָם. וּלְכָךְ נִתְלַשׁ מִבֵּית אָבִיו",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "לוֹ, לְפִי שֶׁיּוֹסֵף מְסָרָהּ",
+        "diyuk_span": [
+          243,
+          273
+        ]
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-shemos-5677-04-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8973,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.8187,
+            "relevance": 0.9281,
+            "topic_alignment": 0.9563,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "apparatus_tier": "makor",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "extra_anchors": [
+        {
+          "char_start": 125,
+          "char_end": 236,
+          "exact_text": "אומרים אביו מסרם לו לפי שיוסף מסרה ללוי ולוי לקהת וקהת לעמרם, ולכך נתלש מבית אביו וכשהלך והגיד לישראל כל הדברים",
+          "quote_spans": [
+            [
+              217,
+              349
+            ]
+          ]
+        }
+      ],
+      "chain_children": [
+        {
+          "citation_id": "cit-mem-shemos-5677-04-s01-01",
+          "sefaria_ref": "Genesis 37:2",
+          "display_he": "בראשית ל״ז:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          19,
+          88
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-mem-shemos-5677-04-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 12,
+        "char_end": 28,
+        "exact_text": "בן שתים עשרה שנה"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ז:ב׳",
+      "sefaria_ref": "Genesis 37:2",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.2",
+      "canonical_excerpt_he": "אֵ֣לֶּה ׀ תֹּלְד֣וֹת יַעֲקֹ֗ב יוֹסֵ֞ף בֶּן־שְׁבַֽע־עֶשְׂרֵ֤ה שָׁנָה֙ הָיָ֨ה רֹעֶ֤ה אֶת־אֶחָיו֙ בַּצֹּ֔אן וְה֣וּא נַ֗עַר אֶת־בְּנֵ֥י בִלְהָ֛ה וְאֶת־בְּנֵ֥י זִלְפָּ֖ה נְשֵׁ֣י אָבִ֑יו וַיָּבֵ֥א יוֹסֵ֛ף אֶת־דִּבָּתָ֥ם רָעָ֖ה אֶל־אֲבִיהֶֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-shemos-5677-04-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.843,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7275,
+            "relevance": 0.8916,
+            "topic_alignment": 0.8075,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "apparatus_tier": "makor",
+      "cited_via": [
+        {
+          "citation_id": "cit-shemos-5677-04-01",
+          "sefaria_ref": "Shemot Rabbah 5:2",
+          "display_he": "שמות רבה ה׳:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_url": "https://www.sefaria.org/Genesis_37.2",
+      "quote_spans": [
+        [
+          38,
+          68
+        ]
+      ],
+      "angle_id": "ang-005b9f38",
+      "angle_label_he": "דיוק במדרש תלישת משה וביאור ייחוד מדרגת נבואתו"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-pp-shemos-5677-04-s01-ohr-hachaim-miketz-40",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "במדרש כ' ה' בן שתים",
+      "target_work": {
+        "sefer_he": "אור החיים",
+        "author_he": "רבי חיים בן עטר",
+        "intellectual_stream": "parshanut_aggadah",
+        "stream_label_he": "פרשנות ואגדה",
+        "reliability": "primary"
+      },
+      "display_ref_he": "אור החיים על בראשית מ׳:י״ד",
+      "sefaria_ref": "Or HaChaim on Genesis 40:14:1",
+      "sefaria_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis.40.14.1",
+      "source_provider": "sefaria",
+      "source_license": "CC0",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "וטעם שנענש יוסף שנתוספו לו שתי שנים, כי טעה בחושבו כי מרצונו ובחירתו של שר המשקים תהיה פקידת יוסף, ולא כן הוא, שאמת כי ה׳ יעשה הדבר על ידו ממילא אבל לא לדעתו ורצונו.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "silent_verbal_source",
+      "stratum": "rishonim_supercommentaries",
+      "scope": "source",
+      "footnote_he": "מקור מילולי שקט ביסוד הפרשייה: אור החיים הקדוש מחלק בין השתדלות שבה האדם תולה את הישועה ברצונו ובחירתו של השליח לבין ידיעה שהגאולה תופיע ממילא מאת ה׳.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-shemos-5677-04-s01-ohr-hachaim-miketz-40",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים."
+      },
+      "guiding_question_he": "מהו החילוק הדק של אור החיים בין ראיית שר המשקים כסיבה ממילא לבין תליית הישועה ברצונו?",
+      "one_line_note_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים.",
+      "canonical_source_ref": "Shemot Rabbah 5:2",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/"
+    },
+    {
+      "parallel_id": "par-shemos-5677-04-02",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "פקידה והתבוננות באותות משה",
+      "target_work": {
+        "sefer_he": "גבורות ה'",
+        "author_he": "מהר\"ל מפראג",
+        "intellectual_stream": "maharal",
+        "stream_label_he": "תורת המהר\"ל מפראג",
+        "reliability": "primary"
+      },
+      "display_ref_he": "גבורות ה' כ״ו:ח׳",
+      "sefaria_ref": "Gevurot Hashem 26:8",
+      "sefaria_url": "https://www.sefaria.org/Gevurot_Hashem_26.8",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "ומקשין על זה, מה ראיה במלת פקידה שמורה שהוא גואל אמת, והרי אפשר ששמע קבלה זאת. יש לתרץ, כי ירא היה משה רבינו עליו השלום שלא ישמעו בקולו, כלומר שלא יתנו לב להתבונן בדברי משה אם אמת דבריו אם לאו, כי יחשבו אותו לשקר, ולא ישמעו לו כלל. ועל זה השיב הקב\"ה, כי יאמר לשון \"פקד פקדתי\", ודבר זה מקובל להם, ולכל הפחות יגרום לשון זה שיתנו לב להתבונן על דברי משה, ואז יתאמת להם דברי משה באותות אשר יעשה (שמות ד, ל). ואין לומר שלא יגרום לגמרי שישימו לב על זה, דודאי להא מלתא אהני סברא זאת, שמשה רבינו עליו השלום לא היה במצרים, כי בן (-שלשה-) [שנים] עשר נתלש מבית אביו (שמו\"ר ה, ב), וברח ממצרים, ואם כן ממי קבל. ואף שודאי אפשר לומר שמא שמע קודם שברח, או אדם בא אצלו ומסר לו, סוף סוף כיון שהיה דבר חדוש, יתנו לב להתבונן בדברי משה, ויהיה נודע להם דברי משה באותות ובמופתים אשר עשה להם.",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "בגבורות ה׳ מבואר שלשון פקידה עם העובדה שמשה נתלש מבית אביו בגיל שתים עשרה גרמו לישראל לשים לב ולהתבונן בדבריו עד שיתאמתו באותות.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-shemos-5677-04-02",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "מהרל מבאר שסימן הפקידה ותלישת משה נועדו לעורר הקשבה ובדיקת דבריו קודם אימות האותות."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Gevurot Hashem, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2015-2020",
+      "source_version_url": "https://www.sefaria.org/Gevurot_Hashem_26.8",
+      "shared_anchors": [
+        "Shemot Rabbah 5:2"
+      ],
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "guiding_question_he": "כיצד מסביר המהר״ל את תפקיד תלישת משה מבית אביו בשכנוע ישראל להתבונן בדבריו ובאותותיו?",
+      "canonical_source_ref": "Shemot Rabbah 5:2",
+      "blueprint_step_ids": [
+        "p1-m2"
+      ]
+    }
+  ],
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-shemos-5677-04-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "במדרש כ' ה' בן שתים",
+      "title_he": "דיוק במדרש תלישת משה וביאור ייחוד מדרגת נבואתו",
+      "synthesis_he": "אור החיים על בראשית מ׳:י״ד: מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים. · גבורות ה' כ״ו:ח׳: בגבורות ה׳ מבואר שלשון פקידה עם העובדה שמשה נתלש מבית אביו בגיל שתים עשרה גרמו לישראל לשים לב",
+      "steps": [
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "silent_verbal_source",
+          "display_ref_he": "אור החיים על בראשית מ׳:י״ד",
+          "sefaria_ref": "Or HaChaim on Genesis 40:14:1",
+          "source_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis.40.14.1",
+          "excerpt_he": "וטעם שנענש יוסף שנתוספו לו שתי שנים, כי טעה בחושבו כי מרצונו ובחירתו של שר המשקים תהיה פקידת יוסף, ולא כן הוא, שאמת כי ה׳ יעשה הדבר על ידו ממילא אבל לא",
+          "note_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים."
+        },
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "גבורות ה' כ״ו:ח׳",
+          "sefaria_ref": "Gevurot Hashem 26:8",
+          "source_url": "https://www.sefaria.org/Gevurot_Hashem_26.8",
+          "excerpt_he": "ומקשין על זה, מה ראיה במלת פקידה שמורה שהוא גואל אמת, והרי אפשר ששמע קבלה זאת. יש לתרץ, כי ירא היה משה רבינו עליו השלום שלא ישמעו בקולו, כלומר שלא יתנו לב",
+          "note_he": "בגבורות ה׳ מבואר שלשון פקידה עם העובדה שמשה נתלש מבית אביו בגיל שתים עשרה גרמו לישראל לשים לב ולהתבונן בדבריו עד שיתאמתו באותות."
+        }
+      ]
+    }
+  ]
+}

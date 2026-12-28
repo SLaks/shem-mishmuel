@@ -736,7 +736,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "בראשית י״ח:א׳",
       "sefaria_ref": "Genesis 18:1",
       "sefaria_url": "https://www.sefaria.org/Genesis_18.1",
@@ -752,7 +752,7 @@
         "audit_id": "aud-cit-vayeshev-5675-03-s08-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -770,10 +770,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_18.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_18.1",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5675-03-s08-01",
@@ -783,9 +783,10 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-7029f0ec",
+      "angle_id": "ang-734fff18",
       "angle_label_he": "ישיבה מבטאת השגת התכלית ועמידה מבטאת טורח והכנה",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וַיִּשָּׂ֤א עֵינָיו֙ וַיַּ֔רְא וְהִנֵּה֙ שְׁלֹשָׁ֣ה אֲנָשִׁ֔ים נִצָּבִ֖ים עָלָ֑יו וַיַּ֗רְא וַיָּ֤רׇץ לִקְרָאתָם֙"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s08-01",
@@ -797,7 +798,7 @@
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
+      "usage_role": "proof_text",
       "display_ref_he": "בראשית רבה מ״ח:ז׳",
       "sefaria_ref": "Bereshit Rabbah 48:7",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_48.7",
@@ -814,31 +815,30 @@
         "audit_id": "aud-cit-vayeshev-5675-03-s08-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7025,
-          "weakest_dimension": "surrounding_context",
+          "composite_score": 0.7627,
+          "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.8338,
-            "relevance": 0.9124,
+            "relevance": 0.9174,
             "topic_alignment": 1.0,
-            "surrounding_context": 0.45,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.53,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH",
             "DANGLING_PREFIX_TAIL"
           ],
-          "recommended_action": "blind_review_surrounding_context"
+          "recommended_action": "blind_review_span_boundary_integrity"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_48.7",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_48.7",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "chain_children": [
         {
           "citation_id": "cit-vayeshev-5675-03-s08-02",
@@ -929,10 +929,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_82.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_82.1",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5675-03-s08-01",
@@ -970,7 +970,7 @@
         "audit_id": "aud-cit-vayeshev-5675-03-s08-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -988,10 +988,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Exodus_15.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Exodus_15.1",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5675-03-s08-04",
@@ -1008,7 +1008,7 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "angle_id": "ang-99a64520",
+      "angle_id": "ang-eacafb4a",
       "angle_label_he": "ישיבה מבטאת השגת התכלית ועמידה מבטאת טורח והכנה",
       "extra_anchors": [
         {
@@ -1061,7 +1061,7 @@
         "audit_id": "aud-cit-vayeshev-5675-03-s08-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1079,10 +1079,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Habakkuk_3.6",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Habakkuk_3.6",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5675-03-s08-04",
@@ -1126,12 +1126,12 @@
         "audit_id": "aud-cit-vayeshev-5675-03-s08-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1139,15 +1139,17 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_93.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_93.2",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5675-03-s08-04",
@@ -1188,13 +1190,13 @@
         "audit_id": "aud-cit-vayeshev-5675-03-s08-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7713,
+          "composite_score": 0.855,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.5771,
-            "relevance": 0.9188,
-            "topic_alignment": 0.6901,
+            "lexical_fidelity": 0.7275,
+            "relevance": 1.0,
+            "topic_alignment": 0.8075,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1202,14 +1204,14 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_23.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_23.1",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
       "chain_children": [
         {
           "citation_id": "cit-vayeshev-5675-03-s08-07",
@@ -1322,7 +1324,7 @@
         "audit_id": "aud-cit-vayeshev-5675-03-s08-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1340,10 +1342,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Proverbs_31.26",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Proverbs_31.26",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5675-03-s08-09",
@@ -1353,9 +1355,7 @@
           "source_provider": "sefaria"
         }
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-2d1d84bc",
-      "angle_label_he": "ישיבה מבטאת השגת התכלית ועמידה מבטאת טורח והכנה"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s08-09",
@@ -1384,12 +1384,12 @@
         "audit_id": "aud-cit-vayeshev-5675-03-s08-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9226,
+          "composite_score": 0.9316,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.9169,
-            "relevance": 0.9189,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1402,10 +1402,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_23.4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_23.4",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
       "chain_children": [
         {
           "citation_id": "cit-vayeshev-5675-03-s08-10",
@@ -1465,8 +1465,8 @@
       "seg_index": 2,
       "source_anchor": {
         "char_start": 5,
-        "char_end": 85,
-        "exact_text": "ישראל שקורין את שמע שמקבלין עליהן עול מלכות שמים והם יושבין מורה שעול מלכות שמים"
+        "char_end": 89,
+        "exact_text": "ישראל שקורין את שמע שמקבלין עליהן עול מלכות שמים והם יושבין מורה שעול מלכות שמים הוא"
       },
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
@@ -1474,7 +1474,7 @@
       "display_ref_he": "תנא דבי אליהו רבה י״ז:א׳",
       "sefaria_ref": "Tanna DeBei Eliyahu Rabbah 17:1",
       "sefaria_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Rabbah_17.1",
-      "canonical_excerpt_he": "...(ירמיה ב) הלוך וקראת באזני ירושלים לאמר וגו'. לפיכך עשה הקב\"ה את ישראל קדש בעולם מה הקדש הזה כל האוכל ממנו מתחייב מיתה לשמים כך הם ישראל שנאמר (ירמיה ב) קדש ישראל לה' וגו'. ומהו ביום חתנתו וביום שמחת לבו כשעמדו ישראל על הר סיני לקבל את התורה היה הקב\"ה צופה ובא ואמר בלבבו שמא לא יקבלו ישראל את תורתי עליהן כדרך שלא קבלו עליהן העכו\"ם ויתחתם גזר דין עליהן ויאבדו מן העולם הזה והעולם הבא ח\"ו. אבל אח\"כ כיון שקבלו עליהן עול מלכות שמים בשמחה אף הקדוש ב\"ה ממקום כבודו ותפארתו משמי השמים העליונים ירד עליהן ואמר להן (ישעיה מט) התשכח אשה עולה וגו' ואומר (תהלים קלז)...",
+      "canonical_excerpt_he": "...עליהן ויאבדו מן העולם הזה והעולם הבא ח\"ו. אבל אח\"כ כיון שקבלו עליהן עול מלכות שמים בשמחה אף הקדוש ב\"ה ממקום כבודו ותפארתו משמי השמים העליונים ירד עליהן ואמר להן (ישעיה מט) התשכח אשה עולה וגו' ואומר (תהלים קלז) אם אשכחך ירושלים תשכח ימיני תדבק לשוני לחכי אם לא אזכרכי וגו'. וכיון שקבלו ישראל עול מלכות שמים בשמחה ואמרו כל אשר דבר ה' נעשה ונשמע מיד אמר הקב\"ה למשה שיאמר לישראל שיעשו לו משכן שנאמר (שמות כה) דבר אל בנ\"י וגו' ועשו לי מקדש ושכנתי בתוכם וגו'....",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
@@ -1487,30 +1487,28 @@
         "audit_id": "aud-cit-vayeshev-5675-03-s09-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6458,
+          "composite_score": 0.7927,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.442,
-            "relevance": 0.6591,
-            "topic_alignment": 0.6183,
-            "surrounding_context": 0.45,
+            "lexical_fidelity": 0.5989,
+            "relevance": 0.9,
+            "topic_alignment": 0.9083,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
+          "action_flags": [],
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Rabbah_17.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Rabbah_17.1",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "OYW (segmentation according to Warsaw 1880)",
+      "source_version_url": "http://mobile.tora.ws/",
       "extra_anchors": [
         {
           "char_start": 192,
@@ -1518,8 +1516,8 @@
           "exact_text": "ובתנדב\"א שקבלו עליהן מלכות שמים בשמחה",
           "quote_spans": [
             [
-              407,
-              439
+              59,
+              91
             ]
           ]
         },
@@ -1542,13 +1540,17 @@
           ]
         }
       ],
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
-          413,
-          433
+          65,
+          85
+        ],
+        [
+          298,
+          308
         ]
-      ],
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-03-s09-04",
@@ -1576,7 +1578,7 @@
         "audit_id": "aud-cit-vayeshev-5675-03-s09-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1594,12 +1596,12 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_104.31",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_104.31",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "apparatus_tier": "makor",
-      "angle_id": "ang-73440de7",
+      "angle_id": "ang-bfd4fcf6",
       "angle_label_he": "המצווה וקבלת עול מלכות שמים הן עצמן התכלית והמנוחה"
     },
     {
@@ -1628,12 +1630,12 @@
         "audit_id": "aud-cit-vayeshev-5675-03-s09-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1641,16 +1643,19 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_82.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_82.1",
-      "apparatus_tier": "remez"
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "apparatus_tier": "remez",
+      "ellipsis_tail_he": "עַד־מָתַ֥י תִּשְׁפְּטוּ־עָ֑וֶל וּפְנֵ֥י רְ֝שָׁעִ֗ים תִּשְׂאוּ־סֶֽלָה׃"
     }
   ],
   "parallels": [
@@ -1671,7 +1676,7 @@
       "sefaria_ref": "Shem MiShmuel, Passover 3:2",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Passover_3.2",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "...כסאך ולא נודעת בעולמך עד שאמרו בניך שירה לכך נאמר נכון כסאך מאז משל למלך כו' מה בין המלך לאגוסטוס אלא המלך עומד על הלוח ואגוסטוס יושב כך אמרו ישראל וגו' אלא כביכול עומד שנא' עמד וימודד ארץ אבל משעמדת בים ואמרנו שירה לפניך באז נתישבה מלכותך וכסאך נכון הוי נכון כסאך מאז באז ישיר, ונראה לפרש עפ\"י מאמר כ\"ק אאמו\"ר זצללה\"ה בפי' דברי המ\"ר פי' פתחה בחכמה מיום שברא הקב\"ה את העולם ועד שעמדו ישראל על הים לא מצינו אדם שאמר שירה לקב\"ה אלא ישראל, ואמר הוא ז\"ל שכל הנסים שהיו עד הנה, כגון אברהם מכבשן האש הי' לצורך הצלתו וכדומה שלא הי' ניצול אם לא נעשה הנס, אבל בים הי' יכולים להנצל אף בלעדי הליכתם אל הים, ובתוס' שבאותו רוח שנכנסו יצאו ולא עברו לרוחב והנס נעשה רק בשביל שיהי' דביקות ישראל בהשי\"ת בלי לבוש הטבע כי כל הנבראים דבקים בהשי\"ת באמצעות ההשפעה מהשי\"ת אליהם, ואם ההשפעה היא בדרך...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמרנו ישיבתם של ישראל בעת קריאת שמע לעומת עמידת השכינה מבטאת שקבלת עול מלכות שמים היא עצמה המנוחה והתכלית ולא רק הכנה לשכר. במאמר פסח והגדה מפרש השם משמואל בדרך מקבילה את משל המלך העומד והמלך היושב על נכון כסאך מאז: שעד מתן שירה הייתה ההנהגה בבחינת עמידה, ורק משקבלו ישראל את מלכותו התיישבה המלכות ונעשתה מנוחה שלמה.",
@@ -1686,8 +1691,8 @@
         },
         "blind_target_thesis_he": "הבאור על מדרש נכון כסאך מאז שבעת שירת הים נתישבה מלכותו יתברך אחרי שהיה כביכול עומד, בצירוף דרשת פתחה בחכמה שעד הים לא נמצאה שירה שלמה."
       },
-      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Passover_3.2",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Passover_3.2",
       "guiding_question_he": "כיצד מתהפך דימוי העמידה והישיבה ממאמר פסח והגדה שבו ישיבת הכסא מבטאת את התגלות המלכות בשירה אל ישיבת הקוראים קריאת שמע כאן?",
       "scope": "segment",

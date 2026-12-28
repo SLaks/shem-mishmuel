@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0.0",
+  "audits": [
+    {
+      "audit_id": "aud-cit-idiom-vayechi-5680-01-s03-724",
+      "connection_class": "citation",
+      "target_object_id": "cit-idiom-vayechi-5680-01-s03-724",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 10:3",
+        "candidate_sefaria_ref": "Avodah Zarah 3b:5",
+        "input_payload_sha256": "635d1d9275c098c7f8b6cae0e7a4d25e6e2b1aea561b71d77353154305d728ea"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.75
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-idiom-vayechi-5684-01-s03-117",
+      "connection_class": "citation",
+      "target_object_id": "cit-idiom-vayechi-5684-01-s03-117",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 14:3",
+        "candidate_sefaria_ref": "Pesachim 56a:3",
+        "input_payload_sha256": "98bc9cd6e4c29294cc2843ffc3af5d3ec06cef9a62c66336e484c513e99e934f"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.75
+      },
+      "verdict": "accepted"
+    }
+  ]
+}

@@ -137,6 +137,31 @@
               "source_license": "See Sefaria Source Edition",
               "source_license_url": "https://www.sefaria.org/Jerusalem_Talmud_Berakhot_3.3.3",
               "source_version_title": "Sefaria Digital Library"
+            },
+            {
+              "sefaria_ref": "Jerusalem Talmud Berakhot 8:5:8",
+              "sefaria_url": "https://www.sefaria.org/Jerusalem_Talmud_Berakhot_8.5.8",
+              "display_ref_he": "ירושלמי ברכות ח׳:ה׳:ח׳",
+              "sort_key": "0008.0005.0008",
+              "canonical_snippet_he": "...רִבִּי נָזִּירָה שְׁלֹשִׁים וְשֵׁשׁ שָׁעוֹת שִׁימְּשָׁה אוֹתָהּ הָאוֹרָה שֶׁנִּבְרָאת בַּיּוֹם הָרִאשׁוֹן. שְׁתֵּים עֶשְׂרֵה בְּעֶרֶב שַׁבָּת וּשְׁתֵּים עֶשְׂרֵה בְלֵילֵי שַׁבָּת...",
+              "appearances": [
+                {
+                  "maamar_id": "shemos-5675-06",
+                  "seg_index": 3,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-shemos-5675-06-10",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "extracts_verbal_diyuk",
+                  "year_he": "תרע\"ה",
+                  "section_title_he": "פרשת שמות",
+                  "maamar_header_he": "קושי יציאת מצרים וטעם רפואת פרעה מצרעתו"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "See Sefaria Source Edition",
+              "source_license_url": "https://www.sefaria.org/Jerusalem_Talmud_Berakhot_8.5.8",
+              "source_version_title": "Sefaria Digital Library"
             }
           ]
         },
@@ -166,8 +191,74 @@
                 }
               ],
               "source_provider": "sefaria",
+              "source_license": "CC-BY",
+              "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+              "source_version_title": "The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015"
+            }
+          ]
+        },
+        {
+          "book_slug": "jerusalem-talmud-horayot",
+          "title_he": "תלמוד ירושלמי הוריות",
+          "canonical_order": 3,
+          "loci": [
+            {
+              "sefaria_ref": "Jerusalem Talmud Horayot 3:2:24",
+              "sefaria_url": "https://www.sefaria.org/Jerusalem_Talmud_Horayot_3.2.24",
+              "display_ref_he": "ירושלמי הוריות ג׳:ב׳:כ״ד",
+              "sort_key": "0003.0002.0024",
+              "canonical_snippet_he": "...וּשְׁלֹמֹה נִמְשְׁחוּ מִן הַקֶּרֶן הָיְתָה מַלְכוּתָן מַלְכוּת קַיֶימֶת. אֵין מוֹשְׁחִין מְלָכִים כֹּהֲנִים. רִבִּי יוּדָה עַנְתּוֹדְרַיָיה. עַל שֵׁם לֹא יָסוּר שֵׁבֶט מִיהוּדָה....",
+              "appearances": [
+                {
+                  "maamar_id": "miketz-5680-03",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-ob-miketz-5680-03-s02-01",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "transmits_via_intermediary",
+                  "year_he": "תר\"פ",
+                  "section_title_he": "פרשת מקץ",
+                  "maamar_header_he": "נטילת המלכות בידי החשמונאים ותוקף היתר השעה"
+                }
+              ],
+              "source_provider": "sefaria",
               "source_license": "See Sefaria Source Edition",
-              "source_license_url": "https://www.sefaria.org/Jerusalem_Talmud_Demai_4.1.2",
+              "source_license_url": "https://www.sefaria.org/Jerusalem_Talmud_Horayot_3.2.24",
+              "source_version_title": "Sefaria Digital Library"
+            }
+          ]
+        },
+        {
+          "book_slug": "jerusalem-talmud-chagigah",
+          "title_he": "תלמוד ירושלמי חגיגה",
+          "canonical_order": 4,
+          "loci": [
+            {
+              "sefaria_ref": "Jerusalem Talmud Chagigah 2:2:4",
+              "sefaria_url": "https://www.sefaria.org/Jerusalem_Talmud_Chagigah_2.2.4",
+              "display_ref_he": "ירושלמי חגיגה ב׳:ב׳:ד׳",
+              "sort_key": "0002.0002.0004",
+              "canonical_snippet_he": "...שֶׁלְתַּלְמִידֵי חֲכָמִים מְלוּבָּשִׁין תִּירְקֵי זָהָב. שֶׁהִשְׁחִירוּ פְנִיהֶן כְּשׁוּלֵי קְדֵירָה. שֶׁאָמְרוּ לָהֶן. כִּתְבוּ עַל קֶרֶן שׁוֹר שֶׁאֵין לָכֶם חֵלֶק בֵּאלֹהֵי...",
+              "appearances": [
+                {
+                  "maamar_id": "miketz-5672-01",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-mem-miketz-5672-01-s02-01",
+                  "role_in_maamar": "kushya_target",
+                  "role_label_he": "מוקד הקושיא",
+                  "scite_intent": "targets_with_kushya",
+                  "year_he": "תרע\"ב",
+                  "section_title_he": "פרשת מקץ",
+                  "maamar_header_he": "שורש מעלת יוסף כנגד ארבע מלכויות וענין הביטחון של נר חנוכה",
+                  "angle_id": "ang-5104f1c9",
+                  "angle_label_he": "יסוד המהר״ל בארבע המלכויות ומעלת יוסף הכולל את שלושתן כנגד"
+                }
+              ],
+              "source_provider": "sefaria",
+              "source_license": "See Sefaria Source Edition",
+              "source_license_url": "https://www.sefaria.org/Jerusalem_Talmud_Chagigah_2.2.4",
               "source_version_title": "Sefaria Digital Library"
             }
           ]
@@ -175,7 +266,7 @@
         {
           "book_slug": "jerusalem-talmud-ketubot",
           "title_he": "תלמוד ירושלמי כתובות",
-          "canonical_order": 3,
+          "canonical_order": 5,
           "loci": [
             {
               "sefaria_ref": "Jerusalem Talmud Ketubot 1:2:7",
@@ -198,16 +289,16 @@
                 }
               ],
               "source_provider": "sefaria",
-              "source_license": "See Sefaria Source Edition",
-              "source_license_url": "https://www.sefaria.org/Jerusalem_Talmud_Ketubot_1.2.7",
-              "source_version_title": "Sefaria Digital Library"
+              "source_license": "CC-BY",
+              "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+              "source_version_title": "The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015"
             }
           ]
         },
         {
           "book_slug": "jerusalem-talmud-megillah",
           "title_he": "תלמוד ירושלמי מגילה",
-          "canonical_order": 4,
+          "canonical_order": 6,
           "loci": [
             {
               "sefaria_ref": "Jerusalem Talmud Megillah 1:5",
@@ -226,13 +317,15 @@
                   "scite_intent": "quotes_verbatim_corroboration",
                   "year_he": "תרע\"ט",
                   "section_title_he": "חנוכה",
-                  "maamar_header_he": "ראש חודש טבת בחנוכה: מחיצת ראש עשו ובירור החכמה"
+                  "maamar_header_he": "ראש חודש טבת בחנוכה: מחיצת ראש עשו ובירור החכמה",
+                  "angle_id": "ang-dac6b3b3",
+                  "angle_label_he": "חידוש מצוות הנרות וברכת הראייה מכוח השגת חכמת תורה שבעל פה"
                 }
               ],
               "source_provider": "sefaria",
-              "source_license": "See Sefaria Source Edition",
-              "source_license_url": "https://www.sefaria.org/Jerusalem_Talmud_Megillah_1.5",
-              "source_version_title": "Sefaria Digital Library"
+              "source_license": "CC-BY",
+              "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+              "source_version_title": "The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015"
             },
             {
               "sefaria_ref": "Jerusalem Talmud Megillah 1:5:4",
@@ -251,20 +344,22 @@
                   "scite_intent": "reinterprets_or_supports",
                   "year_he": "תרע\"ב",
                   "section_title_he": "חנוכה",
-                  "maamar_header_he": "קביעת חנוכה לשנה אחרת: סמכות לשכת הגזית והארת האור הגנוז"
+                  "maamar_header_he": "קביעת חנוכה לשנה אחרת: סמכות לשכת הגזית והארת האור הגנוז",
+                  "angle_id": "ang-e9efe11c",
+                  "angle_label_he": "הבדל תקנת חנוכה בלשכת הגזית מתקנת פורים שדרשה קבלת ישראל"
                 }
               ],
               "source_provider": "sefaria",
-              "source_license": "See Sefaria Source Edition",
-              "source_license_url": "https://www.sefaria.org/Jerusalem_Talmud_Megillah_1.5.4",
-              "source_version_title": "Sefaria Digital Library"
+              "source_license": "CC-BY",
+              "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+              "source_version_title": "The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015"
             }
           ]
         },
         {
           "book_slug": "jerusalem-talmud-sanhedrin",
           "title_he": "תלמוד ירושלמי סנהדרין",
-          "canonical_order": 5,
+          "canonical_order": 7,
           "loci": [
             {
               "sefaria_ref": "Jerusalem Talmud Sanhedrin 1:2:35",
@@ -283,7 +378,9 @@
                   "scite_intent": "reinterprets_or_supports",
                   "year_he": "תרע\"ד",
                   "section_title_he": "חנוכה",
-                  "maamar_header_he": "גזירת יוון על החודש: התחדשות מתוך דבקות ועין טובה"
+                  "maamar_header_he": "גזירת יוון על החודש: התחדשות מתוך דבקות ועין טובה",
+                  "angle_id": "ang-cbd89a9d",
+                  "angle_label_he": "סוד גזירת החודש בהתחדשות ישראל מדבקותם בהשם ומידת דוד המלך"
                 }
               ],
               "source_provider": "sefaria",
@@ -296,7 +393,7 @@
         {
           "book_slug": "jerusalem-talmud-pesachim",
           "title_he": "תלמוד ירושלמי פסחים",
-          "canonical_order": 6,
+          "canonical_order": 8,
           "loci": [
             {
               "sefaria_ref": "Jerusalem Talmud Pesachim 4:1",
@@ -319,9 +416,9 @@
                 }
               ],
               "source_provider": "sefaria",
-              "source_license": "See Sefaria Source Edition",
-              "source_license_url": "https://www.sefaria.org/Jerusalem_Talmud_Pesachim_4.1",
-              "source_version_title": "Sefaria Digital Library"
+              "source_license": "CC-BY",
+              "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+              "source_version_title": "The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015"
             },
             {
               "sefaria_ref": "Jerusalem Talmud Pesachim 6:1:6",
@@ -340,14 +437,16 @@
                   "scite_intent": "reinterprets_or_supports",
                   "year_he": "תרע\"ד",
                   "section_title_he": "חנוכה",
-                  "maamar_header_he": "חלות שם שמים בתשמישי מצווה והקצאת השכל והלב לקדושה"
+                  "maamar_header_he": "חלות שם שמים בתשמישי מצווה והקצאת השכל והלב לקדושה",
+                  "angle_id": "ang-f76a7e68",
+                  "angle_label_he": "יישוב הנאת הכהן מאור המערכה והוכחה ממנה להיתר ריח באתרוג"
                 }
               ],
               "source_provider": "sefaria",
               "source_url": "https://www.sefaria.org/Jerusalem_Talmud_Pesachim_6.1.6",
-              "source_license": "See Sefaria Source Edition",
-              "source_license_url": "https://www.sefaria.org/Jerusalem_Talmud_Pesachim_6.1.6",
-              "source_version_title": "Sefaria Digital Library"
+              "source_license": "CC-BY",
+              "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+              "source_version_title": "The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015"
             }
           ]
         }

@@ -836,12 +836,12 @@
         "audit_id": "aud-cit-chanukah-5677-06-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -849,15 +849,17 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shabbat_21a.12",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shabbat_21a.12",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org",
       "quote_spans": [
         [
           219,
@@ -865,7 +867,7 @@
         ]
       ],
       "apparatus_tier": "remez",
-      "angle_id": "ang-13d69bf0",
+      "angle_id": "ang-e53ae010",
       "angle_label_he": "דין כבתה אין זקוק לה כגילוי חביבות המעשה הגשמי נגד יוון"
     },
     {
@@ -895,13 +897,13 @@
         "audit_id": "aud-cit-chanukah-5677-06-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7696,
+          "composite_score": 0.83,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.5778,
-            "relevance": 0.9,
-            "topic_alignment": 0.6907,
+            "lexical_fidelity": 0.6773,
+            "relevance": 1.0,
+            "topic_alignment": 0.7683,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -913,9 +915,9 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Shabbat_21b",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Vilna Edition",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Shabbat_21b",
       "chain_children": [
         {
@@ -946,7 +948,9 @@
           "char_end": 165,
           "exact_text": "פתח חצירו ברה\"ר"
         }
-      ]
+      ],
+      "angle_id": "ang-7cb41bfe",
+      "angle_label_he": "דין כבתה אין זקוק לה כגילוי חביבות המעשה הגשמי נגד יוון"
     },
     {
       "citation_id": "cit-mem-chanukah-5677-07-s02-01",
@@ -976,12 +980,12 @@
         "audit_id": "aud-cit-mem-chanukah-5677-07-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -989,14 +993,16 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shabbat_21b.10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shabbat_21b.10",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org",
       "cited_via": [
         {
           "citation_id": "cit-chanukah-5677-06-s02-02",
@@ -1013,7 +1019,7 @@
         ]
       ],
       "angle_id": "ang-2c929e02",
-      "angle_label_he": "התחדשות חכמת ישראל כנגד טבע יון וביאור ברה כחמה",
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
       "apparatus_tier": "remez"
     },
     {
@@ -1043,13 +1049,13 @@
         "audit_id": "aud-cit-chanukah-5677-06-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6768,
+          "composite_score": 0.6742,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4333,
-            "relevance": 0.7292,
-            "topic_alignment": 0.5477,
+            "relevance": 0.7179,
+            "topic_alignment": 0.5299,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1061,11 +1067,11 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Yoma_6b.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yoma_6b.5",
-      "angle_id": "ang-ee50776a",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "angle_id": "ang-270bf9ef",
       "angle_label_he": "שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון",
       "apparatus_tier": "remez"
     },
@@ -1096,12 +1102,12 @@
         "audit_id": "aud-cit-chanukah-5677-06-s02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5988,
+          "composite_score": 0.6176,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.2967,
+            "relevance": 0.3366,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1116,11 +1122,11 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_113.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_113.1",
-      "angle_id": "ang-925d194d",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-f305bc8f",
       "angle_label_he": "דין כבתה אין זקוק לה כגילוי חביבות המעשה הגשמי נגד יוון",
       "apparatus_tier": "makor"
     },
@@ -1151,7 +1157,7 @@
         "audit_id": "aud-cit-chanukah-5677-06-s02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1169,9 +1175,9 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Weekday,_Shacharit,_Amidah,_Thanksgiving,_Al_HaNissim",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "CC-BY",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_version_title": "The Metsudah siddur, 1981",
       "source_version_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Weekday,_Shacharit,_Amidah,_Thanksgiving,_Al_HaNissim",
       "quote_spans": [
         [
@@ -1207,12 +1213,12 @@
         "audit_id": "aud-cit-chanukah-5677-06-s02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1220,15 +1226,17 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ecclesiastes_3.19",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ecclesiastes_3.19",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           134,
@@ -1265,12 +1273,12 @@
         "audit_id": "aud-cit-mem-chanukah-5677-07-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8167,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.7315,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.65,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.747,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1278,14 +1286,16 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shabbat_21b.3",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shabbat_21b.3",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org",
       "cited_via": [
         {
           "citation_id": "cit-chanukah-5677-06-s02-02",
@@ -1331,12 +1341,12 @@
         "audit_id": "aud-cit-chanukah-5677-06-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7579,
+          "composite_score": 0.7077,
           "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1345,16 +1355,17 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM",
             "VERSE_ONLY_CONTEXT_MISMATCH"
           ],
           "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shabbat_21b.8",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shabbat_21b.8",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org",
       "quote_spans": [
         [
           39,
@@ -1376,7 +1387,7 @@
       "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "רש\"י על שבת מ״ד:ז׳:ב׳",
+      "display_ref_he": "רש\"י על שבת י״ב ב מ״ד:ז׳:ב׳",
       "sefaria_ref": "Rashi on Shabbat 44:7:2",
       "sefaria_url": "https://www.sefaria.org/Rashi_on_Shabbat_44.7.2",
       "canonical_excerpt_he": "והוציאה לחוץ - כדאמר לעיל דצריך להניחה על פתח ביתו מבחוץ:",
@@ -1394,13 +1405,13 @@
         "audit_id": "aud-cit-cue-chanukah-5677-07-s03-043",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5727,
+          "composite_score": 0.5723,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3505,
-            "relevance": 0.5485,
-            "topic_alignment": 0.4254,
+            "relevance": 0.5334,
+            "topic_alignment": 0.4457,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.5,
@@ -1414,9 +1425,9 @@
         }
       },
       "source_url": "https://www.sefaria.org/Rashi_on_Shabbat_44.7.2",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Shabbat_44.7.2",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Vilna Edition",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Shabbat_44.7.2",
       "apparatus_tier": "remez"
     },
@@ -1446,7 +1457,7 @@
         "audit_id": "aud-cit-chanukah-5677-06-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9034,
+          "composite_score": 0.9033,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1464,9 +1475,9 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Sefer_Yetzirah_6.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Yetzirah, Warsaw 1884",
       "source_version_url": "https://www.sefaria.org/Sefer_Yetzirah_6.1",
       "quote_spans": [
         [
@@ -1474,7 +1485,9 @@
           117
         ]
       ],
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "angle_id": "ang-2ee09656",
+      "angle_label_he": "היתר מלאכה בחנוכה כהמשכת הקדושה לחולין במערכת עולם שנה נפש"
     },
     {
       "citation_id": "cit-chanukah-5677-06-s04-02",
@@ -1502,12 +1515,12 @@
         "audit_id": "aud-cit-chanukah-5677-06-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1515,15 +1528,17 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shabbat_21b.8",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shabbat_21b.8",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org",
       "quote_spans": [
         [
           56,
@@ -1594,7 +1609,7 @@
       "sefaria_ref": "Chidushei Halachot on Shabbat 21b:1",
       "sefaria_url": "https://www.sefaria.org/Chidushei_Halachot_on_Shabbat_21b.1",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "בד\"ה מצוה להניח כו' נר שיש לה ב' פיות כו' משמע לב' בתים כו' עכ\"ל אבל רש\"י פי' (לקמן) [לעיל] לב' בני אדם למהדרין העושים נר לכל אחד ואחד עכ\"ל והוא לשיטתו דפי' נמי בשמעתין דאין מניחין על פתח החצר אלא על פתח בתיהם בחצר והתוספות לא משמע להו לפרש לקמן כפירוש רש\"י דהוה ליה למימר עולה לאיש וביתו כלישנא דקאמר הכא אלא לב' בני אדם היינו לב' בתים ועוד לפי שיטת התוס' לעיל מהדרין מן המהדרין אין עושין נר לכל אחד ואחד ודו\"ק:",
       "relationship_type": "halachic_bridge",
       "footnote_he": "המהרש״א מפרט את מחלוקת רש״י ותוספות במסכת שבת האם מניחים נר חנוכה בפתח הבית שבחצר או בפתח החצר הסמוך לרשות הרבים, מחלוקת שהשם משמואל מפרשה כאן לפי שתי שיטות במניין שלושת לבושי האדם החיצוניים המקבילים למעשה.",
@@ -1609,8 +1624,8 @@
         },
         "blind_target_thesis_he": "בירור שיטת רשי שאין מניחים על פתח החצר אלא על פתח בתיהם לעומת שיטת תוספות בפתח החצר והשלכתן על נר בעל שתי פיות ומהדרין"
       },
-      "source_license_url": "https://www.sefaria.org/Chidushei_Halachot_on_Shabbat_21b.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Vilna Edition",
       "source_version_url": "https://www.sefaria.org/Chidushei_Halachot_on_Shabbat_21b.1",
       "one_line_note_he": "דיוקי המהרש״א במחלוקת רש״י ותוספות במקום ההנחה בשבת כ״א עמוד ב",
       "scope": "segment",
@@ -1637,8 +1652,8 @@
       "sefaria_ref": "Torah Or, Terumah 80a",
       "sefaria_url": "https://www.sefaria.org/Torah_Or",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Torah_Or",
       "target_excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל אחר כך החפץ לרשותו.",
       "relationship_type": "halachic_bridge",
       "rhetorical_stance": "halachic_aggadic_bridge",
@@ -1660,7 +1675,9 @@
       "one_line_note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
       "blueprint_step_ids": [
         "p4-m1"
-      ]
+      ],
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Torah_Or"
     }
   ],
   "theme_memberships": [

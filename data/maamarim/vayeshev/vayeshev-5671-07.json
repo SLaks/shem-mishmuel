@@ -216,7 +216,7 @@
             "text": ":"
           },
           {
-            "raw_pos": 294,
+            "raw_pos": 298,
             "replace_len": 0,
             "text": "“"
           },
@@ -355,13 +355,13 @@
         "audit_id": "aud-cit-vayeshev-5671-01-s10-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7491,
+          "composite_score": 0.7504,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.9301,
-            "relevance": 0.9448,
-            "topic_alignment": 0.9468,
+            "relevance": 0.9514,
+            "topic_alignment": 0.9575,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -375,10 +375,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_87.8",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_87.8",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "extra_anchors": [
         {
           "char_start": 392,
@@ -421,7 +421,9 @@
           360
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-2a7bcee4",
+      "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s10-04",
@@ -449,7 +451,7 @@
         "audit_id": "aud-cit-vayeshev-5671-01-s10-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -467,10 +469,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_15.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_15.5",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "extra_anchors": [
         {
           "char_start": 413,
@@ -499,7 +501,7 @@
           27
         ]
       ],
-      "angle_id": "ang-204b8075",
+      "angle_id": "ang-f7bfb547",
       "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו",
       "apparatus_tier": "makor"
     },
@@ -529,12 +531,12 @@
         "audit_id": "aud-cit-vayeshev-5671-01-s10-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -542,15 +544,17 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_114.3",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_114.3",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "extra_anchors": [
         {
           "char_start": 684,
@@ -599,12 +603,12 @@
         "audit_id": "aud-cit-iv-vayeshev-5671-07-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -612,14 +616,16 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_39.12",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_39.12",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5671-01-s10-01",
@@ -660,12 +666,12 @@
         "audit_id": "aud-cit-vayeshev-5671-01-s10-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8698,
+          "composite_score": 0.8702,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7995,
-            "relevance": 0.811,
+            "relevance": 0.8146,
             "topic_alignment": 0.8636,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -678,10 +684,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_87.6",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_87.6",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "quote_spans": [
         [
           220,
@@ -701,7 +707,7 @@
           "stance_note_he": "מרחיב את הבנת המשא ומתן שבין המטרונה לרבי יוסי במדרש"
         }
       ],
-      "angle_id": "ang-231fb37e",
+      "angle_id": "ang-8095f287",
       "angle_label_he": "קפיצת יוסף למעלה מהטבע בכח זרע אברהם ודחיית הים מפניו",
       "apparatus_tier": "makor",
       "ellipsis_tail_he": "הוֹצִיא לְפָנֶיהָ סֵפֶר בְּרֵאשִׁית וְהִתְחִיל קוֹרֵא לְפָנֶיהָ מַעֲשֵׂה רְאוּבֵן וּבִלְהָה, מַעֲשֵׂה יְהוּדָה"
@@ -733,7 +739,7 @@
         "audit_id": "aud-cit-vayeshev-5671-01-s10-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9323,
+          "composite_score": 0.9321,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -751,10 +757,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rabbeinu_Bahya,_Bereshit_15.5.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rabbeinu_Bahya,_Bereshit_15.5.1",
+      "source_license": "CC0",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/",
       "quote_spans": [
         [
           457,
@@ -782,7 +788,7 @@
       "sefaria_ref": "Shem MiShmuel, Vayigash 11:16-21",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayigash_11.16-21",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "...והנה ביוסף כתיב וינס ויצא החוצה וכלשון דכתיב באברהם אבינו ויוצא אותו החוצה שדרשו שהגביהו למעלה מכיפת הרקיע ועשה אותו למעלה מסדר הטבע, וזה עצמו הי' ביוסף שבמדרש שמטרונה שאלה את ר' יוסי אמרה לו אפשר יוסף בן שבע עשרה שנה והי' עומד בכל חומאו והי' עושה את הדבר הזה, והיינו שהיא שאלה שאין זה בכח הטבע, אבל התירוץ הוא שהוגבה למעלה מכח הטבע, וזהו שבמדרש קפץ בזכות אבות המד\"א ויוצא אותו החוצה, והפירוש שזה שהי' לו כח מלמעלה מן הטבע הי' לו בזכות אבות: ומעתה י\"ל דמאחר שיש בו כח למעלה מהטבע שוב אין טבע ריחוק המקום מפסיק בעדו, ואחת הוא לו אם יעקב הי' נקבר אצלו במצרים או נקבר בא\"י, ומעתה מובן התירוץ של הזוה\"ק דמאחר שהובטח שלא ישתצון זרעו ולא יהי' בבחי' כנס\"י, אז יוסף דאחיד בשמיא וארעא יהי' לאמצעי בינם ובין יעקב ואחת הוא אם נקבר הכא או התם, דלגבי יוסף אין ריחוק המקום מילתא כלל:...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "המאמר פותח בדברי המדרש המקשרים את יציאת יוסף החוצה לברית בין הבתרים ומרמז מיד לשאלת המטרונה על גבורת יוסף בגיל שבע עשרה. בפרשת ויגש חוזר השם משמואל במפורש אל שאלה זו ומבאר כי תמיהת המטרונה נבעה ממבט טבעי בלבד, בעוד תשובת המדרש היא שמכח הוצאת אברהם למעלה מן הכוכבים זכה יוסף לעמידה שלמעלה מסדר הטבע.",
@@ -797,8 +803,8 @@
         },
         "blind_target_thesis_he": "התגברות יוסף בגיל שבע עשרה היא למעלה מסדר הטבע מכוח זכות אבות שנאמר באברהם ויוצא אותו החוצה שלמעלה מן הטבע"
       },
-      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_11.16-21",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_11.16-21",
       "guiding_question_he": "כיצד מסבירים שני המאמרים את הקשר בין שאלת המטרונה לרבי יוסי לבין הגבהת אברהם למעלה מסדר הטבע?",
       "target_maamar_id": "vayigash-5681-04",
@@ -826,7 +832,7 @@
       "sefaria_ref": "Rashi on Genesis 15:5:1",
       "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_15.5.1",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "ויוצא אתו החוצה. לְפִי פְּשׁוּטוֹ הוֹצִיאוֹ מֵאָהֳלוֹ לַחוּץ לִרְאוֹת הַכּוֹכָבִים, וּלְפִי מִדְרָשׁוֹ אָמַר לוֹ צֵא מֵאִצְטַגְנִינוּת שֶׁלְּךָ שֶׁרָאִיתָ בַּמַּזָּלוֹת שֶׁאֵינְךָ עָתִיד לְהַעֲמִיד בֵּן, אַבְרָם אֵין לוֹ בֵן, אֲבָל אַבְרָהָם יֵשׁ לוֹ בֵן, שָׂרַי לֹא תֵלֵד, אֲבָל שָׂרָה תֵלֵד; אֲנִי קוֹרֵא לָכֶם שֵׁם אַחֵר וְיִשְׁתַּנֶּה הַמַּזָּל. דָּ\"אַ הוֹצִיאוֹ מֵחֲלָלוֹ שֶׁל עוֹלָם וְהִגְבִּיהוֹ לְמַעְלָה מִן הַכּוֹכָבִים, וְזֶהוּ לְשׁוֹן הַבָּטָה מִלְמַעְלָה לְמַטָּה:",
       "relationship_type": "lineage_root",
       "footnote_he": "הגזרה השוה שבמדרש בין ויצא החוצה של יוסף לבין ויוצא אותו החוצה באברהם נסמכת על משמעות ההגבהה שביאר רש\"י בפרשת לך לך. שם מפורש צא מאצטגנינות שלך כהעמדת אברהם וזרעו מחוץ למשטר המזל והכוכבים, שורש ההיתר של יוסף ושל ישראל להתגבר על הכרחיות הטבע.",
@@ -841,8 +847,8 @@
         },
         "blind_target_thesis_he": "פירוש רשי על הפסוק ויוצא אתו החוצה שאברם הוצא מאצטגנינות שלו והוגבה למעלה מן הכוכבים שישתנה מזלו להוליד."
       },
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_15.5.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_15.5.1",
       "one_line_note_he": "ראו בפירוש רש\"י לפרשת לך לך על שינוי המזל והגבהת אברהם למעלה מן הכוכבים.",
       "scope": "segment",
@@ -868,7 +874,7 @@
       "sefaria_ref": "Midrash Tanchuma Buber, Nasso 34:1",
       "sefaria_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Nasso_34.1",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "...שעשה יוסף פרע לו הקב\"ה, מה כתיב ויעזב בגדו (אצלה) [בידה וינס ויצא החוצה] (בראשית לט יב), א\"ל הקב\"ה [חייך] כשיצאו בני ישראל ממצרים , עתיד הים לראות את ארונך ולהיוה בורח, שנאמר הים ראה וינס (תהלים קיד ג), ומה ראה, [ראה] ששמר יוסף כל עשרת הדברים. שמעון איש קיטרון אומר עצמות של יוסף ראה, ולא עוד אלא שהיה ארונו של יוסף מהלך לפני הארון, ואומות העולם רואין אותו, ואומרין מה טיבו של ארון זה שמהלך עם ארון התורה, וישראל משיבין אותם ואומרים קיים ה מה שכתוב בזה, ומה היה בארון עשרת הדברות, ויוסף קיים את כולם עד שלא ניתנו מסיני, א\"ל הקב\"ה ליוסף...",
       "relationship_type": "complementary_angle",
       "footnote_he": "המדרש המובא כאן מכתיר את ארונו של יוסף כסיבת קריעת הים מכח בריחתו מן החטא. במדרש תנחומא מתרחבת דרשת שמעון איש קטרון בהמחשת מהלכו של ארון יוסף לפני ארון התורה והסבר הדבר בכך שיוסף קיים את כל עשרת הדברות קודם מתן תורה.",
@@ -883,9 +889,9 @@
         },
         "blind_target_thesis_he": "כנגד שברח יוסף והניח בגדו בידה נס הים מפני ארונו המהלך לפני ארון התורה, ובזכות שקיים יוסף כל עשרת הדברות ועצמותיו ראה הים וברח."
       },
-      "source_license_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Nasso_34.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Nasso_34.1",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Midrash Tanchuma -- Torat Emet",
+      "source_version_url": "http://www.toratemetfreeware.com/online/a_root.html",
       "one_line_note_he": "עיינו במדרש תנחומא המפרט מה ראה הים בארון יוסף כשנס מפני ישראל.",
       "scope": "segment",
       "rhetorical_stance": "complementary_elaboration",

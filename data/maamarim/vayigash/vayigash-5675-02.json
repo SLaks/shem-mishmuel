@@ -168,16 +168,6 @@
             "text": "."
           },
           {
-            "raw_pos": 350,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 369,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 541,
             "replace_len": 0,
             "text": "”"
@@ -321,7 +311,8 @@
             "cit-mem-vayigash-5675-02-s01-01",
             "cit-vayigash-5675-02-05",
             "cit-mem-vayigash-5675-02-s01-02",
-            "cit-cue-vayigash-5675-02-s01-445"
+            "cit-cue-vayigash-5675-02-s01-445",
+            "cit-mem-vayigash-5675-02-s01-05"
           ],
           "linked_self_ref_ids": [
             "sref-vayigash-5675-02-s01-001"
@@ -362,7 +353,7 @@
         "audit_id": "aud-cit-vayigash-5675-02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7741,
+          "composite_score": 0.7742,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -387,12 +378,12 @@
           134
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_45.3",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_45.3",
-      "angle_id": "ang-309515a1",
-      "angle_label_he": "ביאור תוכחת יוסף ויום הדין כגילוי גדלות הנשמה מול קלקולה",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-b258c97a",
+      "angle_label_he": "התפרצות אור פני יוסף שהיה עצור והתדהמת השבטים מטעותם",
       "expounding_sources": [
         {
           "sefaria_ref": "Da'at Zekenim on Genesis 45:3:1",
@@ -455,12 +446,12 @@
         "audit_id": "aud-cit-vayigash-5675-02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7579,
+          "composite_score": 0.7077,
           "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -469,15 +460,16 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM",
             "VERSE_ONLY_CONTEXT_MISMATCH"
           ],
           "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Niddah_20b.22",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Niddah_20b.22",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
       "angle_id": "ang-1d201d1d",
       "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
       "expounding_sources": [
@@ -561,7 +553,7 @@
       "category": "zohar_kabbalah",
       "citation_mode": "implicit_allusion",
       "usage_role": "proof_text",
-      "display_ref_he": "זוהר הקדוש, פינחס ע״א:ב׳",
+      "display_ref_he": "זוהר הקדוש, פנחס ע״א:ב׳",
       "sefaria_ref": "Zohar, Pinchas 71:2",
       "sefaria_url": "https://www.sefaria.org/Zohar,_Pinchas_71.2",
       "canonical_excerpt_he": "(שמות י״ג:י״ט) וַיִּקַּח מֹשֶׁה אֶת עַצְמוֹת יוֹסֵף עִמּוֹ. עַצְמוֹת צַדִיק יְסוֹד עָלְמִין, דַּרְגָּא דְּיוֹסֵף הַצַּדִיק. וְעָלַיְיהוּ אִתְּמַר, אֶת קָרְבָּנִי לַחְמִי לְאִשַּׁי. וְלֵית לֶחֶם, אֶלָּא אוֹרַיְיתָא, (משלי ט׳:ה׳) לְכוּ לַחֲמוּ בְּלַחְמִי. וְאִינּוּן: אַשְׁכְּלוֹת דְּצַדִיק. וְצַדִיק, עֵץ פְּרִי. וּבְגִינֵיהּ אִתְּמַר, (במדבר י״ג:כ״ג) וַיִּשָּׂאוּהוּ בַמּוֹט בִּשְׁנָיִם. וַאֲמַאי בַמּוֹט. בְּגִין דְּלָא הֲוָה תַּמָּן צַדִיק.",
@@ -578,12 +570,12 @@
         "audit_id": "aud-cit-cue-vayigash-5675-02-s01-449",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8109,
+          "composite_score": 0.8168,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7223,
-            "relevance": 0.6993,
+            "relevance": 0.7119,
             "topic_alignment": 0.8034,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -597,7 +589,7 @@
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Pinchas_71.2",
-      "source_version_title": "Sefaria Digital Library",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.sefaria.org/Zohar,_Pinchas_71.2",
       "quote_spans": [
         [
@@ -636,26 +628,28 @@
         "audit_id": "aud-cit-cue-vayigash-5675-02-s01-443",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8422,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "composite_score": 0.7436,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.7238,
+            "lexical_fidelity": 0.9691,
             "relevance": 0.9,
-            "topic_alignment": 0.8046,
-            "surrounding_context": 0.9,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Tetzaveh_15.2",
-      "source_version_title": "Sefaria Digital Library",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.sefaria.org/Zohar,_Tetzaveh_15.2",
       "quote_spans": [
         [
@@ -674,7 +668,7 @@
         "exact_text": "וחכמת אדם תאיר פניו"
       },
       "category": "tanach",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "קהלת ח׳:א׳",
       "sefaria_ref": "Ecclesiastes 8:1",
@@ -684,22 +678,21 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "alternative_girsa"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayigash-5675-02-s01-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9284,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7628,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.8833,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -707,22 +700,24 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ecclesiastes_8.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ecclesiastes_8.1",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           51,
           84
         ]
       ],
-      "angle_id": "ang-122c26ea",
-      "angle_label_he": "הסרת התירוצים בראיית פני יוסף והתעוררות לתשובה שלימה",
+      "angle_id": "ang-fd1a7149",
+      "angle_label_he": "התפרצות אור פני יוסף שהיה עצור והתדהמת השבטים מטעותם",
       "apparatus_tier": "makor"
     },
     {
@@ -754,13 +749,13 @@
         "audit_id": "aud-cit-cue-vayigash-5675-02-s01-448",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4852,
+          "composite_score": 0.4828,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.1625,
-            "relevance": 0.2753,
-            "topic_alignment": 0.2371,
+            "relevance": 0.2649,
+            "topic_alignment": 0.2182,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -807,7 +802,7 @@
         "audit_id": "aud-cit-cue-vayigash-5675-02-s01-447",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -824,17 +819,19 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ezekiel_36.31",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ezekiel_36.31",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           79,
           105
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-c6dfe890",
+      "angle_label_he": "הסרת התירוצים בראיית פני יוסף והתעוררות לתשובה שלימה"
     },
     {
       "citation_id": "cit-cue-vayigash-5675-02-s01-446",
@@ -864,7 +861,7 @@
         "audit_id": "aud-cit-cue-vayigash-5675-02-s01-446",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -881,10 +878,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Vayikra_Rabbah_30.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Vayikra_Rabbah_30.2",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01635.html",
       "quote_spans": [
         [
           141,
@@ -913,8 +910,7 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_kind": "alternative_girsa"
+        "diyuk_phrase_in_sefaria": false
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -923,12 +919,12 @@
         "audit_id": "aud-cit-mem-vayigash-5675-02-s01-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -936,15 +932,19 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Isaiah_60.21",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Isaiah_60.21",
-      "apparatus_tier": "remez"
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "apparatus_tier": "remez",
+      "angle_id": "ang-76d71c36",
+      "angle_label_he": "הסרת התירוצים בראיית פני יוסף והתעוררות לתשובה שלימה"
     },
     {
       "citation_id": "cit-mem-vayigash-5675-02-s01-01",
@@ -974,7 +974,7 @@
         "audit_id": "aud-cit-mem-vayigash-5675-02-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -991,10 +991,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Deuteronomy_28.10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Deuteronomy_28.10",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-c94eb135",
       "angle_label_he": "ביסוס שני סוגי השמירה וההתרחבות מתוך מאמר הזוהר על שלג",
       "apparatus_tier": "makor"
@@ -1027,7 +1027,7 @@
         "audit_id": "aud-cit-vayigash-5675-02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1044,10 +1044,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Isaiah_61.9",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Isaiah_61.9",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           68,
@@ -1086,12 +1086,12 @@
         "audit_id": "aud-cit-mem-vayigash-5675-02-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7881,
+          "weakest_dimension": "relevance",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.58,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1099,14 +1099,16 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_93.10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.10",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "quote_spans": [
         [
           69,
@@ -1118,17 +1120,19 @@
           "char_start": 828,
           "char_end": 848,
           "exact_text": "כל אחד ואחד כמו שהוא",
-          "excerpt_he": "...מִפָּנָיו, לִכְשֶׁיָּבוֹא הַקָּדוֹשׁ בָּרוּךְ הוּא וְיוֹכִיחַ כָּל אֶחָד וְאֶחָד לְפִי מַה שֶּׁהוּא, שֶׁנֶּאֱמַר (תהלים נ, כא): אוֹכִיחֲךָ וְאֶעֶרְכָה לְעֵינֶיךָ, עַל אַחַת כַּמָּה וְכַמָּה. (בראשית מה, ד): גְּשׁוּ נָא אֵלַי וַיִּגָּשׁוּ, הֶרְאָה... ... ...כּוֹכָבִים לֹא יָכוֹל לַעֲמֹד בְּתוֹכַחְתָּהּ שֶׁל אֲתוֹנוֹ, הֲדָא הוּא דִכְתִיב (במדבר כב, ל): הַהַסְכֵּן הִסְכַּנְתִּי לַעֲשׂוֹת לְךָ כֹּה וַיֹּאמֶר לֹא. יוֹסֵף קְטַנָּן שֶׁל שְׁבָטִים הָיָה וְלֹא הָיוּ יְכוֹלִים לַעֲמֹד בְּתוֹכַחְתּוֹ, הֲדָא הוּא דִכְתִיב:...",
+          "excerpt_he": "...יָכְלוּ אֶחָיו לַעֲנוֹת אֹתוֹ כִּי נִבְהֲלוּ מִפָּנָיו, לִכְשֶׁיָּבוֹא הַקָּדוֹשׁ בָּרוּךְ הוּא וְיוֹכִיחַ כָּל אֶחָד וְאֶחָד לְפִי מַה שֶּׁהוּא, שֶׁנֶּאֱמַר (תהלים נ, כא): אוֹכִיחֲךָ וְאֶעֶרְכָה לְעֵינֶיךָ, עַל אַחַת כַּמָּה וְכַמָּה. (בראשית מה, ד): גְּשׁוּ נָא אֵלַי וַיִּגָּשׁוּ, הֶרְאָה לָהֶם אֶת הַמִּילָה. (בראשית מה, ד): אֲנִי יוֹסֵף (בראשית מה, ח): וְעַתָּה לֹא אַתֶּם שְׁלַחְתֶּם וגו' וַיְשִׂימֵנִי לְאָב לְפַרְעֹה, לְפַטְרוֹן בַּסִּילְיוֹן, לְאָדוֹן, לְרִבּוֹן, מוֹשֵׁל, לְשַׁלִּיט. (בראשית מה, ט): מַהֲרוּ וַעֲלוּ אֶל אָבִי וַאֲמַרְתֶּם אֵלָיו, שֶׁלֹא תַעֲמִיד אֶת הַשָּׁעָה. (בראשית מה, יב): כִּי פִי הַמְדַבֵּר אֲלֵיכֶם, בְּלָשׁוֹן הַקֹּדֶשׁ.",
           "quote_spans": [
             [
-              65,
-              83
+              110,
+              128
             ]
           ]
         }
       ],
       "apparatus_tier": "makor",
-      "ellipsis_tail_he": "אוֹי לָנוּ מִיּוֹם הַתּוֹכֵחָה, בִּלְעָם חָכָם שֶׁל הָעוֹבְדֵי כּוֹכָבִים לֹא יָכוֹל לַעֲמֹד בְּתוֹכַחְתָּהּ שֶׁל"
+      "ellipsis_tail_he": "אוֹי לָנוּ מִיּוֹם הַתּוֹכֵחָה, בִּלְעָם חָכָם שֶׁל הָעוֹבְדֵי כּוֹכָבִים לֹא יָכוֹל לַעֲמֹד בְּתוֹכַחְתָּהּ שֶׁל",
+      "angle_id": "ang-0b0fd5bd",
+      "angle_label_he": "הסרת התירוצים בראיית פני יוסף והתעוררות לתשובה שלימה"
     },
     {
       "citation_id": "cit-cue-vayigash-5675-02-s01-445",
@@ -1159,12 +1163,12 @@
         "audit_id": "aud-cit-cue-vayigash-5675-02-s01-445",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7502,
+          "composite_score": 0.7498,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5775,
-            "relevance": 0.7284,
+            "relevance": 0.725,
             "topic_alignment": 0.6905,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1176,11 +1180,72 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_11.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_11.2",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "apparatus_tier": "remez"
+    },
+    {
+      "citation_id": "cit-mem-vayigash-5675-02-s01-05",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 920,
+        "char_end": 934,
+        "exact_text": "בששת ימי המעשה"
+      },
+      "category": "liturgy",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "סידור רש\"י תע״ז:א׳",
+      "sefaria_ref": "Siddur Rashi 477:1",
+      "sefaria_url": "https://www.sefaria.org/Siddur_Rashi_477.1",
+      "canonical_excerpt_he": "...חמדת הימים, כלומר נחמד הוא לישראל מכל הימים, אותו קראת זכר למעשה בראשית, אותו קראת קודש, שנאמר ויקדש אותו, (בראשית ב' ג'). והוא זכר למעשה בראשית שעשה בששת ימי המעשה, לכך קידש הקב\"ה את יום השביעי, ויש אומרים לא מצינו מקום שנקראת שבת חמדה, אלא ר' מאיר שליח ציבור ההגון היה מתקן הדבר כן, ובשביעי רצית בו וקדשתו, חמדת ימים אותו קראת זכר למעשה בראשית, לעשותו חמדה וסגולה לימים קדשתו ורצית בו וזכר למעשה בראשית קראתו, כדכתיב על כן ברך ה' וגו' (שמות כ' י\"א), ויברך, ויקדש, כי בו שבת (בראשית ב' ג'), הרי הוא זכרון שביתת בראשית, לכך אומר בכל ברכה וברכה זכר ליציאת מצרים:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayigash-5675-02-s01-05",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 0.55,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Siddur_Rashi_477.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Siddur_Rashi_477.1",
+      "quote_spans": [
+        [
+          153,
+          167
+        ]
+      ],
+      "apparatus_tier": "remez",
+      "angle_id": "ang-4f1b3ce9",
+      "angle_label_he": "בחינת השבת של יוסף תלויה באיחודו עם אחיו שהם ימי המעשה"
     }
   ],
   "parallels": [
@@ -1199,7 +1264,7 @@
       "sefaria_ref": "Shem MiShmuel, Vayigash 2:8-9",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayigash_2.8-9",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "...שהי' פניו מאירים מאד כעין מעשה דנתן צוציתא, ועוד שהיו זיו איקונין של יעקב דומה לו ושופרי' דיעקב מעין שופרי' דאדה\"ר, מ\"מ לא הכירו בו מאומה והי' נדמה להם רק כאיש חכם מחכמי האומות ולא יותר, ובודאי לא נקל הוא להסתיר עצמו כ\"כ, ובפני אנשים חכמים וצדיקים כמו השבטים שבודאי הי' מבינים בצורת הפרצוף, וע\"כ כשהתודע עצמו להם הי' כל האורות שבפניו בוקעים עוד יותר, כטבע כל דבר העצור כשהתפרץ לצאת בוקע ויוצא בכח גדול מאד והי' פניו בודאי נורא מאד, ובזה נבהלו מפניו דייקא ולשון נבהל הוא כמו עומד משומם ומתפעל לאמר מה זאת, לפני רגע הי' נראה כאיש פשוט, וכמו רגע נהפך למראה מלאך ה' נורא מאד, ומזה הבינו עד כמה טעו בו בעת שמכרוהו שחשבוהו למחויב מיתה והנה הוא איש רם ונשא וגבה מאד, והי' העולם חשך בפניהם שלאיש כזה עשו מה שעשו, עד שלא יכלו לדבר ולא הי' להם מצח להרים ראש, ובזה יש לפרש פני שבת נקבלה...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "מרחיב את הדיוק בדברי השם משמואל עצמו על אור פני יוסף",
@@ -1216,8 +1281,8 @@
       },
       "guiding_question_he": "כיצד מפרש השם משמואל במקום אחר את הדיוק שבין נבהלו מפניו לנבהלו ממנו?",
       "target_maamar_id": "vayigash-5672-03",
-      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_2.8-9",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_2.8-9",
       "scope": "maamar",
       "rhetorical_stance": "longitudinal_evolution",
@@ -1243,7 +1308,7 @@
       "sefaria_ref": "Shem MiShmuel, Miketz 5:17",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_5.17",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "...גְּדוֹלָה שֶׁהָיָ' כּוּלָּם בְּסַכָּנָה, וְלָמָּה לֹא חָזְרוּ בִּתְשׁוּבָה, וְנִרְאֶה שֶׁבְּעוֹד הַחֵטְא בְּתוֹקְפוֹ, הַחֵטְא עַצְמוֹ מְסָמָא אֶת עֵינָיו וּמַחֲלִיק אֶת הַדָּבָר וּמְבַקֵּשׁ לְעַצְמוֹ צִדְדֵי הִתְנַצְּלוּת עַד שֶׁאִי אֶפְשָׁר לוֹ לַעֲשׂוֹת תְּשׁוּבָה, רַק כְּשֶׁהַחֵטְא נִתְמָרֵק קְצָת אָז נִפְקְחוּ עֵינָיו וְיָכוֹל לָבוֹא לִתְשׁוּבָה, וע\"כ טֶרֶם שֶׁאָסַף אוֹתָם אֶל מִשְׁמָר שְׁלֹשֶׁת יָמִים לֹא רָאוּ חוֹבָה לְעַצְמָם כִּי כָּל מַה שֶׁעָשׂוּ הָיָ' בְּעֵינֵיהֶם שֶׁצָּדְקוּ עפ\"י הַדִּין, אַךְ אַחַר הַמֵּירוּק שְׁלֹשָׁה יָמִים שֶׁהָיָ' מֵירוּק לְגוּף וְנֶפֶשׁ וְשֵׂכֶל וּבַמִּדְרָשׁ יְחַיֵנוּ מִיּוֹמָיִם בַּיּוֹם הַשְּׁלִישִׁי יְקִימֵנוּ וְנִחְיֶ' לְפָנָיו זֶה שְׁלִישִׁי שֶׁל שְׁבָטִים שֶׁהָיָ' אֶצְלָם כְּמִין תְּחִיַּת הַמֵּתִים שֶׁדָּרְשׁוּ פָּסוּק זֶה...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "משלים את היסוד בדברי השם משמואל על תירוצי החטא המונעים תשובה",
@@ -1260,8 +1325,8 @@
       },
       "target_maamar_id": "miketz-5674-05",
       "guiding_question_he": "כיצד מוסבר כאן שהחטא עצמו מוליד התנצלות והחלקת הדבר המונעת תשובה?",
-      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_5.17",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_5.17",
       "scope": "maamar",
       "rhetorical_stance": "mashal_isomorphism",
@@ -1287,7 +1352,7 @@
       "sefaria_ref": "Sefat Emet, Genesis, Vayigash 21:3",
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_21.3",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "בפסוק ולא יכלו אחיו לענות אותו כי נבהלו מפניו אחז\"ל אוי לנו מיום הדין כו' מיום התוכחה ע\"ש במדרש. ונראה הרמז אפילו לאנשים גדולים שמתקנים מעשיהם לטוב מיום הדין הוא רשעים. ומיום התוכחה הוא אפילו לצדיקים כמ\"ש אין צדיק בארץ אשר כו' ולא יחטא. כי הקב\"ה שם באדם נשמה קדושה וטהורה וכמה כחות וניצוצות הנשמה שמתפזרים בגשמיות והבלי עולם. ולכן אפילו מי שזוכה לתקן מעשיו והקב\"ה עושה חסדים ורחמים לסיוע הצדיק לבלתי ידח ממנו נדח וע\"י תשובה ומעשים טובים וכל זכותים שיש לאדם מתקנין מעשיו ומתיחדים לשורשם ובבואו לעולם העליון ורואה איך נפרדו ממנו כמה נצוצות שהי' בהם קדושה עליונה ונתהפכו לגשמיות וע\"י התקונים מאיר בהם החיות. ואז נבהל מהם. והוא ממש כזה המשל באמירת יוסף אשר מכרתם אותי מצרימה ונבהלו מפניו.......",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "מקשר את מדרש יום הדין אל ההתבוננות בפנימיות הנשמה בפרשה",
@@ -1303,8 +1368,8 @@
         "blind_target_thesis_he": "הבהלה מפני יוסף רומזת ליום התוכחה לצדיקים שעל ידי תשובה ומעשים טובים מתקנים ורואים בעולם העליון."
       },
       "one_line_note_he": "מקשר את מדרש יום הדין אל ההתבוננות בפנימיות הנשמה בפרשה",
-      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_21.3",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_21.3",
       "scope": "segment",
       "rhetorical_stance": "complementary_elaboration",
@@ -1331,7 +1396,7 @@
       "sefaria_ref": "Sefat Emet, Genesis, Vayigash 9:7",
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_9.7",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "בפסוק והגדתם לאבי כו' כל אשר ראיתם כו'. דכתיב כי נבהלו מפניו. ואז ראו אורו של יוסף הצדיק ומדתו הנק' כל. והוא בחי' התקשרות והתכללות. והבינו כי הוא באמת הצדיק. ומקודם כתיב ולא יכלו דברו כי לא יכלו להתמשך אחר הנהגה שלו. ועתה כ' עיניכם כו' כי פי המדבר אליכם. כי ראו פתח זה שפתח יוסף הצדיק. והוא מוכרח להיות הכנה לגאולת מצרים. ומקודם לא ידעו שמתחיל זה הגלות. ועתה הבינו והודו להנהגתו של יוסף הצדיק וז\"ש ואחר כך דברו אחיו אתו ר\"ל שנמשכו אחר הנהגה שלו כנ\"ל:",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "השפת אמת מפרש כי ברגע ההתוודעות ראו האחים את אורו הפנימי של יוסף ואת מידתו הנקראת כל והתכללו בהנהגתו.",
@@ -1346,8 +1411,8 @@
         },
         "blind_target_thesis_he": "שפת אמת מבאר כי בבהלה מפניו ראו האחים את אורו של יוסף הצדיק והודו בהנהגתו."
       },
-      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_9.7",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_9.7",
       "shared_anchors": [
         "Genesis 45:3"
@@ -1378,7 +1443,7 @@
       "sefaria_ref": "Gur Aryeh on Bereishit 45:3:1",
       "sefaria_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_45.3.1",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "מפני הבושה. אבל לא יתכן לפרש \"כי נבהלו\" שמא יעשה להם רע, שאם כן לא שייך לומר \"נבהלו מפניו\", וזה יתפרש על מי שנבהל מפני הבושה:",
       "relationship_type": "lineage_root",
       "footnote_he": "הגור אריה מבסס את הדיוק הדקדוקי שפנים מורה על בושה נוכח פני הזולת בניגוד ללשון ממנו המורה על פחד מרעה.",
@@ -1393,8 +1458,8 @@
         },
         "blind_target_thesis_he": "גור אריה מדייק כי הלשון נבהלו מפניו מוכרחה להתפרש על הבושה ולא על פחד מעונש."
       },
-      "source_license_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_45.3.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Gur Aryeh, Machon Yerushalyim, 1989-1995",
       "source_version_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_45.3.1",
       "shared_anchors": [
         "Genesis 45:3"
@@ -1425,7 +1490,7 @@
       "sefaria_ref": "Aderet Eliyahu (Rabbi Yosef Chaim), Vayigash 4",
       "sefaria_url": "https://www.sefaria.org/Aderet_Eliyahu_%28Rabbi_Yosef_Chaim%29%2C_Vayigash_4",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "או יובן בס\"ד לפרש כי נבהלו מפניו והוא כי אותיות המילוי המה גי' צ\"א כמנין מל\"אך וידוע מ\"ש רז\"ל שהיו מלאכים עומדים שם לראות איך מנגחים שור ואריה זע\"ז גם אמרו שבקשו להרגו ובא מלאך ודחפם והחזירם וא\"כ כשראו בעיניהם המלאך שבא להצילו ידעו שהוא צדיק ולכן נבהלו ממנו ולא יכלו לענות אותו דבר וז\"ש ולא יכלו לענות אותו כי נבהלו מפניו רמז למלאך הרמוז בפנימיות השם שלו.",
       "relationship_type": "dialectical_contrast",
       "footnote_he": "אדרת אליהו רומז בראיית המלאך המציל את הוכחת צדקת יוסף בניגוד לשיטת המחבר כי ההתוודעות הייתה בלא מלאך.",
@@ -1440,8 +1505,8 @@
         },
         "blind_target_thesis_he": "אדרת אליהו מבאר כי נבהלו מפניו רומז למלאך שדחפם והציל את יוסף ובכך הבינו שהוא צדיק."
       },
-      "source_license_url": "https://www.sefaria.org/Aderet_Eliyahu_%28Rabbi_Yosef_Chaim%29,_Vayigash_4",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Aderet Eliyahu, Halberstadt, 1860",
       "source_version_url": "https://www.sefaria.org/Aderet_Eliyahu_%28Rabbi_Yosef_Chaim%29,_Vayigash_4",
       "shared_anchors": [
         "Genesis 45:3"
@@ -1490,7 +1555,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "כי נבהלו מפניו, יש להתבונן",
       "title_he": "הסרת התירוצים בראיית פני יוסף והתעוררות לתשובה שלימה",
-      "synthesis_he": "בראשית מ״ה:ג׳: ביאור תוכחת יוסף ויום הדין כגילוי גדלות הנשמה מול קלקולה · דעת זקנים על בראשית מ״ה:ג׳:א׳: דעת זקנים מפרש שהאחים נבהלו ולא יכלו לענות מחמת הספק אם להאמין שהוא יוסף המושל. · אדרת אליהו (ר' יוסף חיים) ד׳: השווה לפירוש אדרת אליהו הדורש את מילוי המילה מפניו כמורה על גילוי מלאך בשעת ההתוודעות · גור אריה על בראשית מ״ה:ג׳:א׳: הגור אריה מבסס את הדיוק הדקדוקי שפנים מורה על בושה נוכח פני הזולת בניגוד ללשון ממנו המורה על",
+      "synthesis_he": "בראשית מ״ה:ג׳: התפרצות אור פני יוסף שהיה עצור והתדהמת השבטים מטעותם · דעת זקנים על בראשית מ״ה:ג׳:א׳: דעת זקנים מפרש שהאחים נבהלו ולא יכלו לענות מחמת הספק אם להאמין שהוא יוסף המושל. · אדרת אליהו (ר' יוסף חיים) ד׳: השווה לפירוש אדרת אליהו הדורש את מילוי המילה מפניו כמורה על גילוי מלאך בשעת ההתוודעות · גור אריה על בראשית מ״ה:ג׳:א׳: הגור אריה מבסס את הדיוק הדקדוקי שפנים מורה על בושה נוכח פני הזולת בניגוד ללשון ממנו המורה על",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",
@@ -1499,7 +1564,7 @@
           "sefaria_ref": "Genesis 45:3",
           "source_url": "https://www.sefaria.org/Genesis_45.3",
           "excerpt_he": "וַיֹּ֨אמֶר יוֹסֵ֤ף אֶל־אֶחָיו֙ אֲנִ֣י יוֹסֵ֔ף הַע֥וֹד אָבִ֖י חָ֑י וְלֹֽא־יָכְל֤וּ אֶחָיו֙ לַעֲנ֣וֹת אֹת֔וֹ כִּ֥י נִבְהֲל֖וּ מִפָּנָֽיו׃",
-          "note_he": "ביאור תוכחת יוסף ויום הדין כגילוי גדלות הנשמה מול קלקולה"
+          "note_he": "התפרצות אור פני יוסף שהיה עצור והתדהמת השבטים מטעותם"
         },
         {
           "stratum": "rishonim_supercommentaries",

@@ -213,8 +213,8 @@
           "linked_citation_ids": [
             "cit-vayeshev-5672-01-s09-01",
             "cit-cue-vayeshev-5672-02-s01-099",
-            "cit-iv-vayeshev-5672-02-s01-01",
             "cit-vayeshev-5672-01-s09-03",
+            "cit-iv-vayeshev-5672-02-s01-01",
             "cit-vayeshev-5672-01-s09-04"
           ],
           "sugya_dossier_ids": [
@@ -257,7 +257,7 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s09-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -275,10 +275,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_37.3",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_37.3",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           0,
@@ -316,7 +316,7 @@
         "audit_id": "aud-cit-cue-vayeshev-5672-02-s01-099",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8179,
+          "composite_score": 0.8178,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -333,10 +333,10 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Tikkunei_Zohar_49.8",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tikkunei_Zohar_49.8",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Tikkunei Zohar - Vocalized",
+      "source_version_url": "https://www.toratemetfreeware.com/online/f_01153_all.html",
       "quote_spans": [
         [
           91,
@@ -344,76 +344,6 @@
         ]
       ],
       "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-iv-vayeshev-5672-02-s01-01",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 334,
-        "char_end": 365,
-        "exact_text": "הרועה את צאן אביו הוא יוסף שהי'"
-      },
-      "category": "tanach",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית ל״ז:ב׳",
-      "sefaria_ref": "Genesis 37:2",
-      "sefaria_url": "https://www.sefaria.org/Genesis_37.2",
-      "canonical_excerpt_he": "אֵ֣לֶּה ׀ תֹּלְד֣וֹת יַעֲקֹ֗ב יוֹסֵ֞ף בֶּן־שְׁבַֽע־עֶשְׂרֵ֤ה שָׁנָה֙ הָיָ֨ה רֹעֶ֤ה אֶת־אֶחָיו֙ בַּצֹּ֔אן וְה֣וּא נַ֗עַר אֶת־בְּנֵ֥י בִלְהָ֛ה וְאֶת־בְּנֵ֥י זִלְפָּ֖ה נְשֵׁ֣י אָבִ֑יו וַיָּבֵ֥א יוֹסֵ֛ף אֶת־דִּבָּתָ֥ם רָעָ֖ה אֶל־אֲבִיהֶֽם׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-iv-vayeshev-5672-02-s01-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.6646,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.442,
-            "relevance": 0.8577,
-            "topic_alignment": 0.3842,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "LEXICAL_COLLAPSE"
-          ],
-          "recommended_action": "blind_review_topic_alignment"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_37.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_37.2",
-      "cited_via": [
-        {
-          "citation_id": "cit-vayeshev-5672-01-s09-03",
-          "sefaria_ref": "Rashi on Exodus 1:5:1",
-          "display_he": "רש\"י על שמות א׳:ה׳:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          76,
-          112
-        ]
-      ],
-      "angle_id": "ang-13048bf3",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
-      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s09-03",
@@ -442,12 +372,12 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s09-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9154,
-          "weakest_dimension": "relevance",
+          "composite_score": 0.9159,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8875,
-            "relevance": 0.8799,
+            "relevance": 0.8851,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -460,9 +390,9 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Exodus_1.5.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_1.5.1",
       "quote_spans": [
         [
@@ -497,6 +427,74 @@
       ]
     },
     {
+      "citation_id": "cit-iv-vayeshev-5672-02-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 334,
+        "char_end": 365,
+        "exact_text": "הרועה את צאן אביו הוא יוסף שהי'"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ל״ז:ב׳",
+      "sefaria_ref": "Genesis 37:2",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.2",
+      "canonical_excerpt_he": "אֵ֣לֶּה ׀ תֹּלְד֣וֹת יַעֲקֹ֗ב יוֹסֵ֞ף בֶּן־שְׁבַֽע־עֶשְׂרֵ֤ה שָׁנָה֙ הָיָ֨ה רֹעֶ֤ה אֶת־אֶחָיו֙ בַּצֹּ֔אן וְה֣וּא נַ֗עַר אֶת־בְּנֵ֥י בִלְהָ֛ה וְאֶת־בְּנֵ֥י זִלְפָּ֖ה נְשֵׁ֣י אָבִ֑יו וַיָּבֵ֥א יוֹסֵ֛ף אֶת־דִּבָּתָ֥ם רָעָ֖ה אֶל־אֲבִיהֶֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-iv-vayeshev-5672-02-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7694,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.5778,
+            "relevance": 0.9,
+            "topic_alignment": 0.6907,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5672-01-s09-03",
+          "sefaria_ref": "Rashi on Exodus 1:5:1",
+          "display_he": "רש\"י על שמות א׳:ה׳:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          76,
+          112
+        ]
+      ],
+      "angle_id": "ang-005b9f38",
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "makor"
+    },
+    {
       "citation_id": "cit-vayeshev-5672-01-s09-04",
       "seg_index": 1,
       "source_anchor": {
@@ -523,23 +521,21 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s09-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6819,
-          "weakest_dimension": "surrounding_context",
+          "composite_score": 0.7787,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.617,
-            "relevance": 0.7455,
-            "topic_alignment": 0.7213,
-            "surrounding_context": 0.45,
+            "relevance": 0.7293,
+            "topic_alignment": 0.8585,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_text_available": true,
@@ -547,7 +543,7 @@
       "source_url": "https://www.sefaria.org/Zohar,_Toldot",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Toldot",
-      "source_version_title": "Sefaria Digital Library",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.sefaria.org/Zohar,_Toldot",
       "quote_spans": [
         [
@@ -575,7 +571,7 @@
       "sefaria_ref": "Bereshit Rabbah 84:8",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.8",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "CC-BY-NC",
       "target_excerpt_he": "וְיִשְׂרָאֵל אָהַב אֶת יוֹסֵף (בראשית לז, ג), רַבִּי יְהוּדָה וְרַבִּי נְחֶמְיָה, רַבִּי יְהוּדָה אוֹמֵר שֶׁהָיָה זִיו אִיקוֹנִין שֶׁלּוֹ דּוֹמֶה לוֹ. רַבִּי נְחֶמְיָה אָמַר שֶׁכָּל הֲלָכוֹת שֶׁמָּסְרוּ שֵׁם וְעֵבֶר לְיַעֲקֹב מְסָרָן לוֹ. (בראשית לז, ג): וְעָשָׂה לוֹ כְּתֹנֶת פַּסִּים, רֵישׁ לָקִישׁ בְּשֵׁם רַבִּי אֶלְעָזָר בֶּן עֲזַרְיָה אָמַר, צָרִיךְ אָדָם שֶׁלֹא לְשַׁנּוֹת בֵּן מִבָּנָיו, שֶׁעַל יְדֵי כְּתֹנֶת פַּסִּים שֶׁעָשָׂה אָבִינוּ יַעֲקֹב לְיוֹסֵף, (בראשית לז, ד): וַיִּשְׂנְאוּ אֹתוֹ וגו'. פַּסִּים, שֶׁהָיְתָה מַגַּעַת עַד פַּס יָדוֹ. דָּבָר אַחֵר, פַּסִים, שֶׁהָיְתָה דַקָּה וְקַלָּה בְּיוֹתֵר וְנִטְמֶנֶת בְּפַס יַד. פַּסִּים, שֶׁהֵפִיסוּ עָלֶיהָ אֵיזֶה מֵהֶם יוֹלִיכָהּ לְאָבִיו, וְעָלַת לִיהוּדָה.......",
       "relationship_type": "lineage_root",
       "footnote_he": "ביסוד המאמר מובא שיוסף נאהב מכל בניו מפני שדמה לבחינת ישראל וכל מין נמשך אחר מינו. שורש רעיון זה מצוי בבראשית רבה המבאר את אהבת ישראל ליוסף בשני טעמים: שזיו איקונין שלו היה דומה לו ושמסר לו את כל ההלכות שקיבל מבית מדרשם של שם ועבר.",
@@ -590,9 +586,9 @@
         },
         "blind_target_thesis_he": "בראשית רבה מפרש אהבת ישראל ליוסף מפני שזיו איקונין שלו דומה לו או שמסר לו הלכות שם ועבר ודן בגנות שינוי בן על ידי כתונת פסים"
       },
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_84.8",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.8",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "one_line_note_he": "ראו בבראשית רבה על אהבת ישראל ליוסף מפני שזיו איקונין שלו דומה לו ושהעביר לו כל מה שלמד משם ועבר.",
       "scope": "segment",
       "rhetorical_stance": "yesod_lineage",

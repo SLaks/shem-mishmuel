@@ -163,7 +163,7 @@
           "char_start": 89,
           "char_end": 93,
           "abbr": "כמ\"ש",
-          "expanded_he": "כמו שכתוב"
+          "expanded_he": "כמו שאמרו"
         },
         {
           "char_start": 94,
@@ -573,7 +573,7 @@
           "char_start": 103,
           "char_end": 106,
           "abbr": "כ\"א",
-          "expanded_he": "כל אחד"
+          "expanded_he": "כי אם"
         },
         {
           "char_start": 107,
@@ -687,12 +687,12 @@
         "audit_id": "aud-cit-vaeschanan-5670-04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -700,8 +700,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "quote_spans": [
@@ -710,10 +712,10 @@
           36
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Deuteronomy_7.7",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Deuteronomy_7.7",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-a9d40538",
       "angle_label_he": "קושיא על פירוש רש״י הנראה כסתירה בין הגדלת עצמם למיעוט",
       "expounding_sources": [
@@ -779,7 +781,7 @@
         "audit_id": "aud-cit-mem-vaeschanan-5670-04-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -796,18 +798,18 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Song_of_Songs_2.14",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Song_of_Songs_2.14",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           0,
           31
         ]
       ],
-      "angle_id": "ang-20f829e9",
-      "angle_label_he": "תכונות המוח היציב והלב המתפעל והצורך ההדדי ביניהם בישראל",
+      "angle_id": "ang-c2a5e8ec",
+      "angle_label_he": "שלימות המדות בשמות טוב וטוביה וצורך העזות לעבודת הבורא",
       "expounding_sources": [
         {
           "sefaria_ref": "Ralbag on Song of Songs 2:14:2",
@@ -873,29 +875,29 @@
         "audit_id": "aud-cit-mem-vaeschanan-5670-04-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.676,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
+          "composite_score": 0.7247,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.7092,
+            "relevance": 0.55,
             "topic_alignment": 0.7113,
-            "surrounding_context": 0.45,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
+            "HIGH_DISPERSION_STOCK_IDIOM"
           ],
-          "recommended_action": "blind_review_surrounding_context"
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_87.4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_87.4",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "quote_spans": [
         [
           72,
@@ -933,12 +935,12 @@
         "audit_id": "aud-cit-vaeschanan-5670-04-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7835,
+          "composite_score": 0.7853,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6643,
-            "relevance": 0.7243,
+            "relevance": 0.7394,
             "topic_alignment": 0.7582,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -957,12 +959,12 @@
           "exact_text": "כיונה פותה"
         }
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Hosea_7.11",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Hosea_7.11",
-      "angle_id": "ang-06460639",
-      "angle_label_he": "נקודת האמת בפך הכהן הגדול מול הונאת החכמות של יון",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-6c27a129",
+      "angle_label_he": "שלימות המדות בשמות טוב וטוביה וצורך העזות לעבודת הבורא",
       "apparatus_tier": "makor"
     },
     {
@@ -993,12 +995,12 @@
         "audit_id": "aud-cit-mem-vaeschanan-5670-04-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7614,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.6447,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.6911,
+            "relevance": 0.3752,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1006,14 +1008,16 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_93.10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.10",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "quote_spans": [
         [
           66,
@@ -1026,9 +1030,9 @@
       "citation_id": "cit-mem-vaeschanan-5670-04-s02-02",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 441,
-        "char_end": 564,
-        "exact_text": "להם מה אתם מבקשין מן השבת הזו שאתם שומרים, מן המילה הזו שאתם מולים והם מבקשים לבטל להם את המצוות והם נעשים כנגדם קשים כחיות"
+        "char_start": 410,
+        "char_end": 427,
+        "exact_text": "קשים הם כחיות כו'"
       },
       "category": "midrash_aggadah",
       "citation_mode": "implicit_allusion",
@@ -1051,13 +1055,13 @@
         "audit_id": "aud-cit-mem-vaeschanan-5670-04-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9343,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.777,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.9433,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.6083,
+            "relevance": 0.7436,
+            "topic_alignment": 0.8688,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1065,13 +1069,13 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "none"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_21.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_21.5",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
       "attribution_note_he": "כוונת ראשי התיבות היא אמר רבי יוחנן במדרש שמות רבה פרשה כא סימן ה",
       "expounding_sources": [
         {
@@ -1086,15 +1090,9 @@
           "stance_note_he": "מאשר ומבהיר את הכוונה החיובית בדרשת הפסוק שבמדרש"
         }
       ],
-      "angle_id": "ang-59f448b0",
+      "angle_id": "ang-ffd82d31",
       "angle_label_he": "חילוק בין תקיפות בסור מרע לשפלות בעשה טוב ויישוב פירוש",
-      "apparatus_tier": "remez",
-      "quote_spans": [
-        [
-          64,
-          273
-        ]
-      ]
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5670-04-s02-008",
@@ -1175,12 +1173,12 @@
         "audit_id": "aud-cit-vaeschanan-5670-04-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1188,8 +1186,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "quote_spans": [
@@ -1198,10 +1198,10 @@
           104
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Berakhot_20b.10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Berakhot_20b.10",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
       "angle_id": "ang-c38b0af6",
       "angle_label_he": "החלת היסוד על בחינות זכור ושמור בשבת בשני הלוחות",
       "expounding_sources": [
@@ -1247,7 +1247,7 @@
       "sefaria_ref": "Sefat Emet, Deuteronomy, Vaetchanan 26:2",
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Deuteronomy%2C_Vaetchanan_26.2",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "בפסוק לא מרובכם מכל העמים חשק ה' בכם כו' אתם המעט. אמרו חז\"ל שממעטים עצמכם. דהא קשה כיון דאתם המעט מה שייך לומר לא מרובכם. אבל ישראל יש בהם ב' הבחי' מעט הכמות ורב האיכות. והם ב' בחי' יעקב וישראל. יעקב ע\"ש המיעוט כדאיתא כ\"מ שנאמר דך עני בישראל הכ' מדבר. שלהם בחי' המיעוט והכנעה אל השי\"ת. מה שאין נמצא בשום אומה זה הביטול אל הש\"י רק בישראל. וכמו כן הרוממות של נפשות בנ\"י הוא רב יותר מכל העמים כמ\"ש כי מי גוי גדול. וכן הבטיח הקב\"ה לא\"א ע\"ה ואעשך לגוי גדול. זה בחי' הנפשות והנשמות שמתעלין למעלה ביותר וזה שם ישראל. ואמר הכתוב כי עיקר בחירות השי\"ת בבנ\"י אינו מצד הריבוי רק מצד המיעוט והכנעת הגוף. כי מצד הרוממות יש לו ית' למעלה רבבות עולמות גבוה מעל גבוה. אבל מה שממעטין עצמם בעוה\"ז זה עיקר שבחן של בנ\"י. ובאמת מצד זה יוכל כל איש ישראל להתחזק בעבודת הבורא ית\"ש כי רוממות הנשמות אין כל בנ\"י שוין בזה. אבל בחי' המיעוט נמצא בכל...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "השפת אמת מקשה אותה קושיא על הפסוק ומחלק בין רב האיכות שברוממות הנשמה למעט הכמות שבהכנעת הגוף, ומבאר שעיקר הבחירה היא במיעוט ובהכנעה.",
@@ -1262,8 +1262,8 @@
         },
         "blind_target_thesis_he": "בישראל כלולות שתי בחינות יחד מיעוט והכנעה כלפי השם ורוממות נפשית הגדולה מכל האומות."
       },
-      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Deuteronomy,_Vaetchanan_26.2",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Deuteronomy,_Vaetchanan_26.2",
       "shared_anchors": [
         "Deuteronomy 7:7"
@@ -1296,7 +1296,7 @@
       "sefaria_ref": "Toldot Yaakov Yosef, Chukat 9",
       "sefaria_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef%2C_Chukat_9",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "CC-BY-NC",
       "target_excerpt_he": "אך דלפי זה טעמו ונימוקו עמו, ואין זה חקה, לכך פירש רש\"י לפי שהשטן [ואומות העולם] מונין את ישראל לומר מה המצוה הזאת ומה טעם יש בה וכו'. כי השטן הוא סמ\"אל גימטריא ענ\"וה, והוא שאל מה המצוה הזאת לכם ענוה ושפלות, היפך הסברה שלא יהי' מרמס לרגלי עם הארץ, וכמ\"ש במשנה (אבות פ\"ב מ\"ה) במקום שאין אנשים השתדל להיות איש וכו', ופירש במדרש [שמואל] בשם רבי מנחם כך וכו', מובא במ\"א. ואומות העולם האוחזין במדת התפארות והגאוה, כמ\"ש סוף ואתחנן (דברים ז, ז) לא מרובכם מכל העמים חשק ה' בכם כי אתם המעט וגו', שאתם ממעטים עצמיכם (חולין פט.), אברהם אמר (בראשית יח, כז) אנכי עפר ואפר, משה ואהרן אמרו (שמות טז, ז) נחנו מה, לא כנבוכדנצר שאמר אדמה לעליון (ישעיה יד, יד), וסנחרב אמר מי בכל אלהי וגו' (מלכים ב יח, לו), חירם אמר מושב אלהי' ישבתי וכו' (יחזקאל כח, ב). לכך אומות העולם שואלין מה טעם יש בה במד(ו)ת הגאוה, שהיא מדה שלנו ולא לכם.",
       "relationship_type": "complementary_angle",
       "footnote_he": "התולדות יעקב יוסף עומד על המתח שבין מדת הענוה שבפסוק לא מרבכם לבין החובה שלא להיות מרמס ולהשתדל להיות איש במקום שאין אנשים.",
@@ -1311,8 +1311,8 @@
         },
         "blind_target_thesis_he": "תולדות יעקב יוסף מביא את הדרשה על כי אתם המעט בניגוד לגאוות אומות העולם והתפארותם."
       },
-      "source_license_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Chukat_9",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Eichen edition. Jerusalem, 2011",
       "source_version_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Chukat_9",
       "shared_anchors": [
         "Deuteronomy 7:7"
@@ -1504,7 +1504,7 @@
       "blueprint_step_id": "p2-m1",
       "dibur_hamatchil_he": "ונראה דהנה מה שצריך האדם",
       "title_he": "חילוק בין תקיפות בסור מרע לשפלות בעשה טוב ויישוב פירוש רש״י",
-      "synthesis_he": "שיר השירים ב׳:י״ד: תכונות המוח היציב והלב המתפעל והצורך ההדדי ביניהם בישראל · רלב\"ג על שיר השירים ב׳:י״ד:ב׳: הרלב״ג מבאר שמשל היונה מורה על נאמנותם הבלעדית של ישראל ודבקותם בעבודת השם · דרוש על התורה ח׳:ה׳: המהר״ל מבאר על פי הפסוק לא מרבכם שההכנעה בשעת השפעת הגדולה עושה את האדם כמדבר המוכן לקניין · שפת אמת, דברים, ואתחנן תרס\"ב: השפת אמת מקשה אותה קושיא על הפסוק ומחלק בין רב האיכות שברוממות הנשמה למעט הכמות שבהכנעת הגוף",
+      "synthesis_he": "שיר השירים ב׳:י״ד: שלימות המדות בשמות טוב וטוביה וצורך העזות לעבודת הבורא · רלב\"ג על שיר השירים ב׳:י״ד:ב׳: הרלב״ג מבאר שמשל היונה מורה על נאמנותם הבלעדית של ישראל ודבקותם בעבודת השם · דרוש על התורה ח׳:ה׳: המהר״ל מבאר על פי הפסוק לא מרבכם שההכנעה בשעת השפעת הגדולה עושה את האדם כמדבר המוכן לקניין · שפת אמת, דברים, ואתחנן תרס\"ב: השפת אמת מקשה אותה קושיא על הפסוק ומחלק בין רב האיכות שברוממות הנשמה למעט הכמות שבהכנעת הגוף",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",
@@ -1513,7 +1513,7 @@
           "sefaria_ref": "Song of Songs 2:14",
           "source_url": "https://www.sefaria.org/Song_of_Songs_2.14",
           "excerpt_he": "יוֹנָתִ֞י בְּחַגְוֵ֣י הַסֶּ֗לַע בְּסֵ֙תֶר֙ הַמַּדְרֵגָ֔ה הַרְאִ֙ינִי֙ אֶת־מַרְאַ֔יִךְ הַשְׁמִיעִ֖נִי אֶת־קוֹלֵ֑ךְ כִּֽי־קוֹלֵ֥ךְ עָרֵ֖ב וּמַרְאֵ֥יךְ",
-          "note_he": "תכונות המוח היציב והלב המתפעל והצורך ההדדי ביניהם בישראל"
+          "note_he": "שלימות המדות בשמות טוב וטוביה וצורך העזות לעבודת הבורא"
         },
         {
           "stratum": "rishonim_supercommentaries",

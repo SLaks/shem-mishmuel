@@ -165,16 +165,6 @@
             "text": "”"
           },
           {
-            "raw_pos": 15,
-            "replace_len": 0,
-            "text": "’"
-          },
-          {
-            "raw_pos": 31,
-            "replace_len": 0,
-            "text": "‘"
-          },
-          {
             "raw_pos": 53,
             "replace_len": 0,
             "text": "“"
@@ -260,7 +250,6 @@
             "avodah": 0.0187
           },
           "linked_citation_ids": [
-            "cit-mem-vayechi-5674-06-s01-01",
             "cit-ob-vayechi-5674-06-s01-01"
           ]
         },
@@ -534,74 +523,6 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-mem-vayechi-5674-06-s01-01",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 15,
-        "char_end": 31,
-        "exact_text": "לגלות להם את הקץ"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
-      "display_ref_he": "פירוש מהרז״ו על דברים רבה ב׳:כ״ג:ד׳",
-      "sefaria_ref": "Perush Maharzu on Devarim Rabbah 2:23:4",
-      "sefaria_url": "https://www.sefaria.org/Perush_Maharzu_on_Devarim_Rabbah_2.23.4",
-      "canonical_excerpt_he": "באחרית הימים. בפסוק כתיב בצר לך ומצאוך כל הדברים האלה באחרית הימים אך המדרש הביאו באחרונה כי כן הסדר הנכון וכמו שהיה במצרים שה' דברים גורמים הקץ וכן תהלים כתוב הקץ באחרונה וא\"כ גם בתורה בפסוק בצר לך ע\"פ מדה ל\"א כאלו כתוב באחרונה ובפסיקתא שם מונה כסדר הכתוב כאן ומ\"ש באחרית הימים הוא הקץ כמ\"ש ב\"ר פרשה צ\"ח סי' ב' אשר יקרא אתכם באחרית הימים בקש לגלות להם את הקץ:",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayechi-5674-06-s01-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Perush_Maharzu_on_Devarim_Rabbah_2.23.4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Perush_Maharzu_on_Devarim_Rabbah_2.23.4",
-      "quote_spans": [
-        [
-          343,
-          359
-        ]
-      ],
-      "angle_id": "ang-10afd43a",
-      "angle_label_he": "הסחת הדעת מן הקץ מחמת עריבות מראה השכינה",
-      "apparatus_tier": "makor",
-      "cited_via": [
-        {
-          "citation_id": "cit-ob-vayechi-5674-06-s01-01",
-          "sefaria_ref": "Bereshit Rabbah 98:2",
-          "display_he": "בראשית רבה צ״ח:ב׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ]
-    },
-    {
       "citation_id": "cit-ob-vayechi-5674-06-s01-01",
       "seg_index": 1,
       "source_anchor": {
@@ -611,7 +532,7 @@
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "בראשית רבה צ״ח:ב׳",
       "sefaria_ref": "Bereshit Rabbah 98:2",
       "canonical_excerpt_he": "...... ...הַיָּמִים. (בראשית מט, ג): רְאוּבֵן בְּכֹרִי אַתָּה, מְלַמֵּד שֶׁבָּא לְגַלּוֹת לָהֶם אֶת הַקֵּץ וְנִתְכַּסָּה מִמֶּנּוּ. מָשָׁל לְאוֹהֲבוֹ שֶׁל מֶלֶךְ שֶׁהָיָה נִפְנֶה מִן הָעוֹלָם וְהָיוּ בָנָיו סוֹבְבִין אֶת מִטָּתוֹ, אָמַר לָהֶם בּוֹאוּ וַאֲגַלֶּה לָכֶם מִסְטוֹרִין שֶׁל מֶלֶךְ, תָּלָה עֵינָיו וְהִבִּיט בַּמֶּלֶךְ, אָמַר לָהֶם הֱיוּ זְהִירִין בִּכְבוֹדוֹ שֶׁל מֶלֶךְ. כָּךְ יַעֲקֹב אָבִינוּ תָּלָה עֵינָיו וְרָאָה שְׁכִינָה עוֹמֶדֶת עַל גַּבָּיו, אָמַר לָהֶם הֱווּ זְהִירִין בִּכְבוֹדוֹ שֶׁל הַקָּדוֹשׁ בָּרוּךְ הוּא.... ......",
@@ -619,8 +540,7 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "alternative_girsa"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
         "status": "verified_exact",
@@ -629,12 +549,12 @@
         "audit_id": "aud-cit-ob-vayechi-5674-06-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8899,
+          "composite_score": 0.8812,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8403,
-            "relevance": 0.8186,
+            "relevance": 0.7995,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -647,10 +567,10 @@
         }
       },
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "extra_anchors": [
         {
           "char_start": 109,
@@ -684,15 +604,6 @@
               501
             ]
           ]
-        }
-      ],
-      "chain_children": [
-        {
-          "citation_id": "cit-mem-vayechi-5674-06-s01-01",
-          "sefaria_ref": "Perush Maharzu on Devarim Rabbah 2:23:4",
-          "display_he": "פירוש מהרז״ו על דברים רבה ב׳:כ״ג:ד׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
         }
       ],
       "quote_spans": [
@@ -788,12 +699,12 @@
         "audit_id": "aud-cit-mem-vayechi-5674-06-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7407,
+          "composite_score": 0.6905,
           "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -802,15 +713,16 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM",
             "VERSE_ONLY_CONTEXT_MISMATCH"
           ],
           "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_96.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_96.1",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "quote_spans": [
         [
           255,
@@ -818,8 +730,8 @@
         ]
       ],
       "apparatus_tier": "remez",
-      "angle_id": "ang-348d6aec",
-      "angle_label_he": "הסחת הדעת מן הקץ מחמת עריבות מראה השכינה"
+      "angle_id": "ang-78ec8d94",
+      "angle_label_he": "ביאור התחלת השעבוד הרוחני בהתקרבות יעקב למות והסתלקות הצלם"
     },
     {
       "citation_id": "cit-vayechi-5674-06-05",
@@ -840,8 +752,7 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "alternative_girsa"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
         "status": "verified_exact",
@@ -850,7 +761,7 @@
         "audit_id": "aud-cit-vayechi-5674-06-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9284,
+          "composite_score": 0.9283,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -873,10 +784,10 @@
           160
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "extra_anchors": [
         {
           "char_start": 94,
@@ -920,13 +831,13 @@
         "audit_id": "aud-cit-cue-vayechi-5674-06-s02-131",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5047,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.6787,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.2814,
-            "relevance": 0.3912,
-            "topic_alignment": 0.1613,
+            "lexical_fidelity": 0.4472,
+            "relevance": 0.667,
+            "topic_alignment": 0.5911,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -934,7 +845,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -977,12 +888,12 @@
         "audit_id": "aud-cit-vayechi-5674-06-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7249,
+          "composite_score": 0.7242,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7905,
-            "relevance": 0.9021,
+            "relevance": 0.8972,
             "topic_alignment": 0.8566,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1028,9 +939,9 @@
       ],
       "source_url": "https://www.sefaria.org/Rashi_on_Genesis_49.1.1",
       "apparatus_tier": "makor",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_49.1.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_49.1.1",
       "quote_spans": [
         [
@@ -1067,12 +978,12 @@
         "audit_id": "aud-cit-vayechi-5674-06-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7029,
+          "composite_score": 0.7007,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5033,
-            "relevance": 0.6351,
+            "relevance": 0.615,
             "topic_alignment": 0.6326,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1107,10 +1018,10 @@
           "source_provider": "sefaria"
         }
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_96.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_96.1",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "quote_spans": [
         [
           255,
@@ -1118,8 +1029,8 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "angle_id": "ang-64c15b04",
-      "angle_label_he": "סילוק השכינה לפי רש״י והזוהר מחמת צער הגלויות"
+      "angle_id": "ang-78ec8d94",
+      "angle_label_he": "ביאור התחלת השעבוד הרוחני בהתקרבות יעקב למות והסתלקות הצלם"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-06-s03-132",
@@ -1199,12 +1110,12 @@
         "audit_id": "aud-cit-mem-vayechi-5674-06-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7579,
+          "composite_score": 0.7077,
           "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1213,15 +1124,16 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM",
             "VERSE_ONLY_CONTEXT_MISMATCH"
           ],
           "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Pesachim_117a.13",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pesachim_117a.13",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
       "quote_spans": [
         [
           12,
@@ -1229,7 +1141,7 @@
         ]
       ],
       "angle_id": "ang-0914bda8",
-      "angle_label_he": "סילוק השכינה לפי רש״י והזוהר מחמת צער הגלויות",
+      "angle_label_he": "טעם העלם יוסף מאביו על פי דברי הכלי יקר ביצחק",
       "apparatus_tier": "remez"
     },
     {
@@ -1260,12 +1172,12 @@
         "audit_id": "aud-cit-mem-vayechi-5674-06-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7303,
+          "composite_score": 0.7369,
           "weakest_dimension": "chain_coherence",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.7722,
-            "relevance": 0.7735,
+            "relevance": 0.8319,
             "topic_alignment": 0.8423,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1279,11 +1191,11 @@
           "recommended_action": "repair_chain_links"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_49.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_49.1",
-      "angle_id": "ang-f62dfe20",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-600806aa",
       "angle_label_he": "ביאור הקשר בין טהרת הלב לגילוי הקץ ורזא דאחד שבשבת",
       "cited_via": [
         {
@@ -1331,12 +1243,12 @@
         "audit_id": "aud-cit-cue-vayechi-5674-06-s03-133",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9175,
+          "composite_score": 0.9206,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8856,
-            "relevance": 0.9,
+            "lexical_fidelity": 0.915,
+            "relevance": 0.9031,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1365,7 +1277,7 @@
       ],
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Vayechi_53.6",
-      "source_version_title": "Sefaria Digital Library",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.sefaria.org/Zohar,_Vayechi_53.6",
       "apparatus_tier": "makor",
       "angle_id": "ang-0ffbcbae",
@@ -1453,8 +1365,8 @@
         "blind_target_thesis_he": "דרשות הרן מסביר מדוע התפעלות הלב כשמחה ועצבון משפיעה על השכינה דרך חיזוק הכח המדמה בנבואה."
       },
       "source_license_url": "https://www.sefaria.org/Derashot_HaRan_5.24",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Derashot_HaRan_5.24",
+      "source_version_title": "wikisource",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%93%D7%A8%D7%A9%D7%95%D7%AA_%D7%94%D7%A8%22%D7%9F_%D7%95",
       "shared_anchors": [
         "Pesachim 117a:13"
       ],
@@ -1501,7 +1413,7 @@
         "blind_target_thesis_he": "באר מים חיים מדייק בכפילות ושמעו כי יעקב תכנן דברי קץ כלליים ולאחר שנסתלקה שכינה ברכם בפרטות."
       },
       "source_license_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_49.2.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_version_title": "Be'er Mayim Chaim, Jerusalem 1991.",
       "source_version_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_49.2.1",
       "shared_anchors": [
         "Bereshit Rabbah 98:2"
@@ -1532,8 +1444,8 @@
       "sefaria_ref": "Shnei Luchot HaBrit, Torah Shebikhtav, Vayechi, Derekh Chayim 3",
       "sefaria_url": "https://www.sefaria.org/Shnei_Luchot_HaBrit,_Torah_Shebikhtav,_Vayechi,_Derekh_Chayim.3",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shnei_Luchot_HaBrit,_Torah_Shebikhtav,_Vayechi,_Derekh_Chayim.3",
       "target_excerpt_he": "האספו ואגידה לכם את אשר יקרא אתכם באחרית הימים, ביקש יעקב לגלות להם את הקץ, ועל כן אמר לשון האספו כי אי אפשר לקץ שיבא כשיש ביניכם שנאת חנם, רק צריכים אתם להיות כולכם באסיפה אחת ובאגודה אחת.",
       "relationship_type": "lineage_root",
       "rhetorical_stance": "yesod_lineage",
@@ -1556,7 +1468,9 @@
       "blueprint_step_ids": [
         "p3-m1"
       ],
-      "sugya_dossier_id": "dos-da51aa40b7"
+      "sugya_dossier_id": "dos-da51aa40b7",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shnei_Luchot_HaBrit,_Torah_Shebikhtav,_Vayechi,_Derekh_Chayim.3"
     }
   ],
   "theme_memberships": [],
@@ -1629,7 +1543,8 @@
           "note_he": "ביאור כפילות הלשון ושמעו בין הדבר הכללי של הקץ לדבריו הפרטיים לכל שבט"
         }
       ],
-      "sugya_dossier_id": "dos-da51aa40b7"
+      "sugya_dossier_id": "dos-da51aa40b7",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת שמות תרע\"א אות א׳"
     }
   ]
 }

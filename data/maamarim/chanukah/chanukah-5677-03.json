@@ -952,13 +952,13 @@
         "audit_id": "aud-cit-chanukah-5677-03-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9243,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.9402,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.9105,
-            "relevance": 0.9394,
-            "topic_alignment": 0.88,
+            "relevance": 0.952,
+            "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -970,10 +970,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Pesikta_Rabbati_8.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pesikta_Rabbati_8.1",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "OYW",
+      "source_version_url": "http://mobile.tora.ws/",
       "chain_children": [
         {
           "citation_id": "cit-chanukah-5677-03-s02-02",
@@ -1008,8 +1008,7 @@
       "canonical_excerpt_he": "וְהָיָה֙ בָּעֵ֣ת הַהִ֔יא אֲחַפֵּ֥שׂ אֶת־יְרוּשָׁלַ֖͏ִם בַּנֵּר֑וֹת וּפָקַדְתִּ֣י עַל־הָאֲנָשִׁ֗ים הַקֹּֽפְאִים֙ עַל־שִׁמְרֵיהֶ֔ם הָאֹֽמְרִים֙ בִּלְבָבָ֔ם לֹא־יֵיטִ֥יב יְהֹוָ֖ה וְלֹ֥א יָרֵֽעַ׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "alternative_girsa"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1018,12 +1017,12 @@
         "audit_id": "aud-cit-chanukah-5677-03-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8738,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "composite_score": 0.7484,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.765,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.8367,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1031,15 +1030,17 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Zephaniah_1.12",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zephaniah_1.12",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "extra_anchors": [
         {
           "char_start": 1046,
@@ -1099,13 +1100,13 @@
         "audit_id": "aud-cit-chanukah-5677-03-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8458,
+          "composite_score": 0.8414,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7312,
+            "lexical_fidelity": 0.7196,
             "relevance": 0.9,
-            "topic_alignment": 0.8103,
+            "topic_alignment": 0.823,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1117,10 +1118,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bamidbar_Rabbah_15.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bamidbar_Rabbah_15.2",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01636.html",
       "quote_spans": [
         [
           3,
@@ -1153,8 +1154,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "התאמה תחבירית של לשון הפסוק משם פועל עתיד לבינוני",
-        "girsa_variant_kind": "alternative_girsa"
+        "girsa_variant_note_he": "התאמה תחבירית של לשון הפסוק משם פועל עתיד לבינוני"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1163,12 +1163,12 @@
         "audit_id": "aud-cit-chanukah-5677-03-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7657,
+          "composite_score": 0.7605,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.57,
-            "relevance": 0.9,
+            "relevance": 0.8549,
             "topic_alignment": 0.6846,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1181,18 +1181,18 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Isaiah_60.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Isaiah_60.2",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           14,
           41
         ]
       ],
-      "angle_id": "ang-7cf4ae12",
-      "angle_label_he": "היפוך חשכת יון לאור לישראל וקביעות האור העליון בנרות חנוכה",
+      "angle_id": "ang-f15096bc",
+      "angle_label_he": "ביאור מחלוקת בית שמאי ובית הלל בהסרת קליפת הגסות היוונית",
       "apparatus_tier": "makor"
     },
     {
@@ -1224,7 +1224,7 @@
         "audit_id": "aud-cit-cue-chanukah-5677-03-s02-023",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7745,
+          "composite_score": 0.7743,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1241,10 +1241,10 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_30.17",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_30.17",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
       "quote_spans": [
         [
           136,
@@ -1271,8 +1271,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "שינוי כתיב מלא וחסר בלבד בתיבת בקר ופיסוק",
-        "girsa_variant_kind": "alternative_girsa"
+        "girsa_variant_note_he": "שינוי כתיב מלא וחסר בלבד בתיבת בקר ופיסוק"
       },
       "verification": {
         "status": "verified_exact",
@@ -1281,7 +1280,7 @@
         "audit_id": "aud-cit-chanukah-5677-03-s02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1299,11 +1298,11 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/II_Samuel_23.4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/II_Samuel_23.4",
-      "angle_id": "ang-7d3a8b6e",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-4ffedaee",
       "angle_label_he": "השוואת נרות המקדש לחיפוש ירושלים כמבחן להתלהבות פנימיות",
       "apparatus_tier": "makor"
     },
@@ -1336,7 +1335,7 @@
         "audit_id": "aud-cit-cue-chanukah-5677-03-s02-024",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6218,
+          "composite_score": 0.6213,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
@@ -1355,10 +1354,10 @@
           "recommended_action": "re_retrieve_with_context_constraint"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Hosea_1.2.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Hosea_1.2.2",
+      "source_license": "CC0",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/",
       "apparatus_tier": "remez"
     },
     {
@@ -1388,12 +1387,12 @@
         "audit_id": "aud-cit-chanukah-5677-03-s02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7578,
+          "composite_score": 0.7576,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.6776,
+            "relevance": 0.6752,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1406,10 +1405,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Malachi_3.20",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Malachi_3.20",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "extra_anchors": [
         {
           "char_start": 1093,
@@ -1429,7 +1428,7 @@
           78
         ]
       ],
-      "angle_id": "ang-8401d1e8",
+      "angle_id": "ang-09217102",
       "angle_label_he": "הקשר בין יעקב לשמש ולשבת כנחלה בלי מצרים",
       "apparatus_tier": "makor"
     },
@@ -1460,7 +1459,7 @@
         "audit_id": "aud-cit-chanukah-5677-03-s02-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.844,
+          "composite_score": 0.8439,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1478,10 +1477,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_107.18",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_107.18",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-0d189da9",
       "angle_label_he": "השוואת נרות המקדש לחיפוש ירושלים כמבחן להתלהבות פנימיות",
       "apparatus_tier": "remez"
@@ -1563,29 +1562,27 @@
         "audit_id": "aud-cit-chanukah-5677-03-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5297,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.6042,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.2636,
-            "relevance": 0.3772,
-            "topic_alignment": 0.2455,
+            "lexical_fidelity": 0.3221,
+            "relevance": 0.559,
+            "topic_alignment": 0.5908,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 0.92
           },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_topic_alignment"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bach,_Orach_Chaim_670",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Tur Orach Chaim, Vilna, 1923",
       "source_version_url": "https://www.sefaria.org/Bach,_Orach_Chaim_670",
       "apparatus_tier": "remez"
     },
@@ -1616,12 +1613,12 @@
         "audit_id": "aud-cit-chanukah-5677-03-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.867,
+          "composite_score": 0.8686,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8081,
-            "relevance": 0.8313,
+            "relevance": 0.8451,
             "topic_alignment": 0.8703,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1634,10 +1631,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Malachi_3.14",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Malachi_3.14",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "extra_anchors": [
         {
           "char_start": 432,
@@ -1704,12 +1701,12 @@
         "audit_id": "aud-cit-chanukah-5677-03-s03-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7365,
+          "composite_score": 0.7383,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.565,
-            "relevance": 0.6613,
+            "relevance": 0.6774,
             "topic_alignment": 0.6807,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1722,10 +1719,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Targum_Jonathan_on_Malachi_3.14",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Targum_Jonathan_on_Malachi_3.14",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Mikraot Gedolot",
+      "source_version_url": "https://www.sefaria.org",
       "extra_anchors": [
         {
           "char_start": 598,
@@ -1773,7 +1770,7 @@
         "audit_id": "aud-cit-chanukah-5677-03-s03-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1791,13 +1788,11 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Malachi_3.14.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Malachi_3.14.2",
-      "apparatus_tier": "remez",
-      "angle_id": "ang-22644a3a",
-      "angle_label_he": "יישום היסוד לנר חנוכה כבדיקת הלב והתחזקות למרות העדר הרגש"
+      "source_license": "CC0",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5677-03-s03-09",
@@ -1826,12 +1821,12 @@
         "audit_id": "aud-cit-chanukah-5677-03-s03-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9323,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7666,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.9225,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1839,22 +1834,26 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Isaiah_61.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Isaiah_61.1",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           0,
           31
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-029c8157",
+      "angle_label_he": "יישום היסוד לנר חנוכה כבדיקת הלב והתחזקות למרות העדר הרגש"
     },
     {
       "citation_id": "cit-chanukah-5677-03-s03-10",
@@ -1883,7 +1882,7 @@
         "audit_id": "aud-cit-chanukah-5677-03-s03-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8747,
+          "composite_score": 0.8745,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1901,10 +1900,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shabbat_21b.8",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shabbat_21b.8",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org",
       "quote_spans": [
         [
           39,
@@ -1942,12 +1941,12 @@
         "audit_id": "aud-cit-chanukah-5677-03-s03-12",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7657,
+          "composite_score": 0.765,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.57,
-            "relevance": 0.9,
+            "relevance": 0.8956,
             "topic_alignment": 0.6846,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1960,10 +1959,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Zephaniah_1.12",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zephaniah_1.12",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           25,
@@ -2000,13 +1999,13 @@
         "audit_id": "aud-cit-chanukah-5677-03-s03-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8094,
+          "composite_score": 0.8823,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6579,
-            "relevance": 0.9,
-            "topic_alignment": 0.7532,
+            "lexical_fidelity": 0.7823,
+            "relevance": 1.0,
+            "topic_alignment": 0.8502,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2014,7 +2013,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -2063,9 +2062,9 @@
         "blind_target_thesis_he": "מביא את אותה פסיקתא על 'אחפש ירושלים בנרות' ומבאר על פי אותו מדרש בבהעלותך ('לא לאורה צריך רק לזכותכם') שהנרות הם נשמות ישראל שנשלחו להאיר בחשכת עוה״ז ולכן יוצאים לחירות לעתיד"
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz_9.4",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz_9.4",
       "tier": "iyun",
       "scope": "segment",
@@ -2092,7 +2091,7 @@
       "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 2:8",
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_2.8",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "...כי מאחר שהי' הנס בנרות הוא להאיר למי שחשכו עיניו מראות. ובגמ' אור הנר יפה לבדיקה חיפוש מנרות דכתיב חופש כל חדרי בטן כו' ע\"ש פ\"ק דפסחים. פי' חופש חדרי בטן שהנקודה חיות שיש מהשי\"ת בכל נפש כדכ' ויפח כו' מחפשת בחורין וסדקין בנפש האדם אולי ימצא מקום ראוי להתפשט ולהאיר. ממש כאור הנר שמחפש שמן שבפתילה. ובמדרש [בפסיקתא] מפרש מלשון חירות כמו לחפשי ישלחנו. שהנקודה הנ\"ל הנק' נר ה' מגרש ההסתר. אשר אף אם האדם נשתעבד ליצה\"ר ואינו מרגיש האמת. יוכל להסתכל בעזרת נר ה' שהוא המצות שנק' נרות. וגם הביטול לעיקר החיות נשמת ה' כנ\"ל. ובגמ' נר חנוכה משמאל מזוזה בימין כו'. כי מזוזה למען ירבו הוא התדבקות בשורש כנ\"ל עולם שכולו ארוך. ונר חנוכה אף למי שאין לו התדבקות ושרוי בחושך. מ\"מ הנר חנוכה מאיר לו כמ\"ש משמאלה עושר וכבוד אף למי שאינו עוסק לשמה....",
       "relationship_type": "lineage_root",
       "footnote_he": "שני המאורות לבית קוצק וגור מדמים את נר החנוכה לבדיקת חמץ לאור הנר במסכת פסחים בחיפוש חדרי בטן ובחורין וסדקין של הנפש, אף שכל צד מאיר את הכיוון ההפוך של המבחן: השפת אמת מפרש שהנקודה הפנימית שבאדם היא עצמה נר ה׳ המגרש את ההסתר ומחפש מקום ראוי בנפש גם כשאינו מרגיש אמת, ואילו השם משמואל רואה בנר החנוכה אור המסיר את החושך המסתיר כדי שיתברר לאדם אם פנימיות לבו מתלהבת או שנטמאה וזקוקה לרפואת תורה ותפילה.",
@@ -2107,8 +2106,8 @@
         },
         "blind_target_thesis_he": "נס הנרות בחנוכה מאיר למי שחשכו עיניו, ועל פי אור הנר יפה לבדיקה והפסיקתא נקודת נר השם מחפשת בחורין וסדקין בנפש לגרש ההסתר אף כשאינו מרגיש האמת"
       },
-      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_2.8",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_2.8",
       "guiding_question_he": "האם אור נר החנוכה הוא נקודת החיות הפנימית עצמה המחפשת מקום להאיר בנפש כדברי השפת אמת, או אבן בוחן חיצונית החושפת אם הלב פנימה בריא ומתלהב כדברי השם משמואל?",
       "scope": "segment",
@@ -2135,7 +2134,7 @@
       "sefaria_ref": "Shem MiShmuel, Chanukah 70:4-6",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_70.4-6",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "בפסיקתא דחנוכה לעתיד יהי' מה שכתוב אחפש את ירושלים בנרות, ונראה לפרש דהנה היוונים החשיכו עיניהם של ישראל בגזירתם, ובודאי כחם בגשמיות הי' מפני שהכניסו החושך ברוחניות בלבב ישראל, וענין חושך זה הי' לבלי יכיר את מעמדו ומצבו וכמה הוא רחוק מפרעון חובת נפשו, וחושך הוא היפוך בוקר שכתב הא\"ע שהוא לשון ביקור שמבקר ומבדיל את הצורות, ויובן ביותר לפמ\"ש הב\"ח שחטא ישראל הי' שהי' עבודתם בעצלתים ובקרירת רוח, וידוע שזה אי אפשר אם האדם יודע ומרגיש את תעודתו וחובת נפשו, וע\"כ מחמת חטא זה המשיכו עליהם את חושך היוונים והחשיכו עיניהם עוד יותר עד שהי' מדמים בנפשם שיצאו ידי חובתם בתוספת מרובה כמו שידוע שכל אדם שהוא שפל יותר מדמה בנפשו שהוא עושה צדקות ומעש\"ט עוד יותר מחובתו, ולהיפוך איש צדיק באמת הוא יודע שלעומת חובת נפשו עדיין עומד מבחוץ, ומשרע\"ה עם כל הגדולות והנפלאות אמר אתה החילות להראות את...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בשני המקומות מפרש השם משמואל את נבואת צפניה ואת סוגיית אור הנר יפה לבדיקה כבחינת תודעה עצמית של הלב למרגלות הגאולה. במאמר האחר לחנוכה ההליכה מדרגה לדרגה באור החנוכה מגדילה אצל האדם את ההכרה בעוון דק שלא הרגיש בו קודם, ואילו כאן לפני הופעת שמש צדקה ומרפא משמש אור הנר המועט כלי הבחנה להסיר את החושך החיצוני ולגלות לאדם אם לבו מתלהב לה׳.",
@@ -2151,8 +2150,8 @@
         "blind_target_thesis_he": "קישור מצוות חנוכה ועליית מוסיף והולך להכרת חסרונות הנפש עד שלעתיד כתוב אחפש את ירושלים בנרות כמו בריש פסחים לגלות אפילו עוון קל ולהוסיף מדרגה"
       },
       "target_maamar_id": "chanukah-5681-09",
-      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_70.4-6",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_70.4-6",
       "guiding_question_he": "כיצד קושר השם משמואל בשני מאמריו את פסוק החיפוש בנרות ואת בדיקת ריש פסחים להדרגת התגלות האור הפנימי בנפש?",
       "scope": "maamar",
@@ -2179,7 +2178,7 @@
       "sefaria_ref": "Yalkut Shimoni on Torah 719:4",
       "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_719.4",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "CC-BY-NC",
       "target_excerpt_he": "...הַקָּדוֹשׁ בָּרוּךְ הוּא, בָּעוֹלָם הַזֶּה אַף עַל פִּי שֶׁהָיָה בַּמִּשְׁכָּן אוֹרָה, לִכְבוֹדִי הַנֵּרוֹת הָיוּ דּוֹלְקִים לְתוֹכוֹ, אַף לֶעָתִיד לָבֹא אַף עַל פִּי שֶׁאֲנִי מְמַלֵּא יְרוּשָׁלַיִם מִכְּבוֹדִי, שֶׁנֶּאֱמַר \"קוּמִי אוֹרִי כִּי בָא אוֹרֵךְ\" וְגוֹ', אֲנִי מַדְלִיק לְתוֹכָהּ נֵרוֹת, שֶׁנֶּאֱמַר (צפניה א, יב) \"וְהָיָה בַּעֵת הַהִיא אֲחַפֵּשׂ אֶת יְרוּשָׁלַיִם בַּנֵּרוֹת\", וּכְתִיב (משלי ו, כג) \"כִּי נֵר מִצְוָה וְתוֹרָה אוֹר\", נֵרוֹת שֶׁל בָּשָׂר וָדָם שֶׁל חֶרֶס אוֹ שֶׁל נְחֹשֶׁת הַכֹּל לְפִי כְּבוֹדוֹ שֶׁל אָדָם, וּכְבוֹד הַשַּׁבָּת נֵרוֹתֶיהָ הֵן כְּבוֹדָהּ, אִם שְׁמַרְתֶּם נֵרוֹת שֶׁל שַׁבָּת אֲנִי מַרְאֶה לָכֶם נֵרוֹת שֶׁל צִיּוֹן, שֶׁנֶּאֱמַר \"בָּעֵת הַהִיא נְאֻם ה' אֲחַפֵּשׂ אֶת יְרוּשָׁלַיִם בַּנֵּרוֹת\", וְאֵינִי מַצְרִיךְ לָכֶם לִרְאוֹת בְּאוֹרָהּ...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "במדרש שבילקוט שמעוני מובאת ההקבלה שפירש השם משמואל בפסיקתא בין הדלקת הנרות במשכן ובמקדש לבין הנבואה אחפש את ירושלים בנרות לעתיד לבוא, שעליה בנה השם משמואל את הביאור בדבר צורך הבדיקה קודם האור הגדול.",
@@ -2194,9 +2193,9 @@
         },
         "blind_target_thesis_he": "מדרש מקביל המשווה בין הדלקת הנרות במשכן בעולם הזה להדלקת הנרות בירושלים לעתיד אף במילוי כבוד השם של קומי אורי על פי אחפש בנרות"
       },
-      "source_license_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_719.4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_719.4",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Torat Emet",
+      "source_version_url": "https://www.toratemetfreeware.com/online/f_05109.html",
       "one_line_note_he": "המדרש המקביל בילקוט על נרות המקדש ועתיד לבוא בפתח המאמר",
       "scope": "segment",
       "rhetorical_stance": "complementary_elaboration",
@@ -2246,7 +2245,8 @@
       "one_line_note_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים.",
       "blueprint_step_ids": [
         "p2-m1"
-      ]
+      ],
+      "source_version_url": "https://github.com/Sivan22/otzaria-library"
     }
   ],
   "theme_memberships": [],

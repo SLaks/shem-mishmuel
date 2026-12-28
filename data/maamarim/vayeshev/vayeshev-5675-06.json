@@ -330,17 +330,18 @@
             "checksum_3cons": "בפי"
           },
           "role_marginals": {
-            "opening": 0.7181,
-            "kushya": 0.1605,
-            "mashal": 0.0349,
-            "yesod": 0.037,
-            "tirutz": 0.033,
-            "avodah": 0.0165
+            "opening": 0.6731,
+            "kushya": 0.1683,
+            "mashal": 0.0381,
+            "yesod": 0.073,
+            "tirutz": 0.0314,
+            "avodah": 0.0161
           },
           "linked_citation_ids": [
             "cit-vayeshev-5675-02-s03-01",
             "cit-mem-vayeshev-5675-06-s01-01",
             "cit-iv-vayeshev-5675-06-s01-01",
+            "cit-ob-vayeshev-5675-06-s01-01",
             "cit-vayeshev-5675-02-s03-03"
           ]
         },
@@ -367,12 +368,12 @@
             "checksum_3cons": "אךע"
           },
           "role_marginals": {
-            "opening": 0.0627,
-            "kushya": 0.6132,
-            "mashal": 0.1086,
-            "yesod": 0.1665,
-            "tirutz": 0.0364,
-            "avodah": 0.0127
+            "opening": 0.0501,
+            "kushya": 0.5387,
+            "mashal": 0.1007,
+            "yesod": 0.2676,
+            "tirutz": 0.0319,
+            "avodah": 0.011
           }
         },
         {
@@ -398,12 +399,12 @@
             "checksum_3cons": "ועכ"
           },
           "role_marginals": {
-            "opening": 0.0108,
-            "kushya": 0.1273,
-            "mashal": 0.1668,
-            "yesod": 0.4891,
-            "tirutz": 0.186,
-            "avodah": 0.02
+            "opening": 0.0072,
+            "kushya": 0.0838,
+            "mashal": 0.1119,
+            "yesod": 0.6406,
+            "tirutz": 0.1406,
+            "avodah": 0.0159
           },
           "resolves_step_id": "p1-m2",
           "linked_citation_ids": [
@@ -536,12 +537,12 @@
             "checksum_3cons": "וכן"
           },
           "role_marginals": {
-            "opening": 0.0008,
-            "kushya": 0.0335,
-            "mashal": 0.0735,
-            "yesod": 0.2709,
-            "tirutz": 0.595,
-            "avodah": 0.0264
+            "opening": 0.0007,
+            "kushya": 0.0316,
+            "mashal": 0.0721,
+            "yesod": 0.2504,
+            "tirutz": 0.6198,
+            "avodah": 0.0253
           },
           "resolves_step_id": "p1-m2",
           "linked_parallel_ids": [
@@ -627,10 +628,10 @@
           "role_marginals": {
             "opening": 0.0001,
             "kushya": 0.0023,
-            "mashal": 0.0027,
+            "mashal": 0.0026,
             "yesod": 0.0056,
-            "tirutz": 0.9701,
-            "avodah": 0.0193
+            "tirutz": 0.9697,
+            "avodah": 0.0197
           },
           "hinge_span": {
             "word_range": [
@@ -760,7 +761,7 @@
         "audit_id": "aud-cit-vayeshev-5675-02-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7133,
+          "composite_score": 0.7131,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -822,7 +823,7 @@
         "audit_id": "aud-cit-mem-vayeshev-5675-06-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9034,
+          "composite_score": 0.9033,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -839,10 +840,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Pesachim.118a.10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pesachim.118a.10",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
       "extra_anchors": [
         {
           "char_start": 937,
@@ -862,8 +863,8 @@
           120
         ]
       ],
-      "angle_id": "ang-902a05b5",
-      "angle_label_he": "היציאה בבחינת לב וקריעת הים בהשגת השכל",
+      "angle_id": "ang-dd8b1c73",
+      "angle_label_he": "קושיית קושי יציאת מצרים לעומת קריעת ים סוף",
       "apparatus_tier": "makor"
     },
     {
@@ -911,15 +912,22 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_114.3",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_114.3",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5675-02-s03-03",
-          "sefaria_ref": "Midrash Tanchuma Buber, Nasso 34:1",
-          "display_he": "מדרש תנחומא (בובר), נשא ל״ד:א׳",
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 84:8:10",
+          "display_he": "עץ יוסף על בראשית רבה פ״ד:ח׳:י׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-ob-vayeshev-5675-06-s01-01",
+          "sefaria_ref": "Midrash Tanchuma, Beshalach 2:2",
+          "display_he": "מדרש תנחומא, בשלח ב׳:ב׳",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
@@ -929,55 +937,66 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-vayeshev-5675-02-s03-03",
+      "citation_id": "cit-ob-vayeshev-5675-06-s01-01",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 99,
-        "char_end": 136,
-        "exact_text": "הים ראה וינס מה ראה ארונו של יוסף ראה"
+        "char_end": 132,
+        "exact_text": "הים ראה וינס מה ראה ארונו של יוסף"
       },
       "category": "midrash_aggadah",
-      "citation_mode": "paraphrase",
+      "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "מדרש תנחומא (בובר), נשא ל״ד:א׳",
-      "sefaria_ref": "Midrash Tanchuma Buber, Nasso 34:1",
-      "sefaria_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Nasso_34.1",
-      "canonical_excerpt_he": "...בני ישראל ממצרים , עתיד הים לראות את ארונך ולהיוה בורח, שנאמר הים ראה וינס (תהלים קיד ג), ומה ראה, [ראה] ששמר יוסף כל עשרת הדברים. שמעון איש קיטרון אומר עצמות של יוסף ראה, ולא עוד אלא שהיה ארונו... ... ...שעשה יוסף פרע לו הקב\"ה, מה כתיב ויעזב בגדו (אצלה) [בידה וינס ויצא החוצה] (בראשית לט יב), א\"ל הקב\"ה [חייך] כשיצאו בני ישראל ממצרים , עתיד הים לראות את ארונך ולהיוה בורח, שנאמר הים ראה וינס (תהלים קיד ג), ומה ראה, [ראה] ששמר יוסף כל עשרת הדברים....",
+      "display_ref_he": "מדרש תנחומא, בשלח ב׳:ב׳",
+      "sefaria_ref": "Midrash Tanchuma, Beshalach 2:2",
+      "canonical_excerpt_he": "...שֶׁנֶּאֱמַר: וַיַחַנְטוּ אֹתוֹ. וּמִנַּיִן הָיָה יוֹדֵעַ מֹשֶׁה הֵיכָן אֲרוֹנוֹ שֶׁל יוֹסֵף. אֶלָּא בָּא וְעָמַד בֵּין הָאֲרוֹנוֹת, וְצָעַק וְאָמַר: יוֹסֵף, יוֹסֵף, הִגִּיעָה הַשָּׁעָה שֶׁהַקָּדוֹשׁ בָּרוּךְ הוּא גּוֹאֵל אֶת בָּנָיו, הַשְּׁכִינָה מְעַכֶּבֶת לְךָ, וְיִשְׂרָאֵל וְעַנְנֵי כָּבוֹד מְעַכְּבִין לָךְ. אִם אַתָּה מְגַלֶּה אֶת עַצְמְךָ, מוּטָב. וְאִם לָאו, אָנוּ נְקִיִּים מִשְּׁבוּעָתֶךָ. מִיָּד נִזְדַּעְזַע אֲרוֹנוֹ וּנְטָלוֹ וְהָלַךְ. לְלַמֶּדְךָ, בַּמִּדָּה שֶׁאָדָם מוֹדֵד, בָּהּ מוֹדְדִין לוֹ. יוֹסֵף קָבַר אֶת אָבִיו, שֶׁנֶּאֱמַר:...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5675-02-s03-03",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-ob-vayeshev-5675-06-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9219,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "composite_score": 0.5373,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.8662,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.4125,
+            "relevance": 0.2652,
+            "topic_alignment": 0.2435,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "LEXICAL_COLLAPSE",
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Nasso_34.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Nasso_34.1",
-      "source_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Nasso_34.1",
-      "apparatus_tier": "makor",
+      "sefaria_url": "https://www.sefaria.org/Midrash_Tanchuma%2C_Beshalach_2.2",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Midrash Tanchuma -- Torat Emet",
+      "source_version_url": "http://www.toratemetfreeware.com/online/a_root.html",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayeshev-5675-02-s03-03",
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 84:8:10",
+          "display_he": "עץ יוסף על בראשית רבה פ״ד:ח׳:י׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
       "chain_children": [
         {
           "citation_id": "cit-iv-vayeshev-5675-06-s01-01",
@@ -989,12 +1008,85 @@
       ],
       "quote_spans": [
         [
-          65,
-          100
-        ],
+          74,
+          94
+        ]
+      ],
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-vayeshev-5675-02-s03-03",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 99,
+        "char_end": 136,
+        "exact_text": "הים ראה וינס מה ראה ארונו של יוסף ראה"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "עץ יוסף על בראשית רבה פ״ד:ח׳:י׳",
+      "sefaria_ref": "Etz Yosef on Bereishit Rabbah 84:8:10",
+      "sefaria_url": "https://www.sefaria.org/Etz_Yosef_on_Bereishit_Rabbah_84.8.10",
+      "canonical_excerpt_he": "לכו וראו מפעלות אלהים וגו'. וקרא זה נדרש על מכירת יוסף כדגרסי' בפסיקתא אריב\"ק בשעה שאתה עושה נוראות לי בעלילה באת עלי. אפשר שבשביל לשון של ארגמן ירדו אבותינו למצרים אלא לקיים גזירת כי גר יהיה זרעך ותלה העלילה בהם. הוי נורא עלילה על בני אדם. וכתיב בתריה הפך ים ליבשה וכי מה ענין זה לזה. ולכך דריש כאן למה וישנאו אותו בשביל שיקרע הים לפניהם. והיינו כדאמרינן לעיל סי' ד' הים לא נקרע אלא בזכות יוסף. ושכן נמי אמרי' הים ראה וינס ארונו של יוסף ראה וינס בזכות וינס ויצא החוצה. וממילא לכך סיבב ה' בעלילה שישנאו אותו השבטים וימכרוהו כדי שיתגלגל על ידו קריעת ים סוף:",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-vayeshev-5675-02-s03-03",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.5482,
+          "weakest_dimension": "chronological_plausibility",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.954,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.25,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.12
+          },
+          "action_flags": [
+            "SUPERCOMMENTARY_OVER_BASE",
+            "UNATTRIBUTED_LATE_CONCURRENCY"
+          ],
+          "recommended_action": "re_retrieve_classical_or_prune"
+        }
+      },
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Midrash Rabbah with Etz Yosef, Warsaw, 1867",
+      "source_version_url": "https://www.sefaria.org/Etz_Yosef_on_Bereishit_Rabbah_84.8.10",
+      "source_url": "https://www.sefaria.org/Etz_Yosef_on_Bereishit_Rabbah_84.8.10",
+      "apparatus_tier": "makor",
+      "chain_children": [
+        {
+          "citation_id": "cit-ob-vayeshev-5675-06-s01-01",
+          "sefaria_ref": "Midrash Tanchuma, Beshalach 2:2",
+          "display_he": "מדרש תנחומא, בשלח ב׳:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-iv-vayeshev-5675-06-s01-01",
+          "sefaria_ref": "Psalms 114:3",
+          "display_he": "תהלים קי״ד:ג׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
         [
-          165,
-          173
+          411,
+          441
         ]
       ]
     },
@@ -1084,12 +1176,12 @@
         "audit_id": "aud-cit-vayeshev-5675-02-s03-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1097,15 +1189,17 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Exodus_24.7",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Exodus_24.7",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-cue-vayeshev-5675-06-s01-118",
@@ -1122,7 +1216,7 @@
           126
         ]
       ],
-      "angle_id": "ang-ea19da1d",
+      "angle_id": "ang-b8b4d858",
       "angle_label_he": "חריזת מילה וקריעת ים סוף כרכישת חיים שמעל הטבע",
       "apparatus_tier": "makor"
     },
@@ -1171,10 +1265,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Sanhedrin_37a.6",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sanhedrin_37a.6",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
       "chain_children": [
         {
           "citation_id": "cit-vayeshev-5675-02-s03-08",
@@ -1190,7 +1284,9 @@
           227
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-32feaef0",
+      "angle_label_he": "חריזת מילה וקריעת ים סוף כרכישת חיים שמעל הטבע"
     },
     {
       "citation_id": "cit-vayeshev-5675-02-s03-08",
@@ -1218,12 +1314,12 @@
         "audit_id": "aud-cit-vayeshev-5675-02-s03-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1231,15 +1327,17 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Song_of_Songs_7.3",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Song_of_Songs_7.3",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5675-02-s03-07",
@@ -1249,7 +1347,9 @@
           "source_provider": "sefaria"
         }
       ],
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "angle_id": "ang-39568be9",
+      "angle_label_he": "חריזת מילה וקריעת ים סוף כרכישת חיים שמעל הטבע"
     },
     {
       "citation_id": "cit-vayeshev-5675-02-s04-01",
@@ -1277,7 +1377,7 @@
         "audit_id": "aud-cit-vayeshev-5675-02-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1295,10 +1395,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_44.23",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_44.23",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "extra_anchors": [
         {
           "char_start": 382,
@@ -1337,7 +1437,7 @@
         "audit_id": "aud-cit-vayeshev-5675-02-s04-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9191,
+          "composite_score": 0.919,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1355,10 +1455,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Deuteronomy_5.3",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Deuteronomy_5.3",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           78,
@@ -1394,7 +1494,7 @@
         "audit_id": "aud-cit-vayeshev-5675-02-s04-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1412,10 +1512,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ecclesiastes_7.28",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ecclesiastes_7.28",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           58,
@@ -1453,13 +1553,13 @@
         "audit_id": "aud-cit-vayeshev-5675-02-s04-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7473,
+          "composite_score": 0.747,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5456,
             "relevance": 0.9,
-            "topic_alignment": 0.668,
+            "topic_alignment": 0.6656,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1471,9 +1571,9 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_12",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Ner Mitzvah, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2012",
       "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_12",
       "quote_spans": [
         [
@@ -1512,13 +1612,13 @@
         "audit_id": "aud-cit-cue-vayeshev-5675-06-s03-119",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5928,
+          "composite_score": 0.8807,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.3285,
-            "relevance": 0.4376,
-            "topic_alignment": 0.5797,
+            "lexical_fidelity": 0.7717,
+            "relevance": 1.0,
+            "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1526,13 +1626,13 @@
             "chronological_plausibility": 0.92
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_url": "https://www.sefaria.org/Gevurot_Hashem",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Gevurot_Hashem",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Gevurot Hashem, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2015-2020",
       "source_version_url": "https://www.sefaria.org/Gevurot_Hashem",
       "quote_spans": [
         [
@@ -1564,18 +1664,18 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayeshev-5675-06-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9034,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "composite_score": 0.7571,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1583,14 +1683,16 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Pesachim.118a.10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pesachim.118a.10",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
       "quote_spans": [
         [
           100,
@@ -1617,7 +1719,7 @@
       "sefaria_ref": "Tiferet Yisrael 2:8",
       "sefaria_url": "https://www.sefaria.org/Tiferet_Yisrael_2.8",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "CC-BY-NC",
       "target_excerpt_he": "...רק שנתן השם יתברך המילה לאדם, שיהיה צירוף לאדם עד שיהיה בלתי טבעי. שכאשר עושה המצוה, הוא צירוף אל אדם מן הטבע, וזה אשר חפץ השם יתברך במילה. ואם היה נברא מהול, לא היה צירוף אל האדם. כי היו כל בני אדם כך, שהטבע היא אחת לכל בני אדם, ולא היה זה צירוף, שאין הצירוף רק בדבר שאינו טבעי, שהצירוף הוא הוצאה מן הטבע. וזהו הצירוף כמו שיתבאר. וכן כל המצות שנתן השם יתברך הם צירוף לאדם, שיהיה האדם פעולותיו ומעשיו הוצאה מן הטבעי, ולא יהיו המעשים* של אדם שוים עם הבעלי חיים הטבעיים. כי מצד הטבע נחשב ונראה האדם כבהמה שהיא טבעית. ואין כל אדם ראוי למעלה זאת, כי אם העם אשר בחר בהם השם יתברך. ודבר זה עוד יתבאר.",
       "relationship_type": "lineage_root",
       "footnote_he": "המהר\"ל בספר תפארת ישראל מגדיר את מצוות המילה ואת המצוות כולן כצירוף והוצאה של האדם מן הטבע הגופני, ומסביר מדוע לא נברא האדם מהול כדי שהמצווה תפעל יציאה ממשית מחוקי הטבע. השם משמואל ממשיך קו זה ומביא ראיה מן המציאות שאף שהמילה מסוכנת לכאורה בדרך הטבע כמאמר כי עליך הורגנו כל היום, מכל מקום המילה אינה מזיקה מפני שישראל עולים על ידה למדרגה שלמעלה מן הטבע.",
@@ -1632,8 +1734,8 @@
         },
         "blind_target_thesis_he": "דברי המהרל בתפארת ישראל שמצות מילה ושאר מצוות נועדו להיות צירוף והוצאה של האדם מן הטבעי שלא יהיה כבעלי חיים, ומעלה זו ייחודית לעם אשר בחר בהם השם יתברך."
       },
-      "source_license_url": "https://www.sefaria.org/Tiferet_Yisrael_2.8",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Tiferet Yisrael, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2010",
       "source_version_url": "https://www.sefaria.org/Tiferet_Yisrael_2.8",
       "guiding_question_he": "כיצד מתקשר יסוד המהר\"ל שמצוות המילה היא הוצאת האדם מן הטבע להנהגה שלמעלה ממנו עם ההוכחה כאן מפלא הקיום של הנמולים?",
       "scope": "segment",
@@ -1660,7 +1762,7 @@
       "sefaria_ref": "Shem MiShmuel, Vaera 4:7",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vaera_4.7",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "יש להתבונן שמצות מילה ניתן לאברהם אבינו ע\"ה בשם אל ש', וי\"ל הטעם בפשיטות לפי מה דאיתא בספה\"ק בטעם מצות מילה, שביום השמיני אחר דאיתישב בי' חילא דהאי עלמא שורה קדושה עליונה על כל נפש מישראל, ושמיני רומז למה שעל הטבע, כי הטבע היא שבעה, ובכל מה שבטבע אין צורך לסלק הערלה, אך למה שלמעלה מהטבע צריך לסלק הערלה לבל יהי' לה אחיזה במה שלמעלה מהטבע ותתחזק ותתקף עוד יותר, והנה שם אל ש' פרשו בו שאמר לעולמו די, והיינו שלא אז לבד בפעם אחת רק בכל עת הוא אומר די לבל תתפשט הקדושה יותר לבל יאחזו בה החיצונים, ועיין בספר עבודת ישראל פ' וארא, וע\"כ בשם הזה השומר שלא תתפשט הקדושה למקומות שאינם ראויים, צוה על המילה, ובזה תוכחות מגולה ללב איש שידקדק במעשיו שהקלקול לא על עצמו לבד יצא, אלא על הקדושה שבו ושם ה' הנקרא על כל איש מישראל, לבל יצא ויתפשט לחוץ ע\"י מעשים שאינם ראויים רח\"ל:",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמר פרשת וארא מפרש המחבר גם את זמן המילה ביום השמיני בהנגדה אל שבעת ימי הטבע, שבענייני הטבע אין צורך בהסרת הערלה ורק לצורך השראת הקדושה העליונה שמעל הטבע נדרש סילוקה. ביאור זה משלים את דברינו כאן שמכוח עלייתם של ישראל למעלה מן הטבע באמצעות המילה אין להם שייכות לפסולת הטבע של הגיהנם.",
@@ -1675,8 +1777,8 @@
         },
         "blind_target_thesis_he": "ניתנה מצות מילה בשם אל שדי ביום השמיני שהוא מעל שבעת ימי הטבע כדי לסלק את הערלה לבל תהא לחיצונים אחיזה בקדושה שלמעלה מן הטבע"
       },
-      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaera_4.7",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaera_4.7",
       "one_line_note_he": "ראו בשם משמואל פרשת וארא המבאר את סוד היום השמיני במילה כמדרגה שמעל שבעת ימי הטבע.",
       "scope": "segment",

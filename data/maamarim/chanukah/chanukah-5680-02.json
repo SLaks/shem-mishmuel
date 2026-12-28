@@ -665,7 +665,8 @@
           "resolves_step_id": "p2-m1",
           "linked_citation_ids": [
             "cit-chanukah-5680-02-s02-17",
-            "cit-iv-chanukah-5680-02-s02-01"
+            "cit-iv-chanukah-5680-02-s02-01",
+            "cit-mem-chanukah-5680-02-s02-03"
           ]
         }
       ],
@@ -704,7 +705,7 @@
       "sefaria_segment_ref": "Shem MiShmuel, Chanukah 57:3",
       "discourse_role": "chasima",
       "source_raw": "ולפי האמור יובן הא דאמרו קבעום ועשאן ימים טובים בהלל והודאה, הלל הוא שבח על הישועה מכחות חיצונים שהתפרצו בגבול הקדושה וכמ\"ש מהולל אקרא ה' ומאויבי אושע, ועי' רש\"י שם, אך הודאה היא עוד יותר שהקדושה התפשט עוד להלן מגבולה, וכמו שפירש\"י בקריאת שם יהודה שנטלתי יותר מחלקי מעתה יש לי להודות:",
-      "source_nikud": "וּלְפִי הָאָמוּר יוּבָן הָא דְּאָמְרוּ קְבָעוּם וַעֲשָׂאָן יָמִים טוֹבִים בְּהַלֵּל וְהוֹדָאָה, הַלֵּל הוּא שֶׁבַח עַל הַיְּשׁוּעָה מִכֹּחוֹת חִיצוֹנִים שֶׁהִתְפָּרְצוּ בִּגְבוּל הַקְּדוּשָּׁה וכמ\"ש מְהוּלָּל אֶקְרָא ה' וּמֵאוֹיְבַי אִוָּשֵׁעַ, ועי' רש\"י שָׁם, אַךְ הוֹדָאָה הִיא עוֹד יוֹתֵר שֶׁהַקְּדוּשָּׁה הִתְפַּשֵּׁט עוֹד לְהַלָּן מִגְּבוּלָהּ, וּכְמוֹ שפירש\"י בִּקְרִיאַת שֵׁם יְהוּדָה שֶׁנָּטַלְתִּי יוֹתֵר מֵחֶלְקִי מֵעַתָּה יֵשׁ לִי לְהוֹדוֹת:",
+      "source_nikud": "וּלְפִי הָאָמוּר יוּבָן הָא דְּאָמְרוּ קְבָעוּם וַעֲשָׂאָן יָמִים טוֹבִים בְּהַלֵּל וְהוֹדָאָה, הַלֵּל הוּא שֶׁבַח עַל הַיְּשׁוּעָה מִכֹּחוֹת חִיצוֹנִים שֶׁהִתְפָּרְצוּ בִּגְבוּל הַקְּדוּשָּׁה וכמ\"ש מְהוּלָּל אֶקְרָא ה' וּמֵאוֹיְבַי אִוָּשֵׁעַ, ועי' רש\"י שָׁם, אַךְ הוֹדָאָה הִיא עוֹד יוֹתֵר שֶׁהַקְּדוּשָּׁה הִתְפַּשֵּׁט עוֹד לְהַלָּן מִגְּבוּלָהּ, וּכְמוֹ שפירש\"י בִּקְרִיאַת שָׁם יְהוּדָה שֶׁנָּטַלְתִּי יוֹתֵר מֵחֶלְקִי מֵעַתָּה יֵשׁ לִי לְהוֹדוֹת:",
       "rashei_tevos": [
         {
           "char_start": 118,
@@ -855,7 +856,7 @@
         "audit_id": "aud-cit-chanukah-5680-02-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
@@ -875,9 +876,9 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Weekday,_Shacharit,_Amidah,_Thanksgiving,_Al_HaNisim",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "CC-BY",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_version_title": "The Metsudah siddur, 1981",
       "source_version_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Weekday,_Shacharit,_Amidah,_Thanksgiving,_Al_HaNisim",
       "quote_spans": [
         [
@@ -916,12 +917,12 @@
         "audit_id": "aud-cit-cue-chanukah-5680-02-s02-061",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.91,
-          "weakest_dimension": "relevance",
+          "composite_score": 0.9095,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8763,
-            "relevance": 0.8706,
+            "lexical_fidelity": 0.8694,
+            "relevance": 0.877,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -942,9 +943,9 @@
           "source_provider": "sefaria"
         }
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Leviticus_26.17.10",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Leviticus_26.17.10",
       "expounding_sources": [
         {
@@ -995,12 +996,12 @@
         "audit_id": "aud-cit-chanukah-5680-02-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.927,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9825,
-            "relevance": 0.9,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1013,10 +1014,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Judges_6.3",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Judges_6.3",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-cue-chanukah-5680-02-s02-061",
@@ -1032,7 +1033,9 @@
           154
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-930e3f00",
+      "angle_label_he": "ביאור אחיזת יון בפנימיות והתפשטות אור הקדושה לחוץ בחצרות"
     },
     {
       "citation_id": "cit-chanukah-5680-02-s02-04",
@@ -1061,13 +1064,13 @@
         "audit_id": "aud-cit-chanukah-5680-02-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6135,
+          "composite_score": 0.6158,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3315,
-            "relevance": 0.6229,
-            "topic_alignment": 0.4563,
+            "relevance": 0.6032,
+            "topic_alignment": 0.5286,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1079,17 +1082,17 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Niddah_41b",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Niddah_41b",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
       "quote_spans": [
         [
           480,
           527
         ]
       ],
-      "angle_id": "ang-f3591c50",
+      "angle_id": "ang-549c8258",
       "angle_label_he": "ישועת השמונה שלמעלה מהטבע מתפשטת ברשות הרבים ומסמאת",
       "apparatus_tier": "remez"
     },
@@ -1111,8 +1114,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "חילוף גירסה ידוע בין באלקי ישראל לבין לעולם הבא",
-        "girsa_variant_kind": "alternative_girsa"
+        "girsa_variant_note_he": "חילוף גירסה ידוע בין באלקי ישראל לבין לעולם הבא"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -1121,7 +1123,7 @@
         "audit_id": "aud-cit-chanukah-5680-02-s02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9319,
+          "composite_score": 0.9318,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1139,10 +1141,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Vayikra_Rabbah_13.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Vayikra_Rabbah_13.5",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01635.html",
       "angle_id": "ang-57bf6c40",
       "angle_label_he": "הימשכות השמן אל האש כסוד נר חנוכה והארת השם מתוך החושך",
       "apparatus_tier": "makor",
@@ -1179,12 +1181,12 @@
         "audit_id": "aud-cit-chanukah-5680-02-s02-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1192,15 +1194,17 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Sanhedrin_52a",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sanhedrin_52a",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
       "cited_via": [
         {
           "citation_id": "cit-chanukah-5680-02-s02-07",
@@ -1217,7 +1221,9 @@
           382
         ]
       ],
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "angle_id": "ang-3e53b9ab",
+      "angle_label_he": "ביאור אחיזת יון בפנימיות והתפשטות אור הקדושה לחוץ בחצרות"
     },
     {
       "citation_id": "cit-chanukah-5680-02-s02-07",
@@ -1307,7 +1313,7 @@
         "audit_id": "aud-cit-mem-chanukah-5680-02-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.933,
+          "composite_score": 0.9329,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1324,10 +1330,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shabbat_21b.10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shabbat_21b.10",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org",
       "extra_anchors": [
         {
           "char_start": 1559,
@@ -1348,7 +1354,7 @@
         ]
       ],
       "angle_id": "ang-2c929e02",
-      "angle_label_he": "התחדשות חכמת ישראל כנגד טבע יון וביאור ברה כחמה",
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
       "apparatus_tier": "makor"
     },
     {
@@ -1378,13 +1384,13 @@
         "audit_id": "aud-cit-chanukah-5680-02-s02-12",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5936,
+          "composite_score": 0.5888,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3471,
-            "relevance": 0.664,
-            "topic_alignment": 0.2872,
+            "relevance": 0.7187,
+            "topic_alignment": 0.2617,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1396,17 +1402,19 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Mishnah_Middot_2.3",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Mishnah_Middot_2.3",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Torat Emet 357",
+      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
       "quote_spans": [
         [
           14,
           117
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-e26dfbaa",
+      "angle_label_he": "מקבילות גזרות יוון לנפש רוח ונשמה של ישראל ושלושת הצדיקים"
     },
     {
       "citation_id": "cit-chanukah-5680-02-s02-13",
@@ -1434,7 +1442,7 @@
         "audit_id": "aud-cit-chanukah-5680-02-s02-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1452,17 +1460,17 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shabbat_21b.4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shabbat_21b.4",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org",
       "quote_spans": [
         [
           107,
           141
         ]
       ],
-      "angle_id": "ang-6a49b72a",
+      "angle_id": "ang-c9b6ed4e",
       "angle_label_he": "הכנעת תרמוד שיא החיצוניות בכוח אור החכמה של נר חנוכה",
       "apparatus_tier": "remez"
     },
@@ -1484,8 +1492,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "חילוף לשון יחיד ברבים בין תיבת אומה שבמקור לתיבת אומות בציטוט",
-        "girsa_variant_kind": "alternative_girsa"
+        "girsa_variant_note_he": "חילוף לשון יחיד ברבים בין תיבת אומה שבמקור לתיבת אומות בציטוט"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1494,7 +1501,7 @@
         "audit_id": "aud-cit-chanukah-5680-02-s02-14",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.844,
+          "composite_score": 0.8439,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1512,9 +1519,9 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Shabbat_21b.4.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Vilna Edition",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Shabbat_21b.4.1",
       "quote_spans": [
         [
@@ -1523,7 +1530,8 @@
         ]
       ],
       "angle_id": "ang-6161461f",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_label_he": "ביאור אחיזת יון בפנימיות והתפשטות אור הקדושה לחוץ בחצרות"
     },
     {
       "citation_id": "cit-chanukah-5680-02-s02-15",
@@ -1551,12 +1559,12 @@
         "audit_id": "aud-cit-chanukah-5680-02-s02-15",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7348,
+          "composite_score": 0.7363,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5783,
-            "relevance": 0.5868,
+            "relevance": 0.5998,
             "topic_alignment": 0.6911,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1569,11 +1577,11 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_22.17",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_22.17",
-      "angle_id": "ang-b5257ed8",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-451b4aab",
       "angle_label_he": "הכנעת תרמוד שיא החיצוניות בכוח אור החכמה של נר חנוכה",
       "source_url": "https://www.sefaria.org/Genesis_22.17",
       "quote_spans": [
@@ -1582,7 +1590,8 @@
           169
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וְהִתְבָּרְכ֣וּ בְזַרְעֲךָ֔ כֹּ֖ל גּוֹיֵ֣י הָאָ֑רֶץ עֵ֕קֶב אֲשֶׁ֥ר שָׁמַ֖עְתָּ בְּקֹלִֽי׃"
     },
     {
       "citation_id": "cit-chanukah-5680-02-s02-17",
@@ -1611,30 +1620,28 @@
         "audit_id": "aud-cit-chanukah-5680-02-s02-17",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7157,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
+          "composite_score": 0.8978,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7295,
+            "lexical_fidelity": 0.8375,
             "relevance": 0.9,
-            "topic_alignment": 0.809,
-            "surrounding_context": 0.45,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Vayikra_Rabbah_31.7",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Vayikra_Rabbah_31.7",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01635.html",
       "quote_spans": [
         [
           46,
@@ -1699,7 +1706,7 @@
         "audit_id": "aud-cit-iv-chanukah-5680-02-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1716,10 +1723,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/I_Kings_6.4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/I_Kings_6.4",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-chanukah-5680-02-s02-17",
@@ -1729,9 +1736,66 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-fcca354a",
+      "angle_id": "ang-4c73a2e9",
       "angle_label_he": "ביאור אחיזת יון בפנימיות והתפשטות אור הקדושה לחוץ בחצרות",
       "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-mem-chanukah-5680-02-s02-03",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 2274,
+        "char_end": 2298,
+        "exact_text": "והדליקו נרות בחצרות קדשך"
+      },
+      "category": "liturgy",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "תפילת על הנסים לחנוכה",
+      "sefaria_ref": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving",
+      "sefaria_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Weekday,_Shacharit,_Amidah,_Thanksgiving",
+      "canonical_excerpt_he": "...בֵּיתֶֽךָ וּפִנּוּ אֶת־הֵיכָלֶֽךָ וְטִהֲרוּ אֶת־מִקְדָּשֶֽׁךָ וְהִדְלִֽיקוּ נֵרוֹת בְּחַצְרוֹת קָדְשֶֽׁךָ וְקָבְ֒עוּ שְׁמוֹנַת יְמֵי חֲנֻכָּה אֵֽלּוּ לְהוֹדוֹת וּלְהַלֵּל לְשִׁמְךָ הַגָּדוֹל: בפורים: בִּימֵי מָרְדְּ֒כַי וְאֶסְתֵּר בְּשׁוּשַׁן הַבִּירָה כְּשֶׁעָמַד עֲלֵיהֶם הָמָן הָרָשָׁע בִּקֵּשׁ לְהַשְׁמִיד לַהֲרוֹג וּלְאַבֵּד אֶת־כָּל־הַיְּ֒הוּדִים מִנַּֽעַר וְעַד־זָקֵן טַף וְנָשִׁים בְּיוֹם אֶחָד בִּשְׁלוֹשָׁה עָשָׂר לְחֹֽדֶשׁ שְׁנֵים־עָשָׂר הוּא־חֹֽדֶשׁ אֲדָר וּשְׁלָלָם לָבוֹז:...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-chanukah-5680-02-s02-03",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_version_title": "The Metsudah siddur, 1981",
+      "source_version_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Weekday,_Shacharit,_Amidah,_Thanksgiving",
+      "quote_spans": [
+        [
+          65,
+          108
+        ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-02-s03-01",
@@ -1751,8 +1815,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "חילוף לשוני בין ועשאום ובהודאה לבין ועשאן והודאה כנוסח חלופי",
-        "girsa_variant_kind": "alternative_girsa"
+        "girsa_variant_note_he": "חילוף לשוני בין ועשאום ובהודאה לבין ועשאן והודאה כנוסח חלופי"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -1761,7 +1824,7 @@
         "audit_id": "aud-cit-chanukah-5680-02-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6691,
+          "composite_score": 0.6687,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
@@ -1782,10 +1845,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shabbat_21b.11",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shabbat_21b.11",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org",
       "apparatus_tier": "makor"
     },
     {
@@ -1814,7 +1877,7 @@
         "audit_id": "aud-cit-chanukah-5680-02-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1843,10 +1906,10 @@
       "source_text_available": true,
       "apparatus_tier": "makor",
       "source_url": "https://www.sefaria.org/II_Samuel_22.4",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/II_Samuel_22.4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/II_Samuel_22.4"
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
     },
     {
       "citation_id": "cit-chanukah-5680-02-s03-04",
@@ -1866,8 +1929,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט מדויק של פירוש רשי בהקדמת הסבר הקשרו במקום הדיבור המתחיל",
-        "girsa_variant_kind": "alternative_girsa"
+        "girsa_variant_note_he": "ציטוט מדויק של פירוש רשי בהקדמת הסבר הקשרו במקום הדיבור המתחיל"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1876,7 +1938,7 @@
         "audit_id": "aud-cit-chanukah-5680-02-s03-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6741,
+          "composite_score": 0.6737,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
@@ -1897,9 +1959,9 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_29.35.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_29.35.1",
       "apparatus_tier": "remez"
     }
@@ -1936,9 +1998,9 @@
         "blind_target_thesis_he": "השפת אמת מבאר ב'עשאום י״ט בהלל והודאה' שהלל מיוחד לחלקם של ישראל ואילו הודאה היא על שזכו ישראל בחנוכה ליטול גם את חלק שאר האומות (חלק השמאל שנוסף מחדש לחלקם)"
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_24.3",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_24.3",
       "tier": "iyun",
       "scope": "segment",
@@ -1978,9 +2040,9 @@
         "blind_target_thesis_he": "כוח מלכות יוון מיוחד יותר מכל האומות להתגבר על ההיכל עצמו ולטמא את השמנים שהם עיקר הקדושה"
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_10",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Ner Mitzvah, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2012",
       "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_10",
       "tier": "iyun",
       "scope": "segment",
@@ -2007,7 +2069,7 @@
       "sefaria_ref": "Shem MiShmuel, Chanukah 80:1-3",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_80.1-3",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "...הנרות אלא והדליקו נרות בחצרות קדשיך ולא נזכר שהי' בנס, ועוד דסתם הלשון איננו משמע על נרות המנורה שהוא בפנים אלא בחצרות, ומשמע שהדליקו בחצרות קבל עם לשמחה כענין שהדליקו לשמחת בית השואבה, ע\"כ מצד הסברא יש לומר דשלשה מצות בשביל שלשה דברים נתקנו דמצות הנרות ע\"ש נס המנורה, והלל ע\"ש הגאולה ממלכי יון כאמרם ז\"ל וכשיגאלו והיו אומרים אותו על גאולתם, ונסתייעו דברנו מדברי הפסיקתא וז\"ל ולמה מדליק נרות בחנוכה אלא בשעה שנצחו בניו של חשמונאי וכו' נכנסו לבהמ\"ק וכו' והדליקו בתוכם נרות, ולמה קורין את ההלל וגו' ואין קורין אלא על מפלתה של מלכות וכו' אבל במלכות יון שכילה אותה הקב\"ה התחילו נותנים שבח והימינון ואומר לשעבר היינו עבדים לפרעה עבדים ליון ועכשיו עבדיו של הקב\"ה אנו הללו עבדי ה' עכ\"ל, הרי מפורש שהנרות ע\"ש הדלקה, והלל ע\"ש הגאולה, והודאה יש לומר דהיא על ניצוח המלחמה בדרך נס ופלא, כי...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בשני המאמרים שואל השם משמואל על נוסח ההודאה והדליקו נרות בחצרות קדשך, שהרי המנורה הודלקה בפנים בהיכל ולא בחצרות. במאמר תרפ\"ד הוא מפרש את הלשון כפשוטה על הדלקת נרות שמחה בחצרות בפומבי בדומה לשמחת בית השואבה, ואילו כאן הוא דורש זאת כסמל רוחני להתפשטות הקדושה מן הפנימיות החוצה מעבר לגבולה הקודם.",
@@ -2023,8 +2085,8 @@
         "blind_target_thesis_he": "הקושיא בנוסח והדליקו נרות בחצרות קדשך שאינו משמע כהדלקה בפנים והצעת פירוש שהדליקו נרות שמחה בחצרות כשמחת בית השואבה כנגד מצוות ההודאה"
       },
       "target_maamar_id": "chanukah-5684-01",
-      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_80.1-3",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_80.1-3",
       "guiding_question_he": "באיזה אופן שונה יישוב הקושיא על הדלקה בחצרות קדשך בין מאמר זה לבין מאמר תרפ\"ד בחנוכה?",
       "scope": "maamar",
@@ -2052,7 +2114,7 @@
       "sefaria_ref": "Chiddushei HaRim on Torah, Chanuka 2",
       "sefaria_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah,_Chanuka_2",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "ימים טובים בהלל והודאה. שקרא ה' לאור יום. וכ' בזה\"ק אמור שנקרא י\"ט שמאיר מטוב שגנז הקב\"ה לעולם הבא. ובנס דחנוכה קבעו חז\"ל ועשאום יו\"ט בהלל והודאה שיאיר מאור הגנוז בנקודה הפנימיית שבבני ישראל בכל שנה ושנה אותן הימים להלל ולהודות שעל שם זה נק' יהודים ע\"ש יהודה הפעם אודה ופרש\"י שנטלתי יותר על חלקי. ואנחנו בנ\"י כל שהש\"י נותן אנו יודעים שהוא יותר ממה שראוים וזה המעט מכל העמים כ\"כ במדרש כשנותן להם גדולה ממעיטים עצמם יותר שיודעין שהוא בחסד הש\"י ונק' יהודים:",
       "relationship_type": "complementary_angle",
       "footnote_he": "בחידושי הרי״ם נקשרת תיבת ההודאה שבחנוכה להכרה שכל שפע השם הוא חסד יתר על הראוי לנו כדרך יהודה שנקרא על שם נטילה יותר מחלקו. באופן מקביל מבחין השם משמואל בין הלל שהוא שבח על הישועה מן התפרצות החיצונים בתוך הגבול לבין הודאה המציינת מדרגה יתירה שבה הקדושה עצמה מתפשטת להלן מגבולה אל החוץ.",
@@ -2067,8 +2129,8 @@
         },
         "blind_target_thesis_he": "קביעת חנוכה בהלל והודאה להאיר מהאור הגנוז בנקודה הפנימית שבישראל הממעיטים עצמם בחסד השם על דרך פרש\"י שנטלתי יותר על חלקי"
       },
-      "source_license_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah,_Chanuka_2",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Chidushei HaRim veGur Aryeh, Bilgoray, 1912",
       "source_version_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah,_Chanuka_2",
       "guiding_question_he": "כיצד מבארים חידושי הרי״ם והשם משמואל את הקשר שבין הלל להודאה בעניין גילוי טוב שיתר על הגבול הרגיל?",
       "scope": "segment",
@@ -2125,7 +2187,8 @@
       ],
       "blueprint_step_ids": [
         "p2-m1"
-      ]
+      ],
+      "source_version_url": "https://github.com/Sivan22/otzaria-library"
     }
   ],
   "theme_memberships": [],

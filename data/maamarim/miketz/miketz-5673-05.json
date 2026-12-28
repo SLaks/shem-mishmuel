@@ -203,6 +203,7 @@
           ],
           "linked_citation_ids": [
             "cit-miketz-5673-05-01",
+            "cit-mem-miketz-5673-05-s01-03",
             "cit-mem-miketz-5673-05-s01-01",
             "cit-mem-miketz-5673-05-s01-02"
           ]
@@ -239,11 +240,67 @@
         "audit_id": "aud-cit-miketz-5673-05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
+            "relevance": 0.55,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-152a6624",
+      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות",
+      "apparatus_tier": "remez",
+      "ellipsis_tail_he": "אֶ֭בֶן מָאֲס֣וּ הַבּוֹנִ֑ים הָ֝יְתָ֗ה לְרֹ֣אשׁ פִּנָּֽה׃"
+    },
+    {
+      "citation_id": "cit-mem-miketz-5673-05-s01-03",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 505,
+        "char_end": 528,
+        "exact_text": "שאפי' אחד מחבירו לא ידע"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "שמות רבה א׳:ל״ו",
+      "sefaria_ref": "Shemot Rabbah 1:36",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_1.36",
+      "canonical_excerpt_he": "...הַתְּאֵנָה חָנְטָה פַגֶּיהָ. וַיֵּדַע אֱלֹהִים, שֶׁאֲפִלּוּ אֶחָד בַּחֲבֵרוֹ לֹא הָיָה יוֹדֵעַ אֶלָּא הַקָּדוֹשׁ בָּרוּךְ הוּא לְבַדּוֹ, וְזֶה מְכַוֵּן אֶת לִבּוֹ וְזֶה מְכַוֵּן אֶת לִבּוֹ וְעוֹשִׂין תְּשׁוּבָה, וְאַף עַל פִּי שֶׁעָשׂוּ תְּשׁוּבָה, לֹא יָצְאוּ מִשָּׁם אִלְמָלֵא זְכוּת הָאָבוֹת, מִפְּנֵי שֶׁמִּדַּת הַדִּין מְקַטְרֶגֶת עֲלֵיהֶן עַל הָעֵגֶל שֶׁהָיוּ עֲתִידִין לַעֲשׂוֹת, וְעַל זֶה נֶאֱמַר (שמות יב, כב): וּלְקַחְתֶּם אֲגֻדַּת אֵזוֹב, כְּנֶגֶד שֶׁהִשְׁפִּילוּ עַצְמָן לַעֲשׂוֹת תְּשׁוּבָה כָּאֵזוֹב. (שמות יב, כב):...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-miketz-5673-05-s01-03",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9033,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.825,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -256,13 +313,19 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_118.21",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_118.21",
-      "angle_id": "ang-152a6624",
-      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות",
-      "apparatus_tier": "remez"
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "quote_spans": [
+        [
+          51,
+          97
+        ]
+      ],
+      "apparatus_tier": "makor",
+      "angle_id": "ang-f83cb820",
+      "angle_label_he": "ביאור מידת ההוד כישועה נסתרת שאין לאדם חלק בסיבתה"
     },
     {
       "citation_id": "cit-mem-miketz-5673-05-s01-01",
@@ -292,12 +355,12 @@
         "audit_id": "aud-cit-mem-miketz-5673-05-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -305,16 +368,18 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
-      "angle_id": "ang-0af5259e",
-      "angle_label_he": "נקודת האמת בפך הכהן הגדול מול הונאת החכמות של יון",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "angle_id": "ang-14bc0bc3",
+      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות",
       "source_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
       "quote_spans": [
         [
@@ -356,38 +421,39 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "התאמה למקור מלבד כתיב מלא וחילוף מם בנון"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5673-05-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7035,
+          "composite_score": 0.6743,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4333,
-            "relevance": 0.8259,
-            "topic_alignment": 0.8019,
+            "relevance": 0.55,
+            "topic_alignment": 0.825,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shabbat_21b.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shabbat_21b.1",
-      "angle_id": "ang-ff913088",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org",
+      "angle_id": "ang-c93a9f2c",
       "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות",
       "apparatus_tier": "remez"
     }
@@ -410,7 +476,7 @@
       "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 29:3",
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_29.3",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "איתא ברוקח כי הל\"ו נרות דחנוכה מול הל\"ו שעות שהאיר אור הגנוז בששת ימי בראשית ע\"ש. א\"כ נראה שנר חנוכה הוא מאור הגנוז והוא מאיר בתוך החושך הגדול זהו שרמזו שמאיר מסוף העולם ועד סופו שאין העלם וסתר עומד נגד זה האור כי העולם נק' הטבע שהוא מעלים ומסתיר האור. אבל אור הראשון הי' מאיר בכל אלה ההסתרות וגנזו לצדיקים. וע\"ז כתיב זרח בחושך אור לישרים. וכ' העם ההולכים בחושך ראו אור גדול. ואותו הדור בימי יון הרשעה הלכו בחושך כמ\"ש חז\"ל וחושך זה יון שהחשיכו עיניהם של ישראל ומ\"מ אותו הדור מסרו נפשם והלכו בעבודת השי\"ת גם תוך החושך. לכן זכו שהאיר להם מאור הגנוז ונשאר הארה מזה האור לימים השפלים בכל שנה ושנה. וכל עובד ה' צריך לשמוח בימים הללו שיש בהם הארה מאור הגנוז בעבודת השי\"ת שכן עיקר כוונת הרשעים הי' להשכיחנו תורת ה' וחוקיו ונרות חנוכה מביאים. זכירה:",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "השפת אמת מבאר כי דור החשמונאים עבד את הבורא בתוך החושך עצמו ובכך משך את האור הגנוז לדורות.",
@@ -425,8 +491,8 @@
         },
         "blind_target_thesis_he": "דור החשמונאים מסר נפשו בעבודת השם בתוך חושך יוון וזכה בכך להארת האור הגנוז לדורות."
       },
-      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_29.3",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_29.3",
       "guiding_question_he": "כיצד האיר אור הגנוז בתוך חשכת יון בזכות מסירות הנפש בעבודת השם?",
       "scope": "segment",
@@ -445,7 +511,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "ביוצר של שבת שני' של",
       "title_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות",
-      "synthesis_he": "בראשית רבה ב׳:ד׳: נקודת האמת בפך הכהן הגדול מול הונאת החכמות של יון · עץ יוסף: מבאר בשם רבינו בחיי שארבעת מצבי הבריאה רומזים לארבע הגלויות ולתכלית ימות המשיח · שפת אמת, בראשית, לחנוכה תרס\"א: השפת אמת מבאר כי דור החשמונאים עבד את הבורא בתוך החושך עצמו ובכך משך את האור הגנוז לדורות.",
+      "synthesis_he": "בראשית רבה ב׳:ד׳: ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות · עץ יוסף: מבאר בשם רבינו בחיי שארבעת מצבי הבריאה רומזים לארבע הגלויות ולתכלית ימות המשיח · שפת אמת, בראשית, לחנוכה תרס\"א: השפת אמת מבאר כי דור החשמונאים עבד את הבורא בתוך החושך עצמו ובכך משך את האור הגנוז לדורות.",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",
@@ -454,7 +520,7 @@
           "sefaria_ref": "Bereshit Rabbah 2:4",
           "source_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
           "excerpt_he": "...וַיַּבְהִלוּ לְהָבִיא אֶת הָמָן. וְחשֶׁךְ, זֶה גָּלוּת יָוָן, שֶׁהֶחֱשִׁיכָה עֵינֵיהֶם שֶׁל יִשְׂרָאֵל בִּגְזֵרוֹתֵיהֶן, שֶׁהָיְתָה אוֹמֶרֶת לָהֶם",
-          "note_he": "נקודת האמת בפך הכהן הגדול מול הונאת החכמות של יון"
+          "note_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות"
         },
         {
           "stratum": "rishonim_supercommentaries",

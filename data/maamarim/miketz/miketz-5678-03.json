@@ -274,6 +274,7 @@
           "linked_citation_ids": [
             "cit-miketz-5678-03-04",
             "cit-mem-miketz-5678-03-s01-01",
+            "cit-mem-miketz-5678-03-s01-03",
             "cit-cue-miketz-5678-03-s01-224",
             "cit-mem-miketz-5678-03-s01-02"
           ],
@@ -654,7 +655,7 @@
         "audit_id": "aud-cit-miketz-5678-03-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.923,
+          "composite_score": 0.9229,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -671,10 +672,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rosh_Hashanah_25a.9",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rosh_Hashanah_25a.9",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
       "quote_spans": [
         [
           285,
@@ -711,13 +712,68 @@
         "audit_id": "aud-cit-mem-miketz-5678-03-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9323,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7666,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.9225,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-cc76db24",
+      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "apparatus_tier": "remez"
+    },
+    {
+      "citation_id": "cit-mem-miketz-5678-03-s01-03",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 199,
+        "char_end": 215,
+        "exact_text": "מרע\"ה שהוא הבריר"
+      },
+      "category": "rishonim",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳",
+      "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
+      "sefaria_url": "https://www.sefaria.org/Hasagot_HaRamban_on_Sefer_HaMitzvot,_Shorashim_3.3",
+      "canonical_excerpt_he": "...נתן כי עבודת הקדש עליהם בכתף ישאו ולא חדשו הלוים כלום אלא מפי משה ומשה מפי הקודש, על הפסוק הראשון אמרו כן שנאמר (דברי הימים א ט״ו:י״ד) ויתקדשו הכהנים והלוים להעלות את ארון ה' אלהי ישראל כאשר צוה משה בדבר ה' בכתפם במוטות עליהם והיכן צוה משה ולבני קהת לא נתן ומשה מפי הקדש שהעיד עליו הכתוב בדבר ה' ולא אמרו והיכן צוהו ה' אלהי ישראל לאהרן אבל צירף שם גם הפסוק הנאמר אחר תיקון המשמרות כולן כי אחר חלוקת הלוים הזכיר חלוקת הכהנים ואמר (שם כ\"ד) אלה פקודתם לעבודתם לבוא לבית ה' כמשפטם ביד אהרן אביהם כאשר צוהו ה' אלהי ישראל, ע\"י משה רבינו עליו השלום, וכל זה לומר שלא...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-miketz-5678-03-s01-03",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8724,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7625,
+            "relevance": 1.0,
+            "topic_alignment": 0.8347,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -728,12 +784,16 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Proverbs_10.25",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Proverbs_10.25",
-      "angle_id": "ang-764b709c",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer HaMitzvot, Warsaw 1883",
+      "source_version_url": "https://www.sefaria.org/Hasagot_HaRamban_on_Sefer_HaMitzvot,_Shorashim_3.3",
+      "quote_spans": [
+        [
+          524,
+          544
+        ]
+      ],
       "apparatus_tier": "remez"
     },
     {
@@ -815,7 +875,7 @@
         "audit_id": "aud-cit-mem-miketz-5678-03-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -832,10 +892,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "apparatus_tier": "makor",
       "quote_spans": [
         [
@@ -923,7 +983,7 @@
         "audit_id": "aud-cit-mem-miketz-5678-03-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -940,10 +1000,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_104.24",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_104.24",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "extra_anchors": [
         {
           "char_start": 382,
@@ -951,7 +1011,7 @@
           "exact_text": "כולם בחכמה עשית"
         }
       ],
-      "angle_id": "ang-d48b576c",
+      "angle_id": "ang-fc248754",
       "angle_label_he": "השפעת חכמת התורה על שבע המדות ושינוי טבען לעומת חכמת הטבע",
       "apparatus_tier": "makor"
     },
@@ -984,7 +1044,7 @@
         "audit_id": "aud-cit-miketz-5678-03-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1001,17 +1061,19 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ramban_on_Deuteronomy_34.12.4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Deuteronomy_34.12.4",
+      "source_license": "CC0",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/",
       "quote_spans": [
         [
           448,
           468
         ]
       ],
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "angle_id": "ang-713bb91a",
+      "angle_label_he": "הקבלת הודאה הלל ונר חנוכה למידות דוד יוסף ומשה כנגד"
     },
     {
       "citation_id": "cit-miketz-5678-03-01",
@@ -1041,7 +1103,7 @@
         "audit_id": "aud-cit-miketz-5678-03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1060,8 +1122,8 @@
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_745.4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_745.4",
+      "source_version_title": "Yalkut Shimoni on Nach",
+      "source_version_url": "http://www.tsel.org/torah/yalkutsh/",
       "quote_spans": [
         [
           170,
@@ -1098,7 +1160,7 @@
         "audit_id": "aud-cit-miketz-5678-03-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1115,11 +1177,13 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_105.26",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_105.26",
-      "apparatus_tier": "makor"
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "apparatus_tier": "makor",
+      "angle_id": "ang-215a110e",
+      "angle_label_he": "הקבלת הודאה הלל ונר חנוכה למידות דוד יוסף ומשה כנגד"
     },
     {
       "citation_id": "cit-cue-miketz-5678-03-s03-226",
@@ -1149,31 +1213,29 @@
         "audit_id": "aud-cit-cue-miketz-5678-03-s03-226",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5806,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.7179,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.3952,
-            "relevance": 0.3455,
-            "topic_alignment": 0.3307,
+            "lexical_fidelity": 0.5357,
+            "relevance": 0.625,
+            "topic_alignment": 0.6578,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "LEXICAL_COLLAPSE"
-          ],
-          "recommended_action": "blind_review_topic_alignment"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Exodus_2.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Exodus_2.2",
-      "angle_id": "ang-d706fa28",
-      "angle_label_he": "הקבלת הודאה הלל ונר חנוכה למידות דוד יוסף ומשה כנגד",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-cecbafa6",
+      "angle_label_he": "מחלוקת התנאים בלידת משה וביאור לידתו מהול כשלימות הגוף",
       "expounding_sources": [
         {
           "sefaria_ref": "Gur Aryeh on Shemot 2:2:1",
@@ -1187,7 +1249,7 @@
           "stance_note_he": "מוסיף הנמקה עמוקה והלכתית לדברי רש״י על נתמלא הבית אורה"
         }
       ],
-      "apparatus_tier": "remez",
+      "apparatus_tier": "makor",
       "quoted_in_witnesses": [
         {
           "sefaria_ref": "Ramban on Exodus 2:2:1",
@@ -1231,12 +1293,12 @@
         "audit_id": "aud-cit-mem-miketz-5678-03-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8167,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.7315,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.65,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.747,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1244,15 +1306,17 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bava_Batra_25b.8",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bava_Batra_25b.8",
-      "angle_id": "ang-2abc75f5",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
+      "angle_id": "ang-b3b68a9d",
       "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה",
       "apparatus_tier": "remez"
     }
@@ -1275,7 +1339,7 @@
       "sefaria_ref": "Shem MiShmuel, Chanukah 78:5",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_78.5",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "ולפי האמור יתפרש מה שהיוונים גזרו שלשה גזירות על ישראל לבטל מהם חודש, מילה, ושבת, חודש מתיחס לדהמע\"ה כאמרם ז\"ל ושלח לי סימנא דוד מלך ישראל חי וקים, מילה מתיחסת ליוסף הצדיק שומר הברית והוא כפה את מצרים להמול, באמרו אלקי אינו זן את ערלים, שבת מתיחס ליעקאע\"ה נחלת יעקב שכתוב בו שמירת שבת להדיא כבמדרש, והיוונים שהי' בהם שלשה קליפות הנ\"ל שהם היפוך מדתו של יעקב ויוסף ודוד ע\"כ הי' בכחם לגזור שלשה גזירות הנ\"ל: ובזה יש לפרש הענין שתקנו החכמים שלשה מצות, נרות, הלל, והודאה, שכשגברו ישראל ונצחו את היוונים שהי' נכלל בהם שלשה קליפות הנ\"ל, א\"כ חזרו להאיר בישראל אורות של שלשה צדיקים הנ\"ל יעקב ויוסף ודוד, ולעומת יעקאע\"ה שבמדרש ריש ויצא שיעקב שמו שמש שהוא מאיר לארץ ולדרים עלי' תקנו נרות חנוכה להאיר אפי' לרה\"ר, וע\"ז כתיב והי' אור ישראל לאש וקדושו ללהבה, ולעומת יוסף הצדיק שהי' מדתו הגבהת הלב בדרכי ה' והי' תמיד בנהירו דאנפין,...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמר המקביל בחנוכה משייך השם משמואל את החודש לדוד ואת המילה ליוסף אך מייחס את השבת ליעקב אבינו, ואילו כאן מידת השבת מיוחסת למשה רבנו.",
@@ -1290,8 +1354,8 @@
         },
         "blind_target_thesis_he": "השם משמואל בחנוכה מקביל את גזירות חודש מילה ושבת לדוד יוסף ויעקב."
       },
-      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_78.5",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_78.5",
       "guiding_question_he": "כיצד משתנה ייחוס המידה השלישית של השבת והנרות בין שני מאמרי השם משמואל על חנוכה?",
       "target_maamar_id": "chanukah-5683-06",
@@ -1320,7 +1384,7 @@
       "sefaria_ref": "Peri Tzadik, Miketz 10:1",
       "sefaria_url": "https://www.sefaria.org/Peri_Tzadik,_Miketz_10.1",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "...יראים לקדש במקומו ואמר ושלח לי סימנא דוד מלך ישראל חי וקים שיראו לומר בפירוש קידוש החודש וא\"ל שישלח לו ברמיזא וכמו כן (סנהדרין יב.) בקשו לקבוע נציב אחד ולא הניחן וכו' ור' עקיבא ירד לבבל לקדש את החודש (כמ\"ש ברכות סג.) ג\"כ מצד שהיה ירא בא\"י מהגזירה. אבל על חודש עצמו לא שייך גזירה שאין שום היכר מיוחד למשונה לישראל ביום ר\"ח משאר אומות דמותרים בכל מלאכות וליכא בו שום מעשה יד שיעשו בו ישראל שיגזרו ע\"ז לבטל דעל תוס' תפלת מוסף מאי נ\"מ להו בין זה לתפלת שחרית. והנה הגזירות על שבת ומילה היה מצד שבשני קדושות הללו ישראל מובדלים לגמרי מהם כי אין להם שום שייכות בקדושת שבת ומילה כידוע אבל מאי איכפת להו שישראל מקדשין החודש ומה ראו על ככה לגזור על זה. אכן הנה הגזרות שגזרו על ישראל היה מצד קנאתם בקדושת ישראל שידעו שישראל במצות אלו מחשיבים עצמם לקדושים מכל. ושרק הם עיקר המכוון בבריאת העולם דכתיב קודש ישראל לה' וגו' וע\"ז מורה...",
       "relationship_type": "complementary_angle",
       "footnote_he": "הפרי צדיק מבאר שהיוונים קינאו בקדושת ישראל וידעו שקידוש החודש מבטא את היות ישראל עיקר המכוון בבריאה.",
@@ -1335,8 +1399,8 @@
         },
         "blind_target_thesis_he": "הפרי צדיק דן בגזירת היוונים על חודש מילה ושבת ומקשה על גזירת החודש."
       },
-      "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Miketz_10.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pri Tzaddik, Lublin, 1901",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Miketz_10.1",
       "shared_anchors": [
         "Rosh Hashanah 25a 9"

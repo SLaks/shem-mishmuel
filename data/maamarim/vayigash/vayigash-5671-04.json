@@ -283,7 +283,8 @@
           "linked_citation_ids": [
             "cit-vayigash-5671-04-02",
             "cit-vayigash-5671-04-03",
-            "cit-mem-vayigash-5671-04-s01-01"
+            "cit-mem-vayigash-5671-04-s01-01",
+            "cit-mem-vayigash-5671-04-s01-02"
           ]
         },
         {
@@ -356,7 +357,7 @@
         "audit_id": "aud-cit-vayigash-5671-04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7579,
+          "composite_score": 0.7577,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -375,10 +376,10 @@
           "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Pesachim_56a.7",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pesachim_56a.7",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
       "quote_spans": [
         [
           462,
@@ -416,7 +417,7 @@
         "audit_id": "aud-cit-vayigash-5671-04-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -433,10 +434,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Pesachim_56a.8",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pesachim_56a.8",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
       "angle_id": "ang-2bd9cde7",
       "angle_label_he": "יישוב הראיה מקרבן יעקב על פי מדרגתו הגבוהה מעין לעתיד",
       "expounding_sources": [
@@ -479,8 +480,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "שילוב לשון הפסוק במשפט הדיבור בשינוי זמן מונגלה לשיתגלה",
-        "girsa_variant_kind": "alternative_girsa"
+        "girsa_variant_note_he": "שילוב לשון הפסוק במשפט הדיבור בשינוי זמן מונגלה לשיתגלה"
       },
       "verification": {
         "status": "verified_exact",
@@ -489,12 +489,12 @@
         "audit_id": "aud-cit-mem-vayigash-5671-04-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.589,
+          "composite_score": 0.604,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.2551,
+            "relevance": 0.287,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -508,10 +508,10 @@
           "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Isaiah_40.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Isaiah_40.5",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           11,
@@ -519,6 +519,65 @@
         ]
       ],
       "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-mem-vayigash-5671-04-s01-02",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 465,
+        "char_end": 477,
+        "exact_text": "מרע\"ה לא הי'"
+      },
+      "category": "rishonim",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳",
+      "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
+      "sefaria_url": "https://www.sefaria.org/Hasagot_HaRamban_on_Sefer_HaMitzvot,_Shorashim_3.3",
+      "canonical_excerpt_he": "...נתן כי עבודת הקדש עליהם בכתף ישאו ולא חדשו הלוים כלום אלא מפי משה ומשה מפי הקודש, על הפסוק הראשון אמרו כן שנאמר (דברי הימים א ט״ו:י״ד) ויתקדשו הכהנים והלוים להעלות את ארון ה' אלהי ישראל כאשר צוה משה בדבר ה' בכתפם במוטות עליהם והיכן צוה משה ולבני קהת לא נתן ומשה מפי הקדש שהעיד עליו הכתוב בדבר ה' ולא אמרו והיכן צוהו ה' אלהי ישראל לאהרן אבל צירף שם גם הפסוק הנאמר אחר תיקון המשמרות כולן כי אחר חלוקת הלוים הזכיר חלוקת הכהנים ואמר (שם כ\"ד) אלה פקודתם לעבודתם לבוא לבית ה' כמשפטם ביד אהרן אביהם כאשר צוהו ה' אלהי ישראל, ע\"י משה רבינו עליו השלום, וכל זה לומר שלא...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayigash-5671-04-s01-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 0.55,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer HaMitzvot, Warsaw 1883",
+      "source_version_url": "https://www.sefaria.org/Hasagot_HaRamban_on_Sefer_HaMitzvot,_Shorashim_3.3",
+      "quote_spans": [
+        [
+          524,
+          544
+        ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayigash-5671-04-s01-352",
@@ -630,7 +689,7 @@
       "sefaria_ref": "Shem MiShmuel, Vayigash 5:16-19",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayigash_5.16-19",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "...כמו שדייק מסיני, כי סתם זבחים הוא שלמים, וכבר אמרנו טעמים בזה, ונראה עוד לומר דהנה בהא דמ\"ד לא הקריבו ב\"נ שלמים יש לומר הטעם דענין עבודה לשמים א\"א כי אם מצד הכלל אבל לא מצד הפרט כי מי יאמר זכיתי לבי לשרת לפני מלך הכבוד, אלא מצד הכלל שחפץ הקב\"ה בעולם, והנה אכילה שכל אחד הוא בפ\"ע ואין אכילתו של זה נוגע לזה, מ\"מ ישראל הם כאיש אחד ממש, ע\"כ אכילת קדשים נמי אצלם עבודה נוגע לכלל ישראל, אבל ב\"נ שאין בהם ענין האחדות אלא הם ענפין מתפרדין אין נחשב אכילה להם לעבודה שיהי' נוגע לכלל העולם, ואין דומה למצות ב\"נ שהם דברים הנוגעין בכלל העולם וכמו שמקריב עולה נוכל לומר שבאה מכלל העולם, אבל בענין אכילה שכל אחד נהנה לעצמו לא שייך לומר כן, אלא בישראל אחר מתן תורה שהתורה מצרפן כי ששים רבוא אותיות לתורה כמספר בני ישראל: והנה כ\"ק אדומו\"ר הכהן הגדול זצללה\"ה מאלכסנדר פירש דברי הש\"ס פסחים דבשכמל\"ו אמרו יעקב ולא אמרו משה, דענין בשכמל\"ו...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמר אחר בפרשת ויגש מבאר השם משמואל שאכילה נעשית עבודה לשמים רק מצד אחדות הכלל של ישראל ולא אצל פרטים נפרדים.",
@@ -646,8 +705,8 @@
         "blind_target_thesis_he": "מקשה מדוע לא למדו מבני נח משלמי יעקב ומבאר שאכילת שלמים שייכת רק לכלל מאוחד."
       },
       "target_maamar_id": "vayigash-5675-04",
-      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_5.16-19",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_5.16-19",
       "guiding_question_he": "מדוע נחשבת אכילת קדשים אצל ישראל לעבודת השם בניגוד לבני נח על פי ביאור השם משמואל עצמו?",
       "scope": "maamar",

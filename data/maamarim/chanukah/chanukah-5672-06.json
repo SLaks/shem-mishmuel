@@ -669,7 +669,7 @@
         "audit_id": "aud-cit-cue-chanukah-5672-06-s02-012",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.754,
+          "composite_score": 0.7537,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -726,12 +726,12 @@
         "audit_id": "aud-cit-chanukah-5672-06-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -739,15 +739,17 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_49.20",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_49.20",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "apparatus_tier": "remez",
       "angle_id": "ang-1b3552a7",
       "angle_label_he": "יחוס ראש חודש טבת לאשר ונס השמן כהגעה למקור הברכה"
@@ -779,12 +781,12 @@
         "audit_id": "aud-cit-chanukah-5672-06-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "composite_score": 0.7649,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -792,16 +794,18 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Deuteronomy_33.24",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Deuteronomy_33.24",
-      "angle_id": "ang-b99ef193",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-cf43bca7",
       "angle_label_he": "יחוס ראש חודש טבת לאשר ונס השמן כהגעה למקור הברכה",
       "apparatus_tier": "makor"
     },
@@ -831,12 +835,12 @@
         "audit_id": "aud-cit-chanukah-5672-06-s02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -844,15 +848,17 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/II_Kings_4.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/II_Kings_4.2",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-chanukah-5672-06-s02-05",
@@ -868,7 +874,9 @@
           178
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-22b35f03",
+      "angle_label_he": "יחוס ראש חודש טבת לאשר ונס השמן כהגעה למקור הברכה"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s02-07",
@@ -896,7 +904,7 @@
         "audit_id": "aud-cit-chanukah-5672-06-s02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -914,10 +922,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_133.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_133.2",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-chanukah-5672-06-s02-05",
@@ -965,13 +973,13 @@
         "audit_id": "aud-cit-chanukah-5672-06-s02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6502,
+          "composite_score": 0.7859,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4341,
-            "relevance": 0.5002,
-            "topic_alignment": 0.526,
+            "lexical_fidelity": 0.6351,
+            "relevance": 0.7913,
+            "topic_alignment": 0.7354,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -985,7 +993,7 @@
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Lech_Lecha_24.260-25.266",
-      "source_version_title": "Sefaria Digital Library",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.sefaria.org/Zohar,_Lech_Lecha_24.260-25.266",
       "chain_children": [
         {
@@ -1042,12 +1050,12 @@
         "audit_id": "aud-cit-chanukah-5672-06-s02-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7475,
+          "composite_score": 0.7431,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5355,
-            "relevance": 0.8907,
+            "relevance": 0.853,
             "topic_alignment": 0.6577,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1060,17 +1068,19 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Pirkei_Avot_5.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pirkei_Avot_5.5",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Torat Emet 357",
+      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
       "quote_spans": [
         [
           0,
           16
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-18882253",
+      "angle_label_he": "יחוס ראש חודש טבת לאשר ונס השמן כהגעה למקור הברכה"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s02-09",
@@ -1099,7 +1109,7 @@
         "audit_id": "aud-cit-chanukah-5672-06-s02-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7301,
+          "composite_score": 0.73,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1119,10 +1129,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bava_Metzia_42a.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bava_Metzia_42a.5",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
       "quote_spans": [
         [
           17,
@@ -1161,7 +1171,7 @@
         "audit_id": "aud-cit-chanukah-5672-06-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1179,10 +1189,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_111.4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_111.4",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "apparatus_tier": "makor"
     }
   ],
@@ -1203,7 +1213,7 @@
       "sefaria_ref": "Kli Yakar on Genesis 49:20:1",
       "sefaria_url": "https://www.sefaria.org/Kli_Yakar_on_Genesis_49.20.1",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "CC0",
       "target_excerpt_he": "מֵאָשֵׁר שְׁמֵנָה לַחְמוֹ. לְפִי שֶׁאָשֵׁר הָיָה מַסְפִּיק שֶׁמֶן לְבֵית הַמִּקְדָּשׁ לִמְנָחוֹת וְלִשְׁאָר צָרְכֵי הַמִּקְדָּשׁ, וְיָדוּעַ שֶׁכָּל הַשֶּׁפַע וְהַשּׂוֹבַע בָּא לָעוֹלָם מִן הַמִּקְדָּשׁ, עַל כֵּן אָמַר שֶׁמֵּאָשֵׁר שְׁמֵנָה לַחְמוֹ שֶׁל יִשְׂרָאֵל, ״שְׁמֵנָה״ תַּחַת ״שֶׁמֶן״, ״וְהוּא יִתֵּן מַעֲדַנֵּי מֶלֶךְ״, כִּי הוּא יִתֵּן לַמִּקְדָּשׁ וְהַמִּקְדָּשׁ יִתֵּן אֶל כָּל הָעוֹלָם, כְּמֶלֶךְ כְּעָם. אוֹ נִבָּא שֶׁאָשֵׁר יִהְיֶה בַּעַל צְדָקָה, וּלְפִיכָךְ הַכֹּל יְשַׁבְּחוּהוּ בָּנִים וּבָנוֹת, כְּמוֹ שֶׁכָּתוּב (בראשית...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "הכלי יקר מפרש את ברכת מאשר שמנה לחמו בכך שאשר היה מספיק שמן לבית המקדש, וכיון שכל השפע והשובע יורד לעולם מן המקדש, מתברך הכל משמנו של אשר. יסוד זה מקביל ממש להמשכת השם משמואל על יחוס ראש חודש טבת לשבט אשר ונס פך השמן: המקדש והשמן הם שורש מקור הברכה שממנו מתפשטים ונמשכים כל הנסים והברכות לכל פרט ופרט בעולם.",
@@ -1218,9 +1228,9 @@
         },
         "blind_target_thesis_he": "ביאור ברכת מאשר שמנה לחמו בכך שאשר סיפק שמן לבית המקדש ומן המקדש נמשך כל השפע והברכה לכל העולם"
       },
-      "source_license_url": "https://www.sefaria.org/Kli_Yakar_on_Genesis_49.20.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Kli_Yakar_on_Genesis_49.20.1",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/",
       "guiding_question_he": "כיצד מאיר הכלי יקר על ברכת יעקב לאשר את רעיון השם משמואל ששבט אשר ושמן חנוכה מהווים מקור הברכה לכל הפרטים?",
       "scope": "segment",
       "rhetorical_stance": "complementary_elaboration",

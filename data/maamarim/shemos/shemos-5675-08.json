@@ -1,0 +1,1291 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "shemos-5675-08",
+  "volume_id": "shemos",
+  "section_id": "shemos",
+  "sequence_in_year": 8,
+  "year": {
+    "hebrew": "תרע\"ה",
+    "numeric": 5675,
+    "historical_era": "wwi_refugee_lodz",
+    "era_label_he": "שנות המלחמה והגלות ללודז׳ (תרע\"ה–תרע\"ח)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_shemos",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תרע\"ה"
+  },
+  "title": {
+    "header_he": "נטילת הכהונה ממשה ומסירותו של אהרן הכהן",
+    "subtitle_he": "מידת הכהן להשפיל עצמו למען הכלל לעומת מדת משה ובניו",
+    "dibur_hamatchil_he": "ויחר אף ה' במשה. במדרש מה חרון אף הי' שם"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Shemot 6:28-31",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot.6.28-31",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Shemot 6",
+    "maamar_index_in_chapter": 8,
+    "chapter_maamar_count": 8
+  },
+  "mavo": {
+    "summary_he": "המאמר מיישב מדוע נענש משה בנטילת הכהונה בסירובו לשליחות ומדוע דווקא בניו הופקעו מן הכהונה בעוד הוא עצמו שימש כהן גדול.",
+    "opening_anchor": {
+      "display_ref_he": "שמות ד׳:י״ד",
+      "sefaria_ref": "Exodus 4:14",
+      "sefaria_url": "https://www.sefaria.org/Exodus_4.14",
+      "focus_quote_he": "ויחר אף ה' במשה"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "בכל מקום העונש מתאים לחטא, ומה שייכות נטילת הכהונה לסירוב משה בשליחות למצרים?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          2
+        ]
+      },
+      {
+        "kushya_id": "k2",
+        "label_he": "קושיא ב׳",
+        "question_he": "למה שימש משה עצמו ככהן גדול ודווקא בניו שלא חטאו נעשו לויים?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          4
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "מהות הכהונה היא להשפיל את המדרגה האישית כדי להגביה שפלים; אהרן החזיק במדה זו מתולדה, ומשה קנאה רק לאחר תוכחה ולכן הועילה לו עצמו ולא להוריש לבניו.",
+      "intellectual_roots": [
+        "מדרש שמות רבה",
+        "תורת רמב״ן"
+      ]
+    },
+    "avodah_takeaway_he": "להניח לעיסוקים ולהתעלות האישית כדי לרדת ולסייע לזולת בשלום ובתשובה."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Shemot 6:28",
+      "discourse_role": "kushya",
+      "resolves_kushya_ids": [],
+      "source_raw": "ויחר אף ה' במשה. במדרש מה חרון אף הי' שם שנטלה כהונה ממשה ונתנה לאהרן, אמרו ז\"ל הלא אהרן אתיך הלוי וכי מאחר שאמר אחיך איני יודע שהוא לוי אלא א\"ל ראוי היית להיות כהן והוא לוי ולפי שאתה מסרב על דברי תהי' אתה לוי והוא כהן, ויש להבין שבכל מקום העונש הוא בהתדמות החטא, ובכאן מה ענין זה לזה, גם יש להבין מאמרם ז\"ל שמשה בעצמו כה\"ג הי' וחולק בקדשי שמים הי' אלא בניו יקראו על שבט הלוי, וכלפי לייא שאם הי' הדבר מחמת עונש לכאורה יותר צודק שהוא בעצמו יסבול ובניו יהיו נקיים וכאן נהפוך הוא שהוא נקי ובניו שלא חטאו יסבלו העונש:",
+      "source_nikud": "וַיִּחַר אַף ה' בְּמֹשֶׁה. בַּמִּדְרָשׁ מַה חֲרוֹן אַף הָיָ' שָׁם שֶׁנִּטְלָה כְּהוּנָּה מִמּשֶׁה וְנִתְּנָה לְאַהֲרֹן, אָמְרוּ ז\"ל הֲלֹא אַהֲרֹן אַתִּיךְ הַלֵּוִי וְכִי מֵאַחַר שֶׁאָמַר אָחִיךָ אֵינִי יוֹדֵעַ שֶׁהוּא לֵוִי אֶלָּא א\"ל רָאוּי הָיִיתָ לִהְיוֹת כֹּהֵן וְהוּא לֵוִי וּלְפִי שֶׁאַתָּה מְסָרֵב עַל דְּבָרַי תִּהְיֶ' אַתָּה לֵוִי וְהוּא כֹהֵן, וְיֵשׁ לְהָבִין שֶׁבְּכׇל מָקוֹם הָעוֹנֶשׁ הוּא בְּהִתְדַּמּוּת הַחֵטְא, וּבְכָאן מָה עִנְיַן זֶה לָזֶה, גַּם יֵשׁ לְהָבִין מַאֲמָרָם ז\"ל שֶׁמֹּשֶׁה בְּעַצְמוֹ כה\"ג הָיָ' וְחוֹלֵק בְּקָדְשֵׁי שָׁמַיִם הָיָ' אֶלָּא בָּנָיו יִקָּרְאוּ עַל שֵׁבֶט הַלֵּוִי, וּכְלַפֵּי לְיָיא שֶׁאִם הָיָ' הַדָּבָר מֵחֲמַת עוֹנֶשׁ לִכְאוֹרָה יוֹתֵר צוֹדֵק שֶׁהוּא בְּעַצְמוֹ יִסְבּוֹל וּבָנָיו יִהְיוּ נְקִיִּים וְכָאן נַהֲפוֹךְ הוּא שֶׁהוּא נָקִי וּבָנָיו שֶׁלֹּא חָטְאוּ יִסְבְּלוּ הָעוֹנֶשׁ:",
+      "rashei_tevos": [
+        {
+          "char_start": 76,
+          "char_end": 79,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 141,
+          "char_end": 144,
+          "abbr": "א\"ל",
+          "expanded_he": "אמר ליה"
+        },
+        {
+          "char_start": 304,
+          "char_end": 307,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 319,
+          "char_end": 323,
+          "abbr": "כה\"ג",
+          "expanded_he": "כהן גדול"
+        }
+      ],
+      "step_he": "שתי קושיות על נטילת הכהונה ממשה והורשתה לבני אהרן",
+      "glosses_he": [
+        {
+          "char_start": 378,
+          "char_end": 387,
+          "phrase_he": "כלפי לייא",
+          "gloss_he": "ביטוי תלמודי שפירושו הדבר הוא להפך מן הסברה"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 340,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 375,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "opening",
+          "summary_he": "ויחר אף ה' במשה. במדרש מה חרון אף הי' שם שנטלה כהונה ממשה ונתנה",
+          "boundary_hash": "4b7cb77beae3",
+          "phrase_span": {
+            "word_range": [
+              0,
+              15
+            ],
+            "checksum_3cons": "ויח"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              42
+            ],
+            "checksum_3cons": "ויח"
+          },
+          "role_marginals": {
+            "opening": 0.5055,
+            "kushya": 0.3819,
+            "mashal": 0.0274,
+            "yesod": 0.0348,
+            "tirutz": 0.0381,
+            "avodah": 0.0123
+          },
+          "linked_citation_ids": [
+            "cit-shemos-5675-08-03",
+            "cit-shemos-5675-08-04",
+            "cit-shemos-5675-08-05"
+          ]
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "ויש להבין שבכל מקום העונש הוא בהתדמות החטא,",
+          "boundary_hash": "15c67cab48f2",
+          "phrase_span": {
+            "word_range": [
+              47,
+              55
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              42,
+              105
+            ],
+            "checksum_3cons": "תהי"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.9819,
+            "mashal": 0.0048,
+            "yesod": 0.0089,
+            "tirutz": 0.0026,
+            "avodah": 0.0006
+          },
+          "hinge_span": {
+            "word_range": [
+              47,
+              49
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "linked_citation_ids": [
+            "cit-shemos-5675-08-06"
+          ]
+        }
+      ],
+      "typos": [
+        {
+          "char_start": 89,
+          "char_end": 93,
+          "original_he": "אתיך",
+          "suggested_he": "אחיך",
+          "kind": "ocr_letter_swap",
+          "note_he": "טעות דפוס בהחלפת חי״ת בתי״ו בתיבת אחיך",
+          "detection_source": "hybrid_verified",
+          "suggested_nikud": "אָחִיךָ"
+        }
+      ]
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Shemot 6:29",
+      "discourse_role": "tirutz",
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "source_raw": "ונראה לפרש עפ\"י מה דאיתא בספה\"ק שלפי מדריגת משה הי' נחות דרגא לפניו להניח דרגין שלו שהי' משוטט בעולמות העליונים ולילך לבית פרעה ערל וטמא ומקום טינופת ע\"ז ומפני זה הי' מבקש לשלוח ביד זולתו. עכ\"ד, ולפי\"ז יש לומר דהחטא הי' למשה שלתועלת ישראל לא הי' לו להשגיח על עצמו כלל, אך הוא ע\"ה בענותנותו הגדולה לא מצא תועלת בו יותר מבזולתו וכמו שאיתא ברמב\"ן שלח נא ביד תשלח היינו ביד כל אשר תשלח כי אין אדם בעולם שלא יהי' הגון יותר ממני לשליחות, ומ\"מ סוף סוף הי' דורש נמי לתועלת עצמו שלא רצה להשפיל את עצמו כנ\"ל ולפי גודל מעלתו גם זה נחשב לחטא, והנה זהו היפוך מדת הכהן להשפיל עצמו להגביה שפלים והנחשלים להחזירם בתשובה וכבש\"ס יומא אחיו הכהנים אי איכא אינש דאית בי' מילתא מידע ידע בי' ומהדר לי' בתשובה, ובזה נמי מעורר למעלה להיות שכינה שורה בישראל, ע\"כ ניטל ממנו הכהונה ונתנה לאהרן שהוא הי' לו מדה זו בשלימות שעם היותו איש מרכבה הניח דרגין שלו והשתדל לעשות שלום בין איש לאשתו ובין איש לרעהו, ובתנדב\"א שהי' מחזר בכל מחנה ישראל ולמדם ק\"ש, ע\"כ ניתן לו הכהונה:",
+      "source_nikud": "וְנִרְאֶה לְפָרֵשׁ עפ\"י מַה דְּאִיתָא בספה\"ק שֶׁלְּפִי מַדְרִיגַת מֹשֶׁה הָיָ' נְחוּת דַּרְגָּא לְפָנָיו לְהַנִּיחַ דַּרְגִין שֶׁלּוֹ שֶׁהָיָ' מְשׁוֹטֵט בְּעוֹלָמוֹת הָעֶלְיוֹנִים וְלֵילֵךְ לְבֵית פַּרְעֹה עָרֵל וְטָמֵא וּמְקוֹם טִינּוֹפֶת ע\"ז וּמִפְּנֵי זֶה הָיָ' מְבַקֵּשׁ לִשְׁלוֹחַ בְּיַד זוּלָתוֹ. עכ\"ד, ולפי\"ז יֵשׁ לוֹמַר דְּהַחֵטְא הָיָ' לְמֹשֶׁה שֶׁלְּתוֹעֶלֶת יִשְׂרָאֵל לֹא הָיָ' לוֹ לְהַשְׁגִּיחַ עַל עַצְמוֹ כְּלָל, אַךְ הוּא ע\"ה בְּעַנְוְתָנוּתוֹ הַגְּדוֹלָה לֹא מָצָא תּוֹעֶלֶת בּוֹ יוֹתֵר מִבְּזוּלָתוֹ וּכְמוֹ שֶׁאֵיתָא ברמב\"ן שְׁלַח נָא בְּיַד תִּשְׁלָח הַיְינוּ בְּיַד כָּל אֲשֶׁר תִּשְׁלָח כִּי אֵין אָדָם בָּעוֹלָם שֶׁלֹּא יִהְיֶ' הָגוּן יוֹתֵר מִמֶּנִּי לִשְׁלִיחוּת, ומ\"מ סוֹף סוֹף הָיָ' דּוֹרֵשׁ נַמִּי לְתוֹעֶלֶת עַצְמוֹ שֶׁלֹּא רָצָה לְהַשְׁפִּיל אֶת עַצְמוֹ כנ\"ל וּלְפִי גּוֹדֶל מַעֲלָתוֹ גַּם זֶה נֶחְשָׁב לְחֵטְא, וְהִנֵּה זֶהוּ הִיפּוּךְ מִדַּת הַכֹּהֵן לְהַשְׁפִּיל עַצְמוֹ לְהַגְבִּיהַּ שְׁפָלִים וְהַנֶּחֱשָׁלִים לְהַחֲזִירָם בִּתְשׁוּבָה וכבש\"ס יוֹמָא אֶחָיו הַכֹּהֲנִים אִי אִיכָּא אִינִשׁ דְּאִית בֵּי' מִילְּתָא מִידָּע יָדַע בֵּי' וּמַהְדַּר לֵי' בִּתְשׁוּבָה, וּבָזֶה נַמִּי מְעוֹרֵר לְמַעְלָה לִהְיוֹת שְׁכִינָה שׁוֹרָה בְּיִשְׂרָאֵל, ע\"כ נִיטַּל מִמֶּנּוּ הַכְּהוּנָּה וְנִתְּנָה לְאַהֲרֹן שֶׁהוּא הָיָ' לוֹ מִדָּה זוֹ בִּשְׁלֵימוּת שֶׁעִם הֱיוֹתוֹ אִישׁ מֶרְכָּבָה הִנִּיחַ דַּרְגִין שֶׁלּוֹ וְהִשְׁתַּדֵּל לַעֲשׂוֹת שָׁלוֹם בֵּין אִישׁ לְאִשְׁתּוֹ וּבֵין אִישׁ לְרֵעֵהוּ, ובתנדב\"א שֶׁהָיָ' מְחַזֵּר בְּכׇל מַחֲנֵה יִשְׂרָאֵל וְלִמְּדָם ק\"ש, ע\"כ נִיתַּן לוֹ הַכְּהוּנָּה:",
+      "rashei_tevos": [
+        {
+          "char_start": 11,
+          "char_end": 15,
+          "abbr": "עפ\"י",
+          "expanded_he": "על פי"
+        },
+        {
+          "char_start": 25,
+          "char_end": 31,
+          "abbr": "בספה\"ק",
+          "expanded_he": "בספרים הקדושים"
+        },
+        {
+          "char_start": 150,
+          "char_end": 153,
+          "abbr": "ע\"ז",
+          "expanded_he": "עבודה זרה"
+        },
+        {
+          "char_start": 189,
+          "char_end": 193,
+          "abbr": "עכ\"ד",
+          "expanded_he": "עד כאן דבריו"
+        },
+        {
+          "char_start": 195,
+          "char_end": 201,
+          "abbr": "ולפי\"ז",
+          "expanded_he": "ולפי זה"
+        },
+        {
+          "char_start": 276,
+          "char_end": 279,
+          "abbr": "ע\"ה",
+          "expanded_he": "עליו השלום"
+        },
+        {
+          "char_start": 337,
+          "char_end": 343,
+          "abbr": "ברמב\"ן",
+          "expanded_he": "בדברי הרמב\"ן (רבי משה בן נחמן)"
+        },
+        {
+          "char_start": 432,
+          "char_end": 436,
+          "abbr": "ומ\"מ",
+          "expanded_he": "ומכל מקום"
+        },
+        {
+          "char_start": 493,
+          "char_end": 497,
+          "abbr": "כנ\"ל",
+          "expanded_he": "כמו שנתבאר לעיל"
+        },
+        {
+          "char_start": 604,
+          "char_end": 610,
+          "abbr": "וכבש\"ס",
+          "expanded_he": "וכמו שבששה סדרים (בתלמוד)"
+        },
+        {
+          "char_start": 733,
+          "char_end": 736,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 876,
+          "char_end": 884,
+          "abbr": "ובתנדב\"א",
+          "expanded_he": "ובתנא דבי אליהו"
+        },
+        {
+          "char_start": 916,
+          "char_end": 919,
+          "abbr": "ק\"ש",
+          "expanded_he": "קריאת שמע"
+        },
+        {
+          "char_start": 921,
+          "char_end": 924,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        }
+      ],
+      "step_he": "ביאור חטא משה מול מידת אהרן להשפיל עצמו למען ישראל",
+      "glosses_he": [
+        {
+          "char_start": 52,
+          "char_end": 61,
+          "phrase_he": "נחות דרגא",
+          "gloss_he": "ירידה ממדרגה רוחנית גבוהה למקום נמוך יותר"
+        },
+        {
+          "char_start": 628,
+          "char_end": 655,
+          "phrase_he": "אי איכא אינש דאית בי' מילתא",
+          "gloss_he": "אם יש אדם שיש בו דבר עבירה וחטא"
+        }
+      ],
+      "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 194,
+            "step_he": "ירידת משה ממעלתו העליונה לבית פרעה הטמא כסיבה לסירוב"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 195,
+            "raw_end": 530,
+            "step_he": "דקות חטא משה שהביט גם על מדרגתו האישית אף בענוותו"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 531,
+            "raw_end": 940,
+            "step_he": "מדת הכהונה להשפיל עצמו לתשובת שפלים ושלמות אהרן בה"
+          }
+        ],
+        "punct_edits": [
+          {
+            "raw_pos": 193,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 366,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 430,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 529,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 616,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 645,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 650,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 685,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "ירידת משה ממעלתו העליונה לבית פרעה הטמא כסיבה לסירוב",
+          "boundary_hash": "8cd113c6ac22",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              36
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0045,
+            "kushya": 0.359,
+            "mashal": 0.1639,
+            "yesod": 0.2991,
+            "tirutz": 0.1654,
+            "avodah": 0.008
+          },
+          "linked_parallel_ids": [
+            "par-pp-shemos-5675-08-s02-pri-tzaddik-vayigash-1"
+          ]
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "yesod",
+          "summary_he": "דקות חטא משה שהביט גם על מדרגתו האישית אף בענוותו",
+          "boundary_hash": "581f894f5454",
+          "phrase_span": {
+            "word_range": [
+              36,
+              51
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              36,
+              105
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0023,
+            "kushya": 0.0549,
+            "mashal": 0.1125,
+            "yesod": 0.3796,
+            "tirutz": 0.423,
+            "avodah": 0.0277
+          },
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-shemos-5675-08-09"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-shemos-5675-08-s02-493"
+          ]
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "tirutz",
+          "summary_he": "מדת הכהונה להשפיל עצמו לתשובת שפלים ושלמות אהרן בה",
+          "boundary_hash": "6ff155a7fbbd",
+          "phrase_span": {
+            "word_range": [
+              105,
+              123
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              105,
+              181
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0022,
+            "kushya": 0.0329,
+            "mashal": 0.0477,
+            "yesod": 0.1134,
+            "tirutz": 0.782,
+            "avodah": 0.0217
+          },
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-shemos-5675-08-02"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-shemos-5675-08-s02-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: שתי קושיות על נטילת הכהונה ממשה והורשתה לבני אהרן",
+          "target_seg_index": 1
+        }
+      ]
+    },
+    {
+      "seg_index": 3,
+      "sefaria_segment_ref": "Shem MiShmuel, Shemot 6:30",
+      "discourse_role": "development",
+      "resolves_kushya_ids": [],
+      "source_raw": "והנה מצינו ענין זה גם במשה שמסר נפשו עבור ישראל ואמר מחני נא מספרך וגו' ובספירנו שנתן את זכות מעש\"ט שלו לישראל, והיינו שביקש שימחו זכות מעשיו מספרו ויכתבו על חשבון ישראל, וכן מצינו עוד מלמד שלא הי' משה פונה לעסקיו אלא מן ההר אל העם. ובודאי הפי' עסקיו הרוחניים שלא הי' לו במדבר עסקים גשמיים ולא נחלת שדה וכרם אלא ודאי הכוונה על מדריגות שלו שהניח הכל לתועלת ישראל, ויש לומר דלאחר ששמע מהחרון אף והבין שרצון השי\"ת הוא כך נעשה כך כי צדיקים לבם ברשותם אל כל אשר יחפצו יטנו:",
+      "source_nikud": "וְהִנֵּה מָצִינוּ עִנְיָן זֶה גַּם בְּמֹשֶׁה שֶׁמָּסַר נַפְשׁוֹ עֲבוּר יִשְׂרָאֵל וְאָמַר מְחֵנִי נָא מִסִּפְרְךָ וגו' וּבִסְפִירֵנוּ שֶׁנָּתַן אֶת זְכוּת מעש\"ט שֶׁלּוֹ לְיִשְׂרָאֵל, וְהַיְינוּ שֶׁבִּיקֵּשׁ שֶׁיִּמְחוּ זְכוּת מַעֲשָׂיו מִסִּפְרוֹ וְיִכְתְּבוּ עַל חֶשְׁבּוֹן יִשְׂרָאֵל, וְכֵן מָצִינוּ עוֹד מְלַמֵּד שֶׁלֹּא הָיָ' מֹשֶׁה פּוֹנֶה לַעֲסָקָיו אֶלָּא מִן הָהָר אֶל הָעָם. וּבְוַדַּאי הפי' עֲסָקָיו הָרוּחָנִיִּים שֶׁלֹּא הָיָ' לוֹ בַּמִּדְבָּר עֲסָקִים גַּשְׁמִיִּים וְלֹא נַחֲלַת שָׂדֶה וָכָרֶם אֶלָּא וַדַּאי הַכַּוָּונָה עַל מַדְרִיגוֹת שֶׁלּוֹ שֶׁהִנִּיחַ הַכֹּל לְתוֹעֶלֶת יִשְׂרָאֵל, וְיֵשׁ לוֹמַר דִּלְאַחַר שֶׁשָּׁמַע מֵהֶחָרוֹן אַף וְהֵבִין שֶׁרְצוֹן השי\"ת הוּא כָּךְ נַעֲשָׂה כָּךְ כִּי צַדִּיקִים לִבָּם בִּרְשׁוּתָם אֶל כָּל אֲשֶׁר יַחְפְּצוּ יַטֶּנּוּ:",
+      "rashei_tevos": [
+        {
+          "char_start": 67,
+          "char_end": 71,
+          "abbr": "וגו'",
+          "expanded_he": "וגומר"
+        },
+        {
+          "char_start": 94,
+          "char_end": 99,
+          "abbr": "מעש\"ט",
+          "expanded_he": "מעשים טובים"
+        },
+        {
+          "char_start": 405,
+          "char_end": 410,
+          "abbr": "השי\"ת",
+          "expanded_he": "השם יתברך"
+        }
+      ],
+      "step_he": "ראיות למסירות משה לישראל ושינוי מידתו לאחר החרון",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 181,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 231,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "yesod",
+          "summary_he": "והנה מצינו ענין זה גם במשה שמסר נפשו עבור ישראל ואמר מחני נא מספרך",
+          "boundary_hash": "48af4851714c",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              65
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0058,
+            "kushya": 0.1168,
+            "mashal": 0.1569,
+            "yesod": 0.3263,
+            "tirutz": 0.2844,
+            "avodah": 0.1097
+          },
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-shemos-5675-08-11"
+          ]
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "yesod",
+          "summary_he": "ויש לומר דלאחר ששמע מהחרון אף והבין שרצון השי\"ת הוא כך נעשה כך כי",
+          "boundary_hash": "31ecbc27a55d",
+          "phrase_span": {
+            "word_range": [
+              70,
+              88
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              65,
+              92
+            ],
+            "checksum_3cons": "שלו"
+          },
+          "role_marginals": {
+            "opening": 0.0016,
+            "kushya": 0.0389,
+            "mashal": 0.0458,
+            "yesod": 0.4892,
+            "tirutz": 0.2871,
+            "avodah": 0.1373
+          },
+          "hinge_span": {
+            "word_range": [
+              70,
+              72
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-mem-shemos-5675-08-s03-01"
+          ]
+        }
+      ],
+      "typos": [
+        {
+          "char_start": 72,
+          "char_end": 80,
+          "original_he": "ובספירנו",
+          "suggested_he": "ובספורנו",
+          "kind": "ocr_letter_swap",
+          "note_he": "טעות דפוס בהחלפת ווי״ו ביו״ד בשם ספורנו",
+          "detection_source": "sefaria_berel",
+          "suggested_nikud": "וּבַסְּפוֹרְנוֹ"
+        }
+      ]
+    },
+    {
+      "seg_index": 4,
+      "sefaria_segment_ref": "Shem MiShmuel, Shemot 6:31",
+      "discourse_role": "tirutz",
+      "resolves_kushya_ids": [
+        "k2"
+      ],
+      "source_raw": "ולפי\"ז יובן מה שהוא עצמו הי' כה\"ג שהרי חזר להיות לו גם מדה זו, אבל מאחר שלא הי' לו זה מעצמו אלא לאחר ששמעה סברה, לא הוריש מעלה זו לבניו אחריו, שהבנים יורשי הכהונה הם רק מחמת שיש בו מעלה זו מתולדה ולא מהבחירה, ועוד שבעת לידת הבנים עוד לא הי' לו מעלה זו, שהרי גרשום כבר נולד ואליעזר כבר היתה מעוברת ממנו, שהרי עדיין לא מל אותו באמרו אמול ואצא סכנה הוא עד ג' ימים, הרי שלא הי' לו שמונה ימים קודם השליחות, וע\"כ מה שחזר למדה זו הועיל לו לבד שיהי' כה\"ג אבל לא לבניו אחריו:",
+      "source_nikud": "ולפי\"ז יוּבָן מַה שֶׁהוּא עַצְמוֹ הָיָ' כה\"ג שֶׁהֲרֵי חָזַר לִהְיוֹת לוֹ גַּם מִדָּה זוֹ, אֲבָל מֵאַחַר שֶׁלֹּא הָיָ' לוֹ זֶה מֵעַצְמוֹ אֶלָּא לְאַחַר שֶׁשָּׁמְעָה סָבְרָה, לֹא הוֹרִישׁ מַעֲלָה זוֹ לְבָנָיו אַחֲרָיו, שֶׁהַבָּנִים יוֹרְשֵׁי הַכְּהוּנָּה הֵם רַק מֵחֲמַת שֶׁיֵּשׁ בּוֹ מַעֲלָה זוֹ מִתּוֹלָדָה וְלֹא מֵהַבְּחִירָה, וְעוֹד שֶׁבְּעֵת לֵידַת הַבָּנִים עוֹד לֹא הָיָ' לוֹ מַעֲלָה זוֹ, שֶׁהֲרֵי גֵּרְשׁוֹם כְּבָר נוֹלַד וֶאֱלִיעֶזֶר כְּבָר הָיְתָה מְעוּבֶּרֶת מִמֶּנּוּ, שֶׁהֲרֵי עֲדַיִין לֹא מָל אוֹתוֹ בְּאׇמְרוֹ אָמוּל וְאֵצֵא סַכָּנָה הוּא עַד ג' יָמִים, הֲרֵי שֶׁלֹּא הָיָ' לוֹ שְׁמוֹנָה יָמִים קוֹדֶם הַשְּׁלִיחוּת, וע\"כ מַה שֶׁחָזַר לְמִדָּה זוֹ הוֹעִיל לוֹ לְבַד שֶׁיִּהְיֶ' כה\"ג אֲבָל לֹא לְבָנָיו אַחֲרָיו:",
+      "rashei_tevos": [
+        {
+          "char_start": 0,
+          "char_end": 6,
+          "abbr": "ולפי\"ז",
+          "expanded_he": "ולפי זה"
+        },
+        {
+          "char_start": 29,
+          "char_end": 33,
+          "abbr": "כה\"ג",
+          "expanded_he": "כהן גדול"
+        },
+        {
+          "char_start": 402,
+          "char_end": 406,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 442,
+          "char_end": 446,
+          "abbr": "כה\"ג",
+          "expanded_he": "כהן גדול"
+        }
+      ],
+      "step_he": "יישוב כהונת משה עצמו לעומת שלילתה מבניו שנולדו קודם",
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "tirutz",
+          "summary_he": "יישוב כהונת משה עצמו לעומת שלילתה מבניו שנולדו קודם",
+          "boundary_hash": "499fdc6155be",
+          "phrase_span": {
+            "word_range": [
+              0,
+              14
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              98
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0033,
+            "kushya": 0.0256,
+            "mashal": 0.026,
+            "yesod": 0.0364,
+            "tirutz": 0.7755,
+            "avodah": 0.1332
+          },
+          "resolves_step_id": "p1-m2"
+        }
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-shemos-5675-08-03",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 15,
+        "exact_text": "ויחר אף ה' במשה"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "שמות ד׳:י״ד",
+      "sefaria_ref": "Exodus 4:14",
+      "sefaria_url": "https://www.sefaria.org/Exodus_4.14",
+      "canonical_excerpt_he": "וַיִּֽחַר־אַ֨ף יְהֹוָ֜ה בְּמֹשֶׁ֗ה וַיֹּ֙אמֶר֙ הֲלֹ֨א אַהֲרֹ֤ן אָחִ֙יךָ֙ הַלֵּוִ֔י יָדַ֕עְתִּי כִּֽי־דַבֵּ֥ר יְדַבֵּ֖ר ה֑וּא וְגַ֤ם הִנֵּה־הוּא֙ יֹצֵ֣א לִקְרָאתֶ֔ךָ וְרָאֲךָ֖ וְשָׂמַ֥ח בְּלִבּֽוֹ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-shemos-5675-08-03",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 0.55,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "quote_spans": [
+        [
+          0,
+          34
+        ]
+      ],
+      "apparatus_tier": "makor",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+    },
+    {
+      "citation_id": "cit-shemos-5675-08-05",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 23,
+        "char_end": 88,
+        "exact_text": "מה חרון אף הי' שם שנטלה כהונה ממשה ונתנה לאהרן, אמרו ז\"ל הלא אהרן"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "שמות רבה ג׳:י״ז",
+      "sefaria_ref": "Shemot Rabbah 3:17",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_3.17",
+      "canonical_excerpt_he": "מַה חֲרוֹן אַף הָיָה שָׁם, שֶׁנִּטְלָה כְּהֻנָּה מִמּשֶׁה וְנִתְּנָה לְאַהֲרֹן. אָמְרוּ רַבּוֹתֵינוּ זִכְרוֹנָם לִבְרָכָה: הֲלֹא אַהֲרֹן אָחִיךָ הַלֵּוִי, וְכִי מֵאַחַר שֶׁאָמַר: אָחִיךָ, אֵינִי יוֹדֵעַ שֶׁהוּא לֵוִי, אֶלָּא אָמַר לוֹ רָאוּי הָיִיתָ לִהְיוֹת כֹּהֵן וְהוּא לֵוִי, וּלְפִי שֶׁאַתָּה מְסָרֵב עַל דְּבָרַי, תִּהְיֶה אַתָּה לֵוִי וְהוּא כֹהֵן, יָדַעְתִּי כִּי דַבֵּר יְדַבֵּר הוּא, לְפִי שֶׁאָמַרְתָּ: לֹא אִישׁ דְּבָרִים אָנֹכִי, לְכָךְ דַּבֵּר יְדַבֵּר הוּא, וּמַה שֶּׁאַתָּה סָבוּר שֶׁהוּא מֵצֵר לֹא כֵן אֶלָּא שָׂמֵחַ, שֶׁנֶּאֱמַר:...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-shemos-5675-08-05",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9543,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 1.0,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "apparatus_tier": "makor",
+      "extra_anchors": [
+        {
+          "char_start": 145,
+          "char_end": 218,
+          "exact_text": "ראוי היית להיות כהן והוא לוי ולפי שאתה מסרב על דברי תהי' אתה לוי והוא כהן",
+          "quote_spans": [
+            [
+              235,
+              354
+            ]
+          ]
+        }
+      ],
+      "quote_spans": [
+        [
+          0,
+          136
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-shemos-5675-08-06",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 340,
+        "char_end": 375,
+        "exact_text": "שמים הי' אלא בניו יקראו על שבט הלוי"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "זבחים ק״ב ע״א",
+      "sefaria_ref": "Zevachim 102a:8",
+      "sefaria_url": "https://www.sefaria.org/Zevachim_102a.8",
+      "canonical_excerpt_he": "וַחֲכָמִים אוֹמְרִים: לֹא נִתְכַּהֵן מֹשֶׁה, אֶלָּא שִׁבְעַת יְמֵי הַמִּלּוּאִים בִּלְבַד. וְיֵשׁ אוֹמְרִים: לֹא פָּסְקָה כְּהוּנָּה אֶלָּא מִזַּרְעוֹ שֶׁל מֹשֶׁה, שֶׁנֶּאֱמַר: ״וּמֹשֶׁה אִישׁ הָאֱלֹהִים בָּנָיו יִקָּרְאוּ עַל שֵׁבֶט הַלֵּוִי״, וְאוֹמֵר: ״מֹשֶׁה וְאַהֲרֹן בְּכֹהֲנָיו וּשְׁמוּאֵל בְּקֹרְאֵי שְׁמוֹ״.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-shemos-5675-08-06",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8652,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7825,
+            "relevance": 0.8455,
+            "topic_alignment": 0.8503,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          204,
+          243
+        ]
+      ],
+      "apparatus_tier": "makor",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+    },
+    {
+      "citation_id": "cit-shemos-5675-08-09",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 366,
+        "char_end": 430,
+        "exact_text": "ביד כל אשר תשלח כי אין אדם בעולם שלא יהי' הגון יותר ממני לשליחות"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "רמב\"ן על שמות ד׳:י״ג:א׳",
+      "sefaria_ref": "Ramban on Exodus 4:13:1",
+      "sefaria_url": "https://www.sefaria.org/Ramban_on_Exodus_4.13.1",
+      "canonical_excerpt_he": "...עֲרַל שְׂפָתַיִם, כִּי לֹא יִשְׁמְעוּ כָּל הָעַמִּים בְּדַבְּרוֹ אֶל הַמֶּלֶךְ, וְיִהְיֶה זֶה גֵּרָעוֹן בְּעֵינֵיהֶם: וְהַנָּכוֹן בְּעֵינַי, שְׁלַח נָא בְּיַד כָּל אֲשֶׁר תִּשְׁלָח, כִּי אֵין אָדָם בָּעוֹלָם שֶׁלֹּא יִהְיֶה הָגוּן יוֹתֵר מִמֶּנִּי לִשְׁלִיחוּת. וְהַסִּבָּה לְמֹשֶׁה בְּכָל הַסַּרְבָנוּת הַזֹּאת, עַנְוָתוֹ הַגְּדוֹלָה מִכֹּל הָאָדָם אֲשֶׁר עַל פְּנֵי הָאֲדָמָה, שֶׁלֹּא הָיָה מוֹצֵא אֶת לִבּוֹ לְהִתְגַּדֵּל וּלְדַבֵּר אֶל הַמֶּלֶךְ וְשֶׁיִּתְפָּאֵר לֵאמֹר ה' שְׁלָחַנִי, וְלֹא עַל יִשְׂרָאֵל לְהוֹצִיאָם מִמִּצְרַיִם וְלִהְיוֹת עֲלֵיהֶם מֶלֶךְ:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-shemos-5675-08-09",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          155,
+          263
+        ]
+      ],
+      "apparatus_tier": "makor",
+      "source_license": "CC0",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/"
+    },
+    {
+      "citation_id": "cit-shemos-5675-08-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 616,
+        "char_end": 645,
+        "exact_text": "אחיו הכהנים אי איכא אינש דאית"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "יומא י״ח ע״א",
+      "sefaria_ref": "Yoma 18a:12",
+      "sefaria_url": "https://www.sefaria.org/Yoma_18a.12",
+      "canonical_excerpt_he": "אִי הָכִי, פַּר נָמֵי עַל חֵטְא הוּא דְּאָתֵי! פַּר, כֵּיוָן דְּעָלָיו וְעַל אֶחָיו הַכֹּהֲנִים הוּא דְּאָתֵי, בְּאֶחָיו הַכֹּהֲנִים, אִי אִיכָּא אִינִישׁ דְּאִית בֵּיהּ מִילְּתָא — מִידָּע יָדַע לֵיהּ וּמַהְדַּר לֵיהּ בִּתְשׁוּבָה. בְּכוּלְּהוּ יִשְׂרָאֵל — לָא יָדַע.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-shemos-5675-08-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "extra_anchors": [
+        {
+          "char_start": 650,
+          "char_end": 685,
+          "exact_text": "מילתא מידע ידע בי' ומהדר לי' בתשובה",
+          "quote_spans": [
+            [
+              170,
+              231
+            ]
+          ]
+        }
+      ],
+      "quote_spans": [
+        [
+          111,
+          162
+        ]
+      ],
+      "apparatus_tier": "makor",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "angle_id": "ang-708cbe57",
+      "angle_label_he": "ביאור חטא משה מול מידת אהרן להשפיל עצמו למען ישראל"
+    },
+    {
+      "citation_id": "cit-cue-shemos-5675-08-s02-116",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 885,
+        "char_end": 939,
+        "exact_text": "שהי' מחזר בכל מחנה ישראל ולמדם ק\"ש, ע\"כ ניתן לו הכהונה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "תנא דבי אליהו",
+      "sefaria_ref": "External:תנא דבי אליהו",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-shemos-5675-08-s02-116",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-shemos-5675-08-s02-116",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.6,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT",
+            "CLAUSE_CROSSING_SPAN"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
+    },
+    {
+      "citation_id": "cit-shemos-5675-08-11",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 181,
+        "char_end": 231,
+        "exact_text": "עוד מלמד שלא הי' משה פונה לעסקיו אלא מן ההר אל העם"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "מדרש לקח טוב, שמות י״ט:י״ד:א׳",
+      "sefaria_ref": "Midrash Lekach Tov, Exodus 19:14:1",
+      "sefaria_url": "https://www.sefaria.org/Midrash_Lekach_Tov,_Exodus_19.14.1",
+      "canonical_excerpt_he": "וירד משה מן ההר אל העם. מלמד שלא היה משה רבינו פונה לעסקיו, ולא היה יורד לתוך ביתו אלא מן ההר אל העם, ולא היה בו עסק אלא סרסור בין הקב״ה לישראל, אין לי אלא בהר סיני שלא היה פונה לעסקיו אלא מן ההר אל העם, מנין שאף באהל מועד כן, ת״ל ויצא ודבר אל בני ישראל (שמות לד לד).",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-shemos-5675-08-11",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.934,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.9417,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Midrash_Lekach_Tov,_Exodus_19.14.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Midrash_Lekach_Tov,_Exodus_19.14.1",
+      "quote_spans": [
+        [
+          165,
+          202
+        ]
+      ],
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-mem-shemos-5675-08-s03-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 429,
+        "char_end": 462,
+        "exact_text": "צדיקים לבם ברשותם אל כל אשר יחפצו"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "אסתר רבה, פתיחתא ז׳",
+      "sefaria_ref": "Esther Rabbah, Proem 7",
+      "sefaria_url": "https://www.sefaria.org/Esther_Rabbah,_Proem_7",
+      "canonical_excerpt_he": "...וַיֹּאמֶר יָרָבְעָם בְּלִבּוֹ. וַיֹּאמֶר הָמָן בְּלִבּוֹ. אֲבָל הַצַּדִּיקִים לִבָּם בִּרְשׁוּתָם, הֲדָא הוּא דִכְתִיב (שמואל א א, יג): וְחַנָּה הִיא מְדַבֶּרֶת עַל לִבָּהּ. (דניאל א, ח): וַיָּשֶׂם דָּנִיֵּאל עַל לִבּוֹ. (שמואל א כז, א): וַיֹּאמֶר דָּוִד אֶל לִבּוֹ. וְדוֹמִין לְבוֹרְאָן (בראשית ח, כא): וַיֹּאמֶר ה' אֶל לִבּוֹ. מַהֵר קַח אֶת הַלְּבוּשׁ וְאֶת הַסּוּס [וגו'] וַיִּקַּח הָמָן אֶת הַלְּבוּשׁ וְאֶת הַסּוּס (אסתר ו, י יא), הָלַךְ לוֹ אֵצֶל מָרְדֳּכַי, כֵּיוָן שֶׁהִגִּידוּ לְמָרְדֳּכַי שֶׁהוּא בָּא, נִתְיָרֵא עַד מְאֹד, וְהָיָה יוֹשֵׁב...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-shemos-5675-08-s03-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8411,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.6692,
+            "relevance": 1.0,
+            "topic_alignment": 1.0,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01642.html",
+      "quote_spans": [
+        [
+          67,
+          100
+        ]
+      ],
+      "apparatus_tier": "makor"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-pp-shemos-5675-08-s02-pri-tzaddik-vayigash-1",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "ונראה לפרש עפ\"י מה דאיתא",
+      "target_work": {
+        "sefer_he": "פרי צדיק",
+        "author_he": "רבי צדוק הכהן מלובלין",
+        "intellectual_stream": "izhbitz_radzin_lublin",
+        "stream_label_he": "איזביצא–ראדזין–לובלין",
+        "reliability": "primary",
+        "court_id": "lublin_kozhnitz"
+      },
+      "display_ref_he": "פרי צדיק, בראשית, ויגש אות י״ג",
+      "sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
+      "sefaria_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
+      "target_excerpt_he": "וירא יוסף את אחיו ויכירם ויתנכר אליהם, יש לומר שמפני שעלה על דעתו פן יכירוהו אחיו שהיו קדושי עליון על ידי הזיו מאור פניו שלו, ועל זה התגבר שהטמין והסתיר את המאור פנים שלו בקרבו שלא יכירוהו.",
+      "relationship_type": "parallel_synthesis",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "רבי צדוק הכהן מלובלין מבאר ש'ויתנכר אליהם' היינו פעולה פנימית של הטמנת זיו הקדושה שבעצם פניו, כי לפני אחים קדושי עליון נדרשה התגברות מיוחדת להעלים את מאור צדקתו.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-shemos-5675-08-s02-pri-tzaddik-vayigash-1",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון."
+      },
+      "guiding_question_he": "מהו פירוש 'ויתנכר אליהם' לפי הפרי צדיק ומדוע נצרכה התגברות להסתיר את מאור פניו?",
+      "one_line_note_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1"
+    },
+    {
+      "parallel_id": "par-shemos-5675-08-02",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "ויחר אף ה' במשה",
+      "target_work": {
+        "sefer_he": "רשב\"ם",
+        "author_he": "רבי שמואל בן מאיר (רשב\"ם)",
+        "intellectual_stream": "parshanut_aggadah",
+        "stream_label_he": "פרשנות המקרא ואגדתא",
+        "reliability": "primary"
+      },
+      "display_ref_he": "רשב\"ם על בראשית ל״ב:כ״ט:א׳",
+      "sefaria_ref": "Rashbam on Genesis 32:29:1",
+      "sefaria_url": "https://www.sefaria.org/Rashbam_on_Genesis_32.29.1",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "כי שרית - מגזרת באונו שרה את אלהים כמו קנה קנית. עשה עשית. אבל וישר אל מלאך ויוכל מגזרת שב קם רץ שיאמר ויקם וישר וירץ. ומה שלקה יעקב ונצלע, לפי שהקב\"ה הבטיחו והוא היה בורח. וכן מצינו בכל ההולכים בדרך שלא ברצון הקב\"ה, או ממאנים ללכת שנענשו. במשה כתיב: שלח נא ביד תשלח ויחר אף ה' במשה. ולפי הדרש, אף על פי שאמרו חכמים בכל מקום חרון אף עושה רושם וכאן מה רושם יש? הלא אהרן אחיך הלוי עתיד הוא להיות לוי ואתה כהן ועכשיו הוא יהיה כהן ואתה לוי. אך לפי הפשט: לפי שהיה מתעצל ללכת כתיב: ויהי בדרך במלון ויפגשהו ה' ויבקש המיתו. וכן ביונה שנבלע במעי הדגה. וכן בבלעם ויחר אף אלהים כי הולך הוא ונעשה חיגר, כדכתיב: ותלחץ רגל בלעם. וילך שפי חיגר כמו: ושפו עצמותיו.",
+      "relationship_type": "lineage_root",
+      "footnote_he": "הרשב״ם מקדים ומצרף את סירוב משה לשאר הממאנים ללכת כיעקב, יונה ובלעם, ומביא את הדרש שבכל מקום שנאמר חרון אף נעשה רושם בנטילת הכהונה ממשה והעברתה לאהרן, לצד הפשט של פגישת המלון.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-shemos-5675-08-02",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "רשב\"ם מבאר שכל המסרבים ללכת בשליחות השם נענשים ומביא כדוגמאות את יעקב משה יונה ובלעם."
+      },
+      "source_license_url": "https://www.sefaria.org/Rashbam_on_Genesis_32.29.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Rashbam_on_Genesis_32.29.1",
+      "shared_anchors": [
+        "Exodus 4:14",
+        "Zevachim 102a"
+      ],
+      "scope": "source",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "rishonim_supercommentaries",
+      "one_line_note_he": "הרשב״ם מקדים ומצרף את סירוב משה לשאר הממאנים ללכת כיעקב, יונה ובלעם, ומביא את הדרש שבכל מקום שנאמר חרון אף נעשה רושם בנטילת הכהונה ממשה והעברתה לאהרן, לצד הפשט של פגישת המלון."
+    }
+  ],
+  "theme_memberships": []
+}

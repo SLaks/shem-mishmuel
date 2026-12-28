@@ -621,12 +621,12 @@
         "audit_id": "aud-cit-chanukah-5677-08-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6904,
+          "composite_score": 0.6931,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7235,
-            "relevance": 0.7539,
+            "relevance": 0.7786,
             "topic_alignment": 0.825,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -641,11 +641,13 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Tosafot_on_Shabbat_21b.10.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Vilna Edition",
       "source_version_url": "https://www.sefaria.org/Tosafot_on_Shabbat_21b.10.1",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-2d83c0bb",
+      "angle_label_he": "קושיה מתוספות במגילה ותירוצה מכוח נבואת ישעיהו וגזירות"
     },
     {
       "citation_id": "cit-chanukah-5677-08-s02-02",
@@ -665,8 +667,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט כמעט מילולי עם חילופי נוסח קלים כהאיך גבי והשמטת טומאה",
-        "girsa_variant_kind": "alternative_girsa"
+        "girsa_variant_note_he": "ציטוט כמעט מילולי עם חילופי נוסח קלים כהאיך גבי והשמטת טומאה"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -675,12 +676,12 @@
         "audit_id": "aud-cit-chanukah-5677-08-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7183,
+          "composite_score": 0.7177,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.9109,
-            "relevance": 0.9722,
+            "relevance": 0.9684,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
@@ -695,9 +696,9 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Tosafot_on_Megillah_10a.2.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Vilna Edition",
       "source_version_url": "https://www.sefaria.org/Tosafot_on_Megillah_10a.2.1",
       "extra_anchors": [
         {
@@ -747,12 +748,12 @@
         "audit_id": "aud-cit-cue-chanukah-5677-09-s02-044",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8068,
+          "composite_score": 0.8126,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6713,
-            "relevance": 0.8174,
+            "relevance": 0.8703,
             "topic_alignment": 0.7636,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -775,15 +776,17 @@
       ],
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Menachot_109b.16",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Menachot_109b.16",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
       "quote_spans": [
         [
           354,
           417
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-2ca69701",
+      "angle_label_he": "קושיה מתוספות במגילה ותירוצה מכוח נבואת ישעיהו וגזירות"
     },
     {
       "citation_id": "cit-chanukah-5677-08-s02-05",
@@ -803,8 +806,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "קיצור לשון הפסוק והחלפת בתוך ארץ מצרים בבארץ מצרים מהזיכרון",
-        "girsa_variant_kind": "alternative_girsa"
+        "girsa_variant_note_he": "קיצור לשון הפסוק והחלפת בתוך ארץ מצרים בבארץ מצרים מהזיכרון"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -813,7 +815,7 @@
         "audit_id": "aud-cit-chanukah-5677-08-s02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9284,
+          "composite_score": 0.9283,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -831,10 +833,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Isaiah_19.19",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Isaiah_19.19",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-cue-chanukah-5677-09-s02-044",
@@ -850,7 +852,9 @@
           78
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-36946113",
+      "angle_label_he": "קושיה מתוספות במגילה ותירוצה מכוח נבואת ישעיהו וגזירות"
     },
     {
       "citation_id": "cit-chanukah-5677-08-s02-06",
@@ -863,7 +867,7 @@
       "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "ט\"ז על שולחן ערוך, יורה דעה קי״ז:א׳",
+      "display_ref_he": "טורי זהב על שולחן ערוך יורה דעה קי״ז:א׳",
       "sefaria_ref": "Turei Zahav on Shulchan Arukh, Yoreh De'ah 117:1",
       "sefaria_url": "https://www.sefaria.org/Turei_Zahav_on_Shulchan_Arukh,_Yoreh_De'ah_117.1",
       "canonical_excerpt_he": "...אלא דרבנן אסרוה ומתני' קאמר דמדרבנן הם שוים ונראה לתרץ דאין כח ביד חכמים לאסור דבר שפירשה התורה בפירוש להיתר דאין כח ביד חכמים להחמיר אלא במקום שאין בו לא איסור ולא היתר מפורש מן התורה משא\"כ במקום שיש היתר מפורש מן התורה וזהו בכלל מאמרם שמעתי שב\"ד היו מכין ועונשין שלא מן הדין ולא לעבור על ד\"ת אלא לעשות סייג לתורה דקשה פשיטא שאין כח בשום אדם לעבור על ד\"ת ובח\"מ סי' ב' כתבנו מזה ולפי הנחה שזכרתי אתי שפיר טפי דכאן נתכוין שאף להחמיר אין להם כח במקום שהם עוברים על ד\"ת. ע\"כ מוכיחים התוספות שפיר מדמצינו היתר בתורה ודאי חכמים לא אסרוהו כלל למכירה אלא ע\"כ דגם...",
@@ -879,13 +883,13 @@
         "audit_id": "aud-cit-chanukah-5677-08-s02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7973,
+          "composite_score": 0.8286,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6488,
-            "relevance": 0.8895,
-            "topic_alignment": 0.7461,
+            "lexical_fidelity": 0.7007,
+            "relevance": 0.9398,
+            "topic_alignment": 0.7865,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -893,13 +897,13 @@
             "chronological_plausibility": 0.92
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Turei_Zahav_on_Shulchan_Arukh,_Yoreh_De'ah_117.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Ashlei Ravrevei: Shulchan Aruch Yoreh Deah, Lemberg, 1888",
       "source_version_url": "https://www.sefaria.org/Turei_Zahav_on_Shulchan_Arukh,_Yoreh_De'ah_117.1",
       "quote_spans": [
         [
@@ -936,12 +940,12 @@
         "audit_id": "aud-cit-chanukah-5677-08-s02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7019,
+          "composite_score": 0.7004,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6817,
-            "relevance": 0.839,
+            "relevance": 0.8268,
             "topic_alignment": 0.7717,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -956,17 +960,19 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rosh_Hashanah_19a.4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rosh_Hashanah_19a.4",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
       "quote_spans": [
         [
           164,
           200
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-42044a4a",
+      "angle_label_he": "קושיה מתוספות במגילה ותירוצה מכוח נבואת ישעיהו וגזירות"
     },
     {
       "citation_id": "cit-chanukah-5677-08-s02-08",
@@ -995,7 +1001,7 @@
         "audit_id": "aud-cit-chanukah-5677-08-s02-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7579,
+          "composite_score": 0.7577,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1015,17 +1021,17 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bava_Metzia_96b.13",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bava_Metzia_96b.13",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
       "quote_spans": [
         [
           0,
           22
         ]
       ],
-      "angle_id": "ang-97dfd32d",
+      "angle_id": "ang-df310f08",
       "angle_label_he": "קושיה מתוספות במגילה ותירוצה מכוח נבואת ישעיהו וגזירות",
       "apparatus_tier": "makor"
     },
@@ -1056,12 +1062,12 @@
         "audit_id": "aud-cit-chanukah-5677-08-s02-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8336,
+          "composite_score": 0.8378,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7404,
-            "relevance": 0.7492,
+            "relevance": 0.7877,
             "topic_alignment": 0.8175,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1074,17 +1080,19 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Pesachim_19a.9",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pesachim_19a.9",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
       "quote_spans": [
         [
           168,
           215
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-d7a39f35",
+      "angle_label_he": "קושיה מתוספות במגילה ותירוצה מכוח נבואת ישעיהו וגזירות"
     },
     {
       "citation_id": "cit-chanukah-5677-08-s02-11",
@@ -1113,12 +1121,12 @@
         "audit_id": "aud-cit-chanukah-5677-08-s02-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9082,
+          "composite_score": 0.9086,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8591,
-            "relevance": 0.9059,
+            "relevance": 0.9101,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1131,10 +1139,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Chagigah_24a.3",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Chagigah_24a.3",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
       "quote_spans": [
         [
           15,
@@ -1165,7 +1173,7 @@
       "sefaria_ref": "Rashi on Isaiah 19:18:1",
       "sefaria_url": "https://www.sefaria.org/Rashi_on_Isaiah_19.18.1",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "CC0",
       "target_excerpt_he": "בַּיּוֹם הַהוּא יִהְיוּ חָמֵשׁ עָרִים וְגוֹ׳. שָׁנִינוּ בְּסֵדֶר עוֹלָם (סדר עולם רבה כג): אַחַר מַפַּלְתּוֹ שֶׁל סַנְחֵרִיב עָמַד חִזְקִיָּהוּ וּפָטַר אֶת הָאֻכְלוֹסִין שֶׁהֵבִיא עִמּוֹ מִמִּצְרַיִם וּמִכּוּשׁ בְּקוֹלָרִין לִפְנֵי יְרוּשָׁלַיִם, וְקִבְּלוּ עֲלֵיהֶם מַלְכוּת שָׁמַיִם, וְחָזְרוּ לִמְקוֹמָן, שֶׁנֶּאֱמַר: בַּיּוֹם הַהוּא יִהְיוּ חָמֵשׁ עָרִים וְגוֹ׳. וְהָלְכוּ וּבָנוּ מִזְבֵּחַ לַה׳ בְּאֶרֶץ מִצְרַיִם, וּמַקְרִיבִין עָלָיו קָרְבָּן לַשָּׁמַיִם, לְקַיֵּם מַה שֶּׁנֶּאֱמַר: בַּיּוֹם הַהוּא יִהְיֶה מִזְבֵּחַ לַה׳ בְּאֶרֶץ מִצְרָיִם. וְיֵשׁ מֵרַבּוֹתֵינוּ שֶׁדְּרָשׁוּהוּ בְּמַסֶּכֶת מְנָחוֹת (מנחות קט ב) עַל מִזְבַּח בֵּית חוֹנְיוֹ, בְּנוֹ שֶׁל שִׁמְעוֹן הַצַּדִּיק, שֶׁבָּרַח לוֹ לְמִצְרַיִם וְעָשָׂה שָׁם מִזְבֵּחַ:",
       "relationship_type": "lineage_root",
       "footnote_he": "רש״י מביא את פירוש סדר עולם מול דרשת חז״ל במנחות המייחסת את הפסוק להקמת מזבח בית חוניו.",
@@ -1180,9 +1188,9 @@
         },
         "blind_target_thesis_he": "רש\"י מפרש את נבואת ישעיהו על מזבח במצרים כמתייחסת למזבח בית חוניו ממנחות."
       },
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Isaiah_19.18.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Isaiah_19.18.1",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/",
       "shared_anchors": [
         "Menachot 109b",
         "Menachot 109b:16"

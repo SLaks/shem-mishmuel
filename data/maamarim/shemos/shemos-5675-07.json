@@ -1,0 +1,999 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "shemos-5675-07",
+  "volume_id": "shemos",
+  "section_id": "shemos",
+  "sequence_in_year": 7,
+  "year": {
+    "hebrew": "תרע\"ה",
+    "numeric": 5675,
+    "historical_era": "wwi_refugee_lodz",
+    "era_label_he": "שנות המלחמה והגלות ללודז׳ (תרע\"ה–תרע\"ח)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_shemos",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תרע\"ה"
+  },
+  "title": {
+    "header_he": "מחלוקת מיכאל וגבריאל במראה הסנה וסדר בריאת העולם",
+    "subtitle_he": "הגאולה הפנימית במידת הדין מול ההופעה בפועל במידת החסד",
+    "dibur_hamatchil_he": "במדרש וירא מלאך ה' בלבת אש מתוך הסנה ר' יוחנן"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Shemot 6:27",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot.6.27",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Shemot 6",
+    "maamar_index_in_chapter": 7,
+    "chapter_maamar_count": 8
+  },
+  "mavo": {
+    "summary_he": "המאמר מבאר את מחלוקת רבי יוחנן ורבי חנינא איזה מלאך נראה בסנה בהקבלה לבריאת העולם בחסד ובמחשבת הדין.",
+    "opening_anchor": {
+      "display_ref_he": "שמות רבה ב׳:ה׳",
+      "sefaria_ref": "Shemot Rabbah 2:5",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_2.5",
+      "focus_quote_he": "יוחנן אמר זה מיכאל"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "מה שורש המחלוקת אם המלאך בסנה היה מיכאל של חסד או גבריאל של דין?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          1
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "כמו שבבריאת העולם קדמה מחשבת הדין לפנימיות ואילו הביצוע בפועל היה בחסד, כך בסנה הירידה הפנימית הייתה בגבריאל והגאולה והתראת משה במיכאל.",
+      "intellectual_roots": [
+        "מדרש שמות רבה",
+        "תורת הקבלה"
+      ]
+    },
+    "avodah_takeaway_he": "להבחין בין עבודת המחשבה הפנימית התובעת דיוק ודין ובין ההנהגה בפועל המצריכה חסד ורחמים."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Shemot 6:27",
+      "discourse_role": "yesod",
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "source_raw": "במדרש וירא מלאך ה' בלבת אש מתוך הסנה ר' יוחנן אמר זה מיכאל ר' חנינא אמר זה גבריאל, נראה לפרש מחלוקתם, דהנה ידוע דמיכאל מימין מדת החסד גבריאל משמאל מדת גבורה, והנה כתיב עולם חסד יבנה, וידוע דיציאת מצרים הי' דוגמת בריאת עולם, וכל עשרה מאמרות שהי' בבריאת העולם הי' דוגמתם נגוף למצרים ורפוא לישראל, וע\"כ כמו שעולם חסד יבנה כן נמי יציאת מצרים הי' ע\"י מדת החסד שהרי ישראל הי' בלתי זכאין אז אדרבה היו במ\"ט שערי טומאה ר\"ל, וע\"כ אמר ר' יוחנן שתחילת התנוצצת הגאולה הי' באמצעות מלאך מיכאל מדת החסד, ור' חנינא אמר דכמו בבריאת עולם עלה במחשבה לברוא במדת הדין אלא שראה שאין עולם מתקיים הקדים למדת הרחמים ושתפה למדת הדין, וא\"כ ראשית התנוצצת הבריאה שהי' במה שעלה במחשבה כמו שאמרנו במק\"א שבדבר ה' \"שהוא בפועל\" שמים נעשה \"בפועל\" הוא חיצוניות העולם, כן במחשבתו יתב\"ש שהוא פנימית ביותר נברא פנימיות העולם, וא\"כ התחלת הבריאה היתה במדה\"ד, כן נמי ביציאת מצרים דמראה הסנה עדיין לא הי' התחלת הגאולה בפועל אלא בפנימיות לבד וכמו שאמרנו במק\"א שבמ\"ש וארד להצילו מיד מצרים בזה תיכף נעשה גאולה בפנימית ובהעלם, ע\"כ היתה נמי באמצעות גבריאל מדת הדין וגבורה, ואפשר דמר אמר חדא ומר אמר חדא ולא פליגי דהירידה לסנה הי' ע\"י גבריאל, אך ההתראה למשה הי' ע\"י מיכאל מקביל לסדר בריאת העולם:",
+      "source_nikud": "בַּמִּדְרָשׁ וַיֵּרָא מַלְאַךְ ה' בְּלַבַּת אֵשׁ מִתּוֹךְ הַסְּנֶה ר' יוֹחָנָן אָמַר זֶה מִיכָאֵל ר' חֲנִינָא אָמַר זֶה גַּבְרִיאֵל, נִרְאֶה לְפָרֵשׁ מַחְלוֹקְתָּם, דְּהִנֵּה יָדוּעַ דְּמִיכָאֵל מִיָּמִין מִדַּת הַחֶסֶד גַּבְרִיאֵל מִשְּׂמֹאל מִדַּת גְּבוּרָה, וְהִנֵּה כְּתִיב עוֹלָם חֶסֶד יִבָּנֶה, וְיָדוּעַ דִּיצִיאַת מִצְרַיִם הָיָ' דּוּגְמַת בְּרִיאַת עוֹלָם, וְכׇל עֲשָׂרָה מַאֲמָרוֹת שֶׁהָיָ' בִּבְרִיאַת הָעוֹלָם הָיָ' דּוּגְמָתָם נָגוּף לְמִצְרַיִם וְרָפוּא לְיִשְׂרָאֵל, וע\"כ כְּמוֹ שֶׁעוֹלָם חֶסֶד יִבָּנֶה כֵּן נַמִּי יְצִיאַת מִצְרַיִם הָיָ' ע\"י מִדַּת הַחֶסֶד שֶׁהֲרֵי יִשְׂרָאֵל הָיָ' בִּלְתִּי זַכָּאִין אָז אַדְּרַבָּה הָיוּ במ\"ט שַׁעֲרֵי טוּמְאָה ר\"ל, וע\"כ אָמַר ר' יוֹחָנָן שֶׁתְּחִילַּת הִתְנוֹצַצְתְּ הַגְּאוּלָּה הָיָ' בְּאֶמְצָעוּת מַלְאַךְ מִיכָאֵל מִדַּת הַחֶסֶד, ור' חֲנִינָא אָמַר דִּכְמוֹ בִּבְרִיאַת עוֹלָם עָלָה בְמַחֲשָׁבָה לִבְרוֹא בְּמִדַּת הַדִּין אֶלָּא שֶׁרָאָה שֶׁאֵין עוֹלָם מִתְקַיֵּים הִקְדִּים לְמִדַּת הָרַחֲמִים וְשִׁתְּפָהּ לְמִדַּת הַדִּין, וא\"כ רֵאשִׁית הִתְנוֹצַצְתְּ הַבְּרִיאָה שֶׁהָיָ' בְּמַה שֶׁעָלָה בְמַחֲשָׁבָה כְּמוֹ שֶׁאָמַרְנוּ במק\"א שֶׁבִּדְבַר ה' \"שֶׁהוּא בְּפוֹעַל\" שָׁמַיִם נַעֲשָׂה \"בְּפוֹעַל\" הוּא חִיצוֹנִיּוּת הָעוֹלָם, כֵּן בְּמַחְשַׁבְתּוֹ יתב\"ש שֶׁהוּא פְּנִימִית בְּיוֹתֵר נִבְרָא פְּנִימִיּוּת הָעוֹלָם, וא\"כ הַתְחָלַת הַבְּרִיאָה הָיְתָה במדה\"ד, כֵּן נַמִּי בִּיצִיאַת מִצְרַיִם דְּמַרְאֶה הַסְּנֶה עֲדַיִין לֹא הָיָ' הַתְחָלַת הַגְּאוּלָּה בְּפוֹעַל אֶלָּא בִּפְנִימִיּוּת לְבַד וּכְמוֹ שֶׁאָמַרְנוּ במק\"א שבמ\"ש וָאֵרֵד לְהַצִּילוֹ מִיַּד מִצְרַיִם בָּזֶה תֵּיכֶף נַעֲשָׂה גְּאוּלָּה בַּפְּנִימִית וּבְהֶעְלֵם, ע\"כ הָיְתָה נַמִּי בְּאֶמְצָעוּת גַּבְרִיאֵל מִדַּת הַדִּין וּגְבוּרָה, וְאֶפְשָׁר דְּמַר אָמַר חֲדָא וּמַר אָמַר חֲדָא וְלָא פְּלִיגִי דְּהַיְּרִידָה לַסְּנֶה הָיָ' ע\"י גַּבְרִיאֵל, אַךְ הַהַתְרָאָה לְמֹשֶׁה הָיָ' ע\"י מִיכָאֵל מַקְבִּיל לְסֵדֶר בְּרִיאַת הָעוֹלָם:",
+      "rashei_tevos": [
+        {
+          "char_start": 37,
+          "char_end": 39,
+          "abbr": "ר'",
+          "expanded_he": "רבי"
+        },
+        {
+          "char_start": 59,
+          "char_end": 61,
+          "abbr": "ר'",
+          "expanded_he": "רבי"
+        },
+        {
+          "char_start": 295,
+          "char_end": 299,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 342,
+          "char_end": 345,
+          "abbr": "ע\"י",
+          "expanded_he": "על ידי"
+        },
+        {
+          "char_start": 394,
+          "char_end": 398,
+          "abbr": "במ\"ט",
+          "expanded_he": "בארבעים ותשעה"
+        },
+        {
+          "char_start": 410,
+          "char_end": 413,
+          "abbr": "ר\"ל",
+          "expanded_he": "רחמנא ליצלן"
+        },
+        {
+          "char_start": 415,
+          "char_end": 419,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 424,
+          "char_end": 426,
+          "abbr": "ר'",
+          "expanded_he": "רבי"
+        },
+        {
+          "char_start": 488,
+          "char_end": 491,
+          "abbr": "ור'",
+          "expanded_he": "ורבי"
+        },
+        {
+          "char_start": 607,
+          "char_end": 611,
+          "abbr": "וא\"כ",
+          "expanded_he": "ואם כן"
+        },
+        {
+          "char_start": 665,
+          "char_end": 670,
+          "abbr": "במק\"א",
+          "expanded_he": "במקום אחר"
+        },
+        {
+          "char_start": 742,
+          "char_end": 747,
+          "abbr": "יתב\"ש",
+          "expanded_he": "יתברך שמו"
+        },
+        {
+          "char_start": 786,
+          "char_end": 790,
+          "abbr": "וא\"כ",
+          "expanded_he": "ואם כן"
+        },
+        {
+          "char_start": 809,
+          "char_end": 815,
+          "abbr": "במדה\"ד",
+          "expanded_he": "במדת הדין"
+        },
+        {
+          "char_start": 909,
+          "char_end": 914,
+          "abbr": "במק\"א",
+          "expanded_he": "במקום אחר"
+        },
+        {
+          "char_start": 915,
+          "char_end": 920,
+          "abbr": "שבמ\"ש",
+          "expanded_he": "שבמה שכתוב"
+        },
+        {
+          "char_start": 979,
+          "char_end": 982,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 1081,
+          "char_end": 1084,
+          "abbr": "ע\"י",
+          "expanded_he": "על ידי"
+        },
+        {
+          "char_start": 1112,
+          "char_end": 1115,
+          "abbr": "ע\"י",
+          "expanded_he": "על ידי"
+        }
+      ],
+      "step_he": "ביאור מחלוקת מיכאל וגבריאל בסנה כנגד סדר בריאת העולם",
+      "glosses_he": [
+        {
+          "char_start": 1030,
+          "char_end": 1063,
+          "phrase_he": "דמר אמר חדא ומר אמר חדא ולא פליגי",
+          "gloss_he": "ביטוי תלמודי שאחד מדבר בפרט אחד וחברו באחר ואינם חולקים"
+        }
+      ],
+      "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 157,
+            "step_he": "מחלוקת רבי יוחנן ורבי חנינא ושיוך המלאכים לחסד ולגבורה"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 158,
+            "raw_end": 487,
+            "step_he": "שיטת רבי יוחנן שתחילת הגאולה במיכאל כי עולם חסד יבנה"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 488,
+            "raw_end": 1023,
+            "step_he": "שיטת רבי חנינא שפנימיות ההתנוצצות בסנה הייתה בדין וגבורה"
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 1024,
+            "raw_end": 1145,
+            "step_he": "הכרעה ששניהם אמת בירידה לסנה מול ההתראה למשה"
+          }
+        ],
+        "punct_edits": [
+          {
+            "raw_pos": 6,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 36,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 40,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 58,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 156,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 168,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 181,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 304,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 318,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 486,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 1022,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "opening",
+          "summary_he": "מחלוקת רבי יוחנן ורבי חנינא ושיוך המלאכים לחסד ולגבורה",
+          "boundary_hash": "137788f3d1d2",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              31
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.3094,
+            "kushya": 0.3462,
+            "mashal": 0.0815,
+            "yesod": 0.1695,
+            "tirutz": 0.0609,
+            "avodah": 0.0325
+          },
+          "linked_parallel_ids": [
+            "par-pp-shemos-5675-07-s01-torah-or-terumah-80a-s",
+            "par-pp-shemos-5675-07-s01-kotzk-emet-veemunah-ne"
+          ],
+          "linked_citation_ids": [
+            "cit-iv-shemos-5675-07-s01-01",
+            "cit-shemos-5675-07-01"
+          ]
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "שיטת רבי יוחנן שתחילת הגאולה במיכאל כי עולם חסד יבנה",
+          "boundary_hash": "b096aa057153",
+          "phrase_span": {
+            "word_range": [
+              31,
+              43
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              31,
+              93
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0058,
+            "kushya": 0.3734,
+            "mashal": 0.1115,
+            "yesod": 0.432,
+            "tirutz": 0.0578,
+            "avodah": 0.0194
+          },
+          "linked_citation_ids": [
+            "cit-mem-shemos-5675-07-s01-01"
+          ]
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "yesod",
+          "summary_he": "שיטת רבי חנינא שפנימיות ההתנוצצות בסנה הייתה בדין וגבורה",
+          "boundary_hash": "3d4882b18375",
+          "phrase_span": {
+            "word_range": [
+              93,
+              111
+            ],
+            "checksum_3cons": "ורח"
+          },
+          "extent_span": {
+            "word_range": [
+              93,
+              187
+            ],
+            "checksum_3cons": "ורח"
+          },
+          "role_marginals": {
+            "opening": 0.0013,
+            "kushya": 0.0268,
+            "mashal": 0.0601,
+            "yesod": 0.4527,
+            "tirutz": 0.443,
+            "avodah": 0.016
+          },
+          "resolves_step_id": "p1-m2",
+          "linked_citation_ids": [
+            "cit-mem-shemos-5675-07-s01-02"
+          ]
+        },
+        {
+          "step_id": "p1-m4",
+          "seg_index": 1,
+          "move_index": 4,
+          "sub_label_he": "א.4",
+          "stage": "tirutz",
+          "summary_he": "הכרעה ששניהם אמת בירידה לסנה מול ההתראה למשה",
+          "boundary_hash": "00d9d5a9cb1b",
+          "phrase_span": {
+            "word_range": [
+              187,
+              201
+            ],
+            "checksum_3cons": "ואפ"
+          },
+          "extent_span": {
+            "word_range": [
+              187,
+              211
+            ],
+            "checksum_3cons": "ואפ"
+          },
+          "role_marginals": {
+            "opening": 0.0039,
+            "kushya": 0.0346,
+            "mashal": 0.0326,
+            "yesod": 0.1057,
+            "tirutz": 0.6614,
+            "avodah": 0.1618
+          },
+          "resolves_step_id": "p1-m2"
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-shemos-5675-07-s01-mus-1",
+          "kind": "kiyzua_axiom",
+          "anchor_he": "ידוע (גאולה)",
+          "explanation_he": "יציאה ממיצר, שעבוד והסתר אל חירות רוחנית וגילוי אמת — הן ברמה האישית בכל יום והן ברמה הלאומית-היסטורית.",
+          "root_ref": "Psalms 69:19",
+          "root_display_he": "תהלים סט, יט",
+          "musag_id": "geulah"
+        }
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-iv-shemos-5675-07-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 6,
+        "char_end": 18,
+        "exact_text": "וירא מלאך ה'"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שופטים י״ג:ג׳",
+      "sefaria_ref": "Judges 13:3",
+      "sefaria_url": "https://www.sefaria.org/Judges_13.3",
+      "canonical_excerpt_he": "וַיֵּרָ֥א מַלְאַךְ־יְהֹוָ֖ה אֶל־הָאִשָּׁ֑ה וַיֹּ֣אמֶר אֵלֶ֗יהָ הִנֵּה־נָ֤א אַתְּ־עֲקָרָה֙ וְלֹ֣א יָלַ֔דְתְּ וְהָרִ֖ית וְיָלַ֥דְתְּ בֵּֽן׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.94,
+        "audit_id": "aud-cit-iv-shemos-5675-07-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          0,
+          27
+        ]
+      ],
+      "apparatus_tier": "makor",
+      "cited_via": [
+        {
+          "citation_id": "cit-ob-shemos-5675-07-s01-01",
+          "sefaria_ref": "Devarim Rabbah 2:8",
+          "display_he": "דברים רבה ב׳:ח׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-a9a8e29d",
+      "angle_label_he": "ביאור מחלוקת מיכאל וגבריאל בסנה כנגד סדר בריאת העולם"
+    },
+    {
+      "citation_id": "cit-ob-shemos-5675-07-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 6,
+        "char_end": 36,
+        "exact_text": "וירא מלאך ה' בלבת אש מתוך הסנה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "דברים רבה ב׳:ח׳",
+      "sefaria_ref": "Devarim Rabbah 2:8",
+      "canonical_excerpt_he": "...הִתְחַלְתָּ לָבוֹא אֶצְלִי, מִנַּיִן, שֶׁנֶּאֱמַר (שמות ג, ב): וַיֵּרָא מַלְאַךְ ה' אֵלָיו בְּלַבַּת אֵשׁ מִתּוֹךְ הַסְּנֶה, אָמַר לוֹ מִשֶּׁגִּדַּלְתָּ אוֹתִי אַתָּה מוֹרִידֵנִי מִגְדֻלָּתִי, אָמַר לוֹ הַקָּדוֹשׁ בָּרוּךְ הוּא וַהֲרֵי נִשְׁבַּעְתִּי, אָמַר לְפָנָיו רִבּוֹנוֹ שֶׁל עוֹלָם אַתָּה הַחִלֹּותָ, כְּשֶׁבִּקַּשְׁתָּ לֹא חִלַּלְתָּ הַשְּׁבוּעָה, לֹא נִשְׁבַּעְתָּ שֶׁאַתָּה מְכַלֶּה אֶת בָּנֶיךָ בָּעֵגֶל וְחָזַרְתָּ בְּךָ, שֶׁנֶּאֱמַר (שמות לב, יד): וַיִּנָּחֶם ה'....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-ob-shemos-5675-07-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7577,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.45,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
+        }
+      },
+      "sefaria_url": "https://www.sefaria.org/Devarim_Rabbah_2.8",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01637.html",
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-shemos-5675-07-s01-01",
+          "sefaria_ref": "Judges 13:3",
+          "display_he": "שופטים י״ג:ג׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          66,
+          126
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-shemos-5675-07-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 40,
+        "char_end": 58,
+        "exact_text": "יוחנן אמר זה מיכאל"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "שמות רבה ב׳:ה׳",
+      "sefaria_ref": "Shemot Rabbah 2:5",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_2.5",
+      "canonical_excerpt_he": "...כִּבְיָכוֹל אֲנִי שֻׁתָּף בְּצַעֲרָן. וַיֵּרָא מַלְאַךְ ה', רַבִּי יוֹחָנָן אָמַר זֶה מִיכָאֵל. רַבִּי חֲנִינָא אָמַר זֶה גַּבְרִיאֵל. רַבִּי יוֹסֵי הָאָרֹךְ בְּכָל מָקוֹם שֶׁהָיוּ רוֹאִין אוֹתוֹ הָיוּ אוֹמְרִים שָׁם רַבֵּנוּ הַקָּדוֹשׁ, כָּךְ כָּל מָקוֹם שֶׁמִּיכָאֵל נִרְאֶה שָׁם הוּא כְּבוֹד הַשְּׁכִינָה. אֵלָיו, מַהוּ אֵלָיו, מְלַמֵּד שֶׁהָיוּ אֲנָשִׁים עִמּוֹ וְלֹא רָאוּ אֶלָּא משֶׁה בִּלְבָד. כְּשֵׁם שֶׁכָּתוּב בְּדָנִיֵּאל (דניאל י, ז): וְרָאִיתִי אֲנִי דָנִיֵּאל לְבַדִּי אֶת הַמַּרְאָה....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-shemos-5675-07-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9543,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 1.0,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          70,
+          97
+        ]
+      ],
+      "apparatus_tier": "makor",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "angle_id": "ang-2ac97316",
+      "angle_label_he": "ביאור מחלוקת מיכאל וגבריאל בסנה כנגד סדר בריאת העולם"
+    },
+    {
+      "citation_id": "cit-mem-shemos-5675-07-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 168,
+        "char_end": 181,
+        "exact_text": "עולם חסד יבנה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים פ״ט:ג׳",
+      "sefaria_ref": "Psalms 89:3",
+      "sefaria_url": "https://www.sefaria.org/Psalms_89.3",
+      "canonical_excerpt_he": "כִּֽי־אָמַ֗רְתִּי ע֭וֹלָם חֶ֣סֶד יִבָּנֶ֑ה שָׁמַ֓יִם ׀ תָּכִ֖ן אֱמוּנָתְךָ֣ בָהֶֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-shemos-5675-07-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9304,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 304,
+          "char_end": 318,
+          "exact_text": "שעולם חסד יבנה"
+        }
+      ],
+      "apparatus_tier": "makor",
+      "angle_id": "ang-73682616",
+      "angle_label_he": "ביאור מחלוקת מיכאל וגבריאל בסנה כנגד סדר בריאת העולם"
+    },
+    {
+      "citation_id": "cit-mem-shemos-5675-07-s01-02",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 514,
+        "char_end": 605,
+        "exact_text": "עולם עלה במחשבה לברוא במדת הדין אלא שראה שאין עולם מתקיים הקדים למדת הרחמים ושתפה למדת הדין"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י על בראשית א׳:א׳:ג׳",
+      "sefaria_ref": "Rashi on Genesis 1:1:3",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_1.1.3",
+      "canonical_excerpt_he": "ברא אלהים וְלֹא נֶאֱמַר בָּרָא ה', שֶׁבַּתְּחִלָּה עָלָה בְמַחֲשָׁבָה לִבְרֹאתוֹ בְּמִדַּת הַדִּין, רָאָה שֶׁאֵין הָעוֹלָם מִתְקַיֵּם, הִקְדִּים מִדַּת רַחֲמִים וְשִׁתְּפָהּ לְמִהַ\"דִּ, וְהַיְינוּ דִּכְתִיב בְּיוֹם עֲשׂוֹת ה' אֱלֹהִים אֶרֶץ וְשָׁמָיִם:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-shemos-5675-07-s01-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8513,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.72,
+            "relevance": 1.0,
+            "topic_alignment": 0.8016,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_1.1.3",
+      "quote_spans": [
+        [
+          51,
+          173
+        ]
+      ],
+      "apparatus_tier": "makor",
+      "angle_id": "ang-9b0048b0",
+      "angle_label_he": "יישוב טענת משה לאור ציווי ביזת מצרים בדין"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-pp-shemos-5675-07-s01-torah-or-terumah-80a-s",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "במדרש וירא מלאך ה' בלבת",
+      "target_work": {
+        "sefer_he": "תורה אור",
+        "author_he": "רבי שניאור זלמן מלאדי (בעל התניא)",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית",
+        "reliability": "primary",
+        "court_id": "chabad"
+      },
+      "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
+      "sefaria_ref": "Torah Or, Terumah 80a",
+      "sefaria_url": "https://www.sefaria.org/Torah_Or",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Torah_Or",
+      "target_excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל אחר כך החפץ לרשותו.",
+      "relationship_type": "halachic_bridge",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "beshtian_chabad_general",
+      "scope": "segment",
+      "footnote_he": "בעל התניא בתורה אור מבאר את עליית בירורי ששת ימי המעשה לקדושת השבת על פי משל הלכתי מדיני קניין כסף: ירידת הכוחות לברר ניצוצות בחול היא נתינת הדמים שעל ידה נשלם הקניין בשבת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-shemos-5675-07-s01-torah-or-terumah-80a-s",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
+      },
+      "guiding_question_he": "כיצד משמש משל קניין הכסף בתורה אור לביאור היחס בין עבודת הבירורים בימי המעשה לבין עליית השבת?",
+      "one_line_note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Torah_Or"
+    },
+    {
+      "parallel_id": "par-pp-shemos-5675-07-s01-kotzk-emet-veemunah-ne",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "במדרש וירא מלאך ה' בלבת אש מתוך",
+      "target_work": {
+        "sefer_he": "אמת ואמונה",
+        "author_he": "רבי מנחם מנדל מקוצק",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק–גור–פשיסחא",
+        "reliability": "oral_tradition",
+        "court_id": "kotzk"
+      },
+      "display_ref_he": "אמת ואמונה",
+      "sefaria_ref": "Otzaria:אמת ואמונה#125",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "אמר הרבי מקוצק: הקדוש ברוך הוא מבקש מן האדם נקודת אמת פנימית אחת שאינה משועבדת להרגל ולמנהג מלומדה, ואפילו ניצוץ אמת אחד דוחה חושך רב.",
+      "relationship_type": "dialectical_contrast",
+      "rhetorical_stance": "shared_kushya_divergent_terutz",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "שורש קוצקאי המשותף לקושיא על מצוות אנשים מלומדה: בקוצק הדגש הוא על ביקורת חריפה נגד החיצוניות, ואילו השם משמואל מפתח מכאן דרך עבודה הדרגתית שבה הנקודה הפנימית מחיה ומקדשת גם את הלבושים החיצוניים.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-shemos-5675-07-s01-kotzk-emet-veemunah-ne",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "תביעת נקודת האמת של הרבי מקוצק מול בניין העבודה ההדרגתי בשם משמואל."
+      },
+      "source_url": "https://github.com/Sivan22/otzaria-library",
+      "guiding_question_he": "כיצד ממתן ובונה השם משמואל את תביעת האמת החריפה של קוצק לכדי בניין עבודה המעלה גם את החיצוניות?",
+      "one_line_note_he": "תביעת נקודת האמת של הרבי מקוצק מול בניין העבודה ההדרגתי בשם משמואל.",
+      "shared_kushya_he": "כיצד ניצלים מעבודה חיצונית של מצוות אנשים מלומדה בשעת הסתר וקטנות?",
+      "divergent_terutz_he": "בקוצק שוללים כל תנועה חיצונית בלא התלהטות אמת, ואילו בסוכטשוב הנקודה הפנימית פועלת מתוך המעשה ההלכתי ומזככת אותו.",
+      "also_in_anthology": [
+        "אהל תורה קוצק",
+        "שיח שרפי קודש קוצק"
+      ],
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "source_version_url": "https://github.com/Sivan22/otzaria-library"
+    },
+    {
+      "parallel_id": "par-shemos-5675-07-03",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "זה מיכאל וזה גבריאל",
+      "target_work": {
+        "sefer_he": "גבורות ה'",
+        "author_he": "מהר\"ל מפראג",
+        "intellectual_stream": "maharal",
+        "stream_label_he": "תורת המהר\"ל מפראג",
+        "reliability": "primary"
+      },
+      "display_ref_he": "גבורות ה' כ״ג:ז׳",
+      "sefaria_ref": "Gevurot Hashem 23:7",
+      "sefaria_url": "https://www.sefaria.org/Gevurot_Hashem_23.7",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "\"וירא מלאך ה'\" (שמות ג, ב), רבי יוחנן אמר, זה מיכאל. ורבי חנינא אמר, זה גבריאל (שמו\"ר ב, ה). טעם מחלוקת החכמים, כי מפני שאמר אחר כך (שמות ג, ד) \"וירא ה' כי סר לראות\", שמזה מוכיח שהיתה שם השכינה, ולפיכך יש לומר שהיה זה מיכאל, כי הוא הראשון לשכינה, כמו שאמרו במסכת ברכות (ד:) גדול מה שנאמר במיכאל ממה שנאמר בגבריאל; דאילו במיכאל נאמר (ישעיה ו, ו) \"ויעף אלי אחד מן השרפים\", ואילו בגבריאל נאמר (דניאל ט, כא) \"והאיש גבריאל וגו' מועף ביעף\". רמזו בזה כי מיכאל גדול מגבריאל, שהוא עושה שליחותו באחת, ואילו גבריאל בשתים. ולפיכך סובר, שכאן כיון שהיתה השכינה שם, בודאי מיכאל, שהוא המלאך היותר גדול, היה שם*.",
+      "relationship_type": "complementary_angle",
+      "footnote_he": "המהר״ל בגבורות ה׳ דן באותה מחלוקת במדרש על המלאך שבסנה, ומסביר שהסוברים מיכאל נשענים על גילוי השכינה שם שכן מיכאל קרוב לה ועושה שליחותו באחת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-shemos-5675-07-03",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "המהר\"ל מבאר שרבי יוחנן סבר שהיה זה מיכאל מפני שהשכינה שרתה שם והוא המלאך הגדול הקרוב לה."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Gevurot Hashem, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2015-2020",
+      "source_version_url": "https://www.sefaria.org/Gevurot_Hashem_23.7",
+      "shared_anchors": [
+        "Shemot Rabbah 2:5"
+      ],
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "maharal_shelah_ramchal",
+      "one_line_note_he": "המהר״ל בגבורות ה׳ דן באותה מחלוקת במדרש על המלאך שבסנה, ומסביר שהסוברים מיכאל נשענים על גילוי השכינה שם שכן מיכאל קרוב לה ועושה שליחותו באחת."
+    },
+    {
+      "parallel_id": "par-shemos-5675-07-04",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "עלה במחשבה במדת הדין",
+      "target_work": {
+        "sefer_he": "שפת אמת",
+        "author_he": "רבי יהודה אריה ליב אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק, פשיסחא וגור",
+        "court_id": "gur",
+        "reliability": "primary"
+      },
+      "display_ref_he": "שפת אמת, בראשית, בראשית תרל\"ז",
+      "sefaria_ref": "Sefat Emet, Genesis, Bereshit 6:3",
+      "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Bereshit_6.3",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "ברש\"י עלה במחשבה לבראות במה\"ד וראה שאין העולם מתקיים שיתף מדת הרחמים. וח\"ו שיהי' חזרה באחרונה. רק שבוודאי כך צריך להיות גם למטה כי רצון האדם ומחשבתו צריך להיות לעשות ולקיים הכל ממש כדין וכרצון הבורא. ואם כי אינו יכול לגמור במעשה הכל כראוי. אח\"כ שיתף מדה\"ר. אבל הרצון צריך להיות כדין. ונודע כי מחשבת האדם נוגע בשורש המחשבה ומעשיו בשורש המעשה. ולכן עלה במחשבה במדה\"ד שהרצון יהי' בדין כנ\"ל. ואמת כי המעשה אינו נגמר רק בעזר הבורא כמ\"ש לאל גומר עלי וזה הוא ברחמים כי במדה\"ד צריך האדם לעשות כל המוטל עליו בעצמו. רק אם הרצון כראוי אז מסייעין אותו משמים וזה שיתף עמו מדה\"ר:",
+      "relationship_type": "lineage_root",
+      "footnote_he": "שפת אמת בראשית תרל״ז מבאר ששיתוף מדת הרחמים אינו חזרה חלילה, אלא רצון האדם ושורש המחשבה חייבים להיות בדין ורק גמר המעשה נעזר ברחמים.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-shemos-5675-07-04",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "מחשבת ורצון האדם צריכים להיות בשורש הדין, ואילו גמר המעשה נעשה רק בשיתוף רחמים וסיוע משמים."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Bereshit_6.3",
+      "shared_anchors": [
+        "Rashi on Genesis 1:1:3"
+      ],
+      "scope": "segment",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "guiding_question_he": "כיצד מבחין שפת אמת בראשית תרל״ז בין שורש המחשבה בדין לבין גמר המעשה ברחמים?"
+    }
+  ],
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-shemos-5675-07-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "במדרש וירא מלאך ה' בלבת",
+      "title_he": "ביאור מחלוקת מיכאל וגבריאל בסנה כנגד סדר בריאת העולם",
+      "synthesis_he": "גבורות ה' כ״ג:ז׳: המהר״ל בגבורות ה׳ דן באותה מחלוקת במדרש על המלאך שבסנה, ומסביר שהסוברים מיכאל נשענים על גילוי · תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א: משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת. · אמת ואמונה: תביעת נקודת האמת של הרבי מקוצק מול בניין העבודה ההדרגתי בשם משמואל. · שפת אמת, בראשית, בראשית תרל\"ז: שפת אמת בראשית תרל״ז מבאר ששיתוף מדת הרחמים אינו חזרה חלילה, אלא רצון האדם ושורש המחשבה חייבים",
+      "steps": [
+        {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "גבורות ה' כ״ג:ז׳",
+          "sefaria_ref": "Gevurot Hashem 23:7",
+          "source_url": "https://www.sefaria.org/Gevurot_Hashem_23.7",
+          "excerpt_he": "\"וירא מלאך ה'\" (שמות ג, ב), רבי יוחנן אמר, זה מיכאל. ורבי חנינא אמר, זה גבריאל (שמו\"ר ב, ה). טעם מחלוקת החכמים, כי מפני שאמר אחר כך (שמות ג, ד) \"וירא ה' כי",
+          "note_he": "המהר״ל בגבורות ה׳ דן באותה מחלוקת במדרש על המלאך שבסנה, ומסביר שהסוברים מיכאל נשענים על גילוי השכינה שם שכן מיכאל קרוב לה ועושה שליחותו באחת."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
+          "sefaria_ref": "Torah Or, Terumah 80a",
+          "source_url": "https://www.sefaria.org/Torah_Or",
+          "excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל",
+          "note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "shared_kushya_divergent_terutz",
+          "display_ref_he": "אמת ואמונה",
+          "sefaria_ref": "Otzaria:אמת ואמונה#125",
+          "source_url": "https://github.com/Sivan22/otzaria-library",
+          "excerpt_he": "אמר הרבי מקוצק: הקדוש ברוך הוא מבקש מן האדם נקודת אמת פנימית אחת שאינה משועבדת להרגל ולמנהג מלומדה, ואפילו ניצוץ אמת אחד דוחה חושך רב.",
+          "note_he": "תביעת נקודת האמת של הרבי מקוצק מול בניין העבודה ההדרגתי בשם משמואל."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "שפת אמת, בראשית, בראשית תרל\"ז",
+          "sefaria_ref": "Sefat Emet, Genesis, Bereshit 6:3",
+          "source_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Bereshit_6.3",
+          "excerpt_he": "ברש\"י עלה במחשבה לבראות במה\"ד וראה שאין העולם מתקיים שיתף מדת הרחמים. וח\"ו שיהי' חזרה באחרונה. רק שבוודאי כך צריך להיות גם למטה כי רצון האדם ומחשבתו צריך",
+          "note_he": "שפת אמת בראשית תרל״ז מבאר ששיתוף מדת הרחמים אינו חזרה חלילה, אלא רצון האדם ושורש המחשבה חייבים להיות בדין ורק גמר המעשה נעזר ברחמים."
+        }
+      ]
+    }
+  ],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-shemos-5675-07-s01-076",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 654,
+        "char_end": 670,
+        "exact_text": "כמו שאמרנו במק\"א"
+      },
+      "cue_kind": "generic_self",
+      "target_unit_ref": "Shem MiShmuel, Rosh Hashanah 5:1-5",
+      "display_ref_he": "שם משמואל, ראש השנה תרע\"ב",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Rosh_Hashanah_5.1-5",
+      "target_excerpt_he": "שנת תרע\"ב בגמ' כריתות (וא\"ו.) השתא דאמרי, סימנא מילתא יהא רגיל אינש למיכל בריש שתא וכו', נראה דהנה בב\"ר פי\"א איפלגי ב\"ש וב\"ה, בש\"א מחשבה בלילה ומעשה ביום ובה\"א מחשבה ומעשה ביום, ובודאי אלו ואלו דברי אלקים חיים, והיינו דהנה כתיב בדבר ה' שמים נעשו, ובודאי כמו שבדיבור ה' נעשו השמים בפועל, כן במחשבתו יתברך נבראה פנימית הבריאה, וז\"ל זוה\"ק ח\"ב (כ'.) כל העולמות עלו במחשבה אחת ובמחשבה זו נבראו כולם. ובודאי כוונתו על פנימיתם דחיצוניתם בדיבור נבראו, וידוע שיש פנימית לפנימית ופנימית זו היא חיצונית לפנימית שהיא עוד פנימית ממנה, וע\"כ ב\"ש שהם מעולם המחשבה כמו שאמר כ\"ק אבי אדומו\"ר זצלה\"ה שע\"כ ס\"ל הקדש טעות הוי הקדש, אין רחוק שמה שב\"ה קורא מחשבה, ב\"ש קורא מע",
+      "resolution_method": "blind_verified",
+      "confidence": 0.85
+    }
+  ]
+}

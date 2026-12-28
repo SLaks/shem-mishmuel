@@ -189,12 +189,22 @@
             "text": "."
           },
           {
-            "raw_pos": 593,
+            "raw_pos": 587,
             "replace_len": 0,
             "text": "”"
           },
           {
+            "raw_pos": 593,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
             "raw_pos": 611,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 639,
             "replace_len": 0,
             "text": "“"
           },
@@ -303,6 +313,7 @@
           },
           "resolves_step_id": "p1-m1",
           "linked_citation_ids": [
+            "cit-ob-miketz-5674-05-s01-01",
             "cit-cue-miketz-5674-05-s01-129",
             "cit-mem-miketz-5674-05-s01-03",
             "cit-mem-miketz-5674-05-s01-01",
@@ -358,10 +369,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_42.17-18",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_42.17-18",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "extra_anchors": [
         {
           "char_start": 139,
@@ -397,7 +408,7 @@
           ]
         }
       ],
-      "angle_id": "ang-d00114cd",
+      "angle_id": "ang-7518a3fd",
       "angle_label_he": "השמטת הא הידיעה נועדה להעלים מיעקב את צער השבטים בידי יוסף",
       "apparatus_tier": "makor"
     },
@@ -430,13 +441,13 @@
         "audit_id": "aud-cit-miketz-5674-05-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7735,
+          "composite_score": 0.8829,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6433,
-            "relevance": 0.6435,
-            "topic_alignment": 0.7418,
+            "lexical_fidelity": 0.7625,
+            "relevance": 1.0,
+            "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -444,7 +455,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -459,6 +470,74 @@
       ],
       "apparatus_tier": "makor",
       "ellipsis_tail_he": "ונתחרטנו מעונותינו וזהו דרך הלצה. כי פירוש ויעשו כן שהסכימו לעשות דברו. לפי שהיו דבריו על נכון. אבל כשאמר שלחו מכם"
+    },
+    {
+      "citation_id": "cit-ob-miketz-5674-05-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 587,
+        "char_end": 639,
+        "exact_text": "יחינו מיומים ביום השלישי יקימנו ונחי' לפניו זה שלישי"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה נ״ו:א׳",
+      "sefaria_ref": "Bereshit Rabbah 56:1",
+      "canonical_excerpt_he": "...וַיִּשָּׂא אַבְרָהָם אֶת עֵינָיו (בראשית כב, ד), כְּתִיב (הושע ו, ב): יְחַיֵּנוּ מִיֹּמָיִם בַּיּוֹם הַשְּׁלִישִׁי יְקִמֵנוּ וְנִחְיֶה לְפָנָיו, בַּיּוֹם הַשְּׁלִישִׁי שֶׁל שְׁבָטִים, כְּתִיב (בראשית מב, יח): וַיֹּאמֶר אֲלֵהֶם יוֹסֵף בַּיּוֹם הַשְּׁלִישִׁי, בַּיּוֹם הַשְּׁלִישִׁי שֶׁל מְרַגְלִים, שֶׁנֶּאֱמַר (יהושע ב, טז): וְנַחְבֵּתֶם שָׁמָּה שְׁלשֶׁת יָמִים, בַּיּוֹם הַשְּׁלִישִׁי שֶׁל מַתַּן תּוֹרָה, שֶׁנֶּאֱמַר (שמות יט, טז): וַיְהִי בַיּוֹם הַשְּׁלִישִׁי, בַּיּוֹם הַשְּׁלִישִׁי שֶׁל יוֹנָה, דִּכְתִיב (יונה ב, א):...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.96,
+        "audit_id": "aud-cit-ob-miketz-5674-05-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.853,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7687,
+            "relevance": 0.797,
+            "topic_alignment": 0.8396,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_56.1",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-miketz-5674-05-s01-129",
+          "sefaria_ref": "Yalkut Shimoni on Torah 99:1",
+          "display_he": "ילקוט שמעוני על התורה צ״ט:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          73,
+          170
+        ]
+      ],
+      "apparatus_tier": "makor",
+      "angle_id": "ang-40bd431d",
+      "angle_label_he": "מירוק השבטים בשלשת ימי המשמר והארת שבת וחנוכה הפותחת עינים"
     },
     {
       "citation_id": "cit-cue-miketz-5674-05-s01-129",
@@ -489,13 +568,13 @@
         "audit_id": "aud-cit-cue-miketz-5674-05-s01-129",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7725,
+          "composite_score": 0.7826,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6043,
-            "relevance": 0.7872,
-            "topic_alignment": 0.7494,
+            "relevance": 0.9,
+            "topic_alignment": 0.7114,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -506,17 +585,28 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_99.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_99.1",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Torat Emet",
+      "source_version_url": "https://www.toratemetfreeware.com/online/f_05109.html",
       "quote_spans": [
         [
           66,
           182
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "chain_children": [
+        {
+          "citation_id": "cit-ob-miketz-5674-05-s01-01",
+          "sefaria_ref": "Bereshit Rabbah 56:1",
+          "display_he": "בראשית רבה נ״ו:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-1058a2b0",
+      "angle_label_he": "מירוק השבטים בשלשת ימי המשמר והארת שבת וחנוכה הפותחת עינים"
     },
     {
       "citation_id": "cit-mem-miketz-5674-05-s01-03",
@@ -546,7 +636,7 @@
         "audit_id": "aud-cit-mem-miketz-5674-05-s01-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -563,12 +653,12 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_119.105",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_119.105",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "apparatus_tier": "makor",
-      "angle_id": "ang-3e81a52e",
+      "angle_id": "ang-d9b594e6",
       "angle_label_he": "ביאור שתי בחינות יצר הרע כשור וכחמור והכנעתם בתורה ובחסד"
     },
     {
@@ -599,7 +689,7 @@
         "audit_id": "aud-cit-mem-miketz-5674-05-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -616,11 +706,11 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Proverbs_6.23",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Proverbs_6.23",
-      "angle_id": "ang-99b44fd2",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-a839b325",
       "angle_label_he": "התאמת נרות הלל והודאה לתיקון הנשמה הרוח והנפש בישראל",
       "apparatus_tier": "makor"
     },
@@ -653,12 +743,12 @@
         "audit_id": "aud-cit-mem-miketz-5674-05-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7583,
+          "composite_score": 0.7551,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.6816,
+            "relevance": 0.6529,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -670,10 +760,10 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "quote_spans": [
         [
           52,
@@ -681,7 +771,8 @@
         ]
       ],
       "angle_id": "ang-14bc0bc3",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_label_he": "ייחוד גאולת יוון בהקמת הטוב תחילה וכוח חנוכה לדורות"
     }
   ],
   "parallels": [
@@ -792,12 +883,12 @@
         "reliability": "primary",
         "court_id": "lublin_kozhnitz"
       },
-      "display_ref_he": "פרי צדיק, בראשית, ויגש אות י״ג",
+      "display_ref_he": "פרי צדיק, בראשית, ויגש י״ג:א׳",
       "sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
       "sefaria_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
       "target_excerpt_he": "וירא יוסף את אחיו ויכירם ויתנכר אליהם, יש לומר שמפני שעלה על דעתו פן יכירוהו אחיו שהיו קדושי עליון על ידי הזיו מאור פניו שלו, ועל זה התגבר שהטמין והסתיר את המאור פנים שלו בקרבו שלא יכירוהו.",
       "relationship_type": "parallel_synthesis",
       "rhetorical_stance": "complementary_elaboration",
@@ -819,7 +910,9 @@
       "one_line_note_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
       "blueprint_step_ids": [
         "p1-m1"
-      ]
+      ],
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1"
     }
   ],
   "theme_memberships": [],
@@ -830,7 +923,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "ויאסוף אותם אל משמר שלשת",
       "title_he": "מירוק השבטים בשלשת ימי המשמר והארת שבת וחנוכה הפותחת עינים לתשובה",
-      "synthesis_he": "מדרשי מגילת אסתר: במדרשי אסתר מקביל בין שלשת ימי המשמר של השבטים ליונה ולאסתר שביום השלישי באה החיות · שפתי כהן על התורה, בראשית מ״ב:י״ז:א׳: השפתי כהן מביא מהזוהר ששלשת ימי המשמר היו מידה כנגד שלשת ימי הכאב בשכם למירוק מעשיהם · פרי צדיק, בראשית, ויגש אות י״ג: הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
+      "synthesis_he": "מדרשי מגילת אסתר: במדרשי אסתר מקביל בין שלשת ימי המשמר של השבטים ליונה ולאסתר שביום השלישי באה החיות · שפתי כהן על התורה, בראשית מ״ב:י״ז:א׳: השפתי כהן מביא מהזוהר ששלשת ימי המשמר היו מידה כנגד שלשת ימי הכאב בשכם למירוק מעשיהם · פרי צדיק, בראשית, ויגש י״ג:א׳: הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",
@@ -853,7 +946,7 @@
         {
           "stratum": "polish_pshischa_kotzk_sochatchov",
           "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "פרי צדיק, בראשית, ויגש אות י״ג",
+          "display_ref_he": "פרי צדיק, בראשית, ויגש י״ג:א׳",
           "sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
           "source_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
           "excerpt_he": "וירא יוסף את אחיו ויכירם ויתנכר אליהם, יש לומר שמפני שעלה על דעתו פן יכירוהו אחיו שהיו קדושי עליון על ידי הזיו מאור פניו שלו, ועל זה התגבר שהטמין והסתיר את",

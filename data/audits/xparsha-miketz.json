@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "audits": [
+    {
+      "audit_id": "aud-par-xparsha-miketz-5680-02-s01",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-xparsha-miketz-5680-02-s01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, miketz-5680-02:1",
+        "candidate_sefaria_ref": "Shem MiShmuel, Vayechi 7:20",
+        "input_payload_sha256": "2f30b192416940e620021f1dcd55727f243c3fde22d19fd9a270ee4b5b767007"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.55
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_cross_parsha_stem",
+        "independent_source_claim_he": "קיבוץ הגלויות תלוי בהשלמת בחינת הצוואר והמקדש המשמשים ממוצע המחבר בין העולם העליון לעולם התחתון",
+        "independent_target_claim_he": "הנגדת יעקב המקובץ והדבוק בשורשו אל מדת עשו המפוזר והמפורד",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Cross-parsha intra-corpus conceptual parallel."
+      },
+      "verdict": "accepted"
+    }
+  ]
+}

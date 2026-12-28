@@ -587,7 +587,7 @@
         "audit_id": "aud-cit-iv-vayigash-5673-03-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -604,10 +604,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_45.14",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_45.14",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-cue-vayigash-5673-03-s01-397",
@@ -617,8 +617,8 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-c0496d4f",
-      "angle_label_he": "מידת בנימין האמצעית כצוואר המקשר בין ראש יוסף לגוף של אחיו",
+      "angle_id": "ang-ed417b3b",
+      "angle_label_he": "פתרון בכיו של יוסף כראיית נבואה ופועל דמיוני לגאולה עתידה",
       "expounding_sources": [
         {
           "sefaria_ref": "Bartenura on Torah, Genesis 45:14:1",
@@ -662,13 +662,13 @@
         "audit_id": "aud-cit-cue-vayigash-5673-03-s01-397",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9356,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.9426,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9105,
+            "lexical_fidelity": 0.9447,
             "relevance": 1.0,
-            "topic_alignment": 0.891,
+            "topic_alignment": 0.9009,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -688,17 +688,17 @@
           "source_provider": "sefaria"
         }
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_93.12",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.12",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "quote_spans": [
         [
           0,
           291
         ]
       ],
-      "angle_id": "ang-0001ba41",
+      "angle_id": "ang-82956f35",
       "angle_label_he": "הצגת דמיון המקדש לצואר ושלושת כליו בעבודת האדם",
       "expounding_sources": [
         {
@@ -765,13 +765,13 @@
         "audit_id": "aud-cit-vag-vayigash-5673-03-01-007",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7638,
+          "composite_score": 0.8412,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.5808,
-            "relevance": 0.8353,
-            "topic_alignment": 0.693,
+            "lexical_fidelity": 0.7051,
+            "relevance": 0.9,
+            "topic_alignment": 0.9226,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -779,7 +779,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_url": "https://wiki.jewishbooks.org.il/mediawiki/wiki/%D7%9E%D7%94%D7%A8%D7%A9%22%D7%90_-_%D7%97%D7%99%D7%93%D7%95%D7%A9%D7%99_%D7%90%D7%92%D7%93%D7%95%D7%AA/%D7%9E%D7%92%D7%99%D7%9C%D7%94/%D7%98%D7%96/%D7%91",
@@ -877,7 +877,7 @@
         "audit_id": "aud-cit-vc-vayigash-5673-03-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -895,10 +895,10 @@
         }
       },
       "sefaria_url": "https://www.sefaria.org/Song_of_Songs_4.4",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Song_of_Songs_4.4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Song_of_Songs_4.4",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-vag-vayigash-5673-03-01-007",
@@ -914,15 +914,17 @@
           33
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-5f8acdbe",
+      "angle_label_he": "הצגת דמיון המקדש לצואר ושלושת כליו בעבודת האדם"
     },
     {
       "citation_id": "cit-vag-vayigash-5673-03-01-008",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 398,
+        "char_start": 393,
         "char_end": 463,
-        "exact_text": "כי יש ג' ענינים בצואר והם נרמזים בשר המשקים ושר האופים ושר הטבחים"
+        "exact_text": "וישב כי יש ג' ענינים בצואר והם נרמזים בשר המשקים ושר האופים ושר הטבחים"
       },
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
@@ -946,13 +948,13 @@
         "audit_id": "aud-cit-vag-vayigash-5673-03-01-008",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6587,
+          "composite_score": 0.6463,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.471,
-            "relevance": 0.8296,
-            "topic_alignment": 0.3862,
+            "lexical_fidelity": 0.4419,
+            "relevance": 0.7928,
+            "topic_alignment": 0.3739,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -964,11 +966,11 @@
         }
       },
       "source_url": "https://www.sefaria.org/Sha'ar_HaPesukim,_Parashat_Vayeshev_43",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Sha'ar_HaPesukim,_Parashat_Vayeshev_43",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sha'ar_HaPesukim,_Parashat_Vayeshev_43",
-      "angle_id": "ang-18305364",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Shaar HaPesukim",
+      "source_version_url": "http://www.hebrew.grimoar.cz/vital/saar_ha-pasukim.htm",
+      "angle_id": "ang-3884bab2",
       "angle_label_he": "הכנעת שלושת שרי פרעה וסיבת הפגם הכפול של שר המשקים",
       "apparatus_tier": "makor",
       "quote_spans": [
@@ -1010,7 +1012,7 @@
         "audit_id": "aud-cit-vayigash-5673-03-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6407,
+          "composite_score": 0.6402,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
@@ -1070,13 +1072,13 @@
         "audit_id": "aud-cit-vayigash-5673-03-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6468,
+          "composite_score": 0.6551,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4643,
-            "relevance": 0.8223,
-            "topic_alignment": 0.3455,
+            "relevance": 0.8156,
+            "topic_alignment": 0.3683,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1162,7 +1164,7 @@
       "sefaria_ref": "Peri Tzadik, Vayigash 16:1",
       "sefaria_url": "https://www.sefaria.org/Peri_Tzadik%2C_Vayigash_16.1",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "ויפל על צוארי בניסן אחיו ויבך ובנימן בכה על צואריו. הנה המזבח נקרא זאב הטורף שכן קראתו לוקוס (סוף סוכה) והוא ע\"ש אכילת הקרבנות של הבהמות כדי לברר כל מיני אכילות של נפש הבהמית ועבור זה נקרא בנימין זאב יטרף שע\"כ בנוי בחלקו המזבח בבית עולמים כמ\"ש (זבחים נד:) ע\"פ מצאנוה בשדה יער. וע\"ז יש לרמז מש\"נ ויפול על צוארי בנימין אחיו ויבך וגו' ופירש\"י (מגמ' מגילה טז:) בכה על שני מקדשים שעתידין להיות בחלקו של בנימין ובנימין בכה על צואריו על משכן שילה כו' כי עיקר רמז הצואר הוא על קדושת האכילה והוא ענין המקדש שהיה בו המזבח המברר האכילות (וכשנ\"ת מקץ מא' ו) והנה בפר' מקץ דכתיב וירא יוסף אתם את בנימין וגו' כתיב וימהר יוסף כי נכמרו רחמיו אל אחיו ויבקש לבכות וגו' ואמרנו דהיינו מפני שראה את בנימין אתם בבחינתם על ענין פלגש בגבעה שחלילה יהיה נחסר שבטו על פגם הברית.......",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "ביאור הקרבנות ובירור האכילה בבנימין",
@@ -1178,8 +1180,8 @@
         "blind_target_thesis_he": "המזבח בבית המקדש מברר את האכילה הקדושה וזהו עניין הצוואר עליו בכו יוסף ובנימין."
       },
       "guiding_question_he": "מה מוסיף הפרי צדיק בביאור אכילת הקרבנות בחלק בנימין לעומת בחינת הוושט במאמרנו?",
-      "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Vayigash_16.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pri Tzaddik, Lublin, 1901",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Vayigash_16.1",
       "scope": "segment",
       "rhetorical_stance": "complementary_elaboration",
@@ -1247,7 +1249,7 @@
       "sefaria_ref": "Gur Aryeh on Bereishit 45:14:1",
       "sefaria_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_45.14.1",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "צוארי בנימין על שני מקדשים וכו'. בב\"ר (צג, יב) קאמר שם – וכי כמה צוארים היו לבנימין, אלא על שני מקדשים שעתידין להיות בחלקו ועתידין ליחרב, ובנימן בכה על צוואריו – ראה שמשכן שילה עתיד בחלקו ועתיד ליחרב, עד כאן. ויש לתמוה על מדרש זה דמאי שנא מ\"צואריו\" דגם הוא לשון רבים כמו 'ידיו ורגליו', ואם כן מה חלוק יש בין \"צוארי בנימין\" ובין \"צואריו\", ופירש הרד\"ק דלכך יבא לשון 'צואר' בלשון רבים מפני שיש בצואר שני צדדים, ומפני שיש בו שני צדדין נקרא הצואר בלשון רבים. ולי נראה דנקרא הצואר בלשון רבים כי מן הצואר ולמטה כל האיברים הם שנים שנים; שתי ידים, שתי רגלים, גם גוף האדם הם צלעות לימין האדם צלעות מיוחדת, ומצד שמאל צלעות מיוחדת, אבל הצואר מחבר שני הצדדין יחד, ומפני זה הצואר יקרא לפעמים לשון רבים – מפני שהוא חבור שני הצדדין, ולפעמים יקרא לשון יחיד לפי שהוא אחד גם כן, והוא עיקר הטעם. והרא\"ם מפרש כי בסמיכות אין דרך להיות נכתב...",
       "relationship_type": "complementary_angle",
       "footnote_he": "בגור אריה מבאר המהר״ל כי שאר האיברים חלוקים לימין ולשמאל ואילו הצואר מחבר את שני הצדדים יחד.",
@@ -1262,8 +1264,8 @@
         },
         "blind_target_thesis_he": "יוסף בכה על שני מקדשים ובנימין על משכן שילה, והצואר נזכר ברבים כי הוא מחבר הצדדין."
       },
-      "source_license_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_45.14.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Gur Aryeh, Machon Yerushalyim, 1989-1995",
       "source_version_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_45.14.1",
       "guiding_question_he": "מדוע נכתב הצואר בלשון רבים אף שהוא איבר יחיד ואיך הדבר מאיר את תפקידו כממוצע?",
       "scope": "segment",
@@ -1290,7 +1292,7 @@
       "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:12:5",
       "sefaria_url": "https://www.sefaria.org/Etz_Yosef_on_Bereishit_Rabbah_93.12.5",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "ד\"א ויתן את קולו בבכי השם שלא פייס כו'. נ\"ל דה\"ג ד\"א ויפול על צוארי בנימן אחיו ויבך וגו'. וס\"ל שהבכיה זו אינה צער אלא של שמחה וז\"ש כשם שיוסף פייס כו' כלו' שבכי יוסף הוא של שמחה בהמצאו עם אחיו ועי\"ז נתפייסו אחיו בהכירו כי הוא שש ושמח עמהם. כן הוא הבכי שמתוכו ישראל נגאלים. ולפ\"ז ובתחנונים אובילם לשון חנינה ורחמים כדפירש הרד\"ק. וכל מעשה האבות והשבטים סימן לבנים (יפ\"ת):",
       "relationship_type": "complementary_angle",
       "footnote_he": "בעץ יוסף מפרש שבכי יוסף היה מתוך שמחת הפיוס עם אחיו ומזה נפתח פתח לגאולה בתחנונים.",
@@ -1305,8 +1307,8 @@
         },
         "blind_target_thesis_he": "בית המקדש נקרא צואר כפסוק כמגדל דוד צוארך, ובכי יוסף ובנימין היה של שמחה ופיוס."
       },
-      "source_license_url": "https://www.sefaria.org/Etz_Yosef_on_Bereishit_Rabbah_93.12.5",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Midrash Rabbah with Etz Yosef, Warsaw, 1867",
       "source_version_url": "https://www.sefaria.org/Etz_Yosef_on_Bereishit_Rabbah_93.12.5",
       "shared_anchors": [
         "Bereshit Rabbah 93:12"
@@ -1350,7 +1352,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "במדרש ויפול על צוארי בנימין",
       "title_he": "הצגת דמיון המקדש לצואר ושלושת כליו בעבודת האדם",
-      "synthesis_he": "בראשית מ״ה:י״ד: מידת בנימין האמצעית כצוואר המקשר בין ראש יוסף לגוף של אחיו · עץ יוסף על בראשית רבה צ״ג:י״ב:ה׳: ביאור העץ יוסף שבכית המפגש היתה של שמחה ומתוכה באה הגאולה · ברטנורא על התורה מ״ה:י״ד:א׳: הברטנורא מנמק את זיהוי הצוואר עם המקדש מדרשת הפסוק צוארך כמגדל השן. · גור אריה על בראשית מ״ה:י״ד:א׳: בגור אריה מבאר המהר״ל כי שאר האיברים חלוקים לימין ולשמאל ואילו הצואר מחבר את שני הצדדים יחד.",
+      "synthesis_he": "בראשית מ״ה:י״ד: פתרון בכיו של יוסף כראיית נבואה ופועל דמיוני לגאולה עתידה · עץ יוסף על בראשית רבה צ״ג:י״ב:ה׳: ביאור העץ יוסף שבכית המפגש היתה של שמחה ומתוכה באה הגאולה · ברטנורא על התורה מ״ה:י״ד:א׳: הברטנורא מנמק את זיהוי הצוואר עם המקדש מדרשת הפסוק צוארך כמגדל השן. · גור אריה על בראשית מ״ה:י״ד:א׳: בגור אריה מבאר המהר״ל כי שאר האיברים חלוקים לימין ולשמאל ואילו הצואר מחבר את שני הצדדים יחד.",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",
@@ -1359,7 +1361,7 @@
           "sefaria_ref": "Genesis 45:14",
           "source_url": "https://www.sefaria.org/Genesis_45.14",
           "excerpt_he": "וַיִּפֹּ֛ל עַל־צַוְּארֵ֥י בִנְיָֽמִן־אָחִ֖יו וַיֵּ֑בְךְּ וּבִ֨נְיָמִ֔ן בָּכָ֖ה עַל־צַוָּארָֽיו׃",
-          "note_he": "מידת בנימין האמצעית כצוואר המקשר בין ראש יוסף לגוף של אחיו"
+          "note_he": "פתרון בכיו של יוסף כראיית נבואה ופועל דמיוני לגאולה עתידה"
         },
         {
           "stratum": "chazal_piyyut_midrash",

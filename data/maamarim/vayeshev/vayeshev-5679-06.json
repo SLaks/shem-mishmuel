@@ -552,12 +552,12 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s21-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9451,
+          "composite_score": 0.9448,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.9325,
-            "relevance": 0.9765,
+            "relevance": 0.9736,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -570,10 +570,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_84.18",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.18",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "extra_anchors": [
         {
           "char_start": 128,
@@ -632,7 +632,7 @@
         "audit_id": "aud-cit-iv-vayeshev-5679-06-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -649,10 +649,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_37.28",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_37.28",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "extra_anchors": [
         {
           "char_start": 185,
@@ -681,9 +681,7 @@
           170
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-30ed903d",
-      "angle_label_he": "פדיון הבכור נובע משליטת הסטרא אחרא עקב מכירת בכור רחל"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-vayeshev-5679-06-s01-02",
@@ -714,7 +712,7 @@
         "audit_id": "aud-cit-iv-vayeshev-5679-06-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9313,
+          "composite_score": 0.9311,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -731,19 +729,17 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Exodus_38.26",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Exodus_38.26",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           0,
           43
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-938c1130",
-      "angle_label_he": "פדיון הבכור נובע משליטת הסטרא אחרא עקב מכירת בכור רחל"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayeshev-5679-06-s01-01",
@@ -773,12 +769,12 @@
         "audit_id": "aud-cit-mem-vayeshev-5679-06-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7407,
+          "composite_score": 0.6905,
           "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -787,6 +783,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM",
             "VERSE_ONLY_CONTEXT_MISMATCH"
           ],
           "recommended_action": "blind_review_surrounding_context"
@@ -830,7 +827,7 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s22-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -848,10 +845,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_49.6",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_49.6",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           98,
@@ -888,12 +885,12 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s22-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -901,17 +898,19 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Proverbs_5.19",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Proverbs_5.19",
-      "angle_id": "ang-8a3af43c",
-      "angle_label_he": "ביאור מידת הרצון הבלתי מוגבלת במכירת יוסף",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-5fa33c96",
+      "angle_label_he": "שילוב המיאון העצמי של יוסף עם המתקת האהבה באהבת הקדושה",
       "apparatus_tier": "remez"
     },
     {
@@ -941,7 +940,7 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s22-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9364,
+          "composite_score": 0.9363,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -959,10 +958,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_84.17",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.17",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "chain_children": [
         {
           "citation_id": "cit-iv-vayeshev-5679-06-s02-01",
@@ -1034,7 +1033,7 @@
         "audit_id": "aud-cit-iv-vayeshev-5679-06-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8167,
+          "composite_score": 0.8164,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1051,10 +1050,10 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_37.25",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_37.25",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5679-01-s22-03",
@@ -1070,7 +1069,7 @@
           29
         ]
       ],
-      "angle_id": "ang-4893a7bf",
+      "angle_id": "ang-ee225876",
       "angle_label_he": "פירוש שני שיוסף הבין מיד וסמך על זכות המצוה והשגחת",
       "apparatus_tier": "makor"
     },
@@ -1091,8 +1090,7 @@
       "canonical_excerpt_he": "...בשחרית ואיזה נשחט בערבית: עולת תמיד א\"ר יודא בר' סימון מעולם לא לן אדם בירושלים ובידו עון הא כיצד תמיד של שחר היה מכפר על עבירות שנעשו בלילה ותמיד של בין הערבים היה מכפר על עבירות שנעשו ביום מ\"מ לא לן אדם בירושלים ובידו עון מה טעם צדק ילין בה (ישעיה א' כ\"א): ר' יהודה בר סימון בשם ר' יוחנן שלשה דברים שמע [משה] מפי הגבורה ונבהל ונרתע לאחוריו בשעה שאמר ועשו לי מקדש (שמות כ\"ה ח') אמר לו הקדוש ברוך הוא למשה משה לא כשאתה סבור אלא עשרים קרשים בצפון ועשרים קרשים בדרום ושמונה במערב ואני יורד ומצמצם שכינתי בניהם למטה שנאמר ונועדתי לך שם וגו' (שם שם כ\"ב) בשעה...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "alternative_girsa"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
         "status": "verified_exact",
@@ -1101,30 +1099,28 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s22-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7322,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
+          "composite_score": 0.9067,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8217,
-            "relevance": 0.9269,
+            "lexical_fidelity": 0.8325,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.45,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Pesikta_Rabbati_16.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pesikta_Rabbati_16.1",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "OYW",
+      "source_version_url": "http://mobile.tora.ws/",
       "quote_spans": [
         [
           64,
@@ -1152,7 +1148,7 @@
       "sefaria_ref": "Shem MiShmuel, Mishpatim 12:1-5",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Mishpatim_12.1-5",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "...עשרה הרוגי מלכות, ואם ה' סילק הבחירה למה היו נענשים] אבל נראה שכל זה בא להם מחמת גודל רצונם להיות בעלי ברית לאלקים, ובכל לבבם ובכל נפשם ובכל מאידם השתוקקו בכלות הנפש לקרבת האלקים, והיו מתייראים שע\"י דבת יוסף לאביהם יהיו נדחים ח\"ו כמו ישמעאל מפני יצחק ועשו מפני יעקב, וגודל האהבה לאלקית הביאם לידי שגגה, כענין שכתוב באהבתם תשגה תמיד, ומ\"מ לפי רוממות מעלתם גם זה נחשב לחטא, שבגודל דעתם הי' להם להשים מעצור בעד הרצון ולשפוט בישוב הדעת ובמתינות ולא היו באין לכלל טעות, וזהו וברצונם עקרו שור, היינו מחמת גודל רצונם לאלקית נסתעף שעקרו שור: והנה...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "זהו המקום שאליו רומז המחבר במילים ופרשנו במקומו. בפרשת משפטים תר\"פ מבאר המחבר כי תשוקת השבטים בכלות הנפש להיות בעלי ברית לאלקים הביאה אותם לידי שגגה בבחינת באהבתם תשגה תמיד, אך לפי גודל דעתם נחשב הדבר לחטא כיוון שהיה עליהם לשים מעצור לרצון ולשפוט במתינות; ומבואר כאן כיצד החלק הפגום הצמיח את חובת פדיון הבן ואילו הרצון הטהור הצמיח את זכות מחצית השקל.",
@@ -1167,8 +1163,8 @@
         },
         "blind_target_thesis_he": "שגגת השבטים במכירת יוסף באה מרוב תשוקתם להיות בעלי ברית לאלקים ומחששם פן ידחו כישמעאל ועשו, ומכל מקום נחשבה לחטא כי היה עליהם לעצור רוחם במתינות."
       },
-      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Mishpatim_12.1-5",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Mishpatim_12.1-5",
       "guiding_question_he": "כיצד אהבת ה׳ המופרזת של השבטים הולידה בה בעת שגיאה חמורה במכירה וזכות לדורות",
       "scope": "segment",
@@ -1195,7 +1191,7 @@
       "sefaria_ref": "Pesikta DeRav Kahana 2:10",
       "sefaria_url": "https://www.sefaria.org/Pesikta_DeRav_Kahana_2.10",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "CC-BY",
       "target_excerpt_he": "...מחצית השקל, ר' יודה ור' נחמיה. ר' יודה אומ' לפי שחטאו בחצי היום לפיכך יתנו מחצית השקל. ור' נחמי' או' לפי שחטאו בשש שעות ביום לפיכך יתנו מחצית השקל, דעביד שיתא גרמיסין. ר' יהוש' בר נחמ' בש' רב' יוחנ' בן זכאי לפי שעברו ישר' על עשרת הדברות לפיכך יהא כל אחד ואחד נותן עשרה גירה. ר' ברכיה ור' לוי בש' ר' שמעו' בן לקי' לפי שמכרו בכורה של רחל בעשרים כסף, לפיכך יהא כל אחד ואחד פודה בנו בכור בעשרי' כסף. ר' פנחס בש' ר' לוי או' לפי שמכרו בכורה של רחל בעשרי' כסף ונפל לכל אחד ואחד מהן טבע, לפיכך יהא כל אחד ואחד נותן שקלו טבע. ר' יודה בר סימון בש'...",
       "relationship_type": "lineage_root",
       "footnote_he": "הפסיקתא דרב כהנא מביאה יחדיו את שתי הדרשות שעליהן בנוי המאמר כולו: תביעת חמישה סלעים לפדיון בכור כנגד עשרים כסף, ודרשת מחצית השקל שנפל טבע לכל אחד מן השבטים. מתוך הצמדת שני המקורות בפסיקתא מבחין המחבר בדרכו הייחודית בין צד העונש שבפדיון הבכור לבין צד הזכות שבמחצית השקל.",
@@ -1210,8 +1206,8 @@
         },
         "blind_target_thesis_he": "טעמי המדרש למחצית השקל כנגד חטא העגל ודעות ריש לקיש ורבי פנחס שפדיון הבכור והשקל באו כנגד מכירת בכורה של רחל בעשרים כסף."
       },
-      "source_license_url": "https://www.sefaria.org/Pesikta_DeRav_Kahana_2.10",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_version_title": "Pesikta de Rav Kahana according to an Oxford manuscript, Dov Mandelbaum ed., N.Y. 1987",
       "source_version_url": "https://www.sefaria.org/Pesikta_DeRav_Kahana_2.10",
       "one_line_note_he": "הפסיקתא דרב כהנא מביאה יחדיו את שתי הדרשות שעליהן בנוי המאמר כולו: תביעת חמישה סלעים לפדיון בכור כנגד עשרים כסף, ודרשת מחצית השקל שנפל טבע לכל אחד מן השבטים.",
       "scope": "segment",
@@ -1238,7 +1234,7 @@
       "sefaria_ref": "Shem MiShmuel, Ki Tisa 12",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Ki_Tisa_12",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "...ימות וזהו כי תשא את ראש בנ\"י ראשון של שבטים, ויש להבין מה ענינו לכאן, ונראה דהנה לקמן רשב\"ל אמר לפי שמכרו בכורה של רחל בעשרים כסף ונטל כאו\"א מטבע [מחצית השקל שהוא שני כסף] לפיכך יתן כאו\"א מטבע, וכנראה שמ\"ד עבור חטא העגל ומ\"ד עבור מכירת יוסף לא פליגי שכל חטא העגל נסתעף מחטא מכירת יוסף עפ\"מ שכבר הגדנו, שכל חטא העגל נסתעף ממה שהי' חסר להם התאחדות שכל זמן שהי' משה עמהם הי' משה המאחדם, ובאשר הי' משה ברום המעלות הי' בהכרח נתרומם ונפרד מהם, ע\"כ הי' חסר להם התאחדות שהוא כחומה בצורה בפני כחות חיצונים, וזה אלהות הרבה אוו להם, ושורש חוסר התאחדות נמשך מחטא מכירת יוסף שפגמו בצדיק יסוד עולם כנישו דכל נהורין, ע\"כ לא פליגי אלא שמר מדבר מסיבה ראשונה ומר מדבר מהנסתעף ושניהם מודים שהשקלים הם כופר נפש על שתיהן, כי שקלים הם התאחדות ישראל כאיש אחד בחיות חדשה לעבודת ה', והנה ראובן הי' נקי...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בפרשת כי תשא מבאר המחבר את דברי רבי שמעון בן לקיש על מחצית השקל שלקח כל אחד ממכירת יוסף באופן משלים ואף מנוגד לכאן: שם מתבאר שמחצית השקל מכפרת על חוסר ההתאחדות שנשתלשל ממכירת יוסף אל חטא העגל, ואילו כאן נחשבת נתינת מחצית השקל לשכר וזכות על עצם אהבתם.",
@@ -1253,8 +1249,8 @@
         },
         "blind_target_thesis_he": "מדרש שמחצית השקל באה על מכירת יוסף בכורה של רחל בעשרים כסף ומדרש שבא על חטא העגל לא פליגי, כי חטא העגל נולד מחסרון אחדות שחשף אותם לכחות חיצונים ושורשו במכירת יוסף"
       },
-      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Ki_Tisa_12",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Ki_Tisa_12",
       "one_line_note_he": "ראו בשם משמואל כי תשא תרפ\"ב בביאור נוסף לקשר שבין מחצית השקל למכירת יוסף",
       "scope": "segment",

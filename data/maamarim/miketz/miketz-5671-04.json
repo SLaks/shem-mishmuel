@@ -291,7 +291,8 @@
           "linked_citation_ids": [
             "cit-mem-miketz-5671-04-s01-01",
             "cit-cue-miketz-5671-04-s01-050",
-            "cit-miketz-5671-04-01"
+            "cit-miketz-5671-04-01",
+            "cit-mem-miketz-5671-04-s01-04"
           ],
           "sugya_dossier_ids": [
             "dos-edcd82dff1"
@@ -404,12 +405,12 @@
         "audit_id": "aud-cit-mem-miketz-5671-04-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7579,
+          "composite_score": 0.7077,
           "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -418,15 +419,16 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM",
             "VERSE_ONLY_CONTEXT_MISMATCH"
           ],
           "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shabbat_21b.10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shabbat_21b.10",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org",
       "quote_spans": [
         [
           188,
@@ -434,7 +436,7 @@
         ]
       ],
       "angle_id": "ang-2c929e02",
-      "angle_label_he": "התחדשות חכמת ישראל כנגד טבע יון וביאור ברה כחמה",
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
       "apparatus_tier": "remez"
     },
     {
@@ -515,7 +517,7 @@
         "audit_id": "aud-cit-miketz-5671-04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7579,
+          "composite_score": 0.7577,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -540,11 +542,72 @@
           142
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Sotah_49a.9",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sotah_49a.9",
-      "apparatus_tier": "makor"
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "apparatus_tier": "makor",
+      "angle_id": "ang-5ae562b0",
+      "angle_label_he": "טעם טימוי השמנים ביוון ותיקונו על ידי התלהבות חנוכה"
+    },
+    {
+      "citation_id": "cit-mem-miketz-5671-04-s01-04",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 306,
+        "char_end": 341,
+        "exact_text": "להשכיחם תורתיך ולהעבירם מחוקי רצונך"
+      },
+      "category": "liturgy",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "סידור אשכנז, ימי חול, תפילת שחרית, עמידה, מודים",
+      "sefaria_ref": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving, Al HaNisim",
+      "sefaria_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Weekday,_Shacharit,_Amidah,_Thanksgiving,_Al_HaNisim",
+      "canonical_excerpt_he": "...כְּשֶׁעָמְ֒דָה מַלְכוּת יָוָן הָרְ֒שָׁעָה עַל־עַמְּ֒ךָ יִשְׂרָאֵל לְהַשְׁכִּיחָם תּוֹרָתֶֽךָ וּלְהַעֲבִירָם מֵחֻקֵּי רְצוֹנֶֽךָ, וְאַתָּה בְּרַחֲמֶֽיךָ הָרַבִּים עָמַֽדְתָּ לָהֶם בְּעֵת צָרָתָם רַֽבְתָּ אֶת־רִיבָם דַּֽנְתָּ אֶת־דִּינָם נָקַֽמְתָּ אֶת־נִקְמָתָם מָסַֽרְתָּ גִבּוֹרִים בְּיַד חַלָּשִׁים וְרַבִּים בְּיַד מְעַטִּים וּטְמֵאִים בְּיַד טְהוֹרִים וּרְשָׁעִים בְּיַד צַדִּיקִים וְזֵדִים בְּיַד עוֹסְ֒קֵי תוֹרָתֶֽךָ וּלְךָ עָשִֽׂיתָ שֵׁם גָּדוֹל וְקָדוֹשׁ בְּעוֹלָמֶֽךָ וּלְעַמְּ֒ךָ יִשְׂרָאֵל עָשִֽׂיתָ תְּשׁוּעָה גְדוֹלָה וּפֻרְקָן כְּהַיּוֹם הַזֶּה...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-miketz-5671-04-s01-04",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_version_title": "The Metsudah siddur, 1981",
+      "source_version_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Weekday,_Shacharit,_Amidah,_Thanksgiving,_Al_HaNisim",
+      "quote_spans": [
+        [
+          69,
+          130
+        ]
+      ],
+      "apparatus_tier": "remez",
+      "angle_id": "ang-720b5c9a",
+      "angle_label_he": "טעם טימוי השמנים ביוון ותיקונו על ידי התלהבות חנוכה"
     },
     {
       "citation_id": "cit-mem-miketz-5671-04-s01-02",
@@ -574,12 +637,12 @@
         "audit_id": "aud-cit-mem-miketz-5671-04-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9323,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7666,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.9225,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -587,14 +650,16 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Isaiah_29.13",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Isaiah_29.13",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           151,
@@ -633,12 +698,12 @@
         "audit_id": "aud-cit-mem-miketz-5671-04-s01-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -646,13 +711,15 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Akeidat_Yitzchak_13.1.6",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Akeidat Yitzchak, Pressburg 1849",
       "source_version_url": "https://www.sefaria.org/Akeidat_Yitzchak_13.1.6",
       "quote_spans": [
         [
@@ -681,7 +748,7 @@
       "sefaria_ref": "Shem MiShmuel, Chanukah 61:1-9",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_61.1-9",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "...נכלל בימי חנוכה שהזמן נתעלה בזה מקיימין הכתוב מחצת ראש מבית רשע, עכ\"ד, ויש לבאר הדברים עוד יותר דהנה כבר דקדקנו בלשון הש\"ס כשנכנסו היוונים להיכל טמאו כל השמנים, שלכאורה תיבת כשנכנסו מיותר, ודי הי' לומר שטמאו היוונים כל השמנים שבהיכל, וממילא מובן שנכנסו, דאם לא הי' נכנסים בהיכל לא הי' אפשר להם לטמא כל השמנים שבהיכל: ונראה שבא להגיד שהי' צרה כפולה, הכניסה הי' צרה בפני עצמה, והטומאה הי' צרה בפני עצמה, ויתבאר עפי\"מ שאיתא בזוה\"ק בליקוטי תורה מהאריז\"ל שענין מיתה הוא מחמת שכחות הטומאה באין בהחולה, ונשמה הקדושה אינה יכולה לסבול ומסתלקת עכ\"ד, ואף שבכל מקום הטומאה בורחת מפני הקדושה כמ\"ש מפני שרי גברתי אנכי בורחת, מ\"מ מחמת חטא אדה\"ר ניתן רשות לכחות הטומאה לכנוס בו עוד בו נשמתו והנשמה אינה יכולה לסבול את הטומאה ומסתלקת, והנה ידוע שעיקר חיות האדם הוא בלב וכאשר פוסק הלב לדפוק מחמת סילוק החיות, האדם מת תיכף, ובמדרש שבהמ\"ק...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמר המקביל לחנוכה מדייק השם משמואל שביאת הטומאה להיכל היא ככניסת כוחות החיצוניות לאדם, הגורמת להסתלקות הנשמה והפסקת חיות הלב.",
@@ -697,8 +764,8 @@
         "blind_target_thesis_he": "במאמר חנוכה מבאר שם משמואל שכניסת היוונים וטומאת השמנים היו שתי צרות רוחניות נפרדות."
       },
       "target_maamar_id": "chanukah-5680-08",
-      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_61.1-9",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_61.1-9",
       "guiding_question_he": "כיצד מדמה השם משמואל במאמר חנוכה את כניסת היוונים וטימוי השמנים לסילוק חיות הנשמה מן הלב?",
       "scope": "maamar",
@@ -727,7 +794,7 @@
       "sefaria_ref": "Peri Tzadik, Shoftim 2:2",
       "sefaria_url": "https://www.sefaria.org/Peri_Tzadik%2C_Shoftim_2.2",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "וכתיב אח\"כ לא תטה וגו' כי השוחד יעור עיני חכמים ויסלף דברי צדיקים. ובספרי כי השוחד יעור וכו' אומר על טהור טמא ועל טמא טהור ויסלף דברי צדיקים אומר על אסור מותר ועל מותר אסור. והוא ע\"ד שנא' (ישעיהו ה׳:כ׳) הוי האומרים לרע טוב ולטוב רע שמים חושך לאור ואור לחושך שזה הוא כח היצה\"ר לסמא את העין ולהטעותו בב' הענינים במחשבה שבמוח ובמעשה. במחשבה שבמוח ע\"ז נא' יעור עיני חכמים שהחכמה הוא במוח. וע\"ז אמר אומר על טהור טמא ועל טמא טהור והוא בחי' אור לחושך וחושך לאור ע\"ד מה שנא' יראת ה' טהורה ועיקר היראה הוא שרואה שממ\"ה הקב\"ה עומד עליו ורואה במעשיו וזה הוא עיקר האור כמו שנא' ה' אור לי. וזה שא' (סוטה מ\"ט.) הטהרה בטלה הטעם והריח ריח היינו בחי' יראה כמו שנא' והריחו ביראת ה'. וטעם היינו טעמי תורה בחי' תושבע\"פ ומלכות פה תושבע\"פ ואיהי יראה וכו' (כמ\"ש זח\"א ה' ב') וזה שא' יעור עיני חכמים שמסמא את העין ואינו רואה את האור ומדמה לו...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "הפרי צדיק מבאר שהריח הוא בחינת יראת ה׳ והטעם הוא טעמי תורה שבעל פה, ואילו כוח היצר והשוחד מסמא את העין מלהבחין בין אור לחושך.",
@@ -742,8 +809,8 @@
         },
         "blind_target_thesis_he": "פרי צדיק מפרש שטהרה היא היראה ובביטולה מתבטלים טעמי התורה והריח הרוחני של המצוות."
       },
-      "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Shoftim_2.2",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pri Tzaddik, Lublin, 1901",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Shoftim_2.2",
       "shared_anchors": [
         "Sotah 49a:9"

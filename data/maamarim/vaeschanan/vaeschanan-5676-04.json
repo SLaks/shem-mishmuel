@@ -593,7 +593,8 @@
           "resolves_step_id": "p2-m1",
           "linked_citation_ids": [
             "cit-cue-vaeschanan-5676-04-s04-056",
-            "cit-vaeschanan-5676-04-03"
+            "cit-vaeschanan-5676-04-03",
+            "cit-mem-vaeschanan-5676-04-s04-01"
           ]
         }
       ]
@@ -649,6 +650,16 @@
             "raw_pos": 378,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 384,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 400,
+            "replace_len": 0,
+            "text": "“"
           }
         ]
       },
@@ -686,7 +697,8 @@
           "resolves_step_id": "p2-m1",
           "linked_citation_ids": [
             "cit-vaeschanan-5676-04-05",
-            "cit-mem-vaeschanan-5676-04-s05-01"
+            "cit-mem-vaeschanan-5676-04-s05-01",
+            "cit-mem-vaeschanan-5676-04-s05-02"
           ],
           "linked_self_ref_ids": [
             "sref-knal-vaeschanan-5676-04-s05-0",
@@ -735,13 +747,13 @@
         "audit_id": "aud-cit-vaeschanan-5676-04-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9432,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.953,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.8881,
+            "topic_alignment": 0.9794,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -752,10 +764,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Devarim_Rabbah_2.31",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Devarim_Rabbah_2.31",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01637.html",
       "extra_anchors": [
         {
           "char_start": 90,
@@ -819,7 +831,7 @@
         "audit_id": "aud-cit-vaeschanan-5676-04-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7741,
+          "composite_score": 0.7742,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -838,10 +850,10 @@
           "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Deuteronomy_6.4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Deuteronomy_6.4",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "apparatus_tier": "remez"
     },
     {
@@ -872,7 +884,7 @@
         "audit_id": "aud-cit-vaeschanan-5676-04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -895,10 +907,10 @@
           217
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Zechariah_3.7",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zechariah_3.7",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-c8a17886",
       "angle_label_he": "פתיחת המדרש בקבלת מלכות שמים מעומד והקבלת עומד ומהלך למלאך",
       "expounding_sources": [
@@ -994,13 +1006,13 @@
         "audit_id": "aud-cit-cue-vaeschanan-5676-04-s03-054",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.703,
+          "composite_score": 0.6986,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.474,
-            "relevance": 0.8909,
-            "topic_alignment": 0.4608,
+            "relevance": 0.8743,
+            "topic_alignment": 0.4553,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1013,7 +1025,7 @@
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Behar_3.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.sefaria.org/Zohar,_Behar_3.1",
       "quote_spans": [
         [
@@ -1052,7 +1064,7 @@
         "audit_id": "aud-cit-cue-vaeschanan-5676-04-s03-055",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9359,
+          "composite_score": 0.9358,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1104,13 +1116,13 @@
         "audit_id": "aud-cit-cue-vaeschanan-5676-04-s04-056",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8243,
+          "composite_score": 0.8241,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.6981,
-            "relevance": 0.8321,
-            "topic_alignment": 0.825,
+            "relevance": 0.8395,
+            "topic_alignment": 0.8095,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1121,10 +1133,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Berakhot_13b.18",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Berakhot_13b.18",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
       "quote_spans": [
         [
           125,
@@ -1144,7 +1156,9 @@
             ]
           ]
         }
-      ]
+      ],
+      "angle_id": "ang-3e57f863",
+      "angle_label_he": "ביאור קבלת עול מלכות שמים ברבי על ידי כיסוי פניו"
     },
     {
       "citation_id": "cit-vaeschanan-5676-04-03",
@@ -1174,7 +1188,7 @@
         "audit_id": "aud-cit-vaeschanan-5676-04-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1197,12 +1211,69 @@
           94
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_63.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_63.2",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-bee87ff1",
       "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב",
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-mem-vaeschanan-5676-04-s04-01",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 818,
+        "char_end": 862,
+        "exact_text": "הוא מקבל עליו עול מלכות שמים שלא יסתכל לפנים"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תנא דבי אליהו רבה כ״ו:א׳",
+      "sefaria_ref": "Tanna DeBei Eliyahu Rabbah 26:1",
+      "sefaria_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Rabbah_26.1",
+      "canonical_excerpt_he": "...כאילו עובד ע\"ז ואינו עושה קורת רוח לפני מי שאמר והיה העולם ואינו מקבל עליו עול מלכות שמים שלימה. וכל מי שאינו רגיל בשבועת שוא ובשבועת שקר הרי זה עושה קורת רוח לפני הקב\"ה ומקבל עליו עול מלכות שמים שלימה. אוי להם לרשעים שבשביל מעשיהם המקולקלים מביאין את עצמן לידי פסול והויין עניים עד יום מותן שנאמר (זכריה ה׳:ד׳) הוצאתיה נאם ה' צבאות ובאה אל בית הגנב ואל בית הנשבע בשמי לשקר ולנה בתוך ביתו וכלתו ואת עציו ואת אבניו הוצאתיה לאלתר ובאה אל בית הגנב זה הגונב דעת הבריות ואל הנשבע בשמי לשקר כמשמעו....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vaeschanan-5676-04-s04-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7354,
+          "weakest_dimension": "relevance",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.5891,
+            "relevance": 0.578,
+            "topic_alignment": 0.6995,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "OYW (segmentation according to Warsaw 1880)",
+      "source_version_url": "http://mobile.tora.ws/",
+      "quote_spans": [
+        [
+          167,
+          198
+        ]
+      ],
       "apparatus_tier": "makor"
     },
     {
@@ -1233,7 +1304,7 @@
         "audit_id": "aud-cit-vaeschanan-5676-04-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1250,10 +1321,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_34.9",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_34.9",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-b8bbef08",
       "angle_label_he": "יישוב רמז המדרש שמי שכבר טעם מתיקות העבודה עולו הוא בעמידה",
       "expounding_sources": [
@@ -1310,7 +1381,7 @@
         "audit_id": "aud-cit-mem-vaeschanan-5676-04-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1327,10 +1398,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Devarim_Rabbah_2.31",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Devarim_Rabbah_2.31",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01637.html",
       "expounding_sources": [
         {
           "sefaria_ref": "Etz Yosef on Devarim Rabbah 2:31:2",
@@ -1352,7 +1423,79 @@
           57,
           115
         ]
+      ],
+      "extra_anchors": [
+        {
+          "char_start": 384,
+          "char_end": 400,
+          "exact_text": "מלכות שמים מעומד",
+          "quote_spans": [
+            [
+              116,
+              142
+            ]
+          ]
+        }
       ]
+    },
+    {
+      "citation_id": "cit-mem-vaeschanan-5676-04-s05-02",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 438,
+        "char_end": 457,
+        "exact_text": "קבלת עול מלכות שמים"
+      },
+      "category": "rishonim",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "עקידת יצחק צ׳:א׳:ה׳",
+      "sefaria_ref": "Akeidat Yitzchak 90:1:5",
+      "sefaria_url": "https://www.sefaria.org/Akeidat_Yitzchak_90.1.5",
+      "canonical_excerpt_he": "...טעם שתהיה פרשת שמע ישראל נקראת פעמים שלש בכל יום ולמה אמר שהיא קבלת עול מלכות שמים יותר מפרשת אנכי יי' אלהיך וטעם ברוך שם כבוד מלכותו לעולם ועד אז\"ל שאמרו יעקב ולא משה ושעל כן נימריה בחשאי (פסחים נ\"ו.). ב אומרו ואהבת את יי' אלהיך בכל לבבך וגו'. שהרי נתבאר בפרק שני מהמאמר הח' מס' המדות שהאהבה השלמה לא תמצא כי אם בשוים או בדומים גה שם נתבאר שקיומה צריך חזרת אהבה בדברים שוים וזולת זה שכל אלו הענינים נסתלקו מהאהבה אשר בינינו למקום גם בפרק ו' ממנו נתבאר שלא תפול אהבה כלל בין העומדים בתכלית המרחק ממעלה או שלטנות:...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vaeschanan-5676-04-s05-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 0.55,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Akeidat Yitzchak, Pressburg 1849",
+      "source_version_url": "https://www.sefaria.org/Akeidat_Yitzchak_90.1.5",
+      "quote_spans": [
+        [
+          66,
+          85
+        ]
+      ],
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [
@@ -1466,7 +1609,7 @@
       "sefaria_ref": "Tur, Orach Chayim 61",
       "sefaria_url": "https://www.sefaria.org/Tur%2C_Orach_Chayim_61",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "הלכות קריאת שמע ויקראנה ביראה ובכוונה כתב ר\"ע לשוייה איניש לקריאת שמע בכל זמן דקרי לה כפרוטגמא חדשה פירוש פרוטגמא כתב המלך על בני מדינתו שק\"ש הוא פרוטגמא דהקב\"ה והכי איתא במדרש א\"ר ברכיה מלך בשר ודם משגר פרוטגמא שלו למדינה מה הם עושין כל בני המדינה עומדין על רגליהם ופורעים את ראשיהם וקוראין אותו באימה ביראה ברתת ובזיע אבל הקב\"ה יתברך שמו אומר לישראל קראו ק\"ש פרוטגמא דידי הרי לא הטרחתי עליכם לקרותה לא עומדים ולא פרועי ראש אלא בלכתך בדרך אבל באימה וביראה וברתת ובזיע מיהא צריך יש נוהגין לומר תחלה אמ\"נ וי\"א שמוסיפין אמן אמ\"נ ונותנין טעם לדבריהם שק\"ש יש בה רמ\"ח תיבות כמנין איבריו של אדם אלא שחסר ד' ומכוונים להשלים באלו ד' והרמ\"ה השיב על זה בתשובה וכתב ודאי אם הקדים וסיים הבוחר בעמו ישראל באהבה קודם ש\"צ יכול לענות אמן כשיסיים ש\"צ דלאו עונה אמן אחר ברכותיו הוא אלא אחר ש\"צ...",
       "relationship_type": "halachic_bridge",
       "footnote_he": "הטור מדגיש כי קריאת שמע אינה מצריכה עמידה מצד הטורח אלא אימה ויראה, ומשלים את הצד ההלכתי של דברי המדרש.",
@@ -1481,8 +1624,8 @@
         },
         "blind_target_thesis_he": "הטור מביא שהקב״ה לא הטריח לקרוא שמע בעמידה אלא בדרך באימה ודן באמירת אמן."
       },
-      "source_license_url": "https://www.sefaria.org/Tur,_Orach_Chayim_61",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Orach Chaim, Vilna, 1923",
       "source_version_url": "https://www.sefaria.org/Tur,_Orach_Chayim_61",
       "shared_anchors": [
         "Berakhot 13b:18",

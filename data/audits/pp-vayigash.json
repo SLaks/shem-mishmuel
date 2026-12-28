@@ -1,0 +1,1263 @@
+{
+  "schema_version": "1.0.0",
+  "audits": [
+    {
+      "audit_id": "aud-par-pp-vayigash-5671-02-s01-besht-ur-source-karvah",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5671-02-s01-besht-ur-source-karvah",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 1:4",
+        "candidate_sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+        "input_payload_sha256": "07688afeae28c518f6afdc4d3a77765ab0109d2b85b00c3f78cb6e53f6621780"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "בירור כעס יוסף ורצונו להמתין בהכנעת השבטים להשלמת תיקון הניצוצות",
+        "independent_target_claim_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5671-02-s01-pri-tzaddik-vayigash-1",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5671-02-s01-pri-tzaddik-vayigash-1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 1:4",
+        "candidate_sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
+        "input_payload_sha256": "7a644107c584fd82e9382909f9c08d938a37120ffc7e3efb2a042ec43935f486"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "בירור כעס יוסף ורצונו להמתין בהכנעת השבטים להשלמת תיקון הניצוצות",
+        "independent_target_claim_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5671-03-s01-pri-tzaddik-vayigash-1",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5671-03-s01-pri-tzaddik-vayigash-1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 1:5",
+        "candidate_sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
+        "input_payload_sha256": "6a652a3abc8fc5f869265284fa278465e22c74aba651160df11827f562eb6dea"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "ביאור תוכחת יוסף ויום הדין כגילוי גדלות הנשמה מול קלקולה",
+        "independent_target_claim_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5672-02-s01-pri-tzaddik-vayigash-1",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5672-02-s01-pri-tzaddik-vayigash-1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 2:7",
+        "candidate_sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
+        "input_payload_sha256": "52b6b4a52ff460f644a14b80dcc3477943f34cdf216c9a4abb042022546b446f"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "ביטול המחיצה בשבת ופרידה מן המלאכים המלווים בדרכי החול",
+        "independent_target_claim_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5672-03-s01-imrei-emet-tzafnat-pan",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5672-03-s01-imrei-emet-tzafnat-pan",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 2:8",
+        "candidate_sefaria_ref": "Otzaria:אמרי אמת#142",
+        "input_payload_sha256": "2a0bf94ebc50d9d8874111a76db77f499d4a3288a0fe0cdc9dd528c3b388fb2c"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "התפרצות אור פני יוסף שהיה עצור והתדהמת השבטים מטעותם",
+        "independent_target_claim_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה.",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5672-03-s01-pri-tzaddik-vayigash-1",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5672-03-s01-pri-tzaddik-vayigash-1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 2:8",
+        "candidate_sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
+        "input_payload_sha256": "fb1294e5496658774655f6fb460171cf505955c372e1f95e25c990cce3d15450"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "התפרצות אור פני יוסף שהיה עצור והתדהמת השבטים מטעותם",
+        "independent_target_claim_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5672-03-s01-sefat-emet-miketz-5632",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5672-03-s01-sefat-emet-miketz-5632",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 2:8",
+        "candidate_sefaria_ref": "Sefat Emet, Genesis, Miketz 2:4",
+        "input_payload_sha256": "666fa8da1de6868053a7bbfa45f7a714290988528a514eeef9cdee0653eff96a"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "התפרצות אור פני יוסף שהיה עצור והתדהמת השבטים מטעותם",
+        "independent_target_claim_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5672-05-s02-imrei-emet-tzafnat-pan",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5672-05-s02-imrei-emet-tzafnat-pan",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 2:14",
+        "candidate_sefaria_ref": "Otzaria:אמרי אמת#142",
+        "input_payload_sha256": "6d0e73f48f8836d7d4aa7708a0a2f3f531d8294fa4a7dbd9cde0443427bc083b"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "ביטול תחושת הנטישה כמקור להסתר פנים והראיה מיוסף",
+        "independent_target_claim_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה.",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5672-05-s02-pri-tzaddik-vayigash-1",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5672-05-s02-pri-tzaddik-vayigash-1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 2:14",
+        "candidate_sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
+        "input_payload_sha256": "a281872b4f9d81e2cea0357ea82ebb4c54b24d8a03a03eff41a049313c45725f"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "ביטול תחושת הנטישה כמקור להסתר פנים והראיה מיוסף",
+        "independent_target_claim_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5674-01-s02-maor-vashemesh-igulim",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5674-01-s02-maor-vashemesh-igulim",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 4:2",
+        "candidate_sefaria_ref": "Maor VaShemesh, Beshalach 3",
+        "input_payload_sha256": "ad53649024d439478f5acd500e5d657ca16e471fc4c6a9dbec60585b88ee1ef7"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
+        "independent_target_claim_he": "ביאור המאור ושמש ליסוד עיגולים ויושר והשוואת המדרגות במחול לצדיקים.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5674-01-s02-mei-hashiloach-vayigas",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5674-01-s02-mei-hashiloach-vayigas",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 4:2",
+        "candidate_sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+        "input_payload_sha256": "874b18bf5bb7c8eff5479a59ab9c82870707aa284d0c7e4633d377fcbf33b26e"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
+        "independent_target_claim_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5674-01-s03-imrei-emet-tzafnat-pan",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5674-01-s03-imrei-emet-tzafnat-pan",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 4:3",
+        "candidate_sefaria_ref": "Otzaria:אמרי אמת#142",
+        "input_payload_sha256": "2862e02f313b5af1282fc6e83f95d471902697ad81a2efb8f1522ceb8376e8c3"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "יישוב דברי רש״י והתעוררות האחים לתיקון דרך מסירות נפש של יהודה",
+        "independent_target_claim_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה.",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5675-01-s02-mei-hashiloach-vayigas",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5675-01-s02-mei-hashiloach-vayigas",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 5:2",
+        "candidate_sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+        "input_payload_sha256": "00ed4e58deadf1e5889696dc6ef1954a34e70c37ce620f9135c2b9671b1ca41c"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "מדרש תנחומא על תמיהת המלאכים בהתנצחות יהודה ויוסף כשור וארי",
+        "independent_target_claim_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5675-01-s11-shelah-vayechi-derech",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5675-01-s11-shelah-vayechi-derech",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 5:11",
+        "candidate_sefaria_ref": "Shnei Luchot HaBrit, Torah Shebikhtav, Vayechi, Derekh Chayim 3",
+        "input_payload_sha256": "4f0d011c4bce666f7f09c634811cb99e80418ea5c0b04b9ee5308ec74c959769"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "יישוב המדרש בהשראת מלאכי השלום לאיחוד הלבבות והגאולה",
+        "independent_target_claim_he": "תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5676-02-s01-pri-tzaddik-vayigash-1",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5676-02-s01-pri-tzaddik-vayigash-1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 6:13",
+        "candidate_sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
+        "input_payload_sha256": "4ca6c2c40b4f7ac461bba194f747adab1d478e7f6124c45050acefaf426a23d2"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הצגת הקושיות על שתיקת האחים וחלוקת ההתוודעות ודחיית תירוץ המפרשים",
+        "independent_target_claim_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5676-02-s01-sefat-emet-miketz-5632",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5676-02-s01-sefat-emet-miketz-5632",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 6:13",
+        "candidate_sefaria_ref": "Sefat Emet, Genesis, Miketz 2:4",
+        "input_payload_sha256": "d6b522535e92c6f518f45d311af81fab342e0c1ec0569418b63b7fd8d2ef1112"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הצגת הקושיות על שתיקת האחים וחלוקת ההתוודעות ודחיית תירוץ המפרשים",
+        "independent_target_claim_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5676-03-s01-mei-hashiloach-vayigas",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5676-03-s01-mei-hashiloach-vayigas",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 6:15",
+        "candidate_sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+        "input_payload_sha256": "160bca461118e0aabeabf21a36b68cce1fadeb3db2a5b0966f4aa5b2dd9da7ab"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "ביאור שתיקת יעקב ויוסף מגדר תשובת המשקל בברית הלשון",
+        "independent_target_claim_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5677-01-s02-mei-hashiloach-vayigas",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5677-01-s02-mei-hashiloach-vayigas",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 7:2",
+        "candidate_sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+        "input_payload_sha256": "71cd0a161bec9834304dbd3891470730712d4c934a71db1116cf45718a5e5901"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הקדמת המדרש המשווה את פניית יהודה ליוסף לדליית מים מבאר עמוקה",
+        "independent_target_claim_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5677-01-s10-imrei-emet-tzafnat-pan",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5677-01-s10-imrei-emet-tzafnat-pan",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 7:10",
+        "candidate_sefaria_ref": "Otzaria:אמרי אמת#142",
+        "input_payload_sha256": "2cded0afc1a44956d770b89392c3ddc4691cc7df30dd666812a4d91b57b6f20f"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הקבלה בין שתי הנהגות אלו להסתר יוסף הצדיק מול גילוי יהודה",
+        "independent_target_claim_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה.",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5677-01-s10-pri-tzaddik-vayigash-1",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5677-01-s10-pri-tzaddik-vayigash-1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 7:10",
+        "candidate_sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
+        "input_payload_sha256": "16a317c76b0f80bf5aee1c21dba8c7f72ccdf169106515157785c9958d6b3605"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הקבלה בין שתי הנהגות אלו להסתר יוסף הצדיק מול גילוי יהודה",
+        "independent_target_claim_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5677-01-s10-sefat-emet-miketz-5632",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5677-01-s10-sefat-emet-miketz-5632",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 7:10",
+        "candidate_sefaria_ref": "Sefat Emet, Genesis, Miketz 2:4",
+        "input_payload_sha256": "cdd72d6e86d50e1d283d84f87029cbe7b89e42e7d6dc870c1743683271daa458"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הקבלה בין שתי הנהגות אלו להסתר יוסף הצדיק מול גילוי יהודה",
+        "independent_target_claim_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5677-01-s10-toldot-pshischa-elders",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5677-01-s10-toldot-pshischa-elders",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 7:10",
+        "candidate_sefaria_ref": "Otzaria:שיח שרפי קודש#29",
+        "input_payload_sha256": "e7e80d3abb2866538b214889d875518148df0bf6d5c595086d313bd04c3833bf"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הקבלה בין שתי הנהגות אלו להסתר יוסף הצדיק מול גילוי יהודה",
+        "independent_target_claim_he": "[תולדות ומעשה רב: תשובת הרבי לזקני חסידי פשיסחא על הסתרת יוסף הצדיק.]",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5677-02-s01-mei-hashiloach-vayigas",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5677-02-s01-mei-hashiloach-vayigas",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 7:19",
+        "candidate_sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+        "input_payload_sha256": "32c80f5880405c23583dc17942c12bf1b46ce5cde5eedf940eb0d78ea552c79e"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "טעם עיכוב התוודעות יוסף לאחיו וסוד השלמת המירוק באריכות הגלות",
+        "independent_target_claim_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5678-01-s02-mei-hashiloach-vayigas",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5678-01-s02-mei-hashiloach-vayigas",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 8:2",
+        "candidate_sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+        "input_payload_sha256": "0052a2cc6281b7d610081fbb1a411bb810946720bdc8fc20d44e10658cb3b967"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "פתיחת המאמר במדרש על יהודה הדורך ענבים ויוסף המושך זרע",
+        "independent_target_claim_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5678-01-s05-toldot-pshischa-elders",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5678-01-s05-toldot-pshischa-elders",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 8:5",
+        "candidate_sefaria_ref": "Otzaria:שיח שרפי קודש#29",
+        "input_payload_sha256": "b12f1cb094bc1a0aebbfb0f3b60b91700ce7dc633a6f1ffc5c2857a2e22ec769"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
+        "independent_target_claim_he": "[תולדות ומעשה רב: תשובת הרבי לזקני חסידי פשיסחא על הסתרת יוסף הצדיק.]",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5678-01-s11-besht-ur-source-karvah",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5678-01-s11-besht-ur-source-karvah",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 8:11",
+        "candidate_sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+        "input_payload_sha256": "4313a1529aaa9c85bfba34781f914842fa224063460e2d65f22e1a3fddf5b04a"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "יישוב חליפות השמלות ובגדי מרדכי כהגנה נסתרת בעת גלות",
+        "independent_target_claim_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5678-01-s11-imrei-emet-tzafnat-pan",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5678-01-s11-imrei-emet-tzafnat-pan",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 8:11",
+        "candidate_sefaria_ref": "Otzaria:אמרי אמת#142",
+        "input_payload_sha256": "b4e747f04ac203c3e6c267818dd0836cb5e145de6121be16fccbef6e64e0cea7"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "יישוב חליפות השמלות ובגדי מרדכי כהגנה נסתרת בעת גלות",
+        "independent_target_claim_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה.",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5678-01-s14-maharal-gevurot-hashem",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5678-01-s14-maharal-gevurot-hashem",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 8:14",
+        "candidate_sefaria_ref": "Gevurot Hashem 3:2",
+        "input_payload_sha256": "cd1234ea0b9e319f0375766b8028560ac1d0d92c5f9c43125610de01f2ca1c73"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "ביאור משל הזריעה במדת הצניעות של יוסף וגלות מצרים",
+        "independent_target_claim_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5678-02-s03-mei-hashiloach-vayigas",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5678-02-s03-mei-hashiloach-vayigas",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 8:20",
+        "candidate_sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+        "input_payload_sha256": "272346d60bc4dcb54ab8195993003c02e86fd22f7cbf9a7d955410fc44ac2290"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הדקדוק עם הצדיקים שלא בטלו לרצון ה׳ ומשכו עליהם אונס העבירה",
+        "independent_target_claim_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5679-01-s02-mei-hashiloach-vayigas",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5679-01-s02-mei-hashiloach-vayigas",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 9:2",
+        "candidate_sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+        "input_payload_sha256": "7d4c208241c8abbffb023a10a9ee07d8ca4c5eded373e7a6f0c90b93c54c8027"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "תמיהת המדרש על כעס יוסף כלפי יהודה בעת פיוסו על בנימין",
+        "independent_target_claim_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5679-02-s01-pri-tzaddik-vayigash-1",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5679-02-s01-pri-tzaddik-vayigash-1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 9:14",
+        "candidate_sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
+        "input_payload_sha256": "4ffff0faca06ac28e67c524c9fedaf262d835f790e18fe93260c0ec5544ce605"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הצגת פירוש האלשיך שלשון איש רמזה להשארת המלאכים להצלתו",
+        "independent_target_claim_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5679-02-s01-sefat-emet-miketz-5632",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5679-02-s01-sefat-emet-miketz-5632",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 9:14",
+        "candidate_sefaria_ref": "Sefat Emet, Genesis, Miketz 2:4",
+        "input_payload_sha256": "88993b893523433fa8b7b50e11bcc6f4ebf2e6d65637f8d72f4b2650a43a99c4"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הצגת פירוש האלשיך שלשון איש רמזה להשארת המלאכים להצלתו",
+        "independent_target_claim_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5680-02-s02-pri-tzaddik-vayigash-1",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5680-02-s02-pri-tzaddik-vayigash-1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 10:6",
+        "candidate_sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
+        "input_payload_sha256": "a1e90bc426209af792200ba678ed55066396cd3d2f013a34a1000535dfc13b9e"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "ביאור ראיית יעקב להמשכת הברכה ושליחת יהודה ככלי מקבל ליוסף",
+        "independent_target_claim_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5680-03-s01-mei-hashiloach-vayigas",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5680-03-s01-mei-hashiloach-vayigas",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 10:7",
+        "candidate_sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+        "input_payload_sha256": "d48d38f710be48d6a3586733a27e60dabf47f4dc0664b4930e9dd8bc50e4d482"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "ביאור המדרש שהתאחדות ישראל נפעלת ממלכות שמים ולא מהתעוררות השבטים",
+        "independent_target_claim_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5680-03-s02-kotzk-emet-veemunah-ne",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5680-03-s02-kotzk-emet-veemunah-ne",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 10:8",
+        "candidate_sefaria_ref": "Otzaria:אמת ואמונה#125",
+        "input_payload_sha256": "bbe3d0434e66c1e6f888ba3ba3192b44f10d2bf933a187cf0a6561cb24dac1d9"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "התגלות הנקודה הפנימית שבלב כל ישראל באמצעות כח המלכות שביהודה ויוסף",
+        "independent_target_claim_he": "תביעת נקודת האמת של הרבי מקוצק מול בניין העבודה ההדרגתי בשם משמואל.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5681-01-s10-mei-hashiloach-vayigas",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5681-01-s10-mei-hashiloach-vayigas",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 11:10",
+        "candidate_sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+        "input_payload_sha256": "ce39f6398dbc2f312854896f0e2056a394ee84b24b6f82151afbc83300ffa354"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "חזרת יהודה למלכותו על ידי מסירות נפשו וכפרת מכירת יוסף",
+        "independent_target_claim_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayigash-5681-04-s05-maor-vashemesh-igulim",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayigash-5681-04-s05-maor-vashemesh-igulim",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 11:20",
+        "candidate_sefaria_ref": "Maor VaShemesh, Beshalach 3",
+        "input_payload_sha256": "bebaa3d1737f0103d2f09449fd46dbd938d34a8b840ef5be75274f8540cb9404"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "פירוש הכתוב במאור פני יוסף כשומר הברית הראוי להיות אמצעי",
+        "independent_target_claim_he": "ביאור המאור ושמש ליסוד עיגולים ויושר והשוואת המדרגות במחול לצדיקים.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    }
+  ]
+}

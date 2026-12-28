@@ -1,0 +1,3133 @@
+{
+  "schema_version": "1.0.0",
+  "audits": [
+    {
+      "audit_id": "aud-par-pp-shemos-5671-01-s02-mei-hashiloach-vayigas",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5671-01-s02-mei-hashiloach-vayigas",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 1:2",
+        "candidate_sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+        "input_payload_sha256": "a9f33578638b0fe4e5c28b2bef71b961b1cde7a1d5c5f7869ca5ab454e0a21a2"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "ביטול החיות בפגם הברית והתחדשות העבודה כל יום",
+        "independent_target_claim_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5671-01-s02-torah-or-terumah-80a-s",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5671-01-s02-torah-or-terumah-80a-s",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 1:2",
+        "candidate_sefaria_ref": "Torah Or, Terumah 80a",
+        "input_payload_sha256": "85f52dea1f56be6a34d047fdb9e328d33a9fcd7492379cebfbdbae32d24d55f8"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "ביטול החיות בפגם הברית והתחדשות העבודה כל יום",
+        "independent_target_claim_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5671-02-s01-mei-hashiloach-vayigas",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5671-02-s01-mei-hashiloach-vayigas",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 1:4",
+        "candidate_sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+        "input_payload_sha256": "2b172a2898a1687eae92f124c3b05035d5459949ccbe2b8de6c1014fb838e1c8"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "יישוב ארבעת המדרשים בשעבוד הרוחני והגשמי ושלש סעודות שבת",
+        "independent_target_claim_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5671-02-s01-pri-tzaddik-vayigash-1",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5671-02-s01-pri-tzaddik-vayigash-1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 1:4",
+        "candidate_sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
+        "input_payload_sha256": "ae9560696f89ae971985934f0301cdb584c2af7e98994d9746f0af52bc8ae433"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "יישוב ארבעת המדרשים בשעבוד הרוחני והגשמי ושלש סעודות שבת",
+        "independent_target_claim_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5671-02-s01-torah-or-terumah-80a-s",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5671-02-s01-torah-or-terumah-80a-s",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 1:4",
+        "candidate_sefaria_ref": "Torah Or, Terumah 80a",
+        "input_payload_sha256": "58b7d7162f3c20be3ea03fc846afb58555ad24a46b3af804a788a86250d3976a"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "יישוב ארבעת המדרשים בשעבוד הרוחני והגשמי ושלש סעודות שבת",
+        "independent_target_claim_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5671-03-s01-imrei-emet-tzafnat-pan",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5671-03-s01-imrei-emet-tzafnat-pan",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 1:5",
+        "candidate_sefaria_ref": "Otzaria:אמרי אמת#142",
+        "input_payload_sha256": "6a30b4710d9ee438eded28c8e0aea71b74069ee70fb7e61d0838798c356b0fcc"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "ביאור מעלת הבכורה ביחידיות ישראל בתשובה קודם הערבות",
+        "independent_target_claim_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה.",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5671-03-s01-maharal-gevurot-hashem",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5671-03-s01-maharal-gevurot-hashem",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 1:5",
+        "candidate_sefaria_ref": "Gevurot Hashem 3:2",
+        "input_payload_sha256": "4c8ec54a934e9b2d394fb8575887b87623b48178e766834deb335edf40024654"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "ביאור מעלת הבכורה ביחידיות ישראל בתשובה קודם הערבות",
+        "independent_target_claim_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5671-03-s01-pri-tzaddik-vayigash-1",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5671-03-s01-pri-tzaddik-vayigash-1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 1:5",
+        "candidate_sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
+        "input_payload_sha256": "c504a5c64c69b2bdb7fee6edf6e9822dc3c0fecdd89e85bc340cf91471bbefa6"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "ביאור מעלת הבכורה ביחידיות ישראל בתשובה קודם הערבות",
+        "independent_target_claim_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5671-03-s01-sefat-emet-miketz-5632",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5671-03-s01-sefat-emet-miketz-5632",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 1:5",
+        "candidate_sefaria_ref": "Sefat Emet, Genesis, Miketz 2:4",
+        "input_payload_sha256": "445db6eb0bcb59c787b028eeb3363c994e66273b646d5db6e507893954190e09"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "ביאור מעלת הבכורה ביחידיות ישראל בתשובה קודם הערבות",
+        "independent_target_claim_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5671-05-s01-besht-ur-source-karvah",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5671-05-s01-besht-ur-source-karvah",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 1:7",
+        "candidate_sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+        "input_payload_sha256": "70144ed8c888aa6ba538a23b5a8f7c4a3c90a96d63388c9c890c3f7900587707"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "טעם מניעת השבת וההתאספות כדי שתבוא הגאולה מלמעלה",
+        "independent_target_claim_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5671-05-s01-shelah-vayechi-derech",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5671-05-s01-shelah-vayechi-derech",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 1:7",
+        "candidate_sefaria_ref": "Shnei Luchot HaBrit, Torah Shebikhtav, Vayechi, Derekh Chayim 3",
+        "input_payload_sha256": "a2965dab50292ec214db7f1a5140898d0b5a5c0ac1d8a2892152a2b9e5708365"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "טעם מניעת השבת וההתאספות כדי שתבוא הגאולה מלמעלה",
+        "independent_target_claim_he": "תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5671-05-s01-torah-or-terumah-80a-s",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5671-05-s01-torah-or-terumah-80a-s",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 1:7",
+        "candidate_sefaria_ref": "Torah Or, Terumah 80a",
+        "input_payload_sha256": "c8b74bb03cce5f1f248aeb98cfbfc7707994a155250b8911b9d19c7e003811ec"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "טעם מניעת השבת וההתאספות כדי שתבוא הגאולה מלמעלה",
+        "independent_target_claim_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5672-01-s06-avnei-nezer-yd-talmud",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5672-01-s06-avnei-nezer-yd-talmud",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 2:6",
+        "candidate_sefaria_ref": "Otzaria:אגלי טל#1",
+        "input_payload_sha256": "24ca979a892cb84f22bb68101e7a4df436b4f9dbaf73e67f1224546c529a9cbf"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "דמיון חטא הפגם לרוצח בשגגה באובדן חיות הנפש בקדושה",
+        "independent_target_claim_he": "יסוד הקדמת האגלי טל בעניין השמחה והתענוג בתורה כהוצאה מן הכח אל הפועל.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5672-01-s07-besht-ur-source-karvah",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5672-01-s07-besht-ur-source-karvah",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 2:7",
+        "candidate_sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+        "input_payload_sha256": "ee1c0118a049eb2a7b4e9ef65c154e36e17d169f830be17b57001ad846dac284"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "מירוק חטא אובדן החיות באמצעות גזירת עבודת מצרים בחשק תמידי",
+        "independent_target_claim_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5672-01-s11-maharal-gevurot-hashem",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5672-01-s11-maharal-gevurot-hashem",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 2:11",
+        "candidate_sefaria_ref": "Gevurot Hashem 3:2",
+        "input_payload_sha256": "21f64ed12a9ad96491a63dff8a96ec9c0bc41e9ff8a3234487a41f975bde1f1c"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "יישוב דקדוק משה בהבחנה בין יציאה מעבדות להעלאה לחיות חדשה",
+        "independent_target_claim_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5672-01-s11-torah-or-terumah-80a-s",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5672-01-s11-torah-or-terumah-80a-s",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 2:11",
+        "candidate_sefaria_ref": "Torah Or, Terumah 80a",
+        "input_payload_sha256": "e43815fc9682539c80d40ab29cc387522616e9cad21aa440c3047a9e9c07741f"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "יישוב דקדוק משה בהבחנה בין יציאה מעבדות להעלאה לחיות חדשה",
+        "independent_target_claim_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5672-02-s02-maharal-gevurot-hashem",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5672-02-s02-maharal-gevurot-hashem",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 2:15",
+        "candidate_sefaria_ref": "Gevurot Hashem 3:2",
+        "input_payload_sha256": "3b195a2e36c9ff53f6c40496a1e12ddd90c0c5f47e713ab7a06d6bfa8a12b896"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "חיזוק בעבודת השם מכוח מחשבה טובה אמיתית מעומק הלב",
+        "independent_target_claim_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5672-02-s02-torah-or-terumah-80a-s",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5672-02-s02-torah-or-terumah-80a-s",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 2:15",
+        "candidate_sefaria_ref": "Torah Or, Terumah 80a",
+        "input_payload_sha256": "1bd26127f36a1f7baf4cf185f3883e876fb6eda643a38d19d44d88fcd7f5b92d"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "חיזוק בעבודת השם מכוח מחשבה טובה אמיתית מעומק הלב",
+        "independent_target_claim_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5672-04-s01-torah-or-terumah-80a-s",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5672-04-s01-torah-or-terumah-80a-s",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 2:19",
+        "candidate_sefaria_ref": "Torah Or, Terumah 80a",
+        "input_payload_sha256": "24c8ffad4a120a981f5eac04d38f287f661168fa7b54e1300e7a9430c0c704d0"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "תמיהת משה והקבלה בין שני מועדי השליחות לבריאת העולם",
+        "independent_target_claim_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5672-04-s02-avnei-nezer-yd-talmud",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5672-04-s02-avnei-nezer-yd-talmud",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 2:20",
+        "candidate_sefaria_ref": "Otzaria:אגלי טל#1",
+        "input_payload_sha256": "35d5f88f2fc20a8a936a4e299a2b50b82147b9448897a302eb4d82db960d362a"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הפסקת שעבוד הנפשות בדין בתשרי לעומת יציאה ברחמים בניסן",
+        "independent_target_claim_he": "יסוד הקדמת האגלי טל בעניין השמחה והתענוג בתורה כהוצאה מן הכח אל הפועל.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5672-04-s02-besht-ur-source-karvah",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5672-04-s02-besht-ur-source-karvah",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 2:20",
+        "candidate_sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+        "input_payload_sha256": "8428ba7ea7e1e12bc52c62b39595c6e46d289bc914a11fccca438a8523403432"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הפסקת שעבוד הנפשות בדין בתשרי לעומת יציאה ברחמים בניסן",
+        "independent_target_claim_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5673-01-s06-besht-ur-source-karvah",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5673-01-s06-besht-ur-source-karvah",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 4:6",
+        "candidate_sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+        "input_payload_sha256": "3209181c95bb89912c34aa1f636cf0e1269e66f02cfa359a9b53645a7a9107b2"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "צירוף שלוש המידות במצרים באמצעות שלוש גזירות הפוכות משורשן",
+        "independent_target_claim_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5673-01-s06-eglei-tal-borer-weekda",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5673-01-s06-eglei-tal-borer-weekda",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 4:6",
+        "candidate_sefaria_ref": "Otzaria:אגלי טל#12",
+        "input_payload_sha256": "96f428bf93501de67459c27d1a9dc0a71de16914e4f376e512bcc5055ca6958a"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "צירוף שלוש המידות במצרים באמצעות שלוש גזירות הפוכות משורשן",
+        "independent_target_claim_he": "יסוד בעל האגלי טל בגדר מלאכת בורר כתשתית לעבודת הבירורים בחול מול טהרת השבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5673-01-s06-torah-or-terumah-80a-s",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5673-01-s06-torah-or-terumah-80a-s",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 4:6",
+        "candidate_sefaria_ref": "Torah Or, Terumah 80a",
+        "input_payload_sha256": "abd01f396fbeb1cc0a904e5744113748d60865e09cda588d3f49daa486a02431"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "צירוף שלוש המידות במצרים באמצעות שלוש גזירות הפוכות משורשן",
+        "independent_target_claim_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5673-01-s10-imrei-emet-tzafnat-pan",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5673-01-s10-imrei-emet-tzafnat-pan",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 4:10",
+        "candidate_sefaria_ref": "Otzaria:אמרי אמת#142",
+        "input_payload_sha256": "83d13eb55f974a3e91dd3642d5b0816f0a4aeec49a4f379b47cbdb291dd59835"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "קושיא מדוע האשימו חכמים את משה שדיבר שלא כהוגן",
+        "independent_target_claim_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה.",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5673-02-s01-imrei-emet-tzafnat-pan",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5673-02-s01-imrei-emet-tzafnat-pan",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 4:15",
+        "candidate_sefaria_ref": "Otzaria:אמרי אמת#142",
+        "input_payload_sha256": "e625a44740575adbf690452a8079ba40139b1c1ac8a565685e2d771ef5d38041"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "פירוש הבאים מצרימה מלשון הווה מכוח התחדשותו המתמדת של יעקב",
+        "independent_target_claim_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה.",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5673-02-s01-maharal-gevurot-hashem",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5673-02-s01-maharal-gevurot-hashem",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 4:15",
+        "candidate_sefaria_ref": "Gevurot Hashem 3:2",
+        "input_payload_sha256": "720cb285920d29b28f7b16000f0cb27cdbde631690c4e2740c129812a719f33c"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "פירוש הבאים מצרימה מלשון הווה מכוח התחדשותו המתמדת של יעקב",
+        "independent_target_claim_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5673-02-s01-ohr-hachaim-miketz-40",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5673-02-s01-ohr-hachaim-miketz-40",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 4:15",
+        "candidate_sefaria_ref": "Or HaChaim on Genesis 40:14:1",
+        "input_payload_sha256": "a2c1f24259a9702c1e19e2b14c3de2f8d6cd5dc4092b60768ac1c7bf9480dc8c"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "פירוש הבאים מצרימה מלשון הווה מכוח התחדשותו המתמדת של יעקב",
+        "independent_target_claim_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5673-02-s01-torah-or-terumah-80a-s",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5673-02-s01-torah-or-terumah-80a-s",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 4:15",
+        "candidate_sefaria_ref": "Torah Or, Terumah 80a",
+        "input_payload_sha256": "192e42066bb1a63e9dc6388a467e014e2a174c177a2d8aa664cdd5939d5327e8"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "פירוש הבאים מצרימה מלשון הווה מכוח התחדשותו המתמדת של יעקב",
+        "independent_target_claim_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5673-04-s01-imrei-emet-tzafnat-pan",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5673-04-s01-imrei-emet-tzafnat-pan",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 4:17",
+        "candidate_sefaria_ref": "Otzaria:אמרי אמת#142",
+        "input_payload_sha256": "c32b6bc88b5b6168159af1290a61d4a391292cd17669b72b1ff233b8638cdeaf"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הגדרת גלות מצרים ככפולה והטעם שפרעה לקה תחילה בעבור העצה",
+        "independent_target_claim_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה.",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5673-04-s02-torah-or-terumah-80a-s",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5673-04-s02-torah-or-terumah-80a-s",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 4:18",
+        "candidate_sefaria_ref": "Torah Or, Terumah 80a",
+        "input_payload_sha256": "08332380ad0068981100a22b7a59e9d839d4290de85bc9ff213f2ab427f0506a"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "יישום יסוד השכל והגוף בעבודת השבת וברכת ששת הימים",
+        "independent_target_claim_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5673-05-s01-torah-or-terumah-80a-s",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5673-05-s01-torah-or-terumah-80a-s",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 4:19",
+        "candidate_sefaria_ref": "Torah Or, Terumah 80a",
+        "input_payload_sha256": "954b1d2c96bc086c114dc939c7a57c7ac470e9bcbc7860dea71a9a827d14b429"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "דיוק לשון עשיתן במילדות וביאור שהנאה בקיום המצווה נחשבת כמעשה",
+        "independent_target_claim_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5673-05-s02-eglei-tal-borer-weekda",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5673-05-s02-eglei-tal-borer-weekda",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 4:20",
+        "candidate_sefaria_ref": "Otzaria:אגלי טל#12",
+        "input_payload_sha256": "73bb652a3f2745d5a0753585688342081b4b9fdb50f90e164e14e4629763ceaf"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "יישום היסוד על שמירת השבת ומאור הפנים המביא תוספת ברכה",
+        "independent_target_claim_he": "יסוד בעל האגלי טל בגדר מלאכת בורר כתשתית לעבודת הבירורים בחול מול טהרת השבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5673-06-s01-imrei-emet-tzafnat-pan",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5673-06-s01-imrei-emet-tzafnat-pan",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 4:22",
+        "candidate_sefaria_ref": "Otzaria:אמרי אמת#142",
+        "input_payload_sha256": "b7a0095223abcfb8ead6a39628157e771b26427b7452295642543ba6b841a7a1"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "ביאור חתימת הבכורה בעקבות תשובת ישראל ביחידות תחת הסתרת פנים",
+        "independent_target_claim_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה.",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5673-06-s01-maharal-gevurot-hashem",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5673-06-s01-maharal-gevurot-hashem",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 4:22",
+        "candidate_sefaria_ref": "Gevurot Hashem 3:2",
+        "input_payload_sha256": "ad00dc727d29b2b03bfcb68a02b514c3a473a470b9bde0afe12050d2f27e2dd0"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "ביאור חתימת הבכורה בעקבות תשובת ישראל ביחידות תחת הסתרת פנים",
+        "independent_target_claim_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5673-06-s01-sefat-emet-miketz-5632",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5673-06-s01-sefat-emet-miketz-5632",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 4:22",
+        "candidate_sefaria_ref": "Sefat Emet, Genesis, Miketz 2:4",
+        "input_payload_sha256": "8096d323b25ed3d5c728095d1ed1d620fdcaab882e082aefdb690677596b1a98"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "ביאור חתימת הבכורה בעקבות תשובת ישראל ביחידות תחת הסתרת פנים",
+        "independent_target_claim_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5673-06-s01-toldot-pshischa-elders",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5673-06-s01-toldot-pshischa-elders",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 4:22",
+        "candidate_sefaria_ref": "Otzaria:שיח שרפי קודש#29",
+        "input_payload_sha256": "e593efe697940be168c945198ce7cd989c3ab5f52cc05a08af554078247b5452"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "ביאור חתימת הבכורה בעקבות תשובת ישראל ביחידות תחת הסתרת פנים",
+        "independent_target_claim_he": "[תולדות ומעשה רב: תשובת הרבי לזקני חסידי פשיסחא על הסתרת יוסף הצדיק.]",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5674-01-s03-avnei-nezer-yd-talmud",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5674-01-s03-avnei-nezer-yd-talmud",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 5:3",
+        "candidate_sefaria_ref": "Otzaria:אגלי טל#1",
+        "input_payload_sha256": "2f1b8306be5fd4fa3f024e1d5624fe48ebe866eb360728ba42ee7e7489bc07ea"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הקבלת שלש המתנות לנפש רוח ונשמה וטעם שמן מתנה",
+        "independent_target_claim_he": "יסוד הקדמת האגלי טל בעניין השמחה והתענוג בתורה כהוצאה מן הכח אל הפועל.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5674-01-s05-eglei-tal-borer-weekda",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5674-01-s05-eglei-tal-borer-weekda",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 5:5",
+        "candidate_sefaria_ref": "Otzaria:אגלי טל#12",
+        "input_payload_sha256": "e9ed690d3a3c13829211f3a14ad2b35fc0429036767cddf7d8f16c4f825c2a80"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "זכיית ישראל בצד מה בשלש המתנות ביום השבת הקדוש",
+        "independent_target_claim_he": "יסוד בעל האגלי טל בגדר מלאכת בורר כתשתית לעבודת הבירורים בחול מול טהרת השבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5674-01-s06-besht-ur-source-karvah",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5674-01-s06-besht-ur-source-karvah",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 5:6",
+        "candidate_sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+        "input_payload_sha256": "d9e88640f70977e810e9d5571ff1d375a9758f074f0c61bd4d9eb4e042e1e1be"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הפער בין שלמות האבות לירושת הדורות והצורך במירוק בגלות",
+        "independent_target_claim_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5674-01-s06-torah-or-terumah-80a-s",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5674-01-s06-torah-or-terumah-80a-s",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 5:6",
+        "candidate_sefaria_ref": "Torah Or, Terumah 80a",
+        "input_payload_sha256": "39169a04c71a4b8c7d4eb71f94fa7efac5da817e577cc49bcbec753220971c02"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הפער בין שלמות האבות לירושת הדורות והצורך במירוק בגלות",
+        "independent_target_claim_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5674-04-s01-besht-ur-source-karvah",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5674-04-s01-besht-ur-source-karvah",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 5:16",
+        "candidate_sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+        "input_payload_sha256": "2541ddda5ae6f57587be60d6356a7fc1e124e046fccd137cb0ec87c10677a3e7"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "יישוב לשון לפיכך במדרש הסנה ומעלת הכניעה שבלב",
+        "independent_target_claim_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5675-01-s03-besht-ur-source-karvah",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5675-01-s03-besht-ur-source-karvah",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 6:3",
+        "candidate_sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+        "input_payload_sha256": "8fb9a9c4a6c052713c4e2c703ffd26eb9154a008f05a48140345a437ae29a56d"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "יסוד האבני נזר בריצוי הפרטי והכללי והחילוק בין שכל ללב",
+        "independent_target_claim_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5675-01-s03-torah-or-terumah-80a-s",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5675-01-s03-torah-or-terumah-80a-s",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 6:3",
+        "candidate_sefaria_ref": "Torah Or, Terumah 80a",
+        "input_payload_sha256": "5ed6e689092d531c7a88c3d62e17cf1308ac141af787503344690da16180f0b0"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "יסוד האבני נזר בריצוי הפרטי והכללי והחילוק בין שכל ללב",
+        "independent_target_claim_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5675-01-s05-shelah-vayechi-derech",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5675-01-s05-shelah-vayechi-derech",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 6:5",
+        "candidate_sefaria_ref": "Shnei Luchot HaBrit, Torah Shebikhtav, Vayechi, Derekh Chayim 3",
+        "input_payload_sha256": "bcb34e6a4a22018b68a82c8a823948a39972787879418415013e92710b6b3d30"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הקבלת השמות ישראל ויעקב למעלת השכל ולתשוקת הלב המשותפת",
+        "independent_target_claim_he": "תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5675-01-s09-maharal-gevurot-hashem",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5675-01-s09-maharal-gevurot-hashem",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 6:9",
+        "candidate_sefaria_ref": "Gevurot Hashem 3:2",
+        "input_payload_sha256": "7254e353e3ee6470e6ec25d9fe827d616fee1bb09677d7a82bcaceea50c81b98"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "קישור הכפילות לשבת ולזמירות פתורא ומנרתא כנגד לב ומוח",
+        "independent_target_claim_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5675-02-s01-besht-ur-source-karvah",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5675-02-s01-besht-ur-source-karvah",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 6:10",
+        "candidate_sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+        "input_payload_sha256": "6876eab9592b64d6bb0c79ec276970ddfc3cf2208958726bba46551013c6e311"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "טעם חזרת שמות השבטים כדי להקדים הרפואה של הגאולה לגלות",
+        "independent_target_claim_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5675-02-s02-torah-or-terumah-80a-s",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5675-02-s02-torah-or-terumah-80a-s",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 6:11",
+        "candidate_sefaria_ref": "Torah Or, Terumah 80a",
+        "input_payload_sha256": "7a1db6c348f290bb98cb14edcb247af8d8616dd9e5f20b2dc54983f99caff8d9"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "היישום למניית ימי השבוע משבת שעברה ככח להחזיק מעמד",
+        "independent_target_claim_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5675-03-s01-besht-ur-source-karvah",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5675-03-s01-besht-ur-source-karvah",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 6:12",
+        "candidate_sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+        "input_payload_sha256": "ee95374966062b0ef3227c2ff56913caf2806b7d0e126a1cba3b75309a02e1ca"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "העמדת הקושיא מיוכבד לאחר יישוב עניין סרח בת אשר ואפרים",
+        "independent_target_claim_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5675-03-s01-pri-tzaddik-vayigash-1",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5675-03-s01-pri-tzaddik-vayigash-1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 6:12",
+        "candidate_sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
+        "input_payload_sha256": "3afb2e18fe6523bc6c940a6e83e5a21d47acf80449442d34507aea6938f5c3f5"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "העמדת הקושיא מיוכבד לאחר יישוב עניין סרח בת אשר ואפרים",
+        "independent_target_claim_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5675-03-s01-sefat-emet-miketz-5632",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5675-03-s01-sefat-emet-miketz-5632",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 6:12",
+        "candidate_sefaria_ref": "Sefat Emet, Genesis, Miketz 2:4",
+        "input_payload_sha256": "7641242ebac1033cd861bda65851ae1297429bbca47ef8f9a789187e44772d3f"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "העמדת הקושיא מיוכבד לאחר יישוב עניין סרח בת אשר ואפרים",
+        "independent_target_claim_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5675-03-s01-torah-or-terumah-80a-s",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5675-03-s01-torah-or-terumah-80a-s",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 6:12",
+        "candidate_sefaria_ref": "Torah Or, Terumah 80a",
+        "input_payload_sha256": "bbd08d80a2455c8901ad6ffc5750ce8d6976d400eebf708e6478536d457a7497"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "העמדת הקושיא מיוכבד לאחר יישוב עניין סרח בת אשר ואפרים",
+        "independent_target_claim_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5675-04-s02-imrei-emet-tzafnat-pan",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5675-04-s02-imrei-emet-tzafnat-pan",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 6:15",
+        "candidate_sefaria_ref": "Otzaria:אמרי אמת#142",
+        "input_payload_sha256": "329b1db8297952f51f7113d43c84b9de945b3ceca97a2ec5cbdebd7818a64597"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "טעם מצות המילה ושם שדי כגבול בפני התפשטות הטומאה",
+        "independent_target_claim_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה.",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5675-04-s03-mei-hashiloach-vayigas",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5675-04-s03-mei-hashiloach-vayigas",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 6:16",
+        "candidate_sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+        "input_payload_sha256": "8ffc0213a943d0d489bfe37289311a964b550aed574982cb964af750d5bd1a8a"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "ביאור שיוסף מקיים את הקדושה והפרוץ גרם לכוח המצרים",
+        "independent_target_claim_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5675-04-s03-pri-tzaddik-vayigash-1",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5675-04-s03-pri-tzaddik-vayigash-1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 6:16",
+        "candidate_sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
+        "input_payload_sha256": "1ae1141c1444ac7e9f05b99ee9be7f23cae64641d892d89774b6662c43243702"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "ביאור שיוסף מקיים את הקדושה והפרוץ גרם לכוח המצרים",
+        "independent_target_claim_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5675-04-s03-sefat-emet-miketz-5632",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5675-04-s03-sefat-emet-miketz-5632",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 6:16",
+        "candidate_sefaria_ref": "Sefat Emet, Genesis, Miketz 2:4",
+        "input_payload_sha256": "e490efab184337c00e415389bbebabf2aca92d439970a3193a73b4e6c1b95a76"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "ביאור שיוסף מקיים את הקדושה והפרוץ גרם לכוח המצרים",
+        "independent_target_claim_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5675-05-s02-imrei-emet-tzafnat-pan",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5675-05-s02-imrei-emet-tzafnat-pan",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 6:19",
+        "candidate_sefaria_ref": "Otzaria:אמרי אמת#142",
+        "input_payload_sha256": "7f413663de1945da35f8cf08361ddecc56f01326372d68ba47e00d46b2739ff6"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "השפעת יוסף ישירות מה׳ וטעם כפיית המצרים למילה",
+        "independent_target_claim_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה.",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5675-06-s01-maharal-gevurot-hashem",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5675-06-s01-maharal-gevurot-hashem",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 6:22",
+        "candidate_sefaria_ref": "Gevurot Hashem 3:2",
+        "input_payload_sha256": "893d9a03570c0a8fce5ede92850266f57ac4c7ac52fcb7e2c6612d55e758e90e"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "מדרש צרעת פרעה וקושיית רפואתו לצורך הצלת ישראל",
+        "independent_target_claim_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5675-06-s03-avnei-nezer-oc-chanuka",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5675-06-s03-avnei-nezer-oc-chanuka",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 6:24",
+        "candidate_sefaria_ref": "Otzaria:אבני נזר אורח חיים#4501",
+        "input_payload_sha256": "fc3d83832b30eb66cfcd6edd02266ed321612fdfec38a5726a178d6970ce2190"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "משל העובר במעי האם והיפוך המכות לטובת ישראל",
+        "independent_target_claim_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5675-07-s01-kotzk-emet-veemunah-ne",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5675-07-s01-kotzk-emet-veemunah-ne",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 6:27",
+        "candidate_sefaria_ref": "Otzaria:אמת ואמונה#125",
+        "input_payload_sha256": "1423fda58d37029d46436bc7b48c83009954c783a7c6160823bbe96572c77ef8"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "ביאור מחלוקת מיכאל וגבריאל בסנה כנגד סדר בריאת העולם",
+        "independent_target_claim_he": "תביעת נקודת האמת של הרבי מקוצק מול בניין העבודה ההדרגתי בשם משמואל.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5675-07-s01-torah-or-terumah-80a-s",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5675-07-s01-torah-or-terumah-80a-s",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 6:27",
+        "candidate_sefaria_ref": "Torah Or, Terumah 80a",
+        "input_payload_sha256": "7a1be0a034a73c9dc73ae74076ddd84b05d8b2129991f1f37c9e49e661437e25"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "ביאור מחלוקת מיכאל וגבריאל בסנה כנגד סדר בריאת העולם",
+        "independent_target_claim_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5675-08-s02-pri-tzaddik-vayigash-1",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5675-08-s02-pri-tzaddik-vayigash-1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 6:29",
+        "candidate_sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
+        "input_payload_sha256": "de80ebd485ed5f8e40d72b0c32cd501e75da30e9ca4dd440c72d95d1defe6e7d"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "ביאור חטא משה מול מידת אהרן להשפיל עצמו למען ישראל",
+        "independent_target_claim_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5676-01-s02-torah-or-terumah-80a-s",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5676-01-s02-torah-or-terumah-80a-s",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 7:2",
+        "candidate_sefaria_ref": "Torah Or, Terumah 80a",
+        "input_payload_sha256": "6c6212cd388eb5a7ca802485dd2bcc997e7f014dffd6a7bfcaef9af05015f59b"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "פתיחת המדרש על הפרת הברית וקללת הנחש כסילוק חיבור וחיות",
+        "independent_target_claim_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5676-01-s06-avnei-nezer-yd-talmud",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5676-01-s06-avnei-nezer-yd-talmud",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 7:6",
+        "candidate_sefaria_ref": "Otzaria:אגלי טל#1",
+        "input_payload_sha256": "45b99712224663f0084769a125d2d8da23b5402685edc55f3284afb7f40a6efe"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "מצרים כשורש הגליות והתחדשות החיות בשלשה קשרים שבת ברית ותורה",
+        "independent_target_claim_he": "יסוד הקדמת האגלי טל בעניין השמחה והתענוג בתורה כהוצאה מן הכח אל הפועל.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5676-01-s06-besht-ur-source-karvah",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5676-01-s06-besht-ur-source-karvah",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 7:6",
+        "candidate_sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+        "input_payload_sha256": "a3a622d49fe1d2d4f7714ab1e8508f6b17a580577cc426720e259bdd1060970c"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "מצרים כשורש הגליות והתחדשות החיות בשלשה קשרים שבת ברית ותורה",
+        "independent_target_claim_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5676-02-s02-torah-or-terumah-80a-s",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5676-02-s02-torah-or-terumah-80a-s",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 7:8",
+        "candidate_sefaria_ref": "Torah Or, Terumah 80a",
+        "input_payload_sha256": "91af245d3d92b8dfbd17c432ad5a6db920daf03a419c1228fae7aa24d529f141"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "שלימות המדות בשמות טוב וטוביה וצורך העזות לעבודת הבורא",
+        "independent_target_claim_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5676-03-s01-besht-ur-source-karvah",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5676-03-s01-besht-ur-source-karvah",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 7:10",
+        "candidate_sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+        "input_payload_sha256": "7c15d74b35be61f75d0c2d1b11e1a4235f69d3890a43b9eda35135b336ecfe6c"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הכאת המצרי וכלל הבירור בגלות מצרים ואיסור הישיבה בה",
+        "independent_target_claim_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5676-03-s01-maharal-gevurot-hashem",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5676-03-s01-maharal-gevurot-hashem",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 7:10",
+        "candidate_sefaria_ref": "Gevurot Hashem 3:2",
+        "input_payload_sha256": "08acf58883e258740b12092a343c74382a6bb765beb66112f9ff84b50a0c76b0"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הכאת המצרי וכלל הבירור בגלות מצרים ואיסור הישיבה בה",
+        "independent_target_claim_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5676-03-s03-kotzk-emet-veemunah-ne",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5676-03-s03-kotzk-emet-veemunah-ne",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 7:12",
+        "candidate_sefaria_ref": "Otzaria:אמת ואמונה#125",
+        "input_payload_sha256": "8e9cc5ae69362997494dbac15884f074ffd00c30d0f1211171b92d4a7c6b66d4"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "טהרת הטוב הנשאב מהקליפות וחטא דתן ואבירם בגאות קין",
+        "independent_target_claim_he": "תביעת נקודת האמת של הרבי מקוצק מול בניין העבודה ההדרגתי בשם משמואל.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5676-03-s03-torah-or-terumah-80a-s",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5676-03-s03-torah-or-terumah-80a-s",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 7:12",
+        "candidate_sefaria_ref": "Torah Or, Terumah 80a",
+        "input_payload_sha256": "ac5e26f82a0d8510a668953ca359ef4fb3a31346d3c2433be25f0890727ecd79"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "טהרת הטוב הנשאב מהקליפות וחטא דתן ואבירם בגאות קין",
+        "independent_target_claim_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5676-04-s02-besht-ur-source-karvah",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5676-04-s02-besht-ur-source-karvah",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 7:15",
+        "candidate_sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+        "input_payload_sha256": "458546906e05a0007bd0df1fd3923baa4475c855b8190dd287460ec4b3db8111"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "שליחת אש התעוררות בלב ישראל והכנה לשמיעת קול התשובה בשבת",
+        "independent_target_claim_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5676-04-s02-torah-or-terumah-80a-s",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5676-04-s02-torah-or-terumah-80a-s",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 7:15",
+        "candidate_sefaria_ref": "Torah Or, Terumah 80a",
+        "input_payload_sha256": "479e81909b71e80d69b7755ac1ba29a64d3caba0a6e7e6c373d50a9417017b2d"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "שליחת אש התעוררות בלב ישראל והכנה לשמיעת קול התשובה בשבת",
+        "independent_target_claim_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5677-01-s05-besht-ur-source-karvah",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5677-01-s05-besht-ur-source-karvah",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 8:5",
+        "candidate_sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+        "input_payload_sha256": "6d990d22efebcf22ef28adb50c16c9f66af454e54c6cda12359b02c79a1c602c"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הקבלת שבעים נפש לכלל והשבטים לפרט ויישוב רש״י והמדרש",
+        "independent_target_claim_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5677-01-s09-torah-or-terumah-80a-s",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5677-01-s09-torah-or-terumah-80a-s",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 8:9",
+        "candidate_sefaria_ref": "Torah Or, Terumah 80a",
+        "input_payload_sha256": "27826756fc65ba952af3af4256d57bd2ebb475ace31b9e8af268fc355ed3dabc"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "ביאור לשון היחיד של פרעה בלקיחת כוח האחדות מישראל",
+        "independent_target_claim_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5677-01-s10-shelah-vayechi-derech",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5677-01-s10-shelah-vayechi-derech",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 8:10",
+        "candidate_sefaria_ref": "Shnei Luchot HaBrit, Torah Shebikhtav, Vayechi, Derekh Chayim 3",
+        "input_payload_sha256": "6206e6e4d28c7734efbbb58cb47814d14eed027a5e8802825e7acaf8eb76ac2f"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "טעם זכות בני יתרו לישב באחדות הסנהדרין מידה כנגד מידה",
+        "independent_target_claim_he": "תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5677-01-s13-maharal-gevurot-hashem",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5677-01-s13-maharal-gevurot-hashem",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 8:13",
+        "candidate_sefaria_ref": "Gevurot Hashem 3:2",
+        "input_payload_sha256": "e916e50596a4a41e4a55878a8a55c41ee4b5ff654e9fb04399d397e00d0477db"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "השבת מחזירה כוח האחדות בכל הגלויות בבחינות שמור וזכור",
+        "independent_target_claim_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5677-02-s02-torah-or-terumah-80a-s",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5677-02-s02-torah-or-terumah-80a-s",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 8:19",
+        "candidate_sefaria_ref": "Torah Or, Terumah 80a",
+        "input_payload_sha256": "3097cad28996f74348f692e509489a5e619d538af546e5db3a9e1fd91ee0f5c1"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "ביאור נוטריקון לי ראש ותעודת האדם כבן מלך",
+        "independent_target_claim_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5677-02-s05-besht-ur-source-karvah",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5677-02-s05-besht-ur-source-karvah",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 8:22",
+        "candidate_sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+        "input_payload_sha256": "9e699b225e05289e1ac070093936f1fef927d7abd2084c55908de66a6007d332"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "חיזוק ישראל בגלות מצרים ולימוד לדורנו בסבל הגלות",
+        "independent_target_claim_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5677-03-s01-besht-ur-source-karvah",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5677-03-s01-besht-ur-source-karvah",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 8:23",
+        "candidate_sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+        "input_payload_sha256": "b275ba7a864304798db72d64b165781abbc22e86fcb24ffa163847bc7276c593"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "בשורת רוח הקודש להצלת ישראל מיאוש בשעבוד מצרים",
+        "independent_target_claim_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5677-04-s01-ohr-hachaim-miketz-40",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5677-04-s01-ohr-hachaim-miketz-40",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 8:24",
+        "candidate_sefaria_ref": "Or HaChaim on Genesis 40:14:1",
+        "input_payload_sha256": "80e44779ab858d647b650c52dd5cffc835ed64514a7dc0a791177131ad6cf68c"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "דיוק במדרש תלישת משה וביאור ייחוד מדרגת נבואתו",
+        "independent_target_claim_he": "מקור החילוק בין ישועה הבאה ממילא על ידי השליח לבין תלייתה ברצונו של שר המשקים.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5677-05-s01-maharal-gevurot-hashem",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5677-05-s01-maharal-gevurot-hashem",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 8:25",
+        "candidate_sefaria_ref": "Gevurot Hashem 3:2",
+        "input_payload_sha256": "5f121da07d294a8a7dc508f2203ec385bccfbade70a1073819c8967b078dba1d"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "נפילת שר מצרים הסרת המסך וייחוס הדברים לגלותנו",
+        "independent_target_claim_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5678-01-s02-maharal-gevurot-hashem",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5678-01-s02-maharal-gevurot-hashem",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 9:2",
+        "candidate_sefaria_ref": "Gevurot Hashem 3:2",
+        "input_payload_sha256": "e856cbe621a83d0187444774a420249a8877596215572fce4a4814b91b74c786"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "פתיחה בקושיות על סדר טענות משה ומהות לשון והן",
+        "independent_target_claim_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5678-01-s06-torah-or-terumah-80a-s",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5678-01-s06-torah-or-terumah-80a-s",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 9:6",
+        "candidate_sefaria_ref": "Torah Or, Terumah 80a",
+        "input_payload_sha256": "f3b3809bf2a8bccd08447d98d11fc46081095b553c919581fde8c04266904703"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "חילוק בין הצלת העשוק ברחמים לביזת האויב בדין",
+        "independent_target_claim_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5679-01-s02-besht-ur-source-karvah",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5679-01-s02-besht-ur-source-karvah",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 10:2",
+        "candidate_sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+        "input_payload_sha256": "7de676e6cd381061c0fa1b16c31cb51b48bc9de904710197c254c1d30de2f89d"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "יישוב מחלוקת מיכאל וגבריאל בהקדמת הדין על מצרים קודם החסד",
+        "independent_target_claim_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5679-01-s02-torah-or-terumah-80a-s",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5679-01-s02-torah-or-terumah-80a-s",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 10:2",
+        "candidate_sefaria_ref": "Torah Or, Terumah 80a",
+        "input_payload_sha256": "8ff1663e8ec6e3d2a85463f3bf0527735e6b5430b3f6a213c3265122c8677640"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "יישוב מחלוקת מיכאל וגבריאל בהקדמת הדין על מצרים קודם החסד",
+        "independent_target_claim_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5681-01-s03-besht-ur-source-karvah",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5681-01-s03-besht-ur-source-karvah",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 12:3",
+        "candidate_sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+        "input_payload_sha256": "33c7e9d0c705f8b1f78383fdced2c5f6db173ef5ef3065e7525a827057c9df82"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "שבח השבעים נפש שעמדו בצדקותם גם במצרים ואחר יעקב",
+        "independent_target_claim_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5682-01-s03-besht-ur-source-karvah",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5682-01-s03-besht-ur-source-karvah",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 13:3",
+        "candidate_sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+        "input_payload_sha256": "aa26881c4b454185fd6017dd552e37d2338b4a98de4e43871926887a42813038"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "קריאת השם כמינוי לכל שבט למשמר ופעולה בגלות",
+        "independent_target_claim_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5683-02-s02-besht-ur-source-karvah",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5683-02-s02-besht-ur-source-karvah",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 14:8",
+        "candidate_sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+        "input_payload_sha256": "c3d2e6f820eea3692b0da0539d559ab56629cddccba8d3a75ef6892e6e12dc4e"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "קדימת הגאולה לגלות והשוואתה לקדימת השבת לאדם הראשון",
+        "independent_target_claim_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5683-02-s02-torah-or-terumah-80a-s",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5683-02-s02-torah-or-terumah-80a-s",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 14:8",
+        "candidate_sefaria_ref": "Torah Or, Terumah 80a",
+        "input_payload_sha256": "10025918e4b5658e77139b2a6973e796d2680fbe66120be2e56ef3069917e605"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "קדימת הגאולה לגלות והשוואתה לקדימת השבת לאדם הראשון",
+        "independent_target_claim_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5683-03-s01-besht-ur-source-karvah",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5683-03-s01-besht-ur-source-karvah",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 14:9",
+        "candidate_sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+        "input_payload_sha256": "76ac491e8acab5e24a4d83e36baffbb225ffe04632d65900fe6aa01738eaeab7"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "מעלת השפלות בישראל ובמשה ובסיני כסיבת השראת השכינה",
+        "independent_target_claim_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5684-01-s02-maharal-gevurot-hashem",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5684-01-s02-maharal-gevurot-hashem",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 15:2",
+        "candidate_sefaria_ref": "Gevurot Hashem 3:2",
+        "input_payload_sha256": "0f2aaaa12031e70456ba6fa8f490f064bc6f6fcb85b96fdf16212b349ef4b855"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "החלשת כוחות החיצונים במחשבת הגוים וסיבת ששה בכרס אחד",
+        "independent_target_claim_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-shemos-5684-01-s02-torah-or-terumah-80a-s",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-shemos-5684-01-s02-torah-or-terumah-80a-s",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 15:2",
+        "candidate_sefaria_ref": "Torah Or, Terumah 80a",
+        "input_payload_sha256": "7254ac9d23182b5e2f2742e532c7167fd9515a79776ccbe876affd5456580b60"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "החלשת כוחות החיצונים במחשבת הגוים וסיבת ששה בכרס אחד",
+        "independent_target_claim_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    }
+  ]
+}

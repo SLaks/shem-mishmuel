@@ -1129,12 +1129,12 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shabbat_21b.11",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shabbat_21b.11",
-      "angle_id": "ang-61ec990a",
-      "angle_label_he": "ביאור קביעות אורות חנוכה לכל השנה משום היתר המלאכה שבהם",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org",
+      "angle_id": "ang-a25ea80c",
+      "angle_label_he": "ביאור שלוש תקנות חנוכה נרות הלל והודאה והארת אור יום ראשון",
       "apparatus_tier": "makor"
     },
     {
@@ -1172,13 +1172,13 @@
         "audit_id": "aud-cit-vag-chanukah-5672-04-02-006",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5485,
+          "composite_score": 0.5623,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.5631,
-            "relevance": 0.8836,
-            "topic_alignment": 0.8851,
+            "lexical_fidelity": 0.6128,
+            "relevance": 0.9,
+            "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,
@@ -1257,12 +1257,12 @@
         "audit_id": "aud-cit-chanukah-5672-04-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1270,22 +1270,26 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Esther_9.27",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Esther_9.27",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           0,
           30
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-845a99b7",
+      "angle_label_he": "הבדל תקנת חנוכה בלשכת הגזית מתקנת פורים שדרשה קבלת ישראל"
     },
     {
       "citation_id": "cit-chanukah-5672-04-s02-03",
@@ -1314,12 +1318,12 @@
         "audit_id": "aud-cit-chanukah-5672-04-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "composite_score": 0.7649,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1327,16 +1331,20 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Esther_9.23",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Esther_9.23",
-      "apparatus_tier": "makor"
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "apparatus_tier": "makor",
+      "angle_id": "ang-c4216bc1",
+      "angle_label_he": "הבדל תקנת חנוכה בלשכת הגזית מתקנת פורים שדרשה קבלת ישראל"
     },
     {
       "citation_id": "cit-chanukah-5672-04-s02-04",
@@ -1365,13 +1373,13 @@
         "audit_id": "aud-cit-chanukah-5672-04-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6448,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.757,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4725,
-            "relevance": 0.8404,
-            "topic_alignment": 0.3338,
+            "lexical_fidelity": 0.5529,
+            "relevance": 0.9,
+            "topic_alignment": 0.6713,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1379,21 +1387,23 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shabbat_23a",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shabbat_23a",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org",
       "quote_spans": [
         [
           72,
           126
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-d5635e2d",
+      "angle_label_he": "הבדל תקנת חנוכה בלשכת הגזית מתקנת פורים שדרשה קבלת ישראל"
     },
     {
       "citation_id": "cit-chanukah-5672-04-s02-05",
@@ -1422,12 +1432,12 @@
         "audit_id": "aud-cit-chanukah-5672-04-s02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7328,
+          "composite_score": 0.7538,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.68,
-            "relevance": 0.5435,
+            "relevance": 0.5889,
             "topic_alignment": 0.7704,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1440,10 +1450,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Deuteronomy_17.8",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Deuteronomy_17.8",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "extra_anchors": [
         {
           "char_start": 362,
@@ -1478,7 +1488,9 @@
           517
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-cdd6e6e9",
+      "angle_label_he": "הבדל תקנת חנוכה בלשכת הגזית מתקנת פורים שדרשה קבלת ישראל"
     },
     {
       "citation_id": "cit-chanukah-5672-04-s02-07",
@@ -1506,12 +1518,12 @@
         "audit_id": "aud-cit-chanukah-5672-04-s02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1519,22 +1531,24 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Sanhedrin_14b.4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sanhedrin_14b.4",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
       "quote_spans": [
         [
           167,
           196
         ]
       ],
-      "angle_id": "ang-964de401",
+      "angle_id": "ang-3ef5624c",
       "angle_label_he": "הבדל תקנת חנוכה בלשכת הגזית מתקנת פורים שדרשה קבלת ישראל",
       "apparatus_tier": "remez"
     },
@@ -1565,13 +1579,13 @@
         "audit_id": "aud-cit-chanukah-5672-04-s02-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7203,
+          "composite_score": 0.7747,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4827,
-            "relevance": 0.8819,
-            "topic_alignment": 0.6165,
+            "lexical_fidelity": 0.5731,
+            "relevance": 0.9,
+            "topic_alignment": 0.8073,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1599,7 +1613,9 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "ellipsis_tail_he": "ומקרא מגילה הלכך פשיטא מלתא דלית הלכתא כרבי יוחנן בלולב ואע״ג דשמואל ור׳ יוחנן הלכה כר״י שאני הכא דסוגיא דאמוראי"
+      "ellipsis_tail_he": "ומקרא מגילה הלכך פשיטא מלתא דלית הלכתא כרבי יוחנן בלולב ואע״ג דשמואל ור׳ יוחנן הלכה כר״י שאני הכא דסוגיא דאמוראי",
+      "angle_id": "ang-bfe7306f",
+      "angle_label_he": "הבדל תקנת חנוכה בלשכת הגזית מתקנת פורים שדרשה קבלת ישראל"
     },
     {
       "citation_id": "cit-chanukah-5672-04-s02-11",
@@ -1628,12 +1644,12 @@
         "audit_id": "aud-cit-chanukah-5672-04-s02-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9313,
+          "composite_score": 0.9323,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.9655,
-            "relevance": 0.9538,
+            "relevance": 0.9635,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1646,19 +1662,17 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Mishnah_Sukkah_3.12",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Mishnah_Sukkah_3.12",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Torat Emet 357",
+      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
       "quote_spans": [
         [
           84,
           218
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-3a86451a",
-      "angle_label_he": "הבדל תקנת חנוכה בלשכת הגזית מתקנת פורים שדרשה קבלת ישראל"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5672-04-s02-13",
@@ -1687,12 +1701,12 @@
         "audit_id": "aud-cit-chanukah-5672-04-s02-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8117,
+          "composite_score": 0.8133,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.6976,
-            "relevance": 0.744,
+            "relevance": 0.7586,
             "topic_alignment": 0.7841,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1705,11 +1719,11 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Mishnah_Rosh_Hashanah_4.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Mishnah_Rosh_Hashanah_4.2",
-      "angle_id": "ang-2c8541a8",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Torat Emet 357",
+      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
+      "angle_id": "ang-dcda2dcd",
       "angle_label_he": "הבדל תקנת חנוכה בלשכת הגזית מתקנת פורים שדרשה קבלת ישראל",
       "quote_spans": [
         [
@@ -1748,13 +1762,13 @@
         "audit_id": "aud-cit-cue-chanukah-5672-04-s02-090",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6111,
+          "composite_score": 0.6183,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.68,
             "relevance": 0.28,
-            "topic_alignment": 0.7704,
+            "topic_alignment": 0.8795,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1798,13 +1812,13 @@
         "audit_id": "aud-cit-chanukah-5672-04-s02-15",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4509,
+          "composite_score": 0.448,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2167,
-            "relevance": 0.3083,
-            "topic_alignment": 0.0689,
+            "relevance": 0.2814,
+            "topic_alignment": 0.0696,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1818,10 +1832,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Deuteronomy_25.17",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Deuteronomy_25.17",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           0,
@@ -1832,7 +1846,7 @@
           400
         ]
       ],
-      "angle_id": "ang-7e79f516",
+      "angle_id": "ang-db1c5ffb",
       "angle_label_he": "הבדל תקנת חנוכה בלשכת הגזית מתקנת פורים שדרשה קבלת ישראל",
       "apparatus_tier": "remez"
     },
@@ -1863,7 +1877,7 @@
         "audit_id": "aud-cit-chanukah-5672-04-s02-16",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7657,
+          "composite_score": 0.7655,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1881,9 +1895,9 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Jerusalem_Talmud_Megillah_1.5.4",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "CC-BY",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_version_title": "The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
       "source_version_url": "https://www.sefaria.org/Jerusalem_Talmud_Megillah_1.5.4",
       "quote_spans": [
         [
@@ -1891,7 +1905,9 @@
           83
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-e9efe11c",
+      "angle_label_he": "הבדל תקנת חנוכה בלשכת הגזית מתקנת פורים שדרשה קבלת ישראל"
     },
     {
       "citation_id": "cit-cue-chanukah-5672-04-s02-005",
@@ -1921,7 +1937,7 @@
         "audit_id": "aud-cit-cue-chanukah-5672-04-s02-005",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1940,17 +1956,17 @@
       },
       "apparatus_tier": "makor",
       "source_url": "https://www.sefaria.org/Megillah_7a.5",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Megillah_7a.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Megillah_7a.5",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
       "quote_spans": [
         [
           0,
           46
         ]
       ],
-      "angle_id": "ang-09cca442",
+      "angle_id": "ang-9e4ec5e5",
       "angle_label_he": "הבדל תקנת חנוכה בלשכת הגזית מתקנת פורים שדרשה קבלת ישראל"
     },
     {
@@ -1980,13 +1996,13 @@
         "audit_id": "aud-cit-chanukah-5672-04-s02-18",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5652,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.59,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3263,
-            "relevance": 0.4818,
-            "topic_alignment": 0.2727,
+            "relevance": 0.5027,
+            "topic_alignment": 0.3353,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1994,15 +2010,17 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shabbat_23a.7",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shabbat_23a.7",
-      "apparatus_tier": "remez"
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org",
+      "apparatus_tier": "remez",
+      "angle_id": "ang-65c032c0",
+      "angle_label_he": "הבדל תקנת חנוכה בלשכת הגזית מתקנת פורים שדרשה קבלת ישראל"
     },
     {
       "citation_id": "cit-chanukah-5672-04-s03-01",
@@ -2031,7 +2049,7 @@
         "audit_id": "aud-cit-chanukah-5672-04-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8167,
+          "composite_score": 0.8164,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -2049,12 +2067,12 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shabbat_21b.11",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shabbat_21b.11",
-      "angle_id": "ang-61ec990a",
-      "angle_label_he": "ביאור קביעות אורות חנוכה לכל השנה משום היתר המלאכה שבהם",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org",
+      "angle_id": "ang-a25ea80c",
+      "angle_label_he": "ביאור שלוש תקנות חנוכה נרות הלל והודאה והארת אור יום ראשון",
       "apparatus_tier": "remez"
     },
     {
@@ -2084,7 +2102,7 @@
         "audit_id": "aud-cit-chanukah-5672-04-s03-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7934,
+          "composite_score": 0.7933,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -2102,10 +2120,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Yevamot_7b.7",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yevamot_7b.7",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
       "quote_spans": [
         [
           90,
@@ -2141,13 +2159,13 @@
         "audit_id": "aud-cit-chanukah-5672-04-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5099,
+          "composite_score": 0.5112,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4375,
-            "relevance": 0.6968,
-            "topic_alignment": 0.8072,
+            "relevance": 0.6923,
+            "topic_alignment": 0.8306,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2172,9 +2190,9 @@
         }
       ],
       "source_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah,_Chanuka_2",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah,_Chanuka_2",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Chidushei HaRim veGur Aryeh, Bilgoray, 1912",
       "source_version_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah,_Chanuka_2",
       "quote_spans": [
         [
@@ -2210,7 +2228,7 @@
         "audit_id": "aud-cit-chanukah-5672-04-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2228,10 +2246,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_1.4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_1.4",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-chanukah-5672-04-s04-01",
@@ -2247,7 +2265,7 @@
           42
         ]
       ],
-      "angle_id": "ang-2ad96c6a",
+      "angle_id": "ang-981d86d8",
       "angle_label_he": "קבלת האור הגנוז בחנוכה מכח ההלל וההודאה בהיעדר קדושת היום",
       "apparatus_tier": "makor"
     },
@@ -2279,7 +2297,7 @@
         "audit_id": "aud-cit-cue-chanukah-5672-04-s04-090",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6111,
+          "composite_score": 0.6114,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -2298,7 +2316,7 @@
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Emor_22.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.sefaria.org/Zohar,_Emor_22.1",
       "apparatus_tier": "makor"
     },
@@ -2320,8 +2338,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט מדויק מלבד השמטת אות היחס בתיבת והודאה",
-        "girsa_variant_kind": "alternative_girsa"
+        "girsa_variant_note_he": "ציטוט מדויק מלבד השמטת אות היחס בתיבת והודאה"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -2330,13 +2347,13 @@
         "audit_id": "aud-cit-chanukah-5672-04-s04-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7369,
+          "composite_score": 0.7374,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.825,
             "relevance": 1.0,
-            "topic_alignment": 0.9689,
+            "topic_alignment": 0.9779,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -2350,10 +2367,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shabbat_21b.11",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shabbat_21b.11",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org",
       "extra_anchors": [
         {
           "char_start": 404,
@@ -2367,8 +2384,8 @@
         }
       ],
       "apparatus_tier": "makor",
-      "angle_id": "ang-61ec990a",
-      "angle_label_he": "ביאור קביעות אורות חנוכה לכל השנה משום היתר המלאכה שבהם"
+      "angle_id": "ang-a25ea80c",
+      "angle_label_he": "ביאור שלוש תקנות חנוכה נרות הלל והודאה והארת אור יום ראשון"
     },
     {
       "citation_id": "cit-cue-chanukah-5672-04-s04-006",
@@ -2378,44 +2395,44 @@
         "char_end": 216,
         "exact_text": "לא שאסור בעשיית מלאכה"
       },
-      "category": "zohar_kabbalah",
+      "category": "bavli",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "רמב\"ן על ויקרא כ״ג:ז׳:א׳",
-      "sefaria_ref": "External:רמב\"ן על ויקרא כ״ג:ז׳:א׳",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
+      "display_ref_he": "מגילה ה׳ ע״ב",
+      "sefaria_ref": "Megillah 5b:3",
+      "sefaria_url": "https://www.sefaria.org/Megillah_5b.3",
+      "canonical_excerpt_he": "וְרַבִּי הֵיכִי נָטַע נְטִיעָה בְּפוּרִים? וְהָתָנֵי רַב יוֹסֵף: ״שִׂמְחָה וּמִשְׁתֶּה וְיוֹם טוֹב״, ״שִׂמְחָה״ — מְלַמֵּד שֶׁאֲסוּרִים בְּהֶסְפֵּד, ״מִשְׁתֶּה״ — מְלַמֵּד שֶׁאָסוּר בְּתַעֲנִית, ״וְיוֹם טוֹב״ — מְלַמֵּד שֶׁאָסוּר בַּעֲשִׂיַּית מְלָאכָה! אֶלָּא: רַבִּי, בַּר אַרְבֵּיסַר הֲוָה, וְכִי נְטַע — בַּחֲמֵיסַר נְטַע.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
         "girsa_variant_note_he": "שינוי לשון קל מהזיכרון והוספת תיבת בעשיית תוך שמירת הענין"
       },
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-chanukah-5672-04-s04-006",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.45,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "composite_score": 0.7577,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.45,
-            "relevance": 0.45,
-            "topic_alignment": 0.74,
-            "surrounding_context": 0.9,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
+            "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "UNVERIFIED_EXTERNAL_TEXT"
+            "VERSE_ONLY_CONTEXT_MISMATCH"
           ],
-          "recommended_action": "resolve_external_source_text"
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "apparatus_tier": "makor",
@@ -2427,7 +2444,16 @@
           "source_text_available": true
         }
       ],
-      "unresolved_source_id": "unres-305d90db53"
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
+      "quote_spans": [
+        [
+          220,
+          252
+        ]
+      ]
     },
     {
       "citation_id": "cit-cue-chanukah-5672-04-s04-007",
@@ -2457,7 +2483,7 @@
         "audit_id": "aud-cit-cue-chanukah-5672-04-s04-007",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6111,
+          "composite_score": 0.6114,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -2476,7 +2502,7 @@
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Ki_Teitzei_4.4",
-      "source_version_title": "Sefaria Digital Library",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.sefaria.org/Zohar,_Ki_Teitzei_4.4",
       "source_url": "https://www.sefaria.org/Zohar,_Ki_Teitzei_4.4",
       "apparatus_tier": "makor"
@@ -2508,13 +2534,13 @@
         "audit_id": "aud-cit-chanukah-5672-04-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6402,
+          "composite_score": 0.7642,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.3798,
-            "relevance": 0.6625,
-            "topic_alignment": 0.4666,
+            "lexical_fidelity": 0.5368,
+            "relevance": 0.9,
+            "topic_alignment": 0.8977,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2526,9 +2552,9 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Jerusalem_Talmud_Pesachim_4.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "CC-BY",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_version_title": "The Jerusalem Talmud, edition by Heinrich W. Guggenheimer. Berlin, De Gruyter, 1999-2015",
       "source_version_url": "https://www.sefaria.org/Jerusalem_Talmud_Pesachim_4.1",
       "chain_children": [
         {
@@ -2573,7 +2599,7 @@
         "audit_id": "aud-cit-chanukah-5672-04-s05-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -2591,10 +2617,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Deuteronomy_11.14",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Deuteronomy_11.14",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-chanukah-5672-04-s05-01",
@@ -2633,12 +2659,12 @@
         "audit_id": "aud-cit-chanukah-5672-04-s05-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7496,
+          "composite_score": 0.7494,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5613,
-            "relevance": 0.7948,
+            "relevance": 0.7934,
             "topic_alignment": 0.6778,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2651,10 +2677,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/I_Kings_8.65",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/I_Kings_8.65",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           162,
@@ -2692,13 +2718,13 @@
         "audit_id": "aud-cit-cue-chanukah-5672-04-s05-008",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6446,
+          "composite_score": 0.6641,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.3555,
-            "relevance": 0.7028,
-            "topic_alignment": 0.6378,
+            "lexical_fidelity": 0.3789,
+            "relevance": 0.7526,
+            "topic_alignment": 0.6936,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2710,10 +2736,10 @@
         }
       },
       "source_url": "https://www.sefaria.org/Pesikta_Rabbati_2.1",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Pesikta_Rabbati_2.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pesikta_Rabbati_2.1",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "OYW",
+      "source_version_url": "http://mobile.tora.ws/",
       "apparatus_tier": "remez"
     }
   ],
@@ -2735,7 +2761,7 @@
       "sefaria_ref": "Shem MiShmuel, Miketz 7:20",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_7.20",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "ועשאום ימים טובים בהלל והודאה, ויש להבין כי יו\"ט הוא רק באיסור מלאכה כבש\"ס מגילה מלאכה לא קבילו עלייהו דמעיקרא כתיב יו\"ט ולבסוף משתה ושמחה כתיב יו\"ט לא כתיב עיי\"ש, הרי דיו\"ט הוא רק באיסור מלאכה, ולמה נקראו ימי חנוכה ימים טובים מפני שנוהג בהם הלל והודאה בלי איסור מלאכה, ונראה דהנה בזוה\"ק דביו\"ט מאיר מאור שנברא ביום הראשון הגנוז לצדיקים לעת\"ל, והא דנגנז משום הרשעים שאינן כדאי להשתמש בו, וכבר פרשנו משום שהי' נוטלין אותו לחיצוניות, וע\"כ אינו מאיר אלא ביום שנאסר בו מלאכה, שלעומת השמירה ממלאכה האור ההוא נמי משומר ממגע נכרי, אך בחנוכה שמצוה להניחו ברה\"ר להאיר את גבול החיצונים שהוא רה\"ר, וכבר פרשנו שבזה מגרשין את החיצונים אף מגבול רשותם וכענין שבת דכלהו ערקין לנוקבא דתהומא רבא מפחד שלא תאכלם אש הגדולה של קדושת שבת, וכן הוא בחנוכה, וע\"כ בחנוכה אין חשש מגע נכרי ואין לחוש שלא...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "שני המאמרים פותחים בהבנת שם ימים טובים שניתן לחנוכה אף שמותר בהם בעשיית מלאכה, על פי יסוד החידושי הרי\"ם והזוהר שביום טוב מאיר האור שנברא ביום הראשון. במאמרנו מבואר שההלל וההודאה מעוררים הארה זו, ובפרשת מקץ מבואר הטעם שמועיל הדבר בלא איסור מלאכה: שכן בדרך כלל שמירת האור הגנוז ממגע נכרי תלויה בשביתה ממלאכה, ואילו בחנוכה קדושת המצוה עצמה משמרת אותו.",
@@ -2750,8 +2776,8 @@
         },
         "blind_target_thesis_he": "מדוע חנוכה קרוי יום טוב אף בלי איסור מלאכה ולפי הזוהר האור הגנוז מאיר ביום טוב מפני שאיסור המלאכה משמר אותו מהחיצוניות."
       },
-      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_7.20",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_7.20",
       "guiding_question_he": "כיצד משלימים דברי השם משמואל פרשת מקץ על שמירת האור הגנוז במצוות הנר את ביאור מאמרנו על קדושת הלל והודאה בלא איסור מלאכה?",
       "target_maamar_id": "miketz-5676-05",
@@ -2846,7 +2872,8 @@
       "one_line_note_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים.",
       "blueprint_step_ids": [
         "p2-m1"
-      ]
+      ],
+      "source_version_url": "https://github.com/Sivan22/otzaria-library"
     }
   ],
   "theme_memberships": [

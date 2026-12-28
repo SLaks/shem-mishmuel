@@ -391,7 +391,10 @@
             "tirutz": 0.1438,
             "avodah": 0.0537
           },
-          "resolves_step_id": "p2-m2"
+          "resolves_step_id": "p2-m2",
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5683-01-s03-520"
+          ]
         }
       ],
       "biur_notes": [
@@ -684,6 +687,7 @@
           },
           "resolves_step_id": "p2-m2",
           "linked_citation_ids": [
+            "cit-mem-vayechi-5683-01-s07-01",
             "cit-cue-vayechi-5683-01-s07-295"
           ]
         },
@@ -757,7 +761,7 @@
         "audit_id": "aud-cit-vayechi-5683-01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9353,
+          "composite_score": 0.9352,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -774,12 +778,12 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_50.18",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_50.18",
-      "angle_id": "ang-86038eee",
-      "angle_label_he": "טעם הכנעת האחים תחת יוסף ויישומו לימי השובבים",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-a3891636",
+      "angle_label_he": "תמיהה מדוע מיהרו האחים ליפול לפני יוסף אחר בכיו",
       "apparatus_tier": "makor"
     },
     {
@@ -801,8 +805,7 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "alternative_girsa"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -811,13 +814,13 @@
         "audit_id": "aud-cit-vayechi-5683-01-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9158,
+          "composite_score": 0.9188,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8775,
             "relevance": 0.9,
-            "topic_alignment": 0.88,
+            "topic_alignment": 0.9283,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -834,10 +837,10 @@
           121
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_100",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_100",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "apparatus_tier": "makor"
     },
     {
@@ -868,7 +871,7 @@
         "audit_id": "aud-cit-cue-vayechi-5683-01-s02-290",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -891,13 +894,11 @@
           130
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_44.18",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_44.18",
-      "apparatus_tier": "makor",
-      "angle_id": "ang-ff2a650e",
-      "angle_label_he": "תמיהה על דברי האחים ליוסף והסבר הגלות כפיזור הדעות והלבבות"
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5683-01-09",
@@ -927,12 +928,12 @@
         "audit_id": "aud-cit-vayechi-5683-01-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6722,
-          "weakest_dimension": "relevance",
+          "composite_score": 0.6888,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5027,
-            "relevance": 0.4688,
+            "relevance": 0.5108,
             "topic_alignment": 0.6321,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -941,13 +942,13 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_relevance"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_15.13",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_15.13",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "source_url": "https://www.sefaria.org/Genesis_15.13",
       "quote_spans": [
         [
@@ -955,8 +956,8 @@
           68
         ]
       ],
-      "angle_id": "ang-273f3875",
-      "angle_label_he": "תמיהה על דברי האחים ליוסף והסבר הגלות כפיזור הדעות והלבבות",
+      "angle_id": "ang-72d85a7c",
+      "angle_label_he": "טעם נוסף לירידת יעקב לקיום גזירת בארץ לא להם",
       "apparatus_tier": "makor"
     },
     {
@@ -1037,12 +1038,12 @@
         "audit_id": "aud-cit-cue-vayechi-5683-01-s02-292",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9149,
+          "composite_score": 0.9145,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8569,
-            "relevance": 0.9751,
+            "relevance": 0.9719,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1069,10 +1070,10 @@
           369
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_100.8",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_100.8",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "apparatus_tier": "makor",
       "angle_id": "ang-818adb55",
       "angle_label_he": "תמיהה על דברי האחים ליוסף והסבר הגלות כפיזור הדעות והלבבות"
@@ -1105,12 +1106,12 @@
         "audit_id": "aud-cit-iv-vayechi-5683-01-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1118,14 +1119,16 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_50.15",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_50.15",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-cue-vayechi-5683-01-s02-292",
@@ -1173,7 +1176,7 @@
         "audit_id": "aud-cit-iv-vayechi-5683-01-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1190,10 +1193,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Proverbs_17.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Proverbs_17.2",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-cue-vayechi-5683-01-s04-293",
@@ -1205,7 +1208,7 @@
       ],
       "apparatus_tier": "makor",
       "angle_id": "ang-14f2d291",
-      "angle_label_he": "טעם הכנעת האחים תחת יוסף ויישומו לימי השובבים"
+      "angle_label_he": "עצת האחים להשתעבד ליוסף כנגד גזירת גלות מצרים הקרובה"
     },
     {
       "citation_id": "cit-cue-vayechi-5683-01-s04-293",
@@ -1235,13 +1238,13 @@
         "audit_id": "aud-cit-cue-vayechi-5683-01-s04-293",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7141,
+          "composite_score": 0.7127,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.7186,
+            "lexical_fidelity": 0.7104,
             "relevance": 0.9,
-            "topic_alignment": 0.8005,
+            "topic_alignment": 0.7941,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1273,10 +1276,10 @@
           318
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_60.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_60.2",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "apparatus_tier": "makor"
     },
     {
@@ -1307,7 +1310,7 @@
         "audit_id": "aud-cit-mem-vayechi-5683-01-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1324,9 +1327,9 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_47.28.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_47.28.1",
       "quote_spans": [
         [
@@ -1334,8 +1337,8 @@
           156
         ]
       ],
-      "angle_id": "ang-1f107ba6",
-      "angle_label_he": "המשכת שתי מידות יעקב ביוסף באסיפת הלב והוספת השכל",
+      "angle_id": "ang-b9a4447d",
+      "angle_label_he": "השכלת השבטים להעדיף עבדות ליוסף על פני שעבוד מצרים",
       "apparatus_tier": "remez"
     },
     {
@@ -1366,13 +1369,13 @@
         "audit_id": "aud-cit-cue-vayechi-5683-01-s05-294",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5943,
+          "composite_score": 0.6793,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.3235,
-            "relevance": 0.3576,
-            "topic_alignment": 0.6807,
+            "lexical_fidelity": 0.434,
+            "relevance": 0.5615,
+            "topic_alignment": 0.8791,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1385,10 +1388,10 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_100",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_100",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "apparatus_tier": "makor",
       "quote_spans": [
         [
@@ -1425,7 +1428,7 @@
         "audit_id": "aud-cit-vayechi-5683-01-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1448,11 +1451,70 @@
           71
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_50.21",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_50.21",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-mem-vayechi-5683-01-s07-01",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 97,
+        "char_end": 110,
+        "exact_text": "לקבל עליו עול"
+      },
+      "category": "bavli",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "ברכות י״ג ע״ב",
+      "sefaria_ref": "Berakhot 13b:18",
+      "sefaria_url": "https://www.sefaria.org/Berakhot_13b.18",
+      "canonical_excerpt_he": "תָּנוּ רַבָּנַן: ״שְׁמַע יִשְׂרָאֵל ה׳ אֱלֹהֵינוּ ה׳ אֶחָד״ זוֹ קְרִיאַת שְׁמַע שֶׁל רַבִּי יְהוּדָה הַנָּשִׂיא. אֲמַר לֵיהּ רַב לְרַבִּי חִיָּיא: לָא חֲזֵינָא לֵיהּ לְרַבִּי דִּמְקַבֵּל עֲלֵיהּ מַלְכוּת שָׁמַיִם. אֲמַר לֵיהּ: בַּר פַּחֲתֵי, בְּשָׁעָה שֶׁמַּעֲבִיר יָדָיו עַל פָּנָיו, מְקַבֵּל עָלָיו עוֹל מַלְכוּת שָׁמַיִם.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayechi-5683-01-s07-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7315,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.65,
+            "relevance": 0.55,
+            "topic_alignment": 0.747,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
+      "quote_spans": [
+        [
+          285,
+          305
+        ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayechi-5683-01-s07-295",
@@ -1482,13 +1544,13 @@
         "audit_id": "aud-cit-cue-vayechi-5683-01-s07-295",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5591,
+          "composite_score": 0.5647,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4678,
-            "relevance": 0.6034,
-            "topic_alignment": 0.1914,
+            "relevance": 0.6255,
+            "topic_alignment": 0.1999,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1505,10 +1567,10 @@
           404
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Mishneh_Torah,_Forbidden_Intercourse_22.21",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Mishneh_Torah,_Forbidden_Intercourse_22.21",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Torat Emet 363",
+      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
       "apparatus_tier": "makor"
     }
   ],
@@ -1572,6 +1634,27 @@
         "char_start": 0,
         "char_end": 10,
         "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 13:2",
+      "target_maamar_id": "vayechi-5683-01",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.13",
+      "target_excerpt_he": "וילכו גם אחיו ויפלו לפניו ויאמרו הננו לך לעבדים, ובמדרש אמרו לי' חד בעית לך לעבדא הא כולנו לך לעבדין, וזה תימה גדולה לומר שעדיין היו סבורין שבאמת רצה שבנימין יהי' לו לעבד, ונראה דהנה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.83,
+      "target_step_he": "תמיהה על דברי האחים ליוסף והסבר הגלות כפיזור הדעות והלבבות",
+      "target_summary_he": "תמיהה על דברי האחים ליוסף והסבר הגלות כפיזור הדעות והלבבות"
+    },
+    {
+      "self_ref_id": "sref-knal-vayechi-5683-01-s03-520",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 520,
+        "char_end": 524,
+        "exact_text": "כנ\"ל"
       },
       "cue_kind": "same_maamar",
       "target_unit_ref": "Shem MiShmuel, Vayechi 13:2",

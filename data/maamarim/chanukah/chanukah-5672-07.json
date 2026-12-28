@@ -1128,7 +1128,8 @@
             "cit-chanukah-5672-06-s08-07"
           ],
           "linked_self_ref_ids": [
-            "sref-knal-chanukah-5672-07-s05-511"
+            "sref-knal-chanukah-5672-07-s05-511",
+            "sref-knal-chanukah-5672-07-s05-593"
           ]
         },
         {
@@ -1317,13 +1318,13 @@
         "audit_id": "aud-cit-chanukah-5672-06-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6483,
+          "composite_score": 0.6474,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5431,
-            "relevance": 0.7327,
-            "topic_alignment": 0.737,
+            "relevance": 0.7223,
+            "topic_alignment": 0.7448,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
             "span_boundary_integrity": 1.0,
@@ -1337,9 +1338,9 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Sefer_Yetzirah_5.2",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Yetzirah, Warsaw 1884",
       "source_version_url": "https://www.sefaria.org/Sefer_Yetzirah_5.2",
       "apparatus_tier": "makor",
       "quote_spans": [
@@ -1433,12 +1434,12 @@
         "audit_id": "aud-cit-chanukah-5672-06-s04-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8082,
+          "composite_score": 0.8067,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6583,
-            "relevance": 0.8872,
+            "relevance": 0.8753,
             "topic_alignment": 0.7535,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1453,7 +1454,7 @@
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Vayeshev_12.2",
-      "source_version_title": "Sefaria Digital Library",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.sefaria.org/Zohar,_Vayeshev_12.2",
       "quote_spans": [
         [
@@ -1465,8 +1466,8 @@
           309
         ]
       ],
-      "angle_id": "ang-66afd279",
-      "angle_label_he": "המלכת אות עין ברוגז ושלטון טובת עין בבניין חודש טבת",
+      "angle_id": "ang-23005a55",
+      "angle_label_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו",
       "apparatus_tier": "makor"
     },
     {
@@ -1487,8 +1488,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "חילופי נוסח קלים בארמית בין האי ואמר לדפוס ההוא ואמרי",
-        "girsa_variant_kind": "alternative_girsa"
+        "girsa_variant_note_he": "חילופי נוסח קלים בארמית בין האי ואמר לדפוס ההוא ואמרי"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -1497,12 +1497,12 @@
         "audit_id": "aud-cit-chanukah-5672-06-s04-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6852,
+          "composite_score": 0.6866,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7167,
-            "relevance": 0.875,
+            "relevance": 0.891,
             "topic_alignment": 0.799,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
@@ -1517,17 +1517,19 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Pesachim_4a.3",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pesachim_4a.3",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
       "quote_spans": [
         [
           25,
           73
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-c2b41c1d",
+      "angle_label_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s04-06",
@@ -1555,7 +1557,7 @@
         "audit_id": "aud-cit-chanukah-5672-06-s04-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1573,13 +1575,14 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_49.16",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_49.16",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "apparatus_tier": "makor",
-      "angle_id": "ang-d0cbcf27",
-      "angle_label_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו"
+      "angle_id": "ang-8c48d4da",
+      "angle_label_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו",
+      "ellipsis_tail_he": "יְהִי־דָן֙ נָחָ֣שׁ עֲלֵי־דֶ֔רֶךְ שְׁפִיפֹ֖ן עֲלֵי־אֹ֑רַח הַנֹּשֵׁךְ֙ עִקְּבֵי־ס֔וּס וַיִּפֹּ֥ל רֹכְב֖וֹ אָחֽוֹר׃"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s04-07",
@@ -1607,7 +1610,7 @@
         "audit_id": "aud-cit-chanukah-5672-06-s04-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1625,17 +1628,19 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Megillah_15b.4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Megillah_15b.4",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
       "quote_spans": [
         [
           0,
           46
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-b57883e1",
+      "angle_label_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s04-08",
@@ -1663,7 +1668,7 @@
         "audit_id": "aud-cit-chanukah-5672-06-s04-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1681,11 +1686,11 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Megillah_15b.4.2",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Vilna Edition",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Megillah_15b.4.2",
-      "angle_id": "ang-9ee8a144",
+      "angle_id": "ang-b1f0f4ae",
       "angle_label_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו",
       "apparatus_tier": "remez"
     },
@@ -1716,12 +1721,12 @@
         "audit_id": "aud-cit-chanukah-5672-06-s04-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8824,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "composite_score": 0.751,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.7823,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.8502,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1729,22 +1734,26 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Devarim_Rabbah_5.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Devarim_Rabbah_5.5",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01637.html",
       "quote_spans": [
         [
           221,
           284
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-00356101",
+      "angle_label_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s04-10",
@@ -1764,8 +1773,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט מדויק של לשון הגמרא בקיצור ראשי תיבות מקובלים",
-        "girsa_variant_kind": "alternative_girsa"
+        "girsa_variant_note_he": "ציטוט מדויק של לשון הגמרא בקיצור ראשי תיבות מקובלים"
       },
       "verification": {
         "status": "verified_exact",
@@ -1774,7 +1782,7 @@
         "audit_id": "aud-cit-chanukah-5672-06-s04-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7579,
+          "composite_score": 0.7577,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1794,10 +1802,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Berakhot_5a.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Berakhot_5a.2",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
       "quote_spans": [
         [
           68,
@@ -1833,7 +1841,7 @@
         "audit_id": "aud-cit-chanukah-5672-06-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6925,
+          "composite_score": 0.6922,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1857,7 +1865,7 @@
       "source_url": "https://www.sefaria.org/Zohar,_Introduction_6.6",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Introduction_6.6",
-      "source_version_title": "Sefaria Digital Library",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.sefaria.org/Zohar,_Introduction_6.6",
       "quote_spans": [
         [
@@ -1893,13 +1901,13 @@
         "audit_id": "aud-cit-chanukah-5672-06-s05-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6163,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.7453,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4286,
-            "relevance": 0.7452,
-            "topic_alignment": 0.3008,
+            "lexical_fidelity": 0.5115,
+            "relevance": 0.8977,
+            "topic_alignment": 0.7838,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1907,19 +1915,20 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Otzar_Midrashim,_Midrash_Gadol_u'Gedolah_42",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Otzar Midrashim, New York, 1915",
       "source_version_url": "https://www.sefaria.org/Otzar_Midrashim,_Midrash_Gadol_u'Gedolah_42",
       "extra_anchors": [
         {
           "char_start": 438,
           "char_end": 456,
-          "exact_text": "שבכלל דבריו דבריכם"
+          "exact_text": "שבכלל דבריו דבריכם",
+          "excerpt_he": "גדולה דרך ארץ שהיא שקולה כנגד כל התורה, כדדרש בר קפרא איזו היא פרשה קטנה שכל גופי התורה תלוין בה הוי אומר זו דרך ארץ שנאמר בכל דרכיך דעהו וגו׳ (משלי ג׳ ו׳). גדולה דרך ארץ שהיא שקולה כנגד כל התורה. גדולה דרך ארץ שכל מי שיש בידו ד״א הוא אהוב להקב״ה ולבריות. גדול השלום שעליו העולם קיים דתנן רשב״ג אומר על ג׳ דברים העולם קיים וכו׳. גדול השלום ששם הקב״ה שנכתב בקדושה ימחה על המים להטיל שלום בין איש לאשתו. רבי מאיר היה יושב ודורש בליל שבת והיתה אשה אחת שם ששומעת קולו וערב לה, המתינה שם עד שנשלם והלכה לביתה, ומצאה הנר שכבה, אמר לה בעלה היכן היית, אמרה לו הייתי יושבת ושומעת קולו של דרשן אחד. נשבע לה שלא תכנסי לשם עד שתרוקי בפניו...."
         }
       ],
       "apparatus_tier": "remez"
@@ -1951,13 +1960,13 @@
         "audit_id": "aud-cit-chanukah-5672-06-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7572,
+          "composite_score": 0.7935,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.5529,
+            "lexical_fidelity": 0.6151,
             "relevance": 0.9,
-            "topic_alignment": 0.6713,
+            "topic_alignment": 0.8073,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1969,10 +1978,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ramban_on_Leviticus_16.8.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Leviticus_16.8.1",
+      "source_license": "CC0",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/",
       "quote_spans": [
         [
           134,
@@ -2007,7 +2016,7 @@
         "audit_id": "aud-cit-chanukah-5672-06-s06-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6111,
+          "composite_score": 0.6114,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -2027,7 +2036,7 @@
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Introduction_6.6",
-      "source_version_title": "Sefaria Digital Library",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.sefaria.org/Zohar,_Introduction_6.6",
       "apparatus_tier": "makor"
     },
@@ -2058,7 +2067,7 @@
         "audit_id": "aud-cit-chanukah-5672-06-s06-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7227,
+          "composite_score": 0.7223,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
@@ -2078,11 +2087,13 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_27.16",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_27.16",
-      "apparatus_tier": "makor"
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "apparatus_tier": "makor",
+      "angle_id": "ang-d51de5c5",
+      "angle_label_he": "דוגמת הגדי הנלקח משעיר עשו לקרבן ולברכות יעקב"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s06-04",
@@ -2111,7 +2122,7 @@
         "audit_id": "aud-cit-chanukah-5672-06-s06-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9034,
+          "composite_score": 0.9033,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -2129,10 +2140,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_27.11",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_27.11",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           46,
@@ -2168,13 +2179,13 @@
         "audit_id": "aud-cit-chanukah-5672-06-s07-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.407,
+          "composite_score": 0.4075,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.18,
             "relevance": 0.0,
-            "topic_alignment": 0.3613,
+            "topic_alignment": 0.3647,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2190,7 +2201,7 @@
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Toldot_7.61",
-      "source_version_title": "Sefaria Digital Library",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.sefaria.org/Zohar,_Toldot_7.61",
       "quote_spans": [
         [
@@ -2230,12 +2241,12 @@
         "audit_id": "aud-cit-chanukah-5672-06-s07-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2243,15 +2254,17 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Proverbs_13.25",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Proverbs_13.25",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-367b799b",
       "angle_label_he": "דוגמת הכבד שמשמש את הלב באכילת הצדיק ונעשה עבד לקדושה",
       "apparatus_tier": "remez"
@@ -2288,13 +2301,13 @@
         "audit_id": "aud-cit-chanukah-5672-06-s08-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4677,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.4522,
+          "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2167,
-            "relevance": 0.2229,
-            "topic_alignment": 0.4491,
+            "relevance": 0.1835,
+            "topic_alignment": 0.4582,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
             "span_boundary_integrity": 0.88,
@@ -2310,9 +2323,9 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Sefer_Yetzirah_5.2",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Yetzirah, Warsaw 1884",
       "source_version_url": "https://www.sefaria.org/Sefer_Yetzirah_5.2",
       "extra_anchors": [
         {
@@ -2330,11 +2343,11 @@
           "char_start": 762,
           "char_end": 771,
           "exact_text": "גדי בעולם",
-          "excerpt_he": "...בעולם וכסלו בשנה ומרה בנפש. המליך אות ע' וקשר לו כתר וצר בו גדי בעולם וטבת... ... ...ושתי ציידים]. עשאן כמין (מדינה) [מריבה] וערכן כמין מלחמה גם את זה לעומת זה עשה האלהים: כיצד צרפן. המליך אות ה' וקשר לו כתר וצר בו טלה בעולם וניסן בשנה ויד ימין בנפש זכר ונקבה. המליך אות ו' וקשר לו כתר וצר בו שור בעולם ואייר בשנה ויד שמאל בנפש. המליך אות ז' וקשר לו כתר וצר בו תאומים בעולם וסיון בשנה ורגל ימין בנפש. המליך אות ח' וקשר לו כתר וצר בו סרטן בעולם ותמוז בשנה ורגל שמאל בנפש. המליך אות ט' וקשר לו כתר וצר בו אריה בעולם ואב בשנה וכוליא ימין בנפש. המליך אות י' וקשר לו כתר וצר בו בתולה בעולם ואלול בשנה וכוליא שמאל בנפש. המליך אות ל' וקשר לו כתר וצר... ......",
+          "excerpt_he": "...וצר בו תאומים בעולם וסיון בשנה ורגל ימין בנפש. המליך אות ח' וקשר לו כתר וצר בו סרטן בעולם ותמוז בשנה ורגל שמאל בנפש. המליך אות ט' וקשר לו כתר וצר בו אריה בעולם ואב בשנה וכוליא ימין בנפש. המליך אות י' וקשר לו כתר וצר בו בתולה בעולם ואלול בשנה וכוליא שמאל בנפש. המליך אות ל' וקשר לו כתר וצר בו מאזנים בעולם ותשרי בשנה וכבד בנפש. המליך אות נ' וקשר לו כתר וצר בו עקרב בעולם ומרחשוון בשנה וטחול בנפש. המליך אות ס' וקשר לו כתר וצר בו קשת בעולם וכסלו בשנה ומרה בנפש. המליך אות ע' וקשר לו כתר וצר בו גדי בעולם וטבת בשנה והמסס בנפש. המליך אות צ' וקשר לו כתר וצר בו דלי בעולם ושבט בשנה וקיבה בנפש. המליך אות ק' וקשר לו כתר וצר בו דגים בעולם ואדר בשנה וקרקבן בנפש:",
           "quote_spans": [
             [
-              63,
-              72
+              495,
+              504
             ]
           ]
         },
@@ -2342,11 +2355,11 @@
           "char_start": 897,
           "char_end": 906,
           "exact_text": "וטבת בשנה",
-          "excerpt_he": "...בשנה וכוליא שמאל בנפש. המליך אות ל' וקשר לו כתר וצר בו מאזנים בעולם ותשרי בשנה וכבד בנפש. המליך אות נ' וקשר לו כתר וצר בו עקרב בעולם ומרחשוון בשנה וטחול בנפש. המליך אות ס' וקשר לו כתר וצר בו קשת בעולם וכסלו בשנה ומרה בנפש. המליך אות ע' וקשר לו כתר וצר בו גדי בעולם וטבת בשנה והמסס בנפש.... ... שתים עשרה פשוטות ה\"ו ז\"ח ט\"י ל\"נ ס\"ע צ\"ק חקקן חצבן שקלן צרפן המירן וצר בהם שנים עשר מזלות בעולם סימן טש\"ת סא\"ב מע\"ק גד\"ד. ואלו הן שנים עשר חדשים בשנה ניסן אייר סיון תמוז אב אלול תשרי מרחשון כסלו טבת שבט אדר. ואלו הן שנים עשר מנהיגין בנפש שתי ידים ושתי רגלים שתי כליות טחול כבד מרה המסס קיבה קרקבן [שתי לועזים ושתי עליזים שתי יועצים ושתי יעוצים שתי טורפין ושתי",
+          "excerpt_he": "...וצר בו תאומים בעולם וסיון בשנה ורגל ימין בנפש. המליך אות ח' וקשר לו כתר וצר בו סרטן בעולם ותמוז בשנה ורגל שמאל בנפש. המליך אות ט' וקשר לו כתר וצר בו אריה בעולם ואב בשנה וכוליא ימין בנפש. המליך אות י' וקשר לו כתר וצר בו בתולה בעולם ואלול בשנה וכוליא שמאל בנפש. המליך אות ל' וקשר לו כתר וצר בו מאזנים בעולם ותשרי בשנה וכבד בנפש. המליך אות נ' וקשר לו כתר וצר בו עקרב בעולם ומרחשוון בשנה וטחול בנפש. המליך אות ס' וקשר לו כתר וצר בו קשת בעולם וכסלו בשנה ומרה בנפש. המליך אות ע' וקשר לו כתר וצר בו גדי בעולם וטבת בשנה והמסס בנפש. המליך אות צ' וקשר לו כתר וצר בו דלי בעולם ושבט בשנה וקיבה בנפש. המליך אות ק' וקשר לו כתר וצר בו דגים בעולם ואדר בשנה וקרקבן בנפש:",
           "quote_spans": [
             [
-              268,
-              277
+              505,
+              514
             ]
           ]
         },
@@ -2354,11 +2367,11 @@
           "char_start": 945,
           "char_end": 954,
           "exact_text": "וכבד בנפש",
-          "excerpt_he": "...בנפש. המליך אות ל' וקשר לו כתר וצר בו מאזנים בעולם ותשרי בשנה וכבד בנפש. המליך אות נ' וקשר לו כתר וצר בו עקרב בעולם ומרחשוון בשנה וטחול בנפש. המליך אות ס' וקשר לו כתר וצר בו קשת בעולם וכסלו בשנה ומרה בנפש. המליך אות ע' וקשר לו כתר וצר בו גדי בעולם וטבת... ... ...ושתי ציידים]. עשאן כמין (מדינה) [מריבה] וערכן כמין מלחמה גם את זה לעומת זה עשה האלהים: כיצד צרפן. המליך אות ה' וקשר לו כתר וצר בו טלה בעולם וניסן בשנה ויד ימין בנפש זכר ונקבה. המליך אות ו' וקשר לו כתר וצר בו שור בעולם ואייר בשנה ויד שמאל בנפש. המליך אות ז' וקשר לו כתר וצר בו תאומים בעולם וסיון בשנה ורגל ימין בנפש. המליך אות ח' וקשר לו כתר וצר בו סרטן בעולם ותמוז בשנה ורגל שמאל בנפש....",
+          "excerpt_he": "...וצר בו תאומים בעולם וסיון בשנה ורגל ימין בנפש. המליך אות ח' וקשר לו כתר וצר בו סרטן בעולם ותמוז בשנה ורגל שמאל בנפש. המליך אות ט' וקשר לו כתר וצר בו אריה בעולם ואב בשנה וכוליא ימין בנפש. המליך אות י' וקשר לו כתר וצר בו בתולה בעולם ואלול בשנה וכוליא שמאל בנפש. המליך אות ל' וקשר לו כתר וצר בו מאזנים בעולם ותשרי בשנה וכבד בנפש. המליך אות נ' וקשר לו כתר וצר בו עקרב בעולם ומרחשוון בשנה וטחול בנפש. המליך אות ס' וקשר לו כתר וצר בו קשת בעולם וכסלו בשנה ומרה בנפש. המליך אות ע' וקשר לו כתר וצר בו גדי בעולם וטבת בשנה והמסס בנפש. המליך אות צ' וקשר לו כתר וצר בו דלי בעולם ושבט בשנה וקיבה בנפש. המליך אות ק' וקשר לו כתר וצר בו דגים בעולם ואדר בשנה וקרקבן בנפש:",
           "quote_spans": [
             [
-              65,
-              74
+              319,
+              328
             ]
           ]
         }
@@ -2392,13 +2405,13 @@
         "audit_id": "aud-cit-chanukah-5672-06-s08-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5016,
+          "composite_score": 0.5071,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2728,
-            "relevance": 0.235,
-            "topic_alignment": 0.431,
+            "relevance": 0.2475,
+            "topic_alignment": 0.4232,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.65,
@@ -2413,10 +2426,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Nedarim_24a.6",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Nedarim_24a.6",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
       "quote_spans": [
         [
           124,
@@ -2452,12 +2465,12 @@
         "audit_id": "aud-cit-chanukah-5672-06-s08-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6967,
+          "composite_score": 0.6952,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.75,
-            "relevance": 0.7027,
+            "relevance": 0.6895,
             "topic_alignment": 0.825,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -2472,18 +2485,18 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Berakhot_5a.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Berakhot_5a.2",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
       "quote_spans": [
         [
           77,
           119
         ]
       ],
-      "angle_id": "ang-710b7ef3",
-      "angle_label_he": "פירוש משנת ספר יצירה בעין ורוגז בגדי טבת וכבד בנפש",
+      "angle_id": "ang-c9d7724a",
+      "angle_label_he": "המלכת אות עין ברוגז ושלטון טובת עין בבניין חודש טבת",
       "apparatus_tier": "remez"
     },
     {
@@ -2513,7 +2526,7 @@
         "audit_id": "aud-cit-chanukah-5672-06-s08-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8167,
+          "composite_score": 0.8164,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -2533,7 +2546,7 @@
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Vayeshev_12.2",
-      "source_version_title": "Sefaria Digital Library",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.sefaria.org/Zohar,_Vayeshev_12.2",
       "quote_spans": [
         [
@@ -2541,8 +2554,8 @@
           309
         ]
       ],
-      "angle_id": "ang-66afd279",
-      "angle_label_he": "המלכת אות עין ברוגז ושלטון טובת עין בבניין חודש טבת",
+      "angle_id": "ang-23005a55",
+      "angle_label_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו",
       "apparatus_tier": "remez"
     },
     {
@@ -2562,8 +2575,7 @@
       "canonical_excerpt_he": "דן את יצרו - כופהו לשוב בתשובה:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "alternative_girsa"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2572,12 +2584,12 @@
         "audit_id": "aud-cit-chanukah-5672-06-s08-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7291,
+          "composite_score": 0.7294,
           "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.7935,
-            "relevance": 0.935,
+            "relevance": 0.9395,
             "topic_alignment": 0.8589,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -2586,18 +2598,19 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
+            "VERSE_ONLY_CONTEXT_MISMATCH",
+            "AMBIGUOUS_TITLE_MISMATCH"
           ],
           "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Megillah_15b.4.2",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Vilna Edition",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Megillah_15b.4.2",
       "apparatus_tier": "remez",
-      "angle_id": "ang-9ee8a144",
+      "angle_id": "ang-b1f0f4ae",
       "angle_label_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו"
     },
     {
@@ -2676,12 +2689,12 @@
         "audit_id": "aud-cit-chanukah-5672-06-s08-12",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2689,22 +2702,26 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_25.30",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_25.30",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           33,
           51
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-bd037414",
+      "angle_label_he": "סיכום המלכת העין הטובה המהפכת את עשו בקדושה בכל המישורים"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s08-13",
@@ -2732,12 +2749,12 @@
         "audit_id": "aud-cit-chanukah-5672-06-s08-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2745,15 +2762,17 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Proverbs_13.25",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Proverbs_13.25",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-367b799b",
       "angle_label_he": "דוגמת הכבד שמשמש את הלב באכילת הצדיק ונעשה עבד לקדושה",
       "apparatus_tier": "remez"
@@ -2784,7 +2803,7 @@
         "audit_id": "aud-cit-chanukah-5672-06-s09-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8167,
+          "composite_score": 0.8164,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -2804,7 +2823,7 @@
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Vayeshev_12.2",
-      "source_version_title": "Sefaria Digital Library",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.sefaria.org/Zohar,_Vayeshev_12.2",
       "quote_spans": [
         [
@@ -2847,9 +2866,9 @@
         "blind_target_thesis_he": "הפרי צדיק מבאר באותה משנה בספר יצירה את ההבחנה בין הכעס הפסול ששורשו בעשיו לבין בחינת 'רוגז' בקדושה שהיא פחד ה' והרגזת יצר טוב על יצר הרע לנצחו."
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_18.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pri Tzaddik, Lublin, 1901",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_18.1",
       "tier": "iyun",
       "scope": "segment",
@@ -2877,7 +2896,7 @@
       "sefaria_ref": "Shem MiShmuel, Chanukah 72:5",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_72.5",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "בספר יצירה המליך אות עין ברוגז וכו' וטבת בשנה, נראה לפרש עפמ\"ש הזוה\"ק אית רוגזא דאיתברכא מעילא ותתא ואית רוגזא דאתלטיא מעילא ותתא, ונראה דשורש רוגזא דמתברכא מעילא ותתא הוא הרוגזא שהאדם יש לו על יצה\"ר שלו כאמרם ז\"ל לעולם ירגיז אדם יצה\"ט על יצה\"ר ובנוהג שבעולם שהאדם מתמלא רוגז על איש העושקו או אפי' פוגע בכבודו מכ\"ש שצריך להתמלא רוגז על זה שבא לקפח את חיי עוה\"ז וחיי עוה\"ב, ובמדרש מציל עני מחזק ממנו ועני ואביון מגוזלו בנוהג שבעולם אדם דר עם חבירו שנים ושלשה שנים נעשה לו אוהב וזה דר עם אדם כל ימי חייו אם יכול להפילו בן עשרים מפילו בן שמונים מפילו יש גזלן גדול מזה, וכפי מסת הרוגז של אדם על גזלן זה בכחו להתגבר על שונאיו המקפחים אותו, וזה רוגזא דמתברכא מעילא ותתא, אך גם רוגז זה צריך שמירה שלא יסתעף ממנו מדת רוגז פשוט דאיננו מתברך מעילא ומתתא, והגדר הוא אם יש בו אז טיבת עון הוא...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמר המקביל בסוף חנוכה פותח השם משמואל באותה משנה של ספר יצירה ובאותו מאמר זוהר על רוגז דמתברכא ורוגז דאתלטיא, ומבאר שם שרוגז הקדושה הוא כעס האדם על יצרו הרע כדי לגבור עליו. במאמרנו מתרחב העיון אל המלכת אות עין על ידי עין טובה המהפכת את העון לענו ואת הגדי והכבד של עשו לעבודת ה׳, וכך מתברר ששנאת הרע והנדיבות הטובה הן שתי פניה של הפיכת חלק עשו בחודש טבת.",
@@ -2893,8 +2912,8 @@
         "blind_target_thesis_he": "מבאר באותו יסוד של ספר יצירה והזוהר שהשורש של רוגזא דמתברכא הוא הכעס שהאדם מתמלא על יצרו הרע המבקש לקפח חייו בעולם הזה ובעולם הבא על פי מדרש מציל עני מחזק ממנו."
       },
       "target_maamar_id": "chanukah-5681-12",
-      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_72.5",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_72.5",
       "guiding_question_he": "כיצד משלימים שני פירושי השם משמואל לספר יצירה בחודש טבת זה את זה בין תיקון הרוגז כנגד היצר הרע לתיקונו על ידי עין טובה?",
       "scope": "maamar",
@@ -2956,6 +2975,27 @@
       "confidence": 0.83,
       "target_step_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו",
       "target_summary_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו"
+    },
+    {
+      "self_ref_id": "sref-knal-chanukah-5672-07-s05-593",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 593,
+        "char_end": 597,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 7:5",
+      "target_maamar_id": "chanukah-5672-07",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.7.4-9",
+      "target_excerpt_he": "והנה בזוה\"ק ח\"א (ב':) כד בעי קב\"ה למברי עלמא אתו כל אתוון קמי' וכו' עד אות ע' לא אברי בה עלמא משום דאית בי' עון אע\"ג דאמרה דאית בי' ענוה, והיינו כי אותיות עון הוא אותיות ענו, והוא מתהפך",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.847,
+      "target_step_he": "צמד עון וענו באות עין וכוח העין הטובה להפכם",
+      "target_summary_he": "צמד עון וענו באות עין וכוח העין הטובה להפכם"
     },
     {
       "self_ref_id": "sref-chanukah-5672-07-s06-018",

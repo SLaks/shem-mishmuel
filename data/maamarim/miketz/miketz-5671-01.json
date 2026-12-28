@@ -961,12 +961,12 @@
         "audit_id": "aud-cit-miketz-5671-01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6662,
+          "composite_score": 0.663,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.57,
-            "relevance": 0.8862,
+            "relevance": 0.8617,
             "topic_alignment": 0.35,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -980,10 +980,10 @@
           "recommended_action": "re_retrieve_with_topic_and_position_constraint"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_41.1-44.17",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_41.1-44.17",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-4c393989",
       "angle_label_he": "מקץ ושבת חנוכה",
       "apparatus_tier": "remez"
@@ -1016,7 +1016,7 @@
         "audit_id": "aud-cit-iv-miketz-5671-01-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1033,10 +1033,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Job_12.14",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Job_12.14",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-miketz-5671-01-04",
@@ -1079,12 +1079,12 @@
         "audit_id": "aud-cit-miketz-5671-01-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7238,
+          "composite_score": 0.7214,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7965,
-            "relevance": 0.8844,
+            "relevance": 0.8639,
             "topic_alignment": 0.8613,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1104,10 +1104,10 @@
           153
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_91.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_91.1",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "chain_children": [
         {
           "citation_id": "cit-iv-miketz-5671-01-s02-01",
@@ -1147,12 +1147,12 @@
         "audit_id": "aud-cit-miketz-5671-01-s03-ps19",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1160,15 +1160,17 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_19.4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_19.4",
-      "angle_id": "ang-2d87e152",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-90f83775",
       "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
       "apparatus_tier": "remez"
     },
@@ -1201,7 +1203,7 @@
         "audit_id": "aud-cit-mem-miketz-5671-01-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9342,
+          "composite_score": 0.934,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1218,17 +1220,17 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Berakhot_17a.12",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Berakhot_17a.12",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
       "quote_spans": [
         [
           229,
           312
         ]
       ],
-      "angle_id": "ang-ac3fe7d7",
+      "angle_id": "ang-e0082672",
       "angle_label_he": "שלוות יעקב כעולם הבא ותפיסת חז״ל כי עדיין נדרש לתקן",
       "apparatus_tier": "makor"
     },
@@ -1261,7 +1263,7 @@
         "audit_id": "aud-cit-miketz-5671-01-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7573,
+          "composite_score": 0.7571,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1286,11 +1288,11 @@
           175
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Pirkei_Avot_4.17",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pirkei_Avot_4.17",
-      "angle_id": "ang-cc81e340",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Torat Emet 357",
+      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
+      "angle_id": "ang-55db89c1",
       "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
       "apparatus_tier": "makor"
     },
@@ -1322,12 +1324,12 @@
         "audit_id": "aud-cit-miketz-5671-01-s03-isa65",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.718,
+          "composite_score": 0.6093,
           "weakest_dimension": "relevance",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.5344,
+            "relevance": 0.2984,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1335,14 +1337,16 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
           "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Isaiah_65.14",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Isaiah_65.14",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           17,
@@ -1380,7 +1384,7 @@
         "audit_id": "aud-cit-miketz-5671-01-s03-song8",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9034,
+          "composite_score": 0.9033,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1397,19 +1401,20 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Song_of_Songs_8.6",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Song_of_Songs_8.6",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           124,
           152
         ]
       ],
-      "angle_id": "ang-7438d91c",
+      "angle_id": "ang-cc50be85",
       "angle_label_he": "חושך היונים כהסתרת חובת הנפש מול ההתלהבות שבפך כהן גדול",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "מַ֣יִם רַבִּ֗ים לֹ֤א יֽוּכְלוּ֙ לְכַבּ֣וֹת אֶת־הָֽאַהֲבָ֔ה וּנְהָר֖וֹת לֹ֣א יִשְׁטְפ֑וּהָ אִם־יִתֵּ֨ן אִ֜ישׁ"
     },
     {
       "citation_id": "cit-miketz-5671-01-s03-chag5",
@@ -1440,7 +1445,7 @@
         "audit_id": "aud-cit-miketz-5671-01-s03-chag5",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8167,
+          "composite_score": 0.8164,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1457,17 +1462,17 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Chagigah_5b.11",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Chagigah_5b.11",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
       "quote_spans": [
         [
           214,
           255
         ]
       ],
-      "angle_id": "ang-05743e41",
+      "angle_id": "ang-0ad95275",
       "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
       "apparatus_tier": "remez"
     },
@@ -1500,13 +1505,13 @@
         "audit_id": "aud-cit-miketz-5671-01-s03-yd",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7923,
+          "composite_score": 0.8067,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6685,
+            "lexical_fidelity": 0.695,
             "relevance": 0.9,
-            "topic_alignment": 0.7614,
+            "topic_alignment": 0.802,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1514,7 +1519,7 @@
             "chronological_plausibility": 0.72
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "chain_children": [
@@ -1566,7 +1571,7 @@
         "audit_id": "aud-cit-miketz-5671-01-s03-job25a",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1599,11 +1604,11 @@
           "exact_text": "המשל ופחד עמו"
         }
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Job_25.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Job_25.2",
-      "angle_id": "ang-475212f7",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-863778f8",
       "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
       "apparatus_tier": "makor"
     },
@@ -1636,13 +1641,13 @@
         "audit_id": "aud-cit-miketz-5671-01-s03-ym",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6719,
+          "composite_score": 0.6843,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.8084,
-            "relevance": 0.9,
-            "topic_alignment": 0.8706,
+            "lexical_fidelity": 0.8212,
+            "relevance": 0.9507,
+            "topic_alignment": 0.9563,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1696,13 +1701,13 @@
         "audit_id": "aud-cit-miketz-5671-01-s03-tz",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4746,
+          "composite_score": 0.4724,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.245,
-            "relevance": 0.4158,
-            "topic_alignment": 0.0904,
+            "relevance": 0.4111,
+            "topic_alignment": 0.0871,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1713,13 +1718,11 @@
           "recommended_action": "blind_review_topic_alignment"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Tikkunei_Zohar_108.7",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tikkunei_Zohar_108.7",
-      "apparatus_tier": "remez",
-      "angle_id": "ang-c72eacd0",
-      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Tikkunei Zohar - Vocalized",
+      "source_version_url": "https://www.toratemetfreeware.com/online/f_01153_all.html",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-iv-miketz-5671-01-s03-02",
@@ -1749,30 +1752,27 @@
         "audit_id": "aud-cit-iv-miketz-5671-01-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5075,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.7244,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.39,
-            "relevance": 0.2411,
-            "topic_alignment": 0.2056,
+            "lexical_fidelity": 0.531,
+            "relevance": 0.7049,
+            "topic_alignment": 0.6542,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "LEXICAL_COLLAPSE",
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_topic_alignment"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ezekiel_37.16-19",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ezekiel_37.16-19",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-cue-miketz-5671-01-s03-048",
@@ -1815,13 +1815,13 @@
         "audit_id": "aud-cit-cue-miketz-5671-01-s03-048",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7955,
+          "composite_score": 0.8012,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.643,
-            "relevance": 0.8418,
-            "topic_alignment": 0.7415,
+            "relevance": 0.8487,
+            "topic_alignment": 0.8215,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1848,25 +1848,27 @@
           "source_provider": "sefaria"
         }
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_100",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_100",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "quote_spans": [
         [
           436,
           508
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-094f4675",
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
     },
     {
       "citation_id": "cit-iv-miketz-5671-01-s03-01",
       "seg_index": 3,
       "source_anchor": {
-        "char_start": 1616,
+        "char_start": 1611,
         "char_end": 1632,
-        "exact_text": "תבואתה לראש יוסף"
+        "exact_text": "הראש תבואתה לראש יוסף"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -1888,11 +1890,11 @@
         "audit_id": "aud-cit-iv-miketz-5671-01-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9283,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 1.0,
+            "lexical_fidelity": 0.8833,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -1905,10 +1907,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Deuteronomy_33.16",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Deuteronomy_33.16",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-cue-miketz-5671-01-s03-048",
@@ -1919,7 +1921,7 @@
         }
       ],
       "angle_id": "ang-7c4a1121",
-      "angle_label_he": "יוסף הוא בחינת שבת הכוללת שלמות המוח והלב כזכור ושמור",
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
       "apparatus_tier": "makor",
       "quote_spans": [
         [
@@ -1947,8 +1949,7 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "alternative_girsa"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1957,7 +1958,7 @@
         "audit_id": "aud-cit-miketz-5671-01-s03-prov21",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.894,
+          "composite_score": 0.8939,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1974,11 +1975,11 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Proverbs_21.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Proverbs_21.2",
-      "angle_id": "ang-8c8902f8",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-be93071f",
       "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
       "apparatus_tier": "remez"
     },
@@ -2010,7 +2011,7 @@
         "audit_id": "aud-cit-miketz-5671-01-12",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2033,10 +2034,10 @@
           60
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Isaiah_40.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Isaiah_40.5",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-81a58913",
       "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
       "apparatus_tier": "makor"
@@ -2069,12 +2070,12 @@
         "audit_id": "aud-cit-miketz-5671-01-s03-rashi",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7579,
+          "composite_score": 0.7077,
           "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -2083,14 +2084,15 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM",
             "VERSE_ONLY_CONTEXT_MISMATCH"
           ],
           "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Exodus_34.3.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_34.3.1",
       "quote_spans": [
         [
@@ -2130,12 +2132,12 @@
         "audit_id": "aud-cit-miketz-5671-01-s03-1chr4",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2143,21 +2145,25 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/I_Chronicles_4.22",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/I_Chronicles_4.22",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           99,
           125
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-ad8a49df",
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
     },
     {
       "citation_id": "cit-miketz-5671-01-02",
@@ -2187,7 +2193,7 @@
         "audit_id": "aud-cit-miketz-5671-01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2204,10 +2210,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_40.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_40.5",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "extra_anchors": [
         {
           "char_start": 60,
@@ -2268,7 +2274,7 @@
         "audit_id": "aud-cit-miketz-5671-01-s04-gen40",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7483,
+          "composite_score": 0.7484,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -2296,11 +2302,11 @@
           "source_provider": "sefaria"
         }
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_40.14",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_40.14",
-      "angle_id": "ang-3f6e2766",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-40863fc8",
       "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו",
       "apparatus_tier": "remez"
     },
@@ -2333,7 +2339,7 @@
         "audit_id": "aud-cit-cue-miketz-5671-01-s04-049",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7579,
+          "composite_score": 0.7577,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -2387,10 +2393,10 @@
           227
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_89.3",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_89.3",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "expounding_sources": [
         {
           "sefaria_ref": "Etz Yosef on Bereishit Rabbah 89:3:1",
@@ -2437,13 +2443,13 @@
         "audit_id": "aud-cit-mem-miketz-5671-01-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5782,
+          "composite_score": 0.5734,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4333,
-            "relevance": 0.6943,
-            "topic_alignment": 0.2212,
+            "relevance": 0.6865,
+            "topic_alignment": 0.2126,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2454,9 +2460,9 @@
           "recommended_action": "blind_review_topic_alignment"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Mekhilta_DeRabbi_Yishmael,_Tractate_Bachodesh_7.11",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Beeri Edition, Koren, Jerusalem, 2019",
       "source_version_url": "https://www.sefaria.org/Mekhilta_DeRabbi_Yishmael,_Tractate_Bachodesh_7.11",
       "quote_spans": [
         [
@@ -2502,7 +2508,7 @@
         "audit_id": "aud-cit-miketz-5671-01-s04-ps50",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -2519,10 +2525,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_50.3",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_50.3",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-65abd7c7",
       "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו",
       "apparatus_tier": "makor"
@@ -2546,7 +2552,7 @@
       "sefaria_ref": "Shem MiShmuel, Miketz 4:17",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_4.17",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "במדרש הן יהרוס ולא יבנה משהרס הקב\"ה עצתן של שבטים עוד לא נבנה, וכבר דקדקנו מלשון עוד לא נבנה ולא אמרו שוב לא יבנה, שמשמעה שעתידה עוד להבנות, ויש להבין מה זה, וגם מהו הלשון עצתן של שבטים איזה עצה הי' שם, ובודאי לא קאי על גוף המכירה שיהי' עבד במצרים, שזה אין לומר שעתיד להבנות: ונראה לפרש דהנה בש\"ס סוטה (יוד:) יוסף שקידש ש\"ש בסתר זכה והוסיפו לו אות אחת משמו של הקב\"ה דכתיב עדות ביהוסף שמו, יהודה שקידש ש\"ש בפרהסיא זכה ונקרא כולו על שמו של הקב\"ה, פירוש, דהנה ידוע דה\"א אחרונה שבשם הוי' ב\"ה מורה על מדת מלכותו יתברך שהוא התגלות כבוד ה', וע\"כ יוסף שמדתו הכל בהצנע, נזדמן לידו כמדתו קידוש שם שמים בסתר, וע\"כ אין בו אלא שלש אותיות ראשונות שבשם הוי' ב\"ה בלי ה\"א אחרונה, אבל יהודה קידש ש\"ש בפרהסיא נקרא כולו על שם של הקב\"ה עם ה\"א האחרונה המורה על התגלות כבוד ה':",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמר מקביל משווה השם משמואל את מידת ההסתר של יוסף למול ההתגלות של יהודה ומבאר את בניין העצה לעתיד.",
@@ -2561,8 +2567,8 @@
         },
         "blind_target_thesis_he": "שם משמואל מיישב את אותן שאלות בביאור עבודת יוסף שבסתר מול עבודת יהודה שבפרהסיה."
       },
-      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_4.17",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_4.17",
       "guiding_question_he": "כיצד מתבאר הקשר שבין קידוש השם בסתר של יוסף ללשון המדרש שעצת השבטים עתידה להיבנות?",
       "target_maamar_id": "miketz-5673-04",
@@ -2591,7 +2597,7 @@
       "sefaria_ref": "Ba'al Shem Tov, Miketz 2:1",
       "sefaria_url": "https://www.sefaria.org/Ba%27al_Shem_Tov%2C_Miketz_2.1",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "... במדרש (רבתי פרשה פ\"ט סי' ג') אשרי הגבר אשר שם ה' מבטחו (תהלים מ') זה יוסף וכו', אמר אדוני אבי זקיני זללה\"ה על פסוק (ירמיה י\"ז) ברוך הגבר אשר יבטח בה' והיה ה' מבטחו, וזה תוכן דבריו, כי יש בוטח ומבטיח ומובטח, בוטח היינו אותו אדם שהוא בוטח, ומבטיח היינו אותו שהוא מבטיח, ומובטח היינו אותו עילה שעל ידה הוא בטוח לבא לאותו הדבר, והוא דרך משל, השם יתברך הוא המבטיח לאדם שיתן לו כל צרכו ודי מחסורו כשילך בדרכיו, והאדם הוא הבוטח בזה, ומובטח היינו שאף שהוא בוטח שהשם יתברך יזמין לו בוודאי פרנסתו, מכל מקום צריך עילה לזה, שיהיה הסיבה מאת השם יתברך, שעל ידה יתפרנס, או שהוא משא ומתן או שאר דבר, ואדם כזה עדיין לא הגיע לאמונה העקריית, כי העיקר להאמין בה' שהוא לבדו הוא ואין בלתו, ושאינו צריך לשום עילה וסיבה, שעל ידה ימשוך לו פרנסתו, כי הוא, יתברך שמו עילת כל העילות וסיבת כל הסיבות,...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "תורת הבעל שם טוב מבחינה בין בוטח ומובטח ומבארת כי האמונה העיקרית אינה נזקקת לשום עילה וסיבה טבעית.",
@@ -2606,8 +2612,8 @@
         },
         "blind_target_thesis_he": "הבעל שם טוב מבאר על מדרש זה שהאמונה העיקרית היא ביטחון בהשם ללא תלות בסיבה טבעית."
       },
-      "source_license_url": "https://www.sefaria.org/Ba'al_Shem_Tov,_Miketz_2.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Baal Shem Tov. Lodz, 1938",
       "source_version_url": "https://www.sefaria.org/Ba'al_Shem_Tov,_Miketz_2.1",
       "shared_anchors": [
         "Bereshit Rabbah 89:3",
@@ -2641,7 +2647,7 @@
       "sefaria_ref": "Sefat Emet, Genesis, Vayeshev 25:3",
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_25.3",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "...שהמאכל צריך לבוא ע\"י מוץ ותבן. והאדם צריך לברר זה התערובות. וזה הבירור הוא בימי המעשה. ובשבת נאסרו כל אלה המלאכות. ויוסף הוא בחי' שבת כדאיתא במדרשים והוא למעלה מתערובות הנ\"ל. וכמ\"ש בית יעקב אש יוסף להבה כו'. א\"כ אין הקש שולט שם ביעקב ויוסף. ואיתא תולדות יעקב יוסף שהי' דומה ליעקב כו' כי הנה יעקב הוא כלל כל הג' אבות. כי אברהם ויצחק הם כל אחד מדה בפ\"ע אבל יעקב כתיב בי' יושב אהלים... ... ...כי הנה עיקר המלאכות הם בשדה חרישה זריעה קצירה בצירה דישה. וזה הרמז בית עשו לקש. דכ' הידים ידי עשו. והקש הוא יד לאוכל שהשפע מתלבש בטבע וגשמיות. ובאמת כל זה הי' אחר חטא הראשון כמ\"ש וקוץ ודרדר תצמיח כו' את עשב השדה. שהמאכל צריך לבוא ע\"י מוץ ותבן. והאדם צריך לברר זה התערובות. וזה הבירור הוא בימי המעשה. ובשבת נאסרו כל אלה המלאכות. ויוסף הוא בחי' שבת כדאיתא במדרשים והוא למעלה מתערובות הנ\"ל....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "השפת אמת מבאר כי יוסף הוא בחינת שבת שלמעלה מן התערובות וההתלבשות בטבע וממילא אינו שייך להשתדלות חולין.",
@@ -2656,8 +2662,8 @@
         },
         "blind_target_thesis_he": "השפת אמת מבאר כי יוסף הוא בחינת שבת שלמעלה ממלאכות הבירור והתלבשות השפע בטבע."
       },
-      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_25.3",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_25.3",
       "shared_anchors": [
         "Genesis 41:1-44:17"
@@ -2689,7 +2695,7 @@
       "sefaria_ref": "Peri Tzadik, Miketz 1:1",
       "sefaria_url": "https://www.sefaria.org/Peri_Tzadik,_Miketz_1.1",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "...אפל וצלמות נעקר יצה\"ר מן העולם אין אופל וצלמות בעולם ד\"א קץ שם לחשך זמן נתן ליוסף כמה שנים יעשה באפלה כו'. הענין שמקודם היה יוסף בבור עשר שנים (כמ\"ש שמו\"ר פ' ז) ובכ\"מ מספר עשר מורה על מספר שלם ע\"ס. והיינו שתיקן בחינתו בכל העשר מדות. ואח\"כ הי' עוד ב' שנים ואמרו בב\"ר ע\"י שאמר לשר המשקים זכרתני והזכרתני נתוסף לו ב' שנים. ובודאי לא בטח יוסף ח\"ו בשר המשקים והרי דרשו אשרי הגבר אשר שם ה' מבטחו זה יוסף. רק מפני שראה ברוה\"ק שישועתו עתידה לבא ע\"י שר המשקים וכמו שהיה באמת בסוף ע\"כ א\"ל כי אם זכרתני וגו'. אך זהו עוד נגיעה לעצמו וזהו בא ע\"י עטיו של נחש שהכניס באדם להרגיש הנאת הגוף וזה נחשב למדרגת יוסף הצדיק לחטא שבאמת לפי מדתו היה לו להניח להש\"י שבודאי יגמור בעדו לטובה בלא השתדלותו ואי' (שבת נה:) ד' מתו בעטיו של נחש כו' וכולהו גמרא לבר מישי אבי דוד דמפרש ביה קרא דכ' בת נחש וכו' בת מי שמת בעטיו של נחש כו' וקרי ליה נחש והוא...",
       "relationship_type": "complementary_angle",
       "footnote_he": "הפרי צדיק מבאר שיוסף ראה שתיצא ישועתו משר המשקים אך לפי רום מדרגתו נדרש להניח הדבר לה׳ בלי השתדלות כלל.",
@@ -2704,8 +2710,8 @@
         },
         "blind_target_thesis_he": "הפרי צדיק מבאר שלמדרגתו של יוסף נחשבה פנייתו לשר המשקים לחטא אף שהייתה השתדלות מותרת."
       },
-      "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Miketz_1.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pri Tzaddik, Lublin, 1901",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Miketz_1.1",
       "shared_anchors": [
         "Genesis 41:1",
@@ -2737,7 +2743,7 @@
       "sefaria_ref": "Bereshit Rabbah 89:2",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_89.2",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "CC-BY-NC",
       "target_excerpt_he": "...אֲדֻמּוֹת, אוֹמֵר אֵלּוּ שֶׁל שׁוֹתֵי יַיִן. לְבָנוֹת, אֵלּוּ שֶׁל שׁוֹתֵי מַיִם חַמִּין. דָּבָר אַחֵר, בְּכָל עֶצֶב יִהְיֶה מוֹתָר, כָּל דָּבָר שֶׁנִּצְטַעֵר יוֹסֵף עִם אֲדוֹנָתוֹ הָיָה לוֹ יִתְרוֹן מִמֶּנָּה, לָמָּה שֶׁנָּטַל אֶת בִּתָּה. וּדְבַר שְׂפָתַיִם אַךְ לְמַחְסוֹר, עַל יְדֵי שֶׁאָמַר לְשַׂר הַמַּשְׁקִים (בראשית מ, יד): זְכַרְתַּנִּי וְהִזְכַּרְתַּנִּי, נִתּוֹסַף לוֹ שְׁתֵּי שָׁנִים, שֶׁנֶּאֱמַר: וַיְהִי מִקֵּץ וגו'. ... ...בְּצִיפּוֹרִין וְאִית דְּאָמְרֵי רַבִּי שִׁמְעוֹן בַּר אַבָּא הֲוָה וּבְשָׁעָה שֶׁהָיָה רוֹאֶה עֲצָמוֹת שְׁחוֹרוֹת הָיָה אוֹמֵר אֵלּוּ שֶׁל שׁוֹתֵי מַיִם. אֲדֻמּוֹת, אוֹמֵר אֵלּוּ שֶׁל שׁוֹתֵי יַיִן. לְבָנוֹת, אֵלּוּ שֶׁל שׁוֹתֵי מַיִם חַמִּין....",
       "relationship_type": "lineage_root",
       "footnote_he": "המדרש דורש את הפסוק במשלי על דיבורו של יוסף אל שר המשקים שגרם לתוספת שתי שנות מאסר.",
@@ -2752,9 +2758,9 @@
         },
         "blind_target_thesis_he": "בראשית רבה דורש על מקץ שנתיים שבקשת יוסף זכרתני משר המשקים הוסיפה לו שתי שנים."
       },
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_89.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_89.2",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "shared_anchors": [
         "Bereshit Rabbah 89:3",
         "Shem MiShmuel, Miketz 12:2"
@@ -2833,7 +2839,7 @@
       "sefaria_ref": "Kli Yakar on Genesis 41:1:1",
       "sefaria_url": "https://www.sefaria.org/Kli_Yakar_on_Genesis_41.1.1",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "CC0",
       "target_excerpt_he": "וַיְהִי מִקֵּץ שְׁנָתַיִם יָמִים. לְפִי שֶׁלֹּא פֹּרַשׁ בַּמִּקְרָא מָתַי הִתְחִילוּ שְׁתֵּי שָׁנִים אֵלּוּ, עַל כֵּן אָמְרוּ רז״ל (בראשית רבה פ״ט ב) שֶׁשְּׁתֵּי שָׁנִים אֵלּוּ הֻזְקַק לִהְיוֹת אָסוּר בְּבֵית הַסֹּהַר יוֹתֵר מִן הַנִּגְזָר עָלָיו, מִפְּנֵי שֶׁתָּלָה בִּטְחוֹנוֹ בְּשַׂר הַמַּשְׁקִים, שֶׁנֶּאֱמַר (תהלים מ, ה) ״אַשְׁרֵי הַגֶּבֶר אֲשֶׁר שָׂם ה׳ מִבְטַחוֹ וְלֹא פָנָה אֶל רְהָבִים״, אֵלּוּ הַמִּצְרִים שֶׁנִּקְרְאוּ ״רַהַב״. וְיֵשׁ לְהַקְשׁוֹת, מַה זֶּה שֶׁאָמַר ״אֲשֶׁר שָׂם ה׳ מִבְטַחוֹ״? הֲוָה לֵיהּ לְמֵימַר ״אֲשֶׁר שָׂם בַּה׳ מִבְטַחוֹ״, כְּמוֹ שֶׁכָּתוּב (ירמיה י״ז, ז) ״בָּרוּךְ הַגֶּבֶר אֲשֶׁר יִבְטַח בַּה׳ וְהָיָה ה׳ מִבְטַחוֹ״. וּמִלְּבַד הַכֶּפֶל שֶׁבְּפָסוּק זֶה, צָרִיךְ הַלָּשׁוֹן גַּם כֵּן תִּקּוּן בְּמַה שֶּׁכָּתוּב ״וְהָיָה ה׳ מִבְטַחוֹ״....",
       "relationship_type": "complementary_angle",
       "footnote_he": "הכלי יקר מדייק בלשון שם ה׳ מבטחו שיוסף נדרש לשים את הקב״ה עצמו למבטחו ולא להישען על המצרים.",
@@ -2848,9 +2854,9 @@
         },
         "blind_target_thesis_he": "הכלי יקר מביא את המדרש על תוספת השנתיים ליוסף ומדייק בלשון הפסוק אשרי הגבר."
       },
-      "source_license_url": "https://www.sefaria.org/Kli_Yakar_on_Genesis_41.1.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Kli_Yakar_on_Genesis_41.1.1",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/",
       "shared_anchors": [
         "Genesis 41:1",
         "Psalms 40:5"
@@ -2882,7 +2888,7 @@
       "sefaria_ref": "Agra DeKala, Miketz 7",
       "sefaria_url": "https://www.sefaria.org/Agra_DeKala%2C_Miketz_7",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "ויען יוסף את פרעה לאמר בלעדי אלקים וכו' (בראשית מא טז). בלעדי ב' במסורה. דין. ואידך בישעיה (מה ו) כי אפס בלעד\"י אני י\"י. נ\"ל לרמז דודאי יוסף כיון בשם הויה רק לפרעה, לא רצה להזכיר את השם הנכבד וגם שאסור לאומרו, על כן אמר השם אלקים וכיון בשם הויה. ויומתק הדבר כי הנה דרשו (ב\"ר פפ\"ט ג') על יוסף אשרי הגבר אשר שם י\"י מבטחו ולא פנה אל רהבים וכו' (תהלים מ ה), היינו שיוסף חטא בזה על ששם מבטחו על שר משקים, על כן נשתהה עוד ב' שנים. והנה לכאורה מהו החטא, הלא מותר להלביש כל הענינים בטבע. אבל הוא הצדיק אשר שם הויה מבטחו, אין צריך להלביש כלל בטבע כי הטבע הוא על ידי הנהגת שם אלקים כנודע, ואם כן כיון שנענש יוסף על זה למה לא הזכיר שם הויה, הנה רמיזת המסורה שבאמת כיון אליו רק לפרעה לא הזכיר:",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "האגרא דכלה מקשר בין דרגת הביטחון של הצדיק שלמעלה מן הטבע לבין כוונת יוסף בשם הוי״ה.",
@@ -2897,8 +2903,8 @@
         },
         "blind_target_thesis_he": "אגרא דכלה מקשה מדוע נענש יוסף על השתדלות ומבאר שצדיק בדרגתו אינו מתלבש בטבע."
       },
-      "source_license_url": "https://www.sefaria.org/Agra_DeKala,_Miketz_7",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Agra DeKala, Brooklyn, N.Y., 1993",
       "source_version_url": "https://www.sefaria.org/Agra_DeKala,_Miketz_7",
       "shared_anchors": [
         "Bereshit Rabbah 89:3",
@@ -2926,11 +2932,11 @@
         "stream_label_he": "פרשנות ואגדה",
         "reliability": "primary"
       },
-      "display_ref_he": "אור החיים על בראשית מ׳:י״ד",
+      "display_ref_he": "אור החיים על בראשית מ׳:י״ד:א׳",
       "sefaria_ref": "Or HaChaim on Genesis 40:14:1",
       "sefaria_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis.40.14.1",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "CC0",
       "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "target_excerpt_he": "וטעם שנענש יוסף שנתוספו לו שתי שנים, כי טעה בחושבו כי מרצונו ובחירתו של שר המשקים תהיה פקידת יוסף, ולא כן הוא, שאמת כי ה׳ יעשה הדבר על ידו ממילא אבל לא לדעתו ורצונו.",
       "relationship_type": "lineage_root",
@@ -2955,7 +2961,9 @@
       "blueprint_step_ids": [
         "p4-m1"
       ],
-      "sugya_dossier_id": "dos-26528074fb"
+      "sugya_dossier_id": "dos-26528074fb",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/"
     }
   ],
   "theme_memberships": [],

@@ -200,6 +200,16 @@
             "raw_pos": 75,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 516,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 531,
+            "replace_len": 0,
+            "text": "“"
           }
         ]
       },
@@ -373,6 +383,7 @@
           },
           "resolves_step_id": "p1-m1",
           "linked_citation_ids": [
+            "cit-mem-vayigash-5672-06-s02-01",
             "cit-cue-vayigash-5672-06-s02-375"
           ]
         }
@@ -409,13 +420,13 @@
         "audit_id": "aud-cit-vayigash-5672-06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.692,
+          "composite_score": 0.7577,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.6883,
-            "relevance": 0.7424,
-            "topic_alignment": 0.7769,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -428,9 +439,9 @@
           "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_46.29.3",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_46.29.3",
       "quote_spans": [
         [
@@ -503,12 +514,12 @@
         "audit_id": "aud-cit-ob-vayigash-5672-06-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9277,
+          "composite_score": 0.9275,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.9483,
+            "relevance": 0.9468,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -521,9 +532,9 @@
         }
       },
       "sefaria_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_46.29.3",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_46.29.3",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Gur Aryeh, Machon Yerushalyim, 1989-1995",
       "source_version_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_46.29.3",
       "apparatus_tier": "makor",
       "quote_spans": [
@@ -562,13 +573,13 @@
         "audit_id": "aud-cit-cue-vayigash-5672-06-s01-374",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8405,
+          "composite_score": 0.8995,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7204,
-            "relevance": 0.9,
-            "topic_alignment": 0.8019,
+            "lexical_fidelity": 0.8033,
+            "relevance": 1.0,
+            "topic_alignment": 0.9735,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -588,10 +599,10 @@
           "source_provider": "sefaria"
         }
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ramban_on_Genesis_46.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_46.1",
+      "source_license": "CC0",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/",
       "extra_anchors": [
         {
           "char_start": 504,
@@ -631,9 +642,9 @@
       "citation_id": "cit-iv-vayigash-5672-06-s01-01",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 522,
+        "char_start": 516,
         "char_end": 531,
-        "exact_text": "אביו יצחק"
+        "exact_text": "לאלקי אביו יצחק"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -656,11 +667,11 @@
         "audit_id": "aud-cit-iv-vayigash-5672-06-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.9033,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 1.0,
+            "lexical_fidelity": 0.825,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -673,10 +684,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_31.53",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_31.53",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-cue-vayigash-5672-06-s01-374",
@@ -692,7 +703,79 @@
           115,
           131
         ]
-      ]
+      ],
+      "angle_id": "ang-82da4e7e",
+      "angle_label_he": "קריאת שמע של יעקב כהכנת ראשית הגלות באהבה והמתקת הדינים"
+    },
+    {
+      "citation_id": "cit-mem-vayigash-5672-06-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 76,
+        "char_end": 95,
+        "exact_text": "לששת ימי המעשה שהוא"
+      },
+      "category": "liturgy",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "סידור רש\"י תע״ז:א׳",
+      "sefaria_ref": "Siddur Rashi 477:1",
+      "sefaria_url": "https://www.sefaria.org/Siddur_Rashi_477.1",
+      "canonical_excerpt_he": "...חמדת הימים, כלומר נחמד הוא לישראל מכל הימים, אותו קראת זכר למעשה בראשית, אותו קראת קודש, שנאמר ויקדש אותו, (בראשית ב' ג'). והוא זכר למעשה בראשית שעשה בששת ימי המעשה, לכך קידש הקב\"ה את יום השביעי, ויש אומרים לא מצינו מקום שנקראת שבת חמדה, אלא ר' מאיר שליח ציבור ההגון היה מתקן הדבר כן, ובשביעי רצית בו וקדשתו, חמדת ימים אותו קראת זכר למעשה בראשית, לעשותו חמדה וסגולה לימים קדשתו ורצית בו וזכר למעשה בראשית קראתו, כדכתיב על כן ברך ה' וגו' (שמות כ' י\"א), ויברך, ויקדש, כי בו שבת (בראשית ב' ג'), הרי הוא זכרון שביתת בראשית, לכך אומר בכל ברכה וברכה זכר ליציאת מצרים:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayigash-5672-06-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7827,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.6042,
+            "relevance": 0.9013,
+            "topic_alignment": 0.7113,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Siddur_Rashi_477.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Siddur_Rashi_477.1",
+      "extra_anchors": [
+        {
+          "char_start": 589,
+          "char_end": 602,
+          "exact_text": "ששת ימי המעשה",
+          "quote_spans": [
+            [
+              153,
+              167
+            ]
+          ]
+        }
+      ],
+      "quote_spans": [
+        [
+          153,
+          167
+        ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayigash-5672-06-s02-375",
@@ -714,8 +797,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "השמטת תיבות וכל קדושין ושינוי סדר קל מהזיכרון",
-        "girsa_variant_kind": "alternative_girsa"
+        "girsa_variant_note_he": "השמטת תיבות וכל קדושין ושינוי סדר קל מהזיכרון"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -724,7 +806,7 @@
         "audit_id": "aud-cit-cue-vayigash-5672-06-s02-375",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8738,
+          "composite_score": 0.8737,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -743,7 +825,7 @@
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Vayetzei_23.24",
-      "source_version_title": "Sefaria Digital Library",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.sefaria.org/Zohar,_Vayetzei_23.24",
       "extra_anchors": [
         {
@@ -752,7 +834,9 @@
           "exact_text": "ואחר ראשית ימי המעשה נגרר הכל כענין הנ\"ל"
         }
       ],
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "angle_id": "ang-5886df97",
+      "angle_label_he": "הבדלה במוצאי שבת וסעודה שלישית כהמשכת הדביקות לימי החול"
     }
   ],
   "parallels": [
@@ -771,7 +855,7 @@
       "sefaria_ref": "Sefat Emet, Genesis, Vayigash 1:5",
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_1.5",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "אא\"ז מו\"ר זצלה\"ה הגיד ד' מהר\"ל יעקב לא נשקו שקרא ק\"ש. שנתדבק באהבת השי\"ת ע\"ש. ויוסף אמאי לא קרא ק\"ש. ונראה שזה בחי' יוסף שהי' בבית אדוניו המצרי. שבחינתו הוא להתדבק בה' אף שעושה עניני עוה\"ז לא יתפרד כלל. אבל יעקב הוא למעלה מהטבע ולכך נתדבק בהשי\"ת ולא יכול לנשקו כנ\"ל. [והמשכיל יבין]: זכור את יום השבת לקדשו. בגמ' מנה יפה מזמינו לשבת. פי' בכל דבר יש להניח מנה יפה להיות נפרש פנימיות הדבר להשי\"ת. וזהו פי' שבת שורש נקודת החיות שיש בכל דבר מהשי\"ת וזה נק' שבת. וזה ענין יוסף הצדיק שומר הברית שהוא הפנימיות כמש\"ל:",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "הקבלה מבית קוצק וגור לדברי המהר״ל על יעקב ויוסף",
@@ -787,8 +871,8 @@
         "blind_target_thesis_he": "יעקב נדבק באהבת השם בקריאת שמע ולא נשקו בעוד יוסף דבוק בשם אף בעסקי עולם הזה."
       },
       "guiding_question_he": "כיצד מבחין השפת אמת בין מדרגת הדביקות של יוסף למציאות יעקב שמתעלה למעלה מהטבע?",
-      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_1.5",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_1.5",
       "scope": "segment",
       "rhetorical_stance": "complementary_elaboration",
@@ -855,7 +939,7 @@
       "sefaria_ref": "Sefat Emet, Genesis, Vayigash 6:4",
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_6.4",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "נודע דברי מהר\"ל ז\"ל בס' גור ארי' על מ\"ש חז\"ל יעקב לא נשקו שקרא את שמע. וביאר כי בעת בוא אל הצדיק איזה אהבה ושמחה מכניסו לשמים לאהבת הבורא. לכן קרא אז בכוונה קריאת שמע. ועפ\"י הפשוט טעם הדבר כי ירא לנפשו שעי\"ז האהבה ישכח ממנו אהבת הבורא לכן הוא מתדבק מקודם בו ית' ועי\"ז נשכח ממנו אהבה הגשמיות. וזה ענין מ\"ש בכל לבבך בב' יצריך והיתכן לאהוב ה' ביצה\"ר. רק שע\"י היצה\"ר מתקשר האדם באהבת הבורא בעבור יראת היצה\"ר. אם אמנם כי הפי' עמוק מזה. אבל ע\"י זה הדרך יוכל אחר כך להפוך גם את כל היצה\"ר לעבודת הבורא כי עי\"ז הדרך נמצא נולד טוב מהיצר. ועי\"ז מתהפך לטוב. וכענין זה אמרו חז\"ל כתיב לה' הארץ וכתיב והארץ נתן לבני אדם כאן קודם ברכה כו' וכי אחר הברכה אינו לה' ח\"ו. אמנם אחר הברכה ניתן לבני אדם שיוכל להיות לה' אף כי הוא לבני אדם. שע\"י הברכה מתקשר המעשה בקדושה....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "השפת אמת מביא את הגור אריה שבתחילת כל אהבה ושמחה יש להידבק תחילה באהבת הבורא, וכמו הברכה המקשרת את המעשה הגשמי בקדושה.",
@@ -870,8 +954,8 @@
         },
         "blind_target_thesis_he": "שפת אמת מסביר בעקבות המהרל שיעקב נדבק באהבת הבורא בקריאת שמע כדי להפוך גם אהבה גשמית לעבודה."
       },
-      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_6.4",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_6.4",
       "shared_anchors": [
         "Gur Aryeh on Bereishit 46:29:3",
@@ -903,7 +987,7 @@
       "sefaria_ref": "Shem MiShmuel, Vayigash 5:20",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayigash_5.20",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "...מִפְּנֵי שֶׁקֹּרֵא אָז ק\"ש, וְנִרְאֶה לְפָרֵשׁ דְּהִנֵּה בְּמָשׁוּחַ מִלְחָמָה שֶׁדִּיבֵּר אֶל הָעָם שְׁמַע יִשְׂרָאֵל אַתֶּם קְרֵיבִים הַיּוֹם לַמִּלְחָמָה וגו' פרש\"י אֲפִי' אֵין לָהֶם זְכוּת אֶלָּא קְרִיאַת שְׁמַע כְּדַאי שֶׁיּוֹשִׁיעַ אֶתְכֶם, ע\"כ, וְהִנֵּה מַה דְּפֵרֵט מִצְוַת ק\"ש יוֹתֵר מִכָּל מִצְוֹת שֶׁבַּתּוֹרָה, יֵשׁ לוֹמַר דְּיָדוּעַ דְּכׇל הָעוֹמְדִים נֶגֶד יִשְׂרָאֵל כְּאִלּוּ עוֹמְדִים נֶגֶד הקב\"ה, ובמהר\"ל בְּסֵפֶר נֵר מִצְוָה דְּאַרְבַּע מַלְכֻיוֹת בְּעֶצֶם הֵם מִתְנַגְּדִים לְמַלְכוּת שָׁמַיִם, עיי\"ש, וְיָדוּעַ דְּכׇל הָאוּמּוֹת שׁוֹרְשָׁם מֵאַרְבַּע מַלְכֻיוֹת, וְהִנֵּה בש\"ס ר\"ה שְׁמַע יִשְׂרָאֵל וגו' ה' אֶחָד זֶה מַלְכוּת, וע\"כ בִּזְכוּת ק\"ש שֶׁהוּא מַלְכוּת, ובש\"ס נִקְרָא קַבָּלַת עוֹל מַלְכוּת שָׁמַיִם, מִתְגַּבְּרִין עַל הָאוּמּוֹת שֶׁהֵם...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמר מאוחר יותר בפרשת ויגש מבאר השם משמואל על פי המהר״ל שקריאת שמע היא קבלת מלכות שמים המכניעה את התנגדות האומות.",
@@ -918,8 +1002,8 @@
         },
         "blind_target_thesis_he": "שם משמואל מבאר כי קריאת שמע של יעקב היא קבלת עול מלכות שמים המכניעה את ארבע מלכויות."
       },
-      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_5.20",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_5.20",
       "shared_anchors": [
         "Rashi on Genesis 46:29:3"

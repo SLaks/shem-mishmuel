@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "audits": [
+    {
+      "audit_id": "aud-par-xparsha-vayechi-5681-01-s02",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-xparsha-vayechi-5681-01-s02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, vayechi-5681-01:2",
+        "candidate_sefaria_ref": "Shem MiShmuel, Chanukah 57:2",
+        "input_payload_sha256": "6d5a5aaf09206633012ac94f8957528f93412e5459f4204a4211671876786dd5"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.55
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_cross_parsha_stem",
+        "independent_source_claim_he": "בשעת פרידתו הרגיש יעקב אור חוזר מעולם העליון ונשמתו נדבקה באבותיו כפושט מלבושיו אף שלא מת.",
+        "independent_target_claim_he": "ביאור אחיזת יון בפנימיות והתפשטות אור הקדושה לחוץ בחצרות קדשך",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Cross-parsha intra-corpus conceptual parallel."
+      },
+      "verdict": "accepted"
+    }
+  ]
+}

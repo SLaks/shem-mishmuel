@@ -1,0 +1,1497 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "shemos-5675-03",
+  "volume_id": "shemos",
+  "section_id": "shemos",
+  "sequence_in_year": 3,
+  "year": {
+    "hebrew": "תרע\"ה",
+    "numeric": 5675,
+    "historical_era": "wwi_refugee_lodz",
+    "era_label_he": "שנות המלחמה והגלות ללודז׳ (תרע\"ה–תרע\"ח)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_shemos",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תרע\"ה"
+  },
+  "title": {
+    "header_he": "התחלת השעבוד בימי יוכבד ואפרים לפי גזירות בין הבתרים",
+    "subtitle_he": "ההרגשה בגזירת ארץ לא להם תלויה בטעימת ארץ ישראל",
+    "dibur_hamatchil_he": "וימת יוסף וכל אחיו וכל הדור ההוא, במדרש ללמדך שכל"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Shemot 6:12-13",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot.6.12-13",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Shemot 6",
+    "maamar_index_in_chapter": 3,
+    "chapter_maamar_count": 8
+  },
+  "mavo": {
+    "summary_he": "המאמר מברר מדוע החל השעבוד עוד בימי יוכבד ואפרים על פי החילוק בין ארבע גזירות בין הבתרים.",
+    "opening_anchor": {
+      "display_ref_he": "שמות א׳:ו׳",
+      "sefaria_ref": "Exodus 1:6",
+      "sefaria_url": "https://www.sefaria.org/Exodus_1.6",
+      "focus_quote_he": "וימת יוסף וכל אחיו וכל"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "כיצד אמר המדרש שלא התחיל השעבוד בחיי דור היורדים והרי יוכבד סרח ואפרים חיו בשעת השעבוד?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          2
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "גזירת ארץ לא להם היא גלות רק למי שטעם מעלת ארץ ישראל ולכן הנולדים במצרים נזקקו לשעבוד לחוש הגלות.",
+      "intellectual_roots": [
+        "תורת סוכטשוב",
+        "תורת אבני נזר"
+      ]
+    },
+    "avodah_takeaway_he": "לטפח רגישות לקדושת ארץ ישראל והמצוות מתוך זכירת האור הרוחני כך שהריחוק מן הקדושה יורגש כגלות."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Shemot 6:12",
+      "discourse_role": "kushya",
+      "resolves_kushya_ids": [],
+      "source_raw": "וימת יוסף וכל אחיו וכל הדור ההוא, במדרש ללמדך שכל זמן שאחד מהן קיים מאותן שירדו למצרים לא שיעבדו המצרים בישראל, ויש להבין הלא יוכבד השלימה מנין השבעים נפש ובימי' הי' עיקר השעבוד ולכאורה יש להקשות נמי מסרח בת אשר שנמנתה בין השבעים נפש, וכן אפרים בן יוסף שהאריך ימים עד שראה את זרעו שדחקו את הקץ ויצאו שלשים שנה מקודם והרגום אנשי גת כמפורש בדברי הימים א' ז' כ\"א, אך בהם יש לומר מאחר שחיו בכל ימי הגלות עד שסרח בת אשר חיתה עוד בימי דוד המלך ע\"ה ואפרים נראה שהי' מבאי הארץ לדעת רבים, ואפי' לדעת האומרים שמת מקודם מ\"מ לדעת הרמב\"ן הד' מאות שנה סיימו מקודם שלשים שנה, והשלשים שנה הי' מה שנתוסף עליהם בחטאם, וא\"כ מאחר שחי' אפרים בהכרח שלשים שנה קודם היציאה הרי נשלם הד' מאות שנה בימיו ואם לא הי' השעבוד בימיהם לא הי' אפשר להיות השעבוד במציאות ע\"כ אינם בכלל שלא התחיל השעבוד בימיהם אך מיוכבד בודאי קשה:",
+      "source_nikud": "וַיָּמׇת יוֹסֵף וְכׇל אֶחָיו וְכֹל הַדּוֹר הַהוּא, בַּמִּדְרָשׁ לְלַמֶּדְךָ שֶׁכָּל זְמַן שֶׁאֶחָד מֵהֶן קַיָּים מֵאוֹתָן שֶׁיָּרְדוּ לְמִצְרַיִם לֹא שִׁיעְבְּדוּ הַמִּצְרִים בְּיִשְׂרָאֵל, וְיֵשׁ לְהָבִין הֲלֹא יוֹכֶבֶד הִשְׁלִימָה מִנְיַן הַשִּׁבְעִים נֶפֶשׁ וּבְיָמֶי' הָיָ' עִיקַּר הַשִּׁעְבּוּד וְלִכְאוֹרָה יֵשׁ לְהַקְשׁוֹת נַמִּי מַסְרַח בַּת אָשֵׁר שֶׁנִּמְנְתָה בֵּין הַשִּׁבְעִים נֶפֶשׁ, וְכֵן אֶפְרַיִם בֶּן יוֹסֵף שֶׁהֶאֱרִיךְ יָמִים עַד שֶׁרָאָה אֶת זַרְעוֹ שֶׁדָּחֲקוּ אֶת הַקֵּץ וְיָצְאוּ שְׁלֹשִׁים שָׁנָה מִקּוֹדֶם וַהֲרָגוּם אַנְשֵׁי גַת כַּמְפוֹרָשׁ בְּדִבְרֵי הַיָּמִים א' ז' כ\"א, אַךְ בָּהֶם יֵשׁ לוֹמַר מֵאַחַר שֶׁחָיוּ בְּכׇל יְמֵי הַגָּלוּת עַד שֶׁסָּרַח בַּת אָשֵׁר חָיְתָה עוֹד בִּימֵי דָּוִד הַמֶּלֶךְ ע\"ה וְאֶפְרַיִם נִרְאֶה שֶׁהָיָ' מִבָּאֵי הָאָרֶץ לְדַעַת רַבִּים, וַאֲפִי' לְדַעַת הָאוֹמְרִים שֶׁמֵּת מִקּוֹדֶם מ\"מ לְדַעַת הרמב\"ן הד' מֵאוֹת שָׁנָה סִיְּימוּ מִקּוֹדֶם שְׁלֹשִׁים שָׁנָה, וְהַשְּׁלֹשִׁים שָׁנָה הָיָ' מַה שֶׁנִּתּוֹסַף עֲלֵיהֶם בְּחֶטְאָם, וא\"כ מֵאַחַר שֶׁחָיָ' אֶפְרַיִם בְּהֶכְרֵחַ שְׁלֹשִׁים שָׁנָה קוֹדֶם הַיְּצִיאָה הֲרֵי נִשְׁלַם הד' מֵאוֹת שָׁנָה בְּיָמָיו וְאִם לֹא הָיָ' הַשִּׁעְבּוּד בִּימֵיהֶם לֹא הָיָ' אֶפְשָׁר לִהְיוֹת הַשִּׁעְבּוּד בִּמְצִיאוּת ע\"כ אֵינָם בִּכְלָל שֶׁלֹּא הִתְחִיל הַשִּׁעְבּוּד בִּימֵיהֶם אַךְ מִיּוֹכֶבֶד בְּוַדַּאי קָשֶׁה:",
+      "rashei_tevos": [
+        {
+          "char_start": 438,
+          "char_end": 441,
+          "abbr": "ע\"ה",
+          "expanded_he": "עליו השלום"
+        },
+        {
+          "char_start": 480,
+          "char_end": 485,
+          "abbr": "ואפי'",
+          "expanded_he": "ואפילו"
+        },
+        {
+          "char_start": 509,
+          "char_end": 512,
+          "abbr": "מ\"מ",
+          "expanded_he": "מכל מקום"
+        },
+        {
+          "char_start": 518,
+          "char_end": 524,
+          "abbr": "הרמב\"ן",
+          "expanded_he": "הרמב\"ן (רבי משה בן נחמן)"
+        },
+        {
+          "char_start": 600,
+          "char_end": 604,
+          "abbr": "וא\"כ",
+          "expanded_he": "ואם כן"
+        },
+        {
+          "char_start": 735,
+          "char_end": 738,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        }
+      ],
+      "step_he": "העמדת הקושיא מיוכבד לאחר יישוב עניין סרח בת אשר ואפרים",
+      "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 360,
+            "step_he": "הקושיא מדברי המדרש על התחלת השעבוד מיוכבד סרח ואפרים"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 361,
+            "raw_end": 793,
+            "step_he": "יישוב סרח ואפרים והותרת הקושיא מיוכבד במקומה"
+          }
+        ],
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 32,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 40,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 110,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 359,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "הקושיא מדברי המדרש על התחלת השעבוד מיוכבד סרח ואפרים",
+          "boundary_hash": "931aa93c61c2",
+          "phrase_span": {
+            "word_range": [
+              0,
+              7
+            ],
+            "checksum_3cons": "וימ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              70
+            ],
+            "checksum_3cons": "וימ"
+          },
+          "role_marginals": {
+            "opening": 0.1374,
+            "kushya": 0.8058,
+            "mashal": 0.0145,
+            "yesod": 0.0175,
+            "tirutz": 0.0183,
+            "avodah": 0.0065
+          },
+          "linked_parallel_ids": [
+            "par-pp-shemos-5675-03-s01-sefat-emet-miketz-5632",
+            "par-pp-shemos-5675-03-s01-pri-tzaddik-vayigash-1",
+            "par-pp-shemos-5675-03-s01-torah-or-terumah-80a-s",
+            "par-pp-shemos-5675-03-s01-besht-ur-source-karvah",
+            "par-shemos-5675-03-06"
+          ],
+          "linked_citation_ids": [
+            "cit-shemos-5675-03-02",
+            "cit-mem-shemos-5675-03-s01-01",
+            "cit-shemos-5675-03-01",
+            "cit-shemos-5675-03-03"
+          ]
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "יישוב סרח ואפרים והותרת הקושיא מיוכבד במקומה",
+          "boundary_hash": "39da566ede22",
+          "phrase_span": {
+            "word_range": [
+              70,
+              88
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "extent_span": {
+            "word_range": [
+              70,
+              155
+            ],
+            "checksum_3cons": "אךב"
+          },
+          "role_marginals": {
+            "opening": 0.0009,
+            "kushya": 0.8625,
+            "mashal": 0.0386,
+            "yesod": 0.0778,
+            "tirutz": 0.0174,
+            "avodah": 0.0027
+          }
+        }
+      ]
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Shemot 6:13",
+      "discourse_role": "tirutz",
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "source_raw": "ונראה שדקדקו ז\"ל לומר מאותן שירדו למצרים היינו שירדו מארץ ישראל למצרים לאפוקי יוכבד שנולדה בין החומות והיא היתה רק מבאי מצרים ולא מיורדי מצרים, והטעם יש לומר עפי\"מ שאמרנו כבר שארבע גזירות נגזרו בין הבתרים, א' גר יהי' זרעך, היינו שלא להיות להם מושב קבוע אלא פעם פה ופעם פה, וזה נתקיים תיכף משנולד יצחק אף שעדיין הי' בארץ ישראל וכה נמשך ק\"ץ שנה עד ירידת יעקב אבינו למצרים, ב' בארץ לא להם היינו אף שלא הי' חסר להם מאומה וישבו בכבידו של עולם כל ימי יעקב במצרים, מ\"מ נחשב לגזירה באשר היו בארץ לא להם וכמו שהגיד כ\"ק אבי אדמו\"ר זצללה\"ה הפי' בארץ לא להם היינו שאינה שייכת להם ואינה לפי מהותם, כמי שאמרו ז\"ל קומי לך רעיתי יפתי ולכי לך מה לך עושה כאן במקום טמאים, וכה נמשך כל ימי היותם במצרים בני חורין, ג' גזירת ועבדום, ד' גזירת וענו אותם, והנה גזירה השני' היא בארץ לא להם שייך רק במי שטעם טעם ארץ הקדושה ובא אח\"כ לארץ טמאה ערות הארץ זה מרגיש הגזירה ונחשב אצלו לגלות אף שיושב בכבודו של עולם, אבל מי שלא ראה את האור כי טוב ולא טעם טעם ארץ הקדושה איננו מרגיש כלל חסרון ארץ טמאה כמו הנולד בחושך אינני מרגיש חסרון האור, ע\"כ יוכבד שנולדה בין החומות אם לא הי' שעבוד מתחיל בימי' לא הי' נחשב אצלה גלות כלל שהרי לא הרגישה את גלות ארץ טמאה, ע\"כ בהכרח התחיל השעבוד בימי' דאל\"ה לא הי' לה מירוק הגלות כלל ובמה תפרע הוא את השט\"ח של הגלות, ואינו דומה לשאר הגזירות שאפי' הנולד באמצע השעבוד ולא טעם טעם חירות מ\"מ הרי רואה ומרגיש את זולתו בחירות ובלתי שעבוד ואת עצמו רואה בשעבוד הרי מרגיש הגלות, וכן הוא בגזירה הראשונה שאפי' יצחק אבינו שהי' כל ימיו בגירות מ\"מ הי' רואה את זולתו תושבים קבועים ואת עצמו גר אבל בגזירת ארץ לא להם לא שייך זה, וע\"כ התחיל השעבוד בימי' ובאמת שהתירוץ הלז שייך נמי באפרים שהרי נולד במצרים ולא ראה מעודו את אויר א\"י בעוד הי' יעקב ובניו יושבים בה, ואף שהי' בא\"י בעת קבורת יעקב, מ\"מ באשר אז לא הי' יושבי' עלי' לא היו מרגישים את טובה וכמו בזמנינו, וכענין שאמרו ז\"ל למי אתה מוציא פירותיך לערביים הללו, וק\"ו לאויר הקדוש, ע\"כ נמי בהכרח התחיל בו השעבוד דאל\"ה לא הי' בכלל הגלות:",
+      "source_nikud": "וְנִרְאֶה שֶׁדִּקְדְּקוּ ז\"ל לוֹמַר מֵאוֹתָן שֶׁיָּרְדוּ לְמִצְרַיִם הַיְינוּ שֶׁיָּרְדוּ מֵאֶרֶץ יִשְׂרָאֵל לְמִצְרַיִם לְאַפּוֹקֵי יוֹכֶבֶד שֶׁנּוֹלְדָה בֵין הַחוֹמוֹת וְהִיא הָיְתָה רַק מִבָּאֵי מִצְרַיִם וְלֹא מִיּוֹרְדֵי מִצְרַיִם, וְהַטַּעַם יֵשׁ לוֹמַר עפי\"מ שֶׁאָמַרְנוּ כְּבָר שֶׁאַרְבַּע גְּזֵירוֹת נִגְזְרוּ בֵּין הַבְּתָרִים, א' גֵר יִהְיֶ' זַרְעֲךָ, הַיְינוּ שֶׁלֹּא לִהְיוֹת לָהֶם מוֹשָׁב קָבוּעַ אֶלָּא פַּעַם פֹּה וּפַעַם פֹּה, וְזֶה נִתְקַיֵּים תֵּיכֶף מִשֶּׁנּוֹלַד יִצְחָק אַף שֶׁעֲדַיִין הָיָ' בְּאֶרֶץ יִשְׂרָאֵל וְכֹה נִמְשַׁךְ ק\"ץ שָׁנָה עַד יְרִידַת יַעֲקֹב אָבִינוּ לְמִצְרַיִם, ב' בְּאֶרֶץ לֹא לָהֶם הַיְינוּ אַף שֶׁלֹּא הָיָ' חָסֵר לָהֶם מְאוּמָה וְיָשְׁבוּ בִּכְבֵידוֹ שֶׁל עוֹלָם כָּל יְמֵי יַעֲקֹב בְּמִצְרַיִם, מ\"מ נֶחְשָׁב לִגְזֵירָה בַּאֲשֶׁר הָיוּ בְּאֶרֶץ לֹא לָהֶם וּכְמוֹ שֶׁהִגִּיד כ\"ק אָבִי אדמו\"ר זצללה\"ה הפי' בְּאֶרֶץ לֹא לָהֶם הַיְינוּ שֶׁאֵינָהּ שַׁיֶּיכֶת לָהֶם וְאֵינָהּ לְפִי מַהוּתָם, כְּמִי שֶׁאָמְרוּ ז\"ל קוּמִי לָךְ רַעְיָתִי יָפָתִי וּלְכִי לָךְ מַה לְךָ עוֹשֶׂה כָּאן בְּמָקוֹם טְמֵאִים, וְכֹה נִמְשַׁךְ כׇּל יְמֵי הֱיוֹתָם בְּמִצְרַיִם בְּנֵי חוֹרִין, ג' גְּזֵירַת וַעֲבָדוּם, ד' גְּזֵירַת וְעִנּוּ אוֹתָם, וְהִנֵּה גְּזֵירָה הַשְּׁנִיָּ' הִיא בְּאֶרֶץ לֹא לָהֶם שַׁיָּיךְ רַק בְּמִי שֶׁטַּעַם טַעַם אֶרֶץ הַקְּדוֹשָׁה וּבָא אח\"כ לְאֶרֶץ טְמֵאָה עֶרְוַת הָאָרֶץ זֶה מַרְגִּישׁ הַגְּזֵירָה וְנֶחְשָׁב אֶצְלוֹ לְגָלוּת אַף שֶׁיּוֹשֵׁב בִּכְבוֹדוֹ שֶׁל עוֹלָם, אֲבָל מִי שֶׁלֹּא רָאָה אֶת הָאוֹר כִּי טוֹב וְלֹא טַעַם טַעַם אֶרֶץ הַקְּדוֹשָׁה אֵינֶנּוּ מַרְגִּישׁ כְּלָל חֶסְרוֹן אֶרֶץ טְמֵאָה כְּמוֹ הַנּוֹלָד בַּחוֹשֶׁךְ אֵינֶנִּי מַרְגִּישׁ חֶסְרוֹן הָאוֹר, ע\"כ יוֹכֶבֶד שֶׁנּוֹלְדָה בֵין הַחוֹמוֹת אִם לֹא הָיָ' שִׁעְבּוּד מַתְחִיל בְּיָמֶי' לֹא הָיָ' נֶחְשָׁב אֶצְלָהּ גָּלוּת כְּלָל שֶׁהֲרֵי לֹא הִרְגִּישָׁה אֶת גָּלוּת אֶרֶץ טְמֵאָה, ע\"כ בְּהֶכְרֵחַ הִתְחִיל הַשִּׁעְבּוּד בְּיָמֶי' דאל\"ה לֹא הָיָ' לָהּ מֵירוּק הַגָּלוּת כְּלָל וּבְמַה תִּפָּרַע הוּא אֶת השט\"ח שֶׁל הַגָּלוּת, וְאֵינוֹ דּוֹמֶה לִשְׁאָר הַגְּזֵירוֹת שֶׁאֲפִי' הַנּוֹלָד בְּאֶמְצַע הַשִּׁעְבּוּד וְלֹא טַעַם טַעַם חֵירוּת מ\"מ הֲרֵי רוֹאֶה וּמַרְגִּישׁ אֶת זוּלָתוֹ בְּחֵירוּת וּבִלְתִּי שִׁעְבּוּד וְאֶת עַצְמוֹ רוֹאֶה בְּשִׁעְבּוּד הֲרֵי מַרְגִּישׁ הַגָּלוּת, וְכֵן הוּא בִּגְזֵירָה הָרִאשׁוֹנָה שֶׁאֲפִי' יִצְחָק אָבִינוּ שֶׁהָיָ' כׇּל יָמָיו בְּגֵירוּת מ\"מ הָיָ' רוֹאֶה אֶת זוּלָתוֹ תּוֹשָׁבִים קְבוּעִים וְאֶת עַצְמוֹ גֵּר אֲבָל בִּגְזֵירַת אֶרֶץ לֹא לָהֶם לֹא שַׁיָּיךְ זֶה, וע\"כ הִתְחִיל הַשִּׁעְבּוּד בְּיָמֶי' וּבֶאֱמֶת שֶׁהַתֵּירוּץ הַלָּז שַׁיָּיךְ נַמִּי בְּאֶפְרַיִם שֶׁהֲרֵי נוֹלַד בְּמִצְרַיִם וְלֹא רָאָה מֵעוֹדוֹ אֶת אֲוִיר א\"י בְּעוֹד הָיָ' יַעֲקֹב וּבָנָיו יוֹשְׁבִים בָּהּ, וְאַף שֶׁהָיָ' בא\"י בְּעֵת קְבוּרַת יַעֲקֹב, מ\"מ בַּאֲשֶׁר אָז לֹא הָיָ' יוֹשְׁבֶי' עָלֶי' לֹא הָיוּ מַרְגִּישִׁים אֶת טוּבָהּ וּכְמוֹ בִּזְמַנֵּינוּ, וּכְעִנְיָן שֶׁאָמְרוּ ז\"ל לְמִי אַתָּה מוֹצִיא פֵּירוֹתֶיךָ לְעַרְבִיִּים הַלָּלוּ, וק\"ו לַאֲוִיר הַקָּדוֹשׁ, ע\"כ נַמִּי בְּהֶכְרֵחַ הִתְחִיל בּוֹ הַשִּׁעְבּוּד דאל\"ה לֹא הָיָ' בִּכְלַל הַגָּלוּת:",
+      "rashei_tevos": [
+        {
+          "char_start": 13,
+          "char_end": 16,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 158,
+          "char_end": 163,
+          "abbr": "עפי\"מ",
+          "expanded_he": "על פי מה"
+        },
+        {
+          "char_start": 335,
+          "char_end": 338,
+          "abbr": "ק\"ץ",
+          "expanded_he": "מאה ותשעים"
+        },
+        {
+          "char_start": 458,
+          "char_end": 461,
+          "abbr": "מ\"מ",
+          "expanded_he": "מכל מקום"
+        },
+        {
+          "char_start": 506,
+          "char_end": 509,
+          "abbr": "כ\"ק",
+          "expanded_he": "כבוד קדושת"
+        },
+        {
+          "char_start": 514,
+          "char_end": 520,
+          "abbr": "אדמו\"ר",
+          "expanded_he": "אדוני מורי ורבי"
+        },
+        {
+          "char_start": 521,
+          "char_end": 528,
+          "abbr": "זצללה\"ה",
+          "expanded_he": "זכר צדיק וקדוש לברכה לחיי העולם הבא"
+        },
+        {
+          "char_start": 595,
+          "char_end": 598,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 800,
+          "char_end": 804,
+          "abbr": "אח\"כ",
+          "expanded_he": "אחר כך"
+        },
+        {
+          "char_start": 1007,
+          "char_end": 1010,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 1122,
+          "char_end": 1125,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 1151,
+          "char_end": 1156,
+          "abbr": "דאל\"ה",
+          "expanded_he": "דאם לא הכי"
+        },
+        {
+          "char_start": 1200,
+          "char_end": 1205,
+          "abbr": "השט\"ח",
+          "expanded_he": "השטר חוב"
+        },
+        {
+          "char_start": 1240,
+          "char_end": 1245,
+          "abbr": "שאפי'",
+          "expanded_he": "שאפילו"
+        },
+        {
+          "char_start": 1283,
+          "char_end": 1286,
+          "abbr": "מ\"מ",
+          "expanded_he": "מכל מקום"
+        },
+        {
+          "char_start": 1392,
+          "char_end": 1397,
+          "abbr": "שאפי'",
+          "expanded_he": "שאפילו"
+        },
+        {
+          "char_start": 1429,
+          "char_end": 1432,
+          "abbr": "מ\"מ",
+          "expanded_he": "מכל מקום"
+        },
+        {
+          "char_start": 1511,
+          "char_end": 1515,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 1608,
+          "char_end": 1611,
+          "abbr": "א\"י",
+          "expanded_he": "ארץ ישראל"
+        },
+        {
+          "char_start": 1652,
+          "char_end": 1656,
+          "abbr": "בא\"י",
+          "expanded_he": "בארץ ישראל"
+        },
+        {
+          "char_start": 1673,
+          "char_end": 1676,
+          "abbr": "מ\"מ",
+          "expanded_he": "מכל מקום"
+        },
+        {
+          "char_start": 1754,
+          "char_end": 1757,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 1794,
+          "char_end": 1798,
+          "abbr": "וק\"ו",
+          "expanded_he": "וקל וחומר"
+        },
+        {
+          "char_start": 1812,
+          "char_end": 1815,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 1842,
+          "char_end": 1847,
+          "abbr": "דאל\"ה",
+          "expanded_he": "דאם לא הכי"
+        }
+      ],
+      "step_he": "טעם שהשעבוד החל בימי יוכבד ואפרים לפי ארבע גזירות הגלות",
+      "glosses_he": [
+        {
+          "char_start": 71,
+          "char_end": 83,
+          "phrase_he": "לאפוקי יוכבד",
+          "gloss_he": "להוציא מן הכלל את יוכבד ולא לכלול אותה בדברי המדרש"
+        }
+      ],
+      "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 730,
+            "step_he": "הבחנת יורדי מצרים מיוכבד ופירוט ארבע הגזירות של בין הבתרים"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 731,
+            "raw_end": 1866,
+            "step_he": "הטעם שגזירת ארץ לא להם מורגשת רק לטועם ארץ ישראל"
+          }
+        ],
+        "punct_edits": [
+          {
+            "raw_pos": 352,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 378,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 599,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 631,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 703,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 729,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 729,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "tirutz",
+          "summary_he": "הבחנת יורדי מצרים מיוכבד ופירוט ארבע הגזירות של בין הבתרים",
+          "boundary_hash": "a47e8e179a38",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              144
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0006,
+            "kushya": 0.0209,
+            "mashal": 0.0514,
+            "yesod": 0.3804,
+            "tirutz": 0.5425,
+            "avodah": 0.0042
+          },
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-mem-shemos-5675-03-s02-02",
+            "cit-mem-shemos-5675-03-s02-01",
+            "cit-shemos-5675-03-07",
+            "cit-shemos-5675-03-06",
+            "cit-mem-shemos-5675-03-s02-03"
+          ],
+          "linked_parallel_ids": [
+            "par-shemos-5675-03-05"
+          ],
+          "linked_self_ref_ids": [
+            "sref-shemos-5675-03-s02-det01"
+          ]
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "tirutz",
+          "summary_he": "הטעם שגזירת ארץ לא להם מורגשת רק לטועם ארץ ישראל",
+          "boundary_hash": "f02a0d9ca2c2",
+          "phrase_span": {
+            "word_range": [
+              144,
+              162
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              144,
+              369
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.0161,
+            "mashal": 0.0143,
+            "yesod": 0.0397,
+            "tirutz": 0.848,
+            "avodah": 0.0801
+          },
+          "resolves_step_id": "p1-m2"
+        }
+      ],
+      "typos": [
+        {
+          "char_start": 423,
+          "char_end": 429,
+          "original_he": "בכבידו",
+          "suggested_he": "בכבודו",
+          "kind": "ocr_letter_swap",
+          "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתיבת בכבודו",
+          "detection_source": "corpus_hapax",
+          "suggested_nikud": "בִּכְבוֹדוֹ"
+        },
+        {
+          "char_start": 585,
+          "char_end": 588,
+          "original_he": "כמי",
+          "suggested_he": "כמו",
+          "kind": "ocr_letter_swap",
+          "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתיבת כמו",
+          "detection_source": "hybrid_verified",
+          "suggested_nikud": "כְּמוֹ"
+        },
+        {
+          "char_start": 983,
+          "char_end": 988,
+          "original_he": "אינני",
+          "suggested_he": "איננו",
+          "kind": "ocr_letter_swap",
+          "note_he": "טעות דפוס בהחלפת וי״ו ביו״ד בתיבת איננו",
+          "detection_source": "hybrid_verified",
+          "suggested_nikud": "אֵינֶנּוּ"
+        }
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-shemos-5675-03-02",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 32,
+        "exact_text": "וימת יוסף וכל אחיו וכל הדור ההוא"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "שמות א׳:ו׳",
+      "sefaria_ref": "Exodus 1:6",
+      "sefaria_url": "https://www.sefaria.org/Exodus_1.6",
+      "canonical_excerpt_he": "וַיָּ֤מׇת יוֹסֵף֙ וְכׇל־אֶחָ֔יו וְכֹ֖ל הַדּ֥וֹר הַהֽוּא׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-shemos-5675-03-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9304,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "apparatus_tier": "makor",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-b0459c73",
+      "angle_label_he": "העמדת הקושיא מיוכבד לאחר יישוב עניין סרח בת אשר ואפרים"
+    },
+    {
+      "citation_id": "cit-mem-shemos-5675-03-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 46,
+        "char_end": 67,
+        "exact_text": "שכל זמן שאחד מהן קיים"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י על שמות ו׳:ט״ז:א׳",
+      "sefaria_ref": "Rashi on Exodus 6:16:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Exodus_6.16.1",
+      "canonical_excerpt_he": "ושני חיי לוי וגו'. לָמָּה נִמְנוּ שְׁנוֹתָיו שֶׁל לֵוִי? לְהוֹדִיעַ כַּמָּה יְמֵי הַשִּׁעְבּוּד; שֶׁכָּל זְמַן שֶׁאֶחָד מִן הַשְּׁבָטִים קַיָּם לֹא הָיָה שִׁעְבּוּד (שמות רבה א'), שֶׁנֶּאֱמַר \"וַיָּמָת יוֹסֵף וְכָל אֶחָיו\" (שמות א), וְאַחַר כָּךְ \"וַיָּקָם מֶלֶךְ חָדָשׁ\", וְלֵוִי הֶאֱרִיךְ יָמִים עַל כֻּלָּם:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-shemos-5675-03-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6246,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.8055,
+            "relevance": 0.9,
+            "topic_alignment": 0.8683,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.22,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "EXPLICIT_WORK_MISMATCH"
+          ],
+          "recommended_action": "re_retrieve_with_context_constraint"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_6.16.1",
+      "apparatus_tier": "makor",
+      "angle_id": "ang-e6a2f8de",
+      "angle_label_he": "מירוק הגלות בשני הפנים והקשר בין המילה לאחדות בארץ",
+      "source_url": "https://www.sefaria.org/Rashi_on_Exodus_6.16.1",
+      "quote_spans": [
+        [
+          97,
+          119
+        ]
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-shemos-5675-03-s01-036",
+          "sefaria_ref": "Shemot Rabbah 1:8",
+          "display_he": "שמות רבה א׳:ח׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-cue-shemos-5675-03-s01-036",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 40,
+        "char_end": 110,
+        "exact_text": "ללמדך שכל זמן שאחד מהן קיים מאותן שירדו למצרים לא שיעבדו המצרים בישראל"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "שמות רבה א׳:ח׳",
+      "sefaria_ref": "Shemot Rabbah 1:8",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_1.8",
+      "canonical_excerpt_he": "וַיָּמָת יוֹסֵף וְכָל אֶחָיו וְכָל הַדּוֹר הַהוּא, לְלַמֶּדְךָ שֶׁכָּל זְמַן שֶׁהָיָה אֶחָד מֵהֶם קַיָּם מֵאוֹתָן שֶׁיָּרְדוּ לְמִצְרַיִם לֹא שִׁעְבְּדוּ הַמִּצְרִים בְּיִשְׂרָאֵל. וּבְנֵי יִשְׂרָאֵל פָּרוּ וַיִּשְׁרְצוּ, אַף עַל פִּי שֶׁמֵּת יוֹסֵף וְאֶחָיו, אֱלֹהֵיהֶם לֹא מֵת, אֶלָּא וּבְנֵי יִשְׂרָאֵל פָּרוּ וַיִּשְׁרְצוּ. דָּבָר אַחֵר, כָּל אַחַת וְאַחַת יָלְדָה שִׁשָּׁה בְּכֶרֶס אֶחָד, שֶׁנֶּאֱמַר: וּבְנֵי יִשְׂרָאֵל פָּרוּ וַיִּשְׁרְצוּ וגו'. וְיֵשׁ אוֹמְרִים שְׁנֵים עָשָׂר, דִּכְתִיב:...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-shemos-5675-03-s01-036",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9068,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.8504,
+            "relevance": 0.9289,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-mem-shemos-5675-03-s01-01",
+          "sefaria_ref": "Rashi on Exodus 6:16:1",
+          "display_he": "רש\"י על שמות ו׳:ט״ז:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          51,
+          179
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html"
+    },
+    {
+      "citation_id": "cit-shemos-5675-03-03",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 316,
+        "char_end": 330,
+        "exact_text": "והרגום אנשי גת"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "דברי הימים א ז׳:כ״א",
+      "sefaria_ref": "I Chronicles 7:21",
+      "sefaria_url": "https://www.sefaria.org/I_Chronicles_7.21",
+      "canonical_excerpt_he": "וְזָבָ֥ד בְּנ֛וֹ וְשׁוּתֶ֥לַח בְּנ֖וֹ וְעֵ֣זֶר וְאֶלְעָ֑ד וַהֲרָג֗וּם אַנְשֵׁי־גַת֙ הַנּוֹלָדִ֣ים בָּאָ֔רֶץ כִּ֣י יָֽרְד֔וּ לָקַ֖חַת אֶת־מִקְנֵיהֶֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-shemos-5675-03-03",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 0.55,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "quote_spans": [
+        [
+          58,
+          83
+        ]
+      ],
+      "apparatus_tier": "makor",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-ac101161",
+      "angle_label_he": "העמדת הקושיא מיוכבד לאחר יישוב עניין סרח בת אשר ואפרים"
+    },
+    {
+      "citation_id": "cit-cue-shemos-5675-03-s01-037",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 518,
+        "char_end": 598,
+        "exact_text": "הרמב\"ן הד' מאות שנה סיימו מקודם שלשים שנה, והשלשים שנה הי' מה שנתוסף עליהם בחטאם"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "הרמב\"ן",
+      "sefaria_ref": "External:הרמב\"ן",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "unresolved_source_id": "unres-cit-cue-shemos-5675-03-s01-037",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-shemos-5675-03-s01-037",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      }
+    },
+    {
+      "citation_id": "cit-mem-shemos-5675-03-s02-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 198,
+        "char_end": 221,
+        "exact_text": "הבתרים, א' גר יהי' זרעך"
+      },
+      "category": "rishonim",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "kushya_target",
+      "display_ref_he": "רש\"י על מגילה ט׳ ע״א:ט״ז:א׳",
+      "sefaria_ref": "Rashi on Megillah 9a:16:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Megillah_9a.16.1",
+      "canonical_excerpt_he": "...שנותיו של קהת ושנותיו של עמרם ושנותיו של משה כולן אין מגיעות לד' מאות שנה כל שכן שהרבה משנות הבנים נבלעין בתוך שנות האבות אלא שמנה הכתוב מיום שנגזרה גזירת גלות מצרים בין הבתרים ומשם עד שנולד יצחק שלשים שנה ומשנולד יצחק עד שיצאו ישראל ממצרים ארבע מאות שנה צא מהם ששים של יצחק ומאה ול' שחיה יעקב כשבא למצרים נשארו מאתים ועשר וכן היתה הגזרה כי גר יהיה זרעך בארץ לא להם (בראשית ט״ו:י״ג) ולא נאמר במצרים אלא בארץ לא להם וכשנולד יצחק היה אברהם גר בארץ פלשתים ומאז עד שיצאו ממצרים נמצא יצחק וזרעו שהן זרעו של אברהם גרים ושלשים של קודם לכן לא נמנו בגזרה דהא זרעך כתיב:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-shemos-5675-03-s02-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.884,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7858,
+            "relevance": 1.0,
+            "topic_alignment": 0.8529,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Vilna Edition",
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Megillah_9a.16.1",
+      "quote_spans": [
+        [
+          344,
+          356
+        ]
+      ],
+      "apparatus_tier": "remez"
+    },
+    {
+      "citation_id": "cit-mem-shemos-5675-03-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 352,
+        "char_end": 378,
+        "exact_text": "יעקב אבינו למצרים, ב' בארץ"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית מ״ז:כ״ח",
+      "sefaria_ref": "Genesis 47:28",
+      "sefaria_url": "https://www.sefaria.org/Genesis_47.28",
+      "canonical_excerpt_he": "וַיְחִ֤י יַעֲקֹב֙ בְּאֶ֣רֶץ מִצְרַ֔יִם שְׁבַ֥ע עֶשְׂרֵ֖ה שָׁנָ֑ה וַיְהִ֤י יְמֵֽי־יַעֲקֹב֙ שְׁנֵ֣י חַיָּ֔יו שֶׁ֣בַע שָׁנִ֔ים וְאַרְבָּעִ֥ים וּמְאַ֖ת שָׁנָֽה׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-shemos-5675-03-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6969,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.4875,
+            "relevance": 0.7361,
+            "topic_alignment": 0.6202,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "apparatus_tier": "makor",
+      "angle_id": "ang-10d763a0",
+      "angle_label_he": "טעם שהשעבוד החל בימי יוכבד ואפרים לפי ארבע גזירות הגלות"
+    },
+    {
+      "citation_id": "cit-shemos-5675-03-07",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 510,
+        "char_end": 520,
+        "exact_text": "אבי אדמו\"ר"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "explicit_locus",
+      "usage_role": "proof_text",
+      "display_ref_he": "אבני נזר (מסורת בית אבא)",
+      "sefaria_ref": "External:אבני נזר (מסורת בית אבא)",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-shemos-5675-03-07",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      },
+      "unresolved_source_id": "unres-cit-shemos-5675-03-07",
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-shemos-5675-03-06",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 599,
+        "char_end": 631,
+        "exact_text": "קומי לך רעיתי יפתי ולכי לך מה לך"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שיר השירים ב׳:י׳",
+      "sefaria_ref": "Song of Songs 2:10",
+      "sefaria_url": "https://www.sefaria.org/Song_of_Songs_2.10",
+      "canonical_excerpt_he": "עָנָ֥ה דוֹדִ֖י וְאָ֣מַר לִ֑י ק֥וּמִי לָ֛ךְ רַעְיָתִ֥י יָפָתִ֖י וּלְכִי־לָֽךְ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-shemos-5675-03-06",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9247,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.9417,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "apparatus_tier": "makor",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-f3a5e59f",
+      "angle_label_he": "טעם שהשעבוד החל בימי יוכבד ואפרים לפי ארבע גזירות הגלות"
+    },
+    {
+      "citation_id": "cit-mem-shemos-5675-03-s02-03",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 703,
+        "char_end": 729,
+        "exact_text": "ועבדום, ד' גזירת וענו אותם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית ט״ו:י״ג",
+      "sefaria_ref": "Genesis 15:13",
+      "sefaria_url": "https://www.sefaria.org/Genesis_15.13",
+      "canonical_excerpt_he": "וַיֹּ֣אמֶר לְאַבְרָ֗ם יָדֹ֨עַ תֵּדַ֜ע כִּי־גֵ֣ר ׀ יִהְיֶ֣ה זַרְעֲךָ֗ בְּאֶ֙רֶץ֙ לֹ֣א לָהֶ֔ם וַעֲבָד֖וּם וְעִנּ֣וּ אֹתָ֑ם אַרְבַּ֥ע מֵא֖וֹת שָׁנָֽה׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-shemos-5675-03-s02-03",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7648,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.6042,
+            "relevance": 0.7405,
+            "topic_alignment": 0.7113,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          104,
+          120
+        ]
+      ],
+      "angle_id": "ang-72d85a7c",
+      "angle_label_he": "טעם שהשעבוד החל בימי יוכבד ואפרים לפי ארבע גזירות הגלות",
+      "apparatus_tier": "makor"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-pp-shemos-5675-03-s01-sefat-emet-miketz-5632",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "וימת יוסף וכל אחיו וכל",
+      "target_work": {
+        "sefer_he": "שפת אמת",
+        "author_he": "רבי יהודה אריה ליב אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק–גור–פשיסחא",
+        "reliability": "primary",
+        "court_id": "gur"
+      },
+      "display_ref_he": "שפת אמת, בראשית, מקץ תרל״ב ד״ה מה שלא הכירו",
+      "sefaria_ref": "Sefat Emet, Genesis, Miketz 2:4",
+      "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz.2.4",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "target_excerpt_he": "מה שלא הכירו בו השבטים שהוא יוסף, כי זה כח יוסף הצדיק ויהי בבית אדוניו כו', שיכול להסתיר עצמו שלא יהיה ניכר על פניו את מהותו וקדושתו.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "השפת אמת מעמיד את אי-זיהויו של יוסף על ידי אחיו לא כחסרון בהבחנת השבטים אלא כמעלת הצדיק המסוגל להצניע את מהותו הפנימית בתוך תהלוכותיו החיצוניות.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-shemos-5675-03-s01-sefat-emet-miketz-5632",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו."
+      },
+      "guiding_question_he": "כיצד מבאר השפת אמת את יכולתו של יוסף להסתיר את צדקתו בפני אחיו הקדושים?",
+      "one_line_note_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz.2.4"
+    },
+    {
+      "parallel_id": "par-pp-shemos-5675-03-s01-pri-tzaddik-vayigash-1",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "וימת יוסף וכל אחיו וכל הדור ההוא",
+      "target_work": {
+        "sefer_he": "פרי צדיק",
+        "author_he": "רבי צדוק הכהן מלובלין",
+        "intellectual_stream": "izhbitz_radzin_lublin",
+        "stream_label_he": "איזביצא–ראדזין–לובלין",
+        "reliability": "primary",
+        "court_id": "lublin_kozhnitz"
+      },
+      "display_ref_he": "פרי צדיק, בראשית, ויגש אות י״ג",
+      "sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
+      "sefaria_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
+      "target_excerpt_he": "וירא יוסף את אחיו ויכירם ויתנכר אליהם, יש לומר שמפני שעלה על דעתו פן יכירוהו אחיו שהיו קדושי עליון על ידי הזיו מאור פניו שלו, ועל זה התגבר שהטמין והסתיר את המאור פנים שלו בקרבו שלא יכירוהו.",
+      "relationship_type": "parallel_synthesis",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "רבי צדוק הכהן מלובלין מבאר ש'ויתנכר אליהם' היינו פעולה פנימית של הטמנת זיו הקדושה שבעצם פניו, כי לפני אחים קדושי עליון נדרשה התגברות מיוחדת להעלים את מאור צדקתו.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-shemos-5675-03-s01-pri-tzaddik-vayigash-1",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון."
+      },
+      "guiding_question_he": "מהו פירוש 'ויתנכר אליהם' לפי הפרי צדיק ומדוע נצרכה התגברות להסתיר את מאור פניו?",
+      "one_line_note_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1"
+    },
+    {
+      "parallel_id": "par-pp-shemos-5675-03-s01-torah-or-terumah-80a-s",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "וכל הדור ההוא, במדרש ללמדך שכל זמן",
+      "target_work": {
+        "sefer_he": "תורה אור",
+        "author_he": "רבי שניאור זלמן מלאדי (בעל התניא)",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית",
+        "reliability": "primary",
+        "court_id": "chabad"
+      },
+      "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
+      "sefaria_ref": "Torah Or, Terumah 80a",
+      "sefaria_url": "https://www.sefaria.org/Torah_Or",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Torah_Or",
+      "target_excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל אחר כך החפץ לרשותו.",
+      "relationship_type": "halachic_bridge",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "beshtian_chabad_general",
+      "scope": "segment",
+      "footnote_he": "בעל התניא בתורה אור מבאר את עליית בירורי ששת ימי המעשה לקדושת השבת על פי משל הלכתי מדיני קניין כסף: ירידת הכוחות לברר ניצוצות בחול היא נתינת הדמים שעל ידה נשלם הקניין בשבת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-shemos-5675-03-s01-torah-or-terumah-80a-s",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
+      },
+      "guiding_question_he": "כיצד משמש משל קניין הכסף בתורה אור לביאור היחס בין עבודת הבירורים בימי המעשה לבין עליית השבת?",
+      "one_line_note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Torah_Or"
+    },
+    {
+      "parallel_id": "par-pp-shemos-5675-03-s01-besht-ur-source-karvah",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "ללמדך שכל זמן שאחד מהן קיים מאותן",
+      "target_work": {
+        "sefer_he": "תולדות יעקב יוסף",
+        "author_he": "רבי יעקב יוסף מפולנאה (בשם הבעש״ט)",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית",
+        "reliability": "primary",
+        "court_id": "besht_maggid"
+      },
+      "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
+      "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+      "sefaria_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "target_excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית צריך לגאול את נפשו בפרטות.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "oral_ur_source",
+      "stratum": "beshtian_chabad_general",
+      "scope": "segment",
+      "footnote_he": "שורש תורת הבעש״ט המצוטט במקביל בתולדות יעקב יוסף ('כמו ששמעתי') ובדגל מחנה אפרים ('מקובל מאדוני אבי זקני'): הגאולה הפרטית של הנפש משעבוד היצר קודמת ומכינה את הגאולה הכללית.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-shemos-5675-03-s01-besht-ur-source-karvah",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
+      },
+      "guiding_question_he": "כיצד מתלכדים התולדות יעקב יוסף ודגל מחנה אפרים בשחזור תורת הבעש״ט על גאולת הנפש הפרטית?",
+      "one_line_note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+      "also_in_anthology": [
+        "דגל מחנה אפרים פרשת ויחי",
+        "בעל שם טוב על התורה ויחי"
+      ],
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "source_version_title": "Eichen edition. Jerusalem, 2011",
+      "source_version_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4"
+    },
+    {
+      "parallel_id": "par-shemos-5675-03-05",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "שדקדקו ז\"ל לומר מאותן שירדו למצרים",
+      "target_work": {
+        "sefer_he": "אור החיים הקדוש",
+        "author_he": "רבי חיים בן עטר",
+        "intellectual_stream": "parshanut_aggadah",
+        "stream_label_he": "פרשנות המקרא ואגדתא",
+        "reliability": "primary"
+      },
+      "display_ref_he": "אור החיים על בראשית מ״ו:ז׳:ד׳",
+      "sefaria_ref": "Or HaChaim on Genesis 46:7:4",
+      "sefaria_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis_46.7.4",
+      "source_provider": "sefaria",
+      "source_license": "CC0",
+      "target_excerpt_he": "וְרָאִיתִי לָתֵת לֵב לְדִבְרֵיהֶם זִכְרוֹנָם לִבְרָכָה (שמות רבה א:ה) שֶׁאָמְרוּ שֶׁכָּל זְמַן שֶׁאֶחָד מִיּוֹרְדֵי מִצְרַיִם קַיָּם, לֹא הִתְחִיל הַשִּׁעְבּוּד, דִּכְתִיב (שמות א׳:ו׳) ״וַיָּמָת יוֹסֵף וְגוֹ׳ וְכֹל הַדּוֹר הַהוּא״, פֵּרוּשׁ שֶׁיָּרְדוּ מִצְרַיִם אָז הִתְחִיל הַשִּׁעְבּוּד, כִּי אוּלַי שֶׁזֶּה הָיָה לָהֶם לְתַשְׁלוּם קַבָּלַת גְּזֵרַת מֶלֶךְ בְּרָצוֹן, פָּקַע מֵהֶם הַשִּׁעְבּוּד, כִּי סַמָּא דְּיִסּוּרֵי קַבּוּלֵי. וְהָעֵד הַנֶּאֱמָן לָזֶה גַּם כֵּן, כִּי יוֹכֶבֶד וְסֶרַח בַּת אָשֵׁר הָיוּ מִיּוֹרְדֵי מִצְרַיִם (בראשית רבה צד:ט), וּבִימֵיהֶם הָיָה הַשִּׁעְבּוּד, וְהַטַּעַם הוּא לְצַד שֶׁהֱבִיאָם יַעֲקֹב וְלֹא מֵרְצוֹנָם. וְעַיֵּן בְּדִבְרֵי הַזֹּהַר (ויקהל קצח:) בְּפֵרוּשׁ פָּסוּק ״אַשְׁרֵי שֶׁאֵל יַעֲקֹב בְּעֶזְרוֹ שִׂבְרוֹ עַל ה׳״ (תהלים קמו:ה).",
+      "relationship_type": "dialectical_contrast",
+      "footnote_he": "אור החיים מודה שיוכבד וסרח היו מיורדי מצרים, ומסביר שהשעבוד לא התחיל בחיי האחים מפני קבלתם את הגזירה ברצון, מה שאין כן הם שהובאו על ידי יעקב.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-shemos-5675-03-05",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 3,
+          "total": 9
+        },
+        "blind_target_thesis_he": "אור החיים מבאר שירידת השבטים מרצונם דחתה שעבוד ומוסיף שיוכבד וסרח ירדו בעל כורחן בלבד."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/",
+      "shared_anchors": [
+        "Exodus 1:6",
+        "Shemot Rabbah 1:8"
+      ],
+      "scope": "source",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "rishonim_supercommentaries",
+      "guiding_question_he": "כיצד נחלק אור החיים הקדוש מן הדברים כאן בהסבר טעם התחלת השעבוד בימי יוכבד וסרח?",
+      "canonical_source_ref": "Exodus 1:6",
+      "shared_kushya_he": "כיצד אמר המדרש שלא התחיל השעבוד בחיי דור היורדים והרי יוכבד סרח ואפרים חיו בשעת השעבוד?",
+      "divergent_terutz_he": "אור החיים מודה שיוכבד וסרח היו מיורדי מצרים, ומסביר שהשעבוד לא התחיל בחיי האחים מפני קבלתם את הגזירה ברצון, מה שאין כן הם שהובאו על ידי יעקב",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
+    },
+    {
+      "parallel_id": "par-shemos-5675-03-06",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "כל הדור ההוא",
+      "target_work": {
+        "sefer_he": "באר מים חיים",
+        "author_he": "רבי חיים מצ'רנוביץ",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית וחב\"ד",
+        "court_id": "besht_maggid",
+        "reliability": "primary"
+      },
+      "display_ref_he": "באר מים חיים, שמות א׳:ו׳:א׳",
+      "sefaria_ref": "Be'er Mayim Chaim, Exodus 1:6:1",
+      "sefaria_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Exodus_1.6.1",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "...והכל כאשר כתבנו שכל השבעים נפש יצאי ירך יעקב היו הולכים בעקבות יעקב וצדיקים גדולים היו והיה כחם גדול לעכב שלא יתחיל השיעבוד בימיהם עד אחר שהלכו לעולמם. וגם כי מפני הרעה נאסף הצדיק (ישעיה נ\"ז, א'), שלא יראה ברעה העתידה לבוא כאשר אמרו חז\"ל (בבא קמא ס'.).",
+      "relationship_type": "dialectical_contrast",
+      "footnote_he": "באר מים חיים תולה את עיכוב השעבוד בגדלותם ובזכותם של כל שבעים הנפש ההולכים בעקבות יעקב ובכך שמפני הרעה נאסף הצדיק.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-shemos-5675-03-06",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 2,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "באר מים חיים מבאר שכל שבעים נפש היו צדיקים שעיכבו השעבוד עד מותם מפני הרעה."
+      },
+      "source_license_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Exodus_1.6.1",
+      "source_version_title": "Be'er Mayim Chaim, Jerusalem 1991.",
+      "source_version_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Exodus_1.6.1",
+      "shared_anchors": [
+        "Exodus 1:6"
+      ],
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "beshtian_chabad_general",
+      "one_line_note_he": "באר מים חיים תולה את עיכוב השעבוד בגדלותם ובזכותם של כל שבעים הנפש ההולכים בעקבות יעקב ובכך שמפני הרעה נאסף הצדיק",
+      "canonical_source_ref": "Exodus 1:6",
+      "shared_kushya_he": "כיצד אמר המדרש שלא התחיל השעבוד בחיי דור היורדים והרי יוכבד סרח ואפרים חיו בשעת השעבוד?",
+      "divergent_terutz_he": "באר מים חיים תולה את עיכוב השעבוד בגדלותם ובזכותם של כל שבעים הנפש ההולכים בעקבות יעקב ובכך שמפני הרעה נאסף הצדיק",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
+    }
+  ],
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-shemos-5675-03-s01",
+      "seg_index": 1,
+      "blueprint_step_id": "p1-m1",
+      "dibur_hamatchil_he": "וימת יוסף וכל אחיו וכל",
+      "title_he": "העמדת הקושיא מיוכבד לאחר יישוב עניין סרח בת אשר ואפרים",
+      "synthesis_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א: משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת. · תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט: שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל. · באר מים חיים, שמות א׳:ו׳:א׳: באר מים חיים תולה את עיכוב השעבוד בגדלותם ובזכותם של כל שבעים הנפש ההולכים בעקבות יעקב ובכך · שפת אמת, בראשית, מקץ תרל״ב ד״ה מה שלא הכירו: כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו.",
+      "steps": [
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
+          "sefaria_ref": "Torah Or, Terumah 80a",
+          "source_url": "https://www.sefaria.org/Torah_Or",
+          "excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל",
+          "note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "oral_ur_source",
+          "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
+          "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+          "source_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
+          "excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית",
+          "note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
+        },
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "באר מים חיים, שמות א׳:ו׳:א׳",
+          "sefaria_ref": "Be'er Mayim Chaim, Exodus 1:6:1",
+          "source_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Exodus_1.6.1",
+          "excerpt_he": "...והכל כאשר כתבנו שכל השבעים נפש יצאי ירך יעקב היו הולכים בעקבות יעקב וצדיקים גדולים היו והיה כחם גדול לעכב שלא יתחיל השיעבוד בימיהם עד אחר שהלכו לעולמם.",
+          "note_he": "באר מים חיים תולה את עיכוב השעבוד בגדלותם ובזכותם של כל שבעים הנפש ההולכים בעקבות יעקב ובכך שמפני הרעה נאסף הצדיק"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "שפת אמת, בראשית, מקץ תרל״ב ד״ה מה שלא הכירו",
+          "sefaria_ref": "Sefat Emet, Genesis, Miketz 2:4",
+          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz.2.4",
+          "excerpt_he": "מה שלא הכירו בו השבטים שהוא יוסף, כי זה כח יוסף הצדיק ויהי בבית אדוניו כו', שיכול להסתיר עצמו שלא יהיה ניכר על פניו את מהותו וקדושתו.",
+          "note_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "פרי צדיק, בראשית, ויגש אות י״ג",
+          "sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
+          "source_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
+          "excerpt_he": "וירא יוסף את אחיו ויכירם ויתנכר אליהם, יש לומר שמפני שעלה על דעתו פן יכירוהו אחיו שהיו קדושי עליון על ידי הזיו מאור פניו שלו, ועל זה התגבר שהטמין והסתיר את",
+          "note_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון."
+        }
+      ]
+    }
+  ],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-shemos-5675-03-s02-det01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 165,
+        "char_end": 174,
+        "exact_text": "אמרנו כבר"
+      },
+      "cue_kind": "generic_self",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 2:1-11",
+      "display_ref_he": "שם משמואל, ויחי תרע\"ב",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayechi_2.1-11",
+      "target_excerpt_he": "שנת תרע\"ב. ויחי יעקב בארץ מצרים שבע עשרה שנה, ובזוה\"ק (רט\"ז:) דהא כל יומוי לא איקרי ויחי בגין דכל יומוי בצערא הוו וכו' בתר דנחת למצרים איקרי ויחי חמא לברי' מלכא חמא לכל בנוהי זכאין צדיקים וכלהו בתענוגי ותפנוקי עלמא וכו' ובתדב\"א מפורש עוד יותר שחיים אלו הי' שלא בצער ושלא ביצה\"ר ומעין עוה\"ב, ויש להבין דמאחר שהי' שנים אלו בתכלית השלימות איך הי' בחו\"ל שאיננה ראוי לשלימות ובזוה\"ק (קנ\"ח:) (וקס\"ה.) דיעקב ברח מלבן בגין דדחיל יעקב דלא ישבוק לי' וישתלימו תריסר שבילין בארעא אחרא וע\"ד כיון דחמא דמטא שעתא דבנימין ברח וכו' עד ולא עוד אלא בארעא דא לא אתחזי לאשלמא ביתא: ונראה דהנה בקבלת שבת אנו אומרים מקדש מלך עיר מלוכה קומי צאי",
+      "resolution_method": "shared_source_plus_e5",
+      "confidence": 0.97,
+      "target_maamar_id": "vayechi-5672-01",
+      "target_seg_index": 2
+    }
+  ]
+}

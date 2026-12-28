@@ -1,0 +1,1791 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "shemos-5675-06",
+  "volume_id": "shemos",
+  "section_id": "shemos",
+  "sequence_in_year": 6,
+  "year": {
+    "hebrew": "תרע\"ה",
+    "numeric": 5675,
+    "historical_era": "wwi_refugee_lodz",
+    "era_label_he": "שנות המלחמה והגלות ללודז׳ (תרע\"ה–תרע\"ח)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_shemos",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תרע\"ה"
+  },
+  "title": {
+    "header_he": "קושי יציאת מצרים וטעם רפואת פרעה מצרעתו",
+    "subtitle_he": "ישראל כעובר במעי אמו והפיכת המכה למצרים לרפואה לישראל",
+    "dibur_hamatchil_he": "ויהי בימים הרבים ההם וימת מלך מצרים וגו'. במדרש שנצטרע"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Shemot 6:22-26",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot.6.22-26",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Shemot 6",
+    "maamar_index_in_chapter": 6,
+    "chapter_maamar_count": 8
+  },
+  "mavo": {
+    "summary_he": "המאמר מיישב מדוע נעשה הנס לישראל בריפוי צרעת פרעה ומסביר מדוע יציאת מצרים נחשבת קשה יותר מקריעת ים סוף.",
+    "opening_anchor": {
+      "display_ref_he": "שמות ב׳:כ״ג",
+      "sefaria_ref": "Exodus 2:23",
+      "sefaria_url": "https://www.sefaria.org/Exodus_2.23",
+      "focus_quote_he": "ויאנחו בני ישראל"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "למה ריפא ה׳ את פרעה הרשע מצרעתו במקום להציל את ישראל ולהשאירו בייסוריו?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          5
+        ]
+      },
+      {
+        "kushya_id": "k2",
+        "label_he": "קושיא ב׳",
+        "question_he": "איך יתכן דבר קשה לפני המקום, ולמה יציאת מצרים קשה מקריעת ים סוף שבה היו יותר מכות ויציאה מהטבע?",
+        "raised_in_seg": 2,
+        "resolved_in_segs": [
+          4
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "קודם היציאה היו ישראל משולבים במצרים כעובר במעי בהמה, ולכן הצלתם בתוך מכות מצרים הייתה כשני הפכים בנושא אחד ונס קודם לגאולה הוכרח לעבור דרך פרעה.",
+      "intellectual_roots": [
+        "מדרש שמות רבה",
+        "הלכות טרפות"
+      ]
+    },
+    "avodah_takeaway_he": "להבין שהנהגת ה׳ מיטיבה לישראל גם כשהישועה עוברת תחילה דרך המצר והסביבה החיצונית."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Shemot 6:22",
+      "discourse_role": "kushya",
+      "resolves_kushya_ids": [],
+      "source_raw": "ויהי בימים הרבים ההם וימת מלך מצרים וגו'. במדרש שנצטרע והמצורע חשוב כמת ויאנחו בני ישראל למה נתאנחו לפי שאמרו חרטומי מצרים אין לך רפואה אם לא נשחוט מקטני ישראל ק\"נ בבוקר וק\"נ בערב ורחוץ בדמיהם שתי פעמים ביום וכו' ויזכור אלקים את בריתו אמרו חז\"ל נעשה להם נס ונתרפא מצרעתו, ויש להבין למה נעשה להם הנס באופן זה שהרשע יקבל תועלת ממנו, והלא רוח והצלה לפניו שישאר בצרעתו והם יהיו נצולים כגון שיהי' דם או כל דבר נוזל קשה לו וכדומה, ולא עוד אלא שנראה שעיקר תועלת הנס הי' נוגע אליו והצלת ישראל הי' דרך אגב וגרמא, וזה מחזיק עוד ידי עוברי עבירה כמובן:",
+      "source_nikud": "וַיְהִי בַיָּמִים הָרַבִּים הָהֵם וַיָּמׇת מֶלֶךְ מִצְרַיִם וגו'. בַּמִּדְרָשׁ שֶׁנִּצְטָרַע וְהַמְצוֹרָע חָשׁוּב כְּמֵת וַיֵּאָנְחוּ בְנֵי יִשְׂרָאֵל לָמָּה נִתְאַנְּחוּ לְפִי שֶׁאָמְרוּ חַרְטוּמֵּי מִצְרַיִם אֵין לְךָ רְפוּאָה אִם לֹא נִשְׁחוֹט מִקְטַנֵּי יִשְׂרָאֵל ק\"נ בַּבּוֹקֶר וק\"נ בָּעֶרֶב וּרְחוֹץ בִּדְמֵיהֶם שְׁתֵּי פְּעָמִים בַּיּוֹם וכו' וְיִזְכּוֹר אֱלֹקִים אֶת בְּרִיתוֹ אָמְרוּ חז\"ל נַעֲשָׂה לָהֶם נֵס וְנִתְרַפֵּא מִצָּרַעְתּוֹ, וְיֵשׁ לְהָבִין לָמָּה נַעֲשָׂה לָהֶם הַנֵּס בְּאוֹפֶן זֶה שֶׁהָרָשָׁע יְקַבֵּל תּוֹעֶלֶת מִמֶּנּוּ, וַהֲלֹא רֶוַח וְהַצָּלָה לְפָנָיו שֶׁיִּשָּׁאֵר בְּצָרַעְתּוֹ וְהֵם יִהְיוּ נִצּוֹלִים כְּגוֹן שֶׁיִּהְיֶ' דָּם אוֹ כׇּל דָּבָר נוֹזֵל קָשֶׁה לוֹ וְכַדּוֹמֶה, וְלֹא עוֹד אֶלָּא שֶׁנִּרְאֶה שֶׁעִיקַּר תּוֹעֶלֶת הַנֵּס הָיָ' נוֹגֵעַ אֵלָיו וְהַצָּלַת יִשְׂרָאֵל הָיָ' דֶּרֶךְ אַגַּב וּגְרָמָא, וְזֶה מַחֲזִיק עוֹד יְדֵי עוֹבְרֵי עֲבֵירָה כַּמּוּבָן:",
+      "rashei_tevos": [
+        {
+          "char_start": 36,
+          "char_end": 40,
+          "abbr": "וגו'",
+          "expanded_he": "וגומר"
+        },
+        {
+          "char_start": 160,
+          "char_end": 163,
+          "abbr": "ק\"נ",
+          "expanded_he": "מאה וחמישים"
+        },
+        {
+          "char_start": 170,
+          "char_end": 174,
+          "abbr": "וק\"נ",
+          "expanded_he": "ומאה וחמישים"
+        },
+        {
+          "char_start": 208,
+          "char_end": 212,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        },
+        {
+          "char_start": 240,
+          "char_end": 244,
+          "abbr": "חז\"ל",
+          "expanded_he": "חכמינו זכרונם לברכה"
+        }
+      ],
+      "step_he": "מדרש צרעת פרעה וקושיית רפואתו לצורך הצלת ישראל",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 0,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 35,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 48,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 72,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 88,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 159,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "ויהי בימים הרבים ההם וימת מלך מצרים וגו'.",
+          "boundary_hash": "e1794b0b6e99",
+          "phrase_span": {
+            "word_range": [
+              0,
+              8
+            ],
+            "checksum_3cons": "ויה"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              46
+            ],
+            "checksum_3cons": "ויה"
+          },
+          "role_marginals": {
+            "opening": 0.2256,
+            "kushya": 0.7243,
+            "mashal": 0.0122,
+            "yesod": 0.0155,
+            "tirutz": 0.017,
+            "avodah": 0.0055
+          },
+          "linked_parallel_ids": [
+            "par-pp-shemos-5675-06-s01-maharal-gevurot-hashem"
+          ],
+          "linked_citation_ids": [
+            "cit-shemos-5675-06-03",
+            "cit-shemos-5675-06-01"
+          ]
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "ויש להבין למה נעשה להם הנס באופן זה שהרשע יקבל תועלת ממנו,",
+          "boundary_hash": "698152f53c28",
+          "phrase_span": {
+            "word_range": [
+              51,
+              63
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              46,
+              105
+            ],
+            "checksum_3cons": "נעש"
+          },
+          "role_marginals": {
+            "opening": 0.0018,
+            "kushya": 0.9793,
+            "mashal": 0.0048,
+            "yesod": 0.0102,
+            "tirutz": 0.0037,
+            "avodah": 0.0003
+          },
+          "hinge_span": {
+            "word_range": [
+              51,
+              53
+            ],
+            "checksum_3cons": "ויש"
+          }
+        }
+      ]
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Shemot 6:23",
+      "discourse_role": "kushya",
+      "resolves_kushya_ids": [],
+      "source_raw": "ונראה דהנה במדרש לקמן פ' ב' סי' ט' כשם שהסנה קשה מכל האילנות וכל עוף שנכנס לתוך הסנה אינו יוצא בשלום כך הי' שעבוד מצרים קשה לפני המקום מכל השעבודים שבעולם, ויש להבין וכי יש דבר קשה לפני המקום הלא כל הגוים כאין נגדו מאפס ותוהו נחשבו לו, וביותר יש לתמוה בדברי המדרש לקמן פ' כ\"ב סי' ד' ומה בין יציאת מצרים לקריעת ים סוף אלא שיציאת מצרים קשה שנאמר או הנסה אלקים וגו' ואתכם לקח ה', תדע לך שזו קשה מזו שביציאת מצרים כתיב אנכי ה' אלקיך, אבל בקריעת ים סוף איננו מזכיר את השם, ואינו מובן שיציאת מצרים הי' באצבע וקריעת ים סוף ביד כמו שאנו אומרים בהגדה כמה לקו באצבע עשר מכות אמור מעתה במצרים לקו עשר מכות ועל הים לקו חמשים מכות, וא\"כ קריעת ים סוף הי' רבותא יותר, וכן נראה שבקריעת ים סוף הי' יותר יוצא מהיקש הטבע מיציאת מצרים ולמה יחשב יציאת מצרים יותר קשה:",
+      "source_nikud": "וְנִרְאֶה דְּהִנֵּה בַּמִּדְרָשׁ לְקַמָּן פ' ב' סי' ט' כְּשֵׁם שֶׁהַסְּנֶה קָשֶׁה מִכָּל הָאִילָנוֹת וְכָל עוֹף שֶׁנִּכְנַס לְתוֹךְ הַסְּנֶה אֵינוֹ יוֹצֵא בְּשָׁלוֹם כָּךְ הָיָ' שִׁעְבּוּד מִצְרַיִם קָשֶׁה לִפְנֵי הַמָּקוֹם מִכָּל הַשִּׁעְבּוּדִים שֶׁבָּעוֹלָם, וְיֵשׁ לְהָבִין וְכִי יֵשׁ דָּבָר קָשֶׁה לִפְנֵי הַמָּקוֹם הֲלֹא כׇּל הַגּוֹיִם כְּאַיִן נֶגְדּוֹ מֵאֶפֶס וָתוֹהוּ נֶחְשְׁבוּ לוֹ, וּבְיוֹתֵר יֵשׁ לִתְמוֹהַּ בְּדִבְרֵי הַמִּדְרָשׁ לְקַמָּן פ' כ\"ב סי' ד' וּמַה בֵּין יְצִיאַת מִצְרַיִם לִקְרִיעַת יַם סוּף אֶלָּא שֶׁיְצִיאַת מִצְרַיִם קָשָׁה שֶׁנֶּאֱמַר אוֹ הֲנִסָּה אֱלֹקִים וגו' וְאֶתְכֶם לָקַח ה', תֵּדַע לְךָ שֶׁזּוֹ קָשָׁה מִזּוֹ שֶׁבִּיצִיאַת מִצְרַיִם כְּתִיב אָנֹכִי ה' אֱלֹקֶיךָ, אֲבָל בִּקְרִיעַת יַם סוּף אֵינֶנּוּ מַזְכִּיר אֶת הַשֵּׁם, וְאֵינוֹ מוּבָן שֶׁיְּצִיאַת מִצְרַיִם הָיָ' בְאֶצְבַּע וּקְרִיעַת יַם סוּף בַּיָּד כְּמוֹ שֶׁאָנוּ אוֹמְרִים בַּהַגָּדָה כַּמָּה לָקוּ בְאֶצְבַּע עֶשֶׂר מַכּוֹת אֱמוֹר מֵעַתָּה בְּמִצְרַיִם לָקוּ עֶשֶׂר מַכּוֹת וְעַל הַיָּם לָקוּ חֲמִשִּׁים מַכּוֹת, וא\"כ קְרִיעַת יַם סוּף הָיָ' רְבוּתָא יוֹתֵר, וְכֵן נִרְאֶה שֶׁבִּקְרִיעַת יַם סוּף הָיָ' יוֹתֵר יוֹצֵא מֵהֶיקֵשׁ הַטֶּבַע מִיְּצִיאַת מִצְרַיִם וְלָמָּה יֵחָשֵׁב יְצִיאַת מִצְרַיִם יוֹתֵר קָשֶׁה:",
+      "rashei_tevos": [
+        {
+          "char_start": 22,
+          "char_end": 24,
+          "abbr": "פ'",
+          "expanded_he": "פרשה"
+        },
+        {
+          "char_start": 28,
+          "char_end": 31,
+          "abbr": "סי'",
+          "expanded_he": "סימן"
+        },
+        {
+          "char_start": 269,
+          "char_end": 271,
+          "abbr": "פ'",
+          "expanded_he": "פרשה"
+        },
+        {
+          "char_start": 276,
+          "char_end": 279,
+          "abbr": "סי'",
+          "expanded_he": "סימן"
+        },
+        {
+          "char_start": 358,
+          "char_end": 362,
+          "abbr": "וגו'",
+          "expanded_he": "וגומר"
+        },
+        {
+          "char_start": 619,
+          "char_end": 623,
+          "abbr": "וא\"כ",
+          "expanded_he": "ואם כן"
+        }
+      ],
+      "step_he": "קושיית קושי יציאת מצרים לעומת קריעת ים סוף",
+      "glosses_he": [
+        {
+          "char_start": 691,
+          "char_end": 701,
+          "phrase_he": "מהיקש הטבע",
+          "gloss_he": "מן ההיגיון וההנהגה הרגילה של חוקי הטבע"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 35,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 154,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 283,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 337,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 344,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 357,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 415,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 428,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 479,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 515,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "kushya",
+          "summary_he": "ונראה דהנה במדרש לקמן פ' ב' סי' ט' כשם שהסנה קשה מכל האילנות וכל",
+          "boundary_hash": "52936c8e0418",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              91
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0039,
+            "kushya": 0.8938,
+            "mashal": 0.0259,
+            "yesod": 0.0553,
+            "tirutz": 0.0198,
+            "avodah": 0.0013
+          },
+          "linked_citation_ids": [
+            "cit-shemos-5675-06-02",
+            "cit-shemos-5675-06-06",
+            "cit-vc-shemos-5675-06-s02-01",
+            "cit-mem-shemos-5675-06-s02-01",
+            "cit-mem-shemos-5675-06-s02-02"
+          ],
+          "linked_parallel_ids": [
+            "par-shemos-5675-06-03",
+            "par-shemos-5675-06-04"
+          ],
+          "sugya_dossier_ids": [
+            "dos-e19fc18938"
+          ]
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "kushya",
+          "summary_he": "ואינו מובן שיציאת מצרים הי' באצבע וקריעת ים סוף ביד כמו שאנו אומרים בהגדה",
+          "boundary_hash": "5716cf75aecd",
+          "phrase_span": {
+            "word_range": [
+              96,
+              114
+            ],
+            "checksum_3cons": "ואי"
+          },
+          "extent_span": {
+            "word_range": [
+              91,
+              151
+            ],
+            "checksum_3cons": "סוף"
+          },
+          "role_marginals": {
+            "opening": 0.0009,
+            "kushya": 0.8799,
+            "mashal": 0.0352,
+            "yesod": 0.0614,
+            "tirutz": 0.0209,
+            "avodah": 0.0016
+          },
+          "hinge_span": {
+            "word_range": [
+              96,
+              98
+            ],
+            "checksum_3cons": "ואי"
+          },
+          "linked_citation_ids": [
+            "cit-mem-shemos-5675-06-s02-03"
+          ]
+        }
+      ]
+    },
+    {
+      "seg_index": 3,
+      "sefaria_segment_ref": "Shem MiShmuel, Shemot 6:24",
+      "discourse_role": "yesod",
+      "resolves_kushya_ids": [],
+      "source_raw": "ונראה לומר עפ\"י מאמרם ז\"ל לבוא לקחת לו גוי מקרב גוי כרועה שהושיט ידו למעי בהמה ושומט העובר שבמעי', והיינו שישראל במצרים לא הי' להם מציאות בפני עצמן אלא כעובר במעי בהמה, וזה שדרשו מקרב גוי מלשון קרביים שהם המעיים, והנה הדין בהמה שנתעברה ואח\"כ נטרפה היא וולדה נטרפה, וא\"כ בכל המכות שסבלו מצרים הי' הסדר שישראל יסבלו עמהם כמו טריפות האם שפועל גם בהוולד, ומ\"מ הי' הדבר בהיפוך כאמרם ז\"ל נגוף ורפוא נגוף למצרים ורפוא לישראל, ולא די שלא סבלו נזק אלא אדרבה נתעלו מאד שלעומת שנתקלקלו העשרה מאמרות למצרים נפתחו לעומתם לישראל ביתר שאת כמו החושך למצרים ולכל בני ישראל הי' אור במושבותם ואמרו ז\"ל שהי' האור מאיר להם ומראה להם מה שבמטמוניו' מעין אור הראשון שנבר' ביו' ראשון שהי' אדם מביט בו מסוף העולם ועד סופו:",
+      "source_nikud": "וְנִרְאֶה לוֹמַר עפ\"י מַאֲמָרָם ז\"ל לָבוֹא לָקַחַת לוֹ גוֹי מִקֶּרֶב גּוֹי כְּרוֹעֶה שֶׁהוֹשִׁיט יָדוֹ לִמְעֵי בְּהֵמָה וְשׁוֹמֵט הָעוּבָּר שֶׁבְּמֵעֶי', וְהַיְינוּ שֶׁיִּשְׂרָאֵל בְּמִצְרַיִם לֹא הָיָ' לָהֶם מְצִיאוּת בִּפְנֵי עַצְמָן אֶלָּא כְּעוּבָּר בִּמְעֵי בְּהֵמָה, וְזֶה שֶׁדָּרְשׁוּ מִקֶּרֶב גּוֹי מִלְּשׁוֹן קְרָבַיִים שֶׁהֵם הַמֵּעַיִים, וְהִנֵּה הַדִּין בְּהֵמָה שֶׁנִּתְעַבְּרָה ואח\"כ נִטְרְפָה הִיא וּוְלָדָהּ נִטְרְפָה, וא\"כ בְּכׇל הַמַּכּוֹת שֶׁסָּבְלוּ מִצְרַיִם הָיָ' הַסֵּדֶר שֶׁיִּשְׂרָאֵל יִסְבְּלוּ עִמָּהֶם כְּמוֹ טְרֵיפוֹת הָאֵם שֶׁפּוֹעַל גַּם בְּהַוָּולָד, ומ\"מ הָיָ' הַדָּבָר בְּהִיפּוּךְ כְּאׇמְרָם ז\"ל נָגוּף וְרָפוּא נֵגוּף לְמִצְרַיִם וְרָפוּא לְיִשְׂרָאֵל, וְלֹא דַּי שֶׁלֹּא סָבְלוּ נֶזֶק אֶלָּא אַדְּרַבָּה נִתְעַלּוּ מְאֹד שֶׁלְּעוּמַּת שֶׁנִּתְקַלְקְלוּ הָעֲשָׂרָה מַאֲמָרוֹת לְמִצְרַיִם נִפְתְּחוּ לְעוּמָּתָם לְיִשְׂרָאֵל בְּיֶתֶר שְׂאֵת כְּמוֹ הַחוֹשֶׁךְ לְמִצְרַיִם וּלְכׇל בְנֵי יִשְׂרָאֵל הָיָ' אוֹר בְּמוֹשְׁבוֹתָם וְאָמְרוּ ז\"ל שֶׁהָיָ' הָאוֹר מֵאִיר לָהֶם וּמַרְאֶה לָהֶם מַה שֶׁבְּמַטְמוֹנָיו' מֵעֵין אוֹר הָרִאשׁוֹן שֶׁנִּבְרָ' בִּיוֹ' רִאשׁוֹן שֶׁהָיָ' אָדָם מַבִּיט בּוֹ מִסּוֹף הָעוֹלָם וְעַד סוֹפוֹ:",
+      "rashei_tevos": [
+        {
+          "char_start": 11,
+          "char_end": 15,
+          "abbr": "עפ\"י",
+          "expanded_he": "על פי"
+        },
+        {
+          "char_start": 22,
+          "char_end": 25,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 236,
+          "char_end": 241,
+          "abbr": "ואח\"כ",
+          "expanded_he": "ואחר כך"
+        },
+        {
+          "char_start": 265,
+          "char_end": 269,
+          "abbr": "וא\"כ",
+          "expanded_he": "ואם כן"
+        },
+        {
+          "char_start": 351,
+          "char_end": 355,
+          "abbr": "ומ\"מ",
+          "expanded_he": "ומכל מקום"
+        },
+        {
+          "char_start": 378,
+          "char_end": 381,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 579,
+          "char_end": 582,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        }
+      ],
+      "step_he": "משל העובר במעי האם והיפוך המכות לטובת ישראל",
+      "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 212,
+            "step_he": "פירוש מקרב גוי כעובר השמוט מתוך מעי בהמה"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 213,
+            "raw_end": 696,
+            "step_he": "דין טרפת עובר עם האם והיפוך המכות לאור ורפואה לישראל"
+          }
+        ],
+        "punct_edits": [
+          {
+            "raw_pos": 26,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 51,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 211,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 508,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 572,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 631,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 695,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג.1",
+          "stage": "yesod",
+          "summary_he": "פירוש מקרב גוי כעובר השמוט מתוך מעי בהמה",
+          "boundary_hash": "7dfe142dc553",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              40
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.0162,
+            "mashal": 0.033,
+            "yesod": 0.9052,
+            "tirutz": 0.0426,
+            "avodah": 0.0023
+          },
+          "hinge_span": {
+            "word_range": [
+              0,
+              2
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "resolves_step_id": "p1-m2",
+          "linked_parallel_ids": [
+            "par-pp-shemos-5675-06-s03-avnei-nezer-oc-chanuka"
+          ],
+          "linked_citation_ids": [
+            "cit-shemos-5675-06-04"
+          ]
+        },
+        {
+          "step_id": "p3-m2",
+          "seg_index": 3,
+          "move_index": 2,
+          "sub_label_he": "ג.2",
+          "stage": "yesod",
+          "summary_he": "דין טרפת עובר עם האם והיפוך המכות לאור ורפואה לישראל",
+          "boundary_hash": "0f023ad94a86",
+          "phrase_span": {
+            "word_range": [
+              40,
+              49
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              40,
+              129
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0012,
+            "kushya": 0.0264,
+            "mashal": 0.0633,
+            "yesod": 0.4283,
+            "tirutz": 0.4541,
+            "avodah": 0.0267
+          },
+          "resolves_step_id": "p2-m2",
+          "linked_citation_ids": [
+            "cit-shemos-5675-06-07",
+            "cit-shemos-5675-06-10"
+          ]
+        }
+      ]
+    },
+    {
+      "seg_index": 4,
+      "sefaria_segment_ref": "Shem MiShmuel, Shemot 6:25",
+      "discourse_role": "tirutz",
+      "resolves_kushya_ids": [
+        "k2"
+      ],
+      "source_raw": "ולפי האמור יובן הקישוי שביציאת מצרים יותר מכל השעבודים שבעולם שהי' כמעט שני הפכים בנושא אחד, שהמכה פעלה במצרים ומ\"מ ישראל שבהם כדמיון הוולד שבמעי' לא נגעה בהם המכה לרעה, אבל בקריעת ים סוף שכבר הי' לישראל מציאות בפני עצמן אינו דומה להקישוי שביציאת מצרים:",
+      "source_nikud": "וּלְפִי הָאָמוּר יוּבָן הַקִּישּׁוּי שֶׁבִּיצִיאַת מִצְרַיִם יוֹתֵר מִכָּל הַשִּׁעְבּוּדִים שֶׁבָּעוֹלָם שֶׁהָיָ' כִּמְעַט שְׁנֵי הֲפָכִים בְּנוֹשֵׂא אֶחָד, שֶׁהַמַּכָּה פָּעֲלָה בְּמִצְרַיִם ומ\"מ יִשְׂרָאֵל שֶׁבָּהֶם כְּדִמְיוֹן הַוָּולָד שֶׁבְּמֵעֶי' לֹא נָגְעָה בָּהֶם הַמַּכָּה לְרָעָה, אֲבָל בִּקְרִיעַת יַם סוּף שֶׁכְּבָר הָיָ' לְיִשְׂרָאֵל מְצִיאוּת בִּפְנֵי עַצְמָן אֵינוֹ דּוֹמֶה לְהַקִּישּׁוּי שֶׁבִּיצִיאַת מִצְרַיִם:",
+      "rashei_tevos": [
+        {
+          "char_start": 111,
+          "char_end": 115,
+          "abbr": "ומ\"מ",
+          "expanded_he": "ומכל מקום"
+        }
+      ],
+      "step_he": "יישוב קושי יציאת מצרים כשני הפכים בנושא אחד",
+      "glosses_he": [
+        {
+          "char_start": 72,
+          "char_end": 91,
+          "phrase_he": "שני הפכים בנושא אחד",
+          "gloss_he": "שתי תכונות סותרות המתקיימות יחד בדבר אחד בעת ובעונה אחת"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד",
+          "stage": "tirutz",
+          "summary_he": "יישוב קושי יציאת מצרים כשני הפכים בנושא אחד",
+          "boundary_hash": "08449e168ad6",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              45
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0008,
+            "kushya": 0.0259,
+            "mashal": 0.0291,
+            "yesod": 0.0592,
+            "tirutz": 0.6802,
+            "avodah": 0.2048
+          },
+          "resolves_step_id": "p2-m1",
+          "linked_citation_ids": [
+            "cit-mem-shemos-5675-06-s04-02",
+            "cit-mem-shemos-5675-06-s04-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-shemos-5675-06-s04-0"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-shemos-5675-06-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "ולפי האמור",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: משל העובר במעי האם והיפוך המכות לטובת ישראל",
+          "target_seg_index": 3
+        }
+      ]
+    },
+    {
+      "seg_index": 5,
+      "sefaria_segment_ref": "Shem MiShmuel, Shemot 6:26",
+      "discourse_role": "tirutz",
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "source_raw": "ולפי\"ז מיושב נמי הא דנעשה להם נס ונתרפא מצרעתו דאז עדיין לא נתעורר ענין יציאת מצרים עד פרשה שלאחרי', וא\"כ לעשות נס לישראל הי' דומה לרוצה להזין את העובר שבמעי' שאין שום דרך אלא באמצעות האם, וע\"כ בהכרח שנס לישראל הלך דרך עליו ע\"כ נתרפא מצרעתו:",
+      "source_nikud": "ולפי\"ז מְיוּשָּׁב נַמִּי הָא דְּנַעֲשָׂה לָהֶם נֵס וְנִתְרַפֵּא מִצָּרַעְתּוֹ דְּאָז עֲדַיִין לֹא נִתְעוֹרֵר עִנְיַן יְצִיאַת מִצְרַיִם עַד פָּרָשָׁה שֶׁלְּאַחֲרֶי', וא\"כ לַעֲשׂוֹת נֵס לְיִשְׂרָאֵל הָיָ' דּוֹמֶה לְרוֹצֶה לְהָזִין אֶת הָעוּבָּר שֶׁבְּמֵעֶי' שֶׁאֵין שׁוּם דֶּרֶךְ אֶלָּא בְּאֶמְצָעוּת הָאֵם, וע\"כ בְּהֶכְרֵחַ שֶׁנָּס לְיִשְׂרָאֵל הָלַךְ דֶּרֶךְ עָלָיו ע\"כ נִתְרַפֵּא מִצָּרַעְתּוֹ:",
+      "rashei_tevos": [
+        {
+          "char_start": 0,
+          "char_end": 6,
+          "abbr": "ולפי\"ז",
+          "expanded_he": "ולפי זה"
+        },
+        {
+          "char_start": 101,
+          "char_end": 105,
+          "abbr": "וא\"כ",
+          "expanded_he": "ואם כן"
+        },
+        {
+          "char_start": 189,
+          "char_end": 193,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 224,
+          "char_end": 227,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        }
+      ],
+      "step_he": "יישוב רפואת פרעה כהצלת עובר באמצעות האם",
+      "blueprint_moves": [
+        {
+          "step_id": "p5-m1",
+          "seg_index": 5,
+          "move_index": 1,
+          "sub_label_he": "ה",
+          "stage": "tirutz",
+          "summary_he": "יישוב רפואת פרעה כהצלת עובר באמצעות האם",
+          "boundary_hash": "39a72fb67b13",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              46
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.002,
+            "kushya": 0.0173,
+            "mashal": 0.0141,
+            "yesod": 0.0205,
+            "tirutz": 0.8279,
+            "avodah": 0.1182
+          },
+          "resolves_step_id": "p1-m2"
+        }
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-shemos-5675-06-03",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 35,
+        "exact_text": "ויהי בימים הרבים ההם וימת מלך מצרים"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "שמות ב׳:כ״ג",
+      "sefaria_ref": "Exodus 2:23",
+      "sefaria_url": "https://www.sefaria.org/Exodus_2.23",
+      "canonical_excerpt_he": "וַיְהִי֩ בַיָּמִ֨ים הָֽרַבִּ֜ים הָהֵ֗ם וַיָּ֙מׇת֙ מֶ֣לֶךְ מִצְרַ֔יִם וַיֵּאָנְח֧וּ בְנֵֽי־יִשְׂרָאֵ֛ל מִן־הָעֲבֹדָ֖ה וַיִּזְעָ֑קוּ וַתַּ֧עַל שַׁוְעָתָ֛ם אֶל־הָאֱלֹהִ֖ים מִן־הָעֲבֹדָֽה׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-shemos-5675-06-03",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "extra_anchors": [
+        {
+          "char_start": 72,
+          "char_end": 88,
+          "exact_text": "ויאנחו בני ישראל",
+          "quote_spans": [
+            [
+              69,
+              101
+            ]
+          ]
+        }
+      ],
+      "quote_spans": [
+        [
+          0,
+          68
+        ]
+      ],
+      "ellipsis_tail_he": "וַיֵּאָנְח֧וּ בְנֵֽי־יִשְׂרָאֵ֛ל מִן־הָעֲבֹדָ֖ה וַיִּזְעָ֑קוּ וַתַּ֧עַל שַׁוְעָתָ֛ם אֶל־הָאֱלֹהִ֖ים מִן־הָעֲבֹדָֽה׃",
+      "apparatus_tier": "makor",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-54378af6",
+      "angle_label_he": "מדרש צרעת פרעה וקושיית רפואתו לצורך הצלת ישראל"
+    },
+    {
+      "citation_id": "cit-shemos-5675-06-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 48,
+        "char_end": 159,
+        "exact_text": "שנצטרע והמצורע חשוב כמת ויאנחו בני ישראל למה נתאנחו לפי שאמרו חרטומי מצרים אין לך רפואה אם לא נשחוט מקטני ישראל"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "שמות רבה א׳:ל״ד",
+      "sefaria_ref": "Shemot Rabbah 1:34",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_1.34",
+      "canonical_excerpt_he": "...וְאוֹמֵר (ישעיה ו, א): בִּשְׁנַת מוֹת הַמֶּלֶךְ עֻזִּיָּהוּ, וַיֵּאָנְחוּ בְנֵי יִשְׂרָאֵל, לָמָּה נִתְאַנְּחוּ, לְפִי שֶׁאָמְרוּ חַרְטֻמֵּי מִצְרַיִם אֵין לְךָ רְפוּאָה אִם לֹא נִשְׁחֹט מִקְטַנֵּי יִשְׂרָאֵל מֵאָה וַחֲמִשִּׁים בָּעֶרֶב וּמֵאָה וַחֲמִשִּׁים בַּבֹּקֶר, וּרְחַץ בִּדְמֵיהֶם שְׁתֵּי פְּעָמִים בַּיּוֹם כֵּיוָן שֶׁשָּׁמְעוּ יִשְׂרָאֵל גְּזֵרָה קָשָׁה, הִתְחִילוּ מִתְאַנְחִים וְקוֹנְנִים. וְאֵין וַיִּזְעָקוּ אֶלָּא לְשׁוֹן קִינָה, כְּדִכְתִיב (יחזקאל כא, יז): זְעַק וְהֵילֵל בֶּן אָדָם....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-shemos-5675-06-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9478,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.9333,
+            "relevance": 1.0,
+            "topic_alignment": 1.0,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "apparatus_tier": "makor",
+      "quote_spans": [
+        [
+          64,
+          211
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-shemos-5675-06-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 35,
+        "char_end": 154,
+        "exact_text": "כשם שהסנה קשה מכל האילנות וכל עוף שנכנס לתוך הסנה אינו יוצא בשלום כך הי' שעבוד מצרים קשה לפני המקום מכל השעבודים שבעולם"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "שמות רבה ב׳:ה׳",
+      "sefaria_ref": "Shemot Rabbah 2:5",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_2.5",
+      "canonical_excerpt_he": "...וָאֵרֵד לְהַצִּילוֹ מִיַּד מִצְרַיִם. רַבִּי יוֹסֵי אוֹמֵר, כְּשֵׁם שֶׁהַסְּנֶה קָשֶׁה מִכָּל הָאִילָנוֹת, וְכָל עוֹף שֶׁנִּכְנַס לְתוֹךְ הַסְּנֶה אֵין יוֹצֵא בְּשָׁלוֹם, כָּךְ הָיָה שִׁעְבּוּד מִצְרַיִם קָשֶׁה לִפְנֵי הַמָּקוֹם מִכָּל הַשִּׁעְבּוּדִים שֶׁבָּעוֹלָם, שֶׁנֶּאֱמַר (שמות ג, ז): וַיֹּאמֶר ה' רָאֹה רָאִיתִי אֶת עֳנִי עַמִּי, וּמַה תַּלְמוּד לוֹמַר רָאֹה רָאִיתִי שְׁתֵּי פְּעָמִים, אֶלָּא מֵאַחַר שֶׁהָיוּ מַטְבִּיעִין אוֹתָן בַּנָּהָר, הָיוּ חוֹזְרִין וְכוֹבְשִׁין אוֹתָן בַּבִּנְיָן....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-shemos-5675-06-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9317,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.9182,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          63,
+          268
+        ]
+      ],
+      "apparatus_tier": "makor",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html"
+    },
+    {
+      "citation_id": "cit-shemos-5675-06-06",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 280,
+        "char_end": 337,
+        "exact_text": "ד' ומה בין יציאת מצרים לקריעת ים סוף אלא שיציאת מצרים קשה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "שמות רבה כ״ב:ג׳",
+      "sefaria_ref": "Shemot Rabbah 22:3",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_22.3",
+      "canonical_excerpt_he": "...לְמַעַן תִּזְכֹּר אֶת יוֹם צֵאתְךָ מֵאֶרֶץ מִצְרַיִם, וּמַה בֵּין יְצִיאַת מִצְרַיִם לִקְרִיעַת יַם סוּף, אֶלָּא שֶׁיְצִיאַת מִצְרַיִם קָשָׁה, שֶׁנֶּאֱמַר (דברים ד, לד): אוֹ הֲנִסָּה אֱלֹהִים, (דברים ד, כ): וְאֶתְכֶם לָקַח ה', תֵּדַע לְךָ שֶׁזּוֹ קָשָׁה מִזּוֹ, שֶׁבִּיצִיאַת מִצְרַיִם כְּתִיב (שמות כ, ב): אָנֹכִי ה' אֱלֹהֶיךָ וגו', אֲבָל בִּקְרִיעַת יַם סוּף אֵינוֹ מַזְכִּיר אֶת הַשֵּׁם, וְלָמָּה צָרִיךְ לְהַזְכִּיר קְרִיעַת יַם סוּף בֶּאֱמֶת וְיַצִּיב, לְפִי שֶׁכֵּיוָן שֶׁקָּרַע לָהֶם אֶת הַיָּם הֶאֱמִינוּ בּוֹ, שֶׁנֶּאֱמַר:...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-shemos-5675-06-06",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9516,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.9563,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          57,
+          144
+        ]
+      ],
+      "apparatus_tier": "makor",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "extra_anchors": [
+        {
+          "char_start": 479,
+          "char_end": 515,
+          "exact_text": "שיציאת מצרים הי' באצבע וקריעת ים סוף",
+          "quote_spans": [
+            [
+              69,
+              107
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-vc-shemos-5675-06-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 344,
+        "char_end": 357,
+        "exact_text": "או הנסה אלקים"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "דברים ד׳:ל״ד",
+      "sefaria_ref": "Deuteronomy 4:34",
+      "canonical_excerpt_he": "א֣וֹ ׀ הֲנִסָּ֣ה אֱלֹהִ֗ים לָ֠ב֠וֹא לָקַ֨חַת ל֣וֹ גוֹי֮ מִקֶּ֣רֶב גּוֹי֒ בְּמַסֹּת֩ בְּאֹתֹ֨ת וּבְמוֹפְתִ֜ים וּבְמִלְחָמָ֗ה וּבְיָ֤ד חֲזָקָה֙ וּבִזְר֣וֹעַ נְטוּיָ֔ה וּבְמוֹרָאִ֖ים גְּדֹלִ֑ים כְּ֠כֹ֠ל אֲשֶׁר־עָשָׂ֨ה לָכֶ֜ם יְהֹוָ֧ה אֱלֹהֵיכֶ֛ם בְּמִצְרַ֖יִם לְעֵינֶֽיךָ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.98,
+        "audit_id": "aud-cit-vc-shemos-5675-06-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_4.34",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          0,
+          26
+        ]
+      ],
+      "ellipsis_tail_he": "לָ֠ב֠וֹא לָקַ֨חַת ל֣וֹ גוֹי֮ מִקֶּ֣רֶב גּוֹי֒ בְּמַסֹּת֩ בְּאֹתֹ֨ת וּבְמוֹפְתִ֜ים וּבְמִלְחָמָ֗ה וּבְיָ֤ד חֲזָקָה֙",
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-mem-shemos-5675-06-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 415,
+        "char_end": 428,
+        "exact_text": "אנכי ה' אלקיך"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שמות כ׳:ב׳",
+      "sefaria_ref": "Exodus 20:2",
+      "sefaria_url": "https://www.sefaria.org/Exodus_20.2",
+      "canonical_excerpt_he": "אָֽנֹכִ֖י֙ יְהֹוָ֣ה אֱלֹהֶ֑֔יךָ אֲשֶׁ֧ר הוֹצֵאתִ֛יךָ מֵאֶ֥רֶץ מִצְרַ֖יִם מִבֵּ֣֥ית עֲבָדִ֑͏ֽים׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-shemos-5675-06-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9304,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "apparatus_tier": "makor",
+      "angle_id": "ang-86763033",
+      "angle_label_he": "קושיית קושי יציאת מצרים לעומת קריעת ים סוף"
+    },
+    {
+      "citation_id": "cit-mem-shemos-5675-06-s02-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 434,
+        "char_end": 447,
+        "exact_text": "בקריעת ים סוף"
+      },
+      "category": "bavli",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "פסחים קי״ח ע״א",
+      "sefaria_ref": "Pesachim 118a:10",
+      "sefaria_url": "https://www.sefaria.org/Pesachim_118a.10",
+      "canonical_excerpt_he": "אָמַר רַב שֵׁיזְבִי מִשְּׁמֵיהּ דְּרַבִּי אֶלְעָזָר בֶּן עֲזַרְיָה: קָשִׁין מְזוֹנוֹתָיו שֶׁל אָדָם כִּקְרִיעַת יַם סוּף, דִּכְתִיב: ״נוֹתֵן לֶחֶם לְכׇל בָּשָׂר״, וּסְמִיךְ לֵיהּ: ״לְגוֹזֵר יַם סוּף לִגְזָרִים״.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-shemos-5675-06-s02-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7571,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.825,
+            "relevance": 0.55,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
+      "quote_spans": [
+        [
+          100,
+          120
+        ]
+      ],
+      "apparatus_tier": "remez",
+      "angle_id": "ang-dd8b1c73",
+      "angle_label_he": "קושיית קושי יציאת מצרים לעומת קריעת ים סוף"
+    },
+    {
+      "citation_id": "cit-mem-shemos-5675-06-s02-03",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 603,
+        "char_end": 651,
+        "exact_text": "לקו חמשים מכות, וא\"כ קריעת ים סוף הי' רבותא יותר"
+      },
+      "category": "rishonim",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תולדות יצחק על התורה, שמות ל״ב:א׳:א׳",
+      "sefaria_ref": "Toledot Yitzchak on Torah, Exodus 32:1:1",
+      "sefaria_url": "https://www.sefaria.org/Toledot_Yitzchak_on_Torah%2C_Exodus_32.1.1",
+      "canonical_excerpt_he": "...ושכחו כל הטובות שעשה הש\"י עמהם וכמה מעלות טובות למקום עלינו העשר מכות וקריעת ים סוף ומן ובאר ולמה היו כל כך כפויי טובה ומתן תורה היה קרוב מאד ועדיין לא נסעו מהר סיני שבו קבלו התורה וכמו שאמר דוד ע\"ה יעשו עגל בחורב לומר שאם היו עושים במקום אחר לא היה כל כך מן התימה: הספק הב' גם כן לישראל מה היתה כוונתם באמרם עשה לנו אלהים אם כוונתם ע\"ז איך אמרו כי זה משה האיש שמשה אינו אלוה ואם כוונתם מנהיג במקום משה איך אמר עשו להם עגל מסכה וישתחוו לו ויזבחו לו ויאמרו אלה אלהיך ישראל:...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-shemos-5675-06-s02-03",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7108,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.5334,
+            "relevance": 0.8308,
+            "topic_alignment": 1.0,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.5,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "CLAUSE_CROSSING_SPAN"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Toledot_Yitzchak_on_Torah,_Exodus_32.1.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Toledot_Yitzchak_on_Torah,_Exodus_32.1.1",
+      "quote_spans": [
+        [
+          73,
+          86
+        ]
+      ],
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-shemos-5675-06-04",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 26,
+        "char_end": 51,
+        "exact_text": "לבוא לקחת לו גוי מקרב גוי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "דברים ד׳:ל״ד",
+      "sefaria_ref": "Deuteronomy 4:34",
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_4.34",
+      "canonical_excerpt_he": "א֣וֹ ׀ הֲנִסָּ֣ה אֱלֹהִ֗ים לָ֠ב֠וֹא לָקַ֨חַת ל֣וֹ גוֹי֮ מִקֶּ֣רֶב גּוֹי֒ בְּמַסֹּת֩ בְּאֹתֹ֨ת וּבְמוֹפְתִ֜ים וּבְמִלְחָמָ֗ה וּבְיָ֤ד חֲזָקָה֙ וּבִזְר֣וֹעַ נְטוּיָ֔ה וּבְמוֹרָאִ֖ים גְּדֹלִ֑ים כְּ֠כֹ֠ל אֲשֶׁר־עָשָׂ֨ה לָכֶ֜ם יְהֹוָ֧ה אֱלֹהֵיכֶ֛ם בְּמִצְרַ֖יִם לְעֵינֶֽיךָ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-shemos-5675-06-04",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          27,
+          72
+        ]
+      ],
+      "apparatus_tier": "makor",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-5e5dbf14",
+      "angle_label_he": "משל העובר במעי האם והיפוך המכות לטובת ישראל"
+    },
+    {
+      "citation_id": "cit-shemos-5675-06-07",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 508,
+        "char_end": 578,
+        "exact_text": "לישראל ביתר שאת כמו החושך למצרים ולכל בני ישראל הי' אור במושבותם ואמרו"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תנא דבי אליהו זוטא ג׳",
+      "sefaria_ref": "Tanna DeBei Eliyahu Zuta, Additions to Seder Eliyahu Zuta, Pirkei DeRabbi Eliezer 3",
+      "sefaria_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Zuta%2C_Additions_to_Seder_Eliyahu_Zuta%2C_Pirkei_DeRabbi_Eliezer_3",
+      "canonical_excerpt_he": "...שנאמר (שמות י׳:כ״ב) ויהי חשך אפלה בכל ארץ מצרים שלשת ימים וגו' ולכל בני ישראל היה אור במושבותם ונאמר (שם יד) ויהי הענן והחשך ויאר את הלילה ויהי הענן והחושך למצרים ויאר את הלילה בעמוד אש לישראל ואח\"כ יאמר הקב\"ה לישראל בני עכשיו בואו וקבלו ממני כוס של תנחומין ואומרים ישראל לפניו רבונו של עולם בתחלה כעסת עלינו והוצאתנו מתוך ביתך והגליתנו לבין העכו\"ם ועכשיו באת לפייס אותנו ויאמר הקב\"ה להם לישראל אמשול לכם משל למה הדבר דומה לאדם שהוא נושא את בת אחותו פעם אחת כעס עליה והוציאה מביתו לאחר ימים הוא בא לפייס אותה ואמרה לו מתחלה כעסת עלי והוצאתני מביתך ועכשיו אתה...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-shemos-5675-06-07",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8454,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7081,
+            "relevance": 1.0,
+            "topic_alignment": 0.7923,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Zuta,_Additions_to_Seder_Eliyahu_Zuta,_Pirkei_DeRabbi_Eliezer_3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Zuta,_Additions_to_Seder_Eliyahu_Zuta,_Pirkei_DeRabbi_Eliezer_3",
+      "apparatus_tier": "makor",
+      "source_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Zuta%2C_Additions_to_Seder_Eliyahu_Zuta%2C_Pirkei_DeRabbi_Eliezer_3",
+      "quote_spans": [
+        [
+          66,
+          97
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-shemos-5675-06-10",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 631,
+        "char_end": 695,
+        "exact_text": "אור הראשון שנבר' ביו' ראשון שהי' אדם מביט בו מסוף העולם ועד סופו"
+      },
+      "category": "yerushalmi",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "ירושלמי ברכות ח׳:ה׳:ח׳",
+      "sefaria_ref": "Jerusalem Talmud Berakhot 8:5:8",
+      "sefaria_url": "https://www.sefaria.org/Jerusalem_Talmud_Berakhot_8.5.8",
+      "canonical_excerpt_he": "הָאֵשׁ. רִבִּי לֵוִי בְשֵׁם רִבִּי נָזִּירָה שְׁלֹשִׁים וְשֵׁשׁ שָׁעוֹת שִׁימְּשָׁה אוֹתָהּ הָאוֹרָה שֶׁנִּבְרָאת בַּיּוֹם הָרִאשׁוֹן. שְׁתֵּים עֶשְׂרֵה בְּעֶרֶב שַׁבָּת וּשְׁתֵּים עֶשְׂרֵה בְלֵילֵי שַׁבָּת וּשְׁתֵּים עֶשְׂרֵה בְּשַׁבָּת. וְהָיָה אָדָם הָרִאשׁוֹן מַבִּיט בּוֹ מִסּוֹף הָעוֹלָם וְעַד סוֹפוֹ. כֵּיוָן",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "במקור נכתב אותה האורה שנבראה ואדם הראשון מביט בו."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-shemos-5675-06-10",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7691,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.6127,
+            "relevance": 0.7406,
+            "topic_alignment": 0.7179,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "quote_spans": [
+        [
+          101,
+          133
+        ],
+        [
+          247,
+          306
+        ]
+      ],
+      "apparatus_tier": "makor",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Jerusalem_Talmud_Berakhot_8.5.8",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Jerusalem_Talmud_Berakhot_8.5.8"
+    },
+    {
+      "citation_id": "cit-mem-shemos-5675-06-s04-02",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 42,
+        "char_end": 66,
+        "exact_text": "מכל השעבודים שבעולם שהי'"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "kushya_target",
+      "display_ref_he": "שמות רבה ב׳:ה׳",
+      "sefaria_ref": "Shemot Rabbah 2:5",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_2.5",
+      "canonical_excerpt_he": "...בְּשָׁלוֹם, כָּךְ הָיָה שִׁעְבּוּד מִצְרַיִם קָשֶׁה לִפְנֵי הַמָּקוֹם מִכָּל הַשִּׁעְבּוּדִים שֶׁבָּעוֹלָם, שֶׁנֶּאֱמַר (שמות ג, ז): וַיֹּאמֶר ה' רָאֹה רָאִיתִי אֶת עֳנִי עַמִּי, וּמַה תַּלְמוּד לוֹמַר רָאֹה רָאִיתִי שְׁתֵּי פְּעָמִים, אֶלָּא מֵאַחַר שֶׁהָיוּ מַטְבִּיעִין אוֹתָן בַּנָּהָר, הָיוּ חוֹזְרִין וְכוֹבְשִׁין אוֹתָן בַּבִּנְיָן. מָשָׁל לְאֶחָד שֶׁנָּטַל אֶת הַמַּקֵּל וְהִכָּה שְׁנֵי בְּנֵי אָדָם וּשְׁנֵיהֶם קִבְּלוּ אֶת הָרְצוּעָה וְיוֹדְעִים צַעֲרָהּ, כָּךְ הָיָה צַעֲרָן וְשִׁעְבּוּדָן שֶׁל יִשְׂרָאֵל גָּלוּי וְיָדוּעַ לִפְנֵי מִי שֶׁאָמַר...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-shemos-5675-06-s04-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.884,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7858,
+            "relevance": 1.0,
+            "topic_alignment": 0.8529,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "quote_spans": [
+        [
+          73,
+          109
+        ]
+      ],
+      "apparatus_tier": "remez"
+    },
+    {
+      "citation_id": "cit-mem-shemos-5675-06-s04-01",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 174,
+        "char_end": 187,
+        "exact_text": "בקריעת ים סוף"
+      },
+      "category": "bavli",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "פסחים קי״ח ע״א",
+      "sefaria_ref": "Pesachim 118a:10",
+      "sefaria_url": "https://www.sefaria.org/Pesachim_118a.10",
+      "canonical_excerpt_he": "אָמַר רַב שֵׁיזְבִי מִשְּׁמֵיהּ דְּרַבִּי אֶלְעָזָר בֶּן עֲזַרְיָה: קָשִׁין מְזוֹנוֹתָיו שֶׁל אָדָם כִּקְרִיעַת יַם סוּף, דִּכְתִיב: ״נוֹתֵן לֶחֶם לְכׇל בָּשָׂר״, וּסְמִיךְ לֵיהּ: ״לְגוֹזֵר יַם סוּף לִגְזָרִים״.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-shemos-5675-06-s04-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7571,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.825,
+            "relevance": 0.55,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
+      "quote_spans": [
+        [
+          100,
+          120
+        ]
+      ],
+      "apparatus_tier": "remez"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-pp-shemos-5675-06-s01-maharal-gevurot-hashem",
+      "tier": "iyun",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "ויהי בימים הרבים ההם וימת",
+      "target_work": {
+        "sefer_he": "גבורות ה׳",
+        "author_he": "מהר״ל מפראג",
+        "intellectual_stream": "maharal",
+        "stream_label_he": "מהר״ל מפראג",
+        "reliability": "primary"
+      },
+      "display_ref_he": "גבורות ה׳ למהר״ל, פרק ג׳",
+      "sefaria_ref": "Gevurot Hashem 3:2",
+      "sefaria_url": "https://www.sefaria.org/Gevurot_Hashem.3.2",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "target_excerpt_he": "שהיו ישראל במצרים כמו שנבלע העובר בבטן אמו, כי כן היו ישראל במצרים כמו העובר שמתהוה בבטן אמו ולבסוף יוצא כאשר נשלם הוייתו, וכור הברזל מברר את הכסף מן הסיגים עד שנעשו אומה שלמה.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "mashal_isomorphism",
+      "stratum": "maharal_shelah_ramchal",
+      "scope": "segment",
+      "footnote_he": "המהר״ל בגבורות ה׳ מבאר את כפילות המשלים של גלות מצרים – 'כור הברזל' המצרף ומזקק את הפסולת, ו'עובר בבטן אמו' המתהווה בהעלם עד גמר צורתו בלידת הגאולה.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-shemos-5675-06-s01-maharal-gevurot-hashem",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים."
+      },
+      "guiding_question_he": "מה משלימים שני המשלים של כור הברזל ועובר במעי אמו בביאור מהות גלות מצרים לפי המהר״ל?",
+      "one_line_note_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים.",
+      "also_in_anthology": [
+        "ילקוט שמעוני ואתחנן רמז תתכ״ז"
+      ],
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "source_version_title": "Gevurot Hashem, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2015-2020",
+      "source_version_url": "https://www.sefaria.org/Gevurot_Hashem.3.2"
+    },
+    {
+      "parallel_id": "par-pp-shemos-5675-06-s03-avnei-nezer-oc-chanuka",
+      "tier": "iyun",
+      "seg_index": 3,
+      "dibur_hamatchil_he": "ונראה לומר עפ\"י מאמרם ז\"ל",
+      "target_work": {
+        "sefer_he": "אבני נזר",
+        "author_he": "רבי אברהם בורנשטיין מסוכטשוב (בעל האבני נזר)",
+        "intellectual_stream": "sochatchov_avnei_nezer",
+        "stream_label_he": "בית סוכטשוב – אבני נזר",
+        "reliability": "primary",
+        "court_id": "sochatchov"
+      },
+      "display_ref_he": "אבני נזר אורח חיים",
+      "sefaria_ref": "Otzaria:אבני נזר אורח חיים#4501",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "בעיקר מצות נר חנוכה איש וביתו להאיר פתח הבית מבחוץ עד שתכלה רגל מן השוק, דעיקר תקנת חכמים היא המשכת האור אל מקום החושך ורשות הרבים.",
+      "relationship_type": "halachic_bridge",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "maamar",
+      "footnote_he": "השם משמואל מתרגם את חקירת אביו בשו״ת אבני נזר בגדרי הדלקת נר חנוכה על פתח הבית ורשות הרבים אל עומק החסידות: ייחוד אור חנוכה הוא הארת החוץ והמקומות הנמוכים מתוך נקודת הפנים של בית ישראל.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-shemos-5675-06-s03-avnei-nezer-oc-chanuka",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים."
+      },
+      "source_url": "https://github.com/Sivan22/otzaria-library",
+      "guiding_question_he": "כיצד מבססת סוגיית האבני נזר בהלכות נר חנוכה את מהלך השם משמואל על המשכת האור מפנים הבית אל רשות הרבים?",
+      "one_line_note_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים.",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ],
+      "source_version_url": "https://github.com/Sivan22/otzaria-library"
+    },
+    {
+      "parallel_id": "par-shemos-5675-06-03",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "יציאת מצרים קשה",
+      "target_work": {
+        "sefer_he": "שפת אמת",
+        "author_he": "רבי יהודה אריה ליב אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק, פשיסחא וגור",
+        "court_id": "gur",
+        "reliability": "primary"
+      },
+      "display_ref_he": "שפת אמת, שמות, בשלח תרל\"ז",
+      "sefaria_ref": "Sefat Emet, Exodus, Beshalach 7:2",
+      "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Exodus%2C_Beshalach_7.2",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "...כי ידעו שאין נמשכין אחר הנס. אמנם הש\"י בחסדו ראה כי אם יהיו עוד זמן בגלות. יגבור עליהם סט\"א. כאשר חכמים הגידו כי אם היו עוד רגע לא היו יכולין להגאל. לכן הקדים ה' הגאולה קודם הזמן. ולכן נא' ויהי בשלח לשון צרה. כי כיון שלא היו מוכנים לזה היו עי\"ז בסכנה עצומה. כי כל נס שאינו בזכות מעשה האדם הוא בסכנה. כי הקיטרוג מתעורר עליו ביותר. ולכן הי' צריך אח\"כ להיות קי\"ס לתקן הנ\"ל להיות הגאולה שנית ע\"י אמונת בנ\"י שמסרו נפשם והאמינו לדבר ה' וחזרו לצד מצרים כו'. ואז כיון שנקרע להם הים האמינו. כמ\"ש וירא ישראל כו' ויאמינו. ויפלא כיון שראו מה האמינו. רק כנ\"ל שנמשכו אחר הנס. וז\"ש המד' יצ\"מ קשה. וכי יש קישוי לפני המקום ב\"ה. רק כיון שלא היו ראוין עדיין לנס כנ\"ל. והש\"י עשה להם בעבור שראה כי אח\"כ ימסרו נפשם לה'. כי...",
+      "relationship_type": "dialectical_contrast",
+      "footnote_he": "שפת אמת בשלח תרל״ז מבאר שהקושי ביציאת מצרים נבע מכך שנגאלו קודם הזמן ובלא זכות מוכנה, ולכן הוצרכו לקריעת ים סוף לתקן זאת על ידי מסירות נפש ואמונה.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-shemos-5675-06-03",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 3,
+          "total": 9
+        },
+        "blind_target_thesis_he": "שפת אמת מסביר שיציאת מצרים היתה קשה כי הגאולה הוקדמה בטרם היו ישראל ראויים ועוררה קטרוג."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Exodus,_Beshalach_7.2",
+      "shared_anchors": [
+        "Shemot Rabbah 22:3"
+      ],
+      "scope": "segment",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "guiding_question_he": "במה שונה פירוש שפת אמת בשלח תרל״ז לקושי יציאת מצרים מפירוש העובר שבמעי?",
+      "sugya_dossier_id": "dos-e19fc18938",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "canonical_source_ref": "Shemot Rabbah 22:3",
+      "shared_kushya_he": "למה ריפא ה׳ את פרעה הרשע מצרעתו במקום להציל את ישראל ולהשאירו בייסוריו?",
+      "divergent_terutz_he": "שפת אמת בשלח תרל״ז מבאר שהקושי ביציאת מצרים נבע מכך שנגאלו קודם הזמן ובלא זכות מוכנה, ולכן הוצרכו לקריעת ים סוף לתקן זאת על ידי מסירות נפש"
+    },
+    {
+      "parallel_id": "par-shemos-5675-06-04",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "מה בין יציאת מצרים לקריעת ים סוף",
+      "target_work": {
+        "sefer_he": "שם משמואל",
+        "author_he": "רבי שמואל בורנשטיין מסוכטשוב",
+        "intellectual_stream": "intra_shem_mishmuel",
+        "stream_label_he": "שם משמואל במקומות אחרים",
+        "court_id": "sochatchov",
+        "reliability": "primary"
+      },
+      "display_ref_he": "שם משמואל, בשלח תרע\"א",
+      "sefaria_ref": "Shem MiShmuel, Beshalach 1:4",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Beshalach_1.4",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "במ\"ר שנו רבותינו הקורא את שמע צריך להזכיר קריעת ים סוף, כו' ואם לא הזכיר אין מחזירין אותו, אבל אם לא הזכיר יצי\"מ מחזירין אותו כו', ומה בין יצי\"מ לקי\"ס אלא שיצי\"מ קשה כו', יע\"ש, ולכאורה אינו מובן דהא קי\"ס היתה ביד ויציאת מצרים באצבע, וע\"ז אמרו חז\"ל שהמכות שבזה היו יותר, וביציאת מצרים היו עשר מכות ועל הים לקו חמשים מכות, ונראה דהנה במ\"ר סוף בא וז\"ל כשם שבראתי את העולם ואמרתי להם לישראל לזכור את יום השבת זכר למעשה בראשית שנא' זכור את יום השבת כך היו זוכרים הנסים שעשיתי לכם במצרים וזכרו ליום שיצאתם משם שנא' זכור וגו' ולא יראה לך שאור שבעת ימים כנגד ז' ימים שבין הגאולה לקי\"ס כשם שבתחילה הם ז' ימי בראשית וכשם שהשבת מתקיימת אחד לז' ימים כך יהיו אלה שבעת ימים מתקיימים בכל שנה, ע\"כ, והנה דברי המ\"ר באו סתומים דמתחילת דבריו משמע שיום הראשון הוא כנגד השבת, ובסוף דבריו דיום האחרון...",
+      "relationship_type": "self_cross_reference",
+      "footnote_he": "שם משמואל בשלח תרע״א עומד על אותה קושיא מדרשית שיציאת מצרים קשה מקריעת ים סוף אף שהייתה באצבע בלבד, ומקבילה לימי בראשית ולשבת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-shemos-5675-06-04",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 7
+        },
+        "blind_target_thesis_he": "מאמר אחר בשם משמואל מעלה אותה קושיה ומקשרה לשבעת הימים שבין הגאולה לקריעת ים סוף."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Beshalach_1.4",
+      "shared_anchors": [
+        "Shemot Rabbah 22:3"
+      ],
+      "scope": "segment",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "guiding_question_he": "כיצד מעמיד שם משמואל בשלח תרע״א את היחס בין יציאת מצרים לקריעת ים סוף לעומת מאמרנו?",
+      "sugya_dossier_id": "dos-e19fc18938",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "era_band": "wwi_refugee_lodz",
+      "canonical_source_ref": "Shemot Rabbah 22:3"
+    }
+  ],
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-shemos-5675-06-s02",
+      "seg_index": 2,
+      "blueprint_step_id": "p2-m1",
+      "dibur_hamatchil_he": "ונראה דהנה במדרש לקמן פ'",
+      "title_he": "קושיית קושי יציאת מצרים לעומת קריעת ים סוף",
+      "synthesis_he": "שפת אמת, שמות, בשלח תרל\"ז: שפת אמת בשלח תרל״ז מבאר שהקושי ביציאת מצרים נבע מכך שנגאלו קודם הזמן ובלא זכות מוכנה, ולכן · שם משמואל, בשלח תרע\"א: שם משמואל בשלח תרע״א עומד על אותה קושיא מדרשית שיציאת מצרים קשה מקריעת ים סוף אף שהייתה באצבע",
+      "steps": [
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "plugta_counter_thesis",
+          "display_ref_he": "שפת אמת, שמות, בשלח תרל\"ז",
+          "sefaria_ref": "Sefat Emet, Exodus, Beshalach 7:2",
+          "source_url": "https://www.sefaria.org/Sefat_Emet%2C_Exodus%2C_Beshalach_7.2",
+          "excerpt_he": "...כי ידעו שאין נמשכין אחר הנס. אמנם הש\"י בחסדו ראה כי אם יהיו עוד זמן בגלות. יגבור עליהם סט\"א. כאשר חכמים הגידו כי אם היו עוד רגע לא היו יכולין להגאל. לכן",
+          "note_he": "שפת אמת בשלח תרל״ז מבאר שהקושי ביציאת מצרים נבע מכך שנגאלו קודם הזמן ובלא זכות מוכנה, ולכן הוצרכו לקריעת ים סוף לתקן זאת על ידי מסירות נפש ואמונה."
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, בשלח תרע\"א",
+          "sefaria_ref": "Shem MiShmuel, Beshalach 1:4",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Beshalach_1.4",
+          "excerpt_he": "במ\"ר שנו רבותינו הקורא את שמע צריך להזכיר קריעת ים סוף, כו' ואם לא הזכיר אין מחזירין אותו, אבל אם לא הזכיר יצי\"מ מחזירין אותו כו', ומה בין יצי\"מ לקי\"ס אלא",
+          "note_he": "שם משמואל בשלח תרע״א עומד על אותה קושיא מדרשית שיציאת מצרים קשה מקריעת ים סוף אף שהייתה באצבע בלבד, ומקבילה לימי בראשית ולשבת."
+        }
+      ],
+      "sugya_dossier_id": "dos-e19fc18938",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת שמות תרע\"ד אות א׳"
+    }
+  ],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-shemos-5675-06-s04-0",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 0,
+        "char_end": 10,
+        "exact_text": "ולפי האמור"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Shemot 6:24",
+      "target_maamar_id": "shemos-5675-06",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot.6.22-26",
+      "target_excerpt_he": "ונראה לומר עפ\"י מאמרם ז\"ל לבוא לקחת לו גוי מקרב גוי כרועה שהושיט ידו למעי בהמה ושומט העובר שבמעי', והיינו שישראל במצרים לא הי' להם מציאות בפני עצמן אלא כעובר במעי בהמה, וזה שדרשו מקרב",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "משל העובר במעי האם והיפוך המכות לטובת ישראל",
+      "target_summary_he": "משל העובר במעי האם והיפוך המכות לטובת ישראל"
+    }
+  ]
+}

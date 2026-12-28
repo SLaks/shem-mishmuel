@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-27T13:02:52+00:00",
+  "updated_at": "2026-12-28T21:50:35+00:00",
   "motifs": {
     "motif-ansh-abrh-annv-sgly-fbf154": {
       "motif_id": "motif-ansh-abrh-annv-sgly-fbf154",
@@ -83,7 +83,7 @@
       ],
       "title_he": "ואיתא בספרים שרומז על אנשים שמגושמים ביותר ע\"ד שאין להם עלי' בשבת מ\"מ יש להם עלי' בחנוכה",
       "primary_sefaria_ref": "Tiferet Shlomo, on Festivals, Chanukah 17",
-      "primary_display_ref_he": "תפארת שלמה, למועדים, חנוכה י״ז",
+      "primary_display_ref_he": "תפארת שלמה, על הזמנים ומועדים, חנוכה י״ז",
       "attribution_note_he": "רעיון זה מובא בתפארת שלמה על דרשת שמנים ופתילות שאף מי שאין השבת מועילה לו אור החנוכה מאיר לו",
       "witnesses": [],
       "maamar_ids": [
@@ -121,6 +121,78 @@
       "witnesses": [],
       "maamar_ids": [
         "chanukah-5679-03"
+      ]
+    },
+    "motif-berakhot-5a-kdkv-yzkr-7c5430": {
+      "motif_id": "motif-berakhot-5a-kdkv-yzkr-7c5430",
+      "motif_signature": "berakhot 5a|יזכר_ים_מתה_קדקו_תכף",
+      "base_locus_ref": "Berakhot 5a",
+      "base_locus_he": "ברכות ה׳ ע״א",
+      "motif_stems": [
+        "אדם",
+        "הרע",
+        "ואם",
+        "וטב",
+        "טב",
+        "יזכר",
+        "ים",
+        "יעסק",
+        "יצר",
+        "יקרא",
+        "ירגז",
+        "לאו",
+        "מתה",
+        "נצחו",
+        "נצחי",
+        "עלם",
+        "קדקו",
+        "קראת",
+        "רכת",
+        "שמע",
+        "תכף",
+        "תרה"
+      ],
+      "title_he": "והמפרשים דקדקו למה לא יזכור לו תיכף יום המיתה",
+      "primary_sefaria_ref": "Be'er Mayim Chaim, Deuteronomy 21:10:5",
+      "primary_display_ref_he": "באר מים חיים, דברים כ״א:י׳:ה׳",
+      "attribution_note_he": "קושית המפרשים הידועה על מאמר חזל בברכות ה מדוע לא יזכור לו תיכף יום המיתה מובאת בבאר מים חיים ובמפרשים נוספים",
+      "witnesses": [
+        {
+          "sefaria_ref": "Mareh Yechezkel on Torah, Bereshit 18",
+          "display_ref_he": "מראה יחזקאל על התורה, בראשית י״ח",
+          "relation_to_primary": "independent",
+          "era_year": 1845,
+          "stream": "classic_chassidus",
+          "source_provider": "sefaria",
+          "source_url": "https://www.sefaria.org/Mareh_Yechezkel_on_Torah%2C_Bereshit_18",
+          "sefaria_url": "https://www.sefaria.org/Mareh_Yechezkel_on_Torah%2C_Bereshit_18",
+          "note_he": "מביא את הקושיה הידועה מדוע לא יזכיר לו מיד יום המיתה"
+        },
+        {
+          "sefaria_ref": "Be'er Mayim Chaim, Numbers 23:12:3",
+          "display_ref_he": "באר מים חיים, במדבר כ״ג:י״ב:ג׳",
+          "relation_to_primary": "same_lineage",
+          "era_year": 1816,
+          "stream": "classic_chassidus",
+          "source_provider": "sefaria",
+          "source_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Numbers_23.12.3",
+          "sefaria_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Numbers_23.12.3",
+          "note_he": "מאותו מחבר ושואל אף הוא מדוע לא יזכור לו בתחילה"
+        },
+        {
+          "sefaria_ref": "Minchat Ani on Torah, Pinchas 5",
+          "display_ref_he": "מנחת עני על התורה, פינחס ה׳",
+          "relation_to_primary": "independent",
+          "era_year": 1650,
+          "stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "source_url": "https://www.sefaria.org/Minchat_Ani_on_Torah%2C_Pinchas_5",
+          "sefaria_url": "https://www.sefaria.org/Minchat_Ani_on_Torah%2C_Pinchas_5",
+          "note_he": "מעלה קושיה דומה על הזכרת יום המיתה ביחס ללימוד וקריאת שמע"
+        }
+      ],
+      "maamar_ids": [
+        "shemos-5674-05"
       ]
     },
     "motif-bereshit-rabbah-84-chshdhv-tgah-89de12": {
@@ -426,15 +498,23 @@
       "base_locus_he": "קהלת ח׳:ט׳",
       "motif_stems": [
         "אדם",
+        "ארז",
         "בזה",
+        "ברי",
+        "גי",
+        "ולל",
         "וצא",
         "חכמי",
         "חת",
+        "יבן",
         "לעל",
         "לרע",
         "מנו",
+        "נמי",
+        "פי",
         "קדשה",
-        "שלט"
+        "שלט",
+        "תספת"
       ],
       "title_he": "חכמי האמת ששלט אדם בליעל על אדם דקדושה לרע לו לאדם בליעל שבזה הוא מוציא ממנו כל החיות",
       "primary_sefaria_ref": "Sha'ar HaPesukim, Book of Ecclesiastes 8-9",
@@ -487,6 +567,8 @@
         }
       ],
       "maamar_ids": [
+        "shemos-5676-03",
+        "shemos-5684-01",
         "vayeshev-5672-01"
       ]
     },
@@ -552,7 +634,7 @@
       ],
       "title_he": "וידוע שמדתו מדת התפארת ותפארת היא פנימית הכתר כמבואר במקובלים",
       "primary_sefaria_ref": "Likkutei Torah, Chukat 6:1",
-      "primary_display_ref_he": "ליקוטי תורה, חוקת ו׳:א׳",
+      "primary_display_ref_he": "לקוטי תורה, חוקת ו׳:א׳",
       "attribution_note_he": "בלקוטי תורה מבואר בשם הזוהר שמדת התפארת של יעקב עולה עד הכתר בסוד הבריח התיכון",
       "witnesses": [],
       "maamar_ids": [
@@ -609,6 +691,48 @@
       "maamar_ids": [
         "chanukah-5672-02",
         "vayeshev-5675-03"
+      ]
+    },
+    "motif-exodus-31-16-kdkv-lshn-65e2ea": {
+      "motif_id": "motif-exodus-31-16-kdkv-lshn-65e2ea",
+      "motif_signature": "exodus 31:16|אכה_בשב_הא_ואל_ימא_יתה",
+      "base_locus_ref": "Exodus 31:16",
+      "base_locus_he": "שמות ל״א:ט״ז",
+      "motif_stems": [
+        "אכה",
+        "בשב",
+        "הא",
+        "ואל",
+        "ימא",
+        "יתה",
+        "כבש",
+        "לשן",
+        "מלאכה",
+        "עשת",
+        "קדקו",
+        "שב",
+        "שבת",
+        "תעשה"
+      ],
+      "title_he": "והמפרשים דקדקו בלשון לעשות שהלא שבת היא שביתה ממלאכה שהיא שב ואל תעשה כבש\"ס יומא מה מלאכה שהיא בשב ואל תעשה",
+      "primary_sefaria_ref": "Yesod Mora VeSod HaTorah 7:1",
+      "primary_display_ref_he": "יסוד מורא וסוד התורה ז׳:א׳",
+      "attribution_note_he": "ביסוד מורא לראבע מבואר על שמות לא טז ששביתת שבת איננה מעשה אלא מנוחה",
+      "witnesses": [
+        {
+          "sefaria_ref": "Torah Temimah on Torah, Exodus 31:16:2",
+          "display_ref_he": "תורה תמימה על התורה, שמות ל״א:ט״ז:ב׳",
+          "relation_to_primary": "independent",
+          "era_year": 1902,
+          "stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "source_url": "https://www.sefaria.org/Torah_Temimah_on_Torah%2C_Exodus_31.16.2",
+          "sefaria_url": "https://www.sefaria.org/Torah_Temimah_on_Torah%2C_Exodus_31.16.2",
+          "note_he": "מדייק בלשון לעשות את השבת מה עשיה שייכת בשמירת שבת"
+        }
+      ],
+      "maamar_ids": [
+        "shemos-5673-05"
       ]
     },
     "motif-genesis-21-8-yash-abrhm-002f99": {
@@ -1155,6 +1279,32 @@
         "vayeshev-5673-04"
       ]
     },
+    "motif-otzar-midrashim-th-km-ynv-6d0072": {
+      "motif_id": "motif-otzar-midrashim-th-km-ynv-6d0072",
+      "motif_signature": "otzar midrashim, the book of tales 1:25|השם_ינו_ישראל_יתברך_כמ_לי",
+      "base_locus_ref": "Otzar Midrashim, The Book of Tales 1:25",
+      "base_locus_he": "אוצר מדרשים א׳:כ״ה",
+      "motif_stems": [
+        "השם",
+        "ינו",
+        "ישראל",
+        "יתברך",
+        "כמ",
+        "לי",
+        "נרצה",
+        "ספה",
+        "ראש",
+        "שכל"
+      ],
+      "title_he": "כמ\"ש בספה\"ק והיינו שהשי\"ת אומר על ישראל לי ראש היינו שהשכל נרצה",
+      "primary_sefaria_ref": "Otzaria:מגן אבות חלק ב#33",
+      "primary_display_ref_he": "מגן אבות חלק ב",
+      "attribution_note_he": "הענין שישראל אותיות לי ראש מובא בספר מגן אבות כדבר הידוע מספרי הקודש",
+      "witnesses": [],
+      "maamar_ids": [
+        "shemos-5675-01"
+      ]
+    },
     "motif-rashi-on-genesis-4-ydav-ha-ca9869": {
       "motif_id": "motif-rashi-on-genesis-4-ydav-ha-ca9869",
       "motif_signature": "rashi on genesis 43:34|הא_ידעו_יסף_שתו",
@@ -1285,6 +1435,53 @@
       "maamar_ids": [
         "chanukah-5672-04",
         "chanukah-5673-04"
+      ]
+    },
+    "motif-shemot-rabbah-1-28-shzh-mtzry-a23944": {
+      "motif_id": "motif-shemot-rabbah-1-28-shzh-mtzry-a23944",
+      "motif_signature": "shemot rabbah 1:28|גלגל_הבל_מצרי_משה_ספה_קן",
+      "base_locus_ref": "Shemot Rabbah 1:28",
+      "base_locus_he": "שמות רבה א׳:כ״ח",
+      "motif_stems": [
+        "גלגל",
+        "הבל",
+        "מצרי",
+        "משה",
+        "ספה",
+        "קן",
+        "רבנו",
+        "שזה"
+      ],
+      "title_he": "איתא בספה\"ק שזה המצרי הי' גלגול קין ומשה רבינו ע\"ה גלגול הבל",
+      "primary_sefaria_ref": "Nachal Kedumim on Torah, Exodus 2:12:1",
+      "primary_display_ref_he": "נחל קדומים על התורה, שמות ב׳:י״ב:א׳",
+      "attribution_note_he": "מבוסס על דברי החידא בנחל קדומים בשם רבינו מהרחו שהמצרי גלגול קין ומשה הבל",
+      "witnesses": [
+        {
+          "sefaria_ref": "Shenei Luchot HaBerit, Torah Shebikhtav, Korach, Torah Ohr 41",
+          "display_ref_he": "שני לוחות הברית, תורה שבכתב, קרח, תורה אור מ״א",
+          "relation_to_primary": "same_lineage",
+          "era_year": 1630,
+          "stream": "kabbalah_rishonim",
+          "source_provider": "sefaria",
+          "source_url": "https://www.sefaria.org/Shenei_Luchot_HaBerit,_Torah_Shebikhtav,_Korach,_Torah_Ohr_41",
+          "sefaria_url": "https://www.sefaria.org/Shenei_Luchot_HaBerit,_Torah_Shebikhtav,_Korach,_Torah_Ohr_41",
+          "note_he": "השלה מבאר שמשה גלגול הבל ונפרע מקין בהריגת המצרי"
+        },
+        {
+          "sefaria_ref": "Aderet Eliyahu (Rabbi Yosef Chaim), Shemot 15",
+          "display_ref_he": "אדרת אליהו (ר' יוסף חיים) ט״ו",
+          "relation_to_primary": "echoes_earlier",
+          "era_year": 1909,
+          "stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "source_url": "https://www.sefaria.org/Aderet_Eliyahu_%28Rabbi_Yosef_Chaim%29%2C_Shemot_15",
+          "sefaria_url": "https://www.sefaria.org/Aderet_Eliyahu_%28Rabbi_Yosef_Chaim%29%2C_Shemot_15",
+          "note_he": "מביא בשם המפרשים שהמצרי גלגול קין ומשה גלגול הבל"
+        }
+      ],
+      "maamar_ids": [
+        "shemos-5676-03"
       ]
     },
     "motif-shsh-kan-rmz-chnkh-a111d7": {
@@ -1445,8 +1642,8 @@
     "motif-yalkut-shimoni-on-brah-bah-ac27df": {
       "motif_id": "motif-yalkut-shimoni-on-brah-bah-ac27df",
       "motif_signature": "yalkut shimoni on torah 8:1|אמרו_אפשר_ארו_באה_בראה_בראת",
-      "base_locus_ref": "Yalkut Shimoni on Torah 8:1",
-      "base_locus_he": "ילקוט שמעוני על התורה ח׳:א׳",
+      "base_locus_ref": "Bereshit Rabbah 10:5",
+      "base_locus_he": "בראשית רבה י׳:ה׳",
       "motif_stems": [
         "אמרו",
         "אפשר",
@@ -1546,6 +1743,32 @@
         "chanukah-5674-02",
         "chanukah-5677-01",
         "chanukah-5680-03"
+      ]
+    },
+    "motif-zohar-chadash-vaye-dkl-glt-bab13b": {
+      "motif_id": "motif-zohar-chadash-vaye-dkl-glt-bab13b",
+      "motif_signature": "zohar chadash, vayeshev 34|את_אתא_גלת_דכל_חסר_מד",
+      "base_locus_ref": "Zohar Chadash, Vayeshev 34",
+      "base_locus_he": "זוהר חדש, פרשת וישב ל״ד",
+      "motif_stems": [
+        "את",
+        "אתא",
+        "גלת",
+        "דכל",
+        "חסר",
+        "מד",
+        "מצרם",
+        "ספה",
+        "שלמה",
+        "שנה"
+      ],
+      "title_he": "ואיתא בספה\"ק דכל הגליות הם השלמה מה שחסר מד' מאות שנה במצרים",
+      "primary_sefaria_ref": "Yismach Moshe, Beshalach 32:3",
+      "primary_display_ref_he": "ישמח משה, בשלח ל״ב:ג׳",
+      "attribution_note_he": "ישמח משה פרשת בשלח שבו מפורש כי שעבוד ארבע מאות השנה מושלם בכל הגליות",
+      "witnesses": [],
+      "maamar_ids": [
+        "shemos-5677-01"
       ]
     },
     "motif-zohar-vayeshev-1-1-prshhv-f6bc6f": {

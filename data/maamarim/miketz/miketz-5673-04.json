@@ -145,8 +145,8 @@
             "par-miketz-5673-04-01"
           ],
           "linked_citation_ids": [
-            "cit-cue-miketz-5673-04-s01-099",
-            "cit-iv-miketz-5673-04-s01-01"
+            "cit-iv-miketz-5673-04-s01-01",
+            "cit-cue-miketz-5673-04-s01-099"
           ],
           "linked_self_ref_ids": [
             "sref-miketz-5673-04-s01-241"
@@ -280,8 +280,8 @@
             "avodah": 0.0097
           },
           "linked_citation_ids": [
-            "cit-cue-miketz-5673-04-s02-100",
-            "cit-vc-miketz-5673-04-s02-01"
+            "cit-vc-miketz-5673-04-s02-01",
+            "cit-cue-miketz-5673-04-s02-100"
           ]
         }
       ],
@@ -521,7 +521,7 @@
             "opening": 0.0192,
             "kushya": 0.4731,
             "mashal": 0.1654,
-            "yesod": 0.2159,
+            "yesod": 0.216,
             "tirutz": 0.1006,
             "avodah": 0.0258
           },
@@ -625,7 +625,7 @@
           "seg_index": 4,
           "move_index": 1,
           "sub_label_he": "ד",
-          "stage": "mashal",
+          "stage": "yesod",
           "summary_he": "ביאור תואר ראש השלישים לדוד כגומר עבודת שלושת האבות",
           "boundary_hash": "ffad402437cc",
           "phrase_span": {
@@ -643,13 +643,14 @@
             "checksum_3cons": "ועם"
           },
           "role_marginals": {
-            "opening": 0.0054,
-            "kushya": 0.0784,
-            "mashal": 0.3198,
-            "yesod": 0.3301,
-            "tirutz": 0.2352,
-            "avodah": 0.0312
-          }
+            "opening": 0.0056,
+            "kushya": 0.0793,
+            "mashal": 0.3174,
+            "yesod": 0.3306,
+            "tirutz": 0.236,
+            "avodah": 0.0311
+          },
+          "resolves_step_id": "p3-m1"
         }
       ]
     },
@@ -659,7 +660,7 @@
       "discourse_role": "diyuk",
       "resolves_kushya_ids": [],
       "source_raw": "והנה חלום יוסף והנה תסיבנה אלומותיכם ותשתחוין לאלומתי ויאמרו לו אחיו המלוך תמלוך עלינו אם משול תמשול בנו, ויש לפרש כפל הלשון, דהנה השתחואה יש על שני אופנים, או למלך שאין על גביו אלא ה' אלקיו, או לשר המושל אף שהוא תחת יד מלך מ\"מ יש לו ממשלה על מי שתחתיו, והנה השבטים ששמעו החלום הבינו שיתקיים עכ\"פ, אבל עדיין היו מסופקים אם יהי' מלך או מושל, וזה שאמרו המלוך תמלוך עלינו או משול תמשול בנו:",
-      "source_nikud": "וְהִנֵּה חֲלוֹם יוֹסֵף וְהִנֵּה תָּסֵיבְנָה אֲלוּמּוֹתֵיכֶם וַתִּשְׁתַּחֲוֶיןָ לַאֲלוּמָּתִי וַיֹּאמְרוּ לוֹ אֶחָיו הֲמָלוֹךְ תִּמְלוֹךְ עָלֵינוּ אִם מָשׁוֹל תִּמְשׁוֹל בָּנוּ, וְיֵשׁ לְפָרֵשׁ כֶּפֶל הַלָּשׁוֹן, דְּהִנֵּה הִשְׁתַּחֲוָאָה יֵשׁ עַל שְׁנֵי אוֹפַנִּים, אוֹ לְמֶלֶךְ שֶׁאֵין עַל גַּבָּיו אֶלָּא ה' אֱלֹקָיו, אוֹ לְשַׂר הַמּוֹשֵׁל אַף שֶׁהוּא תַּחַת יַד מֶלֶךְ מ\"מ יֵשׁ לוֹ מֶמְשָׁלָה עַל מִי שֶׁתַּחְתָּיו, וְהִנֵּה הַשְּׁבָטִים שֶׁשָּׁמְעוּ הַחֲלוֹם הֵבִינוּ שֶׁיִּתְקַיֵּים עכ\"פ, אֲבָל עֲדַיִין הָיוּ מְסוּפָּקִים אִם יְהִי' מֶלֶךְ אוֹ מוֹשֵׁל, וְזֶה שֶׁאָמְרוּ הֲמָלוֹךְ תִּמְלוֹךְ עָלֵינוּ אוֹ מָשׁוֹל תִּמְשׁוֹל בָּנוּ:",
+      "source_nikud": "וְהִנֵּה חֲלוֹם יוֹסֵף וְהִנֵּה תָּסֵיבְנָה אֲלוּמּוֹתֵיכֶם וַתִּשְׁתַּחֲוֶיןָ לַאֲלוּמָּתִי וַיֹּאמְרוּ לוֹ אֶחָיו הֲמָלוֹךְ תִּמְלוֹךְ עָלֵינוּ אִם מָשׁוֹל תִּמְשׁוֹל בָּנוּ, וְיֵשׁ לְפָרֵשׁ כֶּפֶל הַלָּשׁוֹן, דְּהִנֵּה הִשְׁתַּחֲוָאָה יֵשׁ עַל שְׁנֵי אוֹפַנִּים, אוֹ לַמֶּלֶךְ שֶׁאֵין עַל גַּבָּיו אֶלָּא ה' אֱלֹקָיו, אוֹ לְשַׂר הַמּוֹשֵׁל אַף שֶׁהוּא תַּחַת יַד מֶלֶךְ מ\"מ יֵשׁ לוֹ מֶמְשָׁלָה עַל מִי שֶׁתַּחְתָּיו, וְהִנֵּה הַשְּׁבָטִים שֶׁשָּׁמְעוּ הַחֲלוֹם הֵבִינוּ שֶׁיִּתְקַיֵּים עכ\"פ, אֲבָל עֲדַיִין הָיוּ מְסוּפָּקִים אִם יְהִי' מֶלֶךְ אוֹ מוֹשֵׁל, וְזֶה שֶׁאָמְרוּ הֲמָלוֹךְ תִּמְלוֹךְ עָלֵינוּ אוֹ מָשׁוֹל תִּמְשׁוֹל בָּנוּ:",
       "rashei_tevos": [
         {
           "char_start": 224,
@@ -727,7 +728,7 @@
           "seg_index": 5,
           "move_index": 1,
           "sub_label_he": "ה",
-          "stage": "yesod",
+          "stage": "mashal",
           "summary_he": "ספק השבטים בחלום יוסף בין מלוכה עצמאית לממשלה כפופה למלך",
           "boundary_hash": "fda7bf2e3216",
           "phrase_span": {
@@ -745,14 +746,13 @@
             "checksum_3cons": "והנ"
           },
           "role_marginals": {
-            "opening": 0.0044,
-            "kushya": 0.0654,
-            "mashal": 0.2585,
-            "yesod": 0.3214,
-            "tirutz": 0.311,
-            "avodah": 0.0394
+            "opening": 0.0048,
+            "kushya": 0.0721,
+            "mashal": 0.2826,
+            "yesod": 0.306,
+            "tirutz": 0.2964,
+            "avodah": 0.0382
           },
-          "resolves_step_id": "p1-m1",
           "linked_parallel_ids": [
             "par-miketz-5673-04-02"
           ],
@@ -953,7 +953,7 @@
           "seg_index": 6,
           "move_index": 1,
           "sub_label_he": "ו.1",
-          "stage": "tirutz",
+          "stage": "yesod",
           "summary_he": "חשש השבטים שמלוכת יוסף תגרום למרד עתידי במלכות בית דוד",
           "boundary_hash": "d49a0db0fe67",
           "phrase_span": {
@@ -971,12 +971,12 @@
             "checksum_3cons": "והנ"
           },
           "role_marginals": {
-            "opening": 0.0042,
-            "kushya": 0.0709,
-            "mashal": 0.1187,
-            "yesod": 0.3337,
-            "tirutz": 0.4235,
-            "avodah": 0.049
+            "opening": 0.0036,
+            "kushya": 0.0604,
+            "mashal": 0.1004,
+            "yesod": 0.4905,
+            "tirutz": 0.3087,
+            "avodah": 0.0365
           },
           "resolves_step_id": "p3-m1",
           "linked_self_ref_ids": [
@@ -989,7 +989,7 @@
           "seg_index": 6,
           "move_index": 2,
           "sub_label_he": "ו.2",
-          "stage": "tirutz",
+          "stage": "yesod",
           "summary_he": "עצתם להפוך החלום לממשלה כפופה תחת יהודה ודברי הזוהר הקדוש",
           "boundary_hash": "c1e1f376f6fb",
           "phrase_span": {
@@ -1007,19 +1007,21 @@
             "checksum_3cons": "אךב"
           },
           "role_marginals": {
-            "opening": 0.0027,
-            "kushya": 0.0538,
-            "mashal": 0.0957,
-            "yesod": 0.3088,
-            "tirutz": 0.4731,
-            "avodah": 0.066
+            "opening": 0.002,
+            "kushya": 0.0392,
+            "mashal": 0.0743,
+            "yesod": 0.4617,
+            "tirutz": 0.378,
+            "avodah": 0.0449
           },
           "resolves_step_id": "p2-m1",
           "linked_citation_ids": [
-            "cit-mem-miketz-5673-04-s06-01"
+            "cit-mem-miketz-5673-04-s06-01",
+            "cit-qc-miketz-5673-04-s06-01"
           ],
           "linked_self_ref_ids": [
-            "sref-knal-miketz-5673-04-s06-478"
+            "sref-knal-miketz-5673-04-s06-478",
+            "sref-knal-miketz-5673-04-s06-872"
           ]
         }
       ],
@@ -1148,12 +1150,12 @@
             "checksum_3cons": "והנ"
           },
           "role_marginals": {
-            "opening": 0.0029,
-            "kushya": 0.0496,
-            "mashal": 0.0485,
-            "yesod": 0.0883,
-            "tirutz": 0.6302,
-            "avodah": 0.1806
+            "opening": 0.0028,
+            "kushya": 0.0474,
+            "mashal": 0.0488,
+            "yesod": 0.0852,
+            "tirutz": 0.6537,
+            "avodah": 0.162
           },
           "resolves_step_id": "p1-m1",
           "linked_parallel_ids": [
@@ -1187,11 +1189,11 @@
           },
           "role_marginals": {
             "opening": 0.0019,
-            "kushya": 0.0605,
-            "mashal": 0.0625,
-            "yesod": 0.1344,
-            "tirutz": 0.4239,
-            "avodah": 0.3169
+            "kushya": 0.0611,
+            "mashal": 0.0624,
+            "yesod": 0.1339,
+            "tirutz": 0.4244,
+            "avodah": 0.3163
           },
           "resolves_step_id": "p2-m1",
           "linked_citation_ids": [
@@ -1283,10 +1285,10 @@
           "role_marginals": {
             "opening": 0.0019,
             "kushya": 0.014,
-            "mashal": 0.0131,
+            "mashal": 0.0132,
             "yesod": 0.0201,
-            "tirutz": 0.7274,
-            "avodah": 0.2235
+            "tirutz": 0.7275,
+            "avodah": 0.2234
           },
           "resolves_step_id": "p1-m1",
           "linked_citation_ids": [
@@ -1311,80 +1313,6 @@
     }
   ],
   "citations": [
-    {
-      "citation_id": "cit-cue-miketz-5673-04-s01-099",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 6,
-        "char_end": 61,
-        "exact_text": "הן יהרוס ולא יבנה משהרס הקב\"ה עצתן של שבטים עוד לא נבנה"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
-      "display_ref_he": "בראשית רבה צ״א:א׳",
-      "sefaria_ref": "Bereshit Rabbah 91:1",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_91.1",
-      "canonical_excerpt_he": "...וַיַּרְא יַעֲקֹב כִּי יֶשׁ שֶׁבֶר בְּמִצְרָיִם, (איוב יב, יד): הֵן יַהֲרוֹס וְלֹא יִבָּנֶה, הָרַס הַקָּדוֹשׁ בָּרוּךְ הוּא עֲצָתָן שֶׁל שְׁבָטִים עוֹד לֹא נִבְנָה, (איוב יב,יד): יִסְגֹּר עַל אִישׁ וְלֹא יִפָּתֵחַ, אֵלּוּ עֲשֶׂרֶת הַשְּׁבָטִים שֶׁהָיוּ נִכְנָסִין וְיוֹצְאִין לְמִצְרַיִם וְלֹא הָיוּ יוֹדְעִים שֶׁיּוֹסֵף קַיָּם, וּלְיַעֲקֹב נִתְגַּלֶּה שֶׁיּוֹסֵף קַיָּם, שֶׁנֶּאֱמַר: וַיַּרְא יַעֲקֹב כִּי יֶשׁ שֶׁבֶר בְּמִצְרָיִם, כִּי יֶשׁ שֶׁבֶר, זֶה הָרָעָב. כִּי יֵשׁ סֵבֶר, זֶה הַשָּׂבָע. כִּי יֶשׁ שֶׁבֶר, (בראשית לט, א): וְיוֹסֵף הוּרַד מִצְרָיְמָה, כִּי יֵשׁ סֵבֶר,...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "הֵן יַהֲרוֹס וְלֹא יִבָּנֶה,",
-        "girsa_variant_note_he": "שינוי קל בלשון המדרש משהרס תמורת הרס וקיצור הקבה",
-        "diyuk_span": [
-          66,
-          93
-        ]
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.9,
-        "audit_id": "aud-cit-cue-miketz-5673-04-s01-099",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7493,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.9125,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
-        }
-      },
-      "chain_children": [
-        {
-          "citation_id": "cit-iv-miketz-5673-04-s01-01",
-          "sefaria_ref": "Job 12:14",
-          "display_he": "איוב י״ב:י״ד",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_91.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_91.1",
-      "quote_spans": [
-        [
-          66,
-          165
-        ]
-      ],
-      "apparatus_tier": "makor"
-    },
     {
       "citation_id": "cit-iv-miketz-5673-04-s01-01",
       "seg_index": 1,
@@ -1419,7 +1347,7 @@
         "audit_id": "aud-cit-iv-miketz-5673-04-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1436,10 +1364,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Job_12.14",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Job_12.14",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-cue-miketz-5673-04-s01-099",
@@ -1451,6 +1379,142 @@
       ],
       "angle_id": "ang-62e9cdf9",
       "angle_label_he": "קושיא על לשון המדרש בעצת השבטים ובבניינה העתידי",
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-cue-miketz-5673-04-s01-099",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 6,
+        "char_end": 61,
+        "exact_text": "הן יהרוס ולא יבנה משהרס הקב\"ה עצתן של שבטים עוד לא נבנה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית רבה צ״א:א׳",
+      "sefaria_ref": "Bereshit Rabbah 91:1",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_91.1",
+      "canonical_excerpt_he": "...וַיַּרְא יַעֲקֹב כִּי יֶשׁ שֶׁבֶר בְּמִצְרָיִם, (איוב יב, יד): הֵן יַהֲרוֹס וְלֹא יִבָּנֶה, הָרַס הַקָּדוֹשׁ בָּרוּךְ הוּא עֲצָתָן שֶׁל שְׁבָטִים עוֹד לֹא נִבְנָה, (איוב יב,יד): יִסְגֹּר עַל אִישׁ וְלֹא יִפָּתֵחַ, אֵלּוּ עֲשֶׂרֶת הַשְּׁבָטִים שֶׁהָיוּ נִכְנָסִין וְיוֹצְאִין לְמִצְרַיִם וְלֹא הָיוּ יוֹדְעִים שֶׁיּוֹסֵף קַיָּם, וּלְיַעֲקֹב נִתְגַּלֶּה שֶׁיּוֹסֵף קַיָּם, שֶׁנֶּאֱמַר: וַיַּרְא יַעֲקֹב כִּי יֶשׁ שֶׁבֶר בְּמִצְרָיִם, כִּי יֶשׁ שֶׁבֶר, זֶה הָרָעָב. כִּי יֵשׁ סֵבֶר, זֶה הַשָּׂבָע. כִּי יֶשׁ שֶׁבֶר, (בראשית לט, א): וְיוֹסֵף הוּרַד מִצְרָיְמָה, כִּי יֵשׁ סֵבֶר,...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "diyuk_phrase_he": "הֵן יַהֲרוֹס וְלֹא יִבָּנֶה,",
+        "girsa_variant_note_he": "שינוי קל בלשון המדרש משהרס תמורת הרס וקיצור הקבה",
+        "diyuk_span": [
+          66,
+          93
+        ]
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-miketz-5673-04-s01-099",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7497,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.9125,
+            "relevance": 1.0,
+            "topic_alignment": 0.8892,
+            "surrounding_context": 0.45,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-miketz-5673-04-s01-01",
+          "sefaria_ref": "Job 12:14",
+          "display_he": "איוב י״ב:י״ד",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "quote_spans": [
+        [
+          66,
+          165
+        ]
+      ],
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-vc-miketz-5673-04-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 96,
+        "char_end": 111,
+        "exact_text": "עדות ביהוסף שמו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים פ״א:ו׳",
+      "sefaria_ref": "Psalms 81:6",
+      "canonical_excerpt_he": "עֵד֤וּת ׀ בִּיה֘וֹסֵ֤ף שָׂמ֗וֹ בְּ֭צֵאתוֹ עַל־אֶ֣רֶץ מִצְרָ֑יִם שְׂפַ֖ת לֹא־יָדַ֣עְתִּי אֶשְׁמָֽע׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.98,
+        "audit_id": "aud-cit-vc-miketz-5673-04-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9304,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "sefaria_url": "https://www.sefaria.org/Psalms_81.6",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-miketz-5673-04-s02-100",
+          "sefaria_ref": "Sotah 10b:9-10",
+          "display_he": "סוטה י׳ ע״ב",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-dfb1f9a5",
+      "angle_label_he": "קידוש השם בסתר של יוסף לעומת מלכות יהודה בפרהסיא",
       "apparatus_tier": "makor"
     },
     {
@@ -1481,12 +1545,12 @@
         "audit_id": "aud-cit-cue-miketz-5673-04-s02-100",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7546,
+          "composite_score": 0.7542,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.9701,
+            "relevance": 0.9688,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1500,10 +1564,10 @@
           "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Sotah_10b.9-10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sotah_10b.9-10",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
       "extra_anchors": [
         {
           "char_start": 391,
@@ -1535,68 +1599,6 @@
       ]
     },
     {
-      "citation_id": "cit-vc-miketz-5673-04-s02-01",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 96,
-        "char_end": 111,
-        "exact_text": "עדות ביהוסף שמו"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "תהלים פ״א:ו׳",
-      "sefaria_ref": "Psalms 81:6",
-      "canonical_excerpt_he": "עֵד֤וּת ׀ בִּיה֘וֹסֵ֤ף שָׂמ֗וֹ בְּ֭צֵאתוֹ עַל־אֶ֣רֶץ מִצְרָ֑יִם שְׂפַ֖ת לֹא־יָדַ֣עְתִּי אֶשְׁמָֽע׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.98,
-        "audit_id": "aud-cit-vc-miketz-5673-04-s02-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "sefaria_url": "https://www.sefaria.org/Psalms_81.6",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_81.6",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_81.6",
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-miketz-5673-04-s02-100",
-          "sefaria_ref": "Sotah 10b:9-10",
-          "display_he": "סוטה י׳ ע״ב",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-b8aaad97",
-      "angle_label_he": "קידוש השם בסתר של יוסף לעומת מלכות יהודה בפרהסיא",
-      "apparatus_tier": "makor"
-    },
-    {
       "citation_id": "cit-miketz-5673-04-10",
       "seg_index": 3,
       "source_anchor": {
@@ -1625,12 +1627,12 @@
         "audit_id": "aud-cit-miketz-5673-04-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8603,
+          "composite_score": 0.8662,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8535,
-            "relevance": 0.7679,
+            "relevance": 0.7807,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1642,10 +1644,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_39.16",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_39.16",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "quote_spans": [
         [
           275,
@@ -1682,7 +1684,7 @@
         "audit_id": "aud-cit-miketz-5673-04-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1699,10 +1701,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Isaiah_40.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Isaiah_40.5",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           0,
@@ -1743,13 +1745,13 @@
         "audit_id": "aud-cit-miketz-5673-04-14",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8877,
+          "composite_score": 0.9032,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8137,
-            "relevance": 0.9077,
-            "topic_alignment": 0.8747,
+            "lexical_fidelity": 0.8247,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1760,10 +1762,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Siddur_Sefard,_Chanukah,_Menorah_Lighting",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Siddur_Sefard,_Chanukah,_Menorah_Lighting",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Torat Emet 357",
+      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
       "quote_spans": [
         [
           63,
@@ -1802,7 +1804,7 @@
         "audit_id": "aud-cit-mem-miketz-5673-04-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8167,
+          "composite_score": 0.8164,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1819,18 +1821,18 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Sotah_36b.10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sotah_36b.10",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
       "quote_spans": [
         [
           232,
           248
         ]
       ],
-      "angle_id": "ang-35658ad0",
-      "angle_label_he": "קידוש השם בסתר של יוסף לעומת מלכות יהודה בפרהסיא",
+      "angle_id": "ang-3fddc416",
+      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
       "apparatus_tier": "remez"
     },
     {
@@ -1861,7 +1863,7 @@
         "audit_id": "aud-cit-mem-miketz-5673-04-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1878,10 +1880,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_49.10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_49.10",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           0,
@@ -1922,7 +1924,7 @@
         "audit_id": "aud-cit-mem-miketz-5673-04-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1939,10 +1941,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_37.7",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_37.7",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           112,
@@ -1981,7 +1983,7 @@
         "audit_id": "aud-cit-miketz-5673-04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1998,10 +2000,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_37.8",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_37.8",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           0,
@@ -2021,8 +2023,8 @@
           ]
         }
       ],
-      "angle_id": "ang-d6759e6b",
-      "angle_label_he": "תמיהת האחים על חלום מלכות יוסף למרות מעלתו וחכמתו",
+      "angle_id": "ang-76a93dee",
+      "angle_label_he": "ספק השבטים בחלום יוסף בין מלוכה עצמאית לממשלה כפופה למלך",
       "apparatus_tier": "makor"
     },
     {
@@ -2053,12 +2055,12 @@
         "audit_id": "aud-cit-miketz-5673-04-27",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7572,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.7171,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.5529,
-            "relevance": 0.9,
+            "relevance": 0.55,
             "topic_alignment": 0.6713,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2066,8 +2068,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -2095,8 +2099,7 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "alternative_girsa"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2105,12 +2108,12 @@
         "audit_id": "aud-cit-mem-miketz-5673-04-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8254,
+          "composite_score": 0.8299,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7275,
-            "relevance": 0.7333,
+            "relevance": 0.7743,
             "topic_alignment": 0.8075,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2122,10 +2125,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Isaiah_40.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Isaiah_40.5",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           11,
@@ -2134,6 +2137,66 @@
       ],
       "angle_id": "ang-81a58913",
       "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-qc-miketz-5673-04-s06-01",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 905,
+        "char_end": 969,
+        "exact_text": "אשכחנא בספרי קדמאי דבעיין אלין בני יעקב לשלטאה עד לא יחות למצרים"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "זוהר הקדוש, וישב י׳:ב׳",
+      "sefaria_ref": "Zohar, Vayeshev 10:2",
+      "canonical_excerpt_he": "אַשְׁכַּחְנָא בְּסִפְרֵי קַדְמָאי, דְּבָעְיָין אִלֵּין בְּנֵי יַעֲקֹב לְשַׁלְּטָאָה עֲלוֹי עַד לָא יֵחוֹת לְמִצְרַיִם. דְּאִילּוּ הוּא יֵחוֹת לְמִצְרַיִם, וְאִינוּן לָא שָׁלְטוּ בֵּיהּ בְּקַדְמִיתָא. יָכְלֵי מִצְרָאִי לְשַׁלְּטָאָה לְעָלְמִין עֲלַיְיהוּ דְּיִשְׂרָאֵל, וְאִתְקַיְימָא בֵּיהּ בְּיוֹסֵף דְּאִזְדַּבַּן לְעַבְדָא וְאִינוּן שָׁלְטוּ עֲלוֹי. וְאַף עַל גַּב דְּיוֹסֵף הֲוָה מַלְכָּא לְבָתַר, וּמִצְרָאֵי הֲווּ עָבְדִין לֵיהּ, אִשְׁתַּכָּחוּ יִשְׂרָאֵל דְּשָׁלְטוּ עַל כֻּלְּהוּ.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-qc-miketz-5673-04-s06-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6517,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.9611,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.22,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "EXPLICIT_WORK_MISMATCH"
+          ],
+          "recommended_action": "re_retrieve_with_context_constraint"
+        }
+      },
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Vayeshev_10.2",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Zohar,_Vayeshev_10.2",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_url": "https://www.sefaria.org/Zohar,_Vayeshev_10.2",
+      "quote_spans": [
+        [
+          0,
+          117
+        ]
+      ],
+      "ellipsis_tail_he": "דְּאִילּוּ הוּא יֵחוֹת לְמִצְרַיִם, וְאִינוּן לָא שָׁלְטוּ בֵּיהּ בְּקַדְמִיתָא. יָכְלֵי מִצְרָאִי לְשַׁלְּטָאָה",
       "apparatus_tier": "makor"
     },
     {
@@ -2156,8 +2219,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "התאמה מלאה פרט לכתיב מלא וקיצור התיבה אהיה",
-        "girsa_variant_kind": "alternative_girsa"
+        "girsa_variant_note_he": "התאמה מלאה פרט לכתיב מלא וקיצור התיבה אהיה"
       },
       "verification": {
         "status": "verified_exact",
@@ -2166,7 +2228,7 @@
         "audit_id": "aud-cit-miketz-5673-04-34",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2183,10 +2245,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/I_Samuel_23.17",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/I_Samuel_23.17",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           77,
@@ -2213,32 +2275,40 @@
       "canonical_excerpt_he": "מה תפסה רחל, תפסה פלך שתיקה, עמדה וראתה סבלונותיה ביד אחותה ושתקה, ובניה כולם תפסו פלך שתיקה, בנימין תפס פלך שתיקה ויוסף תפס פלך שתיקה",
       "source_text_available": true,
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
       "verification": {
         "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.92,
         "audit_id": "aud-cit-idiom-miketz-5673-04-s07-454",
         "accuracy_scores": {
-          "scorer_version": "acc-1.1",
-          "composite_score": 0.92,
-          "weakest_dimension": "surrounding_context",
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9033,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
-          "action_flags": [],
-          "recommended_action": "keep",
           "dimensions": {
-            "lexical_fidelity": 0.88,
-            "relevance": 0.93,
-            "topic_alignment": 0.92,
-            "surrounding_context": 0.87,
+            "lexical_fidelity": 0.825,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.94,
-            "chain_coherence": 0.93,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
-          }
+          },
+          "action_flags": [],
+          "recommended_action": "none"
         }
-      }
+      },
+      "quote_spans": [
+        [
+          13,
+          27
+        ]
+      ],
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
     },
     {
       "citation_id": "cit-cue-miketz-5673-04-s08-103",
@@ -2269,13 +2339,13 @@
         "audit_id": "aud-cit-cue-miketz-5673-04-s08-103",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.844,
+          "composite_score": 0.8468,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7275,
             "relevance": 0.9,
-            "topic_alignment": 0.8075,
+            "topic_alignment": 0.8527,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2286,10 +2356,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_91.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_91.1",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "quote_spans": [
         [
           61,
@@ -2326,13 +2396,13 @@
         "audit_id": "aud-cit-miketz-5673-04-38",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6323,
+          "composite_score": 0.7388,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4875,
-            "relevance": 0.4077,
-            "topic_alignment": 0.6202,
+            "lexical_fidelity": 0.6692,
+            "relevance": 0.58,
+            "topic_alignment": 0.762,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -2345,10 +2415,10 @@
           "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Rabbah_31.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Rabbah_31.2",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "OYW (segmentation according to Warsaw 1880)",
+      "source_version_url": "http://mobile.tora.ws/",
       "apparatus_tier": "makor"
     },
     {
@@ -2370,8 +2440,7 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "alternative_girsa"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2380,12 +2449,12 @@
         "audit_id": "aud-cit-mem-miketz-5673-04-s08-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8254,
+          "composite_score": 0.8299,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7275,
-            "relevance": 0.7333,
+            "relevance": 0.7743,
             "topic_alignment": 0.8075,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2397,10 +2466,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Isaiah_40.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Isaiah_40.5",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           11,
@@ -2430,7 +2499,7 @@
       "sefaria_ref": "Shem MiShmuel, Miketz 1:2",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_1.2",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "במדרש הן יהרוס ולא יבנה משהרס הקב\"ה עצתן של שבטים עוד לא נבנית, ויש להבין לשון עצתן של שבטים שמשמע שהי' בזה עצה עמוקה, ועוד מלשון עוד לא נבנית משמע שעדיין לא נבנה ומ\"מ עוד יבא יום ויבנה: ונראה דהנה בשבת אין בו מצות שמחה רק עונג וביו\"ט יש בו מצות שמחה, וי\"ל בזה הטעם משום דשבת הוא יומא דנשמתא והוא לגמרי פנימיות כמו הנשמה שהיא נעלמה בתוך הגוף, וע\"כ אין בו מצות שמחה ששמחה היא התגלות הנעלם, כמו שאנו רואין שלפעמים מביא לידי ריקוד שהוא לגמרי באברים החיצונים, ובשבת הוא רק עונג להתענג על ה', אין אומר ואין דברים רק התגברות כח השכלי עד שכל כחות הנפשי הם כמעט שובתים לבטלים, ומעין עוה\"ב שהצדיקים יושבין ועטרותיהם בראשיהם ונהנים מזיו השכינה, וממה שאמרו צדיקים יושבין נראה שאיננו כענין שמחה שגורמת תנועה מחמת התלהבות כדמיון נר דלוק שמתנועע, רק ישיבה במנוחה ורוח קר בלי התלהבות, וכלשון שאמרו יפה שעה אחת של קורת רוח בעוה\"ב, אך...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמר נוסף על פרשת מקץ פותח הרבי באותו דיוק ממש בלשון המדרש, ומבאר את ההבחנה בין שלמות הפנימיות הנסתרת לשלמות ההתגלות הגלויה.",
@@ -2445,8 +2514,8 @@
         },
         "blind_target_thesis_he": "השם משמואל פותח באותה קושיה על עצת השבטים ומתחיל ליישבה דרך פנימיות השבת."
       },
-      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_1.2",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_1.2",
       "guiding_question_he": "כיצד מתבאר הדיוק בלשון המדרש שעצת השבטים עתידה עוד להיבנות בהקבלה לשבת וליום טוב?",
       "target_maamar_id": "miketz-5671-01",
@@ -2546,7 +2615,8 @@
       "one_line_note_he": "[תולדות ומעשה רב: תשובת הרבי לזקני חסידי פשיסחא על הסתרת יוסף הצדיק.]",
       "blueprint_step_ids": [
         "p7-m1"
-      ]
+      ],
+      "source_version_url": "https://github.com/Sivan22/otzaria-library"
     }
   ],
   "theme_memberships": [],
@@ -2643,6 +2713,27 @@
       "confidence": 0.83,
       "target_step_he": "גמר עבודת האבות במלכות משיח בן דוד כהא אחרונה שבמרכבה",
       "target_summary_he": "גמר עבודת האבות במלכות משיח בן דוד כהא אחרונה שבמרכבה"
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5673-04-s06-872",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 872,
+        "char_end": 876,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 4:21",
+      "target_maamar_id": "miketz-5673-04",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.4.17-24",
+      "target_excerpt_he": "והנה חלום יוסף והנה תסיבנה אלומותיכם ותשתחוין לאלומתי ויאמרו לו אחיו המלוך תמלוך עלינו אם משול תמשול בנו, ויש לפרש כפל הלשון, דהנה השתחואה יש על שני אופנים, או למלך שאין על גביו אלא ה'",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.667,
+      "target_step_he": "ספק השבטים בחלום יוסף בין מלוכה עצמאית לממשלה כפופה למלך",
+      "target_summary_he": "ספק השבטים בחלום יוסף בין מלוכה עצמאית לממשלה כפופה למלך"
     },
     {
       "self_ref_id": "sref-knal-miketz-5673-04-s07-494",

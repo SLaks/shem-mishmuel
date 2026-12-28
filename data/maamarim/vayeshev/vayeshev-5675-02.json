@@ -803,6 +803,7 @@
           ],
           "linked_citation_ids": [
             "cit-vayeshev-5675-01-s10-01",
+            "cit-mem-vayeshev-5675-02-s04-02",
             "cit-mem-vayeshev-5675-02-s04-01"
           ]
         }
@@ -837,13 +838,13 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s07-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5813,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.6632,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4559,
-            "relevance": 0.6904,
-            "topic_alignment": 0.3006,
+            "lexical_fidelity": 0.4783,
+            "relevance": 0.7811,
+            "topic_alignment": 0.5803,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -853,14 +854,14 @@
           "action_flags": [
             "VERSE_ONLY_CONTEXT_MISMATCH"
           ],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Vayikra_Rabbah_27.10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Vayikra_Rabbah_27.10",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01635.html",
       "quote_spans": [
         [
           290,
@@ -900,13 +901,13 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s07-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5463,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.6673,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4141,
-            "relevance": 0.6741,
-            "topic_alignment": 0.1539,
+            "relevance": 0.7347,
+            "topic_alignment": 0.5274,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -914,13 +915,12 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ramban_on_Genesis_14.6.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "CC-BY",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_14.6.1",
       "apparatus_tier": "remez"
     },
@@ -950,7 +950,7 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s07-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -968,10 +968,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_37.7",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_37.7",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           67,
@@ -1009,12 +1009,12 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s07-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8787,
+          "composite_score": 0.879,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7878,
-            "relevance": 0.9424,
+            "relevance": 0.9457,
             "topic_alignment": 0.8545,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1027,10 +1027,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_84.10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.10",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "quote_spans": [
         [
           68,
@@ -1080,12 +1080,12 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s07-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1093,15 +1093,17 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_3.24",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_3.24",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           87,
@@ -1138,12 +1140,12 @@
         "audit_id": "aud-cit-iv-vayeshev-5675-02-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6496,
+          "composite_score": 0.6577,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4875,
-            "relevance": 0.445,
+            "relevance": 0.4623,
             "topic_alignment": 0.6202,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1157,10 +1159,10 @@
           "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_37.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_37.2",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5675-01-s07-06",
@@ -1170,7 +1172,7 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-13048bf3",
+      "angle_id": "ang-005b9f38",
       "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
       "apparatus_tier": "makor"
     },
@@ -1201,12 +1203,12 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s07-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7455,
+          "composite_score": 0.7461,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.9695,
-            "relevance": 0.9153,
+            "relevance": 0.9229,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1221,9 +1223,9 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Exodus_1.5.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_1.5.1",
       "quote_spans": [
         [
@@ -1231,7 +1233,7 @@
           302
         ]
       ],
-      "angle_id": "ang-7f61360f",
+      "angle_id": "ang-7c4837b0",
       "angle_label_he": "קושית הקדמת השבת למילה והמשלתה ליציבות יוסף שומר הברית",
       "expounding_sources": [
         {
@@ -1283,12 +1285,12 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s08-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1296,22 +1298,26 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Sanhedrin_44a.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sanhedrin_44a.2",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
       "quote_spans": [
         [
           68,
           93
         ]
       ],
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "angle_id": "ang-f2f5f6eb",
+      "angle_label_he": "היות הנימול בעל קיום עצמי וקניית קביעות זו מן השבת"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s08-02",
@@ -1340,7 +1346,7 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s08-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9171,
+          "composite_score": 0.917,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1358,10 +1364,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_48.8",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_48.8",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "quote_spans": [
         [
           459,
@@ -1412,7 +1418,7 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s08-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9335,
+          "composite_score": 0.9334,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1430,9 +1436,9 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Derech_Chaim_1.5",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Derech Chaim, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2005-2010",
       "source_version_url": "https://www.sefaria.org/Derech_Chaim_1.5",
       "apparatus_tier": "makor",
       "quote_spans": [
@@ -1469,13 +1475,13 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s08-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8502,
+          "composite_score": 0.8728,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.74,
-            "relevance": 0.9,
-            "topic_alignment": 0.8172,
+            "relevance": 1.0,
+            "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1491,7 +1497,7 @@
       "source_url": "https://www.sefaria.org/Zohar,_Emor",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Emor",
-      "source_version_title": "Sefaria Digital Library",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.sefaria.org/Zohar,_Emor",
       "quote_spans": [
         [
@@ -1512,7 +1518,7 @@
       "category": "liturgy",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "סידור אשכנז ו׳",
+      "display_ref_he": "סידור אשכנז, שבת, קבלת שבת, לכה דודי ו׳",
       "sefaria_ref": "Siddur Ashkenaz, Shabbat, Kabbalat Shabbat, Lekha Dodi 6",
       "sefaria_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Shabbat,_Kabbalat_Shabbat,_Lekha_Dodi_6",
       "canonical_excerpt_he": "מִקְדַּשׁ מֶֽלֶךְ עִיר מְלוּכָה. קֽוּמִי צְאִי מִתּוֹךְ הַהֲפֵכָה. רַב לָךְ שֶֽׁבֶת בְּעֵֽמֶק הַבָּכָא. וְהוּא יַחְמוֹל עָלַֽיִךְ חֶמְלָה:",
@@ -1527,7 +1533,7 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s08-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1547,9 +1553,9 @@
       "source_text_available": true,
       "source_provider": "sefaria",
       "source_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Shabbat,_Kabbalat_Shabbat,_Lekha_Dodi_6",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Shabbat,_Kabbalat_Shabbat,_Lekha_Dodi_6",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "CC-BY",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_version_title": "The Metsudah siddur, 1981",
       "source_version_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Shabbat,_Kabbalat_Shabbat,_Lekha_Dodi_6",
       "quote_spans": [
         [
@@ -1593,7 +1599,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.9343,
-            "relevance": 0.9391,
+            "relevance": 0.9397,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1606,10 +1612,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Megillah_6a.16",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Megillah_6a.16",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
       "quote_spans": [
         [
           0,
@@ -1645,7 +1651,7 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s09-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8167,
+          "composite_score": 0.8164,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1663,11 +1669,13 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Proverbs_30.12",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Proverbs_30.12",
-      "apparatus_tier": "remez"
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "apparatus_tier": "remez",
+      "angle_id": "ang-7fa97686",
+      "angle_label_he": "הצורך להקדים תשוקה קדושה משבת קודם עקירת התאווה החיצונית"
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s10-01",
@@ -1720,6 +1728,65 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-mem-vayeshev-5675-02-s04-02",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 228,
+        "char_end": 241,
+        "exact_text": "ששת ימי המעשה"
+      },
+      "category": "liturgy",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "סידור רש\"י תע״ז:א׳",
+      "sefaria_ref": "Siddur Rashi 477:1",
+      "sefaria_url": "https://www.sefaria.org/Siddur_Rashi_477.1",
+      "canonical_excerpt_he": "...חמדת הימים, כלומר נחמד הוא לישראל מכל הימים, אותו קראת זכר למעשה בראשית, אותו קראת קודש, שנאמר ויקדש אותו, (בראשית ב' ג'). והוא זכר למעשה בראשית שעשה בששת ימי המעשה, לכך קידש הקב\"ה את יום השביעי, ויש אומרים לא מצינו מקום שנקראת שבת חמדה, אלא ר' מאיר שליח ציבור ההגון היה מתקן הדבר כן, ובשביעי רצית בו וקדשתו, חמדת ימים אותו קראת זכר למעשה בראשית, לעשותו חמדה וסגולה לימים קדשתו ורצית בו וזכר למעשה בראשית קראתו, כדכתיב על כן ברך ה' וגו' (שמות כ' י\"א), ויברך, ויקדש, כי בו שבת (בראשית ב' ג'), הרי הוא זכרון שביתת בראשית, לכך אומר בכל ברכה וברכה זכר ליציאת מצרים:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayeshev-5675-02-s04-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7571,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.825,
+            "relevance": 0.55,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Siddur_Rashi_477.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Siddur_Rashi_477.1",
+      "quote_spans": [
+        [
+          153,
+          167
+        ]
+      ],
+      "apparatus_tier": "remez"
+    },
+    {
       "citation_id": "cit-mem-vayeshev-5675-02-s04-01",
       "seg_index": 4,
       "source_anchor": {
@@ -1747,7 +1814,7 @@
         "audit_id": "aud-cit-mem-vayeshev-5675-02-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1774,7 +1841,7 @@
           204
         ]
       ],
-      "angle_id": "ang-33d41f89",
+      "angle_id": "ang-2fe1ff57",
       "angle_label_he": "בניין קדושת השבת על יסוד התורה שבאדם",
       "apparatus_tier": "remez"
     }
@@ -1797,7 +1864,7 @@
       "sefaria_ref": "Sefat Emet, Exodus, Bo 1:5",
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Exodus%2C_Bo_1.5",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "במדרש אדם ובהמה כו' ובן שמונת ימים ימול. שיראה פני מטרונא תחילה כו'. דכ' תן חלק לשבעה וגם לשמונה במד' [תזריע וקהלת] לשבעה ז' ימי בראשית. לשמונה ח' ימי מילה. פי' שמילה היא בחי' שמונה למעלה מן הטבע. ויכולין לבוא לזה ע\"י בחי' שבת להביא קדושת ש\"ק גם בימי המעשה. וזה חלק לשבעה כי שבת מעין עוה\"ב. ובכללותן יכולין לבוא לבחי' שמיני ג\"כ:",
       "relationship_type": "complementary_angle",
       "footnote_he": "השפת אמת מפרש את משל ראיית פני המטרונא בכך שהשבת היא בחינת שבעה ימים מעין עולם הבא, ורק על ידי הכללת קדושתה אפשר להעפיל אל מדרגת השמונה של ברית מילה שלמעלה מן הטבע. דבריו מאירים מזווית נוספת את יסוד השם משמואל, המבאר כי יציבות הברית הנצחית ועקירת התאווה שבמילת הלב מחייבות להקדים תחילה את עונג הקדושה והקביעות של יום השבת.",
@@ -1812,8 +1879,8 @@
         },
         "blind_target_thesis_he": "מילה לשמונה כבחינה שמעל הטבע המושגת על ידי קדושת שבת בתוך שבעת ימי בראשית"
       },
-      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Exodus,_Bo_1.5",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Exodus,_Bo_1.5",
       "one_line_note_he": "השפת אמת מפרש את משל ראיית פני המטרונא בכך שהשבת היא בחינת שבעה ימים מעין עולם הבא, ורק על ידי הכללת קדושתה אפשר להעפיל ",
       "scope": "segment",
@@ -1839,7 +1906,7 @@
       "sefaria_ref": "Turei Zahav on Shulchan Arukh, Yoreh De'ah 265:13",
       "sefaria_url": "https://www.sefaria.org/Turei_Zahav_on_Shulchan_Arukh%2C_Yoreh_De%27ah_265.13",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "בליל שבת כו'. הטעם שס בת\"ה דאז הכל מצויים בבתיהם ואז ישוע הבן בגמ' לפר\"ח וראיתי סמך אחד לזה ממדרש רבות פרשת אמור פרשה כ\"ז ר' לוי אמר משל למלך שגזר ואמר כל אכסנאין שיש כאן לא יראו פני עד שיראו פני המטרונא תחילה כך אמר הקב\"ה לא תביאו לפני קרבן עד שתעבור עליו שבת שאין ז' ימים בלא שבת ואין מילה בלא שבת עכ\"ל. ובדרישה הביא מתשובת מהר\"ר מנחם מה שנוהגים בשבת לבקר אצל התינוק הנולד שהוא אבל על תורתו ששכח כדאיתא פ' המפלת עכ\"ל:",
       "relationship_type": "halachic_bridge",
       "footnote_he": "הט\"ז ביורה דעה מסמיך יחדיו את מדרש המטרונא המנמק את הקדמת השבת למילה ואת דברי הדרישה על ביקור התינוק בליל שבת בהיותו אבל על תורתו ששכח. הסמכה הלכתית ומנהגית זו משמשת כחוליה המקשרת את שתי הסוגיות במאמר השם משמואל להבנת טעם תנחומי התינוק מעונג השבת.",
@@ -1854,8 +1921,8 @@
         },
         "blind_target_thesis_he": "הטעמים למנהג השלום זכר בליל שבת מתרומת הדשן ומדרש אמור שאין שבעה ימים בלא שבת וציטוט הדרישה מתשובת מהרר מנחם שהתינוק אבל על תורתו."
       },
-      "source_license_url": "https://www.sefaria.org/Turei_Zahav_on_Shulchan_Arukh,_Yoreh_De'ah_265.13",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Ashlei Ravrevei: Shulchan Aruch Yoreh Deah, Lemberg, 1888",
       "source_version_url": "https://www.sefaria.org/Turei_Zahav_on_Shulchan_Arukh,_Yoreh_De'ah_265.13",
       "one_line_note_he": "קישור הט\"ז בהלכות מילה בין מדרש ראיית פני המטרונא בשבת לבין דברי הדרישה על ניחום התינוק בליל שבת.",
       "scope": "segment",

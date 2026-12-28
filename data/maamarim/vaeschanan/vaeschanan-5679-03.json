@@ -576,6 +576,16 @@
             "raw_pos": 48,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 116,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 152,
+            "replace_len": 0,
+            "text": "“"
           }
         ]
       },
@@ -639,8 +649,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט מדויק של תחילת הפסוק בהבדל כתיב מלא וקיצור בלבד",
-        "girsa_variant_kind": "alternative_girsa"
+        "girsa_variant_note_he": "ציטוט מדויק של תחילת הפסוק בהבדל כתיב מלא וקיצור בלבד"
       },
       "verification": {
         "status": "verified_exact",
@@ -649,12 +658,12 @@
         "audit_id": "aud-cit-vaeschanan-5679-03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8183,
+          "composite_score": 0.8164,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6738,
-            "relevance": 0.9089,
+            "relevance": 0.8927,
             "topic_alignment": 0.7656,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -666,10 +675,10 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Isaiah_40.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Isaiah_40.2",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-2a32e30c",
       "angle_label_he": "ביאור מתנחמת בכפלים בפתיחת היכל האהבה והפיכת זדונות",
       "apparatus_tier": "makor",
@@ -709,7 +718,7 @@
         "audit_id": "aud-cit-mem-vaeschanan-5679-03-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -726,10 +735,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Deuteronomy_33.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Deuteronomy_33.5",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-940e6cca",
       "angle_label_he": "ביאור חורבן שני הבתים מחמת פירוד הנשיאים והעם במשל הספינות",
       "expounding_sources": [
@@ -794,7 +803,7 @@
         "audit_id": "aud-cit-mem-vaeschanan-5679-03-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -811,10 +820,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Deuteronomy_33.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Deuteronomy_33.5",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-940e6cca",
       "angle_label_he": "ביאור חורבן שני הבתים מחמת פירוד הנשיאים והעם במשל הספינות",
       "apparatus_tier": "makor",
@@ -855,7 +864,7 @@
         "audit_id": "aud-cit-vaeschanan-5679-03-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9342,
+          "composite_score": 0.934,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -878,10 +887,10 @@
           381
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Sifrei_Devarim_346.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sifrei_Devarim_346.2",
+      "source_license": "CC0",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/",
       "apparatus_tier": "makor",
       "ellipsis_tail_he": "פֵּרְשׁוּ סְפִינוֹת – אֵין פַּלְטְרִין קַיָּמִים"
     },
@@ -905,8 +914,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "כתיב מלא בתיבת שולח וקיצור השם בגרש בלבד",
-        "girsa_variant_kind": "alternative_girsa"
+        "girsa_variant_note_he": "כתיב מלא בתיבת שולח וקיצור השם בגרש בלבד"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -915,7 +923,7 @@
         "audit_id": "aud-cit-vaeschanan-5679-03-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8828,
+          "composite_score": 0.8827,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -938,10 +946,10 @@
           58
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Malachi_3.23",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Malachi_3.23",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-0f5a4047",
       "expounding_sources": [
         {
@@ -987,7 +995,7 @@
         "audit_id": "aud-cit-mem-vaeschanan-5679-03-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1004,10 +1012,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Malachi_3.24",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Malachi_3.24",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-77b7265e",
       "angle_label_he": "התחלת הגאולה באחדות הלבבות ופתיחת היכל אהבה למעלה מן הטעם",
       "expounding_sources": [
@@ -1068,7 +1076,7 @@
         "audit_id": "aud-cit-vaeschanan-5679-03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1091,10 +1099,10 @@
           46
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ezekiel_37.22",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ezekiel_37.22",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-54135e1a",
       "angle_label_he": "התחלת הגאולה באחדות הלבבות ופתיחת היכל אהבה למעלה מן הטעם",
       "expounding_sources": [
@@ -1150,12 +1158,12 @@
         "audit_id": "aud-cit-vaeschanan-5679-03-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7788,
+          "composite_score": 0.7755,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6075,
-            "relevance": 0.8503,
+            "relevance": 0.8215,
             "topic_alignment": 0.7139,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1173,11 +1181,24 @@
           55
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Isaiah_40.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Isaiah_40.2",
-      "apparatus_tier": "makor"
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "apparatus_tier": "makor",
+      "extra_anchors": [
+        {
+          "char_start": 116,
+          "char_end": 152,
+          "exact_text": "וקראו אלי' הוא התאספות, כי מלאה צבאה",
+          "quote_spans": [
+            [
+              36,
+              81
+            ]
+          ]
+        }
+      ]
     }
   ],
   "parallels": [
@@ -1198,7 +1219,7 @@
       "sefaria_ref": "Sefat Emet, Numbers, Korach 9:4",
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Numbers%2C_Korach_9.4",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "ובגמ' ובמד' בקהלם אל תחד כבודי בעדת קרח פי' דכתיב ויקהלו על משה ועל אהרן. אבל לא הי' כניסי' לשם שמים ולא נתקיים כי כח האסיפה לבוא לאחדות ולעורר השורש של יעקב אבינו כחן של בנ\"י. וזהו סופה להתקיים פי' לעורר הסוף והתכלית אחדות הגמור. אבל בקהלם אל תחד ולא באו להאחדות. וזהו שאמרו כל העדה כו' קדושים כו'. אמת הי' שבכח התאספות בנ\"י מעוררין הקדושה והאחדות והשראת השכינה כמ\"ש ויהי בישורון מלך בהתאסף. אבל צריכין סיוע שיוכלו להתאסף ולהתאחד. וזה הי' בכח מרע\"ה ועבודת הכה\"ג. לכן כשרצו להתאסף חוץ מכחם לא הועילו כלום:",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "השפת אמת מבאר שכוח התאספות ישראל נועד לעורר אחדות גמורה והשראת השכינה, אך ללא סיוע הצדיקים ולשם שמים הופכת ההתקהלות לפירוד שאין לו קיום.",
@@ -1213,8 +1234,8 @@
         },
         "blind_target_thesis_he": "השפת אמת מבאר שכח האסיפה מעורר אחדות והשראת השכינה כמרומז בפסוק בהתאסף ודורש סיוע מהמנהיגים."
       },
-      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Numbers,_Korach_9.4",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Numbers,_Korach_9.4",
       "shared_anchors": [
         "Deuteronomy 33:5"
@@ -1240,7 +1261,7 @@
         "stream_label_he": "חסידות קלאסית וחב\"ד",
         "reliability": "primary"
       },
-      "display_ref_he": "משך חכמה, הפטרת שבת הגדול ג׳",
+      "display_ref_he": "משך חכמה ג׳",
       "sefaria_ref": "Meshekh Chokhmah, Haftarat Shabbat Hagadol 3",
       "sefaria_url": "https://www.sefaria.org/Meshekh_Chokhmah%2C_Haftarat_Shabbat_Hagadol_3",
       "source_provider": "sefaria",
@@ -1291,7 +1312,7 @@
       "sefaria_ref": "Mishneh Torah, Kings and Wars 12:2",
       "sefaria_url": "https://www.sefaria.org/Mishneh_Torah%2C_Kings_and_Wars_12.2",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "אָמְרוּ חֲכָמִים אֵין בֵּין הָעוֹלָם הַזֶּה לִימוֹת הַמָּשִׁיחַ אֶלָּא שִׁעְבּוּד מַלְכֻיּוֹת בִּלְבַד. יֵרָאֶה מִפְּשׁוּטָן שֶׁל דִּבְרֵי הַנְּבִיאִים. שֶׁבִּתְחִלַּת יְמוֹת הַמָּשִׁיחַ תִּהְיֶה מִלְחֶמֶת גּוֹג וּמָגוֹג. וְשֶׁקֹּדֶם מִלְחֶמֶת גּוֹג וּמָגוֹג יַעֲמֹד נָבִיא לְיַשֵּׁר יִשְׂרָאֵל וּלְהָכִין לִבָּם. שֶׁנֶּאֱמַר (מלאכי ג, כג) \"הִנֵּה אָנֹכִי שׁלֵחַ לָכֶם אֵת אֵלִיָּה\" וְגוֹ'. וְאֵינוֹ בָּא לֹא לְטַמֵּא הַטָּהוֹר. וְלֹא לְטַהֵר הַטָּמֵא. וְלֹא לִפְסל אֲנָשִׁים שֶׁהֵם בְּחֶזְקַת כַּשְׁרוּת. וְלֹא לְהַכְשִׁיר מִי שֶׁהֻחְזְקוּ פְּסוּלִין. אֶלָּא לָשׂוּם שָׁלוֹם בָּעוֹלָם. שֶׁנֶּאֱמַר (מלאכי ג, כד) \"וְהֵשִׁיב לֵב אָבוֹת עַל בָּנִים\". וְיֵשׁ מִן הַחֲכָמִים שֶׁאוֹמְרִים שֶׁקֹּדֶם בִּיאַת הַמָּשִׁיחַ יָבוֹא אֵלִיָּהוּ....",
       "relationship_type": "halachic_bridge",
       "footnote_he": "הרמב״ם בהלכות מלכים מבסס הלכתית את הפסוק במלאכי כשליחות של שלום והכנת הלבבות בתחילת ימות המשיח.",
@@ -1306,9 +1327,9 @@
         },
         "blind_target_thesis_he": "הרמבם קובע שבתחילת ימות המשיח יבוא אליהו להכין לב ישראל ולשים שלום בעולם."
       },
-      "source_license_url": "https://www.sefaria.org/Mishneh_Torah,_Kings_and_Wars_12.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Mishneh_Torah,_Kings_and_Wars_12.2",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Torat Emet 363",
+      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
       "shared_anchors": [
         "Malachi 3:23",
         "Malachi 3:24"
@@ -1387,7 +1408,7 @@
       "sefaria_ref": "Toldot Yaakov Yosef, Bo 127",
       "sefaria_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef%2C_Bo_127",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "CC-BY-NC",
       "target_excerpt_he": "ובזה יבואר ש\"ס הנ\"ל בדרך אחר, על מה אבדה הארץ וכו' על עזבם את תורתי אשר נתתי לפניהם, ר\"ל שעזבו מדריגות ומעלת אנשי התורה שהם לפניהם, רק אחזו מדריגת אנשים שהם לאחוריהם, ובזה כל איש הישר בעיניו יעשה, באמרו שעל כל פנים הוא טוב יותר ממי שהולך אחריו, וזה גרם החורבן, ועדיין מכה זו מהלכת בינינו, ולכך לא נבנה בית המקדש עד שיסיר המכשילה הזאת, וישלח אליהו הנביא והשיב לב אבות וכו' (מלאכי ג, כג-כד), וכאשר נבאר לבסוף.",
       "relationship_type": "complementary_angle",
       "footnote_he": "התולדות יעקב יוסף מקשר בין ההשוואה הפסולה שגרמה לחורבן לבין התיקון העתידי בידי אליהו הנביא.",
@@ -1402,8 +1423,8 @@
         },
         "blind_target_thesis_he": "התולדות יעקב יוסף קושר את החורבן לעזיבת מדריגת גדולי התורה עד שיבוא אליהו הנביא."
       },
-      "source_license_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Bo_127",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Eichen edition. Jerusalem, 2011",
       "source_version_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Bo_127",
       "shared_anchors": [
         "Malachi 3:23",
@@ -1448,7 +1469,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "דברו על לב ירושלים וקראו",
       "title_he": "קושיית השלמת המצוות ופתרונה באחדות ישראל לעומת פירוד הלבבות",
-      "synthesis_he": "דברים ל״ג:ה׳: ביאור חורבן שני הבתים מחמת פירוד הנשיאים והעם במשל הספינות · מדרש תנאים על דברים ל״ג:ה׳:ג׳: מדרש תנאים מבאר שיחד שבטי ישראל מלמד שעליהם להיות מאוחדים כאגודה אחת להשראת השכינה · שערי תשובה ג׳:קס״ח: התאספות ראשי העם וקהילות הקודש לעבודת השם כעם אחד מגלה מלכות שמים ומקדשת את השם · משך חכמה, הפטרת שבת הגדול ג׳: המשך חכמה מבאר שמנחה אינה באה בשותפין אלא בציבור, ולכן רק כשיתאחדו ישראל לגוי אחד ביחזקאל תערב",
+      "synthesis_he": "דברים ל״ג:ה׳: ביאור חורבן שני הבתים מחמת פירוד הנשיאים והעם במשל הספינות · מדרש תנאים על דברים ל״ג:ה׳:ג׳: מדרש תנאים מבאר שיחד שבטי ישראל מלמד שעליהם להיות מאוחדים כאגודה אחת להשראת השכינה · שערי תשובה ג׳:קס״ח: התאספות ראשי העם וקהילות הקודש לעבודת השם כעם אחד מגלה מלכות שמים ומקדשת את השם · משך חכמה ג׳: המשך חכמה מבאר שמנחה אינה באה בשותפין אלא בציבור, ולכן רק כשיתאחדו ישראל לגוי אחד ביחזקאל תערב",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",
@@ -1480,7 +1501,7 @@
         {
           "stratum": "beshtian_chabad_general",
           "rhetorical_stance": "halachic_aggadic_bridge",
-          "display_ref_he": "משך חכמה, הפטרת שבת הגדול ג׳",
+          "display_ref_he": "משך חכמה ג׳",
           "sefaria_ref": "Meshekh Chokhmah, Haftarat Shabbat Hagadol 3",
           "source_url": "https://www.sefaria.org/Meshekh_Chokhmah%2C_Haftarat_Shabbat_Hagadol_3",
           "excerpt_he": "או יאמר, שמנחה אינה באה בשותפין רק בצבור, ולכך בזמן שהיו ישראל נחלקין לשתי ממלכות לא ערבה מנחת יהודה וירושלים, שהיו מקריבין בבמות והוי יהודה כשותפין, אולם",

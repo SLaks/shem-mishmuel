@@ -440,12 +440,12 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s15-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8664,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "composite_score": 0.7462,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.75,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.825,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -453,15 +453,17 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_39.8",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_39.8",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "extra_anchors": [
         {
           "char_start": 75,
@@ -481,8 +483,8 @@
           46
         ]
       ],
-      "angle_id": "ang-f6dc11eb",
-      "angle_label_he": "שילוב המיאון העצמי של יוסף עם המתקת האהבה באהבת הקדושה",
+      "angle_id": "ang-96abf5c4",
+      "angle_label_he": "יוסף מיאן בעצם נפשו בלי טענה והוריש כוח זה לישראל",
       "apparatus_tier": "makor"
     },
     {
@@ -511,12 +513,12 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s15-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -524,22 +526,26 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Deuteronomy_16.19",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Deuteronomy_16.19",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           74,
           94
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-5314ae1f",
+      "angle_label_he": "יוסף מיאן בעצם נפשו בלי טענה והוריש כוח זה לישראל"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s15-05",
@@ -568,13 +574,13 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s15-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5137,
+          "composite_score": 0.5122,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4333,
-            "relevance": 0.4978,
-            "topic_alignment": 0.1182,
+            "relevance": 0.4843,
+            "topic_alignment": 0.1189,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -586,11 +592,13 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_38.14",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_38.14",
-      "apparatus_tier": "remez"
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "apparatus_tier": "remez",
+      "angle_id": "ang-d30108cf",
+      "angle_label_he": "יוסף מיאן בעצם נפשו בלי טענה והוריש כוח זה לישראל"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s15-06",
@@ -619,13 +627,13 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s15-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5932,
+          "composite_score": 0.5941,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.325,
-            "relevance": 0.4177,
-            "topic_alignment": 0.5443,
+            "relevance": 0.4203,
+            "topic_alignment": 0.5534,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -637,17 +645,19 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Psalms_80.2.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Psalms_80.2.2",
+      "source_license": "CC0",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/",
       "quote_spans": [
         [
           14,
           35
         ]
       ],
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "angle_id": "ang-7357f42f",
+      "angle_label_he": "יוסף מיאן בעצם נפשו בלי טענה והוריש כוח זה לישראל"
     },
     {
       "citation_id": "cit-mem-vayeshev-5672-06-s01-01",
@@ -677,12 +687,12 @@
         "audit_id": "aud-cit-mem-vayeshev-5672-06-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7301,
+          "composite_score": 0.7481,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.5605,
+            "relevance": 0.5994,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -694,9 +704,9 @@
           "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Shabbat_23a.2.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Vilna Edition",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Shabbat_23a.2.1",
       "quote_spans": [
         [
@@ -704,7 +714,9 @@
           67
         ]
       ],
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "angle_id": "ang-8a00e937",
+      "angle_label_he": "ביאור מידת יוון כחושך הכולל שלוש קליפות ושלוש עבירות"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s15-08",
@@ -723,8 +735,7 @@
       "canonical_excerpt_he": "וְ֠הִנֵּ֠ה אֲנַ֜חְנוּ מְאַלְּמִ֤ים אֲלֻמִּים֙ בְּת֣וֹךְ הַשָּׂדֶ֔ה וְהִנֵּ֛ה קָ֥מָה אֲלֻמָּתִ֖י וְגַם־נִצָּ֑בָה וְהִנֵּ֤ה תְסֻבֶּ֙ינָה֙ אֲלֻמֹּ֣תֵיכֶ֔ם וַתִּֽשְׁתַּחֲוֶ֖יןָ לַאֲלֻמָּתִֽי׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "alternative_girsa"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
         "status": "verified_exact",
@@ -733,7 +744,7 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s15-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9284,
+          "composite_score": 0.9283,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -751,10 +762,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_37.7",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_37.7",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           77,
@@ -784,7 +795,7 @@
       "sefaria_ref": "Agra DeKala, Chukat 50",
       "sefaria_url": "https://www.sefaria.org/Agra_DeKala,_Chukat_50",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "...ב' במסורה. דין. וביוסף וימאן ויאמר אל אשת אדוניו הן אדני כו' (בראשית לט ח). וכתבנו שם פירש וימאן ויאמר, הוא על דרך מה שאמר שלמה (משלי א י) בני אם יפתוך חטאים אל תאבה אם יאמרו וכו', ופירש בו הרב אלשיך אשר קודם הטענה שתטעון נגד החטאים, על כל פנים אל תאבה מבלי טעם, כי אם תתחיל המיאון שלך בנתינת הטעם, יבואו להתווכח עמך ולסתור טענותיך, ופן תפול במכמרתם. על כן עשה זאת איפה בני והנצל, שיהיה לך להקדמה שאינך רוצה לעשות זאת בשום אופן ומבלי נתינת טעם. וז\"ש ביוסף וימא\"ן מבלי טעם, זאת ההקדמה, ואחר כך ויאמר אל אשת וכו', על כן יש פסיק מפסיק בין וימאן לויאמר, שהוימאן הוא מבלי נתינת טעם. והנה נמסר במסרה גם בכאן וימא\"ן גם כן במפסיק, שהמיאון היה בלי נתינת טעם, דבשלמא סיחון היה מתיירא פן בעברם דרך עליו, יקחו ארצו מידו כי לא נצטוו עליו....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "השם משמואל מפרש שהשלשלת והפסיק בתיבת וימאן מורים שיוסף סירב מעצם נפשו בפשיטות בלא נימוקים שכליים, ורק אחר כך הציע טענות כדי להרגיעה. באותה מגמה מפרש האגרא דכלה בשם הרב אלשיך על פסוק זה שעל האדם להקדים סירוב מוחלט בלא נתינת טעם, כי המתווכח עם היצר בטענות שכל נלכד בסתירותיו, ולכן הקדים יוסף וימאן בלא טעם ורק לבסוף ויאמר.",
@@ -799,8 +810,8 @@
         },
         "blind_target_thesis_he": "יוסף הקדים מיאון מוחלט בלא נתינת טעם קודם שדיבר אל אשת אדוניו על דרך אל תאבה במשלי פן יסתרו טענותיו ויפול במכמרת החוטאים"
       },
-      "source_license_url": "https://www.sefaria.org/Agra_DeKala,_Chukat_50",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Agra DeKala, Brooklyn, N.Y., 1993",
       "source_version_url": "https://www.sefaria.org/Agra_DeKala,_Chukat_50",
       "guiding_question_he": "כיצד פוגשת הבחנת האגרא דכלה בשם האלשיך בין מיאון בלא טעם לבין מתן טעם את ביאור הטעמים של השם משמואל בתיבת וימאן?",
       "scope": "segment",

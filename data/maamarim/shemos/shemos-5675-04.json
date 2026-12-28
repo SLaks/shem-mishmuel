@@ -1,0 +1,1976 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "shemos-5675-04",
+  "volume_id": "shemos",
+  "section_id": "shemos",
+  "sequence_in_year": 4,
+  "year": {
+    "hebrew": "תרע\"ה",
+    "numeric": 5675,
+    "historical_era": "wwi_refugee_lodz",
+    "era_label_he": "שנות המלחמה והגלות ללודז׳ (תרע\"ה–תרע\"ח)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_shemos",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תרע\"ה"
+  },
+  "title": {
+    "header_he": "הפרת ברית המילה וביאור המשך גזירות מצרים מתוך ברכת הריבוי",
+    "subtitle_he": "מן הגבול שמונע התגשמות אל ניצחון הריבוי על פי מידה כנגד מידה",
+    "dibur_hamatchil_he": "במדרש רבנן פתחין פתחא להאי קרא בה' בגדו כי בנים"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Shemot 6:14-17",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot.6.14-17",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Shemot 6",
+    "maamar_index_in_chapter": 4,
+    "chapter_maamar_count": 8
+  },
+  "mavo": {
+    "summary_he": "המאמר מיישב מדוע נמשכו גזירות מצרים דווקא אחרי ברכת הריבוי ומבאר את תפקיד מצות המילה כשמירה על גבול הקדושה.",
+    "opening_anchor": {
+      "display_ref_he": "שמות רבה א׳:ח׳",
+      "sefaria_ref": "Shemot Rabbah 1:8",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_1.8",
+      "focus_quote_he": "כמצרים מכאן אתה למד שמשה מלן ביציאתן ממצרים וכיון שעשו כן הפך"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "איך יתכן שימשכו גזירות רעות מברכת ה׳ שמרבה את ישראל, והלא כתיב ולא יוסיף עצב עמה?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          3
+        ]
+      },
+      {
+        "kushya_id": "k2",
+        "label_he": "קושיא ב׳",
+        "question_he": "מה הרבותא בדברי רש״י שרוח הקודש מבשרת לישראל את הריבוי כנגד עצת בשר ודם?",
+        "raised_in_seg": 4,
+        "resolved_in_segs": [
+          4
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "מצות המילה שמה גבול לכוחות האדם כמו שם שדי בעולם לבל יתפשט כוח החיים לצד הטומאה, ורק פריצת הגדר מאפשרת לכוחות החיצונים להזיק.",
+      "intellectual_roots": [
+        "תורת אבני נזר",
+        "מדרש שמות רבה"
+      ]
+    },
+    "avodah_takeaway_he": "לשמור על גדרי הקדושה והטהרה המגבילים את ההתפשטות החומרית כדי שברכות שמים יפעלו רק לטובה."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Shemot 6:14",
+      "discourse_role": "kushya",
+      "resolves_kushya_ids": [],
+      "source_raw": "במדרש רבנן פתחין פתחא להאי קרא בה' בגדו כי בנים זרים ילדו עתה יאכלם חודש את חלקיהם ללמדך כשמת יוסף הפרו ברית מילה אמרו נהי' כמצרים מכאן אתה למד שמשה מלן ביציאתן ממצרים וכיון שעשו כן הפך הקב\"ה האהבה שהיו המצרים אוהבין אותן לשנאה שנאמר הפך לבם לשנוא עמו להתנכל בעבדיו לקיים מה שנאמר עתה יאכלם חודש את חלקיהם מלך חדש שעמד וחידש עליהן גזירותיו, נראה דהי' קשה לבעל המדרש היות משמע דמשום שנתרבו ישראל כ\"כ שלא כדרך הטבע נמשך שגזרו עליהם גזירות כמ\"ש הבה נתחכמה לו פן ירבה וגם מחמת סמיכות הפרשיות נראה כן, והרי כתיב ברכת ה' היא תעשיר ולא יוסיף עצב עמה, ואיך יתכן שימשך מברכת ה' גזירות רעות:",
+      "source_nikud": "בַּמִּדְרָשׁ רַבָּנָן פָּתְחִין פִּתְחָא לְהַאי קְרָא בה' בָּגָדוּ כִּי בָנִים זָרִים יָלָדוּ עַתָּה יֹאכְלֵם חוֹדֶשׁ אֶת חֶלְקֵיהֶם לְלַמֶּדְךָ כְּשֶׁמֵּת יוֹסֵף הֵפֵרוּ בְּרִית מִילָה אָמְרוּ נִהְיֶ' כַּמִּצְרִים מִכָּאן אַתָּה לָמֵד שֶׁמשֶׁה מָלָן בִּיצִיאָתָן מִמִּצְרַיִם וְכֵיוָן שֶׁעָשׂוּ כֵן הָפַךְ הקב\"ה הָאַהֲבָה שֶׁהָיוּ הַמִּצְרִיִם אוֹהֲבִין אוֹתָן לְשִׂנְאָה שֶׁנֶּאֱמַר הָפַךְ לִבָּם לִשְׂנוֹא עַמּוֹ לְהִתְנַכֵּל בַּעֲבָדָיו לְקַיֵּים מַה שֶׁנֶּאֱמַר עַתָּה יֹאכְלֵם חוֹדֶשׁ אֶת חֶלְקֵיהֶם מֶלֶךְ חָדָשׁ שֶׁעָמַד וְחִידֵּשׁ עֲלֵיהֶן גְּזֵירוֹתָיו, נִרְאֶה דְּהָיָ' קָשֶׁה לְבַעַל הַמִּדְרָשׁ הֱיוֹת מַשְׁמַע דְּמִשּׁוּם שֶׁנִּתְרַבּוּ יִשְׂרָאֵל כ\"כ שֶׁלֹּא כְּדֶרֶךְ הַטֶּבַע נִמְשַׁךְ שֶׁגָּזְרוּ עֲלֵיהֶם גְּזֵירוֹת כמ\"ש הָבָה נִתְחַכְּמָה לוֹ פֶּן יִרְבֶּה וְגַם מֵחֲמַת סְמִיכוּת הַפָּרָשִׁיּוֹת נִרְאֶה כֵּן, וַהֲרֵי כְּתִיב בִּרְכַּת ה' הִיא תַעֲשִׁיר וְלֹא יוֹסִיף עֶצֶב עִמָּהּ, וְאֵיךְ יִתָּכֵן שֶׁיִּמָּשֵׁךְ מִבִּרְכַּת ה' גְּזֵירוֹת רָעוֹת:",
+      "rashei_tevos": [
+        {
+          "char_start": 186,
+          "char_end": 191,
+          "abbr": "הקב\"ה",
+          "expanded_he": "הקדוש ברוך הוא"
+        },
+        {
+          "char_start": 395,
+          "char_end": 398,
+          "abbr": "כ\"כ",
+          "expanded_he": "כל כך"
+        },
+        {
+          "char_start": 437,
+          "char_end": 441,
+          "abbr": "כמ\"ש",
+          "expanded_he": "כמו שכתוב"
+        }
+      ],
+      "step_he": "פתיחה במדרש הפרת המילה וקושיית גזירות מתוך ברכת ה׳",
+      "glosses_he": [
+        {
+          "char_start": 11,
+          "char_end": 30,
+          "phrase_he": "פתחין פתחא להאי קרא",
+          "gloss_he": "פותחים דרשה וביאור על הפסוק הזה"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 35,
+            "replace_len": 0,
+            "text": "’"
+          },
+          {
+            "raw_pos": 82,
+            "replace_len": 0,
+            "text": "‘"
+          },
+          {
+            "raw_pos": 234,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 265,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 306,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 339,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 442,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 463,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 507,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 542,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א",
+          "stage": "kushya",
+          "summary_he": "פתיחה במדרש הפרת המילה וקושיית גזירות מתוך ברכת ה׳",
+          "boundary_hash": "600fe44ca0c3",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              112
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.1162,
+            "kushya": 0.8268,
+            "mashal": 0.0199,
+            "yesod": 0.0163,
+            "tirutz": 0.0134,
+            "avodah": 0.0073
+          },
+          "linked_citation_ids": [
+            "cit-shemos-5675-04-03",
+            "cit-shemos-5675-04-01",
+            "cit-shemos-5675-04-05",
+            "cit-vc-shemos-5675-04-s01-01",
+            "cit-shemos-5675-04-06"
+          ]
+        }
+      ]
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Shemot 6:15",
+      "discourse_role": "yesod",
+      "resolves_kushya_ids": [],
+      "source_raw": "וע\"ז פתחי רבנן פיתחא להאי קרא בה' בגדו וגו' ללמדך כשמת יוסף הפרו ברית מילה וכו', דהנה בפ' המילה כתיב אני א' ש' ופרשו ז\"ל אני הוא שאמרתי לעולמי ולשמים די ולארץ די שאלמלא שאמרתי להם די עד עכשיו הי' נמתחין והולכין, ונראה לפרש שייכות שם זה למצות מילה עפ\"י מה שהגיד כ\"ק אבי אדמו\"ר זצללה\"ה שבמה שהי' שמים וארץ נמתחין והיו מתרחקין מן השורש היו נגשמים, והיו מתגשמים ביותר ע\"כ אמר להם די. עכת\"ד, והיינו דאם היו מתגשמים ומתפשטים ביותר הי' לצד הרע אחיזה ביותר עד לאין מרפא, וזה עצמו הוא טעם מצות מילה שבהיות הערלה דבוקה בהאדם יש לצד הרע אחיזה באדם והיו כחות האדם מתגשמין ומתפשטין לצד הרע ע\"ז באה המצוה לסלק את חלק הנחש שהיא הערלה לבל יתגשמו ויתפשטו כחות האדם יותר מדי, ומצות מילה היא שמירה לבל יתפשט לגבול החיצונים, א\"כ הוא ענין אחד עם מה שאמר להעולם די:",
+      "source_nikud": "וע\"ז פִּתְחֵי רַבָּנָן פִּיתְחָא לְהַאי קְרָא בה' בָּגָדוּ וגו' לְלַמֶּדְךָ כְּשֶׁמֵּת יוֹסֵף הֵפֵרוּ בְּרִית מִילָה וכו', דְּהִנֵּה בפ' הַמִּילָה כְּתִיב אֲנִי א' ש' וּפֵרְשׁוּ ז\"ל אֲנִי הוּא שֶׁאָמַרְתִּי לְעוֹלָמִי וְלַשָּׁמַיִם דַּי וְלָאָרֶץ דַּי שֶׁאִלְמָלֵא שֶׁאָמַרְתִּי לָהֶם דַּי עַד עַכְשָׁיו הָיָ' נִמְתָּחִין וְהוֹלְכִין, וְנִרְאֶה לְפָרֵשׁ שַׁיָּיכוּת שֵׁם זֶה לְמִצְוַת מִילָה עפ\"י מַה שֶׁהִגִּיד כ\"ק אָבִי אדמו\"ר זצללה\"ה שֶׁבְּמַה שֶׁהָיָ' שָׁמַיִם וָאָרֶץ נִמְתָּחִין וְהָיוּ מִתְרַחֲקִין מִן הַשּׁוֹרֶשׁ הָיוּ נִגְשָׁמִים, וְהָיוּ מִתְגַּשְּׁמִים בְּיוֹתֵר ע\"כ אָמַר לָהֶם דַּי. עכת\"ד, וְהַיְינוּ דְּאִם הָיוּ מִתְגַּשְּׁמִים וּמִתְפַּשְּׁטִים בְּיוֹתֵר הָיָ' לְצַד הָרַע אֲחִיזָה בְּיוֹתֵר עַד לְאֵין מַרְפֵּא, וְזֶה עַצְמוֹ הוּא טַעַם מִצְוַת מִילָה שֶׁבִּהְיוֹת הָעׇרְלָה דְּבוּקָה בְּהָאָדָם יֵשׁ לְצַד הָרַע אֲחִיזָה בָּאָדָם וְהָיוּ כֹּחוֹת הָאָדָם מִתְגַּשְּׁמִין וּמִתְפַּשְּׁטִין לְצַד הָרַע ע\"ז בָּאָה הַמִּצְוָה לְסַלֵּק אֶת חֵלֶק הַנָּחָשׁ שֶׁהִיא הָעׇרְלָה לְבַל יִתְגַּשְּׁמוּ וְיִתְפַּשְּׁטוּ כֹּחוֹת הָאָדָם יוֹתֵר מִדַּי, וּמִצְוַת מִילָה הִיא שְׁמִירָה לְבַל יִתְפַּשֵּׁט לִגְבוּל הַחִיצוֹנִים, א\"כ הוּא עִנְיָן אֶחָד עִם מַה שֶׁאָמַר לְהָעוֹלָם דַּי:",
+      "rashei_tevos": [
+        {
+          "char_start": 0,
+          "char_end": 4,
+          "abbr": "וע\"ז",
+          "expanded_he": "ועל זה"
+        },
+        {
+          "char_start": 39,
+          "char_end": 43,
+          "abbr": "וגו'",
+          "expanded_he": "וגומר"
+        },
+        {
+          "char_start": 75,
+          "char_end": 79,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        },
+        {
+          "char_start": 86,
+          "char_end": 89,
+          "abbr": "בפ'",
+          "expanded_he": "בפרשת"
+        },
+        {
+          "char_start": 117,
+          "char_end": 120,
+          "abbr": "ז\"ל",
+          "expanded_he": "זכרונם לברכה"
+        },
+        {
+          "char_start": 247,
+          "char_end": 251,
+          "abbr": "עפ\"י",
+          "expanded_he": "על פי"
+        },
+        {
+          "char_start": 261,
+          "char_end": 264,
+          "abbr": "כ\"ק",
+          "expanded_he": "כבוד קדושת"
+        },
+        {
+          "char_start": 269,
+          "char_end": 275,
+          "abbr": "אדמו\"ר",
+          "expanded_he": "אדוני מורי ורבי"
+        },
+        {
+          "char_start": 276,
+          "char_end": 283,
+          "abbr": "זצללה\"ה",
+          "expanded_he": "זכר צדיק וקדוש לברכה לחיי העולם הבא"
+        },
+        {
+          "char_start": 364,
+          "char_end": 367,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 380,
+          "char_end": 385,
+          "abbr": "עכת\"ד",
+          "expanded_he": "עד כאן תוכן דבריו"
+        },
+        {
+          "char_start": 577,
+          "char_end": 580,
+          "abbr": "ע\"ז",
+          "expanded_he": "על זה"
+        },
+        {
+          "char_start": 705,
+          "char_end": 708,
+          "abbr": "א\"כ",
+          "expanded_he": "אם כן"
+        }
+      ],
+      "step_he": "טעם מצות המילה ושם שדי כגבול בפני התפשטות הטומאה",
+      "glosses_he": [
+        {
+          "char_start": 689,
+          "char_end": 703,
+          "phrase_he": "לגבול החיצונים",
+          "gloss_he": "תחום כוחות הטומאה והקליפות החיצוניים לקדושה"
+        }
+      ],
+      "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 211,
+            "step_he": "זיקה בין שם שדי והעמדת גבול לעולם ובין פרשת המילה"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 212,
+            "raw_end": 743,
+            "step_he": "דברי אבי אדמו״ר שמצות המילה מונעת התגשמות ואחיזת החיצונים"
+          }
+        ],
+        "punct_edits": [
+          {
+            "raw_pos": 210,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "yesod",
+          "summary_he": "זיקה בין שם שדי והעמדת גבול לעולם ובין פרשת המילה",
+          "boundary_hash": "cee21504738c",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "ועז"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              42
+            ],
+            "checksum_3cons": "ועז"
+          },
+          "role_marginals": {
+            "opening": 0.0074,
+            "kushya": 0.2746,
+            "mashal": 0.1009,
+            "yesod": 0.5816,
+            "tirutz": 0.0303,
+            "avodah": 0.0052
+          },
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-pp-shemos-5675-04-s02-imrei-emet-tzafnat-pan"
+          ],
+          "linked_citation_ids": [
+            "cit-iv-shemos-5675-04-s02-01",
+            "cit-shemos-5675-04-07"
+          ]
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "yesod",
+          "summary_he": "דברי אבי אדמו״ר שמצות המילה מונעת התגשמות ואחיזת החיצונים",
+          "boundary_hash": "d85232fbbd43",
+          "phrase_span": {
+            "word_range": [
+              42,
+              60
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              42,
+              144
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.0379,
+            "mashal": 0.059,
+            "yesod": 0.7851,
+            "tirutz": 0.1041,
+            "avodah": 0.0127
+          },
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-shemos-5675-04-15"
+          ]
+        }
+      ]
+    },
+    {
+      "seg_index": 3,
+      "sefaria_segment_ref": "Shem MiShmuel, Shemot 6:16",
+      "discourse_role": "tirutz",
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "source_raw": "והנה במדרש וימת יוסף וגו' אעפ\"י שמת יוסף ואחיו אלקיהם לא מת אלא ובני ישראל פרו וישרצו וגו', ביאור הדברים דצדיק הוא במדריגת חי וממנו כח הולדה, וע\"כ אמר אעפ\"י שמת יוסף ואחיו שהי' כולם צדיקים מה גם יוסף שזהו מותו מרכבה לצדיק חי עלמין, וכמ\"ש יעקב רב עוד יוסף בני חי, מ\"מ אלקיהם לא מת היינו הענין אלק' שהמשיכו על ישראל לא נסתלק מהם, אלא ובני ישראל פרו וישרצו, ואף שכבר שם גבול להטבע כנ\"ל שאמר לעולמו די, מ\"מ מצות מילה שבהם היא היתה השמירה שלא יתפשט לגבול החיצונים, אך כאשר מת יוסף והפרו ברית מילה ופסק השמירה, לכן התפשט אז כח החיות להחיצונים ומפאת זה קם מלך חדש היינו בהתחדשות החיות וחדש עליהם גזירותיו וזהו הפירוש בה' בגדו היינו הפרת ברית מילה כי בנים זרים ילדו, היינו שנתפשט להחיצונים עתה יאכלם חודש את חלקיהם היינו חלק החיות שלהם, ולפי\"ז מובן שלאו ברכת ה' היתה הגורמת לצרות הגזירות אלא הם בבחירתם פרצו את גדרותם והיו למרמס ומשכו עליהם את הגזירות:",
+      "source_nikud": "וְהִנֵּה בַּמִּדְרָשׁ וַיָּמׇת יוֹסֵף וגו' אעפ\"י שֶׁמֵּת יוֹסֵף וְאֶחָיו אֱלֹקֵיהֶם לֹא מֵת אֶלָּא וּבְנֵי יִשְׂרָאֵל פָּרוּ וַיִּשְׁרְצוּ וגו', בֵּיאוּר הַדְּבָרִים דְּצַדִּיק הוּא בְּמַדְרִיגַת חַי וּמִמֶּנּוּ כֹּחַ הוֹלָדָה, וע\"כ אָמַר אעפ\"י שֶׁמֵּת יוֹסֵף וְאֶחָיו שֶׁהָיָ' כּוּלָּם צַדִּיקִים מַה גַּם יוֹסֵף שֶׁזֶּהוּ מוֹתוֹ מֶרְכָּבָה לְצַדִּיק חַי עָלְמִין, וכמ\"ש יַעֲקֹב רַב עוֹד יוֹסֵף בְּנִי חָי, מ\"מ אֱלֹקֵיהֶם לֹא מֵת הַיְינוּ הָעִנְיָן אֱלֹקִ' שֶׁהִמְשִׁיכוּ עַל יִשְׂרָאֵל לֹא נִסְתַּלֵּק מֵהֶם, אֶלָּא וּבְנֵי יִשְׂרָאֵל פָּרוּ וַיִּשְׁרְצוּ, וְאַף שֶׁכְּבָר שָׂם גְּבוּל לְהַטֶּבַע כנ\"ל שֶׁאָמַר לְעוֹלָמוֹ דַּי, מ\"מ מִצְוַת מִילָה שֶׁבָּהֶם הִיא הָיְתָה הַשְּׁמִירָה שֶׁלֹּא יִתְפַּשֵּׁט לִגְבוּל הַחִיצוֹנִים, אַךְ כַּאֲשֶׁר מֵת יוֹסֵף וְהֵפֵרוּ בְּרִית מִילָה וּפָסַק הַשְּׁמִירָה, לָכֵן הִתְפַּשֵּׁט אָז כֹּחַ הַחִיּוּת לְהַחִיצוֹנִים וּמִפְּאַת זֶה קָם מֶלֶךְ חָדָשׁ הַיְינוּ בְּהִתְחַדְּשׁוּת הַחִיּוּת וְחֹדֶשׁ עֲלֵיהֶם גְּזֵירוֹתָיו וְזֶהוּ הַפֵּירוּשׁ בה' בָּגָדוּ הַיְינוּ הֵפַרְתְּ בְּרִית מִילָה כִּי בָּנִים זָרִים יָלָדוּ, הַיְינוּ שֶׁנִּתְפַּשֵּׁט לְהַחִיצוֹנִים עַתָּה יֹאכְלֵם חוֹדֶשׁ אֶת חֶלְקֵיהֶם הַיְינוּ חֵלֶק הַחִיּוּת שֶׁלָּהֶם, ולפי\"ז מוּבָן שֶׁלָּאו בִּרְכַּת ה' הָיְתָה הַגּוֹרֶמֶת לְצָרוֹת הַגְּזֵירוֹת אֶלָּא הֵם בִּבְחִירָתָם פָּרְצוּ אֶת גִּדְרוֹתָם וְהָיוּ לְמִרְמַס וּמָשְׁכוּ עֲלֵיהֶם אֶת הַגְּזֵירוֹת:",
+      "rashei_tevos": [
+        {
+          "char_start": 21,
+          "char_end": 25,
+          "abbr": "וגו'",
+          "expanded_he": "וגומר"
+        },
+        {
+          "char_start": 26,
+          "char_end": 31,
+          "abbr": "אעפ\"י",
+          "expanded_he": "אף על פי"
+        },
+        {
+          "char_start": 86,
+          "char_end": 90,
+          "abbr": "וגו'",
+          "expanded_he": "וגומר"
+        },
+        {
+          "char_start": 142,
+          "char_end": 146,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 151,
+          "char_end": 156,
+          "abbr": "אעפ\"י",
+          "expanded_he": "אף על פי"
+        },
+        {
+          "char_start": 232,
+          "char_end": 237,
+          "abbr": "וכמ\"ש",
+          "expanded_he": "וכמו שכתוב"
+        },
+        {
+          "char_start": 263,
+          "char_end": 266,
+          "abbr": "מ\"מ",
+          "expanded_he": "מכל מקום"
+        },
+        {
+          "char_start": 378,
+          "char_end": 382,
+          "abbr": "כנ\"ל",
+          "expanded_he": "כמו שנתבאר לעיל"
+        },
+        {
+          "char_start": 399,
+          "char_end": 402,
+          "abbr": "מ\"מ",
+          "expanded_he": "מכל מקום"
+        },
+        {
+          "char_start": 729,
+          "char_end": 735,
+          "abbr": "ולפי\"ז",
+          "expanded_he": "ולפי זה"
+        }
+      ],
+      "step_he": "ביאור שיוסף מקיים את הקדושה והפרוץ גרם לכוח המצרים",
+      "glosses_he": [
+        {
+          "char_start": 210,
+          "char_end": 230,
+          "phrase_he": "מרכבה לצדיק חי עלמין",
+          "gloss_he": "כלי וגילוי למידת היסוד האלוקית המקיימת את העולמות"
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 238,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 261,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "ביאור שיוסף מקיים את הקדושה והפרוץ גרם לכוח המצרים",
+          "boundary_hash": "fcdfd7ec22eb",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              161
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0011,
+            "kushya": 0.0143,
+            "mashal": 0.0295,
+            "yesod": 0.1669,
+            "tirutz": 0.7741,
+            "avodah": 0.0141
+          },
+          "resolves_step_id": "p1-m1",
+          "linked_parallel_ids": [
+            "par-pp-shemos-5675-04-s03-sefat-emet-miketz-5632",
+            "par-pp-shemos-5675-04-s03-pri-tzaddik-vayigash-1",
+            "par-pp-shemos-5675-04-s03-mei-hashiloach-vayigas"
+          ],
+          "linked_citation_ids": [
+            "cit-shemos-5675-04-02",
+            "cit-mem-shemos-5675-04-s03-01",
+            "cit-shemos-5675-04-09",
+            "cit-shemos-5675-04-10"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-shemos-5675-04-s03-378"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-shemos-5675-04-s03-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: טעם מצות המילה ושם שדי כגבול בפני התפשטות הטומאה",
+          "target_seg_index": 2
+        }
+      ]
+    },
+    {
+      "seg_index": 4,
+      "sefaria_segment_ref": "Shem MiShmuel, Shemot 6:17",
+      "discourse_role": "tirutz",
+      "resolves_kushya_ids": [
+        "k2"
+      ],
+      "source_raw": "ולפי האמור יובן הכתוב וכאשר יענו אותו כן ירבה וכן יפרוץ וברש\"י רוח הקודש מבשרתן כן ירבה וכן יפרוץ אתם אומרים פן ירבה ואני אומר כן ירבה עכ\"ל, ויש להבין וכי זהו רבותא שהקב\"ה נוצח נגד בו\"ד, אתמהה, אך להנ\"ל יובן הדברים שמאחר שהחיצונים נטלו מישראל כח החיות וכח הולדה הי' לו לפסוק מישראל ההולדה חוץ לגבול הטבע כנ\"ל, לזה בא רוח הקודש ומבשרתן שאעפי\"כ כן ירבה וכן יפרוץ אתם אומרים פן ירבה ואני אומר כן ירבה, שזה עצמו שאמרו פן ירבה הוא הי' הגורם שכן ירבה כענין שבמדרש ריש פ' בא וכעס אויל כבד משניהם עיי\"ש, ולולא זה לא הי' בדין אחר שכבר נמשך כח זה להחיצונים:",
+      "source_nikud": "וּלְפִי הָאָמוּר יוּבָן הַכָּתוּב וְכַאֲשֶׁר יְעַנּוּ אוֹתוֹ כֵּן יִרְבֶּה וְכֵן יִפְרוֹץ וברש\"י רוּחַ הַקּוֹדֶשׁ מְבַשַּׂרְתָּן כֵּן יִרְבֶּה וְכֵן יִפְרוֹץ אַתֶּם אוֹמְרִים פֶּן יִרְבֶּה וְאֲנִי אוֹמֵר כֵּן יִרְבֶּה עכ\"ל, וְיֵשׁ לְהָבִין וְכִי זֶהוּ רְבוּתָא שהקב\"ה נוֹצֵחַ נֶגֶד בו\"ד, אֶתְמָהָהּ, אַךְ להנ\"ל יוּבָן הַדְּבָרִים שֶׁמֵּאַחַר שֶׁהַחִיצוֹנִים נָטְלוּ מִיִּשְׂרָאֵל כֹּחַ הַחִיּוּת וְכֹחַ הוֹלָדָה הָיָ' לוֹ לִפְסוֹק מִיִּשְׂרָאֵל הַהוֹלָדָה חוּץ לִגְבוּל הַטֶּבַע כנ\"ל, לָזֶה בָּא רוּחַ הַקּוֹדֶשׁ וּמְבַשַּׂרְתָּן שאעפי\"כ כֵּן יִרְבֶּה וְכֵן יִפְרוֹץ אַתֶּם אוֹמְרִים פֶּן יִרְבֶּה וְאֲנִי אוֹמֵר כֵּן יִרְבֶּה, שֶׁזֶּה עַצְמוֹ שֶׁאָמְרוּ פֶּן יִרְבֶּה הוּא הָיָ' הַגּוֹרֵם שֶׁכֵּן יִרְבֶּה כָּעִנְיָן שֶׁבַּמִּדְרָשׁ רֵישׁ פ' בָּא וְכַעַס אֱוִיל כָּבֵד מִשְּׁנֵיהֶם עיי\"ש, וְלוּלֵא זֶה לֹא הָיָ' בְּדִין אַחֵר שֶׁכְּבָר נִמְשַׁךְ כֹּחַ זֶה לְהַחִיצוֹנִים:",
+      "rashei_tevos": [
+        {
+          "char_start": 56,
+          "char_end": 62,
+          "abbr": "וברש\"י",
+          "expanded_he": "ובפירוש רש\"י (רבי שלמה יצחקי)"
+        },
+        {
+          "char_start": 135,
+          "char_end": 139,
+          "abbr": "עכ\"ל",
+          "expanded_he": "עד כאן לשונו"
+        },
+        {
+          "char_start": 165,
+          "char_end": 171,
+          "abbr": "שהקב\"ה",
+          "expanded_he": "שהקדוש ברוך הוא"
+        },
+        {
+          "char_start": 181,
+          "char_end": 185,
+          "abbr": "בו\"ד",
+          "expanded_he": "בשר ודם"
+        },
+        {
+          "char_start": 197,
+          "char_end": 202,
+          "abbr": "להנ\"ל",
+          "expanded_he": "להנזכר לעיל"
+        },
+        {
+          "char_start": 304,
+          "char_end": 308,
+          "abbr": "כנ\"ל",
+          "expanded_he": "כמו שנתבאר לעיל"
+        },
+        {
+          "char_start": 335,
+          "char_end": 342,
+          "abbr": "שאעפי\"כ",
+          "expanded_he": "שאף על פי כן"
+        },
+        {
+          "char_start": 462,
+          "char_end": 464,
+          "abbr": "פ'",
+          "expanded_he": "פרשת"
+        },
+        {
+          "char_start": 489,
+          "char_end": 494,
+          "abbr": "עיי\"ש",
+          "expanded_he": "עיין שם"
+        }
+      ],
+      "step_he": "קושיית רוח הקודש ויישוב שכעס פרעה הוליד את הריבוי",
+      "glosses_he": [
+        {
+          "char_start": 159,
+          "char_end": 164,
+          "phrase_he": "רבותא",
+          "gloss_he": "דבר פלא חידוש גדול או יתרון מיוחד"
+        }
+      ],
+      "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 193,
+            "step_he": "הבאת רש״י ושאלה מה הפלא בניצחון ה׳ על פרעה"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 194,
+            "raw_end": 547,
+            "step_he": "ביאור שדווקא גזירת פן ירבה חוללה את הריבוי לאחר הפריצה"
+          }
+        ],
+        "punct_edits": [
+          {
+            "raw_pos": 22,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 55,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 192,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 468,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 488,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p4-m1",
+          "seg_index": 4,
+          "move_index": 1,
+          "sub_label_he": "ד.1",
+          "stage": "tirutz",
+          "summary_he": "הבאת רש״י ושאלה מה הפלא בניצחון ה׳ על פרעה",
+          "boundary_hash": "b3d180c2d956",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              38
+            ],
+            "checksum_3cons": "ולפ"
+          },
+          "role_marginals": {
+            "opening": 0.0014,
+            "kushya": 0.1318,
+            "mashal": 0.0275,
+            "yesod": 0.0985,
+            "tirutz": 0.4376,
+            "avodah": 0.3033
+          },
+          "resolves_step_id": "p1-m1",
+          "linked_citation_ids": [
+            "cit-vc-shemos-5675-04-s04-01",
+            "cit-ob-shemos-5675-04-s04-01",
+            "cit-shemos-5675-04-14"
+          ]
+        },
+        {
+          "step_id": "p4-m2",
+          "seg_index": 4,
+          "move_index": 2,
+          "sub_label_he": "ד.2",
+          "stage": "tirutz",
+          "summary_he": "ביאור שדווקא גזירת פן ירבה חוללה את הריבוי לאחר הפריצה",
+          "boundary_hash": "01875c8c59ad",
+          "phrase_span": {
+            "word_range": [
+              38,
+              56
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "extent_span": {
+            "word_range": [
+              38,
+              108
+            ],
+            "checksum_3cons": "אךל"
+          },
+          "role_marginals": {
+            "opening": 0.0053,
+            "kushya": 0.0417,
+            "mashal": 0.0397,
+            "yesod": 0.1198,
+            "tirutz": 0.5314,
+            "avodah": 0.262
+          },
+          "resolves_step_id": "p1-m1",
+          "linked_self_ref_ids": [
+            "sref-knal-shemos-5675-04-s04-304"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-shemos-5675-04-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: טעם מצות המילה ושם שדי כגבול בפני התפשטות הטומאה",
+          "target_seg_index": 2
+        }
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-shemos-5675-04-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 6,
+        "char_end": 227,
+        "exact_text": "רבנן פתחין פתחא להאי קרא בה' בגדו כי בנים זרים ילדו עתה יאכלם חודש את חלקיהם ללמדך כשמת יוסף הפרו ברית מילה אמרו נהי' כמצרים מכאן אתה למד שמשה מלן ביציאתן ממצרים וכיון שעשו כן הפך הקב\"ה האהבה שהיו המצרים אוהבין אותן לשנאה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
+      "display_ref_he": "שמות רבה א׳:ח׳",
+      "sefaria_ref": "Shemot Rabbah 1:8",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_1.8",
+      "canonical_excerpt_he": "...רַבָּנָן פָּתְחִין פִּתְחָא לְהַאי קְרָא (הושע ה, ז): בַּה' בָּגָדוּ כִּי בָּנִים זָרִים יָלָדוּ עַתָּה יֹאכְלֵם חֹדֶשׁ אֶת חֶלְקֵיהֶם. לְלַמֶּדְךָ, כְּשֶׁמֵּת יוֹסֵף הֵפֵרוּ בְּרִית מִילָה, אָמְרוּ נִהְיֶה כַּמִּצְרִים. מִכָּאן אַתָּה לָמֵד שֶׁמשֶׁה מָלָן בִּיצִיאָתָן מִמִּצְרַיִם, וְכֵיוָן שֶׁעָשׂוּ כֵן, הָפַךְ הַקָּדוֹשׁ בָּרוּךְ הוּא הָאַהֲבָה שֶׁהָיוּ הַמִּצְרִיִּים אוֹהֲבִין אוֹתָן, לְשִׂנְאָה, שֶׁנֶּאֱמַר (תהלים קה, כה): הָפַךְ לִבָּם לִשְׂנֹא עַמּוֹ לְהִתְנַכֵּל בַּעֲבָדָיו, לְקַיֵּם מַה שֶּׁנֶּאֱמַר (הושע ה, ז):...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-shemos-5675-04-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9511,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 0.9707,
+            "topic_alignment": 1.0,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-shemos-5675-04-03",
+          "sefaria_ref": "Hosea 5:7",
+          "display_he": "הושע ה׳:ז׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "apparatus_tier": "makor",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html"
+    },
+    {
+      "citation_id": "cit-shemos-5675-04-03",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 35,
+        "char_end": 82,
+        "exact_text": "בגדו כי בנים זרים ילדו עתה יאכלם חודש את חלקיהם"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "הושע ה׳:ז׳",
+      "sefaria_ref": "Hosea 5:7",
+      "sefaria_url": "https://www.sefaria.org/Hosea_5.7",
+      "canonical_excerpt_he": "בַּיהֹוָ֣ה בָּגָ֔דוּ כִּי־בָנִ֥ים זָרִ֖ים יָלָ֑דוּ עַתָּ֛ה יֹאכְלֵ֥ם חֹ֖דֶשׁ אֶת־חֶלְקֵיהֶֽם׃ {ס}",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-shemos-5675-04-03",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "extra_anchors": [
+        {
+          "char_start": 281,
+          "char_end": 305,
+          "exact_text": "עתה יאכלם חודש את חלקיהם",
+          "quote_spans": [
+            [
+              51,
+              92
+            ]
+          ]
+        }
+      ],
+      "cited_via": [
+        {
+          "citation_id": "cit-shemos-5675-04-01",
+          "sefaria_ref": "Shemot Rabbah 1:8",
+          "display_he": "שמות רבה א׳:ח׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "apparatus_tier": "remez",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-e74d5d6f",
+      "angle_label_he": "פתיחה במדרש הפרת המילה וקושיית גזירות מתוך ברכת"
+    },
+    {
+      "citation_id": "cit-shemos-5675-04-05",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 234,
+        "char_end": 265,
+        "exact_text": "הפך לבם לשנוא עמו להתנכל בעבדיו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "תהלים ק״ה:כ״ה",
+      "sefaria_ref": "Psalms 105:25",
+      "sefaria_url": "https://www.sefaria.org/Psalms_105.25",
+      "canonical_excerpt_he": "הָפַ֣ךְ לִ֭בָּם לִשְׂנֹ֣א עַמּ֑וֹ לְ֝הִתְנַכֵּ֗ל בַּעֲבָדָֽיו׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-shemos-5675-04-05",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9304,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "apparatus_tier": "makor",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-4bb416d3",
+      "angle_label_he": "פתיחת המדרש על הפרת הברית וקללת הנחש כסילוק חיבור וחיות"
+    },
+    {
+      "citation_id": "cit-mem-shemos-5675-04-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 306,
+        "char_end": 339,
+        "exact_text": "מלך חדש שעמד וחידש עליהן גזירותיו"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "מדרש תנחומא (בובר), שמות ז׳:א׳",
+      "sefaria_ref": "Midrash Tanchuma Buber, Shemot 7:1",
+      "sefaria_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber%2C_Shemot_7.1",
+      "canonical_excerpt_he": "ויקם מלך חדש על מצרים (שם שם ח), אמר ר' אבא בר כהנא וכי מלך חדש היה, אלא שחידש עליהן גזירות של פורעניות.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-shemos-5675-04-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6498,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.5033,
+            "relevance": 0.6092,
+            "topic_alignment": 0.6326,
+            "surrounding_context": 0.45,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Midrash Tanchuma -- Torat Emet",
+      "source_version_url": "http://www.toratemetfreeware.com/online/a_root.html",
+      "quote_spans": [
+        [
+          56,
+          91
+        ]
+      ],
+      "angle_id": "ang-6693cbab",
+      "angle_label_he": "ביטול החיות בפגם הברית והתחדשות העבודה כל יום"
+    },
+    {
+      "citation_id": "cit-vc-shemos-5675-04-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 442,
+        "char_end": 463,
+        "exact_text": "הבה נתחכמה לו פן ירבה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שמות א׳:י׳",
+      "sefaria_ref": "Exodus 1:10",
+      "canonical_excerpt_he": "הָ֥בָה נִֽתְחַכְּמָ֖ה ל֑וֹ פֶּן־יִרְבֶּ֗ה וְהָיָ֞ה כִּֽי־תִקְרֶ֤אנָה מִלְחָמָה֙ וְנוֹסַ֤ף גַּם־הוּא֙ עַל־שֹׂ֣נְאֵ֔ינוּ וְנִלְחַם־בָּ֖נוּ וְעָלָ֥ה מִן־הָאָֽרֶץ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.98,
+        "audit_id": "aud-cit-vc-shemos-5675-04-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "sefaria_url": "https://www.sefaria.org/Exodus_1.10",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          0,
+          41
+        ]
+      ],
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-shemos-5675-04-06",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 507,
+        "char_end": 542,
+        "exact_text": "ברכת ה' היא תעשיר ולא יוסיף עצב עמה"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "משלי י׳:כ״ב",
+      "sefaria_ref": "Proverbs 10:22",
+      "sefaria_url": "https://www.sefaria.org/Proverbs_10.22",
+      "canonical_excerpt_he": "בִּרְכַּ֣ת יְ֭הֹוָה הִ֣יא תַעֲשִׁ֑יר וְלֹֽא־יוֹסִ֖ף עֶ֣צֶב עִמָּֽהּ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-shemos-5675-04-06",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9304,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "apparatus_tier": "makor",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-39106b57",
+      "angle_label_he": "פתיחה במדרש הפרת המילה וקושיית גזירות מתוך ברכת"
+    },
+    {
+      "citation_id": "cit-shemos-5675-04-07",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 5,
+        "char_end": 74,
+        "exact_text": "פתחי רבנן פיתחא להאי קרא בה' בגדו וגו' ללמדך כשמת יוסף הפרו ברית מילה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שמות רבה א׳:ח׳",
+      "sefaria_ref": "Shemot Rabbah 1:8",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_1.8",
+      "canonical_excerpt_he": "...בָּנִים זָרִים יָלָדוּ עַתָּה יֹאכְלֵם חֹדֶשׁ אֶת חֶלְקֵיהֶם. לְלַמֶּדְךָ, כְּשֶׁמֵּת יוֹסֵף הֵפֵרוּ בְּרִית מִילָה, אָמְרוּ נִהְיֶה כַּמִּצְרִים. מִכָּאן אַתָּה לָמֵד שֶׁמשֶׁה מָלָן בִּיצִיאָתָן מִמִּצְרַיִם, וְכֵיוָן שֶׁעָשׂוּ כֵן, הָפַךְ הַקָּדוֹשׁ בָּרוּךְ הוּא הָאַהֲבָה שֶׁהָיוּ הַמִּצְרִיִּים אוֹהֲבִין אוֹתָן, לְשִׂנְאָה, שֶׁנֶּאֱמַר (תהלים קה, כה): הָפַךְ לִבָּם לִשְׂנֹא עַמּוֹ לְהִתְנַכֵּל בַּעֲבָדָיו, לְקַיֵּם מַה שֶּׁנֶּאֱמַר (הושע ה, ז): עַתָּה יֹאכְלֵם חֹדֶשׁ אֶת חֶלְקֵיהֶם. מֶלֶךְ חָדָשׁ, שֶׁעָמַד וְחִדֵּשׁ עֲלֵיהֶם גְּזֵרוֹתָיו....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-shemos-5675-04-07",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8872,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.8125,
+            "relevance": 0.9088,
+            "topic_alignment": 0.8738,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-shemos-5675-04-s02-01",
+          "sefaria_ref": "Hosea 5:7",
+          "display_he": "הושע ה׳:ז׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "ellipsis_tail_he": "אָמְרוּ נִהְיֶה כַּמִּצְרִים. מִכָּאן אַתָּה לָמֵד שֶׁמשֶׁה מָלָן בִּיצִיאָתָן מִמִּצְרַיִם, וְכֵיוָן שֶׁעָשׂוּ כֵן",
+      "apparatus_tier": "makor",
+      "quote_spans": [
+        [
+          65,
+          118
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-iv-shemos-5675-04-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 30,
+        "char_end": 38,
+        "exact_text": "בה' בגדו"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "הושע ה׳:ז׳",
+      "sefaria_ref": "Hosea 5:7",
+      "sefaria_url": "https://www.sefaria.org/Hosea_5.7",
+      "canonical_excerpt_he": "בַּיהֹוָ֣ה בָּגָ֔דוּ כִּי־בָנִ֥ים זָרִ֖ים יָלָ֑דוּ עַתָּ֛ה יֹאכְלֵ֥ם חֹ֖דֶשׁ אֶת־חֶלְקֵיהֶֽם׃ {ס}",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-iv-shemos-5675-04-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9304,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-shemos-5675-04-07",
+          "sefaria_ref": "Shemot Rabbah 1:8",
+          "display_he": "שמות רבה א׳:ח׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "ellipsis_tail_he": "תִּקְע֤וּ שׁוֹפָר֙ בַּגִּבְעָ֔ה חֲצֹצְרָ֖ה בָּרָמָ֑ה הָרִ֙יעוּ֙ בֵּ֣ית אָ֔וֶן אַחֲרֶ֖יךָ בִּנְיָמִֽין׃",
+      "apparatus_tier": "makor",
+      "angle_id": "ang-e74d5d6f",
+      "angle_label_he": "פתיחה במדרש הפרת המילה וקושיית גזירות מתוך ברכת"
+    },
+    {
+      "citation_id": "cit-shemos-5675-04-15",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 265,
+        "char_end": 275,
+        "exact_text": "אבי אדמו\"ר"
+      },
+      "category": "acharonim_chassidus",
+      "citation_mode": "explicit_locus",
+      "usage_role": "proof_text",
+      "display_ref_he": "אבני נזר (מסורת בית אבא)",
+      "sefaria_ref": "External:אבני נזר (מסורת בית אבא)",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-shemos-5675-04-15",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      },
+      "unresolved_source_id": "unres-cit-shemos-5675-04-15",
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-shemos-5675-04-02",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 32,
+        "char_end": 90,
+        "exact_text": "שמת יוסף ואחיו אלקיהם לא מת אלא ובני ישראל פרו וישרצו וגו'"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "שמות רבה א׳:ח׳",
+      "sefaria_ref": "Shemot Rabbah 1:8",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_1.8",
+      "canonical_excerpt_he": "...שֶׁיָּרְדוּ לְמִצְרַיִם לֹא שִׁעְבְּדוּ הַמִּצְרִים בְּיִשְׂרָאֵל. וּבְנֵי יִשְׂרָאֵל פָּרוּ וַיִּשְׁרְצוּ, אַף עַל פִּי שֶׁמֵּת יוֹסֵף וְאֶחָיו, אֱלֹהֵיהֶם לֹא מֵת, אֶלָּא וּבְנֵי יִשְׂרָאֵל פָּרוּ וַיִּשְׁרְצוּ. דָּבָר אַחֵר, כָּל אַחַת וְאַחַת יָלְדָה שִׁשָּׁה בְּכֶרֶס אֶחָד, שֶׁנֶּאֱמַר: וּבְנֵי יִשְׂרָאֵל פָּרוּ וַיִּשְׁרְצוּ וגו'. וְיֵשׁ אוֹמְרִים שְׁנֵים עָשָׂר, דִּכְתִיב: פָּרוּ שְׁנַיִם, וַיִּשְׁרְצוּ שְׁנַיִם, וַיִּרְבּוּ שְׁנַיִם, וַיַּעַצְמוּ שְׁנַיִם, בִּמְאֹד מְאֹד שְׁנַיִם, וַתִּמָּלֵא הָאָרֶץ אֹתָם שְׁנַיִם, הֲרֵי שְׁנֵים עָשָׂר....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-shemos-5675-04-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9224,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.9363,
+            "relevance": 0.9,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          124,
+          215
+        ]
+      ],
+      "ellipsis_tail_he": "דָּבָר אַחֵר, כָּל אַחַת וְאַחַת יָלְדָה שִׁשָּׁה בְּכֶרֶס אֶחָד, שֶׁנֶּאֱמַר: וּבְנֵי יִשְׂרָאֵל פָּרוּ",
+      "apparatus_tier": "makor",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "extra_anchors": [
+        {
+          "char_start": 471,
+          "char_end": 491,
+          "exact_text": "יוסף והפרו ברית מילה",
+          "excerpt_he": "...עַתָּה יֹאכְלֵם חֹדֶשׁ אֶת חֶלְקֵיהֶם. לְלַמֶּדְךָ, כְּשֶׁמֵּת יוֹסֵף הֵפֵרוּ בְּרִית מִילָה, אָמְרוּ נִהְיֶה כַּמִּצְרִים. מִכָּאן אַתָּה לָמֵד שֶׁמשֶׁה מָלָן בִּיצִיאָתָן מִמִּצְרַיִם, וְכֵיוָן שֶׁעָשׂוּ כֵן, הָפַךְ הַקָּדוֹשׁ בָּרוּךְ הוּא הָאַהֲבָה שֶׁהָיוּ הַמִּצְרִיִּים אוֹהֲבִין אוֹתָן, לְשִׂנְאָה, שֶׁנֶּאֱמַר (תהלים קה, כה): הָפַךְ לִבָּם לִשְׂנֹא עַמּוֹ לְהִתְנַכֵּל בַּעֲבָדָיו, לְקַיֵּם מַה שֶּׁנֶּאֱמַר (הושע ה, ז): עַתָּה יֹאכְלֵם חֹדֶשׁ אֶת חֶלְקֵיהֶם. מֶלֶךְ חָדָשׁ, שֶׁעָמַד וְחִדֵּשׁ עֲלֵיהֶם גְּזֵרוֹתָיו....",
+          "quote_spans": [
+            [
+              66,
+              95
+            ]
+          ]
+        },
+        {
+          "char_start": 640,
+          "char_end": 657,
+          "exact_text": "כי בנים זרים ילדו",
+          "excerpt_he": "...פָּתְחִין פִּתְחָא לְהַאי קְרָא (הושע ה, ז): בַּה' בָּגָדוּ כִּי בָּנִים זָרִים יָלָדוּ עַתָּה יֹאכְלֵם חֹדֶשׁ אֶת חֶלְקֵיהֶם. לְלַמֶּדְךָ, כְּשֶׁמֵּת יוֹסֵף הֵפֵרוּ בְּרִית מִילָה, אָמְרוּ נִהְיֶה כַּמִּצְרִים. מִכָּאן אַתָּה לָמֵד שֶׁמשֶׁה מָלָן בִּיצִיאָתָן מִמִּצְרַיִם, וְכֵיוָן שֶׁעָשׂוּ כֵן, הָפַךְ הַקָּדוֹשׁ בָּרוּךְ הוּא הָאַהֲבָה שֶׁהָיוּ הַמִּצְרִיִּים אוֹהֲבִין אוֹתָן, לְשִׂנְאָה, שֶׁנֶּאֱמַר (תהלים קה, כה): הָפַךְ לִבָּם לִשְׂנֹא עַמּוֹ לְהִתְנַכֵּל בַּעֲבָדָיו, לְקַיֵּם מַה שֶּׁנֶּאֱמַר (הושע ה, ז): עַתָּה יֹאכְלֵם חֹדֶשׁ אֶת חֶלְקֵיהֶם. מֶלֶךְ חָדָשׁ, שֶׁעָמַד וְחִדֵּשׁ עֲלֵיהֶם גְּזֵרוֹתָיו....",
+          "quote_spans": [
+            [
+              63,
+              90
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-mem-shemos-5675-04-s03-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 210,
+        "char_end": 230,
+        "exact_text": "מרכבה לצדיק חי עלמין"
+      },
+      "category": "zohar_kabbalah",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "תיקוני זוהר ד׳:ז׳",
+      "sefaria_ref": "Tikkunei Zohar 4:7",
+      "sefaria_url": "https://www.sefaria.org/Tikkunei_Zohar_4.7",
+      "canonical_excerpt_he": "...כְּנָפַיִם יַגֵּיד דָּבָר (קהלת י כ), דָּא צְלוֹתָא, דְמָטֵי לָהּ עַד צַדִּיק חַי עָלְמִין, כְּלִיל חַ\"י בִּרְכָאָן, דְּאִתְּמַר בְּהוֹן (משלי י ו) וּבְרָכוֹת לְרֹאשׁ צַדִּיק, חַי הָעוֹלָמִים, וּצְלוֹתָא אִיהוּ דִבּוּר דִּרְכִיבַת עֲלֵיהּ, וְאִיהוּ מֶרְכָּבָה לְגַבָּהּ בְּיוֹמִין דְּחוֹל, וְדָא שְׁכִינְתָּא וְדָא אדנ\"י, קוֹל רָכִיב בְּפוּמוֹי דָא יהו\"ה, וְרָזָא דְּדִבּוּר (תהלים נא יז) אדנ\"י שְׂפָתַי תִּפְתָּח וְגוֹמֵר, וְאִיהוּ מֶרְכָּבָה לְתַרְוַיְיהוּ כְּגַוְונָא דָא יאהדונה\"י, וְהָכִי סְלִיק מַלְאָ\"ךְ כְּחוּשְׁבַּן תְּרֵין שְׁמָהָן כַּחֲדָא...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-shemos-5675-04-s03-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8745,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7667,
+            "relevance": 1.0,
+            "topic_alignment": 0.838,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Tikkunei Zohar - Vocalized",
+      "source_version_url": "https://www.toratemetfreeware.com/online/f_01153_all.html",
+      "quote_spans": [
+        [
+          73,
+          93
+        ]
+      ],
+      "apparatus_tier": "remez"
+    },
+    {
+      "citation_id": "cit-shemos-5675-04-09",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 238,
+        "char_end": 261,
+        "exact_text": "יעקב רב עוד יוסף בני חי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית מ״ה:כ״ח",
+      "sefaria_ref": "Genesis 45:28",
+      "sefaria_url": "https://www.sefaria.org/Genesis_45.28",
+      "canonical_excerpt_he": "וַיֹּ֙אמֶר֙ יִשְׂרָאֵ֔ל רַ֛ב עוֹד־יוֹסֵ֥ף בְּנִ֖י חָ֑י אֵֽלְכָ֥ה וְאֶרְאֶ֖נּוּ בְּטֶ֥רֶם אָמֽוּת׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בפסוק כתוב ויאמר ישראל ולא יעקב.",
+        "girsa_variant_kind": "alternative_girsa"
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-shemos-5675-04-09",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7013,
+          "weakest_dimension": "relevance",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.7825,
+            "relevance": 0.4624,
+            "topic_alignment": 0.8503,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "apparatus_tier": "makor",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-ff8e8809",
+      "angle_label_he": "ביאור שיוסף מקיים את הקדושה והפרוץ גרם לכוח המצרים"
+    },
+    {
+      "citation_id": "cit-shemos-5675-04-10",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 610,
+        "char_end": 618,
+        "exact_text": "בה' בגדו"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "הושע ה׳:ז׳",
+      "sefaria_ref": "Hosea 5:7",
+      "sefaria_url": "https://www.sefaria.org/Hosea_5.7",
+      "canonical_excerpt_he": "בַּיהֹוָ֣ה בָּגָ֔דוּ כִּי־בָנִ֥ים זָרִ֖ים יָלָ֑דוּ עַתָּ֛ה יֹאכְלֵ֥ם חֹ֖דֶשׁ אֶת־חֶלְקֵיהֶֽם׃ {ס}",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-shemos-5675-04-10",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "apparatus_tier": "makor",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "extra_anchors": [
+        {
+          "char_start": 672,
+          "char_end": 706,
+          "exact_text": "להחיצונים עתה יאכלם חודש את חלקיהם",
+          "quote_spans": [
+            [
+              51,
+              92
+            ]
+          ]
+        }
+      ],
+      "angle_id": "ang-e74d5d6f",
+      "angle_label_he": "פתיחה במדרש הפרת המילה וקושיית גזירות מתוך ברכת"
+    },
+    {
+      "citation_id": "cit-vc-shemos-5675-04-s04-01",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 22,
+        "char_end": 55,
+        "exact_text": "וכאשר יענו אותו כן ירבה וכן יפרוץ"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שמות א׳:י״ב",
+      "sefaria_ref": "Exodus 1:12",
+      "canonical_excerpt_he": "וְכַאֲשֶׁר֙ יְעַנּ֣וּ אֹת֔וֹ כֵּ֥ן יִרְבֶּ֖ה וְכֵ֣ן יִפְרֹ֑ץ וַיָּקֻ֕צוּ מִפְּנֵ֖י בְּנֵ֥י יִשְׂרָאֵֽל׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.98,
+        "audit_id": "aud-cit-vc-shemos-5675-04-s04-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9304,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "sefaria_url": "https://www.sefaria.org/Exodus_1.12",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "apparatus_tier": "makor",
+      "angle_id": "ang-61b42cac",
+      "angle_label_he": "הזכרת ישראל ביחיד בגלות מצרים ובגאולה מצד אחדות רגש הנפש"
+    },
+    {
+      "citation_id": "cit-ob-shemos-5675-04-s04-01",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 63,
+        "char_end": 87,
+        "exact_text": "רוח הקודש מבשרתן כן ירבה"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י על סוטה י״א ע״א:כ׳:א׳",
+      "sefaria_ref": "Rashi on Sotah 11a:20:1",
+      "canonical_excerpt_he": "רוח הקדש מבשרתן - לישראל ואומר למצרים אין מועיל לכם כן ירבה תמיד וכן יפרוץ:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.96,
+        "audit_id": "aud-cit-ob-shemos-5675-04-s04-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6531,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.975,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.22,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "EXPLICIT_WORK_MISMATCH"
+          ],
+          "recommended_action": "re_retrieve_with_context_constraint"
+        }
+      },
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Sotah_11a.20.1",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Sotah_11a.20.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Sotah_11a.20.1",
+      "apparatus_tier": "makor",
+      "quote_spans": [
+        [
+          0,
+          15
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-iv-shemos-5675-04-s04-01",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 468,
+        "char_end": 488,
+        "exact_text": "וכעס אויל כבד משניהם"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "משלי כ״ז:ג׳",
+      "sefaria_ref": "Proverbs 27:3",
+      "sefaria_url": "https://www.sefaria.org/Proverbs_27.3",
+      "canonical_excerpt_he": "כֹּֽבֶד־אֶ֭בֶן וְנֵ֣טֶל הַח֑וֹל וְכַ֥עַס אֱ֝וִ֗יל כָּבֵ֥ד מִשְּׁנֵיהֶֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.96,
+        "audit_id": "aud-cit-iv-shemos-5675-04-s04-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9304,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-6b03f8a2",
+      "angle_label_he": "קושיית רוח הקודש ויישוב שכעס פרעה הוליד את הריבוי"
+    },
+    {
+      "citation_id": "cit-cue-shemos-5675-04-s04-113",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 468,
+        "char_end": 488,
+        "exact_text": "וכעס אויל כבד משניהם"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "שמות רבה י״ג:א׳",
+      "sefaria_ref": "Shemot Rabbah 13:1",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_13.1",
+      "canonical_excerpt_he": "...(ישעיה מ, כח): לֹא יִיעַף וְלֹא יִיגָע, בַּמֶּה אֲנִי יָגֵעַ בְּמִי שֶׁהוּא מַכְעִיס לְפָנַי בִּדְבָרִים בְּטֵלִים, כְּמָה דְאַתְּ אָמַר (מלאכי ג, יז): הוֹגַעְתֶּם ה' בְּדִבְרֵיכֶם, הֱוֵי וְכַעַס אֱוִיל כָּבֵד מִשְּׁנֵיהֶם, דָּבָר אַחֵר, כֹּבֶד אֶבֶן, אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא כִּבַּדְתִּי אֶת יִשְׂרָאֵל בָּעוֹלָם שֶׁנִּקְרְאוּ אֶבֶן, כְּמָה דְתֵימָא (בראשית מט, כד): מִשָּׁם רֹעֶה אֶבֶן יִשְׂרָאֵל. וְנֵטֶל הַחוֹל, אֵלּוּ יִשְׂרָאֵל שֶׁנִּמְשְׁלוּ לְחוֹל, שֶׁנֶּאֱמַר (הושע ב, א): וְהָיָה מִסְפַּר בְּנֵי יִשְׂרָאֵל כְּחוֹל הַיָּם, שֶׁנָּטַלְתִּי...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_url": "https://www.sefaria.org/Shemot_Rabbah_13.1",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.86,
+        "audit_id": "aud-cit-cue-shemos-5675-04-s04-113",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          191,
+          225
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-pp-shemos-5675-04-s02-imrei-emet-tzafnat-pan",
+      "tier": "ayen_od",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "וע\"ז פתחי רבנן פיתחא להאי",
+      "target_work": {
+        "sefer_he": "אמרי אמת",
+        "author_he": "רבי אברהם מרדכי אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק–גור–פשיסחא",
+        "reliability": "downstream_reception",
+        "court_id": "gur"
+      },
+      "display_ref_he": "אמרי אמת, פרשת מקץ–ויגש ד״ה צפנת פענח",
+      "sefaria_ref": "Otzaria:אמרי אמת#142",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "ויקרא פרעה שם יוסף צפנת פענח, דקדק האמרי אמת שלפי פירוש רש״י מפרש הצפונות היה צריך להיקרא פענח צפונות, אלא שמרמז על כחו של יוסף להסתיר את עצמו, וזהו צפנת פענח שהיה מצפין את הנגלה.",
+      "relationship_type": "complementary_angle",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "downstream_reception",
+      "scope": "segment",
+      "footnote_he": "בהמשך לשיטת פשיסחא וסוכטשוב בהסתר הצדיק, מדייק האמרי אמת מסדר התיבות 'צפנת פענח' (ולא 'פענח צפונות') שעיקר כחו של יוסף היה להצפין ולהסתיר גם את מה שגלוי.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-shemos-5675-04-s02-imrei-emet-tzafnat-pan",
+        "blind_scores": {
+          "shared_anchor": 1,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה."
+      },
+      "source_url": "https://github.com/Sivan22/otzaria-library",
+      "one_line_note_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה.",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "source_version_url": "https://github.com/Sivan22/otzaria-library"
+    },
+    {
+      "parallel_id": "par-pp-shemos-5675-04-s03-sefat-emet-miketz-5632",
+      "tier": "iyun",
+      "seg_index": 3,
+      "dibur_hamatchil_he": "והנה במדרש וימת יוסף וגו'",
+      "target_work": {
+        "sefer_he": "שפת אמת",
+        "author_he": "רבי יהודה אריה ליב אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק–גור–פשיסחא",
+        "reliability": "primary",
+        "court_id": "gur"
+      },
+      "display_ref_he": "שפת אמת, בראשית, מקץ תרל״ב ד״ה מה שלא הכירו",
+      "sefaria_ref": "Sefat Emet, Genesis, Miketz 2:4",
+      "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz.2.4",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "target_excerpt_he": "מה שלא הכירו בו השבטים שהוא יוסף, כי זה כח יוסף הצדיק ויהי בבית אדוניו כו', שיכול להסתיר עצמו שלא יהיה ניכר על פניו את מהותו וקדושתו.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "yesod_lineage",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "השפת אמת מעמיד את אי-זיהויו של יוסף על ידי אחיו לא כחסרון בהבחנת השבטים אלא כמעלת הצדיק המסוגל להצניע את מהותו הפנימית בתוך תהלוכותיו החיצוניות.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-shemos-5675-04-s03-sefat-emet-miketz-5632",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו."
+      },
+      "guiding_question_he": "כיצד מבאר השפת אמת את יכולתו של יוסף להסתיר את צדקתו בפני אחיו הקדושים?",
+      "one_line_note_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו.",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ],
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz.2.4"
+    },
+    {
+      "parallel_id": "par-pp-shemos-5675-04-s03-pri-tzaddik-vayigash-1",
+      "tier": "iyun",
+      "seg_index": 3,
+      "dibur_hamatchil_he": "במדרש וימת יוסף וגו' אעפ\"י שמת יוסף",
+      "target_work": {
+        "sefer_he": "פרי צדיק",
+        "author_he": "רבי צדוק הכהן מלובלין",
+        "intellectual_stream": "izhbitz_radzin_lublin",
+        "stream_label_he": "איזביצא–ראדזין–לובלין",
+        "reliability": "primary",
+        "court_id": "lublin_kozhnitz"
+      },
+      "display_ref_he": "פרי צדיק, בראשית, ויגש אות י״ג",
+      "sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
+      "sefaria_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
+      "target_excerpt_he": "וירא יוסף את אחיו ויכירם ויתנכר אליהם, יש לומר שמפני שעלה על דעתו פן יכירוהו אחיו שהיו קדושי עליון על ידי הזיו מאור פניו שלו, ועל זה התגבר שהטמין והסתיר את המאור פנים שלו בקרבו שלא יכירוהו.",
+      "relationship_type": "parallel_synthesis",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "רבי צדוק הכהן מלובלין מבאר ש'ויתנכר אליהם' היינו פעולה פנימית של הטמנת זיו הקדושה שבעצם פניו, כי לפני אחים קדושי עליון נדרשה התגברות מיוחדת להעלים את מאור צדקתו.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-shemos-5675-04-s03-pri-tzaddik-vayigash-1",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון."
+      },
+      "guiding_question_he": "מהו פירוש 'ויתנכר אליהם' לפי הפרי צדיק ומדוע נצרכה התגברות להסתיר את מאור פניו?",
+      "one_line_note_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ],
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1"
+    },
+    {
+      "parallel_id": "par-pp-shemos-5675-04-s03-mei-hashiloach-vayigas",
+      "tier": "iyun",
+      "seg_index": 3,
+      "dibur_hamatchil_he": "אעפ\"י שמת יוסף ואחיו אלקיהם לא מת",
+      "target_work": {
+        "sefer_he": "מי השילוח",
+        "author_he": "רבי מרדכי יוסף ליינר מאיזביצא",
+        "intellectual_stream": "izhbitz_radzin_lublin",
+        "stream_label_he": "איזביצא–ראדזין–לובלין",
+        "reliability": "primary",
+        "court_id": "izbica"
+      },
+      "display_ref_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה",
+      "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+      "sefaria_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
+      "source_provider": "sefaria",
+      "source_license": "CC0",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
+      "relationship_type": "dialectical_contrast",
+      "rhetorical_stance": "plugta_counter_thesis",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "scope": "segment",
+      "footnote_he": "פלוגתא רעיונית בבית המדרש הפולני: בעוד מי השילוח מעמיד את יהודה על פריצת הגדר החיצוני מתוך בטחון מוחלט בעומק רצון ה׳, השם משמואל מדגיש שהחיבור השלם בין יהודה ליוסף נעשה דווקא בתוך גדרי ההלכה והעבודה המסודרת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-shemos-5675-04-s03-mei-hashiloach-vayigas",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב."
+      },
+      "guiding_question_he": "במה נבדלת תפיסת השם משמואל ביחס שבין יהודה ליוסף מדרכו הרדיקלית של בעל מי השילוח מאיזביצא?",
+      "one_line_note_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
+      "shared_kushya_he": "מהו שורש המחלוקת והחיבור שבין מדת יהודה למדת יוסף בהתגלות הגאולה?",
+      "divergent_terutz_he": "מי השילוח מעמיד את יהודה מעבר לגדר ההלכה הגלוי, ואילו השם משמואל מחבר את התעוררות הלב של יהודה לתוך המסגרת ההלכתית של יוסף.",
+      "disputed_phrase_he": "ויגש אליו יהודה",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ],
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/"
+    }
+  ],
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-shemos-5675-04-s03-072",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 378,
+        "char_end": 382,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "generic_self",
+      "target_unit_ref": "Shem MiShmuel, Vaera 4:7",
+      "display_ref_he": "שם משמואל, וארא תרע\"ב",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vaera_4.7",
+      "target_excerpt_he": "יש להתבונן שמצות מילה ניתן לאברהם אבינו ע\"ה בשם אל ש', וי\"ל הטעם בפשיטות לפי מה דאיתא בספה\"ק בטעם מצות מילה, שביום השמיני אחר דאיתישב בי' חילא דהאי עלמא שורה קדושה עליונה על כל נפש מישראל, ושמיני רומז למה שעל הטבע, כי הטבע היא שבעה, ובכל מה שבטבע אין צורך לסלק הערלה, אך למה שלמעלה מהטבע צריך לסלק הערלה לבל יהי' לה אחיזה במה שלמעלה מהטבע ותתחזק ותתקף עוד יותר, והנה שם אל ש' פרשו בו שאמר לעולמו די, והיינו שלא אז לבד בפעם אחת רק בכל עת הוא אומר די לבל תתפשט הקדושה יותר לבל יאחזו בה החיצונים, ועיין בספר עבודת ישראל פ' וארא, וע\"כ בשם הזה השומר שלא תתפשט הקדושה למקומות שאינם ראויים, צוה על המילה, ובזה תוכחות מגולה ללב איש שידקדק במעשיו שהקלקול לא ע",
+      "resolution_method": "blind_verified",
+      "confidence": 0.85
+    }
+  ]
+}

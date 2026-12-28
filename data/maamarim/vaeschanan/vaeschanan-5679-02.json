@@ -302,9 +302,9 @@
             "cit-cue-vaeschanan-5679-02-s01-089",
             "cit-vaeschanan-5679-02-02",
             "cit-vaeschanan-5679-02-03",
-            "cit-cue-vaeschanan-5679-02-s01-090",
             "cit-iv-vaeschanan-5679-02-s01-01",
-            "cit-iv-vaeschanan-5679-02-s01-02"
+            "cit-iv-vaeschanan-5679-02-s01-02",
+            "cit-cue-vaeschanan-5679-02-s01-090"
           ],
           "sugya_dossier_ids": [
             "dos-e5fbd14301"
@@ -343,13 +343,13 @@
         "audit_id": "aud-cit-vaeschanan-5679-02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8734,
+          "composite_score": 0.8904,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7965,
-            "relevance": 0.8559,
-            "topic_alignment": 0.8613,
+            "relevance": 1.0,
+            "topic_alignment": 0.8776,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -360,17 +360,19 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Devarim_Rabbah_2.10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Devarim_Rabbah_2.10",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01637.html",
       "quote_spans": [
         [
           472,
           561
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-4c18f7cd",
+      "angle_label_he": "ביאור סדר התפילה בבריאה וכוח ייחוד השם לסלק המזיקים"
     },
     {
       "citation_id": "cit-vaeschanan-5679-02-04",
@@ -392,8 +394,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט מדויק של הפסוק בהבדל קיצור השם הא וכתיב מלא לעבוד",
-        "girsa_variant_kind": "alternative_girsa"
+        "girsa_variant_note_he": "ציטוט מדויק של הפסוק בהבדל קיצור השם הא וכתיב מלא לעבוד"
       },
       "verification": {
         "status": "verified_exact",
@@ -402,7 +403,7 @@
         "audit_id": "aud-cit-vaeschanan-5679-02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9313,
+          "composite_score": 0.9311,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -425,10 +426,10 @@
           189
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_2.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_2.5",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "extra_anchors": [
         {
           "char_start": 228,
@@ -497,12 +498,12 @@
         "audit_id": "aud-cit-cue-vaeschanan-5679-02-s01-088",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.744,
+          "composite_score": 0.7433,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.9021,
-            "relevance": 0.9617,
+            "relevance": 0.9567,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -516,9 +517,9 @@
           "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_2.5.2",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_2.5.2",
       "quote_spans": [
         [
@@ -633,7 +634,7 @@
         "audit_id": "aud-cit-vaeschanan-5679-02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -650,10 +651,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_104.22",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_104.22",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-b6f08f51",
       "angle_label_he": "ביאור סדר התפילה בבריאה וכוח ייחוד השם לסלק המזיקים",
       "expounding_sources": [
@@ -698,7 +699,7 @@
         "audit_id": "aud-cit-vaeschanan-5679-02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -715,91 +716,13 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Lamentations_3.44",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Lamentations_3.44",
-      "angle_id": "ang-719eeddb",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-3f19d9c3",
       "angle_label_he": "ביאור סדר התפילה בבריאה וכוח ייחוד השם לסלק המזיקים",
       "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-cue-vaeschanan-5679-02-s01-090",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 874,
-        "char_end": 1091,
-        "exact_text": "בפסוק הן עם כלביא יקום, אין אומה בעולם כיוצא בהם הרי הם ישנים מן התורה ומן המצות ועומדין משנתן כאריות וחוטפין ק\"ש וממליכין להקב\"ה ונעשים כאריות וכו' כשהוא אומר ה' אחד נאכלים המחבלים מפניו ומלחשים אחריו בשכמל\"ו ובורחין"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "במדבר רבה כ׳:כ׳",
-      "sefaria_ref": "Bamidbar Rabbah 20:20",
-      "sefaria_url": "https://www.sefaria.org/Bamidbar_Rabbah_20.20",
-      "canonical_excerpt_he": "...הֶן עָם כְּלָבִיא יָקוּם (במדבר כג, כד), אֵין אֻמָּה בָּעוֹלָם כַּיּוֹצֵא בָהֶם, הֲרֵי הֵן יְשֵׁנִים מִן הַתּוֹרָה וּמִן הַמִּצְווֹת וְעוֹמְדִין מִשְּׁנָתָן כַּאֲרָיוֹת וְחוֹטְפִין קְרִיאַת שְׁמַע וּמַמְלִיכִין לְהַקָּדוֹשׁ בָּרוּךְ הוּא, וְנַעֲשִׂין כַּאֲרָיוֹת וּמַפְלִיגִין לְדֶרֶךְ אֶרֶץ, לְמַשָֹּׂא וּמַתָּן, אִם נִתְקַל אֶחָד מֵהֶם בְּכֻלָּם אוֹ אִם מְחַבְּלִין בָּאִין לִגַּע בְּאֶחָד מֵהֶן, מַמְלִיךְ לְהַקָּדוֹשׁ בָּרוּךְ הוּא (במדבר כג, כד): לֹא יִשְׁכַּב עַד יֹאכַל טֶרֶף, כְּשֶׁהוּא אוֹמֵר (דברים ו, ד):...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "source_url": "https://www.sefaria.org/Bamidbar_Rabbah_20.20",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט מהזיכרון עם קיצור באמצעות וכו ודילוג על תיבות באמצע"
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.86,
-        "audit_id": "aud-cit-cue-vaeschanan-5679-02-s01-090",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7201,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.7594,
-            "relevance": 0.9,
-            "topic_alignment": 0.8323,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
-        }
-      },
-      "chain_children": [
-        {
-          "citation_id": "cit-iv-vaeschanan-5679-02-s01-01",
-          "sefaria_ref": "Numbers 23:24",
-          "display_he": "במדבר כ״ג:כ״ד",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-iv-vaeschanan-5679-02-s01-02",
-          "sefaria_ref": "Deuteronomy 6:4",
-          "display_he": "דברים ו׳:ד׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bamidbar_Rabbah_20.20",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bamidbar_Rabbah_20.20",
-      "apparatus_tier": "makor",
-      "quote_spans": [
-        [
-          3,
-          265
-        ]
-      ],
-      "ellipsis_tail_he": "וּמַפְלִיגִין לְדֶרֶךְ אֶרֶץ, לְמַשָֹּׂא וּמַתָּן, אִם נִתְקַל אֶחָד מֵהֶם בְּכֻלָּם אוֹ אִם מְחַבְּלִין בָּאִין"
     },
     {
       "citation_id": "cit-iv-vaeschanan-5679-02-s01-01",
@@ -829,7 +752,7 @@
         "audit_id": "aud-cit-iv-vaeschanan-5679-02-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -846,10 +769,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Numbers_23.24",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Numbers_23.24",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-cue-vaeschanan-5679-02-s01-090",
@@ -897,7 +820,7 @@
         "audit_id": "aud-cit-iv-vaeschanan-5679-02-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7741,
+          "composite_score": 0.7742,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
@@ -916,10 +839,10 @@
           "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Deuteronomy_6.4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Deuteronomy_6.4",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-cue-vaeschanan-5679-02-s01-090",
@@ -929,9 +852,85 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-e159f7de",
-      "angle_label_he": "יישוב המדרש שישראל זכו לקריאת שמע מיעקב לפי סדר התפילה",
+      "angle_id": "ang-bb46da6b",
+      "angle_label_he": "ביאור סדר התפילה בבריאה וכוח ייחוד השם לסלק המזיקים",
       "apparatus_tier": "remez"
+    },
+    {
+      "citation_id": "cit-cue-vaeschanan-5679-02-s01-090",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 880,
+        "char_end": 1091,
+        "exact_text": "הן עם כלביא יקום, אין אומה בעולם כיוצא בהם הרי הם ישנים מן התורה ומן המצות ועומדין משנתן כאריות וחוטפין ק\"ש וממליכין להקב\"ה ונעשים כאריות וכו' כשהוא אומר ה' אחד נאכלים המחבלים מפניו ומלחשים אחריו בשכמל\"ו ובורחין"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "במדבר רבה כ׳:כ׳",
+      "sefaria_ref": "Bamidbar Rabbah 20:20",
+      "sefaria_url": "https://www.sefaria.org/Bamidbar_Rabbah_20.20",
+      "canonical_excerpt_he": "...הֶן עָם כְּלָבִיא יָקוּם (במדבר כג, כד), אֵין אֻמָּה בָּעוֹלָם כַּיּוֹצֵא בָהֶם, הֲרֵי הֵן יְשֵׁנִים מִן הַתּוֹרָה וּמִן הַמִּצְווֹת וְעוֹמְדִין מִשְּׁנָתָן כַּאֲרָיוֹת וְחוֹטְפִין קְרִיאַת שְׁמַע וּמַמְלִיכִין לְהַקָּדוֹשׁ בָּרוּךְ הוּא, וְנַעֲשִׂין כַּאֲרָיוֹת וּמַפְלִיגִין לְדֶרֶךְ אֶרֶץ, לְמַשָֹּׂא וּמַתָּן, אִם נִתְקַל אֶחָד מֵהֶם בְּכֻלָּם אוֹ אִם מְחַבְּלִין בָּאִין לִגַּע בְּאֶחָד מֵהֶן, מַמְלִיךְ לְהַקָּדוֹשׁ בָּרוּךְ הוּא (במדבר כג, כד): לֹא יִשְׁכַּב עַד יֹאכַל טֶרֶף, כְּשֶׁהוּא אוֹמֵר (דברים ו, ד):...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "source_url": "https://www.sefaria.org/Bamidbar_Rabbah_20.20",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "ציטוט מהזיכרון עם קיצור באמצעות וכו ודילוג על תיבות באמצע"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.86,
+        "audit_id": "aud-cit-cue-vaeschanan-5679-02-s01-090",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.907,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.8484,
+            "relevance": 0.9389,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-vaeschanan-5679-02-s01-01",
+          "sefaria_ref": "Numbers 23:24",
+          "display_he": "במדבר כ״ג:כ״ד",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-iv-vaeschanan-5679-02-s01-02",
+          "sefaria_ref": "Deuteronomy 6:4",
+          "display_he": "דברים ו׳:ד׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01636.html",
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וּמַפְלִיגִין לְדֶרֶךְ אֶרֶץ, לְמַשָֹּׂא וּמַתָּן, אִם נִתְקַל אֶחָד מֵהֶם בְּכֻלָּם אוֹ אִם מְחַבְּלִין בָּאִין",
+      "quote_spans": [
+        [
+          3,
+          265
+        ]
+      ]
     }
   ],
   "parallels": [
@@ -968,7 +967,7 @@
         "blind_target_thesis_he": "באר מים חיים מבאר שהחטא גורם לסילוק אור הקדושה ומתוך כך מתגברים ומושלים כוחות הקליפה."
       },
       "source_license_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_6.3.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_version_title": "Be'er Mayim Chaim, Jerusalem 1991.",
       "source_version_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_6.3.1",
       "shared_anchors": [
         "Psalms 104:22"
@@ -984,7 +983,13 @@
       "sugya_dossier_id": "dos-e5fbd14301"
     }
   ],
-  "theme_memberships": [],
+  "theme_memberships": [
+    {
+      "theme_id": "kriyat-shema",
+      "centrality": "core",
+      "distinctive_contribution_he": "סילוק המזיקים מכוח ייחוד השם"
+    }
+  ],
   "composite_threads": [
     {
       "thread_id": "thr-vaeschanan-5679-02-s01",

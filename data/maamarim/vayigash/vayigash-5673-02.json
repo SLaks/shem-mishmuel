@@ -188,6 +188,26 @@
             "text": "“"
           },
           {
+            "raw_pos": 169,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 182,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 192,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 232,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 238,
             "replace_len": 1,
             "text": "."
@@ -266,8 +286,9 @@
             "par-vayigash-5673-02-06"
           ],
           "linked_citation_ids": [
+            "cit-iv-vayigash-5673-02-s01-01",
             "cit-cue-vayigash-5673-02-s01-396",
-            "cit-iv-vayigash-5673-02-s01-01"
+            "cit-ob-vayigash-5673-02-s01-01"
           ]
         },
         {
@@ -347,98 +368,6 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-cue-vayigash-5673-02-s01-396",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 6,
-        "char_end": 80,
-        "exact_text": "אמר רבי סימון בנימוסיות שלנו כתוב ואם אין לו ונמכר בגניבתו, וזה יש לו לשלם"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "opening_catalyst",
-      "display_ref_he": "בראשית רבה צ״ג:ו׳",
-      "sefaria_ref": "Bereshit Rabbah 93:6",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.6",
-      "canonical_excerpt_he": "...בִּייָּה אַתְּ מַעֲבִיר עָלֵינוּ אֲדֹנִי, שֶׁכָּךְ אָמַרְתָּ לָנוּ (בראשית מד, כא): הוֹרִדֻהוּ אֵלָי וגו', זוֹ הִיא הַשָּׂמַת עַיִן, נֶהְפַּךְ הַדָּבָר שֶׁאָמַרְתָּ לְסַמְיוּת עֵינַיִם. אָמַר רַבִּי סִימוֹן בְּנִימוּסוֹת שֶׁלָּנוּ כְּתִיב (שמות כב, ב): וְאִם אֵין לוֹ וְנִמְכַּר בִּגְנֵבָתוֹ, וְזֶה יֵשׁ לוֹ לְשַׁלֵּם. יְדַבֶּר נָא עַבְדְּךָ, יִכָּנְסוּ דְבָרַי בְּאָזְנֶיךָ, זְקֵנְתּוֹ שֶׁל זֶה עַל יְדֵי שֶׁמְּשָׁכָהּ פַּרְעֹה לַיְלָה אַחַת לָקָה בִּנְגָעִים הוּא וְכָל בֵּיתוֹ, דִּכְתִיב (בראשית יב, יז): וַיְנַגַּע ה' אֶת פַּרְעֹה, הִזָּהֵר שֶׁלֹא יִלְקֶה אוֹתוֹ הָאִישׁ...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט קרוב למקור עם שינוי לשון קל בנימוסיות וכתוב"
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.9,
-        "audit_id": "aud-cit-cue-vayigash-5673-02-s01-396",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7579,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
-        }
-      },
-      "extra_anchors": [
-        {
-          "char_start": 192,
-          "char_end": 232,
-          "exact_text": "אני את חרבי ממך אני מתחיל ובפרעה רבך אני",
-          "excerpt_he": "...יג): וַיִּגַּשׁ יוֹאָב וְהָעָם אֲשֶׁר עִמּוֹ לַמִּלְחָמָה, רַבִּי נְחֶמְיָה אוֹמֵר הֲגָשָׁה לְפִיּוּס, הֵיךְ מָה דְאַתְּ אָמַר (יהושע יד, ו): וַיִּגְשׁוּ בְנֵי יְהוּדָה אֶל יְהוֹשֻׁעַ לְפַיְיסוֹ. רַבָּנָן אָמְרֵי הֲגָשָׁה לִתְפִלָּה (מלכים א יח, לו): וַיִּגַּשׁ אֵלִיָּהוּ הַנָּבִיא וַיֹּאמַר ה' אֱלֹהֵי וגו'. רַבִּי אֶלְעָזָר אָמַר פְּשַׁט לְהוֹן אִם לְמִלְחָמָה אֲנִי בָא, אִם לְפִיּוּס אֲנִי בָא, אִם לִתְפִלָּה אֲנִי בָא. בִּי אֲדֹנִי, בִּי וְלֹא בֵיהּ, אִם לְמַמְלֵא מַיָא אֲנָא, אִם לְשַׁמָּשָׁא אֲנָא, אִם לְמִפְצַע קִיסִין אֲנָא. דָּבָר אַחֵר, בִּי אֲדֹנִי, בִּייָּה אַתְּ מַעֲבִיר עָלֵינוּ אֲדֹנִי, שֶׁכָּךְ אָמַרְתָּ לָנוּ (בראשית מד, כא):..."
-        }
-      ],
-      "chain_children": [
-        {
-          "citation_id": "cit-iv-vayigash-5673-02-s01-01",
-          "sefaria_ref": "Exodus 22:2",
-          "display_he": "שמות כ״ב:ב׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_93.6",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.6",
-      "quote_spans": [
-        [
-          189,
-          320
-        ]
-      ],
-      "angle_id": "ang-3cdf721a",
-      "angle_label_he": "פתיחת יהודה מנימוסי התורה ובטחונו בהשם הנשען על הדין",
-      "expounding_sources": [
-        {
-          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:6:10",
-          "display_he": "עץ יוסף",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "טעם אזהרת יהודה ליוסף ולפרעה",
-          "one_line_note_he": "המפרש מסביר מדוע איים יהודה שיתחיל ביוסף ויסיים בפרעה מפני ששלח פרעה גיבורים להילחם בו",
-          "excerpt_he": "ממך אני מתחיל כו'. והיינו כי כמוך כפרעה. וזה בעבור ששלח פרעה גבורים מחיילותיו להלחם ביהודה וסייעתו כדלעיל פ' צ\"א:",
-          "stance": "expands",
-          "supercommentary_of": "Midrash Rabbah",
-          "stance_note_he": "מרחיב את ענין המדרש המובא במאמר בביאור מעשה פרעה"
-        }
-      ],
-      "apparatus_tier": "makor"
-    },
-    {
       "citation_id": "cit-iv-vayigash-5673-02-s01-01",
       "seg_index": 1,
       "source_anchor": {
@@ -466,7 +395,7 @@
         "audit_id": "aud-cit-iv-vayigash-5673-02-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -483,10 +412,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Exodus_22.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Exodus_22.2",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-cue-vayigash-5673-02-s01-396",
@@ -519,6 +448,161 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-cue-vayigash-5673-02-s01-396",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 6,
+        "char_end": 80,
+        "exact_text": "אמר רבי סימון בנימוסיות שלנו כתוב ואם אין לו ונמכר בגניבתו, וזה יש לו לשלם"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "בראשית רבה צ״ג:ו׳",
+      "sefaria_ref": "Bereshit Rabbah 93:6",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.6",
+      "canonical_excerpt_he": "...בִּייָּה אַתְּ מַעֲבִיר עָלֵינוּ אֲדֹנִי, שֶׁכָּךְ אָמַרְתָּ לָנוּ (בראשית מד, כא): הוֹרִדֻהוּ אֵלָי וגו', זוֹ הִיא הַשָּׂמַת עַיִן, נֶהְפַּךְ הַדָּבָר שֶׁאָמַרְתָּ לְסַמְיוּת עֵינַיִם. אָמַר רַבִּי סִימוֹן בְּנִימוּסוֹת שֶׁלָּנוּ כְּתִיב (שמות כב, ב): וְאִם אֵין לוֹ וְנִמְכַּר בִּגְנֵבָתוֹ, וְזֶה יֵשׁ לוֹ לְשַׁלֵּם. יְדַבֶּר נָא עַבְדְּךָ, יִכָּנְסוּ דְבָרַי בְּאָזְנֶיךָ, זְקֵנְתּוֹ שֶׁל זֶה עַל יְדֵי שֶׁמְּשָׁכָהּ פַּרְעֹה לַיְלָה אַחַת לָקָה בִּנְגָעִים הוּא וְכָל בֵּיתוֹ, דִּכְתִיב (בראשית יב, יז): וַיְנַגַּע ה' אֶת פַּרְעֹה, הִזָּהֵר שֶׁלֹא יִלְקֶה אוֹתוֹ הָאִישׁ...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "ציטוט קרוב למקור עם שינוי לשון קל בנימוסיות וכתוב"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-vayigash-5673-02-s01-396",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9543,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 1.0,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "extra_anchors": [
+        {
+          "char_start": 192,
+          "char_end": 232,
+          "exact_text": "אני את חרבי ממך אני מתחיל ובפרעה רבך אני",
+          "excerpt_he": "...כְּאָבָק. כִּי כָמוֹךָ כְּפַרְעֹה, מַה פַּרְעֹה גּוֹזֵר וְאֵינוֹ מְקַיֵּם אַף אַתָּה גוֹזֵר וְאֵינְךָ מְקַיֵּם. מַה פַּרְעֹה לָהוּט אַחַר הַזְּכָרִים אַף אַתָּה כֵּן, מַה פַּרְעֹה מֶלֶךְ וְאַתָּה שֵׁנִי לוֹ בְּאֶרֶץ מִצְרַיִם, כָּךְ אַבָּא מֶלֶךְ בְּאֶרֶץ כְּנַעַן וַאֲנִי שֵׁנִי לוֹ, וְאִם שׁוֹלֵף אֲנִי אֶת חַרְבִּי מִמְּךָ אֲנִי מַתְחִיל וּבְפַרְעֹה רַבְּךָ אֲנִי מְסַיֵּם. אִלּוּ אָמַר מִפַּרְעֹה אֲנִי מַתְחִיל הָיָה מַנִּיחוֹ, כֵּיוָן שֶׁאָמַר מִמְּךָ אֲנִי מַתְחִיל רָמַז לִמְנַשֶּׁה וּרְפַשׁ חַד רֶפֶשׁ וְזָעַת כָּל פָּלָטִין, אֲמַר דֵּין רֶפֶשׁ מִן בֵּית אַבָּא, כֵּיוָן דְּחָמֵי מִילֵיהּ כֵּן שָׁרֵי מִשְׁתָּעֵי מִילִין רַכִּיכִין, אֲדֹנִי שָׁאַל.",
+          "quote_spans": [
+            [
+              302,
+              369
+            ]
+          ]
+        }
+      ],
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-vayigash-5673-02-s01-01",
+          "sefaria_ref": "Exodus 22:2",
+          "display_he": "שמות כ״ב:ב׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "quote_spans": [
+        [
+          189,
+          320
+        ]
+      ],
+      "angle_id": "ang-9f11c227",
+      "angle_label_he": "פתיחת יהודה מנימוסי התורה ובטחונו בהשם הנשען על הדין",
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:6:10",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "טעם אזהרת יהודה ליוסף ולפרעה",
+          "one_line_note_he": "המפרש מסביר מדוע איים יהודה שיתחיל ביוסף ויסיים בפרעה מפני ששלח פרעה גיבורים להילחם בו",
+          "excerpt_he": "ממך אני מתחיל כו'. והיינו כי כמוך כפרעה. וזה בעבור ששלח פרעה גבורים מחיילותיו להלחם ביהודה וסייעתו כדלעיל פ' צ\"א:",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב את ענין המדרש המובא במאמר בביאור מעשה פרעה"
+        }
+      ],
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-ob-vayigash-5673-02-s01-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 169,
+        "char_end": 182,
+        "exact_text": "כי כמוך כפרעה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה צ״ג:א׳",
+      "sefaria_ref": "Bereshit Rabbah 93:1",
+      "canonical_excerpt_he": "...דָּבָר בְּאָזְנֵי אֲדֹנִי וְאַל יִחַר אַפְּךָ בְּעַבְדֶּךָ כִּי כָמוֹךָ כְּפַרְעֹה (בראשית מד, יח). (משלי ו, א ג): בְּנִי אִם עָרַבְתָּ לְרֵעֶךָ וגו' נוֹקַשְׁתָּ בְאִמְרֵי פִיךָ וגו' עֲשֵׂה זֹאת וגו', אָמַר רַבִּי חֲנִינָא בְּרַח מִן שָׁלשׁ וְהִדָּבֵק בְּשָׁלשׁ, בְּרַח מִן הַפִּקְדוֹנוֹת וּמִן הַמֵּאוּנִים וּמִלַּעֲשׂוֹת עֲרֵבוּת בֵּין אָדָם לַחֲבֵרוֹ. הִדָּבֵק בַּחֲלִיצָה, וּבַהֲפָרַת נְדָרִים, וּבַהֲבָאַת שָׁלוֹם שֶׁבֵּין אָדָם לַחֲבֵרוֹ. אָמַר רַבִּי בֶּרֶכְיָה אָמַר רַבִּי שִׁמְעוֹן בַּר אַבָּא לֵית שְׁמֵיהּ פִּקָּדוֹן אֶלָּא פּוּק דּוֹן....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.96,
+        "audit_id": "aud-cit-ob-vayigash-5673-02-s01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.1",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "quote_spans": [
+        [
+          62,
+          85
+        ]
+      ],
+      "apparatus_tier": "makor",
+      "angle_id": "ang-64d9b1bd",
+      "angle_label_he": "פתיחת יהודה מנימוסי התורה ובטחונו בהשם הנשען על הדין"
+    },
+    {
       "citation_id": "cit-vayigash-5673-02-04",
       "seg_index": 1,
       "source_anchor": {
@@ -547,7 +631,7 @@
         "audit_id": "aud-cit-vayigash-5673-02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9034,
+          "composite_score": 0.9033,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -564,17 +648,17 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Jeremiah_9.22",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Jeremiah_9.22",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           24,
           105
         ]
       ],
-      "angle_id": "ang-02fb456d",
+      "angle_id": "ang-e99096a0",
       "angle_label_he": "פתיחת יהודה מנימוסי התורה ובטחונו בהשם הנשען על הדין",
       "expounding_sources": [
         {
@@ -630,7 +714,7 @@
         "audit_id": "aud-cit-vayigash-5673-02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.933,
+          "composite_score": 0.9329,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -647,18 +731,18 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Sotah_36b.10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sotah_36b.10",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
       "quote_spans": [
         [
           232,
           289
         ]
       ],
-      "angle_id": "ang-35658ad0",
-      "angle_label_he": "קידוש השם בסתר של יוסף לעומת מלכות יהודה בפרהסיא",
+      "angle_id": "ang-3fddc416",
+      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
       "apparatus_tier": "makor"
     },
     {
@@ -690,12 +774,12 @@
         "audit_id": "aud-cit-vayigash-5673-02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8341,
+          "composite_score": 0.8338,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7208,
-            "relevance": 0.8416,
+            "relevance": 0.8393,
             "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -707,10 +791,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_44.17",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_44.17",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-ffd9efda",
       "expounding_sources": [
         {
@@ -731,7 +815,8 @@
           119,
           146
         ]
-      ]
+      ],
+      "angle_label_he": "פתיחת יהודה מנימוסי התורה ובטחונו בהשם הנשען על הדין"
     },
     {
       "citation_id": "cit-vayigash-5673-02-09",
@@ -761,7 +846,7 @@
         "audit_id": "aud-cit-vayigash-5673-02-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -778,12 +863,12 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_119.121",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_119.121",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "source_url": "https://www.sefaria.org/Psalms_119.121",
-      "angle_id": "ang-03419055",
+      "angle_id": "ang-4ce31b32",
       "angle_label_he": "המשל והדוגמה מההבדל בין תפקיד השופטים לתפקיד המלכים בישראל",
       "apparatus_tier": "makor"
     }
@@ -842,7 +927,7 @@
         "stream_label_he": "קבלה, ראשונים ומחשבה",
         "reliability": "primary"
       },
-      "display_ref_he": "אהל יעקב על התורה, ויגש ב׳:א׳",
+      "display_ref_he": "אהל יעקב, ויגש ב׳:א׳",
       "sefaria_ref": "Ohel Ya'akov on Torah, Vayigash 2:1",
       "sefaria_url": "https://www.sefaria.org/Ohel_Ya%27akov_on_Torah%2C_Vayigash_2.1",
       "source_provider": "sefaria",
@@ -862,7 +947,7 @@
         "blind_target_thesis_he": "אוהל יעקב שואל מדוע טען יהודה למצרי מנימוסי ישראל ומשיב שטען מתוך הדין השכלי הכללי."
       },
       "source_license_url": "https://www.sefaria.org/Ohel_Ya'akov_on_Torah,_Vayigash_2.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_version_title": "Jerusalem, 2009",
       "source_version_url": "https://www.sefaria.org/Ohel_Ya'akov_on_Torah,_Vayigash_2.1",
       "guiding_question_he": "כיצד מיישב האוהל יעקב את טענת השבטים מנימוסי התורה מול שליט מצרים בדרך הדין השכלי?",
       "scope": "segment",
@@ -928,29 +1013,30 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "במדרש אמר רבי סימון בנימוסיות",
       "title_he": "פתיחת יהודה מנימוסי התורה ובטחונו בהשם הנשען על הדין",
-      "synthesis_he": "בראשית רבה צ״ג:ו׳: פתיחת יהודה מנימוסי התורה ובטחונו בהשם הנשען על הדין · עץ יוסף: המפרש מסביר מדוע איים יהודה שיתחיל ביוסף ויסיים בפרעה מפני ששלח פרעה גיבורים להילחם בו · אהל יעקב על התורה, ויגש ב׳:א׳: בעל האוהל יעקב מעורר אותה תמיהה עצמה ומסביר כי השבטים תבעו דין שכלי וישר שגם אומות העולם · ישמח משה, ויגש ד׳:א׳: הקטע מקשה מדוע טען יהודה מדין תורה ומבאר שבדברי יוסף הבין שדן בדיני ישראל ולא כעמים.",
+      "synthesis_he": "שמות כ״ב:ב׳: פתיחת יהודה מנימוסי התורה ובטחונו בהשם הנשען על הדין · אבן עזרא על שמות; פירוש הקצר כ״ב:ב׳:ב׳: אבן עזרא מפרש את התנאים ההלכתיים למכירת גנב בגניבתו כשאין לו לשלם · אהל יעקב, ויגש ב׳:א׳: בעל האוהל יעקב מעורר אותה תמיהה עצמה ומסביר כי השבטים תבעו דין שכלי וישר שגם אומות העולם · ישמח משה, ויגש ד׳:א׳: הקטע מקשה מדוע טען יהודה מדין תורה ומבאר שבדברי יוסף הבין שדן בדיני ישראל ולא כעמים.",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",
           "rhetorical_stance": "yesod_lineage",
-          "display_ref_he": "בראשית רבה צ״ג:ו׳",
-          "sefaria_ref": "Bereshit Rabbah 93:6",
-          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_93.6",
-          "excerpt_he": "...בִּייָּה אַתְּ מַעֲבִיר עָלֵינוּ אֲדֹנִי, שֶׁכָּךְ אָמַרְתָּ לָנוּ (בראשית מד, כא): הוֹרִדֻהוּ אֵלָי וגו', זוֹ הִיא הַשָּׂמַת עַיִן, נֶהְפַּךְ",
+          "display_ref_he": "שמות כ״ב:ב׳",
+          "sefaria_ref": "Exodus 22:2",
+          "source_url": "https://www.sefaria.org/Exodus_22.2",
+          "excerpt_he": "אִם־זָרְחָ֥ה הַשֶּׁ֛מֶשׁ עָלָ֖יו דָּמִ֣ים ל֑וֹ שַׁלֵּ֣ם יְשַׁלֵּ֔ם אִם־אֵ֣ין ל֔וֹ וְנִמְכַּ֖ר בִּגְנֵבָתֽוֹ׃",
           "note_he": "פתיחת יהודה מנימוסי התורה ובטחונו בהשם הנשען על הדין"
         },
         {
           "stratum": "rishonim_supercommentaries",
           "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "עץ יוסף",
-          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 93:6:10",
-          "excerpt_he": "ממך אני מתחיל כו'. והיינו כי כמוך כפרעה. וזה בעבור ששלח פרעה גבורים מחיילותיו להלחם ביהודה וסייעתו כדלעיל פ' צ\"א:",
-          "note_he": "המפרש מסביר מדוע איים יהודה שיתחיל ביוסף ויסיים בפרעה מפני ששלח פרעה גיבורים להילחם בו"
+          "display_ref_he": "אבן עזרא על שמות; פירוש הקצר כ״ב:ב׳:ב׳",
+          "sefaria_ref": "Ibn Ezra HaKatzar on Exodus 22:2:2",
+          "source_url": "https://www.sefaria.org/Ibn_Ezra_HaKatzar_on_Exodus_22.2.2",
+          "excerpt_he": "ונמכר בית דין ימכרנו, והיה נתכן להמכר כדי גנבתו לולי שהיה קבלה ביד אבותינו כי לא ימכר עד שתהיה גנבתו כנגד שומתו גם הוא הנכון והאמת:",
+          "note_he": "אבן עזרא מפרש את התנאים ההלכתיים למכירת גנב בגניבתו כשאין לו לשלם"
         },
         {
           "stratum": "rishonim_supercommentaries",
           "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "אהל יעקב על התורה, ויגש ב׳:א׳",
+          "display_ref_he": "אהל יעקב, ויגש ב׳:א׳",
           "sefaria_ref": "Ohel Ya'akov on Torah, Vayigash 2:1",
           "source_url": "https://www.sefaria.org/Ohel_Ya%27akov_on_Torah%2C_Vayigash_2.1",
           "excerpt_he": "במדרש: אמר ר' סימון בנימוסות שלנו כתיב אם אין לו ונמכר בגנבתו (שמות כ\"ב, ב') וזה יש לו (פרשה צ\"ג, ו'). השאלה הזאת נפלאה מאד מה להם להקשות לו ממה שכתוב",

@@ -180,7 +180,7 @@
             "text": "”"
           },
           {
-            "raw_pos": 403,
+            "raw_pos": 408,
             "replace_len": 0,
             "text": "“"
           }
@@ -299,12 +299,12 @@
         "audit_id": "aud-cit-vaeschanan-5677-04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7788,
+          "composite_score": 0.7755,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6075,
-            "relevance": 0.8503,
+            "relevance": 0.8215,
             "topic_alignment": 0.7139,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -322,11 +322,13 @@
           55
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Isaiah_40.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Isaiah_40.2",
-      "apparatus_tier": "makor"
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "apparatus_tier": "makor",
+      "angle_id": "ang-6b6c7c19",
+      "angle_label_he": "התעלות ישראל לקראת הדיבור כהכשר לקבלת הנחמה בכפליים"
     },
     {
       "citation_id": "cit-vaeschanan-5677-04-04",
@@ -457,12 +459,12 @@
         "audit_id": "aud-cit-vaeschanan-5677-04-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.911,
+          "composite_score": 0.9117,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8687,
-            "relevance": 0.8928,
+            "relevance": 0.8995,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -480,11 +482,11 @@
           117
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Exodus_6.9",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Exodus_6.9",
-      "angle_id": "ang-7a2d2db4",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-b62d50bc",
       "angle_label_he": "התעלות ישראל לקראת הדיבור כהכשר לקבלת הנחמה בכפליים",
       "expounding_sources": [
         {
@@ -578,12 +580,12 @@
         "audit_id": "aud-cit-mem-vaeschanan-5677-04-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -591,17 +593,17 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Isaiah_40.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Isaiah_40.1",
-      "apparatus_tier": "remez",
-      "angle_id": "ang-e77ee908",
-      "angle_label_he": "התעלות ישראל לקראת הדיבור כהכשר לקבלת הנחמה בכפליים"
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [
@@ -622,7 +624,7 @@
       "sefaria_ref": "Agra DeKala, Beshalach 50",
       "sefaria_url": "https://www.sefaria.org/Agra_DeKala%2C_Beshalach_50",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "...כביכול \"כרחל לפני גוזזיה נאלמה (ישעיה נג ז), סוד נאלמתי דומיה (תהלים לט ג), על כן אין חזון נפרץ ומופסקת הנבואה, והדברים הסתומים בלב אינם יוצאים אל הדיבור, להיות \"דבר י\"י יקר (שמואל א' ג א), \"דבר אל בני ישראל. ובמהרה בימינו לעתיד ושפכתי רוחי על כל בשר ונבאו בניכם ובנותיכם (יואל ג א), כי אז ימשך מהל\"ב אל \"הדבר, ואז \"רחל תקבל תנחומין. וזהו \"דברו על \"לב ירושלים, כי בזמן הגלות קול ברמה נשמע רחל מבכה וכו' (ירמיה לא יד), קול בלא דיבור, מה שאין כן בעת \"דברו על \"לב \"ירושלים היינו בחינת \"רחל, \"דבר \"לב בגימטריא רחל כנ\"ל ונקראת \"ירושלים. וכן היה בגלות מצרים (שמות ב כג) ויאנחו בני ישראל מן העבודה, ויזעקו (בלא דיבור, כי זעקה וצעקה בלי דיבור רק בקול), ותעל שועתם אל האלקים מן העבודה, שהיה חשוב לפני הש\"י כאילו היה שועה בדבור, שידע הש\"י שהוא מחמת הגלות וכובד העבודה סוד נאלמתי דומיה, הנה גם כאן כשיצאו ממצרים ועדיין לא נפטרו...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "באגרא דכלה מבואר שבזמן הגלות הדברים סתומים בלב בלי דיבור, ורק בקיום דברו על לב ירושלים נפתח החיבור מן הלב אל הדיבור ומתקבלת הנחמה.",
@@ -637,8 +639,8 @@
         },
         "blind_target_thesis_he": "האגרא דכלה מבאר שבגלות הלב סתום ללא דיבור כבמצרים ולעתיד ייפתח הדיבור ותתנחם רחל."
       },
-      "source_license_url": "https://www.sefaria.org/Agra_DeKala,_Beshalach_50",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Agra DeKala, Brooklyn, N.Y., 1993",
       "source_version_url": "https://www.sefaria.org/Agra_DeKala,_Beshalach_50",
       "shared_anchors": [
         "Isaiah 40:2"
@@ -669,7 +671,7 @@
       "sefaria_ref": "Netzach Yisrael 49:7",
       "sefaria_url": "https://www.sefaria.org/Netzach_Yisrael_49.7",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "...אבל ישראל בעצמם יש להם מעלת הצורה, ולכך חטאם בכפל מצד הצורה, שהיא שנית על מדריגת החומר. ולקו בכפלים, פירוש, כשם שחטא שלהם אינו לפי מעלת צורתם הנבדלת, שאין ראוי שיהיה בהם חטא לפי מעלתם הנבדלת, ולכך לקו בכפלים, שכל מכות היה שלא בטבע, כי היו מכות מופלאות ומבדלות גם כן, כפי מדריגת הצורה. וכן מתנחמים בנחמות כפולים. והם נחמות שהם שלא בטבע, וכולם הם נחמות אלקיים שראויים אל מעלת הצורה, והם נקראים 'נחמות כפלים'.... ... ...אבל ישראל בעצמם יש להם מעלת הצורה, ולכך חטאם בכפל מצד הצורה, שהיא שנית על מדריגת החומר. ולקו בכפלים, פירוש, כשם שחטא שלהם אינו לפי מעלת צורתם הנבדלת, שאין ראוי שיהיה בהם חטא לפי מעלתם הנבדלת, ולכך לקו בכפלים, שכל מכות היה שלא בטבע, כי היו מכות מופלאות ומבדלות גם כן, כפי מדריגת הצורה. וכן מתנחמים בנחמות כפולים....",
       "relationship_type": "complementary_angle",
       "footnote_he": "המהר״ל בנצח ישראל מבאר שהכפילות בחטא ובנחמה נובעת ממעלת צורתם הנבדלת של ישראל, ולכן נחמתם היא נחמה אלוקית שלמעלה מן הטבע.",
@@ -684,8 +686,8 @@
         },
         "blind_target_thesis_he": "המהרל מבאר שהחטא הלקייה והנחמה בכפליים נובעים ממעלת הצורה האלוקית של ישראל מעל החומר."
       },
-      "source_license_url": "https://www.sefaria.org/Netzach_Yisrael_49.7",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Netzach Yisrael, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 1997",
       "source_version_url": "https://www.sefaria.org/Netzach_Yisrael_49.7",
       "shared_anchors": [
         "Isaiah 40:2"

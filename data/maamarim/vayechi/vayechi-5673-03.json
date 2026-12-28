@@ -368,11 +368,11 @@
             "par-pp-vayechi-5673-03-s01-mei-hashiloach-vayigas"
           ],
           "linked_citation_ids": [
-            "cit-vayechi-5673-03-03",
             "cit-vayechi-5673-03-01",
+            "cit-vayechi-5673-03-03",
             "cit-mem-vayechi-5673-03-s01-01",
-            "cit-mem-vayechi-5673-03-s01-02",
             "cit-cue-vayechi-5673-03-s01-081",
+            "cit-mem-vayechi-5673-03-s01-02",
             "cit-vayechi-5673-03-08",
             "cit-mem-vayechi-5673-03-s01-03",
             "cit-cue-vayechi-5673-03-s01-082"
@@ -649,8 +649,8 @@
             "par-vayechi-5673-03-02"
           ],
           "linked_citation_ids": [
-            "cit-mem-vayechi-5673-03-s02-02",
             "cit-cue-vayechi-5673-03-s02-086",
+            "cit-mem-vayechi-5673-03-s02-02",
             "cit-vayechi-5673-03-02",
             "cit-cue-vayechi-5673-03-s02-087"
           ]
@@ -753,74 +753,6 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-vayechi-5673-03-03",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 6,
-        "char_end": 45,
-        "exact_text": "וימאן אביו ויאמר ידעתי בני ידעתי, ידעתי"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "בראשית מ״ח:י״ט",
-      "sefaria_ref": "Genesis 48:19",
-      "sefaria_url": "https://www.sefaria.org/Genesis_48.19",
-      "canonical_excerpt_he": "וַיְמָאֵ֣ן אָבִ֗יו וַיֹּ֙אמֶר֙ יָדַ֤עְתִּֽי בְנִי֙ יָדַ֔עְתִּי גַּם־ה֥וּא יִֽהְיֶה־לְּעָ֖ם וְגַם־ה֣וּא יִגְדָּ֑ל וְאוּלָ֗ם אָחִ֤יו הַקָּטֹן֙ יִגְדַּ֣ל מִמֶּ֔נּוּ וְזַרְע֖וֹ יִהְיֶ֥ה מְלֹֽא־הַגּוֹיִֽם׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.99,
-        "audit_id": "aud-cit-vayechi-5673-03-03",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9342,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.9417,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "cited_via": [
-        {
-          "citation_id": "cit-vayechi-5673-03-01",
-          "sefaria_ref": "Bereshit Rabbah 97:4",
-          "display_he": "בראשית רבה צ״ז:ד׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          0,
-          62
-        ]
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_48.19",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_48.19",
-      "angle_id": "ang-0bdb7cf3",
-      "angle_label_he": "השוואת גדעון שיצא ממנשה ליהושע שיצא מאפרים בדרך ההנהגה",
-      "apparatus_tier": "makor"
-    },
-    {
       "citation_id": "cit-vayechi-5673-03-01",
       "seg_index": 1,
       "source_anchor": {
@@ -848,12 +780,12 @@
         "audit_id": "aud-cit-vayechi-5673-03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8713,
+          "composite_score": 0.8717,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7854,
-            "relevance": 0.804,
+            "relevance": 0.8067,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -874,10 +806,10 @@
           "source_provider": "sefaria"
         }
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_97.4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_97.4",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "extra_anchors": [
         {
           "char_start": 231,
@@ -913,7 +845,7 @@
           ]
         }
       ],
-      "angle_id": "ang-62a2a1e5",
+      "angle_id": "ang-b6b9b26c",
       "angle_label_he": "פתיחת הקושיא במדרש והבחנה בין מעלת גדעון לביטול יהושע",
       "apparatus_tier": "makor",
       "quote_spans": [
@@ -922,6 +854,74 @@
           264
         ]
       ]
+    },
+    {
+      "citation_id": "cit-vayechi-5673-03-03",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 6,
+        "char_end": 45,
+        "exact_text": "וימאן אביו ויאמר ידעתי בני ידעתי, ידעתי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "בראשית מ״ח:י״ט",
+      "sefaria_ref": "Genesis 48:19",
+      "sefaria_url": "https://www.sefaria.org/Genesis_48.19",
+      "canonical_excerpt_he": "וַיְמָאֵ֣ן אָבִ֗יו וַיֹּ֙אמֶר֙ יָדַ֤עְתִּֽי בְנִי֙ יָדַ֔עְתִּי גַּם־ה֥וּא יִֽהְיֶה־לְּעָ֖ם וְגַם־ה֣וּא יִגְדָּ֑ל וְאוּלָ֗ם אָחִ֤יו הַקָּטֹן֙ יִגְדַּ֣ל מִמֶּ֔נּוּ וְזַרְע֖וֹ יִהְיֶ֥ה מְלֹֽא־הַגּוֹיִֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayechi-5673-03-03",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.934,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.9417,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "cited_via": [
+        {
+          "citation_id": "cit-vayechi-5673-03-01",
+          "sefaria_ref": "Bereshit Rabbah 97:4",
+          "display_he": "בראשית רבה צ״ז:ד׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          0,
+          62
+        ]
+      ],
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-14af3138",
+      "angle_label_he": "השוואת גדעון שיצא ממנשה ליהושע שיצא מאפרים בדרך ההנהגה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-vayechi-5673-03-s01-01",
@@ -951,7 +951,7 @@
         "audit_id": "aud-cit-mem-vayechi-5673-03-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -968,87 +968,19 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_85.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_85.1",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "quote_spans": [
         [
           89,
           134
         ]
       ],
-      "angle_id": "ang-2b56e508",
-      "angle_label_he": "פתיחת הקושיא במדרש והבחנה בין מעלת גדעון לביטול יהושע",
+      "angle_id": "ang-8f71db27",
+      "angle_label_he": "מעלת יהודה שדאג לצורך גבוה ולא לתיקונו ובזה האיר המשיח",
       "apparatus_tier": "remez"
-    },
-    {
-      "citation_id": "cit-mem-vayechi-5673-03-s01-02",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 454,
-        "char_end": 480,
-        "exact_text": "ואחד עשר כוכבים משתחוים לי"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "בראשית ל״ז:ט׳",
-      "sefaria_ref": "Genesis 37:9",
-      "sefaria_url": "https://www.sefaria.org/Genesis_37.9",
-      "canonical_excerpt_he": "וַיַּחֲלֹ֥ם עוֹד֙ חֲל֣וֹם אַחֵ֔ר וַיְסַפֵּ֥ר אֹת֖וֹ לְאֶחָ֑יו וַיֹּ֗אמֶר הִנֵּ֨ה חָלַ֤מְתִּֽי חֲלוֹם֙ ע֔וֹד וְהִנֵּ֧ה הַשֶּׁ֣מֶשׁ וְהַיָּרֵ֗חַ וְאַחַ֤ד עָשָׂר֙ כּֽוֹכָבִ֔ים מִֽשְׁתַּחֲוִ֖ים לִֽי׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayechi-5673-03-s01-02",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_37.9",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_37.9",
-      "quote_spans": [
-        [
-          143,
-          194
-        ]
-      ],
-      "angle_id": "ang-83b0e1db",
-      "angle_label_he": "פתיחת הקושיא במדרש והבחנה בין מעלת גדעון לביטול יהושע",
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-vayechi-5673-03-s01-081",
-          "sefaria_ref": "Bereshit Rabbah 84:15",
-          "display_he": "בראשית רבה פ״ד:ט״ו",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5673-03-s01-081",
@@ -1078,12 +1010,12 @@
         "audit_id": "aud-cit-cue-vayechi-5673-03-s01-081",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.927,
+          "composite_score": 0.9264,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.9307,
-            "relevance": 0.9454,
+            "relevance": 0.9415,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1110,13 +1042,81 @@
           364
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_84.15",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.15",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "apparatus_tier": "makor",
-      "angle_id": "ang-8a6ddb69",
-      "angle_label_he": "פתיחת הקושיא במדרש והבחנה בין מעלת גדעון לביטול יהושע"
+      "angle_id": "ang-00b7b451",
+      "angle_label_he": "פסק השבטים סילק חיי יוסף והצלת ראובן השיבה לו חיים"
+    },
+    {
+      "citation_id": "cit-mem-vayechi-5673-03-s01-02",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 454,
+        "char_end": 480,
+        "exact_text": "ואחד עשר כוכבים משתחוים לי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "בראשית ל״ז:ט׳",
+      "sefaria_ref": "Genesis 37:9",
+      "sefaria_url": "https://www.sefaria.org/Genesis_37.9",
+      "canonical_excerpt_he": "וַיַּחֲלֹ֥ם עוֹד֙ חֲל֣וֹם אַחֵ֔ר וַיְסַפֵּ֥ר אֹת֖וֹ לְאֶחָ֑יו וַיֹּ֗אמֶר הִנֵּ֨ה חָלַ֤מְתִּֽי חֲלוֹם֙ ע֔וֹד וְהִנֵּ֧ה הַשֶּׁ֣מֶשׁ וְהַיָּרֵ֗חַ וְאַחַ֤ד עָשָׂר֙ כּֽוֹכָבִ֔ים מִֽשְׁתַּחֲוִ֖ים לִֽי׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayechi-5673-03-s01-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          143,
+          194
+        ]
+      ],
+      "angle_id": "ang-d22c7340",
+      "angle_label_he": "חיבור שמים וארץ במדת יוסף ובשבת כהיפוך הסתרת הפנים",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayechi-5673-03-s01-081",
+          "sefaria_ref": "Bereshit Rabbah 84:15",
+          "display_he": "בראשית רבה פ״ד:ט״ו",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5673-03-08",
@@ -1196,7 +1196,7 @@
         "audit_id": "aud-cit-mem-vayechi-5673-03-s01-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1213,10 +1213,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_41.51",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_41.51",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           24,
@@ -1256,13 +1256,13 @@
         "audit_id": "aud-cit-cue-vayechi-5673-03-s01-082",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8244,
+          "composite_score": 0.7952,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.6881,
+            "lexical_fidelity": 0.6296,
             "relevance": 0.9,
-            "topic_alignment": 0.7767,
+            "topic_alignment": 0.7311,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1270,13 +1270,13 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "none"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_79.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_79.5",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "quote_spans": [
         [
           412,
@@ -1285,7 +1285,7 @@
       ],
       "apparatus_tier": "makor",
       "angle_id": "ang-329afdd2",
-      "angle_label_he": "פתיחת הקושיא במדרש והבחנה בין מעלת גדעון לביטול יהושע",
+      "angle_label_he": "שלוות יעקב כעולם הבא ותפיסת חז״ל כי עדיין נדרש לתקן",
       "ellipsis_tail_he": "אֱלֹהִים אֶת כָּל עֲמָלִי, וּלְהַלָּן הוּא אוֹמֵר (משלי טז, כו): נֶפֶשׁ עָמֵל עָמְלָה לּוֹ"
     },
     {
@@ -1307,8 +1307,7 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "alternative_girsa"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1317,7 +1316,7 @@
         "audit_id": "aud-cit-cue-vayechi-5673-03-s01-084",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7108,
+          "composite_score": 0.7106,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1342,10 +1341,10 @@
           102
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Sanhedrin_81a.9",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sanhedrin_81a.9",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
       "apparatus_tier": "makor",
       "angle_id": "ang-c051c2ad",
       "angle_label_he": "פתיחת הקושיא במדרש והבחנה בין מעלת גדעון לביטול יהושע"
@@ -1378,12 +1377,12 @@
         "audit_id": "aud-cit-cue-vayechi-5673-03-s01-085",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8724,
+          "composite_score": 0.8723,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.9098,
+            "relevance": 0.909,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1401,10 +1400,10 @@
           460
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ramban_on_Exodus_33.11.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Exodus_33.11.2",
+      "source_license": "CC0",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/",
       "apparatus_tier": "makor",
       "chain_children": [
         {
@@ -1426,7 +1425,7 @@
       },
       "category": "tanach",
       "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
+      "usage_role": "kushya_target",
       "display_ref_he": "שמות ל״ג:י״א",
       "sefaria_ref": "Exodus 33:11",
       "sefaria_url": "https://www.sefaria.org/Exodus_33.11",
@@ -1444,13 +1443,13 @@
         "audit_id": "aud-cit-mem-vayechi-5673-03-s01-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5379,
+          "composite_score": 0.5363,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4725,
             "relevance": 0.55,
-            "topic_alignment": 0.1532,
+            "topic_alignment": 0.1504,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1463,10 +1462,10 @@
           "recommended_action": "blind_review_topic_alignment"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Exodus_33.11",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Exodus_33.11",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-cue-vayechi-5673-03-s01-085",
@@ -1483,76 +1482,8 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "angle_id": "ang-89379359",
+      "angle_id": "ang-4e7f1daf",
       "angle_label_he": "פתיחת הקושיא במדרש והבחנה בין מעלת גדעון לביטול יהושע"
-    },
-    {
-      "citation_id": "cit-mem-vayechi-5673-03-s02-02",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 23,
-        "char_end": 38,
-        "exact_text": "ידעתי בני ידעתי"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית מ״ח:י״ט",
-      "sefaria_ref": "Genesis 48:19",
-      "sefaria_url": "https://www.sefaria.org/Genesis_48.19",
-      "canonical_excerpt_he": "וַיְמָאֵ֣ן אָבִ֗יו וַיֹּ֙אמֶר֙ יָדַ֤עְתִּֽי בְנִי֙ יָדַ֔עְתִּי גַּם־ה֥וּא יִֽהְיֶה־לְּעָ֖ם וְגַם־ה֣וּא יִגְדָּ֑ל וְאוּלָ֗ם אָחִ֤יו הַקָּטֹן֙ יִגְדַּ֣ל מִמֶּ֔נּוּ וְזַרְע֖וֹ יִהְיֶ֥ה מְלֹֽא־הַגּוֹיִֽם׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayechi-5673-03-s02-02",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_48.19",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_48.19",
-      "quote_spans": [
-        [
-          31,
-          62
-        ]
-      ],
-      "angle_id": "ang-0bdb7cf3",
-      "angle_label_he": "השוואת גדעון שיצא ממנשה ליהושע שיצא מאפרים בדרך ההנהגה",
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-vayechi-5673-03-s02-086",
-          "sefaria_ref": "Bereshit Rabbah 82:11",
-          "display_he": "בראשית רבה פ״ב:י״א",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5673-03-s02-086",
@@ -1582,12 +1513,12 @@
         "audit_id": "aud-cit-cue-vayechi-5673-03-s02-086",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7955,
+          "composite_score": 0.7935,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6525,
-            "relevance": 0.7995,
+            "relevance": 0.7819,
             "topic_alignment": 0.749,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1621,10 +1552,78 @@
           130
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_82.11",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_82.11",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-mem-vayechi-5673-03-s02-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 23,
+        "char_end": 38,
+        "exact_text": "ידעתי בני ידעתי"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית מ״ח:י״ט",
+      "sefaria_ref": "Genesis 48:19",
+      "sefaria_url": "https://www.sefaria.org/Genesis_48.19",
+      "canonical_excerpt_he": "וַיְמָאֵ֣ן אָבִ֗יו וַיֹּ֙אמֶר֙ יָדַ֤עְתִּֽי בְנִי֙ יָדַ֔עְתִּי גַּם־ה֥וּא יִֽהְיֶה־לְּעָ֖ם וְגַם־ה֣וּא יִגְדָּ֑ל וְאוּלָ֗ם אָחִ֤יו הַקָּטֹן֙ יִגְדַּ֣ל מִמֶּ֔נּוּ וְזַרְע֖וֹ יִהְיֶ֥ה מְלֹֽא־הַגּוֹיִֽם׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vayechi-5673-03-s02-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "quote_spans": [
+        [
+          31,
+          62
+        ]
+      ],
+      "angle_id": "ang-14af3138",
+      "angle_label_he": "השוואת גדעון שיצא ממנשה ליהושע שיצא מאפרים בדרך ההנהגה",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-vayechi-5673-03-s02-086",
+          "sefaria_ref": "Bereshit Rabbah 82:11",
+          "display_he": "בראשית רבה פ״ב:י״א",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
       "apparatus_tier": "makor"
     },
     {
@@ -1646,8 +1645,7 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "alternative_girsa"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
         "status": "verified_exact",
@@ -1656,7 +1654,7 @@
         "audit_id": "aud-cit-vayechi-5673-03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8842,
+          "composite_score": 0.884,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1679,11 +1677,11 @@
           201
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_35.22",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_35.22",
-      "angle_id": "ang-c72939fd",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-92916cab",
       "angle_label_he": "ביאור דברי יעקב על ראובן ויהודה וגילוי הסוד הנסתר מיוסף",
       "cited_via": [
         {
@@ -1724,7 +1722,7 @@
         "audit_id": "aud-cit-cue-vayechi-5673-03-s02-087",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8842,
+          "composite_score": 0.884,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1747,12 +1745,12 @@
           252
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_35.22.3",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_35.22.3",
       "apparatus_tier": "makor",
-      "angle_id": "ang-0eab4c0f",
+      "angle_id": "ang-2202c61b",
       "angle_label_he": "ביאור דברי יעקב על ראובן ויהודה וגילוי הסוד הנסתר מיוסף"
     },
     {
@@ -1763,13 +1761,13 @@
         "char_end": 481,
         "exact_text": "שניהם לדבר אחד"
       },
-      "category": "rishonim",
+      "category": "bavli",
       "citation_mode": "implicit_allusion",
       "usage_role": "proof_text",
-      "display_ref_he": "רמב\"ן על שמות כ׳:ח׳:א׳",
-      "sefaria_ref": "Ramban on Exodus 20:8:1",
-      "sefaria_url": "https://www.sefaria.org/Ramban_on_Exodus_20.8.1",
-      "canonical_excerpt_he": "...לְקַדְּשׁוֹ\". וְרַבּוֹתֵינוּ אָמְרוּ בָּזֶה (ר\"ה כז.) זָכוֹר וְשָׁמוֹר בְּדִבּוּר אֶחָד נֶאֶמְרוּ, וְלֹא הִקְפִּידוּ בִּלְשׁוֹנוֹת אֲחֵרִים שֶׁנִּתְחַלְּפוּ לָהֶם. וְהַכַּוָּנָה לָהֶם זַ\"ל, כִּי \"זָכוֹר\" מִצְוַת עֲשֵׂה, צִוָּה שֶׁנִּזְכֹּר יוֹם הַשַּׁבָּת לְקַדְּשׁוֹ וְלֹא נִשְׁכָּחֵהוּ, וְ\"שָׁמוֹר\" אֶצְלָם מִצְוַת לֹא תַעֲשֶׂה, שֶׁכָּל מָקוֹם שֶׁנֶּאֱמַר הִשָּׁמֶר פֶּן וְאַל אֵינוֹ אֶלָּא לֹא תַעֲשֶׂה (עירובין צו.), יַזְהִיר שֶׁנִּשְׁמֹר אוֹתוֹ לְקַדְּשׁוֹ שֶׁלֹּא נְחַלְּלֵהוּ, וְאֵין רָאוּי לְמֹשֶׁה שֶׁיַּחְלִיף דִּבְרֵי הַשֵּׁם מִמִּצְוַת עֲשֵׂה...",
+      "display_ref_he": "ראש השנה כ״ז ע״א",
+      "sefaria_ref": "Rosh Hashanah 27a:2",
+      "sefaria_url": "https://www.sefaria.org/Rosh_Hashanah_27a.2",
+      "canonical_excerpt_he": "וּשְׁתֵּי חֲצוֹצְרוֹת מִן הַצְּדָדִים. וּתְרֵי קָלֵי מִי מִשְׁתַּמְעִי? וְהָתַנְיָא: ״זָכוֹר״ וְ״שָׁמוֹר״, בְּדִיבּוּר אֶחָד נֶאֶמְרוּ, מַה שֶּׁאֵין הַפֶּה יְכוֹלָה לְדַבֵּר וְאֵין הָאוֹזֶן יְכוֹלָה לִשְׁמוֹעַ! לְכָךְ מַאֲרִיךְ בְּשׁוֹפָר.",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -1783,34 +1781,39 @@
         "audit_id": "aud-cit-mem-vayechi-5673-03-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.666,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.5059,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4333,
-            "relevance": 0.6398,
-            "topic_alignment": 0.5353,
+            "relevance": 0.55,
+            "topic_alignment": 0.086,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ramban_on_Exodus_20.8.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Exodus_20.8.1",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
+      "apparatus_tier": "remez",
+      "source_url": "https://www.sefaria.org/Rosh_Hashanah_27a.2",
       "quote_spans": [
         [
-          74,
-          90
+          107,
+          124
         ]
       ],
-      "apparatus_tier": "remez"
+      "angle_id": "ang-2ba9c228",
+      "angle_label_he": "האחדות השווה של זכור ושמור בדיבור אחד בשבת קודש"
     },
     {
       "citation_id": "cit-cue-vayechi-5673-03-s02-088",
@@ -1891,13 +1894,13 @@
         "audit_id": "aud-cit-vag-vayechi-5673-03-02-013",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5135,
+          "composite_score": 0.6145,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.333,
-            "relevance": 0.5724,
-            "topic_alignment": 0.1368,
+            "lexical_fidelity": 0.3713,
+            "relevance": 0.6635,
+            "topic_alignment": 0.3485,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1909,10 +1912,10 @@
         }
       },
       "source_url": "https://www.sefaria.org/Sha'ar_HaGilgulim_15.3",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Sha'ar_HaGilgulim_15.3",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sha'ar_HaGilgulim_15.3",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Shaar HaGilgulim",
+      "source_version_url": "http://www.hebrew.grimoar.cz/vital/saar_ha-gilgulim.htm",
       "apparatus_tier": "remez"
     },
     {
@@ -1943,7 +1946,7 @@
         "audit_id": "aud-cit-mem-vayechi-5673-03-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9313,
+          "composite_score": 0.9311,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1960,10 +1963,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_97.4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_97.4",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "quote_spans": [
         [
           123,
@@ -1991,7 +1994,7 @@
       "sefaria_ref": "Shem MiShmuel, Vayechi 5:12",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayechi_5.12",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "וַיְמָאֵן אָבִיו וַיֹּאמֶר יָדַעְתִּי בְנִי יָדַעְתִּי וגו' בַּמִּדְרָשׁ יָדַעְתִּי מַעֲשֵׂה רְאוּבֵן וּבִלְהָה מַעֲשֵׂה יְהוּדָה וְתָמָר מַה דְּבָרִים שֶׁלֹא נִתְגַּלָּה לְךָ נִתְגַּלָּה לִי דְּבָרִים שֶׁנִּתְגַּלָּה לְךָ עאכו\"כ, וְאֵינוֹ מוּבָן מַה שַׁיָּיכוּת זֶה לָזֶה וּכְבָר דִּבַּרְנוּ מִזֶּה, וְנִרְאֶה עוֹד לוֹמַר דְּהִנֵּה ברש\"י גַּם הוּא יִהְיֶ' לְעָם וַיִּגְדַּל שֶׁעָתִיד גִּדְעוֹן לָצֵאת מִמֶּנּוּ שהקב\"ה עוֹשֶׂה נֵס עַל יָדוֹ, וְאוּלָם אָחִיו הַקָּטֹן יִגְדַּל מִמֶּנּוּ שֶׁעָתִיד יְהוֹשֻׁעַ לָצֵאת מִמֶּנּוּ שֶׁיַּנְחִיל אֶת הָאָרֶץ וִילַמֵּד תּוֹרָה לְיִשְׂרָאֵל וכו', וְיֵשׁ לְהָבִין דְּמַשְׁמַע שֶׁיּוֹסֵף לֹא יָדַע וְהַלּוּא כּוּלָּם הָיוּ בַּעֲלֵי רוּחַ הַקּוֹדֶשׁ וְרָאוּ אֶת עֲתִידוֹת, וּבַמִּדְרָשׁ וְהִנֵּה אֲנַחְנוּ מְאַלְּמִים אֲלוּמִּים עֲתִידִים...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בשם משמואל ויחי תרע״ה חוזר אל קושיית המדרש על כפל ידעתי והיקש מעשה ראובן ויהודה אל מעלת גדעון ויהושע.",
@@ -2006,8 +2009,8 @@
         },
         "blind_target_thesis_he": "שם משמואל שב למדרש ידעתי בני ותמה גם על רשי שיוסף צפה עתידות ברוח הקודש בבכייתו על בנימין."
       },
-      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi_5.12",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi_5.12",
       "shared_anchors": [
         "Bereshit Rabbah 97:4",
@@ -2089,7 +2092,7 @@
       "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
       "sefaria_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "CC0",
       "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "target_excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
       "relationship_type": "dialectical_contrast",
@@ -2116,7 +2119,9 @@
       "blueprint_step_ids": [
         "p1-m1"
       ],
-      "sugya_dossier_id": "dos-57de2f1e9a"
+      "sugya_dossier_id": "dos-57de2f1e9a",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/"
     }
   ],
   "theme_memberships": [
@@ -2176,9 +2181,7 @@
           "excerpt_he": "וַיְמָאֵן אָבִיו וַיֹּאמֶר יָדַעְתִּי בְנִי יָדַעְתִּי וגו' בַּמִּדְרָשׁ יָדַעְתִּי מַעֲשֵׂה רְאוּבֵן וּבִלְהָה מַעֲשֵׂה יְהוּדָה וְתָמָר מַה דְּבָרִים",
           "note_he": "בשם משמואל ויחי תרע״ה חוזר אל קושיית המדרש על כפל ידעתי והיקש מעשה ראובן ויהודה אל מעלת גדעון ויהושע."
         }
-      ],
-      "sugya_dossier_id": "dos-57de2f1e9a",
-      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת ויחי תרע\"ה אות א׳"
+      ]
     }
   ]
 }

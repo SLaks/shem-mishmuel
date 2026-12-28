@@ -111,7 +111,7 @@
           "char_start": 132,
           "char_end": 135,
           "abbr": "י\"ט",
-          "expanded_he": "יום טוב"
+          "expanded_he": "תשעה עשר"
         },
         {
           "char_start": 136,
@@ -252,6 +252,9 @@
           ],
           "linked_citation_ids": [
             "cit-vaeschanan-5676-01-02"
+          ],
+          "sugya_dossier_ids": [
+            "dos-f6d8be5063"
           ]
         }
       ]
@@ -537,6 +540,7 @@
             "par-vaeschanan-5676-01-03"
           ],
           "linked_citation_ids": [
+            "cit-mem-vaeschanan-5676-01-s06-02",
             "cit-mem-vaeschanan-5676-01-s06-01"
           ]
         }
@@ -674,7 +678,9 @@
           "resolves_step_id": "p2-m1",
           "linked_citation_ids": [
             "cit-mem-vaeschanan-5676-01-s07-01",
-            "cit-cue-vaeschanan-5676-01-s07-043"
+            "cit-cue-vaeschanan-5676-01-s07-043",
+            "cit-qc-vaeschanan-5676-01-s07-01",
+            "cit-mem-vaeschanan-5676-01-s07-02"
           ]
         }
       ]
@@ -685,7 +691,7 @@
       "discourse_role": "avodah_application",
       "resolves_kushya_ids": [],
       "source_raw": "והנה כמים פנים אל פנים מתעוררת בחי' זו גם בלב ישראל להתרפק על אהבתו ית\"ש למעלה מן הטעם והשכל, וזהו שבתדב\"א ימים יוצרו ולו אחד בהם, זה יום השבת לישראל שאדם מתרצה עם בניו ועם בני ביתו, וכבר אמרנו שזה רמז לישראל שהם בניו ובני ביתו של הקב\"ה, והאיש שאיננו שוטה המאבד מה שנותנין לו, נקל לו לקבוע בנפשו מדה זו בשבת, עד שישאר ממנה לימי החול:",
-      "source_nikud": "וְהִנֵּה כַּמַּיִם פָּנִים אֶל פָּנִים מִתְעוֹרֶרֶת בְּחִי' זוֹ גַּם בְּלֵב יִשְׂרָאֵל לְהִתְרַפֵּק עַל אַהֲבָתוֹ ית\"ש לְמַעְלָה מִן הַטַּעַם וְהַשֵּׂכֶל, וְזֶהוּ שבתדב\"א יָמִים יוּצָּרוּ וְלוֹ אֶחָד בָּהֶם, זֶה יוֹם הַשַּׁבָּת לְיִשְׂרָאֵל שֶׁאָדָם מִתְרַצֶּה עִם בָּנָיו וְעִם בְּנֵי בֵּיתוֹ, וּכְבָר אָמַרְנוּ שֶׁזֶּה רֶמֶז לְיִשְׂרָאֵל שֶׁהֵם בָּנָיו וּבְנֵי בֵּיתוֹ שֶׁל הקב\"ה, וְהָאִישׁ שֶׁאֵינֶנּוּ שׁוֹטֶה הַמְאַבֵּד מַה שֶׁנּוֹתְנִין לוֹ, נָקֵל לוֹ לִקְבּוֹעַ בְּנַפְשׁוֹ מִדָּה זוֹ בְּשַׁבָּת, עַד שֶׁיִּשָּׁאֵר מִמֶּנָּה לִימֵי הַחוֹל:",
+      "source_nikud": "וְהִנֵּה כַּמַּיִם פָּנִים אֶל פָּנִים מִתְעוֹרֶרֶת בְּחִי' זוֹ גַּם בְּלֵב יִשְׂרָאֵל לְהִתְרַפֵּק עַל אַהֲבָתוֹ ית\"ש לְמַעְלָה מִן הַטַּעַם וְהַשֵּׂכֶל, וְזֶהוּ שבתדב\"א יָמִים יוּצָּרוּ וְלוֹ אֶחָד בָּהֶם, זֶה יוֹם הַשַּׁבָּת לְיִשְׂרָאֵל שֶׁאָדָם מִתְרַצֶּה עִם בָּנָיו וְעִם בְּנֵי בֵּיתוֹ, וּכְבָר אָמַרְנוּ שֶׁזֶּה רֶמֶז לְיִשְׂרָאֵל שֶׁהֵם בָּנָיו וּבְנֵי בֵּיתוֹ שֶׁל הקב\"ה, וְהָאִישׁ שֶׁאֵינֶנּוּ שׁוֹטֶה הַמְאַבֵּד מַה שֶׁנּוֹתְנִין לוֹ, נָקֵל לוֹ לִקְבּוֹעַ בְּנַפְשׁוֹ מִדָּה זוֹ בְּשַׁבָּת, עַד שֶׁיִּשָּׁאֵר מִמֶּנָּה לִימֵי הַחוֹל:",
       "rashei_tevos": [
         {
           "char_start": 31,
@@ -807,7 +813,7 @@
         "audit_id": "aud-cit-vaeschanan-5676-01-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9374,
+          "composite_score": 0.9373,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -830,9 +836,9 @@
           310
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Deuteronomy_3.23.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Deuteronomy_3.23.1",
       "angle_id": "ang-1196d9f1",
       "angle_label_he": "שאלת הדקדוק בבניין התפעל של ואתחנן כחנינה וחמלה על הזולת",
@@ -920,7 +926,7 @@
         "audit_id": "aud-cit-vaeschanan-5676-01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -937,10 +943,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Job_19.17",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Job_19.17",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "apparatus_tier": "remez"
     },
     {
@@ -972,7 +978,7 @@
         "audit_id": "aud-cit-vaeschanan-5676-01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7442,
+          "composite_score": 0.744,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -997,12 +1003,12 @@
           102
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Sanhedrin_46a.15",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sanhedrin_46a.15",
-      "angle_id": "ang-78044bf9",
-      "angle_label_he": "עצת גדולי החסידות להתפלל על צער השכינה כדי לסתום פי",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "angle_id": "ang-1a9ebc57",
+      "angle_label_he": "שתיקת המקטרגים מכוח צער השכינה לעומת הקטרוג על הים",
       "expounding_sources": [
         {
           "sefaria_ref": "Avodat HaKodesh (Ibn Gabbai) 2:10:11",
@@ -1057,8 +1063,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "הסבת לשון הפסוק מן אעביר אל יעביר והוספת כתיב מלא",
-        "girsa_variant_kind": "alternative_girsa"
+        "girsa_variant_note_he": "הסבת לשון הפסוק מן אעביר אל יעביר והוספת כתיב מלא"
       },
       "verification": {
         "status": "verified_exact",
@@ -1067,12 +1072,12 @@
         "audit_id": "aud-cit-mem-vaeschanan-5676-01-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.808,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "composite_score": 0.681,
+          "weakest_dimension": "relevance",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.695,
-            "relevance": 0.7224,
+            "relevance": 0.4261,
             "topic_alignment": 0.7821,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1080,14 +1085,16 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Zechariah_13.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zechariah_13.2",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           153,
@@ -1138,7 +1145,7 @@
         "audit_id": "aud-cit-vaeschanan-5676-01-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1155,13 +1162,70 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_40.9",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_40.9",
-      "angle_id": "ang-d1eff45a",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-23accaec",
       "angle_label_he": "עירור הנהגה זו על ידי רדיפת כוונת התורה בלא ציווי מפורש",
       "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-mem-vaeschanan-5676-01-s06-02",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 146,
+        "char_end": 156,
+        "exact_text": "משרע\"ה שכל"
+      },
+      "category": "rishonim",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳",
+      "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
+      "sefaria_url": "https://www.sefaria.org/Hasagot_HaRamban_on_Sefer_HaMitzvot,_Shorashim_3.3",
+      "canonical_excerpt_he": "...נתן כי עבודת הקדש עליהם בכתף ישאו ולא חדשו הלוים כלום אלא מפי משה ומשה מפי הקודש, על הפסוק הראשון אמרו כן שנאמר (דברי הימים א ט״ו:י״ד) ויתקדשו הכהנים והלוים להעלות את ארון ה' אלהי ישראל כאשר צוה משה בדבר ה' בכתפם במוטות עליהם והיכן צוה משה ולבני קהת לא נתן ומשה מפי הקדש שהעיד עליו הכתוב בדבר ה' ולא אמרו והיכן צוהו ה' אלהי ישראל לאהרן אבל צירף שם גם הפסוק הנאמר אחר תיקון המשמרות כולן כי אחר חלוקת הלוים הזכיר חלוקת הכהנים ואמר (שם כ\"ד) אלה פקודתם לעבודתם לבוא לבית ה' כמשפטם ביד אהרן אביהם כאשר צוהו ה' אלהי ישראל, ע\"י משה רבינו עליו השלום, וכל זה לומר שלא...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vaeschanan-5676-01-s06-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8986,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.815,
+            "relevance": 1.0,
+            "topic_alignment": 0.8757,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer HaMitzvot, Warsaw 1883",
+      "source_version_url": "https://www.sefaria.org/Hasagot_HaRamban_on_Sefer_HaMitzvot,_Shorashim_3.3",
+      "quote_spans": [
+        [
+          524,
+          544
+        ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5676-01-s06-01",
@@ -1191,12 +1255,12 @@
         "audit_id": "aud-cit-mem-vaeschanan-5676-01-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6103,
+          "composite_score": 0.6161,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.3216,
+            "relevance": 0.3334,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1210,11 +1274,11 @@
           "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_104.31",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_104.31",
-      "angle_id": "ang-73440de7",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-bfd4fcf6",
       "angle_label_he": "המצווה וקבלת עול מלכות שמים הן עצמן התכלית והמנוחה",
       "apparatus_tier": "makor"
     },
@@ -1246,13 +1310,13 @@
         "audit_id": "aud-cit-mem-vaeschanan-5676-01-s07-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7094,
+          "composite_score": 0.826,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.531,
-            "relevance": 0.5695,
-            "topic_alignment": 0.6542,
+            "lexical_fidelity": 0.6692,
+            "relevance": 1.0,
+            "topic_alignment": 0.762,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1263,10 +1327,10 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_21.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_21.5",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
       "quote_spans": [
         [
           65,
@@ -1304,13 +1368,13 @@
         "audit_id": "aud-cit-cue-vaeschanan-5676-01-s07-043",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6399,
+          "composite_score": 0.6549,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.4245,
-            "relevance": 0.7447,
-            "topic_alignment": 0.3746,
+            "lexical_fidelity": 0.4557,
+            "relevance": 0.7889,
+            "topic_alignment": 0.3923,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1321,9 +1385,9 @@
           "recommended_action": "blind_review_topic_alignment"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Netzach_Yisrael_11.15",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Netzach Yisrael, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 1997",
       "source_version_url": "https://www.sefaria.org/Netzach_Yisrael_11.15",
       "quote_spans": [
         [
@@ -1336,6 +1400,120 @@
         ]
       ],
       "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-qc-vaeschanan-5676-01-s07-01",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 559,
+        "char_end": 578,
+        "exact_text": "כי בם רצה להניח להם"
+      },
+      "category": "liturgy",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "מחזור אשכנז לראש השנה, תפילת ערבית, מגן אבות א׳",
+      "sefaria_ref": "Machzor Rosh Hashanah Ashkenaz, Maariv, Magein Avos 1",
+      "canonical_excerpt_he": "מָגֵן אָבוֹת בִּדְבָרוֹ. מְחַיֵּה מֵתִים בְּמַאֲמָרוֹ. הַמֶּלֶךְ הַקָּדוֹשׁ שֶׁאֵין כָּמֽוֹהוּ. הַמֵּנִֽיחַ לְעַמּוֹ בְּיוֹם שַׁבַּת קָדְשׁוֹ. כִּי בָם רָצָה לְהָנִֽיחַ לָהֶם. לְפָנָיו נַעֲבוֹד בְּיִרְאָה וָפַֽחַד. וְנוֹדֶה לִשְׁמוֹ בְּכָל יוֹם תָּמִיד מֵעֵין הַבְּרָכוֹת: אֵל הַהוֹדָאוֹת. אֲדוֹן הַשָּׁלוֹם. מְקַדֵּשׁ הַשַּׁבָּת וּמְבָרֵךְ שְׁבִיעִי. וּמֵנִֽיחַ בִּקְדֻשָּׁה לְעַם מְדֻשְּׁנֵי עֹֽנֶג זֵֽכֶר לְמַעֲשֵׂה בְרֵאשִׁית:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-qc-vaeschanan-5676-01-s07-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "sefaria_url": "https://www.sefaria.org/Machzor_Rosh_Hashanah_Ashkenaz%2C_Maariv%2C_Magein_Avos_1",
+      "source_license": "CC-BY",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_version_title": "The Metsudah Machzor. Metsudah Publications, New York -- he (paragraph ed.)",
+      "source_version_url": "https://www.sefaria.org/Machzor_Rosh_Hashanah_Ashkenaz,_Maariv,_Magein_Avos_1",
+      "quote_spans": [
+        [
+          143,
+          174
+        ]
+      ],
+      "apparatus_tier": "remez"
+    },
+    {
+      "citation_id": "cit-mem-vaeschanan-5676-01-s07-02",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 597,
+        "char_end": 612,
+        "exact_text": "בקידוש ורצה בנו"
+      },
+      "category": "liturgy",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "סידור אשכנז ז׳",
+      "sefaria_ref": "Siddur Ashkenaz, Shabbat, Shabbat Evening, Kiddush 7",
+      "sefaria_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Shabbat,_Shabbat_Evening,_Kiddush_7",
+      "canonical_excerpt_he": "בָּרוּךְ אַתָּה יְהוָה אֱלֹהֵֽינוּ מֶֽלֶךְ הָעוֹלָם, אֲשֶׁר קִדְּשָֽׁנוּ בְּמִצְוֹתָיו וְרָֽצָה בָֽנוּ, וְשַׁבַּת קָדְשׁוֹ בְּאַהֲבָה וּבְרָצוֹן הִנְחִילָֽנוּ, זִכָּרוֹן לְמַעֲשֵׂה בְרֵאשִׁית. (כִּי הוּא יוֹם) תְּחִלָּה לְמִקְרָאֵי קֹֽדֶשׁ, זֵֽכֶר לִיצִיאַת מִצְרָֽיִם. (כִּי בָֽנוּ בָחַֽרְתָּ וְאוֹתָֽנוּ קִדַּֽשְׁתָּ מִכָּל הָעַמִּים) וְשַׁבַּת קָדְשְׁךָ בְּאַהֲבָה וּבְרָצוֹן הִנְחַלְתָּֽנוּ. בָּרוּךְ אַתָּה יְהוָה, מְקַדֵּשׁ הַשַּׁבָּת:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vaeschanan-5676-01-s07-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.855,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7275,
+            "relevance": 1.0,
+            "topic_alignment": 0.8075,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_version_title": "The Metsudah siddur, 1981",
+      "source_version_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Shabbat,_Shabbat_Evening,_Kiddush_7",
+      "quote_spans": [
+        [
+          87,
+          102
+        ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-iv-vaeschanan-5676-01-s08-01",
@@ -1365,7 +1543,7 @@
         "audit_id": "aud-cit-iv-vaeschanan-5676-01-s08-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1382,10 +1560,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_139.16",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_139.16",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-vaeschanan-5676-01-08",
@@ -1432,13 +1610,13 @@
         "audit_id": "aud-cit-vaeschanan-5676-01-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7966,
+          "composite_score": 0.7662,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.72,
-            "relevance": 0.669,
-            "topic_alignment": 0.8016,
+            "lexical_fidelity": 0.6517,
+            "relevance": 0.6248,
+            "topic_alignment": 0.7483,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1449,10 +1627,10 @@
           "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Rabbah_1.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Rabbah_1.2",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "OYW (segmentation according to Warsaw 1880)",
+      "source_version_url": "http://mobile.tora.ws/",
       "apparatus_tier": "makor",
       "chain_children": [
         {
@@ -1475,16 +1653,16 @@
       "seg_index": 8,
       "source_anchor": {
         "char_start": 213,
-        "char_end": 227,
-        "exact_text": "בניו ובני ביתו"
+        "char_end": 236,
+        "exact_text": "בניו ובני ביתו של הקב\"ה"
       },
       "category": "midrash_aggadah",
       "citation_mode": "implicit_allusion",
       "usage_role": "proof_text",
-      "display_ref_he": "ילקוט שמעוני על נ\"ך תתפ״ח:ו׳",
-      "sefaria_ref": "Yalkut Shimoni on Nach 888:6",
-      "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_888.6",
-      "canonical_excerpt_he": "...יום השבת לקדשו, כיצד אדם עושה מלאכה כל ששה ונח בשביעי מתרצה עם בניו ועם בני ביתו (פא) ואעפ\"כ שאתם עושים מלאכה כל ששה יום שבת יעשה כלו תורה, מכאן אמרו ישכים אדם (וישב) ביום השבת וילך לבית הכנסת ולבית המדרש שנאמר לך אכול בשמחה לחמך.... ... ...זכור את יום השבת לקדשו, כיצד אדם עושה מלאכה כל ששה ונח בשביעי מתרצה עם בניו ועם בני ביתו (פא) ואעפ\"כ שאתם עושים מלאכה כל ששה יום שבת יעשה כלו תורה, מכאן אמרו ישכים אדם (וישב) ביום השבת וילך לבית הכנסת ולבית המדרש שנאמר לך אכול בשמחה לחמך....",
+      "display_ref_he": "במדבר רבה ו׳:י״א",
+      "sefaria_ref": "Bamidbar Rabbah 6:11",
+      "sefaria_url": "https://www.sefaria.org/Bamidbar_Rabbah_6.11",
+      "canonical_excerpt_he": "...בִּכְלָל, מִתּוֹךְ שֶׁשָֹּׂמֵחַ בְּרִבּוּי מִנְיָנָם, כֵּן צִוָּה הַקָּדוֹשׁ בָּרוּךְ הוּא לִכְתֹּב מִנְיַן הַלְוִיִּם בִּפְרָט וּכְלָל, לְפִי שֶׁהָיוּ בְּנֵי בֵיתוֹ וּכְשֵׁרִים וַחֲבִיבִים עָלָיו בְּיוֹתֵר. (במדבר ד, מט): עַל פִּי ה' פָּקַד אוֹתָם בְּיַד משֶׁה, הֲרֵי זֶה אָמוּר כְּנֶגֶד בְּנֵי קְהָת שֶׁאַהֲרֹן מְנָאָם לִבְנֵי קְהָת וְאָמַר פְּלוֹנִי וּפְלוֹנִי יִשְׂאוּ אֶת הָאָרוֹן, פְּלוֹנִי וּפְלוֹנִי יִשְׂאוּ אֶת הַמִּזְבֵּחַ, וְכֵן כָּל כְּלֵי קֹדֶשׁ הַקֳּדָשִׁים, כְּשֵׁם שֶׁאָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא לְמשֶׁה שֶׁיַּעֲשֶׂה אַהֲרֹן, כֵּן עָשָׂה...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -1492,19 +1670,19 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vaeschanan-5676-01-s08-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8167,
+          "composite_score": 0.8115,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.65,
+            "lexical_fidelity": 0.64,
             "relevance": 1.0,
-            "topic_alignment": 0.747,
+            "topic_alignment": 0.7392,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1515,17 +1693,17 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_888.6",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_888.6",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01636.html",
+      "apparatus_tier": "remez",
       "quote_spans": [
         [
-          66,
-          83
+          69,
+          93
         ]
-      ],
-      "apparatus_tier": "remez"
+      ]
     }
   ],
   "parallels": [
@@ -1575,7 +1753,8 @@
       "canonical_source_ref": "Sanhedrin 46a",
       "blueprint_step_ids": [
         "p3-m1"
-      ]
+      ],
+      "sugya_dossier_id": "dos-f6d8be5063"
     },
     {
       "parallel_id": "par-vaeschanan-5676-01-02",
@@ -1594,7 +1773,7 @@
       "sefaria_ref": "Sefat Emet, Deuteronomy, Vaetchanan 8:2",
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Deuteronomy%2C_Vaetchanan_8.2",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "...נפשי' כו'. אבל המה רוצין רק מתנת חנם לגמרי בלי שום טעם של נחת רוח שעשו לפניו ית'. וכן הלשון במד' ורחמתי כו' אשר ארחם מי שיש לו ברחמים אני עמו ומי שאין לו אחון במתנת חנם כו' הרי שגם למי שיש לו צריך למדת הרחמים כנ\"ל. והנה באמת זאת היא בחינת א\"י דלית לי' מגרמי' כלום והיא מתנה שנתן הבורא ית' לאבות שיכניס בניהם לארץ ישראל ומה\"ט עצמו לא נכנס בו מרע\"ה כי לא הי' בעבור עונש בלבד. אבל הי' מיוחד ליהושע שקיבל הארה רק ממרע\"ה ול\"ל מגרמי' כלום. והיא בחי' תפלה כי דור המדבר הי' בחינת תורה ועתה התחיל בחי' תפלה. ולכן בא מרע\"ה במדת תחנונים עפ\"י מ\"ש בזוהר על דוד המע\"ה עביד גרמי' עני כו'. והוא הרבותא שאמרו חז\"ל שהצדיקים יכולין לבטל עצמם כ\"כ אע\"פ שיש להם עושר במצות ומעש\"ט יכולין להעמיד עצמן בבחי' רש ונקלה שירגיש באמת שחסר לו כמ\"ש במ\"א בענין וייצר לו גבי יעקב אע\"ה. אכן הבורא ית' לא חפץ שמשה רבינו ע\"ה ירד ממדריגה עליונה אשר לו. וזה...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "בשפת אמת מבואר שתפילת משה בואתחנן היא בקשת מתנת חנם בלא טעם, והיא בחינת ארץ ישראל וביטול הצדיקים המבטלים עצמם כעניים לפניו יתברך.",
@@ -1609,8 +1788,8 @@
         },
         "blind_target_thesis_he": "ארץ ישראל היא בחינת מתנת חינם וביטול ולכן משה העמיד עצמו כעני והתפלל במדת תחנונים."
       },
-      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Deuteronomy,_Vaetchanan_8.2",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Deuteronomy,_Vaetchanan_8.2",
       "shared_anchors": [
         "Rashi on Deuteronomy 3:23:1"
@@ -1679,7 +1858,7 @@
       "blueprint_step_id": "p3-m1",
       "dibur_hamatchil_he": "ונראה עפ\"י מה שאיתא בספרי",
       "title_he": "עצת גדולי החסידות להתפלל על צער השכינה כדי לסתום פי המקטרגים",
-      "synthesis_he": "סנהדרין מ״ו ע״א: עצת גדולי החסידות להתפלל על צער השכינה כדי לסתום פי · עבודת הקודש (גבאי) ב׳:י׳:י״א: העבודת הקודש מבאר על פי סנהדרין שתפילה לרפואת האדם היא לצורך גבוה מפני צער השכינה · עבודת ישראל, פרשת מקץ: בעבודת ישראל מבואר שהתפילה למען כבוד ה׳ ותענוגו בהשפעה מסלקת כל קטרוג, שהרי הקב״ה ראוי להשפיע",
+      "synthesis_he": "סנהדרין מ״ו ע״א: שתיקת המקטרגים מכוח צער השכינה לעומת הקטרוג על הים · עבודת הקודש (גבאי) ב׳:י׳:י״א: העבודת הקודש מבאר על פי סנהדרין שתפילה לרפואת האדם היא לצורך גבוה מפני צער השכינה · עבודת ישראל, פרשת מקץ: בעבודת ישראל מבואר שהתפילה למען כבוד ה׳ ותענוגו בהשפעה מסלקת כל קטרוג, שהרי הקב״ה ראוי להשפיע",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",
@@ -1688,7 +1867,7 @@
           "sefaria_ref": "Sanhedrin 46a:15",
           "source_url": "https://www.sefaria.org/Sanhedrin_46a.15",
           "excerpt_he": "אָמַר רַבִּי מֵאִיר: בְּשָׁעָה שֶׁאָדָם מִצְטַעֵר, שְׁכִינָה מָה לָשׁוֹן אוֹמֶרֶת? ״קַלַּנִי מֵרֹאשִׁי, קַלַּנִי מִזְּרוֹעִי״. אִם כֵּן הַמָּקוֹם",
-          "note_he": "עצת גדולי החסידות להתפלל על צער השכינה כדי לסתום פי"
+          "note_he": "שתיקת המקטרגים מכוח צער השכינה לעומת הקטרוג על הים"
         },
         {
           "stratum": "rishonim_supercommentaries",
@@ -1708,7 +1887,8 @@
           "excerpt_he": "...אדמו\"ר הגאון מוהד\"ב זצ\"ל כי הכתוב הורה לנו דרך תפלה, שצריך הצדיק להתפלל עבור בני ישראל ולהמשיך רפואה לחולים ופקודה לעקרות ולכל איש די מחסורו אשר יחסר לו",
           "note_he": "בעבודת ישראל מבואר שהתפילה למען כבוד ה׳ ותענוגו בהשפעה מסלקת כל קטרוג, שהרי הקב״ה ראוי להשפיע אף כשאין המקבל ראוי מצד מעשיו."
         }
-      ]
+      ],
+      "sugya_dossier_id": "dos-f6d8be5063"
     },
     {
       "thread_id": "thr-vaeschanan-5676-01-s04",

@@ -348,6 +348,16 @@
             "text": "."
           },
           {
+            "raw_pos": 1497,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1527,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 1537,
             "replace_len": 0,
             "text": "."
@@ -859,7 +869,8 @@
             "cit-chanukah-5676-07-s04-04"
           ],
           "linked_self_ref_ids": [
-            "sref-knal-chanukah-5676-07-s04-238"
+            "sref-knal-chanukah-5676-07-s04-238",
+            "sref-knal-chanukah-5676-07-s04-431"
           ]
         }
       ],
@@ -1020,7 +1031,7 @@
         "audit_id": "aud-cit-chanukah-5676-07-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1038,12 +1049,12 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shabbat_21b.10-11",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shabbat_21b.10-11",
-      "angle_id": "ang-f9efe34a",
-      "angle_label_he": "הבדל תקנת חנוכה בלשכת הגזית מתקנת פורים שדרשה קבלת ישראל",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org",
+      "angle_id": "ang-01ac00d3",
+      "angle_label_he": "מקור מצוות העין והפה בחנוכה בתיקון פגם הברית ומסירות הנפש",
       "apparatus_tier": "makor",
       "quote_spans": [
         [
@@ -1079,13 +1090,13 @@
         "audit_id": "aud-cit-chanukah-5676-07-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6592,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.7679,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4333,
-            "relevance": 0.7079,
-            "topic_alignment": 0.4139,
+            "lexical_fidelity": 0.5525,
+            "relevance": 1.0,
+            "topic_alignment": 0.6709,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1093,14 +1104,14 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shabbat_23a",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shabbat_23a",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org",
       "quote_spans": [
         [
           56,
@@ -1111,7 +1122,9 @@
           185
         ]
       ],
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "angle_id": "ang-bf9463d2",
+      "angle_label_he": "מקור מצוות העין והפה בחנוכה בתיקון פגם הברית ומסירות הנפש"
     },
     {
       "citation_id": "cit-chanukah-5676-07-s02-04",
@@ -1139,7 +1152,7 @@
         "audit_id": "aud-cit-chanukah-5676-07-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8738,
+          "composite_score": 0.8737,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1157,10 +1170,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_9.22",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_9.22",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "extra_anchors": [
         {
           "char_start": 281,
@@ -1208,7 +1221,7 @@
         "audit_id": "aud-cit-chanukah-5676-07-s02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1226,10 +1239,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_9.23",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_9.23",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-chanukah-5676-07-s02-03",
@@ -1344,7 +1357,7 @@
         "audit_id": "aud-cit-chanukah-5676-07-s02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7192,
+          "composite_score": 0.7189,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1364,10 +1377,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Sanhedrin_70a.19",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sanhedrin_70a.19",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
       "quote_spans": [
         [
           0,
@@ -1378,7 +1391,9 @@
           104
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-aee1d65d",
+      "angle_label_he": "מקור מצוות העין והפה בחנוכה בתיקון פגם הברית ומסירות הנפש"
     },
     {
       "citation_id": "cit-chanukah-5676-07-s02-08",
@@ -1407,13 +1422,13 @@
         "audit_id": "aud-cit-chanukah-5676-07-s02-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4939,
+          "composite_score": 0.4962,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2167,
-            "relevance": 0.3405,
-            "topic_alignment": 0.1643,
+            "relevance": 0.3549,
+            "topic_alignment": 0.1664,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1427,17 +1442,17 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Sanhedrin_108b.15",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sanhedrin_108b.15",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
       "quote_spans": [
         [
           27,
           48
         ]
       ],
-      "angle_id": "ang-aee9f087",
+      "angle_id": "ang-ad9d0011",
       "angle_label_he": "מקור מצוות העין והפה בחנוכה בתיקון פגם הברית ומסירות הנפש",
       "apparatus_tier": "remez"
     },
@@ -1468,7 +1483,7 @@
         "audit_id": "aud-cit-chanukah-5676-07-s02-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8339,
+          "composite_score": 0.8338,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1486,17 +1501,19 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Jeremiah_9.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Jeremiah_9.2",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           93,
           112
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-d8479542",
+      "angle_label_he": "מקור מצוות העין והפה בחנוכה בתיקון פגם הברית ומסירות הנפש"
     },
     {
       "citation_id": "cit-chanukah-5676-07-s02-10",
@@ -1525,7 +1542,7 @@
         "audit_id": "aud-cit-chanukah-5676-07-s02-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.79,
+          "composite_score": 0.7898,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1545,7 +1562,7 @@
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Pekudei_51.736",
-      "source_version_title": "Sefaria Digital Library",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.sefaria.org/Zohar,_Pekudei_51.736",
       "quote_spans": [
         [
@@ -1553,7 +1570,7 @@
           367
         ]
       ],
-      "angle_id": "ang-54c64747",
+      "angle_id": "ang-628baeec",
       "angle_label_he": "מאיבוד האחדות על ידי פגם הברית ועד השבת חיות הנפש בחנוכה",
       "apparatus_tier": "makor"
     },
@@ -1586,13 +1603,13 @@
         "audit_id": "aud-cit-cue-chanukah-5676-07-s02-038",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5025,
+          "composite_score": 0.5053,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.375,
-            "relevance": 0.6091,
-            "topic_alignment": 0.0746,
+            "relevance": 0.6399,
+            "topic_alignment": 0.0743,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1610,11 +1627,13 @@
           66
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Niddah_40a.3",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Niddah_40a.3",
-      "apparatus_tier": "makor"
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "apparatus_tier": "makor",
+      "angle_id": "ang-25467537",
+      "angle_label_he": "מקור מצוות העין והפה בחנוכה בתיקון פגם הברית ומסירות הנפש"
     },
     {
       "citation_id": "cit-mem-chanukah-5676-07-s02-01",
@@ -1645,28 +1664,26 @@
         "audit_id": "aud-cit-mem-chanukah-5676-07-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5896,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.8021,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.442,
-            "relevance": 0.8721,
-            "topic_alignment": 0.2213,
+            "lexical_fidelity": 0.64,
+            "relevance": 1.0,
+            "topic_alignment": 0.7392,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "LEXICAL_COLLAPSE"
-          ],
-          "recommended_action": "blind_review_topic_alignment"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rabbeinu_Bahya,_Shemot_35.1.2",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Midrash Rabbeinu Bachya [ben Asher]. Warsaw, 1878",
       "source_version_url": "https://www.sefaria.org/Rabbeinu_Bahya,_Shemot_35.1.2",
       "apparatus_tier": "makor"
     },
@@ -1697,12 +1714,12 @@
         "audit_id": "aud-cit-chanukah-5676-07-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7607,
+          "composite_score": 0.7551,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.685,
+            "relevance": 0.6347,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1715,10 +1732,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ezra_9.9",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ezra_9.9",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           0,
@@ -1755,13 +1772,13 @@
         "audit_id": "aud-cit-chanukah-5676-07-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4031,
+          "composite_score": 0.4009,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.18,
             "relevance": 0.0,
-            "topic_alignment": 0.2995,
+            "topic_alignment": 0.2616,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1775,10 +1792,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_9.25",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_9.25",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "apparatus_tier": "remez"
     },
     {
@@ -1807,13 +1824,13 @@
         "audit_id": "aud-cit-chanukah-5676-07-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.624,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.7679,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4144,
-            "relevance": 0.8923,
-            "topic_alignment": 0.2831,
+            "lexical_fidelity": 0.5525,
+            "relevance": 1.0,
+            "topic_alignment": 0.6709,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1821,7 +1838,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
@@ -1863,7 +1880,7 @@
         "audit_id": "aud-cit-chanukah-5676-07-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1881,10 +1898,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_111.9",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_111.9",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "extra_anchors": [
         {
           "char_start": 492,
@@ -1897,7 +1914,9 @@
           "exact_text": "צוה לעולם בריתו"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-0826f261",
+      "angle_label_he": "עבודת תיקון פגם הברית בימי חנוכה והשלמתה לחירות עולם ביום"
     },
     {
       "citation_id": "cit-chanukah-5676-07-s04-04",
@@ -1926,13 +1945,13 @@
         "audit_id": "aud-cit-chanukah-5676-07-s04-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5135,
+          "composite_score": 0.517,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3683,
-            "relevance": 0.5504,
-            "topic_alignment": 0.1188,
+            "relevance": 0.5778,
+            "topic_alignment": 0.1208,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1944,10 +1963,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Leviticus_25.8",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Leviticus_25.8",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           105,
@@ -1986,7 +2005,7 @@
         "audit_id": "aud-cit-chanukah-5676-07-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2004,10 +2023,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_17.10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_17.10",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           0,
@@ -2045,7 +2064,7 @@
         "audit_id": "aud-cit-iv-chanukah-5676-07-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -2062,10 +2081,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Job_19.26",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Job_19.26",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "apparatus_tier": "makor"
     }
   ],
@@ -2086,7 +2105,7 @@
       "sefaria_ref": "Rabbeinu Bahya, Shemot 21:26:1",
       "sefaria_url": "https://www.sefaria.org/Rabbeinu_Bahya%2C_Shemot_21.26.1",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "וכי יכה איש את עין עבדו. מצות התורה בעבד כנעני שיצא בשן ועין, והטעם בזה מפני שלא נשתעבדו אלא בשן ועין, שנאמר (בראשית ט) וירא חם אבי כנען את ערות אביו ויגד לשני אחיו בחוץ, ראה בעיניו והגיד בפיו ונתקלל על זה ארור כנען עבד עבדים יהיה לאחיו וכיון שלקו האברים החוטאים נפטר הגוף מעונש עבדות. ואמרו רז\"ל ושחתה עד שיכוין לשחתה אבל נתכוין לרפאותה והשחיתה אין עבד יוצא בה לחרות. וסדור הפרשיות מן וכי יכה איש את עבדו כי התחיל מרציחת העבד שהיא חמורה ואח\"כ כתוב וכי ינצו שבו דין הולדות שהוא קל מזה שלא ידע אדם אם יצליחו, ואח\"כ בדין אברי הישראלים וזהו עין תחת עין ואח\"כ בדין אברי עבדים כנעניים שהוא הקל שבכולן ומשם ואילך במשפטי הבהמות ובנזקיהן והכל בסדר נכון ובהשגחה גדולה.",
       "relationship_type": "halachic_bridge",
       "footnote_he": "רבנו בחיי (שמות כ״א:כ״ו) מבאר שהטעם שדווקא עבד כנעני יוצא לחירות בשן ועין הוא מפני ששעבודו נגרם על ידי חם אבי כנען שראה בעיניו והגיד בפיו, וכשלוקים האיברים החוטאים בטל שעבוד הגוף; יסוד הלכתי זה מאשש את תורת השם משמואל שתיקון העין והפה בנר ובהלל מפקיע את שעבוד המלכויות של חם ומביא לחירות.",
@@ -2101,8 +2120,8 @@
         },
         "blind_target_thesis_he": "מבאר שעבד כנעני יוצא בשן ועין משום שחם אבי כנען חטא בעיניו ובפיו בפרשת וירא את ערות אביו ויגד בחוץ ובכך לוקים האיברים החוטאים"
       },
-      "source_license_url": "https://www.sefaria.org/Rabbeinu_Bahya,_Shemot_21.26.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Midrash Rabbeinu Bachya [ben Asher]. Warsaw, 1878",
       "source_version_url": "https://www.sefaria.org/Rabbeinu_Bahya,_Shemot_21.26.1",
       "one_line_note_he": "רבנו בחיי (שמות כ״א:כ״ו) מבאר שהטעם שדווקא עבד כנעני יוצא לחירות בשן ועין הוא מפני ששעבודו נגרם על ידי חם אבי כנען שראה ",
       "scope": "segment",
@@ -2130,7 +2149,7 @@
       "sefaria_ref": "Peri Tzadik, Behar 5:2",
       "sefaria_url": "https://www.sefaria.org/Peri_Tzadik%2C_Behar_5.2",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "...איתא במשנה כל ישראל יש להם חלק לעולם הבא שנאמר ועמך כלם צדיקים לעולם ירשו ארץ, ואיתא בזוהר הקדוש (וארא כ\"ג א) וכל מאן דאתגזר איקרי צדיק והיינו שזוכה לעלמא דאתי שהיא יובל שבת עלאה. וזוכה לזה על ידי שבת תתאה שהיא מדת היראה. וכמ\"ש בזוהר הקדוש (הק' ה' ע\"ב) דאיהי יראה ושריא בה יראה, והוא מדת יוסף הצדיק שאמר את ה\"א אני ירא ואמר דגם שמיטה היא מדת מלכות, שמקבל עליו מלכות שמים ושובת כל השנה. ועל ידי זה זוכה לשבת עלאה שהיא יובל. והנה מה שהאם נמכר לעבד היא על ידי פגם הברית כמו שמצינו (ב\"ר פ' פ\"ב) נלך ונתפס דרכו של עולם כנען שחטא לא לעבד נתקלל....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "בספר פרי צדיק (בהר ה׳:ב׳) מובא כעין דברי השם משמואל שהירידה לשעבוד ועבדות נובעת מפגם הברית שמקורו בחטאו של חם שגרם לקללת עבד עבדים, לעומת הזכייה לחירות אמיתית של יובל ושבת על ידי שמירת הברית.",
@@ -2145,8 +2164,8 @@
         },
         "blind_target_thesis_he": "זכיית עולם הבא ושבת עלאה דהיובל תלויה בברית כיוסף הצדיק ויראה וההיפך של מכירת האדם לעבד באה מפגם הברית ככנען שלמדנו ממנו עבדות"
       },
-      "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Behar_5.2",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pri Tzaddik, Lublin, 1901",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Behar_5.2",
       "one_line_note_he": "פרי צדיק (בהר ה׳) מחבר אף הוא בין פגם הברית לקללת חם וכנען ולמכירה לעבד.",
       "scope": "segment",
@@ -2198,7 +2217,8 @@
       "blueprint_step_ids": [
         "p2-m1"
       ],
-      "sugya_dossier_id": "dos-123b9dbedc"
+      "sugya_dossier_id": "dos-123b9dbedc",
+      "source_version_url": "https://github.com/Sivan22/otzaria-library"
     }
   ],
   "theme_memberships": [],
@@ -2269,6 +2289,27 @@
       "source_anchor": {
         "char_start": 238,
         "char_end": 242,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 34:2",
+      "target_maamar_id": "chanukah-5676-07",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.34",
+      "target_excerpt_he": "קבעום ועשאום ימים טובים בהלל והודאה, קבעום הוא הנרות והוא מצות שבעין שהרואה נמי מברך, והלל והודאה הם מצות שבפה, והנה מבואר שמצות חנוכה הוא בעין ובפה, וכ\"ק אבי אדמו\"ר זצללה\"ה הגיד היות",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "מקור מצוות העין והפה בחנוכה בתיקון פגם הברית ומסירות הנפש",
+      "target_summary_he": "מקור מצוות העין והפה בחנוכה בתיקון פגם הברית ומסירות הנפש"
+    },
+    {
+      "self_ref_id": "sref-knal-chanukah-5676-07-s04-431",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 431,
+        "char_end": 435,
         "exact_text": "כנ\"ל"
       },
       "cue_kind": "same_maamar",

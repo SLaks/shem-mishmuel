@@ -1,0 +1,1041 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "shemos-5673-04",
+  "volume_id": "shemos",
+  "section_id": "shemos",
+  "sequence_in_year": 4,
+  "year": {
+    "hebrew": "תרע\"ג",
+    "numeric": 5673,
+    "historical_era": "pre_wwi_sochatchov",
+    "era_label_he": "לפני מלה\"ע א׳ – סוכטשוב (תר\"ע–תרע\"ד)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_shemos",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תרע\"ג"
+  },
+  "title": {
+    "header_he": "היחס בין המוח לגוף בגלות מצרים ובהמשכת ברכת השבת",
+    "subtitle_he": "מדוע התחיל פרעה בעצה וכיצד השבת משמשת ראשית לששת הימים",
+    "dibur_hamatchil_he": "במדרש ויאמר אל עמו הוא התחיל בעצה תחילה לכך לקה"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Shemot 4:17-18",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot.4.17-18",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Shemot 4",
+    "maamar_index_in_chapter": 4,
+    "chapter_maamar_count": 6
+  },
+  "mavo": {
+    "summary_he": "המאמר מבאר את כפילות השיעבוד בין פרעה כראש ושכל לבין מצרים כגוף ומיישם יסוד זה לעבודת האדם ולהשפעת השבת על ששת ימי המעשה.",
+    "opening_anchor": {
+      "display_ref_he": "שמות רבה א׳:ט׳",
+      "sefaria_ref": "Shemot Rabbah 1:9",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_1.9",
+      "focus_quote_he": "ויאמר אל עמו הוא התחיל בעצה"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "מדוע אומר המדרש שפרעה התחיל בעצה תחילה והלא המצרים באו אליו תחילה והורידוהו מכסאו?",
+        "raised_in_seg": 1,
+        "resolved_in_segs": [
+          1
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "החלק הגופני אינו מתקיים בלא החלק השכלי ולכן הכל נגרר אחר הראשית המנהיגה את המערכת כולה.",
+      "intellectual_roots": [
+        "תורת סוכטשוב",
+        "מדרש שמות רבה"
+      ]
+    },
+    "avodah_takeaway_he": "לבטל את חלק הגוף אל החלק השכלי ולהציב את השבת כראשית שממנה מתברכים כל ימי המעשה."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Shemot 4:17",
+      "discourse_role": "kushya",
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "source_raw": "במדרש ויאמר אל עמו הוא התחיל בעצה תחילה לכך לקה תחילה, ויש להבין שהרי לעיל מיני' במדרש רבנן אמרי למה קראו מלך חדש והלא פרעה עצמו הי' אלא שאמרו המצרים לפרעה בא ונזדווג לאומה זו אמר להם שיטים אתם עד עכשיו משלהם אנו אוכלים וכו' כיון שלא שמע להם הורידוהו מכסאו שלשה חדשים עד שאמר להם כל מה שאתם רוצים הריני עמכם והשובו אותו עכ\"ל, א\"כ הרי הם התחילו, ונראה עפ\"י מה שאמרנו כבר בפי' עבדים היינו לפרעה במצרים, היינו שהי' גלות כפול המלך קשה והמדינה קשה, והנה המלך כמו הראש והמדינה כמו הגוף, ובכן מה שמתייחס הגלות והעבדות לפרעה הוא הראש והשכל היינו ששעבדו בהם בעצות והתחכמות עליהם ולעומת זה הי' ישראל אז אובדי עצות, ויש לומר נמי להיפוך שבמדרש כיון שמת יוסף הפרו ברית מילה אמרו נהי' כמצרים, והנה הלכו חשיכים בעצה נבערה ופגמו בהשכל והעצה ע\"כ באו עליהם בעצות והתחכמות, ולא נתמלא צור אלא מחרבנן של ירושלים, ומה שמייחם השעבוד למצרים שהם בערך הגוף הוא השעבוד בפועל הגוף, והנה הם אמרו לפרעה בא ונזדווג לאומה זו ולא אמרו להתחכם ולחפש עצות רק להרע להם בפועל, אבל פרעה אמר הבה נתחכמה לבוא עליהם בעצה ובהשכל, וכל אחד יש בו מעלה בפני עצמו, השכל בודאי יש לו מעלה ומחשבה בעצה תכון, אבל הגוף יש בו מעלת החוזק, ושניהם יחד הוא רע מכל צד, וע\"כ שפיר אמר הוא התחיל בעצה היינו שבחלק העצה הי' הוא המתחיל אבל בחלק הגופני הי' הם המתחילים, אבל זולת חלק העצה שבו לא הי' יכולין לעשות להם כי חלק הגוף בלי חלק השכל איננו מתקיים, וע\"כ ממנו התחיל הפורענות, כי הכל הולך אחר חלק השכל, וכעין שאמרו הכל הולך אחר המעמיד:",
+      "source_nikud": "בַּמִּדְרָשׁ וַיֹּאמֶר אֶל עַמּוֹ הוּא הִתְחִיל בְּעֵצָה תְּחִילָּה לְכָךְ לָקָה תְּחִילָּה, וְיֵשׁ לְהָבִין שֶׁהֲרֵי לְעֵיל מִינֵּי' בַּמִּדְרָשׁ רַבָּנָן אָמְרֵי לָמָּה קְרָאוֹ מֶלֶךְ חָדָשׁ וַהֲלֹא פַּרְעֹה עַצְמוֹ הָיָ' אֶלָּא שֶׁאָמְרוּ הַמִּצְרִיִם לְפַרְעֹה בֹּא וְנִזְדַּוֵּוג לְאוּמָּה זוֹ אָמַר לָהֶם שִׁיטִּים אַתֶּם עַד עַכְשָׁיו מִשֶּׁלָּהֶם אָנוּ אוֹכְלִים וכו' כֵּיוָן שֶׁלֹא שָׁמַע לָהֶם הוֹרִידוּהוּ מִכִּסְּאוֹ שְׁלשָׁה חֳדָשִׁים עַד שֶׁאָמַר לָהֶם כָּל מַה שֶׁאַתֶּם רוֹצִים הֲרֵינִי עִמָּכֶם וְהַשּׁוֹבוֹ אוֹתוֹ עכ\"ל, א\"כ הֲרֵי הֵם הִתְחִילוּ, וְנִרְאֶה עפ\"י מַה שֶׁאָמַרְנוּ כְּבָר בפי' עֲבָדִים הָיִינוּ לְפַרְעֹה בְּמִצְרָיִם, הָיִינוּ שֶׁהָיָ' גָּלוּת כָּפוּל הַמֶּלֶךְ קָשֶׁה וְהַמְּדִינָה קָשָׁה, וְהִנֵּה הַמֶּלֶךְ כְּמוֹ הָרֹאשׁ וְהַמְּדִינָה כְּמוֹ הַגּוּף, וּבְכֵן מַה שֶׁמִּתְיַיחֵס הַגָּלוּת וְהָעַבְדוּת לְפַרְעֹה הוּא הָרֹאשׁ וְהַשֵּׂכֶל הַיְינוּ שֶׁשִּׁעְבְּדוּ בָּהֶם בְּעֵצוֹת וְהִתְחַכְּמוּת עֲלֵיהֶם וּלְעוּמַּת זֶה הָיָ' יִשְׂרָאֵל אָז אוֹבְדֵי עֵצוֹת, וְיֵשׁ לוֹמַר נַמִּי לְהִיפּוּךְ שֶׁבַּמִּדְרָשׁ כֵּיוָן שֶׁמֵּת יוֹסֵף הֵפֵרוּ בְּרִית מִילָה אָמְרוּ נִהְיָ' כַּמִּצְרִים, וְהִנֵּה הָלְכוּ חֲשֵׁיכִים בְּעֵצָה נִבְעֲרָה וּפָגְמוּ בְּהַשְׂכֵּל וְהָעֵצָה ע\"כ בָּאוּ עֲלֵיהֶם בְּעֵצוֹת וְהִתְחַכְּמוּת, וְלֹא נִתְמַלֵּא צוּר אֶלָּא מֵחֻרְבָּנָן שֶׁל יְרוּשָׁלַיִם, וּמַה שֶׁמְּיַיחֵם הַשִּׁעְבּוּד לְמִצְרַיִם שֶׁהֵם בְּעֵרֶךְ הַגּוּף הוּא הַשִּׁעְבּוּד בְּפוֹעַל הַגּוּף, וְהִנֵּה הֵם אָמְרוּ לְפַרְעֹה בֹּא וְנִזְדַּוֵּוג לְאוּמָּה זוֹ וְלֹא אָמְרוּ לְהִתְחַכֵּם וּלְחַפֵּשׂ עֵצוֹת רַק לְהָרַע לָהֶם בְּפוֹעַל, אֲבָל פַּרְעֹה אָמַר הָבָה נִתְחַכְּמָה לָבוֹא עֲלֵיהֶם בְּעֵצָה וּבְהַשְׂכֵּל, וְכׇל אֶחָד יֵשׁ בּוֹ מַעֲלָה בִּפְנֵי עַצְמוֹ, הַשֵּׂכֶל בְּוַדַּאי יֵשׁ לוֹ מַעֲלָה וּמַחְשָׁבָה בְּעֵצָה תִּכּוֹן, אֲבָל הַגּוּף יֵשׁ בּוֹ מַעֲלַת הַחוֹזֶק, וּשְׁנֵיהֶם יַחַד הוּא רַע מִכׇּל צַד, וע\"כ שַׁפִּיר אָמַר הוּא הִתְחִיל בְּעֵצָה הַיְינוּ שֶׁבְּחֵלֶק הָעֵצָה הָיָ' הוּא הַמַּתְחִיל אֲבָל בַּחֵלֶק הַגּוּפָנִי הָיָ' הֵם הַמַּתְחִילִים, אֲבָל זוּלַת חֵלֶק הָעֵצָה שֶׁבּוֹ לֹא הָיָ' יְכוֹלִין לַעֲשׂוֹת לָהֶם כִּי חֵלֶק הַגּוּף בְּלִי חֵלֶק הַשֵּׂכֶל אֵינֶנּוּ מִתְקַיֵּים, וע\"כ מִמֶּנּוּ הִתְחִיל הַפּוּרְעָנוּת, כִּי הַכֹּל הוֹלֵךְ אַחַר חֵלֶק הַשֵּׂכֶל, וּכְעֵין שֶׁאָמְרוּ הַכֹּל הוֹלֵךְ אַחַר הַמַּעֲמִיד:",
+      "rashei_tevos": [
+        {
+          "char_start": 220,
+          "char_end": 224,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        },
+        {
+          "char_start": 320,
+          "char_end": 324,
+          "abbr": "עכ\"ל",
+          "expanded_he": "עד כאן לשונו"
+        },
+        {
+          "char_start": 326,
+          "char_end": 329,
+          "abbr": "א\"כ",
+          "expanded_he": "אם כן"
+        },
+        {
+          "char_start": 351,
+          "char_end": 355,
+          "abbr": "עפ\"י",
+          "expanded_he": "על פי"
+        },
+        {
+          "char_start": 370,
+          "char_end": 374,
+          "abbr": "בפי'",
+          "expanded_he": "בפירוש"
+        },
+        {
+          "char_start": 725,
+          "char_end": 728,
+          "abbr": "ע\"כ",
+          "expanded_he": "על כן"
+        },
+        {
+          "char_start": 1110,
+          "char_end": 1114,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 1289,
+          "char_end": 1293,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        }
+      ],
+      "step_he": "הגדרת גלות מצרים ככפולה והטעם שפרעה לקה תחילה בעבור העצה",
+      "glosses_he": [
+        {
+          "char_start": 156,
+          "char_end": 175,
+          "phrase_he": "בא ונזדווג לאומה זו",
+          "gloss_he": "ביטוי מדרשי שמשמעו בוא ונתעמת ונפגע פיזית בעם ישראל"
+        },
+        {
+          "char_start": 1353,
+          "char_end": 1372,
+          "phrase_he": "הכל הולך אחר המעמיד",
+          "gloss_he": "כלל הלכתי שלפיו הדבר הקובע את מעמד התערובת הוא המרכיב המקיים אותה"
+        }
+      ],
+      "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 443,
+            "step_he": "קושיא מהמדרש שהמצרים התחילו תחילה והצגת כפילות המלך והמדינה"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 444,
+            "raw_end": 604,
+            "step_he": "המלך מקביל לשכל ולראש ולכן שיעבודו הוא בעצות והתחכמות"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 605,
+            "raw_end": 853,
+            "step_he": "פגם העצה מצד ישראל הביא התחכמות מצרית ושיעבוד הגוף"
+          },
+          {
+            "sub_index": 4,
+            "raw_start": 854,
+            "raw_end": 1373,
+            "step_he": "קיום הגוף תלוי בשכל ולכן התחיל הפורענות בפרעה יוזם העצה"
+          }
+        ],
+        "punct_edits": [
+          {
+            "raw_pos": 6,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 53,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 87,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 319,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 442,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 603,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 646,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 677,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 852,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p1-m1",
+          "seg_index": 1,
+          "move_index": 1,
+          "sub_label_he": "א.1",
+          "stage": "kushya",
+          "summary_he": "קושיא מהמדרש שהמצרים התחילו תחילה והצגת כפילות המלך והמדינה",
+          "boundary_hash": "f333e998150f",
+          "phrase_span": {
+            "word_range": [
+              0,
+              11
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              87
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.0731,
+            "kushya": 0.8642,
+            "mashal": 0.0168,
+            "yesod": 0.0194,
+            "tirutz": 0.0189,
+            "avodah": 0.0077
+          },
+          "linked_parallel_ids": [
+            "par-pp-shemos-5673-04-s01-imrei-emet-tzafnat-pan"
+          ],
+          "linked_citation_ids": [
+            "cit-shemos-5673-04-01",
+            "cit-shemos-5673-04-06"
+          ],
+          "linked_self_ref_ids": [
+            "sref-shemos-5673-04-s01-det01"
+          ]
+        },
+        {
+          "step_id": "p1-m2",
+          "seg_index": 1,
+          "move_index": 2,
+          "sub_label_he": "א.2",
+          "stage": "kushya",
+          "summary_he": "המלך מקביל לשכל ולראש ולכן שיעבודו הוא בעצות והתחכמות",
+          "boundary_hash": "492d1d818bb4",
+          "phrase_span": {
+            "word_range": [
+              87,
+              94
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              87,
+              116
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0072,
+            "kushya": 0.6843,
+            "mashal": 0.1063,
+            "yesod": 0.1513,
+            "tirutz": 0.0448,
+            "avodah": 0.0061
+          }
+        },
+        {
+          "step_id": "p1-m3",
+          "seg_index": 1,
+          "move_index": 3,
+          "sub_label_he": "א.3",
+          "stage": "yesod",
+          "summary_he": "פגם העצה מצד ישראל הביא התחכמות מצרית ושיעבוד הגוף",
+          "boundary_hash": "84b8e7c17284",
+          "phrase_span": {
+            "word_range": [
+              116,
+              130
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "extent_span": {
+            "word_range": [
+              116,
+              161
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.2978,
+            "mashal": 0.0574,
+            "yesod": 0.5961,
+            "tirutz": 0.0385,
+            "avodah": 0.0083
+          },
+          "hinge_span": {
+            "word_range": [
+              116,
+              118
+            ],
+            "checksum_3cons": "ויש"
+          },
+          "resolves_step_id": "p1-m2"
+        },
+        {
+          "step_id": "p1-m4",
+          "seg_index": 1,
+          "move_index": 4,
+          "sub_label_he": "א.4",
+          "stage": "tirutz",
+          "summary_he": "קיום הגוף תלוי בשכל ולכן התחיל הפורענות בפרעה יוזם העצה",
+          "boundary_hash": "23f08fe2a5c3",
+          "phrase_span": {
+            "word_range": [
+              161,
+              178
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              161,
+              266
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0024,
+            "kushya": 0.0947,
+            "mashal": 0.0834,
+            "yesod": 0.206,
+            "tirutz": 0.5926,
+            "avodah": 0.0208
+          },
+          "resolves_step_id": "p1-m1"
+        }
+      ],
+      "typos": [
+        {
+          "char_start": 184,
+          "char_end": 189,
+          "original_he": "שיטים",
+          "suggested_he": "שוטים",
+          "kind": "ocr_letter_swap",
+          "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בנוסח המדרש שוטים",
+          "detection_source": "citation_compare",
+          "suggested_nikud": "שׁוֹטִים"
+        },
+        {
+          "char_start": 308,
+          "char_end": 314,
+          "original_he": "והשובו",
+          "suggested_he": "והשיבו",
+          "kind": "ocr_letter_swap",
+          "note_he": "טעות דפוס בהחלפת יו״ד בווי״ו בתיבת והשיבו",
+          "detection_source": "citation_compare",
+          "suggested_nikud": "וְהֵשִׁיבוּ"
+        }
+      ]
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Shemot 4:18",
+      "discourse_role": "avodah_application",
+      "resolves_kushya_ids": [],
+      "source_raw": "ובדוגמא זו נאמר בעבודת השי\"ת בכל ימי חיי חלדו של אדם יש חלק המעשיי וחלק השכלי, שזה בלא זה לא יתכן, ומ\"מ מתייחס הכל אל חלק השכלי, ולעומת זה ששת ימי המעשה ויום השבת, דהנה כבר אמרנו במק\"א ששני בחינות יש בשבת שבת שאחר ימי המעשה כברייתו של עולם, ושבת שקודם ימי המעשה כברייתו של אדה\"ר שנברא בע\"ש כדי שיכנס למצוה מיד כבש\"ס סנהדרין, ויום השבת הוא ראשית לכל ששת ימי המעשה הבאין אחריו, והנה אדה\"ר הוא שכליי לעומת כל הנבראים שבששת ימי המעשה, וכולן כנגדו כערך הגוף אל השכל, והנה התחלת חלק המתייחס להגוף הוא ביום הראשון והוא הראשית והתחלת חלק המתייחס להשכל הוא ביום השבת, ושבת הוא הראשית, והנה בשבת כתיב בי' ברכה ומיני' שיתא יומין מתברכין כי הכל נגרר אחר הראשית, וע\"כ לעומת שאדם מבטל את חלק גופו לחלק השכלי שבו ונעשה כאלו כולו שכלי, לעומתו מתברך בכל ששת ימי המעשה משבת, אבל אם ח\"ו להיפוך שעושה עיקר מחלק גופו ואינו נחשב שכלי אין הראשית שלו אלא יום הראשון ונגרר אחריו ולא אחר השבת שאן זה ראשית שלו וע\"כ ישראל שהם כולם שכליים מתברכין בכל ששת ימי המעשה משבת:",
+      "source_nikud": "וּבְדוּגְמָא זוֹ נֶאֱמַר בַּעֲבוֹדַת השי\"ת בְּכׇל יְמֵי חַיֵּי חֶלְדּוֹ שֶׁל אָדָם יֵשׁ חֵלֶק המעשיי וְחֵלֶק הַשִּׂכְלִי, שֶׁזֶּה בְּלֹא זֶה לֹא יִתָּכֵן, ומ\"מ מִתְיַיחֵס הַכֹּל אֶל חֵלֶק הַשִּׂכְלִי, וּלְעוּמַּת זֶה שֵׁשֶׁת יְמֵי הַמַּעֲשֶׂה וְיוֹם הַשַּׁבָּת, דְּהִנֵּה כְּבָר אָמַרְנוּ במק\"א שֶׁשְּׁנֵי בְּחִינוֹת יֵשׁ בְּשַׁבָּת שַׁבָּת שֶׁאַחַר יְמֵי הַמַּעֲשֶׂה כִּבְרִיָּיתוֹ שֶׁל עוֹלָם, וְשַׁבָּת שֶׁקּוֹדֶם יְמֵי הַמַּעֲשֶׂה כִּבְרִיָּיתוֹ שֶׁל אדה\"ר שֶׁנִּבְרָא בע\"ש כְּדֵי שֶׁיִּכָּנֵס לַמִּצְוָה מִיָּד כבש\"ס סַנְהֶדְרִין, וְיוֹם הַשַּׁבָּת הוּא רֵאשִׁית לְכׇל שֵׁשֶׁת יְמֵי הַמַּעֲשֶׂה הַבָּאִין אַחֲרָיו, וְהִנֵּה אדה\"ר הוּא שֶׁכִּלְיִי לְעוּמַּת כׇּל הַנִּבְרָאִים שֶׁבְּשֵׁשֶׁת יְמֵי הַמַּעֲשֶׂה, וְכוּלָּן כְּנֶגְדּוֹ כְּעֵרֶךְ הַגּוּף אֶל הַשֵּׂכֶל, וְהִנֵּה הַתְחָלַת חֵלֶק הַמִּתְיַיחֵס לְהַגּוּף הוּא בַּיּוֹם הָרִאשׁוֹן וְהוּא הָרָאשִׁית וְהַתְחָלַת חֵלֶק הַמִּתְיַיחֵס לְהַשֵּׂכֶל הוּא בְּיוֹם הַשַּׁבָּת, וְשַׁבָּת הוּא הָרָאשִׁית, וְהִנֵּה בְּשַׁבָּת כְּתִיב בֵּי' בְּרָכָה וּמִינֵּי' שִׁיתָּא יוֹמִין מִתְבָּרְכִין כִּי הַכֹּל נִגְרָר אַחַר הָרָאשִׁית, וע\"כ לְעוּמַּת שֶׁאָדָם מְבַטֵּל אֶת חֵלֶק גּוּפוֹ לְחֵלֶק הַשִּׂכְלִי שֶׁבּוֹ וְנַעֲשָׂה כְּאִלּוּ כּוּלּוֹ שֶׁכְּלִי, לְעוּמָּתוֹ מִתְבָּרֵךְ בְּכׇל שֵׁשֶׁת יְמֵי הַמַּעֲשֶׂה מִשַּׁבָּת, אֲבָל אִם ח\"ו לְהִיפּוּךְ שֶׁעוֹשֶׂה עִיקָּר מֵחֵלֶק גּוּפוֹ וְאֵינוֹ נֶחְשָׁב שֶׁכְּלִי אֵין הָרָאשִׁית שֶׁלּוֹ אֶלָּא יוֹם הָרִאשׁוֹן וְנִגְרָר אַחֲרָיו וְלֹא אַחַר הַשַּׁבָּת שְׁאָן זֶה רֵאשִׁית שֶׁלּוֹ וע\"כ יִשְׂרָאֵל שֶׁהֵם כּוּלָּם שִׂכְלִיִּים מִתְבָּרְכִין בְּכׇל שֵׁשֶׁת יְמֵי הַמַּעֲשֶׂה מִשַּׁבָּת:",
+      "rashei_tevos": [
+        {
+          "char_start": 23,
+          "char_end": 28,
+          "abbr": "השי\"ת",
+          "expanded_he": "השם יתברך"
+        },
+        {
+          "char_start": 99,
+          "char_end": 103,
+          "abbr": "ומ\"מ",
+          "expanded_he": "ומכל מקום"
+        },
+        {
+          "char_start": 179,
+          "char_end": 184,
+          "abbr": "במק\"א",
+          "expanded_he": "במקום אחר"
+        },
+        {
+          "char_start": 273,
+          "char_end": 278,
+          "abbr": "אדה\"ר",
+          "expanded_he": "אדם הראשון"
+        },
+        {
+          "char_start": 285,
+          "char_end": 289,
+          "abbr": "בע\"ש",
+          "expanded_he": "בערב שבת"
+        },
+        {
+          "char_start": 310,
+          "char_end": 315,
+          "abbr": "כבש\"ס",
+          "expanded_he": "כמו שבששה סדרים (בתלמוד)"
+        },
+        {
+          "char_start": 381,
+          "char_end": 386,
+          "abbr": "אדה\"ר",
+          "expanded_he": "אדם הראשון"
+        },
+        {
+          "char_start": 650,
+          "char_end": 654,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        },
+        {
+          "char_start": 764,
+          "char_end": 767,
+          "abbr": "ח\"ו",
+          "expanded_he": "חס ושלום"
+        },
+        {
+          "char_start": 884,
+          "char_end": 888,
+          "abbr": "וע\"כ",
+          "expanded_he": "ועל כן"
+        }
+      ],
+      "step_he": "יישום יסוד השכל והגוף בעבודת השבת וברכת ששת הימים",
+      "glosses_he": [
+        {
+          "char_start": 600,
+          "char_end": 625,
+          "phrase_he": "ומיני' שיתא יומין מתברכין",
+          "gloss_he": "ביטוי ארמי בזוהר שמשמעו וממנו ששת ימי המעשה מתברכים"
+        }
+      ],
+      "editorial": {
+        "sub_segments": [
+          {
+            "sub_index": 1,
+            "raw_start": 0,
+            "raw_end": 375,
+            "step_he": "חלק המעשה והשכל בעבודת האדם ושני אופני השבת ביצירת העולם"
+          },
+          {
+            "sub_index": 2,
+            "raw_start": 376,
+            "raw_end": 575,
+            "step_he": "אדם הראשון כשכלי והשבת כראשית לחלק השכלי שבבריאה"
+          },
+          {
+            "sub_index": 3,
+            "raw_start": 576,
+            "raw_end": 942,
+            "step_he": "המשכת ברכת ששת הימים מן השבת לפי ביטול הגוף לשכל"
+          }
+        ],
+        "punct_edits": [
+          {
+            "raw_pos": 374,
+            "replace_len": 1,
+            "text": "."
+          },
+          {
+            "raw_pos": 574,
+            "replace_len": 1,
+            "text": "."
+          }
+        ]
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב.1",
+          "stage": "avodah",
+          "summary_he": "חלק המעשה והשכל בעבודת האדם ושני אופני השבת ביצירת העולם",
+          "boundary_hash": "b8f47a356b18",
+          "phrase_span": {
+            "word_range": [
+              0,
+              16
+            ],
+            "checksum_3cons": "ובד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              74
+            ],
+            "checksum_3cons": "ובד"
+          },
+          "role_marginals": {
+            "opening": 0.0025,
+            "kushya": 0.0485,
+            "mashal": 0.0902,
+            "yesod": 0.2912,
+            "tirutz": 0.3137,
+            "avodah": 0.254
+          },
+          "linked_parallel_ids": [
+            "par-pp-shemos-5673-04-s02-torah-or-terumah-80a-s"
+          ],
+          "linked_citation_ids": [
+            "cit-mem-shemos-5673-04-s02-01",
+            "cit-shemos-5673-04-07"
+          ]
+        },
+        {
+          "step_id": "p2-m2",
+          "seg_index": 2,
+          "move_index": 2,
+          "sub_label_he": "ב.2",
+          "stage": "avodah",
+          "summary_he": "אדם הראשון כשכלי והשבת כראשית לחלק השכלי שבבריאה",
+          "boundary_hash": "6bd1a510eafb",
+          "phrase_span": {
+            "word_range": [
+              74,
+              84
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              74,
+              110
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0019,
+            "kushya": 0.0317,
+            "mashal": 0.0396,
+            "yesod": 0.0844,
+            "tirutz": 0.3502,
+            "avodah": 0.4922
+          },
+          "linked_citation_ids": [
+            "cit-mem-shemos-5673-04-s02-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-shemos-5673-04-s02-det02"
+          ]
+        },
+        {
+          "step_id": "p2-m3",
+          "seg_index": 2,
+          "move_index": 3,
+          "sub_label_he": "ב.3",
+          "stage": "avodah",
+          "summary_he": "המשכת ברכת ששת הימים מן השבת לפי ביטול הגוף לשכל",
+          "boundary_hash": "d84a81d50142",
+          "phrase_span": {
+            "word_range": [
+              110,
+              124
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "extent_span": {
+            "word_range": [
+              110,
+              182
+            ],
+            "checksum_3cons": "והנ"
+          },
+          "role_marginals": {
+            "opening": 0.0043,
+            "kushya": 0.0293,
+            "mashal": 0.0283,
+            "yesod": 0.0437,
+            "tirutz": 0.3525,
+            "avodah": 0.5418
+          }
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-shemos-5673-04-s02-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שני בחינות",
+          "explanation_he": "סימון המבנה בקטע זה: יישום יסוד השכל והגוף בעבודת השבת וברכת ששת הימים."
+        }
+      ],
+      "typos": [
+        {
+          "char_start": 867,
+          "char_end": 870,
+          "original_he": "שאן",
+          "suggested_he": "שאין",
+          "kind": "missing_or_extra_letter",
+          "note_he": "חסרה יו״ד בתיבת שאין לפי הקשר המשפט",
+          "detection_source": "hybrid_verified",
+          "suggested_nikud": "שֶׁאֵין"
+        }
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-shemos-5673-04-01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 6,
+        "char_end": 53,
+        "exact_text": "ויאמר אל עמו הוא התחיל בעצה תחילה לכך לקה תחילה"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "שמות רבה א׳:ט׳",
+      "sefaria_ref": "Shemot Rabbah 1:9",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_1.9",
+      "canonical_excerpt_he": "וַיֹּאמֶר אֶל עַמּוֹ, הוּא הִתְחִיל בְּעֵצָה תְּחִלָּה לְכָךְ לָקָה תְּחִלָּה, הוּא הִתְחִיל בְּעֵצָה תְּחִלָּה, דִּכְתִיב: וַיֹּאמֶר אֶל עַמּוֹ, וְהוּא לָקָה תְּחִלָּה, דִּכְתִיב (שמות ז, כט): וּבְךָ וּבְעַמְּךָ וּבְכָל עֲבָדֶיךָ. הָבָה נִתְחַכְּמָה לוֹ, לָהֶם לֹא נֶאֱמַר אֶלָּא לוֹ, אָמַר רַבִּי חָמָא בֶּן רַבִּי חֲנִינָא, אָמַר בּוֹאוּ וְנִתְחַכְּמוּ לֵאלֹהֵיהֶם שֶׁל אֵלּוּ, נְדוּנֵם בְּחֶרֶב, כְּבָר כְּתִיב (ישעיה סו, טז): וּבְחַרְבּוֹ אֶת כָּל בָּשָׂר....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-shemos-5673-04-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "quote_spans": [
+        [
+          0,
+          77
+        ]
+      ],
+      "apparatus_tier": "makor",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html"
+    },
+    {
+      "citation_id": "cit-shemos-5673-04-06",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 87,
+        "char_end": 319,
+        "exact_text": "רבנן אמרי למה קראו מלך חדש והלא פרעה עצמו הי' אלא שאמרו המצרים לפרעה בא ונזדווג לאומה זו אמר להם שיטים אתם עד עכשיו משלהם אנו אוכלים וכו' כיון שלא שמע להם הורידוהו מכסאו שלשה חדשים עד שאמר להם כל מה שאתם רוצים הריני עמכם והשובו אותו"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "שמות רבה א׳:ח׳",
+      "sefaria_ref": "Shemot Rabbah 1:8",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_1.8",
+      "canonical_excerpt_he": "...אָמְרֵי לָמָּה קְרָאוֹ מֶלֶךְ חָדָשׁ, וַהֲלֹא פַּרְעֹה עַצְמוֹ הָיָה, אֶלָּא שֶׁאָמְרוּ הַמִּצְרִיִים לְפַרְעֹה, בּוֹא וְנִזְדַּוֵּג לְאֻמָּה זוֹ. אָמַר לָהֶם שׁוֹטִים אַתֶּם, עַד עַכְשָׁו מִשֶּׁלָּהֶם אָנוּ אוֹכְלִים, וְהֵיאַךְ נִזְדַּוֵּג לָהֶם, אִלּוּלֵי יוֹסֵף לֹא הָיִינוּ חַיִּים. כֵּיוָן שֶׁלֹא שָׁמַע לָהֶם, הוֹרִידוּהוּ מִכִּסְּאוֹ שְׁלשָׁה חֳדָשִׁים, עַד שֶׁאָמַר לָהֶם כָּל מַה שֶּׁאַתֶּם רוֹצִים הֲרֵינִי עִמָּכֶם, וְהֵשִׁיבוּ אוֹתוֹ, לְפִיכָךְ כְּתִיב: וַיָּקָם מֶלֶךְ חָדָשׁ. רַבָּנָן פָּתְחִין פִּתְחָא לְהַאי קְרָא (הושע ה, ז):...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "במדרש נכתב אנו חיים ועושין והעמידוהו במקום אוכלים ורוצים והשיבו."
+      },
+      "verification": {
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-shemos-5673-04-06",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9256,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.9306,
+            "relevance": 1.0,
+            "topic_alignment": 0.9125,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "apparatus_tier": "makor",
+      "extra_anchors": [
+        {
+          "char_start": 646,
+          "char_end": 677,
+          "exact_text": "הפרו ברית מילה אמרו נהי' כמצרים",
+          "excerpt_he": "...יֹאכְלֵם חֹדֶשׁ אֶת חֶלְקֵיהֶם. לְלַמֶּדְךָ, כְּשֶׁמֵּת יוֹסֵף הֵפֵרוּ בְּרִית מִילָה, אָמְרוּ נִהְיֶה כַּמִּצְרִים. מִכָּאן אַתָּה לָמֵד שֶׁמשֶׁה מָלָן בִּיצִיאָתָן מִמִּצְרַיִם, וְכֵיוָן שֶׁעָשׂוּ כֵן, הָפַךְ הַקָּדוֹשׁ בָּרוּךְ הוּא הָאַהֲבָה שֶׁהָיוּ הַמִּצְרִיִּים אוֹהֲבִין אוֹתָן, לְשִׂנְאָה, שֶׁנֶּאֱמַר (תהלים קה, כה): הָפַךְ לִבָּם לִשְׂנֹא עַמּוֹ לְהִתְנַכֵּל בַּעֲבָדָיו, לְקַיֵּם מַה שֶּׁנֶּאֱמַר (הושע ה, ז): עַתָּה יֹאכְלֵם חֹדֶשׁ אֶת חֶלְקֵיהֶם. מֶלֶךְ חָדָשׁ, שֶׁעָמַד וְחִדֵּשׁ עֲלֵיהֶם גְּזֵרוֹתָיו....",
+          "quote_spans": [
+            [
+              66,
+              118
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-mem-shemos-5673-04-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 139,
+        "char_end": 162,
+        "exact_text": "ששת ימי המעשה ויום השבת"
+      },
+      "category": "liturgy",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "סידור רש\"י תע״ז:א׳",
+      "sefaria_ref": "Siddur Rashi 477:1",
+      "sefaria_url": "https://www.sefaria.org/Siddur_Rashi_477.1",
+      "canonical_excerpt_he": "...חמדת הימים, כלומר נחמד הוא לישראל מכל הימים, אותו קראת זכר למעשה בראשית, אותו קראת קודש, שנאמר ויקדש אותו, (בראשית ב' ג'). והוא זכר למעשה בראשית שעשה בששת ימי המעשה, לכך קידש הקב\"ה את יום השביעי, ויש אומרים לא מצינו מקום שנקראת שבת חמדה, אלא ר' מאיר שליח ציבור ההגון היה מתקן הדבר כן, ובשביעי רצית בו וקדשתו, חמדת ימים אותו קראת זכר למעשה בראשית, לעשותו חמדה וסגולה לימים קדשתו ורצית בו וזכר למעשה בראשית קראתו, כדכתיב על כן ברך ה' וגו' (שמות כ' י\"א), ויברך, ויקדש, כי בו שבת (בראשית ב' ג'), הרי הוא זכרון שביתת בראשית, לכך אומר בכל ברכה וברכה זכר ליציאת מצרים:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-shemos-5673-04-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7329,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.5295,
+            "relevance": 0.7881,
+            "topic_alignment": 0.653,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Siddur_Rashi_477.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Siddur_Rashi_477.1",
+      "quote_spans": [
+        [
+          153,
+          167
+        ]
+      ],
+      "apparatus_tier": "remez"
+    },
+    {
+      "citation_id": "cit-shemos-5673-04-07",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 290,
+        "char_end": 309,
+        "exact_text": "כדי שיכנס למצוה מיד"
+      },
+      "category": "bavli",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "סנהדרין ל״ח ע״א",
+      "sefaria_ref": "Sanhedrin 38a:13",
+      "sefaria_url": "https://www.sefaria.org/Sanhedrin_38a.13",
+      "canonical_excerpt_he": "תָּנוּ רַבָּנַן: אָדָם נִבְרָא בְּעֶרֶב שַׁבָּת, וּמִפְּנֵי מָה? שֶׁלֹּא יְהוּ מִינִים אוֹמְרִים: שׁוּתָּף הָיָה לוֹ לְהַקָּדוֹשׁ בָּרוּךְ הוּא בְּמַעֲשֵׂה בְרֵאשִׁית. דָּבָר אַחֵר: שֶׁאִם תָּזוּחַ דַּעְתּוֹ עָלָיו, אוֹמֵר לוֹ: יַתּוּשׁ קְדָמְךָ בְּמַעֲשֵׂה בְרֵאשִׁית. דָּבָר אַחֵר: כְּדֵי שֶׁיִּכָּנֵס לַמִּצְוָה",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-shemos-5673-04-07",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 0.55,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "quote_spans": [
+        [
+          284,
+          314
+        ]
+      ],
+      "apparatus_tier": "remez",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "angle_id": "ang-7279cefa",
+      "angle_label_he": "יישום יסוד השכל והגוף בעבודת השבת וברכת ששת הימים"
+    },
+    {
+      "citation_id": "cit-mem-shemos-5673-04-s02-02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 495,
+        "char_end": 518,
+        "exact_text": "ביום הראשון והוא הראשית"
+      },
+      "category": "rishonim",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "עקידת יצחק י״ג:א׳:ו׳",
+      "sefaria_ref": "Akeidat Yitzchak 13:1:6",
+      "sefaria_url": "https://www.sefaria.org/Akeidat_Yitzchak_13.1.6",
+      "canonical_excerpt_he": "...חותם כו'. וימנע מרשעים אורם כו' (איוב ל״ח:י״ג-י״ד). והפירוש מי הוא זה ואי זהו אשר מלאו לבו להחשיך ולהאפיל עצתי זאת אשר יעצתי אני להאריך לרשעים ושלא לשנות בכל יום תמיד מעשה בראשית על כל דבר פשע אשר יפשעו בי כי האומר כן באמת לא בדעת ידבר ולכן אזר נא כגבר חכם בעוז הויכוח אשאלך והודיעני ערך מלאכת העולם אשר דברת עליה ועומק המחשבה והחכמה הנפלאה אשר בהמצאתה. כי אינך מקפיד על קיומו יותר מביטולו בכל עת שיעלה על לבך אמור נא איפה היית ביסדי ארץ כי באמת אז היית רחוק מהמציאות יותר מכל שאר הנמצאים למה שאתה היותר מאוחר אל הטבע....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-shemos-5673-04-s02-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6856,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.4144,
+            "relevance": 0.7732,
+            "topic_alignment": 0.7461,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Akeidat Yitzchak, Pressburg 1849",
+      "source_version_url": "https://www.sefaria.org/Akeidat_Yitzchak_13.1.6",
+      "apparatus_tier": "remez"
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-pp-shemos-5673-04-s01-imrei-emet-tzafnat-pan",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "במדרש ויאמר אל עמו הוא",
+      "target_work": {
+        "sefer_he": "אמרי אמת",
+        "author_he": "רבי אברהם מרדכי אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק–גור–פשיסחא",
+        "reliability": "downstream_reception",
+        "court_id": "gur"
+      },
+      "display_ref_he": "אמרי אמת, פרשת מקץ–ויגש ד״ה צפנת פענח",
+      "sefaria_ref": "Otzaria:אמרי אמת#142",
+      "sefaria_url": "",
+      "source_provider": "otzaria",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "target_excerpt_he": "ויקרא פרעה שם יוסף צפנת פענח, דקדק האמרי אמת שלפי פירוש רש״י מפרש הצפונות היה צריך להיקרא פענח צפונות, אלא שמרמז על כחו של יוסף להסתיר את עצמו, וזהו צפנת פענח שהיה מצפין את הנגלה.",
+      "relationship_type": "complementary_angle",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "downstream_reception",
+      "scope": "segment",
+      "footnote_he": "בהמשך לשיטת פשיסחא וסוכטשוב בהסתר הצדיק, מדייק האמרי אמת מסדר התיבות 'צפנת פענח' (ולא 'פענח צפונות') שעיקר כחו של יוסף היה להצפין ולהסתיר גם את מה שגלוי.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-shemos-5673-04-s01-imrei-emet-tzafnat-pan",
+        "blind_scores": {
+          "shared_anchor": 1,
+          "conceptual_depth": 3,
+          "pedagogical_value": 2,
+          "total": 6
+        },
+        "blind_target_thesis_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה."
+      },
+      "source_url": "https://github.com/Sivan22/otzaria-library",
+      "one_line_note_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ],
+      "source_version_url": "https://github.com/Sivan22/otzaria-library"
+    },
+    {
+      "parallel_id": "par-pp-shemos-5673-04-s02-torah-or-terumah-80a-s",
+      "tier": "iyun",
+      "seg_index": 2,
+      "dibur_hamatchil_he": "ובדוגמא זו נאמר בעבודת השי\"ת",
+      "target_work": {
+        "sefer_he": "תורה אור",
+        "author_he": "רבי שניאור זלמן מלאדי (בעל התניא)",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית",
+        "reliability": "primary",
+        "court_id": "chabad"
+      },
+      "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
+      "sefaria_ref": "Torah Or, Terumah 80a",
+      "sefaria_url": "https://www.sefaria.org/Torah_Or",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Torah_Or",
+      "target_excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל אחר כך החפץ לרשותו.",
+      "relationship_type": "halachic_bridge",
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "stratum": "beshtian_chabad_general",
+      "scope": "segment",
+      "footnote_he": "בעל התניא בתורה אור מבאר את עליית בירורי ששת ימי המעשה לקדושת השבת על פי משל הלכתי מדיני קניין כסף: ירידת הכוחות לברר ניצוצות בחול היא נתינת הדמים שעל ידה נשלם הקניין בשבת.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-shemos-5673-04-s02-torah-or-terumah-80a-s",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
+      },
+      "guiding_question_he": "כיצד משמש משל קניין הכסף בתורה אור לביאור היחס בין עבודת הבירורים בימי המעשה לבין עליית השבת?",
+      "one_line_note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ],
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Torah_Or"
+    }
+  ],
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-shemos-5673-04-s01-det01",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 351,
+        "char_end": 369,
+        "exact_text": "עפ\"י מה שאמרנו כבר"
+      },
+      "cue_kind": "generic_self",
+      "target_unit_ref": "Shem MiShmuel, Pekudei 2:4-11",
+      "display_ref_he": "שם משמואל, פקודי תרע\"ב",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Pekudei_2.4-11",
+      "target_excerpt_he": "ובצלאל בן אורי וגו' עשה את כל אשר צוה ה' את משה פירש\"י אפי' דברים שלא אמר לו רבו הסכימה דעתו למה שנאמר למשה בסיני כי משה צוה לבצלאל לעשות כלים תחילה ואח\"כ משכן אמר לו בצלאל מנהג העולם לעשות תחילה בית ואח\"כ משים כלים בתוכו וכו' ובפ' הרואה מסיים בה ואתה אומר לי עשה ארון וכלים ומשכן כלים שאני עושה להיכן אכניסם וכו', ויש להבין הרי לא הועמד המשכן עד שנשלם כל מלאכת המשכן וכליו והובא אל משה הכל ביחד והמתין עד יום אחד לחודש הראשון, והקימתי הי' ע\"י משה בעצמו שלא הי' שום אדם יכול להקימו מחמת כובד הקרשים, כברש\"י לקמן ובמד\"ר פ' נ\"ב שהי' מונח מקופל ג' חדשים, וא\"כ מה הועיל לבצלאל מה שעשה המשכן תחילה, ואם תאמר שבצלאל לא ידע",
+      "resolution_method": "shared_source_plus_e5",
+      "confidence": 0.97
+    },
+    {
+      "self_ref_id": "sref-shemos-5673-04-s02-det02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 495,
+        "char_end": 506,
+        "exact_text": "ביום הראשון"
+      },
+      "cue_kind": "prior_maamar",
+      "target_unit_ref": "Shem MiShmuel, Shemot 2:16-22",
+      "display_ref_he": "שם משמואל, שמות תרע\"ב",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Shemot_2.16-22",
+      "target_excerpt_he": "במד\"ר ר\"ח בר פפא אמר אותו יום [שהושלך משה ליאור] כ\"א בניסן הי' אמרו מלאכי השרת לפני הקב\"ה רבון העולם מי שעתיד לומר שירה על הים ביום זה ילקה במים ביום זה, א\"ר אחא בר חנינא אותו יום ששה בסיון הי' אמרו מלאכי השרת לפני הקב\"ה מי שעתיד לקבל תורה מהר סיני ביום זה ילקה ביום זה, ביאור הדברים, עפ\"י מה שפירשתי במק\"א מאמר הש\"ס (פסחים קיח.) דרש ר\"ש השילוני בשעה שהפיל נ\"נ הרשע את חנניה מישאל ועזריה לתוך כבשן האש עמד יורקמי שר הברד לפני הקב\"ה אמר לפניו רבש\"ע ארד ואצנן את הכבשן ואציל לצדיקים הללו מכבשן האש אמר לו גבריאל אין גבורתו של הקב\"ה בכך שאתה שר ברד והכל יודעין שהמים מכבין את האש אלא אני שר של אש ארד ואקרר מבפנים ואקדיח",
+      "resolution_method": "shared_source_plus_e5",
+      "confidence": 0.85,
+      "target_maamar_id": "shemos-5672-03",
+      "target_seg_index": 1
+    }
+  ]
+}

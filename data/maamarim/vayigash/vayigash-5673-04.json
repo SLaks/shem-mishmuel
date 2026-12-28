@@ -283,16 +283,6 @@
             "text": "”"
           },
           {
-            "raw_pos": 173,
-            "replace_len": 0,
-            "text": "’"
-          },
-          {
-            "raw_pos": 187,
-            "replace_len": 0,
-            "text": "‘"
-          },
-          {
             "raw_pos": 270,
             "replace_len": 0,
             "text": "“"
@@ -507,7 +497,8 @@
           ],
           "linked_citation_ids": [
             "cit-vayigash-5673-04-07",
-            "cit-cue-vayigash-5673-04-s03-401"
+            "cit-cue-vayigash-5673-04-s03-401",
+            "cit-ob-vayigash-5673-04-s03-01"
           ],
           "sugya_dossier_ids": [
             "dos-9595215115"
@@ -646,7 +637,7 @@
         "audit_id": "aud-cit-iv-vayigash-5673-04-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -663,10 +654,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_45.27",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_45.27",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           76,
@@ -699,8 +690,8 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-e3589fd4",
-      "angle_label_he": "הפלא שיוסף מלך במצרים ונותר מרכבה לקדושה כנגד החיצונים",
+      "angle_id": "ang-e508eb2b",
+      "angle_label_he": "קושיא מדוע נדחה סימן עגלה ערופה וסגולת השמחה להחלשת הגלות",
       "expounding_sources": [
         {
           "sefaria_ref": "Da'at Zekenim on Genesis 45:27:1",
@@ -765,12 +756,12 @@
         "audit_id": "aud-cit-cue-vayigash-5673-04-s01-398",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9161,
+          "composite_score": 0.9179,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.85,
-            "relevance": 0.9458,
+            "relevance": 0.9621,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -791,10 +782,10 @@
           "source_provider": "sefaria"
         }
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_94.3",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_94.3",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "quote_spans": [
         [
           66,
@@ -874,12 +865,12 @@
         "audit_id": "aud-cit-vayigash-5673-04-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.771,
+          "composite_score": 0.6548,
           "weakest_dimension": "relevance",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.614,
+            "relevance": 0.3615,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -887,14 +878,16 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
           "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_45.28",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_45.28",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-ff8e8809",
       "angle_label_he": "שמירת הברית כהכשרת יוסף לקבלת ברכת ראיית יעקב לפני מותו",
       "expounding_sources": [
@@ -940,7 +933,7 @@
         "audit_id": "aud-cit-cue-vayigash-5673-04-s01-399",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9212,
+          "composite_score": 0.9211,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -957,10 +950,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Midrash_Tanchuma,_Vayigash_7.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma,_Vayigash_7.1",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Midrash Tanchuma -- Torat Emet",
+      "source_version_url": "http://www.toratemetfreeware.com/online/a_root.html",
       "quote_spans": [
         [
           68,
@@ -1047,12 +1040,12 @@
         "audit_id": "aud-cit-mem-vayigash-5673-04-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8167,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.7315,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.65,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.747,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1060,14 +1053,16 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_94.3",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_94.3",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "quote_spans": [
         [
           180,
@@ -1105,7 +1100,7 @@
         "audit_id": "aud-cit-vayigash-5673-04-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7893,
+          "composite_score": 0.7892,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1126,9 +1121,11 @@
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Toldot_19.47",
-      "source_version_title": "Sefaria Digital Library",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.sefaria.org/Zohar,_Toldot_19.47",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "angle_id": "ang-821aac8e",
+      "angle_label_he": "ביאור הזוהר והארי בסיבת מניעת הזכרת עגלה ערופה מפני העצב"
     },
     {
       "citation_id": "cit-iv-vayigash-5673-04-s02-02",
@@ -1139,7 +1136,7 @@
         "exact_text": "טרוף טורף יוסף"
       },
       "category": "tanach",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "בראשית ל״ז:ל״ג",
       "sefaria_ref": "Genesis 37:33",
@@ -1152,18 +1149,18 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-vayigash-5673-04-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "composite_score": 0.7649,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1171,14 +1168,16 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_37.33",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_37.33",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-vayigash-5673-04-05",
@@ -1188,9 +1187,9 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-95cff618",
-      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים",
-      "apparatus_tier": "makor"
+      "angle_id": "ang-f25d26f7",
+      "angle_label_he": "ביאור דברי המדרש על כפרת יהודה והשבת מלוכתו במסירת נפשו",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-iv-vayigash-5673-04-s02-01",
@@ -1220,12 +1219,12 @@
         "audit_id": "aud-cit-iv-vayigash-5673-04-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1233,14 +1232,16 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_37.35",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_37.35",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-vayigash-5673-04-05",
@@ -1250,8 +1251,8 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-b23f3886",
-      "angle_label_he": "ביאור הזוהר והארי בסיבת מניעת הזכרת עגלה ערופה מפני העצב",
+      "angle_id": "ang-eab66882",
+      "angle_label_he": "קושית ויקחהו ויישובה במירוק פגם יוסף בבור והשבת צלם אלקים",
       "expounding_sources": [
         {
           "sefaria_ref": "Da'at Zekenim on Genesis 37:35:2",
@@ -1301,12 +1302,12 @@
         "audit_id": "aud-cit-vayigash-5673-04-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7326,
+          "composite_score": 0.7329,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.8951,
-            "relevance": 0.95,
+            "relevance": 0.9538,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1338,9 +1339,11 @@
       ],
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Vayigash_11.116",
-      "source_version_title": "Sefaria Digital Library",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.sefaria.org/Zohar,_Vayigash_11.116",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-a596b5d0",
+      "angle_label_he": "ביאור הזוהר והארי בסיבת מניעת הזכרת עגלה ערופה מפני העצב"
     },
     {
       "citation_id": "cit-vag-vayigash-5673-04-02-009",
@@ -1421,12 +1424,12 @@
         "audit_id": "aud-cit-mem-vayigash-5673-04-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1434,14 +1437,16 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_49.24",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_49.24",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           33,
@@ -1480,7 +1485,7 @@
         "audit_id": "aud-cit-vayigash-5673-04-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1497,17 +1502,17 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_45.26",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_45.26",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           91,
           135
         ]
       ],
-      "angle_id": "ang-66ea44cc",
+      "angle_id": "ang-a706bb10",
       "angle_label_he": "תמיהת חוסר האמונה של יעקב וביאור מדרגת יוסף הצדיק",
       "expounding_sources": [
         {
@@ -1562,7 +1567,7 @@
         "audit_id": "aud-cit-cue-vayigash-5673-04-s03-401",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8571,
+          "composite_score": 0.857,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1579,16 +1584,72 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ramban_on_Genesis_45.26.1",
+      "source_license": "CC-BY",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
       "quote_spans": [
         [
           94,
           134
         ]
       ],
-      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_45.26.1",
+      "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-ob-vayigash-5673-04-s03-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 255,
+        "char_end": 355,
+        "exact_text": "והנה כבר אמרנו בשם כ\"ק אבי אדומו\"ר זצללה\"ה כי כל פסולות בעודו נצרך להיות שומר לפרי אין עליו שם פסולת"
+      },
+      "category": "rishonim",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "ספורנו על בראשית, הקדמה א׳",
+      "sefaria_ref": "Sforno on Genesis, Introduction 1",
+      "canonical_excerpt_he": "...שֶׁיִּהְיֶה כֵּן חוּץ לַנֶּפֶשׁ כְּמוֹ שֶׁיְּצוּיַּר בַּנֶּפֶשׁ. וְהִנֵּה כָּל זֶה דָּבָר בִּלְתִּי בְּחִירִי, לֹא תִפּוֹל עָלָיו מִצְוַת שׁוּם מְצַוֶּה, וּבְכֵן הָיוּ בְּעֵינֵיהֶם מְיוּסָּדִים עַל אַדְנֵי תֹהוּ, וְנִמְצָא שֵׁם שָׁמַיִם מִתְחַלֵּל. לָכֵן קִדַּמְתִּי אֲנִי הַצָּעִיר עוֹבַדְיָה יִשְׁמְרוֹ צוּרוֹ וִיחַיֵּהוּ בֶּן כְּבוֹד מוֹרִי אֲדוֹנִי רַבִּי יַעֲקֹב סְפוֹרְנוֹ זִכְרוֹ לְחַיֵּי הָעוֹלָם הַבָּא לְהוֹדִיעַ קְצָת מוֹפְתִים שִׂכְלִיִּים עַל יְסוֹדוֹת הַחֵלֶק הָעִיּוּנִי בְּתוֹרַת אֱלֹהֵינוּ בְּסֵפֶר קְרָאתִיו \"אוֹר עַמִּים\", נְתוּנִים נְתוּנִים הֵמָּה מִפִּי...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.78,
+        "audit_id": "aud-cit-ob-vayigash-5673-04-s03-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.5162,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.3576,
+            "relevance": 0.5363,
+            "topic_alignment": 0.1326,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_topic_alignment"
+        }
+      },
+      "sefaria_url": "https://www.sefaria.org/Sforno_on_Genesis%2C_Introduction_1",
+      "source_license": "CC0",
+      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_version_title": "Sefaria Vocalized Edition",
+      "source_version_url": "https://www.sefaria.org/",
+      "quote_spans": [
+        [
+          390,
+          414
+        ]
+      ],
       "apparatus_tier": "makor"
     }
   ],
@@ -1693,7 +1754,7 @@
       "sefaria_ref": "Midrash Tanchuma Buber, Vayeshev 18:1",
       "sefaria_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Vayeshev_18.1",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "ד\"א ויוסף הורד מצרימה. זש\"ה בחבלי אדם אמשכם בעבותות אהבה (הושע יא ד). ראוין היו ישראל לירד למצרים בשלשלאות (ובקולרין, כשם שירדו לבבל, אילולי שקדם יוסף, כל מה שאירע ליוסף אירע לציון, מה שכתיב ביוסף כתיב בציון ביוסף כתיב יפה תואר ויפה מראה (בראשית לט ו), בציון כתיב כלילת יופי (איכה ב טו), לפיכך היה יעקב מתיירא לירד למצרים, לפי שנגזר על אברהם, ידוע תדע כי גר יהיה זרעך (בראשית טו יג), וישב לו בארץ כנען, באו ואמרו לו נמכר יוסף שנדמה לשור, שנאמר בכור שורו הדר לו (דברים לג יז). והרי הוא נתון במצרים, כיון ששמע יעקב כן אמר הרי אני יורד למצרים, אע\"פ שאני פורע שטריו של אברהם, מיד ויאמר ישראל רב עוד יוסף בני חי (בראשית מה כח), מיד ירדו כל השבטים עמו, מי גרם להם שירד למצרים, יוסף, בחבלי אדם אמשכם, זה יוסף, ויוסף הורד מצרימה.",
       "relationship_type": "lineage_root",
       "footnote_he": "במדרש תנחומא מוסבר כי הקדמת יוסף משכה את ישראל למצרים בעבותות אהבה במקום ירידה בשלשלאות וקולרין.",
@@ -1708,9 +1769,9 @@
         },
         "blind_target_thesis_he": "השבטים היו ראויים לרדת למצרים בשלשלאות, אך הקדמת יוסף משכה את יעקב לרדת בעבותות אהבה."
       },
-      "source_license_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Vayeshev_18.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Vayeshev_18.1",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Midrash Tanchuma -- Torat Emet",
+      "source_version_url": "http://www.toratemetfreeware.com/online/a_root.html",
       "shared_anchors": [
         "Genesis 45:26",
         "Genesis 45:28"
@@ -1790,7 +1851,7 @@
       "sefaria_ref": "Bereshit Rabbah 95:3",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_95.3",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "CC-BY-NC",
       "target_excerpt_he": "...עוֹד יוֹסֵף חַי וַיָּפָג לִבּוֹ, נִזְכַּר בְּאֵיזֶה פֶּרֶק פֵּרַשׁ הֵימֶנוּ, וְאָמַר בְּלִבּוֹ יוֹדֵעַ אֲנִי שֶׁבְּפֶרֶק עֶגְלָה עֲרוּפָה פֵּרַשׁ מִמֶּנִּי יוֹסֵף, אָמַר לָהֶם אִם אַתֶּם יוֹדְעִים בְּאֵיזֶה פֶּרֶק פֵּרַשׁ מִמֶּנִּי אֲנִי מַאֲמִין לָכֶם, אַף יוֹסֵף הָיָה יוֹדֵעַ בְּאֵיזֶה פֶּרֶק פֵּרַשׁ הֵימֶנּוּ, מֶה עָשָׂה יוֹסֵף נָתַן לָהֶם עֲגָלוֹת, שֶׁנֶּאֱמַר (בראשית מה, כא): וַיִּתֵּן לָהֶם יוֹסֵף עֲגָלוֹת עַל פִּי פַרְעֹה, לְלַמֶּדְךָ שֶׁבְּכָל מָקוֹם שֶׁהָיָה יַעֲקֹב יוֹשֵׁב הָיָה עוֹסֵק בַּתּוֹרָה כְּשֵׁם שֶׁהָיוּ אֲבוֹתָיו. וְעַד עַכְשָׁיו לֹא נִתְּנָה תּוֹרָה וּכְתִיב בְּאַבְרָהָם (בראשית כו, ה):...",
       "relationship_type": "lineage_root",
       "footnote_he": "בבראשית רבה פרשה צה מסופר שיעקב עצמו זכר שפירש מיוסף בפרק עגלה ערופה ודרש זאת כסימן.",
@@ -1805,9 +1866,9 @@
         },
         "blind_target_thesis_he": "יוסף שלח עגלות כסימן לפרק עגלה ערופה שבו פרש מיעקב כדי שיאמין לדברי אחיו."
       },
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_95.3",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_95.3",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "shared_anchors": [
         "Genesis 45",
         "Genesis 45:26"
@@ -1854,7 +1915,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "במדרש וירא את העגלות וגו'",
       "title_he": "קושיא מדוע נדחה סימן עגלה ערופה וסגולת השמחה להחלשת הגלות",
-      "synthesis_he": "בראשית מ״ה:כ״ז: הפלא שיוסף מלך במצרים ונותר מרכבה לקדושה כנגד החיצונים · מדרש תנחומא (בובר), וישב י״ח:א׳: במדרש תנחומא מוסבר כי הקדמת יוסף משכה את ישראל למצרים בעבותות אהבה במקום ירידה בשלשלאות וקולרין · בראשית רבה צ״ה:ג׳: סימן עגלה ערופה במדרש בראשית רבה כזיהוי הפרק שבו פירש יוסף מיעקב · דעת זקנים על בראשית מ״ה:כ״ז:א׳: הדעת זקנים מסביר שסימן עגלה ערופה נקשר לפרידה שבה ליווה יעקב את יוסף ולימדו חשיבות הלוויה.",
+      "synthesis_he": "בראשית מ״ה:כ״ז: קושיא מדוע נדחה סימן עגלה ערופה וסגולת השמחה להחלשת הגלות · מדרש תנחומא (בובר), וישב י״ח:א׳: במדרש תנחומא מוסבר כי הקדמת יוסף משכה את ישראל למצרים בעבותות אהבה במקום ירידה בשלשלאות וקולרין · בראשית רבה צ״ה:ג׳: סימן עגלה ערופה במדרש בראשית רבה כזיהוי הפרק שבו פירש יוסף מיעקב · דעת זקנים על בראשית מ״ה:כ״ז:א׳: הדעת זקנים מסביר שסימן עגלה ערופה נקשר לפרידה שבה ליווה יעקב את יוסף ולימדו חשיבות הלוויה.",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",
@@ -1863,7 +1924,7 @@
           "sefaria_ref": "Genesis 45:27",
           "source_url": "https://www.sefaria.org/Genesis_45.27",
           "excerpt_he": "וַיְדַבְּר֣וּ אֵלָ֗יו אֵ֣ת כׇּל־דִּבְרֵ֤י יוֹסֵף֙ אֲשֶׁ֣ר דִּבֶּ֣ר אֲלֵהֶ֔ם וַיַּרְא֙ אֶת־הָ֣עֲגָל֔וֹת אֲשֶׁר־שָׁלַ֥ח יוֹסֵ֖ף לָשֵׂ֣את אֹת֑וֹ",
-          "note_he": "הפלא שיוסף מלך במצרים ונותר מרכבה לקדושה כנגד החיצונים"
+          "note_he": "קושיא מדוע נדחה סימן עגלה ערופה וסגולת השמחה להחלשת הגלות"
         },
         {
           "stratum": "chazal_piyyut_midrash",

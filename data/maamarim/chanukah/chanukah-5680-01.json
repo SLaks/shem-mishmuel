@@ -580,7 +580,10 @@
             "yesod": 0.4508,
             "tirutz": 0.0938,
             "avodah": 0.0314
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-chanukah-5680-01-s03-01"
+          ]
         }
       ],
       "biur_notes": [
@@ -1033,6 +1036,7 @@
           },
           "resolves_step_id": "p3-m4",
           "linked_citation_ids": [
+            "cit-mem-chanukah-5680-01-s04-02",
             "cit-cue-chanukah-5680-01-s04-060"
           ],
           "linked_self_ref_ids": [
@@ -1358,6 +1362,16 @@
             "text": "‘"
           },
           {
+            "raw_pos": 277,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 313,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 335,
             "replace_len": 1,
             "text": "."
@@ -1398,7 +1412,8 @@
           },
           "resolves_step_id": "p3-m4",
           "linked_citation_ids": [
-            "cit-mem-chanukah-5680-01-s06-01"
+            "cit-mem-chanukah-5680-01-s06-01",
+            "cit-mem-chanukah-5680-01-s06-02"
           ]
         }
       ]
@@ -1560,7 +1575,7 @@
         "audit_id": "aud-cit-chanukah-5680-01-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9544,
+          "composite_score": 0.9543,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
@@ -1578,10 +1593,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shabbat_21b.10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shabbat_21b.10",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org",
       "quote_spans": [
         [
           62,
@@ -1623,12 +1638,12 @@
         "audit_id": "aud-cit-chanukah-5680-01-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9031,
+          "composite_score": 0.9044,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8572,
-            "relevance": 0.8675,
+            "relevance": 0.8803,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1641,10 +1656,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Deuteronomy_20.3",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Deuteronomy_20.3",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           0,
@@ -1687,7 +1702,7 @@
         "audit_id": "aud-cit-chanukah-5680-01-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1705,9 +1720,9 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Deuteronomy_20.3.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Deuteronomy_20.3.1",
       "extra_anchors": [
         {
@@ -1788,12 +1803,12 @@
         "audit_id": "aud-cit-chanukah-5680-01-s03-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8146,
+          "composite_score": 0.8201,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.695,
-            "relevance": 0.7818,
+            "relevance": 0.8317,
             "topic_alignment": 0.7821,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1808,15 +1823,17 @@
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Chullin_92b.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Chullin_92b.1",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
       "quote_spans": [
         [
           0,
           40
         ]
       ],
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "angle_id": "ang-df109503",
+      "angle_label_he": "ביאור ייחודיות זכות קריאת שמע בעבודת השם שמעל השכל האנושי"
     },
     {
       "citation_id": "cit-chanukah-5680-01-s03-04",
@@ -1845,13 +1862,13 @@
         "audit_id": "aud-cit-chanukah-5680-01-s03-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5385,
+          "composite_score": 0.5406,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2948,
-            "relevance": 0.4838,
-            "topic_alignment": 0.4061,
+            "relevance": 0.5012,
+            "topic_alignment": 0.4126,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
             "span_boundary_integrity": 1.0,
@@ -1865,10 +1882,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Mishneh_Torah,_Kings_and_Wars_8.11",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Mishneh_Torah,_Kings_and_Wars_8.11",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Torat Emet 363",
+      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
       "quote_spans": [
         [
           16,
@@ -1903,12 +1920,12 @@
         "audit_id": "aud-cit-chanukah-5680-01-s03-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1916,22 +1933,85 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Jeremiah_23.28",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Jeremiah_23.28",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           107,
           132
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-649f9c25",
+      "angle_label_he": "ביאור ייחודיות זכות קריאת שמע בעבודת השם שמעל השכל האנושי"
+    },
+    {
+      "citation_id": "cit-mem-chanukah-5680-01-s03-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 744,
+        "char_end": 763,
+        "exact_text": "קבלת עול מלכות שמים"
+      },
+      "category": "rishonim",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "עקידת יצחק צ׳:א׳:ה׳",
+      "sefaria_ref": "Akeidat Yitzchak 90:1:5",
+      "sefaria_url": "https://www.sefaria.org/Akeidat_Yitzchak_90.1.5",
+      "canonical_excerpt_he": "...טעם שתהיה פרשת שמע ישראל נקראת פעמים שלש בכל יום ולמה אמר שהיא קבלת עול מלכות שמים יותר מפרשת אנכי יי' אלהיך וטעם ברוך שם כבוד מלכותו לעולם ועד אז\"ל שאמרו יעקב ולא משה ושעל כן נימריה בחשאי (פסחים נ\"ו.). ב אומרו ואהבת את יי' אלהיך בכל לבבך וגו'. שהרי נתבאר בפרק שני מהמאמר הח' מס' המדות שהאהבה השלמה לא תמצא כי אם בשוים או בדומים גה שם נתבאר שקיומה צריך חזרת אהבה בדברים שוים וזולת זה שכל אלו הענינים נסתלקו מהאהבה אשר בינינו למקום גם בפרק ו' ממנו נתבאר שלא תפול אהבה כלל בין העומדים בתכלית המרחק ממעלה או שלטנות:...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-chanukah-5680-01-s03-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 0.55,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Akeidat Yitzchak, Pressburg 1849",
+      "source_version_url": "https://www.sefaria.org/Akeidat_Yitzchak_90.1.5",
+      "quote_spans": [
+        [
+          66,
+          85
+        ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5680-01-s04-02",
@@ -1959,7 +2039,7 @@
         "audit_id": "aud-cit-chanukah-5680-01-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7657,
+          "composite_score": 0.7655,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -1977,10 +2057,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_1.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_1.2",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-mem-chanukah-5680-01-s04-01",
@@ -1996,7 +2076,7 @@
           67
         ]
       ],
-      "angle_id": "ang-d0b9218f",
+      "angle_id": "ang-e161dfe3",
       "angle_label_he": "גילוי סגולת חנו כ\"ה כניצחון עול מלכות שמים על חושך יון",
       "apparatus_tier": "makor"
     },
@@ -2023,13 +2103,13 @@
         "audit_id": "aud-cit-mem-chanukah-5680-01-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6902,
+          "composite_score": 0.6951,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4736,
-            "relevance": 0.7125,
-            "topic_alignment": 0.5037,
+            "relevance": 0.7007,
+            "topic_alignment": 0.6043,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2057,10 +2137,10 @@
           133
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false
@@ -2085,8 +2165,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "חילוף נוסח מהותי בין באלקי ישראל לנוסח לעולם הבא שבמקור",
-        "girsa_variant_kind": "alternative_girsa"
+        "girsa_variant_note_he": "חילוף נוסח מהותי בין באלקי ישראל לנוסח לעולם הבא שבמקור"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -2095,7 +2174,7 @@
         "audit_id": "aud-cit-chanukah-5680-01-s04-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7241,
+          "composite_score": 0.7237,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
@@ -2115,10 +2194,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Vayikra_Rabbah_13.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Vayikra_Rabbah_13.5",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01635.html",
       "angle_id": "ang-57bf6c40",
       "angle_label_he": "הימשכות השמן אל האש כסוד נר חנוכה והארת השם מתוך החושך",
       "apparatus_tier": "makor",
@@ -2155,7 +2234,7 @@
         "audit_id": "aud-cit-chanukah-5680-01-s04-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2173,10 +2252,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Malachi_3.14",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Malachi_3.14",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           12,
@@ -2214,7 +2293,7 @@
         "audit_id": "aud-cit-chanukah-5680-01-s04-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9292,
+          "composite_score": 0.929,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2232,17 +2311,17 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Pirkei_Avot_1.3",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pirkei_Avot_1.3",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Torat Emet 357",
+      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
       "quote_spans": [
         [
           168,
           238
         ]
       ],
-      "angle_id": "ang-4d5b7e1a",
+      "angle_id": "ang-8c429f74",
       "angle_label_he": "גילוי סגולת חנו כ\"ה כניצחון עול מלכות שמים על חושך יון",
       "apparatus_tier": "makor"
     },
@@ -2272,7 +2351,7 @@
         "audit_id": "aud-cit-chanukah-5680-01-s04-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -2290,10 +2369,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Isaiah_9.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Isaiah_9.1",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           0,
@@ -2338,7 +2417,7 @@
         "audit_id": "aud-cit-chanukah-5680-01-s04-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7152,
+          "composite_score": 0.7149,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -2358,11 +2437,11 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bava_Batra_25b.8",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bava_Batra_25b.8",
-      "angle_id": "ang-2abc75f5",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
+      "angle_id": "ang-b3b68a9d",
       "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה",
       "quote_spans": [
         [
@@ -2371,6 +2450,65 @@
         ]
       ],
       "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-mem-chanukah-5680-01-s04-02",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 1476,
+        "char_end": 1496,
+        "exact_text": "מקבלת עול מלכות שמים"
+      },
+      "category": "rishonim",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "עקידת יצחק צ׳:א׳:ה׳",
+      "sefaria_ref": "Akeidat Yitzchak 90:1:5",
+      "sefaria_url": "https://www.sefaria.org/Akeidat_Yitzchak_90.1.5",
+      "canonical_excerpt_he": "...טעם שתהיה פרשת שמע ישראל נקראת פעמים שלש בכל יום ולמה אמר שהיא קבלת עול מלכות שמים יותר מפרשת אנכי יי' אלהיך וטעם ברוך שם כבוד מלכותו לעולם ועד אז\"ל שאמרו יעקב ולא משה ושעל כן נימריה בחשאי (פסחים נ\"ו.). ב אומרו ואהבת את יי' אלהיך בכל לבבך וגו'. שהרי נתבאר בפרק שני מהמאמר הח' מס' המדות שהאהבה השלמה לא תמצא כי אם בשוים או בדומים גה שם נתבאר שקיומה צריך חזרת אהבה בדברים שוים וזולת זה שכל אלו הענינים נסתלקו מהאהבה אשר בינינו למקום גם בפרק ו' ממנו נתבאר שלא תפול אהבה כלל בין העומדים בתכלית המרחק ממעלה או שלטנות:...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-chanukah-5680-01-s04-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9033,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.825,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Akeidat Yitzchak, Pressburg 1849",
+      "source_version_url": "https://www.sefaria.org/Akeidat_Yitzchak_90.1.5",
+      "quote_spans": [
+        [
+          66,
+          85
+        ]
+      ],
+      "apparatus_tier": "remez",
+      "angle_id": "ang-ef913a21",
+      "angle_label_he": "גילוי סגולת חנו כ\"ה כניצחון עול מלכות שמים על חושך יון"
     },
     {
       "citation_id": "cit-cue-chanukah-5680-01-s04-060",
@@ -2400,13 +2538,13 @@
         "audit_id": "aud-cit-cue-chanukah-5680-01-s04-060",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.688,
+          "composite_score": 0.7527,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4928,
-            "relevance": 0.6056,
-            "topic_alignment": 0.6244,
+            "lexical_fidelity": 0.5571,
+            "relevance": 0.9,
+            "topic_alignment": 0.6745,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2418,10 +2556,10 @@
         }
       },
       "source_url": "https://www.sefaria.org/Pardes_Rimmonim_23.2.2",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Pardes_Rimmonim_23.2.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pardes_Rimmonim_23.2.2",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pardes Rimonim",
+      "source_version_url": "http://www.hebrew.grimoar.cz/kordovero/pardes_rimonim.htm",
       "quote_spans": [
         [
           68,
@@ -2447,8 +2585,7 @@
       "canonical_excerpt_he": "וְרָאִ֣יתִי אָ֔נִי שֶׁיֵּ֥שׁ יִתְר֛וֹן לַֽחׇכְמָ֖ה מִן־הַסִּכְל֑וּת כִּֽיתְר֥וֹן הָא֖וֹר מִן־הַחֹֽשֶׁךְ׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "alternative_girsa"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -2457,12 +2594,12 @@
         "audit_id": "aud-cit-chanukah-5680-01-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9323,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7666,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.9225,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2470,16 +2607,18 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ecclesiastes_2.13",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ecclesiastes_2.13",
-      "angle_id": "ang-e1114015",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-46b229d7",
       "angle_label_he": "יישוב מחלוקת רב ושמואל בדוד על פי פגם שתיקת יהודה",
       "apparatus_tier": "remez"
     },
@@ -2511,12 +2650,12 @@
         "audit_id": "aud-cit-mem-chanukah-5680-01-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7579,
+          "composite_score": 0.7077,
           "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -2525,14 +2664,15 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM",
             "VERSE_ONLY_CONTEXT_MISMATCH"
           ],
           "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Siddur_Sefard,_Chanukah,_Hanerot_Halalu_12",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "CC-BY",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_version_title": "The Metsudah siddur, 1981",
       "source_version_url": "https://www.sefaria.org/Siddur_Sefard,_Chanukah,_Hanerot_Halalu_12",
       "quote_spans": [
         [
@@ -2570,12 +2710,12 @@
         "audit_id": "aud-cit-chanukah-5680-01-s05-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2583,15 +2723,17 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shabbat_21b.10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shabbat_21b.10",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org",
       "quote_spans": [
         [
           62,
@@ -2627,7 +2769,7 @@
         "audit_id": "aud-cit-chanukah-5680-01-s05-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7097,
+          "composite_score": 0.7095,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -2655,9 +2797,9 @@
           19
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Mivchar_HaPeninim_1.3",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Mivchar Hapeninim, London 1859",
       "source_version_url": "https://www.sefaria.org/Mivchar_HaPeninim_1.3",
       "apparatus_tier": "makor"
     },
@@ -2690,12 +2832,12 @@
         "audit_id": "aud-cit-mem-chanukah-5680-01-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7621,
+          "composite_score": 0.7649,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.7153,
+            "relevance": 0.7411,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2707,10 +2849,10 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shabbat_21b.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shabbat_21b.5",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org",
       "quote_spans": [
         [
           164,
@@ -2718,6 +2860,63 @@
         ]
       ],
       "apparatus_tier": "remez"
+    },
+    {
+      "citation_id": "cit-mem-chanukah-5680-01-s06-02",
+      "seg_index": 6,
+      "source_anchor": {
+        "char_start": 277,
+        "char_end": 313,
+        "exact_text": "ולקבל עליו עול מלכות שמים שלימה להבא"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תנא דבי אליהו רבה כ״ו:א׳",
+      "sefaria_ref": "Tanna DeBei Eliyahu Rabbah 26:1",
+      "sefaria_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Rabbah_26.1",
+      "canonical_excerpt_he": "...כאילו עובד ע\"ז ואינו עושה קורת רוח לפני מי שאמר והיה העולם ואינו מקבל עליו עול מלכות שמים שלימה. וכל מי שאינו רגיל בשבועת שוא ובשבועת שקר הרי זה עושה קורת רוח לפני הקב\"ה ומקבל עליו עול מלכות שמים שלימה. אוי להם לרשעים שבשביל מעשיהם המקולקלים מביאין את עצמן לידי פסול והויין עניים עד יום מותן שנאמר (זכריה ה׳:ד׳) הוצאתיה נאם ה' צבאות ובאה אל בית הגנב ואל בית הנשבע בשמי לשקר ולנה בתוך ביתו וכלתו ואת עציו ואת אבניו הוצאתיה לאלתר ובאה אל בית הגנב זה הגונב דעת הבריות ואל הנשבע בשמי לשקר כמשמעו....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-chanukah-5680-01-s06-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.8724,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.7625,
+            "relevance": 1.0,
+            "topic_alignment": 0.8347,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "OYW (segmentation according to Warsaw 1880)",
+      "source_version_url": "http://mobile.tora.ws/",
+      "quote_spans": [
+        [
+          68,
+          98
+        ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5680-01-s07-01",
@@ -2751,11 +2950,11 @@
         "audit_id": "aud-cit-chanukah-5680-01-s07-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7511,
+          "composite_score": 0.7577,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.93,
+            "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
@@ -2771,9 +2970,9 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Siddur_Sefard,_Chanukah,_Hanerot_Halalu_12",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "CC-BY",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_version_title": "The Metsudah siddur, 1981",
       "source_version_url": "https://www.sefaria.org/Siddur_Sefard,_Chanukah,_Hanerot_Halalu_12",
       "quote_spans": [
         [
@@ -2903,7 +3102,7 @@
       "sefaria_ref": "Sefat Emet, Deuteronomy, Shoftim 1:5",
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Deuteronomy%2C_Shoftim_1.5",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "שמע ישראל כו' ברש\"י אפי' אין בכם רק זכות שמע ישראל כו'. פי' להיות היחוד נקבע בהם שהכל רק מחיות השי\"ת שזה פי' ה' א' ממילא אין שום ברי' יכול להתנגד להאמת וכל הכוחות מסט\"א רק מחסרון אמונה. וידיעה זו בישראל. וזה עצמו יצ\"מ ג\"כ. שהראה הש\"י לבנ\"י שגם כח הסתר הגלות רק ממנו. וכמו שכתוב כחצות כו' אני יוצא כו' מצרים. אנא מתגלי. כמ\"ש במקום אחר. וכ\"כ אם תקום כו' מלחמה בזאת אני בוטח. ובזאת היא מ\"ש להיות שאין שום דבר קיים רק בחיות השי\"ת. והנקודה המנהגת הכל ממנו ית' הוא הנק' זאת כדפי' אא\"ז מו\"ר ז\"ל:",
       "relationship_type": "complementary_angle",
       "footnote_he": "השפת אמת מפרש את דברי רש״י בפרשת שופטים שקביעת הייחוד של השם אחד מבטלת את קיומם של כוחות הסטרא אחרא הניזונים רק מחיסרון אמונה. מבט זה משלים את ביאור השם משמואל על כ״ה תיבות של קריאת שמע ככוח קבלת עול מלכות שמים המכריע את המלחמה הרוחנית ביום כ״ה בכסלו.",
@@ -2918,8 +3117,8 @@
         },
         "blind_target_thesis_he": "ביאור רשי על זכות שמע ישראל במלחמה כי קביעת ייחוד השם שהכל קיים רק מחיותו מבטלת כל כוח מתנגד מן הסטרא אחרא"
       },
-      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Deuteronomy,_Shoftim_1.5",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Deuteronomy,_Shoftim_1.5",
       "guiding_question_he": "כיצד מאיר קישור שמע ישראל להכרת חיות השם יתברך בשפת אמת את עניין חנו כ״ה במאמרנו?",
       "scope": "segment",
@@ -2970,7 +3169,8 @@
       "one_line_note_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים.",
       "blueprint_step_ids": [
         "p4-m1"
-      ]
+      ],
+      "source_version_url": "https://github.com/Sivan22/otzaria-library"
     }
   ],
   "theme_memberships": [

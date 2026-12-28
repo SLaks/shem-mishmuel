@@ -552,7 +552,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 5:16:1",
-        "candidate_sefaria_ref": "Bereshit Rabbah 56:11",
+        "candidate_sefaria_ref": "Bereshit Rabbah 22:6",
         "input_payload_sha256": "a143c03c514b39d48fd0293cc07b6f2f98e3ada5c76b30d48a5cbbd0eb72b7d4"
       },
       "deterministic_checks": {
@@ -2866,6 +2866,28 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-mem-vayeshev-5672-01-s06-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5672-01-s06-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:1-8:6",
+        "candidate_sefaria_ref": "Siddur Rashi 477:1",
+        "input_payload_sha256": "7fa1466ccf435f7e05b61c231e28b2a44a4cdd0be4d27e3a83afa59ee6cc1ca6"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-mem-vayeshev-5672-06-s01-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-vayeshev-5672-06-s01-01",
@@ -2879,6 +2901,28 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:15:1",
         "candidate_sefaria_ref": "Rashi on Shabbat 23a:2:1",
         "input_payload_sha256": "981c132fda0474a804138f39be8af234b218f5c9ab28959b92f49733999a63fe"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5673-01-s03-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5673-01-s03-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:1-12:3",
+        "candidate_sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
+        "input_payload_sha256": "39b6701445bfeefa6ddf1210bc2ba878fc6fd91e86ed8fdcf66a8529c1b6690f"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -2998,6 +3042,28 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-mem-vayeshev-5674-01-s07-02",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5674-01-s07-02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:1-11:7",
+        "candidate_sefaria_ref": "Genesis 35:10",
+        "input_payload_sha256": "ad6792852bca32ff37b4898e481c97a04e22bc0d99f3c97f827708079c28231b"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-mem-vayeshev-5674-01-s10-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-vayeshev-5674-01-s10-01",
@@ -3075,7 +3141,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:13:1",
-        "candidate_sefaria_ref": "Tzror HaMor on Torah, Deuteronomy 15:12:1",
+        "candidate_sefaria_ref": "Rosh Hashanah 27a:2",
         "input_payload_sha256": "bfbf40ff7255f25b948b3f16c9992c5b0e77c5701e812f2c30446a3a6a9faa71"
       },
       "deterministic_checks": {
@@ -3108,6 +3174,50 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-mem-vayeshev-5674-04-s01-02",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5674-04-s01-02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:14-15:1",
+        "candidate_sefaria_ref": "Bereshit Rabbati, Parashat Vayechi 9",
+        "input_payload_sha256": "df6e2dfc74c036b82fa1d05beca79d9dbccdf5da1f2c057ce1edc6ff671f55e8"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5674-05-s03-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5674-05-s03-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:16-18:3",
+        "candidate_sefaria_ref": "Siddur Rashi 477:1",
+        "input_payload_sha256": "f965d3e9278e56186f27fe592043da67c35100a3a9a3733589327e4d9faf4ae1"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-mem-vayeshev-5675-02-s04-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-vayeshev-5675-02-s04-01",
@@ -3130,6 +3240,28 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-mem-vayeshev-5675-02-s04-02",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5675-02-s04-02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 5:7-10:4",
+        "candidate_sefaria_ref": "Siddur Rashi 477:1",
+        "input_payload_sha256": "6ed20a0ebd237e275414435f8a682a5238ed6cc32dc165804d6b4d05334eecbf"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-mem-vayeshev-5675-03-s01-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-vayeshev-5675-03-s01-01",
@@ -3143,6 +3275,28 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 5:11-15:1",
         "candidate_sefaria_ref": "Pesachim 118a:10",
         "input_payload_sha256": "78aadbad2876f31457a6ee9888ec21323fbb43cc8e3f2e1d873216ddbd2bbad0"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5675-03-s02-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5675-03-s02-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 5:11-15:2",
+        "candidate_sefaria_ref": "Siddur Rashi 477:1",
+        "input_payload_sha256": "ff312b37cb022345307aa2685435ae5a69bbd12bfc15111061624b3a1ca846ad"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -3187,6 +3341,28 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 5:11-15:4",
         "candidate_sefaria_ref": "Bereshit Rabbah 84:5",
         "input_payload_sha256": "1c2f986e44d3da08e4e5b04027c4acb2a0e6439619981a0139c8440f195acbe3"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5675-03-s04-02",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5675-03-s04-02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 5:11-15:4",
+        "candidate_sefaria_ref": "Siddur Rashi 477:1",
+        "input_payload_sha256": "7c6eec6c9a36fa4e945f236bf87968166c8c2744f94d83e1c71b3281a26251ea"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -3275,6 +3451,50 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 8:1-10:7",
         "candidate_sefaria_ref": "Rashi on Genesis 37:2:1",
         "input_payload_sha256": "07b4fd64371e2cb3ab6ac272597c34f2badaa5feb58d4dea2d6ea6dc974c1106"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5676-01-s08-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5676-01-s08-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 8:1-10:8",
+        "candidate_sefaria_ref": "Siddur Rashi 477:1",
+        "input_payload_sha256": "e92d98ae1e867359e3c0b056a6665c000f227fcdbc626a7cb2660726002193c4"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5676-02-s03-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5676-02-s03-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 8:11-13:3",
+        "candidate_sefaria_ref": "Shemot Rabbah 1:36",
+        "input_payload_sha256": "1031c2ecb4887831063b7779dfe8932476f83092852652537c0511f3d92cff78"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -3570,6 +3790,50 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-mem-vayeshev-5678-01-s18-03",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5678-01-s18-03",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 10:1-19:18",
+        "candidate_sefaria_ref": "Chagigah 15a:8",
+        "input_payload_sha256": "85538627a5461a5d1b4997753084f09ead6fb8ce4c7d19f8eb841d249fa43aba"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5678-01-s19-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5678-01-s19-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 10:1-19:19",
+        "candidate_sefaria_ref": "Chagigah 15a:8",
+        "input_payload_sha256": "e4e5f60e57fd84d92d82e4b822c0ffa007967fda7bfb5dfa8d9944337f7b30c9"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-mem-vayeshev-5678-02-s05-02",
       "connection_class": "citation",
       "target_object_id": "cit-mem-vayeshev-5678-02-s05-02",
@@ -3737,6 +4001,28 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 11:1-13:10",
         "candidate_sefaria_ref": "Bereshit Rabbah 39:16",
         "input_payload_sha256": "5650519ddb4b2416c71ba80ca343c7abbcc75ce7c4b5cc3dd48766387fd2b641"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5679-01-s11-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5679-01-s11-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 11:1-13:11",
+        "candidate_sefaria_ref": "Genesis 35:10",
+        "input_payload_sha256": "eec0cd65e91a6bc9dfb270028005500add1903f6aad030f420715eba4bf3c164"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -3988,6 +4274,28 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-mem-vayeshev-5681-01-s10-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5681-01-s10-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 13:10",
+        "candidate_sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
+        "input_payload_sha256": "7a1c0d6eb6cb72c92ee279add9f1e464074ee84817c1e3d690b7875bc89d9ff9"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-mem-vayeshev-5682-01-s02-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-vayeshev-5682-01-s02-01",
@@ -4054,6 +4362,28 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-mem-vayeshev-5683-01-s04-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5683-01-s04-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 15:1-7:4",
+        "candidate_sefaria_ref": "Siddur Rashi 477:1",
+        "input_payload_sha256": "50c43012bf50d651b90e5ea0fa290953a438165fa0ae8be3b53b977959067267"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-mem-vayeshev-5683-01-s05-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-vayeshev-5683-01-s05-01",
@@ -4067,6 +4397,28 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 15:1-7:5",
         "candidate_sefaria_ref": "Bereshit Rabbah 75:5",
         "input_payload_sha256": "73480ab8664c9809df01fca2efec2b959323cf664e54040cc9ca1aaed69d9b02"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-mem-vayeshev-5683-01-s05-02",
+      "connection_class": "citation",
+      "target_object_id": "cit-mem-vayeshev-5683-01-s05-02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 15:1-7:5",
+        "candidate_sefaria_ref": "Siddur Rashi 477:1",
+        "input_payload_sha256": "042b183f790717e71472027ddf89b7ec920d5dd271d6f3b86000f2deb7356006"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -4164,6 +4516,28 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-cit-ob-vayeshev-5675-06-s01-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-ob-vayeshev-5675-06-s01-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 6:3-6:1",
+        "candidate_sefaria_ref": "Midrash Tanchuma, Beshalach 2:2",
+        "input_payload_sha256": "064835dbfccdfc93222cef391f79cb97fc5403821636dc8af491f272e4f94810"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-cit-ob-vayeshev-5675-10-s01-01",
       "connection_class": "citation",
       "target_object_id": "cit-ob-vayeshev-5675-10-s01-01",
@@ -4226,6 +4600,28 @@
         "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.96
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-ob-vayeshev-5680-01-s12-02",
+      "connection_class": "citation",
+      "target_object_id": "cit-ob-vayeshev-5680-01-s12-02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 12:12",
+        "candidate_sefaria_ref": "Midrash Tanchuma, Vaera 8:1",
+        "input_payload_sha256": "35ceb276ecc8d292bdd63ca4095030d01a416c0e69336a23d471aa5b46c8fdc9"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
       },
       "verdict": "accepted"
     },
@@ -12422,7 +12818,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:3",
-        "candidate_sefaria_ref": "Rashi on Shabbat 23a:2:1",
+        "candidate_sefaria_ref": "Beur HaRadal on Pirkei DeRabbi Eliezer 16:42",
         "input_payload_sha256": "93ddcef791d1e925b5603aeb215ec3cace3559242080f671bf457a4785a41e86"
       },
       "deterministic_checks": {
@@ -13322,7 +13718,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:8",
-        "candidate_sefaria_ref": "Zohar, Vayechi 54:11",
+        "candidate_sefaria_ref": "Zohar, Behar 8:5",
         "input_payload_sha256": "4d11775a9d5da656e876b4c4650e5858e3e42a17ade07cabf1201c8d71a5481d"
       },
       "deterministic_checks": {
@@ -13730,7 +14126,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:11",
-        "candidate_sefaria_ref": "Rashi on Exodus 20:9:1",
+        "candidate_sefaria_ref": "Rashi on Bava Kamma 118b:6:2",
         "input_payload_sha256": "6320c8a08f28cf5c39fa7f067598b0ccfba447154d41942810eb0caa54bd5f52"
       },
       "deterministic_checks": {
@@ -15045,7 +15441,7 @@
         "independent_target_claim_he": "ברש\"י בראשית לז, יז נאמר: נלכה דתינה - לבקש לך נכלי דתות שימיתוך בהם.",
         "notes": "בשם משמואל נכתב 'שימותך' ובלא המילה 'בהם', וברש\"י בספריא: 'שימיתוך בהם'."
       },
-      "verdict": "accepted_with_girsa_note"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-vayeshev-5674-01-s15-01",
@@ -15527,7 +15923,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:17",
-        "candidate_sefaria_ref": "Vayikra Rabbah 30:14",
+        "candidate_sefaria_ref": "Vayikra Rabbah 30:15",
         "input_payload_sha256": "0a6d88106a2caa89e8c4afb6f076f760bf52eb611fe7b85a00a5b172212ef192"
       },
       "deterministic_checks": {
@@ -15555,7 +15951,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:17",
-        "candidate_sefaria_ref": "Vayikra Rabbah 30:10",
+        "candidate_sefaria_ref": "Vayikra Rabbah 32:5",
         "input_payload_sha256": "4184927a7a7980d7e1e710081a89d2937b2dcf84db85dd97185cbe3090ebc0b5"
       },
       "deterministic_checks": {
@@ -15873,7 +16269,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 5:2",
-        "candidate_sefaria_ref": "Ramban on Genesis 42:21:1",
+        "candidate_sefaria_ref": "Abarbanel on Torah, Numbers 14:11:16",
         "input_payload_sha256": "409771c80a973779a082efc3cab0198caa961bc6ef1e9d3dd19136cccb3336cd"
       },
       "deterministic_checks": {
@@ -16023,7 +16419,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 5:3",
-        "candidate_sefaria_ref": "Ramban on Genesis 42:21:1",
+        "candidate_sefaria_ref": "Abarbanel on Torah, Numbers 14:11:16",
         "input_payload_sha256": "65c0976034126109b05be5036e16ade86e42adda0afb1919807e5487d61246ea"
       },
       "deterministic_checks": {
@@ -16335,7 +16731,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 5:5",
-        "candidate_sefaria_ref": "Ramban on Genesis 42:21:1",
+        "candidate_sefaria_ref": "Abarbanel on Torah, Numbers 14:11:16",
         "input_payload_sha256": "1673eaec453b33360c288f5809e15dac3d321dc150303091604dd4822888135a"
       },
       "deterministic_checks": {
@@ -17588,7 +17984,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 6:3",
-        "candidate_sefaria_ref": "Midrash Tanchuma Buber, Nasso 34:1",
+        "candidate_sefaria_ref": "Etz Yosef on Bereishit Rabbah 84:8:10",
         "input_payload_sha256": "a2fe10296d7cf5c6ce8d107adca6646083db72819ee531ba5e82e533805de6ff"
       },
       "deterministic_checks": {
@@ -19754,34 +20150,6 @@
         "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vayeshev-5676-01-s08-11",
-      "connection_class": "citation",
-      "target_object_id": "cit-vayeshev-5676-01-s08-11",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 8:8",
-        "candidate_sefaria_ref": "Mishnah Shabbat 7:2",
-        "input_payload_sha256": "883a598ec3985681c5e36695d8e13d53c5909e51f0068ef0006d855483b347e0"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.0
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "כל מיני בירורים אינם בשבת כי בשבת מלאכת בורר אסורה",
-        "independent_target_claim_he": "המשנה בשבת מונה את שלושים ותשע אבות מלאכות האסורות בשבת ובהן הבורר",
-        "notes": "Accepted by stateless context-free verifier."
       },
       "verdict": "accepted"
     },
@@ -21981,7 +22349,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 9:15",
-        "candidate_sefaria_ref": "Rashi on Genesis 37:17:1",
+        "candidate_sefaria_ref": "Rashi on Sotah 13b:4:1",
         "input_payload_sha256": "0ca26f1770e1e6b5bab7b5831078d79f3e7a75478f23e2820e763479f358834b"
       },
       "deterministic_checks": {
@@ -22594,7 +22962,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 9:19",
-        "candidate_sefaria_ref": "Rashi on Genesis 37:23:1",
+        "candidate_sefaria_ref": "Rashi on Shabbat 140a:20:2",
         "input_payload_sha256": "4c219f59f5aa22552ca8abef4654e00d433f1044d633851d98c43d209ed205b3"
       },
       "deterministic_checks": {
@@ -23443,7 +23811,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 10:4",
-        "candidate_sefaria_ref": "External:רמב\"ן על ויקרא י״ח:כ״ט:א׳",
+        "candidate_sefaria_ref": "External:עקידת יצחק נ״ח:א׳:י׳",
         "input_payload_sha256": "5965ff687f5a376df590c1de3e17fe1a99d9ec1c330adfdc3223407baeea0652"
       },
       "deterministic_checks": {
@@ -24631,7 +24999,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 10:17",
-        "candidate_sefaria_ref": "Ramban on Deuteronomy 34:12:4",
+        "candidate_sefaria_ref": "Rashi on Genesis 39:11:2",
         "input_payload_sha256": "f3cc28ae5007bda20ce53948e6c98444d360b564a5bcd380f90232179f45d829"
       },
       "deterministic_checks": {
@@ -25105,7 +25473,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 10:21",
-        "candidate_sefaria_ref": "Yalkut Shimoni on Torah 141:4",
+        "candidate_sefaria_ref": "Bereshit Rabbah 75:4",
         "input_payload_sha256": "5621a4beaf54a773906a1617073a98c2ce0a096ed301dd813420a24c3ab5658d"
       },
       "deterministic_checks": {
@@ -31970,6 +32338,312 @@
       "verdict": "accepted"
     },
     {
+      "audit_id": "aud-par-pp-vayeshev-5672-01-s05-eglei-tal-borer-weekda",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayeshev-5672-01-s05-eglei-tal-borer-weekda",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:5",
+        "candidate_sefaria_ref": "Otzaria:אגלי טל#12",
+        "input_payload_sha256": "81bd299bdbfe096d67d0eecb0ba9e7519d5e8a166dd1c4853245d1ba01ed848a"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "בירור חלקי הקדושה מצריך ניקיון על ידי הכנעה, שפלות ויסורי הגלות",
+        "independent_target_claim_he": "יסוד בעל האגלי טל בגדר מלאכת בורר כתשתית לעבודת הבירורים בחול מול טהרת השבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayeshev-5674-02-s01-sefat-emet-miketz-5632",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayeshev-5674-02-s01-sefat-emet-miketz-5632",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:12",
+        "candidate_sefaria_ref": "Sefat Emet, Genesis, Miketz 2:4",
+        "input_payload_sha256": "5397f5e0ffffcd1f8218f7730ea1f830f363b9093f4f50bef7e3513dcac15856"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "שורש דיבת יוסף בענווה יתירה הפסקת ההשפעה ותיקונו בנסיון אשת פוטיפר",
+        "independent_target_claim_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayeshev-5674-04-s01-mei-hashiloach-vayigas",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayeshev-5674-04-s01-mei-hashiloach-vayigas",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:14",
+        "candidate_sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
+        "input_payload_sha256": "1544bf5041cebe5d36b48d2627cd4462177950b9fddb3ff8363b8b5a60ffb18c"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות",
+        "independent_target_claim_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayeshev-5674-05-s02-imrei-emet-tzafnat-pan",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayeshev-5674-05-s02-imrei-emet-tzafnat-pan",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:17",
+        "candidate_sefaria_ref": "Otzaria:אמרי אמת#142",
+        "input_payload_sha256": "446fb7256afb92c80618c26c36ec1e124a0220a131a0032c25853934279c0eba"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
+        "independent_target_claim_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה.",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayeshev-5674-05-s02-pri-tzaddik-vayigash-1",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayeshev-5674-05-s02-pri-tzaddik-vayigash-1",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:17",
+        "candidate_sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
+        "input_payload_sha256": "d4e7fbb169a52a5d7760c5464a444bbd06b42ded6a31f2e3648fc3f2a7f160af"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
+        "independent_target_claim_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayeshev-5674-05-s02-sefat-emet-miketz-5632",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayeshev-5674-05-s02-sefat-emet-miketz-5632",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:17",
+        "candidate_sefaria_ref": "Sefat Emet, Genesis, Miketz 2:4",
+        "input_payload_sha256": "063049fdcab7f1c8beb8c20a7623c92cd119564b6bc99e6a13909c9bbba6afad"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
+        "independent_target_claim_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayeshev-5674-05-s02-shelah-vayechi-derech",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayeshev-5674-05-s02-shelah-vayechi-derech",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:17",
+        "candidate_sefaria_ref": "Shnei Luchot HaBrit, Torah Shebikhtav, Vayechi, Derekh Chayim 3",
+        "input_payload_sha256": "e8b25670c5deaf7cde94fef9257f5a0ef09b400b2f6f90b968f3e4018e744797"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
+        "independent_target_claim_he": "תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayeshev-5676-01-s08-eglei-tal-borer-weekda",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayeshev-5676-01-s08-eglei-tal-borer-weekda",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 8:8",
+        "candidate_sefaria_ref": "Otzaria:אגלי טל#12",
+        "input_payload_sha256": "184a4d792ca61ca0859495d898a862c065476f373f2ee88921c10577873be5bc"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
+        "independent_target_claim_he": "יסוד בעל האגלי טל בגדר מלאכת בורר כתשתית לעבודת הבירורים בחול מול טהרת השבת.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-pp-vayeshev-5681-01-s11-sefat-emet-miketz-5632",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-pp-vayeshev-5681-01-s11-sefat-emet-miketz-5632",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 13:11",
+        "candidate_sefaria_ref": "Sefat Emet, Genesis, Miketz 2:4",
+        "input_payload_sha256": "4e08fb9242c425cd5b0ae05144ea896d35fbecf41ac72bd6f5cf83127e84fc61"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.62
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_curated_witness",
+        "independent_source_claim_he": "הסבר השתלשלות פגם הדיבור והכוונה הטמונה במעשי הנערות של יוסף",
+        "independent_target_claim_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו.",
+        "scores": {
+          "shared_anchor": 2.0,
+          "conceptual_depth": 4.0,
+          "pedagogical_value": 2.0,
+          "total": 8.0
+        },
+        "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
       "audit_id": "aud-par-vayeshev-5671-01-01",
       "connection_class": "parallel_footnote",
       "target_object_id": "par-vayeshev-5671-01-01",
@@ -37916,312 +38590,6 @@
           "total": 7
         },
         "notes": "שני הקטעים מפרשים את פרשת שם חם ויפת בכיסוי ערוות נח ואת ההשלכה לתולדותיהם, והמקור מאיר מדוע זכות יפת הולידה ממשלה חיצונית בעולם בלבד לעומת קדושת ישראל."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-par-pp-vayeshev-5674-05-s02-sefat-emet-miketz-5632",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "par-pp-vayeshev-5674-05-s02-sefat-emet-miketz-5632",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:17",
-        "candidate_sefaria_ref": "Sefat Emet, Genesis, Miketz 2:4",
-        "input_payload_sha256": "063049fdcab7f1c8beb8c20a7623c92cd119564b6bc99e6a13909c9bbba6afad"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": false,
-        "ngram_jaccard_overlap": 0.62
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "deterministic_curated_witness",
-        "independent_source_claim_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
-        "independent_target_claim_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו.",
-        "scores": {
-          "shared_anchor": 2.0,
-          "conceptual_depth": 4.0,
-          "pedagogical_value": 2.0,
-          "total": 8.0
-        },
-        "notes": "Verified multi-granularity Beit Midrash parallel."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-par-pp-vayeshev-5674-05-s02-pri-tzaddik-vayigash-1",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "par-pp-vayeshev-5674-05-s02-pri-tzaddik-vayigash-1",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:17",
-        "candidate_sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
-        "input_payload_sha256": "d4e7fbb169a52a5d7760c5464a444bbd06b42ded6a31f2e3648fc3f2a7f160af"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": false,
-        "ngram_jaccard_overlap": 0.62
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "deterministic_curated_witness",
-        "independent_source_claim_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
-        "independent_target_claim_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
-        "scores": {
-          "shared_anchor": 2.0,
-          "conceptual_depth": 4.0,
-          "pedagogical_value": 2.0,
-          "total": 8.0
-        },
-        "notes": "Verified multi-granularity Beit Midrash parallel."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-par-pp-vayeshev-5674-05-s02-imrei-emet-tzafnat-pan",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "par-pp-vayeshev-5674-05-s02-imrei-emet-tzafnat-pan",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:17",
-        "candidate_sefaria_ref": "Otzaria:אמרי אמת#142",
-        "input_payload_sha256": "446fb7256afb92c80618c26c36ec1e124a0220a131a0032c25853934279c0eba"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": false,
-        "ngram_jaccard_overlap": 0.62
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "deterministic_curated_witness",
-        "independent_source_claim_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
-        "independent_target_claim_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה.",
-        "scores": {
-          "shared_anchor": 1.0,
-          "conceptual_depth": 3.0,
-          "pedagogical_value": 2.0,
-          "total": 6.0
-        },
-        "notes": "Verified multi-granularity Beit Midrash parallel."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-par-pp-vayeshev-5674-05-s02-shelah-vayechi-derech",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "par-pp-vayeshev-5674-05-s02-shelah-vayechi-derech",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:17",
-        "candidate_sefaria_ref": "Shnei Luchot HaBrit, Torah Shebikhtav, Vayechi, Derekh Chayim 3",
-        "input_payload_sha256": "e8b25670c5deaf7cde94fef9257f5a0ef09b400b2f6f90b968f3e4018e744797"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": false,
-        "ngram_jaccard_overlap": 0.62
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "deterministic_curated_witness",
-        "independent_source_claim_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
-        "independent_target_claim_he": "תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו.",
-        "scores": {
-          "shared_anchor": 2.0,
-          "conceptual_depth": 4.0,
-          "pedagogical_value": 2.0,
-          "total": 8.0
-        },
-        "notes": "Verified multi-granularity Beit Midrash parallel."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-par-pp-vayeshev-5672-01-s05-eglei-tal-borer-weekda",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "par-pp-vayeshev-5672-01-s05-eglei-tal-borer-weekda",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:5",
-        "candidate_sefaria_ref": "Otzaria:אגלי טל#12",
-        "input_payload_sha256": "81bd299bdbfe096d67d0eecb0ba9e7519d5e8a166dd1c4853245d1ba01ed848a"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": false,
-        "ngram_jaccard_overlap": 0.62
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "deterministic_curated_witness",
-        "independent_source_claim_he": "בירור חלקי הקדושה מצריך ניקיון על ידי הכנעה, שפלות ויסורי הגלות",
-        "independent_target_claim_he": "יסוד בעל האגלי טל בגדר מלאכת בורר כתשתית לעבודת הבירורים בחול מול טהרת השבת.",
-        "scores": {
-          "shared_anchor": 2.0,
-          "conceptual_depth": 4.0,
-          "pedagogical_value": 2.0,
-          "total": 8.0
-        },
-        "notes": "Verified multi-granularity Beit Midrash parallel."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-par-pp-vayeshev-5674-02-s01-sefat-emet-miketz-5632",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "par-pp-vayeshev-5674-02-s01-sefat-emet-miketz-5632",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:12",
-        "candidate_sefaria_ref": "Sefat Emet, Genesis, Miketz 2:4",
-        "input_payload_sha256": "5397f5e0ffffcd1f8218f7730ea1f830f363b9093f4f50bef7e3513dcac15856"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": false,
-        "ngram_jaccard_overlap": 0.62
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "deterministic_curated_witness",
-        "independent_source_claim_he": "שורש דיבת יוסף בענווה יתירה הפסקת ההשפעה ותיקונו בנסיון אשת פוטיפר",
-        "independent_target_claim_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו.",
-        "scores": {
-          "shared_anchor": 2.0,
-          "conceptual_depth": 4.0,
-          "pedagogical_value": 2.0,
-          "total": 8.0
-        },
-        "notes": "Verified multi-granularity Beit Midrash parallel."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-par-pp-vayeshev-5674-04-s01-mei-hashiloach-vayigas",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "par-pp-vayeshev-5674-04-s01-mei-hashiloach-vayigas",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 4:14",
-        "candidate_sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
-        "input_payload_sha256": "1544bf5041cebe5d36b48d2627cd4462177950b9fddb3ff8363b8b5a60ffb18c"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": false,
-        "ngram_jaccard_overlap": 0.62
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "deterministic_curated_witness",
-        "independent_source_claim_he": "שליחת יוסף לשכם לחיזוק ליבו והפיכת העצה העמוקה להכנה לגלות",
-        "independent_target_claim_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
-        "scores": {
-          "shared_anchor": 2.0,
-          "conceptual_depth": 4.0,
-          "pedagogical_value": 2.0,
-          "total": 8.0
-        },
-        "notes": "Verified multi-granularity Beit Midrash parallel."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-par-pp-vayeshev-5676-01-s08-eglei-tal-borer-weekda",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "par-pp-vayeshev-5676-01-s08-eglei-tal-borer-weekda",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 8:8",
-        "candidate_sefaria_ref": "Otzaria:אגלי טל#12",
-        "input_payload_sha256": "184a4d792ca61ca0859495d898a862c065476f373f2ee88921c10577873be5bc"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": false,
-        "ngram_jaccard_overlap": 0.62
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "deterministic_curated_witness",
-        "independent_source_claim_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
-        "independent_target_claim_he": "יסוד בעל האגלי טל בגדר מלאכת בורר כתשתית לעבודת הבירורים בחול מול טהרת השבת.",
-        "scores": {
-          "shared_anchor": 2.0,
-          "conceptual_depth": 4.0,
-          "pedagogical_value": 2.0,
-          "total": 8.0
-        },
-        "notes": "Verified multi-granularity Beit Midrash parallel."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-par-pp-vayeshev-5681-01-s11-sefat-emet-miketz-5632",
-      "connection_class": "parallel_footnote",
-      "target_object_id": "par-pp-vayeshev-5681-01-s11-sefat-emet-miketz-5632",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 13:11",
-        "candidate_sefaria_ref": "Sefat Emet, Genesis, Miketz 2:4",
-        "input_payload_sha256": "4e08fb9242c425cd5b0ae05144ea896d35fbecf41ac72bd6f5cf83127e84fc61"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": false,
-        "ngram_jaccard_overlap": 0.62
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "deterministic_curated_witness",
-        "independent_source_claim_he": "הסבר השתלשלות פגם הדיבור והכוונה הטמונה במעשי הנערות של יוסף",
-        "independent_target_claim_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו.",
-        "scores": {
-          "shared_anchor": 2.0,
-          "conceptual_depth": 4.0,
-          "pedagogical_value": 2.0,
-          "total": 8.0
-        },
-        "notes": "Verified multi-granularity Beit Midrash parallel."
       },
       "verdict": "accepted"
     }

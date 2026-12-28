@@ -701,7 +701,7 @@
         "audit_id": "aud-cit-chanukah-5676-06-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -719,10 +719,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Habakkuk_3.13",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Habakkuk_3.13",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "cited_via": [
         {
           "citation_id": "cit-chanukah-5676-06-s02-01",
@@ -836,7 +836,7 @@
         "audit_id": "aud-cit-chanukah-5676-06-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7463,
+          "composite_score": 0.7461,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -856,7 +856,7 @@
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Pekudei_51.736",
-      "source_version_title": "Sefaria Digital Library",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.sefaria.org/Zohar,_Pekudei_51.736",
       "quote_spans": [
         [
@@ -864,7 +864,7 @@
           367
         ]
       ],
-      "angle_id": "ang-54c64747",
+      "angle_id": "ang-628baeec",
       "angle_label_he": "מאיבוד האחדות על ידי פגם הברית ועד השבת חיות הנפש בחנוכה",
       "apparatus_tier": "makor"
     },
@@ -894,13 +894,13 @@
         "audit_id": "aud-cit-chanukah-5676-06-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5441,
+          "composite_score": 0.6636,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.2385,
-            "relevance": 0.4364,
-            "topic_alignment": 0.3466,
+            "lexical_fidelity": 0.3789,
+            "relevance": 0.7454,
+            "topic_alignment": 0.6989,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -916,7 +916,9 @@
       "source_license_url": "https://www.sefaria.org/Sefer_Yereim_301.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefer_Yereim_301.1",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "angle_id": "ang-c506f534",
+      "angle_label_he": "מאיבוד האחדות על ידי פגם הברית ועד השבת חיות הנפש בחנוכה"
     },
     {
       "citation_id": "cit-chanukah-5676-06-s02-06",
@@ -944,12 +946,12 @@
         "audit_id": "aud-cit-chanukah-5676-06-s02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8305,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "composite_score": 0.7429,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.7275,
-            "relevance": 0.7793,
+            "relevance": 0.55,
             "topic_alignment": 0.8075,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -957,22 +959,26 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/II_Samuel_7.23",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/II_Samuel_7.23",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           40,
           56
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-bbbd530c",
+      "angle_label_he": "מאיבוד האחדות על ידי פגם הברית ועד השבת חיות הנפש בחנוכה"
     },
     {
       "citation_id": "cit-chanukah-5676-06-s02-07",
@@ -1001,12 +1007,12 @@
         "audit_id": "aud-cit-chanukah-5676-06-s02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6672,
+          "composite_score": 0.687,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.6257,
+            "relevance": 0.804,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1030,12 +1036,12 @@
           82
         ]
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Festivals,_Chanukah,_Candle_Lighting,_Ma'oz_Tzur",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Festivals,_Chanukah,_Candle_Lighting,_Ma'oz_Tzur",
-      "angle_id": "ang-35cac022",
-      "angle_label_he": "מאיבוד האחדות על ידי פגם הברית ועד השבת חיות הנפש בחנוכה",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Daat Siddur Ashkenaz",
+      "source_version_url": "http://www.daat.ac.il/daat/sidurim/tohen3.htm",
+      "angle_id": "ang-343af236",
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
       "apparatus_tier": "makor"
     },
     {
@@ -1065,12 +1071,12 @@
         "audit_id": "aud-cit-chanukah-5676-06-s02-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.681,
+          "composite_score": 0.6813,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.68,
-            "relevance": 0.4315,
+            "relevance": 0.4316,
             "topic_alignment": 0.7704,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1083,9 +1089,9 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Megillah_2b.6.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Vilna Edition",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Megillah_2b.6.1",
       "quote_spans": [
         [
@@ -1093,7 +1099,7 @@
           75
         ]
       ],
-      "angle_id": "ang-2e2cd0da",
+      "angle_id": "ang-90aa3825",
       "angle_label_he": "מאיבוד האחדות על ידי פגם הברית ועד השבת חיות הנפש בחנוכה",
       "apparatus_tier": "makor"
     },
@@ -1123,12 +1129,12 @@
         "audit_id": "aud-cit-chanukah-5676-06-s02-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1136,22 +1142,26 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_92.10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_92.10",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           70,
           106
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-48fbd3d1",
+      "angle_label_he": "מאיבוד האחדות על ידי פגם הברית ועד השבת חיות הנפש בחנוכה"
     },
     {
       "citation_id": "cit-chanukah-5676-06-s02-10",
@@ -1179,12 +1189,12 @@
         "audit_id": "aud-cit-chanukah-5676-06-s02-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1192,16 +1202,20 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Numbers_24.18",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Numbers_24.18",
-      "apparatus_tier": "remez"
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "apparatus_tier": "remez",
+      "angle_id": "ang-4086c78a",
+      "angle_label_he": "מאיבוד האחדות על ידי פגם הברית ועד השבת חיות הנפש בחנוכה"
     },
     {
       "citation_id": "cit-chanukah-5676-06-s03-01",
@@ -1221,8 +1235,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט מדויק מלבד כתיב מלא בתיבת כולו",
-        "girsa_variant_kind": "alternative_girsa"
+        "girsa_variant_note_he": "ציטוט מדויק מלבד כתיב מלא בתיבת כולו"
       },
       "verification": {
         "status": "verified_exact",
@@ -1231,7 +1244,7 @@
         "audit_id": "aud-cit-chanukah-5676-06-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9305,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
@@ -1249,11 +1262,11 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_25.25",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_25.25",
-      "angle_id": "ang-672fa976",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "angle_id": "ang-e59ae7fe",
       "angle_label_he": "הכנעת כוח הפירוד של עשו בראשיתו על ידי אחדות יוסף בחנוכה",
       "apparatus_tier": "makor"
     },
@@ -1261,9 +1274,9 @@
       "citation_id": "cit-chanukah-5676-06-s03-02",
       "seg_index": 3,
       "source_anchor": {
-        "char_start": 64,
+        "char_start": 57,
         "char_end": 91,
-        "exact_text": "יצא כולו מפוזר ומפורד כאדרת"
+        "exact_text": "תולדות יצא כולו מפוזר ומפורד כאדרת"
       },
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
@@ -1275,8 +1288,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט מדויק בכתיב מלא בתוספת ציון שם הפרשה בראשו",
-        "girsa_variant_kind": "alternative_girsa"
+        "girsa_variant_note_he": "ציטוט מדויק בכתיב מלא בתוספת ציון שם הפרשה בראשו"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1285,12 +1297,12 @@
         "audit_id": "aud-cit-chanukah-5676-06-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9207,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "lexical_fidelity": 0.9195,
+            "relevance": 0.9,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1303,10 +1315,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_63.8",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_63.8",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "angle_id": "ang-a3bb1653",
       "angle_label_he": "הכנעת כוח הפירוד של עשו בראשיתו על ידי אחדות יוסף בחנוכה",
       "apparatus_tier": "makor",
@@ -1344,7 +1356,7 @@
         "audit_id": "aud-cit-chanukah-5676-06-s03-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7097,
+          "composite_score": 0.7095,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -1364,10 +1376,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_75.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_75.5",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "angle_id": "ang-ea057a50",
       "angle_label_he": "הכנעת כוח הפירוד של עשו בראשיתו על ידי אחדות יוסף בחנוכה",
       "expounding_sources": [
@@ -1417,12 +1429,12 @@
         "audit_id": "aud-cit-chanukah-5676-06-s03-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1430,15 +1442,17 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Habakkuk_3.13",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Habakkuk_3.13",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           55,
@@ -1476,12 +1490,12 @@
         "audit_id": "aud-cit-chanukah-5676-06-s03-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7323,
+          "composite_score": 0.7301,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5295,
-            "relevance": 0.7809,
+            "relevance": 0.7626,
             "topic_alignment": 0.653,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1494,17 +1508,19 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Eruvin_41a.6",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Eruvin_41a.6",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org",
       "quote_spans": [
         [
           173,
           197
         ]
       ],
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "angle_id": "ang-ab1e2ddb",
+      "angle_label_he": "הכנעת כוח הפירוד של עשו בראשיתו על ידי אחדות יוסף בחנוכה"
     },
     {
       "citation_id": "cit-chanukah-5676-06-s03-07",
@@ -1532,12 +1548,12 @@
         "audit_id": "aud-cit-chanukah-5676-06-s03-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1545,15 +1561,17 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_3.15",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_3.15",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           88,
@@ -1583,7 +1601,7 @@
       "sefaria_ref": "Shem MiShmuel, Miketz 4:1-7",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_4.1-7",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "שנת תרע\"ג. מקץ ושבת חנוכה יש להבין שלא מצינו חטא בימי חשמונאים ומדוע עמדה עליהם מלכות יון הרשעה, ובב\"ח איתא שהי' מפני התרשלות בעבודה, וגם זה טעמא בעי מדוע באמת התרשלו אחרי שהי' עדה קדושה חסידים פרושים צדיקים אחר שמעון הצדיק שהי' נסים נגלים במקדש וישראל נרצים להשי\"ת, מאין באה שהכלל ישראל נתרשלו בעבודה, אך בזוה\"ק ח\"ב (רנ\"ח.) דשלטנא דילי' לא הוה כבית ראשון דהוה בי' שלמא תדיר בגין דמלכא דשלמא דילי' תדיר הוה בגוי' וע\"ד הוה בשלם, בית שני לא הוי בי' שלם הכי בגין דערלה קטרוגא בי' תדיר וע\"ד הוו כהנא זמינין בגוי' לקטרגא בהאי ערלה ולהו אצטריך מלה לקטרגא בהדה ולאגנא על בית שני עכ\"ל, הנה מבואר בזוהר טעם דלא הוה שלם בבית שני [בודאי כוונתו על שנאת חנם שהי' שם] בגין דערלה קטרוגא בי' תדיר, ולזה הי' צריכין שהכהנים יקטרגו בהאי ערלה ובודאי הכוונה על החשמונאים בימי יוונים שהישועה הי' ע\"י...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בפרשת מקץ (ד׳) מרחיב השם משמואל את המשמעות הפנימית של מאמר הזוהר (ח״ב רנ״ח ע״א) על קטרוג הערלה ששרר בבית שני מתוך שנאת חנם, ומסביר מדוע נדרשה דווקא ישועת הכהנים החשמונאים לתיקון קדושה זו.",
@@ -1598,8 +1616,8 @@
         },
         "blind_target_thesis_he": "הזוהר מבאר שחסרון השלמות בבית שני נגרם מקטרוג הערלה שביטלוהו הכהנים ומקורו בנשים נכריות שלקחו בבבל"
       },
-      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_4.1-7",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_4.1-7",
       "one_line_note_he": "ביאור נרחב של השם משמואל (מקץ תרע\"ג) על זוהר זה בדבר קטרוג הערלה ושנאת חנם בבית שני.",
       "target_maamar_id": "miketz-5673-01",

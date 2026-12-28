@@ -169,6 +169,16 @@
             "text": "“"
           },
           {
+            "raw_pos": 119,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 156,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 376,
             "replace_len": 1,
             "text": "."
@@ -248,7 +258,7 @@
           ],
           "linked_citation_ids": [
             "cit-vayigash-5677-04-01",
-            "cit-vayigash-5677-04-02"
+            "cit-qc-vayigash-5677-04-s01-01"
           ],
           "sugya_dossier_ids": [
             "dos-dffff93a33"
@@ -488,6 +498,16 @@
             "text": "“"
           },
           {
+            "raw_pos": 164,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 179,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 247,
             "replace_len": 0,
             "text": "”"
@@ -546,6 +566,7 @@
           ],
           "linked_citation_ids": [
             "cit-vayigash-5677-04-04",
+            "cit-iv-vayigash-5677-04-s02-01",
             "cit-vayigash-5677-04-05",
             "cit-cue-vayigash-5677-04-s02-481",
             "cit-vayigash-5677-04-06",
@@ -598,7 +619,7 @@
         "audit_id": "aud-cit-vayigash-5677-04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9544,
+          "composite_score": 0.9543,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
@@ -615,10 +636,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_46.30",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_46.30",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-d85f2b9a",
       "angle_label_he": "השלמת שליחות יעקב לאחר העמדת יוסף במקומו להנהגת ישראל",
       "expounding_sources": [
@@ -652,20 +673,19 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-vayigash-5677-04-02",
+      "citation_id": "cit-qc-vayigash-5677-04-s01-01",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 67,
-        "char_end": 96,
-        "exact_text": "האדם בזה העולם הוא רק לתקן מה"
+        "char_start": 119,
+        "char_end": 156,
+        "exact_text": "התקן עצמך בפרוזדור כדי שתכניס לטרקלין"
       },
-      "category": "rishonim",
+      "category": "mishnah_tosefta",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "ספר הכוזרי א׳:ע״ג",
-      "sefaria_ref": "Kuzari 1:73",
-      "sefaria_url": "https://www.sefaria.org/Kuzari_1.73",
-      "canonical_excerpt_he": "...לַהֲפֹךְ דָּבָר אֶל דָּבָר אַחֵר, לְהוֹרוֹת עַל חָכְמַת בּוֹרֵא הָעוֹלָם וִיכָלְתּוֹ לַעֲשׂוֹת מַה שֶּׁחָפֵץ, בְּעֵת שֶׁיַּחְפֹּץ. וּשְׁאֵלַת הַחִדּוּשׁ וְהַקַּדְמוּת עֲמֻקָּה, וְרַאֲיוֹת שְׁתֵּי הַטְּעָנוֹת שָׁווֹת, עַד שֶׁתַּכְרִיעַ הַחִדּוּשׁ הַקַּבָּלָה מֵאָדָם וְנֹחַ וּמשֶׁה בַנְּבוּאָה אֲשֶׁר הִיא יוֹתֵר נֶאֱמֶנֶת מִן הַהַקָּשָׁה. וְאִם הָיָה מִצְטָרֵךְ בַּעַל תּוֹרָה לְהַאֲמִין וּלְהוֹדוֹת בְּהִיּוּלִי קַדְמוֹן וְעוֹלָמוֹת רַבִּים קֹדֶם הָעוֹלָם הַזֶּה, לֹא הָיָה בָּזֶה פְּגָם בֶּאֱמוּנָתוֹ, כִּי הָעוֹלָם הַזֶּה הוּא חָדָשׁ מִזְּמָן יָדוּעַ...",
+      "display_ref_he": "פרקי אבות ד׳:ט״ז",
+      "sefaria_ref": "Pirkei Avot 4:16",
+      "canonical_excerpt_he": "רַבִּי יַעֲקֹב אוֹמֵר, הָעוֹלָם הַזֶּה דּוֹמֶה לִפְרוֹזְדוֹר בִּפְנֵי הָעוֹלָם הַבָּא. הַתְקֵן עַצְמְךָ בַפְּרוֹזְדוֹר, כְּדֵי שֶׁתִּכָּנֵס לַטְּרַקְלִין:",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -673,37 +693,43 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.85,
-        "audit_id": "aud-cit-vayigash-5677-04-02",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-qc-vayigash-5677-04-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5206,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.4144,
-            "relevance": 0.4011,
-            "topic_alignment": 0.1884,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "LEXICAL_COLLAPSE",
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_topic_alignment"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Kuzari_1.73",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Kuzari_1.73",
-      "apparatus_tier": "makor"
+      "sefaria_url": "https://www.sefaria.org/Pirkei_Avot_4.16",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Torat Emet 357",
+      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
+      "quote_spans": [
+        [
+          87,
+          153
+        ]
+      ],
+      "apparatus_tier": "makor",
+      "angle_id": "ang-236202be",
+      "angle_label_he": "הגעת יעקב למדרגת ישראל ועיכוב הסתלקותו להכנת בניו לגלות"
     },
     {
       "citation_id": "cit-cue-vayigash-5677-04-s01-479",
@@ -793,12 +819,12 @@
         "audit_id": "aud-cit-vayigash-5677-04-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8568,
+          "composite_score": 0.8551,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7517,
-            "relevance": 0.9068,
+            "relevance": 0.8924,
             "topic_alignment": 0.8263,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -810,10 +836,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_32.29",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_32.29",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "extra_anchors": [
         {
           "char_start": 840,
@@ -844,7 +870,7 @@
         ]
       ],
       "angle_id": "ang-8574125c",
-      "angle_label_he": "שלוות יעקב כעולם הבא ותפיסת חז״ל כי עדיין נדרש לתקן",
+      "angle_label_he": "זימון ניסיון יוסף על ידי מלאך והמסקנה על כוח היצר",
       "expounding_sources": [
         {
           "sefaria_ref": "Tiferet Yehonatan on Torah, Genesis 32:29:1",
@@ -888,29 +914,27 @@
         "audit_id": "aud-cit-cue-vayigash-5677-04-s01-478",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.488,
+          "composite_score": 0.5377,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3862,
-            "relevance": 0.4876,
-            "topic_alignment": 0.1461,
-            "surrounding_context": 0.45,
+            "relevance": 0.4797,
+            "topic_alignment": 0.193,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
+          "action_flags": [],
           "recommended_action": "blind_review_topic_alignment"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_21.8",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_21.8",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
       "apparatus_tier": "makor",
       "quote_spans": [
         [
@@ -918,7 +942,7 @@
           250
         ]
       ],
-      "angle_id": "ang-c569b349",
+      "angle_id": "ang-c65cf5b5",
       "angle_label_he": "המשכת האור לכל העולם בזכות צדיק יחיד והתעוררות היחיד"
     },
     {
@@ -949,12 +973,12 @@
         "audit_id": "aud-cit-mem-vayigash-5677-04-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8738,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "composite_score": 0.7484,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.765,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.8367,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -962,14 +986,16 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ezekiel_34.29",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ezekiel_34.29",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "apparatus_tier": "remez"
     },
     {
@@ -992,8 +1018,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט קרוב למקור הזוהר בהשמטת תיבת דיגין וקיצור זכותיה",
-        "girsa_variant_kind": "alternative_girsa"
+        "girsa_variant_note_he": "ציטוט קרוב למקור הזוהר בהשמטת תיבת דיגין וקיצור זכותיה"
       },
       "verification": {
         "status": "verified_exact",
@@ -1002,12 +1027,12 @@
         "audit_id": "aud-cit-vayigash-5677-04-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.909,
+          "composite_score": 0.9087,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.865,
-            "relevance": 0.8892,
+            "relevance": 0.8867,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1027,10 +1052,79 @@
       ],
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Vayechi_30.5",
-      "source_version_title": "Sefaria Digital Library",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.sefaria.org/Zohar,_Vayechi_30.5",
-      "angle_id": "ang-98813a84",
-      "angle_label_he": "תביעת השטן נגד שלוות יעקב כי בניו עדיין נסמכו על כוחו",
+      "angle_id": "ang-1d010441",
+      "angle_label_he": "מחלוקת יוסף ואחיו כעימות בין קדושת שבת לבירור ששת הימים",
+      "apparatus_tier": "makor",
+      "chain_children": [
+        {
+          "citation_id": "cit-iv-vayigash-5677-04-s02-01",
+          "sefaria_ref": "Psalms 103:13",
+          "display_he": "תהלים ק״ג:י״ג",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-iv-vayigash-5677-04-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 164,
+        "char_end": 179,
+        "exact_text": "כרחם אב על בנים"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "תהלים ק״ג:י״ג",
+      "sefaria_ref": "Psalms 103:13",
+      "sefaria_url": "https://www.sefaria.org/Psalms_103.13",
+      "canonical_excerpt_he": "כְּרַחֵ֣ם אָ֭ב עַל־בָּנִ֑ים רִחַ֥ם יְ֝הֹוָ֗ה עַל־יְרֵאָֽיו׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.96,
+        "audit_id": "aud-cit-iv-vayigash-5677-04-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9304,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayigash-5677-04-04",
+          "sefaria_ref": "Zohar, Vayechi 30:5",
+          "display_he": "זוהר הקדוש, ויחי ל׳:ה׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
       "apparatus_tier": "makor"
     },
     {
@@ -1061,7 +1155,7 @@
         "audit_id": "aud-cit-vayigash-5677-04-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -1078,17 +1172,17 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_46.3",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_46.3",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           45,
           121
         ]
       ],
-      "angle_id": "ang-a4f44fc6",
+      "angle_id": "ang-8cc13740",
       "angle_label_he": "תמיהת הזוהר על קבורת יעקב ויישובה בהעמדת יוסף במקומו",
       "expounding_sources": [
         {
@@ -1202,12 +1296,12 @@
         "audit_id": "aud-cit-vayigash-5677-04-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1215,21 +1309,23 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_46.4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_46.4",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           71,
           110
         ]
       ],
-      "angle_id": "ang-21fa1234",
+      "angle_id": "ang-f0a30ce2",
       "expounding_sources": [
         {
           "sefaria_ref": "Hadar Zekenim on Torah, Genesis 46:4:1",
@@ -1262,7 +1358,7 @@
           "stance": "expands"
         }
       ],
-      "angle_label_he": "תמיהת הזוהר על קבורת יעקב ויישובה בהעמדת יוסף במקומו",
+      "angle_label_he": "הצגת דברי המדרש ותמיהת משה על הבטחת אנכי ויישובה הפשוט",
       "apparatus_tier": "makor"
     },
     {
@@ -1343,7 +1439,7 @@
         "audit_id": "aud-cit-vayigash-5677-04-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9544,
+          "composite_score": 0.9543,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
@@ -1360,10 +1456,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_46.30",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_46.30",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-d85f2b9a",
       "angle_label_he": "השלמת שליחות יעקב לאחר העמדת יוסף במקומו להנהגת ישראל",
       "quote_spans": [
@@ -1403,13 +1499,13 @@
         "audit_id": "aud-cit-cue-vayigash-5677-04-s02-483",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5714,
+          "composite_score": 0.5764,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4456,
-            "relevance": 0.7549,
-            "topic_alignment": 0.1853,
+            "relevance": 0.7678,
+            "topic_alignment": 0.1953,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1422,7 +1518,7 @@
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Vayechi_16.114",
-      "source_version_title": "Sefaria Digital Library",
+      "source_version_title": "Vocalized Zohar, Israel 2013",
       "source_version_url": "https://www.sefaria.org/Zohar,_Vayechi_16.114",
       "quote_spans": [
         [
@@ -1451,7 +1547,7 @@
       "sefaria_ref": "Shem MiShmuel, Beshalach 4:5-9",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Beshalach_4.5-9",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "...כי ישראל עשו להשלמת נפשם כפי שורשם זה כסף אהבה וזה זהב יראה שהיו כלים לענינים הרוחניים, אבל מרע\"ה לא השגיח על השלמת נפשו כלל אלא כל מעשיו היו לטובת ישראל, וזהו יקח מצות שלשון יקח הוא לשון הגבהה היינו שהגביה את המצות שלא כוון בהם אפי' להשלמת נפשו, ודפח\"ח, ויש לי להוסיף בה ובזה יתפרש כל הפסוק כמין חומר, דהנה בזוה\"ק ח\"א (רכ\"ב.) ויקרא לבנו ליוסף אמאי ליוסף ולא לאחרא משום דרשותא הוה בידי' לסלקי' מתמן, ר' יוסי אמר כיון דיעקב הוה ידע דבנוי ישתעבדון בגלותא תמן במצרים אמאי לא אתקבר תמן בגין דיגין זכותי' על בנוי אמאי בעא לאסתלקא מתמן והא כחוב כרחם אב על בנים אן הוא רחמנותא, אלא הכי תאנא וכו' עיי\"ש שאכתי אינו מיושב הקושיא אן הוא רחמנותא, ונראה דר' יוסי ארישא קאי אמאי ליוסף ולא לאחרא, וע\"ז סובבים דברי ר' יוסי שהקשה אן הוא רחמנותא מיושב אמאי ליוסף ולא לאחרא, ושוב לא יקשה אן היא רחמנותא, והיינו דהנה בב\"ר פ' ע\"ו ויאמר...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בפרשת בשלח דן רבנו באותה קושיא בזוהר הקדוש ומבאר שם שהנהגת משה ויעקב מכוונת לטובת הכלל ולא להשלמת נפשם.",
@@ -1466,8 +1562,8 @@
         },
         "blind_target_thesis_he": "השם משמואל מביא את קושיית הזוהר על יציאת יעקב ממצרים ומציין שהתירוץ אינו מיישבה."
       },
-      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Beshalach_4.5-9",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Beshalach_4.5-9",
       "guiding_question_he": "כיצד מתקשרת תמיהת הזוהר על הוצאת יעקב ממצרים לשיטת בעל שם משמואל בעניין שליחות הצדיק?",
       "scope": "segment",
@@ -1494,7 +1590,7 @@
       "sefaria_ref": "Gevurot Hashem 64:37",
       "sefaria_url": "https://www.sefaria.org/Gevurot_Hashem_64.37",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "...אברהם אמר (בראשית טו, ב) \"אנכי הולך ערירי\". יצחק אמר (בראשית כז, ז) \"ואברכך לפני מותי\". ביעקב כתיב (בראשית מו, ל) \"אמותה הפעם\". ביאור הדבר הזה, כי בעיני ה' בודאי יקר, אבל מצד שהמיתה טבעית לבני אדם מצד החומר, והצדיקים אינם דוחים הטבע, כי הטבע ראוי להנהגת* העולם, והיא הנהגה של אמת, והצדיקים במה שהם צדיקים חפצים באמת, ואינם חפצים שיצא העולם חוץ מסדר האמת. אבל אצל השם יתברך, שהוא עושה נסים עמהם, הוא קשה. ואם לא היה שהצדיק אינו חפץ בשנוי הסדר, שהמיתה ראוי לפי סדר המציאות, היה השם יתברך מחדש עמהם נפלאות שלא להמית הצדיק. אבל מפני שהצדיק חפץ באמת, לכך המיתה באה, והבן זה. אבל שאר הדברים אין זה בסדר*. כי מה שהשליך נמרוד את אברהם לכבשן האש, לא היה ראוי אברהם שיהיה נהרג מנמרוד, והיה אברהם רוצה שלא ימות ביד נמרוד, ועשה הקב\"ה אל אברהם תשועה כאשר ראוי....",
       "relationship_type": "complementary_angle",
       "footnote_he": "המהר״ל בגבורות ה׳ מבאר שבעת שהצדיק משלים את חובתו בעולם הוא חפץ באמת של הנהגת הבריאה ואינו מבקש לשנות את הטבע.",
@@ -1509,8 +1605,8 @@
         },
         "blind_target_thesis_he": "מהרל מבאר שהצדיקים אוהבים את האמת ואינם מבקשים לשנות את סדר הטבע והמיתה בנס."
       },
-      "source_license_url": "https://www.sefaria.org/Gevurot_Hashem_64.37",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Gevurot Hashem, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2015-2020",
       "source_version_url": "https://www.sefaria.org/Gevurot_Hashem_64.37",
       "shared_anchors": [
         "Genesis 46:30"

@@ -1,0 +1,413 @@
+{
+  "schema_version": "1.0.0",
+  "audits": [
+    {
+      "audit_id": "aud-par-xparsha-shemos-5671-04-s01",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-xparsha-shemos-5671-04-s01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, shemos-5671-04:1",
+        "candidate_sefaria_ref": "Shem MiShmuel, Chanukah 1:7",
+        "input_payload_sha256": "3a7d02efe0bdd934c113462eb9abcef0f4dcf0ad71b09090099be1f35f606e37"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.55
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_cross_parsha_stem",
+        "independent_source_claim_he": "אותות ומופתים לבדם אינם מולידים אמונה ברורה ומוחלטת, אלא כוח האבות שלמעלה מן הטבע מעורר את עצם",
+        "independent_target_claim_he": "חותם כהן גדול כצינור הרצון המעורר מסירות נפש למעלה מהטעם",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Cross-parsha intra-corpus conceptual parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-xparsha-shemos-5672-03-s01",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-xparsha-shemos-5672-03-s01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, shemos-5672-03:1",
+        "candidate_sefaria_ref": "Shem MiShmuel, Chanukah 3:2",
+        "input_payload_sha256": "7f668b8361a49035dc904b49d52d78e768983421ef7db252d32b661727906a41"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.55
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_cross_parsha_stem",
+        "independent_source_claim_he": "אין לכל נמצא מציאות נפרדת אלא מאמיתת המצאו של הבורא, ומשה איחד את תנועת השירה מלמטה למעלה",
+        "independent_target_claim_he": "היראה כשורש השמן והחכמה לעומת חוצפת יוון ונקודת כהן גדול",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Cross-parsha intra-corpus conceptual parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-xparsha-shemos-5673-03-s01",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-xparsha-shemos-5673-03-s01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, shemos-5673-03:1",
+        "candidate_sefaria_ref": "Shem MiShmuel, Vayeshev 2:7",
+        "input_payload_sha256": "320f6555c3d74fff5c45771bd1e5cd23689fd7f935d6bd733cbc6470f71a3385"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.55
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_cross_parsha_stem",
+        "independent_source_claim_he": "כאשר הקב״ה מתחבר לצרת ישראל שוב אין רשות למקטרגים והחיבור ההדדי מרים את האדם להתפלל על צער",
+        "independent_target_claim_he": "יישוב עניין יעקב והמדרש: אסור להקדים שלווה בלא עבודת הבירור",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Cross-parsha intra-corpus conceptual parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-xparsha-shemos-5674-02-s01",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-xparsha-shemos-5674-02-s01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, shemos-5674-02:1",
+        "candidate_sefaria_ref": "Shem MiShmuel, Chanukah 3:2",
+        "input_payload_sha256": "8b78f2e04c93c264d5e4ce21a34dd6f3ba945ed831b5753b394b38eb64819969"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.55
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_cross_parsha_stem",
+        "independent_source_claim_he": "ברית מילה היא חותם הגוף המגן מכח החומר, ושבת או תפילין הן חותם הנפש המגן מכח הצורה הטמאה וממשיך",
+        "independent_target_claim_he": "היראה כשורש השמן והחכמה לעומת חוצפת יוון ונקודת כהן גדול",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Cross-parsha intra-corpus conceptual parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-xparsha-shemos-5674-03-s01",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-xparsha-shemos-5674-03-s01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, shemos-5674-03:1",
+        "candidate_sefaria_ref": "Shem MiShmuel, Vayechi 3:18",
+        "input_payload_sha256": "30089ff2f15a47bafa32afb4cedb640908f940c37f24651cd47fe51df0b5a95d"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.55
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_cross_parsha_stem",
+        "independent_source_claim_he": "יראת ה׳ מרחיקה את כחות החיצונים והמחסור ועל כן שכר היראים הוא קיים ונצחי בלי תערובת רע, כשמן",
+        "independent_target_claim_he": "תשובת יעקב שיראת השם מרחיקה את חלק הרע מן הברכה",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Cross-parsha intra-corpus conceptual parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-xparsha-shemos-5674-05-s01",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-xparsha-shemos-5674-05-s01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, shemos-5674-05:1",
+        "candidate_sefaria_ref": "Shem MiShmuel, Vayeshev 4:8",
+        "input_payload_sha256": "109433c2a5dc32f39a5b8918b4ee4cf8d33da5e46f1e20e6a9ac224421f0d3ff"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.55
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_cross_parsha_stem",
+        "independent_source_claim_he": "בדרך העבודה ובגאולת מצרים פותחים במדת יעקב וממשיכים בחסד אברהם ורק באין ברירה מעוררים את דין",
+        "independent_target_claim_he": "הולדת מדרגת עצם הקדושה ביעקב משלוש השלימויות ונסיונה ברוגז יוסף",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Cross-parsha intra-corpus conceptual parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-xparsha-shemos-5676-05-s01",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-xparsha-shemos-5676-05-s01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, shemos-5676-05:1",
+        "candidate_sefaria_ref": "Shem MiShmuel, Vayechi 4:13",
+        "input_payload_sha256": "d956463a09e1f02c055af8403c6e57581ed123d603a86bdedfe20372dcc19b82"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.55
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_cross_parsha_stem",
+        "independent_source_claim_he": "מעלת שליחות משה היא שכינה מדברת מתוך גרונו כשליח במוחלט, והשכינה שורה דווקא במקום השפל ביותר",
+        "independent_target_claim_he": "אחיזת יפת בחיצוניות מפלת גוג ומדרגת הפנימיות של שבת",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Cross-parsha intra-corpus conceptual parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-xparsha-shemos-5676-06-s01",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-xparsha-shemos-5676-06-s01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, shemos-5676-06:1",
+        "candidate_sefaria_ref": "Shem MiShmuel, Chanukah 24:2",
+        "input_payload_sha256": "dea47bbb841b94ef4fa2c50656b59b64fad35b8d80c0cc683ced56d2622331ad"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.55
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_cross_parsha_stem",
+        "independent_source_claim_he": "שלושת האותות רומזים למירוק גלגולי דור אנוש המבול והפלגה בכוח קבלת התורה המשולשת, והדם מורה על",
+        "independent_target_claim_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Cross-parsha intra-corpus conceptual parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-xparsha-shemos-5680-01-s02",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-xparsha-shemos-5680-01-s02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, shemos-5680-01:2",
+        "candidate_sefaria_ref": "Shem MiShmuel, Chanukah 52:3",
+        "input_payload_sha256": "c0b44cd51e371c1cf987533686e6909e06e92a9dfc4e3bd2d2c77f8d4d835e3f"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.55
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_cross_parsha_stem",
+        "independent_source_claim_he": "אין קטרוג חל על צער השכינה, ועל כן מתגלגלים מאורעות שבהם חוצפת האויבים מביאה לידי חילול השם",
+        "independent_target_claim_he": "קטרוג הערלה ופירוד ישראל ותיקון האחדות בידי הכהנים ומלכות החשמונאים",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Cross-parsha intra-corpus conceptual parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-xparsha-shemos-5682-02-s01",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-xparsha-shemos-5682-02-s01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, shemos-5682-02:1",
+        "candidate_sefaria_ref": "Shem MiShmuel, Vayigash 1:4",
+        "input_payload_sha256": "998ef18e0edf1bed3ee801c30f9d9c95f4795795a93727eacba4c58c2f7de7bc"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.55
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_cross_parsha_stem",
+        "independent_source_claim_he": "כל שאינו נכנע וצדיק גמור, עדיף שפשיעתו תהא גלויה ומובחנת מן הקדושה כדי שלא יטען זכות ולא יגרום",
+        "independent_target_claim_he": "בירור כעס יוסף ורצונו להמתין בהכנעת השבטים להשלמת תיקון הניצוצות",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Cross-parsha intra-corpus conceptual parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-xparsha-shemos-5682-03-s01",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-xparsha-shemos-5682-03-s01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, shemos-5682-03:1",
+        "candidate_sefaria_ref": "Shem MiShmuel, Chanukah 52:3",
+        "input_payload_sha256": "66e22ff1a010d533c937411fa568244f208259b6c935c14f0dc621378644470b"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.55
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_cross_parsha_stem",
+        "independent_source_claim_he": "החינוך והייסור אינם נועדו רק לסילוק פסולת, אלא גם להעלאת צדיקים גמורים למדרגת שלמות גבוהה כיוצא",
+        "independent_target_claim_he": "קטרוג הערלה ופירוד ישראל ותיקון האחדות בידי הכהנים ומלכות החשמונאים",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Cross-parsha intra-corpus conceptual parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-xparsha-shemos-5683-01-s02",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-xparsha-shemos-5683-01-s02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, shemos-5683-01:2",
+        "candidate_sefaria_ref": "Shem MiShmuel, Vayeshev 2:7",
+        "input_payload_sha256": "e9076634ad7f778cb8ce26a7c2372085adf0cfa1aa828aa481708a5672eaa8db"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.55
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_cross_parsha_stem",
+        "independent_source_claim_he": "השלמות בעבודת ה׳ תלויה באיחוד הכנעה פנימית לפני ה׳ עם רוממות נפש וקשיחות כנגד אומות העולם",
+        "independent_target_claim_he": "יישוב עניין יעקב והמדרש: אסור להקדים שלווה בלא עבודת הבירור",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Cross-parsha intra-corpus conceptual parallel."
+      },
+      "verdict": "accepted"
+    }
+  ]
+}

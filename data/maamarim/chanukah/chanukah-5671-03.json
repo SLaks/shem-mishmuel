@@ -233,13 +233,13 @@
         "audit_id": "aud-cit-chanukah-5671-01-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.668,
+          "composite_score": 0.6689,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4986,
-            "relevance": 0.8339,
-            "topic_alignment": 0.6289,
+            "lexical_fidelity": 0.5425,
+            "relevance": 0.7858,
+            "topic_alignment": 0.6632,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -253,10 +253,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Pri_Etz_Chaim,_Gate_of_The_New_Month,_Chanukah,_and_Purim_4.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pri_Etz_Chaim,_Gate_of_The_New_Month,_Chanukah,_and_Purim_4.5",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pri Etz Chaim",
+      "source_version_url": "http://www.hebrew.grimoar.cz/vital/pri_ec_chajim.htm",
       "quote_spans": [
         [
           399,
@@ -292,35 +292,33 @@
         "audit_id": "aud-cit-chanukah-5671-01-s06-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7087,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
+          "composite_score": 0.8245,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.695,
-            "relevance": 0.8828,
+            "relevance": 0.8706,
             "topic_alignment": 0.7821,
-            "surrounding_context": 0.45,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shabbat_130a",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shabbat_130a",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org",
       "chain_children": [
         {
           "citation_id": "cit-chanukah-5671-01-s06-03",
-          "sefaria_ref": "Rashi on Shabbat 130a:13:2",
-          "display_he": "רש\"י על שבת ק״ל ע״א:י״ג:ב׳",
+          "sefaria_ref": "Rashi on Beitzah 5a:5:2",
+          "display_he": "רש\"י על ביצה ה׳ ע״א:ה׳:ב׳",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
@@ -348,10 +346,10 @@
       "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "רש\"י על שבת ק״ל ע״א:י״ג:ב׳",
-      "sefaria_ref": "Rashi on Shabbat 130a:13:2",
-      "sefaria_url": "https://www.sefaria.org/Rashi_on_Shabbat_130a.13.2",
-      "canonical_excerpt_he": "בשמחה - שעושין משתה:",
+      "display_ref_he": "רש\"י על ביצה ה׳ ע״א:ה׳:ב׳",
+      "sefaria_ref": "Rashi on Beitzah 5a:5:2",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Beitzah_5a.5.2",
+      "canonical_excerpt_he": "הא לן והא להו - לבני א\"י שעושין יום אחד מותרת אבל לדידן בני גולה אסורה שהרי עדיין אנו עושין שני ימים ועודנו כבתחילה מפני אותה תקנה ראשונה לא מפני ספק הלכך הואיל ולא פסקו מאצלנו משהתחלנו אין להקל ולומר אין מנהגנו זה מפני תקנה ראשונה אלא מפני הספק וביצה מותרת הא לא אמרינן דכיון דלא פסקה אותה תקנה מאצלנו שנה אחת לעשות יום אחד עדיין באיסורנו הראשונה עמדנו להיותם כיום ארוך:",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
@@ -363,13 +361,13 @@
         "audit_id": "aud-cit-chanukah-5671-01-s06-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.6934,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.4725,
+            "relevance": 0.7604,
+            "topic_alignment": 0.4813,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -377,14 +375,14 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "none"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Shabbat_130a.13.2",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Beitzah_5a.5.2",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Shabbat_130a.13.2",
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Beitzah_5a.5.2",
       "cited_via": [
         {
           "citation_id": "cit-chanukah-5671-01-s06-02",
@@ -439,7 +437,8 @@
       "one_line_note_he": "יסוד הקדמת האגלי טל בעניין השמחה והתענוג בתורה כהוצאה מן הכח אל הפועל.",
       "blueprint_step_ids": [
         "p1-m1"
-      ]
+      ],
+      "source_version_url": "https://github.com/Sivan22/otzaria-library"
     }
   ],
   "theme_memberships": []

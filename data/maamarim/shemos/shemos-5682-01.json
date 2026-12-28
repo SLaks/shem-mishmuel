@@ -1,0 +1,684 @@
+{
+  "schema_version": "2.0.0",
+  "maamar_id": "shemos-5682-01",
+  "volume_id": "shemos",
+  "section_id": "shemos",
+  "sequence_in_year": 1,
+  "year": {
+    "hebrew": "תרפ\"ב",
+    "numeric": 5682,
+    "historical_era": "post_wwi_poland_otwock",
+    "era_label_he": "לאחר המלחמה – פולין ואוטבוצק (תרע\"ט–תרפ\"ו)"
+  },
+  "occasion": {
+    "tags": [
+      "parshas_shemos",
+      "shabbos_kodesh"
+    ],
+    "label_he": "שנת תרפ\"ב"
+  },
+  "title": {
+    "header_he": "העמדת השבטים על משמרתם בירידה למצרים",
+    "subtitle_he": "הקבלה בין שמות הכוכבים לתפקיד כל שבט בגלות",
+    "dibur_hamatchil_he": "במדרש ואלה שמות. שקולים הן ישראל כצבא השמים נאמר כאן"
+  },
+  "provenance": {
+    "sefaria_ref": "Shem MiShmuel, Shemot 13:1-3",
+    "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot.13.1-3",
+    "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+    "source_chapter_ref": "Shem MiShmuel, Shemot 13",
+    "maamar_index_in_chapter": 1,
+    "chapter_maamar_count": 3
+  },
+  "mavo": {
+    "summary_he": "המאמר מבאר את הקבלת ישראל לכוכבים במדרש ואת משמעות קריאת השמות, כהעמדת כל שבט על משמרת ופעולה מיוחדת להחזיק את ישראל בגלות עד הגאולה.",
+    "opening_anchor": {
+      "display_ref_he": "שמות רבה א׳:ג׳",
+      "sefaria_ref": "Shemot Rabbah 1:3",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_1.3",
+      "focus_quote_he": "כשירדו ישראל למצרים מנה מספרם כמה היו ולפי שהם משולים לכוכבים קרא שמות לכולם"
+    },
+    "kushyos": [
+      {
+        "kushya_id": "k1",
+        "label_he": "קושיא א׳",
+        "question_he": "מה עניין קריאת שמות לישראל בירידה למצרים בדומה לקריאת שמות הכוכבים שברקיע?",
+        "raised_in_seg": 2,
+        "resolved_in_segs": [
+          3
+        ]
+      }
+    ],
+    "core_yesod": {
+      "statement_he": "קריאת שם מאת הקב״ה אינה מניין בלבד אלא מינוי לתפקיד מיוחד ולמשמר רוחני המחזיק את הכלל בימי הגלות.",
+      "intellectual_roots": [
+        "מדרש רבה",
+        "תלמוד בבלי"
+      ]
+    },
+    "avodah_takeaway_he": "לראות בכל אדם ובכל שבט שליחות ייחודית שניתנה לו משמים כדי לחזק את כלל ישראל בשעות קושי."
+  },
+  "segments": [
+    {
+      "seg_index": 1,
+      "sefaria_segment_ref": "Shem MiShmuel, Shemot 13:1",
+      "discourse_role": "year_header",
+      "resolves_kushya_ids": [],
+      "source_raw": "שנת תרפ\"ב.",
+      "source_nikud": "שְׁנַת תרפ\"ב.",
+      "rashei_tevos": []
+    },
+    {
+      "seg_index": 2,
+      "sefaria_segment_ref": "Shem MiShmuel, Shemot 13:2",
+      "discourse_role": "opening_quote",
+      "resolves_kushya_ids": [],
+      "source_raw": "במדרש ואלה שמות. שקולים הן ישראל כצבא השמים נאמר כאן שמות ונאמר בכוכבים שמות וכו' לכולם שמות יקרא אף הקב\"ה כשירדו ישראל למצרים מנה מספרם כמה היו ולפי שהם משולים לכוכבים קרא שמות לכולם:",
+      "source_nikud": "בְּמִדְרַשׁ וְאֵלֶּה שְׁמוֹת. שְׁקוּלִים הֵן יִשְׂרָאֵל כִּצְבָא הַשָּׁמַיִם נֶאֱמַר כָּאן שְׁמוֹת וְנֶאֱמַר בַּכּוֹכָבִים שֵׁמוֹת וכו' לְכוּלָּם שֵׁמוֹת יִקְרָא אַף הקב\"ה כְּשֶׁיָּרְדוּ יִשְׂרָאֵל לְמִצְרַיִם מָנָה מִסְפָּרָם כַּמָּה הָיוּ וּלְפִי שֶׁהֵם מְשׁוּלִים לַכּוֹכָבִים קָרָא שֵׁמוֹת לְכוּלָּם:",
+      "rashei_tevos": [
+        {
+          "char_start": 77,
+          "char_end": 81,
+          "abbr": "וכו'",
+          "expanded_he": "וכולי"
+        },
+        {
+          "char_start": 101,
+          "char_end": 106,
+          "abbr": "הקב\"ה",
+          "expanded_he": "הקדוש ברוך הוא"
+        }
+      ],
+      "step_he": "הבאת המדרש המשווה מניין שמות ישראל לקריאת שמות הכוכבים",
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 6,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 32,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 64,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 97,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      },
+      "blueprint_moves": [
+        {
+          "step_id": "p2-m1",
+          "seg_index": 2,
+          "move_index": 1,
+          "sub_label_he": "ב",
+          "stage": "kushya",
+          "summary_he": "הבאת המדרש המשווה מניין שמות ישראל לקריאת שמות הכוכבים",
+          "boundary_hash": "3a4c8cf7d56e",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "במד"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              34
+            ],
+            "checksum_3cons": "במד"
+          },
+          "role_marginals": {
+            "opening": 0.2957,
+            "kushya": 0.3048,
+            "mashal": 0.0983,
+            "yesod": 0.1282,
+            "tirutz": 0.0997,
+            "avodah": 0.0733
+          },
+          "linked_citation_ids": [
+            "cit-iv-shemos-5682-01-s02-01",
+            "cit-shemos-5682-01-01"
+          ]
+        }
+      ]
+    },
+    {
+      "seg_index": 3,
+      "sefaria_segment_ref": "Shem MiShmuel, Shemot 13:3",
+      "discourse_role": "yesod",
+      "resolves_kushya_ids": [
+        "k1"
+      ],
+      "source_raw": "ונראה עפ\"י דברי הש\"ס ריש פסחים קריא רחמנא לנהורא ופקדי' אמצוותא דיממא כך הוא ענין קריאת שמות הכוכבים להעמידם על משמרתם, שכל אחד מהם יש לו פעולה מיוחדת, וכך הי' ענין שמות השבטים כדלקמן שהם תקרת העולם, וכשירדו למצרים נמסר לכל אחד מהם משמר ופעולה מיוחדת להחזיק את יד ישראל בגלות עד שיהי' ראויים לגאולה כדלקמן על שם גאולת ישראל נזכרו כאן:",
+      "source_nikud": "וְנִרְאֶה עפ\"י דִּבְרֵי הש\"ס רֵישׁ פְּסָחִים קָרְיָא רַחֲמָנָא לִנְהוֹרָא וּפַקְּדֵי' אַמִּצְוְותָא דִימָמָא כָּךְ הוּא עִנְיַן קְרִיאַת שְׁמוֹת הַכּוֹכָבִים לְהַעֲמִידָם עַל מִשְׁמַרְתָּם, שֶׁכׇּל אֶחָד מֵהֶם יֵשׁ לוֹ פְּעוּלָּה מְיוּחֶדֶת, וְכָךְ הָיָ' עִנְיַן שְׁמוֹת הַשְּׁבָטִים כְּדִלְקַמָּן שֶׁהֵם תִּקְרַת הָעוֹלָם, וּכְשֶׁיָּרְדוּ לְמִצְרַיִם נִמְסַר לְכׇל אֶחָד מֵהֶם מִשְׁמָר וּפְעוּלָּה מְיוּחֶדֶת לְהַחְזִיק אֶת יַד יִשְׂרָאֵל בַּגָּלוּת עַד שֶׁיִּהְיֶ' רְאוּיִים לַגְּאוּלָּה כְּדִלְקַמָּן עַל שֵׁם גְּאוּלַּת יִשְׂרָאֵל נִזְכְּרוּ כָּאן:",
+      "rashei_tevos": [
+        {
+          "char_start": 6,
+          "char_end": 10,
+          "abbr": "עפ\"י",
+          "expanded_he": "על פי"
+        },
+        {
+          "char_start": 16,
+          "char_end": 20,
+          "abbr": "הש\"ס",
+          "expanded_he": "הששה סדרים (התלמוד)"
+        }
+      ],
+      "step_he": "קריאת השם כמינוי לכל שבט למשמר ופעולה בגלות",
+      "glosses_he": [
+        {
+          "char_start": 31,
+          "char_end": 48,
+          "phrase_he": "קריא רחמנא לנהורא",
+          "gloss_he": "דברי הגמרא שמשמעם קרא הקב״ה לאור והטיל עליו תפקידו"
+        },
+        {
+          "char_start": 56,
+          "char_end": 69,
+          "phrase_he": "אמצוותא דיממא",
+          "gloss_he": "לשון ארמי שמשמעו פיקוד ושליחות היום על משמרתו"
+        }
+      ],
+      "blueprint_moves": [
+        {
+          "step_id": "p3-m1",
+          "seg_index": 3,
+          "move_index": 1,
+          "sub_label_he": "ג",
+          "stage": "tirutz",
+          "summary_he": "קריאת השם כמינוי לכל שבט למשמר ופעולה בגלות",
+          "boundary_hash": "8f86b6282c60",
+          "phrase_span": {
+            "word_range": [
+              0,
+              18
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "extent_span": {
+            "word_range": [
+              0,
+              62
+            ],
+            "checksum_3cons": "ונר"
+          },
+          "role_marginals": {
+            "opening": 0.0165,
+            "kushya": 0.1036,
+            "mashal": 0.0603,
+            "yesod": 0.2107,
+            "tirutz": 0.5087,
+            "avodah": 0.1001
+          },
+          "resolves_step_id": "p2-m1",
+          "linked_parallel_ids": [
+            "par-pp-shemos-5682-01-s03-besht-ur-source-karvah"
+          ]
+        }
+      ],
+      "editorial": {
+        "punct_edits": [
+          {
+            "raw_pos": 31,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 69,
+            "replace_len": 0,
+            "text": "“"
+          }
+        ]
+      }
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "cit-mem-shemos-5682-01-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 6,
+        "char_end": 32,
+        "exact_text": "ואלה שמות. שקולים הן ישראל"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "שמות א׳:א׳",
+      "sefaria_ref": "Exodus 1:1",
+      "sefaria_url": "https://www.sefaria.org/Exodus_1.1",
+      "canonical_excerpt_he": "וְאֵ֗לֶּה שְׁמוֹת֙ בְּנֵ֣י יִשְׂרָאֵ֔ל הַבָּאִ֖ים מִצְרָ֑יְמָה אֵ֣ת יַעֲקֹ֔ב אִ֥ישׁ וּבֵית֖וֹ בָּֽאוּ׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-shemos-5682-01-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6339,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.6042,
+            "relevance": 0.3734,
+            "topic_alignment": 0.7113,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "cited_via": [
+        {
+          "citation_id": "cit-shemos-5682-01-01",
+          "sefaria_ref": "Shemot Rabbah 1:3",
+          "display_he": "שמות רבה א׳:ג׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-iv-shemos-5682-01-s02-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 64,
+        "char_end": 97,
+        "exact_text": "בכוכבים שמות וכו' לכולם שמות יקרא"
+      },
+      "category": "tanach",
+      "citation_mode": "direct_quote",
+      "usage_role": "kushya_target",
+      "display_ref_he": "תהלים קמ״ז:ד׳",
+      "sefaria_ref": "Psalms 147:4",
+      "sefaria_url": "https://www.sefaria.org/Psalms_147.4",
+      "canonical_excerpt_he": "מוֹנֶ֣ה מִ֭סְפָּר לַכּוֹכָבִ֑ים לְ֝כֻלָּ֗ם שֵׁמ֥וֹת יִקְרָֽא׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-iv-shemos-5682-01-s02-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.894,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.825,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 0.88,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "apparatus_tier": "makor",
+      "cited_via": [
+        {
+          "citation_id": "cit-shemos-5682-01-01",
+          "sefaria_ref": "Shemot Rabbah 1:3",
+          "display_he": "שמות רבה א׳:ג׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
+    },
+    {
+      "citation_id": "cit-shemos-5682-01-01",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 6,
+        "char_end": 183,
+        "exact_text": "ואלה שמות. שקולים הן ישראל כצבא השמים נאמר כאן שמות ונאמר בכוכבים שמות וכו' לכולם שמות יקרא אף הקב\"ה כשירדו ישראל למצרים מנה מספרם כמה היו ולפי שהם משולים לכוכבים קרא שמות לכולם"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "שמות רבה א׳:ג׳",
+      "sefaria_ref": "Shemot Rabbah 1:3",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_1.3",
+      "canonical_excerpt_he": "וְאֵלֶּה שְׁמוֹת בְּנֵי יִשְׂרָאֵל הַבָּאִים מִצְרַיְמָה יַעֲקֹב וּבָנָיו אִישׁ וּבֵיתוֹ בָּאוּ, שְׁקוּלִים הֵם יִשְׂרָאֵל כִּצְבָא הַשָּׁמַיִם, נֶאֱמַר כָּאן שְׁמוֹת, וְנֶאֱמַר בַּכּוֹכָבִים שֵׁמוֹת, שֶׁנֶּאֱמַר (תהלים קמז, ד): מוֹנֶה מִסְפָּר לַכּוֹכָבִים לְכֻלָּם שֵׁמוֹת יִקְרָא. אַף הַקָּדוֹשׁ בָּרוּךְ הוּא כְּשֶׁיָּרְדוּ יִשְׂרָאֵל לְמִצְרַיִם מָנָה",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 1.0,
+        "audit_id": "aud-cit-shemos-5682-01-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9543,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 1.0,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "apparatus_tier": "makor",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "chain_children": [
+        {
+          "citation_id": "cit-mem-shemos-5682-01-s02-01",
+          "sefaria_ref": "Exodus 1:1",
+          "display_he": "שמות א׳:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-iv-shemos-5682-01-s02-01",
+          "sefaria_ref": "Psalms 147:4",
+          "display_he": "תהלים קמ״ז:ד׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "quote_spans": [
+        [
+          0,
+          16
+        ],
+        [
+          97,
+          356
+        ]
+      ]
+    },
+    {
+      "citation_id": "cit-cue-shemos-5682-01-s03-194",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 31,
+        "char_end": 69,
+        "exact_text": "קריא רחמנא לנהורא ופקדי' אמצוותא דיממא"
+      },
+      "category": "bavli",
+      "citation_mode": "direct_quote",
+      "usage_role": "proof_text",
+      "display_ref_he": "פסחים ב׳ ע״א",
+      "sefaria_ref": "Pesachim 2a:6",
+      "sefaria_url": "https://www.sefaria.org/Pesachim_2a.6",
+      "canonical_excerpt_he": "אֶלָּא, הָכִי קָאָמַר: קַרְיֵיהּ רַחֲמָנָא לִנְהוֹרָא וּפַקְּדֵיהּ אַמִּצְוְתָא דִימָמָא, וְקַרְיֵיהּ רַחֲמָנָא לַחֲשׁוֹכָא וּפַקְּדֵיהּ אַמִּצְוְתָא דְלֵילָה.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.9,
+        "audit_id": "aud-cit-cue-shemos-5682-01-s03-194",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6714,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.5733,
+            "relevance": 0.71,
+            "topic_alignment": 0.6872,
+            "surrounding_context": 0.45,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
+        }
+      },
+      "quote_spans": [
+        [
+          23,
+          88
+        ]
+      ],
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "http://sefaria.org"
+    },
+    {
+      "citation_id": "cit-mem-shemos-5682-01-s03-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 312,
+        "char_end": 333,
+        "exact_text": "גאולת ישראל נזכרו כאן"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "opening_catalyst",
+      "display_ref_he": "שמות רבה א׳:ה׳",
+      "sefaria_ref": "Shemot Rabbah 1:5",
+      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_1.5",
+      "canonical_excerpt_he": "וְאֵלֶּה שְׁמוֹת בְּנֵי יִשְׂרָאֵל, עַל שֵׁם גְּאֻלַּת יִשְׂרָאֵל נִזְכְּרוּ כָּאן, רְאוּבֵן, שֶׁנֶּאֱמַר (שמות ג, ז): רָאֹה רָאִיתִי אֶת עָנִי עַמִּי. שִׁמְעוֹן, עַל שֵׁם (שמות ב, כד): וַיִּשְׁמַע אֱלֹהִים אֶת נַאֲקָתָם. לֵוִי, עַל שֵׁם שֶׁנִּתְחַבֵּר הַקָּדוֹשׁ בָּרוּךְ הוּא לְצָרָתָם (שמות ג, ב): מִתּוֹךְ הַסְּנֶה, לְקַיֵּם מַה שֶּׁנֶּאֱמַר (תהלים צא, טו): עִמּוֹ אָנֹכִי בְצָרָה. יְהוּדָה, עַל שֵׁם שֶׁהוֹדוּ לְהַקָּדוֹשׁ בָּרוּךְ הוּא....",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-shemos-5682-01-s03-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "quote_spans": [
+        [
+          45,
+          82
+        ]
+      ]
+    }
+  ],
+  "parallels": [
+    {
+      "parallel_id": "par-pp-shemos-5682-01-s03-besht-ur-source-karvah",
+      "tier": "iyun",
+      "seg_index": 3,
+      "dibur_hamatchil_he": "ונראה עפ\"י דברי הש\"ס ריש",
+      "target_work": {
+        "sefer_he": "תולדות יעקב יוסף",
+        "author_he": "רבי יעקב יוסף מפולנאה (בשם הבעש״ט)",
+        "intellectual_stream": "classic_chassidus",
+        "stream_label_he": "חסידות קלאסית",
+        "reliability": "primary",
+        "court_id": "besht_maggid"
+      },
+      "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
+      "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+      "sefaria_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
+      "source_provider": "sefaria",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "target_excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית צריך לגאול את נפשו בפרטות.",
+      "relationship_type": "lineage_root",
+      "rhetorical_stance": "oral_ur_source",
+      "stratum": "beshtian_chabad_general",
+      "scope": "segment",
+      "footnote_he": "שורש תורת הבעש״ט המצוטט במקביל בתולדות יעקב יוסף ('כמו ששמעתי') ובדגל מחנה אפרים ('מקובל מאדוני אבי זקני'): הגאולה הפרטית של הנפש משעבוד היצר קודמת ומכינה את הגאולה הכללית.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-pp-shemos-5682-01-s03-besht-ur-source-karvah",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 2,
+          "total": 8
+        },
+        "blind_target_thesis_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
+      },
+      "guiding_question_he": "כיצד מתלכדים התולדות יעקב יוסף ודגל מחנה אפרים בשחזור תורת הבעש״ט על גאולת הנפש הפרטית?",
+      "one_line_note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+      "also_in_anthology": [
+        "דגל מחנה אפרים פרשת ויחי",
+        "בעל שם טוב על התורה ויחי"
+      ],
+      "blueprint_step_ids": [
+        "p3-m1"
+      ],
+      "source_version_title": "Eichen edition. Jerusalem, 2011",
+      "source_version_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4"
+    },
+    {
+      "parallel_id": "par-shemos-5682-01-02",
+      "tier": "iyun",
+      "seg_index": 3,
+      "dibur_hamatchil_he": "וכשירדו למצרים",
+      "target_work": {
+        "sefer_he": "שפת אמת",
+        "author_he": "רבי יהודה אריה ליב אלתר מגור",
+        "intellectual_stream": "kotzk_gur_peshischa",
+        "stream_label_he": "בית קוצק, פשיסחא וגור",
+        "court_id": "gur",
+        "reliability": "primary"
+      },
+      "display_ref_he": "שפת אמת, שמות, שמות תרמ\"ו",
+      "sefaria_ref": "Sefat Emet, Exodus, Shemot 16:2",
+      "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Exodus%2C_Shemot_16.2",
+      "source_provider": "sefaria",
+      "source_license": "Public Domain",
+      "target_excerpt_he": "במד' הובא ברש\"י שנמנו להודיע חיבתן שנמשלו לכוכבים דכ' מונה מספר לכוכבים כו'. ועי' בדברי מו\"ז ז\"ל בזה. והנה כ' אם תוכל לספור אותם משמע שאין לכוכבים מספר. רק בירידתן להאיר לארץ. הקב\"ה נותן להם מספר. כדכ' מונה מספר. וכמו כן שורש השבטים למעלה מן הטבע. רק בהיותם נכנסים למצרים הקב\"ה נותן להם אלה השמות. כמ\"ש מו\"ז ז\"ל לדייק דכ' הבאים ולא אשר באו. להודיע כי בכל עת שבנ\"י יורדים לגלות. הולכים עמהם שמות אלו. וזכות השבטים וע' נפש מסייעים לבנ\"י בגלות. וכ' הנה זה עומד אחר כתלנו כו'. שהגלות הוא מחיצה המפסקת. ואמרו חז\"ל אפי' מחיצה של ברזל אין מפסקת בין ישראל לאביהם שבשמים. זה הוא הי\"ב שבטים שיש לכל אחד הארה מיוחדת עבור בנ\"י. משגיח מן החלונות כדאיתא שיש י\"ב חלונות ברקיע. ולכן צריך להיות בבהכנ\"ס י\"ב חלונות. מציץ מן החרכים יתכן לפרש על הארת ע' נפש שהם הארות פחותים מהי\"ב כהפרש שבין חלונות לחרכים:",
+      "relationship_type": "parallel_synthesis",
+      "footnote_he": "בשפת אמת שמות תרמ״ו מבואר כי שורש השבטים למעלה מן הטבע ורק בירידתם למצרים נקראו בשמות ומספר, כדי להאיר ולסייע לישראל בכל גלות כחלונות מיוחדים.",
+      "verification": {
+        "status": "verified",
+        "audit_id": "aud-par-shemos-5682-01-02",
+        "blind_scores": {
+          "shared_anchor": 2,
+          "conceptual_depth": 4,
+          "pedagogical_value": 3,
+          "total": 9
+        },
+        "blind_target_thesis_he": "שפת אמת מסביר שירידת השבטים נמנית בשמות כדי שלכל שבט תהא הארה מיוחדת בכל גלות."
+      },
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Exodus,_Shemot_16.2",
+      "shared_anchors": [
+        "Psalms 147:4"
+      ],
+      "scope": "segment",
+      "rhetorical_stance": "complementary_elaboration",
+      "stratum": "polish_pshischa_kotzk_sochatchov",
+      "guiding_question_he": "כיצד משווה שפת אמת שמות תרמ״ו בין נתינת מספר לכוכבים בירידתם להאיר לבין קריאת שמות השבטים בירידתם למצרים?"
+    }
+  ],
+  "theme_memberships": [],
+  "composite_threads": [
+    {
+      "thread_id": "thr-shemos-5682-01-s03",
+      "seg_index": 3,
+      "blueprint_step_id": "p3-m1",
+      "dibur_hamatchil_he": "ונראה עפ\"י דברי הש\"ס ריש",
+      "title_he": "קריאת השם כמינוי לכל שבט למשמר ופעולה בגלות",
+      "synthesis_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט: שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל. · שפת אמת, שמות, שמות תרמ\"ו: בשפת אמת שמות תרמ״ו מבואר כי שורש השבטים למעלה מן הטבע ורק בירידתם למצרים נקראו בשמות ומספר",
+      "steps": [
+        {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "oral_ur_source",
+          "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
+          "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
+          "source_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
+          "excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית",
+          "note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "שפת אמת, שמות, שמות תרמ\"ו",
+          "sefaria_ref": "Sefat Emet, Exodus, Shemot 16:2",
+          "source_url": "https://www.sefaria.org/Sefat_Emet%2C_Exodus%2C_Shemot_16.2",
+          "excerpt_he": "במד' הובא ברש\"י שנמנו להודיע חיבתן שנמשלו לכוכבים דכ' מונה מספר לכוכבים כו'. ועי' בדברי מו\"ז ז\"ל בזה. והנה כ' אם תוכל לספור אותם משמע שאין לכוכבים מספר. רק",
+          "note_he": "בשפת אמת שמות תרמ״ו מבואר כי שורש השבטים למעלה מן הטבע ורק בירידתם למצרים נקראו בשמות ומספר, כדי להאיר ולסייע לישראל בכל גלות כחלונות מיוחדים."
+        }
+      ]
+    }
+  ]
+}

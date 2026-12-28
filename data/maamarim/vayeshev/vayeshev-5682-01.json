@@ -404,7 +404,7 @@
         "audit_id": "aud-cit-vayeshev-5682-01-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9313,
+          "composite_score": 0.9311,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -422,10 +422,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_32.12",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_32.12",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           78,
@@ -462,12 +462,12 @@
         "audit_id": "aud-cit-vayeshev-5682-01-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -475,15 +475,17 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Esther_3.13",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Esther_3.13",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "extra_anchors": [
         {
           "char_start": 456,
@@ -503,7 +505,7 @@
           107
         ]
       ],
-      "angle_id": "ang-eefb25d9",
+      "angle_id": "ang-316045e3",
       "angle_label_he": "הקבלת ארבעת יסורי יעקב אבינו לארבע המלכיות והגלויות",
       "apparatus_tier": "makor"
     },
@@ -535,12 +537,12 @@
         "audit_id": "aud-cit-mem-vayeshev-5682-01-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -548,14 +550,16 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shabbat_21b.10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shabbat_21b.10",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
+      "source_version_url": "https://www.sefaria.org",
       "quote_spans": [
         [
           279,
@@ -563,7 +567,7 @@
         ]
       ],
       "angle_id": "ang-2c929e02",
-      "angle_label_he": "התחדשות חכמת ישראל כנגד טבע יון וביאור ברה כחמה",
+      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
       "apparatus_tier": "remez"
     },
     {
@@ -592,12 +596,12 @@
         "audit_id": "aud-cit-vayeshev-5682-01-s02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -605,23 +609,25 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_33.18",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_33.18",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           0,
           26
         ]
       ],
-      "angle_id": "ang-9883ada6",
-      "angle_label_he": "התמיהה בשתיית השבטים ושאלת שמירת השבת ביעקב בחוץ לארץ",
+      "angle_id": "ang-c6284bb4",
+      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו",
       "apparatus_tier": "makor"
     },
     {
@@ -642,8 +648,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט מהזיכרון שהחליף את תיבת ויצב בלשון השגורה ויבן",
-        "girsa_variant_kind": "alternative_girsa"
+        "girsa_variant_note_he": "ציטוט מהזיכרון שהחליף את תיבת ויצב בלשון השגורה ויבן"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -652,12 +657,12 @@
         "audit_id": "aud-cit-vayeshev-5682-01-s02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7514,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.6472,
+          "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.6854,
+            "relevance": 0.4008,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -665,18 +670,18 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_33.20",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_33.20",
-      "apparatus_tier": "makor",
-      "angle_id": "ang-d9d919b2",
-      "angle_label_he": "הקבלת קורות יעקב מצרות לבן ועד קיבוץ שבטיו לסדר ארבע"
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5682-01-s02-09",
@@ -705,7 +710,7 @@
         "audit_id": "aud-cit-vayeshev-5682-01-s02-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9374,
+          "composite_score": 0.9373,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -723,10 +728,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_37.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_37.1",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "angle_id": "ang-bf104e81",
       "angle_label_he": "תמיהת הגמרא והמדרש מדוע נענש יעקב על שביקש שלווה",
       "apparatus_tier": "remez"
@@ -758,7 +763,7 @@
         "audit_id": "aud-cit-vayeshev-5682-01-s02-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9034,
+          "composite_score": 0.9033,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -776,17 +781,19 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_84.3",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.3",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "quote_spans": [
         [
           47,
           86
         ]
       ],
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "angle_id": "ang-af5fce4e",
+      "angle_label_he": "היטהרות יעקב בצרת דינה כנגד יוון וזכייתו במדרגת לי ראש"
     }
   ],
   "parallels": [
@@ -807,7 +814,7 @@
       "sefaria_ref": "Shem MiShmuel, Vayishlach 1:7-8",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayishlach_1.7-8",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "...נראה שיעקב בחיר שבאבות עשה דרך ושביל לארבע הגליות, ובית לבן הוא כנגד גלות בבל כמ\"ש חז\"ל על גלות בבל היכן אני משגרן לבית אמן פסחים (פ\"ז:) ועשו הוא כנגד גלות מדי להרוג ולאבד, וחשש על עשו פן יבא והכני אם על בנים וצרת דינה כנגד גלות יון להבעל לטפסר תחילה, וצרת יוסף היא כנגד גלות אדום ואין עשו נופל אלא ביד בני' של רחל, והבן, והארבע תפלות של שבת הם תיקון כנגד הגליות, דהשלש תפלות הם כנגד שלשת האבות שהם היו כנגד השלשה גליות כמבואר במהר\"ל ז\"ל, ומוסף הוא כנגד יוסף וזהו תיקון על גלות הארוך הזה:",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמרנו מפנה המחבר בביטוי שכבר הגדנו אל דבריו בפרשת וישלח תרע\"א, שם הונח היסוד שיעקב בחיר האבות סלל דרך לכל ארבע הגלויות, כך שבית לבן הקביל לגלות בבל, עשו לגלות מדי וצרת דינה לגלות יוון. במאמרנו משכלל השם משמואל את אותו מערך לכלל תבנית היסטורית רציפה הכוללת את סמיכות בבל ופרס ומדי כסמיכות לבן ועשו, את כפילות איום עשו באחווה ובחרב כמשתה אחשוורוש וגזירת המן, את קטיעת מנוחת בית שני בגלות יוון כהפסקת ויבא יעקב שלם במעשה דינה, ואת גלות אדום הבאה בשל שנאת חינם במכירת יוסף עד קיבוץ הגלויות.",
@@ -822,8 +829,8 @@
         },
         "blind_target_thesis_he": "ביאור המעבר לשם ישראל בענווה ולאחר מכן הקבלה של צרות יעקב לארבע גלויות בית לבן לבבל עשו למדי ומעשה דינה ליוון."
       },
-      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayishlach_1.7-8",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayishlach_1.7-8",
       "guiding_question_he": "כיצד מתרחב יסודו של המאמר בפרשת וישלח על צרות יעקב כשביל לארבע הגלויות אל פרטות ההפוגות והכפילויות שבמאמרנו?",
       "scope": "segment",
@@ -851,7 +858,7 @@
       "sefaria_ref": "Shem MiShmuel, Vayeshev 10:20-27",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayeshev_10.20-27",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "...הבתרים וצירוף בשעבוד ארבע מלכיות, כן נצרך ליוסף בעצמו ד' מיני צרות מקביל לד' גזירות, וכמו יעקב שסבל כל ד' גזירות של בין הבתרים בעצמו כמו שהגדנו במאמר הקדום כי יעקב כלול הוה, כמו כן הי' יוסף, וכל מה שאירע ליעקב אירע ליוסף, והי' הד' צרות למירוק וצירוף, והענין של וינס ויצא החוצה שהוא שמירת הברית מקורא דכל שייפי גופא לנסיון למדתו זה: וי\"ל שארבע צרות אלו מקבילים לארבע מלכיות ונרמזים בתיבת פסים, אות פ' רומז למלכות בבל, ובמדרש ביד מי מלכות בבל נופלת ביד דניאל, והיינו פס ידא די כתבא על הכותל מנא מנא תקל ופרסין, ופתר להם דניאל פרס פריסת...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "כאן משתקף סדר ארבע הגלויות בקורותיו הכוללות של יעקב אבינו, מצרות לבן ועשו ועד מנוחת ויבא יעקב שלם ושנאת האחים בווישב. במאמר שם משמואל וישב תרע\"ח ממשיך המחבר את אותו עיקרון מן האב אל בנו ואומר כי כשם שיעקב היה כלול וסבל בעצמו כנגד ארבע המלכויות, כך כל מה שאירע ליעקב אירע ליוסף ונדרשו לו ארבע צרות פרטיות למירוק ולצירוף כנגד ארבע הגזירות, והן רמוזות בתיבת פסים.",
@@ -867,8 +874,8 @@
         "blind_target_thesis_he": "מרחיב את יסוד קבלת ארבע גזירות בין הבתרים מיעקב הכולל אל יוסף בארבע צרותיו ובתיבת פסים"
       },
       "target_maamar_id": "vayeshev-5678-02",
-      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_10.20-27",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_10.20-27",
       "guiding_question_he": "כיצד נמשך יסוד הקבלת קורות יעקב לארבע המלכויות מכלילותו של יעקב אבינו אל פרטי נסיונותיו האישיים של יוסף במאמר וישב תרע\"ח?",
       "scope": "maamar",

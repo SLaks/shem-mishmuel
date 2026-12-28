@@ -141,12 +141,12 @@
       "editorial": {
         "punct_edits": [
           {
-            "raw_pos": 0,
+            "raw_pos": 437,
             "replace_len": 0,
             "text": "”"
           },
           {
-            "raw_pos": 17,
+            "raw_pos": 475,
             "replace_len": 0,
             "text": "“"
           }
@@ -250,7 +250,7 @@
         "exact_text": "ואלקים פקוד יפקוד"
       },
       "category": "tanach",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "opening_catalyst",
       "display_ref_he": "בראשית נ׳:כ״ד",
       "sefaria_ref": "Genesis 50:24",
@@ -263,18 +263,18 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.94,
         "audit_id": "aud-cit-iv-vayechi-5671-05-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -282,21 +282,23 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_50.24",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_50.24",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           45,
           73
         ]
       ],
-      "angle_id": "ang-93d0186d",
+      "angle_id": "ang-36700d84",
       "angle_label_he": "ביאור לשון הגאולה הכפולה והקבלתה לפרנסת ישראל ממקור רוחני",
       "apparatus_tier": "makor"
     },
@@ -328,13 +330,13 @@
         "audit_id": "aud-cit-cue-vayechi-5671-05-s01-015",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7796,
+          "composite_score": 0.7826,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5979,
             "relevance": 0.9,
-            "topic_alignment": 0.7064,
+            "topic_alignment": 0.7566,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -359,10 +361,10 @@
           ]
         }
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Pirkei_DeRabbi_Eliezer_48.17",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pirkei_DeRabbi_Eliezer_48.17",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Pirke DeRabbi Eliezer, Sefaria Vocalized Edition",
+      "source_version_url": "http://sefaria.org.il",
       "apparatus_tier": "remez"
     },
     {
@@ -423,13 +425,13 @@
         "char_end": 475,
         "exact_text": "ולקחתי אתכם לי לעם הרי שזה הוא מהגאולה"
       },
-      "category": "rishonim",
+      "category": "tanach",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "צרור המור על התורה, דברים ל׳:א׳:א׳",
-      "sefaria_ref": "Tzror HaMor on Torah, Deuteronomy 30:1:1",
-      "sefaria_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah%2C_Deuteronomy_30.1.1",
-      "canonical_excerpt_he": "...רמז על גלות נבוכדנצר שהגלם לבבל ולשאר ארצות ואלו היו קלים להתקבץ. אבל בגלות אחרון שהם נפוצים בקצה השמים היאך יתקבצו. לזה חזר לומר אם יהיה נדחך. כלומר אע\"פ שיהיה נדחך בקצה השמים. משם יקבצך ה' אלהיך ומשם יקחך. כמו שעשה במצרים דכתיב ולקחתי אתכם לי לעם. וכמו שכתב שם ארבעה לשונות של גאולה דכתיב והוצאתי אתכם והצלתי אתכם ולקחתי אתכם והבאתי אתכם. כן כתב בכאן ארבעה לשונות של גאולה. משם יקבצך ה' אלהיך כנגד והוצאתי אתכם. ומשם יקחך כנגד ולקחתי אתכם. והביאך ה' אלהיך כנגד והבאתי אתכם. והטיבך והרבך מאבותיך כנגד וגאלתי אתכם. ועל זה אמר כימי צאתך מארץ מצרים אראנו נפלאות:",
+      "display_ref_he": "שמות ו׳:ז׳",
+      "sefaria_ref": "Exodus 6:7",
+      "sefaria_url": "https://www.sefaria.org/Exodus_6.7",
+      "canonical_excerpt_he": "וְלָקַחְתִּ֨י אֶתְכֶ֥ם לִי֙ לְעָ֔ם וְהָיִ֥יתִי לָכֶ֖ם לֵֽאלֹהִ֑ים וִֽידַעְתֶּ֗ם כִּ֣י אֲנִ֤י יְהֹוָה֙ אֱלֹ֣הֵיכֶ֔ם הַמּוֹצִ֣יא אֶתְכֶ֔ם מִתַּ֖חַת סִבְל֥וֹת מִצְרָֽיִם׃",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -443,13 +445,13 @@
         "audit_id": "aud-cit-mem-vayechi-5671-05-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.851,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "composite_score": 0.75,
+          "weakest_dimension": "relevance",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.7517,
-            "relevance": 0.8552,
-            "topic_alignment": 0.8263,
+            "lexical_fidelity": 0.6433,
+            "relevance": 0.5924,
+            "topic_alignment": 0.7418,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -457,20 +459,23 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "none"
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah,_Deuteronomy_30.1.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah,_Deuteronomy_30.1.1",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "apparatus_tier": "makor",
+      "source_url": "https://www.sefaria.org/Exodus_6.7",
       "quote_spans": [
         [
-          233,
-          251
+          0,
+          34
         ]
       ],
-      "apparatus_tier": "makor"
+      "angle_id": "ang-ca86f903",
+      "angle_label_he": "ביאור אות הדם כמעלת איכות והתלהבות המעשים"
     },
     {
       "citation_id": "cit-mem-vayechi-5671-05-s01-02",
@@ -500,7 +505,7 @@
         "audit_id": "aud-cit-mem-vayechi-5671-05-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -517,17 +522,19 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_97.3",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_97.3",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "apparatus_tier": "makor",
       "quote_spans": [
         [
           66,
           172
         ]
-      ]
+      ],
+      "angle_id": "ang-eac87195",
+      "angle_label_he": "ביאור לשון הגאולה הכפולה והקבלתה לפרנסת ישראל ממקור רוחני"
     }
   ],
   "parallels": [
@@ -548,7 +555,7 @@
       "sefaria_ref": "Sefat Emet, Genesis, Vayechi 12:4",
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayechi_12.4",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "במדרש על פסוק הרועה אותי הגואל אותי הקיש פרנסה לגאולה מה פרנסה בכל יום כן גאולה. ומה גאולה פלאים כן פרנסה פלאים. כנראה שזה יסוד הגאולה לידע כי יש התחדשות בכל יום גם תוך הטבע כמ\"ש מחדש בכל יום מ\"ב וגם הפרנסה שאדם טורח ומוציא הכל פלאים. רק שיש נפלאות מגולים ויש נסתרים תוך הטבע. והמשכיל יתבונן כמו שבכל יום מחדש הקב\"ה הטבע. כן מתגלין בכל יום גאולות בלבות בנ\"י עובדי השי\"ת. וכשיש הארת זאת ההתחדשות אין גלות בעולם. ועל ענין זה יסדו חז\"ל ב' ברכות בכל יום קודם ק\"ש ערב ובוקר. על בריאת אור וחושך שהוא התחדשות בבחי' הטבע בחי' עשרה מאמרות. ועל תורה ומצות שהוא התחדשות הפנימיות בחי' גאולה שבכל יום כנ\"ל בחי' עשרת הדברות. וזה הדרך המיוחד רק לבנ\"י. ואחר ב' אלו ההתחדשות באין לאחדות של ק\"ש. וזה הרמז יברך את הנערים. מלשון התעוררות ב' אלו ההתחדשות שיש בכל יום. ואפרים הפנימיות....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "שפת אמת ויחי תרמ״ב מבאר על פי המדרש שהקיש פרנסה לגאולה, כי בשתיהן מתגלה התחדשות פלאית תוך הטבע ובלבבות ישראל.",
@@ -563,8 +570,8 @@
         },
         "blind_target_thesis_he": "מבאר אותו מדרש על התחדשות יומיומית בטבע ובלבות ישראל המקבילה לשתי הברכות שלפני קריאת שמע."
       },
-      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayechi_12.4",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayechi_12.4",
       "guiding_question_he": "כיצד מקשר שפת אמת ויחי תרמ״ב בין התחדשות הפרנסה שבכל יום לבין עניין הגאולה?",
       "scope": "segment",
@@ -635,7 +642,7 @@
       "sefaria_ref": "Tzofnat Paneach, Pekudei 1:6",
       "sefaria_url": "https://www.sefaria.org/Tzofnat_Paneach%2C_Pekudei_1.6",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "CC-BY-NC",
       "target_excerpt_he": "...והקשו המפרשים למה כפל הפקידה יהי' סימן אל גואל האמתי וכו'. ועוד, למה לשון פקידה דוקא, ולא זכירה או גאולה. ונראה לי, דכתב הרמב\"ם (מו\"נ ח\"א פע\"ד דרך ז) בשכליים אין שייך לשון ריבוי ומספר כי אם מצד עילה ועלול וכו', יעו\"ש. ובארתי בזה מאמר הש\"ס דבבא מציעא (פו:) מאן נינהו ג' אנשים נצבים עליו (בראשית יח, ב) מיכאל גבריאל רפאל וכו'. דקשה לאיזה ענין שאלו מאן נינהו ג' אנשים וכו', וגם להבין תירוצו. והעולה משם כי בסוג אחד אין שייך מספר בדבר רוחני כי אם מצד עילה ועלול, מה שאין כן בב' סוגים נגדיים אתי שפיר תואר מספר, שזה מקו החסד וזה מקו הגבורה וכו'. וזהו ששאל הש\"ס מאן נינהו ג' אנשים, דהא היו שכליים, ואין שייך בהם מספר תואר שלשה אנשים. ומשני שפיר דהיו מיכאל גבריאל רפאל, שהם מן ג' קוים שלשה סוגים וכו', יעו\"ש.",
       "relationship_type": "dialectical_contrast",
       "footnote_he": "הצפנת פענח עומד על שאלת כפל הפקידה כסימן הגואל, ומבאר שברוחניים שייך מספר רק מצד עילה ועלול או שני קווים נגדיים.",
@@ -650,8 +657,8 @@
         },
         "blind_target_thesis_he": "מיישב מדוע כפל פקידה הוא סימן לגואל האמיתי על פי הרמב\"ם שריבוי ברוחניים תלוי בהופכיות או עילה."
       },
-      "source_license_url": "https://www.sefaria.org/Tzofnat_Paneach,_Pekudei_1.6",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Eichen edition. Jerusalem, 2011",
       "source_version_url": "https://www.sefaria.org/Tzofnat_Paneach,_Pekudei_1.6",
       "shared_anchors": [
         "Shemot Rabbah 3:8"

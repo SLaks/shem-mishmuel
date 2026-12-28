@@ -351,8 +351,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט חלקי בכתיב מלא עם שילוב תיבה מהמשך הדברים",
-        "girsa_variant_kind": "alternative_girsa"
+        "girsa_variant_note_he": "ציטוט חלקי בכתיב מלא עם שילוב תיבה מהמשך הדברים"
       },
       "verification": {
         "status": "verified_exact",
@@ -361,7 +360,7 @@
         "audit_id": "aud-cit-vayigash-5679-04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -378,17 +377,17 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_45.26",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_45.26",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           26,
           90
         ]
       ],
-      "angle_id": "ang-66ea44cc",
+      "angle_id": "ang-a706bb10",
       "angle_label_he": "תמיהת חוסר האמונה של יעקב וביאור מדרגת יוסף הצדיק",
       "expounding_sources": [
         {
@@ -455,12 +454,12 @@
         "audit_id": "aud-cit-vayigash-5679-04-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -468,14 +467,16 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_42.6",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_42.6",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           48,
@@ -495,7 +496,7 @@
           ]
         }
       ],
-      "angle_id": "ang-b27f86b3",
+      "angle_id": "ang-c5efc018",
       "angle_label_he": "השמטת הא הידיעה נועדה להעלים מיעקב את צער השבטים בידי יוסף",
       "expounding_sources": [
         {
@@ -550,7 +551,7 @@
         "audit_id": "aud-cit-mem-vayigash-5679-04-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8167,
+          "composite_score": 0.8164,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -567,17 +568,17 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_42.17-18",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_42.17-18",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           12,
           32
         ]
       ],
-      "angle_id": "ang-d00114cd",
+      "angle_id": "ang-7518a3fd",
       "angle_label_he": "השמטת הא הידיעה נועדה להעלים מיעקב את צער השבטים בידי יוסף",
       "expounding_sources": [
         {
@@ -622,12 +623,12 @@
         "audit_id": "aud-cit-vayigash-5679-04-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8648,
+          "composite_score": 0.8639,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7792,
-            "relevance": 0.856,
+            "relevance": 0.8481,
             "topic_alignment": 0.8478,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -639,10 +640,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_42.24",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_42.24",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "source_url": "https://www.sefaria.org/Genesis_42.24",
       "quote_spans": [
         [
@@ -650,7 +651,9 @@
           145
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-bc42cb54",
+      "angle_label_he": "השמטת הא הידיעה נועדה להעלים מיעקב את צער השבטים בידי יוסף"
     },
     {
       "citation_id": "cit-cue-vayigash-5679-04-s02-528",
@@ -681,12 +684,12 @@
         "audit_id": "aud-cit-cue-vayigash-5679-04-s02-528",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5895,
+          "composite_score": 0.5882,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.57,
-            "relevance": 0.8924,
+            "relevance": 0.8849,
             "topic_alignment": 0.6846,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
@@ -700,9 +703,8 @@
           "recommended_action": "re_retrieve_with_context_constraint"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ramban_on_Genesis_45.27.1",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license": "CC-BY",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_45.27.1",
       "apparatus_tier": "remez"
     },
@@ -735,13 +737,13 @@
         "audit_id": "aud-cit-cue-vayigash-5679-04-s02-529",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.607,
+          "composite_score": 0.6791,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.3354,
-            "relevance": 0.4851,
-            "topic_alignment": 0.5702,
+            "lexical_fidelity": 0.4286,
+            "relevance": 0.6646,
+            "topic_alignment": 0.7333,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -752,10 +754,10 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Pesikta_Rabbati_3.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pesikta_Rabbati_3.1",
+      "source_license": "Public Domain",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "OYW",
+      "source_version_url": "http://mobile.tora.ws/",
       "apparatus_tier": "remez"
     },
     {
@@ -778,8 +780,7 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "הבדלי כתיב מלא וחסר בלבד והשמטת ויו החיבור אחת",
-        "girsa_variant_kind": "alternative_girsa"
+        "girsa_variant_note_he": "הבדלי כתיב מלא וחסר בלבד והשמטת ויו החיבור אחת"
       },
       "verification": {
         "status": "verified_exact",
@@ -788,7 +789,7 @@
         "audit_id": "aud-cit-mem-vayigash-5679-04-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9356,
+          "composite_score": 0.9354,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -805,10 +806,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_84.18",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.18",
+      "source_license": "CC-BY-NC",
+      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_version_title": "Midrash Rabbah -- TE",
+      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
       "chain_children": [
         {
           "citation_id": "cit-iv-vayigash-5679-04-s02-01",
@@ -824,7 +825,7 @@
           171
         ]
       ],
-      "angle_id": "ang-141df03d",
+      "angle_id": "ang-f4a6d224",
       "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
       "apparatus_tier": "makor"
     },
@@ -856,7 +857,7 @@
         "audit_id": "aud-cit-iv-vayigash-5679-04-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -873,10 +874,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Isaiah_63.17",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Isaiah_63.17",
+      "source_license": "CC-BY-SA",
+      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source_version_title": "Miqra according to the Masorah",
+      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
       "quote_spans": [
         [
           0,
@@ -892,8 +893,8 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-1d305d42",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "angle_id": "ang-635f3ecf",
+      "angle_label_he": "התמיהה מדוע סיבב השם את גלות מצרים על ידי חטאיהם",
       "apparatus_tier": "makor"
     }
   ],
@@ -913,7 +914,7 @@
       "sefaria_ref": "Shem MiShmuel, Vayigash 9:20-22",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayigash_9.20-22",
       "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
+      "source_license": "Public Domain",
       "target_excerpt_he": "...שורה עליו, כענין שכתוב אח\"כ ותחי רוח יעקב אביהם שפירשו ז\"ל שחזר עליו הרוה\"ק אחר שפירש ממנו, זה כ\"ב שנים, הרי דהשראת רוה\"ק נקרא חי, וזה הי' שאלת יוסף כי עדיין הי' מתיירא אם השי\"ת אינו מגלה לו איך אגלה לו, ועל שאלתו זה אם רוה\"ק שורה עליו לא השיבו לו מאומה גם אח\"כ כשנתיישב דעתם כי אין משיבין על הקלקלה, וממילא הבין שנסתלק ממנו רוה\"ק, ובזה נתיישב דעתי' דיוסף, דמעתה אין ראי' מדהשי\"ת אינו מגלה לו, שהרי רוה\"ק נסתלק ממנו, וע\"כ צוה אותם מהרו ועלו אל אבי וגו' כה אמר בנך יוסף שהם יגלו לו בשליחותו ושליח של אדם כמותו, כדי שיזכה הוא במצות כיבוד אב שלא קיים זה כ\"ב שנה: עוד יוסף חי וכי הוא מושל בכל ארץ מצרים, יש להבין הלא יותר יוצדק בהא הידיעה כי הוא המושל בכל ארץ מצרים, היינו שהוא האיש אדוני הארץ שכבר דברו ממנו, ונראה שבכוונה חסרו את הא הידוע והעלימו מיעקב שהוא האיש המשביר לכל עם הארץ ששם עליהם עלילות דברים לאמור מרגלים אתם...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "המאמר הקודם בשם משמואל על חזרת רוח הקודש ליעקב עם הבשורה",
@@ -930,8 +931,8 @@
       },
       "one_line_note_he": "המאמר הקודם בשם משמואל על חזרת רוח הקודש ליעקב עם הבשורה",
       "target_maamar_id": "vayigash-5679-03",
-      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_9.20-22",
-      "source_version_title": "Sefaria Digital Library",
+      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash_9.20-22",
       "scope": "maamar",
       "rhetorical_stance": "longitudinal_evolution",
@@ -974,7 +975,7 @@
         "blind_target_thesis_he": "באר מים חיים מקשה מדוע ציער יוסף את אביו ולא הודיעו על מציאותו במצרים במשך שנים."
       },
       "source_license_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_42.7.2",
-      "source_version_title": "Sefaria Digital Library",
+      "source_version_title": "Be'er Mayim Chaim, Jerusalem 1991.",
       "source_version_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_42.7.2",
       "shared_anchors": [
         "Genesis 45:26"
