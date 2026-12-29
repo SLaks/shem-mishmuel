@@ -68,6 +68,7 @@ from smlib.hebrew_text import trim_word_boundary
 from smlib.adaptive_patterns import load_effective_pattern_tuple_from_disk
 from smlib.io import atomic_write_json, get_sqlite_corpus_epoch, open_readonly_or_empty_sqlite, open_sqlite
 from smlib.logging_utils import get_logger
+from smlib.parallel import resolve_sqlite_file_path
 from smlib.obligation_ledger import (
     fold_construct_he,
     fold_title_plene,
@@ -1113,14 +1114,25 @@ def scan_uncovered_cues(
                 if m_seq:
                     cue_seq = max(cue_seq, int(m_seq.group(1)))
 
+        # Pass 1: collect all uncovered cue specs across shards so uncached dense queries
+        # can be batch-encoded once into `query_embedding_cache.sqlite` before candidate search.
+        pending_cues: list[
+            tuple[
+                str,
+                int,
+                str,
+                JsonObject,
+                str,
+                int,
+                int,
+                str,
+                list[JsonObject],
+                list[JsonObject] | None,
+            ]
+        ] = []
         shard_items = sorted(shards.items())
-        for s_pos, (mid, (_sp, doc)) in enumerate(shard_items, 1):
-            if s_pos % 10 == 0 or s_pos == len(shard_items):
-                print(
-                    f"  [cue-scan] {s_pos}/{len(shard_items)} shards ({len(cue_items)} uncovered cues so far)",
-                    flush=True,
-                )
-            cits_by_seg: dict[int, list[dict[str, Any]]] = defaultdict(list)
+        for _s_pos, (mid, (_sp, doc)) in enumerate(shard_items, 1):
+            cits_by_seg: dict[int, list[JsonObject]] = defaultdict(list)
             for c in doc.get("citations") or []:
                 cits_by_seg[int(c["seg_index"])].append(c)
 
@@ -1132,7 +1144,7 @@ def scan_uncovered_cues(
 
                 # Find all active multi-word (3, 2) and single-word (1) cue matches in this segment
                 raw_toks = [(m.start(), m.end(), m.group(0)) for m in re.finditer(r"\S+", raw)]
-                found_cues: list[tuple[int, int, str, dict[str, Any]]] = []
+                found_cues: list[tuple[int, int, str, JsonObject]] = []
                 consumed_tok_idxs: set[int] = set()
                 n_rt = len(raw_toks)
                 for i in range(n_rt):
@@ -1232,45 +1244,96 @@ def scan_uncovered_cues(
                         continue
                     ckey = (mid, si, str(auth["authority_id"]), cl_cs, cl_ce, clause_raw)
                     cached_cands = prev_cands_by_key.get(ckey)
-                    if cached_cands is not None:
-                        cands = list(cached_cands)
-                    else:
-                        cands = _search_candidates_for_clause(
-                            con,
+                    pending_cues.append(
+                        (
+                            mid,
+                            si,
+                            str(doc.get("section_id") or ""),
+                            auth,
+                            rtok,
+                            cl_cs,
+                            cl_ce,
                             clause_raw,
-                            auth.get("sefaria_book_prefixes", []),
-                            ext_matcher,
-                            memory_shingles,
-                            auth_alias=rtok,
-                            auth_category=auth["category"],
+                            c_toks,
+                            list(cached_cands) if cached_cands is not None else None,
                         )
-                        if not cands:
-                            cands = rescue_core_sefaria_work_ref(
-                                rtok,
-                                clause_raw,
-                                con.cursor(),
-                                book_prefixes=auth.get("sefaria_book_prefixes", []),
-                                context_book=str(doc.get("section_id") or "").replace("-", " ").title(),
-                            )
-                    if rejected_cue_refs:
-                        cands = [c for c in cands if str(c.get("sefaria_ref") or "") not in rejected_cue_refs]
-                    cue_seq += 1
-                    cue_items.append(
-                        {
-                            "cue_id": f"cue-{mid}-s{si:02d}-{cue_seq:03d}",
-                            "maamar_id": mid,
-                            "seg_index": si,
-                            "authority_id": auth["authority_id"],
-                            "category": auth["category"],
-                            "cue_token": rtok,
-                            "clause_cs": cl_cs,
-                            "clause_ce": cl_ce,
-                            "clause_he": clause_raw,
-                            "tokens": [[t["w"], t["raw"]] for t in c_toks],
-                            "token_spans": [[t["cs"], t["ce"]] for t in c_toks],
-                            "candidates": cands,
-                        }
                     )
+
+        # Batch pre-warm `query_embedding_cache.sqlite` once across all uncached scoped clauses
+        # so `_search_candidates_for_clause` hits the SQLite cache instead of encoding 1-by-1.
+        clauses_to_prewarm = list(
+            dict.fromkeys(
+                rtr.expand_unambiguous_acronyms_for_search(clause_raw)
+                for _mid, _si, _sec, auth, _rtok, _cs, _ce, clause_raw, _toks, cached in pending_cues
+                if cached is None and auth.get("sefaria_book_prefixes")
+            )
+        )
+        _cue_db_file = resolve_sqlite_file_path(con)
+        if (
+            clauses_to_prewarm
+            and run_dir.resolve().is_relative_to(ROOT.resolve())
+            and _cue_db_file is not None
+            and _cue_db_file.resolve() == (ROOT / "local_db" / "sefaria.sqlite").resolve()
+        ):
+            try:
+                import semantic_embeddings as se
+
+                if se.has_embeddings(con):
+                    active_cfg = se.get_db_embedding_config(con)
+                    se.encode_queries(clauses_to_prewarm, config=active_cfg, prompt_kind="sources")
+                elif se.has_citation_fast_embeddings(con):
+                    se.encode_queries(clauses_to_prewarm, config=se.config_for_profile("e5-small"))
+            except Exception as exc:
+                log.debug("Batch dense query pre-warm skipped (%d clauses): %s", len(clauses_to_prewarm), exc)
+
+        # Pass 2: resolve candidates per cue in exact deterministic order
+        for c_pos, (mid, si, sec_id, auth, rtok, cl_cs, cl_ce, clause_raw, c_toks, cached_cands) in enumerate(
+            pending_cues, 1
+        ):
+            if c_pos % 20 == 0 or c_pos == len(pending_cues):
+                print(
+                    f"  [cue-scan] {c_pos}/{len(pending_cues)} uncovered cues across {len(shard_items)} shards",
+                    flush=True,
+                )
+            if cached_cands is not None:
+                cands = cached_cands
+            else:
+                cands = _search_candidates_for_clause(
+                    con,
+                    clause_raw,
+                    auth.get("sefaria_book_prefixes", []),
+                    ext_matcher,
+                    memory_shingles,
+                    auth_alias=rtok,
+                    auth_category=auth["category"],
+                )
+                if not cands:
+                    cands = rescue_core_sefaria_work_ref(
+                        rtok,
+                        clause_raw,
+                        con.cursor(),
+                        book_prefixes=auth.get("sefaria_book_prefixes", []),
+                        context_book=sec_id.replace("-", " ").title(),
+                    )
+            if rejected_cue_refs:
+                cands = [c for c in cands if str(c.get("sefaria_ref") or "") not in rejected_cue_refs]
+            cue_seq += 1
+            cue_items.append(
+                {
+                    "cue_id": f"cue-{mid}-s{si:02d}-{cue_seq:03d}",
+                    "maamar_id": mid,
+                    "seg_index": si,
+                    "authority_id": auth["authority_id"],
+                    "category": auth["category"],
+                    "cue_token": rtok,
+                    "clause_cs": cl_cs,
+                    "clause_ce": cl_ce,
+                    "clause_he": clause_raw,
+                    "tokens": [[t["w"], t["raw"]] for t in c_toks],
+                    "token_spans": [[t["cs"], t["ce"]] for t in c_toks],
+                    "candidates": cands,
+                }
+            )
 
     # Save inventory with full token spans, and pack slim worker batches <= 41.5 KB
     if linker_ner is not None:
@@ -1302,7 +1365,7 @@ def scan_uncovered_cues(
         }
         for it in cue_items
     ]
-    batches = pack_batches(slim_items, target_bytes=MAX_BATCH_BYTES, max_bytes=44_800, min_tail_items=2)
+    batches = pack_batches(slim_items, target_bytes=MAX_BATCH_BYTES, max_bytes=44_800, min_tail_items=3)
     for b_idx, b in enumerate(batches, 1):
         bp = batches_dir / f"cabatch_{b_idx:02d}.json"
         atomic_write_json(bp, b, indent=None)
@@ -1479,7 +1542,7 @@ def prepare_cue_blind(run_dir: Path, canary_seed: int | None = None) -> int:
     rng.shuffle(blind_items)
     atomic_write_json(run_dir / "cue_blind_key.json", {"blind_items_meta": blind_meta})
 
-    batches = pack_batches(blind_items, target_bytes=MAX_BATCH_BYTES, max_bytes=44_800, min_tail_items=2)
+    batches = pack_batches(blind_items, target_bytes=MAX_BATCH_BYTES, max_bytes=44_800, min_tail_items=3)
     for b_idx, b in enumerate(batches, 1):
         atomic_write_json(blind_dir / f"cbbatch_{b_idx:02d}.json", b, indent=None)
 

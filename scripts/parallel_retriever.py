@@ -23,6 +23,7 @@ Outputs & Gates:
 from __future__ import annotations
 
 import argparse
+import atexit
 import hashlib
 import json
 import math
@@ -34,6 +35,7 @@ import sys
 import urllib.parse
 from collections import Counter, defaultdict
 from collections.abc import Mapping, Set as AbstractSet
+from contextlib import ExitStack
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -89,6 +91,7 @@ from smlib.io import (
     open_sqlite,
 )
 from smlib.logging_utils import get_logger, record_pipeline_issue
+from smlib.parallel import resolve_sqlite_file_path, resolve_worker_count, run_process_map
 from smlib.schemas import JsonObject, ParallelBlindVerdict, load_range_plan
 from smlib.sefaria_client import join_jagged_text
 from smlib.theme_generalizer import (
@@ -1920,6 +1923,292 @@ def retrieve_candidates_for_units(
         )
 
 
+_PR_WORKER_STACK: ExitStack | None = None
+_PR_WORKER_CON: sqlite3.Connection | None = None
+_PR_WORKER_LIC: slr.SourceLicenseResolver | None = None
+_PR_WORKER_REG: Any = None
+_PR_WORKER_CAL_CACHE: dict[tuple[str, str], list[tuple[str, str, str]]] = {}
+_PR_WORKER_CTX: JsonObject = {}
+
+
+def _close_parallel_worker() -> None:
+    global _PR_WORKER_CON, _PR_WORKER_STACK
+    if _PR_WORKER_STACK is not None:
+        try:
+            _PR_WORKER_STACK.close()
+        except sqlite3.Error:
+            pass
+        _PR_WORKER_STACK = None
+    _PR_WORKER_CON = None
+
+
+def _init_parallel_worker(db_path_str: str, shared_ctx: JsonObject) -> None:
+    """Per-process read-only SQLite initializer for Windows-spawn `ProcessPoolExecutor`."""
+    global _PR_WORKER_CON, _PR_WORKER_STACK, _PR_WORKER_LIC, _PR_WORKER_REG, _PR_WORKER_CAL_CACHE, _PR_WORKER_CTX
+    _close_parallel_worker()
+    w_stack = ExitStack()
+    w_con = w_stack.enter_context(open_sqlite(Path(db_path_str), readonly=True))
+    w_con.row_factory = None
+    _PR_WORKER_STACK = w_stack
+    _PR_WORKER_CON = w_con
+    _PR_WORKER_LIC = slr.SourceLicenseResolver()
+    _PR_WORKER_REG = get_works_registry()
+    _PR_WORKER_CAL_CACHE = {}
+    ctx_copy: JsonObject = dict(shared_ctx)
+    if ctx_copy.get("emb_ready"):
+        ctx_copy["embedded_keys"] = {
+            (r[0], r[1]) for r in w_con.execute("SELECT source_table, ref_key FROM passage_embeddings")
+        }
+    else:
+        ctx_copy["embedded_keys"] = set()
+    _PR_WORKER_CTX = ctx_copy
+    atexit.register(_close_parallel_worker)
+
+
+def _score_single_maamar_impl(
+    con: sqlite3.Connection,
+    *,
+    idx: int,
+    prof: JsonObject,
+    unit: JsonObject,
+    dense_ext_rows: list[tuple[float, str, str, str, str]],
+    dense_sm_rows: list[tuple[float, str, str, str, str]],
+    cocite_anchor_df: dict[str, int],
+    total_cocite_anchors: int,
+    has_ext_cocite: bool,
+    has_ext_meta: bool,
+    has_sm_table: bool,
+    centroids_active: bool,
+    emb_ready: bool,
+    embedded_keys: set[tuple[str, str]],
+    stem_idf: dict[str, float],
+    assembled_by_ch: dict[str, list[JsonObject]],
+    lic_resolver: slr.SourceLicenseResolver,
+    reg: Any,
+    cal_cache: dict[tuple[str, str], list[tuple[str, str, str]]],
+    strict_prefilter: bool,
+    target_k: int,
+    cfg: RetrievalConfig,
+    calibrated_solo_min: float | None,
+    calibrated_hybrid_min: float | None,
+    rejected_pairs: set[str],
+    noisy_refs: set[str],
+    noisy_anchors: set[str],
+    want_pools: bool,
+) -> tuple[str, list[JsonObject], JsonObject | None, int, int, list[JsonObject] | None, str]:
+    mid = str(prof["maamar_id"])
+    excluded_refs = prof["cited_refs"] | prof["existing_par_refs"]
+    expanded_cites = expand_anchor_refs_for_cocitations(prof["cited_refs"])
+    pool: dict[tuple[str, str], JsonObject] = {}
+
+    def _add_score(
+        stbl: str,
+        rkey: str,
+        chan: str,
+        pts: float,
+        dense_cos: float | None = None,
+        shared_anchors: list[str] | None = None,
+        explicit_self_ref: bool = False,
+        self_ref_cue: str = "",
+        max_anchor_iaf: float | None = None,
+        *,
+        _excl_refs: set[str] = excluded_refs,
+        _prof: JsonObject = prof,
+        _pool: dict[tuple[str, str], JsonObject] = pool,
+    ) -> None:
+        if not rkey or rkey in _excl_refs or hrr.is_non_classical_ref(rkey):
+            return
+        if stbl != "shem_mishmuel_corpus" and (
+            reg.is_circular(rkey, source_table=stbl) or reg.is_post_1926_or_copyrighted(rkey, source_table=stbl)
+        ):
+            return
+        if (
+            stbl == "shem_mishmuel_corpus"
+            and _prof["own_ch_ref"]
+            and (rkey.startswith(_prof["own_ch_ref"] + ":") or rkey == _prof["own_ch_ref"])
+        ):
+            return
+        ent = _pool.setdefault(
+            (stbl, rkey),
+            {
+                "score": 0.0,
+                "channels": set(),
+                "dense_cos": 0.0,
+                "shared_anchors": [],
+                "max_anchor_iaf": 0.0,
+                "explicit_author_self_ref": False,
+                "self_ref_cue_he": "",
+            },
+        )
+        ent["score"] += pts
+        ent["channels"].add(chan)
+        if dense_cos is not None and float(dense_cos) > ent["dense_cos"]:
+            ent["dense_cos"] = float(dense_cos)
+        if max_anchor_iaf is not None and float(max_anchor_iaf) > ent["max_anchor_iaf"]:
+            ent["max_anchor_iaf"] = float(max_anchor_iaf)
+        if shared_anchors:
+            ent["shared_anchors"] = list(dict.fromkeys(ent["shared_anchors"] + shared_anchors))[:6]
+        if explicit_self_ref:
+            ent["explicit_author_self_ref"] = True
+        if self_ref_cue and not ent["self_ref_cue_he"]:
+            ent["self_ref_cue_he"] = self_ref_cue
+
+    fts_q = fts_escape_query(prof["top_terms"])
+    unit_plain_all = strip_nikud(
+        " ".join((s.get("source_raw") or s.get("raw") or "") for s in unit.get("segments", []))
+    )
+
+    _score_cocitation_channel(
+        con,
+        _add_score,
+        expanded_cites,
+        excluded_refs,
+        cocite_anchor_df,
+        total_cocite_anchors,
+        has_ext_cocite,
+        has_ext_meta,
+        cfg,
+    )
+    _score_kushya_parshanut_channel(con, _add_score, prof, unit, excluded_refs, cfg)
+    _score_opening_anchor_channel(con, _add_score, prof, excluded_refs, has_ext_meta, cfg)
+    _score_calendar_anchored_channel(con, _add_score, prof, unit, excluded_refs, has_ext_meta, cfg, cal_cache=cal_cache)
+    _score_halacha_bridge_channel(con, _add_score, prof, excluded_refs, has_ext_meta, cfg)
+    _score_topic_graph_channel(con, _add_score, prof, excluded_refs, cfg)
+    _score_beit_abba_and_bm25_channel(con, _add_score, fts_q, unit_plain_all, has_ext_meta, cfg)
+    _score_dense_e5_channel(
+        _add_score, dense_ext_rows, centroids_active, cfg, dense_min_hybrid_raw=calibrated_hybrid_min
+    )
+    _score_intra_sm_channel(
+        con,
+        _add_score,
+        prof,
+        unit,
+        unit_plain_all,
+        fts_q,
+        dense_sm_rows,
+        has_sm_table,
+        centroids_active,
+        cfg,
+        dense_min_hybrid_raw=calibrated_hybrid_min,
+    )
+
+    learn_kwargs: JsonObject = {}
+    if rejected_pairs or noisy_refs or noisy_anchors:
+        learn_kwargs = {
+            "rejected_pairs": rejected_pairs,
+            "noisy_refs": noisy_refs,
+            "noisy_anchors": noisy_anchors,
+        }
+
+    enriched, kept_i, dropped_i = _apply_prefilter_and_enrich(
+        con,
+        unit,
+        prof,
+        pool,
+        stem_idf,
+        assembled_by_ch,
+        lic_resolver,
+        strict_prefilter,
+        emb_ready,
+        centroids_active,
+        embedded_keys,
+        cfg,
+        calibrated_solo_min=calibrated_solo_min,
+        calibrated_hybrid_min=calibrated_hybrid_min,
+        **learn_kwargs,
+    )
+    ranked_raw_snap: list[JsonObject] | None = None
+    if want_pools:
+        ranked_raw_snap = [
+            {
+                "source_table": stbl_r,
+                "sefaria_ref": rkey_r,
+                "base_score": meta_r["score"],
+                "channels": sorted(meta_r["channels"]),
+            }
+            for (stbl_r, rkey_r), meta_r in sorted(pool.items(), key=lambda kv: (-round(kv[1]["score"], 4), kv[0][1]))[
+                :60
+            ]
+        ]
+
+    widened_msg = ""
+    selected, sparse_item = _select_mmr_slate(idx, mid, unit, prof, enriched, target_k, cfg)
+    if strict_prefilter and not selected and pool:
+        widened_enriched, _, _ = _apply_prefilter_and_enrich(
+            con,
+            unit,
+            prof,
+            pool,
+            stem_idf,
+            assembled_by_ch,
+            lic_resolver,
+            False,
+            emb_ready,
+            centroids_active,
+            embedded_keys,
+            cfg,
+            calibrated_solo_min=calibrated_solo_min,
+            calibrated_hybrid_min=calibrated_hybrid_min,
+            **learn_kwargs,
+        )
+        widened_selected, widened_sparse = _select_mmr_slate(
+            idx, mid, unit, prof, widened_enriched, max(target_k, 10), cfg
+        )
+        if widened_selected:
+            selected = widened_selected
+            sparse_item = widened_sparse
+            widened_msg = (
+                f"  [prefilter-fallback] {mid}: 0 candidates under strict prefilter; "
+                f"widened to {len(selected)} candidate(s)."
+            )
+    return mid, selected, sparse_item, kept_i, dropped_i, ranked_raw_snap, widened_msg
+
+
+def _score_single_maamar_worker(
+    task: tuple[
+        int,
+        JsonObject,
+        JsonObject,
+        list[tuple[float, str, str, str, str]],
+        list[tuple[float, str, str, str, str]],
+    ],
+) -> tuple[str, list[JsonObject], JsonObject | None, int, int, list[JsonObject] | None, str]:
+    idx, prof, unit, dense_ext_rows, dense_sm_rows = task
+    if _PR_WORKER_CON is None or _PR_WORKER_LIC is None:
+        raise RuntimeError("Parallel retriever worker was not initialized")
+    ctx = _PR_WORKER_CTX
+    return _score_single_maamar_impl(
+        _PR_WORKER_CON,
+        idx=idx,
+        prof=prof,
+        unit=unit,
+        dense_ext_rows=dense_ext_rows,
+        dense_sm_rows=dense_sm_rows,
+        cocite_anchor_df=ctx["cocite_anchor_df"],
+        total_cocite_anchors=ctx["total_cocite_anchors"],
+        has_ext_cocite=ctx["has_ext_cocite"],
+        has_ext_meta=ctx["has_ext_meta"],
+        has_sm_table=ctx["has_sm_table"],
+        centroids_active=ctx["centroids_active"],
+        emb_ready=ctx["emb_ready"],
+        embedded_keys=ctx["embedded_keys"],
+        stem_idf=ctx["stem_idf"],
+        assembled_by_ch=ctx["assembled_by_ch"],
+        lic_resolver=_PR_WORKER_LIC,
+        reg=_PR_WORKER_REG,
+        cal_cache=_PR_WORKER_CAL_CACHE,
+        strict_prefilter=ctx["strict_prefilter"],
+        target_k=ctx["target_k"],
+        cfg=ctx["cfg"],
+        calibrated_solo_min=ctx["calibrated_solo_min"],
+        calibrated_hybrid_min=ctx["calibrated_hybrid_min"],
+        rejected_pairs=ctx["rejected_pairs"],
+        noisy_refs=ctx["noisy_refs"],
+        noisy_anchors=ctx["noisy_anchors"],
+        want_pools=ctx["want_pools"],
+    )
+
+
 def _retrieve_candidates_with_con(
     con: sqlite3.Connection,
     units: list[JsonObject],
@@ -1931,6 +2220,7 @@ def _retrieve_candidates_with_con(
     strict_prefilter: bool = True,
     out_pools: dict[str, list[JsonObject]] | None = None,
     learning_path: Path | None = None,
+    max_workers: int | None = None,
 ) -> tuple[dict[str, list[JsonObject]], list[JsonObject]]:
     con.row_factory = None
     has_sm_table = bool(
@@ -2060,181 +2350,121 @@ def _retrieve_candidates_with_con(
     prefilter_kept_cnt = 0
     prefilter_dropped_cnt = 0
 
-    for idx, prof in enumerate(profiles):
-        if idx > 0 and idx % 25 == 0:
-            print(f"  [retrieve] {idx}/{len(profiles)} maamarim processed...", flush=True)
-        mid = prof["maamar_id"]
-        unit = unit_by_mid[mid]
-        excluded_refs = prof["cited_refs"] | prof["existing_par_refs"]
-        expanded_cites = expand_anchor_refs_for_cocitations(prof["cited_refs"])
-        pool: dict[tuple[str, str], JsonObject] = {}
+    db_file = resolve_sqlite_file_path(con)
+    workers = (
+        resolve_worker_count(len(profiles), cap=8, min_items=4, max_workers=max_workers) if db_file is not None else 1
+    )
 
-        def _add_score(
-            stbl: str,
-            rkey: str,
-            chan: str,
-            pts: float,
-            dense_cos: float | None = None,
-            shared_anchors: list[str] | None = None,
-            explicit_self_ref: bool = False,
-            self_ref_cue: str = "",
-            max_anchor_iaf: float | None = None,
-            *,
-            _excl_refs: set[str] = excluded_refs,
-            _prof: JsonObject = prof,
-            _pool: dict[tuple[str, str], JsonObject] = pool,
+    if workers > 1 and db_file is not None:
+        print(
+            f"  [retrieve] Scoring {len(profiles)} maamarim across {workers} workers...",
+            flush=True,
+        )
+        shared_ctx: JsonObject = {
+            "cocite_anchor_df": cocite_anchor_df,
+            "total_cocite_anchors": total_cocite_anchors,
+            "has_ext_cocite": has_ext_cocite,
+            "has_ext_meta": has_ext_meta,
+            "has_sm_table": has_sm_table,
+            "centroids_active": centroids_active,
+            "emb_ready": emb_ready,
+            "stem_idf": stem_idf,
+            "assembled_by_ch": assembled_by_ch,
+            "strict_prefilter": strict_prefilter,
+            "target_k": target_k,
+            "cfg": cfg,
+            "calibrated_solo_min": calibrated_solo_min,
+            "calibrated_hybrid_min": calibrated_hybrid_min,
+            "rejected_pairs": rejected_pairs,
+            "noisy_refs": noisy_refs,
+            "noisy_anchors": noisy_anchors,
+            "want_pools": out_pools is not None,
+        }
+        worker_tasks = [
+            (idx, prof, unit_by_mid[prof["maamar_id"]], dense_ext_results[idx], dense_sm_results[idx])
+            for idx, prof in enumerate(profiles)
+        ]
+
+        def _on_par_res(
+            r_idx: int,
+            _task: tuple[
+                int,
+                JsonObject,
+                JsonObject,
+                list[tuple[float, str, str, str, str]],
+                list[tuple[float, str, str, str, str]],
+            ],
+            res: tuple[str, list[JsonObject], JsonObject | None, int, int, list[JsonObject] | None, str],
         ) -> None:
-            if not rkey or rkey in _excl_refs or hrr.is_non_classical_ref(rkey):
-                return
-            if stbl != "shem_mishmuel_corpus" and (
-                reg.is_circular(rkey, source_table=stbl) or reg.is_post_1926_or_copyrighted(rkey, source_table=stbl)
-            ):
-                return
-            if (
-                stbl == "shem_mishmuel_corpus"
-                and _prof["own_ch_ref"]
-                and (rkey.startswith(_prof["own_ch_ref"] + ":") or rkey == _prof["own_ch_ref"])
-            ):
-                return
-            ent = _pool.setdefault(
-                (stbl, rkey),
-                {
-                    "score": 0.0,
-                    "channels": set(),
-                    "dense_cos": 0.0,
-                    "shared_anchors": [],
-                    "max_anchor_iaf": 0.0,
-                    "explicit_author_self_ref": False,
-                    "self_ref_cue_he": "",
-                },
-            )
-            ent["score"] += pts
-            ent["channels"].add(chan)
-            if dense_cos is not None and float(dense_cos) > ent["dense_cos"]:
-                ent["dense_cos"] = float(dense_cos)
-            if max_anchor_iaf is not None and float(max_anchor_iaf) > ent["max_anchor_iaf"]:
-                ent["max_anchor_iaf"] = float(max_anchor_iaf)
-            if shared_anchors:
-                ent["shared_anchors"] = list(dict.fromkeys(ent["shared_anchors"] + shared_anchors))[:6]
-            if explicit_self_ref:
-                ent["explicit_author_self_ref"] = True
-            if self_ref_cue and not ent["self_ref_cue_he"]:
-                ent["self_ref_cue_he"] = self_ref_cue
+            nonlocal prefilter_kept_cnt, prefilter_dropped_cnt
+            if r_idx > 0 and r_idx % 25 == 0:
+                print(f"  [retrieve] {r_idx}/{len(profiles)} maamarim processed...", flush=True)
+            mid_r, sel_r, sp_r, kept_r, dropped_r, pool_r, wmsg_r = res
+            prefilter_kept_cnt += kept_r
+            prefilter_dropped_cnt += dropped_r
+            if out_pools is not None and pool_r is not None:
+                out_pools[mid_r] = pool_r
+            if wmsg_r:
+                print(wmsg_r, flush=True)
+            candidates_by_mid[mid_r] = sel_r
+            if sp_r is not None:
+                sparse_propose_items.append(sp_r)
 
-        fts_q = fts_escape_query(prof["top_terms"])
-        unit_plain_all = strip_nikud(
-            " ".join((s.get("source_raw") or s.get("raw") or "") for s in unit.get("segments", []))
+        run_process_map(
+            _score_single_maamar_worker,
+            worker_tasks,
+            cap=8,
+            min_items=4,
+            max_workers=workers,
+            initializer=_init_parallel_worker,
+            initargs=(str(db_file), shared_ctx),
+            on_result=_on_par_res,
         )
-
-        _score_cocitation_channel(
-            con,
-            _add_score,
-            expanded_cites,
-            excluded_refs,
-            cocite_anchor_df,
-            total_cocite_anchors,
-            has_ext_cocite,
-            has_ext_meta,
-            cfg,
-        )
-        _score_kushya_parshanut_channel(con, _add_score, prof, unit, excluded_refs, cfg)
-        _score_opening_anchor_channel(con, _add_score, prof, excluded_refs, has_ext_meta, cfg)
-        _score_calendar_anchored_channel(
-            con, _add_score, prof, unit, excluded_refs, has_ext_meta, cfg, cal_cache=cal_cache
-        )
-        _score_halacha_bridge_channel(con, _add_score, prof, excluded_refs, has_ext_meta, cfg)
-        _score_topic_graph_channel(con, _add_score, prof, excluded_refs, cfg)
-        _score_beit_abba_and_bm25_channel(con, _add_score, fts_q, unit_plain_all, has_ext_meta, cfg)
-        _score_dense_e5_channel(
-            _add_score, dense_ext_results[idx], centroids_active, cfg, dense_min_hybrid_raw=calibrated_hybrid_min
-        )
-        _score_intra_sm_channel(
-            con,
-            _add_score,
-            prof,
-            unit,
-            unit_plain_all,
-            fts_q,
-            dense_sm_results[idx],
-            has_sm_table,
-            centroids_active,
-            cfg,
-            dense_min_hybrid_raw=calibrated_hybrid_min,
-        )
-
-        learn_kwargs: JsonObject = {}
-        if rejected_pairs or noisy_refs or noisy_anchors:
-            learn_kwargs = {
-                "rejected_pairs": rejected_pairs,
-                "noisy_refs": noisy_refs,
-                "noisy_anchors": noisy_anchors,
-            }
-
-        enriched, kept_i, dropped_i = _apply_prefilter_and_enrich(
-            con,
-            unit,
-            prof,
-            pool,
-            stem_idf,
-            assembled_by_ch,
-            lic_resolver,
-            strict_prefilter,
-            emb_ready,
-            centroids_active,
-            embedded_keys,
-            cfg,
-            calibrated_solo_min=calibrated_solo_min,
-            calibrated_hybrid_min=calibrated_hybrid_min,
-            **learn_kwargs,
-        )
-        prefilter_kept_cnt += kept_i
-        prefilter_dropped_cnt += dropped_i
-        if out_pools is not None:
-            ranked_raw_snap = [
-                {
-                    "source_table": stbl_r,
-                    "sefaria_ref": rkey_r,
-                    "base_score": meta_r["score"],
-                    "channels": sorted(meta_r["channels"]),
-                }
-                for (stbl_r, rkey_r), meta_r in sorted(
-                    pool.items(), key=lambda kv: (-round(kv[1]["score"], 4), kv[0][1])
-                )[:60]
-            ]
-            out_pools[mid] = ranked_raw_snap
-
-        selected, sparse_item = _select_mmr_slate(idx, mid, unit, prof, enriched, target_k, cfg)
-        if strict_prefilter and not selected and pool:
-            widened_enriched, _, _ = _apply_prefilter_and_enrich(
+    else:
+        for idx, prof in enumerate(profiles):
+            if idx > 0 and idx % 25 == 0:
+                print(f"  [retrieve] {idx}/{len(profiles)} maamarim processed...", flush=True)
+            mid = prof["maamar_id"]
+            unit = unit_by_mid[mid]
+            mid_r, sel_r, sp_r, kept_i, dropped_i, pool_r, wmsg_r = _score_single_maamar_impl(
                 con,
-                unit,
-                prof,
-                pool,
-                stem_idf,
-                assembled_by_ch,
-                lic_resolver,
-                False,
-                emb_ready,
-                centroids_active,
-                embedded_keys,
-                cfg,
+                idx=idx,
+                prof=prof,
+                unit=unit,
+                dense_ext_rows=dense_ext_results[idx],
+                dense_sm_rows=dense_sm_results[idx],
+                cocite_anchor_df=cocite_anchor_df,
+                total_cocite_anchors=total_cocite_anchors,
+                has_ext_cocite=has_ext_cocite,
+                has_ext_meta=has_ext_meta,
+                has_sm_table=has_sm_table,
+                centroids_active=centroids_active,
+                emb_ready=emb_ready,
+                embedded_keys=embedded_keys,
+                stem_idf=stem_idf,
+                assembled_by_ch=assembled_by_ch,
+                lic_resolver=lic_resolver,
+                reg=reg,
+                cal_cache=cal_cache,
+                strict_prefilter=strict_prefilter,
+                target_k=target_k,
+                cfg=cfg,
                 calibrated_solo_min=calibrated_solo_min,
                 calibrated_hybrid_min=calibrated_hybrid_min,
-                **learn_kwargs,
+                rejected_pairs=rejected_pairs,
+                noisy_refs=noisy_refs,
+                noisy_anchors=noisy_anchors,
+                want_pools=out_pools is not None,
             )
-            widened_selected, widened_sparse = _select_mmr_slate(
-                idx, mid, unit, prof, widened_enriched, max(target_k, 10), cfg
-            )
-            if widened_selected:
-                selected = widened_selected
-                sparse_item = widened_sparse
-                print(
-                    f"  [prefilter-fallback] {mid}: 0 candidates under strict prefilter; widened to {len(selected)} candidate(s).",
-                    flush=True,
-                )
-        candidates_by_mid[mid] = selected
-        if sparse_item is not None:
-            sparse_propose_items.append(sparse_item)
+            prefilter_kept_cnt += kept_i
+            prefilter_dropped_cnt += dropped_i
+            if out_pools is not None and pool_r is not None:
+                out_pools[mid_r] = pool_r
+            if wmsg_r:
+                print(wmsg_r, flush=True)
+            candidates_by_mid[mid_r] = sel_r
+            if sp_r is not None:
+                sparse_propose_items.append(sp_r)
 
     if strict_prefilter:
         tot_eval = prefilter_kept_cnt + prefilter_dropped_cnt

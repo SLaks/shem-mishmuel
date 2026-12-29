@@ -56,7 +56,7 @@ AUTHORED_DIR = ROOT / "local_db" / "vague_authored"
 BLIND_BATCH_DIR = ROOT / "local_db" / "vague_blind_batches"
 BLIND_KEY_PATH = ROOT / "local_db" / "vague_blind_key.json"
 
-MAX_AUTHOR_BATCH_BYTES = 32_000
+MAX_AUTHOR_BATCH_BYTES = 41_500
 MAX_BLIND_BATCH_BYTES = 42_000
 MAX_BLIND_TAIL_MERGE_BYTES = 44_800
 
@@ -395,18 +395,18 @@ def cmd_prepare_author_batches(
     batches = pack_batches(
         compact_items,
         target_bytes=MAX_AUTHOR_BATCH_BYTES,
-        max_bytes=44_000,
+        max_bytes=MAX_BLIND_TAIL_MERGE_BYTES,
         hard_cap_bytes=46_080,
-        min_tail_items=2,
+        min_tail_items=3,
     )
     for idx, batch in enumerate(batches, 1):
         out_p = author_batch_dir / f"vbatch_{idx:02d}.json"
         b_len = len(json.dumps(batch, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
         gate(
-            b_len <= 44_000,
+            b_len < 46_080,
             "select_and_prepare_vague_blind",
             "batch_too_large",
-            f"{out_p} exceeded 44000 bytes ({b_len})",
+            f"{out_p} exceeded 46080 bytes ({b_len})",
         )
         atomic_write_json(out_p, batch, indent=None)
         print(f"  Wrote {out_p.name}: {len(batch)} items, {b_len:,} bytes")

@@ -21,6 +21,7 @@ Modules:
 - `smlib.logging_utils`     Module loggers, `pipeline_issues.jsonl` recording, skip counters.
 - `smlib.net`               Resilient HTTP client (pooled `httpx` / `urllib`, backoff, jitter, Retry-After, per-host limiter).
 - `smlib.obligation_ledger` Two-tier Reference Obligation Ledger, locator resolution & ratchet checks.
+- `smlib.parallel`          Windows-spawn-safe `ProcessPoolExecutor` / `ThreadPoolExecutor` deterministic map & named-task helpers.
 - `smlib.paths`             Canonical repo, data, local_db, SQLite, and registry path constants.
 - `smlib.phase3_indexes`    Deterministic Phase 3 index builders (`biurei_musagim.json` and `era_and_lineage.json`).
 - `smlib.pipeline_manifest` Declarative pipeline stage DAG, manual utility registry, and exhaustive script classification.
@@ -74,6 +75,7 @@ __all__ = [
     "net",
     "obligation_ledger",
     "offline_adjudication_cache",
+    "parallel",
     "paths",
     "phase3_indexes",
     "pipeline_manifest",

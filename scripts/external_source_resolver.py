@@ -27,6 +27,7 @@ JSON, partial pagination) are never cached, so a later run retries them.
 from __future__ import annotations
 
 import argparse
+import atexit
 from contextlib import ExitStack
 import csv
 import hashlib
@@ -89,6 +90,7 @@ from smlib.io import (
     sql_prefix_range,
 )
 from smlib.logging_utils import SkipCounter, get_logger
+from smlib.parallel import resolve_worker_count, run_named_tasks, run_process_map, run_thread_map
 from smlib.watchdog import ProgressWatchdog
 from smlib.works_registry import get_works_registry
 
@@ -1638,24 +1640,27 @@ def run_fetch_only(items: list[JsonObject]) -> int:
         print(f"[Sefaria Direct/Rescue] Fetching {len(req_srefs)} requested Sefaria ref(s)...")
         ftr.fetch_refs_list(tmp_refs_path)
 
-    # 2. Sefaria search-wrapper for unique quote anchors where direct ref wasn't in SQLite
+    # 2. Sefaria search-wrapper for unique quote anchors where direct ref wasn't in SQLite (threaded + HostRateLimiter)
     unique_items_by_cid: dict[str, JsonObject] = {it["citation_id"]: it for it in items}
-    sef_search_fetched = 0
-    for cid, it in sorted(unique_items_by_cid.items()):
-        disp = it["display_ref_he"]
-        work_he, _, _, _ = uss.parse_work_and_locus(disp, it["requested_refs"])
-        if any(_norm_for_work_check(disp).startswith(_norm_for_work_check(ow)) for ow in ORAL_FAMILY_WORKS):
-            continue
-        q_words = extract_query_terms_for_fts(it["exact_text"])[:6]
+    oral_norms = {_norm_for_work_check(ow) for ow in ORAL_FAMILY_WORKS}
+
+    def _run_one_sefaria_sw(pair: tuple[str, JsonObject]) -> tuple[str, dict[str, str] | None, int]:
+        cid_i, it_i = pair
+        disp = it_i["display_ref_he"]
+        work_he, _, _, _ = uss.parse_work_and_locus(disp, it_i["requested_refs"])
+        if any(_norm_for_work_check(disp).startswith(ow_n) for ow_n in oral_norms):
+            return cid_i, None, 0
+        q_words = extract_query_terms_for_fts(it_i["exact_text"])[:6]
         if len(q_words) < 3:
-            continue
+            return cid_i, None, 0
         q_str = " ".join(q_words)
-        s_filters = _sefaria_search_filters_for(disp, it["requested_refs"])
-        work_scope = f"{_norm_for_work_check(work_he or disp)}|{'|'.join(sorted(set(it['requested_refs'])))}"
+        s_filters = _sefaria_search_filters_for(disp, it_i["requested_refs"])
+        work_scope = f"{_norm_for_work_check(work_he or disp)}|{'|'.join(sorted(set(it_i['requested_refs'])))}"
         cache_key = f"{q_str}|{'|'.join(s_filters)}|{work_scope}"
         scache = SEF_SEARCH_DIR / f"sw_{safe_slug(cache_key)}.json"
         hits_refs: list[str] = []
         cached_sw = _read_json_cache(scache, "sefaria_search_cache_unreadable")
+        fetched_inc = 0
         if isinstance(cached_sw, list):
             hits_refs = [str(x) for x in cached_sw if str(x).strip()]
         else:
@@ -1685,11 +1690,11 @@ def run_fetch_only(items: list[JsonObject]) -> int:
                     ref = (src.get("ref") or h.get("_id") or "").split(" (")[0].strip()
                     if not ref or ref.startswith("Shem MiShmuel") or hrr.is_non_classical_ref(ref):
                         continue
-                    ok_w, _ = is_work_consistent(disp, it["requested_refs"], ref, "", "", "sefaria")
+                    ok_w, _ = is_work_consistent(disp, it_i["requested_refs"], ref, "", "", "sefaria")
                     if ok_w:
                         hits_refs.append(ref)
                 atomic_write_json(scache, hits_refs, indent=None)
-            sef_search_fetched += 1
+            fetched_inc = 1
         for hr in hits_refs[:3]:
             cfile = ftr.CITED_REFS_DIR / f"{ftr.safe_slug(hr)}.json"
             if not cfile.exists():
@@ -1711,14 +1716,23 @@ def run_fetch_only(items: list[JsonObject]) -> int:
                         {"requested_ref": hr, "http_status": h_st, "data": h_data},
                         indent=None,
                     )
-        checked_log.setdefault(cid, []).append(
+        return (
+            cid_i,
             {
                 "provider": "sefaria",
                 "query": q_str,
                 "status": "not_found" if not hits_refs else "no_confident_match",
                 "detail": f"Checked Sefaria direct aliases & search-wrapper ({len(hits_refs)} search hits).",
-            }
+            },
+            fetched_inc,
         )
+
+    sw_results = run_thread_map(_run_one_sefaria_sw, sorted(unique_items_by_cid.items()), cap=6, min_items=2)
+    sef_search_fetched = 0
+    for cid_sw, checked_ent, fetched_inc in sw_results:
+        sef_search_fetched += fetched_inc
+        if checked_ent is not None:
+            checked_log.setdefault(cid_sw, []).append(checked_ent)
 
     print(f"[Sefaria Search-Wrapper] Ran {sef_search_fetched} uncached motif search(es).")
 
@@ -1853,8 +1867,8 @@ def run_fetch_only(items: list[JsonObject]) -> int:
     )
 
     dicta_books = _fetch_dicta_catalog()
-    dicta_dl = 0
     DICTA_DIR.mkdir(parents=True, exist_ok=True)
+    dicta_queue: list[tuple[JsonObject, str, str, Path]] = []
     for bk in dicta_books:
         if not isinstance(bk, dict):
             continue
@@ -1865,35 +1879,39 @@ def run_fetch_only(items: list[JsonObject]) -> int:
         if not title or not txt_url or not _title_matches_work(title, work_search_terms):
             continue
         dest = DICTA_DIR / f"{safe_slug(title)}.json"
-        if not dest.exists() and dicta_dl < 40:
-            st_d, raw_txt = _download_dicta_zip_text(txt_url, timeout=35)
-            if (
-                st_d == 200
-                and isinstance(raw_txt, str)
-                and len(raw_txt) >= 100
-                and not raw_txt.startswith("PK\x03\x04")
-            ):
-                atomic_write_json(
-                    dest,
-                    {
-                        "title": title,
-                        "author": (bk.get("author") or "").strip(),
-                        "printLocation": (bk.get("printLocation") or "").strip(),
-                        "printYear": bk.get("printYear"),
-                        "license": "CC BY-SA 4.0",
-                        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-                        "url": "https://library.dicta.org.il/",
-                        "download_url": txt_url,
-                        "text": raw_txt[:4_000_000],
-                    },
-                    indent=None,
-                )
-                dicta_dl += 1
+        if not dest.exists():
+            dicta_queue.append((bk, title, txt_url, dest))
+            if len(dicta_queue) >= 40:
+                break
+
+    def _download_one_dicta(item: tuple[JsonObject, str, str, Path]) -> int:
+        bk_i, title_i, txt_url_i, dest_i = item
+        st_d, raw_txt = _download_dicta_zip_text(txt_url_i, timeout=35)
+        if st_d == 200 and isinstance(raw_txt, str) and len(raw_txt) >= 100 and not raw_txt.startswith("PK\x03\x04"):
+            atomic_write_json(
+                dest_i,
+                {
+                    "title": title_i,
+                    "author": (bk_i.get("author") or "").strip(),
+                    "printLocation": (bk_i.get("printLocation") or "").strip(),
+                    "printYear": bk_i.get("printYear"),
+                    "license": "CC BY-SA 4.0",
+                    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+                    "url": "https://library.dicta.org.il/",
+                    "download_url": txt_url_i,
+                    "text": raw_txt[:4_000_000],
+                },
+                indent=None,
+            )
+            return 1
+        return 0
+
+    dicta_dl = sum(run_thread_map(_download_one_dicta, dicta_queue, cap=6, min_items=2))
     print(f"[Dicta Library] Catalog size={len(dicta_books)}, downloaded {dicta_dl} matched text(s).")
 
     otz_books = _fetch_otzaria_catalog()
-    otz_dl = 0
     OTZARIA_DIR.mkdir(parents=True, exist_ok=True)
+    otz_queue: list[tuple[JsonObject, str, str, Path]] = []
     for bk in otz_books:
         title = bk.get("title") or ""
         path_rel = bk.get("path") or ""
@@ -1907,28 +1925,44 @@ def run_fetch_only(items: list[JsonObject]) -> int:
             if not any(_strip_quotes(ak) in t_sq for ak in BEN_YEHUDA_OTZARIA_ALLOWLIST):
                 continue
         dest = OTZARIA_DIR / f"{safe_slug(path_rel)}.json"
-        if not dest.exists() and otz_dl < 120:
-            owner = bk.get("owner", "Otzaria")
-            branch = bk.get("branch", "main")
-            raw_url = (
-                f"https://raw.githubusercontent.com/{owner}/otzaria-library/{branch}/{urllib.parse.quote(path_rel)}"
+        if not dest.exists():
+            otz_queue.append((bk, title, path_rel, dest))
+            if len(otz_queue) >= 120:
+                break
+
+    def _download_one_otz(item: tuple[JsonObject, str, str, Path]) -> int:
+        bk_i, title_i, path_rel_i, dest_i = item
+        owner = bk_i.get("owner", "Otzaria")
+        branch = bk_i.get("branch", "main")
+        raw_url = f"https://raw.githubusercontent.com/{owner}/otzaria-library/{branch}/{urllib.parse.quote(path_rel_i)}"
+        st_o, raw_txt = http_get_json_or_text(raw_url, accept="text/plain, */*", timeout=25)
+        if st_o == 200 and isinstance(raw_txt, str) and len(raw_txt) >= 100:
+            blob_url = f"https://github.com/{owner}/otzaria-library/blob/{branch}/{urllib.parse.quote(path_rel_i)}"
+            atomic_write_json(
+                dest_i,
+                {"title": title_i, "path": path_rel_i, "url": blob_url, "text": raw_txt[:4_000_000]},
+                indent=None,
             )
-            st_o, raw_txt = http_get_json_or_text(raw_url, accept="text/plain, */*", timeout=25)
-            if st_o == 200 and isinstance(raw_txt, str) and len(raw_txt) >= 100:
-                blob_url = f"https://github.com/{owner}/otzaria-library/blob/{branch}/{urllib.parse.quote(path_rel)}"
-                atomic_write_json(
-                    dest,
-                    {"title": title, "path": path_rel, "url": blob_url, "text": raw_txt[:4_000_000]},
-                    indent=None,
-                )
-                otz_dl += 1
+            return 1
+        return 0
+
+    otz_dl = sum(run_thread_map(_download_one_otz, otz_queue, cap=6, min_items=2))
     print(f"[Otzaria Library] Catalog size={len(otz_books)}, downloaded {otz_dl} matched text(s).")
 
-    # 5. Additional Open Corpora (Project Ben-Yehuda, Open Siddur, Daat, ChabadLibrary)
-    by_dl = _fetch_benyehuda_targets()
-    os_dl = _fetch_opensiddur_targets()
-    daat_dl = _fetch_daat_targets()
-    cl_dl = _fetch_chabadlibrary_targets()
+    # 5. Additional Open Corpora (4 distinct hosts fetched concurrently via ThreadPoolExecutor)
+    open_corpus_counts = run_named_tasks(
+        {
+            "benyehuda": _fetch_benyehuda_targets,
+            "opensiddur": _fetch_opensiddur_targets,
+            "daat": _fetch_daat_targets,
+            "chabadlibrary": _fetch_chabadlibrary_targets,
+        },
+        cap=4,
+    )
+    by_dl = open_corpus_counts["benyehuda"]
+    os_dl = open_corpus_counts["opensiddur"]
+    daat_dl = open_corpus_counts["daat"]
+    cl_dl = open_corpus_counts["chabadlibrary"]
     print(f"[Additional Open Corpora] benyehuda={by_dl}, opensiddur={os_dl}, daat={daat_dl}, chabadlibrary={cl_dl}.")
 
     # Record Dicta/Otzaria/Open-Corpus check status across items
@@ -3443,10 +3477,52 @@ def _rebuild_sources_and_manifest(
     )
 
 
+_EXT_WORKER_MATCHER: LocalMultiProviderMatcher | None = None
+
+
+def _close_ext_worker_matcher() -> None:
+    global _EXT_WORKER_MATCHER
+    if _EXT_WORKER_MATCHER is not None:
+        try:
+            _EXT_WORKER_MATCHER.close()
+        except Exception as exc:
+            log.debug("Failed closing worker matcher: %s", exc)
+        _EXT_WORKER_MATCHER = None
+
+
+def _init_ext_apply_worker(db_path_str: str) -> None:
+    global _EXT_WORKER_MATCHER
+    _close_ext_worker_matcher()
+    _EXT_WORKER_MATCHER = LocalMultiProviderMatcher(db_path=Path(db_path_str), readonly=True)
+    atexit.register(_close_ext_worker_matcher)
+
+
+def _resolve_ext_apply_worker(
+    task: tuple[str, str, str, list[str], str, str],
+) -> tuple[JsonObject, dict[str, int], dict[str, list[str]]]:
+    cid, display_ref_he, exact_text, req_refs, category, ctx_slice = task
+    if _EXT_WORKER_MATCHER is None:
+        raise RuntimeError("External apply worker matcher was not initialized")
+    before_counts = dict(SKIPS.counts)
+    res = _EXT_WORKER_MATCHER.resolve(
+        cid,
+        display_ref_he,
+        exact_text,
+        req_refs,
+        category,
+        surrounding_context_he=ctx_slice,
+    )
+    skip_deltas = {k: v - before_counts.get(k, 0) for k, v in SKIPS.counts.items() if v > before_counts.get(k, 0)}
+    skip_examples = {k: list(SKIPS.examples.get(k, ())) for k in skip_deltas}
+    return res, skip_deltas, skip_examples
+
+
 def run_apply(
     shard_docs: dict[str, JsonObject],
     items: list[JsonObject],
     run_dir: Path | None = None,
+    *,
+    max_workers: int | None = None,
 ) -> int:
     index_external_caches_into_sqlite()
 
@@ -3477,157 +3553,238 @@ def run_apply(
     audits_doc = load_audits_doc(AUDITS_DIR, root=ROOT)
     audits_by_id = {a["audit_id"]: a for a in audits_doc.get("audits", [])}
 
-    wd_apply = ProgressWatchdog(
-        "ext_apply", total=len(items) if items else None, heartbeat_s=15.0, warn_item_s=10.0, logger=log
-    )
     promoted: list[JsonObject] = []
     extra_meta_by_cid: dict[str, JsonObject] = {}
     changed_mids: set[str] = set()
 
-    matcher = LocalMultiProviderMatcher()
-    try:
-        for mid, doc in sorted(shard_docs.items()):
-            if scoped_mids is not None and mid not in scoped_mids:
+    # Pass 1: gather all unresolved citations in deterministic order so dense queries can be
+    # batch-encoded once and large workloads can fan out across memory-bounded worker processes.
+    eff_lp_read = (
+        resolve_learning_path(Path(run_dir), repo_root=ROOT)
+        if run_dir
+        else (DEFAULT_LEARNING_PATH if SHARDS_DIR.resolve().is_relative_to(ROOT.resolve()) else None)
+    )
+    lrn_store_read = get_cached_learning_store(eff_lp_read) if eff_lp_read is not None else None
+    pending_records: list[tuple[str, JsonObject, dict[int, JsonObject], JsonObject, list[str], str]] = []
+    for mid, doc in sorted(shard_docs.items()):
+        if scoped_mids is not None and mid not in scoped_mids:
+            continue
+        segs_by_idx = {s["seg_index"]: s for s in doc.get("segments", [])}
+        for cit in doc.get("citations", []):
+            is_unavail = (
+                cit.get("source_text_available") is False
+                or cit.get("source_provider") == "unavailable"
+                or cit.get("verification", {}).get("status") == "unconfirmed_marked_circle"
+                or uss.is_placeholder_excerpt(cit.get("canonical_excerpt_he"))
+            )
+            if not is_unavail:
                 continue
-            segs_by_idx = {s["seg_index"]: s for s in doc.get("segments", [])}
-            for cit in doc.get("citations", []):
-                is_unavail = (
-                    cit.get("source_text_available") is False
-                    or cit.get("source_provider") == "unavailable"
-                    or cit.get("verification", {}).get("status") == "unconfirmed_marked_circle"
-                    or uss.is_placeholder_excerpt(cit.get("canonical_excerpt_he"))
-                )
-                if not is_unavail:
-                    continue
+            anc = cit["source_anchor"]
+            req_refs: list[str] = []
+            for r in req_by_anchor.get((mid, cit["seg_index"], anc["char_start"], anc["char_end"]), []):
+                if r not in req_refs:
+                    req_refs.append(r)
+            sref = (cit.get("sefaria_ref") or "").strip()
+            if sref and hrr.strip_external_ref_prefix(sref)[0] is None and sref not in req_refs:
+                req_refs.append(sref)
+            for mapped in hebrew_display_to_sefaria_refs(cit["display_ref_he"], req_refs):
+                if mapped not in req_refs:
+                    req_refs.append(mapped)
+            if lrn_store_read is not None:
+                learned_ext = lrn_store_read.lookup_learned_external_resolution(cit["display_ref_he"])
+                if learned_ext is not None and learned_ext.sefaria_ref:
+                    l_sref = learned_ext.sefaria_ref
+                    if l_sref not in req_refs:
+                        req_refs.insert(0, l_sref)
+            seg_raw = segs_by_idx.get(cit["seg_index"], {}).get("source_raw") or ""
+            ctx_slice = seg_raw[anc["char_start"] : min(len(seg_raw), anc["char_end"] + 140)] if seg_raw else ""
+            pending_records.append((mid, doc, segs_by_idx, cit, req_refs, ctx_slice))
 
-                cid = cit["citation_id"]
-                wd_apply.start_item(cid)
-                anc = cit["source_anchor"]
-                req_refs: list[str] = []
-                for r in req_by_anchor.get((mid, cit["seg_index"], anc["char_start"], anc["char_end"]), []):
-                    if r not in req_refs:
-                        req_refs.append(r)
-                sref = (cit.get("sefaria_ref") or "").strip()
-                if sref and hrr.strip_external_ref_prefix(sref)[0] is None and sref not in req_refs:
-                    req_refs.append(sref)
-                for mapped in hebrew_display_to_sefaria_refs(cit["display_ref_he"], req_refs):
-                    if mapped not in req_refs:
-                        req_refs.append(mapped)
-                eff_lp_read = (
-                    resolve_learning_path(Path(run_dir), repo_root=ROOT)
-                    if run_dir
-                    else (DEFAULT_LEARNING_PATH if SHARDS_DIR.resolve().is_relative_to(ROOT.resolve()) else None)
-                )
-                if eff_lp_read is not None:
-                    learned_ext = get_cached_learning_store(eff_lp_read).lookup_learned_external_resolution(
-                        cit["display_ref_he"]
+    wd_apply = ProgressWatchdog(
+        "ext_apply",
+        total=len(pending_records) if pending_records else (len(items) if items else None),
+        heartbeat_s=15.0,
+        warn_item_s=10.0,
+        logger=log,
+    )
+
+    # Batch pre-warm `query_embedding_cache.sqlite` once for Step 4c dense rescue queries
+    dense_texts = list(
+        dict.fromkeys(
+            str(cit["source_anchor"].get("exact_text") or "").strip()
+            for _m, _d, _s, cit, _r, _c in pending_records
+            if len(str(cit["source_anchor"].get("exact_text") or "").strip()) >= 12
+        )
+    )
+    if (
+        dense_texts
+        and SHARDS_DIR.resolve().is_relative_to(ROOT.resolve())
+        and (run_dir is None or Path(run_dir).resolve().is_relative_to(ROOT.resolve()))
+        and DB_PATH.is_file()
+        and DB_PATH.resolve() == (ROOT / "local_db" / "sefaria.sqlite").resolve()
+    ):
+        try:
+            import semantic_embeddings as sem_emb
+
+            with open_sqlite(DB_PATH, readonly=True) as pre_con:
+                if sem_emb.has_embeddings(pre_con):
+                    sem_emb.encode_queries(
+                        dense_texts, config=sem_emb.get_db_embedding_config(pre_con), prompt_kind="sources"
                     )
-                    if learned_ext is not None and learned_ext.sefaria_ref:
-                        l_sref = learned_ext.sefaria_ref
-                        if l_sref not in req_refs:
-                            req_refs.insert(0, l_sref)
+                if sem_emb.has_citation_fast_embeddings(pre_con):
+                    sem_emb.encode_queries(dense_texts, config=sem_emb.config_for_profile("e5-small"))
+        except Exception as exc:
+            SKIPS.add("dense_rescue_prewarm_skipped", example=str(exc))
 
-                seg_raw = segs_by_idx.get(cit["seg_index"], {}).get("source_raw") or ""
-                ctx_slice = seg_raw[anc["char_start"] : min(len(seg_raw), anc["char_end"] + 140)] if seg_raw else ""
-
+    # Pass 2: resolve via memory-bounded ProcessPoolExecutor for large workloads, or single in-process matcher
+    workers = (
+        resolve_worker_count(len(pending_records), cap=3, min_items=16, max_workers=max_workers)
+        if DB_PATH.is_file()
+        else 1
+    )
+    if workers > 1:
+        worker_tasks = [
+            (
+                str(cit["citation_id"]),
+                str(cit["display_ref_he"]),
+                str(cit["source_anchor"]["exact_text"]),
+                req_refs,
+                str(cit["category"]),
+                ctx_slice,
+            )
+            for _mid, _doc, _segs, cit, req_refs, ctx_slice in pending_records
+        ]
+        raw_worker_results = run_process_map(
+            _resolve_ext_apply_worker,
+            worker_tasks,
+            cap=3,
+            min_items=16,
+            max_workers=workers,
+            initializer=_init_ext_apply_worker,
+            initargs=(str(DB_PATH),),
+        )
+        resolved_results = []
+        for res_w, skip_deltas, skip_examples in raw_worker_results:
+            resolved_results.append(res_w)
+            for reason_k, delta_n in skip_deltas.items():
+                ex_list = skip_examples.get(reason_k) or []
+                for i_s in range(delta_n):
+                    SKIPS.add(reason_k, example=(ex_list[i_s] if i_s < len(ex_list) else ""))
+    else:
+        resolved_results = []
+        matcher = LocalMultiProviderMatcher()
+        try:
+            for _mid, _doc, _segs, cit, req_refs, ctx_slice in pending_records:
+                cid = str(cit["citation_id"])
+                wd_apply.start_item(cid)
                 res = matcher.resolve(
                     cid,
                     cit["display_ref_he"],
-                    anc["exact_text"],
+                    cit["source_anchor"]["exact_text"],
                     req_refs,
                     cit["category"],
                     surrounding_context_he=ctx_slice,
                 )
                 wd_apply.end_item(cid, extra=f"resolved={bool(res.get('resolved'))}")
-                aid = cit["verification"]["audit_id"]
-                aud = audits_by_id.get(aid)
+                resolved_results.append(res)
+        finally:
+            matcher.close()
 
-                if res["resolved"]:
-                    prov = res["source_provider"]
-                    cit["sefaria_ref"] = res["sefaria_ref"]
-                    cit["sefaria_url"] = res["sefaria_url"]
-                    cit["display_ref_he"] = res["display_ref_he"]
-                    cit["category"] = res["category"]
-                    cit["canonical_excerpt_he"] = res["canonical_excerpt_he"]
-                    cit["source_text_available"] = True
-                    cit["source_provider"] = prov
-                    if res.get("source_url"):
-                        cit["source_url"] = res["source_url"]
-                    for lk in ("source_license", "source_license_url", "source_version_title", "source_version_url"):
-                        if res.get(lk):
-                            cit[lk] = res[lk]
-                        else:
-                            cit.pop(lk, None)
-                    cit.pop("unresolved_source_id", None)
-                    cit["diyuk_check"] = {
-                        **(cit.get("diyuk_check") or {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": False}),
-                        "diyuk_phrase_in_sefaria": prov == "sefaria",
-                    }
-                    cit["verification"] = {
-                        "status": "verified_exact",
-                        "method": "deterministic_ngram",
-                        "confidence": round(max(0.85, float(res.get("overlap", 0.85))), 2),
-                        "audit_id": aid,
-                    }
-                    if aud:
-                        aud.setdefault("context_isolation_guarantee", {})["target_text_fetched_from_local_db"] = True
-                        aud["blind_inputs"]["candidate_sefaria_ref"] = res["sefaria_ref"]
-                        aud["deterministic_checks"] = {
-                            "ref_exists_in_local_sefaria_db": prov == "sefaria",
-                            "anchor_substring_exact": True,
-                            "ngram_jaccard_overlap": round(float(res.get("overlap", 0.85)), 3),
-                        }
-                        aud["verdict"] = "accepted"
-                    ch.annotate_citation(cit, segs_by_idx.get(cit["seg_index"]), maamar_id=mid)
-                    changed_mids.add(mid)
-                    promoted.append(
-                        {
-                            "citation_id": cid,
-                            "maamar_id": mid,
-                            "seg_index": cit["seg_index"],
-                            "provider": prov,
-                            "display_ref_he": cit["display_ref_he"],
-                            "sefaria_ref": cit["sefaria_ref"],
-                            "overlap": res.get("overlap", 1.0),
-                            "anchor": trim_word_boundary(anc["exact_text"], 75),
-                            "excerpt_prefix": trim_word_boundary(cit["canonical_excerpt_he"], 95),
-                        }
-                    )
+    # Pass 3: apply resolved results deterministically to shards & audits in parent process
+    for (mid, _doc, segs_by_idx, cit, req_refs, _ctx_slice), res in zip(pending_records, resolved_results, strict=True):
+        cid = cit["citation_id"]
+        anc = cit["source_anchor"]
+        sref = (cit.get("sefaria_ref") or "").strip()
+        if workers > 1:
+            wd_apply.start_item(cid)
+            wd_apply.end_item(cid, extra=f"resolved={bool(res.get('resolved'))}")
+        aid = cit["verification"]["audit_id"]
+        aud = audits_by_id.get(aid)
+
+        if res["resolved"]:
+            prov = res["source_provider"]
+            cit["sefaria_ref"] = res["sefaria_ref"]
+            cit["sefaria_url"] = res["sefaria_url"]
+            cit["display_ref_he"] = res["display_ref_he"]
+            cit["category"] = res["category"]
+            cit["canonical_excerpt_he"] = res["canonical_excerpt_he"]
+            cit["source_text_available"] = True
+            cit["source_provider"] = prov
+            if res.get("source_url"):
+                cit["source_url"] = res["source_url"]
+            for lk in ("source_license", "source_license_url", "source_version_title", "source_version_url"):
+                if res.get(lk):
+                    cit[lk] = res[lk]
                 else:
-                    cit["source_text_available"] = False
-                    cit["source_provider"] = "unavailable"
-                    cit["canonical_excerpt_he"] = ""
-                    cit["sefaria_url"] = ""
-                    cit.pop("source_url", None)
-                    cit["unresolved_source_id"] = f"unres-{cid}"
-                    cit["verification"]["status"] = "unconfirmed_marked_circle"
-                    if aud:
-                        aud.setdefault("context_isolation_guarantee", {})["target_text_fetched_from_local_db"] = False
-                        aud["verdict"] = "marked_unconfirmed"
-                        aud["deterministic_checks"] = {
-                            "ref_exists_in_local_sefaria_db": False,
-                            "anchor_substring_exact": True,
-                            "ngram_jaccard_overlap": 0.0,
-                        }
-                    ch.annotate_citation(cit, segs_by_idx.get(cit["seg_index"]), maamar_id=mid)
-                    changed_mids.add(mid)
-                    eff_checked = list(checked_by_cid.get(cid) or [])
-                    if not any(cp.get("status") == "no_confident_match" for cp in eff_checked):
-                        eff_checked.append(
-                            {
-                                "provider": "sefaria",
-                                "query": str(cit.get("display_ref_he") or sref or "").strip(),
-                                "status": "no_confident_match",
-                                "detail": "Checked local sefaria.sqlite, external_segments, and dense matcher (Step 6C --apply).",
-                            }
-                        )
-                    extra_meta_by_cid[cid] = {
-                        "requested_refs": req_refs or ([sref] if sref else []),
-                        "checked_providers": eff_checked,
-                        "candidate_leads": res.get("candidate_leads") or [],
+                    cit.pop(lk, None)
+            cit.pop("unresolved_source_id", None)
+            cit["diyuk_check"] = {
+                **(cit.get("diyuk_check") or {"has_verbal_diyuk": False, "diyuk_phrase_in_sefaria": False}),
+                "diyuk_phrase_in_sefaria": prov == "sefaria",
+            }
+            cit["verification"] = {
+                "status": "verified_exact",
+                "method": "deterministic_ngram",
+                "confidence": round(max(0.85, float(res.get("overlap", 0.85))), 2),
+                "audit_id": aid,
+            }
+            if aud:
+                aud.setdefault("context_isolation_guarantee", {})["target_text_fetched_from_local_db"] = True
+                aud["blind_inputs"]["candidate_sefaria_ref"] = res["sefaria_ref"]
+                aud["deterministic_checks"] = {
+                    "ref_exists_in_local_sefaria_db": prov == "sefaria",
+                    "anchor_substring_exact": True,
+                    "ngram_jaccard_overlap": round(float(res.get("overlap", 0.85)), 3),
+                }
+                aud["verdict"] = "accepted"
+            ch.annotate_citation(cit, segs_by_idx.get(cit["seg_index"]), maamar_id=mid)
+            changed_mids.add(mid)
+            promoted.append(
+                {
+                    "citation_id": cid,
+                    "maamar_id": mid,
+                    "seg_index": cit["seg_index"],
+                    "provider": prov,
+                    "display_ref_he": cit["display_ref_he"],
+                    "sefaria_ref": cit["sefaria_ref"],
+                    "overlap": res.get("overlap", 1.0),
+                    "anchor": trim_word_boundary(anc["exact_text"], 75),
+                    "excerpt_prefix": trim_word_boundary(cit["canonical_excerpt_he"], 95),
+                }
+            )
+        else:
+            cit["source_text_available"] = False
+            cit["source_provider"] = "unavailable"
+            cit["canonical_excerpt_he"] = ""
+            cit["sefaria_url"] = ""
+            cit.pop("source_url", None)
+            cit["unresolved_source_id"] = f"unres-{cid}"
+            cit["verification"]["status"] = "unconfirmed_marked_circle"
+            if aud:
+                aud.setdefault("context_isolation_guarantee", {})["target_text_fetched_from_local_db"] = False
+                aud["verdict"] = "marked_unconfirmed"
+                aud["deterministic_checks"] = {
+                    "ref_exists_in_local_sefaria_db": False,
+                    "anchor_substring_exact": True,
+                    "ngram_jaccard_overlap": 0.0,
+                }
+            ch.annotate_citation(cit, segs_by_idx.get(cit["seg_index"]), maamar_id=mid)
+            changed_mids.add(mid)
+            eff_checked = list(checked_by_cid.get(cid) or [])
+            if not any(cp.get("status") == "no_confident_match" for cp in eff_checked):
+                eff_checked.append(
+                    {
+                        "provider": "sefaria",
+                        "query": str(cit.get("display_ref_he") or sref or "").strip(),
+                        "status": "no_confident_match",
+                        "detail": "Checked local sefaria.sqlite, external_segments, and dense matcher (Step 6C --apply).",
                     }
-    finally:
-        matcher.close()
+                )
+            extra_meta_by_cid[cid] = {
+                "requested_refs": req_refs or ([sref] if sref else []),
+                "checked_providers": eff_checked,
+                "candidate_leads": res.get("candidate_leads") or [],
+            }
 
     # Ensure scoped shards carry authoritative source_license / source_version_* metadata
     # on every available citation & parallel (and clean unavailable ones).

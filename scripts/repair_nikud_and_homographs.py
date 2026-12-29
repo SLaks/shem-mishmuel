@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import atexit
 import concurrent.futures
 import difflib
 import hashlib
@@ -12,6 +13,7 @@ import sqlite3
 import sys
 from collections import Counter, defaultdict
 from collections.abc import Collection, Mapping, Sequence
+from contextlib import ExitStack
 from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
@@ -48,6 +50,7 @@ from smlib.hebrew_text import (
 )
 from smlib.io import atomic_write_json, get_sqlite_corpus_epoch, open_sqlite, safe_slug
 from smlib.logging_utils import get_logger
+from smlib.parallel import resolve_sqlite_file_path, resolve_worker_count, run_process_map
 from smlib.schemas import JsonObject
 
 log = get_logger("repair_nikud_and_homographs")
@@ -2787,18 +2790,304 @@ def _scoped_mids_from_run_dir(run_dir: Path | None) -> set[str] | None:
     return None
 
 
+_NIKUD_WORKER_STACK: ExitStack | None = None
+_NIKUD_WORKER_CONN: sqlite3.Connection | None = None
+_NIKUD_WORKER_SHINGLE: dict[tuple[str, ...], list[tuple[str, list[str]]]] = {}
+_NIKUD_WORKER_IDIOM: dict[tuple[str, str], tuple[str, list[str]]] = {}
+_NIKUD_WORKER_OVERRIDES: dict[str, str] = {}
+_NIKUD_WORKER_CTX_OVERRIDES: dict[str, str] = {}
+_NIKUD_WORKER_CACHE_DIR: Path | None = None
+_NIKUD_WORKER_WANT_PROV: bool = False
+
+
+def _close_nikud_worker() -> None:
+    global _NIKUD_WORKER_CONN, _NIKUD_WORKER_STACK
+    if _NIKUD_WORKER_STACK is not None:
+        try:
+            _NIKUD_WORKER_STACK.close()
+        except sqlite3.Error:
+            pass
+        _NIKUD_WORKER_STACK = None
+    _NIKUD_WORKER_CONN = None
+
+
+def _init_nikud_layers_worker(
+    db_path_str: str,
+    cache_dir_str: str,
+    overrides: dict[str, str],
+    ctx_overrides: dict[str, str],
+    want_provenance: bool,
+) -> None:
+    global _NIKUD_WORKER_CONN, _NIKUD_WORKER_STACK, _NIKUD_WORKER_SHINGLE, _NIKUD_WORKER_IDIOM
+    global _NIKUD_WORKER_OVERRIDES, _NIKUD_WORKER_CTX_OVERRIDES, _NIKUD_WORKER_CACHE_DIR, _NIKUD_WORKER_WANT_PROV
+    _close_nikud_worker()
+    w_stack = ExitStack()
+    w_con = w_stack.enter_context(open_sqlite(Path(db_path_str), readonly=True))
+    w_cur = w_con.cursor()
+    _NIKUD_WORKER_STACK = w_stack
+    _NIKUD_WORKER_CONN = w_con
+    _NIKUD_WORKER_SHINGLE = build_tanach_shingle_index(w_cur)
+    _NIKUD_WORKER_IDIOM = build_shadow_idiom_index(w_cur)
+    _NIKUD_WORKER_OVERRIDES = dict(overrides)
+    _NIKUD_WORKER_CTX_OVERRIDES = dict(ctx_overrides)
+    _NIKUD_WORKER_CACHE_DIR = Path(cache_dir_str)
+    _NIKUD_WORKER_WANT_PROV = bool(want_provenance)
+    atexit.register(_close_nikud_worker)
+
+
+def _init_nikud_overlay_worker(db_path_str: str, ctx_overrides: dict[str, str]) -> None:
+    global _NIKUD_WORKER_CONN, _NIKUD_WORKER_STACK, _NIKUD_WORKER_SHINGLE, _NIKUD_WORKER_CTX_OVERRIDES
+    _close_nikud_worker()
+    w_stack = ExitStack()
+    w_con = w_stack.enter_context(open_sqlite(Path(db_path_str), readonly=True))
+    w_cur = w_con.cursor()
+    _NIKUD_WORKER_STACK = w_stack
+    _NIKUD_WORKER_CONN = w_con
+    _NIKUD_WORKER_SHINGLE = build_tanach_shingle_index(w_cur)
+    _NIKUD_WORKER_CTX_OVERRIDES = dict(ctx_overrides)
+    atexit.register(_close_nikud_worker)
+
+
+def _process_layers_1_to_3_single_shard(
+    sp: Path,
+    cur: sqlite3.Cursor,
+    *,
+    cache_dir: Path,
+    overrides: dict[str, str],
+    ctx_overrides: dict[str, str],
+    shingle_index: dict[tuple[str, ...], list[tuple[str, list[str]]]],
+    idiom_index: dict[tuple[str, str], tuple[str, list[str]]],
+    want_provenance: bool,
+) -> tuple[str, dict[int, JsonObject], dict[str, int], JsonObject]:
+    doc = json.loads(sp.read_text(encoding="utf-8"))
+    mid = str(doc["maamar_id"])
+    cpath = cache_dir / f"{mid}.json"
+    gate(
+        cpath.exists(),
+        "repair_nikud_and_homographs",
+        "missing_dicta_cache",
+        f"Missing Dicta cache for {mid}; run --fetch-dicta first.",
+    )
+    cache = json.loads(cpath.read_text(encoding="utf-8"))["segments"]
+    shard_stats: dict[str, int] = {
+        "total_tokens": 0,
+        "skipped": 0,
+        "pointed_layers_1_3": 0,
+        "residual_oov": 0,
+        "retained_old_fallback": 0,
+        "sefaria_overlays": 0,
+        "shingle_overlays": 0,
+        "repeat_propagations": 0,
+        "colloc_fixes": 0,
+        "ctx_overrides_applied": 0,
+    }
+    shard_prov: JsonObject | None = {} if want_provenance else None
+    seg_states: dict[int, JsonObject] = {}
+
+    for seg in doc["segments"]:
+        s_idx = seg["seg_index"]
+        raw = seg["source_raw"]
+        old_nk = seg["source_nikud"]
+        tok_spans = [(m.start(), m.end(), m.group(0)) for m in re.finditer(r"\S+", raw)]
+        raw_words = [t[2] for t in tok_spans]
+        old_words = old_nk.split()
+        seg_sha = hashlib.sha256(raw.encode("utf-8")).hexdigest()
+        c_seg = cache[str(s_idx)]
+        cached_sha = c_seg.get("seg_raw_sha256")
+        gate(
+            c_seg["raw_toks"] == raw_words and (not cached_sha or cached_sha == seg_sha),
+            "repair_nikud_and_homographs",
+            "cache_token_mismatch",
+            f"Token or hash mismatch in cache {mid}:{s_idx}",
+        )
+        all_opts: list[list[str]] = [
+            [
+                o
+                for o in (opts_i or ())
+                if strip_diacritics(o).strip(na.PUNCT_TRIM) == strip_diacritics(raw_words[t_i]).strip(na.PUNCT_TRIM)
+            ]
+            for t_i, opts_i in enumerate(c_seg["opts"])
+        ]
+        all_morphs: list[list[dict[str, str]]] = c_seg.get("morph") or [[] for _ in raw_words]
+
+        choices: list[str] = []
+        layer_tags: list[str] = []
+
+        for idx, rtok in enumerate(raw_words):
+            shard_stats["total_tokens"] += 1
+            if na.should_skip_token_nikud(rtok):
+                choices.append(rtok)
+                layer_tags.append("skip")
+                shard_stats["skipped"] += 1
+                continue
+
+            opts = all_opts[idx]
+            core = na.strip_nikud(rtok).strip(na.PUNCT_TRIM)
+            if core in overrides:
+                lead, _, trail = strip_outer_punct(rtok)
+                ov_cand = f"{lead}{overrides[core]}{trail}"
+                proj = na.project_nikud_onto_raw(rtok, ov_cand)
+                if proj and na.has_vowel(proj) and na.matches_printer_vowels(rtok, proj):
+                    choices.append(proj)
+                    layer_tags.append("override_cache")
+                    continue
+            if opts:
+                choices.append(opts[0])
+                layer_tags.append("dicta_ktm")
+            else:
+                choices.append(rtok)
+                layer_tags.append("unpointed")
+
+        # Layer 3A: Sefaria citation overlay + uncited Tanach shingle overlay
+        before_sef = list(layer_tags)
+        overlay_sefaria_citations(
+            doc,
+            seg,
+            tok_spans,
+            cur,
+            choices,
+            layer_tags,
+            all_opts=all_opts,
+            provenance_out=shard_prov,
+        )
+        for idx in range(len(raw_words)):
+            if layer_tags[idx] == "sefaria_overlay" and before_sef[idx] != "sefaria_overlay":
+                shard_stats["sefaria_overlays"] += 1
+
+        if shingle_index:
+            shard_stats["shingle_overlays"] += overlay_uncited_shingles(
+                tok_spans,
+                shingle_index,
+                choices,
+                layer_tags,
+                all_opts=all_opts,
+                provenance_out=shard_prov,
+                prov_prefix=f"{mid}:{s_idx}",
+            )
+        if idiom_index:
+            overlay_shadow_idioms(
+                tok_spans,
+                idiom_index,
+                choices,
+                layer_tags,
+                provenance_out=shard_prov,
+                prov_prefix=f"{mid}:{s_idx}",
+            )
+
+        # Layer 3B: deterministic collocations + Chassidic register lexicon
+        before_col = list(layer_tags)
+        apply_collocation_guardrails(raw_words, all_opts, choices, layer_tags)
+        for idx in range(len(raw_words)):
+            if layer_tags[idx].startswith("colloc_") and not before_col[idx].startswith("colloc_"):
+                shard_stats["colloc_fixes"] += 1
+
+        # Tally coverage
+        oov_indices: list[int] = []
+        for idx, ch in enumerate(choices):
+            if layer_tags[idx] == "skip":
+                continue
+            if na.has_vowel(ch):
+                shard_stats["pointed_layers_1_3"] += 1
+            else:
+                if (
+                    len(old_words) == len(raw_words)
+                    and na.has_vowel(old_words[idx])
+                    and na.matches_printer_vowels(raw_words[idx], old_words[idx])
+                    and na.strip_nikud(old_words[idx]) == na.strip_nikud(raw_words[idx])
+                ):
+                    choices[idx] = old_words[idx]
+                    layer_tags[idx] = "retained_old"
+                    shard_stats["retained_old_fallback"] += 1
+                else:
+                    oov_indices.append(idx)
+                    shard_stats["residual_oov"] += 1
+
+        seg_states[s_idx] = {
+            "seg_index": s_idx,
+            "tok_spans": tok_spans,
+            "raw_words": raw_words,
+            "all_opts": all_opts,
+            "all_morphs": all_morphs,
+            "choices": choices,
+            "layer_tags": layer_tags,
+            "oov_indices": oov_indices,
+            "step_he": seg.get("step_he") or doc.get("mavo", {}).get("summary_he", ""),
+        }
+
+    # Propagate canonical vocalizations across intra-maamar repeats (decoupled from citation anaphora)
+    shard_stats["repeat_propagations"] += propagate_canonical_vocalization_in_maamar(
+        list(seg_states.values()),
+        mid=mid,
+        provenance_out=shard_prov,
+    )
+
+    # Layer 3C: persistent contextual overrides (preserve Sefaria, shingle, and repeat overlays)
+    for s_idx, st in seg_states.items():
+        st_raw = st["raw_words"]
+        st_choices = st["choices"]
+        st_tags = st["layer_tags"]
+        st_oov = set(st["oov_indices"])
+        for idx, rtok in enumerate(st_raw):
+            if st_tags[idx] in ("skip", "sefaria_overlay", "shingle_overlay", "canonical_repeat_overlay"):
+                continue
+            core_cons = na.strip_nikud(rtok)
+            ckey = f"{mid}:{s_idx}:{idx}:{core_cons}"
+            if ckey in ctx_overrides:
+                proj = na.project_nikud_onto_raw(rtok, ctx_overrides[ckey])
+                if proj and na.has_vowel(proj) and na.matches_printer_vowels(rtok, proj):
+                    st_choices[idx] = proj
+                    st_tags[idx] = "ctx_override"
+                    shard_stats["ctx_overrides_applied"] += 1
+                    if idx in st_oov:
+                        st_oov.remove(idx)
+                        shard_stats["residual_oov"] = max(0, shard_stats["residual_oov"] - 1)
+                        shard_stats["pointed_layers_1_3"] += 1
+        st["oov_indices"] = sorted(st_oov)
+
+    return mid, seg_states, shard_stats, (shard_prov or {})
+
+
+def _layers_1_to_3_shard_worker(sp_str: str) -> tuple[str, dict[int, JsonObject], dict[str, int], JsonObject]:
+    if _NIKUD_WORKER_CONN is None or _NIKUD_WORKER_CACHE_DIR is None:
+        raise RuntimeError("Nikud layers worker was not initialized")
+    return _process_layers_1_to_3_single_shard(
+        Path(sp_str),
+        _NIKUD_WORKER_CONN.cursor(),
+        cache_dir=_NIKUD_WORKER_CACHE_DIR,
+        overrides=_NIKUD_WORKER_OVERRIDES,
+        ctx_overrides=_NIKUD_WORKER_CTX_OVERRIDES,
+        shingle_index=_NIKUD_WORKER_SHINGLE,
+        idiom_index=_NIKUD_WORKER_IDIOM,
+        want_provenance=_NIKUD_WORKER_WANT_PROV,
+    )
+
+
+def _overlay_only_shard_worker(sp_str: str) -> tuple[str, bool, JsonObject | None, JsonObject]:
+    if _NIKUD_WORKER_CONN is None:
+        raise RuntimeError("Nikud overlay worker was not initialized")
+    sp = Path(sp_str)
+    doc = json.loads(sp.read_text(encoding="utf-8"))
+    shard_prov: JsonObject = {}
+    changed = apply_post_merge_overlay_to_doc(
+        doc,
+        _NIKUD_WORKER_CONN.cursor(),
+        ctx_overrides=_NIKUD_WORKER_CTX_OVERRIDES,
+        shingle_index=_NIKUD_WORKER_SHINGLE,
+        provenance_out=shard_prov,
+    )
+    return sp_str, changed, (doc if changed else None), shard_prov
+
+
 def run_layers_1_to_3(
     sqlite_conn: sqlite3.Connection,
     *,
     scope_mids: set[str] | None = None,
     provenance_out: JsonObject | None = None,
+    max_workers: int | None = None,
 ) -> tuple[dict[str, dict[int, JsonObject]], dict[str, int]]:
     """Run Layers 1-3 + existing/contextual overrides across all shards and return rich state per segment."""
     overrides = na.load_overrides(OVERRIDES_PATH)
     ctx_overrides = load_contextual_overrides()
-    cur = sqlite_conn.cursor()
-    shingle_index = build_tanach_shingle_index(cur)
-    idiom_index = build_shadow_idiom_index(cur)
     stats = {
         "total_tokens": 0,
         "skipped": 0,
@@ -2813,182 +3102,61 @@ def run_layers_1_to_3(
     }
     shard_state: dict[str, dict[int, JsonObject]] = {}
 
+    target_paths: list[Path] = []
     for sp in sorted(SHARDS_DIR.rglob("*.json")):
-        doc = json.loads(sp.read_text(encoding="utf-8"))
-        mid = doc["maamar_id"]
+        doc_hdr = json.loads(sp.read_text(encoding="utf-8"))
+        mid = str(doc_hdr["maamar_id"])
         if scope_mids is not None and mid not in scope_mids:
             continue
         cpath = CACHE_DIR / f"{mid}.json"
         if not cpath.exists():
-            hydrate_maamar_nakdan_cache(mid, doc, cache_dir=CACHE_DIR, nakdan_raw_dir=NAKDAN_RAW_DIR)
-        gate(
-            cpath.exists(),
-            "repair_nikud_and_homographs",
-            "missing_dicta_cache",
-            f"Missing Dicta cache for {mid}; run --fetch-dicta first.",
+            hydrate_maamar_nakdan_cache(mid, doc_hdr, cache_dir=CACHE_DIR, nakdan_raw_dir=NAKDAN_RAW_DIR)
+        target_paths.append(sp)
+
+    db_file = resolve_sqlite_file_path(sqlite_conn)
+    want_prov = provenance_out is not None
+    workers = (
+        resolve_worker_count(len(target_paths), cap=8, min_items=4, max_workers=max_workers)
+        if db_file is not None
+        else 1
+    )
+
+    if workers > 1 and db_file is not None:
+        results = run_process_map(
+            _layers_1_to_3_shard_worker,
+            [str(p) for p in target_paths],
+            cap=8,
+            min_items=4,
+            max_workers=workers,
+            initializer=_init_nikud_layers_worker,
+            initargs=(str(db_file), str(CACHE_DIR), overrides, ctx_overrides, want_prov),
         )
-        cache = json.loads(cpath.read_text(encoding="utf-8"))["segments"]
-
-        shard_state[mid] = {}
-        for seg in doc["segments"]:
-            s_idx = seg["seg_index"]
-            raw = seg["source_raw"]
-            old_nk = seg["source_nikud"]
-            tok_spans = [(m.start(), m.end(), m.group(0)) for m in re.finditer(r"\S+", raw)]
-            raw_words = [t[2] for t in tok_spans]
-            old_words = old_nk.split()
-            seg_sha = hashlib.sha256(raw.encode("utf-8")).hexdigest()
-            c_seg = cache[str(s_idx)]
-            cached_sha = c_seg.get("seg_raw_sha256")
-            gate(
-                c_seg["raw_toks"] == raw_words and (not cached_sha or cached_sha == seg_sha),
-                "repair_nikud_and_homographs",
-                "cache_token_mismatch",
-                f"Token or hash mismatch in cache {mid}:{s_idx}",
-            )
-            all_opts: list[list[str]] = [
-                [
-                    o
-                    for o in (opts_i or ())
-                    if strip_diacritics(o).strip(na.PUNCT_TRIM) == strip_diacritics(raw_words[t_i]).strip(na.PUNCT_TRIM)
-                ]
-                for t_i, opts_i in enumerate(c_seg["opts"])
-            ]
-            all_morphs: list[list[dict[str, str]]] = c_seg.get("morph") or [[] for _ in raw_words]
-
-            choices: list[str] = []
-            layer_tags: list[str] = []
-
-            for idx, rtok in enumerate(raw_words):
-                stats["total_tokens"] += 1
-                if na.should_skip_token_nikud(rtok):
-                    choices.append(rtok)
-                    layer_tags.append("skip")
-                    stats["skipped"] += 1
-                    continue
-
-                opts = all_opts[idx]
-                core = na.strip_nikud(rtok).strip(na.PUNCT_TRIM)
-                if core in overrides:
-                    lead, _, trail = strip_outer_punct(rtok)
-                    ov_cand = f"{lead}{overrides[core]}{trail}"
-                    proj = na.project_nikud_onto_raw(rtok, ov_cand)
-                    if proj and na.has_vowel(proj) and na.matches_printer_vowels(rtok, proj):
-                        choices.append(proj)
-                        layer_tags.append("override_cache")
-                        continue
-                if opts:
-                    choices.append(opts[0])
-                    layer_tags.append("dicta_ktm")
-                else:
-                    choices.append(rtok)
-                    layer_tags.append("unpointed")
-
-            # Layer 3A: Sefaria citation overlay + uncited Tanach shingle overlay
-            before_sef = list(layer_tags)
-            overlay_sefaria_citations(
-                doc,
-                seg,
-                tok_spans,
+        for mid, seg_states, shard_stats, shard_prov in results:
+            shard_state[mid] = seg_states
+            for k, v in shard_stats.items():
+                stats[k] += v
+            if provenance_out is not None and shard_prov:
+                provenance_out.update(shard_prov)
+    else:
+        cur = sqlite_conn.cursor()
+        shingle_index = build_tanach_shingle_index(cur)
+        idiom_index = build_shadow_idiom_index(cur)
+        for sp in target_paths:
+            mid, seg_states, shard_stats, shard_prov = _process_layers_1_to_3_single_shard(
+                sp,
                 cur,
-                choices,
-                layer_tags,
-                all_opts=all_opts,
-                provenance_out=provenance_out,
+                cache_dir=CACHE_DIR,
+                overrides=overrides,
+                ctx_overrides=ctx_overrides,
+                shingle_index=shingle_index,
+                idiom_index=idiom_index,
+                want_provenance=want_prov,
             )
-            for idx in range(len(raw_words)):
-                if layer_tags[idx] == "sefaria_overlay" and before_sef[idx] != "sefaria_overlay":
-                    stats["sefaria_overlays"] += 1
-
-            if shingle_index:
-                stats["shingle_overlays"] += overlay_uncited_shingles(
-                    tok_spans,
-                    shingle_index,
-                    choices,
-                    layer_tags,
-                    all_opts=all_opts,
-                    provenance_out=provenance_out,
-                    prov_prefix=f"{mid}:{s_idx}",
-                )
-            if idiom_index:
-                overlay_shadow_idioms(
-                    tok_spans,
-                    idiom_index,
-                    choices,
-                    layer_tags,
-                    provenance_out=provenance_out,
-                    prov_prefix=f"{mid}:{s_idx}",
-                )
-
-            # Layer 3B: deterministic collocations + Chassidic register lexicon
-            before_col = list(layer_tags)
-            apply_collocation_guardrails(raw_words, all_opts, choices, layer_tags)
-            for idx in range(len(raw_words)):
-                if layer_tags[idx].startswith("colloc_") and not before_col[idx].startswith("colloc_"):
-                    stats["colloc_fixes"] += 1
-
-            # Tally coverage
-            oov_indices: list[int] = []
-            for idx, ch in enumerate(choices):
-                if layer_tags[idx] == "skip":
-                    continue
-                if na.has_vowel(ch):
-                    stats["pointed_layers_1_3"] += 1
-                else:
-                    if (
-                        len(old_words) == len(raw_words)
-                        and na.has_vowel(old_words[idx])
-                        and na.matches_printer_vowels(raw_words[idx], old_words[idx])
-                        and na.strip_nikud(old_words[idx]) == na.strip_nikud(raw_words[idx])
-                    ):
-                        choices[idx] = old_words[idx]
-                        layer_tags[idx] = "retained_old"
-                        stats["retained_old_fallback"] += 1
-                    else:
-                        oov_indices.append(idx)
-                        stats["residual_oov"] += 1
-
-            shard_state[mid][s_idx] = {
-                "seg_index": s_idx,
-                "tok_spans": tok_spans,
-                "raw_words": raw_words,
-                "all_opts": all_opts,
-                "all_morphs": all_morphs,
-                "choices": choices,
-                "layer_tags": layer_tags,
-                "oov_indices": oov_indices,
-                "step_he": seg.get("step_he") or doc.get("mavo", {}).get("summary_he", ""),
-            }
-
-        # Propagate canonical vocalizations across intra-maamar repeats (decoupled from citation anaphora)
-        stats["repeat_propagations"] += propagate_canonical_vocalization_in_maamar(
-            list(shard_state[mid].values()),
-            mid=mid,
-            provenance_out=provenance_out,
-        )
-
-        # Layer 3C: persistent contextual overrides (preserve Sefaria, shingle, and repeat overlays)
-        for s_idx, st in shard_state[mid].items():
-            st_raw = st["raw_words"]
-            st_choices = st["choices"]
-            st_tags = st["layer_tags"]
-            st_oov = set(st["oov_indices"])
-            for idx, rtok in enumerate(st_raw):
-                if st_tags[idx] in ("skip", "sefaria_overlay", "shingle_overlay", "canonical_repeat_overlay"):
-                    continue
-                core_cons = na.strip_nikud(rtok)
-                ckey = f"{mid}:{s_idx}:{idx}:{core_cons}"
-                if ckey in ctx_overrides:
-                    proj = na.project_nikud_onto_raw(rtok, ctx_overrides[ckey])
-                    if proj and na.has_vowel(proj) and na.matches_printer_vowels(rtok, proj):
-                        st_choices[idx] = proj
-                        st_tags[idx] = "ctx_override"
-                        stats["ctx_overrides_applied"] += 1
-                        if idx in st_oov:
-                            st_oov.remove(idx)
-                            stats["residual_oov"] = max(0, stats["residual_oov"] - 1)
-                            stats["pointed_layers_1_3"] += 1
-            st["oov_indices"] = sorted(st_oov)
+            shard_state[mid] = seg_states
+            for k, v in shard_stats.items():
+                stats[k] += v
+            if provenance_out is not None and shard_prov:
+                provenance_out.update(shard_prov)
 
     return shard_state, stats
 
@@ -3317,26 +3485,46 @@ def apply_post_merge_overlay_to_doc(
     return changed
 
 
-def cmd_overlay_only() -> int:
+def cmd_overlay_only(*, max_workers: int | None = None) -> int:
     """Re-run Sefaria citation overlay + shingle overlay + collocations onto existing shards."""
     updated = 0
     shards = sorted(SHARDS_DIR.rglob("*.json"))
     ctx_overrides = load_contextual_overrides()
     provenance_out: JsonObject = {}
-    with open_sqlite(SQLITE_PATH, readonly=True) as conn:
-        cur = conn.cursor()
-        shingle_index = build_tanach_shingle_index(cur)
-        for sp in shards:
-            doc = json.loads(sp.read_text(encoding="utf-8"))
-            if apply_post_merge_overlay_to_doc(
-                doc,
-                cur,
-                ctx_overrides=ctx_overrides,
-                shingle_index=shingle_index,
-                provenance_out=provenance_out,
-            ):
-                atomic_write_json(sp, doc)
+    workers = (
+        resolve_worker_count(len(shards), cap=8, min_items=4, max_workers=max_workers) if SQLITE_PATH.is_file() else 1
+    )
+    if workers > 1:
+        results = run_process_map(
+            _overlay_only_shard_worker,
+            [str(sp) for sp in shards],
+            cap=8,
+            min_items=4,
+            max_workers=workers,
+            initializer=_init_nikud_overlay_worker,
+            initargs=(str(SQLITE_PATH), ctx_overrides),
+        )
+        for sp_str, changed, doc_out, shard_prov in results:
+            if shard_prov:
+                provenance_out.update(shard_prov)
+            if changed and doc_out is not None:
+                atomic_write_json(Path(sp_str), doc_out)
                 updated += 1
+    else:
+        with open_sqlite(SQLITE_PATH, readonly=True) as conn:
+            cur = conn.cursor()
+            shingle_index = build_tanach_shingle_index(cur)
+            for sp in shards:
+                doc = json.loads(sp.read_text(encoding="utf-8"))
+                if apply_post_merge_overlay_to_doc(
+                    doc,
+                    cur,
+                    ctx_overrides=ctx_overrides,
+                    shingle_index=shingle_index,
+                    provenance_out=provenance_out,
+                ):
+                    atomic_write_json(sp, doc)
+                    updated += 1
     if provenance_out:
         atomic_write_json(PROVENANCE_PATH, {"schema_version": "1.0.0", "entries": provenance_out}, indent=None)
     print(f"Overlay-only complete: {updated}/{len(shards)} shards updated.")

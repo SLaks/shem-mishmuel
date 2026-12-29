@@ -392,3 +392,13 @@ WP5 typed scholarly predicates (`resolves_tension`, `builds_on_avnei_nezer`, `ex
 - `build_sugya_dossiers_and_composite_threads(shard_docs, *, generated_at="") -> SugyaDossiersDocument`
 - `build_blueprint_matches_index(shard_docs, *, generated_at="") -> BlueprintMatchesDocument`
 - `record_print_parity_pattern_feedback(store, shard_docs, *, run_id="print_parity_apparatus")`
+
+---
+
+## `smlib.parallel`
+Windows-spawn-safe `ProcessPoolExecutor` / `ThreadPoolExecutor` deterministic concurrency helpers with small-workload serial fallback and `SM_MAX_WORKERS` override:
+- `resolve_sqlite_file_path(conn) -> Path | None`
+- `resolve_worker_count(item_count, *, cap=8, min_items=4, max_workers=None) -> int`
+- `run_process_map(fn, items, *, cap=8, min_items=4, max_workers=None, initializer=None, initargs=(), chunksize=1, on_result=None) -> list[R]`
+- `run_thread_map(fn, items, *, cap=8, min_items=2, max_workers=None, on_result=None) -> list[R]`
+- `run_named_tasks(tasks, *, cap=6, max_workers=None) -> dict[str, R]`

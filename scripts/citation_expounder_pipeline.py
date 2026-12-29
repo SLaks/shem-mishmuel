@@ -18,8 +18,10 @@ Pipeline Stages (token-efficient & Canary-gated):
 from __future__ import annotations
 
 import argparse
+import atexit
 from collections import defaultdict
 from collections.abc import Mapping, Sequence
+from contextlib import ExitStack
 import hashlib
 from pathlib import Path
 import re
@@ -55,10 +57,12 @@ from smlib.io import (
     sqlite_corpus_write_tx,
 )
 from smlib.logging_utils import get_logger
+from smlib.parallel import resolve_sqlite_file_path, resolve_worker_count, run_process_map
 from smlib.schemas import (
     ExpounderFeedback,
     ExpounderStage1Verdict,
     ExpounderStage2Verdict,
+    JsonObject,
     SpanEdgeFeedback,
     resolve_run_scope,
 )
@@ -415,6 +419,232 @@ def _resolve_shard_paths(*, run_dir: Path | None, all_shards: bool, maamarim_dir
     return list(resolve_run_scope(run_dir, maamarim_dir).shard_paths)
 
 
+_EXP_WORKER_STACK: ExitStack | None = None
+_EXP_WORKER_SQLITE_CON: sqlite3.Connection | None = None
+_EXP_WORKER_GRAPH_CON: sqlite3.Connection | None = None
+_EXP_WORKER_META: JsonObject = {}
+
+
+def _close_expounder_workers() -> None:
+    global _EXP_WORKER_SQLITE_CON, _EXP_WORKER_GRAPH_CON, _EXP_WORKER_STACK
+    if _EXP_WORKER_STACK is not None:
+        try:
+            _EXP_WORKER_STACK.close()
+        except sqlite3.Error:
+            pass
+        _EXP_WORKER_STACK = None
+    _EXP_WORKER_SQLITE_CON = None
+    _EXP_WORKER_GRAPH_CON = None
+
+
+def _init_expounder_stage0_worker(
+    sqlite_path_str: str,
+    graph_path_str: str,
+    fast_key_col: str,
+    passage_key_col: str,
+    has_links: bool,
+    has_cocit: bool,
+    commentary_index: dict[str, list[str]],
+) -> None:
+    global _EXP_WORKER_SQLITE_CON, _EXP_WORKER_GRAPH_CON, _EXP_WORKER_STACK, _EXP_WORKER_META
+    _close_expounder_workers()
+    w_stack = ExitStack()
+    _EXP_WORKER_SQLITE_CON = w_stack.enter_context(open_sqlite(Path(sqlite_path_str), readonly=True))
+    _EXP_WORKER_GRAPH_CON = w_stack.enter_context(open_sqlite(Path(graph_path_str), readonly=True))
+    _EXP_WORKER_STACK = w_stack
+    _EXP_WORKER_META = {
+        "fast_key_col": fast_key_col,
+        "passage_key_col": passage_key_col,
+        "has_links": has_links,
+        "has_cocit": has_cocit,
+        "commentary_index": commentary_index,
+    }
+    atexit.register(_close_expounder_workers)
+
+
+def _extract_stage0_shard_records(
+    sp: Path,
+    doc_override: JsonObject | None,
+    *,
+    sqlite_cur: sqlite3.Cursor,
+    graph_conn: sqlite3.Connection,
+    fast_key_col: str,
+    passage_key_col: str,
+    has_links: bool,
+    has_cocit: bool,
+    commentary_index: dict[str, list[str]],
+) -> tuple[
+    str,
+    JsonObject,
+    list[tuple[str, str, str, str, str, int, str, int | None, np.ndarray]],
+    list[tuple[str, str, str, np.ndarray, np.ndarray, list[str], str]],
+    list[tuple[str, str, bool]],
+    list[str],
+]:
+    doc: JsonObject = doc_override if doc_override is not None else fast_loads(sp.read_text(encoding="utf-8"))
+    mid = str(doc.get("maamar_id") or "")
+    segs_by_idx = {int(s["seg_index"]): s for s in doc.get("segments", []) if s.get("seg_index") is not None}
+
+    node_rows: list[tuple[str, str, str, str, str, int, str, int | None, np.ndarray]] = []
+    edge_rows: list[tuple[str, str, str, np.ndarray, np.ndarray, list[str], str]] = []
+    surface_phrases: list[tuple[str, str, bool]] = []
+    base_refs: list[str] = []
+
+    for cit in doc.get("citations") or []:
+        sref = str(cit.get("sefaria_ref") or "").strip()
+        if not sref or cit.get("source_text_available") is False:
+            continue
+        si = int(cit.get("seg_index") or 0)
+        seg = segs_by_idx.get(si) or {}
+        seg_raw = str(seg.get("source_raw") or "")
+        step_he = str(seg.get("step_he") or "")
+        anchor_ex = str((cit.get("source_anchor") or {}).get("exact_text") or "")
+        base_he = str(cit.get("canonical_excerpt_he") or anchor_ex)
+        tier, era_yr = classify_witness_chronology(sref, str(cit.get("category") or ""))
+
+        base_vec = _load_existing_embedding(
+            sqlite_cur,
+            sref,
+            base_he,
+            fast_key_col=fast_key_col,
+            passage_key_col=passage_key_col,
+        )
+        base_stem_vec = text_to_feature_vec(base_he, dim=_VEC_DIM)
+        node_rows.append(
+            (
+                sref,
+                "canonical_source",
+                "segments",
+                str(cit.get("display_ref_he") or sref),
+                str(cit.get("category") or ""),
+                tier,
+                "",
+                era_yr,
+                base_vec,
+            )
+        )
+        base_refs.append(sref)
+
+        sm_key = f"sm:{mid}:s{si}"
+        if step_he:
+            surface_phrases.append((sm_key, step_he, True))
+        elif seg_raw:
+            surface_phrases.append((sm_key, trim_word_boundary(seg_raw, 120), False))
+        sm_context = f"{step_he} {cg.mask_base_quote_tokens(seg_raw, anchor_ex)}".strip()
+        sm_vec = text_to_feature_vec(sm_context or seg_raw, dim=_VEC_DIM)
+        sm_delta = cg.gram_schmidt_delta(sm_vec, base_stem_vec)
+        hdr_he = str((doc.get("title") or {}).get("header_he") or mid)
+        node_rows.append(
+            (
+                sm_key,
+                "shem_mishmuel",
+                "maamarim",
+                hdr_he,
+                "acharonim_chassidus",
+                TIER_EARLY_ACHARONIM,
+                "sochatchov_avnei_nezer",
+                1926,
+                sm_vec,
+            )
+        )
+        sm_stems = cg.content_stems(step_he or anchor_ex)[:8]
+        edge_rows.append((sref, sm_key, "sm_expounds_primary", sm_delta, sm_vec, sm_stems, "stage0"))
+
+        if tier <= TIER_RISHONIM:
+            q_texts = [
+                base_he[int(sp_i[0]) : int(sp_i[1])]
+                for sp_i in (cit.get("quote_spans") or [])
+                if isinstance(sp_i, (list, tuple))
+                and len(sp_i) >= 2
+                and 0 <= int(sp_i[0]) < int(sp_i[1]) <= len(base_he)
+            ]
+            cands = _find_candidate_expounders_for_citation(
+                sqlite_cur,
+                graph_conn,
+                base_ref=sref,
+                seg_raw=seg_raw,
+                anchor_exact=anchor_ex,
+                existing_cands=set(),
+                has_links_table=has_links,
+                has_cocit_table=has_cocit,
+                commentary_index=commentary_index,
+                quote_spans_texts=q_texts,
+                base_excerpt=base_he,
+            )
+            for cand_ref, _curl, cand_cat, cand_he, e_kind in cands:
+                c_tier, c_yr = classify_witness_chronology(cand_ref, cand_cat)
+                try:
+                    c_disp = hrr.resolve_hebrew_ref(cand_ref, cand_ref)
+                except (ValueError, sqlite3.Error):
+                    c_disp = cand_ref
+                c_vec = _load_existing_embedding(
+                    sqlite_cur,
+                    cand_ref,
+                    cand_he,
+                    fast_key_col=fast_key_col,
+                    passage_key_col=passage_key_col,
+                )
+                res_txt = cg.mask_base_quote_tokens(cand_he, base_he)
+                if res_txt:
+                    surface_phrases.append((cand_ref, trim_word_boundary(res_txt, 160), False))
+                res_vec = text_to_feature_vec(res_txt, dim=_VEC_DIM)
+                d_vec = cg.gram_schmidt_delta(res_vec, base_stem_vec)
+                node_rows.append(
+                    (
+                        cand_ref,
+                        "expounder",
+                        "segments",
+                        c_disp,
+                        cand_cat,
+                        c_tier,
+                        "",
+                        c_yr,
+                        c_vec,
+                    )
+                )
+                cand_stems = cg.content_stems(res_txt)[:8]
+                edge_rows.append(
+                    (
+                        sref,
+                        cand_ref,
+                        e_kind if e_kind in cg.VALID_EDGE_KINDS else "expounds_primary",
+                        d_vec,
+                        res_vec,
+                        cand_stems,
+                        "stage0",
+                    )
+                )
+
+    return str(sp), doc, node_rows, edge_rows, surface_phrases, base_refs
+
+
+def _stage0_shard_worker(
+    task: tuple[str, JsonObject | None],
+) -> tuple[
+    str,
+    JsonObject,
+    list[tuple[str, str, str, str, str, int, str, int | None, np.ndarray]],
+    list[tuple[str, str, str, np.ndarray, np.ndarray, list[str], str]],
+    list[tuple[str, str, bool]],
+    list[str],
+]:
+    sp_str, doc_override = task
+    if _EXP_WORKER_SQLITE_CON is None or _EXP_WORKER_GRAPH_CON is None:
+        raise RuntimeError("Expounder stage0 worker SQLite connections were not initialized")
+    m = _EXP_WORKER_META
+    return _extract_stage0_shard_records(
+        Path(sp_str),
+        doc_override,
+        sqlite_cur=_EXP_WORKER_SQLITE_CON.cursor(),
+        graph_conn=_EXP_WORKER_GRAPH_CON,
+        fast_key_col=m["fast_key_col"],
+        passage_key_col=m["passage_key_col"],
+        has_links=m["has_links"],
+        has_cocit=m["has_cocit"],
+        commentary_index=m["commentary_index"],
+    )
+
+
 def run_stage0(
     shard_paths: list[Path],
     *,
@@ -423,6 +653,7 @@ def run_stage0(
     write_shards: bool = True,
     learning_path: Path | None = None,
     shard_docs_by_path: Mapping[Path, dict[str, Any]] | None = None,
+    max_workers: int | None = None,
 ) -> dict[str, Any]:
     """Populate `citation_graph.sqlite`, encode delta vectors, and cluster interpretive angles."""
     tbls = {
@@ -447,148 +678,100 @@ def run_stage0(
     angles_stamped = 0
     base_refs_touched: set[str] = set()
     surface_phrases_by_rel: dict[str, str] = {}
-    loaded_docs: list[tuple[Path, dict[str, Any]]] = []
+    loaded_docs: list[tuple[Path, JsonObject]] = []
     changed_paths: list[Path] = []
 
-    for sp in shard_paths:
-        if shard_docs_by_path is not None and sp in shard_docs_by_path:
-            doc = shard_docs_by_path[sp]
-        else:
-            doc = fast_loads(sp.read_text(encoding="utf-8"))
-        loaded_docs.append((sp, doc))
-        mid = str(doc.get("maamar_id") or "")
-        segs_by_idx = {int(s["seg_index"]): s for s in doc.get("segments", []) if s.get("seg_index") is not None}
+    sqlite_file = resolve_sqlite_file_path(sqlite_cur.connection)
+    graph_file = resolve_sqlite_file_path(graph_conn)
+    workers = (
+        resolve_worker_count(len(shard_paths), cap=8, min_items=4, max_workers=max_workers)
+        if (sqlite_file is not None and graph_file is not None)
+        else 1
+    )
 
-        for cit in doc.get("citations") or []:
-            sref = str(cit.get("sefaria_ref") or "").strip()
-            if not sref or cit.get("source_text_available") is False:
-                continue
-            si = int(cit.get("seg_index") or 0)
-            seg = segs_by_idx.get(si) or {}
-            seg_raw = str(seg.get("source_raw") or "")
-            step_he = str(seg.get("step_he") or "")
-            anchor_ex = str((cit.get("source_anchor") or {}).get("exact_text") or "")
-            base_he = str(cit.get("canonical_excerpt_he") or anchor_ex)
-            tier, era_yr = classify_witness_chronology(sref, str(cit.get("category") or ""))
-
-            base_vec = _load_existing_embedding(
-                sqlite_cur,
-                sref,
-                base_he,
+    if workers > 1 and sqlite_file is not None and graph_file is not None:
+        # Ensure any pending graph schema/writes are flushed so read-only workers see a clean snapshot
+        graph_conn.commit()
+        worker_tasks = [
+            (
+                str(sp),
+                (shard_docs_by_path[sp] if (shard_docs_by_path is not None and sp in shard_docs_by_path) else None),
+            )
+            for sp in shard_paths
+        ]
+        extracted_batch = run_process_map(
+            _stage0_shard_worker,
+            worker_tasks,
+            cap=8,
+            min_items=4,
+            max_workers=workers,
+            initializer=_init_expounder_stage0_worker,
+            initargs=(
+                str(sqlite_file),
+                str(graph_file),
+                fast_key_col,
+                passage_key_col,
+                has_links,
+                has_cocit,
+                commentary_index,
+            ),
+        )
+    else:
+        extracted_batch = [
+            _extract_stage0_shard_records(
+                sp,
+                shard_docs_by_path[sp] if (shard_docs_by_path is not None and sp in shard_docs_by_path) else None,
+                sqlite_cur=sqlite_cur,
+                graph_conn=graph_conn,
                 fast_key_col=fast_key_col,
                 passage_key_col=passage_key_col,
+                has_links=has_links,
+                has_cocit=has_cocit,
+                commentary_index=commentary_index,
             )
-            base_stem_vec = text_to_feature_vec(base_he, dim=_VEC_DIM)
-            cg.upsert_graph_node(
-                graph_conn,
-                ref_key=sref,
-                node_kind="canonical_source",
-                source_table="segments",
-                display_ref_he=str(cit.get("display_ref_he") or sref),
-                category=str(cit.get("category") or ""),
-                chronology_tier=tier,
-                era_year=era_yr,
-                base_vec=base_vec,
-            )
-            base_refs_touched.add(sref)
-            nodes_added += 1
+            for sp in shard_paths
+        ]
 
-            # Register Shem MiShmuel segment node & sm_expounds_primary edge
-            sm_key = f"sm:{mid}:s{si}"
-            if step_he:
-                surface_phrases_by_rel[sm_key] = step_he
-            elif seg_raw:
-                surface_phrases_by_rel.setdefault(sm_key, trim_word_boundary(seg_raw, 120))
-            sm_context = f"{step_he} {cg.mask_base_quote_tokens(seg_raw, anchor_ex)}".strip()
-            sm_vec = text_to_feature_vec(sm_context or seg_raw, dim=_VEC_DIM)
-            sm_delta = cg.gram_schmidt_delta(sm_vec, base_stem_vec)
-            hdr_he = str((doc.get("title") or {}).get("header_he") or mid)
+    # Single-writer parent SQLite upsert pass in deterministic shard order
+    for sp_str, doc, node_rows, edge_rows, surface_phrases, base_refs in extracted_batch:
+        sp = Path(sp_str)
+        if shard_docs_by_path is not None and sp in shard_docs_by_path:
+            # Preserve caller's in-memory dict reference when provided
+            loaded_docs.append((sp, shard_docs_by_path[sp]))
+        else:
+            loaded_docs.append((sp, doc))
+        for key_s, phrase_s, overwrite_s in surface_phrases:
+            if overwrite_s:
+                surface_phrases_by_rel[key_s] = phrase_s
+            else:
+                surface_phrases_by_rel.setdefault(key_s, phrase_s)
+        base_refs_touched.update(base_refs)
+        for ref_key, n_kind, src_tbl, disp_he, cat, c_tier, strm, era_yr, vec in node_rows:
             cg.upsert_graph_node(
                 graph_conn,
-                ref_key=sm_key,
-                node_kind="shem_mishmuel",
-                source_table="maamarim",
-                display_ref_he=hdr_he,
-                category="acharonim_chassidus",
-                chronology_tier=TIER_EARLY_ACHARONIM,
-                stream="sochatchov_avnei_nezer",
-                era_year=1926,
-                base_vec=sm_vec,
+                ref_key=ref_key,
+                node_kind=n_kind,
+                source_table=src_tbl,
+                display_ref_he=disp_he,
+                category=cat,
+                chronology_tier=c_tier,
+                stream=strm,
+                era_year=era_yr,
+                base_vec=vec,
             )
-            sm_stems = cg.content_stems(step_he or anchor_ex)[:8]
+            nodes_added += 1
+        for base_ref, rel_ref, e_kind, d_vec, r_vec, a_stems, s_orig in edge_rows:
             cg.upsert_graph_edge(
                 graph_conn,
-                base_ref=sref,
-                related_ref=sm_key,
-                edge_kind="sm_expounds_primary",
-                delta_vec=sm_delta,
-                residual_vec=sm_vec,
-                angle_stems=sm_stems,
-                source_origin="stage0",
+                base_ref=base_ref,
+                related_ref=rel_ref,
+                edge_kind=e_kind,
+                delta_vec=d_vec,
+                residual_vec=r_vec,
+                angle_stems=a_stems,
+                source_origin=s_orig,
             )
             edges_added += 1
-
-            # Populate external expounder edges for primary citations
-            if tier <= TIER_RISHONIM:
-                q_texts = [
-                    base_he[int(sp[0]) : int(sp[1])]
-                    for sp in (cit.get("quote_spans") or [])
-                    if isinstance(sp, (list, tuple)) and len(sp) >= 2 and 0 <= int(sp[0]) < int(sp[1]) <= len(base_he)
-                ]
-                cands = _find_candidate_expounders_for_citation(
-                    sqlite_cur,
-                    graph_conn,
-                    base_ref=sref,
-                    seg_raw=seg_raw,
-                    anchor_exact=anchor_ex,
-                    existing_cands=set(),
-                    has_links_table=has_links,
-                    has_cocit_table=has_cocit,
-                    commentary_index=commentary_index,
-                    quote_spans_texts=q_texts,
-                    base_excerpt=base_he,
-                )
-                for cand_ref, _curl, cand_cat, cand_he, e_kind in cands:
-                    c_tier, c_yr = classify_witness_chronology(cand_ref, cand_cat)
-                    try:
-                        c_disp = hrr.resolve_hebrew_ref(cand_ref, cand_ref)
-                    except (ValueError, sqlite3.Error):
-                        c_disp = cand_ref
-                    c_vec = _load_existing_embedding(
-                        sqlite_cur,
-                        cand_ref,
-                        cand_he,
-                        fast_key_col=fast_key_col,
-                        passage_key_col=passage_key_col,
-                    )
-                    res_txt = cg.mask_base_quote_tokens(cand_he, base_he)
-                    if res_txt:
-                        surface_phrases_by_rel.setdefault(cand_ref, trim_word_boundary(res_txt, 160))
-                    res_vec = text_to_feature_vec(res_txt, dim=_VEC_DIM)
-                    d_vec = cg.gram_schmidt_delta(res_vec, base_stem_vec)
-                    cg.upsert_graph_node(
-                        graph_conn,
-                        ref_key=cand_ref,
-                        node_kind="expounder",
-                        source_table="segments",
-                        display_ref_he=c_disp,
-                        category=cand_cat,
-                        chronology_tier=c_tier,
-                        era_year=c_yr,
-                        base_vec=c_vec,
-                    )
-                    cand_stems = cg.content_stems(res_txt)[:8]
-                    cg.upsert_graph_edge(
-                        graph_conn,
-                        base_ref=sref,
-                        related_ref=cand_ref,
-                        edge_kind=e_kind if e_kind in cg.VALID_EDGE_KINDS else "expounds_primary",
-                        delta_vec=d_vec,
-                        residual_vec=res_vec,
-                        angle_stems=cand_stems,
-                        source_origin="stage0",
-                    )
-                    edges_added += 1
 
     # Cluster each unique touched base_ref ONCE across all shards in scope, then stamp angle metadata
     angle_map_by_ref: dict[str, list[dict[str, Any]]] = {}

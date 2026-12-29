@@ -43,6 +43,7 @@ from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics
 from smlib.adaptive_learning import is_plausible_rt_expansion
 from smlib.adaptive_patterns import load_effective_pattern_tuple_from_disk
 from smlib.io import ensure_utf8_stdio, fast_loads
+from smlib.parallel import run_process_map
 from smlib.schemas import (
     BiureiMusagimDocument,
     BlueprintMatchesDocument,
@@ -51,6 +52,7 @@ from smlib.schemas import (
     EraAndLineageDocument,
     GraphSectionDetailsShard,
     GraphTopologyDocument,
+    JsonObject,
     KushyaIndexDocument,
     SourcesManifestDocument,
     SugyaDossiersDocument,
@@ -810,6 +812,1067 @@ def validate_sharded_indexes(
     _ = json  # keep stdlib import active if extended
 
 
+_VAL_WORKER_CTX: JsonObject = {}
+
+
+def _init_validate_shard_worker(
+    maamar_schema: JsonObject,
+    theme_ids: frozenset[str],
+    audits_by_id: dict[str, JsonObject],
+    unresolved_by_id: dict[str, JsonObject],
+    declarative_traps: tuple[tuple[str, str], ...],
+    strict_editorial: bool,
+    strict_status_lattice: bool,
+    enforce_lattice_ratchet: bool,
+    status_lattice_baseline: dict[str, set[str]],
+) -> None:
+    global _VAL_WORKER_CTX
+    _VAL_WORKER_CTX = {
+        "maamar_schema": maamar_schema,
+        "theme_ids": theme_ids,
+        "audits_by_id": audits_by_id,
+        "unresolved_by_id": unresolved_by_id,
+        "declarative_traps": declarative_traps,
+        "strict_editorial": strict_editorial,
+        "strict_status_lattice": strict_status_lattice,
+        "enforce_lattice_ratchet": enforce_lattice_ratchet,
+        "status_lattice_baseline": status_lattice_baseline,
+    }
+
+
+def _validate_single_shard(
+    mid: str,
+    shard_path: Path,
+    entry: JsonObject,
+    *,
+    maamar_schema: JsonObject,
+    theme_ids: frozenset[str],
+    audits_by_id: dict[str, JsonObject],
+    unresolved_by_id: dict[str, JsonObject],
+    declarative_traps: tuple[tuple[str, str], ...],
+    strict_editorial: bool,
+    strict_status_lattice: bool,
+    enforce_lattice_ratchet: bool,
+    status_lattice_baseline: dict[str, set[str]],
+) -> tuple[
+    str,
+    list[str],
+    list[str],
+    list[str],
+    JsonObject,
+    int,
+    list[tuple[str, JsonObject]],
+    list[tuple[str, JsonObject]],
+    list[str],
+    list[tuple[str, str, str]],
+    dict[str, int],
+    tuple[int, int, int, int, int, int],
+]:
+    from collections import Counter
+    from smlib.structural_crf import check_structural_crf_distribution_health
+
+    errs = ValidationErrorList()
+    editorial_warnings: list[str] = []
+    lattice_warnings: list[str] = []
+    works_reg = get_works_registry()
+    crf_role_counts: Counter[str] = Counter()
+    shard_citations: list[tuple[str, JsonObject]] = []
+    shard_parallels: list[tuple[str, JsonObject]] = []
+    expected_unresolved_ids: set[str] = set()
+    shard_delayed_target_mids: list[tuple[str, str, str]] = []
+    shard_corpus_voc = 0
+    shard_corpus_pointed = 0
+    shard_rt_entries = 0
+    shard_typo_entries = 0
+    shard_self_refs = 0
+    shard_extra_excerpts = 0
+
+    maamar = load_json(shard_path)
+    seg_count = len(maamar.get("segments", []))
+    validate_against_schema(maamar, maamar_schema, maamar_schema, f"maamar({mid})", errs)
+
+    if maamar["maamar_id"] != mid:
+        errs.add(f"maamar({mid})", "maamar_id mismatch with ToC")
+    if maamar["title"]["header_he"] != entry["header_he"]:
+        errs.add(f"maamar({mid})", "header_he mismatch with ToC")
+    if not maamar["title"]["header_he"].strip() or NIKUD_RE.search(maamar["title"]["header_he"]):
+        errs.add(f"maamar({mid})", "header_he is blank or contains forbidden nikud")
+
+    # Non-blank Mavo & Opening Anchor book-sync checks
+    oa = maamar["mavo"]["opening_anchor"]
+    if (
+        not maamar["mavo"]["summary_he"].strip()
+        or not maamar["mavo"]["core_yesod"]["statement_he"].strip()
+        or not maamar["mavo"]["avodah_takeaway_he"].strip()
+    ):
+        errs.add(f"maamar({mid}).mavo", "Blank summary_he, core_yesod.statement_he, or avodah_takeaway_he")
+    oa_disp_norm = oa["display_ref_he"].replace("״", '"')
+    if oa["sefaria_ref"].startswith("Rashi on ") and 'רש"י' not in oa_disp_norm:
+        errs.add(
+            f"maamar({mid}).opening_anchor",
+            f"sefaria_ref '{oa['sefaria_ref']}' does not match display_ref_he '{oa['display_ref_he']}'",
+        )
+    if oa["sefaria_ref"].startswith("Ramban on ") and 'רמב"ן' not in oa_disp_norm:
+        errs.add(
+            f"maamar({mid}).opening_anchor",
+            f"sefaria_ref '{oa['sefaria_ref']}' does not match display_ref_he '{oa['display_ref_he']}'",
+        )
+    oa_err = hrr.validate_display_ref_completeness(oa["sefaria_ref"], oa["display_ref_he"])
+    if oa_err:
+        errs.add(f"maamar({mid}).opening_anchor", oa_err)
+    br = maamar["mavo"]["core_yesod"].get("halacha_to_chassidus_bridge")
+    if br and br.get("source_ref_he"):
+        if hrr.ASCII_ALPHA_RE.search(br["source_ref_he"]) or hrr.DOUBLE_SPACE_RE.search(br["source_ref_he"]):
+            errs.add(
+                f"maamar({mid}).mavo.bridge",
+                f"Invalid Hebrew characters/spacing in source_ref_he '{br['source_ref_he']}'",
+            )
+
+    shard_themes = [tm["theme_id"] for tm in maamar["theme_memberships"]]
+    if sorted(shard_themes) != sorted(entry["theme_ids"]):
+        errs.add(
+            f"maamar({mid})",
+            f"theme_ids mismatch: shard={shard_themes} vs toc={entry['theme_ids']}",
+        )
+    for tid in shard_themes:
+        if tid not in theme_ids:
+            errs.add(f"maamar({mid})", f"Unknown theme_id '{tid}'")
+
+    segs_by_idx: dict[int, JsonObject] = {}
+    shard_cits_by_seg: dict[int, list[JsonObject]] = {}
+    for _c in maamar.get("citations") or []:
+        shard_cits_by_seg.setdefault(int(_c.get("seg_index") or 0), []).append(_c)
+    shard_srefs_by_seg: dict[int, list[JsonObject]] = {}
+    for _sr in maamar.get("self_refs") or []:
+        shard_srefs_by_seg.setdefault(int(_sr.get("seg_index") or 0), []).append(_sr)
+    shard_voc_tokens = 0
+    shard_pointed_tokens = 0
+    kushya_ids = {k["kushya_id"] for k in maamar["mavo"]["kushyos"]}
+    seen_gl_keys: set[str] = set()
+    for seg in maamar["segments"]:
+        sidx = seg["seg_index"]
+        segs_by_idx[sidx] = seg
+        raw = seg["source_raw"]
+        if not raw.strip():
+            errs.add(f"maamar({mid}).seg[{sidx}]", "Blank source_raw")
+        if "biur_he" in seg or "elucidation_woven_he" in seg:
+            errs.add(f"maamar({mid}).seg[{sidx}]", "Forbidden legacy biur_he or elucidation_woven_he present")
+        is_yr_hdr = seg["discourse_role"] == "year_header" and len(raw.strip()) < 45
+        if not is_yr_hdr:
+            step_he = (seg.get("step_he") or "").strip()
+            if len(step_he) < 4 or len(step_he) > 140 or not any("\u05d0" <= ch <= "\u05ea" for ch in step_he):
+                errs.add(f"maamar({mid}).seg[{sidx}]", f"Missing or invalid marginal step_he ({step_he!r})")
+            elif NIKUD_RE.search(step_he) or hrr.ASCII_ALPHA_RE.search(step_he):
+                errs.add(f"maamar({mid}).seg[{sidx}]", f"step_he must be unpointed Hebrew ({step_he!r})")
+            elif step_he == raw.strip():
+                errs.add(f"maamar({mid}).seg[{sidx}]", "step_he silently copied source_raw")
+        prev_gl_end = 0
+        for gl_i, gl in enumerate(seg.get("glosses_he", [])):
+            gs, ge = gl["char_start"], gl["char_end"]
+            if gs < prev_gl_end or ge <= gs or ge > len(raw):
+                errs.add(
+                    f"maamar({mid}).seg[{sidx}].gloss[{gl_i}]",
+                    f"Invalid/overlapping gloss range [{gs}:{ge}]",
+                )
+            prev_gl_end = max(prev_gl_end, ge)
+            if raw[gs:ge] != gl["phrase_he"]:
+                errs.add(
+                    f"maamar({mid}).seg[{sidx}].gloss[{gl_i}]",
+                    f"Gloss slice [{gs}:{ge}]='{raw[gs:ge]}' != '{gl['phrase_he']}'",
+                )
+            g_txt = (gl.get("gloss_he") or "").strip()
+            if (
+                len(g_txt) < 3
+                or not any("\u05d0" <= ch <= "\u05ea" for ch in g_txt)
+                or hrr.ASCII_ALPHA_RE.search(g_txt)
+            ):
+                errs.add(f"maamar({mid}).seg[{sidx}].gloss[{gl_i}]", f"Invalid Hebrew gloss_he '{g_txt}'")
+            else:
+                gl_reasons = gf.check_gloss_quality(raw, gs, ge, gl["phrase_he"], g_txt, seg.get("rashei_tevos", []))
+                if gl_reasons:
+                    errs.add(
+                        f"maamar({mid}).seg[{sidx}].gloss[{gl_i}]",
+                        f"Gloss violates anti-RT-mirror guardrail ({', '.join(gl_reasons)}): {gl['phrase_he']!r}",
+                    )
+            pkey = gf.normalize_gloss_phrase_key(gl["phrase_he"])
+            if pkey and pkey in seen_gl_keys:
+                errs.add(
+                    f"maamar({mid}).seg[{sidx}].gloss[{gl_i}]",
+                    f"Duplicate gloss phrase in maamar: {gl['phrase_he']!r}",
+                )
+            elif pkey:
+                seen_gl_keys.add(pkey)
+        unpointed = strip_nikud(seg["source_nikud"])
+        if unpointed != strip_nikud(raw):
+            errs.add(
+                f"maamar({mid}).seg[{sidx}]",
+                f"Nikud consonant drift!\n  raw:       {raw[:80]}\n  unpointed: {unpointed[:80]}",
+            )
+        else:
+            for rtok, ntok in zip(raw.split(), seg["source_nikud"].split(), strict=False):
+                if not na.should_skip_token_nikud(rtok):
+                    shard_voc_tokens += 1
+                    shard_corpus_voc += 1
+                    if na.has_vowel(ntok):
+                        shard_pointed_tokens += 1
+                        shard_corpus_pointed += 1
+                    if na.strip_nikud(rtok).strip(na.PUNCT_TRIM) == "רוגזו" and not na.has_vowel(ntok):
+                        errs.add(f"maamar({mid}).seg[{sidx}]", f"Unpointed רוגזו detected: '{ntok}'")
+
+        for trap_pat, trap_msg in declarative_traps:
+            if trap_pat in seg["source_nikud"]:
+                errs.add(f"maamar({mid}).seg[{sidx}]", trap_msg)
+        if "חוֹשֵׂךְ" in seg["source_nikud"] and ("בְּנוֹ" not in seg["source_nikud"] and "שִׁבְטוֹ" not in seg["source_nikud"]):
+            errs.add(f"maamar({mid}).seg[{sidx}]", "Wrong homograph חוֹשֵׂךְ ('who withholds') instead of חוֹשֶׁךְ")
+        new_meta = set(na.CANTILLATION_AND_META_RE.findall(seg["source_nikud"])) - set(
+            na.CANTILLATION_AND_META_RE.findall(raw)
+        )
+        if new_meta:
+            codes = ", ".join(f"U+{ord(ch):04X}" for ch in sorted(new_meta))
+            errs.add(
+                f"maamar({mid}).seg[{sidx}]",
+                f"Stray cantillation/meta mark(s) in source_nikud: {codes}",
+            )
+        # Reject illegal double vowel marks on a single Hebrew consonant (preserves Masoretic dechiq dagesh)
+        for bchar, cmarks in na.cluster_hebrew(seg["source_nikud"]):
+            if na.HEBREW_LETTER_RE.match(bchar) and len(na.VOWEL_ONLY_RE.findall(cmarks)) > 1:
+                errs.add(
+                    f"maamar({mid}).seg[{sidx}]",
+                    f"Multiple vowel marks on single consonant {bchar + cmarks!r}",
+                )
+
+        prev_rt_end = 0
+        rt_span_set: set[tuple[int, int]] = set()
+        for rt in seg["rashei_tevos"]:
+            shard_rt_entries += 1
+            rs, re_pos = rt["char_start"], rt["char_end"]
+            if rs < prev_rt_end or re_pos <= rs or re_pos > len(raw):
+                errs.add(
+                    f"maamar({mid}).seg[{sidx}].rt({rt['abbr']})",
+                    f"Overlapping, unsorted, or out-of-bounds rashei_tevos range [{rs}:{re_pos}] after {prev_rt_end}",
+                )
+            prev_rt_end = max(prev_rt_end, re_pos)
+            rt_span_set.add((rs, re_pos))
+            sliced = raw[rs:re_pos]
+            if sliced != rt["abbr"]:
+                errs.add(
+                    f"maamar({mid}).seg[{sidx}].rt({rt['abbr']})",
+                    f"Offset [{rs}:{re_pos}] sliced '{sliced}', expected '{rt['abbr']}'",
+                )
+            exp_he = (rt.get("expanded_he") or "").strip()
+            if not exp_he or not any("\u05d0" <= ch <= "\u05ea" for ch in exp_he):
+                errs.add(
+                    f"maamar({mid}).seg[{sidx}].rt({rt['abbr']})",
+                    f"Blank or non-Hebrew expanded_he: '{exp_he}'",
+                )
+            if " / " in exp_he:
+                errs.add(
+                    f"maamar({mid}).seg[{sidx}].rt({rt['abbr']})",
+                    f"Unresolved dual-meaning slash in expanded_he: '{exp_he}'",
+                )
+            for bad_pf in load_effective_pattern_tuple_from_disk("corrupt_rt_prefixes"):
+                if bad_pf in exp_he:
+                    errs.add(
+                        f"maamar({mid}).seg[{sidx}].rt({rt['abbr']})",
+                        f"Corrupt prefix expansion '{bad_pf}' in '{exp_he}'",
+                    )
+            if exp_he and not is_plausible_rt_expansion(rt["abbr"], exp_he):
+                errs.add(
+                    f"maamar({mid}).seg[{sidx}].rt({rt['abbr']})",
+                    f"Implausible/offset-shifted rashei_tevos expansion '{rt['abbr']}' -> '{exp_he}'",
+                )
+            ntok_rt = rtr.normalize_tok(rt["abbr"])
+            if '"' in ntok_rt:
+                ex_flag, ex_reason = rtr.is_exempt_gershayim_token(raw, rs, re_pos, ntok_rt)
+                if ex_flag:
+                    errs.add(
+                        f"maamar({mid}).seg[{sidx}].rt({rt['abbr']})",
+                        f"Exempt {ex_reason} token wrongly expanded as '{exp_he}'",
+                    )
+
+        # 100% acronym & mandatory geresh completeness check
+        for m_rt in rtr.GERSHAYIM_RE.finditer(raw):
+            rs, re_pos = m_rt.start(), m_rt.end()
+            ntok_rt = rtr.normalize_tok(m_rt.group(0))
+            ex_flag, _ = rtr.is_exempt_gershayim_token(raw, rs, re_pos, ntok_rt)
+            if not ex_flag and (rs, re_pos) not in rt_span_set:
+                errs.add(
+                    f"maamar({mid}).seg[{sidx}].rt({m_rt.group(0)})",
+                    f"Missing rashei_tevos expansion for non-exempt acronym '{m_rt.group(0)}' at [{rs}:{re_pos}]",
+                )
+        for m_gr in rtr.GERESH_RE.finditer(raw):
+            rs, re_pos = m_gr.start(), m_gr.end()
+            ntok_rt = rtr.normalize_tok(m_gr.group(0))
+            if (
+                ntok_rt in rtr.GERESH_UNAMBIGUOUS
+                and not rtr.is_suppressed_geresh(ntok_rt)
+                and (rs, re_pos) not in rt_span_set
+            ):
+                errs.add(
+                    f"maamar({mid}).seg[{sidx}].rt({m_gr.group(0)})",
+                    f"Missing mandatory geresh expansion '{m_gr.group(0)}' at [{rs}:{re_pos}]",
+                )
+
+        prev_tp_end = 0
+        typo_span_set: list[tuple[int, int]] = []
+        for tp_i, tp in enumerate(seg.get("typos", [])):
+            shard_typo_entries += 1
+            ts, te = tp["char_start"], tp["char_end"]
+            if ts < prev_tp_end or te <= ts or te > len(raw):
+                errs.add(
+                    f"maamar({mid}).seg[{sidx}].typo[{tp_i}]",
+                    f"Invalid or overlapping typo range [{ts}:{te}] after {prev_tp_end}",
+                )
+            prev_tp_end = max(prev_tp_end, te)
+            typo_span_set.append((ts, te))
+            if raw[ts:te] != tp["original_he"]:
+                errs.add(
+                    f"maamar({mid}).seg[{sidx}].typo[{tp_i}]",
+                    f"Typo slice [{ts}:{te}]='{raw[ts:te]}' != '{tp['original_he']}'",
+                )
+            sugg_he = (tp.get("suggested_he") or "").strip()
+            orig_he = (tp.get("original_he") or "").strip()
+            if (
+                not sugg_he
+                or not any("\u05d0" <= ch <= "\u05ea" for ch in sugg_he)
+                or NIKUD_RE.search(sugg_he)
+                or hrr.ASCII_ALPHA_RE.search(sugg_he)
+            ):
+                errs.add(
+                    f"maamar({mid}).seg[{sidx}].typo[{tp_i}]",
+                    f"suggested_he must be unpointed Rabbinic Hebrew ({sugg_he!r})",
+                )
+            elif strip_nikud(sugg_he) == strip_nikud(orig_he):
+                errs.add(
+                    f"maamar({mid}).seg[{sidx}].typo[{tp_i}]",
+                    f"Typo suggested_he {sugg_he!r} has identical consonants to original_he {orig_he!r}",
+                )
+            note_he = (tp.get("note_he") or "").strip()
+            if (
+                len(note_he) < 4
+                or len(note_he) > 200
+                or not any("\u05d0" <= ch <= "\u05ea" for ch in note_he)
+                or NIKUD_RE.search(note_he)
+                or hrr.ASCII_ALPHA_RE.search(note_he)
+            ):
+                errs.add(
+                    f"maamar({mid}).seg[{sidx}].typo[{tp_i}]",
+                    f"note_he must be 4..200 chars of unpointed Rabbinic Hebrew ({note_he!r})",
+                )
+            sugg_nk = tp.get("suggested_nikud")
+            if sugg_nk is not None:
+                if strip_nikud(sugg_nk) != strip_nikud(tp["suggested_he"]):
+                    errs.add(
+                        f"maamar({mid}).seg[{sidx}].typo[{tp_i}]",
+                        f"suggested_nikud {sugg_nk!r} drifted from suggested_he {tp['suggested_he']!r}",
+                    )
+                new_tp_meta = set(na.CANTILLATION_AND_META_RE.findall(sugg_nk)) - set(
+                    na.CANTILLATION_AND_META_RE.findall(tp["suggested_he"])
+                )
+                if new_tp_meta:
+                    codes = ", ".join(f"U+{ord(ch):04X}" for ch in sorted(new_tp_meta))
+                    errs.add(
+                        f"maamar({mid}).seg[{sidx}].typo[{tp_i}]",
+                        f"Stray cantillation/meta mark(s) in suggested_nikud: {codes}",
+                    )
+                for bchar, cmarks in na.cluster_hebrew(sugg_nk):
+                    if na.HEBREW_LETTER_RE.match(bchar) and len(na.VOWEL_ONLY_RE.findall(cmarks)) > 1:
+                        errs.add(
+                            f"maamar({mid}).seg[{sidx}].typo[{tp_i}]",
+                            f"Multiple vowel marks on single consonant {bchar + cmarks!r} in suggested_nikud",
+                        )
+
+        # Editorial sub-segment splits and glosses (no legacy woven biur)
+        for rk in seg.get("resolves_kushya_ids", []):
+            if rk not in kushya_ids:
+                errs.add(f"maamar({mid}).seg[{sidx}]", f"Unknown kushya_id '{rk}'")
+
+        editorial = seg.get("editorial")
+        if editorial:
+            prev_ed_end = -1
+            for pe in editorial.get("punct_edits", []):
+                rp = pe["raw_pos"]
+                rlen = pe["replace_len"]
+                ptxt = pe["text"]
+                if rp < 0 or rp + rlen > len(raw):
+                    errs.add(
+                        f"maamar({mid}).seg[{sidx}].editorial",
+                        f"Out-of-bounds punct_edit [{rp}+{rlen}]",
+                    )
+                if rp < prev_ed_end:
+                    errs.add(
+                        f"maamar({mid}).seg[{sidx}].editorial",
+                        f"Unsorted/overlapping punct_edit at {rp} < {prev_ed_end}",
+                    )
+                prev_ed_end = rp + rlen
+                if NIKUD_RE.search(ptxt) or re.search(r"[\u05D0-\u05EA\"']", ptxt):
+                    errs.add(
+                        f"maamar({mid}).seg[{sidx}].editorial",
+                        f"Forbidden Hebrew letter/nikud/ASCII quote in punct_edit {ptxt!r}",
+                    )
+                if ptxt == "“" and rlen == 0:
+                    pre_slice = raw[max(0, rp - 12) : rp].rstrip(".,;: ")
+                    if TRAILING_META_Q_RE.search(pre_slice):
+                        errs.add(
+                            f"maamar({mid}).seg[{sidx}].editorial",
+                            f"Closing quote at {rp} placed after trailing meta token in {pre_slice!r}",
+                        )
+                if ptxt == "”" and rlen == 0:
+                    post_slice = raw[rp : min(len(raw), rp + 28)].lstrip()
+                    if has_leading_intro_quote(post_slice):
+                        errs.add(
+                            f"maamar({mid}).seg[{sidx}].editorial",
+                            f"Opening quote at {rp} swallows citation introducer in {post_slice!r}",
+                        )
+                if (
+                    rlen == 0
+                    and ptxt in ("”", "“", "’", "‘")
+                    and 0 < rp < len(raw)
+                    and re.match(r"[\u05D0-\u05EA]", raw[rp - 1])
+                    and re.match(r"[\u05D0-\u05EA]", raw[rp])
+                ):
+                    errs.add(
+                        f"maamar({mid}).seg[{sidx}].editorial",
+                        f"Mid-word quote {ptxt!r} inserted at raw_pos={rp}",
+                    )
+                for rs, re_pos in rt_span_set:
+                    if not (rp + rlen <= rs or rp >= re_pos):
+                        errs.add(
+                            f"maamar({mid}).seg[{sidx}].editorial",
+                            f"punct_edit [{rp}:{rp + rlen}] collides with rt span [{rs}:{re_pos}]",
+                        )
+                if rlen > 0:
+                    for ts, te in typo_span_set:
+                        if not (rp + rlen <= ts or rp >= te):
+                            errs.add(
+                                f"maamar({mid}).seg[{sidx}].editorial",
+                                f"punct_edit [{rp}:{rp + rlen}] collides with typo span [{ts}:{te}]",
+                            )
+            subs = editorial.get("sub_segments", [])
+            if subs:
+                prev_end = 0
+                for sb_i, sub in enumerate(subs, 1):
+                    if sub["sub_index"] != sb_i:
+                        errs.add(
+                            f"maamar({mid}).seg[{sidx}].editorial",
+                            f"Non-sequential sub_index {sub['sub_index']}",
+                        )
+                    if "biur_he" in sub:
+                        errs.add(
+                            f"maamar({mid}).seg[{sidx}].editorial",
+                            f"Forbidden legacy biur_he in sub_segment {sb_i}",
+                        )
+                    rs_b, re_b = sub["raw_start"], sub["raw_end"]
+                    if rs_b < prev_end or re_b <= rs_b or re_b > len(raw):
+                        errs.add(
+                            f"maamar({mid}).seg[{sidx}].editorial",
+                            f"Invalid sub_segment range [{rs_b}:{re_b}]",
+                        )
+                    sub_step = (sub.get("step_he") or "").strip()
+                    if (
+                        len(sub_step) < 4
+                        or len(sub_step) > 140
+                        or not any("\u05d0" <= ch <= "\u05ea" for ch in sub_step)
+                    ):
+                        errs.add(
+                            f"maamar({mid}).seg[{sidx}].editorial",
+                            f"Missing or invalid sub_segment {sb_i} step_he ({sub_step!r})",
+                        )
+                    elif NIKUD_RE.search(sub_step) or hrr.ASCII_ALPHA_RE.search(sub_step):
+                        errs.add(
+                            f"maamar({mid}).seg[{sidx}].editorial",
+                            f"sub_segment {sb_i} step_he must be unpointed Hebrew ({sub_step!r})",
+                        )
+                    elif sub_step == raw[rs_b:re_b].strip():
+                        errs.add(
+                            f"maamar({mid}).seg[{sidx}].editorial",
+                            f"sub_segment {sb_i} step_he copied raw slice",
+                        )
+                    gap = raw[prev_end:rs_b]
+                    if gap.strip() != "":
+                        errs.add(
+                            f"maamar({mid}).seg[{sidx}].editorial",
+                            f"Non-whitespace text dropped between sub_segments at {prev_end}:{rs_b}: {gap!r}",
+                        )
+                    prev_end = re_b
+                if raw[prev_end:].strip() != "":
+                    errs.add(
+                        f"maamar({mid}).seg[{sidx}].editorial",
+                        f"Trailing text outside last sub_segment: {raw[prev_end:]!r}",
+                    )
+
+        parity_issues = verify_segment_editorial_parity(
+            seg,
+            shard_cits_by_seg.get(sidx, []),
+            shard_srefs_by_seg.get(sidx, []),
+        )
+        for p_msg in parity_issues:
+            if strict_editorial:
+                errs.add(f"maamar({mid}).seg[{sidx}].editorial_parity", p_msg)
+            else:
+                editorial_warnings.append(f"maamar({mid}).seg[{sidx}]: {p_msg}")
+
+        # Check Laminar span invariant (zero partial crossing overlaps) and concept dedup
+        seg_c_list = shard_cits_by_seg.get(sidx, [])
+        seen_concepts: set[str] = set()
+        for ci_idx, ci_a in enumerate(seg_c_list):
+            sa_a = ci_a.get("source_anchor") or {}
+            a_cs, a_ce = int(sa_a.get("char_start") or 0), int(sa_a.get("char_end") or 0)
+            if ci_a.get("citation_mode") == "implicit_allusion":
+                c_key = f"{ci_a.get('sefaria_ref') or ''}|{sa_a.get('exact_text') or ''}"
+                if ci_a.get("extra_anchors") or c_key in seen_concepts:
+                    msg_cdup = f"Duplicate or multi-anchor concept citation {ci_a.get('citation_id')} in seg {sidx}"
+                    if strict_editorial:
+                        errs.add(f"maamar({mid}).seg[{sidx}].concept_dedup", msg_cdup)
+                    else:
+                        editorial_warnings.append(f"maamar({mid}).seg[{sidx}]: {msg_cdup}")
+                seen_concepts.add(c_key)
+            for ci_b in seg_c_list[ci_idx + 1 :]:
+                sa_b = ci_b.get("source_anchor") or {}
+                b_cs, b_ce = int(sa_b.get("char_start") or 0), int(sa_b.get("char_end") or 0)
+                if (a_cs < b_cs < a_ce < b_ce) or (b_cs < a_cs < b_ce < a_ce):
+                    msg_ov = (
+                        f"Partial crossing overlap between {ci_a.get('citation_id')} [{a_cs}:{a_ce}] "
+                        f"and {ci_b.get('citation_id')} [{b_cs}:{b_ce}]"
+                    )
+                    if strict_editorial:
+                        errs.add(f"maamar({mid}).seg[{sidx}].laminar_span", msg_ov)
+                    else:
+                        editorial_warnings.append(f"maamar({mid}).seg[{sidx}]: {msg_ov}")
+
+    kush_by_id = {k["kushya_id"]: k for k in maamar["mavo"]["kushyos"] if k.get("kushya_id")}
+    for k_obj in maamar["mavo"]["kushyos"]:
+        kid = k_obj["kushya_id"]
+        for r_sidx in k_obj.get("resolved_in_segs") or []:
+            r_seg = segs_by_idx.get(r_sidx)
+            if r_seg is not None and kid not in (r_seg.get("resolves_kushya_ids") or []):
+                errs.add(
+                    f"maamar({mid}).seg[{r_sidx}]",
+                    f"mavo.kushyos[{kid}] declares resolved_in_segs={k_obj.get('resolved_in_segs')}, "
+                    f"but segment resolves_kushya_ids={r_seg.get('resolves_kushya_ids') or []}",
+                )
+    for seg_obj in maamar["segments"]:
+        s_i = seg_obj["seg_index"]
+        for kid in seg_obj.get("resolves_kushya_ids") or []:
+            k_obj = kush_by_id.get(kid)
+            if k_obj is not None and s_i not in (k_obj.get("resolved_in_segs") or []):
+                errs.add(
+                    f"maamar({mid}).mavo.kushyos[{kid}]",
+                    f"seg[{s_i}] declares resolves_kushya_ids={seg_obj.get('resolves_kushya_ids')}, "
+                    f"but kushya resolved_in_segs={k_obj.get('resolved_in_segs') or []}",
+                )
+
+    seen_norm_seg_refs: set[tuple[int, str]] = set()
+    for cit in maamar["citations"]:
+        cid = cit["citation_id"]
+        shard_citations.append((cid, cit))
+        norm_ref_k = (int(cit["seg_index"]), re.sub(r"\s+(\d+)$", r":\1", cit["sefaria_ref"].strip()))
+        if norm_ref_k in seen_norm_seg_refs:
+            errs.add(
+                f"maamar({mid}).cit({cid})",
+                f"Duplicate normalized ref {norm_ref_k[1]!r} in seg {norm_ref_k[0]}",
+            )
+        seen_norm_seg_refs.add(norm_ref_k)
+        gv_note = (cit.get("diyuk_check") or {}).get("girsa_variant_note_he") or ""
+        if gv_note and AUTO_BOILERPLATE_GIRSA_RE.match(gv_note):
+            errs.add(f"maamar({mid}).cit({cid})", "Auto-generated boilerplate girsa_variant_note_he present")
+        if uss.is_placeholder_excerpt(cit.get("canonical_excerpt_he")):
+            errs.add(f"maamar({mid}).cit({cid})", "Forbidden placeholder text in canonical_excerpt_he")
+        if uss.is_forbidden_url(cit.get("sefaria_url")):
+            errs.add(f"maamar({mid}).cit({cid})", f"Forbidden generic Sefaria URL '{cit.get('sefaria_url')}'")
+        if re.search(r"#\d+$", cit.get("display_ref_he") or ""):
+            errs.add(
+                f"maamar({mid}).cit({cid})",
+                f"Raw Otzaria chunk ID leaked into display_ref_he '{cit['display_ref_he']}'",
+            )
+        if re.search(r"\(קטע\s+[^)]+\)", cit.get("display_ref_he") or ""):
+            msg_chunk = f"Raw chunk label '(קטע ...)' leaked into display_ref_he '{cit['display_ref_he']}'"
+            if strict_editorial:
+                errs.add(f"maamar({mid}).cit({cid})", msg_chunk)
+            else:
+                editorial_warnings.append(f"maamar({mid}).cit({cid}): {msg_chunk}")
+        if (
+            cit.get("category") == "bavli"
+            and hrr.normalize_bavli_amud_ref(cit["sefaria_ref"]) != cit["sefaria_ref"].strip()
+        ):
+            errs.add(
+                f"maamar({mid}).cit({cid})",
+                f"1-indexed Bavli amud ref '{cit['sefaria_ref']}' must use canonical <daf>[ab] notation",
+            )
+        if (cit.get("verification") or {}).get("status") == "verified_girsa_variant" and cit.get("citation_mode") in (
+            "paraphrase",
+            "implicit_allusion",
+        ):
+            errs.add(
+                f"maamar({mid}).cit({cid})",
+                f"verified_girsa_variant disallowed on citation_mode={cit.get('citation_mode')!r}",
+            )
+        acc_scores = (cit.get("verification") or {}).get("accuracy_scores")
+        if not isinstance(acc_scores, dict) or not acc_scores:
+            errs.add(
+                f"maamar({mid}).cit({cid})",
+                "Citation missing verification.accuracy_scores",
+            )
+        elif "POST_1926_ANACHRONISM" in (acc_scores.get("action_flags") or []):
+            errs.add(
+                f"maamar({mid}).cit({cid})",
+                f"Forbidden POST_1926_ANACHRONISM citation '{cit['sefaria_ref']}'",
+            )
+
+        is_unavail = (
+            cit.get("source_text_available") is False
+            or cit["verification"]["status"] == "unconfirmed_marked_circle"
+            or cit.get("source_provider") == "unavailable"
+        )
+        if is_unavail:
+            if cit.get("source_text_available") is not False:
+                errs.add(
+                    f"maamar({mid}).cit({cid})",
+                    "Unavailable citation must set source_text_available=false",
+                )
+            if cit.get("source_provider") != "unavailable":
+                errs.add(
+                    f"maamar({mid}).cit({cid})",
+                    "Unavailable citation must set source_provider='unavailable'",
+                )
+            if (cit.get("canonical_excerpt_he") or "") != "":
+                errs.add(
+                    f"maamar({mid}).cit({cid})",
+                    "Unavailable citation must leave canonical_excerpt_he empty",
+                )
+            if (cit.get("sefaria_url") or "") != "":
+                errs.add(f"maamar({mid}).cit({cid})", "Unavailable citation must leave sefaria_url empty")
+            if "quote_spans" in cit:
+                errs.add(f"maamar({mid}).cit({cid})", "Unavailable citation must not carry quote_spans")
+            if "diyuk_span" in (cit.get("diyuk_check") or {}):
+                errs.add(f"maamar({mid}).cit({cid})", "Unavailable citation must not carry diyuk_span")
+            for a_i, ea in enumerate(cit.get("extra_anchors") or [], 1):
+                if "quote_spans" in ea:
+                    errs.add(
+                        f"maamar({mid}).cit({cid})",
+                        f"Unavailable citation extra_anchors[{a_i}] must not carry quote_spans",
+                    )
+            uid = cit.get("unresolved_source_id") or ""
+            if not uid:
+                errs.add(f"maamar({mid}).cit({cid})", "Unavailable citation missing unresolved_source_id")
+            elif uid not in unresolved_by_id:
+                errs.add(
+                    f"maamar({mid}).cit({cid})",
+                    f"unresolved_source_id '{uid}' missing from unresolved_sources.json",
+                )
+            else:
+                expected_unresolved_ids.add(uid)
+                u_ent = unresolved_by_id[uid]
+                if (
+                    u_ent["citation_id"] != cid
+                    or u_ent["maamar_id"] != mid
+                    or u_ent["seg_index"] != cit["seg_index"]
+                    or u_ent["source_anchor"] != cit["source_anchor"]
+                ):
+                    errs.add(
+                        f"maamar({mid}).cit({cid})",
+                        f"Unresolved entry '{uid}' metadata mismatch with citation",
+                    )
+        else:
+            if not (cit.get("canonical_excerpt_he") or "").strip():
+                errs.add(f"maamar({mid}).cit({cid})", "Available citation has empty canonical_excerpt_he")
+            if "unresolved_source_id" in cit:
+                errs.add(
+                    f"maamar({mid}).cit({cid})",
+                    "Available citation must not carry unresolved_source_id",
+                )
+            prov = cit.get("source_provider", "sefaria")
+            if prov == "sefaria" and not (cit.get("sefaria_url") or "").startswith("https://www.sefaria.org/"):
+                errs.add(f"maamar({mid}).cit({cid})", "Sefaria citation missing valid sefaria_url")
+            if prov != "sefaria" and not (cit.get("source_url") or cit.get("sefaria_url")):
+                errs.add(f"maamar({mid}).cit({cid})", f"Non-Sefaria citation ({prov}) missing source_url")
+            if not (cit.get("source_license") or "").strip():
+                errs.add(f"maamar({mid}).cit({cid})", "Available citation missing non-empty source_license")
+            if "quote_spans" in cit:
+                _validate_excerpt_spans(
+                    cit["quote_spans"],
+                    cit.get("canonical_excerpt_he") or "",
+                    f"maamar({mid}).cit({cid})",
+                    "quote_spans",
+                    errs,
+                )
+            dc_span = (cit.get("diyuk_check") or {}).get("diyuk_span")
+            if dc_span is not None:
+                _validate_excerpt_spans(
+                    [dc_span],
+                    cit.get("canonical_excerpt_he") or "",
+                    f"maamar({mid}).cit({cid})",
+                    "diyuk_check.diyuk_span",
+                    errs,
+                )
+                if isinstance(dc_span, list) and len(dc_span) == 2:
+                    ds_v, de_v = int(dc_span[0]), int(dc_span[1])
+                    for qs_pair in cit.get("quote_spans") or []:
+                        if isinstance(qs_pair, list) and len(qs_pair) == 2:
+                            qs_v, qe_v = int(qs_pair[0]), int(qs_pair[1])
+                            if (qs_v < ds_v < qe_v < de_v) or (ds_v < qs_v < de_v < qe_v):
+                                errs.add(
+                                    f"maamar({mid}).cit({cid})",
+                                    f"Crossing overlap between quote_spans [{qs_v}:{qe_v}] and diyuk_span [{ds_v}:{de_v}]",
+                                )
+            for ea_i, ea_item in enumerate(cit.get("extra_anchors") or [], 1):
+                if "quote_spans" in ea_item:
+                    _validate_excerpt_spans(
+                        ea_item["quote_spans"],
+                        ea_item.get("excerpt_he") or cit.get("canonical_excerpt_he") or "",
+                        f"maamar({mid}).cit({cid})",
+                        f"extra_anchors[{ea_i}].quote_spans",
+                        errs,
+                    )
+
+        cit_err = hrr.validate_display_ref_completeness(cit["sefaria_ref"], cit["display_ref_he"])
+        if cit_err:
+            errs.add(f"maamar({mid}).cit({cid})", cit_err)
+        if "Rabbah" in cit["sefaria_ref"] and cit["category"] == "tanach":
+            errs.add(
+                f"maamar({mid}).cit({cid})",
+                f"Midrash '{cit['sefaria_ref']}' misclassified as category='tanach'",
+            )
+        seg = segs_by_idx.get(cit["seg_index"])
+        if not seg:
+            errs.add(f"maamar({mid}).cit({cid})", "Invalid seg_index")
+            continue
+        anc = cit["source_anchor"]
+        all_anchors = [anc] + list(cit.get("extra_anchors") or [])
+        seg_subs = (seg.get("editorial") or {}).get("sub_segments", [])
+        sorted_anchors = sorted(all_anchors, key=lambda a: (a["char_start"], a["char_end"]))
+        prev_end = -1
+        for a_idx, cur_anc in enumerate(sorted_anchors):
+            cs_a, ce_a = cur_anc["char_start"], cur_anc["char_end"]
+            if cur_anc.get("excerpt_he"):
+                shard_extra_excerpts += 1
+                if uss.is_placeholder_excerpt(cur_anc["excerpt_he"]):
+                    errs.add(
+                        f"maamar({mid}).cit({cid})",
+                        f"Forbidden placeholder in Anchor[{a_idx}].excerpt_he",
+                    )
+            if cs_a < 0 or ce_a <= cs_a or ce_a > len(seg["source_raw"]):
+                errs.add(
+                    f"maamar({mid}).cit({cid})",
+                    f"Anchor[{a_idx}] [{cs_a}:{ce_a}] out of bounds for len {len(seg['source_raw'])}",
+                )
+                continue
+            sliced = seg["source_raw"][cs_a:ce_a]
+            if sliced != cur_anc["exact_text"]:
+                errs.add(
+                    f"maamar({mid}).cit({cid})",
+                    f"Anchor[{a_idx}] [{cs_a}:{ce_a}]='{sliced}' != '{cur_anc['exact_text']}'",
+                )
+            # Reject mid-word Hebrew slicing (e.g. 'תבעל' inside 'שתבעל')
+            if (
+                cs_a > 0
+                and re.match(r"[\u05D0-\u05EA]", seg["source_raw"][cs_a - 1])
+                and sliced
+                and re.match(r"[\u05D0-\u05EA]", sliced[0])
+            ) or (
+                ce_a < len(seg["source_raw"])
+                and re.match(r"[\u05D0-\u05EA]", seg["source_raw"][ce_a])
+                and sliced
+                and re.match(r"[\u05D0-\u05EA]", sliced[-1])
+            ):
+                errs.add(
+                    f"maamar({mid}).cit({cid})",
+                    f"Anchor[{a_idx}] [{cs_a}:{ce_a}] slices mid-word in '{sliced}'",
+                )
+            if cs_a < prev_end:
+                errs.add(
+                    f"maamar({mid}).cit({cid})",
+                    f"Overlapping anchors inside extra_anchors at [{cs_a}:{ce_a}]",
+                )
+            prev_end = max(prev_end, ce_a)
+            if seg_subs and not any(sb["raw_start"] <= cs_a and ce_a <= sb["raw_end"] for sb in seg_subs):
+                errs.add(
+                    f"maamar({mid}).cit({cid})",
+                    f"Citation anchor [{cs_a}:{ce_a}] crosses sub_segment boundary!",
+                )
+        for chain_field in ("cited_via", "chain_children"):
+            for c_node in cit.get(chain_field) or []:
+                n_avail = bool(c_node.get("source_text_available", True))
+                n_prov = c_node.get("source_provider")
+                if not n_avail and n_prov not in (None, "unavailable"):
+                    errs.add(
+                        f"maamar({mid}).cit({cid})",
+                        f"{chain_field} unavailable node has provider '{n_prov}'",
+                    )
+                if n_avail and n_prov == "unavailable":
+                    errs.add(
+                        f"maamar({mid}).cit({cid})",
+                        f"{chain_field} available node cannot have provider 'unavailable'",
+                    )
+        aid = cit["verification"]["audit_id"]
+        if aid not in audits_by_id:
+            errs.add(f"maamar({mid}).cit({cid})", f"Missing audit record '{aid}'")
+        else:
+            verdict = audits_by_id[aid]["verdict"]
+            if cit["verification"]["status"] == "unconfirmed_marked_circle":
+                if verdict != "marked_unconfirmed":
+                    errs.add(f"maamar({mid}).cit({cid})", f"Unconfirmed citation has verdict {verdict}")
+            elif not verdict.startswith("accepted"):
+                errs.add(f"maamar({mid}).cit({cid})", f"Audit '{aid}' not accepted ({verdict})")
+            elif not audits_by_id[aid].get("context_isolation_guarantee", {}).get("target_text_fetched_from_local_db"):
+                errs.add(
+                    f"maamar({mid}).cit({cid})",
+                    f"Accepted audit '{aid}' has target_text_fetched_from_local_db=false",
+                )
+        lattice_issues = check_status_lattice(cit, audits_by_id)
+        allowed_lat = status_lattice_baseline.get(f"{mid}::{cid}")
+        for l_msg in lattice_issues:
+            if strict_status_lattice or (enforce_lattice_ratchet and (allowed_lat is None or l_msg not in allowed_lat)):
+                errs.add(f"maamar({mid}).cit({cid}).status_lattice", l_msg)
+            else:
+                lattice_warnings.append(f"maamar({mid}).cit({cid}): {l_msg}")
+
+    # Validate inline author self_refs
+    sr_prev_by_seg: dict[int, int] = {}
+    for sr in maamar.get("self_refs") or []:
+        shard_self_refs += 1
+        srid = sr["self_ref_id"]
+        sri = sr["seg_index"]
+        seg = segs_by_idx.get(sri)
+        if not seg:
+            errs.add(f"maamar({mid}).self_ref({srid})", f"Invalid seg_index {sri}")
+            continue
+        anc = sr["source_anchor"]
+        cs_s, ce_s = anc["char_start"], anc["char_end"]
+        if cs_s < sr_prev_by_seg.get(sri, 0):
+            errs.add(
+                f"maamar({mid}).self_ref({srid})",
+                f"Overlapping self_ref span [{cs_s}:{ce_s}] in seg {sri}",
+            )
+        sr_prev_by_seg[sri] = max(sr_prev_by_seg.get(sri, 0), ce_s)
+        sliced_sr = seg["source_raw"][cs_s:ce_s]
+        if sliced_sr != anc["exact_text"]:
+            errs.add(
+                f"maamar({mid}).self_ref({srid})",
+                f"Self-ref anchor [{cs_s}:{ce_s}]='{sliced_sr}' != '{anc['exact_text']}'",
+            )
+        seg_subs = (seg.get("editorial") or {}).get("sub_segments", [])
+        if seg_subs and not any(sb["raw_start"] <= cs_s and ce_s <= sb["raw_end"] for sb in seg_subs):
+            errs.add(
+                f"maamar({mid}).self_ref({srid})",
+                f"Self-ref anchor [{cs_s}:{ce_s}] crosses sub_segment boundary",
+            )
+        if sr.get("target_maamar_id"):
+            shard_delayed_target_mids.append((mid, srid, sr["target_maamar_id"]))
+        sr_unit_ref = (sr.get("target_unit_ref") or "").strip()
+        sr_disp = (sr.get("display_ref_he") or "").strip()
+        if sr_unit_ref and sr_disp and sr.get("cue_kind") != "same_maamar" and not sr_disp.startswith("לעיל במאמר זה"):
+            sr_err = hrr.validate_display_ref_completeness(sr_unit_ref, sr_disp)
+            if sr_err:
+                errs.add(f"maamar({mid}).self_ref({srid})", sr_err)
+
+    shard_cit_ids = {c["citation_id"] for c in maamar["citations"]}
+    for cit in maamar["citations"]:
+        cid = cit["citation_id"]
+        for chain_field in ("cited_via", "chain_children"):
+            for c_node in cit.get(chain_field) or []:
+                target_cid = c_node.get("citation_id")
+                if target_cid and target_cid not in shard_cit_ids:
+                    errs.add(
+                        f"maamar({mid}).cit({cid})",
+                        f"{chain_field} references missing citation_id '{target_cid}'",
+                    )
+
+    maamar_yr_num = int((maamar.get("year") or {}).get("numeric") or 0)
+    maamar_year_ce = (maamar_yr_num - 3760) if maamar_yr_num > 4000 else None
+    for par in maamar["parallels"]:
+        pid = par["parallel_id"]
+        shard_parallels.append((pid, par))
+        tier = par.get("tier")
+        if tier not in ("iyun", "ayen_od"):
+            errs.add(f"maamar({mid}).par({pid})", f"Invalid or missing parallel tier {tier!r}")
+        if not par["footnote_he"].strip():
+            errs.add(f"maamar({mid}).par({pid})", "Blank footnote_he")
+        if tier == "iyun" and not (par.get("guiding_question_he") or "").strip():
+            errs.add(f"maamar({mid}).par({pid})", "Tier 1 (iyun) parallel missing guiding_question_he")
+        if tier == "ayen_od" and not (par.get("one_line_note_he") or "").strip():
+            errs.add(f"maamar({mid}).par({pid})", "Tier 2 (ayen_od) parallel missing one_line_note_he")
+        bs = par.get("verification", {}).get("blind_scores", {})
+        cd_sc = bs.get("conceptual_depth", 0)
+        tot_sc = bs.get("total", 0)
+        if tier == "iyun" and (cd_sc < 3 or tot_sc < 7):
+            errs.add(
+                f"maamar({mid}).par({pid})",
+                f"Tier 1 scores ({cd_sc}/5, {tot_sc}/10) below >=3 & >=7 gate",
+            )
+        elif tier == "ayen_od" and (cd_sc < 2 or tot_sc < 6):
+            errs.add(
+                f"maamar({mid}).par({pid})",
+                f"Tier 2 scores ({cd_sc}/5, {tot_sc}/10) below >=2 & >=6 gate",
+            )
+        p_prov = par.get("source_provider", "sefaria")
+        if p_prov == "sefaria" and not (par.get("sefaria_url") or "").startswith("https://www.sefaria.org/"):
+            errs.add(f"maamar({mid}).par({pid})", "Sefaria parallel missing valid sefaria_url")
+        if p_prov != "sefaria" and not (par.get("source_url") or "").startswith(("http://", "https://")):
+            errs.add(f"maamar({mid}).par({pid})", f"External parallel ({p_prov}) missing valid source_url")
+        if not (par.get("source_license") or "").strip():
+            errs.add(f"maamar({mid}).par({pid})", "Parallel footnote missing non-empty source_license")
+        par_err = hrr.validate_display_ref_completeness(par["sefaria_ref"], par["display_ref_he"])
+        if par_err:
+            errs.add(f"maamar({mid}).par({pid})", par_err)
+        if re.search(r"#\d+$", par.get("display_ref_he") or ""):
+            errs.add(
+                f"maamar({mid}).par({pid})",
+                f"Raw Otzaria chunk ID leaked into display_ref_he '{par['display_ref_he']}'",
+            )
+        if re.search(r"\(קטע\s+[^)]+\)", par.get("display_ref_he") or ""):
+            msg_pchunk = f"Raw chunk label '(קטע ...)' leaked into parallel display_ref_he '{par['display_ref_he']}'"
+            if strict_editorial:
+                errs.add(f"maamar({mid}).par({pid})", msg_pchunk)
+            else:
+                editorial_warnings.append(f"maamar({mid}).par({pid}): {msg_pchunk}")
+        if "Volume II" in par["sefaria_ref"] and "חלק א׳" in par["display_ref_he"]:
+            errs.add(
+                f"maamar({mid}).par({pid})",
+                f"Volume II mislabeled as חלק א׳ in '{par['display_ref_he']}'",
+            )
+        p_sref = par.get("sefaria_ref") or ""
+        p_src_tbl = (
+            "shem_mishmuel_corpus"
+            if p_sref.startswith("Shem MiShmuel")
+            else ("segments" if p_prov == "sefaria" else "external_segments")
+        )
+        w_ent_gate = works_reg.lookup_any(p_src_tbl, p_sref)
+        is_segregated_downstream = (
+            par.get("stratum") == "downstream_reception"
+            and (par.get("target_work") or {}).get("reliability") == "downstream_reception"
+            and par.get("relationship_type") != "lineage_root"
+            and (w_ent_gate is None or w_ent_gate.license_class != "copyrighted")
+        )
+        if works_reg.is_circular(p_sref, source_table=p_src_tbl) or (
+            not is_segregated_downstream and works_reg.is_post_1926_or_copyrighted(p_sref, source_table=p_src_tbl)
+        ):
+            errs.add(
+                f"maamar({mid}).par({pid})",
+                f"Disallowed circular or post-1926/copyrighted source '{p_sref}'",
+            )
+        target_words = [w for w in (par.get("target_excerpt_he") or "").split() if w]
+        if len(target_words) < 3:
+            errs.add(
+                f"maamar({mid}).par({pid})",
+                "Link-only parallel rejected: target_excerpt_he has fewer than 3 words",
+            )
+        w_ent = works_reg.lookup_any(p_src_tbl, p_sref)
+        if par.get("relationship_type") == "lineage_root":
+            par_rel_field = (par.get("target_work") or {}).get("reliability")
+            if par_rel_field == "oral_tradition" or (w_ent is not None and w_ent.reliability == "oral_tradition"):
+                errs.add(
+                    f"maamar({mid}).par({pid})",
+                    "Oral anthology source cannot hold lineage_root relationship",
+                )
+            if (
+                w_ent is not None
+                and w_ent.author_death_year is not None
+                and maamar_year_ce is not None
+                and w_ent.author_death_year >= maamar_year_ce
+            ):
+                errs.add(
+                    f"maamar({mid}).par({pid})",
+                    f"Chronology violation on lineage_root: author_death_year={w_ent.author_death_year} >= maamar_year_ce={maamar_year_ce}",
+                )
+        seg = segs_by_idx.get(par["seg_index"])
+        if not seg:
+            errs.add(f"maamar({mid}).par({pid})", "Invalid seg_index")
+            continue
+        aid = par["verification"]["audit_id"]
+        if aid not in audits_by_id:
+            errs.add(f"maamar({mid}).par({pid})", f"Missing audit record '{aid}'")
+        elif audits_by_id[aid]["verdict"] != "accepted":
+            errs.add(f"maamar({mid}).par({pid})", f"Audit '{aid}' not accepted")
+
+    if shard_voc_tokens >= 20 and (shard_pointed_tokens / shard_voc_tokens) < 0.97:
+        errs.add(
+            f"maamar({mid}).nikud",
+            f"Vocalization ratio {shard_pointed_tokens}/{shard_voc_tokens} ({shard_pointed_tokens / shard_voc_tokens:.2%}) < 97.0%",
+        )
+    for crf_shard_err in check_structural_crf_distribution_health({mid: maamar}):
+        errs.add("structural_crf", crf_shard_err)
+    for _seg_crf in maamar.get("segments") or ():
+        if isinstance(_seg_crf, dict):
+            for _mv_crf in _seg_crf.get("blueprint_moves") or ():
+                if isinstance(_mv_crf, dict) and _mv_crf.get("stage"):
+                    crf_role_counts[str(_mv_crf["stage"])] += 1
+
+    # Replace full shard dict with lightweight metadata needed by downstream index/graph checks.
+    maamar_meta: JsonObject = {
+        "maamar_id": mid,
+        "section_id": str(maamar.get("section_id") or ""),
+        "year": maamar.get("year") or {},
+        "segment_count": len(maamar.get("segments") or []),
+        "discourse_kushya_count": sum(
+            1
+            for k in ((maamar.get("mavo") or {}).get("kushyos") or [])
+            if str(k.get("question_he") or "").strip() and str(k.get("kushya_id") or "").strip()
+        ),
+        "parallel_iyun_count": sum(
+            1
+            for p in (maamar.get("parallels") or [])
+            if str(p.get("guiding_question_he") or "").strip() and str(p.get("parallel_id") or "").strip()
+        ),
+    }
+
+    return (
+        mid,
+        errs.errors,
+        editorial_warnings,
+        lattice_warnings,
+        maamar_meta,
+        seg_count,
+        shard_citations,
+        shard_parallels,
+        sorted(expected_unresolved_ids),
+        shard_delayed_target_mids,
+        dict(crf_role_counts),
+        (
+            shard_corpus_voc,
+            shard_corpus_pointed,
+            shard_rt_entries,
+            shard_typo_entries,
+            shard_self_refs,
+            shard_extra_excerpts,
+        ),
+    )
+
+
+def _validate_single_shard_worker(
+    task: tuple[str, str, JsonObject],
+) -> tuple[
+    str,
+    list[str],
+    list[str],
+    list[str],
+    JsonObject,
+    int,
+    list[tuple[str, JsonObject]],
+    list[tuple[str, JsonObject]],
+    list[str],
+    list[tuple[str, str, str]],
+    dict[str, int],
+    tuple[int, int, int, int, int, int],
+]:
+    mid, shard_path_str, entry = task
+    ctx = _VAL_WORKER_CTX
+    return _validate_single_shard(
+        mid,
+        Path(shard_path_str),
+        entry,
+        maamar_schema=ctx["maamar_schema"],
+        theme_ids=ctx["theme_ids"],
+        audits_by_id=ctx["audits_by_id"],
+        unresolved_by_id=ctx["unresolved_by_id"],
+        declarative_traps=ctx["declarative_traps"],
+        strict_editorial=ctx["strict_editorial"],
+        strict_status_lattice=ctx["strict_status_lattice"],
+        enforce_lattice_ratchet=ctx["enforce_lattice_ratchet"],
+        status_lattice_baseline=ctx["status_lattice_baseline"],
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     ensure_utf8_stdio()
     ap = argparse.ArgumentParser(description="Validate Shem MiShmuel data schemas, invariants & referential integrity")
@@ -875,7 +1938,6 @@ def main(argv: list[str] | None = None) -> int:
         if opt_p.exists():
             schemas[opt_key] = load_json(opt_p)
 
-    works_reg = get_works_registry()
     manifest = load_json(DATA_DIR / "manifest.json")
     toc = load_json(DATA_DIR / "toc.json")
     topics = load_json(DATA_DIR / "indexes" / "topics.json")
@@ -1056,7 +2118,7 @@ def main(argv: list[str] | None = None) -> int:
     expected_unresolved_ids: set[str] = set()
 
     from collections import Counter
-    from smlib.structural_crf import check_crf_role_collapse, check_structural_crf_distribution_health
+    from smlib.structural_crf import check_crf_role_collapse
 
     maamarim_by_id: dict[str, dict[str, Any]] = {}
     crf_role_counts: Counter[str] = Counter()
@@ -1074,6 +2136,8 @@ def main(argv: list[str] | None = None) -> int:
     total_sections_count = 0
     total_segments_count = 0
     declarative_traps = _load_declarative_homograph_traps()
+    shard_tasks: list[tuple[str, str, JsonObject]] = []
+    seen_toc_mids: set[str] = set()
     for vol in toc.get("volumes", []):
         for sec in vol.get("sections", []):
             total_sections_count += 1
@@ -1085,1006 +2149,69 @@ def main(argv: list[str] | None = None) -> int:
                         errs.add(f"toc:{mid}", f"Shard file missing: {shard_path}")
                         continue
                     expected_shard_paths.add(shard_path.resolve())
-                    if mid in maamarim_by_id:
+                    if mid in seen_toc_mids:
                         errs.add(f"toc:{mid}", f"Duplicate maamar_id '{mid}' in ToC")
-                    maamar = load_json(shard_path)
-                    maamarim_by_id[mid] = maamar
-                    total_segments_count += len(maamar.get("segments", []))
-                    validate_against_schema(maamar, schemas["maamar"], schemas["maamar"], f"maamar({mid})", errs)
+                    seen_toc_mids.add(mid)
+                    shard_tasks.append((mid, str(shard_path), entry))
 
-                    if maamar["maamar_id"] != mid:
-                        errs.add(f"maamar({mid})", "maamar_id mismatch with ToC")
-                    if maamar["title"]["header_he"] != entry["header_he"]:
-                        errs.add(f"maamar({mid})", "header_he mismatch with ToC")
-                    if not maamar["title"]["header_he"].strip() or NIKUD_RE.search(maamar["title"]["header_he"]):
-                        errs.add(f"maamar({mid})", "header_he is blank or contains forbidden nikud")
+    theme_ids_set = frozenset(themes_by_id.keys())
+    shard_results = run_process_map(
+        _validate_single_shard_worker,
+        shard_tasks,
+        cap=8,
+        min_items=8,
+        chunksize=16,
+        initializer=_init_validate_shard_worker,
+        initargs=(
+            schemas["maamar"],
+            theme_ids_set,
+            audits_by_id,
+            unresolved_by_id,
+            declarative_traps,
+            bool(args.strict_editorial),
+            bool(args.strict_status_lattice),
+            bool(enforce_lattice_ratchet),
+            status_lattice_baseline,
+        ),
+    )
 
-                    # Non-blank Mavo & Opening Anchor book-sync checks
-                    oa = maamar["mavo"]["opening_anchor"]
-                    if (
-                        not maamar["mavo"]["summary_he"].strip()
-                        or not maamar["mavo"]["core_yesod"]["statement_he"].strip()
-                        or not maamar["mavo"]["avodah_takeaway_he"].strip()
-                    ):
-                        errs.add(
-                            f"maamar({mid}).mavo", "Blank summary_he, core_yesod.statement_he, or avodah_takeaway_he"
-                        )
-                    oa_disp_norm = oa["display_ref_he"].replace("״", '"')
-                    if oa["sefaria_ref"].startswith("Rashi on ") and 'רש"י' not in oa_disp_norm:
-                        errs.add(
-                            f"maamar({mid}).opening_anchor",
-                            f"sefaria_ref '{oa['sefaria_ref']}' does not match display_ref_he '{oa['display_ref_he']}'",
-                        )
-                    if oa["sefaria_ref"].startswith("Ramban on ") and 'רמב"ן' not in oa_disp_norm:
-                        errs.add(
-                            f"maamar({mid}).opening_anchor",
-                            f"sefaria_ref '{oa['sefaria_ref']}' does not match display_ref_he '{oa['display_ref_he']}'",
-                        )
-                    oa_err = hrr.validate_display_ref_completeness(oa["sefaria_ref"], oa["display_ref_he"])
-                    if oa_err:
-                        errs.add(f"maamar({mid}).opening_anchor", oa_err)
-                    br = maamar["mavo"]["core_yesod"].get("halacha_to_chassidus_bridge")
-                    if br and br.get("source_ref_he"):
-                        if hrr.ASCII_ALPHA_RE.search(br["source_ref_he"]) or hrr.DOUBLE_SPACE_RE.search(
-                            br["source_ref_he"]
-                        ):
-                            errs.add(
-                                f"maamar({mid}).mavo.bridge",
-                                f"Invalid Hebrew characters/spacing in source_ref_he '{br['source_ref_he']}'",
-                            )
-
-                    shard_themes = [tm["theme_id"] for tm in maamar["theme_memberships"]]
-                    if sorted(shard_themes) != sorted(entry["theme_ids"]):
-                        errs.add(
-                            f"maamar({mid})",
-                            f"theme_ids mismatch: shard={shard_themes} vs toc={entry['theme_ids']}",
-                        )
-                    for tid in shard_themes:
-                        if tid not in themes_by_id:
-                            errs.add(f"maamar({mid})", f"Unknown theme_id '{tid}'")
-
-                    segs_by_idx: dict[int, dict[str, Any]] = {}
-                    shard_cits_by_seg: dict[int, list[dict[str, Any]]] = {}
-                    for _c in maamar.get("citations") or []:
-                        shard_cits_by_seg.setdefault(int(_c.get("seg_index") or 0), []).append(_c)
-                    shard_srefs_by_seg: dict[int, list[dict[str, Any]]] = {}
-                    for _sr in maamar.get("self_refs") or []:
-                        shard_srefs_by_seg.setdefault(int(_sr.get("seg_index") or 0), []).append(_sr)
-                    shard_voc_tokens = 0
-                    shard_pointed_tokens = 0
-                    kushya_ids = {k["kushya_id"] for k in maamar["mavo"]["kushyos"]}
-                    seen_gl_keys: set[str] = set()
-                    for seg in maamar["segments"]:
-                        sidx = seg["seg_index"]
-                        segs_by_idx[sidx] = seg
-                        raw = seg["source_raw"]
-                        if not raw.strip():
-                            errs.add(f"maamar({mid}).seg[{sidx}]", "Blank source_raw")
-                        if "biur_he" in seg or "elucidation_woven_he" in seg:
-                            errs.add(
-                                f"maamar({mid}).seg[{sidx}]", "Forbidden legacy biur_he or elucidation_woven_he present"
-                            )
-                        is_yr_hdr = seg["discourse_role"] == "year_header" and len(raw.strip()) < 45
-                        if not is_yr_hdr:
-                            step_he = (seg.get("step_he") or "").strip()
-                            if (
-                                len(step_he) < 4
-                                or len(step_he) > 140
-                                or not any("\u05d0" <= ch <= "\u05ea" for ch in step_he)
-                            ):
-                                errs.add(
-                                    f"maamar({mid}).seg[{sidx}]", f"Missing or invalid marginal step_he ({step_he!r})"
-                                )
-                            elif NIKUD_RE.search(step_he) or hrr.ASCII_ALPHA_RE.search(step_he):
-                                errs.add(
-                                    f"maamar({mid}).seg[{sidx}]", f"step_he must be unpointed Hebrew ({step_he!r})"
-                                )
-                            elif step_he == raw.strip():
-                                errs.add(f"maamar({mid}).seg[{sidx}]", "step_he silently copied source_raw")
-                        prev_gl_end = 0
-                        for gl_i, gl in enumerate(seg.get("glosses_he", [])):
-                            gs, ge = gl["char_start"], gl["char_end"]
-                            if gs < prev_gl_end or ge <= gs or ge > len(raw):
-                                errs.add(
-                                    f"maamar({mid}).seg[{sidx}].gloss[{gl_i}]",
-                                    f"Invalid/overlapping gloss range [{gs}:{ge}]",
-                                )
-                            prev_gl_end = max(prev_gl_end, ge)
-                            if raw[gs:ge] != gl["phrase_he"]:
-                                errs.add(
-                                    f"maamar({mid}).seg[{sidx}].gloss[{gl_i}]",
-                                    f"Gloss slice [{gs}:{ge}]='{raw[gs:ge]}' != '{gl['phrase_he']}'",
-                                )
-                            g_txt = (gl.get("gloss_he") or "").strip()
-                            if (
-                                len(g_txt) < 3
-                                or not any("\u05d0" <= ch <= "\u05ea" for ch in g_txt)
-                                or hrr.ASCII_ALPHA_RE.search(g_txt)
-                            ):
-                                errs.add(
-                                    f"maamar({mid}).seg[{sidx}].gloss[{gl_i}]", f"Invalid Hebrew gloss_he '{g_txt}'"
-                                )
-                            else:
-                                gl_reasons = gf.check_gloss_quality(
-                                    raw, gs, ge, gl["phrase_he"], g_txt, seg.get("rashei_tevos", [])
-                                )
-                                if gl_reasons:
-                                    errs.add(
-                                        f"maamar({mid}).seg[{sidx}].gloss[{gl_i}]",
-                                        f"Gloss violates anti-RT-mirror guardrail ({', '.join(gl_reasons)}): {gl['phrase_he']!r}",
-                                    )
-                            pkey = gf.normalize_gloss_phrase_key(gl["phrase_he"])
-                            if pkey and pkey in seen_gl_keys:
-                                errs.add(
-                                    f"maamar({mid}).seg[{sidx}].gloss[{gl_i}]",
-                                    f"Duplicate gloss phrase in maamar: {gl['phrase_he']!r}",
-                                )
-                            elif pkey:
-                                seen_gl_keys.add(pkey)
-                        unpointed = strip_nikud(seg["source_nikud"])
-                        if unpointed != strip_nikud(raw):
-                            errs.add(
-                                f"maamar({mid}).seg[{sidx}]",
-                                f"Nikud consonant drift!\n  raw:       {raw[:80]}\n  unpointed: {unpointed[:80]}",
-                            )
-                        else:
-                            for rtok, ntok in zip(raw.split(), seg["source_nikud"].split(), strict=False):
-                                if not na.should_skip_token_nikud(rtok):
-                                    shard_voc_tokens += 1
-                                    corpus_voc_tokens += 1
-                                    if na.has_vowel(ntok):
-                                        shard_pointed_tokens += 1
-                                        corpus_pointed_tokens += 1
-                                    if na.strip_nikud(rtok).strip(na.PUNCT_TRIM) == "רוגזו" and not na.has_vowel(ntok):
-                                        errs.add(f"maamar({mid}).seg[{sidx}]", f"Unpointed רוגזו detected: '{ntok}'")
-
-                        for trap_pat, trap_msg in declarative_traps:
-                            if trap_pat in seg["source_nikud"]:
-                                errs.add(f"maamar({mid}).seg[{sidx}]", trap_msg)
-                        if "חוֹשֵׂךְ" in seg["source_nikud"] and (
-                            "בְּנוֹ" not in seg["source_nikud"] and "שִׁבְטוֹ" not in seg["source_nikud"]
-                        ):
-                            errs.add(
-                                f"maamar({mid}).seg[{sidx}]", "Wrong homograph חוֹשֵׂךְ ('who withholds') instead of חוֹשֶׁךְ"
-                            )
-                        new_meta = set(na.CANTILLATION_AND_META_RE.findall(seg["source_nikud"])) - set(
-                            na.CANTILLATION_AND_META_RE.findall(raw)
-                        )
-                        if new_meta:
-                            codes = ", ".join(f"U+{ord(ch):04X}" for ch in sorted(new_meta))
-                            errs.add(
-                                f"maamar({mid}).seg[{sidx}]",
-                                f"Stray cantillation/meta mark(s) in source_nikud: {codes}",
-                            )
-                        # Reject illegal double vowel marks on a single Hebrew consonant (preserves Masoretic dechiq dagesh)
-                        for bchar, cmarks in na.cluster_hebrew(seg["source_nikud"]):
-                            if na.HEBREW_LETTER_RE.match(bchar) and len(na.VOWEL_ONLY_RE.findall(cmarks)) > 1:
-                                errs.add(
-                                    f"maamar({mid}).seg[{sidx}]",
-                                    f"Multiple vowel marks on single consonant {bchar + cmarks!r}",
-                                )
-
-                        prev_rt_end = 0
-                        rt_span_set: set[tuple[int, int]] = set()
-                        for rt in seg["rashei_tevos"]:
-                            total_rt_entries += 1
-                            rs, re_pos = rt["char_start"], rt["char_end"]
-                            if rs < prev_rt_end or re_pos <= rs or re_pos > len(raw):
-                                errs.add(
-                                    f"maamar({mid}).seg[{sidx}].rt({rt['abbr']})",
-                                    f"Overlapping, unsorted, or out-of-bounds rashei_tevos range [{rs}:{re_pos}] after {prev_rt_end}",
-                                )
-                            prev_rt_end = max(prev_rt_end, re_pos)
-                            rt_span_set.add((rs, re_pos))
-                            sliced = raw[rs:re_pos]
-                            if sliced != rt["abbr"]:
-                                errs.add(
-                                    f"maamar({mid}).seg[{sidx}].rt({rt['abbr']})",
-                                    f"Offset [{rs}:{re_pos}] sliced '{sliced}', expected '{rt['abbr']}'",
-                                )
-                            exp_he = (rt.get("expanded_he") or "").strip()
-                            if not exp_he or not any("\u05d0" <= ch <= "\u05ea" for ch in exp_he):
-                                errs.add(
-                                    f"maamar({mid}).seg[{sidx}].rt({rt['abbr']})",
-                                    f"Blank or non-Hebrew expanded_he: '{exp_he}'",
-                                )
-                            if " / " in exp_he:
-                                errs.add(
-                                    f"maamar({mid}).seg[{sidx}].rt({rt['abbr']})",
-                                    f"Unresolved dual-meaning slash in expanded_he: '{exp_he}'",
-                                )
-                            for bad_pf in load_effective_pattern_tuple_from_disk("corrupt_rt_prefixes"):
-                                if bad_pf in exp_he:
-                                    errs.add(
-                                        f"maamar({mid}).seg[{sidx}].rt({rt['abbr']})",
-                                        f"Corrupt prefix expansion '{bad_pf}' in '{exp_he}'",
-                                    )
-                            if exp_he and not is_plausible_rt_expansion(rt["abbr"], exp_he):
-                                errs.add(
-                                    f"maamar({mid}).seg[{sidx}].rt({rt['abbr']})",
-                                    f"Implausible/offset-shifted rashei_tevos expansion '{rt['abbr']}' -> '{exp_he}'",
-                                )
-                            ntok_rt = rtr.normalize_tok(rt["abbr"])
-                            if '"' in ntok_rt:
-                                ex_flag, ex_reason = rtr.is_exempt_gershayim_token(raw, rs, re_pos, ntok_rt)
-                                if ex_flag:
-                                    errs.add(
-                                        f"maamar({mid}).seg[{sidx}].rt({rt['abbr']})",
-                                        f"Exempt {ex_reason} token wrongly expanded as '{exp_he}'",
-                                    )
-
-                        # 100% acronym & mandatory geresh completeness check
-                        for m_rt in rtr.GERSHAYIM_RE.finditer(raw):
-                            rs, re_pos = m_rt.start(), m_rt.end()
-                            ntok_rt = rtr.normalize_tok(m_rt.group(0))
-                            ex_flag, _ = rtr.is_exempt_gershayim_token(raw, rs, re_pos, ntok_rt)
-                            if not ex_flag and (rs, re_pos) not in rt_span_set:
-                                errs.add(
-                                    f"maamar({mid}).seg[{sidx}].rt({m_rt.group(0)})",
-                                    f"Missing rashei_tevos expansion for non-exempt acronym '{m_rt.group(0)}' at [{rs}:{re_pos}]",
-                                )
-                        for m_gr in rtr.GERESH_RE.finditer(raw):
-                            rs, re_pos = m_gr.start(), m_gr.end()
-                            ntok_rt = rtr.normalize_tok(m_gr.group(0))
-                            if (
-                                ntok_rt in rtr.GERESH_UNAMBIGUOUS
-                                and not rtr.is_suppressed_geresh(ntok_rt)
-                                and (rs, re_pos) not in rt_span_set
-                            ):
-                                errs.add(
-                                    f"maamar({mid}).seg[{sidx}].rt({m_gr.group(0)})",
-                                    f"Missing mandatory geresh expansion '{m_gr.group(0)}' at [{rs}:{re_pos}]",
-                                )
-
-                        prev_tp_end = 0
-                        typo_span_set: list[tuple[int, int]] = []
-                        for tp_i, tp in enumerate(seg.get("typos", [])):
-                            total_typo_entries += 1
-                            ts, te = tp["char_start"], tp["char_end"]
-                            if ts < prev_tp_end or te <= ts or te > len(raw):
-                                errs.add(
-                                    f"maamar({mid}).seg[{sidx}].typo[{tp_i}]",
-                                    f"Invalid or overlapping typo range [{ts}:{te}] after {prev_tp_end}",
-                                )
-                            prev_tp_end = max(prev_tp_end, te)
-                            typo_span_set.append((ts, te))
-                            if raw[ts:te] != tp["original_he"]:
-                                errs.add(
-                                    f"maamar({mid}).seg[{sidx}].typo[{tp_i}]",
-                                    f"Typo slice [{ts}:{te}]='{raw[ts:te]}' != '{tp['original_he']}'",
-                                )
-                            sugg_he = (tp.get("suggested_he") or "").strip()
-                            orig_he = (tp.get("original_he") or "").strip()
-                            if (
-                                not sugg_he
-                                or not any("\u05d0" <= ch <= "\u05ea" for ch in sugg_he)
-                                or NIKUD_RE.search(sugg_he)
-                                or hrr.ASCII_ALPHA_RE.search(sugg_he)
-                            ):
-                                errs.add(
-                                    f"maamar({mid}).seg[{sidx}].typo[{tp_i}]",
-                                    f"suggested_he must be unpointed Rabbinic Hebrew ({sugg_he!r})",
-                                )
-                            elif strip_nikud(sugg_he) == strip_nikud(orig_he):
-                                errs.add(
-                                    f"maamar({mid}).seg[{sidx}].typo[{tp_i}]",
-                                    f"Typo suggested_he {sugg_he!r} has identical consonants to original_he {orig_he!r}",
-                                )
-                            note_he = (tp.get("note_he") or "").strip()
-                            if (
-                                len(note_he) < 4
-                                or len(note_he) > 200
-                                or not any("\u05d0" <= ch <= "\u05ea" for ch in note_he)
-                                or NIKUD_RE.search(note_he)
-                                or hrr.ASCII_ALPHA_RE.search(note_he)
-                            ):
-                                errs.add(
-                                    f"maamar({mid}).seg[{sidx}].typo[{tp_i}]",
-                                    f"note_he must be 4..200 chars of unpointed Rabbinic Hebrew ({note_he!r})",
-                                )
-                            sugg_nk = tp.get("suggested_nikud")
-                            if sugg_nk is not None:
-                                if strip_nikud(sugg_nk) != strip_nikud(tp["suggested_he"]):
-                                    errs.add(
-                                        f"maamar({mid}).seg[{sidx}].typo[{tp_i}]",
-                                        f"suggested_nikud {sugg_nk!r} drifted from suggested_he {tp['suggested_he']!r}",
-                                    )
-                                new_tp_meta = set(na.CANTILLATION_AND_META_RE.findall(sugg_nk)) - set(
-                                    na.CANTILLATION_AND_META_RE.findall(tp["suggested_he"])
-                                )
-                                if new_tp_meta:
-                                    codes = ", ".join(f"U+{ord(ch):04X}" for ch in sorted(new_tp_meta))
-                                    errs.add(
-                                        f"maamar({mid}).seg[{sidx}].typo[{tp_i}]",
-                                        f"Stray cantillation/meta mark(s) in suggested_nikud: {codes}",
-                                    )
-                                for bchar, cmarks in na.cluster_hebrew(sugg_nk):
-                                    if na.HEBREW_LETTER_RE.match(bchar) and len(na.VOWEL_ONLY_RE.findall(cmarks)) > 1:
-                                        errs.add(
-                                            f"maamar({mid}).seg[{sidx}].typo[{tp_i}]",
-                                            f"Multiple vowel marks on single consonant {bchar + cmarks!r} in suggested_nikud",
-                                        )
-
-                        # Editorial sub-segment splits and glosses (no legacy woven biur)
-                        for rk in seg.get("resolves_kushya_ids", []):
-                            if rk not in kushya_ids:
-                                errs.add(f"maamar({mid}).seg[{sidx}]", f"Unknown kushya_id '{rk}'")
-
-                        editorial = seg.get("editorial")
-                        if editorial:
-                            prev_ed_end = -1
-                            for pe in editorial.get("punct_edits", []):
-                                rp = pe["raw_pos"]
-                                rlen = pe["replace_len"]
-                                ptxt = pe["text"]
-                                if rp < 0 or rp + rlen > len(raw):
-                                    errs.add(
-                                        f"maamar({mid}).seg[{sidx}].editorial",
-                                        f"Out-of-bounds punct_edit [{rp}+{rlen}]",
-                                    )
-                                if rp < prev_ed_end:
-                                    errs.add(
-                                        f"maamar({mid}).seg[{sidx}].editorial",
-                                        f"Unsorted/overlapping punct_edit at {rp} < {prev_ed_end}",
-                                    )
-                                prev_ed_end = rp + rlen
-                                if NIKUD_RE.search(ptxt) or re.search(r"[\u05D0-\u05EA\"']", ptxt):
-                                    errs.add(
-                                        f"maamar({mid}).seg[{sidx}].editorial",
-                                        f"Forbidden Hebrew letter/nikud/ASCII quote in punct_edit {ptxt!r}",
-                                    )
-                                if ptxt == "“" and rlen == 0:
-                                    pre_slice = raw[max(0, rp - 12) : rp].rstrip(".,;: ")
-                                    if TRAILING_META_Q_RE.search(pre_slice):
-                                        errs.add(
-                                            f"maamar({mid}).seg[{sidx}].editorial",
-                                            f"Closing quote at {rp} placed after trailing meta token in {pre_slice!r}",
-                                        )
-                                if ptxt == "”" and rlen == 0:
-                                    post_slice = raw[rp : min(len(raw), rp + 28)].lstrip()
-                                    if has_leading_intro_quote(post_slice):
-                                        errs.add(
-                                            f"maamar({mid}).seg[{sidx}].editorial",
-                                            f"Opening quote at {rp} swallows citation introducer in {post_slice!r}",
-                                        )
-                                if (
-                                    rlen == 0
-                                    and ptxt in ("”", "“", "’", "‘")
-                                    and 0 < rp < len(raw)
-                                    and re.match(r"[\u05D0-\u05EA]", raw[rp - 1])
-                                    and re.match(r"[\u05D0-\u05EA]", raw[rp])
-                                ):
-                                    errs.add(
-                                        f"maamar({mid}).seg[{sidx}].editorial",
-                                        f"Mid-word quote {ptxt!r} inserted at raw_pos={rp}",
-                                    )
-                                for rs, re_pos in rt_span_set:
-                                    if not (rp + rlen <= rs or rp >= re_pos):
-                                        errs.add(
-                                            f"maamar({mid}).seg[{sidx}].editorial",
-                                            f"punct_edit [{rp}:{rp + rlen}] collides with rt span [{rs}:{re_pos}]",
-                                        )
-                                if rlen > 0:
-                                    for ts, te in typo_span_set:
-                                        if not (rp + rlen <= ts or rp >= te):
-                                            errs.add(
-                                                f"maamar({mid}).seg[{sidx}].editorial",
-                                                f"punct_edit [{rp}:{rp + rlen}] collides with typo span [{ts}:{te}]",
-                                            )
-                            subs = editorial.get("sub_segments", [])
-                            if subs:
-                                prev_end = 0
-                                for sb_i, sub in enumerate(subs, 1):
-                                    if sub["sub_index"] != sb_i:
-                                        errs.add(
-                                            f"maamar({mid}).seg[{sidx}].editorial",
-                                            f"Non-sequential sub_index {sub['sub_index']}",
-                                        )
-                                    if "biur_he" in sub:
-                                        errs.add(
-                                            f"maamar({mid}).seg[{sidx}].editorial",
-                                            f"Forbidden legacy biur_he in sub_segment {sb_i}",
-                                        )
-                                    rs_b, re_b = sub["raw_start"], sub["raw_end"]
-                                    if rs_b < prev_end or re_b <= rs_b or re_b > len(raw):
-                                        errs.add(
-                                            f"maamar({mid}).seg[{sidx}].editorial",
-                                            f"Invalid sub_segment range [{rs_b}:{re_b}]",
-                                        )
-                                    sub_step = (sub.get("step_he") or "").strip()
-                                    if (
-                                        len(sub_step) < 4
-                                        or len(sub_step) > 140
-                                        or not any("\u05d0" <= ch <= "\u05ea" for ch in sub_step)
-                                    ):
-                                        errs.add(
-                                            f"maamar({mid}).seg[{sidx}].editorial",
-                                            f"Missing or invalid sub_segment {sb_i} step_he ({sub_step!r})",
-                                        )
-                                    elif NIKUD_RE.search(sub_step) or hrr.ASCII_ALPHA_RE.search(sub_step):
-                                        errs.add(
-                                            f"maamar({mid}).seg[{sidx}].editorial",
-                                            f"sub_segment {sb_i} step_he must be unpointed Hebrew ({sub_step!r})",
-                                        )
-                                    elif sub_step == raw[rs_b:re_b].strip():
-                                        errs.add(
-                                            f"maamar({mid}).seg[{sidx}].editorial",
-                                            f"sub_segment {sb_i} step_he copied raw slice",
-                                        )
-                                    gap = raw[prev_end:rs_b]
-                                    if gap.strip() != "":
-                                        errs.add(
-                                            f"maamar({mid}).seg[{sidx}].editorial",
-                                            f"Non-whitespace text dropped between sub_segments at {prev_end}:{rs_b}: {gap!r}",
-                                        )
-                                    prev_end = re_b
-                                if raw[prev_end:].strip() != "":
-                                    errs.add(
-                                        f"maamar({mid}).seg[{sidx}].editorial",
-                                        f"Trailing text outside last sub_segment: {raw[prev_end:]!r}",
-                                    )
-
-                        parity_issues = verify_segment_editorial_parity(
-                            seg,
-                            shard_cits_by_seg.get(sidx, []),
-                            shard_srefs_by_seg.get(sidx, []),
-                        )
-                        for p_msg in parity_issues:
-                            if args.strict_editorial:
-                                errs.add(f"maamar({mid}).seg[{sidx}].editorial_parity", p_msg)
-                            else:
-                                editorial_warnings.append(f"maamar({mid}).seg[{sidx}]: {p_msg}")
-
-                        # Check Laminar span invariant (zero partial crossing overlaps) and concept dedup
-                        seg_c_list = shard_cits_by_seg.get(sidx, [])
-                        seen_concepts: set[str] = set()
-                        for ci_idx, ci_a in enumerate(seg_c_list):
-                            sa_a = ci_a.get("source_anchor") or {}
-                            a_cs, a_ce = int(sa_a.get("char_start") or 0), int(sa_a.get("char_end") or 0)
-                            if ci_a.get("citation_mode") == "implicit_allusion":
-                                c_key = f"{ci_a.get('sefaria_ref') or ''}|{sa_a.get('exact_text') or ''}"
-                                if ci_a.get("extra_anchors") or c_key in seen_concepts:
-                                    msg_cdup = f"Duplicate or multi-anchor concept citation {ci_a.get('citation_id')} in seg {sidx}"
-                                    if args.strict_editorial:
-                                        errs.add(f"maamar({mid}).seg[{sidx}].concept_dedup", msg_cdup)
-                                    else:
-                                        editorial_warnings.append(f"maamar({mid}).seg[{sidx}]: {msg_cdup}")
-                                seen_concepts.add(c_key)
-                            for ci_b in seg_c_list[ci_idx + 1 :]:
-                                sa_b = ci_b.get("source_anchor") or {}
-                                b_cs, b_ce = int(sa_b.get("char_start") or 0), int(sa_b.get("char_end") or 0)
-                                if (a_cs < b_cs < a_ce < b_ce) or (b_cs < a_cs < b_ce < a_ce):
-                                    msg_ov = (
-                                        f"Partial crossing overlap between {ci_a.get('citation_id')} [{a_cs}:{a_ce}] "
-                                        f"and {ci_b.get('citation_id')} [{b_cs}:{b_ce}]"
-                                    )
-                                    if args.strict_editorial:
-                                        errs.add(f"maamar({mid}).seg[{sidx}].laminar_span", msg_ov)
-                                    else:
-                                        editorial_warnings.append(f"maamar({mid}).seg[{sidx}]: {msg_ov}")
-
-                    kush_by_id = {k["kushya_id"]: k for k in maamar["mavo"]["kushyos"] if k.get("kushya_id")}
-                    for k_obj in maamar["mavo"]["kushyos"]:
-                        kid = k_obj["kushya_id"]
-                        for r_sidx in k_obj.get("resolved_in_segs") or []:
-                            r_seg = segs_by_idx.get(r_sidx)
-                            if r_seg is not None and kid not in (r_seg.get("resolves_kushya_ids") or []):
-                                errs.add(
-                                    f"maamar({mid}).seg[{r_sidx}]",
-                                    f"mavo.kushyos[{kid}] declares resolved_in_segs={k_obj.get('resolved_in_segs')}, "
-                                    f"but segment resolves_kushya_ids={r_seg.get('resolves_kushya_ids') or []}",
-                                )
-                    for seg_obj in maamar["segments"]:
-                        s_i = seg_obj["seg_index"]
-                        for kid in seg_obj.get("resolves_kushya_ids") or []:
-                            k_obj = kush_by_id.get(kid)
-                            if k_obj is not None and s_i not in (k_obj.get("resolved_in_segs") or []):
-                                errs.add(
-                                    f"maamar({mid}).mavo.kushyos[{kid}]",
-                                    f"seg[{s_i}] declares resolves_kushya_ids={seg_obj.get('resolves_kushya_ids')}, "
-                                    f"but kushya resolved_in_segs={k_obj.get('resolved_in_segs') or []}",
-                                )
-
-                    seen_norm_seg_refs: set[tuple[int, str]] = set()
-                    for cit in maamar["citations"]:
-                        cid = cit["citation_id"]
-                        if cid in all_citations_by_id:
-                            errs.add(f"maamar({mid}).cit({cid})", f"Duplicate citation_id '{cid}'")
-                        all_citations_by_id[cid] = (mid, cit)
-                        norm_ref_k = (int(cit["seg_index"]), re.sub(r"\s+(\d+)$", r":\1", cit["sefaria_ref"].strip()))
-                        if norm_ref_k in seen_norm_seg_refs:
-                            errs.add(
-                                f"maamar({mid}).cit({cid})",
-                                f"Duplicate normalized ref {norm_ref_k[1]!r} in seg {norm_ref_k[0]}",
-                            )
-                        seen_norm_seg_refs.add(norm_ref_k)
-                        gv_note = (cit.get("diyuk_check") or {}).get("girsa_variant_note_he") or ""
-                        if gv_note and AUTO_BOILERPLATE_GIRSA_RE.match(gv_note):
-                            errs.add(
-                                f"maamar({mid}).cit({cid})", "Auto-generated boilerplate girsa_variant_note_he present"
-                            )
-                        if uss.is_placeholder_excerpt(cit.get("canonical_excerpt_he")):
-                            errs.add(f"maamar({mid}).cit({cid})", "Forbidden placeholder text in canonical_excerpt_he")
-                        if uss.is_forbidden_url(cit.get("sefaria_url")):
-                            errs.add(
-                                f"maamar({mid}).cit({cid})", f"Forbidden generic Sefaria URL '{cit.get('sefaria_url')}'"
-                            )
-                        if re.search(r"#\d+$", cit.get("display_ref_he") or ""):
-                            errs.add(
-                                f"maamar({mid}).cit({cid})",
-                                f"Raw Otzaria chunk ID leaked into display_ref_he '{cit['display_ref_he']}'",
-                            )
-                        if re.search(r"\(קטע\s+[^)]+\)", cit.get("display_ref_he") or ""):
-                            msg_chunk = (
-                                f"Raw chunk label '(קטע ...)' leaked into display_ref_he '{cit['display_ref_he']}'"
-                            )
-                            if args.strict_editorial:
-                                errs.add(f"maamar({mid}).cit({cid})", msg_chunk)
-                            else:
-                                editorial_warnings.append(f"maamar({mid}).cit({cid}): {msg_chunk}")
-                        if (
-                            cit.get("category") == "bavli"
-                            and hrr.normalize_bavli_amud_ref(cit["sefaria_ref"]) != cit["sefaria_ref"].strip()
-                        ):
-                            errs.add(
-                                f"maamar({mid}).cit({cid})",
-                                f"1-indexed Bavli amud ref '{cit['sefaria_ref']}' must use canonical <daf>[ab] notation",
-                            )
-                        if (cit.get("verification") or {}).get("status") == "verified_girsa_variant" and cit.get(
-                            "citation_mode"
-                        ) in ("paraphrase", "implicit_allusion"):
-                            errs.add(
-                                f"maamar({mid}).cit({cid})",
-                                f"verified_girsa_variant disallowed on citation_mode={cit.get('citation_mode')!r}",
-                            )
-                        acc_scores = (cit.get("verification") or {}).get("accuracy_scores")
-                        if not isinstance(acc_scores, dict) or not acc_scores:
-                            errs.add(
-                                f"maamar({mid}).cit({cid})",
-                                "Citation missing verification.accuracy_scores",
-                            )
-                        elif "POST_1926_ANACHRONISM" in (acc_scores.get("action_flags") or []):
-                            errs.add(
-                                f"maamar({mid}).cit({cid})",
-                                f"Forbidden POST_1926_ANACHRONISM citation '{cit['sefaria_ref']}'",
-                            )
-
-                        is_unavail = (
-                            cit.get("source_text_available") is False
-                            or cit["verification"]["status"] == "unconfirmed_marked_circle"
-                            or cit.get("source_provider") == "unavailable"
-                        )
-                        if is_unavail:
-                            if cit.get("source_text_available") is not False:
-                                errs.add(
-                                    f"maamar({mid}).cit({cid})",
-                                    "Unavailable citation must set source_text_available=false",
-                                )
-                            if cit.get("source_provider") != "unavailable":
-                                errs.add(
-                                    f"maamar({mid}).cit({cid})",
-                                    "Unavailable citation must set source_provider='unavailable'",
-                                )
-                            if (cit.get("canonical_excerpt_he") or "") != "":
-                                errs.add(
-                                    f"maamar({mid}).cit({cid})",
-                                    "Unavailable citation must leave canonical_excerpt_he empty",
-                                )
-                            if (cit.get("sefaria_url") or "") != "":
-                                errs.add(
-                                    f"maamar({mid}).cit({cid})", "Unavailable citation must leave sefaria_url empty"
-                                )
-                            if "quote_spans" in cit:
-                                errs.add(f"maamar({mid}).cit({cid})", "Unavailable citation must not carry quote_spans")
-                            if "diyuk_span" in (cit.get("diyuk_check") or {}):
-                                errs.add(f"maamar({mid}).cit({cid})", "Unavailable citation must not carry diyuk_span")
-                            for a_i, ea in enumerate(cit.get("extra_anchors") or [], 1):
-                                if "quote_spans" in ea:
-                                    errs.add(
-                                        f"maamar({mid}).cit({cid})",
-                                        f"Unavailable citation extra_anchors[{a_i}] must not carry quote_spans",
-                                    )
-                            uid = cit.get("unresolved_source_id") or ""
-                            if not uid:
-                                errs.add(
-                                    f"maamar({mid}).cit({cid})", "Unavailable citation missing unresolved_source_id"
-                                )
-                            elif uid not in unresolved_by_id:
-                                errs.add(
-                                    f"maamar({mid}).cit({cid})",
-                                    f"unresolved_source_id '{uid}' missing from unresolved_sources.json",
-                                )
-                            else:
-                                expected_unresolved_ids.add(uid)
-                                u_ent = unresolved_by_id[uid]
-                                if (
-                                    u_ent["citation_id"] != cid
-                                    or u_ent["maamar_id"] != mid
-                                    or u_ent["seg_index"] != cit["seg_index"]
-                                    or u_ent["source_anchor"] != cit["source_anchor"]
-                                ):
-                                    errs.add(
-                                        f"maamar({mid}).cit({cid})",
-                                        f"Unresolved entry '{uid}' metadata mismatch with citation",
-                                    )
-                        else:
-                            if not (cit.get("canonical_excerpt_he") or "").strip():
-                                errs.add(
-                                    f"maamar({mid}).cit({cid})", "Available citation has empty canonical_excerpt_he"
-                                )
-                            if "unresolved_source_id" in cit:
-                                errs.add(
-                                    f"maamar({mid}).cit({cid})",
-                                    "Available citation must not carry unresolved_source_id",
-                                )
-                            prov = cit.get("source_provider", "sefaria")
-                            if prov == "sefaria" and not (cit.get("sefaria_url") or "").startswith(
-                                "https://www.sefaria.org/"
-                            ):
-                                errs.add(f"maamar({mid}).cit({cid})", "Sefaria citation missing valid sefaria_url")
-                            if prov != "sefaria" and not (cit.get("source_url") or cit.get("sefaria_url")):
-                                errs.add(
-                                    f"maamar({mid}).cit({cid})", f"Non-Sefaria citation ({prov}) missing source_url"
-                                )
-                            if not (cit.get("source_license") or "").strip():
-                                errs.add(
-                                    f"maamar({mid}).cit({cid})", "Available citation missing non-empty source_license"
-                                )
-                            if "quote_spans" in cit:
-                                _validate_excerpt_spans(
-                                    cit["quote_spans"],
-                                    cit.get("canonical_excerpt_he") or "",
-                                    f"maamar({mid}).cit({cid})",
-                                    "quote_spans",
-                                    errs,
-                                )
-                            dc_span = (cit.get("diyuk_check") or {}).get("diyuk_span")
-                            if dc_span is not None:
-                                _validate_excerpt_spans(
-                                    [dc_span],
-                                    cit.get("canonical_excerpt_he") or "",
-                                    f"maamar({mid}).cit({cid})",
-                                    "diyuk_check.diyuk_span",
-                                    errs,
-                                )
-                                if isinstance(dc_span, list) and len(dc_span) == 2:
-                                    ds_v, de_v = int(dc_span[0]), int(dc_span[1])
-                                    for qs_pair in cit.get("quote_spans") or []:
-                                        if isinstance(qs_pair, list) and len(qs_pair) == 2:
-                                            qs_v, qe_v = int(qs_pair[0]), int(qs_pair[1])
-                                            if (qs_v < ds_v < qe_v < de_v) or (ds_v < qs_v < de_v < qe_v):
-                                                errs.add(
-                                                    f"maamar({mid}).cit({cid})",
-                                                    f"Crossing overlap between quote_spans [{qs_v}:{qe_v}] and diyuk_span [{ds_v}:{de_v}]",
-                                                )
-                            for ea_i, ea_item in enumerate(cit.get("extra_anchors") or [], 1):
-                                if "quote_spans" in ea_item:
-                                    _validate_excerpt_spans(
-                                        ea_item["quote_spans"],
-                                        ea_item.get("excerpt_he") or cit.get("canonical_excerpt_he") or "",
-                                        f"maamar({mid}).cit({cid})",
-                                        f"extra_anchors[{ea_i}].quote_spans",
-                                        errs,
-                                    )
-
-                        cit_err = hrr.validate_display_ref_completeness(cit["sefaria_ref"], cit["display_ref_he"])
-                        if cit_err:
-                            errs.add(f"maamar({mid}).cit({cid})", cit_err)
-                        if "Rabbah" in cit["sefaria_ref"] and cit["category"] == "tanach":
-                            errs.add(
-                                f"maamar({mid}).cit({cid})",
-                                f"Midrash '{cit['sefaria_ref']}' misclassified as category='tanach'",
-                            )
-                        seg = segs_by_idx.get(cit["seg_index"])
-                        if not seg:
-                            errs.add(f"maamar({mid}).cit({cid})", "Invalid seg_index")
-                            continue
-                        anc = cit["source_anchor"]
-                        all_anchors = [anc] + list(cit.get("extra_anchors") or [])
-                        seg_subs = (seg.get("editorial") or {}).get("sub_segments", [])
-                        sorted_anchors = sorted(all_anchors, key=lambda a: (a["char_start"], a["char_end"]))
-                        prev_end = -1
-                        for a_idx, cur_anc in enumerate(sorted_anchors):
-                            cs_a, ce_a = cur_anc["char_start"], cur_anc["char_end"]
-                            if cur_anc.get("excerpt_he"):
-                                total_extra_excerpts += 1
-                                if uss.is_placeholder_excerpt(cur_anc["excerpt_he"]):
-                                    errs.add(
-                                        f"maamar({mid}).cit({cid})",
-                                        f"Forbidden placeholder in Anchor[{a_idx}].excerpt_he",
-                                    )
-                            if cs_a < 0 or ce_a <= cs_a or ce_a > len(seg["source_raw"]):
-                                errs.add(
-                                    f"maamar({mid}).cit({cid})",
-                                    f"Anchor[{a_idx}] [{cs_a}:{ce_a}] out of bounds for len {len(seg['source_raw'])}",
-                                )
-                                continue
-                            sliced = seg["source_raw"][cs_a:ce_a]
-                            if sliced != cur_anc["exact_text"]:
-                                errs.add(
-                                    f"maamar({mid}).cit({cid})",
-                                    f"Anchor[{a_idx}] [{cs_a}:{ce_a}]='{sliced}' != '{cur_anc['exact_text']}'",
-                                )
-                            # Reject mid-word Hebrew slicing (e.g. 'תבעל' inside 'שתבעל')
-                            if (
-                                cs_a > 0
-                                and re.match(r"[\u05D0-\u05EA]", seg["source_raw"][cs_a - 1])
-                                and sliced
-                                and re.match(r"[\u05D0-\u05EA]", sliced[0])
-                            ) or (
-                                ce_a < len(seg["source_raw"])
-                                and re.match(r"[\u05D0-\u05EA]", seg["source_raw"][ce_a])
-                                and sliced
-                                and re.match(r"[\u05D0-\u05EA]", sliced[-1])
-                            ):
-                                errs.add(
-                                    f"maamar({mid}).cit({cid})",
-                                    f"Anchor[{a_idx}] [{cs_a}:{ce_a}] slices mid-word in '{sliced}'",
-                                )
-                            if cs_a < prev_end:
-                                errs.add(
-                                    f"maamar({mid}).cit({cid})",
-                                    f"Overlapping anchors inside extra_anchors at [{cs_a}:{ce_a}]",
-                                )
-                            prev_end = max(prev_end, ce_a)
-                            if seg_subs and not any(
-                                sb["raw_start"] <= cs_a and ce_a <= sb["raw_end"] for sb in seg_subs
-                            ):
-                                errs.add(
-                                    f"maamar({mid}).cit({cid})",
-                                    f"Citation anchor [{cs_a}:{ce_a}] crosses sub_segment boundary!",
-                                )
-                        for chain_field in ("cited_via", "chain_children"):
-                            for c_node in cit.get(chain_field) or []:
-                                n_avail = bool(c_node.get("source_text_available", True))
-                                n_prov = c_node.get("source_provider")
-                                if not n_avail and n_prov not in (None, "unavailable"):
-                                    errs.add(
-                                        f"maamar({mid}).cit({cid})",
-                                        f"{chain_field} unavailable node has provider '{n_prov}'",
-                                    )
-                                if n_avail and n_prov == "unavailable":
-                                    errs.add(
-                                        f"maamar({mid}).cit({cid})",
-                                        f"{chain_field} available node cannot have provider 'unavailable'",
-                                    )
-                        aid = cit["verification"]["audit_id"]
-                        if aid not in audits_by_id:
-                            errs.add(f"maamar({mid}).cit({cid})", f"Missing audit record '{aid}'")
-                        else:
-                            verdict = audits_by_id[aid]["verdict"]
-                            if cit["verification"]["status"] == "unconfirmed_marked_circle":
-                                if verdict != "marked_unconfirmed":
-                                    errs.add(f"maamar({mid}).cit({cid})", f"Unconfirmed citation has verdict {verdict}")
-                            elif not verdict.startswith("accepted"):
-                                errs.add(f"maamar({mid}).cit({cid})", f"Audit '{aid}' not accepted ({verdict})")
-                            elif (
-                                not audits_by_id[aid]
-                                .get("context_isolation_guarantee", {})
-                                .get("target_text_fetched_from_local_db")
-                            ):
-                                errs.add(
-                                    f"maamar({mid}).cit({cid})",
-                                    f"Accepted audit '{aid}' has target_text_fetched_from_local_db=false",
-                                )
-                        lattice_issues = check_status_lattice(cit, audits_by_id)
-                        allowed_lat = status_lattice_baseline.get(f"{mid}::{cid}")
-                        for l_msg in lattice_issues:
-                            if args.strict_status_lattice or (
-                                enforce_lattice_ratchet and (allowed_lat is None or l_msg not in allowed_lat)
-                            ):
-                                errs.add(f"maamar({mid}).cit({cid}).status_lattice", l_msg)
-                            else:
-                                lattice_warnings.append(f"maamar({mid}).cit({cid}): {l_msg}")
-
-                    # Validate inline author self_refs
-                    sr_prev_by_seg: dict[int, int] = {}
-                    for sr in maamar.get("self_refs") or []:
-                        total_self_refs += 1
-                        srid = sr["self_ref_id"]
-                        sri = sr["seg_index"]
-                        seg = segs_by_idx.get(sri)
-                        if not seg:
-                            errs.add(f"maamar({mid}).self_ref({srid})", f"Invalid seg_index {sri}")
-                            continue
-                        anc = sr["source_anchor"]
-                        cs_s, ce_s = anc["char_start"], anc["char_end"]
-                        if cs_s < sr_prev_by_seg.get(sri, 0):
-                            errs.add(
-                                f"maamar({mid}).self_ref({srid})",
-                                f"Overlapping self_ref span [{cs_s}:{ce_s}] in seg {sri}",
-                            )
-                        sr_prev_by_seg[sri] = max(sr_prev_by_seg.get(sri, 0), ce_s)
-                        sliced_sr = seg["source_raw"][cs_s:ce_s]
-                        if sliced_sr != anc["exact_text"]:
-                            errs.add(
-                                f"maamar({mid}).self_ref({srid})",
-                                f"Self-ref anchor [{cs_s}:{ce_s}]='{sliced_sr}' != '{anc['exact_text']}'",
-                            )
-                        seg_subs = (seg.get("editorial") or {}).get("sub_segments", [])
-                        if seg_subs and not any(sb["raw_start"] <= cs_s and ce_s <= sb["raw_end"] for sb in seg_subs):
-                            errs.add(
-                                f"maamar({mid}).self_ref({srid})",
-                                f"Self-ref anchor [{cs_s}:{ce_s}] crosses sub_segment boundary",
-                            )
-                        if sr.get("target_maamar_id"):
-                            total_delayed_target_mids.append((mid, srid, sr["target_maamar_id"]))
-                        sr_unit_ref = (sr.get("target_unit_ref") or "").strip()
-                        sr_disp = (sr.get("display_ref_he") or "").strip()
-                        if (
-                            sr_unit_ref
-                            and sr_disp
-                            and sr.get("cue_kind") != "same_maamar"
-                            and not sr_disp.startswith("לעיל במאמר זה")
-                        ):
-                            sr_err = hrr.validate_display_ref_completeness(sr_unit_ref, sr_disp)
-                            if sr_err:
-                                errs.add(f"maamar({mid}).self_ref({srid})", sr_err)
-
-                    shard_cit_ids = {c["citation_id"] for c in maamar["citations"]}
-                    for cit in maamar["citations"]:
-                        cid = cit["citation_id"]
-                        for chain_field in ("cited_via", "chain_children"):
-                            for c_node in cit.get(chain_field) or []:
-                                target_cid = c_node.get("citation_id")
-                                if target_cid and target_cid not in shard_cit_ids:
-                                    errs.add(
-                                        f"maamar({mid}).cit({cid})",
-                                        f"{chain_field} references missing citation_id '{target_cid}'",
-                                    )
-
-                    maamar_yr_num = int((maamar.get("year") or {}).get("numeric") or 0)
-                    maamar_year_ce = (maamar_yr_num - 3760) if maamar_yr_num > 4000 else None
-                    for par in maamar["parallels"]:
-                        pid = par["parallel_id"]
-                        if pid in all_parallels_by_id:
-                            errs.add(f"maamar({mid}).par({pid})", f"Duplicate parallel_id '{pid}'")
-                        all_parallels_by_id[pid] = (mid, par)
-                        tier = par.get("tier")
-                        if tier not in ("iyun", "ayen_od"):
-                            errs.add(f"maamar({mid}).par({pid})", f"Invalid or missing parallel tier {tier!r}")
-                        if not par["footnote_he"].strip():
-                            errs.add(f"maamar({mid}).par({pid})", "Blank footnote_he")
-                        if tier == "iyun" and not (par.get("guiding_question_he") or "").strip():
-                            errs.add(f"maamar({mid}).par({pid})", "Tier 1 (iyun) parallel missing guiding_question_he")
-                        if tier == "ayen_od" and not (par.get("one_line_note_he") or "").strip():
-                            errs.add(f"maamar({mid}).par({pid})", "Tier 2 (ayen_od) parallel missing one_line_note_he")
-                        bs = par.get("verification", {}).get("blind_scores", {})
-                        cd_sc = bs.get("conceptual_depth", 0)
-                        tot_sc = bs.get("total", 0)
-                        if tier == "iyun" and (cd_sc < 3 or tot_sc < 7):
-                            errs.add(
-                                f"maamar({mid}).par({pid})",
-                                f"Tier 1 scores ({cd_sc}/5, {tot_sc}/10) below >=3 & >=7 gate",
-                            )
-                        elif tier == "ayen_od" and (cd_sc < 2 or tot_sc < 6):
-                            errs.add(
-                                f"maamar({mid}).par({pid})",
-                                f"Tier 2 scores ({cd_sc}/5, {tot_sc}/10) below >=2 & >=6 gate",
-                            )
-                        p_prov = par.get("source_provider", "sefaria")
-                        if p_prov == "sefaria" and not (par.get("sefaria_url") or "").startswith(
-                            "https://www.sefaria.org/"
-                        ):
-                            errs.add(f"maamar({mid}).par({pid})", "Sefaria parallel missing valid sefaria_url")
-                        if p_prov != "sefaria" and not (par.get("source_url") or "").startswith(
-                            ("http://", "https://")
-                        ):
-                            errs.add(
-                                f"maamar({mid}).par({pid})", f"External parallel ({p_prov}) missing valid source_url"
-                            )
-                        if not (par.get("source_license") or "").strip():
-                            errs.add(f"maamar({mid}).par({pid})", "Parallel footnote missing non-empty source_license")
-                        par_err = hrr.validate_display_ref_completeness(par["sefaria_ref"], par["display_ref_he"])
-                        if par_err:
-                            errs.add(f"maamar({mid}).par({pid})", par_err)
-                        if re.search(r"#\d+$", par.get("display_ref_he") or ""):
-                            errs.add(
-                                f"maamar({mid}).par({pid})",
-                                f"Raw Otzaria chunk ID leaked into display_ref_he '{par['display_ref_he']}'",
-                            )
-                        if re.search(r"\(קטע\s+[^)]+\)", par.get("display_ref_he") or ""):
-                            msg_pchunk = (
-                                f"Raw chunk label '(קטע ...)' leaked into parallel display_ref_he "
-                                f"'{par['display_ref_he']}'"
-                            )
-                            if args.strict_editorial:
-                                errs.add(f"maamar({mid}).par({pid})", msg_pchunk)
-                            else:
-                                editorial_warnings.append(f"maamar({mid}).par({pid}): {msg_pchunk}")
-                        if "Volume II" in par["sefaria_ref"] and "חלק א׳" in par["display_ref_he"]:
-                            errs.add(
-                                f"maamar({mid}).par({pid})",
-                                f"Volume II mislabeled as חלק א׳ in '{par['display_ref_he']}'",
-                            )
-                        p_sref = par.get("sefaria_ref") or ""
-                        p_src_tbl = (
-                            "shem_mishmuel_corpus"
-                            if p_sref.startswith("Shem MiShmuel")
-                            else ("segments" if p_prov == "sefaria" else "external_segments")
-                        )
-                        w_ent_gate = works_reg.lookup_any(p_src_tbl, p_sref)
-                        is_segregated_downstream = (
-                            par.get("stratum") == "downstream_reception"
-                            and (par.get("target_work") or {}).get("reliability") == "downstream_reception"
-                            and par.get("relationship_type") != "lineage_root"
-                            and (w_ent_gate is None or w_ent_gate.license_class != "copyrighted")
-                        )
-                        if works_reg.is_circular(p_sref, source_table=p_src_tbl) or (
-                            not is_segregated_downstream
-                            and works_reg.is_post_1926_or_copyrighted(p_sref, source_table=p_src_tbl)
-                        ):
-                            errs.add(
-                                f"maamar({mid}).par({pid})",
-                                f"Disallowed circular or post-1926/copyrighted source '{p_sref}'",
-                            )
-                        target_words = [w for w in (par.get("target_excerpt_he") or "").split() if w]
-                        if len(target_words) < 3:
-                            errs.add(
-                                f"maamar({mid}).par({pid})",
-                                "Link-only parallel rejected: target_excerpt_he has fewer than 3 words",
-                            )
-                        w_ent = works_reg.lookup_any(p_src_tbl, p_sref)
-                        if par.get("relationship_type") == "lineage_root":
-                            par_rel_field = (par.get("target_work") or {}).get("reliability")
-                            if par_rel_field == "oral_tradition" or (
-                                w_ent is not None and w_ent.reliability == "oral_tradition"
-                            ):
-                                errs.add(
-                                    f"maamar({mid}).par({pid})",
-                                    "Oral anthology source cannot hold lineage_root relationship",
-                                )
-                            if (
-                                w_ent is not None
-                                and w_ent.author_death_year is not None
-                                and maamar_year_ce is not None
-                                and w_ent.author_death_year >= maamar_year_ce
-                            ):
-                                errs.add(
-                                    f"maamar({mid}).par({pid})",
-                                    f"Chronology violation on lineage_root: author_death_year={w_ent.author_death_year} >= maamar_year_ce={maamar_year_ce}",
-                                )
-                        seg = segs_by_idx.get(par["seg_index"])
-                        if not seg:
-                            errs.add(f"maamar({mid}).par({pid})", "Invalid seg_index")
-                            continue
-                        aid = par["verification"]["audit_id"]
-                        if aid not in audits_by_id:
-                            errs.add(f"maamar({mid}).par({pid})", f"Missing audit record '{aid}'")
-                        elif audits_by_id[aid]["verdict"] != "accepted":
-                            errs.add(f"maamar({mid}).par({pid})", f"Audit '{aid}' not accepted")
-
-                    if shard_voc_tokens >= 20 and (shard_pointed_tokens / shard_voc_tokens) < 0.97:
-                        errs.add(
-                            f"maamar({mid}).nikud",
-                            f"Vocalization ratio {shard_pointed_tokens}/{shard_voc_tokens} ({shard_pointed_tokens / shard_voc_tokens:.2%}) < 97.0%",
-                        )
-                    for crf_shard_err in check_structural_crf_distribution_health({mid: maamar}):
-                        errs.add("structural_crf", crf_shard_err)
-                    for _seg_crf in maamar.get("segments") or ():
-                        if isinstance(_seg_crf, dict):
-                            for _mv_crf in _seg_crf.get("blueprint_moves") or ():
-                                if isinstance(_mv_crf, dict) and _mv_crf.get("stage"):
-                                    crf_role_counts[str(_mv_crf["stage"])] += 1
-
-                    # Replace full shard dict with lightweight metadata needed by downstream index/graph checks.
-                    maamarim_by_id[mid] = {
-                        "maamar_id": mid,
-                        "section_id": str(maamar.get("section_id") or ""),
-                        "year": maamar.get("year") or {},
-                        "segment_count": len(maamar.get("segments") or []),
-                        "discourse_kushya_count": sum(
-                            1
-                            for k in ((maamar.get("mavo") or {}).get("kushyos") or [])
-                            if str(k.get("question_he") or "").strip() and str(k.get("kushya_id") or "").strip()
-                        ),
-                        "parallel_iyun_count": sum(
-                            1
-                            for p in (maamar.get("parallels") or [])
-                            if str(p.get("guiding_question_he") or "").strip()
-                            and str(p.get("parallel_id") or "").strip()
-                        ),
-                    }
+    for (
+        mid_r,
+        s_errs,
+        s_ed_warns,
+        s_lat_warns,
+        maamar_meta,
+        seg_count,
+        s_cits,
+        s_pars,
+        s_unres_ids,
+        s_delayed_mids,
+        s_crf_counts,
+        s_counters,
+    ) in shard_results:
+        errs.errors.extend(s_errs)
+        editorial_warnings.extend(s_ed_warns)
+        lattice_warnings.extend(s_lat_warns)
+        maamarim_by_id[mid_r] = maamar_meta
+        total_segments_count += seg_count
+        for cid, cit in s_cits:
+            if cid in all_citations_by_id:
+                errs.add(f"maamar({mid_r}).cit({cid})", f"Duplicate citation_id '{cid}'")
+            all_citations_by_id[cid] = (mid_r, cit)
+        for pid, par in s_pars:
+            if pid in all_parallels_by_id:
+                errs.add(f"maamar({mid_r}).par({pid})", f"Duplicate parallel_id '{pid}'")
+            all_parallels_by_id[pid] = (mid_r, par)
+        expected_unresolved_ids.update(s_unres_ids)
+        total_delayed_target_mids.extend(s_delayed_mids)
+        crf_role_counts.update(s_crf_counts)
+        svoc, spt, srt, stypo, ssr, sexc = s_counters
+        corpus_voc_tokens += svoc
+        corpus_pointed_tokens += spt
+        total_rt_entries += srt
+        total_typo_entries += stypo
+        total_self_refs += ssr
+        total_extra_excerpts += sexc
 
     # Validate chronological_years and special_occasions_index foreign keys
     for cy in toc.get("chronological_years", []):

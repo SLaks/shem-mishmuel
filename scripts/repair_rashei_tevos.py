@@ -44,7 +44,9 @@ SHARDS_DIR = DATA_DIR / "maamarim"
 SEFARIA_RAW_DIR = ROOT / "local_db" / "sefaria_raw"
 BATCHES_DIR = ROOT / "local_db" / "rt_disambig_batches"
 AUTHORED_DIR = ROOT / "local_db" / "rt_disambig_authored"
-MAX_BATCH_BYTES = 36_000
+MAX_BATCH_BYTES = 46_080
+TARGET_BATCH_BYTES = 41_500
+TAIL_MERGE_BATCH_BYTES = 44_800
 
 
 def _get_corrupt_substrings(learning_path: Path | None = None) -> tuple[str, ...]:
@@ -429,15 +431,15 @@ def run_prepare_batches(
 
     batches = pack_batches(
         lean_items,
-        target_bytes=MAX_BATCH_BYTES - 1_500,
-        max_bytes=MAX_BATCH_BYTES - 500,
+        target_bytes=TARGET_BATCH_BYTES,
+        max_bytes=TAIL_MERGE_BATCH_BYTES,
         hard_cap_bytes=MAX_BATCH_BYTES,
         serializer=lambda chunk: json.dumps(
             {"batch_id": "rtbatch_99", "count": len(chunk), "items": chunk},
             ensure_ascii=False,
-            indent=2,
+            separators=(",", ":"),
         ).encode("utf-8"),
-        min_tail_items=2,
+        min_tail_items=3,
     )
 
     manifest_batches = []
@@ -448,14 +450,14 @@ def run_prepare_batches(
             "count": len(b_items),
             "items": b_items,
         }
-        txt = json.dumps(doc, ensure_ascii=False, indent=2)
+        txt = json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
         gate(
-            len(txt.encode("utf-8")) <= MAX_BATCH_BYTES,
+            len(txt.encode("utf-8")) < MAX_BATCH_BYTES,
             "rt_prepare_batches",
             "batch_oversized",
             f"{b_path.name} exceeded {MAX_BATCH_BYTES} bytes ({len(txt.encode('utf-8'))})!",
         )
-        atomic_write_json(b_path, doc)
+        atomic_write_json(b_path, doc, indent=None)
         manifest_batches.append((b_path.name, len(b_items), len(txt.encode("utf-8"))))
 
     print(f"Prepared {len(manifest_batches)} batches for {len(items)} polysemous items:")

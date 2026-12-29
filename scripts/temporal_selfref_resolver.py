@@ -94,7 +94,7 @@ class SelfRefConfig:
     prior_earlier_year_bonus: float = 0.12
     min_candidate_score: float = 0.36
     canary_every_n: int = 8
-    max_author_batch_bytes: int = 36_000
+    max_author_batch_bytes: int = MAX_BATCH_BYTES
     max_blind_batch_bytes: int = MAX_BATCH_BYTES
 
 
@@ -1680,8 +1680,8 @@ def prepare_selfref_author_batches(
     batches = pack_batches(
         author_items,
         target_bytes=config.max_author_batch_bytes,
-        max_bytes=43_000,
-        min_tail_items=2,
+        max_bytes=44_800,
+        min_tail_items=3,
     )
     for b_idx, b in enumerate(batches, 1):
         atomic_write_json(author_dir / f"srabatch_{b_idx:02d}.json", b, indent=None)

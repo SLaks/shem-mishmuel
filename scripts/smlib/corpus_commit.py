@@ -45,6 +45,7 @@ from .hebrew_norm import (
 )
 from .hebrew_text import strip_diacritics, trim_word_boundary
 from .io import atomic_write_json, fast_loads, open_sqlite, serialize_json_bytes
+from .parallel import run_named_tasks
 from .schemas import (
     GRAPH_EDGE_KINDS,
     GRAPH_NODE_KINDS,
@@ -79,6 +80,7 @@ from .schemas import (
     GraphTopologyEdge,
     GraphTopologyNode,
     GraphTopologyStats,
+    JsonObject,
     KushyaAnchorRef,
     KushyaIndexDocument,
     KushyaIndexStats,
@@ -2444,6 +2446,49 @@ def build_graph_section_details(
     return out
 
 
+_STAGE_INVARIANT_NON_PARALLEL_STAGES: frozenset[str] = frozenset({"parallel_merge", "rashei_tevos"})
+
+
+def _index_fingerprint_payload(
+    kind: str,
+    shard_docs: Mapping[str, Mapping[str, Any]],
+    *,
+    extra_sig: object = None,
+) -> str:
+    """Compute a deterministic SHA-256 fingerprint over the full non-parallel/non-RT shard slice."""
+    rows: list[object] = [kind, extra_sig]
+    for mid, doc in sorted(shard_docs.items()):
+        segs_slice = [
+            {sk: sv for sk, sv in s.items() if sk != "rashei_tevos"}
+            for s in (doc.get("segments") or ())
+            if isinstance(s, Mapping)
+        ]
+        doc_slice = {k: v for k, v in doc.items() if k not in ("parallels", "segments")}
+        doc_slice["segments"] = segs_slice
+        rows.append((mid, doc_slice))
+    return hashlib.sha256(serialize_json_bytes(rows)).hexdigest()
+
+
+def _load_index_fingerprints(path: Path) -> dict[str, str]:
+    if not path.is_file():
+        return {}
+    try:
+        raw = fast_loads(path.read_bytes())
+        if isinstance(raw, dict):
+            return {str(k): str(v) for k, v in raw.items() if isinstance(k, str) and isinstance(v, str)}
+    except (OSError, ValueError, TypeError):
+        return {}
+    return {}
+
+
+def _file_stat_sig(path: Path) -> tuple[int, int] | None:
+    try:
+        st = path.stat()
+        return (st.st_mtime_ns, st.st_size)
+    except OSError:
+        return None
+
+
 def rebuild_and_commit_corpus_indexes(
     *,
     data_dir: PathLike,
@@ -2535,18 +2580,9 @@ def rebuild_and_commit_corpus_indexes(
                             st_obj["ayen_od_count"] = p_ayen
         index_writes.append((toc_path, toc_doc))
 
-    _LOG.info("[commit:%s] Building sources/unresolved/audits across %d shard(s)...", stage, len(shard_docs))
+    _LOG.info("[commit:%s] Building sources/unresolved/audits/indexes across %d shard(s)...", stage, len(shard_docs))
     now_iso = datetime.now(timezone.utc).isoformat()
     build_sources = sources_builder or rebuild_sources_index
-    sources_doc = build_sources(shard_docs)
-    index_writes.append((sources_path, sources_doc))
-
-    sources_manifest_path = d_dir / "indexes" / "sources_manifest.json"
-    sources_shards_dir = d_dir / "indexes" / "sources"
-    sources_manifest_model, category_source_shards = build_sharded_sources_indexes(sources_doc, generated_at=now_iso)
-    index_writes.append((sources_manifest_path, sources_manifest_model.model_dump(mode="json", exclude_none=True)))
-    for corp_id, corp_shard_doc in sorted(category_source_shards.items()):
-        index_writes.append((sources_shards_dir / f"{corp_id}.json", corp_shard_doc))
 
     if topics_doc is not None:
         index_writes.append((topics_path, topics_doc))
@@ -2558,6 +2594,7 @@ def rebuild_and_commit_corpus_indexes(
     else:
         index_writes.extend((Path(p), obj) for p, obj in extra_index_writes)
 
+    default_unresolved = unresolved_builder is None
     if unresolved_builder is None:
         import unresolved_sources_store as uss
 
@@ -2575,19 +2612,6 @@ def rebuild_and_commit_corpus_indexes(
         )
     if "write" in sig_params:
         unres_kwargs["write"] = False
-    unresolved_doc = unresolved_builder(shard_docs, **unres_kwargs)
-    if "write" in sig_params:
-        index_writes.append((unresolved_path, unresolved_doc))
-
-    if audits_doc is not None:
-        audit_writes = build_sharded_audit_writes(
-            list(audits_doc.get("audits") or []),
-            schema_version=str(audits_doc.get("schema_version") or "1.0.0"),
-            audits_dir=d_dir / "audits",
-            root=d_dir.parent,
-            known_sections=set(SECTION_META_BY_ID.keys()),
-        )
-        index_writes.extend(audit_writes.items())
 
     licenses_fn: Callable[..., Any]
     if manifest_licenses_builder is None:
@@ -2627,25 +2651,223 @@ def rebuild_and_commit_corpus_indexes(
         eps["audits_shard_pattern"] = "data/audits/{section_id}.json"
         eps["audits_global"] = "data/audits/global.json"
 
-    graph_doc: dict[str, Any] | None = None
+    eff_topics_doc: Mapping[str, Any] | None = topics_doc
+    if eff_topics_doc is None and topics_path.exists():
+        loaded_t = fast_loads(topics_path.read_bytes())
+        if isinstance(loaded_t, Mapping):
+            eff_topics_doc = loaded_t
+
+    eff_themes_doc: Mapping[str, Any] | None = themes_doc
+    if eff_themes_doc is None and themes_path.exists():
+        loaded_th = fast_loads(themes_path.read_bytes())
+        if isinstance(loaded_th, Mapping):
+            eff_themes_doc = loaded_th
+
     if build_graph_fn is None and graph_path.exists():
         import build_beit_midrash_graph as _bbmg
 
         build_graph_fn = _bbmg.build_graph
+
+    g_params: Mapping[str, inspect.Parameter] = {}
+    g_kwargs: dict[str, Any] = {}
     if build_graph_fn is not None:
         g_params = inspect.signature(build_graph_fn).parameters
-        g_kwargs: dict[str, Any] = {}
         if "db_path" in g_params:
             g_kwargs["db_path"] = sqlite_p
         if "out_path" in g_params:
             g_kwargs["out_path"] = None
         if "citation_graph_path" in g_params:
             g_kwargs["citation_graph_path"] = workspace_local_db / "citation_graph.sqlite"
-        if "themes_doc" in g_params:
-            eff_th_for_g = themes_doc or (fast_loads(themes_path.read_bytes()) if themes_path.is_file() else None)
-            if isinstance(eff_th_for_g, Mapping):
-                g_kwargs["themes_doc"] = eff_th_for_g
-        graph_doc = build_graph_fn(shard_docs, **g_kwargs)
+        if "themes_doc" in g_params and isinstance(eff_themes_doc, Mapping):
+            g_kwargs["themes_doc"] = eff_themes_doc
+
+    sources_manifest_path = d_dir / "indexes" / "sources_manifest.json"
+    sources_shards_dir = d_dir / "indexes" / "sources"
+    collective_motifs_path = d_dir / "indexes" / "collective_motifs.json"
+    kushya_index_path = d_dir / "indexes" / "kushya_index.json"
+    concordance_path = d_dir / "indexes" / "concordance_terms.json"
+    cross_year_path = d_dir / "indexes" / "cross_year_matrix.json"
+    biurei_musagim_path = d_dir / "indexes" / "biurei_musagim.json"
+    era_and_lineage_path = d_dir / "indexes" / "era_and_lineage.json"
+    topology_path = d_dir / "indexes" / "graph_topology.json"
+    graph_details_dir = d_dir / "indexes" / "graph_details"
+    sugya_dossiers_path = d_dir / "indexes" / "sugya_dossiers.json"
+    blueprint_matches_path = d_dir / "indexes" / "blueprint_matches.json"
+
+    has_motif_cits = any(bool(c.get("motif_id")) for doc in shard_docs.values() for c in (doc.get("citations") or []))
+    cy_edges_path = workspace_local_db / "cross_year_verified_edges.json"
+    verified_cy_edges = load_verified_cross_year_edges(cy_edges_path) if cy_edges_path.is_file() else ()
+    bm_curated = workspace_local_db / "biurei_musagim_curated.json"
+    eff_bm_curated = bm_curated if bm_curated.is_file() else DEFAULT_BIUREI_MUSAGIM_CURATED_PATH
+    el_curated = workspace_local_db / "era_and_lineage_curated.json"
+    eff_el_curated = el_curated if el_curated.is_file() else DEFAULT_ERA_AND_LINEAGE_CURATED_PATH
+
+    # Per-index input fingerprints allow `parallel_merge` / `rashei_tevos` commits to skip
+    # rebuilding indexes whose inputs are provably invariant to those stages.
+    fp_path = workspace_local_db / "index_build_fingerprints.json"
+    prev_fps = _load_index_fingerprints(fp_path) if allow_local_db_writes else {}
+    stage_allows_skip = allow_local_db_writes and stage in _STAGE_INVARIANT_NON_PARALLEL_STAGES
+    cur_fps: dict[str, str] = {
+        "concordance_terms": _index_fingerprint_payload(
+            "concordance_terms",
+            shard_docs,
+            extra_sig=hashlib.sha256(serialize_json_bytes(eff_topics_doc)).hexdigest()
+            if eff_topics_doc is not None
+            else "",
+        ),
+        "biurei_musagim": _index_fingerprint_payload(
+            "biurei_musagim",
+            shard_docs,
+            extra_sig=(_file_stat_sig(eff_bm_curated), _file_stat_sig(sqlite_p)),
+        ),
+        "era_and_lineage": _index_fingerprint_payload(
+            "era_and_lineage",
+            shard_docs,
+            extra_sig=_file_stat_sig(eff_el_curated),
+        ),
+        "collective_motifs": _index_fingerprint_payload(
+            "collective_motifs",
+            shard_docs,
+            extra_sig=(
+                _file_stat_sig(workspace_local_db / "collective_motif_registry.json"),
+                _file_stat_sig(workspace_local_db / "pipeline_learning.json"),
+            ),
+        ),
+        "unresolved_sources": _index_fingerprint_payload(
+            "unresolved_sources",
+            shard_docs,
+            extra_sig=(
+                sorted(unres_kwargs.get("confirmed_oral_uids") or ()),
+                extra_meta_by_cid is not None,
+                _file_stat_sig(toc_path),
+                _file_stat_sig(unresolved_path),
+            ),
+        ),
+    }
+
+    skip_concordance = (
+        stage_allows_skip
+        and concordance_path.is_file()
+        and prev_fps.get("concordance_terms") == cur_fps["concordance_terms"]
+    )
+    skip_biurei = (
+        stage_allows_skip
+        and biurei_musagim_path.is_file()
+        and prev_fps.get("biurei_musagim") == cur_fps["biurei_musagim"]
+    )
+    skip_era = (
+        stage_allows_skip
+        and era_and_lineage_path.is_file()
+        and prev_fps.get("era_and_lineage") == cur_fps["era_and_lineage"]
+    )
+    skip_collective = (
+        stage_allows_skip
+        and collective_motifs_path.is_file()
+        and prev_fps.get("collective_motifs") == cur_fps["collective_motifs"]
+    )
+    skip_unresolved = (
+        stage_allows_skip
+        and default_unresolved
+        and extra_meta_by_cid is None
+        and "write" in sig_params
+        and unresolved_path.is_file()
+        and prev_fps.get("unresolved_sources") == cur_fps["unresolved_sources"]
+    )
+
+    # Run `unresolved_builder` sequentially BEFORE Wave A because `rebuild_unresolved_sources_from_shards`
+    # stamps canonical unavailable defaults (`unresolved_source_id`, etc.) onto `shard_docs` in-place.
+    if skip_unresolved:
+        unresolved_doc = fast_loads(unresolved_path.read_bytes())
+    else:
+        unresolved_doc = unresolved_builder(shard_docs, **unres_kwargs)
+        if "write" in sig_params:
+            index_writes.append((unresolved_path, unresolved_doc))
+
+    # Pre-warm shared thread-safe singleton registries once on the main thread before Wave A
+    get_works_registry()
+
+    # Wave A: strictly read-only index builders executed concurrently via ThreadPoolExecutor
+    wave_a_tasks: dict[str, Callable[[], Any]] = {}
+
+    def _task_sources() -> tuple[JsonObject, SourcesManifestDocument, dict[str, JsonObject]]:
+        s_doc = build_sources(shard_docs)
+        s_manifest, s_shards = build_sharded_sources_indexes(s_doc, generated_at=now_iso)
+        return s_doc, s_manifest, s_shards
+
+    wave_a_tasks["sources"] = _task_sources
+
+    if audits_doc is not None:
+        wave_a_tasks["audits"] = lambda: build_sharded_audit_writes(
+            list(audits_doc.get("audits") or []),
+            schema_version=str(audits_doc.get("schema_version") or "1.0.0"),
+            audits_dir=d_dir / "audits",
+            root=d_dir.parent,
+            known_sections=set(SECTION_META_BY_ID.keys()),
+        )
+
+    if build_graph_fn is not None:
+        _bg_fn = build_graph_fn
+        wave_a_tasks["graph"] = lambda: _bg_fn(shard_docs, **g_kwargs)
+
+    if has_motif_cits or collective_motifs_path.exists():
+        if not skip_collective:
+            from .adaptive_learning import AdaptiveLearningStore
+            from .collective_motifs import build_collective_motifs_index
+
+            _lrn_store = AdaptiveLearningStore.load(workspace_local_db / "pipeline_learning.json")
+            wave_a_tasks["collective_motifs"] = lambda: build_collective_motifs_index(
+                shard_docs,
+                store=_lrn_store,
+                sqlite_path=sqlite_p if sqlite_p.exists() else None,
+                registry_path=workspace_local_db / "collective_motif_registry.json",
+                out_path=collective_motifs_path,
+                write=False,
+            )
+
+    if not skip_concordance:
+        wave_a_tasks["concordance"] = lambda: build_concordance_terms_index(
+            shard_docs,
+            topics_doc=eff_topics_doc,
+            generated_at=now_iso,
+        )
+
+    wave_a_tasks["cross_year"] = lambda: build_cross_year_matrix(
+        shard_docs,
+        verified_edges=verified_cy_edges,
+        generated_at=now_iso,
+    )
+
+    if not skip_biurei:
+        wave_a_tasks["biurei_musagim"] = lambda: build_biurei_musagim_index(
+            shard_docs,
+            curated_path=eff_bm_curated,
+            sqlite_path=sqlite_p,
+            generated_at=now_iso,
+        )
+
+    if not skip_era:
+        wave_a_tasks["era_and_lineage"] = lambda: build_era_and_lineage_index(
+            shard_docs,
+            curated_path=eff_el_curated,
+            generated_at=now_iso,
+        )
+
+    wave_a_tasks["licenses"] = lambda: licenses_fn(shard_docs)
+
+    wave_a_res = run_named_tasks(wave_a_tasks, cap=6)
+
+    sources_doc, sources_manifest_model, category_source_shards = wave_a_res["sources"]
+    index_writes.append((sources_path, sources_doc))
+    index_writes.append((sources_manifest_path, sources_manifest_model.model_dump(mode="json", exclude_none=True)))
+    for corp_id, corp_shard_doc in sorted(category_source_shards.items()):
+        index_writes.append((sources_shards_dir / f"{corp_id}.json", corp_shard_doc))
+
+    if "audits" in wave_a_res:
+        index_writes.extend(wave_a_res["audits"].items())
+
+    graph_doc: dict[str, Any] | None = None
+    if build_graph_fn is not None:
+        graph_doc = wave_a_res["graph"]
         if graph_doc is not None and "out_path" in g_params:
             index_writes.append((graph_path, graph_doc))
         if graph_doc is not None or graph_path.exists():
@@ -2661,30 +2883,16 @@ def rebuild_and_commit_corpus_indexes(
         if isinstance(loaded_g, Mapping):
             eff_graph_doc = loaded_g
 
-    collective_motifs_path = d_dir / "indexes" / "collective_motifs.json"
     collective_motifs_doc: dict[str, Any] | None = None
-    has_motif_cits = any(bool(c.get("motif_id")) for doc in shard_docs.values() for c in (doc.get("citations") or []))
     if has_motif_cits or collective_motifs_path.exists():
-        from .adaptive_learning import AdaptiveLearningStore
-        from .collective_motifs import build_collective_motifs_index
-
-        lrn_store = AdaptiveLearningStore.load(workspace_local_db / "pipeline_learning.json")
-        collective_motifs_doc = build_collective_motifs_index(
-            shard_docs,
-            store=lrn_store,
-            sqlite_path=sqlite_p if sqlite_p.exists() else None,
-            registry_path=workspace_local_db / "collective_motif_registry.json",
-            out_path=collective_motifs_path,
-            write=False,
-        )
-        index_writes.append((collective_motifs_path, collective_motifs_doc))
+        if skip_collective:
+            loaded_cm = fast_loads(collective_motifs_path.read_bytes())
+            if isinstance(loaded_cm, dict):
+                collective_motifs_doc = loaded_cm
+        else:
+            collective_motifs_doc = wave_a_res["collective_motifs"]
+            index_writes.append((collective_motifs_path, collective_motifs_doc))
         eps["collective_motifs"] = "data/indexes/collective_motifs.json"
-
-    eff_topics_doc: Mapping[str, Any] | None = topics_doc
-    if eff_topics_doc is None and topics_path.exists():
-        loaded_t = fast_loads(topics_path.read_bytes())
-        if isinstance(loaded_t, Mapping):
-            eff_topics_doc = loaded_t
 
     if (
         isinstance(eff_graph_doc, dict)
@@ -2703,88 +2911,73 @@ def rebuild_and_commit_corpus_indexes(
         if not any(wp == graph_path for wp, _ in index_writes):
             index_writes.append((graph_path, eff_graph_doc))
 
-    if isinstance(eff_graph_doc, Mapping) and (
+    cross_year_model = wave_a_res["cross_year"]
+    need_pillars = isinstance(eff_graph_doc, Mapping) and (
         any(wp == graph_path for wp, _ in index_writes)
         or not (d_dir / "indexes" / "graph_pillars" / "manifest.json").exists()
-    ):
+    )
+
+    # Wave B: read-only builders dependent on `eff_graph_doc` / `cross_year_model` run concurrently
+    wave_b_tasks: dict[str, Callable[[], Any]] = {
+        "kushya": lambda: build_kushya_index(
+            shard_docs,
+            kushya_matrix=(
+                list(eff_graph_doc.get("kushya_matrix") or [])
+                if isinstance(eff_graph_doc, Mapping) and "kushya_matrix" in eff_graph_doc
+                else None
+            ),
+            generated_at=now_iso,
+        ),
+        "topology": lambda: build_graph_topology(
+            shard_docs,
+            topics_doc=eff_topics_doc,
+            themes_doc=eff_themes_doc,
+            collective_motifs_doc=collective_motifs_doc,
+            graph_doc=eff_graph_doc,
+            cross_year_matrix=cross_year_model,
+            citation_graph_path=workspace_local_db / "citation_graph.sqlite",
+            generated_at=now_iso,
+        ),
+        "section_details": lambda: build_graph_section_details(
+            shard_docs,
+            graph_doc=eff_graph_doc,
+            generated_at=now_iso,
+        ),
+    }
+    if need_pillars and isinstance(eff_graph_doc, Mapping):
         import build_beit_midrash_graph as _bbmg_pil
 
-        pillars_dir = d_dir / "indexes" / _bbmg_pil.GRAPH_PILLARS_SUBDIR
-        for p_fname, p_payload in _bbmg_pil.build_graph_pillars_shards(eff_graph_doc).items():
+        _g_for_pil = eff_graph_doc
+        wave_b_tasks["graph_pillars"] = lambda: (
+            _bbmg_pil.GRAPH_PILLARS_SUBDIR,
+            _bbmg_pil.build_graph_pillars_shards(_g_for_pil),
+        )
+
+    wave_b_res = run_named_tasks(wave_b_tasks, cap=4)
+
+    if "graph_pillars" in wave_b_res:
+        pil_subdir, pil_shards = wave_b_res["graph_pillars"]
+        pillars_dir = d_dir / "indexes" / pil_subdir
+        for p_fname, p_payload in pil_shards.items():
             index_writes.append((pillars_dir / p_fname, p_payload))
-        eps["beit_midrash_graph_pillars"] = f"data/indexes/{_bbmg_pil.GRAPH_PILLARS_SUBDIR}/manifest.json"
+        eps["beit_midrash_graph_pillars"] = f"data/indexes/{pil_subdir}/manifest.json"
 
-    kushya_index_path = d_dir / "indexes" / "kushya_index.json"
-    concordance_path = d_dir / "indexes" / "concordance_terms.json"
-    cross_year_path = d_dir / "indexes" / "cross_year_matrix.json"
-    biurei_musagim_path = d_dir / "indexes" / "biurei_musagim.json"
-    era_and_lineage_path = d_dir / "indexes" / "era_and_lineage.json"
-    topology_path = d_dir / "indexes" / "graph_topology.json"
-    graph_details_dir = d_dir / "indexes" / "graph_details"
-    sugya_dossiers_path = d_dir / "indexes" / "sugya_dossiers.json"
-    blueprint_matches_path = d_dir / "indexes" / "blueprint_matches.json"
-
-    kushya_model = build_kushya_index(
-        shard_docs,
-        kushya_matrix=(
-            list(eff_graph_doc.get("kushya_matrix") or [])
-            if isinstance(eff_graph_doc, Mapping) and "kushya_matrix" in eff_graph_doc
-            else None
-        ),
-        generated_at=now_iso,
-    )
-    concordance_model = build_concordance_terms_index(
-        shard_docs,
-        topics_doc=eff_topics_doc,
-        generated_at=now_iso,
-    )
-    cy_edges_path = workspace_local_db / "cross_year_verified_edges.json"
-    verified_cy_edges = load_verified_cross_year_edges(cy_edges_path) if cy_edges_path.is_file() else ()
-    cross_year_model = build_cross_year_matrix(
-        shard_docs,
-        verified_edges=verified_cy_edges,
-        generated_at=now_iso,
-    )
-    bm_curated = workspace_local_db / "biurei_musagim_curated.json"
-    el_curated = workspace_local_db / "era_and_lineage_curated.json"
-    biurei_musagim_model = build_biurei_musagim_index(
-        shard_docs,
-        curated_path=bm_curated if bm_curated.is_file() else DEFAULT_BIUREI_MUSAGIM_CURATED_PATH,
-        sqlite_path=sqlite_p,
-        generated_at=now_iso,
-    )
-    era_and_lineage_model = build_era_and_lineage_index(
-        shard_docs,
-        curated_path=el_curated if el_curated.is_file() else DEFAULT_ERA_AND_LINEAGE_CURATED_PATH,
-        generated_at=now_iso,
-    )
-    eff_themes_doc: Mapping[str, Any] | None = themes_doc
-    if eff_themes_doc is None and themes_path.exists():
-        loaded_th = fast_loads(themes_path.read_bytes())
-        if isinstance(loaded_th, Mapping):
-            eff_themes_doc = loaded_th
-
-    topology_model = build_graph_topology(
-        shard_docs,
-        topics_doc=eff_topics_doc,
-        themes_doc=eff_themes_doc,
-        collective_motifs_doc=collective_motifs_doc,
-        graph_doc=eff_graph_doc,
-        cross_year_matrix=cross_year_model,
-        citation_graph_path=workspace_local_db / "citation_graph.sqlite",
-        generated_at=now_iso,
-    )
-    section_details_map = build_graph_section_details(
-        shard_docs,
-        graph_doc=eff_graph_doc,
-        generated_at=now_iso,
-    )
+    kushya_model = wave_b_res["kushya"]
+    topology_model = wave_b_res["topology"]
+    section_details_map = wave_b_res["section_details"]
 
     index_writes.append((kushya_index_path, kushya_model.model_dump(mode="json", exclude_none=True)))
-    index_writes.append((concordance_path, concordance_model.model_dump(mode="json", exclude_none=True)))
+    if not skip_concordance:
+        index_writes.append((concordance_path, wave_a_res["concordance"].model_dump(mode="json", exclude_none=True)))
     index_writes.append((cross_year_path, cross_year_model.model_dump(mode="json", exclude_none=True)))
-    index_writes.append((biurei_musagim_path, biurei_musagim_model.model_dump(mode="json", exclude_none=True)))
-    index_writes.append((era_and_lineage_path, era_and_lineage_model.model_dump(mode="json", exclude_none=True)))
+    if not skip_biurei:
+        index_writes.append(
+            (biurei_musagim_path, wave_a_res["biurei_musagim"].model_dump(mode="json", exclude_none=True))
+        )
+    if not skip_era:
+        index_writes.append(
+            (era_and_lineage_path, wave_a_res["era_and_lineage"].model_dump(mode="json", exclude_none=True))
+        )
     from .print_parity_apparatus import (
         build_blueprint_matches_index,
         build_sugya_dossiers_and_composite_threads,
@@ -2841,7 +3034,7 @@ def rebuild_and_commit_corpus_indexes(
         index_writes.append(
             (graph_details_dir / f"{sec_id}.json", detail_model.model_dump(mode="json", exclude_none=True))
         )
-    manifest_doc.setdefault("provenance", {})["source_licenses"] = licenses_fn(shard_docs)
+    manifest_doc.setdefault("provenance", {})["source_licenses"] = wave_a_res["licenses"]
     vs = manifest_doc.setdefault("verification_summary", {})
     vs.pop("total_citations", None)
     vs["citations_verified_deterministic"] = det_total
@@ -2915,27 +3108,37 @@ def rebuild_and_commit_corpus_indexes(
         for stale_det in sorted(graph_details_dir.glob("*.json")):
             if stale_det.stem not in section_details_map:
                 stale_det.unlink(missing_ok=True)
-    # Refresh auto-mined Corpus Quote Memory & Collective Motif Registry whenever committing
+    # Refresh auto-mined Corpus Quote Memory, Collective Motif Registry, and index fingerprints post-commit
+    post_local_tasks: dict[str, Callable[[], Any]] = {}
     if allow_local_db_writes and sqlite_p.exists():
         from .corpus_quote_memory import build_corpus_quote_memory
 
-        with open_sqlite(sqlite_p, readonly=True) as qm_con:
-            build_corpus_quote_memory(
-                shard_docs=dict(shard_docs),
-                sqlite_cur=qm_con.cursor(),
-                learning_path=workspace_local_db / "pipeline_learning.json",
-                out_path=workspace_local_db / "corpus_quote_memory.json",
-                write=True,
-            )
+        def _refresh_quote_memory() -> None:
+            with open_sqlite(sqlite_p, readonly=True) as qm_con:
+                build_corpus_quote_memory(
+                    shard_docs=dict(shard_docs),
+                    sqlite_cur=qm_con.cursor(),
+                    learning_path=workspace_local_db / "pipeline_learning.json",
+                    out_path=workspace_local_db / "corpus_quote_memory.json",
+                    write=True,
+                )
+
+        post_local_tasks["quote_memory"] = _refresh_quote_memory
     if allow_local_db_writes and has_motif_cits:
         from .collective_motifs import build_collective_motif_registry
 
-        build_collective_motif_registry(
+        post_local_tasks["motif_registry"] = lambda: build_collective_motif_registry(
             shard_docs=dict(shard_docs),
             existing_registry_path=workspace_local_db / "collective_motif_registry.json",
             out_path=workspace_local_db / "collective_motif_registry.json",
             write=True,
         )
+    if post_local_tasks:
+        run_named_tasks(post_local_tasks, cap=2)
+    if allow_local_db_writes:
+        merged_fps = dict(prev_fps)
+        merged_fps.update(cur_fps)
+        atomic_write_json(fp_path, merged_fps, indent=2)
     result.update(
         {
             "counts": {

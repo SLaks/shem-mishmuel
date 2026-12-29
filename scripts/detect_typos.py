@@ -2199,33 +2199,18 @@ def _encode_word_subtokens(
     return None
 
 
-def score_mlm_logodds_for_segment(
+def _collect_mlm_pending_for_segment(
     tok_words: list[str],
     sm_counts: Counter[str] | dict[str, int],
     classical_counts: Counter[str] | dict[str, int],
     tokenizer: Any,
-    model: Any,
     *,
-    cfg: TypoDetectionConfig = DEFAULT_CONFIG,
-    berel_scores: list[float] | None = None,
-) -> list[JsonObject]:
-    """
-    Strategy G: Compute Masked-LM log-odds (`log P(ocr_neighbor | ctx) - log P(orig | ctx)`)
-    for tokens with high-frequency 1-edit OCR-group substitutions (supporting both single-token
-    and equal-length multi-subtoken BPE/WordPiece words for `Sefaria/BERURIA`). Lazy `import torch`.
-    """
-    import torch
-
-    mask_tok = getattr(tokenizer, "mask_token", "[MASK]") or "[MASK]"
-    mask_id = getattr(tokenizer, "mask_token_id", None)
-    if mask_id is None:
-        mask_id = _resolve_vocab_id(tokenizer, mask_tok)
-    if mask_id is None:
-        return []
-
+    cfg: TypoDetectionConfig,
+    berel_scores: list[float] | None,
+    mask_tok: str,
+) -> list[tuple[int, str, list[int], list[tuple[str, list[int], int, int]], str]]:
+    """Collect candidate `(idx, core, orig_sub_ids, nbr_cands, ctx_str)` tuples for one segment."""
     max_sub = int(getattr(cfg, "mlm_max_subtokens", 4))
-    mlm_max_len = int(getattr(cfg, "mlm_max_length", cfg.max_length))
-    mlm_batch_size = max(1, int(getattr(cfg, "mlm_batch_size", 32)))
     pending: list[tuple[int, str, list[int], list[tuple[str, list[int], int, int]], str]] = []
     evaluated = 0
     for idx, raw_tok in enumerate(tok_words):
@@ -2283,9 +2268,25 @@ def score_mlm_logodds_for_segment(
                 if cleaned_ctx != mask_tok:
                     ctx_words.append(cleaned_ctx)
         pending.append((idx, core, orig_sub_ids, nbr_cands, " ".join(ctx_words)))
+    return pending
 
-    if not pending:
-        return []
+
+def _score_mlm_pending_items(
+    pending_keyed: list[tuple[tuple[str, int], int, str, list[int], list[tuple[str, list[int], int, int]], str]],
+    tokenizer: Any,
+    model: Any,
+    *,
+    cfg: TypoDetectionConfig,
+    mask_id: int,
+    batch_size: int | None = None,
+) -> dict[tuple[str, int], list[JsonObject]]:
+    """Run length-sorted cross-segment mini-batched Masked-LM inference under `torch.inference_mode()`."""
+    import torch
+
+    if not pending_keyed:
+        return {}
+    mlm_max_len = int(getattr(cfg, "mlm_max_length", cfg.max_length))
+    mlm_batch_size = max(1, int(batch_size if batch_size is not None else getattr(cfg, "mlm_batch_size", 32)))
 
     def _score_row(
         idx: int,
@@ -2314,12 +2315,14 @@ def score_mlm_logodds_for_segment(
                     }
         return best_hit
 
-    # Sort by context length to minimize padding waste per mini-batch (100% lossless; restored by tok_idx below).
-    pending.sort(key=lambda item: len(item[4]))
-    hits: list[JsonObject] = []
-    for b_start in range(0, len(pending), mlm_batch_size):
-        chunk = pending[b_start : b_start + mlm_batch_size]
-        ctx_batch = [item[4] for item in chunk]
+    # Sort globally by context length to minimize padding waste across mini-batches (restored by tok_idx below).
+    ordered = sorted(pending_keyed, key=lambda item: len(item[5]))
+    hits_by_seg: dict[tuple[str, int], list[JsonObject]] = {}
+    ctx_mgr = getattr(torch, "inference_mode", torch.no_grad)
+
+    for b_start in range(0, len(ordered), mlm_batch_size):
+        chunk = ordered[b_start : b_start + mlm_batch_size]
+        ctx_batch = [item[5] for item in chunk]
         used_batched = False
         if len(chunk) > 1:
             try:
@@ -2331,11 +2334,10 @@ def score_mlm_logodds_for_segment(
                     return_tensors="pt",
                 )
                 model_inputs = {k: v for k, v in enc.items() if k != "offset_mapping"}
-                ctx_mgr = getattr(torch, "inference_mode", torch.no_grad)
                 with ctx_mgr():
                     logits = model(**model_inputs).logits
                     log_probs_raw = torch.log_softmax(logits, dim=-1)
-                for row_i, (idx, core, orig_sub_ids, nbr_cands, _ctx_str) in enumerate(chunk):
+                for row_i, (seg_key, idx, core, orig_sub_ids, nbr_cands, _ctx_str) in enumerate(chunk):
                     in_ids = enc["input_ids"][row_i]
                     seq_list = in_ids.tolist() if hasattr(in_ids, "tolist") else list(in_ids)
                     mask_positions = [p for p, tid in enumerate(seq_list) if tid == mask_id]
@@ -2350,12 +2352,12 @@ def score_mlm_logodds_for_segment(
                         mask_log_probs.append(lp.tolist() if hasattr(lp, "tolist") else list(lp))
                     hit = _score_row(idx, core, orig_sub_ids, nbr_cands, mask_log_probs)
                     if hit is not None:
-                        hits.append(hit)
+                        hits_by_seg.setdefault(seg_key, []).append(hit)
                 used_batched = True
             except (TypeError, ValueError, KeyError, IndexError):
                 used_batched = False
         if not used_batched:
-            for idx, core, orig_sub_ids, nbr_cands, ctx_str in chunk:
+            for seg_key, idx, core, orig_sub_ids, nbr_cands, ctx_str in chunk:
                 enc = tokenizer(ctx_str, truncation=True, max_length=mlm_max_len, return_tensors="pt")
                 in_ids = enc["input_ids"][0]
                 seq_list = in_ids.tolist() if hasattr(in_ids, "tolist") else list(in_ids)
@@ -2363,7 +2365,6 @@ def score_mlm_logodds_for_segment(
                 if len(mask_positions) != len(orig_sub_ids):
                     continue
                 model_inputs = {k: v for k, v in enc.items() if k != "offset_mapping"}
-                ctx_mgr = getattr(torch, "inference_mode", torch.no_grad)
                 with ctx_mgr():
                     logits = model(**model_inputs).logits
                     log_probs_raw = torch.log_softmax(logits, dim=-1)
@@ -2376,9 +2377,52 @@ def score_mlm_logodds_for_segment(
                         mask_log_probs.append(lp.tolist() if hasattr(lp, "tolist") else list(lp))
                 hit = _score_row(idx, core, orig_sub_ids, nbr_cands, mask_log_probs)
                 if hit is not None:
-                    hits.append(hit)
-    hits.sort(key=lambda h: int(h["tok_idx"]))
-    return hits
+                    hits_by_seg.setdefault(seg_key, []).append(hit)
+
+    for seg_hits in hits_by_seg.values():
+        seg_hits.sort(key=lambda h: int(h["tok_idx"]))
+    return hits_by_seg
+
+
+def score_mlm_logodds_for_segment(
+    tok_words: list[str],
+    sm_counts: Counter[str] | dict[str, int],
+    classical_counts: Counter[str] | dict[str, int],
+    tokenizer: Any,
+    model: Any,
+    *,
+    cfg: TypoDetectionConfig = DEFAULT_CONFIG,
+    berel_scores: list[float] | None = None,
+) -> list[JsonObject]:
+    """
+    Strategy G: Compute Masked-LM log-odds (`log P(ocr_neighbor | ctx) - log P(orig | ctx)`)
+    for tokens with high-frequency 1-edit OCR-group substitutions (supporting both single-token
+    and equal-length multi-subtoken BPE/WordPiece words for `Sefaria/BERURIA`). Lazy `import torch`.
+    """
+    mask_tok = getattr(tokenizer, "mask_token", "[MASK]") or "[MASK]"
+    mask_id = getattr(tokenizer, "mask_token_id", None)
+    if mask_id is None:
+        mask_id = _resolve_vocab_id(tokenizer, mask_tok)
+    if mask_id is None:
+        return []
+
+    pending = _collect_mlm_pending_for_segment(
+        tok_words,
+        sm_counts,
+        classical_counts,
+        tokenizer,
+        cfg=cfg,
+        berel_scores=berel_scores,
+        mask_tok=mask_tok,
+    )
+    if not pending:
+        return []
+    seg_key = ("_single", 0)
+    keyed = [
+        (seg_key, idx, core, orig_sub_ids, nbr_cands, ctx_str)
+        for idx, core, orig_sub_ids, nbr_cands, ctx_str in pending
+    ]
+    return _score_mlm_pending_items(keyed, tokenizer, model, cfg=cfg, mask_id=int(mask_id)).get(seg_key, [])
 
 
 def download_mlm_model(model_id: str = DEFAULT_CONFIG.mlm_model_id) -> int:
@@ -2399,8 +2443,9 @@ def _run_mlm_on_shards(
     cfg: TypoDetectionConfig,
     *,
     berel_scores_by_seg: dict[tuple[str, int], list[float]] | None = None,
+    batch_size: int = 32,
 ) -> dict[tuple[str, int], list[JsonObject]]:
-    """Run opt-in Masked-LM log-odds scoring locally over scoped shard segments."""
+    """Run Masked-LM log-odds scoring across all scoped segments via length-sorted cross-segment mini-batches."""
     import torch
     from transformers import AutoModelForMaskedLM, AutoTokenizer
 
@@ -2414,19 +2459,40 @@ def _run_mlm_on_shards(
         ) from exc
     print(f"[MLM] Loaded {cfg.mlm_model_id} for log-odds OCR swap detection", flush=True)
 
-    hits_by_seg: dict[tuple[str, int], list[JsonObject]] = {}
+    mask_tok = getattr(tok, "mask_token", "[MASK]") or "[MASK]"
+    mask_id = getattr(tok, "mask_token_id", None)
+    if mask_id is None:
+        mask_id = _resolve_vocab_id(tok, mask_tok)
+    if mask_id is None:
+        return {}
+
+    pending_all: list[tuple[tuple[str, int], int, str, list[int], list[tuple[str, list[int], int, int]], str]] = []
     for _sp, doc in shards:
         mid = doc["maamar_id"]
         for seg in doc.get("segments", []):
             raw = seg.get("source_raw", "")
             tok_words = [m.group(0) for m in re.finditer(r"\S+", raw)]
-            seg_berel = berel_scores_by_seg.get((mid, seg["seg_index"])) if berel_scores_by_seg is not None else None
-            res = score_mlm_logodds_for_segment(
-                tok_words, sm_counts, classical_counts, tok, mdl, cfg=cfg, berel_scores=seg_berel
+            seg_key = (mid, int(seg["seg_index"]))
+            seg_berel = berel_scores_by_seg.get(seg_key) if berel_scores_by_seg is not None else None
+            seg_pending = _collect_mlm_pending_for_segment(
+                tok_words,
+                sm_counts,
+                classical_counts,
+                tok,
+                cfg=cfg,
+                berel_scores=seg_berel,
+                mask_tok=mask_tok,
             )
-            if res:
-                hits_by_seg[(mid, seg["seg_index"])] = res
-    return hits_by_seg
+            for idx, core, orig_sub_ids, nbr_cands, ctx_str in seg_pending:
+                pending_all.append((seg_key, idx, core, orig_sub_ids, nbr_cands, ctx_str))
+
+    eff_bs = max(1, int(batch_size or getattr(cfg, "mlm_batch_size", 32)))
+    if pending_all:
+        print(
+            f"[MLM] Scoring {len(pending_all)} candidate target(s) across {len(shards)} maamarim (batch_size={eff_bs})...",
+            flush=True,
+        )
+    return _score_mlm_pending_items(pending_all, tok, mdl, cfg=cfg, mask_id=int(mask_id), batch_size=eff_bs)
 
 
 def find_collocation_ocr_anomalies(
@@ -3448,10 +3514,10 @@ def scan_corpus_candidates(
     batches = (
         pack_batches(
             ordered,
-            target_bytes=36_000,
-            max_bytes=44_000,
+            target_bytes=41_500,
+            max_bytes=44_800,
             hard_cap_bytes=46_080,
-            max_items=28,
+            max_items=36,
             min_tail_items=3,
         )
         if ordered
@@ -3720,10 +3786,10 @@ def prepare_blind_batches(
 
     batches = pack_batches(
         public_items,
-        target_bytes=36_000,
-        max_bytes=44_000,
+        target_bytes=41_500,
+        max_bytes=44_800,
         hard_cap_bytes=46_080,
-        max_items=26,
+        max_items=30,
         min_tail_items=3,
     )
     for b_idx, batch in enumerate(batches, 1):

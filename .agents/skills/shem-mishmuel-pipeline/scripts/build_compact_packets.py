@@ -19,12 +19,15 @@ Key Token & Accuracy Optimizations:
 from __future__ import annotations
 
 import argparse
+import atexit
 import hashlib
 import json
 import re
 import sqlite3
 import sys
 from collections import Counter, defaultdict
+from collections.abc import Mapping
+from contextlib import ExitStack
 from pathlib import Path
 from typing import Any
 
@@ -56,8 +59,9 @@ from smlib.io import (
     serialize_json_bytes,
 )
 from smlib.logging_utils import SkipCounter, get_logger
+from smlib.parallel import resolve_sqlite_file_path, resolve_worker_count, run_process_map
 from smlib.sefaria_client import join_jagged_text
-from smlib.schemas import RangePlan
+from smlib.schemas import JsonObject, RangePlan
 from smlib.watchdog import ProgressWatchdog
 from smlib.works_registry import get_works_registry
 
@@ -453,17 +457,23 @@ def main() -> int:
         full_packets = _build_packets_from_sqlite(plan, run_dir)
 
     # Build word-token index & split hints for Option C unified single-pass authoring
-    segment_tokens_index: dict[str, dict[str, list[dict[str, Any]]]] = {}
+    # Reuses precomputed `_seg_tokens_dump`/`_split_hints`/`_toks_compact` from packet building
+    # so `tokenize_raw` + `partition_citation_zones` never run twice per segment.
+    segment_tokens_index: dict[str, dict[str, list[JsonObject]]] = {}
     for pkt in full_packets:
         mid = pkt["maamar_id"]
         segment_tokens_index[mid] = {}
         for seg in pkt["segments"]:
             s_i = seg["seg_index"]
-            toks_full = czm.tokenize_raw(seg["source_raw"])
-            segment_tokens_index[mid][str(s_i)] = [t.model_dump() for t in toks_full]
-            zones = czm.partition_citation_zones(seg["source_raw"], toks_full)
-            seg["_split_hints"] = pcb.propose_paragraph_splits(seg["source_raw"], toks_full, zones, min_words=90)
-            seg["_toks_compact"] = " ".join(f"{t['w']}:{t['raw']}" for t in toks_full)
+            pre_toks = seg.get("_seg_tokens_dump")
+            if isinstance(pre_toks, list) and "_split_hints" in seg and "_toks_compact" in seg:
+                segment_tokens_index[mid][str(s_i)] = pre_toks
+            else:
+                toks_full = czm.tokenize_raw(seg["source_raw"])
+                segment_tokens_index[mid][str(s_i)] = [t.model_dump() for t in toks_full]
+                zones = czm.partition_citation_zones(seg["source_raw"], toks_full)
+                seg["_split_hints"] = pcb.propose_paragraph_splits(seg["source_raw"], toks_full, zones, min_words=90)
+                seg["_toks_compact"] = " ".join(f"{t['w']}:{t['raw']}" for t in toks_full)
 
     atomic_write_json(run_dir / "segment_tokens_index.json", segment_tokens_index, indent=None)
 
@@ -515,10 +525,272 @@ def _build_packets_from_sqlite(
         return _build_packets_with_conn(conn, plan, run_dir)
 
 
+_PKT_WORKER_STACK: ExitStack | None = None
+_PKT_WORKER_CONN: sqlite3.Connection | None = None
+_PKT_WORKER_RT_OVERRIDES: dict[str, str] = {}
+_PKT_WORKER_FTS_CACHE: dict[str, list[tuple[str, str, str, str]]] = {}
+
+
+def _close_packet_worker_conn() -> None:
+    global _PKT_WORKER_CONN, _PKT_WORKER_STACK
+    if _PKT_WORKER_STACK is not None:
+        try:
+            _PKT_WORKER_STACK.close()
+        except sqlite3.Error:
+            pass
+        _PKT_WORKER_STACK = None
+    _PKT_WORKER_CONN = None
+
+
+def _init_packet_worker(db_path_str: str, rt_overrides: dict[str, str]) -> None:
+    """Per-process read-only SQLite initializer for Windows-spawn `ProcessPoolExecutor`."""
+    global _PKT_WORKER_CONN, _PKT_WORKER_STACK, _PKT_WORKER_RT_OVERRIDES, _PKT_WORKER_FTS_CACHE
+    _close_packet_worker_conn()
+    w_stack = ExitStack()
+    _PKT_WORKER_CONN = w_stack.enter_context(open_sqlite(Path(db_path_str), readonly=True))
+    _PKT_WORKER_STACK = w_stack
+    _PKT_WORKER_RT_OVERRIDES = dict(rt_overrides)
+    _PKT_WORKER_FTS_CACHE = {}
+    atexit.register(_close_packet_worker_conn)
+
+
+def _extract_unit_citations_impl(
+    conn: sqlite3.Connection,
+    built_segs: list[JsonObject],
+    links_list: list[JsonObject],
+    orig_seg_to_new: dict[int, int] | None,
+    fts_scan_cache: dict[str, list[tuple[str, str, str, str]]],
+) -> list[JsonObject]:
+    """Extract 3-tier candidate citations for one unit's `built_segs` and attach segment analysis metadata."""
+    cand_cits: list[JsonObject] = []
+    seen_cit_refs: set[tuple[int, str]] = set()
+    seg_analysis_cache: dict[int, tuple[list[czm.ZoneToken], list[czm.CitationZone]]] = {}
+
+    def _get_seg_analysis(idx: int) -> tuple[list[czm.ZoneToken], list[czm.CitationZone]]:
+        cached = seg_analysis_cache.get(idx)
+        if cached is None:
+            s_raw_val = str(built_segs[idx - 1]["source_raw"])
+            t_val = czm.tokenize_raw(s_raw_val)
+            z_val = czm.partition_citation_zones(s_raw_val, t_val)
+            cached = (t_val, z_val)
+            seg_analysis_cache[idx] = cached
+        return cached
+
+    for lk in links_list:
+        sref = str(lk.get("ref") or "")
+        cat_raw = str(lk.get("category") or "")
+        if (
+            not sref
+            or sref.startswith("Shem MiShmuel")
+            or hrr.is_non_classical_ref(sref)
+            or cat_raw not in ("Tanakh", "Talmud", "Midrash", "Kabbalah", "Commentary")
+        ):
+            continue
+        aref_sm = str(lk.get("anchorRef") or "")
+        m_seg = re.search(r":(\d+)$", aref_sm)
+        orig_i = int(m_seg.group(1)) if m_seg else (2 if len(built_segs) > 1 else 1)
+        if orig_seg_to_new is not None:
+            if orig_i not in orig_seg_to_new:
+                continue
+            s_idx = orig_seg_to_new[orig_i]
+        else:
+            s_idx = max(1, min(len(built_segs), orig_i))
+        if (s_idx, sref) in seen_cit_refs:
+            continue
+        seen_cit_refs.add((s_idx, sref))
+        he_exc = clean_html(join_jagged_text(lk.get("he")))
+        if not he_exc:
+            continue
+        seg_raw = str(built_segs[s_idx - 1]["source_raw"])
+        toks_seg, zones_seg = _get_seg_analysis(s_idx)
+        z_res = czm.find_zone_constrained_anchor(seg_raw, he_exc, sref, zones_seg, toks_seg)
+        if z_res is None:
+            continue
+        cat_map = {
+            "Tanakh": "tanach",
+            "Talmud": "bavli",
+            "Midrash": "midrash_aggadah",
+            "Kabbalah": "zohar_kabbalah",
+            "Commentary": "rishonim",
+        }
+        cit_cat = hrr.citation_category_for_ref(sref, cat_map.get(cat_raw, "rishonim"))
+        src_he_ref = clean_html(join_jagged_text(lk.get("sourceHeRef") or lk.get("heRef") or ""))
+        if cit_cat == "tanach" and is_coarse_tanach_ref(sref):
+            resolved_v = czm.resolve_coarse_tanach_ref(conn, sref, z_res[2])
+            if resolved_v is not None:
+                v_sref, v_href, v_he, v_ov = resolved_v
+                if (s_idx, v_sref) in seen_cit_refs:
+                    continue
+                seen_cit_refs.add((s_idx, v_sref))
+                sref = v_sref
+                he_exc = v_he
+                src_he_ref = v_href
+                z_res_v = czm.find_zone_constrained_anchor(seg_raw, v_he, v_sref, zones_seg, toks_seg)
+                if z_res_v is not None and z_res_v[3] >= z_res[3]:
+                    z_res = z_res_v
+                elif v_ov > z_res[3]:
+                    z_res = (z_res[0], z_res[1], z_res[2], round(min(1.0, v_ov), 3))
+        disp_he = hrr.resolve_hebrew_ref(sref, src_he_ref)
+        cand_cits.append(
+            {
+                "seg_index": s_idx,
+                "source_anchor": {"char_start": z_res[0], "char_end": z_res[1], "exact_text": z_res[2]},
+                "category": cit_cat,
+                "display_ref_he": disp_he,
+                "sefaria_ref": sref,
+                "sefaria_url": f"https://www.sefaria.org/{sref.replace(' ', '_').replace(':', '.')}",
+                "canonical_excerpt_he": trim_word_boundary(he_exc, 360),
+                "ngram_overlap": z_res[3],
+                "unconfirmed_external": False,
+            }
+        )
+
+    for bseg in built_segs:
+        if bseg.get("is_year_header"):
+            continue
+        s_idx = int(bseg["seg_index"])
+        s_raw = str(bseg["source_raw"])
+        toks_seg, zones_seg = _get_seg_analysis(s_idx)
+        for fh in czm.scan_fts_candidates_in_segment(conn, s_raw, zones_seg, toks_seg, fts_cache=fts_scan_cache):
+            r_sref = fh["sefaria_ref"]
+            if not r_sref or r_sref.startswith("Shem MiShmuel") or hrr.is_non_classical_ref(r_sref):
+                continue
+            if (s_idx, r_sref) in seen_cit_refs or fh["overlap"] < 0.72:
+                continue
+            seen_cit_refs.add((s_idx, r_sref))
+            row_he_ref = conn.execute("SELECT he_ref FROM segments WHERE sefaria_ref=?", (r_sref,)).fetchone()
+            r_he_ref = row_he_ref[0] if row_he_ref else ""
+            cand_cits.append(
+                {
+                    "seg_index": s_idx,
+                    "source_anchor": {"char_start": fh["cs"], "char_end": fh["ce"], "exact_text": fh["exact_text"]},
+                    "category": fh["category"],
+                    "display_ref_he": format_he_ref(r_sref, r_he_ref),
+                    "sefaria_ref": r_sref,
+                    "sefaria_url": f"https://www.sefaria.org/{r_sref.replace(' ', '_').replace(':', '.')}",
+                    "canonical_excerpt_he": trim_word_boundary(fh["he_excerpt"], 360),
+                    "ngram_overlap": fh["overlap"],
+                    "unconfirmed_external": False,
+                }
+            )
+
+    for bseg in built_segs:
+        if bseg.get("is_year_header"):
+            continue
+        s_idx = int(bseg["seg_index"])
+        s_raw = str(bseg["source_raw"])
+        for pat, disp_he, cat_code, _fallback_url in EXTERNAL_PRINT_CUES:
+            m_ext = pat.search(s_raw)
+            if m_ext and (s_idx, disp_he) not in seen_cit_refs:
+                seen_cit_refs.add((s_idx, disp_he))
+                cand_cits.append(
+                    {
+                        "seg_index": s_idx,
+                        "source_anchor": {
+                            "char_start": m_ext.start(),
+                            "char_end": m_ext.end(),
+                            "exact_text": m_ext.group(0),
+                        },
+                        "category": cat_code,
+                        "display_ref_he": disp_he,
+                        "sefaria_ref": f"External:{disp_he}",
+                        "sefaria_url": "",
+                        "canonical_excerpt_he": "",
+                        "ngram_overlap": 0.0,
+                        "unconfirmed_external": True,
+                        "source_text_available": False,
+                        "source_provider": "unavailable",
+                    }
+                )
+
+    # Reuse the single `tokenize_raw` + `partition_citation_zones` analysis for Option C batch packing
+    for bseg in built_segs:
+        s_idx = int(bseg["seg_index"])
+        s_raw = str(bseg["source_raw"])
+        toks_seg, zones_seg = _get_seg_analysis(s_idx)
+        bseg["_seg_tokens_dump"] = [t.model_dump() for t in toks_seg]
+        bseg["_split_hints"] = pcb.propose_paragraph_splits(s_raw, toks_seg, zones_seg, min_words=90)
+        bseg["_toks_compact"] = " ".join(f"{t['w']}:{t['raw']}" for t in toks_seg)
+
+    return cand_cits
+
+
+def _build_split_unit_packet(
+    conn: sqlite3.Connection,
+    u: Mapping[str, Any],
+    ch_links: list[JsonObject],
+    rt_overrides: dict[str, str],
+    fts_scan_cache: dict[str, list[tuple[str, str, str, str]]],
+) -> JsonObject:
+    mid_u = str(u["maamar_id"])
+    sec_id = str(u["section_id"])
+    segs_u = list(u["segments"])
+    orig_map = {int(s["orig_seg_index"]): int(s["seg_index"]) for s in segs_u}
+    built_segs: list[JsonObject] = [
+        {
+            "seg_index": s["seg_index"],
+            "sefaria_segment_ref": s["sefaria_segment_ref"],
+            "source_raw": s["raw"],
+            "source_nikud": s["nikud"],
+            "is_year_header": bool(s.get("is_year_header")),
+            "rashei_tevos": rtr.extract_rashei_tevos(
+                s["raw"], maamar_id=mid_u, seg_index=int(s["seg_index"]), contextual_overrides=rt_overrides
+            ),
+        }
+        for s in segs_u
+    ]
+    cand_cits = _extract_unit_citations_impl(conn, built_segs, ch_links, orig_map, fts_scan_cache)
+    first_body = next((s for s in segs_u if not s.get("is_year_header")), segs_u[0])
+    dh_he = trim_word_boundary(" ".join(str(first_body["raw"]).split()[:10]), 68)
+    raw_list = [str(s["raw"]) for s in segs_u]
+    maamar_cons = norm_cons(" ".join(raw_list))
+    return {
+        "maamar_id": mid_u,
+        "volume_id": u["volume_id"],
+        "section_id": sec_id,
+        "section_type": u["section_type"],
+        "section_title_he": u["section_title_he"],
+        "section_order": u["section_order"],
+        "sefaria_book_ref": u["sefaria_book_ref"],
+        "sequence_in_year": u["sequence_in_year"],
+        "year": u["year"],
+        "occasion": u["occasion"],
+        "dibur_hamatchil_he": dh_he,
+        "sefaria_ref": u["sefaria_ref"],
+        "sefaria_url": u["sefaria_url"],
+        "source_chapter_ref": u["source_chapter_ref"],
+        "maamar_index_in_chapter": u["maamar_index_in_chapter"],
+        "chapter_maamar_count": u["chapter_maamar_count"],
+        "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+        "word_count": len(maamar_cons.split()),
+        "segments": built_segs,
+        "candidate_citations": cand_cits,
+        "candidate_parallels": [],
+    }
+
+
+def _build_split_unit_worker(
+    task: tuple[int, JsonObject, list[JsonObject], str, str],
+) -> tuple[int, JsonObject, str, str]:
+    pos, u, ch_links, u_sha, cache_fp_str = task
+    if _PKT_WORKER_CONN is None:
+        raise RuntimeError("Packet worker SQLite connection was not initialized")
+    pkt_out = _build_split_unit_packet(
+        _PKT_WORKER_CONN,
+        u,
+        ch_links,
+        _PKT_WORKER_RT_OVERRIDES,
+        _PKT_WORKER_FTS_CACHE,
+    )
+    return pos, pkt_out, u_sha, cache_fp_str
+
+
 def _build_packets_with_conn(
     conn: sqlite3.Connection,
     plan: dict[str, Any],
     run_dir: Path,
+    *,
+    max_workers: int | None = None,
 ) -> list[dict[str, Any]]:
     full_packets: list[dict[str, Any]] = []
     fts_scan_cache: dict[str, list[tuple[str, str, str, str]]] = {}
@@ -528,9 +800,9 @@ def _build_packets_with_conn(
     )
 
     # Helper to load cached links by chapter for a section
-    def _load_section_links(sec_slug_val: str) -> dict[str, list[dict[str, Any]]]:
+    def _load_section_links(sec_slug_val: str) -> dict[str, list[JsonObject]]:
         links_file = RAW_DIR / f"shem_mishmuel_{sec_slug_val}_links.json"
-        l_by_ch: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        l_by_ch: dict[str, list[JsonObject]] = defaultdict(list)
         if links_file.exists():
             raw_l = json.loads(links_file.read_text(encoding="utf-8"))
             if isinstance(raw_l, dict):
@@ -543,165 +815,26 @@ def _build_packets_with_conn(
                     l_by_ch[ch_k].append(lk)
         return l_by_ch
 
-    # Helper to extract 3-tier candidate citations for one unit's `built_segs`
     def _extract_unit_citations(
-        built_segs: list[dict[str, Any]],
-        links_list: list[dict[str, Any]],
+        built_segs: list[JsonObject],
+        links_list: list[JsonObject],
         orig_seg_to_new: dict[int, int] | None = None,
-    ) -> list[dict[str, Any]]:
-        cand_cits: list[dict[str, Any]] = []
-        seen_cit_refs: set[tuple[int, str]] = set()
-        seg_analysis_cache: dict[int, tuple[list[Any], list[Any]]] = {}
-
-        def _get_seg_analysis(idx: int) -> tuple[list[Any], list[Any]]:
-            cached = seg_analysis_cache.get(idx)
-            if cached is None:
-                s_raw_val = built_segs[idx - 1]["source_raw"]
-                t_val = czm.tokenize_raw(s_raw_val)
-                z_val = czm.partition_citation_zones(s_raw_val, t_val)
-                cached = (t_val, z_val)
-                seg_analysis_cache[idx] = cached
-            return cached
-
-        for lk in links_list:
-            sref = lk.get("ref") or ""
-            cat_raw = lk.get("category") or ""
-            if (
-                not sref
-                or sref.startswith("Shem MiShmuel")
-                or hrr.is_non_classical_ref(sref)
-                or cat_raw not in ("Tanakh", "Talmud", "Midrash", "Kabbalah", "Commentary")
-            ):
-                continue
-            aref_sm = lk.get("anchorRef") or ""
-            m_seg = re.search(r":(\d+)$", aref_sm)
-            orig_i = int(m_seg.group(1)) if m_seg else (2 if len(built_segs) > 1 else 1)
-            if orig_seg_to_new is not None:
-                if orig_i not in orig_seg_to_new:
-                    continue
-                s_idx = orig_seg_to_new[orig_i]
-            else:
-                s_idx = max(1, min(len(built_segs), orig_i))
-            if (s_idx, sref) in seen_cit_refs:
-                continue
-            seen_cit_refs.add((s_idx, sref))
-            he_exc = clean_html(join_jagged_text(lk.get("he")))
-            if not he_exc:
-                continue
-            seg_raw = built_segs[s_idx - 1]["source_raw"]
-            toks_seg, zones_seg = _get_seg_analysis(s_idx)
-            z_res = czm.find_zone_constrained_anchor(seg_raw, he_exc, sref, zones_seg, toks_seg)
-            if z_res is None:
-                continue
-            cat_map = {
-                "Tanakh": "tanach",
-                "Talmud": "bavli",
-                "Midrash": "midrash_aggadah",
-                "Kabbalah": "zohar_kabbalah",
-                "Commentary": "rishonim",
-            }
-            cit_cat = hrr.citation_category_for_ref(sref, cat_map.get(cat_raw, "rishonim"))
-            src_he_ref = clean_html(join_jagged_text(lk.get("sourceHeRef") or lk.get("heRef") or ""))
-            if cit_cat == "tanach" and is_coarse_tanach_ref(sref):
-                resolved_v = czm.resolve_coarse_tanach_ref(conn, sref, z_res[2])
-                if resolved_v is not None:
-                    v_sref, v_href, v_he, v_ov = resolved_v
-                    if (s_idx, v_sref) in seen_cit_refs:
-                        continue
-                    seen_cit_refs.add((s_idx, v_sref))
-                    sref = v_sref
-                    he_exc = v_he
-                    src_he_ref = v_href
-                    z_res_v = czm.find_zone_constrained_anchor(seg_raw, v_he, v_sref, zones_seg, toks_seg)
-                    if z_res_v is not None and z_res_v[3] >= z_res[3]:
-                        z_res = z_res_v
-                    elif v_ov > z_res[3]:
-                        z_res = (z_res[0], z_res[1], z_res[2], round(min(1.0, v_ov), 3))
-            disp_he = hrr.resolve_hebrew_ref(sref, src_he_ref)
-            cand_cits.append(
-                {
-                    "seg_index": s_idx,
-                    "source_anchor": {"char_start": z_res[0], "char_end": z_res[1], "exact_text": z_res[2]},
-                    "category": cit_cat,
-                    "display_ref_he": disp_he,
-                    "sefaria_ref": sref,
-                    "sefaria_url": f"https://www.sefaria.org/{sref.replace(' ', '_').replace(':', '.')}",
-                    "canonical_excerpt_he": trim_word_boundary(he_exc, 360),
-                    "ngram_overlap": z_res[3],
-                    "unconfirmed_external": False,
-                }
-            )
-
-        for bseg in built_segs:
-            if bseg.get("is_year_header"):
-                continue
-            s_idx = bseg["seg_index"]
-            s_raw = bseg["source_raw"]
-            toks_seg, zones_seg = _get_seg_analysis(s_idx)
-            for fh in czm.scan_fts_candidates_in_segment(conn, s_raw, zones_seg, toks_seg, fts_cache=fts_scan_cache):
-                r_sref = fh["sefaria_ref"]
-                if not r_sref or r_sref.startswith("Shem MiShmuel") or hrr.is_non_classical_ref(r_sref):
-                    continue
-                if (s_idx, r_sref) in seen_cit_refs or fh["overlap"] < 0.72:
-                    continue
-                seen_cit_refs.add((s_idx, r_sref))
-                row_he_ref = conn.execute("SELECT he_ref FROM segments WHERE sefaria_ref=?", (r_sref,)).fetchone()
-                r_he_ref = row_he_ref[0] if row_he_ref else ""
-                cand_cits.append(
-                    {
-                        "seg_index": s_idx,
-                        "source_anchor": {"char_start": fh["cs"], "char_end": fh["ce"], "exact_text": fh["exact_text"]},
-                        "category": fh["category"],
-                        "display_ref_he": format_he_ref(r_sref, r_he_ref),
-                        "sefaria_ref": r_sref,
-                        "sefaria_url": f"https://www.sefaria.org/{r_sref.replace(' ', '_').replace(':', '.')}",
-                        "canonical_excerpt_he": trim_word_boundary(fh["he_excerpt"], 360),
-                        "ngram_overlap": fh["overlap"],
-                        "unconfirmed_external": False,
-                    }
-                )
-
-        for bseg in built_segs:
-            if bseg.get("is_year_header"):
-                continue
-            s_idx = bseg["seg_index"]
-            s_raw = bseg["source_raw"]
-            for pat, disp_he, cat_code, _fallback_url in EXTERNAL_PRINT_CUES:
-                m_ext = pat.search(s_raw)
-                if m_ext and (s_idx, disp_he) not in seen_cit_refs:
-                    seen_cit_refs.add((s_idx, disp_he))
-                    cand_cits.append(
-                        {
-                            "seg_index": s_idx,
-                            "source_anchor": {
-                                "char_start": m_ext.start(),
-                                "char_end": m_ext.end(),
-                                "exact_text": m_ext.group(0),
-                            },
-                            "category": cat_code,
-                            "display_ref_he": disp_he,
-                            "sefaria_ref": f"External:{disp_he}",
-                            "sefaria_url": "",
-                            "canonical_excerpt_he": "",
-                            "ngram_overlap": 0.0,
-                            "unconfirmed_external": True,
-                            "source_text_available": False,
-                            "source_provider": "unavailable",
-                        }
-                    )
-        return cand_cits
+    ) -> list[JsonObject]:
+        return _extract_unit_citations_impl(conn, built_segs, links_list, orig_seg_to_new, fts_scan_cache)
 
     rt_overrides = rtr.load_contextual_overrides()
     corpus_epoch = get_sqlite_corpus_epoch(conn)
     rt_ov_sha = hashlib.sha256(serialize_json_bytes(rt_overrides)).hexdigest()[:16]
     packet_cache_dir = run_dir / "packet_cache"
     if split_units:
-        sec_links_cache: dict[str, dict[str, list[dict[str, Any]]]] = {}
+        sec_links_cache: dict[str, dict[str, list[JsonObject]]] = {}
         wd_pkts = ProgressWatchdog("build_packets", total=len(split_units), heartbeat_s=10.0, warn_item_s=15.0)
         cache_hits = 0
-        for u in split_units:
+        ordered_packets: list[JsonObject | None] = [None] * len(split_units)
+        uncached_tasks: list[tuple[int, JsonObject, list[JsonObject], str, str]] = []
+
+        for pos, u in enumerate(split_units):
             mid_u = u["maamar_id"]
-            wd_pkts.start_item(mid_u)
             sec_id = u["section_id"]
             if sec_id not in sec_links_cache:
                 sec_links_cache[sec_id] = _load_section_links(safe_slug(sec_id))
@@ -711,7 +844,7 @@ def _build_packets_with_conn(
                 serialize_json_bytes({"u": u, "links": ch_links, "rt_sha": rt_ov_sha, "epoch": corpus_epoch})
             ).hexdigest()[:24]
             cache_fp = packet_cache_dir / f"{safe_slug(mid_u)}.json"
-            cached_pkt: dict[str, Any] | None = None
+            cached_pkt: JsonObject | None = None
             if cache_fp.is_file():
                 try:
                     c_doc = fast_loads(cache_fp.read_bytes())
@@ -725,61 +858,67 @@ def _build_packets_with_conn(
                 except (OSError, ValueError, TypeError):
                     cached_pkt = None
             if cached_pkt is not None:
-                full_packets.append(cached_pkt)
+                wd_pkts.start_item(mid_u)
+                ordered_packets[pos] = cached_pkt
                 cache_hits += 1
                 wd_pkts.end_item(mid_u, extra=f"cits={len(cached_pkt.get('candidate_citations') or ())} (cached)")
                 continue
+            uncached_tasks.append((pos, u, ch_links, u_sha, str(cache_fp)))
 
-            orig_map = {int(s["orig_seg_index"]): int(s["seg_index"]) for s in u["segments"]}
-            built_segs = [
-                {
-                    "seg_index": s["seg_index"],
-                    "sefaria_segment_ref": s["sefaria_segment_ref"],
-                    "source_raw": s["raw"],
-                    "source_nikud": s["nikud"],
-                    "is_year_header": bool(s.get("is_year_header")),
-                    "rashei_tevos": rtr.extract_rashei_tevos(
-                        s["raw"], maamar_id=mid_u, seg_index=int(s["seg_index"]), contextual_overrides=rt_overrides
-                    ),
-                }
-                for s in u["segments"]
-            ]
-            cand_cits = _extract_unit_citations(built_segs, ch_links, orig_seg_to_new=orig_map)
-            first_body = next((s for s in u["segments"] if not s.get("is_year_header")), u["segments"][0])
-            dh_he = trim_word_boundary(" ".join(first_body["raw"].split()[:10]), 68)
-            raw_list = [s["raw"] for s in u["segments"]]
-            maamar_cons = norm_cons(" ".join(raw_list))
-            pkt_out = {
-                "maamar_id": u["maamar_id"],
-                "volume_id": u["volume_id"],
-                "section_id": sec_id,
-                "section_type": u["section_type"],
-                "section_title_he": u["section_title_he"],
-                "section_order": u["section_order"],
-                "sefaria_book_ref": u["sefaria_book_ref"],
-                "sequence_in_year": u["sequence_in_year"],
-                "year": u["year"],
-                "occasion": u["occasion"],
-                "dibur_hamatchil_he": dh_he,
-                "sefaria_ref": u["sefaria_ref"],
-                "sefaria_url": u["sefaria_url"],
-                "source_chapter_ref": u["source_chapter_ref"],
-                "maamar_index_in_chapter": u["maamar_index_in_chapter"],
-                "chapter_maamar_count": u["chapter_maamar_count"],
-                "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
-                "word_count": len(maamar_cons.split()),
-                "segments": built_segs,
-                "candidate_citations": cand_cits,
-                "candidate_parallels": [],
-            }
-            full_packets.append(pkt_out)
+        if uncached_tasks:
             packet_cache_dir.mkdir(parents=True, exist_ok=True)
-            atomic_write_json(
-                cache_fp,
-                {"maamar_id": mid_u, "input_sha256": u_sha, "corpus_epoch": corpus_epoch, "packet": pkt_out},
-                indent=None,
+            db_file = resolve_sqlite_file_path(conn)
+            workers = (
+                resolve_worker_count(len(uncached_tasks), cap=8, min_items=4, max_workers=max_workers)
+                if db_file is not None
+                else 1
             )
-            wd_pkts.end_item(mid_u, extra=f"cits={len(cand_cits)}")
+            if workers > 1 and db_file is not None:
+                print(
+                    f"[build_packets] Building {len(uncached_tasks)} uncached packet(s) across {workers} workers...",
+                    flush=True,
+                )
+
+                def _on_worker_pkt(
+                    _idx: int,
+                    _task: tuple[int, JsonObject, list[JsonObject], str, str],
+                    res: tuple[int, JsonObject, str, str],
+                ) -> None:
+                    r_pos, pkt_out, r_sha, r_cache_str = res
+                    mid_r = str(pkt_out["maamar_id"])
+                    wd_pkts.start_item(mid_r)
+                    ordered_packets[r_pos] = pkt_out
+                    atomic_write_json(
+                        Path(r_cache_str),
+                        {"maamar_id": mid_r, "input_sha256": r_sha, "corpus_epoch": corpus_epoch, "packet": pkt_out},
+                        indent=None,
+                    )
+                    wd_pkts.end_item(mid_r, extra=f"cits={len(pkt_out.get('candidate_citations') or ())}")
+
+                run_process_map(
+                    _build_split_unit_worker,
+                    uncached_tasks,
+                    cap=8,
+                    min_items=4,
+                    max_workers=workers,
+                    initializer=_init_packet_worker,
+                    initargs=(str(db_file), rt_overrides),
+                    on_result=_on_worker_pkt,
+                )
+            else:
+                for pos, u, ch_links, u_sha, cache_fp_str in uncached_tasks:
+                    mid_u = str(u["maamar_id"])
+                    wd_pkts.start_item(mid_u)
+                    pkt_out = _build_split_unit_packet(conn, u, ch_links, rt_overrides, fts_scan_cache)
+                    ordered_packets[pos] = pkt_out
+                    atomic_write_json(
+                        Path(cache_fp_str),
+                        {"maamar_id": mid_u, "input_sha256": u_sha, "corpus_epoch": corpus_epoch, "packet": pkt_out},
+                        indent=None,
+                    )
+                    wd_pkts.end_item(mid_u, extra=f"cits={len(pkt_out.get('candidate_citations') or ())}")
+
+        full_packets.extend(pkt for pkt in ordered_packets if pkt is not None)
         if cache_hits:
             print(
                 f"[build_packets] Resumed {cache_hits}/{len(split_units)} packet(s) from {packet_cache_dir}.",
