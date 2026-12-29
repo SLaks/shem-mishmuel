@@ -30,11 +30,15 @@ __all__ = [
     "HEBREW_LETTER_RE",
     "LEGACY_NIKUD_RE",
     "HTML_TAG_RE",
+    "RAW_CHUNK_MARKER_RE",
+    "is_hebrew_combining_mark",
+    "build_raw_to_pointed_map",
     "strip_diacritics",
     "enforce_exact_consonants",
     "norm_search_consonants",
     "canonicalize_pointed_hebrew_key",
     "has_diacritics",
+    "has_raw_chunk_marker",
     "clean_html",
     "clean_he",
     "is_valid_unpointed_he",
@@ -63,6 +67,45 @@ _HEB_PRES_FORM_RE = re.compile(r"[\uFB1D-\uFB4F]")
 _ASCII_ALPHA_RE = re.compile(r"[A-Za-z]")
 _OUTER_PUNCT_RE = re.compile(r"^([^א-ת\u05B0-\u05C7]*)(.+?)([^א-ת'\u05F3\u05B0-\u05C7]*)$")
 _EDGE_PUNCT_CHARS = ".,;:?!()[]\"'׳״–—-"
+
+
+def is_hebrew_combining_mark(ch: str) -> bool:
+    """Return True when the first character of `ch` is a combining Hebrew nikud/cantillation mark.
+
+    Mirrors `isHebrewCombiningMark` in `web/hebrew-text.ts`, excluding Masoretic separators
+    (`U+05BE` maqaf, `U+05C0` paseq, `U+05C3` sof pasuq, `U+05C6` nun hafukha).
+    """
+    if not ch:
+        return False
+    code = ord(ch[0])
+    return 0x0591 <= code <= 0x05C7 and code not in (0x05BE, 0x05C0, 0x05C3, 0x05C6)
+
+
+def build_raw_to_pointed_map(raw: str, pointed: str) -> tuple[int, ...]:
+    """Align every character index in `raw` (`0..len(raw)`) to its starting index in `pointed`.
+
+    Mirrors `buildRawToPointedMap` in `web/hebrew-text.ts` 1-to-1: preserves maqaf (`U+05BE`)
+    as structural text and advances end boundaries past trailing combining marks on the preceding
+    base character so slice projection never splits a base consonant from its nikud marks.
+    """
+    raw_len = len(raw)
+    pointed_len = len(pointed)
+    if raw == pointed:
+        return tuple(range(raw_len + 1))
+    out: list[int] = [0] * (raw_len + 1)
+    p_idx = 0
+    for r_idx in range(raw_len):
+        out[r_idx] = p_idx
+        if is_hebrew_combining_mark(raw[r_idx]):
+            continue
+        while p_idx < pointed_len and is_hebrew_combining_mark(pointed[p_idx]):
+            p_idx += 1
+        if p_idx < pointed_len:
+            p_idx += 1
+        while p_idx < pointed_len and is_hebrew_combining_mark(pointed[p_idx]):
+            p_idx += 1
+    out[raw_len] = pointed_len
+    return tuple(out)
 
 
 def _normalize_presentation_forms(s: str) -> str:

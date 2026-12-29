@@ -1,0 +1,266 @@
+"""Single Source of Truth (SSOT) for deterministic Nikud (`source_nikud`) defect detection.
+
+Consolidates consonant-lock drift checks, unvocalized Hebrew token detection (exempting
+acronyms, contractions, and parenthetical Talmudic daf/amud locators like `(יח:)` / `(יוד.)`),
+universal phonological nikud checks (`is_phonologically_impossible_nikud`), learned malformed
+nikud forms (`nikud.learned_malformed_repairs`), syntactic nikud traps, and declarative
+homograph traps (`local_db/rabbinic_nikud_rules.json`) so `prepare_citation_review_packets.py`,
+`ingest_user_report.py`, and `validate_data.py` share one implementation.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
+from functools import lru_cache
+from pathlib import Path
+import re
+from typing import Any, Literal
+
+from .adaptive_learning import DEFAULT_LEARNING_PATH, get_cached_learning_store
+from .hebrew_norm import is_phonologically_impossible_nikud
+from .hebrew_text import (
+    HEBREW_LETTER_RE,
+    canonicalize_pointed_hebrew_key,
+    has_diacritics,
+    strip_diacritics,
+)
+from .io import fast_loads
+
+__all__ = [
+    "HOMOGRAPH_TRAP_PATTERNS",
+    "SYNTACTIC_NIKUD_TRAP_RE",
+    "NikudAuditDefect",
+    "is_talmudic_folio_locator",
+    "load_declarative_homograph_traps",
+    "load_learned_malformed_bad_keys",
+    "scan_segment_nikud_defects",
+]
+
+ROOT = Path(__file__).resolve().parents[2]
+
+HOMOGRAPH_TRAP_PATTERNS: tuple[tuple[str, str], ...] = (
+    ("שֶׁלָּוָה", "Wrong homograph שֶׁלָּוָה ('who borrowed') instead of שַׁלְוָה"),
+    ("בְּשֶׁלָּוָה", "Wrong homograph בְּשֶׁלָּוָה instead of בְּשַׁלְוָה"),
+    ("הַוֶּרֶד", "Wrong homograph הַוֶּרֶד ('the rose') instead of הוּרַד"),
+    ("מָה עוֹל מָצְאוּ", "Wrong homograph מָה עוֹל מָצְאוּ instead of מֶה עָוֶל מָצְאוּ"),
+)
+
+_SYNTACTIC_NIKUD_TRAP_SRC = canonicalize_pointed_hebrew_key(
+    r"(?:י\u05b4ח\u05b0?י\u05b6'\s+או\u05b9?תו\u05b9|ה\u05b2ד\u05b8ח\u05b8ה\s+א\u05b6ת|(?:^|\s)נ\u05b5ר\u05b0ד[\u05bc\u05b0]*(?=\s|[.,;:?!]|$)|"
+    r"ל\u05b9א\s+נ\u05b9אמ\u05b7ר|ת\u05bcו\u05b9א\u05b4ר|ה\u05b8א\u05b1ד\u05b9ם|מ\u05b4י\u05bc\u05b8ד\u05b8ן|"
+    r"וכו'\s+ו\u05b7י\u05bc|ב\u05bc\u05b0ש\u05c1\u05b7ב\u05bc\u05b8ת\s+ב\u05bc\u05b8ר\u05b0כו\u05bc|"
+    r"מ\u05b4כ\u05bc\u05b4ל\u05bc\u05b8ה|א\u05b5ינו\u05b9\s+מ\u05b7נ\u05bc\u05b4יח\u05b7|א\u05b7ח\u05b7ר\s+ה\u05b4ת\u05b0ו\u05b7ד\u05bc\u05b0עו\u05bc|"
+    r"פ[\u05bc\u05b0]+גָמוֹ\s+(?:ב[\u05bc\u05b0]?|א\u05b6ת|עוֹד)|(?:^|\s)אֵךְ(?:\s|[.,;:])|"
+    r"ש[\u05c1\u05b6]+ל\s+ב[\u05bc\u05b0]+טָל[ֶָ]ה|מִש[\u05c1\u05bc]+ֵם\s+לְכָאן|הַב[\u05bc]?ֶין|"
+    r"הִמ[\u05bc]?ָצְאוּ|ב[\u05bc\u05b0]+אֵד'|כ[\u05bc\u05b0]+אֵלָו|לְש[\u05c1]?וֹן\s+הָעַלְמָה|"
+    r"הִתְעוֹרַרְתְּ|לְהִתְעוֹרְרַת|מִתַּרְדַּמְתּ|וּמָמָה|(?:^|\s)מָמָה(?:\s|$)|"
+    r"וּדְחֵיק|וְהֻצְּרוּ\s+לָהֶם|מִיֹּצֵר)"
+)
+SYNTACTIC_NIKUD_TRAP_RE = re.compile(_SYNTACTIC_NIKUD_TRAP_SRC)
+
+_FOLIO_LOCATOR_RE = re.compile(r"^[\(\[]?[א-ת]{1,4}[.:][\)\]]?$")
+_SUBWORD_SPLIT_RE = re.compile(r"[\u05BE\-–—/]")
+_QUOTE_CHARS = ('"', "״", "'", "׳", "”", "“", "’", "‘")
+
+
+@dataclass(frozen=True, slots=True)
+class NikudAuditDefect:
+    """Single deterministic nikud defect discovered inside a maamar segment."""
+
+    defect_class: Literal[
+        "nikud_consonant_drift",
+        "unvocalized_hebrew_token",
+        "phonologically_impossible_nikud",
+        "nikud_homograph_or_syntactic_trap",
+    ]
+    severity: Literal["P0", "P1"]
+    token_index: int
+    token_pointed: str
+    detail: str
+
+
+def is_talmudic_folio_locator(raw_tok: str) -> bool:
+    """Return True for parenthetical Bavli/Zohar daf-amud locators such as `(יח:)`, `(יוד.)`, or `קיח.)`."""
+    trimmed = (raw_tok or "").strip(",;\"'״׳ ")
+    if not any(br in trimmed for br in ("(", ")", "[", "]")):
+        return False
+    return bool(_FOLIO_LOCATOR_RE.match(trimmed))
+
+
+@lru_cache(maxsize=8)
+def _load_declarative_homograph_traps_cached(resolved_path: str) -> tuple[tuple[str, str], ...]:
+    traps: list[tuple[str, str]] = list(HOMOGRAPH_TRAP_PATTERNS)
+    seen = {canonicalize_pointed_hebrew_key(pat) for pat, _ in traps}
+    p = Path(resolved_path)
+    if not p.exists():
+        return tuple(traps)
+    doc = fast_loads(p.read_bytes())
+    if not isinstance(doc, dict):
+        return tuple(traps)
+    for item in doc.get("homograph_traps") or []:
+        if isinstance(item, dict):
+            pat = str(item.get("pattern") or item.get("pointed") or "").strip()
+            msg = str(item.get("message") or f"Wrong homograph {pat}").strip()
+            c_pat = canonicalize_pointed_hebrew_key(pat)
+            if pat and c_pat not in seen:
+                seen.add(c_pat)
+                traps.append((pat, msg))
+    for rule in doc.get("rules") or []:
+        if not isinstance(rule, dict):
+            continue
+        rid = str(rule.get("rule_id") or "nikud_rule")
+        for fp in rule.get("forbidden_pointed") or []:
+            pat = str(fp).strip()
+            c_pat = canonicalize_pointed_hebrew_key(pat)
+            if pat and c_pat not in seen:
+                seen.add(c_pat)
+                traps.append((pat, f"Forbidden pointed form ({rid}): {pat}"))
+    return tuple(traps)
+
+
+def load_declarative_homograph_traps(rules_path: Path | None = None) -> tuple[tuple[str, str], ...]:
+    """Merge hardcoded baseline traps with declarative `homograph_traps` / `forbidden_pointed` entries."""
+    eff_path = ROOT / "local_db" / "rabbinic_nikud_rules.json" if rules_path is None else rules_path
+    return _load_declarative_homograph_traps_cached(str(eff_path.resolve()))
+
+
+def load_learned_malformed_bad_keys(learning_path: Path | None = None) -> frozenset[str]:
+    """Load active canonicalized `bad_pointed` forms from `nikud.learned_malformed_repairs`."""
+    eff_lp = DEFAULT_LEARNING_PATH if learning_path is None else learning_path
+    if not eff_lp.exists():
+        return frozenset()
+    l_store = get_cached_learning_store(eff_lp)
+    if l_store.degraded:
+        return frozenset()
+    return frozenset(
+        canonicalize_pointed_hebrew_key(str(p.get("bad_pointed") or "").strip())
+        for p in l_store.get_active_payloads("nikud", "learned_malformed_repairs").values()
+        if p.get("bad_pointed")
+    )
+
+
+def scan_segment_nikud_defects(
+    seg: Mapping[str, Any],
+    seg_citations: Sequence[Mapping[str, Any]] = (),
+    *,
+    learning_path: Path | None = None,
+    rules_path: Path | None = None,
+    preloaded_malformed_bad: frozenset[str] | set[str] | None = None,
+) -> list[NikudAuditDefect]:
+    """Scan one maamar segment for deterministic `source_nikud` defects."""
+    if seg.get("discourse_role") == "year_header" or bool(seg.get("is_year_header")):
+        return []
+    raw = str(seg.get("source_raw") or "")
+    nk = str(seg.get("source_nikud") or "")
+    if not nk:
+        return []
+
+    defects: list[NikudAuditDefect] = []
+    if raw and strip_diacritics(nk) != strip_diacritics(raw):
+        defects.append(
+            NikudAuditDefect(
+                defect_class="nikud_consonant_drift",
+                severity="P0",
+                token_index=0,
+                token_pointed="",
+                detail="strip_diacritics(source_nikud) != strip_diacritics(source_raw)",
+            )
+        )
+
+    # Synthetic unit-test fixtures often set `source_nikud = source_raw` (completely unvocalized);
+    # only check token-level nikud defects when the segment actually carries vocalization marks.
+    if not has_diacritics(nk):
+        return defects
+
+    malformed_bad = (
+        frozenset(preloaded_malformed_bad)
+        if preloaded_malformed_bad is not None
+        else load_learned_malformed_bad_keys(learning_path)
+    )
+    tanach_spans = [
+        (int(a.get("char_start") or 0), int(a.get("char_end") or 0))
+        for c_t in seg_citations
+        if c_t.get("category") == "tanach"
+        for a in [c_t.get("source_anchor") or {}, *(c_t.get("extra_anchors") or [])]
+    ]
+    raw_spans = [(m_w.start(), m_w.end()) for m_w in re.finditer(r"\S+", raw)]
+    nk_raw_toks = nk.split()
+    nk_clean_toks = [canonicalize_pointed_hebrew_key(t.strip(".,;:?!()[]\"'״׳–—- ")) for t in nk_raw_toks]
+
+    for ti, raw_tok in enumerate(nk_raw_toks):
+        if not is_talmudic_folio_locator(raw_tok):
+            for sub in _SUBWORD_SPLIT_RE.split(raw_tok):
+                if any(q in sub for q in _QUOTE_CHARS) or is_talmudic_folio_locator(sub):
+                    continue
+                if len(HEBREW_LETTER_RE.findall(sub)) >= 2 and not has_diacritics(sub):
+                    defects.append(
+                        NikudAuditDefect(
+                            defect_class="unvocalized_hebrew_token",
+                            severity="P1",
+                            token_index=ti,
+                            token_pointed=raw_tok,
+                            detail=f"Unvocalized Hebrew word {sub!r} inside vocalized segment",
+                        )
+                    )
+                    break
+
+        t_key = nk_clean_toks[ti]
+        if not t_key:
+            continue
+        if t_key in malformed_bad:
+            defects.append(
+                NikudAuditDefect(
+                    defect_class="phonologically_impossible_nikud",
+                    severity="P1",
+                    token_index=ti,
+                    token_pointed=raw_tok,
+                    detail=f"Matches active learned_malformed_repairs bad form: {t_key!r}",
+                )
+            )
+            continue
+        nxt_key = nk_clean_toks[ti + 1] if ti + 1 < len(nk_clean_toks) else ""
+        phon_code = is_phonologically_impossible_nikud(t_key, nxt_key)
+        if phon_code:
+            in_tanach = ti < len(raw_spans) and any(
+                ts_s <= raw_spans[ti][0] and raw_spans[ti][1] <= ts_e for ts_s, ts_e in tanach_spans
+            )
+            if phon_code == "mah_segol_before_non_guttural" and in_tanach:
+                continue
+            defects.append(
+                NikudAuditDefect(
+                    defect_class="phonologically_impossible_nikud",
+                    severity="P1",
+                    token_index=ti,
+                    token_pointed=raw_tok,
+                    detail=f"Phonologically impossible nikud ({phon_code}) on {raw_tok!r}",
+                )
+            )
+
+    nk_canon = canonicalize_pointed_hebrew_key(nk)
+    for m_trap in SYNTACTIC_NIKUD_TRAP_RE.finditer(nk_canon):
+        hit = m_trap.group(0).strip()
+        defects.append(
+            NikudAuditDefect(
+                defect_class="nikud_homograph_or_syntactic_trap",
+                severity="P1",
+                token_index=0,
+                token_pointed=hit,
+                detail=f"Syntactic nikud trap matched: {hit!r}",
+            )
+        )
+
+    for pat, msg in load_declarative_homograph_traps(rules_path):
+        c_pat = canonicalize_pointed_hebrew_key(pat)
+        if c_pat and re.search(rf"(?<![\u05D0-\u05EA]){re.escape(c_pat)}(?![\u05D0-\u05EA])", nk_canon):
+            defects.append(
+                NikudAuditDefect(
+                    defect_class="nikud_homograph_or_syntactic_trap",
+                    severity="P1",
+                    token_index=0,
+                    token_pointed=pat,
+                    detail=msg,
+                )
+            )
+
+    return defects

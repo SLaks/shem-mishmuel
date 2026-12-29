@@ -484,5 +484,150 @@ class TestCitationReviewPackets(unittest.TestCase):
             self.assertNotEqual(res.returncode, 0)
 
 
+    def test_pointed_source_nikud_projection_and_cross_compartment_audits(self) -> None:
+        from smlib.hebrew_text import is_hebrew_combining_mark, strip_diacritics
+        from smlib.nikud_audit import is_talmudic_folio_locator
+
+        self.assertTrue(is_talmudic_folio_locator("(יח:)"))
+        self.assertTrue(is_talmudic_folio_locator("(יוד.)"))
+        self.assertFalse(is_talmudic_folio_locator("הגשמיי"))
+        from smlib.hebrew_norm import is_phonologically_impossible_nikud
+        self.assertIsNone(is_phonologically_impossible_nikud("הַרְגָּשׁוֹת"))
+        self.assertIsNone(is_phonologically_impossible_nikud("הַרְכָּבָה"))
+        self.assertIsNone(is_phonologically_impossible_nikud("הַרְאֵינִי"))
+        self.assertIsNone(is_phonologically_impossible_nikud("מִהַרְתָּ"))
+        self.assertEqual(is_phonologically_impossible_nikud("הַרְצוֹנוֹת"), "def_article_patach_before_resh")
+        self.assertEqual(is_phonologically_impossible_nikud("הַרְשָׁעִים"), "def_article_patach_before_resh")
+
+        raw = 'כתיב וישב יעקב (יח:) הגשמיי והמפורשים בר"ש.'
+        pointed = 'כְּתִיב וַיֵּשֶׁב יַעֲקֹב (יח:) הגשמיי וְהַמְפוֹרָשִׁים בְּרַ"שׁ.'
+        self.assertEqual(strip_diacritics(pointed), raw)
+
+        c_start = raw.index("וישב")
+        c_end = c_start + len("וישב יעקב")
+        t_start = raw.index("והמפורשים")
+        t_end = t_start + len("והמפורשים")
+        rt_start = raw.index('בר"ש')
+        rt_end = rt_start + len('בר"ש')
+
+        rendered = pcrp.render_source_with_markers(
+            raw,
+            [{"raw_pos": c_start, "replace_len": 0, "text": "”"}, {"raw_pos": c_end, "replace_len": 0, "text": "“"}],
+            [],
+            [("C1", {"source_anchor": {"char_start": c_start, "char_end": c_end}})],
+            [],
+            pointed=pointed,
+            seg_typos=[("T1", {"char_start": t_start, "char_end": t_end})],
+        )
+        self.assertIn("⟦C1:וַיֵּשֶׁב יַעֲקֹב:C1⟧", rendered)
+        self.assertIn("⟦T1:וְהַמְפוֹרָשִׁים:T1⟧", rendered)
+        # Ensure no closing marker starts right before a combining mark (never splits base consonant from its nikud)
+        for marker in (":C1⟧", ":T1⟧", "⟦C1:", "⟦T1:"):
+            idx = rendered.index(marker) + len(marker)
+            if idx < len(rendered):
+                self.assertFalse(is_hebrew_combining_mark(rendered[idx]))
+
+        doc = _make_sample_doc(
+            segs=[
+                {
+                    "seg_index": 2,
+                    "discourse_role": "development",
+                    "source_raw": raw,
+                    "source_nikud": pointed,
+                    "resolves_kushya_ids": ["k-missing"],
+                    "rashei_tevos": [
+                        {"char_start": rt_start, "char_end": rt_end, "abbr": 'בר"ש', "expanded_he": "דבר אחר"},
+                    ],
+                    "typos": [
+                        {
+                            "char_start": t_start,
+                            "char_end": t_end,
+                            "printed_he": "טעות אחרת",
+                            "corrected_he": "והמפרשים",
+                            "note_he": 'צ"ל והמפרשים',
+                        }
+                    ],
+                    "editorial": {"punct_edits": [], "sub_segments": []},
+                }
+            ],
+            cits=[
+                {
+                    "citation_id": "cit-inv",
+                    "seg_index": 2,
+                    "source_anchor": {"char_start": c_start, "char_end": c_end, "exact_text": "וישב יעקב"},
+                    "sefaria_ref": "Bereishit Rabbah 84:1",
+                    "display_ref_he": "בראשית רבה פ״ד:א׳",
+                    "category": "midrash_aggadah",
+                    "citation_mode": "direct_quote",
+                    "source_provider": "sefaria",
+                    "source_url": "https://he.wikisource.org/wiki/%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA",
+                    "source_text_available": True,
+                    "canonical_excerpt_he": "וישב יעקב בארץ מגורי אביו",
+                    "cited_via": [{"sefaria_ref": "Genesis 37:1", "display_ref_he": "בראשית ל״ז:א׳"}],
+                    "expounding_sources": [
+                        {
+                            "sefaria_ref": "Gur Aryeh on Bereishit 37:1:1",
+                            "work_he": "גור אריה",
+                            "explanation_he": "ביאור",
+                        }
+                    ],
+                    "verification": {"status": "verified_exact"},
+                }
+            ],
+            pars=[
+                {
+                    "parallel_id": "par-dup-cit",
+                    "seg_index": 2,
+                    "tier": "ayen_od",
+                    "display_ref_he": "בראשית רבה פ״ד:א׳",
+                    "sefaria_ref": "Bereishit Rabbah 84:1",
+                    "footnote_he": "מקבילה.",
+                    "target_excerpt_he": "טקסט שונה לגמרי לצורך בדיקת כפילות מקור.",
+                },
+                {
+                    "parallel_id": "par-dup-exp",
+                    "seg_index": 2,
+                    "tier": "iyun",
+                    "display_ref_he": "גור אריה בראשית ל״ז:א׳",
+                    "sefaria_ref": "Gur Aryeh on Bereishit 37:1:1",
+                    "footnote_he": "מקבילה בגור אריה.",
+                    "target_excerpt_he": "ביאור מהר״ל בגור אריה על הפסוק.",
+                },
+            ],
+            self_refs=[
+                {
+                    "self_ref_id": "sref-loop",
+                    "seg_index": 2,
+                    "source_anchor": {"char_start": 0, "char_end": 4, "exact_text": "כתיב"},
+                    "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+                    "target_maamar_id": "vayeshev-5672-01",
+                    "target_seg_index": 2,
+                    "target_same_maamar": True,
+                }
+            ],
+        )
+        doc["mavo"]["kushyos"] = [
+            {"kushya_id": "k1", "label_he": "קושיא א", "question_he": "מדוע?", "raised_in_seg": 2, "resolved_in_segs": [2]}
+        ]
+        issues = pcrp.audit_shard_deterministic(doc)
+        classes = {iss.defect_class for iss in issues}
+        for expected_cls in (
+            "unvocalized_hebrew_token",
+            "rashei_tevos_implausible_expansion",
+            "typo_offset_mismatch",
+            "inverted_citation_chain",
+            "stale_or_mismatched_source_url",
+            "parallel_duplicates_citation",
+            "expounder_duplicates_link",
+            "self_ref_integrity_issue",
+            "kushya_resolution_mismatch",
+        ):
+            self.assertIn(expected_cls, classes, f"Expected {expected_cls} in {sorted(classes)}")
+        md = pcrp.render_maamar_review_markdown(doc, issues)
+        self.assertIn("⟦C1:וַיֵּשֶׁב יַעֲקֹב:C1⟧", md)
+        self.assertIn("⟦T1:וְהַמְפוֹרָשִׁים:T1⟧", md)
+        self.assertIn("Kushyos (1)", md)
+
+
 if __name__ == "__main__":
     unittest.main()

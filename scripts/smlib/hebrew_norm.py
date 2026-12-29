@@ -1343,32 +1343,46 @@ def is_phonologically_impossible_nikud(pointed: str, next_cons: str = "") -> str
         return "double_initial_shva"
     if _QUIESCENT_YOD_DAGESH_RE.search(core):
         return "dagesh_after_quiescent_yod"
-    if re.match(r"^(?:[ושדמ][\u05b0-\u05c7]*)?ה\u05bc?\u05b7ר\u05b0", core) and not strip_proclitics(
-        cons_core, max_strip=1, min_stem_len=4
-    ).startswith(
-        (
-            "הרבה",
-            "הרבו",
-            "הרגש",
-            "הרגיש",
-            "הראה",
-            "הראי",
-            "הראת",
-            "הראנ",
-            "הרחק",
-            "הרחיק",
-            "הרחב",
-            "הרחיב",
-            "הרכב",
-            "הרכיב",
-            "הרגל",
-            "הרגיל",
-            "הרשע",
-            "הרשיע",
-            "הררי",
-        )
-    ):
-        return "def_article_patach_before_resh"
+    m_har = re.match(r"^(?P<proc>[ושד][\u05b0-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7]*|מ\u05bc?\u05b5)?ה\u05bc?\u05b7ר\u05b0(?P<after>.*)", core)
+    if m_har and not re.match(r"^[בגדכפת][\u05c1\u05c2]*\u05bc", m_har.group("after")):
+        har_cons = cons_core[1:] if m_har.group("proc") else cons_core
+        if not har_cons.startswith(
+            (
+                "הרבה",
+                "הרבו",
+                "הרגש",
+                "הרגיש",
+                "הראה",
+                "הראי",
+                "הראת",
+                "הראנ",
+                "הרחק",
+                "הרחיק",
+                "הרחב",
+                "הרחיב",
+                "הרכב",
+                "הרכיב",
+                "הרגל",
+                "הרגיל",
+                "הרשעה",
+                "הרשעת",
+                "הרשיע",
+                "הררי",
+                "הרצא",
+                "הרפא",
+                "הרפי",
+                "הרגז",
+                "הרגיז",
+                "הרגע",
+                "הרגיע",
+                "הרוח",
+                "הרויח",
+                "הרעב",
+                "הרעש",
+                "הרעד",
+            )
+        ):
+            return "def_article_patach_before_resh"
     return None
 
 

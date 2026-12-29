@@ -8,7 +8,7 @@ Modules:
 - `smlib.citation_graph`    Dedicated local vector+graph SQLite store (`citation_graph.sqlite`) with orthogonal `delta_vec`, online prototypes, and angle clusters.
 - `smlib.hebrew_norm`       Unified Rabbinic/Aramaic normalization, stemming, abbreviations, gematria, excerpt centering.
 - `smlib.hebrew_ref_data`   Canonical static Sefaria/Hebrew reference tables projected from `works_registry`.
-- `smlib.hebrew_text`       Hebrew diacritic / punctuation normalization (base primitive).
+- `smlib.hebrew_text`       Hebrew diacritic / punctuation normalization and raw-to-pointed offset projection.
 - `smlib.works_registry`    Canonical 10-stream / 11-court work metadata registry (`local_db/works_registry.json`).
 - `smlib.work_matcher`      Unified Sefer/work identity, external resolution, 83 Hilchot & 54 Parsha mapping, ref aliasing.
 - `smlib.topic_matcher`     Order-independent topic clustering, synonym expansion, hybrid relatedness & mashal/topic graph.
@@ -20,6 +20,7 @@ Modules:
 - `smlib.io`                Atomic text/JSON writes with Windows `PermissionError` retry and `open_sqlite`.
 - `smlib.logging_utils`     Module loggers, `pipeline_issues.jsonl` recording, skip counters.
 - `smlib.net`               Resilient HTTP client (pooled `httpx` / `urllib`, backoff, jitter, Retry-After, per-host limiter).
+- `smlib.nikud_audit`       Deterministic `source_nikud` consonant-lock, unvocalized-token, phonological & homograph trap auditor.
 - `smlib.obligation_ledger` Two-tier Reference Obligation Ledger, locator resolution & ratchet checks.
 - `smlib.parallel`          Windows-spawn-safe `ProcessPoolExecutor` / `ThreadPoolExecutor` deterministic map & named-task helpers.
 - `smlib.paths`             Canonical repo, data, local_db, SQLite, and registry path constants.
@@ -73,6 +74,7 @@ __all__ = [
     "io",
     "logging_utils",
     "net",
+    "nikud_audit",
     "obligation_ledger",
     "offline_adjudication_cache",
     "parallel",

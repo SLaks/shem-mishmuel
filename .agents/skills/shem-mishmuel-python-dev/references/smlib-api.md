@@ -6,6 +6,8 @@ All modules live under `scripts/smlib/` and stay stdlib-first (plus Pydantic v2 
 Single source of truth for Hebrew diacritic/punctuation sanitization:
 - `DIACRITICS_RE`: Regex matching Hebrew cantillation and nikud marks (`\u0591-\u05BD`, `\u05BF`, `\u05C1-\u05C2`, `\u05C4-\u05C5`, `\u05C7`), explicitly **excluding** *maqaf* (`U+05BE`), *paseq* (`U+05C0`), *sof pasuq* (`U+05C3`), and *nun hafukha* (`U+05C6`). Never use `[\u0591-\u05C7]`.
 - `PUNCT_SEP_RE`, `HEBREW_LETTER_RE`, `LEGACY_NIKUD_RE`, `HTML_TAG_RE`
+- `is_hebrew_combining_mark(ch: str) -> bool` and `build_raw_to_pointed_map(raw: str, pointed: str) -> tuple[int, ...]` (1-to-1 parity with `isHebrewCombiningMark` and `buildRawToPointedMap` in `web/hebrew-text.ts`)
+- `enforce_exact_consonants(raw: str, pointed: str | None) -> str`
 - `strip_diacritics(s: str | None, *, strip_nun_hafukha: bool = False) -> str`
 - `norm_search_consonants(s: str | None) -> str` (turns punctuation/maqaf/paseq/sof-pasuq into spaces, strips diacritics, collapses whitespace)
 - `canonicalize_pointed_hebrew_key(s: str | None) -> str` (Unicode NFC combining-mark normalization + `U+05C7` -> `U+05B8` mapping for pointed-Hebrew bigram/drift comparisons)
@@ -402,3 +404,13 @@ Windows-spawn-safe `ProcessPoolExecutor` / `ThreadPoolExecutor` deterministic co
 - `run_process_map(fn, items, *, cap=8, min_items=4, max_workers=None, initializer=None, initargs=(), chunksize=1, on_result=None) -> list[R]`
 - `run_thread_map(fn, items, *, cap=8, min_items=2, max_workers=None, on_result=None) -> list[R]`
 - `run_named_tasks(tasks, *, cap=6, max_workers=None) -> dict[str, R]`
+
+---
+
+## `smlib.nikud_audit`
+Single source of truth for deterministic `source_nikud` defect auditing shared by `prepare_citation_review_packets.py`, `ingest_user_report.py`, and `validate_data.py`:
+- `NikudAuditDefect`, `HOMOGRAPH_TRAP_PATTERNS`, `SYNTACTIC_NIKUD_TRAP_RE`
+- `is_talmudic_folio_locator(raw_tok: str) -> bool`
+- `load_declarative_homograph_traps(rules_path: Path | None = None) -> tuple[tuple[str, str], ...]`
+- `load_learned_malformed_bad_keys(learning_path: Path | None = None) -> frozenset[str]`
+- `scan_segment_nikud_defects(seg, seg_citations=(), *, learning_path=None, rules_path=None, preloaded_malformed_bad=None) -> list[NikudAuditDefect]`

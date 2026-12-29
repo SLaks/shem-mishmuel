@@ -27,7 +27,7 @@ from smlib.hebrew_norm import (
     norm_client_query,
     norm_search_text,
 )
-from smlib.hebrew_text import strip_diacritics
+from smlib.hebrew_text import build_raw_to_pointed_map, is_hebrew_combining_mark, strip_diacritics
 from smlib.print_parity_apparatus import classify_parallel_three_axes
 from smlib.works_registry import infer_source_provider_from_url
 
@@ -49,6 +49,7 @@ import { normalizeHebrewLookupKey } from "./web/src/lib/masterLookup.ts";
 import { extractHebrewConsonants } from "./web/src/reader/blueprintDomMapper.ts";
 import { getCitationSealStatus } from "./web/src/utils/sealStatus.ts";
 import { stripNikudStr } from "./web/src/utils/format.ts";
+import { buildRawToPointedMap, isHebrewCombiningMark } from "./web/hebrew-text.ts";
 import { intToGematria } from "./web/ui-helpers.ts";
 
 const req = JSON.parse(fs.readFileSync(0, "utf8"));
@@ -78,6 +79,8 @@ const out = {
   providers: req.providerSamples.map((p) => inferSourceProviderFromUrl(p.provider, p.url)),
   chronologyTiers: req.chronologySamples.map((c) => inferChronologyTier(c.category, c.ref)),
   parallelStances: req.parallelSamples.map((p) => resolveParallelStance(p)),
+  combiningMarks: req.combiningMarkSamples.map((c) => isHebrewCombiningMark(c)),
+  rawToPointedMaps: req.rawToPointedSamples.map((p) => buildRawToPointedMap(p.raw, p.pointed)),
 };
 process.stdout.write(JSON.stringify(out));
 """
@@ -341,6 +344,39 @@ class TestTypeScriptPythonGoldenParity(unittest.TestCase):
             },
         ]
 
+        combining_mark_samples = [
+            "",
+            "א",
+            "־",  # U+05BE maqaf (not combining)
+            "׀",  # U+05C0 paseq (not combining)
+            "׃",  # U+05C3 sof pasuq (not combining)
+            "׆",  # U+05C6 nun hafukha (not combining)
+            "֑",
+            "ְ",
+            "ָ",
+            "ּ",
+            "ֿ",
+            "ׁ",
+            "ׂ",
+            "ׄ",
+            "ׅ",
+            "ׇ",
+        ]
+        raw_to_pointed_samples = [
+            {
+                "raw": "וישב יעקב בארץ־מגורי אביו",
+                "pointed": "וַיֵּשֶׁב יַעֲקֹב בְּאֶרֶץ־מְגוּרֵי אָבִיו",
+            },
+            {
+                "raw": 'כתיב בסה"ק שפירש"י (יח:) המפורשים',
+                "pointed": 'כְּתִיב בְּסֵהַ"ק שֶׁפֵּירְשִׁ"י (יח:) הַמְפוֹרָשִׁים',
+            },
+            {
+                "raw": "בראשית",
+                "pointed": "בראשית",
+            },
+        ]
+
         node_exe = _resolve_node_binary()
         proc = subprocess.run(
             [node_exe, "--input-type=module", "-e", NODE_DRIVER],
@@ -360,6 +396,8 @@ class TestTypeScriptPythonGoldenParity(unittest.TestCase):
                     "providerSamples": provider_samples,
                     "chronologySamples": chronology_samples,
                     "parallelSamples": parallel_samples,
+                    "combiningMarkSamples": combining_mark_samples,
+                    "rawToPointedSamples": raw_to_pointed_samples,
                 },
                 ensure_ascii=False,
             ),
@@ -422,6 +460,14 @@ class TestTypeScriptPythonGoldenParity(unittest.TestCase):
         )
         expected_bridges = [f"{a}|{b}" for a in section_ids for b in section_ids if is_calendar_bridge_pair(a, b)]
         self.assertEqual(ts_out["bridgePairs"], expected_bridges)
+        self.assertEqual(
+            ts_out["combiningMarks"],
+            [is_hebrew_combining_mark(ch) for ch in combining_mark_samples],
+        )
+        self.assertEqual(
+            ts_out["rawToPointedMaps"],
+            [list(build_raw_to_pointed_map(p["raw"], p["pointed"])) for p in raw_to_pointed_samples],
+        )
 
 
 if __name__ == "__main__":

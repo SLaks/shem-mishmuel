@@ -13,6 +13,7 @@ Activate this workflow:
 - Immediately after importing and merging a new *Parsha* / *Moed* range (`--run-dir`).
 - Before designing or expanding Layer 4 morphological rules in [repair_nikud_and_homographs.py](../../../scripts/repair_nikud_and_homographs.py).
 - Periodically across existing sections (`vayeshev`, `chanukah`, `miketz`, etc.) to uncover remaining homograph, binyan, suffix, or Aramaic vocalization traps.
+- Note: Full-apparatus scholarly audits via [shem-mishmuel-citation-review](../shem-mishmuel-citation-review/SKILL.md) and [prepare_citation_review_packets.py](../../../scripts/prepare_citation_review_packets.py) now also project all span markers onto consonant-locked `source_nikud` and run [nikud_audit.py](../../../scripts/smlib/nikud_audit.py) (`scan_segment_nikud_defects`) deterministically; use `shem-mishmuel-nikud-review` when running dedicated fast Flash sweeps focused strictly on `source_nikud`.
 
 ---
 

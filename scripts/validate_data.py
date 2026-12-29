@@ -40,6 +40,10 @@ from smlib.citation_scorer import check_status_lattice
 from smlib.editorial_sync import verify_segment_editorial_parity
 from smlib.hebrew_norm import STOPWORDS_HE
 from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics
+from smlib.nikud_audit import (
+    HOMOGRAPH_TRAP_PATTERNS as _SSOT_HOMOGRAPH_TRAP_PATTERNS,
+    load_declarative_homograph_traps,
+)
 from smlib.adaptive_learning import is_plausible_rt_expansion
 from smlib.adaptive_patterns import load_effective_pattern_tuple_from_disk
 from smlib.io import ensure_utf8_stdio, fast_loads
@@ -74,41 +78,12 @@ def has_leading_intro_quote(text: str) -> bool:
 
 
 CORRUPT_RT_PREFIXES: tuple[str, ...] = load_effective_pattern_tuple_from_disk("corrupt_rt_prefixes")
-HOMOGRAPH_TRAP_PATTERNS = [
-    ("שֶׁלָּוָה", "Wrong homograph שֶׁלָּוָה ('who borrowed') instead of שַׁלְוָה"),
-    ("בְּשֶׁלָּוָה", "Wrong homograph בְּשֶׁלָּוָה instead of בְּשַׁלְוָה"),
-    ("הַוֶּרֶד", "Wrong homograph הַוֶּרֶד ('the rose') instead of הוּרַד"),
-    ("מָה עוֹל מָצְאוּ", "Wrong homograph מָה עוֹל מָצְאוּ instead of מֶה עָוֶל מָצְאוּ"),
-]
+HOMOGRAPH_TRAP_PATTERNS = list(_SSOT_HOMOGRAPH_TRAP_PATTERNS)
 
 
 def _load_declarative_homograph_traps(rules_path: Path | None = None) -> tuple[tuple[str, str], ...]:
-    """Merge hardcoded baseline traps with declarative `homograph_traps` / `forbidden_pointed` entries."""
-    traps: list[tuple[str, str]] = list(HOMOGRAPH_TRAP_PATTERNS)
-    seen = {pat for pat, _ in traps}
-    eff_path = ROOT / "local_db" / "rabbinic_nikud_rules.json" if rules_path is None else rules_path
-    if not eff_path.exists():
-        return tuple(traps)
-    doc = fast_loads(eff_path.read_bytes())
-    if not isinstance(doc, dict):
-        return tuple(traps)
-    for item in doc.get("homograph_traps") or []:
-        if isinstance(item, dict):
-            pat = str(item.get("pattern") or item.get("pointed") or "").strip()
-            msg = str(item.get("message") or f"Wrong homograph {pat}").strip()
-            if pat and pat not in seen:
-                seen.add(pat)
-                traps.append((pat, msg))
-    for rule in doc.get("rules") or []:
-        if not isinstance(rule, dict):
-            continue
-        rid = str(rule.get("rule_id") or "nikud_rule")
-        for fp in rule.get("forbidden_pointed") or []:
-            pat = str(fp).strip()
-            if pat and pat not in seen:
-                seen.add(pat)
-                traps.append((pat, f"Forbidden pointed form ({rid}): {pat}"))
-    return tuple(traps)
+    """Delegate declarative homograph trap loading to `smlib.nikud_audit`."""
+    return load_declarative_homograph_traps(rules_path)
 
 
 SUPPORTED_SCHEMA_KEYWORDS = frozenset(

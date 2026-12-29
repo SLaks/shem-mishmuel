@@ -1,18 +1,23 @@
 #!/usr/bin/env python3
-"""Stratified Citation, Highlighted-Span & Parallel Review Packet Builder.
+"""Stratified Nikud, Citation, Highlighted-Span, Link & Parallel Review Packet Builder.
 
 Prepares compact, pre-rendered, byte-capped Markdown packets (`<= 42,000` bytes
 per file so `read_file` never paginates) for frontier-model scholarly review of
 imported *Shem MiShmuel* shards.
 
 Every packet pre-renders:
-  - Editorial punctuation (`punct_edits`) and paragraph splits (`¶`) inline
-    with exact citation (`⟦C1: ...⟧`) and self-ref (`⟦S1: ...⟧`) boundaries so
-    reviewers never have to compute Unicode character offsets mentally.
+  - Vocalized segment text (`source_nikud`) with consonant-locked projection of
+    editorial punctuation (`punct_edits`), paragraph splits (`¶`), exact citation
+    (`⟦C1: ...⟧`), self-ref (`⟦S1: ...⟧`), and print-typo (`⟦T1: ...⟧`) boundaries
+    so reviewers inspect nikud and apparatus spans directly without computing
+    Unicode character offsets mentally.
   - Precomputed inside-excerpt highlight spans (`«...»` for `quote_spans` and
     `⟪...⟫` for `diyuk_span`) plus verbatim extracted substrings.
-  - Full parallel cards/pills (`iyun` / `ayen_od`), expounders, citation chains,
-    term glosses, and zero-LLM deterministic pre-check alerts.
+  - Full apparatus metadata (`rashei_tevos`, `typos`, `step_he`, `glosses_he`,
+    `biur_notes`, `mavo.kushyos` <-> `resolves_kushya_ids`, `correspondences`,
+    `composite_threads`, `collective_witnesses`, `quoted_in_witnesses`,
+    `expounding_sources`, `cited_via`, `chain_children`, `self_refs`, `parallels`,
+    and provider/URL provenance) plus zero-LLM deterministic pre-check alerts.
 
 Usage:
   uv run python scripts/prepare_citation_review_packets.py --audit-all
@@ -24,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from collections.abc import Mapping, Sequence
 import json
 from pathlib import Path
 import random
@@ -36,14 +42,24 @@ ROOT = SCRIPTS_DIR.parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+from smlib.adaptive_learning import is_plausible_rt_expansion
 from smlib.blind import gate
+from smlib.chronology import TIER_EARLY_ACHARONIM, TIER_LATE_ACHARONIM, classify_witness_chronology
 from smlib.citation_graph import is_clean_angle_label_he
-from smlib.citation_matcher import is_quote_only_parallel
-from smlib.chronology import TIER_LATE_ACHARONIM, classify_witness_chronology
+from smlib.citation_matcher import is_quote_only_parallel, trim_trailing_dangling_anchor_tail
+from smlib.disciple_witnesses import is_registered_disciple_witness_for_window
 from smlib.editorial_sync import verify_segment_editorial_parity
-from smlib.hebrew_norm import matches_with_proclitics
-from smlib.hebrew_text import RAW_CHUNK_MARKER_RE, strip_diacritics, trim_word_boundary
+from smlib.hebrew_norm import is_valid_proclitic_prefix, matches_with_proclitics
+from smlib.hebrew_text import (
+    RAW_CHUNK_MARKER_RE,
+    build_raw_to_pointed_map,
+    enforce_exact_consonants,
+    strip_diacritics,
+    trim_word_boundary,
+)
 from smlib.io import atomic_write_json, atomic_write_text, read_json
+from smlib.nikud_audit import load_learned_malformed_bad_keys, scan_segment_nikud_defects
+from smlib.quote_worthiness import has_local_explicit_cue
 from smlib.schemas import (
     AuditGateSummary,
     ReviewDeterministicIssue,
@@ -52,7 +68,7 @@ from smlib.schemas import (
     ReviewShardSummary,
     resolve_run_scope,
 )
-from smlib.quote_worthiness import has_local_explicit_cue
+from smlib.works_registry import infer_source_provider_from_url
 from smlib.year_refs import has_hebrew_year, is_year_indexed_ref
 
 DEFAULT_SHARDS_DIR = ROOT / "data" / "maamarim"
@@ -71,6 +87,8 @@ _CHAPTER_INDEX_TAIL_RE = re.compile(
     r"(?:^|[\s,])(?:\d+(?::\d+)?|[א-ת]{1,3}[\"\u05F4\u05F3'][א-ת]?(?::[א-ת]{1,3}[\"\u05F4\u05F3'][א-ת]?)?|[א-ת]{1,3}:[א-ת]{1,3})$"
 )
 _NEGATION_BASE_STEMS = frozenset({"לא", "אין"})
+_LITURGY_REF_PREFIXES = ("Siddur ", "Machzor ", "Pesach Haggadah")
+_ABBR_QUOTE_CHARS = ('"', "״", "'", "׳")
 
 
 def _is_he_letter(ch: str) -> bool:
@@ -126,7 +144,24 @@ def _is_bad_year_work_display(sefaria_ref: str, display_ref_he: str) -> bool:
     return False
 
 
-def audit_shard_deterministic(doc: dict[str, Any]) -> list[ReviewDeterministicIssue]:
+def _check_provider_and_url_mismatch(
+    source_provider: str,
+    source_url: str,
+    sefaria_url: str,
+) -> str | None:
+    if source_url and sefaria_url and "sefaria.org/" in source_url and "sefaria.org/" in sefaria_url:
+        w1 = source_url.split("sefaria.org/")[-1].split("_")[0].split(".")[0]
+        w2 = sefaria_url.split("sefaria.org/")[-1].split("_")[0].split(".")[0]
+        if w1 != w2:
+            return f"Stale Sefaria source_url work mismatch ({w1!r} != {w2!r})"
+    if source_url and source_provider and source_provider != "unavailable":
+        inferred = infer_source_provider_from_url(None, source_url)
+        if inferred not in ("", "unavailable", "external") and inferred != source_provider:
+            return f"source_provider={source_provider!r} disagrees with URL provider {inferred!r} ({source_url})"
+    return None
+
+
+def audit_shard_deterministic(doc: Mapping[str, Any]) -> list[ReviewDeterministicIssue]:
     """Run all zero-LLM deterministic pre-checks on one maamar shard."""
     mid = str(doc.get("maamar_id") or "unknown")
     issues: list[ReviewDeterministicIssue] = []
@@ -149,30 +184,80 @@ def audit_shard_deterministic(doc: dict[str, Any]) -> list[ReviewDeterministicIs
             )
         )
 
-    cits = list(doc.get("citations") or [])
-    srefs = list(doc.get("self_refs") or [])
-    pars = list(doc.get("parallels") or [])
-    segs = list(doc.get("segments") or [])
+    cits: list[Mapping[str, Any]] = list(doc.get("citations") or [])
+    srefs: list[Mapping[str, Any]] = list(doc.get("self_refs") or [])
+    pars: list[Mapping[str, Any]] = list(doc.get("parallels") or [])
+    segs: list[Mapping[str, Any]] = list(doc.get("segments") or [])
 
-    segs_by_idx: dict[int, dict[str, Any]] = {int(s.get("seg_index") or 0): s for s in segs}
-    cits_by_seg: dict[int, list[dict[str, Any]]] = {}
-    srefs_by_seg: dict[int, list[dict[str, Any]]] = {}
+    segs_by_idx: dict[int, Mapping[str, Any]] = {int(s.get("seg_index") or 0): s for s in segs}
+    cits_by_seg: dict[int, list[Mapping[str, Any]]] = {}
+    srefs_by_seg: dict[int, list[Mapping[str, Any]]] = {}
     resolved_works: set[str] = set()
     unavailable_works: set[str] = set()
 
+    all_cit_refs: dict[str, str] = {}
+    for c_pre in cits:
+        sr_pre = str(c_pre.get("sefaria_ref") or "").strip()
+        if sr_pre and not sr_pre.startswith("External:"):
+            all_cit_refs.setdefault(sr_pre, str(c_pre.get("citation_id") or ""))
+
+    all_par_refs: dict[str, str] = {}
+    for p_pre in pars:
+        pr_pre = str(p_pre.get("sefaria_ref") or "").strip()
+        if pr_pre and not pr_pre.startswith("External:"):
+            all_par_refs.setdefault(pr_pre, str(p_pre.get("parallel_id") or ""))
+
+    self_ref_targets: set[tuple[str, int]] = set()
+    self_ref_unit_refs: set[str] = set()
     for sr in srefs:
         si = int(sr.get("seg_index") or 0)
+        srid = str(sr.get("self_ref_id") or "")
         srefs_by_seg.setdefault(si, []).append(sr)
-        tsref = str(sr.get("target_unit_ref") or sr.get("target_sefaria_ref") or sr.get("target_ref") or "")
+        tsref = str(sr.get("target_unit_ref") or sr.get("target_sefaria_ref") or sr.get("target_ref") or "").strip()
         tdisp = str(sr.get("display_ref_he") or sr.get("target_display_he") or "")
+        tmid = str(sr.get("target_maamar_id") or "").strip()
+        tsi = sr.get("target_seg_index")
+        if tmid and isinstance(tsi, int):
+            self_ref_targets.add((tmid, tsi))
+        if tsref:
+            self_ref_unit_refs.add(tsref)
         if tsref and _is_bad_year_work_display(tsref, tdisp):
             add(
                 si,
-                str(sr.get("self_ref_id") or ""),
+                srid,
                 "P0",
                 "chapter_index_year_work_ref",
                 f"Self-ref uses chapter index instead of Hebrew year: {tdisp!r} ({tsref})",
             )
+        seg_sr = segs_by_idx.get(si, {})
+        raw_sr = str(seg_sr.get("source_raw") or "")
+        sr_anc = sr.get("source_anchor") or {}
+        if raw_sr and ("char_start" in sr_anc or "char_start" in sr):
+            raw_scs = sr_anc.get("char_start") if "char_start" in sr_anc else sr.get("char_start")
+            raw_sce = sr_anc.get("char_end") if "char_end" in sr_anc else sr.get("char_end")
+            scs = int(raw_scs or 0)
+            sce = int(raw_sce or 0)
+            if _is_mid_word_slice(raw_sr, scs, sce):
+                right_mid = sce < len(raw_sr) and _is_he_letter(raw_sr[sce - 1]) and _is_he_letter(raw_sr[sce])
+                w_start = scs
+                while w_start > 0 and _is_he_letter(raw_sr[w_start - 1]):
+                    w_start -= 1
+                lead_proc = raw_sr[w_start:scs]
+                if not right_mid and lead_proc and is_valid_proclitic_prefix(lead_proc):
+                    add(
+                        si,
+                        srid,
+                        "P1",
+                        "self_ref_proclitic_slice",
+                        f"Self-ref drops leading proclitic {lead_proc!r} at [{scs}:{sce}]",
+                    )
+                else:
+                    add(si, srid, "P0", "mid_word_anchor_slice", f"Self-ref slices mid-word [{scs}:{sce}]")
+        if (bool(sr.get("target_same_maamar")) or tmid == mid) and isinstance(tsi, int):
+            if tsi == si:
+                add(si, srid, "P1", "self_ref_integrity_issue", f"Self-ref points back to its own segment {si}")
+            elif tsi > 0 and segs_by_idx and tsi not in segs_by_idx:
+                add(si, srid, "P1", "self_ref_integrity_issue", f"Self-ref targets missing segment {tsi} in {mid}")
 
     for c in cits:
         si = int(c.get("seg_index") or 0)
@@ -184,7 +269,7 @@ def audit_shard_deterministic(doc: dict[str, Any]) -> list[ReviewDeterministicIs
         cs = int(sa.get("char_start") or 0)
         ce = int(sa.get("char_end") or 0)
         exact = str(sa.get("exact_text") or "")
-        sref = str(c.get("sefaria_ref") or "")
+        sref = str(c.get("sefaria_ref") or "").strip()
         disp = str(c.get("display_ref_he") or "")
         cat = str(c.get("category") or "")
         cmode = str(c.get("citation_mode") or "")
@@ -231,9 +316,59 @@ def audit_shard_deterministic(doc: dict[str, Any]) -> list[ReviewDeterministicIs
                 f"Year-indexed work rendered without Hebrew year: {disp!r} ({sref})",
             )
 
-        _tier, era_yr = classify_witness_chronology(sref, cat)
+        c_tier, era_yr = classify_witness_chronology(sref, cat)
         if (era_yr is not None and era_yr > 1926) or "POST_1926_ANACHRONISM" in flags:
             add(si, cid, "P0", "post_1926_anachronism", f"Post-1926 source: {sref} (era_year={era_yr})")
+
+        if (
+            c_tier >= TIER_EARLY_ACHARONIM
+            and avail
+            and raw
+            and not has_local_explicit_cue(c, raw)
+            and not is_registered_disciple_witness_for_window(
+                sref,
+                raw[max(0, cs - 55) : min(len(raw), ce + 25)],
+            )
+        ):
+            add(
+                si,
+                cid,
+                "P1",
+                "unattributed_tier5plus",
+                f"Unattributed Tier {c_tier} Acharon citation without explicit cue: {disp} ({sref})",
+            )
+
+        if "SUPERCOMMENTARY_OVER_BASE" in flags or ("Lekach Tov" in sref and raw and not has_local_explicit_cue(c, raw)):
+            add(
+                si,
+                cid,
+                "P1",
+                "supercommentary_or_secondary_shadow",
+                f"Supercommentary or late anthology shadowing primary source: {disp} ({sref})",
+            )
+
+        url_err = _check_provider_and_url_mismatch(
+            str(c.get("source_provider") or ""),
+            str(c.get("source_url") or ""),
+            str(c.get("sefaria_url") or ""),
+        )
+        if url_err:
+            add(si, cid, "P1", "stale_or_mismatched_source_url", url_err)
+
+        if (
+            cmode in ("direct_quote", "paraphrase")
+            and ex
+            and raw
+            and 0 <= cs < ce <= len(raw)
+            and trim_trailing_dangling_anchor_tail(raw, cs, ce, ex, citation_mode=cmode) < ce
+        ):
+            add(
+                si,
+                cid,
+                "P1",
+                "right_edge_swallowed_dangling_anchor",
+                f"Right edge swallows non-witness trailing token(s): {exact!r}",
+            )
 
         if vstatus == "verified_girsa_variant" and cmode in ("paraphrase", "implicit_allusion"):
             add(
@@ -249,9 +384,19 @@ def audit_shard_deterministic(doc: dict[str, Any]) -> list[ReviewDeterministicIs
             add(si, cid, "P0", "garbled_angle_label", f"Garbled angle_label_he: {albl!r}")
 
         for via in c.get("cited_via") or []:
-            v_sref = str(via.get("sefaria_ref") or "")
+            v_sref = str(via.get("sefaria_ref") or "").strip()
             v_cid = str(via.get("citation_id") or "")
             v_tier, _ = classify_witness_chronology(v_sref, "")
+            if v_sref.startswith(_LITURGY_REF_PREFIXES):
+                add(si, cid, "P1", "liturgy_cited_via", f"Liturgy ref in cited_via: {v_sref}")
+            if v_sref and sref and 0 < v_tier < c_tier:
+                add(
+                    si,
+                    cid,
+                    "P1",
+                    "inverted_citation_chain",
+                    f"Chronologically inverted cited_via: {sref} (T{c_tier}) cited_via earlier {v_sref} (T{v_tier})",
+                )
             if v_tier >= TIER_LATE_ACHARONIM:
                 parent_cit = next((pc for pc in cits if str(pc.get("citation_id") or "") == v_cid), None)
                 seg_raw_v = str((segs_by_idx.get(si) or {}).get("source_raw") or "")
@@ -271,6 +416,25 @@ def audit_shard_deterministic(doc: dict[str, Any]) -> list[ReviewDeterministicIs
                         "tier5plus_cited_via",
                         f"Unattributed or non-contained Late Acharon in cited_via: {v_sref} (tier={v_tier})",
                     )
+
+        seen_exp_refs: set[str] = set()
+        for ex_s in c.get("expounding_sources") or []:
+            es_ref = str(ex_s.get("sefaria_ref") or "").strip()
+            if not es_ref or es_ref.startswith("External:"):
+                continue
+            if es_ref == sref:
+                add(si, cid, "P1", "expounder_duplicates_link", f"Expounder duplicates its own citation ref: {es_ref}")
+            elif es_ref in seen_exp_refs:
+                add(si, cid, "P1", "expounder_duplicates_link", f"Duplicate expounder ref on {cid}: {es_ref}")
+            elif es_ref in all_par_refs:
+                add(
+                    si,
+                    cid,
+                    "P1",
+                    "expounder_duplicates_link",
+                    f"Expounder {es_ref} duplicates parallel {all_par_refs[es_ref]}",
+                )
+            seen_exp_refs.add(es_ref)
 
         if avail and ex and cmode in ("direct_quote", "composite_quote", "paraphrase"):
             wc = _non_paren_he_word_count(ex)
@@ -364,6 +528,11 @@ def audit_shard_deterministic(doc: dict[str, Any]) -> list[ReviewDeterministicIs
     for si, sc in sorted(cits_by_seg.items()):
         seen_srefs: dict[str, str] = {}
         seen_concepts: set[tuple[str, str]] = set()
+        seg_cit_ref_map = {
+            str(c_seg.get("sefaria_ref") or "").strip(): str(c_seg.get("citation_id") or "")
+            for c_seg in sc
+            if str(c_seg.get("sefaria_ref") or "").strip()
+        }
         for idx_a, ca in enumerate(sc):
             cid_a = str(ca.get("citation_id") or "")
             sref_a = str(ca.get("sefaria_ref") or "").strip()
@@ -382,6 +551,17 @@ def audit_shard_deterministic(doc: dict[str, Any]) -> list[ReviewDeterministicIs
                     )
                 else:
                     seen_srefs[sref_a] = cid_a
+
+            for ex_s in ca.get("expounding_sources") or []:
+                es_ref = str(ex_s.get("sefaria_ref") or "").strip()
+                if es_ref and es_ref != sref_a and es_ref in seg_cit_ref_map:
+                    add(
+                        si,
+                        cid_a,
+                        "P1",
+                        "expounder_duplicates_link",
+                        f"Expounder {es_ref} on {cid_a} duplicates same-segment citation {seg_cit_ref_map[es_ref]}",
+                    )
 
             if ca.get("citation_mode") == "implicit_allusion":
                 ck = (sref_a, exact_a)
@@ -407,14 +587,73 @@ def audit_shard_deterministic(doc: dict[str, Any]) -> list[ReviewDeterministicIs
                         f"Crossing anchor spans [{acs}:{ace}] x [{bcs}:{bce}] in seg {si}",
                     )
 
+    malformed_bad = load_learned_malformed_bad_keys()
+    mavo_kushyos = list((doc.get("mavo") or {}).get("kushyos") or [])
+    kushya_expected: dict[str, set[int]] = {
+        str(k.get("kushya_id") or ""): {int(x) for x in (k.get("resolved_in_segs") or [])}
+        for k in mavo_kushyos
+        if k.get("kushya_id")
+    }
+    kushya_actual: dict[str, set[int]] = {kid: set() for kid in kushya_expected}
+
     for seg in segs:
         si = int(seg.get("seg_index") or 0)
+        raw_seg = str(seg.get("source_raw") or "")
         sc = cits_by_seg.get(si, [])
         sr = srefs_by_seg.get(si, [])
-        for p_msg in verify_segment_editorial_parity(seg, sc, sr):
+        for p_msg in verify_segment_editorial_parity(dict(seg), [dict(x) for x in sc], [dict(x) for x in sr]):
             add(si, f"seg-{si}", "P0", "editorial_parity_issue", p_msg)
 
+        for nk_def in scan_segment_nikud_defects(seg, sc, preloaded_malformed_bad=malformed_bad):
+            add(
+                si,
+                f"seg-{si}:tok{nk_def.token_index}",
+                nk_def.severity,
+                nk_def.defect_class,
+                nk_def.detail,
+            )
+
+        for kid in seg.get("resolves_kushya_ids") or []:
+            kid_s = str(kid or "")
+            if kushya_expected and kid_s not in kushya_expected:
+                add(si, f"seg-{si}", "P1", "kushya_resolution_mismatch", f"Unknown resolves_kushya_id {kid_s!r}")
+            elif kid_s in kushya_actual:
+                kushya_actual[kid_s].add(si)
+
         rts = list(seg.get("rashei_tevos") or [])
+        for rt_i, rt in enumerate(rts):
+            rs, re_end = int(rt.get("char_start") or 0), int(rt.get("char_end") or 0)
+            abbr = str(rt.get("abbr") or "")
+            exp_he = str(rt.get("expanded_he") or "")
+            if raw_seg and (rs < 0 or re_end > len(raw_seg) or raw_seg[rs:re_end] != abbr):
+                add(
+                    si,
+                    f"rt-{si}-{rt_i}",
+                    "P0",
+                    "rashei_tevos_offset_mismatch",
+                    f"rashei_tevos slice {raw_seg[max(0, rs) : max(0, re_end)]!r} != abbr {abbr!r} [{rs}:{re_end}]",
+                )
+            elif any(q in abbr for q in _ABBR_QUOTE_CHARS) and not is_plausible_rt_expansion(abbr, exp_he):
+                add(
+                    si,
+                    f"rt-{si}-{rt_i}",
+                    "P1",
+                    "rashei_tevos_implausible_expansion",
+                    f"Implausible rashei_tevos expansion: {abbr!r} -> {exp_he!r}",
+                )
+
+        for tp_i, tp in enumerate(seg.get("typos") or []):
+            ts, te = int(tp.get("char_start") or 0), int(tp.get("char_end") or 0)
+            orig = str(tp.get("original_he") or "")
+            if raw_seg and (ts < 0 or te > len(raw_seg) or raw_seg[ts:te] != orig):
+                add(
+                    si,
+                    f"typo-{si}-{tp_i}",
+                    "P0",
+                    "typo_offset_mismatch",
+                    f"Typo slice {raw_seg[max(0, ts) : max(0, te)]!r} != original_he {orig!r} [{ts}:{te}]",
+                )
+
         for gl in seg.get("glosses_he") or []:
             gs, ge = int(gl.get("char_start") or 0), int(gl.get("char_end") or 0)
             phrase = str(gl.get("phrase_he") or "")
@@ -430,11 +669,24 @@ def audit_shard_deterministic(doc: dict[str, Any]) -> list[ReviewDeterministicIs
                     )
                     break
 
+    for kid, exp_segs in sorted(kushya_expected.items()):
+        act_segs = kushya_actual.get(kid, set())
+        if exp_segs != act_segs:
+            add(
+                0,
+                kid,
+                "P1",
+                "kushya_resolution_mismatch",
+                f"mavo.kushyos[{kid}].resolved_in_segs={sorted(exp_segs)} != segment resolves_kushya_ids={sorted(act_segs)}",
+            )
+
+    seen_parallel_keys: dict[tuple[str, str], str] = {}
     for p in pars:
         pid = str(p.get("parallel_id") or "")
         psi = int(p.get("seg_index") or 0)
         pdisp = str(p.get("display_ref_he") or "")
-        psref = str(p.get("sefaria_ref") or "")
+        psref = str(p.get("sefaria_ref") or "").strip()
+        p_tmid = str(p.get("target_maamar_id") or "").strip()
         p_ex = str(p.get("target_excerpt_he") or "")
         p_fn = str(p.get("footnote_he") or "")
 
@@ -458,6 +710,56 @@ def audit_shard_deterministic(doc: dict[str, Any]) -> list[ReviewDeterministicIs
                 f"Parallel footnote cites Sefat Emet/Shem MiShmuel numerically: {trim_word_boundary(p_fn, 80)!r}",
             )
 
+        p_url_err = _check_provider_and_url_mismatch(
+            str(p.get("source_provider") or ""),
+            str(p.get("source_url") or ""),
+            str(p.get("sefaria_url") or ""),
+        )
+        if p_url_err:
+            add(psi, pid, "P1", "stale_or_mismatched_source_url", p_url_err)
+
+        if psref and not psref.startswith("External:"):
+            pkey = (psref, p_tmid)
+            if pkey in seen_parallel_keys:
+                add(
+                    psi,
+                    pid,
+                    "P1",
+                    "duplicate_parallel_ref",
+                    f"Duplicate parallel ref {psref!r} (also {seen_parallel_keys[pkey]})",
+                )
+            else:
+                seen_parallel_keys[pkey] = pid
+
+            if psref in all_cit_refs:
+                add(
+                    psi,
+                    pid,
+                    "P1",
+                    "parallel_duplicates_citation",
+                    f"Parallel {psref!r} duplicates citation {all_cit_refs[psref]}",
+                )
+
+        if not p.get("self_ref_id"):
+            if psref and psref in self_ref_unit_refs:
+                add(
+                    psi,
+                    pid,
+                    "P1",
+                    "parallel_duplicates_self_ref",
+                    f"Unlinked intra-corpus parallel {psref!r} duplicates an existing self_ref",
+                )
+            elif p_tmid and any(tm == p_tmid for tm, _ts in self_ref_targets):
+                tw = p.get("target_work") or {}
+                if str(tw.get("intellectual_stream") or p.get("stream") or "") == "intra_shem_mishmuel":
+                    add(
+                        psi,
+                        pid,
+                        "P1",
+                        "parallel_duplicates_self_ref",
+                        f"Unlinked intra_shem_mishmuel parallel to {p_tmid!r} duplicates a self_ref target",
+                    )
+
         seg_cited_excerpts = [
             str(c.get("canonical_excerpt_he") or "") for c in cits_by_seg.get(psi, []) if c.get("canonical_excerpt_he")
         ]
@@ -469,8 +771,8 @@ def audit_shard_deterministic(doc: dict[str, Any]) -> list[ReviewDeterministicIs
 
 def render_excerpt_with_spans(
     excerpt: str,
-    quote_spans: list[list[int]] | list[tuple[int, int]] | None,
-    diyuk_span: list[int] | tuple[int, int] | None,
+    quote_spans: Sequence[Sequence[int]] | None,
+    diyuk_span: Sequence[int] | None,
 ) -> str:
     """Insert `«...»` (`quote_spans`) and `⟪...⟫` (`diyuk_span`) in a single sorted sweep."""
     if not excerpt:
@@ -507,19 +809,25 @@ def render_excerpt_with_spans(
 
 def render_source_with_markers(
     raw: str,
-    punct_edits: list[dict[str, Any]],
-    sub_segments: list[dict[str, Any]],
-    seg_cits: list[tuple[str, dict[str, Any]]],
-    seg_srefs: list[tuple[str, dict[str, Any]]],
+    punct_edits: Sequence[Mapping[str, Any]],
+    sub_segments: Sequence[Mapping[str, Any]],
+    seg_cits: Sequence[tuple[str, Mapping[str, Any]]],
+    seg_srefs: Sequence[tuple[str, Mapping[str, Any]]],
+    *,
+    pointed: str | None = None,
+    seg_typos: Sequence[tuple[str, Mapping[str, Any]]] = (),
 ) -> str:
-    """Render `source_raw` with editorial punctuation, `¶` splits, and `⟦C1:...⟧`/`⟦S1:...⟧` markers.
+    """Render vocalized `source_nikud` (or `source_raw`) with `punct_edits`, `¶` splits, and `⟦C1:...⟧`/`⟦S1:...⟧`/`⟦T1:...⟧` markers.
 
-    Sweeps original `source_raw` character positions exactly once so overlapping,
-    nested, and multi-anchor spans never drift or corrupt offsets.
+    Sweeps original `source_raw` character positions (`0..len(raw)`) once and projects every
+    slice through `build_raw_to_pointed_map` so combining nikud marks stay tightly attached
+    to their base consonants and nested/overlapping spans never drift.
     """
     if not raw:
         return ""
     n = len(raw)
+    aligned_pointed = enforce_exact_consonants(raw, pointed) if pointed else raw
+    idx_map = build_raw_to_pointed_map(raw, aligned_pointed)
 
     # Map replacement edits starting at raw_pos (only replace_len >= 0 inside bounds).
     replaces: dict[int, tuple[int, str]] = {}
@@ -559,11 +867,20 @@ def render_source_with_markers(
 
     for label, sr in seg_srefs:
         sr_anc = sr.get("source_anchor") or {}
-        scs = int(sr_anc.get("char_start") or sr.get("char_start") or 0)
-        sce = int(sr_anc.get("char_end") or sr.get("char_end") or 0)
+        raw_scs = sr_anc.get("char_start") if "char_start" in sr_anc else sr.get("char_start")
+        raw_sce = sr_anc.get("char_end") if "char_end" in sr_anc else sr.get("char_end")
+        scs = int(raw_scs or 0)
+        sce = int(raw_sce or 0)
         if 0 <= scs < sce <= n:
             point_events.append((scs, 4, -sce, f"⟦{label}:"))
             point_events.append((sce, 0, -scs, f":{label}⟧"))
+
+    for label, tp in seg_typos:
+        tcs = int(tp.get("char_start") or 0)
+        tce = int(tp.get("char_end") or 0)
+        if 0 <= tcs < tce <= n:
+            point_events.append((tcs, 5, -tce, f"⟦{label}:"))
+            point_events.append((tce, 0, -tcs, f":{label}⟧"))
 
     point_events.sort(key=lambda item: (item[0], item[1], item[2]))
     events_by_pos: dict[int, list[str]] = {}
@@ -586,37 +903,92 @@ def render_source_with_markers(
                     parts.extend(events_by_pos[j])
             i += rlen
         else:
-            parts.append(raw[i])
+            parts.append(aligned_pointed[idx_map[i] : idx_map[i + 1]])
             i += 1
     return "".join(parts)
 
 
-def _surrounding_context(raw: str, cs: int, ce: int, pad: int = 24) -> str:
+def _surrounding_context(
+    raw: str,
+    cs: int,
+    ce: int,
+    pad: int = 24,
+    *,
+    pointed: str | None = None,
+) -> str:
     if not raw or cs < 0 or ce > len(raw) or cs >= ce:
         return raw[max(0, cs) : max(0, ce)]
+    aligned_pointed = enforce_exact_consonants(raw, pointed) if pointed else raw
+    idx_map = build_raw_to_pointed_map(raw, aligned_pointed)
     left = max(0, cs - pad)
     right = min(len(raw), ce + pad)
-    prefix = ("..." if left > 0 else "") + raw[left:cs]
-    suffix = raw[ce:right] + ("..." if right < len(raw) else "")
-    return f"{prefix}[{raw[cs:ce]}]{suffix}"
+    p_left, p_cs, p_ce, p_right = idx_map[left], idx_map[cs], idx_map[ce], idx_map[right]
+    prefix = ("..." if left > 0 else "") + aligned_pointed[p_left:p_cs]
+    suffix = aligned_pointed[p_ce:p_right] + ("..." if right < len(raw) else "")
+    return f"{prefix}[{aligned_pointed[p_cs:p_ce]}]{suffix}"
 
 
-def _format_header_block(doc: dict[str, Any], issues: list[ReviewDeterministicIssue]) -> str:
+def _format_header_block(doc: Mapping[str, Any], issues: Sequence[ReviewDeterministicIssue]) -> str:
     mid = str(doc.get("maamar_id") or "")
     sec = str(doc.get("section_id") or "")
     yr = str((doc.get("year") or {}).get("hebrew") or "")
     hdr = str((doc.get("title") or {}).get("header_he") or "")
+    occ = doc.get("occasion") or {}
+    occ_lbl = str(occ.get("label_he") or "")
+    occ_tags = list(occ.get("tags") or [])
+    occ_spec = str(occ.get("arba_parshiyos_or_special_he") or "")
     mavo = doc.get("mavo") or {}
     oa = mavo.get("opening_anchor") or {}
-    yesod = str((mavo.get("core_yesod") or {}).get("statement_he") or "")
+    cy = mavo.get("core_yesod") or {}
+    yesod = str(cy.get("statement_he") or "")
+    avodah = str(mavo.get("avodah_takeaway_he") or "")
+    kushyos = list(mavo.get("kushyos") or [])
+    segs = list(doc.get("segments") or [])
+    rt_total = sum(len(s.get("rashei_tevos") or []) for s in segs)
+    typo_total = sum(len(s.get("typos") or []) for s in segs)
+
     lines = [
         f"## MAAMAR `{mid}` ({sec} · {yr})",
         f"- **Header**: {hdr}",
-        f"- **Opening Anchor**: {oa.get('display_ref_he', '')} (`{oa.get('sefaria_ref', '')}`) — {oa.get('focus_quote_he', '')}",
-        f"- **Summary**: {mavo.get('summary_he', '')}",
-        f"- **Core Yesod**: {yesod}",
-        f"- **Counts**: segs={len(doc.get('segments') or [])}, cits={len(doc.get('citations') or [])}, pars={len(doc.get('parallels') or [])}, self_refs={len(doc.get('self_refs') or [])}",
     ]
+    if occ_lbl or occ_tags or occ_spec:
+        occ_parts = [p for p in (occ_lbl, f"special={occ_spec}" if occ_spec else "", f"tags={occ_tags}" if occ_tags else "") if p]
+        lines.append(f"- **Occasion**: {' · '.join(occ_parts)}")
+    lines.extend(
+        [
+            f"- **Opening Anchor**: {oa.get('display_ref_he', '')} (`{oa.get('sefaria_ref', '')}`) — {oa.get('focus_quote_he', '')}",
+            f"- **Summary**: {mavo.get('summary_he', '')}",
+            f"- **Core Yesod**: {yesod}",
+        ]
+    )
+    if avodah:
+        lines.append(f"- **Avodah Takeaway**: {avodah}")
+    if kushyos:
+        lines.append(f"- **Kushyos ({len(kushyos)})**:")
+        lines.extend(
+            f"  - `{k.get('kushya_id', '')}` [{k.get('label_he', '')}] (raised seg {k.get('raised_in_seg', '')} -> resolved segs {k.get('resolved_in_segs', [])}): {k.get('question_he', '')}"
+            for k in kushyos
+        )
+    corrs = list(doc.get("correspondences") or [])
+    if corrs:
+        lines.append(f"- **Maamar Correspondences ({len(corrs)})**:")
+        for cr in corrs:
+            pairs_s = "; ".join(f"{pr.get('source_he', '')} <-> {pr.get('target_he', '')}" for pr in (cr.get("pairs") or [])[:6])
+            lines.append(f"  - `{cr.get('kind', '')}` **{cr.get('title_he', '')}**: {pairs_s}")
+    threads = list(doc.get("composite_threads") or [])
+    if threads:
+        lines.append(f"- **Composite Sugya Threads ({len(threads)})**:")
+        for th in threads:
+            steps_s = " -> ".join(
+                f"{st.get('display_ref_he', '')} (`{st.get('sefaria_ref', '')}`, {st.get('rhetorical_stance', '')})"
+                for st in (th.get("steps") or [])
+            )
+            lines.append(
+                f"  - `{th.get('thread_id', '')}` seg {th.get('seg_index', '')} **{th.get('title_he', '')}**: {th.get('synthesis_he', '')} [{steps_s}]"
+            )
+    lines.append(
+        f"- **Counts**: segs={len(segs)}, cits={len(doc.get('citations') or [])}, pars={len(doc.get('parallels') or [])}, self_refs={len(doc.get('self_refs') or [])}, rashei_tevos={rt_total}, typos={typo_total}"
+    )
     if issues:
         lines.append(f"- **Deterministic Pre-Check Alerts ({len(issues)})**:")
         lines.extend(
@@ -629,22 +1001,52 @@ def _format_header_block(doc: dict[str, Any], issues: list[ReviewDeterministicIs
 
 
 def _format_segment_block(
-    seg: dict[str, Any],
-    seg_cits: list[tuple[str, dict[str, Any]]],
-    seg_srefs: list[tuple[str, dict[str, Any]]],
+    seg: Mapping[str, Any],
+    seg_cits: Sequence[tuple[str, Mapping[str, Any]]],
+    seg_srefs: Sequence[tuple[str, Mapping[str, Any]]],
 ) -> str:
     si = int(seg.get("seg_index") or 0)
     role = str(seg.get("discourse_role") or "")
     raw = str(seg.get("source_raw") or "")
+    nk = str(seg.get("source_nikud") or "") or raw
+    step_he = str(seg.get("step_he") or "")
+    res_kids = list(seg.get("resolves_kushya_ids") or [])
     editorial = seg.get("editorial") or {}
     pe = list(editorial.get("punct_edits") or [])
     subs = list(editorial.get("sub_segments") or [])
-    rendered_raw = render_source_with_markers(raw, pe, subs, seg_cits, seg_srefs)
+    typos = list(seg.get("typos") or [])
+    labeled_typos = [(f"T{ti}", tp) for ti, tp in enumerate(typos, 1)]
+    rendered_pointed = render_source_with_markers(
+        raw,
+        pe,
+        subs,
+        seg_cits,
+        seg_srefs,
+        pointed=nk,
+        seg_typos=labeled_typos,
+    )
 
-    lines = [
-        f"\n### Seg {si} (`{role}`)",
-        f"**Marked Makor**:\n> {rendered_raw.replace(chr(10), chr(10) + '> ')}",
-    ]
+    hdr_meta = f" · resolves={res_kids}" if res_kids else ""
+    lines = [f"\n### Seg {si} (`{role}`{hdr_meta})"]
+    if step_he:
+        lines.append(f"- **Step**: {step_he}")
+    sub_steps = [f"¶[{sb.get('sub_index')}] {sb.get('step_he')}" for sb in subs if sb.get("step_he")]
+    if sub_steps:
+        lines.append(f"- **Sub-steps**: {' | '.join(sub_steps)}")
+    lines.append(f"**Marked Makor (`source_nikud`)**:\n> {rendered_pointed.replace(chr(10), chr(10) + '> ')}")
+
+    rts = list(seg.get("rashei_tevos") or [])
+    if rts:
+        rt_items = [f"`{rt.get('abbr', '')}` -> {rt.get('expanded_he', '')}" for rt in rts]
+        lines.append(f"\n**Rashei Tevos ({len(rts)})**: {' · '.join(rt_items)}")
+
+    if labeled_typos:
+        lines.append("\n**Print Typos (`צ״ל`)**:")
+        for t_lbl, tp in labeled_typos:
+            sug = tp.get("suggested_nikud") or tp.get("suggested_he") or ""
+            lines.append(
+                f"- **{t_lbl}** [{tp.get('kind', '')} · {tp.get('detection_source', '')}]: `{tp.get('original_he', '')}` -> `{sug}` ({tp.get('note_he', '')})"
+            )
 
     if seg_cits:
         lines.append("\n**Citations**:")
@@ -654,8 +1056,10 @@ def _format_segment_block(
             sref = str(c.get("sefaria_ref") or "")
             cat = str(c.get("category") or "")
             cmode = str(c.get("citation_mode") or "")
+            app_tier = str(c.get("apparatus_tier") or "")
             urole = str(c.get("usage_role") or "")
             prov = str(c.get("source_provider") or "")
+            surl = str(c.get("source_url") or c.get("sefaria_url") or "")
             avail = bool(c.get("source_text_available", True))
             ver = c.get("verification") or {}
             vstat = str(ver.get("status") or "")
@@ -669,9 +1073,11 @@ def _format_segment_block(
 
             sa = c.get("source_anchor") or {}
             cs, ce = int(sa.get("char_start") or 0), int(sa.get("char_end") or 0)
-            ctx_snip = _surrounding_context(raw, cs, ce)
+            ctx_snip = _surrounding_context(raw, cs, ce, pointed=nk)
+            tier_tag = f" · {app_tier}" if app_tier else ""
+            url_tag = f" · url={surl}" if surl else ""
             lines.append(
-                f"- **{label}** `{cid}` | **{disp}** (`{sref}`) | {cat} · {cmode} · {urole} | {vstat} · {prov} · avail={avail} | score={score_str}"
+                f"- **{label}** `{cid}` | **{disp}** (`{sref}`) | {cat} · {cmode} · {urole}{tier_tag} | {vstat} · {prov} · avail={avail}{url_tag} | score={score_str}"
             )
             lines.append(f"  - Anchor: `{ctx_snip}`")
 
@@ -720,10 +1126,15 @@ def _format_segment_block(
                 )
                 lines.append(f"  - `chain_children`: {ch_str}")
             if c.get("quoted_in_witnesses"):
-                qw_str = "; ".join(f"{w.get('display_he', '')}" for w in c["quoted_in_witnesses"])
+                qw_str = "; ".join(
+                    f"{w.get('display_he', '')} (`{w.get('sefaria_ref', '')}`)" for w in c["quoted_in_witnesses"]
+                )
                 lines.append(f"  - `quoted_in_witnesses`: {qw_str}")
             if c.get("collective_witnesses"):
-                cw_str = "; ".join(f"{w.get('display_ref_he', '')}" for w in c["collective_witnesses"][:4])
+                cw_str = "; ".join(
+                    f"{w.get('display_ref_he', '')} (`{w.get('sefaria_ref', '')}`, {w.get('relation_to_primary', '')})"
+                    for w in c["collective_witnesses"]
+                )
                 lines.append(f"  - `collective_witnesses`: {cw_str}")
             if c.get("angle_label_he"):
                 lines.append(f"  - `angle_label_he`: `{c['angle_label_he']}`")
@@ -741,8 +1152,17 @@ def _format_segment_block(
                 lines.append(f"  - Extra `{label}.{ei}` `{ea.get('exact_text', '')}` -> {ea_disp}")
             for ex_s in c.get("expounding_sources") or []:
                 e_ex = trim_word_boundary(str(ex_s.get("excerpt_he") or ""), 240)
+                e_meta = " · ".join(
+                    p
+                    for p in (
+                        str(ex_s.get("relationship_tier") or ""),
+                        str(ex_s.get("stance") or ""),
+                        f"super_of={ex_s.get('supercommentary_of')}" if ex_s.get("supercommentary_of") else "",
+                    )
+                    if p
+                )
                 lines.append(
-                    f"  - Expounder ({ex_s.get('relationship_tier', '')}): **{ex_s.get('display_he', '')}** [`{ex_s.get('angle_label_he', '')}`] — {ex_s.get('one_line_note_he', '')} | {e_ex}"
+                    f"  - Expounder ({e_meta}): **{ex_s.get('display_he', '')}** (`{ex_s.get('sefaria_ref', '')}`) [`{ex_s.get('angle_label_he', '')}`] — {ex_s.get('one_line_note_he', '')} | {e_ex}"
                 )
 
     if seg_srefs:
@@ -751,9 +1171,19 @@ def _format_segment_block(
             sr_anc = sr.get("source_anchor") or {}
             sr_exact = str(sr_anc.get("exact_text") or sr.get("exact_text") or "")
             sr_disp = str(sr.get("display_ref_he") or sr.get("target_display_he") or "")
-            sr_ex = trim_word_boundary(str(sr.get("target_excerpt_he") or sr.get("summary_he") or ""), 200)
+            sr_uref = str(sr.get("target_unit_ref") or "")
+            sr_cue = str(sr.get("cue_kind") or "")
+            sr_meth = str(sr.get("resolution_method") or "")
+            sr_conf = sr.get("confidence")
+            conf_s = f" conf={sr_conf:.2f}" if isinstance(sr_conf, (int, float)) else ""
+            meta_s = f" [{sr_cue} · {sr_meth}{conf_s}]" if (sr_cue or sr_meth or conf_s) else ""
+            uref_s = f" `{sr_uref}`" if sr_uref else ""
+            sr_ex = trim_word_boundary(
+                str(sr.get("target_excerpt_he") or sr.get("target_summary_he") or sr.get("summary_he") or ""),
+                220,
+            )
             lines.append(
-                f"- **{label}** `{sr.get('self_ref_id', '')}`: `{sr_exact}` -> {sr_disp} (`{sr.get('target_maamar_id', '')}` seg {sr.get('target_seg_index', '')}) | {sr_ex}"
+                f"- **{label}** `{sr.get('self_ref_id', '')}`{meta_s}: `{sr_exact}` -> {sr_disp} (`{sr.get('target_maamar_id', '')}` seg {sr.get('target_seg_index', '')}{uref_s}) | {sr_ex}"
             )
 
     glosses = list(seg.get("glosses_he") or [])
@@ -762,10 +1192,18 @@ def _format_segment_block(
         for gi, gl in enumerate(glosses, 1):
             lines.append(f"- G{gi}: `{gl.get('phrase_he', '')}` -> {gl.get('gloss_he', '')}")
 
+    bnotes = list(seg.get("biur_notes") or [])
+    if bnotes:
+        lines.append("\n**Biur Notes**:")
+        lines.extend(
+            f"- `{bn.get('note_id', '')}` [{bn.get('kind', '')}] `{bn.get('anchor_he', '')}` -> {bn.get('explanation_he', '')}"
+            for bn in bnotes
+        )
+
     return "\n".join(lines) + "\n"
 
 
-def _format_parallels_block(doc: dict[str, Any]) -> str:
+def _format_parallels_block(doc: Mapping[str, Any]) -> str:
     pars = list(doc.get("parallels") or [])
     if not pars:
         return "\n### Parallels\n- (none)\n"
@@ -775,18 +1213,35 @@ def _format_parallels_block(doc: dict[str, Any]) -> str:
         si = p.get("seg_index")
         tier = str(p.get("tier") or "")
         rel = str(p.get("relationship_type") or p.get("relationship") or "")
+        stance = str(p.get("rhetorical_stance") or "")
+        stratum = str(p.get("stratum") or "")
         tw = p.get("target_work") or {}
         stream = str(tw.get("intellectual_stream") or p.get("stream") or "")
         disp = str(p.get("display_ref_he") or "")
         sref = str(p.get("sefaria_ref") or "")
+        prov = str(p.get("source_provider") or "")
+        tmid = str(p.get("target_maamar_id") or "")
+        srid = str(p.get("self_ref_id") or "")
         auth = str(tw.get("author_he") or p.get("author_he") or "")
         dh = str(p.get("dibur_hamatchil_he") or "")
         gq = str(p.get("guiding_question_he") or p.get("guided_question_he") or "")
         note = str(p.get("one_line_note_he") or p.get("short_note_he") or "")
         fn = str(p.get("footnote_he") or "")
         ex = trim_word_boundary(str(p.get("target_excerpt_he") or ""), 650)
+        extra_tags = " · ".join(
+            t
+            for t in (
+                f"stance=`{stance}`" if stance else "",
+                f"stratum=`{stratum}`" if stratum else "",
+                f"prov={prov}" if prov else "",
+                f"target_mid=`{tmid}`" if tmid else "",
+                f"self_ref=`{srid}`" if srid else "",
+            )
+            if t
+        )
+        extra_suffix = f" | {extra_tags}" if extra_tags else ""
         lines.append(
-            f"- **P{idx}** `{pid}` | seg {si} | **{tier}** · `{rel}` · `{stream}` | **{disp}** (`{sref}`) | {auth}"
+            f"- **P{idx}** `{pid}` | seg {si} | **{tier}** · `{rel}` · `{stream}` | **{disp}** (`{sref}`) | {auth}{extra_suffix}"
         )
         if dh:
             lines.append(f"  - DH: `{dh}`")
@@ -800,8 +1255,8 @@ def _format_parallels_block(doc: dict[str, Any]) -> str:
 
 
 def render_maamar_review_sections(
-    doc: dict[str, Any],
-    issues: list[ReviewDeterministicIssue],
+    doc: Mapping[str, Any],
+    issues: Sequence[ReviewDeterministicIssue],
 ) -> list[str]:
     """Return ordered Markdown chunks `[header, seg..., parallels]` for safe byte-cap splitting."""
     segs = list(doc.get("segments") or [])
@@ -817,12 +1272,12 @@ def render_maamar_review_sections(
         ),
     )
 
-    cits_by_seg: dict[int, list[tuple[str, dict[str, Any]]]] = {}
+    cits_by_seg: dict[int, list[tuple[str, Mapping[str, Any]]]] = {}
     for idx, c in enumerate(cits, 1):
         si = int(c.get("seg_index") or 0)
         cits_by_seg.setdefault(si, []).append((f"C{idx}", c))
 
-    srefs_by_seg: dict[int, list[tuple[str, dict[str, Any]]]] = {}
+    srefs_by_seg: dict[int, list[tuple[str, Mapping[str, Any]]]] = {}
     for idx, sr in enumerate(srefs, 1):
         si = int(sr.get("seg_index") or 0)
         srefs_by_seg.setdefault(si, []).append((f"S{idx}", sr))
@@ -837,7 +1292,7 @@ def render_maamar_review_sections(
     return chunks
 
 
-def render_maamar_review_markdown(doc: dict[str, Any], issues: list[ReviewDeterministicIssue]) -> str:
+def render_maamar_review_markdown(doc: Mapping[str, Any], issues: Sequence[ReviewDeterministicIssue]) -> str:
     """Render a complete single-maamar review document."""
     return "\n".join(render_maamar_review_sections(doc, issues))
 
@@ -888,7 +1343,7 @@ def select_stratified_sample(
 
 def _pack_chunks_into_packets(
     section_id: str,
-    maamar_items: list[tuple[str, int, int, list[str]]],
+    maamar_items: Sequence[tuple[str, int, int, list[str]]],
     *,
     max_packet_bytes: int,
     out_dir: Path,
@@ -917,7 +1372,7 @@ def _pack_chunks_into_packets(
         pkt_idx += 1
         pid = f"packet_{section_id}_{pkt_idx:02d}"
         fpath = out_dir / f"{pid}.md"
-        banner = f"# Citation, Span & Parallel Review Packet: `{pid}` (`{section_id}`)\n\n"
+        banner = f"# Nikud, Citation, Span, Link & Parallel Review Packet: `{pid}` (`{section_id}`)\n\n"
         banner_bytes = len(banner.encode("utf-8"))
         body = banner + "\n---\n\n".join(cur_parts)
         raw_bytes = body.encode("utf-8")
@@ -946,7 +1401,7 @@ def _pack_chunks_into_packets(
         cur_bytes = 0
 
     # Reserve generous space for banner + separators.
-    budget = max_packet_bytes - 220
+    budget = max_packet_bytes - 240
     sep_bytes = len(b"\n---\n\n")
 
     for mid, n_cits, n_pars, chunks in maamar_items:
@@ -1005,7 +1460,7 @@ def _pack_chunks_into_packets(
     return packets
 
 
-def audit_all_shards(shard_paths: list[Path]) -> dict[str, int]:
+def audit_all_shards(shard_paths: Sequence[Path]) -> dict[str, int]:
     """Run deterministic pre-checks across every shard in `shard_paths`."""
     counts: Counter[str] = Counter()
     counts["shards_scanned"] = len(shard_paths)
@@ -1109,12 +1564,13 @@ def _self_test() -> int:
         [],
         [("C1", {"source_anchor": {"char_start": 8, "char_end": 11}})],
         [],
+        pointed="אָמַר רשִׁי טוֹב",
     )
     gate(
-        "⟦C1:" in rendered_src and ":C1⟧" in rendered_src and "טוב" in rendered_src,
+        "⟦C1:טוֹב:C1⟧" in rendered_src and "אָמַר" in rendered_src,
         "self_test",
-        "source_render",
-        f"Bad src: {rendered_src!r}",
+        "source_render_pointed",
+        f"Bad pointed src: {rendered_src!r}",
     )
     gate(_has_unbalanced_brackets("טקסט] המשך"), "self_test", "unbalanced_detect", "Expected unbalanced bracket")
     gate(not _has_unbalanced_brackets("(א) [ב]"), "self_test", "balanced_detect", "Expected balanced brackets")
@@ -1123,7 +1579,7 @@ def _self_test() -> int:
 
 
 def summarize_audit_issues(
-    issues: list[ReviewDeterministicIssue] | tuple[ReviewDeterministicIssue, ...],
+    issues: Sequence[ReviewDeterministicIssue],
     shards_checked: int,
 ) -> AuditGateSummary:
     """Aggregate deterministic review issues into a typed `AuditGateSummary` for Step 7B gating."""
@@ -1143,7 +1599,7 @@ def summarize_audit_issues(
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Build stratified citation, span & parallel review packets")
+    ap = argparse.ArgumentParser(description="Build stratified nikud, citation, span, link & parallel review packets")
     ap.add_argument("--shards-dir", default=str(DEFAULT_SHARDS_DIR), help="Directory containing section shard folders")
     ap.add_argument("--out-dir", default="", help="Output directory for Markdown review packets and manifest.json")
     ap.add_argument("--run-dir", default="", help="Optional run directory with range_plan.json to scope sampling/audit")

@@ -47,6 +47,7 @@ from smlib.hebrew_norm import (
     skeleton_vav_yod,
 )
 from smlib.hebrew_text import canonicalize_pointed_hebrew_key
+from smlib.nikud_audit import SYNTACTIC_NIKUD_TRAP_RE, load_learned_malformed_bad_keys
 from smlib.io import atomic_write_json, fast_loads, open_readonly_or_empty_sqlite
 from smlib.logging_utils import record_pipeline_issue
 from smlib.obligation_ledger import audit_maamar_obligations, is_postpositive_authority_span, load_authority_index
@@ -768,27 +769,9 @@ def audit_corpus_process(
         "garbled_angle_labels": 0,
         "right_edge_swallowed_dangling_anchors": 0,
     }
-    nikud_trap_re = re.compile(
-        r"(?:י\u05b4ח\u05b0?י\u05b6'\s+או\u05b9?תו\u05b9|ה\u05b2ד\u05b8ח\u05b8ה\s+א\u05b6ת|(?:^|\s)נ\u05b5ר\u05b0ד[\u05bc\u05b0]*(?=\s|[.,;:?!]|$)|"
-        r"ל\u05b9א\s+נ\u05b9אמ\u05b7ר|ת\u05bcו\u05b9א\u05b4ר|ה\u05b8א\u05b1ד\u05b9ם|מ\u05b4י\u05bc\u05b8ד\u05b8ן|"
-        r"וכו'\s+ו\u05b7י\u05bc|ב\u05bc\u05b0ש\u05c1\u05b7ב\u05bc\u05b8ת\s+ב\u05bc\u05b8ר\u05b0כו\u05bc|"
-        r"מ\u05b4כ\u05bc\u05b4ל\u05bc\u05b8ה|א\u05b5ינו\u05b9\s+מ\u05b7נ\u05bc\u05b4יח\u05b7|א\u05b7ח\u05b7ר\s+ה\u05b4ת\u05b0ו\u05b7ד\u05bc\u05b0עו\u05bc|"
-        r"פ[\u05bc\u05b0]+גָמוֹ\s+(?:ב[\u05bc\u05b0]?|א\u05b6ת|עוֹד)|(?:^|\s)אֵךְ(?:\s|[.,;:])|"
-        r"ש[\u05c1\u05b6]+ל\s+ב[\u05bc\u05b0]+טָל[ֶָ]ה|מִש[\u05c1\u05bc]+ֵם\s+לְכָאן|הַב[\u05bc]?ֶין|"
-        r"הִמ[\u05bc]?ָצְאוּ|ב[\u05bc\u05b0]+אֵד'|כ[\u05bc\u05b0]+אֵלָו|לְש[\u05c1]?וֹן\s+הָעַלְמָה|"
-        r"הִתְעוֹרַרְתְּ|לְהִתְעוֹרְרַת|מִתַּרְדַּמְתּ|וּמָמָה|(?:^|\s)מָמָה(?:\s|$)|"
-        r"וּדְחֵיק|וְהֻצְּרוּ\s+לָהֶם|מִיֹּצֵר)"
-    )
-    learned_malformed_bad: set[str] = set()
+    nikud_trap_re = SYNTACTIC_NIKUD_TRAP_RE
     eff_lp = DEFAULT_LEARNING_PATH if learning_path is None else learning_path
-    if eff_lp.exists():
-        l_store = AdaptiveLearningStore.load(eff_lp)
-        if not l_store.degraded:
-            learned_malformed_bad = {
-                canonicalize_pointed_hebrew_key(str(p.get("bad_pointed") or "").strip())
-                for p in l_store.get_active_payloads("nikud", "learned_malformed_repairs").values()
-                if p.get("bad_pointed")
-            }
+    learned_malformed_bad = load_learned_malformed_bad_keys(eff_lp)
 
     with open_readonly_or_empty_sqlite(db_path) as sconn:
         cols = {str(r[1]) for r in sconn.execute("PRAGMA table_info(segments)").fetchall()}
