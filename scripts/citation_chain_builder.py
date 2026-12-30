@@ -5217,13 +5217,12 @@ def sync_shard_citation_invariants(
                 p_anc = prev_f.get("source_anchor") or {}
                 cs1, ce1 = int(p_anc.get("char_start") or 0), int(p_anc.get("char_end") or 0)
                 cs2, ce2 = int(anc_h0.get("char_start") or 0), int(anc_h0.get("char_end") or 0)
-                if max(cs1, cs2) <= min(ce1, ce2) + 12:
-                    if (ce2 - cs2) > (ce1 - cs1):
-                        prune_halluc_cids.add(str(prev_f.get("citation_id") or ""))
-                        seen_oral_father_seg[si_h0] = c_h
-                    else:
-                        prune_halluc_cids.add(cid_h0)
-                    continue
+                if (ce2 - cs2) > (ce1 - cs1):
+                    prune_halluc_cids.add(str(prev_f.get("citation_id") or ""))
+                    seen_oral_father_seg[si_h0] = c_h
+                else:
+                    prune_halluc_cids.add(cid_h0)
+                continue
             seen_oral_father_seg[si_h0] = c_h
 
         # Promote substantive extra_anchor when primary source_anchor is a <=3-word HIGH_DISPERSION_STOCK_IDIOM fragment
