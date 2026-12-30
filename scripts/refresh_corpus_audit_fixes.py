@@ -408,6 +408,14 @@ def refresh_shard_in_place(
                 stats["false_positive_typos_pruned"] += len(old_tps) - len(kept_tps)
 
     if ccb.enforce_primary_source_honesty(doc, sqlite_cur, audits_by_id, lic_resolver):
+        pre_dedup_cits = list(doc.get("citations") or [])
+        if ccb.deduplicate_same_segment_citations(doc):
+            live_after_dedup = {str(c.get("citation_id") or "") for c in (doc.get("citations") or [])}
+            for c_old_d in pre_dedup_cits:
+                if str(c_old_d.get("citation_id") or "") not in live_after_dedup:
+                    aid_d = str((c_old_d.get("verification") or {}).get("audit_id") or "")
+                    if aid_d:
+                        audits_by_id.pop(aid_d, None)
         import citation_zone_matcher as _czm_fb
 
         for c_now in doc.get("citations") or []:
@@ -685,15 +693,13 @@ def _run_refresh(
                     f"Shard {mid_k} mutated source_raw/source_nikud during refresh!",
                 )
                 pre_cids_k = snapshots[mid_k][1]
-                pre_ext_cids_k = snapshots[mid_k][2]
                 post_cids_set = set(post_cids)
-                dropped_cids_k = set(pre_cids_k) - post_cids_set
                 gate(
-                    dropped_cids_k <= pre_ext_cids_k
+                    post_cids_set <= set(pre_cids_k)
                     and post_cids == [cid for cid in pre_cids_k if cid in post_cids_set],
                     "refresh_corpus_audit_fixes",
                     "immutable_citation_id_violation",
-                    f"Shard {mid_k} mutated verified citation_id order/set during refresh!",
+                    f"Shard {mid_k} mutated citation_id order or invented IDs during refresh!",
                 )
                 changed_writes.append((sp, doc))
 

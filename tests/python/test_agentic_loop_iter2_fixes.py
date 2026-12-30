@@ -171,7 +171,7 @@ class TestAgenticLoopIter2Fixes(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             lp = Path(td) / "lrn.json"
             rts = rtr.extract_rashei_tevos(
-                'בספר המגיד להב"י וכן הלימוד שבי"ד שנים בישיבה',
+                'בספר המגיד להב"י ולב"י ולהרח"ו וכן הלימוד שבי"ד שנים בישיבה',
                 maamar_id="m1",
                 seg_index=1,
                 contextual_overrides={},
@@ -179,6 +179,8 @@ class TestAgenticLoopIter2Fixes(unittest.TestCase):
             )
             by_a = {r["abbr"]: r["expanded_he"] for r in rts}
             self.assertEqual(by_a.get('להב"י'), "להבית יוסף")
+            self.assertEqual(by_a.get('ולב"י'), "ולבית יוסף")
+            self.assertEqual(by_a.get('ולהרח"ו'), 'ולהרח"ו (רבי חיים ויטאל)')
             self.assertEqual(by_a.get('שבי"ד'), "שבארבעה עשר")
 
         # Arba Parshiyos liturgical ref
