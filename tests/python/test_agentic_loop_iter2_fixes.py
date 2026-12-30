@@ -253,9 +253,19 @@ class TestAgenticLoopIter2Fixes(unittest.TestCase):
         tsr.sanitize_shard_self_refs(doc2)
         self.assertEqual(doc2["self_refs"], [])
 
+        doc2["citations"].append(
+            {
+                "citation_id": "cit-arizal-keep",
+                "seg_index": 1,
+                "category": "zohar_kabbalah",
+                "sefaria_ref": "External:ליקוטי תורה להאריז״ל",
+                "display_ref_he": "ליקוטי תורה להאריז״ל",
+                "source_text_available": False,
+                "source_anchor": {"char_start": 0, "char_end": 11, "exact_text": "ביום הראשון"},
+            }
+        )
         ccb.sync_shard_citation_invariants(doc2, {})
-        self.assertEqual(len(doc2["citations"]), 1)
-        self.assertEqual(doc2["citations"][0]["citation_id"], "cit-meg")
+        self.assertEqual([c["citation_id"] for c in doc2["citations"]], ["cit-meg", "cit-arizal-keep"])
         self.assertNotIn("cited_via", doc2["citations"][0])
         self.assertEqual(doc2["citations"][0]["display_ref_he"], "מגילה י״א ע״א")
 

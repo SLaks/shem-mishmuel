@@ -610,7 +610,7 @@ def _run_refresh(
     ctx = CitationCorpusContext.from_sqlite(sqlite_path, needed_refs=needed_refs, dry_run=dry_run)
 
     changed_writes: list[tuple[Path, dict[str, Any]]] = []
-    snapshots: dict[str, tuple[list[tuple[int, str, str]], list[str]]] = {}
+    snapshots: dict[str, tuple[list[tuple[int, str, str]], list[str], set[str]]] = {}
     audits_dir_pre = DATA_DIR / "audits"
     audits_doc_pre = load_audits_doc(audits_dir_pre, manifest={}, root=ROOT) if audits_dir_pre.exists() else None
     audits_by_id_pre = {
@@ -629,6 +629,11 @@ def _run_refresh(
                     for s in (_doc_s.get("segments") or [])
                 ],
                 [str(c.get("citation_id") or "") for c in (_doc_s.get("citations") or [])],
+                {
+                    str(c.get("citation_id") or "")
+                    for c in (_doc_s.get("citations") or [])
+                    if str(c.get("sefaria_ref") or "").startswith("External:")
+                },
             )
         loaded_by_mid = {str(d.get("maamar_id") or sp.stem): d for sp, d in loaded}
         n_sr_all, sr_changed_mids = tsr.harvest_high_confidence_selfrefs(
@@ -679,11 +684,16 @@ def _run_refresh(
                     "immutable_segment_violation",
                     f"Shard {mid_k} mutated source_raw/source_nikud during refresh!",
                 )
+                pre_cids_k = snapshots[mid_k][1]
+                pre_ext_cids_k = snapshots[mid_k][2]
+                post_cids_set = set(post_cids)
+                dropped_cids_k = set(pre_cids_k) - post_cids_set
                 gate(
-                    post_cids == snapshots[mid_k][1],
+                    dropped_cids_k <= pre_ext_cids_k
+                    and post_cids == [cid for cid in pre_cids_k if cid in post_cids_set],
                     "refresh_corpus_audit_fixes",
                     "immutable_citation_id_violation",
-                    f"Shard {mid_k} mutated citation_id order/set during refresh!",
+                    f"Shard {mid_k} mutated verified citation_id order/set during refresh!",
                 )
                 changed_writes.append((sp, doc))
 

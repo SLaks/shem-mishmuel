@@ -5061,7 +5061,8 @@ def sync_shard_citation_invariants(
         sref_e = str(c_ext.get("sefaria_ref") or "").strip()
         if not cid_e or not sref_e.startswith("External:"):
             continue
-        if "אבני נזר" in sref_e or "מסורת" in sref_e or "שמעתי" in sref_e:
+        sref_e_nq = norm_quotes(sref_e)
+        if any(k in sref_e_nq for k in ("אבני נזר", "מסורת", "שמעתי", "אריז", 'אר"י')):
             continue
         si_e = int(c_ext.get("seg_index") or 0)
         cat_e = str(c_ext.get("category") or "")
@@ -5075,24 +5076,35 @@ def sync_shard_citation_invariants(
                 continue
             anc_v = c_ver.get("source_anchor") or {}
             cs_v, ce_v = int(anc_v.get("char_start") or 0), int(anc_v.get("char_end") or 0)
-            is_chain_wrap = cat_e == str(c_ver.get("category") or "") and (
-                c_ver.get("cited_via") == cid_e
-                or any(isinstance(n, dict) and n.get("citation_id") == cid_e for n in (c_ver.get("cited_via") or []))
-            )
-            is_adj_same_cat = (
-                cat_e
-                and cat_e == str(c_ver.get("category") or "")
-                and max(cs_e, cs_v) <= min(ce_e, ce_v) + 18
-                and any(
-                    w in sref_e
-                    for w in ("מועד קטן", "זוהר", str(c_ver.get("display_ref_he") or "").split(",")[0].strip())
-                    if len(w) >= 4
+            v_head = norm_quotes(str(c_ver.get("display_ref_he") or "")).split(",")[0].split(":")[0].strip()
+            v_head = re.sub(r"\s*\(.*\)$", "", v_head).strip()
+            v_head = re.sub(r"\s+[א-ת]{1,3}(?:[\"\x27״׳][א-ת]{1,2})?(?:\s+ע[\"\x27״׳][אב])?$", "", v_head).strip()
+            same_work_title = len(v_head) >= 3 and v_head in sref_e_nq
+            is_chain_wrap = (
+                cat_e == str(c_ver.get("category") or "")
+                and same_work_title
+                and (
+                    c_ver.get("cited_via") == cid_e
+                    or any(
+                        isinstance(n, dict) and n.get("citation_id") == cid_e for n in (c_ver.get("cited_via") or [])
+                    )
                 )
             )
-            if is_chain_wrap or is_adj_same_cat:
+            is_adj_same_work = (
+                bool(cat_e)
+                and cat_e == str(c_ver.get("category") or "")
+                and same_work_title
+                and max(cs_e, cs_v) <= min(ce_e, ce_v) + 18
+            )
+            if is_chain_wrap or is_adj_same_work:
                 drop_ext_cids.add(cid_e)
                 break
     if drop_ext_cids:
+        for c_drop in cits:
+            if str(c_drop.get("citation_id") or "") in drop_ext_cids:
+                drop_aid = str((c_drop.get("verification") or {}).get("audit_id") or "")
+                if drop_aid:
+                    audits_by_id.pop(drop_aid, None)
         cits = [c for c in cits if str(c.get("citation_id") or "") not in drop_ext_cids]
         doc["citations"] = cits
         live_cids -= drop_ext_cids
