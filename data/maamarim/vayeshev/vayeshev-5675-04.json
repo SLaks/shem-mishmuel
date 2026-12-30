@@ -389,12 +389,12 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s16-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7563,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.8808,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8185,
-            "relevance": 0.55,
+            "relevance": 0.8249,
             "topic_alignment": 0.8784,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -402,17 +402,15 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_39.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_39.1",
       "extra_anchors": [
         {
           "char_start": 379,
@@ -433,7 +431,6 @@
         ]
       ],
       "angle_id": "ang-c8eaffcd",
-      "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון",
       "apparatus_tier": "makor"
     },
     {
@@ -480,17 +477,17 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_37.28",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_37.28",
       "quote_spans": [
         [
           171,
           208
         ]
       ],
-      "angle_id": "ang-f8111573",
+      "angle_id": "ang-5675b960",
       "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון",
       "apparatus_tier": "makor"
     },
@@ -520,12 +517,12 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s16-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -533,18 +530,16 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-8a473e56",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_37.36",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_37.36",
+      "angle_id": "ang-d32376bc",
       "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון",
       "apparatus_tier": "remez"
     },
@@ -592,10 +587,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_42.18",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_42.18",
       "quote_spans": [
         [
           77,
@@ -603,7 +598,6 @@
         ]
       ],
       "angle_id": "ang-44308c61",
-      "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון",
       "apparatus_tier": "makor"
     },
     {
@@ -635,13 +629,13 @@
         "audit_id": "aud-cit-cue-vayeshev-5675-04-s01-115",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6845,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.5471,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.5166,
-            "relevance": 0.6553,
-            "topic_alignment": 0.6429,
+            "lexical_fidelity": 0.3996,
+            "relevance": 0.466,
+            "topic_alignment": 0.2822,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.65,
@@ -651,14 +645,14 @@
           "action_flags": [
             "DANGLING_PREFIX_TAIL"
           ],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_url": "https://www.sefaria.org/Bereshit_Rabbah_22.6",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_22.6",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_22.6",
       "apparatus_tier": "makor",
       "quote_spans": [
         [
@@ -717,10 +711,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_85.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_85.2",
       "quote_spans": [
         [
           69,
@@ -740,7 +734,7 @@
           "stance_note_he": "מרחיב את דרשת המדרש במושג ירידת מדרגה ומצרף הקבלה לדברי רשי"
         }
       ],
-      "angle_id": "ang-2d7d134a",
+      "angle_id": "ang-17cfb083",
       "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון",
       "apparatus_tier": "makor"
     }
@@ -763,7 +757,7 @@
       "sefaria_ref": "Shem MiShmuel, Vayeshev 1:8",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayeshev_1.8",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "...מַה כְּתִיב לְמַעְלָה מִן הָעִנְיָן וְהַמִּדְיָנִים מָכְרוּ אוֹתוֹ וְלֹא הָיָ' צָרִיךְ קַרְיֵי' לְמֵימַר אֶלָּא וְיוֹסֵף הוּרַד מִצְרָיְמָה וּמִפְּנֵי מָה הִסְמִיךְ פָּרָשָׁה זוֹ לָזוֹ ר' אֶלְעָזָר ור' יוֹחָנָן ר\"א אָמַר כְּדֵי לִסְמוֹךְ יְרִידָה לִירִידָה ר\"י אָמַר כְּדֵי לִסְמוֹךְ הַכֶּר לְהַכֶּר, לְהָבִין הַלִּימּוּד מֵהַסְּמִיכוּת מִיְּרִידָה לִירִידָה, הָעִנְיָן דְּהִנֵּה בְּכׇל הַנִּסְיוֹנוֹת צְרִיכִין מִקּוֹדֶם לִיקַּח מִמֶּנּוּ הַמַּדְרֵגוֹת, וּכְמוֹ שֶׁאָמַר כ\"ק אאמו\"ר זצוקלל\"ה עַל אַבְרָהָם אָבִינוּ שֶׁאָמַר עָלָיו הַכָּתוּב בָּעֵת הָעֲקֵידָה וַיַּרְא אֶת הַמָּקוֹם מֵרָחוֹק, דְּהַיְינוּ שֶׁרָאָה אֶת הקב\"ה מֵרָחוֹק כִּי נִלְקַח מִמֶּנּוּ הַמַּדְרֵגוֹת הַגְּבוֹהוֹת שֶׁלּוֹ דאל\"כ לֹא הָיָ' שׁוּם נִסָּיוֹן אֶצְלוֹ עכתדה\"ק, וְזֶה הָעִנְיָן גּוּפָא הָיָ' אֵצֶל...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמרנו מדייק השם משמואל מהכפילות שנאמר ויוסף הורד מצרימה אחרי שכבר סופרה מכירתו, כי לפני הניסיון הורד יוסף ממדרגת יראתו כדי שיוכל להתקיים בו ניסיון ממשי. במאמר וישב הראשון מביא המחבר בשם אביו האבני נזר את אותו כלל בביאור דברי המקרא וירא את המקום מרחוק אצל אברהם בעקידה, שבכל ניסיון נוטלים מן האדם תחילה את מדרגותיו הגבוהות.",
@@ -779,8 +773,8 @@
         "blind_target_thesis_he": "הסמיכות של ירידת יהודה לירידת יוסף בפסוק ויוסף הורד מצרימה מבוארת בדברי האבני נזר על העקידה וירא את המקום מרחוק, שבכל נסיון ניטלות תחילה המדרגות."
       },
       "target_maamar_id": "vayeshev-5671-05",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_1.8",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_1.8",
       "guiding_question_he": "כיצד משלים יסוד האבני נזר המובא במאמר וישב הראשון על סילוק מדרגות אברהם בעקידה את הדיוק הכפול שבפסוק ויוסף הורד מצרימה כאן?",
       "scope": "maamar",
@@ -807,8 +801,8 @@
       "sefaria_ref": "Yalkut Shimoni on Torah 144:1",
       "sefaria_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_144.1",
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "target_excerpt_he": "מַה כְּתִיב לְמַעְלָה מֵהָעִנְיָן, (בראשית לז, לו) \"וְהַמְּדָנִים מָכְרוּ אֹתוֹ\", לֹא הָיָה צָרִיךְ קְרָא לְמֵימָר אֶלָּא (בראשית לט, א) \"וְיוֹסֵף הוּרַד מִצְרָיְמָה\" רַבִּי יוֹחָנָן אָמַר כְּדֵי לִסְמֹךְ יְרִידָה לִירִידָה רַבִּי אֶלְעָזָר אוֹמֵר כְּדֵי לִסְמֹךְ מַעֲשֶׂה תָּמָר לְמַעֲשֶׂה אֵשֶׁת פּוֹטִיפַר, מָה זוֹ לְשֵׁם שָׁמַיִם אַף זוֹ לְשֵׁם שָׁמַיִם, דְאָמַר רַבִּי יְהוֹשֻׁעַ בֶּן לֵוִי, רוֹאָה הָיְתָה בְּאִיסְטְרוּלוּגִין שֶׁלָּהּ שֶׁהוּא עָתִיד לְהַעֲמִיד מִמֶּנָּהּ בֵּן וְלֹא הָיְתָה יוֹדַעַת אִם מִמֶּנָּה אִם מִבִּתָּהּ, הֲדָא הוּא דִכְתִיב (ישעיה מז, יג) \"מוֹדִיעִים לֶחֳדָשִׁים מֵאֲשֶׁר יָבֹאוּ עָלָיִךָ\" \"מֵאֲשֶׁר\" וְלֹא כָּל אֲשֶׁר וְדִכְוָתֵהּ \"וְלֹא יִתְבֹּשָׁשׁוּ, וְהַנָּחָשׁ הָיָה עָרוּם\", לֹא הָיָה צָרִיךְ קְרָא לְמֵימָר אֶלָּא (שם ג, כא) \"וַיַּעַשׂ...",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "מַה כְּתִיב לְמַעְלָה מֵהָעִנְיָן, (בראשית לז, לו) \"וְהַמְּדָנִים מָכְרוּ אֹתוֹ\", לֹא הָיָה צָרִיךְ קְרָא לְמֵימָר אֶלָּא (בראשית לט, א) \"וְיוֹסֵף הוּרַד מִצְרָיְמָה\" רַבִּי יוֹחָנָן אָמַר כְּדֵי לִסְמֹךְ יְרִידָה לִירִידָה רַבִּי אֶלְעָזָר אוֹמֵר כְּדֵי לִסְמֹךְ מַעֲשֶׂה תָּמָר לְמַעֲשֶׂה אֵשֶׁת פּוֹטִיפַר, מָה זוֹ לְשֵׁם שָׁמַיִם אַף זוֹ לְשֵׁם שָׁמַיִם, דְאָמַר רַבִּי יְהוֹשֻׁעַ בֶּן לֵוִי, רוֹאָה הָיְתָה בְּאִיסְטְרוּלוּגִין שֶׁלָּהּ שֶׁהוּא עָתִיד לְהַעֲמִיד מִמֶּנָּהּ בֵּן וְלֹא הָיְתָה יוֹדַעַת אִם מִמֶּנָּה אִם מִבִּתָּהּ, הֲדָא הוּא דִכְתִיב (ישעיה מז, יג) \"מוֹדִיעִים לֶחֳדָשִׁים מֵאֲשֶׁר יָבֹאוּ עָלָיִךָ\" \"מֵאֲשֶׁר\" וְלֹא כָּל אֲשֶׁר וְדִכְוָתֵהּ \"וְלֹא יִתְבֹּשָׁשׁוּ, וְהַנָּחָשׁ הָיָה עָרוּם\", לֹא הָיָה צָרִיךְ קְרָא לְמֵימָר אֶלָּא (שם ג, כא) \"וַיַּעַשׂ......",
       "relationship_type": "lineage_root",
       "footnote_he": "הילקוט שמעוני מציג את שאלת הסדר המקראי שבין פסוק והמדנים מכרו אותו לבין ויוסף הורד מצרימה, שבעצם מכירה זו סמכה התורה את פרשת יהודה קודם שנסתיים ענין יוסף. השם משמואל נשען על תחושה פרשנית זו בדקדוק הפתיחה החוזרת של ויוסף הורד מצרימה, ומבאר שאין זו רק חזרה לסיפור הקודם אלא ציון של ירידה רוחנית חדשה לקראת הניסיון.",
       "verification": {
@@ -822,9 +816,9 @@
         },
         "blind_target_thesis_he": "ילקוט שמעוני המביא דברי חכמינו על ירידת יהודה בעת מכירת יוסף ומקשה שאין צריך לומר ויוסף הורד מצרימה אלא לרבי יוחנן שאמר כדי ונפסק"
       },
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Torat Emet",
-      "source_version_url": "https://www.toratemetfreeware.com/online/f_05109.html",
+      "source_license_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_144.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Torah_144.1",
       "one_line_note_he": "ראו בילקוט שמעוני ההערה המדרשית על הסמיכות בין והמדנים מכרו אותו לבין ויוסף הורד מצרימה.",
       "scope": "segment",
       "rhetorical_stance": "yesod_lineage",
@@ -842,7 +836,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "יוסף הורד מצרימה, נראה דאף",
       "title_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון",
-      "synthesis_he": "בראשית רבה פ״ה:ב׳: הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון · ילקוט שמעוני על התורה קמ״ד:א׳: ראו בילקוט שמעוני ההערה המדרשית על הסמיכות בין והמדנים מכרו אותו לבין ויוסף הורד מצרימה. · עץ יוסף: מפרש שהסמיכות היא בירידת מדרגה אצל יוסף ויהודה ומזכיר את פירוש רשי · שם משמואל, וישב תרע\"א: במאמרנו מדייק השם משמואל מהכפילות שנאמר ויוסף הורד מצרימה אחרי שכבר סופרה מכירתו, כי לפני",
+      "synthesis_he": "בראשית רבה פ״ה:ב׳: הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון · ילקוט שמעוני על התורה קמ״ד:א׳: ראו בילקוט שמעוני ההערה המדרשית על הסמיכות בין והמדנים מכרו אותו לבין ויוסף הורד מצרימה. · עץ יוסף: מפרש שהסמיכות היא בירידת מדרגה אצל יוסף ויהודה ומזכיר את פירוש רשי · שם משמואל, וישב תרע\"א: במאמרנו מדייק השם משמואל מהכפילות שנאמר ויוסף הורד מצרימה אחרי שכבר סופרה מכירתו, כי לפני הניסיון הורד יוסף ממדרגת יראתו כדי שיוכל להתקיים",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",

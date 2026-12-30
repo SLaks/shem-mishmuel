@@ -285,17 +285,6 @@
             "cit-vayechi-5672-06-06"
           ]
         }
-      ],
-      "biur_notes": [
-        {
-          "note_id": "bn-vayechi-5672-06-s01-mus-1",
-          "kind": "kiyzua_axiom",
-          "anchor_he": "וידוע (תיקון)",
-          "explanation_he": "השבת הדברים למקומם הראוי וחיבור כוחות מפורדים למבנה הרמוני ומאוזן המסוגל להחזיק קדושה לאורך זמן.",
-          "root_ref": "Etz Chaim 11:1",
-          "root_display_he": "עץ חיים שער התיקון",
-          "musag_id": "tikkun"
-        }
       ]
     }
   ],
@@ -345,12 +334,12 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-a3891636",
-      "angle_label_he": "תמיהה מדוע מיהרו האחים ליפול לפני יוסף אחר בכיו",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_50.18",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_50.18",
+      "angle_id": "ang-86038eee",
+      "angle_label_he": "טעם הכנעת האחים תחת יוסף ויישומו לימי השובבים",
       "apparatus_tier": "makor"
     },
     {
@@ -372,7 +361,8 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -398,12 +388,12 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_50.18.1",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_50.18.1",
       "apparatus_tier": "remez",
-      "angle_id": "ang-c1dc7731",
+      "angle_id": "ang-2ab7f5d3",
       "angle_label_he": "טעם הכנעת האחים תחת יוסף ויישומו לימי השובבים"
     },
     {
@@ -414,58 +404,55 @@
         "char_end": 258,
         "exact_text": "כיון שנפטר יעקב אבינו נסתם עיניהם ולבם של ישראל מצרת השיעבוד"
       },
-      "category": "rishonim",
+      "category": "tanach",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "רש\"י על בראשית מ״ז:כ״ח:א׳",
-      "sefaria_ref": "Rashi on Genesis 47:28:1",
-      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_47.28.1",
-      "canonical_excerpt_he": "ויחי יעקב. לָמָּה פָּרָשָׁה זוֹ סְתוּמָה? לְפִי שֶׁכֵּיוָן שֶׁנִּפְטַר יַעֲקֹב אָבִינוּ נִסְתְּמוּ עֵינֵיהֶם וְלִבָּם שֶׁל יִשְׂרָאֵל מִצָּרַת הַשִּׁעְבּוּד, שֶׁהִתְחִילוּ לְשַׁעְבְּדָם; דָּבָר אַחֵר: שֶׁבִּקֵּשׁ לְגַלּוֹת אֶת הַקֵּץ לְבָנָיו, וְנִסְתַּם מִמֶּנּוּ. בִּבְ\"רַ:",
-      "source_text_available": true,
-      "source_provider": "sefaria",
+      "display_ref_he": "בראשית מ״ז",
+      "sefaria_ref": "External:בראשית מ״ז",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-vayechi-5672-06-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6493,
-          "weakest_dimension": "work_authority_match",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.9363,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.22,
+            "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
+            "chronological_plausibility": 0.95
           },
           "action_flags": [
-            "CHAZAL_CUE_NON_CHAZAL_WITNESS"
+            "UNVERIFIED_EXTERNAL_TEXT"
           ],
-          "recommended_action": "blind_review_work_authority_match"
+          "recommended_action": "resolve_external_source_text"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_47.28.1",
-      "quote_spans": [
-        [
-          59,
-          156
-        ]
+      "apparatus_tier": "makor",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Rashi on Genesis 47:28:1",
+          "display_he": "רש\"י על בראשית מ״ז:כ״ח:א׳",
+          "relationship_note_he": "מובא במפרש/ילקוט מאוחר — המקור הראשי חסר במאגר המקומי",
+          "source_text_available": true
+        }
       ],
-      "angle_id": "ang-b9a4447d",
-      "angle_label_he": "השכלת השבטים להעדיף עבדות ליוסף על פני שעבוד מצרים",
-      "apparatus_tier": "makor"
+      "unresolved_source_id": "unres-83bc2ee360"
     },
     {
       "citation_id": "cit-cue-vayechi-5672-06-s01-065",
@@ -571,12 +558,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-fd5222d2",
-      "angle_label_he": "יישוב לשון לפיכך במדרש הסנה ומעלת הכניעה שבלב",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Lamentations_3.33",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Lamentations_3.33",
       "cited_via": [
         {
           "citation_id": "cit-cue-vayechi-5672-06-s01-065",
@@ -587,7 +572,9 @@
           "unresolved_source_id": "unres-cit-cue-vayechi-5672-06-s01-065"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-5322f180",
+      "angle_label_he": "טעם הכנעת האחים תחת יוסף ויישומו לימי השובבים"
     },
     {
       "citation_id": "cit-vayechi-5672-06-04",
@@ -617,12 +604,12 @@
         "audit_id": "aud-cit-vayechi-5672-06-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7386,
+          "composite_score": 0.7516,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.8824,
-            "relevance": 0.9319,
+            "lexical_fidelity": 0.9375,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -651,10 +638,10 @@
           318
         ]
       ],
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_60.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_60.2",
       "apparatus_tier": "makor",
       "angle_id": "ang-9db05ec0",
       "angle_label_he": "טעם הכנעת האחים תחת יוסף ויישומו לימי השובבים"
@@ -704,10 +691,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Proverbs_17.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Proverbs_17.2",
       "cited_via": [
         {
           "citation_id": "cit-vayechi-5672-06-04",
@@ -717,8 +704,6 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-14f2d291",
-      "angle_label_he": "עצת האחים להשתעבד ליוסף כנגד גזירת גלות מצרים הקרובה",
       "apparatus_tier": "makor"
     },
     {
@@ -774,13 +759,11 @@
           119
         ]
       ],
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
-      "apparatus_tier": "makor",
-      "angle_id": "ang-d1f89711",
-      "angle_label_he": "טעם הכנעת האחים תחת יוסף ויישומו לימי השובבים"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Berakhot_7a.22",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Berakhot_7a.22",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [

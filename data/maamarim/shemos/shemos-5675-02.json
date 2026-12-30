@@ -512,14 +512,12 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_1.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_1.1",
       "ellipsis_tail_he": "רְאוּבֵ֣ן שִׁמְע֔וֹן לֵוִ֖י וִיהוּדָֽה׃",
-      "apparatus_tier": "makor",
-      "angle_id": "ang-aabbe23b",
-      "angle_label_he": "ביאור את יעקב כהצטיידות ישראל בשתי המידות יחדיו"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-shemos-5675-02-s01-110",
@@ -567,18 +565,17 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_30.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_30.3",
       "quote_spans": [
         [
           157,
           191
         ]
       ],
-      "angle_id": "ang-86f9df0b",
-      "angle_label_he": "טעם חזרת שמות השבטים כדי להקדים הרפואה של הגאולה לגלות"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-shemos-5675-02-01",
@@ -608,12 +605,12 @@
         "audit_id": "aud-cit-shemos-5675-02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -621,10 +618,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "cited_via": [
@@ -643,11 +638,11 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-d0bffb21",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_3.7",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_3.7",
+      "angle_id": "ang-f6dc41bb",
       "angle_label_he": "הזכרת ישראל ביחיד בגלות מצרים ובגאולה מצד אחדות רגש הנפש"
     },
     {
@@ -678,27 +673,29 @@
         "audit_id": "aud-cit-shemos-5675-02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9397,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7577,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_1.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_1.5",
       "chain_children": [
         {
           "citation_id": "cit-shemos-5675-02-01",
@@ -723,8 +720,7 @@
           220
         ]
       ],
-      "angle_id": "ang-d8c0a1d8",
-      "angle_label_he": "טעם חזרת שמות השבטים כדי להקדים הרפואה של הגאולה לגלות"
+      "angle_id": "ang-d8c0a1d8"
     },
     {
       "citation_id": "cit-iv-shemos-5675-02-s01-01",
@@ -754,12 +750,12 @@
         "audit_id": "aud-cit-iv-shemos-5675-02-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -767,16 +763,14 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_2.24",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_2.24",
       "cited_via": [
         {
           "citation_id": "cit-shemos-5675-02-05",
@@ -793,9 +787,7 @@
         ]
       ],
       "ellipsis_tail_he": "וַיִּזְכֹּ֤ר אֱלֹהִים֙ אֶת־בְּרִית֔וֹ אֶת־אַבְרָהָ֖ם אֶת־יִצְחָ֥ק וְאֶֽת־יַעֲקֹֽב׃",
-      "apparatus_tier": "makor",
-      "angle_id": "ang-2b80305e",
-      "angle_label_he": "ביאור שיתוף השכינה בצרת ישראל והתעלות התפילה אל צער כביכול"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-shemos-5675-02-02",
@@ -849,10 +841,10 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Megillah_13b.13",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Megillah_13b.13"
     },
     {
       "citation_id": "cit-vc-shemos-5675-02-s01-01",
@@ -899,10 +891,10 @@
         }
       },
       "sefaria_url": "https://www.sefaria.org/Hosea_7.1",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Hosea_7.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Hosea_7.1",
       "quote_spans": [
         [
           0,
@@ -910,8 +902,8 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "angle_id": "ang-ad982f9f",
-      "angle_label_he": "קושיית חזרת השבטים ויסוד הרפואה הקודמת למכה בישראל"
+      "angle_id": "ang-638b73dd",
+      "angle_label_he": "טעם חזרת שמות השבטים כדי להקדים הרפואה של הגאולה לגלות"
     },
     {
       "citation_id": "cit-vc-shemos-5675-02-s01-02",
@@ -958,10 +950,10 @@
         }
       },
       "sefaria_url": "https://www.sefaria.org/Isaiah_19.22",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Isaiah_19.22",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Isaiah_19.22",
       "quote_spans": [
         [
           0,
@@ -969,7 +961,7 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "angle_id": "ang-8d6fb40b",
+      "angle_id": "ang-44979b33",
       "angle_label_he": "טעם חזרת שמות השבטים כדי להקדים הרפואה של הגאולה לגלות"
     },
     {
@@ -1000,13 +992,13 @@
         "audit_id": "aud-cit-shemos-5675-02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.884,
+          "composite_score": 0.8337,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7858,
-            "relevance": 1.0,
-            "topic_alignment": 0.8529,
+            "lexical_fidelity": 0.7069,
+            "relevance": 0.9,
+            "topic_alignment": 0.7914,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1024,9 +1016,9 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Akeidat Yitzchak, Pressburg 1849",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Akeidat_Yitzchak,_Mavo_Shearim_8",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Akeidat_Yitzchak,_Mavo_Shearim_8"
     }
   ],
@@ -1048,8 +1040,8 @@
       "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
       "sefaria_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
       "target_excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית צריך לגאול את נפשו בפרטות.",
       "relationship_type": "lineage_root",
       "rhetorical_stance": "oral_ur_source",
@@ -1076,7 +1068,7 @@
       "blueprint_step_ids": [
         "p1-m1"
       ],
-      "source_version_title": "Eichen edition. Jerusalem, 2011",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
       "sugya_dossier_id": "dos-d1a9ea580b"
     },
@@ -1189,8 +1181,8 @@
       "sefaria_ref": "Chiddushei HaRim on Torah, Shemot 3",
       "sefaria_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah%2C_Shemot_3",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "target_excerpt_he": "ואלה שמות בני ישראל הבאים כו'. ואינו מובן גם התחיל בני ישראל וסיים את יעקב. וגם כבר הזכירו פ' ויגש. אולם במדרש חז\"ל השבטים ע\"ש גאולתם נק' ראובן כי ראה ה' שמעון וישמע ה' כו' וכן כולם ע\"ש. מבואר כי לעולם מה שמצירין את ישראל המכוון עבור הגאולה שגאלם ממנו בתוספות בירור ובתוספות טובה מקודם ותמיד כשבאים מצרימה הולך עמם השמות המורים על הגאולה שהשם מורה על כל המהות וכל ענינו של אדם והתכלית שבא לעולם בשבילו כמ\"ש ראו קרא ה' בשם בצלאל כו' ואמלא כו'. וביעקב כ' הכי כו' קרא ויעקבני. שנקרא מתולדתו ע\"ש הרמאות שעם עיקש תתפתל. כי כתיב הוא ישופך ראש ששם אין לס\"א נגיעה ותשופנו עקב היינו בעוה\"ז שהוא העקב והסוף של כל העולמות שם יש לו מגע להטות מהיושר....",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "...וגם כבר הזכירו פ' ויגש. אולם במדרש חז\"ל השבטים ע\"ש גאולתם נק' ראובן כי ראה ה' שמעון וישמע ה' כו' וכן כולם ע\"ש. מבואר כי לעולם מה שמצירין את ישראל המכוון עבור הגאולה שגאלם ממנו בתוספות בירור ובתוספות טובה מקודם ותמיד כשבאים מצרימה הולך עמם השמות המורים על הגאולה שהשם מורה על כל המהות וכל ענינו של אדם והתכלית שבא לעולם בשבילו כמ\"ש ראו קרא ה' בשם בצלאל כו' ואמלא כו'. וביעקב כ' הכי כו' קרא ויעקבני. שנקרא מתולדתו ע\"ש הרמאות שעם עיקש תתפתל. כי כתיב הוא ישופך ראש ששם אין לס\"א נגיעה ותשופנו עקב היינו בעוה\"ז שהוא העקב והסוף של כל העולמות שם יש לו מגע להטות מהיושר.... ... ואלה שמות בני ישראל הבאים כו'. ואינו מובן גם התחיל בני ישראל וסיים את יעקב. וגם כבר הזכירו פ' ויגש. אולם במדרש חז\"ל השבטים ע\"ש גאולתם נק' ראובן כי ראה ה' שמעון וישמע ה' כו' וכן כולם ע\"ש....",
       "relationship_type": "lineage_root",
       "footnote_he": "בחידושי הרי״ם מבואר שכל מיצר נועד לתוספת בירור וגאולה, ושמות השבטים שהולכים עמהם מבטאים את מהותם ותכליתם הקדומה.",
       "verification": {
@@ -1204,8 +1196,8 @@
         },
         "blind_target_thesis_he": "השמות מורים על הגאולה והתכלית כי הצרות לישראל מכוונות מראש לטובה ובירור."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Chidushei HaRim veGur Aryeh, Bilgoray, 1912",
+      "source_license_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah,_Shemot_3",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah,_Shemot_3",
       "shared_anchors": [
         "Exodus 1:1"
@@ -1236,7 +1228,7 @@
       "sefaria_ref": "Maor VaShemesh, Shemot 3",
       "sefaria_url": "https://www.sefaria.org/Maor_VaShemesh%2C_Shemot_3",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "...כי ידוע שתורתינו הקדושה היא נצחיית וישנה בכל עת וזמן מחמת כי רוח הקודש הוא דבר שאין לה הפסק והגם כי בעת שנאמר רו\"הק הוא על ענין שהוא באותו זמן אעפי\"כ נתלבש באותו רו\"הק ענין נצחיי וא\"ס ולכן כמו כן בקריאת שם השבטים הגם שנקראו בשמות ע\"ש המאורע כמבואר בהפסוקים מ\"מ כיון שנקראו בשמות עפ\"י רו\"הק בוודאי שנתלבש בקריאת שמותם ענין נצחיי וזהו כוונת מאמרם ז\"ל שהשבטים הוזכרו כאן ע\"ש הגאולה ראובן ע\"ש ראה ראיתי את עני עמי כו' וכן כולם והענין הוא כי כל אחד משבטים בבואם למצרים המשיך משרשו גאולת מצרים לעתיד לבוא ראובן המשיך ענין ראיתי את עני עמי וכן כולם שיראה ה' בעניות של ישראל וישמע צעקתם בהתחננם אליו ית\"ש ויתחבר להם בכל צרתם לו צר כביכול וכמו שאמרו חז\"ל שבזכות השבטים נגאלו ישראל וזהו פי' ואלה שמות בני ישראל הבאים מצרימה כו' ר\"ל שבעת בואם למצרים אלה שמותם ע\"ש ביאתם למצרים שנרמז בשמותם...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "במאור ושמש מבואר שדברי רוח הקודש הם נצחיים, ולכן בקריאת שמות השבטים נתלבש כח נצחי שהמשיך משרשו את הגאולה בבואם למצרים.",
@@ -1251,8 +1243,8 @@
         },
         "blind_target_thesis_he": "כיון שהשמות ניתנו ברוח הקודש הנצחית התלבש בהם רמז נצחי לגאולת מצרים."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Maor Vashemesh, Breslau, 1842",
+      "source_license_url": "https://www.sefaria.org/Maor_VaShemesh,_Shemot_3",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Maor_VaShemesh,_Shemot_3",
       "shared_anchors": [
         "Exodus 1:1"
@@ -1275,7 +1267,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "במד\"ר ואלה שמות בני ישראל",
       "title_he": "טעם חזרת שמות השבטים כדי להקדים הרפואה של הגאולה לגלות",
-      "synthesis_he": "אור חדש ג׳:א׳:ו׳: באור חדש מבאר המהר״ל שבישראל אין כליה ולכן המכה אינה עומדת בפני עצמה אלא נובעת מן הרפואה · תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט: שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל. · מאור ושמש, שמות ג׳: במאור ושמש מבואר שדברי רוח הקודש הם נצחיים, ולכן בקריאת שמות השבטים נתלבש כח נצחי שהמשיך משרשו · חידושי הרי\"ם על התורה, שמות ג׳: בחידושי הרי״ם מבואר שכל מיצר נועד לתוספת בירור וגאולה, ושמות השבטים שהולכים עמהם מבטאים את",
+      "synthesis_he": "אור חדש ג׳:א׳:ו׳: באור חדש מבאר המהר״ל שבישראל אין כליה ולכן המכה אינה עומדת בפני עצמה אלא נובעת מן הרפואה המזומנת לה, ועל כן הסיבה קודמת למסובב. · תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט: שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל. · מאור ושמש, שמות ג׳: במאור ושמש מבואר שדברי רוח הקודש הם נצחיים, ולכן בקריאת שמות השבטים נתלבש כח נצחי שהמשיך משרשו את הגאולה בבואם · חידושי הרי\"ם על התורה, שמות ג׳: בחידושי הרי״ם מבואר שכל מיצר נועד לתוספת בירור וגאולה, ושמות השבטים שהולכים עמהם מבטאים את מהותם ותכליתם הקדומה.",
       "steps": [
         {
           "stratum": "maharal_shelah_ramchal",
@@ -1310,7 +1302,7 @@
           "display_ref_he": "חידושי הרי\"ם על התורה, שמות ג׳",
           "sefaria_ref": "Chiddushei HaRim on Torah, Shemot 3",
           "source_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah%2C_Shemot_3",
-          "excerpt_he": "ואלה שמות בני ישראל הבאים כו'. ואינו מובן גם התחיל בני ישראל וסיים את יעקב. וגם כבר הזכירו פ' ויגש. אולם במדרש חז\"ל השבטים ע\"ש גאולתם נק' ראובן כי ראה ה'",
+          "excerpt_he": "...וגם כבר הזכירו פ' ויגש. אולם במדרש חז\"ל השבטים ע\"ש גאולתם נק' ראובן כי ראה ה' שמעון וישמע ה' כו' וכן כולם ע\"ש. מבואר כי לעולם מה שמצירין את ישראל המכוון",
           "note_he": "בחידושי הרי״ם מבואר שכל מיצר נועד לתוספת בירור וגאולה, ושמות השבטים שהולכים עמהם מבטאים את מהותם ותכליתם הקדומה."
         }
       ],

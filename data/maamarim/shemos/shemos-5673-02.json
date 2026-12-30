@@ -291,12 +291,12 @@
         "audit_id": "aud-cit-shemos-5673-02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7062,
+          "composite_score": 0.7044,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.8645,
-            "relevance": 0.8224,
+            "relevance": 0.806,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
@@ -310,19 +310,17 @@
           "recommended_action": "prefer_liturgical_witness"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_1.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_1.4",
       "quote_spans": [
         [
           0,
           218
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-7353b9d2",
-      "angle_label_he": "ביטול החיות בפגם הברית והתחדשות העבודה כל יום"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-shemos-5673-02-s01-01",
@@ -369,10 +367,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01635.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Vayikra_Rabbah_32.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Vayikra_Rabbah_32.5",
       "quote_spans": [
         [
           71,
@@ -461,12 +459,12 @@
         "audit_id": "aud-cit-mem-shemos-5673-02-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -474,16 +472,14 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Ecclesiastes_5.9",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ecclesiastes_5.9",
       "quote_spans": [
         [
           0,
@@ -491,8 +487,6 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "angle_id": "ang-c446673b",
-      "angle_label_he": "פירוש הבאים מצרימה מלשון הווה מכוח התחדשותו המתמדת של יעקב",
       "extra_anchors": [
         {
           "char_start": 1401,
@@ -536,13 +530,13 @@
         "audit_id": "aud-cit-cue-shemos-5673-02-s01-057",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8823,
+          "composite_score": 0.8178,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.7823,
-            "relevance": 1.0,
-            "topic_alignment": 0.8502,
+            "lexical_fidelity": 0.675,
+            "relevance": 0.9,
+            "topic_alignment": 0.7665,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -550,7 +544,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "none"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "quote_spans": [
@@ -559,10 +553,11 @@
           168
         ]
       ],
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01637.html"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Devarim_Rabbah_2.26",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Devarim_Rabbah_2.26",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -625,8 +620,8 @@
       "sefaria_ref": "Gevurot Hashem 3:2",
       "sefaria_url": "https://www.sefaria.org/Gevurot_Hashem.3.2",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Gevurot_Hashem.3.2",
       "target_excerpt_he": "שהיו ישראל במצרים כמו שנבלע העובר בבטן אמו, כי כן היו ישראל במצרים כמו העובר שמתהוה בבטן אמו ולבסוף יוצא כאשר נשלם הוייתו, וכור הברזל מברר את הכסף מן הסיגים עד שנעשו אומה שלמה.",
       "relationship_type": "lineage_root",
       "rhetorical_stance": "mashal_isomorphism",
@@ -652,7 +647,7 @@
       "blueprint_step_ids": [
         "p1-m1"
       ],
-      "source_version_title": "Gevurot Hashem, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2015-2020",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gevurot_Hashem.3.2"
     },
     {
@@ -671,8 +666,8 @@
       "sefaria_ref": "Or HaChaim on Genesis 40:14:1",
       "sefaria_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis.40.14.1",
       "source_provider": "sefaria",
-      "source_license": "CC0",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis.40.14.1",
       "target_excerpt_he": "וטעם שנענש יוסף שנתוספו לו שתי שנים, כי טעה בחושבו כי מרצונו ובחירתו של שר המשקים תהיה פקידת יוסף, ולא כן הוא, שאמת כי ה׳ יעשה הדבר על ידו ממילא אבל לא לדעתו ורצונו.",
       "relationship_type": "lineage_root",
       "rhetorical_stance": "silent_verbal_source",
@@ -696,8 +691,8 @@
       "blueprint_step_ids": [
         "p1-m1"
       ],
-      "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/"
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis.40.14.1"
     },
     {
       "parallel_id": "par-pp-shemos-5673-02-s01-torah-or-terumah-80a-s",
@@ -837,7 +832,7 @@
           "stratum": "downstream_reception",
           "rhetorical_stance": "complementary_elaboration",
           "display_ref_he": "אמרי אמת, פרשת מקץ–ויגש ד״ה צפנת פענח",
-          "sefaria_ref": "Otzaria:אמרי אמת#142",
+          "sefaria_ref": "Otzaria:אמרי אמת",
           "source_url": "https://github.com/Sivan22/otzaria-library",
           "excerpt_he": "ויקרא פרעה שם יוסף צפנת פענח, דקדק האמרי אמת שלפי פירוש רש״י מפרש הצפונות היה צריך להיקרא פענח צפונות, אלא שמרמז על כחו של יוסף להסתיר את עצמו, וזהו צפנת",
           "note_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה."

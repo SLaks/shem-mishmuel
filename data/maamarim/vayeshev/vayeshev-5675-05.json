@@ -635,12 +635,12 @@
         "audit_id": "aud-cit-vayeshev-5675-02-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6261,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.7529,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.3348,
+            "relevance": 0.6147,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -648,26 +648,22 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Sotah_14a.14",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Sotah_14a.14",
       "quote_spans": [
         [
           328,
           345
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-c113bb50",
-      "angle_label_he": "מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayeshev-5675-05-s02-116",
@@ -745,12 +741,12 @@
         "audit_id": "aud-cit-vayeshev-5675-02-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7734,
+          "composite_score": 0.773,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.7992,
+            "relevance": 0.7955,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -763,18 +759,16 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Yevamot_53b.12",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Yevamot_53b.12",
       "quote_spans": [
         [
           133,
           165
         ]
       ],
-      "angle_id": "ang-4fbb08b2",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
       "apparatus_tier": "remez"
     },
     {
@@ -804,12 +798,12 @@
         "audit_id": "aud-cit-vayeshev-5675-02-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.698,
+          "composite_score": 0.6972,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6976,
-            "relevance": 0.7841,
+            "relevance": 0.7775,
             "topic_alignment": 0.7841,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -824,10 +818,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Yevamot_71b.14",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Yevamot_71b.14",
       "quote_spans": [
         [
           37,
@@ -884,10 +878,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_46.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_46.4",
       "quote_spans": [
         [
           274,
@@ -916,8 +910,8 @@
       "seg_index": 2,
       "source_anchor": {
         "char_start": 761,
-        "char_end": 787,
-        "exact_text": "עם לבן גרתי ואחר עד עתה עד"
+        "char_end": 784,
+        "exact_text": "עם לבן גרתי ואחר עד עתה"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -956,10 +950,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_32.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_32.5",
       "extra_anchors": [
         {
           "char_start": 1518,
@@ -982,8 +976,6 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-2049354b",
-      "angle_label_he": "מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור",
       "apparatus_tier": "makor",
       "quote_spans": [
         [
@@ -1012,7 +1004,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "חילוף נוסח בין תיבת שעדיין לתיבת עד שלא"
+        "girsa_variant_note_he": "חילוף נוסח בין תיבת שעדיין לתיבת עד שלא",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -1021,12 +1014,12 @@
         "audit_id": "aud-cit-cue-vayeshev-5675-05-s02-301",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7008,
+          "composite_score": 0.6998,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7687,
-            "relevance": 0.9497,
+            "relevance": 0.941,
             "topic_alignment": 0.8396,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
@@ -1062,10 +1055,10 @@
           "source_provider": "sefaria"
         }
       ],
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_75.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_75.5",
       "quote_spans": [
         [
           204,
@@ -1105,13 +1098,13 @@
         "audit_id": "aud-cit-vayeshev-5675-02-s02-15",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6015,
+          "composite_score": 0.6035,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.32,
             "relevance": 0.9,
-            "topic_alignment": 0.2502,
+            "topic_alignment": 0.255,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1123,11 +1116,11 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-3c7265b9",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_32.6",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_32.6",
+      "angle_id": "ang-0c9bdff2",
       "angle_label_he": "מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור",
       "apparatus_tier": "remez",
       "extra_anchors": [
@@ -1182,13 +1175,13 @@
         "audit_id": "aud-cit-cue-vayeshev-5675-05-s02-302",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7497,
+          "composite_score": 0.7042,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.5317,
-            "relevance": 0.8627,
-            "topic_alignment": 0.8719,
+            "lexical_fidelity": 0.4748,
+            "relevance": 0.7842,
+            "topic_alignment": 0.6942,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1199,9 +1192,9 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Lublin, 1884",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Megalleh_Amukkot_on_Torah,_Vayetzei_1",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Megalleh_Amukkot_on_Torah,_Vayetzei_1",
       "quote_spans": [
         [
@@ -1264,18 +1257,16 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Isaiah_1.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Isaiah_1.3",
       "quote_spans": [
         [
           0,
           22
         ]
       ],
-      "angle_id": "ang-47d23144",
-      "angle_label_he": "ביאור שתי בחינות יצר הרע כשור וכחמור והכנעתם בתורה ובחסד",
       "apparatus_tier": "makor"
     },
     {
@@ -1295,7 +1286,8 @@
       "canonical_excerpt_he": "...בַּהֲדַר גְּאוֹן עֻזֶּךָ עַל כָּל יוֹשְׁבֵי תֵבֵל אַרְצֶךָ, וְיֵדַע כָּל פָּעוּל כִּי אַתָּה פְעַלְתּוֹ וְיָבִין כָּל יְצִיר כִּי אַתָּה יְצַרְתּוֹ וְיֹאמַר כֹּל אֲשֶׁר נְשָׁמָה בְאַפּ\"וֹ (בגי' חנוכ\"ה) יְהֹוָ\"ה אֱלֹהֵ\"י יִשְׂרָאֵ\"ל מֶלֶ\"ךְ וּמַלְכוּת\"וֹ בַּכֹּ\"ל מָשָׁלָ\"ה (בגי' כ\"ו פעמים חנ\"ה אותיות חנוכ\"ה, ובגי' מתתיה\"ו ב\"ן יוחנ\"ן כה\"ן גדו\"ל חשמנא\"י ובני\"ו) . אָמֵן נֶצַח סֶלָה וָעֶד: לפני ההדלקה מברכים להדליק נר ושעשה נסים ובערב הראשון מוסיפים ברכת שהחיינו: בָּרוּךְ אַתָּה יְהֹוָה אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם אֲשֶׁר קִדְּשָׁנוּ בְּמִצְוֹתָיו וְצִוָּנוּ...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -1304,30 +1296,32 @@
         "audit_id": "aud-cit-vayeshev-5675-02-s02-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8179,
-          "weakest_dimension": "relevance",
-          "triage_tier": "high",
+          "composite_score": 0.6936,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7208,
-            "relevance": 0.7148,
+            "relevance": 0.7138,
             "topic_alignment": 0.8022,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_text_available": true,
       "source_provider": "sefaria",
       "source_url": "https://www.sefaria.org/Siddur_Sefard,_Chanukah,_Menorah_Lighting",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Torat Emet 357",
-      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Siddur_Sefard,_Chanukah,_Menorah_Lighting",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Siddur_Sefard,_Chanukah,_Menorah_Lighting",
       "quote_spans": [
         [
           63,
@@ -1364,13 +1358,13 @@
         "audit_id": "aud-cit-vayeshev-5675-02-s02-12",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7761,
+          "composite_score": 0.855,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6004,
-            "relevance": 0.8587,
-            "topic_alignment": 0.7083,
+            "lexical_fidelity": 0.7275,
+            "relevance": 1.0,
+            "topic_alignment": 0.8075,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1378,14 +1372,14 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_49.14",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_49.14",
       "quote_spans": [
         [
           0,
@@ -1396,7 +1390,7 @@
           149
         ]
       ],
-      "angle_id": "ang-e7831fb8",
+      "angle_id": "ang-0eb13df3",
       "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב",
       "apparatus_tier": "makor"
     }
@@ -1465,7 +1459,7 @@
       "blueprint_step_id": "p2-m1",
       "dibur_hamatchil_he": "הנה במצות מילה שהוא חיתוך",
       "title_he": "מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור",
-      "synthesis_he": "בראשית רבה מ״ו:ד׳: מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור · עץ יוסף: המפרש מבהיר את פירוש ונתכרכמו ומקביל את יראת המטרונה לנפילת אברהם על פניו · אגלי טל, הקדמה: האבני נזר בהקדמת האגלי טל מביא בשם רבו מקוטצק כי פגם הברית נעוץ במוח, ועל כן תיקונו המרכזי הוא",
+      "synthesis_he": "בראשית רבה מ״ו:ד׳: מילה ופריעה כתיקון הגוף והשכל כנגד שור וחמור · עץ יוסף: המפרש מבהיר את פירוש ונתכרכמו ומקביל את יראת המטרונה לנפילת אברהם על פניו · אגלי טל, הקדמה: האבני נזר בהקדמת האגלי טל מביא בשם רבו מקוטצק כי פגם הברית נעוץ במוח, ועל כן תיקונו המרכזי הוא בעמל התורה ובעיון ההלכה המתבצעים בכוח המוח",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",
@@ -1488,7 +1482,7 @@
           "stratum": "polish_pshischa_kotzk_sochatchov",
           "rhetorical_stance": "halachic_aggadic_bridge",
           "display_ref_he": "אגלי טל, הקדמה",
-          "sefaria_ref": "Otzaria:אגלי טל#11",
+          "sefaria_ref": "Otzaria:אגלי טל",
           "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%94%D7%9C%D7%9B%D7%94/%D7%A9%D7%95%D7%9C%D7%97%D7%9F%20%D7%A2%D7%A8%D7%95%D7%9A/%D7%9E%D7%A4%D7%A8%D7%A9%D7%99%D7%9D/%D7%90%D7%92%D7%9C%D7%99%20%D7%98%D7%9C.txt",
           "excerpt_he": "...וביותר בלימוד התורה בעיון. עפ\"י מה ששמעתי מאדומו\"ר זצ\"ל בפי' דברי הזוה\"ק שעל חטא שז\"ל אינו מועיל תשובה משום דתשובה הוא מלב כדכתיב ולבבו יבין ושב וגו'.",
           "note_he": "האבני נזר בהקדמת האגלי טל מביא בשם רבו מקוטצק כי פגם הברית נעוץ במוח, ועל כן תיקונו המרכזי הוא בעמל התורה ובעיון ההלכה המתבצעים בכוח המוח הגבוה ממקום הפגם שבלב. השם"

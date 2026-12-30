@@ -439,15 +439,6 @@
       ],
       "biur_notes": [
         {
-          "note_id": "bn-chanukah-5676-03-s03-mus-1",
-          "kind": "kiyzua_axiom",
-          "anchor_he": "שידוע (מלכות)",
-          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
-          "root_ref": "Zohar 1:181a",
-          "root_display_he": "זוהר ח״א קפא ע״א",
-          "musag_id": "malchut"
-        },
-        {
           "note_id": "bn-chanukah-5676-03-s03-knal",
           "kind": "knal_premise",
           "anchor_he": "כנ\"ל",
@@ -488,23 +479,24 @@
         "audit_id": "aud-cit-vag-chanukah-5676-03-02-026-w2",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5831,
+          "composite_score": 0.5356,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.5529,
             "relevance": 0.9,
-            "topic_alignment": 0.7053,
+            "topic_alignment": 0.6713,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.92
+            "chronological_plausibility": 0.35
           },
           "action_flags": [
-            "EXPLICIT_WORK_MISMATCH"
+            "EXPLICIT_WORK_MISMATCH",
+            "UNATTRIBUTED_LATE_CONCURRENCY"
           ],
-          "recommended_action": "re_retrieve_with_context_constraint"
+          "recommended_action": "re_retrieve_classical_or_prune"
         }
       },
       "source_url": "https://www.sefaria.org/Petach_Einayim_on_Shabbat_21b.1",
@@ -583,10 +575,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Deuteronomy_20.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Deuteronomy_20.2",
       "quote_spans": [
         [
           42,
@@ -642,9 +634,9 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Deuteronomy_20.3.1",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Deuteronomy_20.3.1",
       "extra_anchors": [
         {
@@ -659,7 +651,7 @@
           ]
         }
       ],
-      "angle_id": "ang-dc84a98b",
+      "angle_id": "ang-5db31fac",
       "angle_label_he": "קבלת מלכות שמים בקריאת שמע מאחדת הכוחות כנגד פירוד האומות",
       "expounding_sources": [
         {
@@ -672,17 +664,6 @@
           "stance": "expands",
           "supercommentary_of": "Rashi",
           "stance_note_he": "מוסיף את המקור התלמודי והדיוק בפסוק שבבסיס רשי"
-        },
-        {
-          "sefaria_ref": "Gur Aryeh on Devarim 20:3:1",
-          "display_he": "גור אריה",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "טעם נצחון האחדות",
-          "one_line_note_he": "מבאר את דקדוק רשי ומוסיף טעם פנימי כי דבקותם באחדות השם גוברת על כח האומות",
-          "excerpt_he": "אפילו אין בכם אלא זכות קריאת שמע וכו'. דאם לא כן, לא הוי ליה למימר \"שמע ישראל\", רק הוי ליה למכתב 'ודבר אליהם היום אתם קרבים וגו\" (כ\"ה ברא\"ם). וטעם הדבר כי זכות קריאת שמע די להם לנצח, כי האחדות שהם מאמינים בו – שהם מנצחים את כח האומות, לפי שהם דבקים בכח אחד, שהאחד מורה על שאין מבלעדו. ומאחר שאין מבלעדו, נמצא כי הוא גובר על הכל, עד שאין הכל נחשב אצלו, רק כח אחד. וישראל דבקים באחד, לכך הם גוברים על האומות, כמו שהוא",
-          "stance": "expands",
-          "supercommentary_of": "Rashi",
-          "stance_note_he": "מרחיב את דברי רשי בהסבר עמוק לכוחה של קריאת שמע במלחמה"
         },
         {
           "sefaria_ref": "Siftei Chakhamim, Deuteronomy 20:3:1",
@@ -725,12 +706,12 @@
         "audit_id": "aud-cit-chanukah-5676-03-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7636,
+          "composite_score": 0.7713,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6098,
-            "relevance": 0.7613,
+            "relevance": 0.8309,
             "topic_alignment": 0.7156,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -743,9 +724,9 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Ner Mitzvah, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2012",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_I_8",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_I_8",
       "quote_spans": [
         [
@@ -799,10 +780,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_2.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_2.2",
       "apparatus_tier": "makor"
     },
     {
@@ -833,29 +814,27 @@
         "audit_id": "aud-cit-mem-chanukah-5676-03-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.74,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.7686,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.6692,
-            "relevance": 0.55,
-            "topic_alignment": 0.8516,
+            "lexical_fidelity": 0.6042,
+            "relevance": 0.7746,
+            "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "OYW (segmentation according to Warsaw 1880)",
-      "source_version_url": "http://mobile.tora.ws/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Rabbah_26.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Tanna_DeBei_Eliyahu_Rabbah_26.1",
       "quote_spans": [
         [
           68,
@@ -891,12 +870,12 @@
         "audit_id": "aud-cit-chanukah-5676-03-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7253,
+          "composite_score": 0.7384,
           "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.55,
+            "relevance": 0.5783,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -904,25 +883,21 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
+          "action_flags": [],
           "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Torat Emet 357",
-      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Mishnah_Berakhot_2.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Mishnah_Berakhot_2.2",
       "quote_spans": [
         [
           361,
           382
         ]
       ],
-      "angle_id": "ang-07d62edc",
-      "angle_label_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני",
       "apparatus_tier": "remez"
     },
     {
@@ -970,10 +945,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Torat Emet 357",
-      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Mishnah_Berakhot_9.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Mishnah_Berakhot_9.5",
       "quote_spans": [
         [
           186,
@@ -1009,12 +984,12 @@
         "audit_id": "aud-cit-chanukah-5676-03-s03-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7635,
+          "composite_score": 0.7614,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6086,
-            "relevance": 0.7088,
+            "relevance": 0.6903,
             "topic_alignment": 0.7147,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1027,10 +1002,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Tikkunei Zohar - Vocalized",
-      "source_version_url": "https://www.toratemetfreeware.com/online/f_01153_all.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Tikkunei_Zohar_57.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Tikkunei_Zohar_57.3",
       "quote_spans": [
         [
           68,
@@ -1066,13 +1041,13 @@
         "audit_id": "aud-cit-chanukah-5676-03-s03-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4604,
+          "composite_score": 0.4612,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.13,
-            "relevance": 0.1605,
-            "topic_alignment": 0.2784,
+            "relevance": 0.1649,
+            "topic_alignment": 0.2832,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1086,10 +1061,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Tikkunei Zohar - Vocalized",
-      "source_version_url": "https://www.toratemetfreeware.com/online/f_01153_all.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Tikkunei_Zohar_27.6",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Tikkunei_Zohar_27.6",
       "quote_spans": [
         [
           0,
@@ -1159,7 +1134,7 @@
       "sefaria_ref": "Sefat Emet, Deuteronomy, Shoftim 1:5",
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Deuteronomy%2C_Shoftim_1.5",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "שמע ישראל כו' ברש\"י אפי' אין בכם רק זכות שמע ישראל כו'. פי' להיות היחוד נקבע בהם שהכל רק מחיות השי\"ת שזה פי' ה' א' ממילא אין שום ברי' יכול להתנגד להאמת וכל הכוחות מסט\"א רק מחסרון אמונה. וידיעה זו בישראל. וזה עצמו יצ\"מ ג\"כ. שהראה הש\"י לבנ\"י שגם כח הסתר הגלות רק ממנו. וכמו שכתוב כחצות כו' אני יוצא כו' מצרים. אנא מתגלי. כמ\"ש במקום אחר. וכ\"כ אם תקום כו' מלחמה בזאת אני בוטח. ובזאת היא מ\"ש להיות שאין שום דבר קיים רק בחיות השי\"ת. והנקודה המנהגת הכל ממנו ית' הוא הנק' זאת כדפי' אא\"ז מו\"ר ז\"ל:",
       "relationship_type": "complementary_angle",
       "footnote_he": "השפת אמת (שופטים תרל\"א) מבאר את דברי רש״י בכך שקביעות הייחוד שכל הכוחות מתקיימים רק מחיות ה׳ מבטלת מעיקרה את אחיזת הסיטרא אחרא הנובעת מחסרון אמונה, ואילו השם משמואל מדגיש את הצד הפנימי והנפשי של קבלת עול מלכות שמים המאגדת את השכל והמידות מול שרירות הדעת האנושית.",
@@ -1174,8 +1149,8 @@
         },
         "blind_target_thesis_he": "קביעת היחוד שקיום הכל הוא רק מחיות השם יתברך מבטלת מאליה את כח המתנגדים הבא מחסרון אמונה."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Deuteronomy,_Shoftim_1.5",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Deuteronomy,_Shoftim_1.5",
       "guiding_question_he": "מה משלים כל אחד מן המאורות בהבנת סגולת שמע ישראל במלחמה נגד כוחות הטומאה והפירוד?",
       "scope": "segment",
@@ -1223,7 +1198,7 @@
       "blueprint_step_id": "p2-m1",
       "dibur_hamatchil_he": "איתא בספרים שם חנוכה ע\"ש",
       "title_he": "קבלת מלכות שמים בקריאת שמע מאחדת הכוחות כנגד פירוד האומות",
-      "synthesis_he": "רש\"י על דברים כ׳:ג׳:א׳: קבלת מלכות שמים בקריאת שמע מאחדת הכוחות כנגד פירוד האומות · מזרחי: המפרש מציין את מקור הדרשה במסכת סוטה ומסביר שהמילים שמע ישראל נראו מיותרות לאחר ודבר אל העם · גור אריה על דברים כ׳:ג׳:א׳: בגור אריה (דברים כ׳:ג׳) מסביר המהר״ל את פירוש רש״י שקריאת שמע לבדה מספיקה לניצוח האויבים משום · שפת אמת, דברים, שופטים תרל\"א: השפת אמת (שופטים תרל\"א) מבאר את דברי רש״י בכך שקביעות הייחוד שכל הכוחות מתקיימים רק מחיות ה׳",
+      "synthesis_he": "רש\"י על דברים כ׳:ג׳:א׳: קבלת מלכות שמים בקריאת שמע מאחדת הכוחות כנגד פירוד האומות · מזרחי: המפרש מציין את מקור הדרשה במסכת סוטה ומסביר שהמילים שמע ישראל נראו מיותרות לאחר ודבר אל העם · גור אריה על דברים כ׳:ג׳:א׳: בגור אריה (דברים כ׳:ג׳) מסביר המהר״ל את פירוש רש״י שקריאת שמע לבדה מספיקה לניצוח האויבים משום שהדבקות באחד מעלה את ישראל מעל כל ריבוי כוחות · שפת אמת, דברים, שופטים תרל\"א: השפת אמת (שופטים תרל\"א) מבאר את דברי רש״י בכך שקביעות הייחוד שכל הכוחות מתקיימים רק מחיות ה׳ מבטלת מעיקרה את אחיזת הסיטרא אחרא הנובעת מחסרון",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",

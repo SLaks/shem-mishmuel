@@ -426,7 +426,7 @@
         "audit_id": "aud-cit-vayechi-5679-02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9544,
+          "composite_score": 0.9543,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
@@ -449,10 +449,10 @@
           115
         ]
       ],
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_49.26",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_49.26",
       "extra_anchors": [
         {
           "char_start": 284,
@@ -497,27 +497,29 @@
         "audit_id": "aud-cit-vayechi-5679-02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9313,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7491,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.9124,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_11.7",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_11.7",
       "apparatus_tier": "makor",
       "quote_spans": [
         [
@@ -554,7 +556,7 @@
         "audit_id": "aud-cit-vayechi-5679-02-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -577,13 +579,11 @@
           138
         ]
       ],
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
-      "apparatus_tier": "makor",
-      "angle_id": "ang-9ed2f79d",
-      "angle_label_he": "בניין קדושת השבת על יסוד התורה שבאדם"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Berakhot_63b.11",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Berakhot_63b.11",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5679-02-09",
@@ -613,7 +613,7 @@
         "audit_id": "aud-cit-vayechi-5679-02-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -641,7 +641,7 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Meiri_on_Psalms_49.9.1",
       "apparatus_tier": "remez",
-      "angle_id": "ang-2fe1ff57",
+      "angle_id": "ang-33d41f89",
       "angle_label_he": "בניין קדושת השבת על יסוד התורה שבאדם"
     },
     {
@@ -672,7 +672,7 @@
         "audit_id": "aud-cit-vayechi-5679-02-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -695,13 +695,11 @@
           159
         ]
       ],
-      "source_license": "CC-BY",
-      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_version_title": "The Metsudah siddur, 1981",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Shabbat,_Shabbat_Evening,_Zemirot_for_Shabbat_Evening,_Kol_Mekadesh",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Shabbat,_Shabbat_Evening,_Zemirot_for_Shabbat_Evening,_Kol_Mekadesh",
-      "apparatus_tier": "makor",
-      "angle_id": "ang-3e6fb753",
-      "angle_label_he": "ביאור זמר כל מקדש וטעם הצורך בשמירת שתי שבתות לגאולה"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5679-02-02",
@@ -731,7 +729,7 @@
         "audit_id": "aud-cit-vayechi-5679-02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -754,10 +752,10 @@
           51
         ]
       ],
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_49.26",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_49.26",
       "apparatus_tier": "makor"
     }
   ],
@@ -779,7 +777,7 @@
       "sefaria_ref": "Sefat Emet, Genesis, Vayechi 2:3",
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayechi_2.3",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "אא\"ז מו\"ר ז\"ל פי' ברכת יוסף הצדיק ברכות אביך גברו כו' זה בחי' שבת שכ' ז\"ל המענג את השבת נותנין לו נחלה בלי מצרים כו'. והפי' ע\"י שיודע כי חיות הכל מהש\"י שיש נקודה פנימיות בכל דבר ממנו ית'. וכפי ידיעת זאת הנקודה כך נתברך ונדבק הכל בשורש החיים. וממילא לא שייך מיצר וסוף לזה כי הנקודה חיות מהש\"י אין לה סוף כי מא\"ס היא. אך פי' המענג את השבת הוא שכל תענוגיו הם רק לזאת הנקודה הפנימיות שנק' שבת באמת שהוא מנוחת הכל. ולאשר יודע שהוא העיקר נתברך בזה. ונק' תאות גבעות עולם שכל הנבראים מתאוין לידבק בזאת הנקודה כי היא מחי' כולם. ואא\"ז מו\"ר ז\"ל פי' ויחי יעקב בא\"מ שע\"י בחי' אמת כמ\"ש תתן אמת ליעקב יכולין להתקיים גם בא\"מ. והוא ידיעה הנ\"ל שהכל חיות הנקודה הפנימיות וזה אמת. כי שקר אין לו רגלים. ואמת מקיים העולם כנ\"ל. וכשדביקין באמת כנ\"ל לא יש מיצר כי כולם מושכין חיות מזה:",
       "relationship_type": "lineage_root",
       "footnote_he": "בשפת אמת ויחי תרל\"ב מבואר שברכת יעקב ליוסף היא בחינת שבת, כי הדבקות בנקודה הפנימית שמקורה מאין סוף אינה מוגבלת בגבול ומיצר.",
@@ -794,8 +792,8 @@
         },
         "blind_target_thesis_he": "שפת אמת מקשר ברכת יעקב לנחלת שבת בלי מצרים מצד הדבקות בנקודה הפנימית המחיה הכל."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayechi_2.3",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayechi_2.3",
       "shared_anchors": [
         "Genesis 49:26"
@@ -825,7 +823,7 @@
       "sefaria_ref": "Gevurot Hashem 20:4",
       "sefaria_url": "https://www.sefaria.org/Gevurot_Hashem_20.4",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "...וזאת הברכה, שהיא ברכת תהום, היא עליית הבאר. ובאמת כאשר נתברך יעקב בברכה \"עד תאות גבעות עולם\", מזאת הברכה התהום עולה ומתגבר למעלה, כמו שאמר \"ברכת שמים מעל ברכת תהום רובצת תחת\", וברכה זאת מורה על הנצחי, שאין אבדון לזרע יעקב, והפסק אין להם, שהם דבקים במקור הברכה שאינה פוסקת לעולם. וזה היה יודע יתרו, ולפיכך היה חפץ בזרע שאין לו הפסק לעולמי עולמים.",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "בגבורות ה' מבאר המהר\"ל שברכת התהום של יעקב המתגברת עד גבעות עולם מורה על מקור ברכה נצחי שאין לו הפסק לזרע יעקב.",
@@ -840,8 +838,8 @@
         },
         "blind_target_thesis_he": "מהר\"ל מבאר כברכת תהום ועליית הבאר שברכת יעקב עד גבעות עולם מורה על נצחיות שאין לה הפסק."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Gevurot Hashem, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2015-2020",
+      "source_license_url": "https://www.sefaria.org/Gevurot_Hashem_20.4",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gevurot_Hashem_20.4",
       "shared_anchors": [
         "Genesis 49:26"
@@ -864,7 +862,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "ברכות אביך גברו על ברכות",
       "title_he": "ברכת יעקב כשבת בלי מידה מול תורת האבות",
-      "synthesis_he": "גבורות ה' כ׳:ד׳: בגבורות ה' מבאר המהר\"ל שברכת התהום של יעקב המתגברת עד גבעות עולם מורה על מקור ברכה נצחי שאין לו · שפת אמת, בראשית, ויחי תרל\"ב: בשפת אמת ויחי תרל\"ב מבואר שברכת יעקב ליוסף היא בחינת שבת, כי הדבקות בנקודה הפנימית שמקורה מאין",
+      "synthesis_he": "גבורות ה' כ׳:ד׳: בגבורות ה' מבאר המהר\"ל שברכת התהום של יעקב המתגברת עד גבעות עולם מורה על מקור ברכה נצחי שאין לו הפסק לזרע יעקב · שפת אמת, בראשית, ויחי תרל\"ב: בשפת אמת ויחי תרל\"ב מבואר שברכת יעקב ליוסף היא בחינת שבת, כי הדבקות בנקודה הפנימית שמקורה מאין סוף אינה מוגבלת בגבול ומיצר.",
       "steps": [
         {
           "stratum": "maharal_shelah_ramchal",

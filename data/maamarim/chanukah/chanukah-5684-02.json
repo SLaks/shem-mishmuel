@@ -1077,13 +1077,13 @@
         "audit_id": "aud-cit-chanukah-5684-01-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8681,
+          "composite_score": 0.8675,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7719,
             "relevance": 0.9,
-            "topic_alignment": 0.875,
+            "topic_alignment": 0.8658,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1095,10 +1095,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereishit_Rabbah_22.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereishit_Rabbah_22.4",
       "quote_spans": [
         [
           273,
@@ -1106,17 +1106,6 @@
         ]
       ],
       "expounding_sources": [
-        {
-          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 22:4:2",
-          "display_he": "מתנות כהונה",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "ראיית המדרש מלשון ימים",
-          "one_line_note_he": "מביא בשם רשי שהכתיב ימים מורה על ימי מספר עד המועד הראשון עצרת או חנוכה",
-          "excerpt_he": "עד החנוכה. פירש\"י מדכתיב ימים משמע ימי מספר ולא בא לסתום אלא לפרש זמן מועד הראשון כגון עצרת או חנוכה:",
-          "stance": "agrees",
-          "supercommentary_of": "Midrash Rabbah",
-          "stance_note_he": "מאשר את פירוש המדרש ומבאר את יסוד הדרשה"
-        },
         {
           "sefaria_ref": "Etz Yosef on Bereishit Rabbah 22:4:2",
           "display_he": "עץ יוסף",
@@ -1176,7 +1165,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8217,
-            "relevance": 0.9119,
+            "relevance": 0.9118,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1189,17 +1178,17 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_4.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_4.4",
       "quote_spans": [
         [
           64,
           111
         ]
       ],
-      "angle_id": "ang-528dc17b",
+      "angle_id": "ang-c7905a52",
       "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה",
       "apparatus_tier": "makor"
     },
@@ -1231,12 +1220,12 @@
         "audit_id": "aud-cit-mem-chanukah-5684-02-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1244,18 +1233,14 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-0946bda0",
-      "angle_label_he": "מירוק שתי המעלות בשעבוד הכפול תחת פרעה ותחת מצרים",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_114.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_114.1",
       "apparatus_tier": "remez"
     },
     {
@@ -1286,36 +1271,34 @@
         "audit_id": "aud-cit-iv-chanukah-5684-02-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7315,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.8737,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.65,
-            "relevance": 0.55,
-            "topic_alignment": 0.747,
+            "lexical_fidelity": 0.765,
+            "relevance": 1.0,
+            "topic_alignment": 0.8367,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_19.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_19.1",
       "quote_spans": [
         [
           0,
           26
         ]
       ],
-      "angle_id": "ang-6710d006",
+      "angle_id": "ang-9034da87",
       "angle_label_he": "הצורך בשלושה חודשי זיכוך גוף נפש ושכל לקבלת האור במתן תורה",
       "apparatus_tier": "makor"
     },
@@ -1365,10 +1348,10 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Midrash Tanchuma -- Torat Emet",
-      "source_version_url": "http://www.toratemetfreeware.com/online/a_root.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Yitro_11.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Yitro_11.1",
       "quote_spans": [
         [
           65,
@@ -1421,10 +1404,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Song_of_Songs_5.6",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Song_of_Songs_5.6",
       "quote_spans": [
         [
           55,
@@ -1480,7 +1463,7 @@
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Emor_34.1",
-      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Emor_34.1",
       "quote_spans": [
         [
@@ -1540,10 +1523,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_19.10",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_19.10",
       "apparatus_tier": "makor"
     },
     {
@@ -1590,10 +1573,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_12.23",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_12.23",
       "quote_spans": [
         [
           112,
@@ -1647,10 +1630,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01638.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shir_HaShirim_Rabbah_5.2.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shir_HaShirim_Rabbah_5.2.2",
       "expounding_sources": [
         {
           "sefaria_ref": "Etz Yosef on Shir HaShirim Rabbah 5:2:2:1",
@@ -1720,7 +1703,7 @@
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Emor_34.1",
-      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Emor_34.1",
       "quote_spans": [
         [
@@ -1774,17 +1757,17 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_4.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_4.4",
       "quote_spans": [
         [
           64,
           111
         ]
       ],
-      "angle_id": "ang-528dc17b",
+      "angle_id": "ang-c7905a52",
       "angle_label_he": "הבחנת קפיצת קין והבל ממעלה למטה מול קפיצת הקדושה בחנוכה",
       "apparatus_tier": "makor"
     },
@@ -1835,10 +1818,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_22.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_22.4",
       "quote_spans": [
         [
           273,
@@ -1846,17 +1829,6 @@
         ]
       ],
       "expounding_sources": [
-        {
-          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 22:4:2",
-          "display_he": "מתנות כהונה",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "מקור זמן המועד מן התיבה ימים",
-          "one_line_note_he": "המפרש מביא את רש״י המבאר שמן המילה ימים משמע זמן מועד מסוים הראשון כעצרת או חנוכה",
-          "excerpt_he": "עד החנוכה. פירש\"י מדכתיב ימים משמע ימי מספר ולא בא לסתום אלא לפרש זמן מועד הראשון כגון עצרת או חנוכה:",
-          "stance": "expands",
-          "supercommentary_of": "Midrash Rabbah",
-          "stance_note_he": "מרחיב את דברי המדרש בהבאת ההנמקה הפרשנית מפירוש רש״י"
-        },
         {
           "sefaria_ref": "Etz Yosef on Bereishit Rabbah 22:4:2",
           "display_he": "עץ יוסף",
@@ -1928,10 +1900,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Chagigah_14b.9",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Chagigah_14b.9",
       "quote_spans": [
         [
           109,
@@ -1985,10 +1957,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereishit_Rabbah_22.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereishit_Rabbah_22.4",
       "extra_anchors": [
         {
           "char_start": 784,
@@ -2052,13 +2024,13 @@
         "audit_id": "aud-cit-chanukah-5684-01-s09-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5085,
+          "composite_score": 0.5245,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4333,
-            "relevance": 0.3481,
-            "topic_alignment": 0.1692,
+            "relevance": 0.3432,
+            "topic_alignment": 0.2093,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -2073,10 +2045,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Nedarim_9b.5-6",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Nedarim_9b.5-6",
       "expounding_sources": [
         {
           "sefaria_ref": "Matnot Kehunah on Bamidbar Rabbah 15:6:3",
@@ -2121,13 +2093,13 @@
         "audit_id": "aud-cit-chanukah-5684-01-s09-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7666,
+          "composite_score": 0.7581,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.57,
-            "relevance": 0.9,
-            "topic_alignment": 0.701,
+            "relevance": 0.8335,
+            "topic_alignment": 0.6846,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2139,10 +2111,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC0",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Ramban_on_Numbers_8.2.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Numbers_8.2.1",
       "quote_spans": [
         [
           30,
@@ -2197,7 +2169,7 @@
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Emor_34.1",
-      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Emor_34.1",
       "quote_spans": [
         [
@@ -2234,12 +2206,12 @@
         "audit_id": "aud-cit-chanukah-5684-01-s10-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7741,
+          "composite_score": 0.7739,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.8242,
+            "relevance": 0.822,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2252,10 +2224,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Torat Emet 357",
-      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Mishnah_Berakhot_2.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Mishnah_Berakhot_2.2",
       "quote_spans": [
         [
           361,
@@ -2283,7 +2255,7 @@
       "sefaria_ref": "Shem MiShmuel, Chanukah 2",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_2",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "...באלול נברא העולם ומאז עד כ\"ה בכסלו הוא שלשה חדשים, והענין דהנה במדרש בחודש השלישי לצאת בני ישראל מארץ מצרים א\"ר הושעי' שנה לי ר' חיי' הגדול גיורת שפחה משוחררת לא ינשאו ולא יתארסו עד ג' חדשים ופי' המהר\"ל בספר התפארת דכ\"ה דזמן ג' חדשים הוא זמן מחולק לעצמו שיהי' נכנסין תחת רשות שכינה עי\"ש, ולדידי יש לומר בלשון אחר דהנה שלש עולמות יש עולם התחתון והתיכון והעליון וכנגדן באדם מוחא כבדא וליבא שהן משכן נפש רוח ונשמה נפש בכבד רוח בלב נשמה במוח, והנה נתינת התורה היא לנשמה שמשכנה במוח ע\"כ בחודש השלישי שהגיע הזיכוך למוח ניתן התורה והם ג' חדשי הבחנה שיהי' נבחן בנפש רוח ונשמה שהם גוף ונפש ושכל בלשון מחקרים, וזה עצמו טעם של הגיורת שפחה ומשוחררת שאינה ראוי' לבוא בקהל טרם עבר עלי' ג' חדשים כדי שתקבל זיכוך בכל ג' חלקים אלו, וכן יש לומר בזמן חנוכה דבכל שנה מתחדש הבריאה כמו שאנו אומרים...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "המחבר עצמו מציין בפתיחה כי כבר דיבר במדרש עצרת וחנוכה והוא חוזר אליו בשביל חידוש: במאמר חנוכה תרע\"ב ביאר שדין שלושת החודשים נועד לזכך בהדרגה את המוח, הלב והכבד – כנגד גוף, נפש ושכל – כדי שהנשמה שבמוח תוכל לקבל את התורה. כאן הוא מוסיף מדוע הספיקו שלושה חודשים לישראל בכוח האור הקדום של יציאת מצרים, ובכך מתרץ את מותו של הבל שהציץ ונפגע מחמת העדר זמן והכנת כלי לאור קרבנו שהופיע בעצרת ובחנוכה.",
@@ -2299,8 +2271,8 @@
         "blind_target_thesis_he": "המדרש על המתנת שלשה חדשים בגיורת ושפחה משוחררת כנגד מתן תורה מבואר לפי שלשת משכנות הנפש רוח ונשמה בכבד לב ומוח, המקבילים לגוף נפש ושכל, שעד החודש השלישי נשלם הזיכוך עד המוח"
       },
       "target_maamar_id": "chanukah-5672-01",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_2",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_2",
       "guiding_question_he": "כיצד ממשיך מאמרנו ומפתח את מבנה שלושת חדשי ההכנה ואת הקבלת גוף נפש ושכל לנפש רוח ונשמה שבמאמר חנוכה תרע\"ב?",
       "scope": "maamar",
@@ -2327,7 +2299,7 @@
       "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 22:4:2",
       "sefaria_url": "https://www.sefaria.org/Matnot_Kehunah_on_Bereshit_Rabbah_22.4.2",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "עד החנוכה. פירש\"י מדכתיב ימים משמע ימי מספר ולא בא לסתום אלא לפרש זמן מועד הראשון כגון עצרת או חנוכה:",
       "relationship_type": "lineage_root",
       "footnote_he": "המתנות כהונה על בראשית רבה כב ד מפרש בשם רש\"י כי ריבוי ימים נאמר כאן להורות על תקופה מספרית המסתיימת במועד הראשון של הבריאה, ומכאן התלות בדעות מתי נברא העולם – בניסן עד עצרת או בתשרי עד חנוכה, השוואה המהווה את נקודת המוצא של מאמרנו.",
@@ -2342,8 +2314,8 @@
         },
         "blind_target_thesis_he": "מתנות כהונה בפירוש רשי על מדרש זה מסביר שהמילה ימים רומזת למועד הראשון שאחר הבריאה שהוא עצרת לניסן או חנוכה לתשרי"
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Midrash Rabbah, Vilna, 1878",
+      "source_license_url": "https://www.sefaria.org/Matnot_Kehunah_on_Bereshit_Rabbah_22.4.2",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Matnot_Kehunah_on_Bereshit_Rabbah_22.4.2",
       "one_line_note_he": "ראו בפירוש מתנות כהונה המבאר בשם רש\"י מדוע כלל המדרש יחד את עצרת ואת חנוכה כזמן מועד הראשון.",
       "scope": "segment",
@@ -2427,7 +2399,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "במדרש בראשית דמ\"ד בניסן נברא",
       "title_he": "הקבלת עצרת לחנוכה במדרש וקושיה על מאמר שהבל הציץ ונפגע",
-      "synthesis_he": "בראשית רבה כ״ב:ד׳: הקבלת עצרת לחנוכה במדרש וקושיה על מאמר שהבל הציץ ונפגע · מתנות כהונה: מביא בשם רשי שהכתיב ימים מורה על ימי מספר עד המועד הראשון עצרת או חנוכה",
+      "synthesis_he": "בראשית רבה כ״ב:ד׳: הקבלת עצרת לחנוכה במדרש וקושיה על מאמר שהבל הציץ ונפגע · מתנות כהונה על בראשית רבה כ״ב:ד׳:ב׳: ראו בפירוש מתנות כהונה המבאר בשם רש\"י מדוע כלל המדרש יחד את עצרת ואת חנוכה כזמן מועד הראשון. · עץ יוסף: מבאר שלמאן דאמר בתשרי נברא העולם מקץ ימים רומז לחנוכה שבה משתנה הזמן לסתיו",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",
@@ -2439,12 +2411,21 @@
           "note_he": "הקבלת עצרת לחנוכה במדרש וקושיה על מאמר שהבל הציץ ונפגע"
         },
         {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "מתנות כהונה על בראשית רבה כ״ב:ד׳:ב׳",
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 22:4:2",
+          "source_url": "https://www.sefaria.org/Matnot_Kehunah_on_Bereshit_Rabbah_22.4.2",
+          "excerpt_he": "עד החנוכה. פירש\"י מדכתיב ימים משמע ימי מספר ולא בא לסתום אלא לפרש זמן מועד הראשון כגון עצרת או חנוכה:",
+          "note_he": "ראו בפירוש מתנות כהונה המבאר בשם רש\"י מדוע כלל המדרש יחד את עצרת ואת חנוכה כזמן מועד הראשון."
+        },
+        {
           "stratum": "rishonim_supercommentaries",
           "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "מתנות כהונה",
-          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 22:4:2",
-          "excerpt_he": "עד החנוכה. פירש\"י מדכתיב ימים משמע ימי מספר ולא בא לסתום אלא לפרש זמן מועד הראשון כגון עצרת או חנוכה:",
-          "note_he": "מביא בשם רשי שהכתיב ימים מורה על ימי מספר עד המועד הראשון עצרת או חנוכה"
+          "display_ref_he": "עץ יוסף",
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 22:4:2",
+          "excerpt_he": "מ\"ד בתשרי כו' מן החג ועד החנוכה. ומקץ ימים משמע בסוף זמן והיינו חנוכה שאז הזמן משתנה ונכנס עיקר הסתיו:",
+          "note_he": "מבאר שלמאן דאמר בתשרי נברא העולם מקץ ימים רומז לחנוכה שבה משתנה הזמן לסתיו"
         }
       ]
     }

@@ -343,6 +343,7 @@
           "linked_citation_ids": [
             "cit-shemos-5673-05-11",
             "cit-mem-shemos-5673-05-s01-01",
+            "cit-cue-shemos-5673-05-s01-061",
             "cit-shemos-5673-05-07",
             "cit-shemos-5673-05-08"
           ]
@@ -379,7 +380,10 @@
           },
           "resolves_step_id": "p1-m1",
           "linked_citation_ids": [
-            "cit-shemos-5673-05-09"
+            "cit-cue-shemos-5673-05-s01-017"
+          ],
+          "linked_parallel_ids": [
+            "par-shemos-5673-05-03"
           ]
         }
       ],
@@ -499,23 +503,13 @@
           },
           "resolves_step_id": "p1-m2",
           "linked_parallel_ids": [
-            "par-pp-shemos-5673-05-s02-eglei-tal-borer-weekda"
+            "par-pp-shemos-5673-05-s02-eglei-tal-borer-weekda",
+            "par-shemos-5673-05-04"
           ],
           "linked_citation_ids": [
-            "cit-shemos-5673-05-02"
-          ],
-          "linked_self_ref_ids": [
-            "sref-knal-shemos-5673-05-s02-153"
+            "cit-shemos-5673-05-02",
+            "cit-vag-shemos-5673-05-02-007"
           ]
-        }
-      ],
-      "biur_notes": [
-        {
-          "note_id": "bn-shemos-5673-05-s02-knal",
-          "kind": "knal_premise",
-          "anchor_he": "ולפי האמור",
-          "explanation_he": "נסמך על המבואר לעיל באות א׳: דיוק לשון עשיתן במילדות וביאור שהנאה בקיום המצווה נחשבת כמעשה",
-          "target_seg_index": 1
         }
       ]
     },
@@ -598,20 +592,9 @@
           },
           "linked_citation_ids": [
             "cit-shemos-5673-05-03",
-            "cit-shemos-5673-05-12"
-          ],
-          "linked_self_ref_ids": [
-            "sref-knal-shemos-5673-05-s03-0"
+            "cit-shemos-5673-05-12",
+            "cit-cue-shemos-5673-05-s03-065"
           ]
-        }
-      ],
-      "biur_notes": [
-        {
-          "note_id": "bn-shemos-5673-05-s03-knal",
-          "kind": "knal_premise",
-          "anchor_he": "ולפי האמור",
-          "explanation_he": "נסמך על המבואר לעיל באות א׳: דיוק לשון עשיתן במילדות וביאור שהנאה בקיום המצווה נחשבת כמעשה",
-          "target_seg_index": 1
         }
       ]
     }
@@ -651,12 +634,12 @@
         "audit_id": "aud-cit-shemos-5673-05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8831,
+          "composite_score": 0.8804,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8183,
-            "relevance": 0.8607,
+            "relevance": 0.8366,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -669,10 +652,10 @@
         }
       },
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_1.18",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_1.18"
     },
     {
       "citation_id": "cit-shemos-5673-05-05",
@@ -702,13 +685,13 @@
         "audit_id": "aud-cit-shemos-5673-05-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8986,
+          "composite_score": 0.8712,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.815,
-            "relevance": 1.0,
-            "topic_alignment": 0.8757,
+            "lexical_fidelity": 0.7825,
+            "relevance": 0.8992,
+            "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -729,9 +712,7 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Davar_BeItto_19.2",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Davar_BeItto_19.2",
-      "angle_id": "ang-89c75c11",
-      "angle_label_he": "דיוק לשון עשיתן במילדות וביאור שהנאה בקיום המצווה נחשבת"
+      "source_version_url": "https://www.sefaria.org/Davar_BeItto_19.2"
     },
     {
       "citation_id": "cit-shemos-5673-05-06",
@@ -785,10 +766,10 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_1.19",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_1.19",
       "extra_anchors": [
         {
           "char_start": 1063,
@@ -898,10 +879,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Leviticus_18.29",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Leviticus_18.29",
       "quote_spans": [
         [
           60,
@@ -909,7 +890,7 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "angle_id": "ang-9696e116",
+      "angle_id": "ang-368a6364",
       "angle_label_he": "דיוק לשון עשיתן במילדות וביאור שהנאה בקיום המצווה נחשבת",
       "cited_via": [
         {
@@ -949,21 +930,23 @@
         "audit_id": "aud-cit-cue-shemos-5673-05-s01-061",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8053,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.6916,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.65,
+            "lexical_fidelity": 0.5671,
             "relevance": 0.9,
-            "topic_alignment": 0.747,
-            "surrounding_context": 0.9,
+            "topic_alignment": 0.6823,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "chain_children": [
@@ -984,7 +967,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Tosafot_on_Sanhedrin_74b.4.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tosafot_on_Sanhedrin_74b.4.1"
+      "source_version_url": "https://www.sefaria.org/Tosafot_on_Sanhedrin_74b.4.1",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-shemos-5673-05-07",
@@ -1032,10 +1016,12 @@
         }
       },
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Proverbs_17.22",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Proverbs_17.22",
+      "angle_id": "ang-ca63399c",
+      "angle_label_he": "דיוק לשון עשיתן במילדות וביאור שהנאה בקיום המצווה נחשבת"
     },
     {
       "citation_id": "cit-shemos-5673-05-08",
@@ -1096,59 +1082,55 @@
         "char_end": 1345,
         "exact_text": "גבורות פט\"ו למאמרם ז\"ל שפירשו כי חיות הנה שנמשלו כחיות השדה מפני שכל תנועת החי' יותר בקל מן האדם מפני דקות החומר שלהן ולכך ממהרין להוליד וישראל מפני שאין בהם גסות החומרי כח טבעם יותר פועל בהם במהירות וממהרין להוליד כמו חיות השדה"
       },
-      "category": "maharal",
+      "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
       "usage_role": "kushya_target",
-      "display_ref_he": "גבורות ה' ט״ו:כ׳",
-      "sefaria_ref": "Gevurot Hashem 15:20",
-      "sefaria_url": "https://www.sefaria.org/Gevurot_Hashem_15.20",
-      "canonical_excerpt_he": "ורצה* לומר כי חיות השדה יש בהם דבר שאין צריכים למילדות, מפני שכל תנועת החיה יותר בקל מן האדם, לכך ממהרים להוליד גם כן*. וזה מפני דקות החומר שלהם, שכל אשר הוא חמרי יותר, אין כח טבעי פועל כל כך במהירות, כמו מי שיש בו דקות החומר. וישראל עם קדוש*, מפני שאין בהם גסות החמרי, כח טבעם יותר פועל בהם במהירות, וממהרים להוליד כמו חיות השדה. ולפיכך הביא קרא לראיה (יחזקאל יט, ב) \"מה אמך לביאה בין אריות רבצה\", ורצה בזה כי ישראל יקראו בשם חיות השדה, שכל חיות השדה חומרם יותר דק מן הבהמה, וכן הוא בישראל יש בהם דקות החמרי.",
-      "source_text_available": true,
-      "source_provider": "sefaria",
+      "display_ref_he": "מאמר חז״ל",
+      "sefaria_ref": "External:מאמר חז״ל",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "unconfirmed_marked_circle",
         "method": "context_free_verifier_agent",
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-shemos-5673-05-s01-017",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.614,
-          "weakest_dimension": "work_authority_match",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.7767,
-            "relevance": 0.9,
-            "topic_alignment": 0.8458,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.22,
+            "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.92
+            "chronological_plausibility": 0.95
           },
           "action_flags": [
-            "CHAZAL_CUE_NON_CHAZAL_WITNESS"
+            "UNVERIFIED_EXTERNAL_TEXT"
           ],
-          "recommended_action": "blind_review_work_authority_match"
+          "recommended_action": "resolve_external_source_text"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Gevurot Hashem, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2015-2020",
-      "source_version_url": "https://www.sefaria.org/Gevurot_Hashem_15.20",
-      "quote_spans": [
-        [
-          56,
-          111
-        ],
-        [
-          227,
-          329
-        ]
-      ]
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Gevurot Hashem 15:20",
+          "display_he": "גבורות ה' ט״ו:כ׳",
+          "relationship_note_he": "מובא במפרש/ילקוט מאוחר — המקור הראשי חסר במאגר המקומי",
+          "source_text_available": true
+        }
+      ],
+      "unresolved_source_id": "unres-d156fd4672",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-shemos-5673-05-02",
@@ -1197,10 +1179,10 @@
         }
       },
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_31.16",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_31.16"
     },
     {
       "citation_id": "cit-vag-shemos-5673-05-02-007",
@@ -1231,13 +1213,13 @@
         "audit_id": "aud-cit-vag-shemos-5673-05-02-007",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5274,
+          "composite_score": 0.5269,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3555,
-            "relevance": 0.6325,
-            "topic_alignment": 0.6336,
+            "relevance": 0.6319,
+            "topic_alignment": 0.6278,
             "surrounding_context": 0.9,
             "work_authority_match": 0.2,
             "span_boundary_integrity": 1.0,
@@ -1268,7 +1250,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Yesod_Mora_VeSod_HaTorah_7.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yesod_Mora_VeSod_HaTorah_7.1"
+      "source_version_url": "https://www.sefaria.org/Yesod_Mora_VeSod_HaTorah_7.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-shemos-5673-05-03",
@@ -1299,12 +1282,12 @@
         "audit_id": "aud-cit-shemos-5673-05-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7462,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.8662,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.75,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.825,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1312,17 +1295,15 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "apparatus_tier": "remez",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_31.16",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_31.16"
     },
     {
       "citation_id": "cit-shemos-5673-05-12",
@@ -1404,13 +1385,13 @@
         "audit_id": "aud-cit-cue-shemos-5673-05-s03-065",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4959,
+          "composite_score": 0.4979,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.375,
-            "relevance": 0.4909,
-            "topic_alignment": 0.3558,
+            "relevance": 0.5208,
+            "topic_alignment": 0.3345,
             "surrounding_context": 0.9,
             "work_authority_match": 0.2,
             "span_boundary_integrity": 1.0,
@@ -1423,10 +1404,11 @@
           "recommended_action": "re_retrieve_with_context_constraint"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Leviticus_10.19.1"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Leviticus_10.19.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Leviticus_10.19.1",
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [
@@ -1551,7 +1533,7 @@
         "blind_target_thesis_he": "כפל דברי פרעה מכוון לשתי תלונות: אי ציות לפקודתו והוספת רעה בהחייאת הילדים בפועל."
       },
       "source_license_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Exodus_1.18.1",
-      "source_version_title": "Be'er Mayim Chaim, Jerusalem 1991.",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Exodus_1.18.1",
       "shared_anchors": [
         "Exodus 1:18"
@@ -1559,7 +1541,10 @@
       "scope": "segment",
       "rhetorical_stance": "complementary_elaboration",
       "stratum": "beshtian_chabad_general",
-      "one_line_note_he": "בבאר מים חיים מחלק בשאלת פרעה בין ההימנעות מקיום גזירתו לבין התוספת הפעילה להחיות את הילדים"
+      "one_line_note_he": "בבאר מים חיים מחלק בשאלת פרעה בין ההימנעות מקיום גזירתו לבין התוספת הפעילה להחיות את הילדים",
+      "blueprint_step_ids": [
+        "p1-m3"
+      ]
     },
     {
       "parallel_id": "par-shemos-5673-05-04",
@@ -1578,7 +1563,7 @@
       "sefaria_ref": "Shem MiShmuel, Sukkot 1:14",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Sukkot_1.14",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "יו\"ט ראשון של חג שחל להיות בשבת כל העם מוליכין את לולביהן לביהכ\"נ ובגמ' דבזמן המקדש דחה יום ראשון את השבת אף בגבולין, והאידנא לא דחי, ולהבין הענין, דהנה שבת היא עונג ואין בה שמחה, ויו\"ט הוא שמחה, כי שבת היא יומא דנשמתא והכל הוא בפנימיות, וכמו ששבת יום השביעי, ושביעי הוא נקודה אמצעית בתוך שש קצוות, וע\"כ אין בו שמחה כי שמחה היא התגלות הנעלם, וכמי שעינינו רואות שכאשר תגדיל השמחה תביא לידי ריקוד, וכבר אמרנו במק\"א שבשבת היא בחי' בתי גוואי, ויו\"ט הוא בחי' בתי בראי, ומי שהוא בחי' בתי גוואי אין ניכרת בו שום התפעלות, ובבתי בראי יש שמחה כמ\"ש היערות דבש מש\"ס חגיגה, והוא בחי' מוח ולב, ששבת היא מוח, והמוח הוא קר, ויו\"ט הוא בחי' לב, וכתיב (משלי י\"ז כ\"ב) לב שמח ייטיב גהה, וע\"כ לולב שהוא מעורר שמחה כמ\"ש המפרשים ז\"ל שארבעת מינים אלו מעוררים שמחה, ומקרא מלא הוא ושמחתם לפני ד' אלקיכם...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בשם משמואל סוכות תרע״ב מבואר כי השבת היא בחינת מוח ועונג פנימי לעומת יום טוב שהוא בחינת לב ושמחה מתגלה.",
@@ -1593,8 +1578,8 @@
         },
         "blind_target_thesis_he": "שם משמואל בסוכות מבחין בין עונג שבת הפנימי השקט לבין שמחת יום טוב המתגלה בחוץ."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Sukkot_1.14",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Sukkot_1.14",
       "shared_anchors": [
         "Proverbs 17:22"
@@ -1602,7 +1587,10 @@
       "scope": "segment",
       "rhetorical_stance": "longitudinal_evolution",
       "stratum": "internal_cross_parsha",
-      "guiding_question_he": "מהו ההבדל שמעמיד שם משמואל סוכות תרע״ב בין עונג השבת הפנימי לבין שמחת יום טוב הגלויה?"
+      "guiding_question_he": "מהו ההבדל שמעמיד שם משמואל סוכות תרע״ב בין עונג השבת הפנימי לבין שמחת יום טוב הגלויה?",
+      "blueprint_step_ids": [
+        "p2-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -1613,13 +1601,13 @@
       "blueprint_step_id": "p2-m1",
       "dibur_hamatchil_he": "והנה כתיב ושמרו בנ\"י לעשות",
       "title_he": "יישום היסוד על שמירת השבת ומאור הפנים המביא תוספת ברכה",
-      "synthesis_he": "אגלי טל: יסוד בעל האגלי טל בגדר מלאכת בורר כתשתית לעבודת הבירורים בחול מול טהרת השבת. · שם משמואל, סוכות תרע\"ב: בשם משמואל סוכות תרע״ב מבואר כי השבת היא בחינת מוח ועונג פנימי לעומת יום טוב שהוא בחינת לב",
+      "synthesis_he": "אגלי טל: יסוד בעל האגלי טל בגדר מלאכת בורר כתשתית לעבודת הבירורים בחול מול טהרת השבת. · שם משמואל, סוכות תרע\"ב: בשם משמואל סוכות תרע״ב מבואר כי השבת היא בחינת מוח ועונג פנימי לעומת יום טוב שהוא בחינת לב ושמחה מתגלה.",
       "steps": [
         {
           "stratum": "polish_pshischa_kotzk_sochatchov",
           "rhetorical_stance": "halachic_aggadic_bridge",
           "display_ref_he": "אגלי טל",
-          "sefaria_ref": "Otzaria:אגלי טל#12",
+          "sefaria_ref": "Otzaria:אגלי טל",
           "source_url": "https://github.com/Sivan22/otzaria-library",
           "excerpt_he": "גדר מלאכת בורר בשבת הוא הפרדת הפסולת מתוך האוכל במקום תערובת, מה שאין כן כאשר האוכל מובדל מעצמו ואין הפסולת מעורבת בעצם החפצא.",
           "note_he": "יסוד בעל האגלי טל בגדר מלאכת בורר כתשתית לעבודת הבירורים בחול מול טהרת השבת."

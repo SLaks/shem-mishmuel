@@ -203,7 +203,7 @@
             "text": "”"
           },
           {
-            "raw_pos": 232,
+            "raw_pos": 238,
             "replace_len": 0,
             "text": "“"
           },
@@ -412,10 +412,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_22.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_22.2",
       "cited_via": [
         {
           "citation_id": "cit-cue-vayigash-5673-02-s01-396",
@@ -476,33 +476,35 @@
         "audit_id": "aud-cit-cue-vayigash-5673-02-s01-396",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9543,
+          "composite_score": 0.7577,
           "weakest_dimension": "surrounding_context",
-          "triage_tier": "high",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 1.0,
-            "surrounding_context": 0.9,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "extra_anchors": [
         {
           "char_start": 192,
-          "char_end": 232,
-          "exact_text": "אני את חרבי ממך אני מתחיל ובפרעה רבך אני",
+          "char_end": 238,
+          "exact_text": "אני את חרבי ממך אני מתחיל ובפרעה רבך אני מסיים",
           "excerpt_he": "...כְּאָבָק. כִּי כָמוֹךָ כְּפַרְעֹה, מַה פַּרְעֹה גּוֹזֵר וְאֵינוֹ מְקַיֵּם אַף אַתָּה גוֹזֵר וְאֵינְךָ מְקַיֵּם. מַה פַּרְעֹה לָהוּט אַחַר הַזְּכָרִים אַף אַתָּה כֵּן, מַה פַּרְעֹה מֶלֶךְ וְאַתָּה שֵׁנִי לוֹ בְּאֶרֶץ מִצְרַיִם, כָּךְ אַבָּא מֶלֶךְ בְּאֶרֶץ כְּנַעַן וַאֲנִי שֵׁנִי לוֹ, וְאִם שׁוֹלֵף אֲנִי אֶת חַרְבִּי מִמְּךָ אֲנִי מַתְחִיל וּבְפַרְעֹה רַבְּךָ אֲנִי מְסַיֵּם. אִלּוּ אָמַר מִפַּרְעֹה אֲנִי מַתְחִיל הָיָה מַנִּיחוֹ, כֵּיוָן שֶׁאָמַר מִמְּךָ אֲנִי מַתְחִיל רָמַז לִמְנַשֶּׁה וּרְפַשׁ חַד רֶפֶשׁ וְזָעַת כָּל פָּלָטִין, אֲמַר דֵּין רֶפֶשׁ מִן בֵּית אַבָּא, כֵּיוָן דְּחָמֵי מִילֵיהּ כֵּן שָׁרֵי מִשְׁתָּעֵי מִילִין רַכִּיכִין, אֲדֹנִי שָׁאַל.",
           "quote_spans": [
             [
               302,
-              369
+              378
             ]
           ]
         }
@@ -516,17 +518,17 @@
           "source_provider": "sefaria"
         }
       ],
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_93.6",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.6",
       "quote_spans": [
         [
           189,
           320
         ]
       ],
-      "angle_id": "ang-9f11c227",
+      "angle_id": "ang-3cdf721a",
       "angle_label_he": "פתיחת יהודה מנימוסי התורה ובטחונו בהשם הנשען על הדין",
       "expounding_sources": [
         {
@@ -588,19 +590,17 @@
         }
       },
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.1",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_93.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.1",
       "quote_spans": [
         [
           62,
           85
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-64d9b1bd",
-      "angle_label_he": "פתיחת יהודה מנימוסי התורה ובטחונו בהשם הנשען על הדין"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5673-02-04",
@@ -648,17 +648,17 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Jeremiah_9.22",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Jeremiah_9.22",
       "quote_spans": [
         [
           24,
           105
         ]
       ],
-      "angle_id": "ang-e99096a0",
+      "angle_id": "ang-02fb456d",
       "angle_label_he": "פתיחת יהודה מנימוסי התורה ובטחונו בהשם הנשען על הדין",
       "expounding_sources": [
         {
@@ -731,18 +731,16 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Sotah_36b.10",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Sotah_36b.10",
       "quote_spans": [
         [
           232,
           289
         ]
       ],
-      "angle_id": "ang-3fddc416",
-      "angle_label_he": "יסוד ההבדל בין יוסף הפועל בסתר ליהודה הפועל בגלוי",
       "apparatus_tier": "makor"
     },
     {
@@ -774,12 +772,12 @@
         "audit_id": "aud-cit-vayigash-5673-02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8338,
+          "composite_score": 0.8349,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7208,
-            "relevance": 0.8393,
+            "relevance": 0.8491,
             "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -791,10 +789,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_44.17",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_44.17",
       "angle_id": "ang-ffd9efda",
       "expounding_sources": [
         {
@@ -815,8 +813,7 @@
           119,
           146
         ]
-      ],
-      "angle_label_he": "פתיחת יהודה מנימוסי התורה ובטחונו בהשם הנשען על הדין"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5673-02-09",
@@ -863,13 +860,11 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_119.121",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_119.121",
       "source_url": "https://www.sefaria.org/Psalms_119.121",
-      "angle_id": "ang-4ce31b32",
-      "angle_label_he": "המשל והדוגמה מההבדל בין תפקיד השופטים לתפקיד המלכים בישראל",
       "apparatus_tier": "makor"
     }
   ],
@@ -947,7 +942,7 @@
         "blind_target_thesis_he": "אוהל יעקב שואל מדוע טען יהודה למצרי מנימוסי ישראל ומשיב שטען מתוך הדין השכלי הכללי."
       },
       "source_license_url": "https://www.sefaria.org/Ohel_Ya'akov_on_Torah,_Vayigash_2.1",
-      "source_version_title": "Jerusalem, 2009",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ohel_Ya'akov_on_Torah,_Vayigash_2.1",
       "guiding_question_he": "כיצד מיישב האוהל יעקב את טענת השבטים מנימוסי התורה מול שליט מצרים בדרך הדין השכלי?",
       "scope": "segment",
@@ -1013,7 +1008,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "במדרש אמר רבי סימון בנימוסיות",
       "title_he": "פתיחת יהודה מנימוסי התורה ובטחונו בהשם הנשען על הדין",
-      "synthesis_he": "שמות כ״ב:ב׳: פתיחת יהודה מנימוסי התורה ובטחונו בהשם הנשען על הדין · אבן עזרא על שמות; פירוש הקצר כ״ב:ב׳:ב׳: אבן עזרא מפרש את התנאים ההלכתיים למכירת גנב בגניבתו כשאין לו לשלם · אהל יעקב, ויגש ב׳:א׳: בעל האוהל יעקב מעורר אותה תמיהה עצמה ומסביר כי השבטים תבעו דין שכלי וישר שגם אומות העולם · ישמח משה, ויגש ד׳:א׳: הקטע מקשה מדוע טען יהודה מדין תורה ומבאר שבדברי יוסף הבין שדן בדיני ישראל ולא כעמים.",
+      "synthesis_he": "שמות כ״ב:ב׳: פתיחת יהודה מנימוסי התורה ובטחונו בהשם הנשען על הדין · אבן עזרא על שמות; פירוש הקצר כ״ב:ב׳:ב׳: אבן עזרא מפרש את התנאים ההלכתיים למכירת גנב בגניבתו כשאין לו לשלם · אהל יעקב, ויגש ב׳:א׳: בעל האוהל יעקב מעורר אותה תמיהה עצמה ומסביר כי השבטים תבעו דין שכלי וישר שגם אומות העולם מחויבות לו, בדומה ליסוד דיני בני נח. · ישמח משה, ויגש ד׳:א׳: הקטע מקשה מדוע טען יהודה מדין תורה ומבאר שבדברי יוסף הבין שדן בדיני ישראל ולא כעמים.",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",

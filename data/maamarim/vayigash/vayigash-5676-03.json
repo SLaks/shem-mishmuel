@@ -494,12 +494,12 @@
         "audit_id": "aud-cit-mem-vayigash-5676-03-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7077,
+          "composite_score": 0.7577,
           "weakest_dimension": "surrounding_context",
-          "triage_tier": "escalate",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -508,16 +508,15 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM",
             "VERSE_ONLY_CONTEXT_MISMATCH"
           ],
           "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_93.12",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.12",
       "quote_spans": [
         [
           70,
@@ -574,10 +573,10 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "CC0",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Sefer_HaChinukh_216.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Sefer_HaChinukh_216.2",
       "quote_spans": [
         [
           504,
@@ -632,18 +631,16 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pesach Haggadah",
-      "source_version_url": "http://www.daat.ac.il/daat/shabat/pesach/hagada-2.htm",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Pesach_Haggadah,_Magid,_First_Fruits_Declaration_3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Pesach_Haggadah,_Magid,_First_Fruits_Declaration_3",
       "quote_spans": [
         [
           0,
           49
         ]
       ],
-      "angle_id": "ang-753c2beb",
-      "angle_label_he": "גלות תלויה באחיזת פגם ודיבורו של יעקב אירע באונס עליון",
       "apparatus_tier": "makor"
     },
     {
@@ -675,13 +672,13 @@
         "audit_id": "aud-cit-cue-vayigash-5676-03-s01-464",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6432,
+          "composite_score": 0.6212,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.4763,
-            "relevance": 0.7621,
-            "topic_alignment": 0.351,
+            "lexical_fidelity": 0.4524,
+            "relevance": 0.6719,
+            "topic_alignment": 0.3278,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -701,12 +698,10 @@
           "source_provider": "sefaria"
         }
       ],
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
-      "angle_id": "ang-1e7663ea",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_91.10",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_91.10",
       "quote_spans": [
         [
           264,
@@ -738,7 +733,8 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -764,10 +760,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_43.6",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_43.6",
       "cited_via": [
         {
           "citation_id": "cit-cue-vayigash-5676-03-s01-464",
@@ -790,7 +786,6 @@
           "stance": "parallel_reading"
         }
       ],
-      "angle_label_he": "גלות תלויה באחיזת פגם ודיבורו של יעקב אירע באונס עליון",
       "apparatus_tier": "remez"
     },
     {
@@ -838,12 +833,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
-      "angle_id": "ang-69903d9d",
-      "angle_label_he": "תיקון שלוש העבירות על ידי האבות ומירוק יעקב בשלוש בחינות",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_79.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_79.1",
       "apparatus_tier": "makor",
       "quote_spans": [
         [
@@ -871,7 +864,7 @@
       "sefaria_ref": "Sefat Emet, Genesis, Vayishlach 29:4",
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayishlach_29.4",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "...אבל יום שבת מנוחה הוא בחי' יוסף הצדיק שאע\"ג שגם הוא תולדות יעקב. אבל גוף וברית חשבינין חד. ושקול ברית מילה לכל התורה. וברית הלשון והמעור הם שקולין. ובאמת נראה שעיקר פחד יעקב הי' על יוסף ובנימין כמ\"ש פן יבוא והכני אם על בנים. אמות על בנים לא כתיב רק אם על בנים רמז על רחל ויוסף. וז\"ש ואתה אמרת היטב איטיב הם בחי' יעקב ויוסף. ששניהם מביאים הטובה לכל העולם. וכ\"כ ורחל ויוסף אחרונים שאחרון חביב. ולכן גם בבחי' יוסף הצדיק אין בו מגע נכרי. וכן ברכו יעקב ברכות אביך גברו כו' שהוא בחי' נחלה בלי מצרים. שאין בהם מגע נכרי. תהיינה לראש יוסף כו'. וקראו נזיר אחיו שהגם שהוא ג\"כ לבר מגופא מ\"מ אינו בכלל השבטים. דמצינו ברא כרעא דאבוה ומצינו מוח הבן ממוח האב וזה בחי' יוסף:",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "השפת אמת קובע מפורשות כי מדרגת יוסף הצדיק כוללת שברית הלשון וברית המעור שקולים זה כזה.",
@@ -886,8 +879,8 @@
         },
         "blind_target_thesis_he": "השפת אמת משווה בין ברית הלשון לברית המעור ומבאר שביעקב ויוסף אין שום מגע נכרי."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayishlach_29.4",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayishlach_29.4",
       "shared_anchors": [
         "Bereshit Rabbah 79:1"
@@ -917,8 +910,8 @@
       "sefaria_ref": "Gur Aryeh on Bereishit 37:2:5",
       "sefaria_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_37.2.5",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "target_excerpt_he": "......ואם תאמר אחר שראה באחיו הדבה אם כן למה לקה (קושית הרא\"ם), ומי שראה רעה באדם למה לא יגיד לאביו כדי להפרישם מן העבירה, ואף על גב דאמרינן בערבי פסחים (פסחים קיג ע\"ב) ג' הקב\"ה שונא אותם מי שיודע דבר עבירה באדם והוא מעיד יחידי, הכא שאני כיון שלא הגיד אלא לאביו, ונאמן אצל אביו כבי תרי, למה לא יגיד, דלא אמרינן שלא להעיד אלא כשאין נאמן כבי תרי, אבל אם הוא נאמן כבי תרי למה לא יעיד, דכך איכא התם, ונראה לומר דודאי הם לא עשו זה אלא שכך היה סובר יוסף, כי היו חותכין מבית השחיטה קודם שתצא נפשה, וזה מותר לעשות, דהשחיטה התירה, כדאמרינן בפרק השוחט (חולין לג.) 'הרוצה לאכול מבהמה קודם שמתה חותך כזית בשר מבית השחיטה קודם שתצא נפשה, אחד גוי ואחד ישראל מותרין בו', מטעם דלית מידי דלגוי אסור ולישראל שרי, ויוסף היה סובר כי אסור להם לעשות זה....",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": ".........ואם תאמר אחר שראה באחיו הדבה אם כן למה לקה (קושית הרא\"ם), ומי שראה רעה באדם למה לא יגיד לאביו כדי להפרישם מן העבירה, ואף על גב דאמרינן בערבי פסחים (פסחים קיג ע\"ב) ג' הקב\"ה שונא אותם מי שיודע דבר עבירה באדם והוא מעיד יחידי, הכא שאני כיון שלא הגיד אלא לאביו, ונאמן אצל אביו כבי תרי, למה לא יגיד, דלא אמרינן שלא להעיד אלא כשאין נאמן כבי תרי, אבל אם הוא נאמן כבי תרי למה לא יעיד, דכך איכא התם, ונראה לומר דודאי הם לא עשו זה אלא שכך היה סובר יוסף, כי היו חותכין מבית השחיטה קודם שתצא נפשה, וזה מותר לעשות, דהשחיטה התירה, כדאמרינן בפרק השוחט (חולין לג.) 'הרוצה לאכול מבהמה קודם שמתה חותך כזית בשר מבית השחיטה קודם שתצא נפשה, אחד גוי ואחד ישראל מותרין בו', מטעם דלית מידי דלגוי אסור ולישראל שרי, ויוסף היה סובר כי אסור להם לעשות זה....",
       "relationship_type": "lineage_root",
       "footnote_he": "המהר״ל בגור אריה מנתח מדוע נענש יוסף על הבאת דבת אחיו לאביו אף שחשב שראה בהם פגם.",
       "verification": {
@@ -932,8 +925,8 @@
         },
         "blind_target_thesis_he": "הגור אריה דן מדוע נענש יוסף על סיפור רעת אחיו ומסביר שסבר בשוגג שעברו על איסור."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Gur Aryeh, Machon Yerushalyim, 1989-1995",
+      "source_license_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_37.2.5",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_37.2.5",
       "one_line_note_he": "המהר״ל בגור אריה מנתח מדוע נענש יוסף על הבאת דבת אחיו לאביו אף שחשב שראה בהם פגם",
       "scope": "segment",
@@ -960,8 +953,8 @@
       "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
       "sefaria_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
       "source_provider": "sefaria",
-      "source_license": "CC0",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
       "target_excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
       "relationship_type": "dialectical_contrast",
       "rhetorical_stance": "plugta_counter_thesis",
@@ -987,8 +980,8 @@
       "blueprint_step_ids": [
         "p1-m1"
       ],
-      "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/"
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1"
     }
   ],
   "theme_memberships": [],
@@ -999,7 +992,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "איתא בפסיקתא שיוסף לא רצה",
       "title_he": "ביאור שתיקת יעקב ויוסף מגדר תשובת המשקל בברית הלשון",
-      "synthesis_he": "בראשית מ״ג:ו׳: גלות תלויה באחיזת פגם ודיבורו של יעקב אירע באונס עליון · תפארת שלמה, על התורה, מקץ ט״ו: התפארת שלמה מבאר את משמעות עשרים ושתיים השנים במצרים כמסלול להבאת האחים לידי תשובה על מכירת · גור אריה על בראשית ל״ז:ב׳:ה׳: המהר״ל בגור אריה מנתח מדוע נענש יוסף על הבאת דבת אחיו לאביו אף שחשב שראה בהם פגם · שפת אמת, בראשית, וישלח תרנ\"ט: השפת אמת קובע מפורשות כי מדרגת יוסף הצדיק כוללת שברית הלשון וברית המעור שקולים זה כזה.",
+      "synthesis_he": "בראשית מ״ג:ו׳: המקור המרכזי בסוגיא: בראשית מ״ג:ו׳. · תפארת שלמה, על התורה, מקץ ט״ו: התפארת שלמה מבאר את משמעות עשרים ושתיים השנים במצרים כמסלול להבאת האחים לידי תשובה על מכירת יוסף. · גור אריה על בראשית ל״ז:ב׳:ה׳: המהר״ל בגור אריה מנתח מדוע נענש יוסף על הבאת דבת אחיו לאביו אף שחשב שראה בהם פגם · שפת אמת, בראשית, וישלח תרנ\"ט: השפת אמת קובע מפורשות כי מדרגת יוסף הצדיק כוללת שברית הלשון וברית המעור שקולים זה כזה.",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",
@@ -1008,7 +1001,7 @@
           "sefaria_ref": "Genesis 43:6",
           "source_url": "https://www.sefaria.org/Genesis_43.6",
           "excerpt_he": "וַיֹּ֙אמֶר֙ יִשְׂרָאֵ֔ל לָמָ֥ה הֲרֵעֹתֶ֖ם לִ֑י לְהַגִּ֣יד לָאִ֔ישׁ הַע֥וֹד לָכֶ֖ם אָֽח׃",
-          "note_he": "גלות תלויה באחיזת פגם ודיבורו של יעקב אירע באונס עליון"
+          "note_he": "המקור המרכזי בסוגיא: בראשית מ״ג:ו׳."
         },
         {
           "stratum": "rishonim_supercommentaries",
@@ -1025,7 +1018,7 @@
           "display_ref_he": "גור אריה על בראשית ל״ז:ב׳:ה׳",
           "sefaria_ref": "Gur Aryeh on Bereishit 37:2:5",
           "source_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_37.2.5",
-          "excerpt_he": "......ואם תאמר אחר שראה באחיו הדבה אם כן למה לקה (קושית הרא\"ם), ומי שראה רעה באדם למה לא יגיד לאביו כדי להפרישם מן העבירה, ואף על גב דאמרינן בערבי פסחים",
+          "excerpt_he": ".........ואם תאמר אחר שראה באחיו הדבה אם כן למה לקה (קושית הרא\"ם), ומי שראה רעה באדם למה לא יגיד לאביו כדי להפרישם מן העבירה, ואף על גב דאמרינן בערבי פסחים",
           "note_he": "המהר״ל בגור אריה מנתח מדוע נענש יוסף על הבאת דבת אחיו לאביו אף שחשב שראה בהם פגם"
         },
         {

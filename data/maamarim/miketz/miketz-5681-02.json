@@ -826,12 +826,12 @@
         "audit_id": "aud-cit-miketz-5681-02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -839,10 +839,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "quote_spans": [
@@ -851,13 +849,13 @@
           155
         ]
       ],
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-9e7c8cd7",
-      "angle_label_he": "שלמות סעודת יוסף כפועל דמיוני לקיבוץ גלויות בכוח הצוואר",
-      "apparatus_tier": "makor"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_43.34",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_43.34",
+      "apparatus_tier": "makor",
+      "angle_id": "ang-2e17e426",
+      "angle_label_he": "טעם שתיית היין בסעודת האחים עם יוסף והשאלה על הימנעות יוסף"
     },
     {
       "citation_id": "cit-miketz-5681-02-03",
@@ -904,24 +902,13 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_43.34.3",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_43.34.3",
       "angle_id": "ang-d9d16154",
       "angle_label_he": "טעם שתיית היין בסעודת האחים עם יוסף והשאלה על הימנעות יוסף",
       "expounding_sources": [
-        {
-          "sefaria_ref": "Gur Aryeh on Bereishit 43:34:1",
-          "display_he": "גור אריה",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "תמיהת שתיית היין ויישובה",
-          "one_line_note_he": "המפרש דוחה את התירוץ מכבוד המלכות ומסביר שהאחים חשדו שיוסף בוחן אותם כמרגלים",
-          "excerpt_he": "לא שתו הם יין והוא לא שתה יין. קשה דלמה שתו עכשיו – כיון שלא ידעו שיוסף הוא – למה שתו עכשיו יין, ודוחק לומר מפני כבוד המלכות של יוסף עשו זה, אם כן צריך אתה לומר כי לא שתו עם איש נכבד עד היום, ועוד – כי יותר כבוד היה להם כשיאמרו מתאבלים אנחנו על אחינו ואין אנו שונים יין, ויש לתרץ כי היו מתמיהים מה היה יוסף רוצה – שהוא שר וחשוב, אתמול החזיק אותנו כמרגלים – ועכשיו שותה עמנו, אלא עדיין אנחנו בעיניו מרגלים, ולפיכך הוא",
-          "stance": "expands",
-          "supercommentary_of": "Rashi",
-          "stance_note_he": "מרחיב את לשון רש\"י בשאלת שתייתם וביישוב פסיכולוגי מעמיק"
-        },
         {
           "sefaria_ref": "Siftei Chakhamim, Genesis 43:34:1",
           "display_he": "שפתי חכמים",
@@ -932,17 +919,6 @@
           "stance": "expands",
           "supercommentary_of": "Rashi",
           "stance_note_he": "מרחיב את דברי רש\"י בתמיהת המפרשים ובביאור שיקול דעת האחים"
-        },
-        {
-          "sefaria_ref": "Siftei Chakhamim, Genesis 43:34:2",
-          "display_he": "שפתי חכמים",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "דיוק תיבת עמו",
-          "one_line_note_he": "מדייק שלמרות שישבו בנפרד נכתב עמו ללמד שגם יוסף נמנע מיין עד אותו יום",
-          "excerpt_he": "ולא הוא שתה. נראה דיוקו דכתיב וישכרו עמו דע\"כ לאו עמו ממש דהא כתיב וישימו לו לבדו ואי רק למידק מיניה שהם לא שתו יין עד אותו יום א\"כ וישתו וישכרו שמה היל\"ל מאי עמו אלא להורות שגם הוא לא שתה עד אותו יום שהיו עמו נלי\"ט:",
-          "stance": "expands",
-          "supercommentary_of": "Rashi",
-          "stance_note_he": "מרחיב ומביא ראיה מדקדוק הכתוב למקור דברי רשי"
         }
       ],
       "apparatus_tier": "makor"
@@ -977,12 +953,12 @@
         "audit_id": "aud-cit-vag-miketz-5681-02-01-040",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7141,
+          "composite_score": 0.7131,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4908,
-            "relevance": 0.8495,
+            "relevance": 0.8403,
             "topic_alignment": 0.6228,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1043,9 +1019,9 @@
           "note_he": "מקשה שכיון שלא ידעו שהוא יוסף למה שתו ומתרץ משום מורא מלכות"
         }
       ],
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Gur Aryeh, Machon Yerushalyim, 1989-1995",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_43.34.1",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_43.34.1",
       "quote_spans": [
         [
@@ -1084,12 +1060,12 @@
         "audit_id": "aud-cit-miketz-5681-02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9157,
+          "composite_score": 0.9153,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.9266,
-            "relevance": 0.9328,
+            "relevance": 0.9293,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1101,10 +1077,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_33.18",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_33.18",
       "cited_via": [
         {
           "citation_id": "cit-cue-miketz-5681-02-s01-284",
@@ -1114,8 +1090,8 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-c6284bb4",
-      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו",
+      "angle_id": "ang-9883ada6",
+      "angle_label_he": "התמיהה בשתיית השבטים ושאלת שמירת השבת ביעקב בחוץ לארץ",
       "apparatus_tier": "makor"
     },
     {
@@ -1147,12 +1123,12 @@
         "audit_id": "aud-cit-cue-miketz-5681-02-s01-284",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7641,
+          "composite_score": 0.7644,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6144,
-            "relevance": 0.6881,
+            "relevance": 0.6908,
             "topic_alignment": 0.7192,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1173,10 +1149,10 @@
           "source_provider": "sefaria"
         }
       ],
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_79.5-6",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_79.5-6",
       "apparatus_tier": "makor",
       "extra_anchors": [
         {
@@ -1227,13 +1203,13 @@
         "audit_id": "aud-cit-cue-miketz-5681-02-s01-286",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8477,
+          "composite_score": 0.799,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.7172,
-            "relevance": 0.9161,
-            "topic_alignment": 0.9125,
+            "lexical_fidelity": 0.6373,
+            "relevance": 0.9,
+            "topic_alignment": 0.7371,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1241,7 +1217,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "none"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "extra_anchors": [
@@ -1258,10 +1234,10 @@
           ]
         }
       ],
-      "source_license": "CC0",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Ramban_on_Genesis_26.5.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_26.5.1",
       "quote_spans": [
         [
           250,
@@ -1299,12 +1275,12 @@
         "audit_id": "aud-cit-mem-miketz-5681-02-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7474,
+          "composite_score": 0.7478,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.6494,
+            "relevance": 0.6526,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1316,11 +1292,11 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-e997ca35",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_2.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_2.1",
+      "angle_id": "ang-40c24666",
       "angle_label_he": "יסוד תלות שמירת השבת בשלמות הבריאה ובחיבור שנים עשר השבטים",
       "apparatus_tier": "makor",
       "ellipsis_tail_he": "וַיְכַ֤ל אֱלֹהִים֙ בַּיּ֣וֹם הַשְּׁבִיעִ֔י מְלַאכְתּ֖וֹ אֲשֶׁ֣ר עָשָׂ֑ה וַיִּשְׁבֹּת֙ בַּיּ֣וֹם הַשְּׁבִיעִ֔י"
@@ -1370,18 +1346,18 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_33.18",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_33.18",
       "quote_spans": [
         [
           0,
           26
         ]
       ],
-      "angle_id": "ang-c6284bb4",
-      "angle_label_he": "השלמת כל ארבע הגזירות ביעקב בבית לבן ומפחד עשו",
+      "angle_id": "ang-9883ada6",
+      "angle_label_he": "התמיהה בשתיית השבטים ושאלת שמירת השבת ביעקב בחוץ לארץ",
       "apparatus_tier": "makor"
     },
     {
@@ -1404,7 +1380,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט בלשון עקיפין שיהיו במקום ועשיתי אתם לשילוב במאמר"
+        "girsa_variant_note_he": "ציטוט בלשון עקיפין שיהיו במקום ועשיתי אתם לשילוב במאמר",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -1413,12 +1390,12 @@
         "audit_id": "aud-cit-mem-miketz-5681-02-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.83,
+          "composite_score": 0.8289,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7208,
-            "relevance": 0.805,
+            "relevance": 0.7949,
             "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1430,10 +1407,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Ezekiel_37.22",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ezekiel_37.22",
       "quote_spans": [
         [
           21,
@@ -1462,7 +1439,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "קיצור ושינוי סדר המלים מלשון המדרש בציטוט מהזיכרון"
+        "girsa_variant_note_he": "קיצור ושינוי סדר המלים מלשון המדרש בציטוט מהזיכרון",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1490,9 +1468,9 @@
           "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_43.34.3",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_43.34.3",
       "angle_id": "ang-d9d16154",
       "angle_label_he": "טעם שתיית היין בסעודת האחים עם יוסף והשאלה על הימנעות יוסף",
@@ -1650,9 +1628,9 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_43.34.3",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_43.34.3",
       "quote_spans": [
         [
@@ -1679,7 +1657,6 @@
       "canonical_excerpt_he": "",
       "source_text_available": false,
       "source_provider": "unavailable",
-      "source_url": "https://www.sefaria.org/Rashi_on_Hosea_4.7.1",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
@@ -1740,7 +1717,7 @@
       "sefaria_ref": "Chiddushei HaRim on Torah, Vayishlach 4",
       "sefaria_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah%2C_Vayishlach_4",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "מה דאי' במד' שיעקב שמר את השבת כדכתיב ויחן את פני העיר ששמר עירובי תחומין ועי\"ז נתן לו העולם שלא במדה בזה ששמר כדכתיב אל יצא כו' ולא הניח ההתפשטות לחוץ ומשל על כל גדולים האחרונים עיקר העבודה בשבת משכמו ומעלה גבוהה מכל העם (ע\"כ):",
       "relationship_type": "lineage_root",
       "footnote_he": "חידושי הרי״ם מבאר שעצירת ההתפשטות לחוץ בתחומי שבת היא שזכתה את יעקב להמשיך מדרגת עולם שלא במידה.",
@@ -1755,8 +1732,8 @@
         },
         "blind_target_thesis_he": "חידושי הרים מבאר כי שמירת התחומין של יעקב בשבת העניקה לו עולם שלא במידה."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Chidushei HaRim veGur Aryeh, Bilgoray, 1912",
+      "source_license_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah,_Vayishlach_4",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah,_Vayishlach_4",
       "shared_anchors": [
         "Genesis 33:18"
@@ -1788,7 +1765,7 @@
       "sefaria_ref": "Peri Tzadik, Vayishlach 7:1",
       "sefaria_url": "https://www.sefaria.org/Peri_Tzadik,_Vayishlach_7.1",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "...ובודאי שאין הכונה להתפאר בזה ח\"ו רק מי שנכתב עליו בתורה מפורש הוא לאות שנקנה בו לקיום לעולמי עד מפני שהלב נעשה מזוכך בענין זה. וזה ענין שמירת שבת שנזכר אצל יעקאע\"ה מפורש שהוא שנעשה לבו מזוכך בקדושת שבת והיינו שנקשר בפנימיות מחשבתו בהשי\"ת וזה ענין שמירת שבת. שבני נח נצטוו יום ולילה לא ישבותו כי אם הולך בטל הם אוכלים ושותים ופוחזים ועז\"נ אדם לעמל יולד. אמנם גם בישראל נאמר אדם לעמל יולד ויש בהם ב' סוגי אנשים שיש נפשות ששורשם בתולדה להיות עוסקים בכל ימי המעשה בעמל ד\"א עם קביעות עתים לתורה כדרך שא' יפה ת\"ת עם דרך ארץ כו' וכענין מ\"ש (ברכות לה:) הרבה עשו כרשב\"י ולא עלתה בידן וזה נעשה לו בשבת השביתה והנייחא בדברי תורה....",
       "relationship_type": "complementary_angle",
       "footnote_he": "הפרי צדיק מבאר שהכתיבה המפורשת בתורה מורה שלבו של יעקב נעשה מזוכך ונקשר בפנימיות מחשבתו בקדושת השבת.",
@@ -1803,8 +1780,8 @@
         },
         "blind_target_thesis_he": "הפרי צדיק מבאר מדוע נכתבה שמירת שבת ביעקב במפורש ולא באברהם משום קניין בלב מזוכך."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pri Tzaddik, Lublin, 1901",
+      "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Vayishlach_7.1",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Vayishlach_7.1",
       "shared_anchors": [
         "Genesis 33:18"
@@ -1835,8 +1812,8 @@
       "sefaria_ref": "Tur, Orach Chayim 670:1",
       "sefaria_url": "https://www.sefaria.org/Tur,_Orach_Chayim_670.1",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "target_excerpt_he": "הלכות חנוכה מאי חנוכה דתניא בכ\"ה בכסליו יומי חנוכה תמניא אינון דלא למספד בהון ודלא למגזר בהון תענית שכשנכנסו עו\"ג בהיכל טמאו כל השמנים שבהיכל וכשגברה יד מלכות בית חשמונאי ונצחום בדקו ולא מצאו אלא פך א' של שמן שהיה חתום בחותמו של כ\"ג ולא היה בו אלא כדי להדליק יום א' ונעשה בו נס והדליקו בו ח' ימים לשנה אחרת קבעום ח' י\"ט בהלל ובהודאה פי' לומר בהן הלל ולהודות לומר בו על הנסים בהודאה אבל מותרין הן בעשיית המלאכה ונוהגות הנשים שלא לעשות מלאכה בעוד שהנרות דולקות ואין להקל להן: וגם אם יש מקומות שנוהגין איסור בכל היום אין להקל להן משום דברים המותרים ואחרים נהגו בהן איסור אי אתה רשאי להתירם בפניהם וקראום חנוכה חנו בכ\"ה והיה אומר הר\"מ מרוטנבורק ז\"ל שרבוי הסעודה שמרבים בהם הן סעודת הרשות שלא קבעו אלא להלל ולהודות ולא משתה ושמחה אין מספידין בהם אלא לחכם בפניו ולעיל בהלכות ר\"ח כתבתי אם יש לומר בהן צידוק הדין:",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "...וגם אם יש מקומות שנוהגין איסור בכל היום אין להקל להן משום דברים המותרים ואחרים נהגו בהן איסור אי אתה רשאי להתירם בפניהם וקראום חנוכה חנו בכ\"ה והיה אומר הר\"מ מרוטנבורק ז\"ל שרבוי הסעודה שמרבים בהם הן סעודת הרשות שלא קבעו אלא להלל ולהודות ולא משתה ושמחה אין מספידין בהם אלא לחכם בפניו ולעיל בהלכות ר\"ח כתבתי אם יש לומר בהן צידוק הדין:",
       "relationship_type": "halachic_bridge",
       "footnote_he": "הטור מביא בשם מהר״ם מרוטנבורג שריבוי הסעודות בחנוכה הן סעודות רשות בלבד, ומכאן הדיון אם מחזירים על הניסים.",
       "verification": {
@@ -1850,8 +1827,8 @@
         },
         "blind_target_thesis_he": "הטור מביא את הלכות חנוכה לגבי אמירת על הנסים היתר מלאכה וריבוי הסעודות בהם."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Orach Chaim, Vilna, 1923",
+      "source_license_url": "https://www.sefaria.org/Tur,_Orach_Chayim_670.1",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Tur,_Orach_Chayim_670.1",
       "shared_anchors": [
         "Bach, Orach Chaim 670",
@@ -1982,7 +1959,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "וישתו וישכרו עמו, וברש\"י ומיום",
       "title_he": "התמיהה בשתיית השבטים ושאלת שמירת השבת ביעקב בחוץ לארץ",
-      "synthesis_he": "רש\"י על בראשית מ״ג:ל״ד:ג׳: טעם שתיית היין בסעודת האחים עם יוסף והשאלה על הימנעות יוסף · גור אריה: המפרש דוחה את התירוץ מכבוד המלכות ומסביר שהאחים חשדו שיוסף בוחן אותם כמרגלים · שפתי חכמים, בראשית מ״ג:ל״ד:ב׳: דיוק השפתי חכמים בלשון הכתוב עמו שממנו למד רש״י שגם יוסף נמנע מיין עד אותו יום · חידושי הרי\"ם על התורה, וישלח ד׳: חידושי הרי״ם מבאר שעצירת ההתפשטות לחוץ בתחומי שבת היא שזכתה את יעקב להמשיך מדרגת עולם שלא במידה",
+      "synthesis_he": "רש\"י על בראשית מ״ג:ל״ד:ג׳: טעם שתיית היין בסעודת האחים עם יוסף והשאלה על הימנעות יוסף · שפתי חכמים: המפרש מיישב מדוע שתו האחים יין אף שלא הכירו את יוסף מחמת חשד הריגול · שפתי חכמים, בראשית מ״ג:ל״ד:ב׳: דיוק השפתי חכמים בלשון הכתוב עמו שממנו למד רש״י שגם יוסף נמנע מיין עד אותו יום · חידושי הרי\"ם על התורה, וישלח ד׳: חידושי הרי״ם מבאר שעצירת ההתפשטות לחוץ בתחומי שבת היא שזכתה את יעקב להמשיך מדרגת עולם שלא במידה.",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",
@@ -1996,10 +1973,10 @@
         {
           "stratum": "rishonim_supercommentaries",
           "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "גור אריה",
-          "sefaria_ref": "Gur Aryeh on Bereishit 43:34:1",
-          "excerpt_he": "לא שתו הם יין והוא לא שתה יין. קשה דלמה שתו עכשיו – כיון שלא ידעו שיוסף הוא – למה שתו עכשיו יין, ודוחק לומר מפני כבוד המלכות של יוסף עשו זה",
-          "note_he": "המפרש דוחה את התירוץ מכבוד המלכות ומסביר שהאחים חשדו שיוסף בוחן אותם כמרגלים"
+          "display_ref_he": "שפתי חכמים",
+          "sefaria_ref": "Siftei Chakhamim, Genesis 43:34:1",
+          "excerpt_he": "וישכרו. ומיום. וקשה למה שתו עכשיו כיון שלא ידעו שיוסף הוא כי יותר היה להם כשיאמרו מתאבלים אנחנו על אחינו ואין אנו שותין יין ונ\"ל כי היו",
+          "note_he": "המפרש מיישב מדוע שתו האחים יין אף שלא הכירו את יוסף מחמת חשד הריגול"
         },
         {
           "stratum": "rishonim_supercommentaries",

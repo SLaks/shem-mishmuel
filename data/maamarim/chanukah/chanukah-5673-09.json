@@ -433,26 +433,6 @@
           },
           "resolves_step_id": "p2-m1"
         }
-      ],
-      "biur_notes": [
-        {
-          "note_id": "bn-chanukah-5673-09-s02-mus-1",
-          "kind": "kiyzua_axiom",
-          "anchor_he": "נודע (קליפה)",
-          "explanation_he": "שכבה חיצונית המסתירה את האור האלוקי או מעכבת את גילויו; יש קליפות טמאות גמורות ויש 'קליפת נוגה' הניתנת לזיכוך והעלאה.",
-          "root_ref": "Tanya, Likutei Amarim 6",
-          "root_display_he": "תניא ליקוטי אמרים פרק ו",
-          "musag_id": "kelipah"
-        },
-        {
-          "note_id": "bn-chanukah-5673-09-s02-mus-2",
-          "kind": "kiyzua_axiom",
-          "anchor_he": "נודע (קדושה)",
-          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
-          "root_ref": "Ramban on Leviticus 19:2",
-          "root_display_he": "רמב״ן ויקרא יט, ב",
-          "musag_id": "kedushah"
-        }
       ]
     }
   ],
@@ -484,13 +464,13 @@
         "audit_id": "aud-cit-chanukah-5673-07-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6517,
+          "composite_score": 0.6477,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.39,
-            "relevance": 0.6024,
-            "topic_alignment": 0.6831,
+            "relevance": 0.5859,
+            "topic_alignment": 0.6487,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -502,17 +482,17 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://www.sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shabbat_22a.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shabbat_22a.2",
       "quote_spans": [
         [
           238,
           258
         ]
       ],
-      "angle_id": "ang-63d582da",
+      "angle_id": "ang-748ef06b",
       "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה",
       "apparatus_tier": "remez"
     },
@@ -562,12 +542,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
-      "angle_id": "ang-d448a7a2",
-      "angle_label_he": "טעם ההדלקה מבחוץ ובשמאל שאור שמעל הטבע דוחה את החיצונים",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Sotah_47a.6",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Sotah_47a.6",
       "apparatus_tier": "makor",
       "extra_anchors": [
         {
@@ -622,18 +600,16 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Torat Emet 357",
-      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Mishnah_Berakhot_2.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Mishnah_Berakhot_2.2",
       "quote_spans": [
         [
           69,
           124
         ]
       ],
-      "angle_id": "ang-07d62edc",
-      "angle_label_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני",
       "apparatus_tier": "makor"
     },
     {
@@ -644,58 +620,57 @@
         "char_end": 198,
         "exact_text": "מעט אור ידחה רב חושך"
       },
-      "category": "rishonim",
+      "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "חובות הלבבות, שער יחוד המעשה ה׳:י״ג",
-      "sefaria_ref": "Duties of the Heart, Fifth Treatise on Devotion 5:13",
-      "sefaria_url": "https://www.sefaria.org/Duties_of_the_Heart,_Fifth_Treatise_on_Devotion_5.13",
-      "canonical_excerpt_he": "וְעִם חֻלְשָׁתוֹ כְּבָר סִפֵּר מְהִירַת תְּשׁוּקַת הַיֵּצֶר אֵלָיו בְּהִלָּחֲמוֹ בּוֹ וְשֶׁהַזָּקָתוֹ מִסְתַּלֶּקֶת מֵעַל הָאָדָם בִּנְקַלָּה, כִּי הַמְּעַט מִן הָאֱמֶת יְנַצַּח הַרְבֵּה מִן הַשֶּׁקֶר כַּאֲשֶׁר הַמְּעַט מִן הָאוֹר דּוֹחֶה הַרְבֵּה מִן הַחֹשֶׁךְ.",
+      "display_ref_he": "זוהר הקדוש",
+      "sefaria_ref": "External:זוהר הקדוש",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ניסוח פתגם מפורסם מהזיכרון בקיצור ובשינוי זמן הפועל"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "unconfirmed_marked_circle",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5673-07-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5359,
-          "weakest_dimension": "work_authority_match",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.414,
-            "relevance": 0.6829,
-            "topic_alignment": 0.4562,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.22,
+            "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
+            "chronological_plausibility": 0.95
           },
           "action_flags": [
-            "CHAZAL_CUE_NON_CHAZAL_WITNESS"
+            "UNVERIFIED_EXTERNAL_TEXT"
           ],
-          "recommended_action": "blind_review_work_authority_match"
+          "recommended_action": "resolve_external_source_text"
         }
       },
-      "source_provider": "sefaria",
-      "source_license": "CC0",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/",
-      "quote_spans": [
-        [
-          211,
-          261
-        ]
-      ],
+      "source_provider": "unavailable",
       "angle_id": "ang-11805a6b",
       "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Duties of the Heart, Fifth Treatise on Devotion 5:13",
+          "display_he": "חובות הלבבות, שער יחוד המעשה ה׳:י״ג",
+          "relationship_note_he": "מובא במפרש/ילקוט מאוחר — המקור הראשי חסר במאגר המקומי",
+          "source_text_available": true
+        }
+      ],
+      "source_text_available": false,
+      "unresolved_source_id": "unres-d133671c69"
     },
     {
       "citation_id": "cit-cue-chanukah-5673-09-s02-017",
@@ -726,13 +701,13 @@
         "audit_id": "aud-cit-cue-chanukah-5673-09-s02-017",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6678,
+          "composite_score": 0.6685,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4305,
-            "relevance": 0.6583,
-            "topic_alignment": 0.5524,
+            "relevance": 0.6531,
+            "topic_alignment": 0.5731,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -754,7 +729,7 @@
       ],
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Pinchas_105.37",
-      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Pinchas_105.37",
       "quote_spans": [
         [
@@ -785,7 +760,8 @@
       "canonical_excerpt_he": "וַתָּבֹ֣אנָה אֶל־קִרְבֶּ֗נָה וְלֹ֤א נוֹדַע֙ כִּי־בָ֣אוּ אֶל־קִרְבֶּ֔נָה וּמַרְאֵיהֶ֣ן רַ֔ע כַּאֲשֶׁ֖ר בַּתְּחִלָּ֑ה וָאִיקָֽץ׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -812,10 +788,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_41.21",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_41.21",
       "cited_via": [
         {
           "citation_id": "cit-cue-chanukah-5673-09-s02-017",
@@ -825,7 +801,7 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-0cd29d4e",
+      "angle_id": "ang-05e05555",
       "angle_label_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה",
       "apparatus_tier": "makor",
       "quote_spans": [
@@ -868,9 +844,9 @@
         "blind_target_thesis_he": "השפת אמת מבאר 'נר חנוכה משמאל מזוזה מימין' בכך שימין הוא עיקר חיות הקדושה, ואילו שמאל מורה על דחיית הבלי עולם הזה והכנעתם, שזהו עניין נר חנוכה."
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_1.6",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_1.6",
       "tier": "iyun",
       "scope": "segment",
@@ -897,7 +873,7 @@
       "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 26:7",
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_26.7",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "עוד יובן מזוזה בימין נ\"ח משמאל. שהם שמירה אצל הפתח ומזוזה מציל האדם כמ\"ש בזוה\"ק מזוזת זז מות. אבל נר חנוכה משמאל הוא חיבה יתירה להנקם מאויב דכ' עזה כמות אהבה זה בחי' מזוזה מימין. קשה כשאול קנאה להנקם. כמ\"ש רשפי' רשפי אש וכמ\"ש נקמת את נקמתם. ועל ב' אלו כתיב להצילך. ולתת אויביך לפניך. [ויתכן לומר כי מ\"ד נ\"ח בימין הוא ע\"פ מ\"ש כשישראל זכאין גם השמאל נעשה ימין כדכ' ימינך ה' נאדרי כו' ימינך ה' תרעץ אויב. אבל אין כל הדורות זוכין לזה לכן הלכה נ\"ח משמאל והבן] וע\"ז תיקנו הלל והודאה:",
       "relationship_type": "complementary_angle",
       "footnote_he": "השפת אמת מפרש את הזוג מזוזה בימין ונר חנוכה בשמאל על פי הפסוק עזה כמות אהבה וקשה כשאול קנאה, שמזוזה היא אהבה המצילה מבפנים ונר חנוכה בשמאל הוא מידת הקנאה להיפרע מן האויבים, ואילו כשהדורות זכאים נעשה השמאל עצמו לימין. לעומתו מדגיש השם משמואל שהדחייה שבשמאל מתאפשרת רק לאחר שנטלו החשמונאים את שורש העזות מן הקליפה.",
@@ -912,8 +888,8 @@
         },
         "blind_target_thesis_he": "מזוזה בימין מורה על אהבה והצלה ונר חנוכה משמאל מורה על קנאה להנקם מן האויב, וכשישראל זכאים נעשה גם השמאל ימין."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_26.7",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_26.7",
       "guiding_question_he": "במה שונה ביאורו של השפת אמת לנר חנוכה בשמאל מצד מידת הקנאה לנקום מן האויב, מהסבר השם משמואל מצד שמאל הדוחה את קליפת הגאווה?",
       "scope": "segment",
@@ -940,7 +916,7 @@
       "sefaria_ref": "Shem MiShmuel, Miketz 5:1-11",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_5.1-11",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "...שאמר לשר המשקין זכרתני והזכרתני, שבודאי לאו בשביל כפל הלשון בעלמא, כי העונש בא בשביל שבטח בשר המשקין ומה נ\"מ אם אמר שתי פעמים זכירה או פעם אחת, גם יש להתבונן בגוף הענין שבין יוסף לאחיו, ונראה להקדים מאמר הש\"ס שבת נר חנוכה משמאל ומזוזה בימין, והענין כי מזוזה היא שמירה לבית שלא יכנסו כחות חיצונים ומזיקים כבמדרש אתה בפנים והקב\"ה שומר אותך מבחוץ, וכל לשון שמירת בית הוא שלא יכנס דבר זר, וע\"כ מצות מזוזה מימין הכניסה ולא מימין היציאה כמו שאמרו ז\"ל ביתך דרך ביאתך, כי היא שמירת הכניסה ולא היציאה, אך נר חנוכה שהענין פרסומי ניסא והוא התפשטות קדושה אף לרה\"ר עלמא דפרודא, וע\"כ חשבינן מפנים לחוץ, היינו שהקדושה שהיא ברה\"י מתפשטת לרה\"ר, וע\"כ אף נר חנוכה המצוה בימין כי כל פנות שאתה פונה לא יהא אלא לימין, אלא שבמזוזה חשבינן ימין הכניסה ונר חנוכה ימין היציאה שהוא שמאל הכניסה, אך יש להבין...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בפרשת מקץ מבאר השם משמואל שמצוות נר חנוכה היא פרסום הנס והתפשטות הקדושה מרשות היחיד אל רשות הרבים, ולכן מודד הוא מצד היציאה מפנים לחוץ שבה שמאל הכניסה היא ימין היציאה. בעוד שמקץ מדגיש את היציאה להאיר עלמא דפרודא, כאן מתמקדת בחינת שמאל דוחה בדחיית חושך הגאווה הבולע את האור.",
@@ -955,8 +931,8 @@
         },
         "blind_target_thesis_he": "ביאור הלכת מזוזה בימין ונר חנוכה בשמאל לפי כיוון הכניסה והיציאה שהנר מאיר החוצה לרשות הרבים והקושי מבית שאין בו מזוזה."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_5.1-11",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_5.1-11",
       "guiding_question_he": "איזה פירוש נוסף מציע השם משמואל בפרשת מקץ למיקומו של נר חנוכה בשמאל הכניסה, וכיצד שני ההסברים מאירים זה את זה?",
       "target_maamar_id": "miketz-5674-01",
@@ -996,9 +972,9 @@
       "self_ref_id": "sref-chanukah-5673-09-s02-det01",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 336,
+        "char_start": 335,
         "char_end": 347,
-        "exact_text": "כתבנו במק\"א"
+        "exact_text": "וכתבנו במק\"א"
       },
       "cue_kind": "generic_self",
       "target_unit_ref": "Shem MiShmuel, Chanukah 6:2",
@@ -1018,7 +994,7 @@
       "blueprint_step_id": "p2-m1",
       "dibur_hamatchil_he": "מזוזה בימין ונר חנוכה בשמאל,",
       "title_he": "נר חנוכה בשמאל כדחיית קליפת הגאוה והעזות אחר שנתקנה בקדושה",
-      "synthesis_he": "שפת אמת, בראשית, לחנוכה תרל\"א: ה'שפת אמת' מבאר שמזוזה בימין מכוונת לעיקר חיות הקדושה ('אורך ימים בימינה'), ואילו נר חנוכה · שפת אמת, בראשית, לחנוכה תרנ\"ח: השפת אמת מפרש את הזוג מזוזה בימין ונר חנוכה בשמאל על פי הפסוק עזה כמות אהבה וקשה כשאול קנאה · שם משמואל, מקץ תרע\"ד: בפרשת מקץ מבאר השם משמואל שמצוות נר חנוכה היא פרסום הנס והתפשטות הקדושה מרשות היחיד אל רשות",
+      "synthesis_he": "שפת אמת, בראשית, לחנוכה תרל\"א: ה'שפת אמת' מבאר שמזוזה בימין מכוונת לעיקר חיות הקדושה ('אורך ימים בימינה'), ואילו נר חנוכה בשמאל תפקידו להאיר בתוך החושך ולדחות ולהכניע את · שפת אמת, בראשית, לחנוכה תרנ\"ח: השפת אמת מפרש את הזוג מזוזה בימין ונר חנוכה בשמאל על פי הפסוק עזה כמות אהבה וקשה כשאול קנאה, שמזוזה היא אהבה המצילה מבפנים ונר חנוכה בשמאל · שם משמואל, מקץ תרע\"ד: בפרשת מקץ מבאר השם משמואל שמצוות נר חנוכה היא פרסום הנס והתפשטות הקדושה מרשות היחיד אל רשות הרבים, ולכן מודד הוא מצד היציאה מפנים לחוץ שבה",
       "steps": [
         {
           "stratum": "polish_pshischa_kotzk_sochatchov",

@@ -941,10 +941,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_38.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_38.1",
       "extra_anchors": [
         {
           "char_start": 294,
@@ -973,8 +973,6 @@
           25
         ]
       ],
-      "angle_id": "ang-a23b285a",
-      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
       "apparatus_tier": "makor"
     },
     {
@@ -1021,10 +1019,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_39.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_39.1",
       "extra_anchors": [
         {
           "char_start": 127,
@@ -1053,9 +1051,7 @@
           30
         ]
       ],
-      "angle_id": "ang-c8eaffcd",
       "apparatus_tier": "makor",
-      "angle_label_he": "הורדת יוסף ממדרגתו הרוחנית כדי שיתאפשר בו הניסיון",
       "ellipsis_tail_he": "וַיִּקְנֵ֡הוּ פּוֹטִיפַר֩ סְרִ֨יס פַּרְעֹ֜ה שַׂ֤ר הַטַּבָּחִים֙ אִ֣ישׁ מִצְרִ֔י מִיַּד֙ הַיִּשְׁמְעֵאלִ֔ים אֲשֶׁ֥ר"
     },
     {
@@ -1086,28 +1082,30 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s12-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7332,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.699,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4659,
-            "relevance": 0.8489,
-            "topic_alignment": 1.0,
-            "surrounding_context": 0.9,
+            "lexical_fidelity": 0.5225,
+            "relevance": 0.9115,
+            "topic_alignment": 0.8482,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_85.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_85.2",
       "extra_anchors": [
         {
           "char_start": 171,
@@ -1222,9 +1220,9 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_38.1.1",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_38.1.1",
       "quote_spans": [
         [
@@ -1233,7 +1231,6 @@
         ]
       ],
       "angle_id": "ang-ddb07b93",
-      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
       "expounding_sources": [
         {
           "sefaria_ref": "Gur Aryeh on Bereishit 38:1:1",
@@ -1245,17 +1242,6 @@
           "stance": "expands",
           "supercommentary_of": "Rashi",
           "stance_note_he": "מוסיף הנמקה ספרותית לקושיית רש״י על סמיכות הפרשיות"
-        },
-        {
-          "sefaria_ref": "Gur Aryeh on Bereishit 39:1:2",
-          "display_he": "גור אריה",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "נחיצות שני הטעמים לסמיכות",
-          "one_line_note_he": "המפרש מבאר מדוע הוצרך רש\"י הן לטעם הורדת יהודה מגדולתו והן לטעם סמיכות ירידה לירידה ליישב את הפסקת הפרשה",
-          "excerpt_he": "ועוד כדי לסמוך וכו'. הוצרך לשני הטעמים, מפני דאי מטעם ראשון – לא הוי להפסיק רק עד \"וירבו הימים\" (לעיל לח, יב), אבל \"וירבו הימים\" הוא מעשה אחר, והיה לו להשלים שם מעשה יוסף, אלא 'כדי לסמוך וגו\". ובהך טעמא לא סגי, דאם לא כן לא הוי ליה להפסיק ב\"וירד יהודה\" (לעיל לח, א), רק \"וירבו הימים\" דהוא מעשה תמר, לכך צריך לשני הטעמים; דהשתא סמך \"ויהי בעת ההיא\" (שם) לפרשה של למעלה – מפני מכירת יוסף הורידו אותו מגדולתו. וסמך אחריו",
-          "stance": "expands",
-          "supercommentary_of": "Rashi",
-          "stance_note_he": "מרחיב בביאור הצורך ההכרחי בשני הטעמים שהביא רש\"י"
         }
       ],
       "apparatus_tier": "makor"
@@ -1305,18 +1291,16 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Torat Emet 357",
-      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Pirkei_Avot_4.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Pirkei_Avot_4.2",
       "quote_spans": [
         [
           118,
           144
         ]
       ],
-      "angle_id": "ang-9db5fe6b",
-      "angle_label_he": "יישוב מחלוקת רב ושמואל בדוד על פי פגם שתיקת יהודה",
       "apparatus_tier": "makor"
     },
     {
@@ -1363,10 +1347,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Obadiah_1.18",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Obadiah_1.18",
       "quote_spans": [
         [
           54,
@@ -1382,8 +1366,6 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-c9713c7e",
-      "angle_label_he": "הבחנת אש יעקב המגינה מקרוב מול להבת יוסף מרחוק",
       "apparatus_tier": "makor"
     },
     {
@@ -1415,13 +1397,13 @@
         "audit_id": "aud-cit-cue-vayeshev-5672-05-s01-295",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7888,
+          "composite_score": 0.7726,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.6296,
-            "relevance": 0.9,
-            "topic_alignment": 0.7311,
+            "lexical_fidelity": 0.6231,
+            "relevance": 0.7832,
+            "topic_alignment": 0.726,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1441,9 +1423,9 @@
           "source_provider": "sefaria"
         }
       ],
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Shenei Luchot HaBrit, based on Amsterdam, 1698 ed. Part III",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shenei_Luchot_HaBerit,_Torah_Shebikhtav,_Vayeshev,_Miketz,_Vayigash,_Torah_Ohr_10",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shenei_Luchot_HaBerit,_Torah_Shebikhtav,_Vayeshev,_Miketz,_Vayigash,_Torah_Ohr_10",
       "quote_spans": [
         [
@@ -1471,7 +1453,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "היפוך סדר הצלעות בין שנאה לאהבה וכתיב מלא מהזיכרון"
+        "girsa_variant_note_he": "היפוך סדר הצלעות בין שנאה לאהבה וכתיב מלא מהזיכרון",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -1500,10 +1483,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_84.18",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.18",
       "quote_spans": [
         [
           69,
@@ -1589,12 +1572,12 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s13-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8728,
+          "composite_score": 0.8729,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7794,
-            "relevance": 0.9274,
+            "relevance": 0.9288,
             "topic_alignment": 0.8479,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1607,10 +1590,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_86.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_86.2",
       "quote_spans": [
         [
           65,
@@ -1667,13 +1650,11 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://www.sefaria.org",
-      "apparatus_tier": "remez",
-      "angle_id": "ang-11e1a5a0",
-      "angle_label_he": "גזירת הגלות הקדומה יצאה לפועל רק מכוח חטא הקנאה והשנאה"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shabbat_55a.17",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shabbat_55a.17",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayeshev-5672-05-s02-296",
@@ -1771,10 +1752,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_37.11",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_37.11",
       "apparatus_tier": "makor"
     },
     {
@@ -1821,10 +1802,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_37.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_37.4",
       "quote_spans": [
         [
           65,
@@ -1832,7 +1813,7 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "angle_id": "ang-9a51a1bc",
+      "angle_id": "ang-08fd4e0b",
       "angle_label_he": "גזירת הגלות הקדומה יצאה לפועל רק מכוח חטא הקנאה והשנאה"
     },
     {
@@ -1881,10 +1862,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_15.13",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_15.13",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5672-01-s14-01",
@@ -1900,9 +1881,7 @@
           37
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-72d85a7c",
-      "angle_label_he": "טעם נוסף לירידת יעקב לקיום גזירת בארץ לא להם"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s14-01",
@@ -1951,10 +1930,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_44.18",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_44.18",
       "chain_children": [
         {
           "citation_id": "cit-iv-vayeshev-5672-05-s03-01",
@@ -2043,9 +2022,9 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Netzach Yisrael, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 1997",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Netzach_Yisrael_1.7",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Netzach_Yisrael_1.7",
       "quote_spans": [
         [
@@ -2099,10 +2078,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_38.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_38.1",
       "extra_anchors": [
         {
           "char_start": 277,
@@ -2155,8 +2134,6 @@
           45
         ]
       ],
-      "angle_id": "ang-a23b285a",
-      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
       "apparatus_tier": "makor",
       "cited_via": [
         {
@@ -2213,10 +2190,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_85.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_85.2",
       "quote_spans": [
         [
           65,
@@ -2278,18 +2255,16 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/I_Samuel_9.17",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/I_Samuel_9.17",
       "quote_spans": [
         [
           98,
           122
         ]
       ],
-      "angle_id": "ang-910c972f",
-      "angle_label_he": "מירוק הגלות בשני הפנים והקשר בין המילה לאחדות בארץ",
       "apparatus_tier": "makor"
     },
     {
@@ -2310,7 +2285,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט מדויק של פתיחת הפסוק בהבדל אות שימוש בראשו בלבד"
+        "girsa_variant_note_he": "ציטוט מדויק של פתיחת הפסוק בהבדל אות שימוש בראשו בלבד",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -2319,12 +2295,12 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s14-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7572,
+          "composite_score": 0.7561,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.6531,
+            "relevance": 0.6439,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2337,10 +2313,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_39.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_39.1",
       "extra_anchors": [
         {
           "char_start": 756,
@@ -2397,7 +2373,7 @@
         "blind_target_thesis_he": "השגחת השם בצמיחת מלכות בית דוד מירידת יהודה שהורידוהו אחיו מגדולתו במקביל לתחילת צמיחת מלכות יוסף מהשפלתו במצרים"
       },
       "source_license_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_38.1.1",
-      "source_version_title": "Be'er Mayim Chaim, Jerusalem 1991.",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_38.1.1",
       "one_line_note_he": "השם משמואל מבאר שסמיכות וירד יהודה קודם ירידת יוסף נובעת מכך שירידת יהודה שהיה מלך המאחד את אחיו פתחה את הפיזור שהוא שורש הגלות.",
       "scope": "segment",
@@ -2422,7 +2398,7 @@
       "sefaria_ref": "Mizrachi, Genesis 38:1:1",
       "sefaria_url": "https://www.sefaria.org/Mizrachi%2C_Genesis_38.1.1",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "והפסיק בפרשתו של יוסף. אבל לא מפני שהמעשה הזה קדם למכירתו של יוסף קרוב לעשר שנים שהרי משנמכר יוסף עד שירדו למצרים לא עברו אלא כ\"ב שנה בן י\"ז כשנמכר ובן ל\"ט ברדתם למצרים בן ל' בעמדו לפני פרעה ושבע של שובע ושנתי' של רעב ואלו מנשואי יהודה עם בת שוע עד שירדו למצרי' הם יותר מל' שנה שהרי מנשואי יהודה עד שהיה חונן בנו ראוי לתת זרע לאחיו עברו לפחות ט\"ו שנה ואחר כך וירבו הימים עד שנולד פרץ וזרח ואין פחות מב' שנה הרי י\"ז ועד שנולדו לו לפרץ חצרון וחמול עברו לפחו' עוד ט\"ו שנה הרי ל\"ב שנה דמאן לימ' לן שהיו בני י\"ג שנים כשהולידו דילמא בהיותם בני ח' שנה שהרי דורות הראשוני' בני ח' שנה היו כשהולידו כדאיתא בפרק בן סורר ומורה ומייתי לה בסדר עולם וליכא למימר אי הכי היאך נענשו והלא קטנים היו דאם כן אפי' את\"ל שהיו בני י\"ג שנה כשהולידו קשיא שהרי אין ב\"ד של מעלה מענישין אלא מבן כ' שנה ומעלה:",
       "relationship_type": "complementary_angle",
       "footnote_he": "בפרקנו מסביר השם משמואל שירידת יהודה נכתבה קודם ירידת יוסף מצרימה מפני שהפיזור שפתח יהודה היה הסיבה הרוחנית שאפשרה את הגלות. פירוש המזרחי מעמיד דיון כרונולוגי משלים ומחשב לפי מניין שנות בני יהודה ופרץ כי מעשה נישואי יהודה אכן קדם בפועל למכירת יוסף בקרוב לעשר שנים, ועל כן נכתב קודם לכן לפי סדר ההתרחשות ההיסטורי.",
@@ -2437,8 +2413,8 @@
         },
         "blind_target_thesis_he": "חישוב השנים המוכיח שנשואי יהודה קדמו למכירת יוסף אף שהפרשה נסמכה כאן והפסיקה בעניינו"
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Four commentaries on Rashi. Warsaw, 1862",
+      "source_license_url": "https://www.sefaria.org/Mizrachi,_Genesis_38.1.1",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Mizrachi,_Genesis_38.1.1",
       "one_line_note_he": "בפרקנו מסביר השם משמואל שירידת יהודה נכתבה קודם ירידת יוסף מצרימה מפני שהפיזור שפתח יהודה היה הסיבה הרוחנית שאפשרה את הגלות.",
       "scope": "segment",
@@ -2465,7 +2441,7 @@
       "sefaria_ref": "Midrash Tanchuma Buber, Vayeshev 15:3",
       "sefaria_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Vayeshev_15.3",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "ויוסף הורד מצרימה. הורד השבט למצרים, למה הדבר דומה, לפרה שהיו מבקשים להכניסה למקולין, ולא היתה מבקשת ליכנס, מה עשו, נטלו בנה (לבית המזבח) והכניסוהו למקולין, והתחיל בנה גועה, ונכנסה אמו אחריו שלא בטובתה, כך יעקב אבינו ובניו היו הפרה, שנאמר כי כפרה סוררה (הושע ד טז), ויוסף ירד תחלה למצרים, לקיים גזירה שנגזרה על הזקן שנאמר ועבדום וענו אותם וגו' (בראשית טו יג), והיה יעקב מתירא לירד, מה עשה הקב\"ה הוריד יוסף למצרים, ומשך לאביו שלא בטובתו, לכך נאמר ויוסף הורד מצרימה.",
       "relationship_type": "lineage_root",
       "footnote_he": "במאמר מצוטט משל הפרה שלא רצתה להיכנס למקולין ומשכו את בנה לפניה, וממנו עולה קושיה אם הגלות סיבבה את מכירת יוסף או שמכירת יוסף הביאה את הגלות. מדרש תנחומא בפרשת וישב הוא המקור המפורש למשל זה, ומלמד בו שהקדוש ברוך הוא הוריד את יוסף תחילה כדי למשוך אחריו את יעקב אבינו לקיום גזירת ברית בין הבתרים.",
@@ -2480,9 +2456,9 @@
         },
         "blind_target_thesis_he": "משל הפרה והעגל המובא למקולין לבאר ירידת יוסף תחילה למצרים כדי למשוך את יעקב אביו אחריו ולקיים את גזירת ועבדום וענו אותם שנגזרה על אברהם."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Midrash Tanchuma -- Torat Emet",
-      "source_version_url": "http://www.toratemetfreeware.com/online/a_root.html",
+      "source_license_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Vayeshev_15.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Vayeshev_15.3",
       "one_line_note_he": "ראו במדרש תנחומא את משל הפרה ובנה המקורי שממנו מקשה השם משמואל על סדר הסיבתיות שבין המכירה לגלות.",
       "scope": "segment",
       "rhetorical_stance": "mashal_isomorphism",
@@ -2507,7 +2483,7 @@
       "sefaria_ref": "Gur Aryeh on Bereishit 39:1:2",
       "sefaria_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_39.1.2",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "ועוד כדי לסמוך וכו'. הוצרך לשני הטעמים, מפני דאי מטעם ראשון – לא הוי להפסיק רק עד \"וירבו הימים\" (לעיל לח, יב), אבל \"וירבו הימים\" הוא מעשה אחר, והיה לו להשלים שם מעשה יוסף, אלא 'כדי לסמוך וגו\". ובהך טעמא לא סגי, דאם לא כן לא הוי ליה להפסיק ב\"וירד יהודה\" (לעיל לח, א), רק \"וירבו הימים\" דהוא מעשה תמר, לכך צריך לשני הטעמים; דהשתא סמך \"ויהי בעת ההיא\" (שם) לפרשה של למעלה – מפני מכירת יוסף הורידו אותו מגדולתו. וסמך אחריו \"וירבו הימים\" כדי לסמוך אליו מעשה אשת פוטיפר. ולפיכך לא פירש למעלה (רש\"י לח, א) רק טעם אחד לסמוך למכירת יוסף \"וירד יהודה וגו'\" כדלעיל, מפני שלא בא ליתן טעם רק על \"וירד\" בלבד, ולא הוי טעמא רק כדי לסמוך ירידת יהודה אל מכירת יוסף:",
       "relationship_type": "complementary_angle",
       "footnote_he": "כאן עומד השם משמואל על דברי המדרש מדוע הפסיקה התורה בפרשת וירד יהודה כדי לסמוך ירידה לירידה קודם פרשת יוסף במצרים. המהר\"ל בגור אריה מנתח מדוע הוצרך רש\"י לשני טעמי סמיכות נפרדים: את הפסוק וירד יהודה הסמיך למכירת יוסף שהורידוהו מגדולתו, ואת המשך הפרשה במעשה תמר הסמיך למעשה אשת פוטיפר.",
@@ -2522,8 +2498,8 @@
         },
         "blind_target_thesis_he": "ביאור שיקולי רש\"י והמדרש בסמיכות פרשת יהודה ותמר לירידת יוסף מצרימה להצמדת ירידה לירידה ותמר לאשת פוטיפר"
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Gur Aryeh, Machon Yerushalyim, 1989-1995",
+      "source_license_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_39.1.2",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_39.1.2",
       "one_line_note_he": "ראו בגור אריה המפרק את שני הטעמים שנתן רש\"י להפסקת פרשת יוסף בפרשת יהודה ותמר.",
       "scope": "segment",
@@ -2565,7 +2541,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "במד\"ר ויהי בעת ההוא ולא",
       "title_he": "הקושי בסמיכות וירד יהודה ועונש החטא הנגרר אחר הקנאה הראשונה",
-      "synthesis_he": "בראשית רבה פ״ה:ב׳: הקושי בסמיכות וירד יהודה ועונש החטא הנגרר אחר הקנאה · מתנות כהונה: המפרש מחזק את סמיכות ירידה לירידה מן העובדה שנישואי יהודה קדמו למכירת יוסף בשנים רבות · גור אריה על בראשית ל״ט:א׳:ב׳: ראו בגור אריה המפרק את שני הטעמים שנתן רש\"י להפסקת פרשת יוסף בפרשת יהודה ותמר. · באר מים חיים, בראשית ל״ח:א׳:א׳: השם משמואל מבאר שסמיכות וירד יהודה קודם ירידת יוסף נובעת מכך שירידת יהודה שהיה מלך המאחד את",
+      "synthesis_he": "בראשית רבה פ״ה:ב׳: הקושי בסמיכות וירד יהודה ועונש החטא הנגרר אחר הקנאה · מתנות כהונה: המפרש מחזק את סמיכות ירידה לירידה מן העובדה שנישואי יהודה קדמו למכירת יוסף בשנים רבות · גור אריה על בראשית ל״ט:א׳:ב׳: ראו בגור אריה המפרק את שני הטעמים שנתן רש\"י להפסקת פרשת יוסף בפרשת יהודה ותמר. · באר מים חיים, בראשית ל״ח:א׳:א׳: השם משמואל מבאר שסמיכות וירד יהודה קודם ירידת יוסף נובעת מכך שירידת יהודה שהיה מלך המאחד את אחיו פתחה את הפיזור שהוא שורש הגלות.",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",
@@ -2610,7 +2586,7 @@
       "blueprint_step_id": "p3-m1",
       "dibur_hamatchil_he": "והנה במד\"ר ידוע תדע ידוע",
       "title_he": "ירידת יהודה פתחה את פיזור הגלות ולכן קדמה בסיבה לירידת יוסף",
-      "synthesis_he": "בראשית רבה מ״ד:י״ח: ירידת יהודה פתחה את פיזור הגלות ולכן קדמה בסיבה לירידת · עץ יוסף: המפרש מבאר שקיום הבטחת הפיזור מעיד על קיום הכינוס בהקבלה לעדות אוריה וזכריה במסכת מכות · מזרחי, בראשית ל״ח:א׳:א׳: בפרקנו מסביר השם משמואל שירידת יהודה נכתבה קודם ירידת יוסף מצרימה מפני שהפיזור שפתח יהודה היה",
+      "synthesis_he": "בראשית רבה מ״ד:י״ח: ירידת יהודה פתחה את פיזור הגלות ולכן קדמה בסיבה לירידת · עץ יוסף: המפרש מבאר שקיום הבטחת הפיזור מעיד על קיום הכינוס בהקבלה לעדות אוריה וזכריה במסכת מכות · מזרחי, בראשית ל״ח:א׳:א׳: בפרקנו מסביר השם משמואל שירידת יהודה נכתבה קודם ירידת יוסף מצרימה מפני שהפיזור שפתח יהודה היה הסיבה הרוחנית שאפשרה את הגלות.",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",

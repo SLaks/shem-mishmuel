@@ -1139,7 +1139,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 4:19-21:1",
-        "candidate_sefaria_ref": "Gevurot Hashem 15:20",
+        "candidate_sefaria_ref": "External:מאמר חז״ל",
         "input_payload_sha256": "7ab6abe732782b806721ee88f2228c2b82e2bb9622a07e82289e451315c12c61"
       },
       "deterministic_checks": {
@@ -1153,7 +1153,7 @@
         "independent_target_claim_he": "בגבורות ה׳ מוסבר שחיות השדה וישראל ממהרים להוליד כי חומרם דק וטבעם פועל במהירות",
         "notes": "Accepted by stateless context-free verifier."
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-cue-shemos-5673-05-s01-061",
@@ -8109,7 +8109,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 11:5",
-        "candidate_sefaria_ref": "Midrash Lekach Tov, Genesis 18:25:1",
+        "candidate_sefaria_ref": "External:מאמר חז״ל",
         "input_payload_sha256": "2a77a3c5d5d8abfbb7209ccb83eaa525e647904920af760340bbd2231de7b827"
       },
       "deterministic_checks": {
@@ -8117,7 +8117,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.95
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-mem-shemos-5680-01-s05-03",
@@ -9289,7 +9289,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 1:4:1",
-        "candidate_sefaria_ref": "Bartenura on Torah, Genesis 47:28:1",
+        "candidate_sefaria_ref": "External:ברטנורא על התורה, בראשית מ״ז:כ״ח:א׳",
         "input_payload_sha256": "b67accbfd3c2da8708966cd73e530f4d48f0eb948629047f10a9dff8405ffb42"
       },
       "deterministic_checks": {
@@ -9304,7 +9304,7 @@
         "scores": {},
         "notes": "המקור הוא ברטנורא בויחי המצטט את פרשת וארא ולא רשי בוארא ישירות."
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-shemos-5671-02-07",
@@ -9698,7 +9698,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 2:1-13:13",
-        "candidate_sefaria_ref": "Recanati on the Torah, Ki Tisa 7",
+        "candidate_sefaria_ref": "External:מדרש חז״ל",
         "input_payload_sha256": "f8e1c04cd359f11c0dd0f191b584ba03feddf4a9c5204d777bacdd74e9078613"
       },
       "deterministic_checks": {
@@ -9713,7 +9713,7 @@
         "scores": {},
         "notes": "במאמר כדור אנוש מוחלין לו וברקנאטי כאנוש מחול לו."
       },
-      "verdict": "accepted_with_girsa_note"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-shemos-5672-01-21",
@@ -13138,7 +13138,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 6:28-31:3",
-        "candidate_sefaria_ref": "Midrash Lekach Tov, Exodus 19:14:1",
+        "candidate_sefaria_ref": "Mekhilta DeRabbi Yishmael, Tractate Bachodesh 3:15",
         "input_payload_sha256": "1b97c88ed669d6a5821d35012239c1da18fd033f99010ce63d42da9b8ee23f79"
       },
       "deterministic_checks": {

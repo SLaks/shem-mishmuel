@@ -631,7 +631,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 3:5-6:2",
-        "candidate_sefaria_ref": "Ketem Paz on Zohar 246a:3",
+        "candidate_sefaria_ref": "External:זוהר הקדוש",
         "input_payload_sha256": "75decc03c5558e46197b9e58bc20f4fd47365ffed6aa948db8c6ac854d07e8d5"
       },
       "deterministic_checks": {
@@ -639,7 +639,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 1.0
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-cue-miketz-5672-09-s02-076",
@@ -4033,7 +4033,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 10:15",
-        "candidate_sefaria_ref": "Ketem Paz on Zohar 346:10",
+        "candidate_sefaria_ref": "External:זוהר הקדוש",
         "input_payload_sha256": "69bfb1c29dea4a230676b9e992e6fdbdf87db43cd559f6b917d8dafebaf9c592"
       },
       "deterministic_checks": {
@@ -4041,7 +4041,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.8
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-cue-miketz-5679-01-s16-245",
@@ -7067,7 +7067,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 4:9-16:5",
-        "candidate_sefaria_ref": "Akeidat Yitzchak 55:1:15",
+        "candidate_sefaria_ref": "External:מאמר חז״ל",
         "input_payload_sha256": "f862b3ec18d0b6810d20d1e211e7f9270dfd4ab17d9770f0f394de0f9bf31cd0"
       },
       "deterministic_checks": {
@@ -7075,7 +7075,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.95
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-mem-miketz-5673-03-s06-01",
@@ -14814,7 +14814,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 8:1-12:10",
-        "candidate_sefaria_ref": "Rashi on Exodus 6:16:1",
+        "candidate_sefaria_ref": "External:שמות ו׳",
         "input_payload_sha256": "5962cf6094faf29b69af6874c0bccab014ead7dd58a8868c1d27a16b45a8fa5d"
       },
       "deterministic_checks": {
@@ -14822,7 +14822,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.99
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-miketz-5677-01-35",
@@ -16191,7 +16191,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 10:16",
-        "candidate_sefaria_ref": "Chiddushei HaRadal on Vayikra Rabbah 6:5:5",
+        "candidate_sefaria_ref": "External:מדרש רבה",
         "input_payload_sha256": "0121bd6a9f0a2525d98c1cdbbb903a78f1cd5c7e5f60dcd37e60f3a7d14eb2ef"
       },
       "deterministic_checks": {
@@ -16199,7 +16199,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.99
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-miketz-5679-01-46",

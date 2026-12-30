@@ -263,13 +263,16 @@
             "avodah": 0.0373
           },
           "linked_parallel_ids": [
-            "par-xparsha-shemos-5672-03-s01"
+            "par-xparsha-shemos-5672-03-s01",
+            "par-shemos-5672-03-02"
           ],
           "linked_citation_ids": [
-            "cit-shemos-5672-03-04",
             "cit-shemos-5672-03-08",
-            "cit-shemos-5672-03-11",
-            "cit-shemos-5672-03-02"
+            "cit-shemos-5672-03-04",
+            "cit-cue-shemos-5672-03-s01-008"
+          ],
+          "linked_self_ref_ids": [
+            "sref-shemos-5672-03-s01-017"
           ]
         }
       ],
@@ -505,10 +508,13 @@
           },
           "resolves_step_id": "p2-m1",
           "linked_citation_ids": [
+            "cit-cue-shemos-5672-03-s02-033",
+            "cit-cue-shemos-5672-03-s02-035",
+            "cit-cue-shemos-5672-03-s02-034",
             "cit-shemos-5672-03-14"
           ],
           "linked_self_ref_ids": [
-            "sref-knal-shemos-5672-03-s02-1208"
+            "sref-shemos-5672-03-s02-018"
           ]
         }
       ],
@@ -517,7 +523,7 @@
           "note_id": "bn-shemos-5672-03-s02-knal",
           "kind": "knal_premise",
           "anchor_he": "כנ\"ל",
-          "explanation_he": "נסמך על המבואר לעיל באות א׳: מדרש השלכת משה ליאור והעלאת הטבע לשורשו כנס בכבשן האש",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: במד\"ר ר\"ח בר פפא אמר אותו יום [שהושלך משה ליאור] כ\"א בניסן הי' אמרו מלאכי השרת לפני הקב\"ה רבון העולם מי שעתיד לומר שירה על",
           "target_seg_index": 1
         }
       ],
@@ -627,20 +633,12 @@
           },
           "resolves_step_id": "p2-m1",
           "linked_citation_ids": [
+            "cit-mem-shemos-5672-03-s03-01",
             "cit-shemos-5672-03-03"
           ],
           "linked_self_ref_ids": [
-            "sref-knal-shemos-5672-03-s03-193"
+            "sref-shemos-5672-03-s03-019"
           ]
-        }
-      ],
-      "biur_notes": [
-        {
-          "note_id": "bn-shemos-5672-03-s03-knal",
-          "kind": "knal_premise",
-          "anchor_he": "כנ\"ל",
-          "explanation_he": "נסמך על המבואר לעיל באות א׳: מדרש השלכת משה ליאור והעלאת הטבע לשורשו כנס בכבשן האש",
-          "target_seg_index": 1
         }
       ],
       "typos": [
@@ -687,12 +685,12 @@
         "audit_id": "aud-cit-shemos-5672-03-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6508,
+          "composite_score": 0.6401,
           "weakest_dimension": "relevance",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4725,
-            "relevance": 0.4082,
+            "relevance": 0.3849,
             "topic_alignment": 0.7812,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -700,15 +698,17 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
           "recommended_action": "blind_review_relevance"
         }
       },
       "apparatus_tier": "remez",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Sotah_12b.16",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Sotah_12b.16",
       "extra_anchors": [
         {
           "char_start": 68,
@@ -727,8 +727,6 @@
           "exact_text": "א\"ר אחא בר חנינא אותו יום ששה בסיון הי' אמרו מלאכי השרת לפני הקב\"ה מי שעתיד לקבל תורה מהר סיני ביום זה ילקה ביום"
         }
       ],
-      "angle_id": "ang-eb5681f3",
-      "angle_label_he": "ביטול החיות בפגם הברית והתחדשות העבודה כל יום",
       "cited_via": [
         {
           "citation_id": "cit-shemos-5672-03-04",
@@ -768,27 +766,29 @@
         "audit_id": "aud-cit-shemos-5672-03-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9298,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "composite_score": 0.7246,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.8816,
-            "relevance": 0.9518,
-            "topic_alignment": 0.9825,
-            "surrounding_context": 0.9,
+            "lexical_fidelity": 0.791,
+            "relevance": 0.9,
+            "topic_alignment": 0.857,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_1.24",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_1.24",
       "apparatus_tier": "remez",
       "chain_children": [
         {
@@ -798,9 +798,7 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ],
-      "angle_id": "ang-37a107a6",
-      "angle_label_he": "מדרש השלכת משה ליאור והעלאת הטבע לשורשו כנס בכבשן האש"
+      ]
     },
     {
       "citation_id": "cit-cue-shemos-5672-03-s01-008",
@@ -835,7 +833,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.9065,
-            "relevance": 0.9273,
+            "relevance": 0.9271,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -847,12 +845,13 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
-      "angle_id": "ang-b84fadbb",
-      "angle_label_he": "מדרש השלכת משה ליאור והעלאת הטבע לשורשו כנס בכבשן האש"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Pesachim_118a.21",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Pesachim_118a.21",
+      "angle_id": "ang-b3b3ed54",
+      "angle_label_he": "מדרש השלכת משה ליאור והעלאת הטבע לשורשו כנס בכבשן האש",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-shemos-5672-03-12",
@@ -883,12 +882,12 @@
         "audit_id": "aud-cit-shemos-5672-03-12",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8397,
+          "composite_score": 0.8379,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7167,
-            "relevance": 0.9104,
+            "relevance": 0.8943,
             "topic_alignment": 0.799,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -964,10 +963,10 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_19.20",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_19.20"
     },
     {
       "citation_id": "cit-cue-shemos-5672-03-s02-033",
@@ -1016,7 +1015,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-shemos-5672-03-s02-035",
@@ -1065,7 +1065,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-shemos-5672-03-s02-034",
@@ -1118,10 +1119,11 @@
           43
         ]
       ],
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Gevurot Hashem, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2015-2020",
-      "source_version_url": "https://www.sefaria.org/Gevurot_Hashem_18.9"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Gevurot_Hashem_18.9",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Gevurot_Hashem_18.9",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-shemos-5672-03-14",
@@ -1177,12 +1179,10 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-78755fa6",
-      "angle_label_he": "מיזוג שירה ותורה במשה ושלילת כוח היאור לעומת מי מריבה"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Isaiah_43.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Isaiah_43.2"
     },
     {
       "citation_id": "cit-mem-shemos-5672-03-s03-01",
@@ -1212,12 +1212,12 @@
         "audit_id": "aud-cit-mem-shemos-5672-03-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1225,22 +1225,21 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Pesachim_118a.21",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Pesachim_118a.21",
       "quote_spans": [
         [
           117,
           141
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-shemos-5672-03-03",
@@ -1295,10 +1294,10 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_1.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_1.1"
     }
   ],
   "parallels": [
@@ -1319,8 +1318,8 @@
       "sefaria_ref": "Shem MiShmuel, Chanukah 3:2",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.3",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.3",
       "target_excerpt_he": "כשנכנסו יוונים להיכל טמאו כל השמנים שבהיכל, וכשגברו מלכות בית חשמונאי ונצחום בדקו ולא מצאו אלא פך אחד של שמן שהי' מונח בחותמו של כה\"ג, הנה שמן הוא חכמה כבהש\"ס מפני ששמן זית מצוי להם לפיכך חכמה מצוי' בהם, וכתיב",
       "relationship_type": "self_cross_reference",
       "rhetorical_stance": "longitudinal_evolution",
@@ -1343,7 +1342,7 @@
       "blueprint_step_ids": [
         "p1-m1"
       ],
-      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.3",
       "target_maamar_id": "chanukah-5672-02"
     },
@@ -1363,7 +1362,7 @@
       "sefaria_ref": "Gevurot Hashem 64:42",
       "sefaria_url": "https://www.sefaria.org/Gevurot_Hashem_64.42",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "ורבותינו ז\"ל פירשו כך, שכאשר הקב\"ה מחדש בעולמו דברים על פי חסד, משוה הכל במדת האמת, עד שלא יהיה יציאה מן מדת האמת. וכן אמרו ז\"ל בערבי פסחים (פסחים קיח.); כשהשליך נמרוד את אברהם לכבשן האש, אמר גבריאל לפני הקב\"ה, רבונו של עולם, אלך ואציל את אברהם מכבשן אש. ואמר הקב\"ה אליו, אני יחיד בעולמי, ואברהם יחיד בעולמו, נאה ליחיד להציל את היחיד. ומפני שאין הקב\"ה מקפח שכר של שום בריה, נתן לו להציל שלשה מן בניו, שהם חנניה מישאל ועזריה מכבשן האש. וכאשר הציל אותם מכבשן האש, התחיל גבריאל [ואמר] \"ואמת ה' לעולם\". פירושו, כי הנהגה שמנהיג עולמו בחסד כאשר לפעמים הוא יוצא מן מדת האמת, כאשר היה בכבשן האש, שראוי להיות גבריאל מציל, לפי שהוא מלאך ממונה על האש. וכאשר הצילו הקב\"ה מטעם אשר זכרו, השוה הקב\"ה דבר זה במדת האמת, במה שהציל את בניו, ובזה נעשה מדת הקב\"ה אמת. ואין להאריך בזה.",
       "relationship_type": "complementary_angle",
       "footnote_he": "בגבורות ה׳ מבאר המהר״ל את מאמר חז״ל בכבשן האש וגבריאל, שכאשר הקב״ה מציל מעל הטבע בחסד הוא משווה הדבר במדת האמת דרך השר הממונה על האש.",
@@ -1378,8 +1377,8 @@
         },
         "blind_target_thesis_he": "המהר\"ל מבאר בפסחים קיח שכאשר השם נוהג בחסד הוא משווה הכל למדת האמת דרך גבריאל."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Gevurot Hashem, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2015-2020",
+      "source_license_url": "https://www.sefaria.org/Gevurot_Hashem_64.42",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gevurot_Hashem_64.42",
       "shared_anchors": [
         "Pesachim 118a"
@@ -1387,7 +1386,10 @@
       "scope": "segment",
       "rhetorical_stance": "complementary_elaboration",
       "stratum": "maharal_shelah_ramchal",
-      "guiding_question_he": "כיצד משווה המהר״ל את הנהגת החסד הניסית במדת האמת באמצעות מלאך האש?"
+      "guiding_question_he": "כיצד משווה המהר״ל את הנהגת החסד הניסית במדת האמת באמצעות מלאך האש?",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -1459,7 +1461,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "במד\"ר ר\"ח בר פפא אמר",
       "title_he": "מדרש השלכת משה ליאור והעלאת הטבע לשורשו כנס בכבשן האש",
-      "synthesis_he": "גבורות ה' ס״ד:מ״ב: בגבורות ה׳ מבאר המהר״ל את מאמר חז״ל בכבשן האש וגבריאל, שכאשר הקב״ה מציל מעל הטבע בחסד הוא משווה · שם משמואל, חנוכה תרע\"ב אות ב׳: פיתוח מקביל של היסוד בחנוכה תרע\"ב: היראה כשורש השמן והחכמה לעומת חוצפת יוון ונקודת כהן גדול",
+      "synthesis_he": "גבורות ה' ס״ד:מ״ב: בגבורות ה׳ מבאר המהר״ל את מאמר חז״ל בכבשן האש וגבריאל, שכאשר הקב״ה מציל מעל הטבע בחסד הוא משווה הדבר במדת האמת דרך השר הממונה על האש. · שם משמואל, חנוכה תרע\"ב אות ב׳: פיתוח מקביל של היסוד בחנוכה תרע\"ב: היראה כשורש השמן והחכמה לעומת חוצפת יוון ונקודת כהן גדול",
       "steps": [
         {
           "stratum": "maharal_shelah_ramchal",

@@ -345,17 +345,6 @@
             "cit-cue-vayigash-5675-05-s01-452"
           ]
         }
-      ],
-      "biur_notes": [
-        {
-          "note_id": "bn-vayigash-5675-05-s01-mus-1",
-          "kind": "kiyzua_axiom",
-          "anchor_he": "דידוע (מלכות)",
-          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
-          "root_ref": "Zohar 1:181a",
-          "root_display_he": "זוהר ח״א קפא ע״א",
-          "musag_id": "malchut"
-        }
       ]
     },
     {
@@ -587,26 +576,28 @@
         "audit_id": "aud-cit-vayigash-5675-05-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8142,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "composite_score": 0.6504,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.695,
-            "relevance": 0.7779,
-            "topic_alignment": 0.7821,
-            "surrounding_context": 0.9,
+            "lexical_fidelity": 0.565,
+            "relevance": 0.532,
+            "topic_alignment": 0.6807,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_46.29.3",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_46.29.3",
       "quote_spans": [
         [
@@ -626,16 +617,6 @@
           "one_line_note_he": "הגור אריה מתרץ ברש\"י מדוע רק יעקב לא נפל על צווארי יוסף בשעת קריאת שמע.",
           "excerpt_he": "ואמרו רבותינו ז\"ל שהיה קורא קריאת שמע. והקשו למה יוסף לא קרא קריאת שמע כיון ששעת קריאת שמע היה, שדוחק לומר שהקדים או שאחר כי זריזין מקדימין (פסחים ד.), ושעה אחת לכלם, ועוד מנא לן שקרא קריאת שמע – שמא התפלל, ויש לתרץ כי יוסף קרא קריאת שמע, וקיימא לן כרבי יהודה (ברכות יג.) שבאמצע הפרק מפסיק לשאול מפני היראה, והיינו יראת",
           "stance": "agrees"
-        },
-        {
-          "sefaria_ref": "Sefat Emet, Genesis, Vayigash 6:4",
-          "display_he": "שפת אמת, בראשית, ויגש ו׳:ד׳",
-          "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_6.4",
-          "relationship_tier": "parallel_drasha",
-          "angle_label_he": "קריאת שמע של יעקב בפגישה",
-          "one_line_note_he": "השפת אמת מבאר מדוע קרא יעקב קריאת שמע בעת שנפגש עם יוסף מתוך אהבת הבורא.",
-          "excerpt_he": "נודע דברי מהר\"ל ז\"ל בס' גור ארי' על מ\"ש חז\"ל יעקב לא נשקו שקרא את שמע. וביאר כי בעת בוא אל הצדיק איזה אהבה ושמחה מכניסו לשמים לאהבת הבורא. לכן קרא אז בכוונה קריאת שמע. ועפ\"י הפשוט טעם הדבר כי ירא לנפשו שעי\"ז האהבה ישכח ממנו אהבת הבורא לכן הוא מתדבק מקודם בו ית' ועי\"ז נשכח ממנו אהבה הגשמיות. וזה ענין מ\"ש בכל לבבך בב'",
-          "stance": "parallel_reading"
         },
         {
           "sefaria_ref": "Mizrachi, Genesis 46:29:2",
@@ -697,10 +678,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Deuteronomy_20.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Deuteronomy_20.2",
       "extra_anchors": [
         {
           "char_start": 415,
@@ -771,9 +752,9 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Deuteronomy_20.3.1",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Deuteronomy_20.3.1",
       "quote_spans": [
         [
@@ -781,7 +762,7 @@
           108
         ]
       ],
-      "angle_id": "ang-dc84a98b",
+      "angle_id": "ang-5db31fac",
       "angle_label_he": "קבלת מלכות שמים בקריאת שמע מאחדת הכוחות כנגד פירוד האומות",
       "expounding_sources": [
         {
@@ -806,7 +787,7 @@
         },
         {
           "sefaria_ref": "Sefat Emet, Deuteronomy, Shoftim 1:5",
-          "display_he": "שפת אמת, דברים, שופטים א׳:ה׳",
+          "display_he": "שפת אמת, דברים, שופטים תרל\"א",
           "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Deuteronomy%2C_Shoftim_1.5",
           "relationship_tier": "primary_expounder",
           "angle_label_he": "סגולת זכות קריאת שמע להצלה",
@@ -869,12 +850,12 @@
         "audit_id": "aud-cit-vayigash-5675-05-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -882,16 +863,14 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Berakhot_9b.7",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Berakhot_9b.7",
       "quote_spans": [
         [
           80,
@@ -993,12 +972,12 @@
         "audit_id": "aud-cit-vayigash-5675-05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7325,
+          "composite_score": 0.7577,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.8565,
-            "relevance": 0.9,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1012,10 +991,10 @@
           "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rosh_Hashanah_32b.16",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Rosh_Hashanah_32b.16",
       "quote_spans": [
         [
           31,
@@ -1067,12 +1046,12 @@
         "audit_id": "aud-cit-cue-vayigash-5675-05-s01-452",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7553,
+          "composite_score": 0.7533,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5834,
-            "relevance": 0.7475,
+            "relevance": 0.7297,
             "topic_alignment": 0.6951,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1084,10 +1063,10 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Berakhot_61b.9",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Berakhot_61b.9",
       "quote_spans": [
         [
           144,
@@ -1126,13 +1105,13 @@
         "audit_id": "aud-cit-cue-vayigash-5675-05-s02-453",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6782,
+          "composite_score": 0.6681,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4725,
-            "relevance": 0.8001,
-            "topic_alignment": 0.436,
+            "relevance": 0.7524,
+            "topic_alignment": 0.4243,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1177,12 +1156,12 @@
         "audit_id": "aud-cit-mem-vayigash-5675-05-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7077,
+          "composite_score": 0.7577,
           "weakest_dimension": "surrounding_context",
-          "triage_tier": "escalate",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1191,22 +1170,15 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM",
             "VERSE_ONLY_CONTEXT_MISMATCH"
           ],
           "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
-      "quote_spans": [
-        [
-          193,
-          214
-        ]
-      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Berakhot_63b.11",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Berakhot_63b.11",
       "apparatus_tier": "remez"
     },
     {
@@ -1255,9 +1227,9 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_47.28.1",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_47.28.1",
       "quote_spans": [
         [
@@ -1351,12 +1323,12 @@
         "audit_id": "aud-cit-mem-vayigash-5675-05-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7571,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9033,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1364,16 +1336,14 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Berakhot_63b.11",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Berakhot_63b.11",
       "quote_spans": [
         [
           95,
@@ -1399,7 +1369,7 @@
       "sefaria_ref": "Shem MiShmuel, Vaera 5:1-7",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vaera_5.1-7",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "...זה שלחתני, וכבר דברנו מזה, ונאמר עוד בעזה\"י, דהנה במדרש דד' לשונות של גאולה הם כנגד ד' גזירות, ובבעל הטורים שהם כנגד ד' גליות, ובאמת הכל אחד, שבאשר גלות מצרים כולל כל הארבע גליות, ע\"כ הגיע כחם לגזור הארבע גזירות כמספר הארבע גליות, וע\"כ הארבע לשונות של גאולה שהם נגד ד' גזירות הם נמי נגד ארבע גליות, והנה כבר אמרנו שארבע מלכיות הם כחות מתנגדים להקדושה ומושכים להרע, ושלש מלכיות הראשונות מושכים לע\"ז ג\"ע ושפ\"ד, בבל הי' ענינם ע\"ז, ובמדרש שכוונת נבוכדנצר בהצלם להכשיל את ישראל בחטא ע\"ז, פרס ומדי הי' ענינה ג\"ע וסעודתו של אחשורוש לעד, יון הי' שפ\"ד, ויובן עם מה שביארנו במק\"א שכל מיתה אף שלא יצא ממנו דם מכונה בשם שפ\"ד, והטעם לפי מ\"ש הארז\"ל שרביעית דם שבאדם הוא ממוצע בין הנפש שהיא רוחני לבין הגוף שהוא גשמי, והאמצעי הוא המחבר, וע\"כ העדר החיבור מכונה בשם שפ\"ד, וכמו בפרט כן בכלל...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "המחבר עצמו בפרשת וארא מקביל בין ארבע לשונות הגאולה לבין ארבע הגזירות בגלות מצרים.",
@@ -1415,8 +1385,8 @@
         "blind_target_thesis_he": "המאמר מבאר שגלות מצרים כוללת את ארבע הגלויות וכנגדן נאמרו ארבע לשונות גאולה מול הגזירות."
       },
       "one_line_note_he": "מאמר נוסף של המחבר המקביל בין דרגות הגאולה ממצרים לשעבוד הגלויות.",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaera_5.1-7",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaera_5.1-7",
       "scope": "segment",
       "rhetorical_stance": "longitudinal_evolution",
@@ -1488,7 +1458,7 @@
       "sefaria_ref": "Sefat Emet, Genesis, Vayigash 6:4",
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_6.4",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "נודע דברי מהר\"ל ז\"ל בס' גור ארי' על מ\"ש חז\"ל יעקב לא נשקו שקרא את שמע. וביאר כי בעת בוא אל הצדיק איזה אהבה ושמחה מכניסו לשמים לאהבת הבורא. לכן קרא אז בכוונה קריאת שמע. ועפ\"י הפשוט טעם הדבר כי ירא לנפשו שעי\"ז האהבה ישכח ממנו אהבת הבורא לכן הוא מתדבק מקודם בו ית' ועי\"ז נשכח ממנו אהבה הגשמיות. וזה ענין מ\"ש בכל לבבך בב' יצריך והיתכן לאהוב ה' ביצה\"ר. רק שע\"י היצה\"ר מתקשר האדם באהבת הבורא בעבור יראת היצה\"ר. אם אמנם כי הפי' עמוק מזה. אבל ע\"י זה הדרך יוכל אחר כך להפוך גם את כל היצה\"ר לעבודת הבורא כי עי\"ז הדרך נמצא נולד טוב מהיצר. ועי\"ז מתהפך לטוב. וכענין זה אמרו חז\"ל כתיב לה' הארץ וכתיב והארץ נתן לבני אדם כאן קודם ברכה כו' וכי אחר הברכה אינו לה' ח\"ו. אמנם אחר הברכה ניתן לבני אדם שיוכל להיות לה' אף כי הוא לבני אדם. שע\"י הברכה מתקשר המעשה בקדושה....",
       "relationship_type": "dialectical_contrast",
       "footnote_he": "בעוד כאן מבוארת הקריאה כנשק נגד ארבע המלכויות, השפת אמת מפרש על פי המהר״ל שיעקב חשש שהשמחה והאהבה ליוסף ישכיחו אהבת הבורא והפכן לקדושה.",
@@ -1503,8 +1473,8 @@
         },
         "blind_target_thesis_he": "מסביר שיעקב קרא שמע בפגישתו כדי להעלות את האהבה והשמחה הגשמית ולהפכה לאהבת הבורא."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_6.4",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_6.4",
       "shared_anchors": [
         "Rashi on Genesis 46:29:3"
@@ -1573,9 +1543,9 @@
       "self_ref_id": "sref-vayigash-5675-05-s02-048",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 40,
+        "char_start": 39,
         "char_end": 55,
-        "exact_text": "כבר אמרנו במק\"א"
+        "exact_text": "וכבר אמרנו במק\"א"
       },
       "cue_kind": "generic_self",
       "target_unit_ref": "Shem MiShmuel, Vaera 5:1-7",
@@ -1608,7 +1578,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "ברש\"י שיעקב לא נפל על",
       "title_he": "הצגת דברי רש״י בקריאת שמע וייחודה בהכנעת שורש ארבע המלכויות",
-      "synthesis_he": "רש\"י על בראשית מ״ו:כ״ט:ג׳: הצגת דברי רש״י בקריאת שמע וייחודה בהכנעת שורש ארבע · גור אריה על בראשית מ״ו:כ״ט:ג׳: הגור אריה מתרץ ברש\"י מדוע רק יעקב לא נפל על צווארי יוסף בשעת קריאת שמע. · שפת אמת, בראשית, ויגש תרל\"ז: בעוד כאן מבוארת הקריאה כנשק נגד ארבע המלכויות, השפת אמת מפרש על פי המהר״ל שיעקב חשש שהשמחה · שם משמואל, וארא תרע\"ג: מאמר נוסף של המחבר המקביל בין דרגות הגאולה ממצרים לשעבוד הגלויות.",
+      "synthesis_he": "רש\"י על בראשית מ״ו:כ״ט:ג׳: הצגת דברי רש״י בקריאת שמע וייחודה בהכנעת שורש ארבע · גור אריה על בראשית מ״ו:כ״ט:ג׳: הגור אריה מתרץ ברש\"י מדוע רק יעקב לא נפל על צווארי יוסף בשעת קריאת שמע. · שפת אמת, בראשית, ויגש תרל\"ז: בעוד כאן מבוארת הקריאה כנשק נגד ארבע המלכויות, השפת אמת מפרש על פי המהר״ל שיעקב חשש שהשמחה והאהבה ליוסף ישכיחו אהבת הבורא והפכן לקדושה. · שם משמואל, וארא תרע\"ג: מאמר נוסף של המחבר המקביל בין דרגות הגאולה ממצרים לשעבוד הגלויות.",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",
@@ -1654,7 +1624,7 @@
       "blueprint_step_id": "p3-m1",
       "dibur_hamatchil_he": "ויש לומר עוד שבאשר כח",
       "title_he": "פתיחת הפתח לדורות לקרוא שמע בגלות וצמצום המחשבה בדברי החידושי הרי״ם",
-      "synthesis_he": "רש\"י על בראשית מ״ז:כ״ח:א׳: פתיחת הפתח לדורות לקרוא שמע בגלות וצמצום המחשבה בדברי · גור אריה על בראשית מ״ז:כ״ח:א׳: הגור אריה מבאר בדברי רש\"י מדוע הקשה על סתימות פרשת ויחי דווקא מחמת היותה סתומה מכל וכל. · ליקוטי הלכות, אות טו: בליקוטי הלכות מבואר כי יעקב המשיך את בחינת קבלת עול מלכות שמים ליוסף ולבני ישראל, וכוח זה מאפשר",
+      "synthesis_he": "רש\"י על בראשית מ״ז:כ״ח:א׳: פתיחת הפתח לדורות לקרוא שמע בגלות וצמצום המחשבה בדברי · גור אריה על בראשית מ״ז:כ״ח:א׳: הגור אריה מבאר בדברי רש\"י מדוע הקשה על סתימות פרשת ויחי דווקא מחמת היותה סתומה מכל וכל. · ליקוטי הלכות, אות טו: בליקוטי הלכות מבואר כי יעקב המשיך את בחינת קבלת עול מלכות שמים ליוסף ולבני ישראל, וכוח זה מאפשר לעמוד בניסיון השעבוד ובחשכת מצרים.",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",
@@ -1678,7 +1648,7 @@
           "stratum": "beshtian_chabad_general",
           "rhetorical_stance": "complementary_elaboration",
           "display_ref_he": "ליקוטי הלכות, אות טו",
-          "sefaria_ref": "Otzaria:ספר ליקוטי הלכות אורח חיים א#2486",
+          "sefaria_ref": "Otzaria:ספר ליקוטי הלכות אורח חיים א",
           "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%91%D7%A8%D7%A1%D7%9C%D7%91/%D7%9C%D6%B4%D7%A7%D6%BC%D7%95%D6%BC%D7%98%D6%B5%D7%99%20%D7%94%D6%B2%D7%9C%D6%B8%D7%9B%D7%95%D6%B9%D7%AA/%D7%A1%D7%A4%D7%A8%20%D7%9C%D7%99%D7%A7%D7%95%D7%98%D7%99%20%D7%94%D7%9C%D7%9B%D7%95%D7%AA%20%D7%90%D7%95%D7%A8%D7%97%20%D7%97%D7%99%D7%99%D7%9D%20%D7%90.txt",
           "excerpt_he": "הַצַּדִּיק וְעַל-כֵּן הוּא דַּיְקָא בָּכָה לְגָרֵשׁ בְּחִינַת הַשִּׁפְחָה בִּישָׁא אִמָּא דְּעֵרֶב רַב שֶׁהוּא טְחוֹל מָרָה שְׁחוֹרָה לְגָרְשָׁהּ עַל-יְדֵי",
           "note_he": "בליקוטי הלכות מבואר כי יעקב המשיך את בחינת קבלת עול מלכות שמים ליוסף ולבני ישראל, וכוח זה מאפשר לעמוד בניסיון השעבוד ובחשכת מצרים."

@@ -518,7 +518,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "גרסה חלופית של המדרש בתיבות מבראשית במקום בבראשית ומתחולין עם קיצור בתכ"
+        "girsa_variant_note_he": "גרסה חלופית של המדרש בתיבות מבראשית במקום בבראשית ומתחולין עם קיצור בתכ",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -527,13 +528,13 @@
         "audit_id": "aud-cit-miketz-5672-08-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8542,
+          "composite_score": 0.8457,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7167,
-            "relevance": 0.9311,
-            "topic_alignment": 0.9917,
+            "relevance": 0.9293,
+            "topic_alignment": 0.8615,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -544,19 +545,17 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01635.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Vayikra_Rabbah_7.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Vayikra_Rabbah_7.3",
       "quote_spans": [
         [
           360,
           458
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-d2759d41",
-      "angle_label_he": "התחלת התינוקות בתורת כהנים כמעין תיקון הקרבנות שלעתיד לבוא"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-miketz-5672-08-ext02",
@@ -627,7 +626,7 @@
       "sefaria_ref": "Sefat Emet, Leviticus, Tzav 5:3",
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Leviticus%2C_Tzav_5.3",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "בפסוק היא העולה על מוקדה במדרש עולה בא על הרהור הלב וכן בזוה\"ק מחשבה רעה העולה בעי לאוקדא לה בנורא כו'. וכתיב על מוקדה משמע שיש לכל מחשבה רעה מיוחד לה אש של מצוה מיוחדת לאתוקדא תמן. ובאמת מצד זה יש לה קיום. וזה עצמו פי' הכתוב היא העולה על מוקדה שמצד זה המוקד היא עולית במחשבת האדם. ובזוה\"ק ואתחנן על פסוק בכל לבבך בשני יצריך ואיך אפשר לעבוד למקום ביצה\"ר. ומפרש כמו ברזל שע\"י האש מתרכך כמו כן היצה\"ר אם ברזל הוא כו'. וז\"ש אש תמיד תוקד זה התורה שנק' אש והגית בו יומם ולילה. ובזוה\"ק בפסוק זה. עבירה מכבה מצוה ואין עבירה מכבה תורה. פי' דתורה אור הוא גוף האש ושם אין כיבוי. כי כל דבר פסולת אינו יכול לכבות גוף האש. אך מכבה נר מצוה. כמו הנר שמתלכלך באיזה דבר נדבק בו וגורם ג\"כ שלא יוכל האש לשלוט שם ומתכבה אח\"כ. אבל בגוף האור אין ליכלוך מכבה. ואמר כי הת\"ח המצוה תורה הוא אצלם....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "השפת אמת מבאר כי העולה באה על הרהור הלב וכי אש התורה אינה נכבית על ידי פסולת אלא מטהרת אותה.",
@@ -642,8 +641,8 @@
         },
         "blind_target_thesis_he": "תורת העולה ואש התמיד של התורה שורפות ומטהרות כל מחשבה רעה והרהור שבלב האדם."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Leviticus,_Tzav_5.3",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Leviticus,_Tzav_5.3",
       "shared_anchors": [
         "Vayikra Rabbah 7:3"
@@ -733,7 +732,7 @@
         "blind_target_thesis_he": "באר מים חיים מבאר הקרבת בעלי חיים לצורך עליית האדם בקדושה והתגברות השכל על החומר."
       },
       "source_license_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Leviticus_1.2.10",
-      "source_version_title": "Be'er Mayim Chaim, Jerusalem 1991.",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Leviticus_1.2.10",
       "shared_anchors": [
         "Vayikra Rabbah 7:3"
@@ -756,13 +755,13 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "במד\"ר ויקרא פ' ז' אמר",
       "title_he": "התחלת התינוקות בתורת כהנים כמעין תיקון הקרבנות שלעתיד לבוא",
-      "synthesis_he": "פסיקתא רבתי: בפסיקתא רבתי מובאים דברי רבי יוסי שהתינוקות הטהורים מתחילים בתורת כהנים ושהעיסוק בצורת הבית · באר מים חיים, ויקרא א׳:ב׳:י׳: הרחבה בבאר מים חיים על תפקיד קרבן העולה בהגברת השכל על הנטיות הטבעיות",
+      "synthesis_he": "פסיקתא רבתי: בפסיקתא רבתי מובאים דברי רבי יוסי שהתינוקות הטהורים מתחילים בתורת כהנים ושהעיסוק בצורת הבית נחשב כבניינו · באר מים חיים, ויקרא א׳:ב׳:י׳: הרחבה בבאר מים חיים על תפקיד קרבן העולה בהגברת השכל על הנטיות הטבעיות",
       "steps": [
         {
           "stratum": "rishonim_supercommentaries",
           "rhetorical_stance": "yesod_lineage",
           "display_ref_he": "פסיקתא רבתי",
-          "sefaria_ref": "Otzaria:פסיקתא רבתי#336",
+          "sefaria_ref": "Otzaria:פסיקתא רבתי",
           "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%9E%D7%93%D7%A8%D7%A9%D7%99%D7%9D/%D7%A4%D7%A1%D7%99%D7%A7%D7%AA%D7%90%20%D7%A8%D7%91%D7%AA%D7%99.txt",
           "excerpt_he": "לו אתם מקריבים קרבנות ושמואל אומר ואם נכלמו מכל אשר עשה צורת הבית ותכונתו וגו' (יחזקאל מ\"ג י\"א) וכי יש צורת הבית עכשיו אלא אמר הקדוש ברוך הוא הואיל ואתם",
           "note_he": "בפסיקתא רבתי מובאים דברי רבי יוסי שהתינוקות הטהורים מתחילים בתורת כהנים ושהעיסוק בצורת הבית נחשב כבניינו"

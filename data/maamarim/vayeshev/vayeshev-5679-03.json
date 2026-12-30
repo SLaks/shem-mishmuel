@@ -639,13 +639,13 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s16-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8732,
+          "composite_score": 0.8667,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7644,
-            "relevance": 0.9054,
-            "topic_alignment": 0.9993,
+            "relevance": 0.8805,
+            "topic_alignment": 0.9396,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -657,10 +657,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_84.11",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.11",
       "chain_children": [
         {
           "citation_id": "cit-vayeshev-5679-01-s16-03",
@@ -732,10 +732,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_37.10",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_37.10",
       "extra_anchors": [
         {
           "char_start": 203,
@@ -764,7 +764,7 @@
           62
         ]
       ],
-      "angle_id": "ang-ae2f0407",
+      "angle_id": "ang-f1b486ef",
       "angle_label_he": "משמעות הביקורת במדרש על גערת יעקב ביוסף על חלומו הנבואי",
       "apparatus_tier": "makor"
     },
@@ -788,7 +788,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "כתיב מלא בתיבת הענתותי וקיצור השם בירמי תוך התאמה מלאה למקור"
+        "girsa_variant_note_he": "כתיב מלא בתיבת הענתותי וקיצור השם בירמי תוך התאמה מלאה למקור",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -797,12 +798,12 @@
         "audit_id": "aud-cit-iv-vayeshev-5679-03-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7559,
+          "composite_score": 0.7504,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.7446,
+            "relevance": 0.6944,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -814,10 +815,10 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Jeremiah_29.27",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Jeremiah_29.27",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5679-01-s16-01",
@@ -827,7 +828,7 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-68d5ae1e",
+      "angle_id": "ang-f01ee8ff",
       "angle_label_he": "משמעות הביקורת במדרש על גערת יעקב ביוסף על חלומו הנבואי",
       "apparatus_tier": "makor"
     },
@@ -875,11 +876,13 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "apparatus_tier": "makor"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_37.11",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_37.11",
+      "apparatus_tier": "makor",
+      "angle_id": "ang-98e2dd91",
+      "angle_label_he": "משמעות הביקורת במדרש על גערת יעקב ביוסף על חלומו הנבואי"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s16-04",
@@ -908,13 +911,13 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s16-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6627,
+          "composite_score": 0.6645,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3931,
-            "relevance": 0.7284,
-            "topic_alignment": 0.6133,
+            "relevance": 0.7626,
+            "topic_alignment": 0.5827,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -926,10 +929,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_91.10",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_91.10",
       "quote_spans": [
         [
           53,
@@ -1091,12 +1094,12 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s17-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7201,
+          "composite_score": 0.7073,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6062,
-            "relevance": 0.5394,
+            "relevance": 0.5117,
             "topic_alignment": 0.7128,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1117,12 +1120,10 @@
           49
         ]
       ],
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pesach Haggadah",
-      "source_version_url": "http://www.daat.ac.il/daat/shabat/pesach/hagada-2.htm",
-      "angle_id": "ang-753c2beb",
-      "angle_label_he": "גלות תלויה באחיזת פגם ודיבורו של יעקב אירע באונס עליון",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Pesach_Haggadah,_Magid,_First_Fruits_Declaration_3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Pesach_Haggadah,_Magid,_First_Fruits_Declaration_3",
       "apparatus_tier": "makor"
     },
     {
@@ -1151,12 +1152,12 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s17-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1164,19 +1165,15 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-67cc90e7",
-      "angle_label_he": "תיקון שלוש העבירות על ידי האבות ומירוק יעקב בשלוש בחינות",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Ezekiel_23.20",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ezekiel_23.20",
       "apparatus_tier": "remez"
     },
     {
@@ -1205,12 +1202,12 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s17-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1218,19 +1215,15 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-22f8febc",
-      "angle_label_he": "גלות תלויה באחיזת פגם ודיבורו של יעקב אירע באונס עליון",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_43.6",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_43.6",
       "apparatus_tier": "remez",
       "ellipsis_tail_he": "וַיֹּאמְר֡וּ שָׁא֣וֹל שָֽׁאַל־הָ֠אִ֠ישׁ לָ֣נוּ וּלְמֽוֹלַדְתֵּ֜נוּ לֵאמֹ֗ר הַע֨וֹד אֲבִיכֶ֥ם חַי֙ הֲיֵ֣שׁ לָכֶ֣ם"
     },
@@ -1261,12 +1254,12 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s17-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7301,
+          "composite_score": 0.7309,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.52,
-            "relevance": 0.8052,
+            "relevance": 0.8127,
             "topic_alignment": 0.6456,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1279,9 +1272,9 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Yetzirah, Warsaw 1884",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Sefer_Yetzirah_1.3",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefer_Yetzirah_1.3",
       "quote_spans": [
         [
@@ -1289,8 +1282,6 @@
           92
         ]
       ],
-      "angle_id": "ang-f6e49fff",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
       "apparatus_tier": "remez"
     },
     {
@@ -1320,12 +1311,12 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s17-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.806,
+          "composite_score": 0.805,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.695,
-            "relevance": 0.704,
+            "relevance": 0.6953,
             "topic_alignment": 0.7821,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1338,19 +1329,17 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Yevamot_76a.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Yevamot_76a.4",
       "quote_spans": [
         [
           110,
           139
         ]
       ],
-      "apparatus_tier": "remez",
-      "angle_id": "ang-34315757",
-      "angle_label_he": "פירוש האבני נזר לאנוס על פי הדיבור כהכשרת ירידת יעקב"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s17-07",
@@ -1378,12 +1367,12 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s17-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7077,
+          "composite_score": 0.7577,
           "weakest_dimension": "surrounding_context",
-          "triage_tier": "escalate",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1392,7 +1381,6 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM",
             "VERSE_ONLY_CONTEXT_MISMATCH"
           ],
           "recommended_action": "blind_review_surrounding_context"
@@ -1401,18 +1389,16 @@
       "source_text_available": true,
       "source_provider": "sefaria",
       "source_url": "https://www.sefaria.org/Commentary_of_Ritva_on_Pesach_Haggadah,_Magid,_First_Fruits_Declaration_3.2",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Ritva's Commentary -- Wikisource",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%94%D7%92%D7%93%D7%94_%D7%A9%D7%9C_%D7%A4%D7%A1%D7%97_%D7%A8%D7%99%D7%98%D7%91%22%D7%90",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Commentary_of_Ritva_on_Pesach_Haggadah,_Magid,_First_Fruits_Declaration_3.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Commentary_of_Ritva_on_Pesach_Haggadah,_Magid,_First_Fruits_Declaration_3.2",
       "quote_spans": [
         [
           6,
           23
         ]
       ],
-      "angle_id": "ang-43531e6c",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
       "apparatus_tier": "remez"
     },
     {
@@ -1442,12 +1428,12 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s17-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7571,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9033,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1455,25 +1441,21 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_21.13",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_21.13",
       "quote_spans": [
         [
           22,
           52
         ]
       ],
-      "angle_id": "ang-23042715",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
       "apparatus_tier": "remez"
     },
     {
@@ -1521,17 +1503,17 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_37.10",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_37.10",
       "quote_spans": [
         [
           38,
           62
         ]
       ],
-      "angle_id": "ang-ae2f0407",
+      "angle_id": "ang-f1b486ef",
       "angle_label_he": "משמעות הביקורת במדרש על גערת יעקב ביוסף על חלומו הנבואי",
       "apparatus_tier": "makor"
     }
@@ -1554,7 +1536,7 @@
       "sefaria_ref": "Shem MiShmuel, Vayeshev 5:1-6",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayeshev_5.1-6",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "שנת תרע\"ה. ויבא יוסף את דבתם רעה וגו', הנה כבר אמרנו בענין חטא יוסף והשבטים עפי\"מ שהגיד כ\"ק אבי אדומו\"ר זצללה\"ה פירוש ההגדה אנוס עפ\"י הדיבור, היינו שגלות תחת יד אחר אי אפשר בלתי שום צירוף ביניהם בצד מה, וע\"כ יעקב שהי' להיפוך לגמרי ממצרים זה קדוש מאד נעלה והם בשר חמורים בשרם וגו' שטופי זימה, לא הי' אפשר שיתפוס בו כח מצרים, אך מחמת שאמר למה הרעותם לי להגיד לאיש היש לכם אח, ובמדרש מעולם לא יצא מפי יעקב דיבור של בטלה אלא זה, וברית הלשון וברית המעור מכוונים, ע\"כ הי' נחשב קצת השתוות בצד מה כדי שיכול לשלוט בו הגלות להורידו למצרים, וזהו אנוס עפ\"י הדיבור, היינו דיבור של עצמו שהי' לבטלה, עכ\"ד, ואמרנו שכן הי' הענין ביוסף והשבטים שאיתא במדרש פ' שמות את יעקב שהיו צדיקים כיוצא בו, וע\"כ כמו שלא הי' יכול לצאת לפועל הגלות ביעקב אלא ע\"י עילה שנמצא בו דיבור של בטלה, כן הי' ביוסף והשבטים...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בשני המאמרים מובא יסודו של האבני נזר שגלות תחת זולתו מצריכה נקודת השתוות קלושה, ולכן לא יכלה מצרים לאחוז ביעקב הקדוש אלא דרך פסוק של אנוס על פי הדיבור. כאן מיישם המחבר יסוד זה על לשון הגערה של יעקב ביוסף, ואילו בפרשת וישב תרע\"ה הוא מיישם אותו על אמירת למה הרעותם לי שנחשבה במדרש כדיבור יחיד של בטלה המקביל לפגם הברית.",
@@ -1570,8 +1552,8 @@
         "blind_target_thesis_he": "פירוש אביו על אנוס על פי הדיבור שגלות תחת אחר דורשת צירוף ושיווי ודיבורו של יעקב בלמה הרעותם לי יצר אחיזה לכח מצרים"
       },
       "target_maamar_id": "vayeshev-5675-01",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_5.1-6",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_5.1-6",
       "guiding_question_he": "באילו שני דיבורים של יעקב התממש יסוד האבני נזר בפירוש אנוס על פי הדיבור",
       "scope": "maamar",
@@ -1641,7 +1623,7 @@
       "sefaria_ref": "Rashi on Genesis 37:10:3",
       "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_37.10.3",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "הבוא נבוא. וַהֲלֹא אִמְּךָ כְבָר מֵתָה, וְהוּא לֹא הָיָה יוֹדֵעַ שֶׁהַדְּבָרִים מַגִּיעִין לְבִלְהָה שֶׁגִּדְּלַתּוּ כְּאִמּוֹ. וְרַבּוֹתֵינוּ לָמְדוּ מִכָּאן שֶׁאֵין חֲלוֹם בְּלֹא דְּבָרִים בְּטֵלִים, וְיַעֲקֹב נִתְכַּוֵּן לְהוֹצִיא הַדָּבָר מִלֵּב בָּנָיו שֶׁלֹּא יַקְנִיאוּהוּ, לְכָךְ אָמַר לוֹ הֲבוֹא נָבוֹא וְגוֹ' – כְּשֵׁם שֶׁאִי אֶפְשָׁר בְּאִמְּךָ כָּךְ הַשְּׁאָר הוּא בָטֵל:",
       "relationship_type": "complementary_angle",
       "footnote_he": "המחבר מדגיש שהמדרש לא בא לחפש פגם חלילה בדיבור יעקב שכן כל מעשה האבות הוא תורה שלימה. פירוש רש״י משלים עיקרון זה על פי הפשט: יעקב ביקש להוציא את הדבר מלב בניו שלא יקנאו ביוסף, ובמכוון הצמיד להשתחווית האם המתה כדי להציג כביכול את החלום כדברים בטלים.",
@@ -1656,8 +1638,8 @@
         },
         "blind_target_thesis_he": "גערת הבוא נבוא של יעקב ביוסף נועדה להוציא קנאה מלב אחיו בהצגת דברים בטלים."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_37.10.3",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_37.10.3",
       "one_line_note_he": "ראו ברש״י לבראשית ל״ז י׳ על כוונתו הטהורה של יעקב בגערה להשקיט קנאת בניו",
       "scope": "segment",
@@ -1683,7 +1665,7 @@
       "sefaria_ref": "Bereshit Rabbah 84:12",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.12",
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "וַיְקַנְאוּ בוֹ אֶחָיו וְאָבִיו שָׁמַר (בראשית לז, יא), אָמַר רַבִּי לֵוִי נָטַל קוּלְמוּס וְכָתַב בְּאֵיזֶה יוֹם וּבְאֵיזֶה שָׁעָה בְּאֵיזֶה מָקוֹם. אָמַר רַבִּי חִיָּא רַבָּה וְאָבִיו שָׁמַר אֶת הַדָּבָר, וְרוּחַ הַקֹּדֶשׁ אוֹמֶרֶת שְׁמֹר אֶת הַדְּבָרִים שֶׁעֲתִידִין הַדְּבָרִים לִגַּע. רַבִּי לֵוִי בְּשֵׁם רַבִּי חָמָא בַּר חֲנִינָא אָמַר כָּךְ אָבִינוּ יַעֲקֹב סָבַר וְרָאָה דְּבָרִים מְמַשְׁמְשִׁין וּבָאִין, אָמַר אִם נִתְבַּקְרָה פִּנְקָסוֹ מַה יָּכוֹל אֲנִי לַעֲשׂוֹת.",
       "relationship_type": "lineage_root",
       "footnote_he": "המדרש בבראשית רבה מבסס את הנחת המאמר שיעקב הכיר בנבואת החלום: רבי לוי מתאר שיעקב נטל קולמוס ורשם את היום והשעה והמקום, ורוח הקודש השיבה לו לשמור את הדברים העתידים להתקיים.",
@@ -1698,9 +1680,9 @@
         },
         "blind_target_thesis_he": "מדרש בראשית רבה על ואביו שמר את הדבר, שנטל יעקב קולמוס ורשם היום השעה והמקום ורוח הקדש מעידה שעתידים הדברים לבוא ולהתקיים."
       },
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_84.12",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.12",
       "one_line_note_he": "ראו בבראשית רבה פ״ד י״ב כיצד רשם יעקב ברוח הקודש את מועד החלום והתרחשותו",
       "scope": "segment",
       "rhetorical_stance": "yesod_lineage",
@@ -1725,7 +1707,7 @@
       "sefaria_ref": "Gur Aryeh on Bereishit 37:10:2",
       "sefaria_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_37.10.2",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "לפי שהיה מטיל שנאה. לא שלא היה מחזיק החלום אמת, שהרי כתיב (פסוק יא) \"ואביו שמר את הדבר\":",
       "relationship_type": "complementary_angle",
       "footnote_he": "המהר״ל בגור אריה מחדד כדברי המאמר שגערת יעקב לא נבעה מחוסר אמונה בנבואת יוסף שהרי הכתוב מעיד ואביו שמר את הדבר, אלא מפני שהטיל שנאה בין האחים.",
@@ -1740,8 +1722,8 @@
         },
         "blind_target_thesis_he": "מציין על פירוש רשי שגער בו כדי להטיל שנאה, שאין פירושו שלא החזיק יעקב את החלום לאמת, שהרי נאמר מיד ואביו שמר את הדבר."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Gur Aryeh, Machon Yerushalyim, 1989-1995",
+      "source_license_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_37.10.2",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_37.10.2",
       "one_line_note_he": "ראו בגור אריה למהר״ל על ל״ז י׳ שאף לפי הפשט לא פקפק יעקב באמיתות החלום",
       "scope": "segment",
@@ -1843,7 +1825,7 @@
       "blueprint_step_id": "p2-m1",
       "dibur_hamatchil_he": "ואמנם לא יצא המדרש לחפש",
       "title_he": "פירוש האבני נזר לאנוס על פי הדיבור כהכשרת ירידת יעקב למצרים",
-      "synthesis_he": "רש\"י על בראשית ל״ז:י׳:ג׳: ראו ברש״י לבראשית ל״ז י׳ על כוונתו הטהורה של יעקב בגערה להשקיט קנאת בניו · שם משמואל, וישב תרע\"ה: בשני המאמרים מובא יסודו של האבני נזר שגלות תחת זולתו מצריכה נקודת השתוות קלושה, ולכן לא יכלה",
+      "synthesis_he": "רש\"י על בראשית ל״ז:י׳:ג׳: ראו ברש״י לבראשית ל״ז י׳ על כוונתו הטהורה של יעקב בגערה להשקיט קנאת בניו · שם משמואל, וישב תרע\"ה: בשני המאמרים מובא יסודו של האבני נזר שגלות תחת זולתו מצריכה נקודת השתוות קלושה, ולכן לא יכלה מצרים לאחוז ביעקב הקדוש אלא דרך פסוק של אנוס על",
       "steps": [
         {
           "stratum": "rishonim_supercommentaries",

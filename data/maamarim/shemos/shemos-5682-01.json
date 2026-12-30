@@ -272,12 +272,12 @@
         "audit_id": "aud-cit-mem-shemos-5682-01-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6339,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.7428,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.3734,
+            "relevance": 0.6267,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -285,16 +285,14 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_1.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_1.1",
       "cited_via": [
         {
           "citation_id": "cit-shemos-5682-01-01",
@@ -303,7 +301,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-shemos-5682-01-s02-01",
@@ -350,10 +349,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_147.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_147.4",
       "apparatus_tier": "makor",
       "cited_via": [
         {
@@ -363,7 +362,9 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "angle_id": "ang-7dac738a",
+      "angle_label_he": "הבאת המדרש המשווה מניין שמות ישראל לקריאת שמות הכוכבים"
     },
     {
       "citation_id": "cit-shemos-5682-01-01",
@@ -411,10 +412,10 @@
         }
       },
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_1.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_1.3",
       "chain_children": [
         {
           "citation_id": "cit-mem-shemos-5682-01-s02-01",
@@ -470,12 +471,12 @@
         "audit_id": "aud-cit-cue-shemos-5682-01-s03-194",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6714,
+          "composite_score": 0.6724,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5733,
-            "relevance": 0.71,
+            "relevance": 0.7192,
             "topic_alignment": 0.6872,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -495,10 +496,11 @@
           88
         ]
       ],
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Pesachim_2a.6",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Pesachim_2a.6",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-shemos-5682-01-s03-01",
@@ -545,16 +547,17 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_1.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_1.5",
       "quote_spans": [
         [
           45,
           82
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [
@@ -575,8 +578,8 @@
       "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
       "sefaria_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
       "target_excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית צריך לגאול את נפשו בפרטות.",
       "relationship_type": "lineage_root",
       "rhetorical_stance": "oral_ur_source",
@@ -603,7 +606,7 @@
       "blueprint_step_ids": [
         "p3-m1"
       ],
-      "source_version_title": "Eichen edition. Jerusalem, 2011",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4"
     },
     {
@@ -623,7 +626,7 @@
       "sefaria_ref": "Sefat Emet, Exodus, Shemot 16:2",
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Exodus%2C_Shemot_16.2",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "במד' הובא ברש\"י שנמנו להודיע חיבתן שנמשלו לכוכבים דכ' מונה מספר לכוכבים כו'. ועי' בדברי מו\"ז ז\"ל בזה. והנה כ' אם תוכל לספור אותם משמע שאין לכוכבים מספר. רק בירידתן להאיר לארץ. הקב\"ה נותן להם מספר. כדכ' מונה מספר. וכמו כן שורש השבטים למעלה מן הטבע. רק בהיותם נכנסים למצרים הקב\"ה נותן להם אלה השמות. כמ\"ש מו\"ז ז\"ל לדייק דכ' הבאים ולא אשר באו. להודיע כי בכל עת שבנ\"י יורדים לגלות. הולכים עמהם שמות אלו. וזכות השבטים וע' נפש מסייעים לבנ\"י בגלות. וכ' הנה זה עומד אחר כתלנו כו'. שהגלות הוא מחיצה המפסקת. ואמרו חז\"ל אפי' מחיצה של ברזל אין מפסקת בין ישראל לאביהם שבשמים. זה הוא הי\"ב שבטים שיש לכל אחד הארה מיוחדת עבור בנ\"י. משגיח מן החלונות כדאיתא שיש י\"ב חלונות ברקיע. ולכן צריך להיות בבהכנ\"ס י\"ב חלונות. מציץ מן החרכים יתכן לפרש על הארת ע' נפש שהם הארות פחותים מהי\"ב כהפרש שבין חלונות לחרכים:",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "בשפת אמת שמות תרמ״ו מבואר כי שורש השבטים למעלה מן הטבע ורק בירידתם למצרים נקראו בשמות ומספר, כדי להאיר ולסייע לישראל בכל גלות כחלונות מיוחדים.",
@@ -638,8 +641,8 @@
         },
         "blind_target_thesis_he": "שפת אמת מסביר שירידת השבטים נמנית בשמות כדי שלכל שבט תהא הארה מיוחדת בכל גלות."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Exodus,_Shemot_16.2",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Exodus,_Shemot_16.2",
       "shared_anchors": [
         "Psalms 147:4"
@@ -658,7 +661,7 @@
       "blueprint_step_id": "p3-m1",
       "dibur_hamatchil_he": "ונראה עפ\"י דברי הש\"ס ריש",
       "title_he": "קריאת השם כמינוי לכל שבט למשמר ופעולה בגלות",
-      "synthesis_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט: שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל. · שפת אמת, שמות, שמות תרמ\"ו: בשפת אמת שמות תרמ״ו מבואר כי שורש השבטים למעלה מן הטבע ורק בירידתם למצרים נקראו בשמות ומספר",
+      "synthesis_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט: שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל. · שפת אמת, שמות, שמות תרמ\"ו: בשפת אמת שמות תרמ״ו מבואר כי שורש השבטים למעלה מן הטבע ורק בירידתם למצרים נקראו בשמות ומספר, כדי להאיר ולסייע לישראל בכל גלות כחלונות",
       "steps": [
         {
           "stratum": "beshtian_chabad_general",

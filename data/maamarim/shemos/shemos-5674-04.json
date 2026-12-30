@@ -148,16 +148,6 @@
       "editorial": {
         "punct_edits": [
           {
-            "raw_pos": 6,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 87,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 240,
             "replace_len": 0,
             "text": "”"
@@ -256,7 +246,7 @@
         "exact_text": "מה הסנה שפל מכל האילנות שבעולם כך הי' ישראל שפלים וירודים למצרים לפיכך נגלה עליהם"
       },
       "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "opening_catalyst",
       "display_ref_he": "שמות רבה ב׳:ה׳",
       "sefaria_ref": "Shemot Rabbah 2:5",
@@ -269,27 +259,29 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 1.0,
         "audit_id": "aud-cit-shemos-5674-04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9509,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "high",
+          "composite_score": 0.8285,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.965,
             "relevance": 1.0,
-            "topic_alignment": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
+            "span_boundary_integrity": 0.65,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
         }
       },
       "quote_spans": [
@@ -299,10 +291,10 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_2.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_2.5"
     },
     {
       "citation_id": "cit-mem-shemos-5674-04-s01-01",
@@ -349,10 +341,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_93.12",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.12",
       "quote_spans": [
         [
           411,
@@ -413,10 +405,10 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Leviticus_26.41",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Leviticus_26.41"
     },
     {
       "citation_id": "cit-cue-shemos-5674-04-s01-096",
@@ -447,13 +439,13 @@
         "audit_id": "aud-cit-cue-shemos-5674-04-s01-096",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6383,
+          "composite_score": 0.6022,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4404,
-            "relevance": 0.6024,
-            "topic_alignment": 0.3907,
+            "relevance": 0.5805,
+            "topic_alignment": 0.3092,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -464,16 +456,17 @@
           "recommended_action": "blind_review_topic_alignment"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01637.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Devarim_Rabbah_2.29",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Devarim_Rabbah_2.29",
       "quote_spans": [
         [
           63,
           87
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-shemos-5674-04-s01-032",
@@ -504,12 +497,12 @@
         "audit_id": "aud-cit-cue-shemos-5674-04-s01-032",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8746,
+          "composite_score": 0.8768,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7795,
-            "relevance": 0.943,
+            "relevance": 0.9636,
             "topic_alignment": 0.848,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -536,10 +529,11 @@
           335
         ]
       ],
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "OYW",
-      "source_version_url": "http://mobile.tora.ws/"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Midrash_Tehillim_45.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Midrash_Tehillim_45.3",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-iv-shemos-5674-04-s01-01",
@@ -586,10 +580,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_44.26",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_44.26",
       "cited_via": [
         {
           "citation_id": "cit-cue-shemos-5674-04-s01-032",
@@ -599,8 +593,7 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-c947824a",
-      "angle_label_he": "יישוב לשון לפיכך במדרש הסנה ומעלת הכניעה שבלב"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-shemos-5674-04-s01-097",
@@ -649,7 +642,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-shemos-5674-04-04",
@@ -699,10 +693,12 @@
         }
       },
       "apparatus_tier": "makor",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "WikiSource Rashi",
-      "source_version_url": "https://he.wikisource.org/wiki/תלמוד_בבלי"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Rosh_Hashanah_31b.1.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Rosh_Hashanah_31b.1.3",
+      "angle_id": "ang-adaf8983",
+      "angle_label_he": "יישוב לשון לפיכך במדרש הסנה ומעלת הכניעה שבלב"
     },
     {
       "citation_id": "cit-cue-shemos-5674-04-s01-026",
@@ -760,7 +756,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-shemos-5674-04-s01-098",
@@ -814,10 +811,10 @@
           220
         ]
       ],
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rosh_Hashanah_31b.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Rosh_Hashanah_31b.2",
       "cited_via": [
         {
           "citation_id": "cit-cue-shemos-5674-04-s01-026",
@@ -828,8 +825,7 @@
           "unresolved_source_id": "unres-cit-cue-shemos-5674-04-s01-026"
         }
       ],
-      "angle_id": "ang-aa63546d",
-      "angle_label_he": "יישוב לשון לפיכך במדרש הסנה ומעלת הכניעה שבלב"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-shemos-5674-04-02",
@@ -877,12 +873,11 @@
         }
       },
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-fd5222d2",
-      "angle_label_he": "יישוב לשון לפיכך במדרש הסנה ומעלת הכניעה שבלב"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Lamentations_3.33",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Lamentations_3.33",
+      "angle_id": "ang-fd5222d2"
     },
     {
       "citation_id": "cit-cue-shemos-5674-04-s01-099",
@@ -931,7 +926,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -952,8 +948,8 @@
       "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
       "sefaria_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
       "target_excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית צריך לגאול את נפשו בפרטות.",
       "relationship_type": "lineage_root",
       "rhetorical_stance": "oral_ur_source",
@@ -980,7 +976,7 @@
       "blueprint_step_ids": [
         "p1-m1"
       ],
-      "source_version_title": "Eichen edition. Jerusalem, 2011",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
       "sugya_dossier_id": "dos-e19fc18938"
     },
@@ -1000,7 +996,7 @@
       "sefaria_ref": "Gevurot Hashem 23:24",
       "sefaria_url": "https://www.sefaria.org/Gevurot_Hashem_23.24",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "ורבי יוסי מפרש התם (שמו\"ר ב, ה) לכך נגלה עליו בסנה, כי היו ישראל בשעבוד קשה, ואין אילן קשה מן הסנה. רמז בזה כי לפי המדה שנוהגת עם ישראל באותה שעה, במדה הקשה, כך היה נגלה עליו. ורבי יוחנן מפרש (שמו\"ר ב, ה) הטעם שנגלה בסנה, שהוא מורה יותר מעלת ישראל. וזה כי ישראל הם תכלית ושלימות העולם, נבדלים מכל המציאות, ונותנים לעולם השפל הזה גדר והשלמה, כמו הגדר שהוא השלמה אל הגנה. לכך נגלה הקב\"ה בסנה, שאין הסנה רק להיות גדר אל דבר. וידוע כי הגדר שהוא גדר והשלמה, מובדל מן הגנה. וענין זה לישראל גם כן, כי הם נבדלים מכל המציאות, ונותנים גדר והשלמה לעולם. לכך נגלה הקב\"ה בדבר שיש לו התיחסות ודמיון אל ישראל, כי הדברים אשר הם משמשים ענין אחד בעולם, הם קרובים זה לזה. והסנה מובדל מכל האילנות, ובשביל שהוא נבדל מן האילנות נעשה גדר, שהגדר נבדל מן הדבר.",
       "relationship_type": "complementary_angle",
       "footnote_he": "בגבורות ה׳ מובאות שתי שיטות במדרש על הסנה: לפי רבי יוסי הוא מורה על קושי השעבוד, ולפי רבי יוחנן על נבדלות ישראל כגדר המשלים את העולם.",
@@ -1015,8 +1011,8 @@
         },
         "blind_target_thesis_he": "המהר\"ל מבאר דעות רבי יוסי ורבי יוחנן שהסנה מסמל שעבוד קשה ואת היות ישראל גדר לעולם."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Gevurot Hashem, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2015-2020",
+      "source_license_url": "https://www.sefaria.org/Gevurot_Hashem_23.24",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gevurot_Hashem_23.24",
       "shared_anchors": [
         "Shemot Rabbah 2:5"
@@ -1086,13 +1082,13 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "במדרש מה הסנה שפל מכל",
       "title_he": "יישוב לשון לפיכך במדרש הסנה ומעלת הכניעה שבלב",
-      "synthesis_he": "ספר החינוך: בספר החינוך מבואר כי האדם נפעל כפי פעולותיו, ולכן מצות האבלות קובעת במחשבה את הצער ומביאה את · גבורות ה' כ״ג:כ״ד: בגבורות ה׳ מובאות שתי שיטות במדרש על הסנה: לפי רבי יוסי הוא מורה על קושי השעבוד, ולפי רבי יוחנן · תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט: שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+      "synthesis_he": "ספר החינוך: בספר החינוך מבואר כי האדם נפעל כפי פעולותיו, ולכן מצות האבלות קובעת במחשבה את הצער ומביאה את הלב לשוב בתשובה · גבורות ה' כ״ג:כ״ד: בגבורות ה׳ מובאות שתי שיטות במדרש על הסנה: לפי רבי יוסי הוא מורה על קושי השעבוד, ולפי רבי יוחנן על נבדלות ישראל כגדר המשלים את העולם. · תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט: שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
       "steps": [
         {
           "stratum": "rishonim_supercommentaries",
           "rhetorical_stance": "halachic_aggadic_bridge",
           "display_ref_he": "ספר החינוך",
-          "sefaria_ref": "Otzaria:ספר החינוך [85959c]#926",
+          "sefaria_ref": "Otzaria:ספר החינוך [85959c]",
           "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OraytaToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%9E%D7%A0%D7%99%D7%9F%20%D7%94%D7%9E%D7%A6%D7%95%D7%95%D7%AA/%D7%A1%D7%A4%D7%A8%20%D7%94%D7%97%D7%99%D7%A0%D7%95%D7%9A.txt",
           "excerpt_he": "...מה שכתבתי פעמים הרבה במצות הקודמות כי האדם נפעל כפי פעלותיו שיעשה, כי מהיותו בעל חמר לא יתפעל לדבר בכח עד שיוציא הענינים מן הכח אל הפעל, על כן בבוא אליו",
           "note_he": "בספר החינוך מבואר כי האדם נפעל כפי פעולותיו, ולכן מצות האבלות קובעת במחשבה את הצער ומביאה את הלב לשוב בתשובה"

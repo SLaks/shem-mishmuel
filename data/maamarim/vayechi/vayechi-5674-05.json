@@ -537,12 +537,12 @@
         "audit_id": "aud-cit-vayechi-5674-05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8809,
+          "composite_score": 0.8714,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7905,
-            "relevance": 0.8937,
+            "relevance": 0.8084,
             "topic_alignment": 0.9563,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -560,12 +560,10 @@
           130
         ]
       ],
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-600806aa",
-      "angle_label_he": "ביאור הקשר בין טהרת הלב לגילוי הקץ ורזא דאחד שבשבת",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_49.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_49.1",
       "apparatus_tier": "makor"
     },
     {
@@ -649,10 +647,10 @@
           ]
         }
       ],
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
       "apparatus_tier": "makor",
       "quote_spans": [
         [
@@ -660,7 +658,7 @@
           106
         ]
       ],
-      "angle_id": "ang-9a94f43f",
+      "angle_id": "ang-2753d9bd",
       "angle_label_he": "אחיזת יפת בחיצוניות מפלת גוג ומדרגת הפנימיות של שבת"
     },
     {
@@ -682,7 +680,8 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -708,11 +707,11 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-90523269",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Isaiah_2.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Isaiah_2.2",
+      "angle_id": "ang-6b59c203",
       "angle_label_he": "אחיזת יפת בחיצוניות מפלת גוג ומדרגת הפנימיות של שבת",
       "apparatus_tier": "makor",
       "quote_spans": [
@@ -751,12 +750,12 @@
         "audit_id": "aud-cit-mem-vayechi-5674-05-s01-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7247,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.7614,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.55,
+            "relevance": 0.7099,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -764,25 +763,21 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Megillah_14a.17",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Megillah_14a.17",
       "quote_spans": [
         [
           230,
           273
         ]
       ],
-      "apparatus_tier": "remez",
-      "angle_id": "ang-8b68600f",
-      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayechi-5674-05-04",
@@ -879,18 +874,16 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_9.23",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_9.23",
       "quote_spans": [
         [
           0,
           42
         ]
       ],
-      "angle_id": "ang-ba493328",
-      "angle_label_he": "יסוד האבני נזר בחלוקת מצוות חנוכה לעין ופה ושרשם בשם ויפת",
       "apparatus_tier": "makor"
     },
     {
@@ -921,13 +914,13 @@
         "audit_id": "aud-cit-cue-vayechi-5674-05-s01-126",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6323,
+          "composite_score": 0.5849,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.414,
-            "relevance": 0.693,
-            "topic_alignment": 0.3581,
+            "relevance": 0.6591,
+            "topic_alignment": 0.2524,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -938,12 +931,12 @@
           "recommended_action": "blind_review_topic_alignment"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_36.6",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_36.6",
       "apparatus_tier": "remez",
-      "angle_id": "ang-30742e93",
+      "angle_id": "ang-cf7f4c47",
       "angle_label_he": "אחיזת יפת בחיצוניות מפלת גוג ומדרגת הפנימיות של שבת"
     },
     {
@@ -974,12 +967,12 @@
         "audit_id": "aud-cit-cue-vayechi-5674-05-s01-127",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7098,
+          "composite_score": 0.71,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5166,
-            "relevance": 0.6379,
+            "relevance": 0.6392,
             "topic_alignment": 0.6429,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -992,10 +985,10 @@
         }
       },
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_35.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_35.5",
       "quote_spans": [
         [
           393,
@@ -1048,18 +1041,16 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Jeremiah_4.18",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Jeremiah_4.18",
       "quote_spans": [
         [
           51,
           103
         ]
       ],
-      "angle_id": "ang-85bc5b7f",
-      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
       "cited_via": [
         {
           "citation_id": "cit-cue-vayechi-5674-05-s01-128",
@@ -1075,9 +1066,9 @@
       "citation_id": "cit-cue-vayechi-5674-05-s01-128",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 1605,
+        "char_start": 1610,
         "char_end": 1671,
-        "exact_text": "איכה זאת רעתך כי מר כי נגע עד לבך זה בהמ\"ק שנאמר והי' עיני ולבי שם"
+        "exact_text": "זאת רעתך כי מר כי נגע עד לבך זה בהמ\"ק שנאמר והי' עיני ולבי שם"
       },
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
@@ -1100,13 +1091,13 @@
         "audit_id": "aud-cit-cue-vayechi-5674-05-s01-128",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8999,
+          "composite_score": 0.8439,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8422,
+            "lexical_fidelity": 0.7275,
             "relevance": 0.9,
-            "topic_alignment": 0.88,
+            "topic_alignment": 0.8075,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1133,19 +1124,17 @@
           "source_provider": "sefaria"
         }
       ],
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01640.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Eikhah_Rabbah,_Petichta_16",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Eikhah_Rabbah,_Petichta_16",
       "apparatus_tier": "makor",
       "quote_spans": [
         [
           216,
           331
         ]
-      ],
-      "angle_id": "ang-5173a391",
-      "angle_label_he": "אחיזת יפת בחיצוניות מפלת גוג ומדרגת הפנימיות של שבת"
+      ]
     },
     {
       "citation_id": "cit-iv-vayechi-5674-05-s01-01",
@@ -1192,10 +1181,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/II_Chronicles_7.16",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/II_Chronicles_7.16",
       "cited_via": [
         {
           "citation_id": "cit-cue-vayechi-5674-05-s01-128",
@@ -1212,7 +1201,7 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "angle_id": "ang-9c28088d",
+      "angle_id": "ang-fdbb2b71",
       "angle_label_he": "אחיזת יפת בחיצוניות מפלת גוג ומדרגת הפנימיות של שבת"
     },
     {
@@ -1302,12 +1291,12 @@
         "audit_id": "aud-cit-mem-vayechi-5674-05-s01-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7687,
+          "composite_score": 0.7672,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.7569,
+            "relevance": 0.7431,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1319,18 +1308,16 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_93.10",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.10",
       "quote_spans": [
         [
           65,
           83
         ]
       ],
-      "angle_id": "ang-c48f39df",
-      "angle_label_he": "השוואת קריאת יעקב להשקת המים ולעבודת יום הכיפורים",
       "apparatus_tier": "remez"
     }
   ],
@@ -1352,7 +1339,7 @@
       "sefaria_ref": "Shem MiShmuel, Vayechi 6:18",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayechi_6.18",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "...הוא אומר ואחר תאסף [לפי גירסת התנחומא] ויש לפרש דהנה ההפרש בין לשון אסיפה בבני אדם ובין לשון קיבוץ, כי לשון אסיפה הוא יותר התאחדות בלב ונפש מלשון קיבוץ, כי קיבוץ שייך גם בגופים לבד אף שהדעות בלתי מתאחדין, אבל לשון אסיפה בבני אדם הוא בלב אחד ג\"כ, והוא לשון אסיפה מחוץ לפנים ששם מתאחדין ביותר, וכמ\"ש ואספתו אל תוך ביתך, ואין איש מאסף אותי הביתה, ולא נמצא לפי זכרוני לשון קיבוץ כה\"ג, אלא התקרבות גופין מחולקין לבד, והנה שלשת חלקי האדם גוף ונפש ושכל, ובשכל ודאי אין נופל לשון אסיפה שהרי אין דעתן של בנ\"א שוות, ואפילו שכולם מסכימים לדעה אחת מ\"מ ברוב אין הטעם אחד, ובגוף אמרנו לעיל שבו נופל יותר לשון קיבוץ, ובכן לשון אסיפה נופל ביותר על הנפשות, והיינו כי נפש הוא מלשון רצון והשתוקקות כמו שהגדנו כמה פעמים בשם רש\"י חולין ואם כל איש ואיש משתוקק לטובת עצמו אף שכולם רוצים דבר אחד מ\"מ...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בשם משמואל ויחי תרע״ו מתבאר אותו מדרש על פי ההבחנה שלשון אסיפה מורה על התאחדות מחוץ לפנים בלב ונפש, בניגוד לקיבוץ גופים בלבד.",
@@ -1367,8 +1354,8 @@
         },
         "blind_target_thesis_he": "שם משמואל מבדיל בין אסיפה המורה על איחוד הלב והנפש לבין קיבוץ של גופים מחולקים בדעתם."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi_6.18",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi_6.18",
       "shared_anchors": [
         "Bereshit Rabbah 98:2",
@@ -1512,7 +1499,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "האספו ואגידה לכם את אשר",
       "title_he": "אחיזת יפת בחיצוניות מפלת גוג ומדרגת הפנימיות של שבת",
-      "synthesis_he": "בית יעקב על התורה, ויחי נ״ה:ב׳: בבית יעקב על התורה מבואר על פי הזוהר כי מאחרית הימים נברר הר בית ה׳ שכולו טוב ואין בו אחיזה · אמת ואמונה, נקודת האמת שבלב: תביעת נקודת האמת של הרבי מקוצק מול בניין העבודה ההדרגתי בשם משמואל. · שם משמואל, ויחי תרע\"ו: בשם משמואל ויחי תרע״ו מתבאר אותו מדרש על פי ההבחנה שלשון אסיפה מורה על התאחדות מחוץ לפנים בלב",
+      "synthesis_he": "בית יעקב על התורה, ויחי נ״ה:ב׳: בבית יעקב על התורה מבואר על פי הזוהר כי מאחרית הימים נברר הר בית ה׳ שכולו טוב ואין בו אחיזה לסטרא אחרא ולספיקות · אמת ואמונה, נקודת האמת שבלב: תביעת נקודת האמת של הרבי מקוצק מול בניין העבודה ההדרגתי בשם משמואל. · שם משמואל, ויחי תרע\"ו: בשם משמואל ויחי תרע״ו מתבאר אותו מדרש על פי ההבחנה שלשון אסיפה מורה על התאחדות מחוץ לפנים בלב ונפש, בניגוד לקיבוץ גופים בלבד.",
       "steps": [
         {
           "stratum": "polish_pshischa_kotzk_sochatchov",
@@ -1527,7 +1514,7 @@
           "stratum": "polish_pshischa_kotzk_sochatchov",
           "rhetorical_stance": "shared_kushya_divergent_terutz",
           "display_ref_he": "אמת ואמונה, נקודת האמת שבלב",
-          "sefaria_ref": "Otzaria:אמת ואמונה#125",
+          "sefaria_ref": "Otzaria:אמת ואמונה",
           "source_url": "https://github.com/Sivan22/otzaria-library",
           "excerpt_he": "אמר הרבי מקוצק: הקדוש ברוך הוא מבקש מן האדם נקודת אמת פנימית אחת שאינה משועבדת להרגל ולמנהג מלומדה, ואפילו ניצוץ אמת אחד דוחה חושך רב.",
           "note_he": "תביעת נקודת האמת של הרבי מקוצק מול בניין העבודה ההדרגתי בשם משמואל."

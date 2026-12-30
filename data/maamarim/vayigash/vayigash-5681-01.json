@@ -963,17 +963,6 @@
             "cit-mem-vayigash-5681-01-s07-02"
           ]
         }
-      ],
-      "biur_notes": [
-        {
-          "note_id": "bn-vayigash-5681-01-s07-mus-1",
-          "kind": "kiyzua_axiom",
-          "anchor_he": "וידוע (תיקון)",
-          "explanation_he": "השבת הדברים למקומם הראוי וחיבור כוחות מפורדים למבנה הרמוני ומאוזן המסוגל להחזיק קדושה לאורך זמן.",
-          "root_ref": "Etz Chaim 11:1",
-          "root_display_he": "עץ חיים שער התיקון",
-          "musag_id": "tikkun"
-        }
       ]
     },
     {
@@ -1316,10 +1305,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Job_4.11",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Job_4.11",
       "cited_via": [
         {
           "citation_id": "cit-vayigash-5681-01-04",
@@ -1329,7 +1318,7 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-d01d9fd1",
+      "angle_id": "ang-eadfcd97",
       "angle_label_he": "ביאור דברי המדרש על כפרת יהודה והשבת מלוכתו במסירת נפשו",
       "expounding_sources": [
         {
@@ -1374,27 +1363,29 @@
         "audit_id": "aud-cit-vayigash-5681-01-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9543,
+          "composite_score": 0.7653,
           "weakest_dimension": "surrounding_context",
-          "triage_tier": "high",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 1.0,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_93.7",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.7",
       "chain_children": [
         {
           "citation_id": "cit-iv-vayigash-5681-01-s02-01",
@@ -1507,10 +1498,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_44.16",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_44.16",
       "quote_spans": [
         [
           120,
@@ -1518,7 +1509,6 @@
         ]
       ],
       "angle_id": "ang-6ea01e28",
-      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
       "expounding_sources": [
         {
           "sefaria_ref": "Rabbeinu Chananel on Genesis 44:16:1",
@@ -1571,12 +1561,12 @@
         "audit_id": "aud-cit-vayigash-5681-01-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1584,18 +1574,15 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-ffd9efda",
-      "angle_label_he": "פתיחת יהודה מנימוסי התורה ובטחונו בהשם הנשען על הדין",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_44.17",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_44.17",
+      "angle_id": "ang-d9802fcc",
       "expounding_sources": [
         {
           "sefaria_ref": "Ba'alei Brit Avram, Vayigash 1",
@@ -1615,7 +1602,8 @@
           160
         ]
       ],
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "angle_label_he": "סברת האחים שבנימין כצדיק הדור ישלם שטר הגלות בעד כולם"
     },
     {
       "citation_id": "cit-vag-vayigash-5681-01-03-032",
@@ -1647,13 +1635,13 @@
         "audit_id": "aud-cit-vag-vayigash-5681-01-03-032",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6497,
+          "composite_score": 0.6188,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.612,
-            "relevance": 0.9,
-            "topic_alignment": 0.8233,
+            "lexical_fidelity": 0.4991,
+            "relevance": 0.8325,
+            "topic_alignment": 0.6293,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1725,12 +1713,12 @@
         "audit_id": "aud-cit-vayigash-5681-01-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1738,10 +1726,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "quote_spans": [
@@ -1785,32 +1771,28 @@
         "audit_id": "aud-cit-vayigash-5681-01-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6208,
+          "composite_score": 0.591,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4333,
-            "relevance": 0.55,
-            "topic_alignment": 0.364,
+            "relevance": 0.6502,
+            "topic_alignment": 0.2651,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
+          "action_flags": [],
           "recommended_action": "blind_review_topic_alignment"
         }
       },
-      "source_license": "CC0",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/",
-      "apparatus_tier": "remez",
-      "angle_id": "ang-c40d8dcc",
-      "angle_label_he": "סברת האחים שבנימין כצדיק הדור ישלם שטר הגלות בעד כולם"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Hosea_12.9.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Hosea_12.9.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayigash-5681-01-s04-545",
@@ -1858,9 +1840,9 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_44.16.1",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_44.16.1",
       "quote_spans": [
         [
@@ -1940,18 +1922,17 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_44.17",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_44.17",
       "quote_spans": [
         [
           82,
           160
         ]
       ],
-      "angle_id": "ang-ffd9efda",
-      "angle_label_he": "פתיחת יהודה מנימוסי התורה ובטחונו בהשם הנשען על הדין",
+      "angle_id": "ang-d9802fcc",
       "expounding_sources": [
         {
           "sefaria_ref": "Or HaChaim on Genesis 44:17:1",
@@ -1974,7 +1955,8 @@
           "stance": "expands"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_label_he": "סברת האחים שבנימין כצדיק הדור ישלם שטר הגלות בעד כולם"
     },
     {
       "citation_id": "cit-cue-vayigash-5681-01-s04-546",
@@ -2124,12 +2106,12 @@
         "audit_id": "aud-cit-iv-vayigash-5681-01-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6975,
+          "composite_score": 0.7364,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5115,
-            "relevance": 0.55,
+            "relevance": 0.9,
             "topic_alignment": 0.639,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2137,16 +2119,14 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
+          "action_flags": [],
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Joshua_1.11",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Joshua_1.11",
       "quote_spans": [
         [
           143,
@@ -2203,9 +2183,9 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Otzar Midrashim, New York, 1915",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Otzar_Midrashim,_Midrashim_on_Missing_and_Extra_Letters_1.26",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Otzar_Midrashim,_Midrashim_on_Missing_and_Extra_Letters_1.26",
       "quote_spans": [
         [
@@ -2243,12 +2223,12 @@
         "audit_id": "aud-cit-cue-vayigash-5681-01-s04-548",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.692,
+          "composite_score": 0.6897,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.57,
-            "relevance": 0.9,
+            "relevance": 0.8797,
             "topic_alignment": 0.6846,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -2264,7 +2244,7 @@
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Vayetzei_20.14",
-      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Vayetzei_20.14",
       "apparatus_tier": "remez"
     },
@@ -2314,10 +2294,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01635.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Vayikra_Rabbah_29.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Vayikra_Rabbah_29.2",
       "quote_spans": [
         [
           514,
@@ -2371,9 +2351,9 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_44.22.1",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_44.22.1",
       "quote_spans": [
         [
@@ -2524,10 +2504,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_42.38",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_42.38",
       "quote_spans": [
         [
           11,
@@ -2589,12 +2569,12 @@
         "audit_id": "aud-cit-mem-vayigash-5681-01-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7666,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9321,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.9225,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2602,18 +2582,14 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-cc76db24",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Proverbs_10.25",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Proverbs_10.25",
       "apparatus_tier": "remez"
     },
     {
@@ -2661,10 +2637,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_37.25",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_37.25",
       "cited_via": [
         {
           "citation_id": "cit-vayigash-5681-01-16",
@@ -2674,9 +2650,7 @@
           "source_provider": "sefaria"
         }
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-a7c1618e",
-      "angle_label_he": "מסירות יהודה כמלך לשאת גלות הכלל כדי לפדות את בנימין"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5681-01-16",
@@ -2726,7 +2700,7 @@
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Vayeshev_1.6",
-      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Vayeshev_1.6",
       "chain_children": [
         {
@@ -2743,7 +2717,7 @@
           279
         ]
       ],
-      "angle_id": "ang-05948eac",
+      "angle_id": "ang-104c7930",
       "angle_label_he": "מסירות יהודה כמלך לשאת גלות הכלל כדי לפדות את בנימין",
       "expounding_sources": [
         {
@@ -2825,10 +2799,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Tikkunei Zohar - Vocalized",
-      "source_version_url": "https://www.toratemetfreeware.com/online/f_01153_all.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Tikkunei_Zohar_4.7",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Tikkunei_Zohar_4.7",
       "quote_spans": [
         [
           73,
@@ -2865,12 +2839,12 @@
         "audit_id": "aud-cit-mem-vayigash-5681-01-s07-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7563,
+          "composite_score": 0.8031,
           "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.8185,
-            "relevance": 0.55,
+            "relevance": 0.6514,
             "topic_alignment": 0.8784,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2878,16 +2852,14 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
+          "action_flags": [],
           "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_100.8",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_100.8",
       "quote_spans": [
         [
           68,
@@ -2949,12 +2921,10 @@
           60
         ]
       ],
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-a23b285a",
-      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_38.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_38.1",
       "apparatus_tier": "makor"
     },
     {
@@ -2985,13 +2955,13 @@
         "audit_id": "aud-cit-mem-vayigash-5681-01-s08-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6255,
+          "composite_score": 0.6135,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4725,
-            "relevance": 0.8236,
-            "topic_alignment": 0.2926,
+            "relevance": 0.7829,
+            "topic_alignment": 0.2745,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3002,19 +2972,17 @@
           "recommended_action": "blind_review_topic_alignment"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_46.28",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_46.28",
       "quote_spans": [
         [
           6,
           23
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-e2078fb7",
-      "angle_label_he": "ביאור ראיית יעקב להמשכת הברכה ושליחת יהודה ככלי מקבל ליוסף"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5681-01-17",
@@ -3063,10 +3031,10 @@
           "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_93.7",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.7",
       "quote_spans": [
         [
           67,
@@ -3104,27 +3072,29 @@
         "audit_id": "aud-cit-vayigash-5681-01-19",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.769,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.6795,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.7779,
+            "relevance": 0.7418,
             "topic_alignment": 0.7113,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_93.7",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.7",
       "quote_spans": [
         [
           3,
@@ -3179,10 +3149,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_44.18",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_44.18",
       "quote_spans": [
         [
           0,
@@ -3190,7 +3160,6 @@
         ]
       ],
       "angle_id": "ang-9476a170",
-      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
       "expounding_sources": [
         {
           "sefaria_ref": "Kitzur Ba'al HaTurim on Genesis 44:18:2",
@@ -3250,10 +3219,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_48.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_48.5",
       "cited_via": [
         {
           "citation_id": "cit-cue-vayigash-5681-01-s10-551",
@@ -3263,8 +3232,6 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-b1ce83a8",
-      "angle_label_he": "תמיהת המדרש על כעס יוסף כלפי יהודה בעת פיוסו על בנימין",
       "apparatus_tier": "makor",
       "ellipsis_tail_he": "הֵ֣מָּה רָ֭אוּ כֵּ֣ן תָּמָ֑הוּ נִבְהֲל֥וּ נֶחְפָּֽזוּ׃"
     },
@@ -3314,10 +3281,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_93.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.2",
       "apparatus_tier": "makor",
       "chain_children": [
         {
@@ -3334,8 +3301,8 @@
           102
         ]
       ],
-      "angle_id": "ang-82a764c9",
-      "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות"
+      "angle_id": "ang-2650ece2",
+      "angle_label_he": "חזרת יהודה למלכותו על ידי מסירות נפשו וכפרת מכירת יוסף"
     }
   ],
   "parallels": [
@@ -3399,8 +3366,8 @@
       "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
       "sefaria_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
       "source_provider": "sefaria",
-      "source_license": "CC0",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
       "target_excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
       "relationship_type": "dialectical_contrast",
       "rhetorical_stance": "plugta_counter_thesis",
@@ -3426,8 +3393,8 @@
       "blueprint_step_ids": [
         "p10-m1"
       ],
-      "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/"
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1"
     }
   ],
   "theme_memberships": [],
@@ -3539,7 +3506,7 @@
           "stratum": "chazal_piyyut_midrash",
           "rhetorical_stance": "yesod_lineage",
           "display_ref_he": "מדרש רבה חומש בראשית",
-          "sefaria_ref": "Otzaria:מדרש רבה חומש בראשית#2106",
+          "sefaria_ref": "Otzaria:מדרש רבה חומש בראשית",
           "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OraytaToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%9E%D7%93%D7%A8%D7%A9/%D7%9E%D7%93%D7%A8%D7%A9%20%D7%A8%D7%91%D7%94/%D7%9E%D7%93%D7%A8%D7%A9%20%D7%A8%D7%91%D7%94%20-%20%D7%97%D7%95%D7%9E%D7%A9%20%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA.txt",
           "excerpt_he": "...בְּאוֹתָהּ שָׁעָה נִתְמַלֵּא חֵמָה עַל יוֹסֵף, כֵּיוָן שֶׁרָאָה יוֹסֵף סִימָנִין שֶׁל יְהוּדָה, מִיָּד נִזְדַּעֲזֵעַ וְנִבְהַל אָמַר אוֹי לִי שֶׁמָּא",
           "note_he": "לשון המדרש המלאה על חרון יהודה וסימני גבורתו מול יוסף"
@@ -3561,7 +3528,7 @@
       "blueprint_step_id": "p10-m1",
       "dibur_hamatchil_he": "וזה הי' עצת יהודה שמסר",
       "title_he": "חזרת יהודה למלכותו על ידי מסירות נפשו וכפרת מכירת יוסף",
-      "synthesis_he": "בראשית מ״ד:י״ח: קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית · קיצור בעל הטורים על בראשית מ״ד:י״ח:ב׳: בעל הטורים מפרש שסופי תיבות ״ויגש אליו יהודה״ הן שוה ומקשר זאת למדרש המלכים נועדו. · מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה: פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
+      "synthesis_he": "בראשית מ״ד:י״ח: המקור המרכזי בסוגיא: בראשית מ״ד:י״ח. · קיצור בעל הטורים על בראשית מ״ד:י״ח:ב׳: בעל הטורים מפרש שסופי תיבות ״ויגש אליו יהודה״ הן שוה ומקשר זאת למדרש המלכים נועדו. · מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה: פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",
@@ -3570,7 +3537,7 @@
           "sefaria_ref": "Genesis 44:18",
           "source_url": "https://www.sefaria.org/Genesis_44.18",
           "excerpt_he": "וַיִּגַּ֨שׁ אֵלָ֜יו יְהוּדָ֗ה וַיֹּ֘אמֶר֮ בִּ֣י אֲדֹנִי֒ יְדַבֶּר־נָ֨א עַבְדְּךָ֤ דָבָר֙ בְּאׇזְנֵ֣י אֲדֹנִ֔י וְאַל־יִ֥חַר אַפְּךָ֖ בְּעַבְדֶּ֑ךָ",
-          "note_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית"
+          "note_he": "המקור המרכזי בסוגיא: בראשית מ״ד:י״ח."
         },
         {
           "stratum": "rishonim_supercommentaries",

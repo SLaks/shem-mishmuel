@@ -403,7 +403,7 @@
             "avodah": 0.0106
           },
           "linked_citation_ids": [
-            "cit-shemos-5676-01-09",
+            "cit-cue-shemos-5676-01-s02-030",
             "cit-shemos-5676-01-10"
           ]
         },
@@ -515,18 +515,10 @@
           ],
           "sugya_dossier_ids": [
             "dos-ddb682ed00"
+          ],
+          "linked_self_ref_ids": [
+            "sref-shemos-5676-01-s02-det04"
           ]
-        }
-      ],
-      "biur_notes": [
-        {
-          "note_id": "bn-shemos-5676-01-s02-mus-1",
-          "kind": "kiyzua_axiom",
-          "anchor_he": "ידוע (קדושה)",
-          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
-          "root_ref": "Ramban on Leviticus 19:2",
-          "root_display_he": "רמב״ן ויקרא יט, ב",
-          "musag_id": "kedushah"
         }
       ],
       "typos": [
@@ -931,7 +923,8 @@
           },
           "resolves_step_id": "p2-m4",
           "linked_citation_ids": [
-            "cit-cue-shemos-5676-01-s04-120"
+            "cit-cue-shemos-5676-01-s04-119",
+            "cit-cue-shemos-5676-01-s04-040"
           ]
         }
       ],
@@ -1076,6 +1069,8 @@
           },
           "resolves_step_id": "p2-m3",
           "linked_citation_ids": [
+            "cit-cue-shemos-5676-01-s05-041",
+            "cit-cue-shemos-5676-01-s05-033",
             "cit-shemos-5676-01-04",
             "cit-mem-shemos-5676-01-s05-01",
             "cit-shemos-5676-01-18",
@@ -1276,28 +1271,13 @@
             "yesod": 0.0352,
             "tirutz": 0.4903,
             "avodah": 0.4219
-          }
+          },
+          "linked_citation_ids": [
+            "cit-mem-shemos-5676-01-s06-01"
+          ]
         }
       ],
       "biur_notes": [
-        {
-          "note_id": "bn-shemos-5676-01-s06-mus-1",
-          "kind": "kiyzua_axiom",
-          "anchor_he": "ידוע (שמחה)",
-          "explanation_he": "חיות נפשית והתרחבות הלב הנובעת מן הידיעה שהאדם קשור לבוראו ולתכלית עמוקה; תנאי יסודי להשראת השכינה.",
-          "root_ref": "Shabbat 30b",
-          "root_display_he": "שבת ל ע״ב",
-          "musag_id": "simchah"
-        },
-        {
-          "note_id": "bn-shemos-5676-01-s06-mus-2",
-          "kind": "kiyzua_axiom",
-          "anchor_he": "ידוע (קדושה)",
-          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
-          "root_ref": "Ramban on Leviticus 19:2",
-          "root_display_he": "רמב״ן ויקרא יט, ב",
-          "musag_id": "kedushah"
-        },
         {
           "note_id": "bn-shemos-5676-01-s06-knal",
           "kind": "knal_premise",
@@ -1377,11 +1357,11 @@
         }
       ],
       "apparatus_tier": "remez",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-e74d5d6f",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Hosea_5.7",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Hosea_5.7",
+      "angle_id": "ang-b5586c21",
       "angle_label_he": "פתיחה במדרש הפרת המילה וקושיית גזירות מתוך ברכת"
     },
     {
@@ -1413,12 +1393,12 @@
         "audit_id": "aud-cit-shemos-5676-01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9242,
+          "composite_score": 0.9225,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.926,
-            "relevance": 0.9412,
+            "relevance": 0.9263,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1440,10 +1420,10 @@
         }
       ],
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_1.8",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_1.8"
     },
     {
       "citation_id": "cit-shemos-5676-01-08",
@@ -1491,10 +1471,10 @@
         }
       },
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_105.25",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_105.25",
       "angle_id": "ang-4bb416d3",
       "angle_label_he": "פתיחת המדרש על הפרת הברית וקללת הנחש כסילוק חיבור וחיות"
     },
@@ -1549,10 +1529,11 @@
           435
         ]
       ],
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pirke DeRabbi Eliezer, Sefaria Vocalized Edition",
-      "source_version_url": "http://sefaria.org.il"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Pirkei_DeRabbi_Eliezer_29.10",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Pirkei_DeRabbi_Eliezer_29.10",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-shemos-5676-01-10",
@@ -1601,10 +1582,10 @@
           "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Midrash Tanchuma -- Torat Emet",
-      "source_version_url": "http://www.toratemetfreeware.com/online/a_root.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Midrash_Tanchuma,_Noach_5.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma,_Noach_5.3",
       "apparatus_tier": "remez",
       "quote_spans": [
         [
@@ -1646,12 +1627,12 @@
         "audit_id": "aud-cit-shemos-5676-01-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7135,
+          "composite_score": 0.7142,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7473,
-            "relevance": 0.8583,
+            "relevance": 0.8643,
             "topic_alignment": 0.8229,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1665,10 +1646,10 @@
           "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Yoma_75a.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Yoma_75a.4",
       "quote_spans": [
         [
           31,
@@ -1712,12 +1693,12 @@
         "audit_id": "aud-cit-shemos-5676-01-12",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8992,
+          "composite_score": 0.899,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8488,
-            "relevance": 0.9514,
+            "relevance": 0.9492,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1730,11 +1711,11 @@
         }
       },
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-57d7a4af",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_104.21",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_104.21",
+      "angle_id": "ang-d6ff4f26",
       "angle_label_he": "פתיחת המדרש על הפרת הברית וקללת הנחש כסילוק חיבור וחיות",
       "cited_via": [
         {
@@ -1804,7 +1785,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vc-shemos-5676-01-s02-01",
@@ -1851,10 +1833,10 @@
         }
       },
       "sefaria_url": "https://www.sefaria.org/Isaiah_65.25",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Isaiah_65.25",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Isaiah_65.25",
       "quote_spans": [
         [
           71,
@@ -1862,8 +1844,7 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "angle_id": "ang-d4a1bebc",
-      "angle_label_he": "פתיחת המדרש על הפרת הברית וקללת הנחש כסילוק חיבור וחיות"
+      "angle_id": "ang-d4a1bebc"
     },
     {
       "citation_id": "cit-vc-shemos-5676-01-s02-02",
@@ -1910,12 +1891,12 @@
         }
       },
       "sefaria_url": "https://www.sefaria.org/Genesis_30.24",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_30.24",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_30.24",
       "apparatus_tier": "makor",
-      "angle_id": "ang-9ec62203",
+      "angle_id": "ang-0688402a",
       "angle_label_he": "פתיחת המדרש על הפרת הברית וקללת הנחש כסילוק חיבור וחיות"
     },
     {
@@ -1963,13 +1944,13 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_45.28",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_45.28",
       "apparatus_tier": "remez",
       "angle_id": "ang-ff8e8809",
-      "angle_label_he": "ביאור שיוסף מקיים את הקדושה והפרוץ גרם לכוח המצרים"
+      "angle_label_he": "שמירת הברית כהכשרת יוסף לקבלת ברכת ראיית יעקב לפני מותו"
     },
     {
       "citation_id": "cit-shemos-5676-01-02",
@@ -2023,10 +2004,10 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_3.12",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_3.12"
     },
     {
       "citation_id": "cit-shemos-5676-01-17",
@@ -2107,12 +2088,12 @@
         "audit_id": "aud-cit-cue-shemos-5676-01-s03-118",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7592,
+          "composite_score": 0.7549,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.57,
-            "relevance": 0.9,
+            "relevance": 0.8613,
             "topic_alignment": 0.6846,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2132,10 +2113,11 @@
           "source_text_available": true
         }
       ],
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Shaar HaKavanot",
-      "source_version_url": "http://www.hebrew.grimoar.cz/vital/saar_ha-kavanot.htm"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Sha'ar_HaKavanot,_Sermons_on_Passover_9.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Sha'ar_HaKavanot,_Sermons_on_Passover_9.2",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-shemos-5676-01-s04-01",
@@ -2184,9 +2166,9 @@
           "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_47.28.1",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_47.28.1",
       "quote_spans": [
         [
@@ -2194,9 +2176,7 @@
           156
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-b9a4447d",
-      "angle_label_he": "יישוב ארבעת המדרשים בשעבוד הרוחני והגשמי ושלש סעודות שבת"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-shemos-5676-01-14",
@@ -2250,10 +2230,10 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_47.7",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_47.7"
     },
     {
       "citation_id": "cit-cue-shemos-5676-01-s04-119",
@@ -2302,7 +2282,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-shemos-5676-01-s04-040",
@@ -2332,12 +2313,12 @@
         "audit_id": "aud-cit-cue-shemos-5676-01-s04-040",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7177,
+          "composite_score": 0.7124,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4928,
-            "relevance": 0.8157,
+            "relevance": 0.7676,
             "topic_alignment": 0.6244,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2357,10 +2338,9 @@
       ],
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Chullin_94a.7",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
-      "angle_id": "ang-a91b88f1",
-      "angle_label_he": "סילוק החיות בשעבוד מצרים וחילוף המרירות שבכח הטומאה תמורת"
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Chullin_94a.7",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-shemos-5676-01-s05-041",
@@ -2409,7 +2389,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-shemos-5676-01-s05-033",
@@ -2471,10 +2452,11 @@
           435
         ]
       ],
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pirke DeRabbi Eliezer, Sefaria Vocalized Edition",
-      "source_version_url": "http://sefaria.org.il"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Pirkei_DeRabbi_Eliezer_29.10",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Pirkei_DeRabbi_Eliezer_29.10",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-shemos-5676-01-04",
@@ -2504,12 +2486,12 @@
         "audit_id": "aud-cit-shemos-5676-01-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2517,17 +2499,15 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_1.8",
+      "source_version_title": "Sefaria Digital Library",
       "apparatus_tier": "remez",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_1.8",
       "cited_via": [
         {
           "citation_id": "cit-cue-shemos-5676-01-s05-033",
@@ -2572,12 +2552,12 @@
         "audit_id": "aud-cit-mem-shemos-5676-01-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7569,
+          "composite_score": 0.7554,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.6509,
+            "relevance": 0.6369,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2589,9 +2569,9 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_47.28.1",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_47.28.1",
       "quote_spans": [
         [
@@ -2599,9 +2579,7 @@
           117
         ]
       ],
-      "apparatus_tier": "remez",
-      "angle_id": "ang-b9a4447d",
-      "angle_label_he": "יישוב ארבעת המדרשים בשעבוד הרוחני והגשמי ושלש סעודות שבת"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-shemos-5676-01-18",
@@ -2681,12 +2659,12 @@
         "audit_id": "aud-cit-shemos-5676-01-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6789,
+          "composite_score": 0.6768,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.7858,
-            "relevance": 0.3926,
+            "relevance": 0.388,
             "topic_alignment": 0.8529,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2707,10 +2685,10 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01642.html"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Esther_Rabbah_1.10",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Esther_Rabbah_1.10"
     },
     {
       "citation_id": "cit-shemos-5676-01-15",
@@ -2814,12 +2792,12 @@
         "audit_id": "aud-cit-shemos-5676-01-16",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2827,10 +2805,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "cited_via": [
@@ -2843,10 +2819,10 @@
         }
       ],
       "apparatus_tier": "remez",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Eruvin_53a.8",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Eruvin_53a.8",
       "quote_spans": [
         [
           97,
@@ -2899,10 +2875,10 @@
         }
       },
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_16.4",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_16.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_16.4",
       "quote_spans": [
         [
           331,
@@ -2939,12 +2915,12 @@
         "audit_id": "aud-cit-mem-shemos-5676-01-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7571,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9033,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2952,24 +2928,21 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_1.8",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_1.8",
       "quote_spans": [
         [
           66,
           88
         ]
       ],
-      "angle_id": "ang-78948814",
-      "angle_label_he": "יישוב כפילות פסוקי הגאולה בזכות האבות מצד הכלל ומצד הפרט"
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [
@@ -3035,8 +3008,8 @@
       "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
       "sefaria_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
       "target_excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית צריך לגאול את נפשו בפרטות.",
       "relationship_type": "lineage_root",
       "rhetorical_stance": "oral_ur_source",
@@ -3063,7 +3036,7 @@
       "blueprint_step_ids": [
         "p6-m1"
       ],
-      "source_version_title": "Eichen edition. Jerusalem, 2011",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4"
     },
     {
@@ -3079,7 +3052,7 @@
         "reliability": "primary",
         "court_id": "sochatchov"
       },
-      "display_ref_he": "אגלי טל, הקדמה",
+      "display_ref_he": "אגלי טל, הקדמה (גדרי לימוד תורה לשמה)",
       "sefaria_ref": "Otzaria:אגלי טל#1",
       "sefaria_url": "",
       "source_provider": "otzaria",
@@ -3127,7 +3100,7 @@
       "sefaria_ref": "Shem MiShmuel, Shemot 1:1-3",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Shemot_1.1-3",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "...פי' הדברים לפי מה ששמעתי מכ\"ק אאמו\"ר זצוקללה\"ה הכ\"מ פי' המ\"ר מגלת אסתר בימים ההם כשבת וגו' אמרו מלאכי השרת לפני הקב\"ה רבש\"ע ביהמ\"ק חרב ורשע זה עושה מרזיחין אמר להם תנו ימים כנגד ימים הה\"ד בימים ההם ראיתי ביהודה דורכים גתות בשבת וגו' יע\"ש, היינו דשבת הוא מנוחה ועונג ומחמת חילול השבתות לקחו או\"ה המנוחה והעונג מישראל עכתדה\"ק, ולפי\"ז יובן דברי המ\"ר הנ\"ל כי מדרגת יוסף הוא חי כידוע, ואם אדם עושה העבודה בחיות בא מזה התחדשות ובכל עת מחליפין כח בעבודה וכל זמן שיוסף חי הי' מדרגתו פועלת אצל כל א' מישראל שיהי' העבודה בחיות ושלא יהי' מצוות אנשים מלומדה וכל חיות העבודה באה מכח שמירת הברית, וז\"ש המ\"ר וכיון שמת יוסף והפרו ברית מילה ופגמו בזה וניטל כח החיות והתחדשות מישראל לקחוהו או\"ה וז\"ש יאכלם חודש את חלקיהם דזה שהתגברו בכח גדול ובחיות על ישראל, הוא מחמת שישראל הפרו ברית מילה ושוב ניטל מהם החיות וההתחדשות בעבודה ולקחו זה...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בשם משמואל שמות תרע״א מבאר בשם אביו כי חילול שבת ופגם הברית מעבירים את החיות וההתחדשות בעבודה ליד האומות, ובכך מתברר הקשר בין יוסף והברית לבין התחדשות העבודה בשבת.",
@@ -3143,8 +3116,8 @@
         "blind_target_thesis_he": "שם משמואל קודם מבאר לפי מדרש אסתר שהפרת הברית במות יוסף נטלה את החיות וההתחדשות."
       },
       "target_maamar_id": "shemos-5671-01",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot_1.1-3",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot_1.1-3",
       "scope": "maamar",
       "rhetorical_stance": "longitudinal_evolution",
@@ -3172,7 +3145,7 @@
       "sefaria_ref": "Sefat Emet, Exodus, Shemot 1:4",
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Exodus%2C_Shemot_1.4",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "...ודפח\"ח. כי מי שדבוק בפנימיות. ובכל מעשה שעושה אינו נדבק בחיצוניות הדבר. יש לו תמיד זה ההתתדשות [וז\"ש ביוסף והוא נער כו'] ולהיות נקי בבחי' יוסף שמירת הברית אינו בשום אופן רק שלא יהי' שום מעשה נפרש מפנימיות חיות הש\"י שבו כמו שידוע לכל הבא לטהר עצמו בזה. ומי שהוא כן אין לו שום מיצר שיודע שכל ההסתר הוא רק מבחוץ אבל הפנימיות מהש\"י והכל לטוב. ולזה צריכין בחי' אמונה להיות אמונה קבוע בלב איש שהכל חיות הש\"י. ופי' אמונה הוא הדביקות בשורש וחיות הש\"י. וכ' אמת ואמונה ערבית שבעת ההסתר העצה ע\"י אמונה הנ\"ל. וז\"ש והן לא יאמינו לי. שכל הגאולה תלוי בבחי' אמונה. וזה יש תמיד לכל איש מישראל בכל מיצר והסתר שיש בכל יום. וע\"י שנמשכין אחר הפנימיות ויודעין שהוא רק הסתר ממילא אין משגיחין על החיצוניות כלל ועי\"ז נגאלין מכל מיצר [וזה ענין סמיכות גאולה לתפלה כמ\"ש במ\"א]....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "בשפת אמת שמות תרל״א מבאר את אותו המדרש ומחדד כי הדביקות בפנימיות החיות מונעת מצב של מיצר, וכי האמונה היא החיבור המתמיד לשורש החיות גם בהסתר.",
@@ -3187,8 +3160,8 @@
         },
         "blind_target_thesis_he": "הפרת הברית וחסרון יוסף המחדש גרמו להסתר חיצוני ורק אמונה מחברת לפנימיות."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Exodus,_Shemot_1.4",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Exodus,_Shemot_1.4",
       "shared_anchors": [
         "Hosea 5:7",
@@ -3213,7 +3186,7 @@
       "blueprint_step_id": "p2-m1",
       "dibur_hamatchil_he": "במדרש רבנן פתחין פתחא להאי",
       "title_he": "פתיחת המדרש על הפרת הברית וקללת הנחש כסילוק חיבור וחיות",
-      "synthesis_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א: משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת. · שפת אמת, שמות, שמות תרל\"א: בשפת אמת שמות תרל״א מבאר את אותו המדרש ומחדד כי הדביקות בפנימיות החיות מונעת מצב של מיצר, וכי",
+      "synthesis_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א: משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת. · שפת אמת, שמות, שמות תרל\"א: בשפת אמת שמות תרל״א מבאר את אותו המדרש ומחדד כי הדביקות בפנימיות החיות מונעת מצב של מיצר, וכי האמונה היא החיבור המתמיד לשורש החיות גם בהסתר.",
       "steps": [
         {
           "stratum": "beshtian_chabad_general",
@@ -3241,7 +3214,7 @@
       "blueprint_step_id": "p6-m1",
       "dibur_hamatchil_he": "והנה ידוע שמצרים הוא שורש",
       "title_he": "מצרים כשורש הגליות והתחדשות החיות בשלשה קשרים שבת ברית ותורה",
-      "synthesis_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט: שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל. · אגלי טל, הקדמה: יסוד הקדמת האגלי טל בעניין השמחה והתענוג בתורה כהוצאה מן הכח אל הפועל. · שם משמואל, שמות תרע\"א: בשם משמואל שמות תרע״א מבאר בשם אביו כי חילול שבת ופגם הברית מעבירים את החיות וההתחדשות בעבודה",
+      "synthesis_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט: שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל. · אגלי טל, הקדמה (גדרי לימוד תורה לשמה): יסוד הקדמת האגלי טל בעניין השמחה והתענוג בתורה כהוצאה מן הכח אל הפועל. · שם משמואל, שמות תרע\"א: בשם משמואל שמות תרע״א מבאר בשם אביו כי חילול שבת ופגם הברית מעבירים את החיות וההתחדשות בעבודה ליד האומות, ובכך מתברר הקשר בין יוסף והברית",
       "steps": [
         {
           "stratum": "beshtian_chabad_general",
@@ -3255,8 +3228,8 @@
         {
           "stratum": "polish_pshischa_kotzk_sochatchov",
           "rhetorical_stance": "yesod_lineage",
-          "display_ref_he": "אגלי טל, הקדמה",
-          "sefaria_ref": "Otzaria:אגלי טל#1",
+          "display_ref_he": "אגלי טל, הקדמה (גדרי לימוד תורה לשמה)",
+          "sefaria_ref": "Otzaria:אגלי טל",
           "source_url": "https://github.com/Sivan22/otzaria-library",
           "excerpt_he": "עיקר מצות תלמוד תורה לשמה הוא שישמח ויתענג בלימודו, ואז דברי התורה נבלעים בדמו ונעשה האדם עצמו מאוחד עם התורה מן הכח אל הפועל.",
           "note_he": "יסוד הקדמת האגלי טל בעניין השמחה והתענוג בתורה כהוצאה מן הכח אל הפועל."
@@ -3274,6 +3247,24 @@
     }
   ],
   "self_refs": [
+    {
+      "self_ref_id": "sref-shemos-5676-01-s02-det04",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1502,
+        "char_end": 1512,
+        "exact_text": "וכבר דברנו"
+      },
+      "cue_kind": "generic_self",
+      "target_unit_ref": "Shem MiShmuel, Vayigash 1:2",
+      "display_ref_he": "שם משמואל, ויגש תרע\"א",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.1.1-3",
+      "target_excerpt_he": "בזוה\"ק פ' מִקֵּץ (דַּף ר\"א:) מַיִם עֲמוּקִּים עֵצָה בְלֶב אִישׁ דָּא יְהוּדָה וְהָא אוּקְמוּהָ בְּשַׁעְתָּא דְּאִיתְקָרִב לְגַבֵּי' דְּיוֹסֵף עַל עִסְקֵי דְּבִנְיָמִין וְאִישׁ תְּבוּנוֹת יַדְלֶנָּה דָּא יוֹסֵף, וְלִכְאוֹרָה אֵינוֹ מוּבָן דְּהָא יוֹתֵר יוּצְדַּק לוֹמַר עֵצָה בְלֶב אִישׁ זֶה יוֹסֵף, וְאִישׁ תְּבוּנוֹת יַדְלֶנָּה זֶה יְהוּדָה וכמ\"ש במ\"ר, וְיֵשׁ לְפָרֵשׁ דִּבְרֵי הזוה\"ק דְּהִנֵּה יוֹסֵף צַדִּיק יְסוֹד עוֹלָם וְהוּא הַמַּשְׁפִּיעַ לְכׇל הַשְּׁבָטִים וְהָיָ' כּוּלָּם צְרִיכִין לְקַבֵּל מִמֶּנּוּ, אַךְ בִּלְתִּי אֶפְשָׁר לְקַבֵּל מִזּוּלָתוֹ רַק בִּהְיוֹת נִכְנָעִין תַּחְתָּיו, כְּמוֹ הַלְּבָנָה",
+      "resolution_method": "shared_source_plus_e5",
+      "confidence": 0.97,
+      "target_maamar_id": "vayigash-5671-01",
+      "target_seg_index": 2
+    },
     {
       "self_ref_id": "sref-knal-shemos-5676-01-s04-0",
       "seg_index": 4,

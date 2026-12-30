@@ -712,7 +712,7 @@
         "k3"
       ],
       "source_raw": "ובמה שכתבנו יובן גדלות המתנה שלפי שיטת רש\"י שנחלקה הארץ לגלגלותם לא הי' להם חלק גדול כשנקראו שני שבטים יותר מאשר נקראו שבט אחד, וכל היתרון הי' רק בקריאת שם לבד, ולכאורה בלתי מובן מה נ\"מ בזה כ\"כ, ולהנ\"ל שעי\"ז הי' כריתת ברית עם כל אחד לבד והם בטוחים מהעדר ח\"ו, יובן עד כמה הדברים מגיעים:",
-      "source_nikud": "וּבְמַה שֶׁכָּתַבְנוּ יוּבָן גַּדְלוּת הַמַּתָּנָה שֶׁלְּפִי שִׁיטַת רש\"י שֶׁנֶּחְלְקָה הָאָרֶץ לְגֻּלְגְּלוֹתָם לֹא הָיָ' לָהֶם חֵלֶק גָּדוֹל כְּשֶׁנִּקְרְאוּ שְׁנֵי שְׁבָטִים יוֹתֵר מֵאֲשֶׁר נִקְרְאוּ שֵׁבֶט אֶחָד, וְכׇל הַיִּתְרוֹן הָיָ' רַק בִּקְרִיאַת שֵׁם לְבַד, וְלִכְאוֹרָה בִּלְתִּי מוּבָן מַה נ\"מ בָּזֶה כ\"כ, ולהנ\"ל שעי\"ז הָיָ' כְּרִיתַת בְּרִית עִם כָּל אֶחָד לְבַד וְהֵם בְּטוּחִים מֵהֶעְדֵּר ח\"ו, יוּבָן עַד כַּמָּה הַדְּבָרִים מַגִּיעִים:",
+      "source_nikud": "וּבְמַה שֶׁכָּתַבְנוּ יוּבָן גַּדְלוּת הַמַּתָּנָה שֶׁלְּפִי שִׁיטַת רש\"י שֶׁנֶּחְלְקָה הָאָרֶץ לְגֻלְגְּלוֹתָם לֹא הָיָ' לָהֶם חֵלֶק גָּדוֹל כְּשֶׁנִּקְרְאוּ שְׁנֵי שְׁבָטִים יוֹתֵר מֵאֲשֶׁר נִקְרְאוּ שֵׁבֶט אֶחָד, וְכׇל הַיִּתְרוֹן הָיָ' רַק בִּקְרִיאַת שֵׁם לְבַד, וְלִכְאוֹרָה בִּלְתִּי מוּבָן מַה נ\"מ בָּזֶה כ\"כ, ולהנ\"ל שעי\"ז הָיָ' כְּרִיתַת בְּרִית עִם כָּל אֶחָד לְבַד וְהֵם בְּטוּחִים מֵהֶעְדֵּר ח\"ו, יוּבָן עַד כַּמָּה הַדְּבָרִים מַגִּיעִים:",
       "rashei_tevos": [
         {
           "char_start": 39,
@@ -1007,7 +1007,8 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -1033,10 +1034,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_48.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_48.5",
       "extra_anchors": [
         {
           "char_start": 167,
@@ -1099,10 +1100,10 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01637.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Devarim_Rabbah_2.26",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Devarim_Rabbah_2.26",
       "quote_spans": [
         [
           52,
@@ -1139,21 +1140,23 @@
         "audit_id": "aud-cit-cue-vayechi-5672-02-s01-038",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9397,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7577,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "quote_spans": [
@@ -1162,13 +1165,11 @@
           101
         ]
       ],
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
-      "apparatus_tier": "makor",
-      "angle_id": "ang-3d76180a",
-      "angle_label_he": "ביאור ברית השבטים הפרטית מכוח התבודדות יעקב בבית לבן"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_94.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_94.5",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vc-vayechi-5672-02-s01-01",
@@ -1215,10 +1216,10 @@
         }
       },
       "sefaria_url": "https://www.sefaria.org/Habakkuk_3.9",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Habakkuk_3.9",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Habakkuk_3.9",
       "cited_via": [
         {
           "citation_id": "cit-cue-vayechi-5672-02-s01-039",
@@ -1228,8 +1229,6 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-4811cf87",
-      "angle_label_he": "קושיות על שבח שבעים הנפש משל הכוכבים ושינוי רש״י מהמדרש",
       "apparatus_tier": "makor"
     },
     {
@@ -1260,12 +1259,12 @@
         "audit_id": "aud-cit-cue-vayechi-5672-02-s01-039",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6414,
+          "composite_score": 0.6422,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.949,
+            "relevance": 0.956,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.2,
@@ -1285,13 +1284,11 @@
           166
         ]
       ],
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Midrash Rabbah, Vilna, 1878",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Bereshit_Rabbah_94.5.5",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Bereshit_Rabbah_94.5.5",
       "apparatus_tier": "makor",
-      "angle_id": "ang-f7f98497",
-      "angle_label_he": "ביאור ברית השבטים הפרטית מכוח התבודדות יעקב בבית לבן",
       "chain_children": [
         {
           "citation_id": "cit-vc-vayechi-5672-02-s01-01",
@@ -1348,19 +1345,17 @@
         }
       },
       "sefaria_url": "https://www.sefaria.org/Genesis_31.29",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_31.29",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_31.29",
       "quote_spans": [
         [
           98,
           139
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-d1052ab2",
-      "angle_label_he": "ביאור ברית השבטים הפרטית מכוח התבודדות יעקב בבית לבן"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayechi-5672-02-s01-041",
@@ -1447,13 +1442,13 @@
         "audit_id": "aud-cit-vayechi-5672-02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6404,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.5762,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.406,
-            "relevance": 0.5362,
-            "topic_alignment": 0.5074,
+            "relevance": 0.5164,
+            "topic_alignment": 0.2717,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1461,13 +1456,13 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_2.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_2.5",
       "apparatus_tier": "remez"
     },
     {
@@ -1565,10 +1560,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_49.26",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_49.26",
       "quote_spans": [
         [
           108,
@@ -1610,13 +1605,13 @@
         "audit_id": "aud-cit-vayechi-5672-02-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4337,
+          "composite_score": 0.4346,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.18,
             "relevance": 0.0,
-            "topic_alignment": 0.7778,
+            "topic_alignment": 0.7915,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1629,10 +1624,10 @@
           "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_48.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_48.5",
       "angle_id": "ang-17bb8f8f",
       "angle_label_he": "ביאור ברית השבטים הפרטית מכוח התבודדות יעקב בבית לבן",
       "apparatus_tier": "remez"
@@ -1688,9 +1683,9 @@
           251
         ]
       ],
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_48.6.1",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_48.6.1",
       "apparatus_tier": "makor"
     },
@@ -1722,12 +1717,12 @@
         "audit_id": "aud-cit-vayechi-5672-02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7858,
-          "weakest_dimension": "relevance",
-          "triage_tier": "review",
+          "composite_score": 0.7986,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.695,
-            "relevance": 0.6737,
+            "relevance": 0.7217,
             "topic_alignment": 0.7821,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1736,15 +1731,13 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_relevance"
+          "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-350d43b4",
-      "angle_label_he": "יישוב לשון עבר באשר הולדת על עשר טיפות יוסף",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_48.6",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_48.6",
       "apparatus_tier": "makor"
     },
     {
@@ -1775,12 +1768,12 @@
         "audit_id": "aud-cit-cue-vayechi-5672-02-s05-046",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6755,
+          "composite_score": 0.6739,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5175,
-            "relevance": 0.8212,
+            "relevance": 0.807,
             "topic_alignment": 0.6437,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1794,10 +1787,10 @@
           "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_91.10",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_91.10",
       "apparatus_tier": "makor",
       "quote_spans": [
         [
@@ -1825,7 +1818,7 @@
       "sefaria_ref": "Mei HaShiloach, Mei HaShiloach Anthology, Genesis, Vayechi 3",
       "sefaria_url": "https://www.sefaria.org/Mei_HaShiloach%2C_Mei_HaShiloach_Anthology%2C_Genesis%2C_Vayechi_3",
       "source_provider": "sefaria",
-      "source_license": "CC0",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "אֶפְרַיִם וּמְנַשֶּׁה כִּרְאוּבֵן וְשִׁמְעוֹן יִהְיוּ לִי. בְּעֵת שֶׁהַשי\"ת מוֹשִׁיעַ וּמַחְזִיר אֶת הָאוֹר מַחְזִיר כִּפְלַיִם לְתוּשִׁיָּה כְּמוֹ שֶׁבֵּאֵר אזמו\"ר הַגָּאוֹן הַקָּדוֹשׁ זצלה\"ה שֶׁעַל יְדֵי זֶה שֶׁנֶּעֱלַם יוֹסֵף הַצַּדִּיק, הֶחְזִיר לוֹ הַשי\"ת לְיַעֲקֹב אָבִינוּ כִּפְלַיִם לְתוּשִׁיָּה יוֹסֵף הַצַּדִּיק עִם שְׁנֵי הַשְּׁבָטִים אֶפְרַיִם וּמְנַשֶּׁה. (סוד ישרים פורים כ\"ב)",
       "relationship_type": "complementary_angle",
       "footnote_he": "במי השילוח מוסבר שבעקבות העלם יוסף השיב ה' ליעקב את אורו בכפל, בדמות שני שבטים השווים במעמדם לראובן ושמעון.",
@@ -1840,9 +1833,9 @@
         },
         "blind_target_thesis_he": "מי השילוח מבאר שכשם שנעלם יוסף כך החזיר לו השם כפליים תושייה עם אפרים ומנשה."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/",
+      "source_license_url": "https://www.sefaria.org/Mei_HaShiloach,_Mei_HaShiloach_Anthology,_Genesis,_Vayechi_3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Mei_HaShiloach,_Mei_HaShiloach_Anthology,_Genesis,_Vayechi_3",
       "shared_anchors": [
         "Genesis 48:5"
       ],
@@ -1966,8 +1959,8 @@
       "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
       "sefaria_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
       "target_excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית צריך לגאול את נפשו בפרטות.",
       "relationship_type": "lineage_root",
       "rhetorical_stance": "oral_ur_source",
@@ -1994,14 +1987,14 @@
       "blueprint_step_ids": [
         "p1-m1"
       ],
-      "source_version_title": "Eichen edition. Jerusalem, 2011",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4"
     },
     {
       "parallel_id": "par-pp-vayechi-5672-02-s01-maor-vashemesh-igulim",
       "tier": "iyun",
       "seg_index": 1,
-      "dibur_hamatchil_he": "ועתה שני בניך הנולדים לך",
+      "dibur_hamatchil_he": "ועתה שני בניך הנולדים לך בארץ מצרים",
       "target_work": {
         "sefer_he": "מאור ושמש",
         "author_he": "רבי קלונימוס קלמן אפשטיין מקרקא",
@@ -2014,8 +2007,8 @@
       "sefaria_ref": "Maor VaShemesh, Beshalach 3",
       "sefaria_url": "https://www.sefaria.org/Maor_VaShemesh,_Beshalach",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Maor_VaShemesh,_Beshalach",
       "target_excerpt_he": "בחינת יושר יש בה מעלה ומטה משפיע ומקבל, מה שאין כן בבחינת עיגולים שהנקודה האמצעית קרובה לכל היקף העיגול בשוה, וזהו עתיד הקדוש ברוך הוא לעשות מחול לצדיקים.",
       "relationship_type": "lineage_root",
       "rhetorical_stance": "yesod_lineage",
@@ -2038,7 +2031,7 @@
       "blueprint_step_ids": [
         "p1-m1"
       ],
-      "source_version_title": "Maor Vashemesh, Breslau, 1842",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Maor_VaShemesh,_Beshalach"
     }
   ],
@@ -2094,7 +2087,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "ועתה שני בניך הנולדים לך",
       "title_he": "ביאור ברית השבטים הפרטית מכוח התבודדות יעקב בבית לבן",
-      "synthesis_he": "בן איש חי, דרשות, ויחי ה׳: בבן איש חי מובא בשם האר\"י שנשמותיהם שייכות ליעקב מעיקרא וירדו לאשת יוסף, בזווית שונה מההדגשה על · משך חכמה ה׳: ראה במשך חכמה המבחין בין שני השבטים בזמן הזה לבין איחודם לעתיד לבוא · תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט: שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל. · מאור ושמש, פרשת בשלח ד״ה אז ישיר (בעניין עיגולים ויושר ומחול לצדיקים): ביאור המאור ושמש ליסוד עיגולים ויושר והשוואת המדרגות במחול לצדיקים.",
+      "synthesis_he": "בן איש חי, דרשות, ויחי ה׳: בבן איש חי מובא בשם האר\"י שנשמותיהם שייכות ליעקב מעיקרא וירדו לאשת יוסף, בזווית שונה מההדגשה על הולדת יוסף ביחידות במצרים. · משך חכמה ה׳: ראה במשך חכמה המבחין בין שני השבטים בזמן הזה לבין איחודם לעתיד לבוא · תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט: שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל. · מאור ושמש, פרשת בשלח ד״ה אז ישיר (בעניין עיגולים ויושר ומחול לצדיקים): ביאור המאור ושמש ליסוד עיגולים ויושר והשוואת המדרגות במחול לצדיקים.",
       "steps": [
         {
           "stratum": "rishonim_supercommentaries",

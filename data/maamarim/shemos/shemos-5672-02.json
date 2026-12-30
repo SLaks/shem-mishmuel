@@ -495,13 +495,13 @@
         "audit_id": "aud-cit-shemos-5672-02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9349,
+          "composite_score": 0.9352,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.9509,
+            "topic_alignment": 0.9563,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -513,12 +513,10 @@
         }
       },
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-61b42cac",
-      "angle_label_he": "הזכרת ישראל ביחיד בגלות מצרים ובגאולה מצד אחדות רגש הנפש"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_1.12",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_1.12"
     },
     {
       "citation_id": "cit-shemos-5672-02-05",
@@ -568,11 +566,11 @@
         }
       },
       "apparatus_tier": "makor",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Exodus_1.12.1",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_1.12.1",
-      "angle_id": "ang-3d902e68",
+      "angle_id": "ang-8fce9782",
       "angle_label_he": "בירור ניצוצות הטוב מן המצרים מיד בשעת מחשבת העינוי"
     },
     {
@@ -627,10 +625,10 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Ecclesiastes_8.9",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ecclesiastes_8.9",
       "extra_anchors": [
         {
           "char_start": 372,
@@ -644,7 +642,7 @@
           ]
         }
       ],
-      "angle_id": "ang-6a46af2d",
+      "angle_id": "ang-2002d48e",
       "angle_label_he": "בירור ניצוצות הטוב מן המצרים מיד בשעת מחשבת העינוי"
     },
     {
@@ -675,12 +673,12 @@
         "audit_id": "aud-cit-shemos-5672-02-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7084,
+          "composite_score": 0.7088,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6834,
-            "relevance": 0.8968,
+            "relevance": 0.9008,
             "topic_alignment": 0.7731,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -694,10 +692,10 @@
           "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Ruth_Rabbah_3.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ruth_Rabbah_3.5",
       "quote_spans": [
         [
           161,
@@ -724,8 +722,8 @@
       "sefaria_ref": "Gevurot Hashem 3:2",
       "sefaria_url": "https://www.sefaria.org/Gevurot_Hashem.3.2",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Gevurot_Hashem.3.2",
       "target_excerpt_he": "שהיו ישראל במצרים כמו שנבלע העובר בבטן אמו, כי כן היו ישראל במצרים כמו העובר שמתהוה בבטן אמו ולבסוף יוצא כאשר נשלם הוייתו, וכור הברזל מברר את הכסף מן הסיגים עד שנעשו אומה שלמה.",
       "relationship_type": "lineage_root",
       "rhetorical_stance": "mashal_isomorphism",
@@ -751,7 +749,7 @@
       "blueprint_step_ids": [
         "p2-m1"
       ],
-      "source_version_title": "Gevurot Hashem, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2015-2020",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gevurot_Hashem.3.2"
     },
     {
@@ -814,7 +812,7 @@
       "sefaria_ref": "Or HaChaim on Exodus 1:12:1",
       "sefaria_url": "https://www.sefaria.org/Or_HaChaim_on_Exodus_1.12.1",
       "source_provider": "sefaria",
-      "source_license": "CC0",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "וְכַאֲשֶׁר יְעַנּוּ אֹתוֹ כֵּן יִרְבֶּה וְגוֹ׳. מַה יֶעֱרַב נְעִימוּת הַכָּתוּב עַל פִּי מַה שֶׁכָּתַב בַּזֹּהַר (חלק ב צה:) בְּפָסוּק (קהלת ח:ט) ״עֵת אֲשֶׁר שָׁלַט הָאָדָם בְּאָדָם לְרַע לוֹ״, כִּי בְּאֶמְצָעוּת הָעִנּוּי וְהַצָּרוֹת תִּתְבָּרֵר בְּחִינַת הַטּוֹב מֵהָרַע וְתִסָּמֵךְ אֶל חֵלֶק הַטּוֹב, וְתִתְבָּרֵר בְּחִינַת הָרַע מֵחֵלֶק הַטּוֹב וְתִסָּמֵךְ אֶל בְּחִינַת הָרַע, וּשְׁנֵי פְּרָטִים אֵלּוּ רְמוּזִים בְּאָמְרוֹ ״לְרַע לוֹ״. וְהוּא עַצְמוֹ שֶׁאָמַר הַכָּתוּב ״וְכַאֲשֶׁר יְעַנּוּ אֹתוֹ כֵּן״ – כְּשִׁעוּר הָעִנּוּי הָיוּ מוֹצִיאִים וּמְבָרְרִים חֵלֶק הַטּוֹב וּמִתְרַבֶּה חֵלֶק הַטּוֹב ״וְכֵן יִפְרֹץ״. אוֹ יִרְמֹז וְכֵן יִפְרֹץ שֶׁהָיָה נִפְרָץ מִמֶּנּוּ חֵלֶק הָרַע שֶׁהָיָה דָּבוּק בּוֹ, וְהוּא הַצֵּרוּף אֲשֶׁר צֵרַף ה׳ אוֹתָם בְּכוּר הַבַּרְזֶל בְּמִצְרַיִם.",
       "relationship_type": "lineage_root",
       "footnote_he": "האור החיים מביא את דברי הזוהר על עת אשר שלט האדם באדם לרע לו, ומבאר שכשיעור העינוי ממש מתברר חלק הטוב ונסמך אל הטוב והרע נפרץ מישראל.",
@@ -829,9 +827,9 @@
         },
         "blind_target_thesis_he": "אור החיים מפרש לפי הזוהר בקהלת שהעינוי מברר ומפריד את הטוב ואת הרע מישראל."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/",
+      "source_license_url": "https://www.sefaria.org/Or_HaChaim_on_Exodus_1.12.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Or_HaChaim_on_Exodus_1.12.1",
       "shared_anchors": [
         "Ecclesiastes 8:9",
         "Exodus 1:12"
@@ -862,7 +860,7 @@
       "sefaria_ref": "Sefat Emet, Exodus, Shemot 11:2",
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Exodus%2C_Shemot_11.2",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "בפסוק וכאשר יענו כו' כן ירבה כו'. ופירש\"י כשם שהם נותנים לב לענות כן לב הקב\"ה להרבות ולהפריץ. דקשה עינו. רבה. ופרץ. הל\"ל. לכן פי' שהקב\"ה שילם לבנ\"י גם על מה שחשבו המצרים להרע להם. הגם כי לא עלתה בידם פרע להם הקב\"ה גם על זה. כמ\"ש בעכו\"ם נחשב מחשבה כמעשה. גם הפי' על כל גליות שאח\"כ כידוע שמצרים הי' כלל ושורש של כל הגליות. וכמו כן גאולת מצרים שורש לכל הגאולות כמ\"ש במ\"א. לכן כ' ויוצא א\"ע ישראל מתוכם לחירות עולם. פי' שאחר גאולת מצרים נעשו בנ\"י בני חורין. והגם שגם עתה בעו\"ה עבדים אנחנו בגלות אבל עכ\"ז החירות בידינו. והוא התורה כמארז\"ל אין לך בן חורין אלא העוסק בתורה כו'. והיינו שאחר גאולת מצרים נתרוממו בנ\"י למעלה מהטבע וניתן להם התורה שהיא עץ החיים והשורש של כל הבריאה. ממילא הם בני חורין לכן מצווין לזכור בכ\"י יצ\"מ....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "בשפת אמת שמות תרמ״א מבאר על דרך דברי רש״י כי באומות העולם נחשבת מחשבה כמעשה, ולכן פרע השם לישראל ריבוי ופריצה כנגד עצם המחשבה להרע.",
@@ -877,8 +875,8 @@
         },
         "blind_target_thesis_he": "שפת אמת מסביר את רש\"י שבגוי מחשבה כמעשה ולכן נגמלו ישראל גם על מחשבתם."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Exodus,_Shemot_11.2",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Exodus,_Shemot_11.2",
       "shared_anchors": [
         "Exodus 1:12"
@@ -955,7 +953,7 @@
       "sefaria_ref": "Mizrachi, Exodus 1:12:1",
       "sefaria_url": "https://www.sefaria.org/Mizrachi%2C_Exodus_1.12.1",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "בכל מה שהם נותנים לב לענות כן לב המקום להרבות. הוצרך לפרש כן משום דאי אפשר שיהיה כמשמעו שכל מה שהיו מענין אותו היה רבה ופורץ דאיך יתכן שיהיה המקבל הענוי פרה ורבה רק פירושו כל מה שהיו נותני' לב שיענו אותו היה לב הקב\"ה להרבות' כלומר שלא יצא לפעול מה שהיו במחשבתם ויהיה יו\"ד יענו וירבה ויפרוץ מורה על העתיד שחשבו הם שיענו וחשב המקום שיפרה ויפרוץ כי המחשבה קודמת על הפעול ויבא אחריה בלשון עתיד וכן כתב הר' בפר' בשלח אז ישיר משה כשראה הנס עלה בלבו שישיר וכן אז ידבר יהושע וכן בית יעשה לבת פרעה חשב בלבו שיעשה לה אף כאן ישיר אמר לו לבו שישיר וכן עשה וכן ביהושע כשראה הנס אמר לו לבו שידבר וכן עשה וכן שירת הבאר אז ישיר ישראל ופירש אחריו עלי באר ענו לה אז יבנה שלמה במה פרז\"ל שבקש לבנו' ולא בנה למדנו שהיו\"ד על שם המחשבה נאמרת....",
       "relationship_type": "complementary_angle",
       "footnote_he": "המזרחי מבאר שלשון עתיד ביענו וירבה מורה על המחשבה שבלב הקודמת למעשה, והוא משוה זאת לאז ישיר ואז יבנה שלמה.",
@@ -970,8 +968,8 @@
         },
         "blind_target_thesis_he": "מבאר מדוע רש\"י נדחק לפרש יענו כמתן לב ומחשבה בגלל לשון העתיד שבפסוק."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Four commentaries on Rashi. Warsaw, 1862",
+      "source_license_url": "https://www.sefaria.org/Mizrachi,_Exodus_1.12.1",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Mizrachi,_Exodus_1.12.1",
       "shared_anchors": [
         "Exodus 1:12",
@@ -994,7 +992,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "וכאשר יענו אותו כן ירבה",
       "title_he": "בירור ניצוצות הטוב מן המצרים מיד בשעת מחשבת העינוי",
-      "synthesis_he": "אור החיים על שמות א׳:י״ב:א׳: האור החיים מביא את דברי הזוהר על עת אשר שלט האדם באדם לרע לו, ומבאר שכשיעור העינוי ממש מתברר · פלא יועץ מ״ז:ז׳: הפלא יועץ קושר בין הכתוב וכאשר יענו אותו לבין שלטון אדם דקליפה באדם דקדושה, ומבאר שלפי עומק · שפת אמת, שמות, שמות תרמ\"א: בשפת אמת שמות תרמ״א מבאר על דרך דברי רש״י כי באומות העולם נחשבת מחשבה כמעשה, ולכן פרע השם",
+      "synthesis_he": "אור החיים על שמות א׳:י״ב:א׳: האור החיים מביא את דברי הזוהר על עת אשר שלט האדם באדם לרע לו, ומבאר שכשיעור העינוי ממש מתברר חלק הטוב ונסמך אל הטוב והרע נפרץ מישראל. · פלא יועץ מ״ז:ז׳: הפלא יועץ קושר בין הכתוב וכאשר יענו אותו לבין שלטון אדם דקליפה באדם דקדושה, ומבאר שלפי עומק הגלות והשעבוד כן מתרבה בירור ניצוצי הקדושה. · שפת אמת, שמות, שמות תרמ\"א: בשפת אמת שמות תרמ״א מבאר על דרך דברי רש״י כי באומות העולם נחשבת מחשבה כמעשה, ולכן פרע השם לישראל ריבוי ופריצה כנגד עצם המחשבה להרע.",
       "steps": [
         {
           "stratum": "rishonim_supercommentaries",

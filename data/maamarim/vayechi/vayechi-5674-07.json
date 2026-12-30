@@ -297,31 +297,10 @@
       ],
       "biur_notes": [
         {
-          "note_id": "bn-vayechi-5674-07-s01-mus-1",
-          "kind": "kiyzua_axiom",
-          "anchor_he": "ידוע (מלכות)",
-          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
-          "root_ref": "Zohar 1:181a",
-          "root_display_he": "זוהר ח״א קפא ע״א",
-          "musag_id": "malchut"
-        },
-        {
-          "note_id": "bn-vayechi-5674-07-s01-mus-2",
-          "kind": "kiyzua_axiom",
-          "anchor_he": "ידוע (דעת)",
-          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
-          "root_ref": "Tanya, Likutei Amarim 3",
-          "root_display_he": "תניא ליקוטי אמרים פרק ג",
-          "musag_id": "daat"
-        },
-        {
-          "note_id": "bn-vayechi-5674-07-s01-mus-3",
-          "kind": "kiyzua_axiom",
-          "anchor_he": "ידוע (קדושה)",
-          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
-          "root_ref": "Ramban on Leviticus 19:2",
-          "root_display_he": "רמב״ן ויקרא יט, ב",
-          "musag_id": "kedushah"
+          "note_id": "bn-vayechi-5674-07-s01-enum",
+          "kind": "enumerated_referent",
+          "anchor_he": "שלשה דברים",
+          "explanation_he": "סימון המבנה בקטע זה: הקבלת שלוש מתנות ראובן ושלושת פגמיו לשכל נפש וגוף."
         }
       ]
     }
@@ -355,12 +334,12 @@
         "audit_id": "aud-cit-vayechi-5674-07-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -368,10 +347,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "extra_anchors": [
@@ -382,8 +359,8 @@
         },
         {
           "char_start": 836,
-          "char_end": 898,
-          "exact_text": "אלה, פחז כמים, כי עלית משכבי אביך, אז חללת יצועי עלה, פחז כמים"
+          "char_end": 849,
+          "exact_text": "אלה, פחז כמים"
         },
         {
           "char_start": 1079,
@@ -391,10 +368,10 @@
           "exact_text": "עלית משכבי אביך"
         }
       ],
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_49.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_49.3",
       "angle_id": "ang-f4f758c2",
       "angle_label_he": "הקבלת שלוש מתנות ראובן ושלושת פגמיו לשכל נפש וגוף",
       "apparatus_tier": "remez"
@@ -427,13 +404,13 @@
         "audit_id": "aud-cit-cue-vayechi-5674-07-s01-134",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9503,
-          "weakest_dimension": "surrounding_context",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.9356,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -485,13 +462,13 @@
         "audit_id": "aud-cit-vag-vayechi-5674-07-01-020-w2",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5028,
+          "composite_score": 0.4899,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4725,
-            "relevance": 0.7401,
-            "topic_alignment": 0.5587,
+            "relevance": 0.6857,
+            "topic_alignment": 0.4504,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,
@@ -507,9 +484,9 @@
       },
       "source_url": "https://www.sefaria.org/Peri_Tzadik,_Chayei_Sara_4.1",
       "motif_id": "motif-genesis-49-3-nshmh-vnh-08a7c0",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pri Tzaddik, Lublin, 1901",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Chayei_Sara_4.1",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Chayei_Sara_4.1",
       "apparatus_tier": "remez"
     },
@@ -517,9 +494,9 @@
       "citation_id": "cit-cue-vayechi-5674-07-s01-135",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 356,
+        "char_start": 361,
         "char_end": 402,
-        "exact_text": "נפש] והוא מדתי של דוד המלך וכתיב נפש דוד והדבר"
+        "exact_text": "והוא מדתי של דוד המלך וכתיב נפש דוד והדבר"
       },
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
@@ -541,13 +518,13 @@
         "audit_id": "aud-cit-cue-vayechi-5674-07-s01-135",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5942,
+          "composite_score": 0.583,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.4297,
-            "relevance": 0.7154,
-            "topic_alignment": 0.2561,
+            "lexical_fidelity": 0.4275,
+            "relevance": 0.6303,
+            "topic_alignment": 0.2525,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -560,7 +537,7 @@
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Vayigash_2.11",
-      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Vayigash_2.11",
       "apparatus_tier": "makor",
       "quote_spans": [
@@ -598,12 +575,12 @@
         "audit_id": "aud-cit-mem-vayechi-5674-07-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7901,
+          "composite_score": 0.7899,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6433,
-            "relevance": 0.7931,
+            "relevance": 0.7913,
             "topic_alignment": 0.7418,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -615,12 +592,10 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
-      "angle_id": "ang-69903d9d",
-      "angle_label_he": "תיקון שלוש העבירות על ידי האבות ומירוק יעקב בשלוש בחינות",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_79.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_79.1",
       "apparatus_tier": "makor",
       "quote_spans": [
         [
@@ -648,7 +623,8 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -674,12 +650,12 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_49.4.1",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_49.4.1",
-      "angle_id": "ang-5bf2824f",
-      "angle_label_he": "הקבלת ראשית אוני למלכות המאחדת את ישראל כנגד עמלק",
+      "angle_id": "ang-c33cbd56",
+      "angle_label_he": "הקבלת שלוש מתנות ראובן ושלושת פגמיו לשכל נפש וגוף",
       "apparatus_tier": "makor"
     },
     {
@@ -706,7 +682,8 @@
         "diyuk_span": [
           509,
           534
-        ]
+        ],
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -715,11 +692,11 @@
         "audit_id": "aud-cit-cue-vayechi-5674-07-s01-136",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9362,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9638,
+            "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -740,7 +717,7 @@
       ],
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Vayechi_56.5",
-      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Vayechi_56.5",
       "apparatus_tier": "makor"
     },
@@ -795,11 +772,13 @@
           41
         ]
       ],
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Vilna Edition",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Shabbat_55b.8.2",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Shabbat_55b.8.2",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-6e92ce5d",
+      "angle_label_he": "הקבלת שלוש מתנות ראובן ושלושת פגמיו לשכל נפש וגוף"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-07-s01-138",
@@ -898,8 +877,8 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY",
-      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Ramban_on_Genesis_49.4.1",
       "quote_spans": [
         [
           317,
@@ -907,7 +886,8 @@
         ]
       ],
       "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_49.4.1",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "source_version_title": "Sefaria Digital Library"
     }
   ],
   "parallels": [
@@ -928,7 +908,7 @@
       "sefaria_ref": "Shem MiShmuel, Vayechi 3:20-24",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayechi_3.20-24",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "ראובן בכורי אתה כחי וראשית אוני יתר שאת ויתר עז, פחז כמים אל תותר וגו', נראה לפרש הוא דאבד כל השלשה דברים, בכורה, כהונה ומלכות ע\"י הכעס, דהנה בכור כתב מהר\"ל שבאשר הוא הראשית של הבנים הוה כאלו הוא סיבה לשאר האחים ואין האחים סיבה לו עכת\"ד, ולפי\"ז יש לומר דהבכור הוא כמו ממוצע בין האב ליתר הבנים, וכן כהונה דכתיב כי שפתי כהן ישמרו דעת ודעת הוא המחבר את השכל להמדות, וע\"כ הוא מחבר את העולמות, וכן מלכות הוא הממוצע והמחבר את העם וע\"כ נקרא עוצר כדכתיב זה יעצור בעמי שפירש\"י שמעציר את העם שלא יתפרדו, הכלל כי אלו שלשה מעלות הם מעלות החיבור והממוצע, ויש לומר שענין מלוכה הוא חיבור בגוף, כהונה הוא חיבור בנפש, בכור הוא חיבור בשכל והבן:...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בשם משמואל ויחי תרע\"ג מבואר שאלו שלוש מעלות של חיבור וממוצע, וממקביל מלוכה לגוף, כהונה לנפש ובכורה לשכל, ואובדנן בא על ידי הכעס.",
@@ -944,8 +924,8 @@
         "blind_target_thesis_he": "מבאר שאותן שלוש מעלות בכורה כהונה ומלכות הן מעלות חיבור וממוצע בשכל בנפש ובגוף."
       },
       "target_maamar_id": "vayechi-5673-05",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi_3.20-24",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi_3.20-24",
       "guiding_question_he": "כיצד מקשר השם משמואל את שלוש המעלות של ראובן למושג הממוצע והחיבור בשכל, בנפש ובגוף?",
       "scope": "maamar",
@@ -1013,7 +993,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "יתר שאת ויתר עז, ובתרגום",
       "title_he": "הקבלת שלוש מתנות ראובן ושלושת פגמיו לשכל נפש וגוף",
-      "synthesis_he": "בית יעקב על התורה, ויחי ס״א:א׳: בבית יעקב מבואר שנטילת שלוש המעלות מראובן אינה אלא לפי שעה, ומתוך כך מתעוררת תפלה ויגיעה שעל · שם משמואל, ויחי תרע\"ג: בשם משמואל ויחי תרע\"ג מבואר שאלו שלוש מעלות של חיבור וממוצע, וממקביל מלוכה לגוף, כהונה לנפש",
+      "synthesis_he": "בית יעקב על התורה, ויחי ס״א:א׳: בבית יעקב מבואר שנטילת שלוש המעלות מראובן אינה אלא לפי שעה, ומתוך כך מתעוררת תפלה ויגיעה שעל ידן הן חוזרות לו בקביעות כגרעין הנזרע. · שם משמואל, ויחי תרע\"ג: בשם משמואל ויחי תרע\"ג מבואר שאלו שלוש מעלות של חיבור וממוצע, וממקביל מלוכה לגוף, כהונה לנפש ובכורה לשכל, ואובדנן בא על ידי הכעס.",
       "steps": [
         {
           "stratum": "polish_pshischa_kotzk_sochatchov",

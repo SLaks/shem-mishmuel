@@ -479,15 +479,6 @@
           ]
         }
       ],
-      "biur_notes": [
-        {
-          "note_id": "bn-shemos-5683-01-s05-knal",
-          "kind": "knal_premise",
-          "anchor_he": "ולפי האמור",
-          "explanation_he": "נסמך על המבואר לעיל באות ב׳: הגדרת שני השמות יעקב וישראל כהכנעה ורוממות כאחת",
-          "target_seg_index": 2
-        }
-      ],
       "editorial": {
         "punct_edits": [
           {
@@ -633,13 +624,13 @@
         "audit_id": "aud-cit-shemos-5683-01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9371,
+          "composite_score": 0.937,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.9861,
+            "topic_alignment": 0.9847,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -652,10 +643,10 @@
       },
       "ellipsis_tail_he": "רְאוּבֵ֣ן שִׁמְע֔וֹן לֵוִ֖י וִיהוּדָֽה׃",
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_1.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_1.1",
       "angle_id": "ang-aabbe23b",
       "angle_label_he": "ביאור את יעקב כהצטיידות ישראל בשתי המידות יחדיו"
     },
@@ -687,12 +678,12 @@
         "audit_id": "aud-cit-cue-shemos-5683-01-s02-196",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7474,
+          "composite_score": 0.7393,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.57,
-            "relevance": 0.7371,
+            "relevance": 0.6636,
             "topic_alignment": 0.6846,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -712,8 +703,9 @@
       ],
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Shemot_2.8",
-      "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Shemot_2.8"
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Zohar,_Shemot_2.8",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-shemos-5683-01-06",
@@ -768,10 +760,10 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_21.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_21.5",
       "extra_anchors": [
         {
           "char_start": 690,
@@ -785,7 +777,9 @@
             ]
           ]
         }
-      ]
+      ],
+      "angle_id": "ang-80e9cbe2",
+      "angle_label_he": "הגדרת שני השמות יעקב וישראל כהכנעה ורוממות כאחת"
     },
     {
       "citation_id": "cit-shemos-5683-01-07",
@@ -833,19 +827,17 @@
         }
       },
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Hosea_7.11",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Hosea_7.11",
       "extra_anchors": [
         {
           "char_start": 684,
           "char_end": 689,
           "exact_text": "כיונה"
         }
-      ],
-      "angle_id": "ang-6c27a129",
-      "angle_label_he": "שלימות המדות בשמות טוב וטוביה וצורך העזות לעבודת הבורא"
+      ]
     },
     {
       "citation_id": "cit-cue-shemos-5683-01-s03-073",
@@ -903,7 +895,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-shemos-5683-01-s03-01",
@@ -933,13 +926,13 @@
         "audit_id": "aud-cit-mem-shemos-5683-01-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8562,
+          "composite_score": 0.855,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7275,
             "relevance": 1.0,
-            "topic_alignment": 0.8257,
+            "topic_alignment": 0.8075,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -950,10 +943,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_21.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_21.5",
       "quote_spans": [
         [
           68,
@@ -969,7 +962,8 @@
           "source_provider": "unavailable",
           "unresolved_source_id": "unres-cit-cue-shemos-5683-01-s03-073"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-shemos-5683-01-08",
@@ -1028,10 +1022,10 @@
         }
       ],
       "apparatus_tier": "remez",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_15.14",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_15.14",
       "quote_spans": [
         [
           63,
@@ -1067,12 +1061,12 @@
         "audit_id": "aud-cit-shemos-5683-01-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1080,10 +1074,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "cited_via": [
@@ -1102,10 +1094,10 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_46.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_46.4"
     },
     {
       "citation_id": "cit-ob-shemos-5683-01-s04-01",
@@ -1152,10 +1144,10 @@
         }
       },
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_69.7",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_69.7",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_69.7",
       "quote_spans": [
         [
           65,
@@ -1209,12 +1201,13 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_1.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_1.1",
       "angle_id": "ang-aabbe23b",
-      "angle_label_he": "ביאור את יעקב כהצטיידות ישראל בשתי המידות יחדיו"
+      "angle_label_he": "ביאור את יעקב כהצטיידות ישראל בשתי המידות יחדיו",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-qc-shemos-5683-01-s06-01",
@@ -1261,10 +1254,10 @@
         }
       },
       "sefaria_url": "https://www.sefaria.org/Eruvin_40b.18",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Eruvin_40b.18",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Eruvin_40b.18",
       "quote_spans": [
         [
           63,
@@ -1284,7 +1277,7 @@
       "category": "liturgy",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "סידור ספרד י״א",
+      "display_ref_he": "סידור ספרד, סעודת ליל שבת, אתקינו סעודתא י״א",
       "sefaria_ref": "Siddur Sefard, Shabbat Evening Meal, Atkinu Seudata 11",
       "sefaria_url": "https://www.sefaria.org/Siddur_Sefard,_Shabbat_Evening_Meal,_Atkinu_Seudata_11",
       "canonical_excerpt_he": "נְזַמִּין לָהּ הַשְׁתָּא. בִּפְתוֹרָא חַדְתָּא. וּבִמְנַרְתָּא טַבְתָּא. דְּנַהֲרָא עַל רֵישִׁין:",
@@ -1321,9 +1314,9 @@
         }
       },
       "apparatus_tier": "makor",
-      "source_license": "CC-BY",
-      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_version_title": "The Metsudah siddur, 1981",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Siddur_Sefard,_Shabbat_Evening_Meal,_Atkinu_Seudata_11",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Siddur_Sefard,_Shabbat_Evening_Meal,_Atkinu_Seudata_11"
     }
   ],
@@ -1345,8 +1338,8 @@
       "sefaria_ref": "Shem MiShmuel, Vayeshev 2:7",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.2.1-8",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.2.1-8",
       "target_excerpt_he": "והנה יעקב אע\"ה אחר שבא שלם מעשו ומלבן והשלים כל הברורים השייכים לחלק נשמתו נאמר בו שמירת שבת, ויחן את פני העיר שקבע תחומין, אך אז התחיל בירור הנוגע לכל הכלל והוא בירור גלות מצרים, אבל באשר יעקב כחו יפה לא הי'",
       "relationship_type": "self_cross_reference",
       "rhetorical_stance": "longitudinal_evolution",
@@ -1369,7 +1362,7 @@
       "blueprint_step_ids": [
         "p2-m1"
       ],
-      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.2.1-8",
       "sugya_dossier_id": "dos-d1a9ea580b",
       "target_maamar_id": "vayeshev-5672-01"
@@ -1391,8 +1384,8 @@
       "sefaria_ref": "Chiddushei HaRim on Torah, Shemot 3",
       "sefaria_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah%2C_Shemot_3",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "target_excerpt_he": "...ואינו מובן גם התחיל בני ישראל וסיים את יעקב. וגם כבר הזכירו פ' ויגש. אולם במדרש חז\"ל השבטים ע\"ש גאולתם נק' ראובן כי ראה ה' שמעון וישמע ה' כו' וכן כולם ע\"ש. מבואר כי לעולם מה שמצירין את ישראל המכוון עבור הגאולה שגאלם ממנו בתוספות בירור ובתוספות טובה מקודם ותמיד כשבאים מצרימה הולך עמם השמות המורים על הגאולה שהשם מורה על כל המהות וכל ענינו של אדם והתכלית שבא לעולם בשבילו כמ\"ש ראו קרא ה' בשם בצלאל כו' ואמלא כו'. וביעקב כ' הכי כו' קרא ויעקבני. שנקרא מתולדתו ע\"ש הרמאות שעם עיקש תתפתל. כי כתיב הוא ישופך ראש ששם אין לס\"א נגיעה ותשופנו עקב היינו בעוה\"ז שהוא העקב והסוף של כל העולמות שם יש לו מגע להטות מהיושר....",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "...וגם כבר הזכירו פ' ויגש. אולם במדרש חז\"ל השבטים ע\"ש גאולתם נק' ראובן כי ראה ה' שמעון וישמע ה' כו' וכן כולם ע\"ש. מבואר כי לעולם מה שמצירין את ישראל המכוון עבור הגאולה שגאלם ממנו בתוספות בירור ובתוספות טובה מקודם ותמיד כשבאים מצרימה הולך עמם השמות המורים על הגאולה שהשם מורה על כל המהות וכל ענינו של אדם והתכלית שבא לעולם בשבילו כמ\"ש ראו קרא ה' בשם בצלאל כו' ואמלא כו'. וביעקב כ' הכי כו' קרא ויעקבני. שנקרא מתולדתו ע\"ש הרמאות שעם עיקש תתפתל. כי כתיב הוא ישופך ראש ששם אין לס\"א נגיעה ותשופנו עקב היינו בעוה\"ז שהוא העקב והסוף של כל העולמות שם יש לו מגע להטות מהיושר.... ... ואלה שמות בני ישראל הבאים כו'. ואינו מובן גם התחיל בני ישראל וסיים את יעקב. וגם כבר הזכירו פ' ויגש. אולם במדרש חז\"ל השבטים ע\"ש גאולתם נק' ראובן כי ראה ה' שמעון וישמע ה' כו' וכן כולם ע\"ש....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "חידושי הרי״ם עומד על אותו קושי בפסוק ומבאר שכל מיצר מכוון לתוספת בירור לגאולה, ושם יעקב רומז להתמודדות בעולם הזה במקום העקב.",
       "verification": {
@@ -1406,8 +1399,8 @@
         },
         "blind_target_thesis_he": "יעקב נקרא עקב מול הראש, כי בעולם הזה שהוא העקב יש לסטרא אחרא מגע להטות מן היושר."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Chidushei HaRim veGur Aryeh, Bilgoray, 1912",
+      "source_license_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah,_Shemot_3",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah,_Shemot_3",
       "shared_anchors": [
         "Exodus 1:1"
@@ -1430,7 +1423,7 @@
       "blueprint_step_id": "p2-m1",
       "dibur_hamatchil_he": "ואלה שמות בנ\"י הבאים מצרימה",
       "title_he": "הגדרת שני השמות יעקב וישראל כהכנעה ורוממות כאחת",
-      "synthesis_he": "חידושי הרי\"ם על התורה, שמות ג׳: חידושי הרי״ם עומד על אותו קושי בפסוק ומבאר שכל מיצר מכוון לתוספת בירור לגאולה, ושם יעקב רומז · שם משמואל, פרשת וישב תרע\"ב אות ז׳: פיתוח מקביל של היסוד בפרשת וישב תרע\"ב: יישוב עניין יעקב והמדרש: אסור להקדים שלווה בלא עבודת",
+      "synthesis_he": "חידושי הרי\"ם על התורה, שמות ג׳: חידושי הרי״ם עומד על אותו קושי בפסוק ומבאר שכל מיצר מכוון לתוספת בירור לגאולה, ושם יעקב רומז להתמודדות בעולם הזה במקום העקב. · שם משמואל, פרשת וישב תרע\"ב אות ז׳: פיתוח מקביל של היסוד בפרשת וישב תרע\"ב: יישוב עניין יעקב והמדרש: אסור להקדים שלווה בלא עבודת הבירור",
       "steps": [
         {
           "stratum": "polish_pshischa_kotzk_sochatchov",
@@ -1438,7 +1431,7 @@
           "display_ref_he": "חידושי הרי\"ם על התורה, שמות ג׳",
           "sefaria_ref": "Chiddushei HaRim on Torah, Shemot 3",
           "source_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah%2C_Shemot_3",
-          "excerpt_he": "...ואינו מובן גם התחיל בני ישראל וסיים את יעקב. וגם כבר הזכירו פ' ויגש. אולם במדרש חז\"ל השבטים ע\"ש גאולתם נק' ראובן כי ראה ה' שמעון וישמע ה' כו' וכן כולם ע",
+          "excerpt_he": "...וגם כבר הזכירו פ' ויגש. אולם במדרש חז\"ל השבטים ע\"ש גאולתם נק' ראובן כי ראה ה' שמעון וישמע ה' כו' וכן כולם ע\"ש. מבואר כי לעולם מה שמצירין את ישראל המכוון",
           "note_he": "חידושי הרי״ם עומד על אותו קושי בפסוק ומבאר שכל מיצר מכוון לתוספת בירור לגאולה, ושם יעקב רומז להתמודדות בעולם הזה במקום העקב."
         },
         {

@@ -81,7 +81,7 @@
           "char_start": 12,
           "char_end": 16,
           "abbr": "אמ\"ר",
-          "expanded_he": "אמר רב"
+          "expanded_he": "אמר רבי"
         },
         {
           "char_start": 81,
@@ -111,7 +111,7 @@
           "char_start": 252,
           "char_end": 256,
           "abbr": "אמ\"ר",
-          "expanded_he": "אמר רב"
+          "expanded_he": "אמר רבי"
         },
         {
           "char_start": 393,
@@ -308,11 +308,13 @@
             "avodah": 0.0264
           },
           "linked_parallel_ids": [
-            "par-pp-shemos-5677-05-s01-maharal-gevurot-hashem"
+            "par-pp-shemos-5677-05-s01-maharal-gevurot-hashem",
+            "par-shemos-5677-05-02"
           ],
           "linked_citation_ids": [
             "cit-shemos-5677-05-01",
-            "cit-shemos-5677-05-03"
+            "cit-shemos-5677-05-03",
+            "cit-cue-shemos-5677-05-s01-065"
           ]
         },
         {
@@ -344,7 +346,12 @@
             "yesod": 0.0918,
             "tirutz": 0.0261,
             "avodah": 0.0091
-          }
+          },
+          "linked_citation_ids": [
+            "cit-ob-shemos-5677-05-s01-01",
+            "cit-cue-shemos-5677-05-s01-176",
+            "cit-cue-shemos-5677-05-s01-177"
+          ]
         },
         {
           "step_id": "p1-m3",
@@ -556,7 +563,7 @@
             "cit-shemos-5677-05-09"
           ],
           "linked_self_ref_ids": [
-            "sref-knal-shemos-5677-05-s02-385"
+            "sref-shemos-5677-05-s02-119"
           ]
         }
       ],
@@ -565,7 +572,7 @@
           "note_id": "bn-shemos-5677-05-s02-knal",
           "kind": "knal_premise",
           "anchor_he": "כנ\"ל",
-          "explanation_he": "נסמך על המבואר לעיל באות א׳: נפילת שר מצרים הסרת המסך וייחוס הדברים לגלותנו",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: במדרש פ' לך אמ\"ר אלעזר בר אבינא אם ראית מלכיות מתגרות אלו באלו צפה לרגלו של משיח וכו', ויש ליתן טעם לזה עפי\"מ שכתוב בזוה\"ק (י",
           "target_seg_index": 1
         }
       ]
@@ -676,20 +683,10 @@
             "avodah": 0.4414
           },
           "linked_citation_ids": [
+            "cit-cue-shemos-5677-05-s03-178",
             "cit-ob-shemos-5677-05-s03-01",
             "cit-iv-shemos-5677-05-s03-01"
           ]
-        }
-      ],
-      "biur_notes": [
-        {
-          "note_id": "bn-shemos-5677-05-s03-mus-1",
-          "kind": "kiyzua_axiom",
-          "anchor_he": "וידוע (כוונה)",
-          "explanation_he": "כיוון הלב והדעת במצוה או בתפילה אל תכליתה האמיתית — עמידה נוכחת לפני ה׳ ולא עשייה מכנית.",
-          "root_ref": "Rosh Hashanah 28a",
-          "root_display_he": "ראש השנה כח ע״א",
-          "musag_id": "kavanah"
         }
       ],
       "typos": [
@@ -735,12 +732,12 @@
         "audit_id": "aud-cit-shemos-5677-05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7312,
+          "composite_score": 0.7307,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.828,
-            "relevance": 0.9133,
+            "relevance": 0.9092,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -756,16 +753,18 @@
       },
       "quote_spans": [
         [
-          332,
+          319,
           439
         ]
       ],
       "ellipsis_tail_he": "תֵּדַע שֶׁכֵּן שֶׁהֲרֵי בִּימֵי אַבְרָהָם עַל יְדֵי שֶׁנִּתְגָּרוּ הַמַּלְכֻיּוֹת אֵלּוּ בְּאֵלּוּ בָּאָה",
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_42.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_42.4",
+      "angle_id": "ang-78f20d03",
+      "angle_label_he": "נפילת שר מצרים הסרת המסך וייחוס הדברים לגלותנו"
     },
     {
       "citation_id": "cit-shemos-5677-05-03",
@@ -795,12 +794,12 @@
         "audit_id": "aud-cit-shemos-5677-05-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -808,10 +807,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "extra_anchors": [
@@ -856,12 +853,10 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-54378af6",
-      "angle_label_he": "מדרש צרעת פרעה וקושיית רפואתו לצורך הצלת ישראל",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_2.23",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_2.23",
       "cited_via": [
         {
           "citation_id": "cit-cue-shemos-5677-05-s01-065",
@@ -900,12 +895,12 @@
         "audit_id": "aud-cit-cue-shemos-5677-05-s01-065",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6173,
+          "composite_score": 0.617,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.9937,
-            "relevance": 0.9642,
+            "relevance": 0.9611,
             "topic_alignment": 0.35,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
@@ -937,8 +932,9 @@
       ],
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Shemot_43.332-46.342",
-      "source_version_title": "Vocalized Zohar, Israel 2013",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Shemot_43.332-46.342"
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Zohar,_Shemot_43.332-46.342",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-ob-shemos-5677-05-s01-01",
@@ -987,9 +983,9 @@
         }
       },
       "sefaria_url": "https://www.sefaria.org/Midrash_Aggadah,_Exodus_2.23.2",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Midrash Aggadah, ed. Buber, Vienna, 1894.",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Midrash_Aggadah,_Exodus_2.23.2",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Midrash_Aggadah,_Exodus_2.23.2",
       "cited_via": [
         {
@@ -1000,7 +996,10 @@
           "source_provider": "unavailable",
           "unresolved_source_id": "unres-cit-cue-shemos-5677-05-s01-176"
         }
-      ]
+      ],
+      "apparatus_tier": "makor",
+      "angle_id": "ang-d1d62dde",
+      "angle_label_he": "נפילת שר מצרים הסרת המסך וייחוס הדברים לגלותנו"
     },
     {
       "citation_id": "cit-cue-shemos-5677-05-s01-176",
@@ -1058,7 +1057,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-shemos-5677-05-s01-177",
@@ -1107,7 +1107,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-shemos-5677-05-04",
@@ -1137,13 +1138,13 @@
         "audit_id": "aud-cit-shemos-5677-05-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7679,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.5423,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.5525,
-            "relevance": 1.0,
-            "topic_alignment": 0.6709,
+            "lexical_fidelity": 0.4333,
+            "relevance": 0.6952,
+            "topic_alignment": 0.1352,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1151,13 +1152,13 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Ruth_Rabbah_6.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ruth_Rabbah_6.4",
       "apparatus_tier": "remez",
       "quote_spans": [
         [
@@ -1220,10 +1221,10 @@
       ],
       "ellipsis_tail_he": "מִשָּׁ֥ם אוֹרִֽידְךָ֖ נְאֻם־יְהֹוָֽה׃",
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Obadiah_1.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Obadiah_1.4",
       "angle_id": "ang-545d64f0",
       "angle_label_he": "נפילת שר מצרים הסרת המסך וייחוס הדברים לגלותנו"
     },
@@ -1255,12 +1256,12 @@
         "audit_id": "aud-cit-mem-shemos-5677-05-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7429,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.855,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7275,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.8075,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1268,25 +1269,21 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01642.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Esther_Rabbah_1.10",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Esther_Rabbah_1.10",
       "quote_spans": [
         [
           74,
           98
         ]
       ],
-      "apparatus_tier": "remez",
-      "angle_id": "ang-2e9f3dd2",
-      "angle_label_he": "ביטול החיות בפגם הברית והתחדשות העבודה כל יום"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-shemos-5677-05-06",
@@ -1316,13 +1313,13 @@
         "audit_id": "aud-cit-shemos-5677-05-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8986,
+          "composite_score": 0.8732,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.815,
-            "relevance": 1.0,
-            "topic_alignment": 0.8757,
+            "lexical_fidelity": 0.7825,
+            "relevance": 0.9178,
+            "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1391,12 +1388,11 @@
         }
       },
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-e39073e2",
-      "angle_label_he": "החלשת השרים על ידי מלחמות הדדיות להקלת חבלי לידה"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Micah_7.8",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Micah_7.8",
+      "angle_id": "ang-e39073e2"
     },
     {
       "citation_id": "cit-cue-shemos-5677-05-s03-178",
@@ -1445,7 +1441,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-ob-shemos-5677-05-s03-01",
@@ -1494,10 +1491,10 @@
         }
       },
       "sefaria_url": "https://www.sefaria.org/Kli_Yakar_on_Exodus_18.23.2",
-      "source_license": "CC0",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Kli_Yakar_on_Exodus_18.23.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Kli_Yakar_on_Exodus_18.23.2",
       "chain_children": [
         {
           "citation_id": "cit-iv-shemos-5677-05-s03-01",
@@ -1560,10 +1557,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_6.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_6.1",
       "cited_via": [
         {
           "citation_id": "cit-ob-shemos-5677-05-s03-01",
@@ -1579,9 +1576,7 @@
           48
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-e2586e04",
-      "angle_label_he": "שליחות משה להשלמת המירוק וקלקול דתן ואבירם בתיקון"
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -1601,8 +1596,8 @@
       "sefaria_ref": "Gevurot Hashem 3:2",
       "sefaria_url": "https://www.sefaria.org/Gevurot_Hashem.3.2",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Gevurot_Hashem.3.2",
       "target_excerpt_he": "שהיו ישראל במצרים כמו שנבלע העובר בבטן אמו, כי כן היו ישראל במצרים כמו העובר שמתהוה בבטן אמו ולבסוף יוצא כאשר נשלם הוייתו, וכור הברזל מברר את הכסף מן הסיגים עד שנעשו אומה שלמה.",
       "relationship_type": "lineage_root",
       "rhetorical_stance": "mashal_isomorphism",
@@ -1628,7 +1623,7 @@
       "blueprint_step_ids": [
         "p1-m1"
       ],
-      "source_version_title": "Gevurot Hashem, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2015-2020",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gevurot_Hashem.3.2"
     },
     {
@@ -1672,7 +1667,10 @@
       "scope": "segment",
       "rhetorical_stance": "plugta_counter_thesis",
       "stratum": "beshtian_chabad_general",
-      "one_line_note_he": "בישמח משה מבואר שבעת שנצטרע מלך מצרים ושחט תינוקות נאנחו ישראל מחשש שיתארך השיעבוד או יכבד העול להשלמת מניין ארבע מאות שנה, לעומת ההדגשה כאן על נפילת השר."
+      "one_line_note_he": "בישמח משה מבואר שבעת שנצטרע מלך מצרים ושחט תינוקות נאנחו ישראל מחשש שיתארך השיעבוד או יכבד העול להשלמת מניין ארבע מאות שנה, לעומת ההדגשה כאן על נפילת השר.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -1706,7 +1704,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "במדרש פ' לך אמ\"ר אלעזר",
       "title_he": "נפילת שר מצרים הסרת המסך וייחוס הדברים לגלותנו",
-      "synthesis_he": "גבורות ה׳ למהר״ל, פרק ג׳: ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים. · ישמח משה, שמות י״ד:א׳: בישמח משה מבואר שבעת שנצטרע מלך מצרים ושחט תינוקות נאנחו ישראל מחשש שיתארך השיעבוד או יכבד העול",
+      "synthesis_he": "גבורות ה׳ למהר״ל, פרק ג׳: ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים. · ישמח משה, שמות י״ד:א׳: בישמח משה מבואר שבעת שנצטרע מלך מצרים ושחט תינוקות נאנחו ישראל מחשש שיתארך השיעבוד או יכבד העול להשלמת מניין ארבע מאות שנה, לעומת ההדגשה כאן",
       "steps": [
         {
           "stratum": "maharal_shelah_ramchal",

@@ -502,35 +502,6 @@
             "cit-miketz-5677-06-08"
           ]
         }
-      ],
-      "biur_notes": [
-        {
-          "note_id": "bn-miketz-5677-06-s01-mus-1",
-          "kind": "kiyzua_axiom",
-          "anchor_he": "ידוע (ביטול)",
-          "explanation_he": "הסרת תחושת האגו והנפרדות המלאכותית ('ישות') כדי להפוך לכלי שקוף לרצון ה׳ ולאמת.",
-          "root_ref": "Sotah 21b",
-          "root_display_he": "סוטה כא ע״ב",
-          "musag_id": "bittul"
-        },
-        {
-          "note_id": "bn-miketz-5677-06-s01-mus-2",
-          "kind": "kiyzua_axiom",
-          "anchor_he": "ידוע (מלכות)",
-          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
-          "root_ref": "Zohar 1:181a",
-          "root_display_he": "זוהר ח״א קפא ע״א",
-          "musag_id": "malchut"
-        },
-        {
-          "note_id": "bn-miketz-5677-06-s01-mus-3",
-          "kind": "kiyzua_axiom",
-          "anchor_he": "ידוע (קדושה)",
-          "explanation_he": "פרישות מן המותר המיותר והתייחדות לתכלית עליונה, המכניסה נוכחות אלוקית לתוך הזמן, המקום והמעשה.",
-          "root_ref": "Ramban on Leviticus 19:2",
-          "root_display_he": "רמב״ן ויקרא יט, ב",
-          "musag_id": "kedushah"
-        }
       ]
     }
   ],
@@ -614,13 +585,13 @@
         "audit_id": "aud-cit-cue-miketz-5677-06-s01-204",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7749,
+          "composite_score": 0.7731,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5838,
             "relevance": 0.9,
-            "topic_alignment": 0.7347,
+            "topic_alignment": 0.7061,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -631,9 +602,9 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Vilna Edition",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Tosafot_on_Shabbat_21a.12.1",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Tosafot_on_Shabbat_21a.12.1",
       "quote_spans": [
         [
@@ -662,7 +633,8 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -688,10 +660,10 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://www.sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shabbat_21b.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shabbat_21b.3",
       "quote_spans": [
         [
           0,
@@ -747,19 +719,17 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Pesachim_112a.8",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Pesachim_112a.8",
       "quote_spans": [
         [
           275,
           294
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-9abe5322",
-      "angle_label_he": "יישוב דין כבתה בשבת מתוך ביאור עזות הקדושה ושמירתה מנר"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-miketz-5677-06-s01-01",
@@ -789,12 +759,12 @@
         "audit_id": "aud-cit-mem-miketz-5677-06-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -802,24 +772,20 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://www.sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shabbat_21b.10",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shabbat_21b.10",
       "quote_spans": [
         [
           270,
           309
         ]
       ],
-      "angle_id": "ang-2c929e02",
-      "angle_label_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
       "apparatus_tier": "remez"
     },
     {
@@ -851,12 +817,12 @@
         "audit_id": "aud-cit-miketz-5677-06-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8483,
+          "composite_score": 0.846,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7517,
-            "relevance": 0.8309,
+            "relevance": 0.8109,
             "topic_alignment": 0.8263,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -868,10 +834,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://www.sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shabbat_21b.8",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shabbat_21b.8",
       "source_url": "https://www.sefaria.org/Shabbat_21b.8",
       "quote_spans": [
         [
@@ -879,8 +845,6 @@
           80
         ]
       ],
-      "angle_id": "ang-f0e75571",
-      "angle_label_he": "הארת נר חנוכה מחוץ לבית כבירור חכמת יוון בשריפה ובהארה",
       "apparatus_tier": "makor"
     },
     {
@@ -911,12 +875,12 @@
         "audit_id": "aud-cit-mem-miketz-5677-06-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7461,
+          "composite_score": 0.7459,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.531,
-            "relevance": 0.9,
+            "relevance": 0.8982,
             "topic_alignment": 0.6542,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -928,9 +892,9 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "CC-BY",
-      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_version_title": "The Metsudah siddur, 1981",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Siddur_Sefard,_Chanukah,_Hanerot_Halalu_12",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Siddur_Sefard,_Chanukah,_Hanerot_Halalu_12",
       "quote_spans": [
         [
@@ -938,8 +902,6 @@
           279
         ]
       ],
-      "angle_id": "ang-5a4b8bfa",
-      "angle_label_he": "דיוק קודש הם כמקור בלתי משתנה והתאחדות כל שמונת ימי חנוכה",
       "apparatus_tier": "makor"
     },
     {
@@ -971,13 +933,13 @@
         "audit_id": "aud-cit-miketz-5677-06-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8652,
+          "composite_score": 0.757,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.7275,
-            "relevance": 1.0,
-            "topic_alignment": 0.9674,
+            "lexical_fidelity": 0.6083,
+            "relevance": 0.6519,
+            "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -985,12 +947,12 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "none"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Munkatch, 1901",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Sefer_Mitzvot_Gadol,_Negative_Commandments_65.27",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefer_Mitzvot_Gadol,_Negative_Commandments_65.27",
       "quote_spans": [
         [

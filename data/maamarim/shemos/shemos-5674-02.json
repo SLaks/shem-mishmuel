@@ -183,17 +183,6 @@
           ]
         }
       ],
-      "biur_notes": [
-        {
-          "note_id": "bn-shemos-5674-02-s01-mus-1",
-          "kind": "philosophical_term",
-          "anchor_he": "חומר וצורה",
-          "explanation_he": "החומר הוא הפוטנציאל הגולמי והגופני, ואילו הצורה היא המהות, התכלית והנשמה המעניקה לו משמעות וזהות.",
-          "root_ref": "Gevurot Hashem 1",
-          "root_display_he": "גבורות ה׳ למהר״ל פרק א",
-          "musag_id": "chomer_vetzurah"
-        }
-      ],
       "typos": [
         {
           "char_start": 489,
@@ -237,13 +226,13 @@
         "audit_id": "aud-cit-shemos-5674-02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8811,
+          "composite_score": 0.8794,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7988,
             "relevance": 0.9,
-            "topic_alignment": 0.8905,
+            "topic_alignment": 0.8631,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -255,10 +244,10 @@
         }
       },
       "apparatus_tier": "remez",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_1.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_1.1",
       "angle_id": "ang-aabbe23b",
       "angle_label_he": "ביאור את יעקב כהצטיידות ישראל בשתי המידות יחדיו",
       "cited_via": [
@@ -328,7 +317,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-shemos-5674-02-s01-089",
@@ -377,7 +367,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-shemos-5674-02-02",
@@ -408,12 +399,12 @@
         "audit_id": "aud-cit-shemos-5674-02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6964,
+          "composite_score": 0.694,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4953,
-            "relevance": 0.6127,
+            "relevance": 0.5905,
             "topic_alignment": 0.6263,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -465,12 +456,12 @@
         "audit_id": "aud-cit-mem-shemos-5674-02-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -478,15 +469,13 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Akeidat Yitzchak, Pressburg 1849",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Akeidat_Yitzchak_90.1.5",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Akeidat_Yitzchak_90.1.5",
       "quote_spans": [
         [
@@ -543,7 +532,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -564,8 +554,8 @@
       "sefaria_ref": "Shem MiShmuel, Chanukah 3:2",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.3",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.3",
       "target_excerpt_he": "כשנכנסו יוונים להיכל טמאו כל השמנים שבהיכל, וכשגברו מלכות בית חשמונאי ונצחום בדקו ולא מצאו אלא פך אחד של שמן שהי' מונח בחותמו של כה\"ג, הנה שמן הוא חכמה כבהש\"ס מפני ששמן זית מצוי להם לפיכך חכמה מצוי' בהם, וכתיב",
       "relationship_type": "self_cross_reference",
       "rhetorical_stance": "longitudinal_evolution",
@@ -588,7 +578,7 @@
       "blueprint_step_ids": [
         "p1-m1"
       ],
-      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.3",
       "sugya_dossier_id": "dos-d1a9ea580b",
       "target_maamar_id": "chanukah-5672-02"
@@ -610,7 +600,7 @@
       "sefaria_ref": "Shem MiShmuel, Shemot 4:17-18",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Shemot_4.17-18",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "...רבנן אמרי למה קראו מלך חדש והלא פרעה עצמו הי' אלא שאמרו המצרים לפרעה בא ונזדווג לאומה זו אמר להם שיטים אתם עד עכשיו משלהם אנו אוכלים וכו' כיון שלא שמע להם הורידוהו מכסאו שלשה חדשים עד שאמר להם כל מה שאתם רוצים הריני עמכם והשובו אותו עכ\"ל, א\"כ הרי הם התחילו, ונראה עפ\"י מה שאמרנו כבר בפי' עבדים היינו לפרעה במצרים, היינו שהי' גלות כפול המלך קשה והמדינה קשה, והנה המלך כמו הראש והמדינה כמו הגוף, ובכן מה שמתייחס הגלות והעבדות לפרעה הוא הראש והשכל היינו ששעבדו בהם בעצות והתחכמות עליהם ולעומת זה הי' ישראל אז אובדי עצות, ויש לומר נמי להיפוך שבמדרש כיון שמת יוסף הפרו ברית מילה אמרו נהי' כמצרים, והנה הלכו חשיכים בעצה נבערה ופגמו בהשכל והעצה ע\"כ באו עליהם בעצות והתחכמות, ולא נתמלא צור אלא מחרבנן של ירושלים, ומה שמייחם השעבוד למצרים שהם בערך הגוף הוא השעבוד בפועל הגוף, והנה הם אמרו...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בשם משמואל שמות תרע״ג מבואר שפרעה מסמל שעבוד הראש והעצות ומצרים מסמלת שעבוד הגוף בפועל, וכשפגמו בברית מילה לאחר מיתת יוסף נפלו בעצות נבערות.",
@@ -626,8 +616,8 @@
         "blind_target_thesis_he": "במאמר אחר מפרש המחבר שפרעה כראש שעבד בעצה ונמצא שפגם המילה פגע בשכל ישראל ובעצתם."
       },
       "target_maamar_id": "shemos-5673-04",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot_4.17-18",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot_4.17-18",
       "scope": "maamar",
       "rhetorical_stance": "longitudinal_evolution",
@@ -649,7 +639,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "בבעה\"ט בני ישראל הבאים מצרימה",
       "title_he": "ביאור מילה ושבת כחותם הגוף והנפש כנגד מצרים ופרעה",
-      "synthesis_he": "שם משמואל, שמות תרע\"ג: בשם משמואל שמות תרע״ג מבואר שפרעה מסמל שעבוד הראש והעצות ומצרים מסמלת שעבוד הגוף בפועל, וכשפגמו · שם משמואל, חנוכה תרע\"ב אות ב׳: פיתוח מקביל של היסוד בחנוכה תרע\"ב: היראה כשורש השמן והחכמה לעומת חוצפת יוון ונקודת כהן גדול",
+      "synthesis_he": "שם משמואל, שמות תרע\"ג: בשם משמואל שמות תרע״ג מבואר שפרעה מסמל שעבוד הראש והעצות ומצרים מסמלת שעבוד הגוף בפועל, וכשפגמו בברית מילה לאחר מיתת יוסף נפלו בעצות נבערות. · שם משמואל, חנוכה תרע\"ב אות ב׳: פיתוח מקביל של היסוד בחנוכה תרע\"ב: היראה כשורש השמן והחכמה לעומת חוצפת יוון ונקודת כהן גדול",
       "steps": [
         {
           "stratum": "internal_same_parsha_cross_year",

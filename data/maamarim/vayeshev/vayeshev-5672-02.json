@@ -275,10 +275,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_37.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_37.3",
       "quote_spans": [
         [
           0,
@@ -316,12 +316,12 @@
         "audit_id": "aud-cit-cue-vayeshev-5672-02-s01-099",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8178,
+          "composite_score": 0.817,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.675,
-            "relevance": 0.9,
+            "relevance": 0.8926,
             "topic_alignment": 0.7665,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -333,10 +333,10 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Tikkunei Zohar - Vocalized",
-      "source_version_url": "https://www.toratemetfreeware.com/online/f_01153_all.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Tikkunei_Zohar_49.8",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Tikkunei_Zohar_49.8",
       "quote_spans": [
         [
           91,
@@ -372,12 +372,12 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s09-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9159,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.8915,
+          "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8875,
-            "relevance": 0.8851,
+            "relevance": 0.8283,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -390,9 +390,9 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Exodus_1.5.1",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_1.5.1",
       "quote_spans": [
         [
@@ -471,10 +471,10 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_37.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_37.2",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5672-01-s09-03",
@@ -490,8 +490,6 @@
           112
         ]
       ],
-      "angle_id": "ang-005b9f38",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
       "apparatus_tier": "makor"
     },
     {
@@ -521,21 +519,23 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s09-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7787,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.6739,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.617,
-            "relevance": 0.7293,
-            "topic_alignment": 0.8585,
-            "surrounding_context": 0.9,
+            "lexical_fidelity": 0.6042,
+            "relevance": 0.6913,
+            "topic_alignment": 0.7113,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_text_available": true,
@@ -543,7 +543,7 @@
       "source_url": "https://www.sefaria.org/Zohar,_Toldot",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Toldot",
-      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Toldot",
       "quote_spans": [
         [
@@ -571,8 +571,8 @@
       "sefaria_ref": "Bereshit Rabbah 84:8",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.8",
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "target_excerpt_he": "וְיִשְׂרָאֵל אָהַב אֶת יוֹסֵף (בראשית לז, ג), רַבִּי יְהוּדָה וְרַבִּי נְחֶמְיָה, רַבִּי יְהוּדָה אוֹמֵר שֶׁהָיָה זִיו אִיקוֹנִין שֶׁלּוֹ דּוֹמֶה לוֹ. רַבִּי נְחֶמְיָה אָמַר שֶׁכָּל הֲלָכוֹת שֶׁמָּסְרוּ שֵׁם וְעֵבֶר לְיַעֲקֹב מְסָרָן לוֹ. (בראשית לז, ג): וְעָשָׂה לוֹ כְּתֹנֶת פַּסִּים, רֵישׁ לָקִישׁ בְּשֵׁם רַבִּי אֶלְעָזָר בֶּן עֲזַרְיָה אָמַר, צָרִיךְ אָדָם שֶׁלֹא לְשַׁנּוֹת בֵּן מִבָּנָיו, שֶׁעַל יְדֵי כְּתֹנֶת פַּסִּים שֶׁעָשָׂה אָבִינוּ יַעֲקֹב לְיוֹסֵף, (בראשית לז, ד): וַיִּשְׂנְאוּ אֹתוֹ וגו'. פַּסִּים, שֶׁהָיְתָה מַגַּעַת עַד פַּס יָדוֹ. דָּבָר אַחֵר, פַּסִים, שֶׁהָיְתָה דַקָּה וְקַלָּה בְּיוֹתֵר וְנִטְמֶנֶת בְּפַס יַד. פַּסִּים, שֶׁהֵפִיסוּ עָלֶיהָ אֵיזֶה מֵהֶם יוֹלִיכָהּ לְאָבִיו, וְעָלַת לִיהוּדָה.......",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "וְיִשְׂרָאֵל אָהַב אֶת יוֹסֵף (בראשית לז, ג), רַבִּי יְהוּדָה וְרַבִּי נְחֶמְיָה, רַבִּי יְהוּדָה אוֹמֵר שֶׁהָיָה זִיו אִיקוֹנִין שֶׁלּוֹ דּוֹמֶה לוֹ. רַבִּי נְחֶמְיָה אָמַר שֶׁכָּל הֲלָכוֹת שֶׁמָּסְרוּ שֵׁם וְעֵבֶר לְיַעֲקֹב מְסָרָן לוֹ. (בראשית לז, ג): וְעָשָׂה לוֹ כְּתֹנֶת פַּסִּים, רֵישׁ לָקִישׁ בְּשֵׁם רַבִּי אֶלְעָזָר בֶּן עֲזַרְיָה אָמַר, צָרִיךְ אָדָם שֶׁלֹא לְשַׁנּוֹת בֵּן מִבָּנָיו, שֶׁעַל יְדֵי כְּתֹנֶת פַּסִּים שֶׁעָשָׂה אָבִינוּ יַעֲקֹב לְיוֹסֵף, (בראשית לז, ד): וַיִּשְׂנְאוּ אֹתוֹ וגו'. פַּסִּים, שֶׁהָיְתָה מַגַּעַת עַד פַּס יָדוֹ. דָּבָר אַחֵר, פַּסִים, שֶׁהָיְתָה דַקָּה וְקַלָּה בְּיוֹתֵר וְנִטְמֶנֶת בְּפַס יַד. פַּסִּים, שֶׁהֵפִיסוּ עָלֶיהָ אֵיזֶה מֵהֶם יוֹלִיכָהּ לְאָבִיו, וְעָלַת לִיהוּדָה..........",
       "relationship_type": "lineage_root",
       "footnote_he": "ביסוד המאמר מובא שיוסף נאהב מכל בניו מפני שדמה לבחינת ישראל וכל מין נמשך אחר מינו. שורש רעיון זה מצוי בבראשית רבה המבאר את אהבת ישראל ליוסף בשני טעמים: שזיו איקונין שלו היה דומה לו ושמסר לו את כל ההלכות שקיבל מבית מדרשם של שם ועבר.",
       "verification": {
@@ -586,9 +586,9 @@
         },
         "blind_target_thesis_he": "בראשית רבה מפרש אהבת ישראל ליוסף מפני שזיו איקונין שלו דומה לו או שמסר לו הלכות שם ועבר ודן בגנות שינוי בן על ידי כתונת פסים"
       },
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_84.8",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.8",
       "one_line_note_he": "ראו בבראשית רבה על אהבת ישראל ליוסף מפני שזיו איקונין שלו דומה לו ושהעביר לו כל מה שלמד משם ועבר.",
       "scope": "segment",
       "rhetorical_stance": "yesod_lineage",
@@ -613,7 +613,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "וישראל אהב את יוסף מכל",
       "title_he": "שם ישראל כולל כל הפכים ולכן אהב את יוסף הדומה לו",
-      "synthesis_he": "רש\"י על שמות א׳:ה׳:א׳: שם ישראל כולל כל הפכים ולכן אהב את יוסף הדומה לו · בראשית רבה פ״ד:ח׳: ראו בבראשית רבה על אהבת ישראל ליוסף מפני שזיו איקונין שלו דומה לו ושהעביר לו כל מה שלמד משם · מזרחי: המפרש מבאר שיוסף לא נשתנה ממידותיו אף במלכות ושמו הפרטי מורה על חיבור תכונותיו",
+      "synthesis_he": "רש\"י על שמות א׳:ה׳:א׳: שם ישראל כולל כל הפכים ולכן אהב את יוסף הדומה לו · בראשית רבה פ״ד:ח׳: ראו בבראשית רבה על אהבת ישראל ליוסף מפני שזיו איקונין שלו דומה לו ושהעביר לו כל מה שלמד משם ועבר. · מזרחי: המפרש מבאר שיוסף לא נשתנה ממידותיו אף במלכות ושמו הפרטי מורה על חיבור תכונותיו",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",
@@ -642,7 +642,8 @@
           "note_he": "המפרש מבאר שיוסף לא נשתנה ממידותיו אף במלכות ושמו הפרטי מורה על חיבור תכונותיו"
         }
       ],
-      "sugya_dossier_id": "dos-6624613995"
+      "sugya_dossier_id": "dos-6624613995",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת וישב תרע\"ח אות א׳"
     }
   ]
 }

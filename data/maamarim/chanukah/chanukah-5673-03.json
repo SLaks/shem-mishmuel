@@ -579,12 +579,12 @@
         "audit_id": "aud-cit-chanukah-5673-03-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7459,
+          "composite_score": 0.7491,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5775,
-            "relevance": 0.6901,
+            "relevance": 0.7184,
             "topic_alignment": 0.6905,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -597,18 +597,16 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://www.sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shabbat_23b.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shabbat_23b.3",
       "quote_spans": [
         [
           79,
           103
         ]
       ],
-      "angle_id": "ang-91535965",
-      "angle_label_he": "המשכת בנים תלמידי חכמים מהרגל הנר המחבר את השכל והמעשה",
       "apparatus_tier": "makor"
     },
     {
@@ -628,7 +626,8 @@
       "canonical_excerpt_he": "וְהָיָה֙ בָּעֵ֣ת הַהִ֔יא אֲחַפֵּ֥שׂ אֶת־יְרוּשָׁלַ֖͏ִם בַּנֵּר֑וֹת וּפָקַדְתִּ֣י עַל־הָאֲנָשִׁ֗ים הַקֹּֽפְאִים֙ עַל־שִׁמְרֵיהֶ֔ם הָאֹֽמְרִים֙ בִּלְבָבָ֔ם לֹא־יֵיטִ֥יב יְהֹוָ֖ה וְלֹ֥א יָרֵֽעַ׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -637,12 +636,12 @@
         "audit_id": "aud-cit-chanukah-5673-03-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7484,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.8737,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.765,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.8367,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -650,25 +649,21 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Zephaniah_1.12",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Zephaniah_1.12",
       "quote_spans": [
         [
           25,
           66
         ]
       ],
-      "angle_id": "ang-2146b441",
-      "angle_label_he": "יישוב הפסיקתא הקוראת לחיפוש ירושלים בנרות לעתיד בשם חנוכה",
       "apparatus_tier": "makor"
     },
     {
@@ -689,7 +684,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "קיצור מהזיכרון ההופך את המה משוטטים לתיבת המשוטטים וקיצור שם ה"
+        "girsa_variant_note_he": "קיצור מהזיכרון ההופך את המה משוטטים לתיבת המשוטטים וקיצור שם ה",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -716,19 +712,17 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Zechariah_4.10",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Zechariah_4.10",
       "quote_spans": [
         [
           100,
           171
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-7ebfca9a",
-      "angle_label_he": "ניגוד תפקיד נר חנוכה לבדיקת הלב מול מתיקות השבת והקדימות"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5673-03-s02-04",
@@ -774,10 +768,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Ecclesiastes_11.7",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ecclesiastes_11.7",
       "apparatus_tier": "makor"
     },
     {
@@ -807,13 +801,13 @@
         "audit_id": "aud-cit-chanukah-5673-03-s02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5581,
+          "composite_score": 0.5691,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3683,
-            "relevance": 0.5264,
-            "topic_alignment": 0.2341,
+            "relevance": 0.5919,
+            "topic_alignment": 0.2431,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -857,7 +851,7 @@
       "category": "liturgy",
       "citation_mode": "implicit_allusion",
       "usage_role": "proof_text",
-      "display_ref_he": "סידור ספרד י״ד",
+      "display_ref_he": "סידור ספרד, סעודת ליל שבת, אתקינו סעודתא י״ד",
       "sefaria_ref": "Siddur Sefard, Shabbat Evening Meal, Atkinu Seudata 14",
       "sefaria_url": "https://www.sefaria.org/Siddur_Sefard%2C_Shabbat_Evening_Meal%2C_Atkinu_Seudata_14",
       "canonical_excerpt_he": "צְוָחִין אַף עַקְתִין. בְּטֵלִין וּשְׁבִיתִין. בְּרַם אַנְפִּין חַדְתִּין. וְרוּחִין עִם נַפְשִׁין:",
@@ -893,12 +887,10 @@
           "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "CC-BY",
-      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_version_title": "The Metsudah siddur, 1981",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Siddur_Sefard,_Shabbat_Evening_Meal,_Atkinu_Seudata_14",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Siddur_Sefard,_Shabbat_Evening_Meal,_Atkinu_Seudata_14",
-      "angle_id": "ang-b8d43fe9",
-      "angle_label_he": "זכור ושמור וביאור זמירות השבת כפתיחת המוח והלב",
       "apparatus_tier": "remez"
     },
     {
@@ -919,7 +911,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט מדויק של לשון הגמרא בהשמטת ויו החיבור בראש התיבה"
+        "girsa_variant_note_he": "ציטוט מדויק של לשון הגמרא בהשמטת ויו החיבור בראש התיבה",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -946,18 +939,16 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://www.sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shabbat_21b.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shabbat_21b.3",
       "quote_spans": [
         [
           0,
           26
         ]
       ],
-      "angle_id": "ang-299d26f8",
-      "angle_label_he": "דין כבתה אין זקוק לה כגילוי חביבות המעשה הגשמי נגד יוון",
       "apparatus_tier": "makor"
     },
     {
@@ -1005,10 +996,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Eruvin_40b.18",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Eruvin_40b.18",
       "quote_spans": [
         [
           73,
@@ -1036,7 +1027,7 @@
       "sefaria_ref": "Kedushat Levi, Kedushot for Chanukah, Kedusha Chamishit 20",
       "sefaria_url": "https://www.sefaria.org/Kedushat_Levi,_Kedushot_for_Chanukah,_Kedusha_Chamishit_20",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "...שבת, שמורה על ההשגה יש מאין הוא השגה מעולה שבכולם. וההשגה של חנוכה, שהוא בנסים נסתרים שהוא בהוי\"ה ואדנ\"י הוא השגה אחרונה. לכן אמרו חכמינו ז\"ל (שבת כג:) נר חנוכה ונר של שבת נר של שבת קודם, שנר של שבת הוא ההשגה מעולה מנר חנוכה והתחברות בזאת המחשבה שברא יש מאין שנר נקרא מי שמביט במחשבה ומסתכל בה ומחובר בה הוא המעולה. לכן בחנוכה בערב שבת מדליקין נר חנוכה, ואחר כך נר של שבת, כדי להסתכל ולהביט בעין השכל בהשגה אחרונה שהוא נר חנוכה שהוא בנסים נסתרים , ואחר כך יבא אל ההשגה המעולה ויביט בה בעין השכל שבראם האל יש מאין שזאת ההבטה וההשגה בעין...",
       "relationship_type": "complementary_angle",
       "footnote_he": "הקדושת לוי והשם משמואל מתמודדים שניהם עם הפער שבין מעלת נר שבת העליונה לבין הקדמת הדלקת נר חנוכה בערב שבת. הקדושת לוי מבאר שהאדם עולה ממדרגת הנסים הנסתרים שבנר חנוכה אל השגת בריאת יש מאין שבנר שבת, ואילו השם משמואל מציב את נר חנוכה כשלב של ביקורת הנפש וחיפוש מומיה המכשיר את הכניסה אל שלום הבית, המתיקות והתאחדות הגוף והנשמה שבקדושת שבת.",
@@ -1051,8 +1042,8 @@
         },
         "blind_target_thesis_he": "הבחנה בין נר חנוכה המייצג השגה אחרונה בנסים נסתרים לבין נר שבת המייצג השגה מעולה של יש מאין ולכן מקדימים חנוכה בערב שבת"
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Kedushat Levi - Munkatch 1939",
+      "source_license_url": "https://www.sefaria.org/Kedushat_Levi,_Kedushot_for_Chanukah,_Kedusha_Chamishit_20",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Kedushat_Levi,_Kedushot_for_Chanukah,_Kedusha_Chamishit_20",
       "guiding_question_he": "כיצד מסבירים הקדושת לוי והשם משמואל את טעם ההקדמה להדליק נר חנוכה לפני נר שבת אף שנר שבת מעולה ממנו?",
       "scope": "segment",
@@ -1080,7 +1071,7 @@
       "sefaria_ref": "Shem MiShmuel, Chanukah 68",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_68",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "ליל ו' עש\"ק ענין מה שמקדימין נ\"ח לנר של שבת, י\"ל עפ\"מ שהגיד כ\"ק אבי אדמו\"ר זצללה\"ה ענין דאמרו ז\"ל נר של שבת משום שלום ביתו, היינו דבששת ימי המעשה הגוף מושך לחומריות והנשמה מושכת לרוחניות ואין שלום ביניהם, אך בשבת אף ע\"ה אימת שבת עליו ושקטה המלחמה שבתוך אדם עצמו, וזהו שלום ביתו היינו לבו של אדם עכ\"ד, ולפי זה יש לפרש הא דכתיב אין שלום בעצמי מפני חטאתי, היינו בין עצמות עצמן שמחמת החטאים נשתאב בהם כחות חיצונים ומחמת מצות נמשך בהם כחות קדושות, והם מתקוטטים זה בזה ואין שלום ביניהם, והשומר שבת כהלכתו מוחלין לו על כל עוונותיו, ואפי' מי שאיננו נקרא שומר שבת כהלכתו ממש, מ\"מ כל ישראל בכלל שומרי שבת נינהו, ועכ\"פ החטאים נחלשים ושוב השבת מביא את השלום בעצמיו:...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמר חנוכה תרפ\"א מביא השם משמואל את אותו פירוש של האבני נזר על שלום ביתו כהשקטת המריבה שבין הגוף לנשמה, ומפרש שם על יסוד זה את דחיית הכחות החיצונים על ידי קדושת שבת. במאמרנו מתחדדת ההבחנה מול תפקיד נר חנוכה: בעוד נר חנוכה מאיר לתקן ולבקר מומי הלב קודם שבת, נר שבת משרה שלום מרומם והסברת פנים עד שפוסק העיסוק בחסרונות.",
@@ -1096,8 +1087,8 @@
         "blind_target_thesis_he": "הקדמת נר חנוכה לנר שבת מתבארת משלום ביתו היינו השקטת המלחמה הפנימית בין כוחות הגוף והנשמה וסליחת עוונות בשבת."
       },
       "target_maamar_id": "chanukah-5681-06",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_68",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_68",
       "guiding_question_he": "מה בין תיאור השלום שבנר שבת במאמר חנוכה תרפ\"א כדחיית החיצונים והמלחמה הפנימית לבין ביאורו כאן כלעומת ביקורת המומים שבנר חנוכה?",
       "scope": "maamar",
@@ -1188,7 +1179,7 @@
       "blueprint_step_id": "p2-m1",
       "dibur_hamatchil_he": "ענין נר של שבת הוא",
       "title_he": "ניגוד תפקיד נר חנוכה לבדיקת הלב מול מתיקות השבת והקדימות ביניהם",
-      "synthesis_he": "רש\"י על חולין נ׳ ע״ב:ב׳:א׳: ניגוד תפקיד נר חנוכה לבדיקת הלב מול מתיקות השבת והקדימות · מזרחי: המפרש מביא את לשון המכילתא השואלת האם אפשר להשלים כל מלאכה בששה ימים ומציינת שביתה ממחשבה · משנה ברורה תרע״ט:א׳: ראו משנה ברורה טעם הקדמת נר חנוכה מצד איסור מלאכה בקבלת שבת · קדושת לוי, קדושות לחנוכה, קדושה חמישית כ׳: הקדושת לוי והשם משמואל מתמודדים שניהם עם הפער שבין מעלת נר שבת העליונה לבין הקדמת הדלקת נר",
+      "synthesis_he": "רש\"י על חולין נ׳ ע״ב:ב׳:א׳: ניגוד תפקיד נר חנוכה לבדיקת הלב מול מתיקות השבת והקדימות · מזרחי: המפרש מביא את לשון המכילתא השואלת האם אפשר להשלים כל מלאכה בששה ימים ומציינת שביתה ממחשבה · משנה ברורה תרע״ט:א׳: ראו משנה ברורה טעם הקדמת נר חנוכה מצד איסור מלאכה בקבלת שבת · קדושת לוי, קדושות לחנוכה, קדושה חמישית כ׳: הקדושת לוי והשם משמואל מתמודדים שניהם עם הפער שבין מעלת נר שבת העליונה לבין הקדמת הדלקת נר חנוכה בערב שבת. הקדושת לוי מבאר שהאדם עולה ממדרגת",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",

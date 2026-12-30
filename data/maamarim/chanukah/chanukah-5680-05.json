@@ -373,7 +373,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "חילוף נוסח בין ועשאן ובהלל והודאה לעומת ועשאום ובהודאה"
+        "girsa_variant_note_he": "חילוף נוסח בין ועשאן ובהלל והודאה לעומת ועשאום ובהודאה",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -403,12 +404,12 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://www.sefaria.org",
-      "angle_id": "ang-a25ea80c",
-      "angle_label_he": "ביאור שלוש תקנות חנוכה נרות הלל והודאה והארת אור יום ראשון",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shabbat_21b.11",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shabbat_21b.11",
+      "angle_id": "ang-61ec990a",
+      "angle_label_he": "ביאור קביעות אורות חנוכה לכל השנה משום היתר המלאכה שבהם",
       "apparatus_tier": "makor"
     },
     {
@@ -438,13 +439,13 @@
         "audit_id": "aud-cit-chanukah-5680-03-s09-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6629,
+          "composite_score": 0.6613,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.401,
-            "relevance": 0.8001,
-            "topic_alignment": 0.4354,
+            "relevance": 0.7836,
+            "topic_alignment": 0.4388,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -456,10 +457,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Pesachim_106a",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Pesachim_106a",
       "quote_spans": [
         [
           156,
@@ -470,9 +471,7 @@
           425
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-8f3bded5",
-      "angle_label_he": "ביאור קביעות אורות חנוכה לכל השנה משום היתר המלאכה שבהם"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-chanukah-5680-05-s01-01",
@@ -502,12 +501,12 @@
         "audit_id": "aud-cit-mem-chanukah-5680-05-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7571,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9033,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -515,10 +514,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -560,12 +557,12 @@
         "audit_id": "aud-cit-chanukah-5680-03-s09-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7577,
+          "composite_score": 0.761,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.6761,
+            "relevance": 0.7064,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -580,7 +577,7 @@
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Beshalach_28.51",
-      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Beshalach_28.51",
       "quote_spans": [
         [
@@ -667,12 +664,12 @@
         "audit_id": "aud-cit-chanukah-5680-03-s10-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.687,
+          "composite_score": 0.6933,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7208,
-            "relevance": 0.655,
+            "relevance": 0.7114,
             "topic_alignment": 0.8022,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -687,10 +684,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Megillah_5b.9",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Megillah_5b.9",
       "quote_spans": [
         [
           106,
@@ -726,13 +723,13 @@
         "audit_id": "aud-cit-chanukah-5680-03-s10-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8207,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9283,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.695,
-            "relevance": 0.8369,
-            "topic_alignment": 0.7821,
+            "lexical_fidelity": 0.8833,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -744,10 +741,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Esther_9.28",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Esther_9.28",
       "quote_spans": [
         [
           138,
@@ -779,7 +776,7 @@
       "sefaria_ref": "Shem MiShmuel, Miketz 7:20",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Miketz_7.20",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "ועשאום ימים טובים בהלל והודאה, ויש להבין כי יו\"ט הוא רק באיסור מלאכה כבש\"ס מגילה מלאכה לא קבילו עלייהו דמעיקרא כתיב יו\"ט ולבסוף משתה ושמחה כתיב יו\"ט לא כתיב עיי\"ש, הרי דיו\"ט הוא רק באיסור מלאכה, ולמה נקראו ימי חנוכה ימים טובים מפני שנוהג בהם הלל והודאה בלי איסור מלאכה, ונראה דהנה בזוה\"ק דביו\"ט מאיר מאור שנברא ביום הראשון הגנוז לצדיקים לעת\"ל, והא דנגנז משום הרשעים שאינן כדאי להשתמש בו, וכבר פרשנו משום שהי' נוטלין אותו לחיצוניות, וע\"כ אינו מאיר אלא ביום שנאסר בו מלאכה, שלעומת השמירה ממלאכה האור ההוא נמי משומר ממגע נכרי, אך בחנוכה שמצוה להניחו ברה\"ר להאיר את גבול החיצונים שהוא רה\"ר, וכבר פרשנו שבזה מגרשין את החיצונים אף מגבול רשותם וכענין שבת דכלהו ערקין לנוקבא דתהומא רבא מפחד שלא תאכלם אש הגדולה של קדושת שבת, וכן הוא בחנוכה, וע\"כ בחנוכה אין חשש מגע נכרי ואין לחוש שלא...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בפרשת מקץ תרע\"ו שואל השם משמואל מדוע נקראו ימי חנוכה ימים טובים אף שמותר בהם לעשות מלאכה, ומבאר שהאור הגנוז של יום טוב זקוק לאיסור מלאכה כדי להישמר ממגע חיצוני. במאמר זה הוא מוסיף את הצד ההפוך של מעלת היתר המלאכה בחנוכה ובפורים: דווקא משום שלא אסרו בהם מלאכה יורד האור לתוך חיי המעשה שבעולם התחתון וזוכה לקביעות עולמית שאינה מסתלקת.",
@@ -794,8 +791,8 @@
         },
         "blind_target_thesis_he": "קושיה מדוע נקראו ימי חנוכה ימים טובים בלא איסור מלאכה שהרי ממגילה מוכח שיום טוב תלוי במלאכה ותירוץ מהזוהר על שמירת האור הגנוז"
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_7.20",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz_7.20",
       "guiding_question_he": "כיצד שתי הבחינות של היתר מלאכה בחנוכה ובפורים — הצורך לשמור את האור בפרשת מקץ והורדתו לחיי המעשה כאן — משלימות זו את זו?",
       "target_maamar_id": "miketz-5676-05",
@@ -920,7 +917,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "קבעום ועשאן ימים טובים בהלל",
       "title_he": "ביאור קביעות אורות חנוכה לכל השנה משום היתר המלאכה שבהם",
-      "synthesis_he": "בן יהוידע על שבת כ״א ע״ב:ד׳: הבן יהוידע במסכת שבת דף כ״א ע״ב מפרש שתיבת קבעום מצביעה על התגלות חוזרת של ההארה העליונה בשנה · תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א: משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת. · שם משמואל, מקץ תרע\"ו: בפרשת מקץ תרע\"ו שואל השם משמואל מדוע נקראו ימי חנוכה ימים טובים אף שמותר בהם לעשות מלאכה, ומבאר",
+      "synthesis_he": "בן יהוידע על שבת כ״א ע״ב:ד׳: הבן יהוידע במסכת שבת דף כ״א ע״ב מפרש שתיבת קבעום מצביעה על התגלות חוזרת של ההארה העליונה בשנה השנייה, שעל פיה ראו החכמים שנקבע הזמן לדורות · תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א: משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת. · שם משמואל, מקץ תרע\"ו: בפרשת מקץ תרע\"ו שואל השם משמואל מדוע נקראו ימי חנוכה ימים טובים אף שמותר בהם לעשות מלאכה, ומבאר שהאור הגנוז של יום טוב זקוק לאיסור מלאכה כדי",
       "steps": [
         {
           "stratum": "rishonim_supercommentaries",

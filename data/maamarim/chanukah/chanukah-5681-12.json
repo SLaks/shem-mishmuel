@@ -481,13 +481,13 @@
         "audit_id": "aud-cit-chanukah-5681-10-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5927,
+          "composite_score": 0.6259,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.3369,
-            "relevance": 0.4137,
-            "topic_alignment": 0.4588,
+            "lexical_fidelity": 0.395,
+            "relevance": 0.4734,
+            "topic_alignment": 0.4663,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -499,9 +499,9 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Yetzirah, Warsaw 1884",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Sefer_Yetzirah_5.2",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefer_Yetzirah_5.2",
       "extra_anchors": [
         {
@@ -579,7 +579,7 @@
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Vayeshev_12.2",
-      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Vayeshev_12.2",
       "quote_spans": [
         [
@@ -591,8 +591,8 @@
           309
         ]
       ],
-      "angle_id": "ang-23005a55",
-      "angle_label_he": "משנת ספר יצירה על אות עין ומדרגת חודש טבת בדיני עשו",
+      "angle_id": "ang-66afd279",
+      "angle_label_he": "המלכת אות עין ברוגז ושלטון טובת עין בבניין חודש טבת",
       "apparatus_tier": "makor"
     },
     {
@@ -613,7 +613,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "הבדל של ראשי תיבות בלבד בין יצר טוב ויצר הרע לתיבות יצהט ויצהר"
+        "girsa_variant_note_he": "הבדל של ראשי תיבות בלבד בין יצר טוב ויצר הרע לתיבות יצהט ויצהר",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -642,12 +643,12 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
-      "angle_id": "ang-c9d7724a",
-      "angle_label_he": "המלכת אות עין ברוגז ושלטון טובת עין בבניין חודש טבת",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Berakhot_5a.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Berakhot_5a.2",
+      "angle_id": "ang-710b7ef3",
+      "angle_label_he": "פירוש משנת ספר יצירה בעין ורוגז בגדי טבת וכבד בנפש",
       "quote_spans": [
         [
           68,
@@ -701,10 +702,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_35.10",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_35.10",
       "cited_via": [
         {
           "citation_id": "cit-cue-chanukah-5681-12-s01-082",
@@ -720,8 +721,6 @@
           127
         ]
       ],
-      "angle_id": "ang-0eae16c5",
-      "angle_label_he": "עבודת חנוכה להילחם ביצר הרע ולפשפש בעוון קל בכל יום",
       "apparatus_tier": "makor"
     },
     {
@@ -753,13 +752,13 @@
         "audit_id": "aud-cit-cue-chanukah-5681-12-s01-082",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8403,
+          "composite_score": 0.8397,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7191,
             "relevance": 0.9,
-            "topic_alignment": 0.8092,
+            "topic_alignment": 0.8009,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -779,9 +778,9 @@
           "source_provider": "sefaria"
         }
       ],
-      "source_license": "CC-BY",
-      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "source_version_title": "Pesikta de Rav Kahana according to an Oxford manuscript, Dov Mandelbaum ed., N.Y. 1987",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Pesikta_DeRav_Kahana_11.1",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Pesikta_DeRav_Kahana_11.1",
       "quote_spans": [
         [
@@ -819,13 +818,13 @@
         "audit_id": "aud-cit-vag-chanukah-5681-10-05-044",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5448,
+          "composite_score": 0.5067,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.5631,
-            "relevance": 0.9,
-            "topic_alignment": 0.8005,
+            "lexical_fidelity": 0.4286,
+            "relevance": 0.7811,
+            "topic_alignment": 0.6163,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,
@@ -840,9 +839,9 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pri Tzaddik, Lublin, 1901",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_16.1",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_16.1",
       "quote_spans": [
         [
@@ -885,9 +884,9 @@
         "blind_target_thesis_he": "מבאר את אותו מאמר בספר יצירה ומקשה כיצד שייך רוגז וכבד (דרגא דעשיו) בשורש הקדושה, ומתרץ שיש שני מיני רוגז: כעס דעשיו מול רוגז דקדושה שהוא 'פחד יצחק' ויראת החטא."
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pri Tzaddik, Lublin, 1901",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_17.1",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_17.1",
       "tier": "iyun",
       "scope": "segment",
@@ -915,7 +914,7 @@
       "sefaria_ref": "Shem MiShmuel, Chanukah 7:4-9",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_7.4-9",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "בספר יצירה פ\"ה מ\"י המליך אות ע' ברוגז וקשר לו כתר וצרפן זה בזה וצר בהם גדי בעולם וטבת בשנה וכבד בנפש זו\"נ, ונראה דהנה לפי האר\"י ז\"ל חודש טבת הוא עין ימין דז\"א, ויש להקדים מאמר הזוה\"ק אית רוגזא ואית רוגזא אית רוגזא דמתברכא מעילא ותתא ואית רוגזא דאתלטיא מעילא ותתא עכ\"ל, רוגזא דאתלטיא מבואר דהוא כחו של עשו, והנה לפי סדר האר\"י ז\"ל שסידור החדשים על סדר הדגלים חודש טבת הוא מיוחס לשבט דן, והוא מלשון דין ובש\"ס פסחים (ד.) האי דאמר דוני דיני אמר שמע מינה מדן קאתי דכתיב דן ידין עמו וגו', אך בש\"ס מגילה (ט\"ו:) ולרוח משפט זה הדן את יצרו פירש\"י כופהו לשוב בתשובה, ונראה דמי שהוא דן את יצרו בזה מסלק מעליו כל הדינים ובמקום שיש דין אין דין דבמקום שיש דין למטה אין דין למעלה, ומהפך מרוגזא דאיתלטיא לרוגזא דמתברכא, ולדעתי זהו ענין חודש טבת דהוא מירחין דעשו ושורה בו דינים ורוגזא, ובמה שאדם דן...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בשינוי קל של מוקד הפיתוח דנים שני המאמרים באותו מאמר בספר יצירה על אות עין ברוגז וחודש טבת ובזוהר הקדוש על רוגז המבורך מול רוגז המקולל. בחנוכה תרע\"ב מחבר השם משמואל את טבת כשבט דן המורה על מי שדן את יצרו ועל עין ימין של זעיר אנפין, וכאן מדגיש שמדד טהרתו של הרוגז על יצר הרע הוא שמירת טובת העין.",
@@ -931,8 +930,8 @@
         "blind_target_thesis_he": "ביאור אותו מאמר בספר יצירה ובזוהר על רוגז מבורך ומקולל וזיהוי חודש טבת כעין ימין דזעיר אנפין וכשבט דן המתייחס לדין הדן את יצרו"
       },
       "target_maamar_id": "chanukah-5672-07",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_7.4-9",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_7.4-9",
       "guiding_question_he": "כיצד מרחיב מאמר חנוכה תרע\"ב את קישור חודש טבת ועין ימין לדן את יצרו בהבחנה שבין רוגז מבורך לרוגז מקולל?",
       "scope": "maamar",
@@ -961,7 +960,7 @@
       "sefaria_ref": "Peri Tzadik, Chanukah 19:1",
       "sefaria_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_19.1",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "בס' יצירה המליך אות ע' ברוגז כו' וטבת בשנה כ\"ה לגירסת האריז\"ל. ולגירסת הגאונים (בר\"פ ה) בחשבון י\"ב כחות דחשב שחוק עשירי נמצא לטבת אות ע' בשחוק ובודאי דברי שניהם אמת שבכל מחלוקת אלו ואלו דברי אלהים חיים וכבר אמרנו שיש נפשות שאצלם החודש מיוחד לעסק זה ויש נפשות שלהם החודש מיוחד לעסק אחר (ונת' ר\"ח כסלו מא' ז) והנה ענין רוגז לא מיירי מכעס דכאן אמר שהשי\"ת ברא החודש בכח זה ובודאי הוא בקדושה הרוגז להרגיז יצ\"ט על יצה\"ר והוא רוגזא דרבנן דטב איהו. ור\"ח טבת שחל בחנוכה ובר\"ח שורש הקדושה מכל החודש וכמו שאמרנו דלטעם זה נקרא ראש חודש ראש של החודש. בודאי עסק חודש זה יש לו שייכות לקדושת חנוכה שהוא לתקן העבר ולהתגבר על היצה\"ר להבא ושניהם ע\"י אור התורה שהוא לכל בשרו מרפא ולהבא אמר (זח\"א רב א) לית לך מלה לתברא יצה\"ר אלא אורייתא. והיינו תושבע\"פ שמופיע בלב ישראל ע\"י נרות חנוכה....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "גם הפרי צדיק עוסק בספר יצירה הממליך את אות עין ברוגז בחודש טבת ומפרש שאין הכוונה לכעס הפסול אלא לכח הקדושה להרגיז יצר טוב על יצר הרע, שהוא רוגזא דרבנן דטב איהו. לעומת הזוהר והתיקון בטובת עין אצל השם משמואל, הפרי צדיק מצרף אף את גירסת הגאונים באות שחוק ומבאר כי לכל נפש דרך המיוחדת לה בהכנעת היצר.",
@@ -976,8 +975,8 @@
         },
         "blind_target_thesis_he": "פרי צדיק דן בגרסאות ספר יצירה בטבת עין ברוגז או בשחוק ומסביר שהרוגז האמור שם הוא בקדושה להרגיז יצר טוב על יצר הרע והוא רוגזא דרבנן"
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pri Tzaddik, Lublin, 1901",
+      "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_19.1",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_19.1",
       "guiding_question_he": "כיצד מפרש הפרי צדיק את כח הרוגז של חודש טבת כרוגזא דרבנן דטב איהו ומדוע מתאימה אף גירסת השחוק שביצירה?",
       "scope": "segment",
@@ -1040,7 +1039,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "בספר יצירה המליך אות עין",
       "title_he": "המלכת אות עין ברוגז ושלטון טובת עין בבניין חודש טבת",
-      "synthesis_he": "חידושי אגדות על ברכות ה׳ ע״א:ב׳: ראו בחידושי אגדות למהרל ברכות ה המבאר כיצד מידת הרוגז המביאה לחטא מתהפכת לטובה במלחמה ביצר. · פרי צדיק, חנוכה י״ז:א׳: ה'פרי צדיק' עומד אף הוא על מאמר ספר יצירה \"המליך אות עי\"ן ברוגז... גדי בעולם וטבת בשנה\", ומבחין · פרי צדיק, חנוכה י״ט:א׳: גם הפרי צדיק עוסק בספר יצירה הממליך את אות עין ברוגז בחודש טבת ומפרש שאין הכוונה לכעס הפסול אלא · שם משמואל, חנוכה תרע\"ב: בשינוי קל של מוקד הפיתוח דנים שני המאמרים באותו מאמר בספר יצירה על אות עין ברוגז וחודש טבת",
+      "synthesis_he": "חידושי אגדות על ברכות ה׳ ע״א:ב׳: ראו בחידושי אגדות למהרל ברכות ה המבאר כיצד מידת הרוגז המביאה לחטא מתהפכת לטובה במלחמה ביצר. · פרי צדיק, חנוכה י״ז:א׳: ה'פרי צדיק' עומד אף הוא על מאמר ספר יצירה \"המליך אות עי\"ן ברוגז... גדי בעולם וטבת בשנה\", ומבחין בין רוגז של כעס השייך למדרגת עשיו לבין רוגז · פרי צדיק, חנוכה י״ט:א׳: גם הפרי צדיק עוסק בספר יצירה הממליך את אות עין ברוגז בחודש טבת ומפרש שאין הכוונה לכעס הפסול אלא לכח הקדושה להרגיז יצר טוב על יצר הרע, שהוא · שם משמואל, חנוכה תרע\"ב: בשינוי קל של מוקד הפיתוח דנים שני המאמרים באותו מאמר בספר יצירה על אות עין ברוגז וחודש טבת ובזוהר הקדוש על רוגז המבורך מול רוגז המקולל.",
       "steps": [
         {
           "stratum": "maharal_shelah_ramchal",

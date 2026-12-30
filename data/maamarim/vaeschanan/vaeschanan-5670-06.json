@@ -398,7 +398,7 @@
         "audit_id": "aud-cit-vaeschanan-5670-06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6476,
+          "composite_score": 0.6471,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
@@ -423,24 +423,10 @@
           119
         ]
       ],
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
-      "angle_id": "ang-e7296423",
-      "angle_label_he": "ביאור מעלת ט״ו באב ויוהכ״פ מתוך ריחוק וקליטת האהבה בכלי",
-      "expounding_sources": [
-        {
-          "sefaria_ref": "Sod Yesharim, Yom Kippur 48:1",
-          "display_he": "סוד ישרים, יום כיפור מ״ח:א׳",
-          "sefaria_url": "https://www.sefaria.org/Sod_Yesharim%2C_Yom_Kippur_48.1",
-          "relationship_tier": "parallel_drasha",
-          "angle_label_he": "מעלת יום הכיפורים ולוחות שניים",
-          "one_line_note_he": "הסוד ישרים מבאר מדוע דווקא יום מתן הלוחות השניים נחשב ליום טוב מיוחד לישראל",
-          "excerpt_he": "איתא בגמ' (תענית לא ב\"ב קכא) לא היו ימים טובים לישראל כט\"ו באב וכיום הכפורים בשלמא יוה\"כ משום דאית ביה סליחה ומחילה יום שנתנו בו לוחות האחרונות וכו'. לא אמרו ז\"ל לא היו ימים טובים כיום שנתנו בו לוחות הראשונות אלא יום שנתנו בו לוחות האחרונות כי מלת יום טוב שייך דוקא לומר על יום שנתנו בו לוחות האחרונות והוא כי הפירוש",
-          "stance": "parallel_reading"
-        }
-      ],
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bava_Batra_121a.6",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bava_Batra_121a.6",
       "apparatus_tier": "makor"
     },
     {
@@ -471,7 +457,7 @@
         "audit_id": "aud-cit-mem-vaeschanan-5670-06-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8073,
+          "composite_score": 0.8071,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -488,10 +474,10 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Jeremiah_31.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Jeremiah_31.3",
       "extra_anchors": [
         {
           "char_start": 405,
@@ -621,38 +607,40 @@
       "source_url": "https://www.sefaria.org/Perush_Maharzu_on_Devarim_Rabbah_8.5.1",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציון מראה מקום וסיכום כללי של ענין המדרש"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-vaeschanan-5670-06-s01-012",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5729,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.4156,
+          "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.414,
-            "relevance": 0.6803,
-            "topic_alignment": 0.2167,
+            "relevance": 0.6679,
+            "topic_alignment": 0.2067,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
+            "work_authority_match": 0.25,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
+            "chronological_plausibility": 0.12
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "action_flags": [
+            "SUPERCOMMENTARY_OVER_BASE",
+            "UNATTRIBUTED_LATE_CONCURRENCY"
+          ],
+          "recommended_action": "re_retrieve_classical_or_prune"
         }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Perush_Maharzu_on_Devarim_Rabbah_8.5.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Perush_Maharzu_on_Devarim_Rabbah_8.5.1",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez"
     }
   ],
   "parallels": [
@@ -673,7 +661,7 @@
       "sefaria_ref": "Shem MiShmuel, Shemini Atzeret and Simchat Torah 5:1-2",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Shemini_Atzeret_and_Simchat_Torah_5.1-2",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "שנת תרע\"ג שמ\"ע יש ליתן טעם למה אין בשמיני עצרת ולא בחג השבועות, שום מצוה מעשיית, אלא שביתה ממלאכה לבד, ונראה דהנה כתב הרמב\"ן בפסוק אם תעירו אם תעוררו את האהבה עד שתחפץ, דאם באה לאדם אהבה אלקית צריך להניחה בחפץ של מצוה עכת\"ד, ונראה דהוא כמו כלל העולם שהאור אלקי מוטמן בכלים הם שמים וארץ, ובמדרש בראשית ויכלו השמים והארץ שנעשו כלים, והיינו שהם כלים לאור אלקי השופע בבריאה: והנה יו\"ט הוא אהבה, מקור מוצאו מאור שנברא ביום הראשון, כמ\"ש אדמו\"ר הרי\"ם זצללה\"ה מגור שלכן נקראו ימים טובים ע\"ש וירא האלקים את האור כי טוב עכת\"ד, וע\"כ נצרך לכלים היינו המצות מעשיות, פסח מצה, וסוכות לולב וסוכה, ר\"ה שופר, כמו כלל הבריאה כנ\"ל, והנה חג שבועות הוא אחר מ\"ט ימי הספירה, שבעה שבועות רומזים לז' ימי הבנין, וחג השבועות למעלה מהם, וכן שמיני עצרת איתא בזוה\"ק סוף תצא אז תקרא וה' יענה, ז' ימי סוכה וא' רכיב עלייהו, א\"כ הוא נמי למעלה משבעת ימי...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמר לשמיני עצרת מרחיב השם משמואל באותו רמב״ן שמקור הימים טובים הוא מאור ואהבה הנצרכים לכלים של מצוות מעשיות כדי להתקיים.",
@@ -688,8 +676,8 @@
         },
         "blind_target_thesis_he": "אהבה אלוקית של יום טוב זקוקה לכלים של מצוות מעשיות על פי דברי הרמב״ן."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemini_Atzeret_and_Simchat_Torah_5.1-2",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemini_Atzeret_and_Simchat_Torah_5.1-2",
       "guiding_question_he": "כיצד מפתח בעל השם משמואל את יסוד הרמב״ן על הנחת האהבה האלקית בכלי המצוות המעשיות בימים טובים?",
       "scope": "segment",
@@ -762,7 +750,7 @@
       "sefaria_url": "https://www.sefaria.org/Sod_Yesharim%2C_Yom_Kippur_48.1",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...האחרונות כי מלת יום טוב שייך דוקא לומר על יום שנתנו בו לוחות האחרונות והוא כי הפירוש ממלת יום טוב הוא כדכתיב מקראי קדש היינו שישראל בעבודתם קוראין את הקדושה וקובעין אותה אצלם כדאיתא בזוה\"ק (אמור צג.) את פניך ה' אבקש אילין זמנייא וחגייא דכלהו זמין להון לאתר דאקרי קדש וכו' בגין כך כתיב מקראי קדש זמינין אינון לההוא אתר דאקרי קדש לאתעטרא ביה ולאשתאבא ביה בגין דיתקדשון כלהון כחדא וכו' היינו שישראל בעבודתם מזמנים וממשיכים את הקדושה העליונה שהוא קדש בעצם כמבואר (שם) בזוה\"ק קדש מלה בגרמיה ושארא מיניה אתיין וכו' היינו שישראל מתפשטים זאת הקדושה שהוא קדש בעצם על שאר הזמנים כי כל המועדים הם שישראל מקדשי להו ע\"י פעולת עבודתם אכן אחר כל עבודת ישראל שמקדשי להזמנים אזי איזה קדושה המה מכירין באותן הזמנים והחגים הוי אומר אותה הקדושה בעצמה שהוא קדש בעצם דקבוע וקיימא מצדו ית' הנקרא...",
+      "target_excerpt_he": "......האחרונות כי מלת יום טוב שייך דוקא לומר על יום שנתנו בו לוחות האחרונות והוא כי הפירוש ממלת יום טוב הוא כדכתיב מקראי קדש היינו שישראל בעבודתם קוראין את הקדושה וקובעין אותה אצלם כדאיתא בזוה\"ק (אמור צג.) את פניך ה' אבקש אילין זמנייא וחגייא דכלהו זמין להון לאתר דאקרי קדש וכו' בגין כך כתיב מקראי קדש זמינין אינון לההוא אתר דאקרי קדש לאתעטרא ביה ולאשתאבא ביה בגין דיתקדשון כלהון כחדא וכו' היינו שישראל בעבודתם מזמנים וממשיכים את הקדושה העליונה שהוא קדש בעצם כמבואר (שם) בזוה\"ק קדש מלה בגרמיה ושארא מיניה אתיין וכו' היינו שישראל מתפשטים זאת הקדושה שהוא קדש בעצם על שאר הזמנים כי כל המועדים הם שישראל מקדשי להו ע\"י פעולת עבודתם אכן אחר כל עבודת ישראל שמקדשי להזמנים אזי איזה קדושה המה מכירין באותן הזמנים והחגים הוי אומר אותה הקדושה בעצמה שהוא קדש בעצם דקבוע וקיימא מצדו ית' הנקרא...",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "בסוד ישרים מבאר שגדר יום טוב שייך דווקא ללוחות אחרונות שבאו אחר הריחוק ושבהם ישראל קובעים וממשיכים את הקדושה העליונה אצלם.",
       "verification": {
@@ -800,34 +788,25 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "במשנה תענית (כ\"ו:) לא היו",
       "title_he": "ביאור מעלת ט״ו באב ויוהכ״פ מתוך ריחוק וקליטת האהבה בכלי המצוות",
-      "synthesis_he": "בבא בתרא קכ״א ע״א: ביאור מעלת ט״ו באב ויוהכ״פ מתוך ריחוק וקליטת האהבה בכלי · סוד ישרים, יום כיפור מ״ח:א׳: הסוד ישרים מבאר מדוע דווקא יום מתן הלוחות השניים נחשב ליום טוב מיוחד לישראל · ליקוטי אמרים תניא: בספר התניא מבואר שלשמחה הבאה אחר העצב יש יתרון כיתרון האור מן החושך ומכוחה מתגלה קרבת ה׳ ביתר · שם משמואל, שמיני עצרת ושמחת תורה תרע\"ג: במאמר לשמיני עצרת מרחיב השם משמואל באותו רמב״ן שמקור הימים טובים הוא מאור ואהבה הנצרכים לכלים",
+      "synthesis_he": "ליקוטי אמרים תניא: בספר התניא מבואר שלשמחה הבאה אחר העצב יש יתרון כיתרון האור מן החושך ומכוחה מתגלה קרבת ה׳ ביתר שאת מעלמא דאתכסיא · סוד ישרים, יום כיפור מ״ח:א׳: בסוד ישרים מבאר שגדר יום טוב שייך דווקא ללוחות אחרונות שבאו אחר הריחוק ושבהם ישראל קובעים וממשיכים את הקדושה העליונה אצלם. · שם משמואל, שמיני עצרת ושמחת תורה תרע\"ג: במאמר לשמיני עצרת מרחיב השם משמואל באותו רמב״ן שמקור הימים טובים הוא מאור ואהבה הנצרכים לכלים של מצוות מעשיות כדי להתקיים.",
       "steps": [
-        {
-          "stratum": "chazal_piyyut_midrash",
-          "rhetorical_stance": "yesod_lineage",
-          "display_ref_he": "בבא בתרא קכ״א ע״א",
-          "sefaria_ref": "Bava Batra 121a:6",
-          "source_url": "https://www.sefaria.org/Bava_Batra_121a.6",
-          "excerpt_he": "תְּנַן הָתָם, אָמַר רַבָּן שִׁמְעוֹן בֶּן גַּמְלִיאֵל: לֹא הָיוּ יָמִים טוֹבִים לְיִשְׂרָאֵל כַּחֲמִשָּׁה עָשָׂר בְּאָב וּכְיוֹם הַכִּפּוּרִים",
-          "note_he": "ביאור מעלת ט״ו באב ויוהכ״פ מתוך ריחוק וקליטת האהבה בכלי"
-        },
-        {
-          "stratum": "rishonim_supercommentaries",
-          "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "סוד ישרים, יום כיפור מ״ח:א׳",
-          "sefaria_ref": "Sod Yesharim, Yom Kippur 48:1",
-          "source_url": "https://www.sefaria.org/Sod_Yesharim%2C_Yom_Kippur_48.1",
-          "excerpt_he": "איתא בגמ' (תענית לא ב\"ב קכא) לא היו ימים טובים לישראל כט\"ו באב וכיום הכפורים בשלמא יוה\"כ משום דאית ביה סליחה ומחילה יום שנתנו בו לוחות",
-          "note_he": "הסוד ישרים מבאר מדוע דווקא יום מתן הלוחות השניים נחשב ליום טוב מיוחד לישראל"
-        },
         {
           "stratum": "beshtian_chabad_general",
           "rhetorical_stance": "complementary_elaboration",
           "display_ref_he": "ליקוטי אמרים תניא",
-          "sefaria_ref": "Otzaria:ליקוטי אמרים תניא#123",
+          "sefaria_ref": "Otzaria:ליקוטי אמרים תניא",
           "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OnYourWayToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%A8%D7%9C%D7%95%D7%95%D7%A0%D7%98%D7%99/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%97%D7%91%D7%93/%D7%9C%D7%99%D7%A7%D7%95%D7%98%D7%99%20%D7%90%D7%9E%D7%A8%D7%99%D7%9D%20-%20%D7%AA%D7%A0%D7%99%D7%90.txt",
           "excerpt_he": "אמיתית בה' הבאה אחר העצב שיש לשמחה זו יתרון כיתרון האור הבא מן החשך דוקא כמ\"ש בזהר על פסוק וראיתי שיש יתרון לחכמה מן הסכלות כיתרון האור כו' ע\"ש וד\"ל ומקרא",
           "note_he": "בספר התניא מבואר שלשמחה הבאה אחר העצב יש יתרון כיתרון האור מן החושך ומכוחה מתגלה קרבת ה׳ ביתר שאת מעלמא דאתכסיא"
+        },
+        {
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "סוד ישרים, יום כיפור מ״ח:א׳",
+          "sefaria_ref": "Sod Yesharim, Yom Kippur 48:1",
+          "source_url": "https://www.sefaria.org/Sod_Yesharim%2C_Yom_Kippur_48.1",
+          "excerpt_he": "......האחרונות כי מלת יום טוב שייך דוקא לומר על יום שנתנו בו לוחות האחרונות והוא כי הפירוש ממלת יום טוב הוא כדכתיב מקראי קדש היינו שישראל בעבודתם קוראין את",
+          "note_he": "בסוד ישרים מבאר שגדר יום טוב שייך דווקא ללוחות אחרונות שבאו אחר הריחוק ושבהם ישראל קובעים וממשיכים את הקדושה העליונה אצלם."
         },
         {
           "stratum": "internal_cross_parsha",

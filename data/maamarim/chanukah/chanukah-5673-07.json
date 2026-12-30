@@ -542,24 +542,6 @@
           "root_ref": "Shaarei Orah 1",
           "root_display_he": "שערי אורה שער א׳",
           "musag_id": "malchut"
-        },
-        {
-          "note_id": "bn-chanukah-5673-07-s02-mus-2",
-          "kind": "kiyzua_axiom",
-          "anchor_he": "שידוע (התכללות)",
-          "explanation_he": "השתלבות של כוחות או מדות מנוגדות זו בזו (כגון חסד בגבורה או פרט בכלל) כך שכל צד משלים ומעדן את חברו.",
-          "root_ref": "Zohar 3:216a",
-          "root_display_he": "זוהר ח״ג רטז ע״א",
-          "musag_id": "hitkalelut"
-        },
-        {
-          "note_id": "bn-chanukah-5673-07-s02-mus-3",
-          "kind": "kiyzua_axiom",
-          "anchor_he": "שידוע (תיקון)",
-          "explanation_he": "השבת הדברים למקומם הראוי וחיבור כוחות מפורדים למבנה הרמוני ומאוזן המסוגל להחזיק קדושה לאורך זמן.",
-          "root_ref": "Etz Chaim 11:1",
-          "root_display_he": "עץ חיים שער התיקון",
-          "musag_id": "tikkun"
         }
       ]
     },
@@ -707,7 +689,8 @@
         "diyuk_span": [
           218,
           252
-        ]
+        ],
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -716,13 +699,13 @@
         "audit_id": "aud-cit-chanukah-5673-06-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.951,
+          "composite_score": 0.9516,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.9465,
+            "topic_alignment": 0.9565,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -736,10 +719,10 @@
       "source_text_available": true,
       "source_provider": "sefaria",
       "source_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Festivals,_Rosh_Chodesh,_Musaf_Amidah_for_Rosh_Chodesh,_Sanctity_of_the_Day_1",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Daat Siddur Ashkenaz",
-      "source_version_url": "http://www.daat.ac.il/daat/sidurim/tohen3.htm",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Festivals,_Rosh_Chodesh,_Musaf_Amidah_for_Rosh_Chodesh,_Sanctity_of_the_Day_1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Festivals,_Rosh_Chodesh,_Musaf_Amidah_for_Rosh_Chodesh,_Sanctity_of_the_Day_1",
       "quote_spans": [
         [
           218,
@@ -800,17 +783,17 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Ezekiel_36.26",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ezekiel_36.26",
       "quote_spans": [
         [
           0,
           31
         ]
       ],
-      "angle_id": "ang-3fe18811",
+      "angle_id": "ang-34aa2473",
       "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף",
       "apparatus_tier": "makor"
     },
@@ -840,12 +823,12 @@
         "audit_id": "aud-cit-chanukah-5673-06-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -853,17 +836,15 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Ecclesiastes_10.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ecclesiastes_10.2",
       "extra_anchors": [
         {
           "char_start": 310,
@@ -871,7 +852,7 @@
           "exact_text": "לב כסיל לשמאלו"
         }
       ],
-      "angle_id": "ang-fd3c2f0c",
+      "angle_id": "ang-bd6aad60",
       "angle_label_he": "דקדוק מזבח חדש וביאור התחדשות האחדות והסרת חלודת ההתיישנות",
       "apparatus_tier": "remez"
     },
@@ -919,10 +900,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/I_Kings_18.31",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/I_Kings_18.31",
       "quote_spans": [
         [
           0,
@@ -930,9 +911,7 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "ellipsis_tail_he": "אֲשֶׁר֩ הָיָ֨ה דְבַר־יְהֹוָ֤ה אֵלָיו֙ לֵאמֹ֔ר יִשְׂרָאֵ֖ל יִהְיֶ֥ה שְׁמֶֽךָ׃",
-      "angle_id": "ang-0f93e315",
-      "angle_label_he": "דקדוק מזבח חדש וביאור התחדשות האחדות והסרת חלודת ההתיישנות"
+      "ellipsis_tail_he": "אֲשֶׁר֩ הָיָ֨ה דְבַר־יְהֹוָ֤ה אֵלָיו֙ לֵאמֹ֔ר יִשְׂרָאֵ֖ל יִהְיֶ֥ה שְׁמֶֽךָ׃"
     },
     {
       "citation_id": "cit-cue-chanukah-5673-07-s02-014",
@@ -962,13 +941,13 @@
         "audit_id": "aud-cit-cue-chanukah-5673-07-s02-014",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6628,
+          "composite_score": 0.555,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.5529,
-            "relevance": 0.8745,
-            "topic_alignment": 0.35,
+            "lexical_fidelity": 0.3263,
+            "relevance": 0.5088,
+            "topic_alignment": 0.2414,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -984,7 +963,7 @@
       "source_url": "https://www.sefaria.org/Zohar,_Toldot_4.30-9.73",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Toldot_4.30-9.73",
-      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Toldot_4.30-9.73",
       "apparatus_tier": "remez",
       "angle_id": "ang-175c2160",
@@ -1016,13 +995,13 @@
         "audit_id": "aud-cit-chanukah-5673-06-s02-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7639,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.6882,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.5668,
-            "relevance": 0.9,
-            "topic_alignment": 0.6821,
+            "lexical_fidelity": 0.4563,
+            "relevance": 0.8896,
+            "topic_alignment": 0.4303,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1030,17 +1009,15 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01636.html",
-      "apparatus_tier": "remez",
-      "angle_id": "ang-e6063a68",
-      "angle_label_he": "דקדוק מזבח חדש וביאור התחדשות האחדות והסרת חלודת ההתיישנות"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bamidbar_Rabbah_12.8",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bamidbar_Rabbah_12.8",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5673-06-s03-01",
@@ -1087,10 +1064,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Isaiah_11.13",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Isaiah_11.13",
       "quote_spans": [
         [
           63,
@@ -1126,13 +1103,13 @@
         "audit_id": "aud-cit-chanukah-5673-06-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8481,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9318,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7398,
-            "relevance": 0.8828,
-            "topic_alignment": 0.817,
+            "lexical_fidelity": 0.9192,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1144,10 +1121,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Ezekiel_37.16",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ezekiel_37.16",
       "quote_spans": [
         [
           55,
@@ -1206,10 +1183,10 @@
       "source_text_available": true,
       "source_provider": "sefaria",
       "source_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Festivals,_Rosh_Chodesh,_Musaf_Amidah_for_Rosh_Chodesh,_Sanctity_of_the_Day_1",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Daat Siddur Ashkenaz",
-      "source_version_url": "http://www.daat.ac.il/daat/sidurim/tohen3.htm",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Festivals,_Rosh_Chodesh,_Musaf_Amidah_for_Rosh_Chodesh,_Sanctity_of_the_Day_1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Festivals,_Rosh_Chodesh,_Musaf_Amidah_for_Rosh_Chodesh,_Sanctity_of_the_Day_1",
       "quote_spans": [
         [
           288,
@@ -1237,7 +1214,7 @@
       "sefaria_ref": "Shem MiShmuel, Noach 3:11",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Noach_3.11",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "...טומאה בפועל טומאה שאין בה ידיעה לא בתחילה ולא בסוף חטא שאינו מכיר בו אלא ה\"י, וע\"ז בא שעיר החטאת להרחיק את כח הרע הזה מהמקדש ומכפר על טומאת מקדש וקדשיו שאין בו ידיעה וכו' והנה זה מתמיד עד לעתיד דכתיב וסרה קנאת אפרים וצוררי יהודה יכרתו אפרים לא יקנא את יהודה ויהודה לא יקנא את אפרים אז תהי' מעלת כנסת ישראל בשלימות ויתקיים בישראל לא יוסיף לבוא בך עוד ערל וטמא, וע\"כ לא יהי' צורך עוד לשעיר החטאת לענין זה אלא לתוספות התאחדות כל רצונות ישראל שמצד מעלתם שכל איש ואיש בפ\"ע הוא עולם מלא וכשם שאין פרצופיהן שוות כך אין דעתן שוות, ואז ע\"י השעיר יתאחדו כל הרצונות בתוספות יחוד, וזהו מזבח חדש בציון שמזבח הוא התאחדות כנסת ישראל כדכתיב ויקח אליהו שתים עשרה אבנים למספר שבטי בני יעקב וכמ\"ש בזוה\"ק (סו:) ואז יתחדש התאחדות חדש חזק מאוד אשר לא תמוט לעולם, ושעיר עזים נעשה ברצון להתאחדות גם...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בשם משמואל פרשת נח מבאר על אותו פיוט עצמו שמזבח מסמל את התאחדות כנסת ישראל כשתיים עשרה אבני אליהו, ובימות המשיח כשיבטל אפרים לא יקנא את יהודה לא יהא צורך בשעיר החטאת לשם כפרה, אלא להתאחדות כל הרצונות בתוספת ייחוד בלתי מתמוטטת. דבריו משלימים ומעמיקים את המעבר מתיקון חלודת הפירוד לאבן ועץ אחד.",
@@ -1252,8 +1229,8 @@
         },
         "blind_target_thesis_he": "לעתיד לבוא יתבטל הפירוד והקנאה ושעיר החטאת של ראש חודש ישמש לתוספת ייחוד של כל הרצונות השונים בבחינת מזבח חדש"
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Noach_3.11",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Noach_3.11",
       "guiding_question_he": "כיצד משלים המאמר בפרשת נח את ביאור הפיוט מזבח חדש בציון ושעיר עזים נעשה ברצון, ומדוע יידרש השעיר לעתיד אף כשיבטלו הקנאה והטומאה?",
       "scope": "segment",
@@ -1281,7 +1258,7 @@
       "sefaria_ref": "Shem MiShmuel, Korach 2:21",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Korach_2.21",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "ולפי האמור יש להבין התיקון שיהי' לעתיד לעדת קרח, מאחר שכל הקלקול נצמח מפאת מכירת יוסף, ולעתיד שיהי' גמר התיקון לזה כמ\"ש ביחזקאל הנה אני לוקח את עץ יוסף וגו' ונתתי אותם עליו את עץ יהודה ועשיתים לעץ אחד והיו אחד בידי, וכמ\"ש בישעי' אפרים לא יקנא את יהודה ויהודה לא יצור את אפרים, ויתוקן שורש החטא ממילא יתוקן כל החטא, וזה יהי' בימות המשיח עוד לפני עוה\"ב:",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בפרשת קרח דורש הרבי את שני הפסוקים הללו על תיקון שורש הקלקול של מכירת יוסף ועדת קרח, כך שיתרפא עצם הפירוד הפנימי שבין השבטים עוד לפני העולם הבא.",
@@ -1296,8 +1273,8 @@
         },
         "blind_target_thesis_he": "תיקון עדת קרח לעתיד תלוי בתיקון שורש החטא שהוא מכירת יוסף וביטול קנאת אפרים ויהודה כנבואות יחזקאל וישעיהו בימות המשיח."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Korach_2.21",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Korach_2.21",
       "one_line_note_he": "עיין שם משמואל קרח תרע\"ב על תיקון שורש המחלוקת דרך אחדות שני העצים.",
       "scope": "segment",

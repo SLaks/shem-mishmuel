@@ -725,35 +725,6 @@
             "cit-vayeshev-5674-01-s17-24"
           ]
         }
-      ],
-      "biur_notes": [
-        {
-          "note_id": "bn-vayeshev-5674-05-s02-mus-1",
-          "kind": "kiyzua_axiom",
-          "anchor_he": "כידוע (תיקון)",
-          "explanation_he": "השבת הדברים למקומם הראוי וחיבור כוחות מפורדים למבנה הרמוני ומאוזן המסוגל להחזיק קדושה לאורך זמן.",
-          "root_ref": "Etz Chaim 11:1",
-          "root_display_he": "עץ חיים שער התיקון",
-          "musag_id": "tikkun"
-        },
-        {
-          "note_id": "bn-vayeshev-5674-05-s02-mus-2",
-          "kind": "kiyzua_axiom",
-          "anchor_he": "כידוע (מלכות)",
-          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
-          "root_ref": "Zohar 1:181a",
-          "root_display_he": "זוהר ח״א קפא ע״א",
-          "musag_id": "malchut"
-        },
-        {
-          "note_id": "bn-vayeshev-5674-05-s02-mus-3",
-          "kind": "kiyzua_axiom",
-          "anchor_he": "כידוע (דעת)",
-          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
-          "root_ref": "Tanya, Likutei Amarim 3",
-          "root_display_he": "תניא ליקוטי אמרים פרק ג",
-          "musag_id": "daat"
-        }
       ]
     },
     {
@@ -966,13 +937,13 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s16-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5971,
+          "composite_score": 0.5953,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2775,
-            "relevance": 0.4873,
-            "topic_alignment": 0.9187,
+            "relevance": 0.4801,
+            "topic_alignment": 0.9031,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -984,10 +955,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Shaar HaPesukim",
-      "source_version_url": "http://www.hebrew.grimoar.cz/vital/saar_ha-pasukim.htm",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Sha'ar_HaPesukim,_Parashat_Vayeshev_43",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Sha'ar_HaPesukim,_Parashat_Vayeshev_43",
       "attribution_note_he": "דברי האריז\"ל המובאים מלקוטי תורה מקבילים לדבריו בשער הפסוקים, פרשת וישב מ\"ג, ששלשת שרי פרעה הם כנגד הקנה, הוושט והוורידין שבצוואר האדם.",
       "extra_anchors": [
         {
@@ -1037,13 +1008,13 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s17-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4946,
+          "composite_score": 0.4939,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2531,
-            "relevance": 0.3855,
-            "topic_alignment": 0.1457,
+            "relevance": 0.3915,
+            "topic_alignment": 0.1425,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1057,10 +1028,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_18.6",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_18.6",
       "quote_spans": [
         [
           96,
@@ -1071,9 +1042,7 @@
           155
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-ccbf0f1f",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s17-04",
@@ -1120,13 +1089,11 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "apparatus_tier": "makor",
-      "angle_id": "ang-6c404071",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_27.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_27.3",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vc-vayeshev-5674-05-s02-01",
@@ -1173,13 +1140,11 @@
         }
       },
       "sefaria_url": "https://www.sefaria.org/Genesis_27.17",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "apparatus_tier": "makor",
-      "angle_id": "ang-766cc6e5",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_27.17",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_27.17",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s17-07",
@@ -1208,13 +1173,13 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s17-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5392,
+          "composite_score": 0.5332,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3263,
-            "relevance": 0.6655,
-            "topic_alignment": 0.161,
+            "relevance": 0.6347,
+            "topic_alignment": 0.1549,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1226,19 +1191,17 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_27.31",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_27.31",
       "quote_spans": [
         [
           0,
           34
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-1c387969",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s17-08",
@@ -1266,12 +1229,12 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s17-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1279,26 +1242,22 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_27.22",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_27.22",
       "quote_spans": [
         [
           68,
           90
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-3c518153",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s17-09",
@@ -1326,12 +1285,12 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s17-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1339,26 +1298,22 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_27.25",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_27.25",
       "quote_spans": [
         [
           117,
           151
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-ede53f0b",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s17-10",
@@ -1386,29 +1341,27 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s17-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5328,
+          "composite_score": 0.5299,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.325,
-            "relevance": 0.55,
-            "topic_alignment": 0.177,
+            "relevance": 0.5354,
+            "topic_alignment": 0.1739,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
+          "action_flags": [],
           "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Emor_39.13",
-      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Emor_39.13",
       "quote_spans": [
         [
@@ -1462,10 +1415,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_90.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_90.3",
       "quote_spans": [
         [
           505,
@@ -1493,7 +1446,8 @@
       "canonical_excerpt_he": "אָנוּס דְּמַתְנִיתִין הֵיכִי דָמֵי? אִילֵּימָא כְּשֶׁאֲנָסוּהוּ גּוֹיִם וּבָא עָלֶיהָ, וְהָאָמַר רָבָא: אֵין אוֹנֶס לְעֶרְוָה! לְפִי שֶׁאֵין קִישּׁוּי אֶלָּא לְדַעַת.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -1520,10 +1474,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Yevamot_53b.12",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Yevamot_53b.12",
       "quote_spans": [
         [
           133,
@@ -1531,7 +1485,6 @@
         ]
       ],
       "angle_id": "ang-4fbb08b2",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
       "apparatus_tier": "makor"
     },
     {
@@ -1579,10 +1532,10 @@
         }
       },
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_89.3",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_89.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_89.3",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5674-01-s17-13",
@@ -1598,8 +1551,6 @@
           108
         ]
       ],
-      "angle_id": "ang-ce9a6b50",
-      "angle_label_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה",
       "apparatus_tier": "makor"
     },
     {
@@ -1651,8 +1602,8 @@
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_971.13",
-      "source_version_title": "Yalkut Shimoni on Nach",
-      "source_version_url": "http://www.tsel.org/torah/yalkutsh/",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Yalkut_Shimoni_on_Nach_971.13",
       "extra_anchors": [
         {
           "char_start": 2665,
@@ -1667,8 +1618,6 @@
           ]
         }
       ],
-      "angle_id": "ang-1d1649d8",
-      "angle_label_he": "גילוי דעתו של יוסף שטעה לחשוב ששר המשקים כבר נכנע לקדושה",
       "apparatus_tier": "makor",
       "chain_children": [
         {
@@ -1731,17 +1680,17 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_7.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_7.1",
       "quote_spans": [
         [
           94,
           155
         ]
       ],
-      "angle_id": "ang-e203c553",
+      "angle_id": "ang-18988370",
       "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
       "apparatus_tier": "makor"
     },
@@ -1772,13 +1721,13 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s17-15",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7864,
+          "composite_score": 0.6107,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.6061,
-            "relevance": 0.9,
-            "topic_alignment": 0.7584,
+            "lexical_fidelity": 0.3458,
+            "relevance": 0.5939,
+            "topic_alignment": 0.3644,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1790,12 +1739,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC0",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/",
-      "angle_id": "ang-7b211b1b",
-      "angle_label_he": "מידת הביטחון המוחלטת שבה זכה יוסף להיות מרכבה לשכינה",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Ramban_on_Genesis_42.9",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_42.9",
       "apparatus_tier": "remez"
     },
     {
@@ -1844,7 +1791,7 @@
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Miketz_4.3",
-      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Miketz_4.3",
       "quote_spans": [
         [
@@ -1852,7 +1799,7 @@
           282
         ]
       ],
-      "angle_id": "ang-4e43ac32",
+      "angle_id": "ang-ccdd17de",
       "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
       "apparatus_tier": "makor"
     },
@@ -1903,21 +1850,19 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_41.12.4",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_41.12.4",
-      "apparatus_tier": "remez",
-      "angle_id": "ang-42bc6d26",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s17-18",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 1917,
-        "char_end": 1982,
-        "exact_text": "שיצחק לא גלה ליעקב משום שחשב שהקב\"ה לא גלה לו ואני אגלה לו כברש\"י"
+        "char_end": 1975,
+        "exact_text": "שיצחק לא גלה ליעקב משום שחשב שהקב\"ה לא גלה לו ואני אגלה לו"
       },
       "category": "rishonim",
       "citation_mode": "paraphrase",
@@ -1938,13 +1883,13 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s17-18",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6518,
+          "composite_score": 0.6687,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.44,
-            "relevance": 0.7619,
-            "topic_alignment": 0.3804,
+            "lexical_fidelity": 0.4725,
+            "relevance": 0.8254,
+            "topic_alignment": 0.3966,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1956,19 +1901,19 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_37.33.2",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_37.33.2",
+      "angle_id": "ang-ab3be38a",
+      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
           116,
           126
         ]
-      ],
-      "angle_id": "ang-14a0f9bb",
-      "angle_label_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s17-19",
@@ -2016,10 +1961,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_40.14",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_40.14",
       "extra_anchors": [
         {
           "char_start": 2643,
@@ -2043,7 +1988,7 @@
           112
         ]
       ],
-      "angle_id": "ang-40863fc8",
+      "angle_id": "ang-3f6e2766",
       "angle_label_he": "יישוב עונש השנתיים הנוספות ליוסף מחמת מדרגת שבת שבו",
       "apparatus_tier": "makor"
     },
@@ -2074,13 +2019,13 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s17-20",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6579,
+          "composite_score": 0.518,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.4636,
-            "relevance": 0.8003,
-            "topic_alignment": 0.3792,
+            "lexical_fidelity": 0.332,
+            "relevance": 0.5342,
+            "topic_alignment": 0.1437,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2092,10 +2037,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01635.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Vayikra_Rabbah_30.15",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Vayikra_Rabbah_30.15",
       "apparatus_tier": "makor",
       "quote_spans": [
         [
@@ -2131,13 +2076,13 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s17-21",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5579,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.4024,
+          "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.2636,
-            "relevance": 0.3965,
-            "topic_alignment": 0.4573,
+            "lexical_fidelity": 0.18,
+            "relevance": 0.0,
+            "topic_alignment": 0.2853,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2147,17 +2092,15 @@
           "action_flags": [
             "MISSING_RARE_IDF"
           ],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01635.html",
-      "apparatus_tier": "remez",
-      "angle_id": "ang-d1b09635",
-      "angle_label_he": "פירוש הבאים מצרימה מלשון הווה מכוח התחדשותו המתמדת של יעקב"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Vayikra_Rabbah_32.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Vayikra_Rabbah_32.5",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s17-24",
@@ -2186,12 +2129,12 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s17-24",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2199,17 +2142,15 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Sifra,_Baraita_DeRabbi_Yishmael_1.8",
-      "source_version_title": "Venice 1545",
-      "source_version_url": "http://he.wikisource.org/wiki/%D7%A1%D7%A4%D7%A8%D7%90",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Sifra,_Baraita_DeRabbi_Yishmael_1.8",
       "quote_spans": [
         [
           70,
@@ -2247,12 +2188,12 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s18-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7571,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9033,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.825,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2260,17 +2201,15 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Ezekiel_46.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ezekiel_46.1",
       "quote_spans": [
         [
           96,
@@ -2308,12 +2247,12 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s18-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8147,
+          "composite_score": 0.8135,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.6817,
-            "relevance": 0.8427,
+            "relevance": 0.8315,
             "topic_alignment": 0.7717,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2326,8 +2265,8 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Exodus_20.9.1",
       "quote_spans": [
         [
           55,
@@ -2335,7 +2274,6 @@
         ]
       ],
       "angle_id": "ang-8eddb349",
-      "angle_label_he": "הקבלת שני ענייני הגאולה למצוות שמור וזכור בשבת קודש",
       "expounding_sources": [
         {
           "sefaria_ref": "Mizrachi, Exodus 20:9:1",
@@ -2350,7 +2288,8 @@
         }
       ],
       "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_20.9.1",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "source_version_title": "Sefaria Digital Library"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s18-03",
@@ -2379,13 +2318,13 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s18-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5927,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.5909,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3263,
-            "relevance": 0.5291,
-            "topic_alignment": 0.3312,
+            "relevance": 0.5488,
+            "topic_alignment": 0.3175,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2393,13 +2332,13 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Emor_25.7",
-      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Emor_25.7",
       "quote_spans": [
         [
@@ -2407,7 +2346,9 @@
           238
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-3f50dfae",
+      "angle_label_he": "הקבלת יוסף לשבת המתקנת מחשבה ודיבור עבור ששת ימי המעשה"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s18-04",
@@ -2435,13 +2376,13 @@
         "audit_id": "aud-cit-vayeshev-5674-01-s18-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.68,
+          "composite_score": 0.5976,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.4286,
-            "relevance": 0.6426,
-            "topic_alignment": 0.7865,
+            "lexical_fidelity": 0.3354,
+            "relevance": 0.5089,
+            "topic_alignment": 0.3793,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2453,9 +2394,9 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Vilna Edition",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Tosafot_on_Yoma_82a.13.1",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Tosafot_on_Yoma_82a.13.1",
       "apparatus_tier": "remez"
     },
@@ -2487,12 +2428,12 @@
         "audit_id": "aud-cit-mem-vayeshev-5674-05-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2500,10 +2441,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -2517,7 +2456,7 @@
         ]
       ],
       "apparatus_tier": "remez",
-      "angle_id": "ang-4f1b3ce9",
+      "angle_id": "ang-2af8f1b9",
       "angle_label_he": "בחינת השבת של יוסף תלויה באיחודו עם אחיו שהם ימי המעשה"
     }
   ],
@@ -2539,8 +2478,8 @@
       "sefaria_ref": "Sefat Emet, Genesis, Miketz 2:4",
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz.2.4",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz.2.4",
       "target_excerpt_he": "מה שלא הכירו בו השבטים שהוא יוסף, כי זה כח יוסף הצדיק ויהי בבית אדוניו כו', שיכול להסתיר עצמו שלא יהיה ניכר על פניו את מהותו וקדושתו.",
       "relationship_type": "lineage_root",
       "rhetorical_stance": "yesod_lineage",
@@ -2563,14 +2502,14 @@
       "blueprint_step_ids": [
         "p2-m1"
       ],
-      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz.2.4"
     },
     {
       "parallel_id": "par-pp-vayeshev-5674-05-s02-pri-tzaddik-vayigash-1",
       "tier": "iyun",
       "seg_index": 2,
-      "dibur_hamatchil_he": "ונראה דשלשת השרים של פרעה",
+      "dibur_hamatchil_he": "דשלשת השרים של פרעה בטומאה הם לעומת",
       "target_work": {
         "sefer_he": "פרי צדיק",
         "author_he": "רבי צדוק הכהן מלובלין",
@@ -2614,7 +2553,7 @@
       "parallel_id": "par-pp-vayeshev-5674-05-s02-imrei-emet-tzafnat-pan",
       "tier": "ayen_od",
       "seg_index": 2,
-      "dibur_hamatchil_he": "ונראה דשלשת השרים של פרעה",
+      "dibur_hamatchil_he": "בטומאה הם לעומת שלשת האבות ומדתם בקדושה",
       "target_work": {
         "sefer_he": "אמרי אמת",
         "author_he": "רבי אברהם מרדכי אלתר מגור",
@@ -2657,7 +2596,7 @@
       "parallel_id": "par-pp-vayeshev-5674-05-s02-shelah-vayechi-derech",
       "tier": "iyun",
       "seg_index": 2,
-      "dibur_hamatchil_he": "ונראה דשלשת השרים של פרעה",
+      "dibur_hamatchil_he": "האבות ומדתם בקדושה אברהם מדתו חסד קו",
       "target_work": {
         "sefer_he": "שני לוחות הברית (של״ה)",
         "author_he": "רבי ישעיה הלוי הורוויץ",
@@ -2709,9 +2648,9 @@
       "self_ref_id": "sref-vayeshev-5674-05-s02-det01",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 1556,
+        "char_start": 1555,
         "char_end": 1565,
-        "exact_text": "אמרנו כבר"
+        "exact_text": "שאמרנו כבר"
       },
       "cue_kind": "generic_self",
       "target_unit_ref": "Shem MiShmuel, Miketz 2:4",
@@ -2731,7 +2670,7 @@
       "blueprint_step_id": "p2-m1",
       "dibur_hamatchil_he": "ונראה דשלשת השרים של פרעה",
       "title_he": "הכנעת מחשבה ודיבור אצל יוסף להכנת תיקון המעשה לישראל",
-      "synthesis_he": "של״ה הקדוש, פרשת ויחי, דרך חיים תוכחת מוסר אות ג׳: תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו. · שפת אמת, בראשית, מקץ תרל״ב ד״ה מה שלא הכירו: כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו. · פרי צדיק, בראשית, ויגש י״ג:א׳: הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון. · אמרי אמת, פרשת מקץ–ויגש ד״ה צפנת פענח: המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה.",
+      "synthesis_he": "של״ה הקדוש, פרשת ויחי, דרך חיים תוכחת מוסר אות ג׳: תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו. · שפת אמת, בראשית, מקץ תרל״ב ד״ה מה שלא הכירו תרל\"ב: כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו. · פרי צדיק, בראשית, ויגש י״ג:א׳: הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון. · אמרי אמת, פרשת מקץ–ויגש ד״ה צפנת פענח: המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה.",
       "steps": [
         {
           "stratum": "maharal_shelah_ramchal",
@@ -2745,7 +2684,7 @@
         {
           "stratum": "polish_pshischa_kotzk_sochatchov",
           "rhetorical_stance": "yesod_lineage",
-          "display_ref_he": "שפת אמת, בראשית, מקץ תרל״ב ד״ה מה שלא הכירו",
+          "display_ref_he": "שפת אמת, בראשית, מקץ תרל״ב ד״ה מה שלא הכירו תרל\"ב",
           "sefaria_ref": "Sefat Emet, Genesis, Miketz 2:4",
           "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz.2.4",
           "excerpt_he": "מה שלא הכירו בו השבטים שהוא יוסף, כי זה כח יוסף הצדיק ויהי בבית אדוניו כו', שיכול להסתיר עצמו שלא יהיה ניכר על פניו את מהותו וקדושתו.",
@@ -2764,7 +2703,7 @@
           "stratum": "downstream_reception",
           "rhetorical_stance": "complementary_elaboration",
           "display_ref_he": "אמרי אמת, פרשת מקץ–ויגש ד״ה צפנת פענח",
-          "sefaria_ref": "Otzaria:אמרי אמת#142",
+          "sefaria_ref": "Otzaria:אמרי אמת",
           "source_url": "https://github.com/Sivan22/otzaria-library",
           "excerpt_he": "ויקרא פרעה שם יוסף צפנת פענח, דקדק האמרי אמת שלפי פירוש רש״י מפרש הצפונות היה צריך להיקרא פענח צפונות, אלא שמרמז על כחו של יוסף להסתיר את עצמו, וזהו צפנת",
           "note_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה."

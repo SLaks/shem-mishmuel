@@ -472,12 +472,12 @@
         "audit_id": "aud-cit-vayechi-5674-04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -485,10 +485,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "quote_spans": [
@@ -497,12 +495,10 @@
           33
         ]
       ],
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-600806aa",
-      "angle_label_he": "ביאור הקשר בין טהרת הלב לגילוי הקץ ורזא דאחד שבשבת",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_49.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_49.1",
       "apparatus_tier": "makor",
       "extra_anchors": [
         {
@@ -563,10 +559,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_98.2",
       "apparatus_tier": "makor",
       "quote_spans": [
         [
@@ -593,7 +589,8 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -622,17 +619,17 @@
         }
       },
       "sefaria_url": "https://www.sefaria.org/Numbers_35.34",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Numbers_35.34",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Numbers_35.34",
       "quote_spans": [
         [
           99,
           158
         ]
       ],
-      "angle_id": "ang-1f9a3995",
+      "angle_id": "ang-153beac4",
       "angle_label_he": "יישוב שלוש דעות המדרש ביחס לנשמה נפש וגוף",
       "apparatus_tier": "makor"
     },
@@ -664,12 +661,12 @@
         "audit_id": "aud-cit-vc-vayechi-5674-04-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7666,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9321,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.9225,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -677,25 +674,21 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Ezekiel_20.33",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ezekiel_20.33",
       "apparatus_tier": "makor",
       "quote_spans": [
         [
           36,
           61
         ]
-      ],
-      "angle_id": "ang-01f511bc",
-      "angle_label_he": "יישוב שלוש דעות המדרש ביחס לנשמה נפש וגוף"
+      ]
     },
     {
       "citation_id": "cit-mem-vayechi-5674-04-s01-01",
@@ -742,10 +735,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Sanhedrin_97b.14",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Sanhedrin_97b.14",
       "apparatus_tier": "makor",
       "quote_spans": [
         [
@@ -862,9 +855,7 @@
         ]
       ],
       "ellipsis_tail_he": "ואפילו שותה כמו (בראשית כג) אם יש את נפשכם שהיא לשון תאוה וקורת רוח שהנפש נהנה ממנו",
-      "apparatus_tier": "makor",
-      "angle_id": "ang-fa14ce80",
-      "angle_label_he": "יישוב שלוש דעות המדרש ביחס לנשמה נפש וגוף"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayechi-5674-04-06",
@@ -894,13 +885,13 @@
         "audit_id": "aud-cit-vayechi-5674-04-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.884,
+          "composite_score": 0.8348,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7858,
-            "relevance": 1.0,
-            "topic_alignment": 0.8529,
+            "lexical_fidelity": 0.7208,
+            "relevance": 0.848,
+            "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -960,12 +951,12 @@
         "audit_id": "aud-cit-iv-vayechi-5674-04-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -973,16 +964,14 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Isaiah_40.11",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Isaiah_40.11",
       "cited_via": [
         {
           "citation_id": "cit-vayechi-5674-04-06",
@@ -1039,10 +1028,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Ezekiel_37.25",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ezekiel_37.25",
       "quote_spans": [
         [
           178,
@@ -1070,7 +1059,7 @@
       "sefaria_ref": "Agra DeKala, Vayechi 17",
       "sefaria_url": "https://www.sefaria.org/Agra_DeKala%2C_Vayechi_17",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "ויקרא יעקב אל בניו (בראשית מט א) ר' יודן אמר ויקרא יעקב לאל להיות עם בניו (ב\"ר פצ\"ח ב'). קשה ליה למה נאמר \"ויקרא ולא ויאמר. לזה קאמר שקרא להש\"י להיות עם בניו בכל זמן, רבי פנחס אמר זימנו לבניו, \"ויקרא מלשון כי שם יאכלו הקרואים (שמואל א' ט יג). והכוונה זימנו, על פי האמור בזהר (ח\"א קמ\"ח ע\"ב) אצל דוד שזימן את המלך מלכו של עולם כביכול, וא\"ל מארי כיון שאתה מזומן אצלי כביכול, תשנה מנהגך ועשה רצוני. כן ביעקב זימן את הש\"י אל בניו, כדי שיעשה רצונם בכל זמן: אמר רבי אבין עשאו אפטרופס על בניו, אפטרופס ממנין את אדם היקר והחשוב. ויתפרש באפשר על פי הנדרש בזהר (ח\"ג ג' ע\"א) \"ויקרא (א א), אתוון \"אוקיר \"אנוש וכו' (ישעיה יג יב). והכוונה למנות הש\"י לאפטרופוס, שהאפטרופוס מחוייב לטעון בעד היתומים אילו הוה אביהון קיים (כתובות ק\"ט ע\"ב):",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "האגרא דכלה דורש את אותו מדרש משולש ומבאר שיעקב הזמין את הבורא לעשות רצון בניו ומינהו לטעון עבורם כיתומים.",
@@ -1085,8 +1074,8 @@
         },
         "blind_target_thesis_he": "מפרש אותן שלוש דעות לפי הזוהר כהתמדת הדבקות, זימון המלך לעשות רצונם ומינוי אפוטרופוס הטוען בעדם."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Agra DeKala, Brooklyn, N.Y., 1993",
+      "source_license_url": "https://www.sefaria.org/Agra_DeKala,_Vayechi_17",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Agra_DeKala,_Vayechi_17",
       "shared_anchors": [
         "Genesis 49:1"

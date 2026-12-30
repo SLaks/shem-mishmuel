@@ -864,12 +864,12 @@
         "audit_id": "aud-cit-vayechi-5684-01-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9251,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9506,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8815,
-            "relevance": 0.9,
+            "lexical_fidelity": 0.9619,
+            "relevance": 1.0,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -881,10 +881,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_96.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_96.1",
       "apparatus_tier": "makor",
       "extra_anchors": [
         {
@@ -924,8 +924,8 @@
       "canonical_excerpt_he": "ביקש יעקב לגלות לבניו קץ הימין ונסתלקה ממנו שכינה אמר שמא חס ושלום יש במטתי פסול",
       "source_text_available": true,
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Pesachim.56a.3",
       "verification": {
         "status": "verified_paraphrase",
         "method": "deterministic_ngram",
@@ -933,13 +933,13 @@
         "audit_id": "aud-cit-idiom-vayechi-5684-01-s03-117",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.3667,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.5101,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.0,
-            "relevance": 0.0,
-            "topic_alignment": 0.0,
+            "lexical_fidelity": 0.325,
+            "relevance": 0.4701,
+            "topic_alignment": 0.1434,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -947,14 +947,13 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "MISSING_RARE_IDF",
             "HIGH_DISPERSION_STOCK_IDIOM"
           ],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org"
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Pesachim.56a.3"
     },
     {
       "citation_id": "cit-cue-vayechi-5684-01-s03-296",
@@ -1016,9 +1015,9 @@
           293
         ]
       ],
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Leviticus_1.1.2",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Leviticus_1.1.2",
       "apparatus_tier": "makor"
     },
@@ -1069,8 +1068,8 @@
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Sifra,_Vayikra_Dibbura_DeNedavah,_Chapter_1.9",
-      "source_version_title": "Venice 1545",
-      "source_version_url": "http://he.wikisource.org/wiki/%D7%A1%D7%A4%D7%A8%D7%90",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Sifra,_Vayikra_Dibbura_DeNedavah,_Chapter_1.9",
       "quote_spans": [
         [
           32,
@@ -1133,10 +1132,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_96.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_96.1",
       "quote_spans": [
         [
           362,
@@ -1175,12 +1174,12 @@
         "audit_id": "aud-cit-mem-vayechi-5684-01-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8662,
+          "composite_score": 0.8638,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7687,
-            "relevance": 0.9165,
+            "relevance": 0.8945,
             "topic_alignment": 0.8396,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1192,9 +1191,9 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_47.28.1",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_47.28.1",
       "extra_anchors": [
         {
@@ -1215,7 +1214,7 @@
           156
         ]
       ],
-      "angle_id": "ang-b9a4447d",
+      "angle_id": "ang-ce153fc7",
       "angle_label_he": "השכלת השבטים להעדיף עבדות ליוסף על פני שעבוד מצרים",
       "apparatus_tier": "makor"
     },
@@ -1264,12 +1263,11 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_1.6",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_1.6",
       "angle_id": "ang-b0459c73",
-      "angle_label_he": "ביאור התחלת השעבוד הרוחני בהתקרבות יעקב למות והסתלקות הצלם",
       "apparatus_tier": "makor"
     },
     {
@@ -1317,10 +1315,10 @@
         }
       },
       "sefaria_url": "https://www.sefaria.org/Genesis_47.29",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_47.29",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_47.29",
       "quote_spans": [
         [
           0,
@@ -1340,9 +1338,7 @@
             ]
           ]
         }
-      ],
-      "angle_id": "ang-26a21893",
-      "angle_label_he": "ביאור התחלת השעבוד הרוחני בהתקרבות יעקב למות והסתלקות הצלם"
+      ]
     },
     {
       "citation_id": "cit-cue-vayechi-5684-01-s04-297",
@@ -1372,12 +1368,12 @@
         "audit_id": "aud-cit-cue-vayechi-5684-01-s04-297",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7454,
+          "composite_score": 0.7461,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5475,
-            "relevance": 0.8767,
+            "relevance": 0.8829,
             "topic_alignment": 0.667,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1389,10 +1385,10 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "CC0",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis_47.29.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Or_HaChaim_on_Genesis_47.29.2",
       "quote_spans": [
         [
           22,
@@ -1424,7 +1420,8 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -1456,10 +1453,10 @@
           62
         ]
       ],
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_9.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_9.2",
       "apparatus_tier": "makor"
     },
     {
@@ -1481,7 +1478,8 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -1490,12 +1488,12 @@
         "audit_id": "aud-cit-mem-vayechi-5684-01-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7678,
+          "composite_score": 0.7811,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7208,
-            "relevance": 0.6062,
+            "relevance": 0.6351,
             "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1507,10 +1505,10 @@
           "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_47.29",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_47.29",
       "quote_spans": [
         [
           0,
@@ -1569,10 +1567,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_96.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_96.1",
       "quote_spans": [
         [
           371,
@@ -1600,7 +1598,8 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -1609,12 +1608,12 @@
         "audit_id": "aud-cit-vayechi-5684-01-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8033,
+          "composite_score": 0.8547,
           "weakest_dimension": "relevance",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8217,
-            "relevance": 0.651,
+            "relevance": 0.7624,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1623,7 +1622,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_relevance"
+          "recommended_action": "none"
         }
       },
       "quote_spans": [
@@ -1634,8 +1633,8 @@
       ],
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Sifra,_Vayikra_Dibbura_DeNedavah,_Chapter_1.9",
-      "source_version_title": "Venice 1545",
-      "source_version_url": "http://he.wikisource.org/wiki/%D7%A1%D7%A4%D7%A8%D7%90",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Sifra,_Vayikra_Dibbura_DeNedavah,_Chapter_1.9",
       "extra_anchors": [
         {
           "char_start": 542,
@@ -1679,12 +1678,12 @@
         "audit_id": "aud-cit-mem-vayechi-5684-01-s08-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1692,16 +1691,14 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_96.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_96.1",
       "quote_spans": [
         [
           371,
@@ -1780,7 +1777,7 @@
       "sefaria_ref": "Gur Aryeh on Bereishit 47:28:3",
       "sefaria_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_47.28.3",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "לפי שבקש לגלות את הקץ. ב\"ר (צו, א). פירוש קץ כל הגלויות, שאין לפרש קץ מצרים – דלמה נסתמא ממנו, שהרי הקץ של מצרים נגלה לאברהם בפירוש, שאמר לו הקב\"ה (ר' לעיל טו, יג) \"ידוע תדע כי גר יהיה זרעך בארץ לא להם ארבע מאות שנה\", ולא ציוה עליו שלא לגלות. ואין לחלק ולומר שלא גלה לו מתי מתחילין לחשוב אלו ארבע מאות, דמכל מקום אם אין לגלות קץ מצרים אין לגלות גם כן דבר זה שהגלות הוא ד' מאות שנה, אלא מפני שרצה לגלות הקץ של כל הגלויות. ואם תאמר אם כן היה לסתום פרשת \"ויקרא יעקב אל בניו\" (להלן מט, א) ולא בהתחלת הפרשה, ויש לתרץ שאין לחלק דבר שהוא ענין אחד לגמרי לשתי פרשיות, שהיה נראה פרשה אחת, ולכך לא שייך לסתום אצל המיתה שכל הענין דבק, ומכיון שלא יוכל לעשות שתי פרשיות ולסתום במקום המיתה בעצמה – רמז בתחלת הענין שבא לספר ימי חייו, שזה התחלת ספור מיתתו:",
       "relationship_type": "dialectical_contrast",
       "footnote_he": "המהר״ל מבאר שאין לחלק עניין אחד שלם לשתי פרשיות ולכן נרמזה הסתימה בתחילת סיפור ימי חייו ולא במקום המיתה עצמה.",
@@ -1795,8 +1792,8 @@
         },
         "blind_target_thesis_he": "גור אריה מתרץ מדוע נסתמה הפרשה בתחילתה ולא בויקרא יעקב כדי שלא לחלק עניין אחד."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Gur Aryeh, Machon Yerushalyim, 1989-1995",
+      "source_license_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_47.28.3",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_47.28.3",
       "shared_anchors": [
         "Rashi on Genesis 47:28:1"
@@ -1873,7 +1870,7 @@
       "sefaria_ref": "Agra DeKala, Shemot 2",
       "sefaria_url": "https://www.sefaria.org/Agra_DeKala%2C_Shemot_2",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "וימת יוסף וכל וכו' וכל וכו' (שמות א ו). הנה פטירת יוסף כבר נכתב בסיום הספר. וגם היה לו לומר בקיצור וימת יוסף וכל הדור וכו'. והנראה דמשמיענו גודל רחמנותו ית\"ש, איך לאט לאט התחיל ענין השעבוד, ובכל פעם נרגש הענין יותר, דהנה כשמת יוסף היו מכובדים מאד, ואחר כך בפטירת האחים התחילה השעבוד, אבל לא בקושי רק בפה רך, ואחר כך בפטירת הדור התחיל קושי השעבוד בחומר וכו':",
       "relationship_type": "complementary_angle",
       "footnote_he": "באגרא דכלה מבואר מתוך רחמנות ה׳ שהשעבוד לא החל בבת אחת אלא בשלבים עד שגבר קושי השעבוד.",
@@ -1888,8 +1885,8 @@
         },
         "blind_target_thesis_he": "הפסוק וימת יוסף ואחיו וכל הדור מורה שהשעבוד החל בהדרגה מכבוד לפה רך ולקושי."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Agra DeKala, Brooklyn, N.Y., 1993",
+      "source_license_url": "https://www.sefaria.org/Agra_DeKala,_Shemot_2",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Agra_DeKala,_Shemot_2",
       "shared_anchors": [
         "Exodus 1:6"

@@ -670,10 +670,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Proverbs_16.11",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Proverbs_16.11",
       "extra_anchors": [
         {
           "char_start": 334,
@@ -690,7 +690,7 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-cc268ba8",
+      "angle_id": "ang-dac1efaf",
       "angle_label_he": "התמיהה במה הייתה שחיטת השעיר עונש ליוסף מידה כנגד מידה",
       "apparatus_tier": "makor"
     },
@@ -725,12 +725,12 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s14-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7462,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.8662,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.75,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.825,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -738,17 +738,15 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_37.31",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_37.31",
       "extra_anchors": [
         {
           "char_start": 385,
@@ -765,7 +763,9 @@
           "source_provider": "sefaria"
         }
       ],
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "angle_id": "ang-ccd9a567",
+      "angle_label_he": "התמיהה במה הייתה שחיטת השעיר עונש ליוסף מידה כנגד מידה"
     },
     {
       "citation_id": "cit-iv-vayeshev-5679-02-s01-01",
@@ -795,12 +795,12 @@
         "audit_id": "aud-cit-iv-vayeshev-5679-02-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -808,16 +808,14 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_105.17",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_105.17",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5679-01-s14-01",
@@ -858,12 +856,12 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s14-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9257,
+          "composite_score": 0.9304,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8966,
-            "relevance": 0.981,
+            "lexical_fidelity": 0.9483,
+            "relevance": 0.9777,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -876,10 +874,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_84.7",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.7",
       "chain_children": [
         {
           "citation_id": "cit-vayeshev-5679-01-s14-02",
@@ -935,13 +933,13 @@
         "audit_id": "aud-cit-vag-vayeshev-5679-01-15-083",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6422,
+          "composite_score": 0.6076,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.564,
-            "relevance": 0.9,
-            "topic_alignment": 0.779,
+            "lexical_fidelity": 0.4636,
+            "relevance": 0.7311,
+            "topic_alignment": 0.6841,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -980,9 +978,9 @@
           "note_he": "מביא שיוסף סבר שיש להם דין בני נח להחמיר ומפרכסת אסורה להם"
         }
       ],
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Agra DeKala, Brooklyn, N.Y., 1993",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Agra_DeKala,_Beshalach_7",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Agra_DeKala,_Beshalach_7",
       "quote_spans": [
         [
@@ -1023,13 +1021,13 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s15-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6537,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.5286,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.401,
-            "relevance": 0.6644,
-            "topic_alignment": 0.5288,
+            "lexical_fidelity": 0.2905,
+            "relevance": 0.5292,
+            "topic_alignment": 0.1805,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1037,16 +1035,16 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "source_text_available": true,
       "source_provider": "sefaria",
       "source_url": "https://www.sefaria.org/Ramban_on_Exodus_30.12.1",
-      "source_license": "CC0",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Ramban_on_Exodus_30.12.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Exodus_30.12.1",
       "apparatus_tier": "remez"
     },
     {
@@ -1095,12 +1093,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-f25d26f7",
-      "angle_label_he": "ביאור דברי המדרש על כפרת יהודה והשבת מלוכתו במסירת נפשו",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_37.33",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_37.33",
       "apparatus_tier": "remez"
     },
     {
@@ -1130,12 +1126,12 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s15-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7677,
+          "composite_score": 0.7667,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.7476,
+            "relevance": 0.7387,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1148,11 +1144,13 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "apparatus_tier": "remez"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_49.9",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_49.9",
+      "apparatus_tier": "remez",
+      "angle_id": "ang-8e031d69",
+      "angle_label_he": "יישוב הטעייה הרוחנית של יעקב בדם השעיר מכוח קדושת מצוות"
     }
   ],
   "parallels": [
@@ -1172,7 +1170,7 @@
       "sefaria_ref": "Gur Aryeh on Bereishit 37:2:8",
       "sefaria_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_37.2.8",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "וישחטו שעיר עזים. אף על גב שלא לקה באבר מן החי, מכל מקום לקה על מה שאמר שאכלו אבר מן החי, והראה לו השם יתברך כי אינם אוכלים חי אלא שחוט, ובדבר הזה נלקה, כי בא לו על ידי זה צרה. ומה שלא לקה לגמרי באבר מן החי, כדי שידע יוסף כי חשד אותם שלא כדין, וזה מדותיו של הקב\"ה, כי תחלה מראה לו שחטא ומביא עליו המכה, ולפיכך \"וישחטו שעיר עיזים\" (פסוק לא), ובודאי יוסף הצדיק ידע מזה שחטא בכל דבר, ושוב לא היה צריך להראות לו עוד שאינם חשודים בכל שאר עבירות. והוא דומה לדיין שמגיד לו תחלה שחטא ואחר כך מכה אותו, כדי שידע למה הוא מכה אותו ויקבל הדין:",
       "relationship_type": "complementary_angle",
       "footnote_he": "שני הספרים דנים במדרש פלס ומאזני משפט ותמהים כיצד מעשה כשר של שחיטת השעיר נעשה עונש ליוסף אף שלא לקה באבר מן החי. המהר״ל בגור אריה מבאר שכדיין המוכיח לנאשם את חטאו קודם מתן הדין, הראה הקב״ה ליוסף שאחיו אינם אוכלים חי אלא שחוט כדי שיצדיק עליו את הדין; ואילו אצלנו מוסף עומק פנימי שמצות השחיטה האירה בדם השעיר והסתירה מיעקב בטביעת עין רוחנית להבחין שאין זה דם אדם.",
@@ -1187,8 +1185,8 @@
         },
         "blind_target_thesis_he": "ביאור הפסוק וישחטו שעיר עזים שמאחר שליוסף באה צרה על ידי שחיטה כשרה הראה לו השם שחשד בהם לשווא כדיין המודיע החטא קודם העונש"
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Gur Aryeh, Machon Yerushalyim, 1989-1995",
+      "source_license_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_37.2.8",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_37.2.8",
       "guiding_question_he": "כיצד שימשה שחיטת השעיר הכשרה עצמה עונש מידה כנגד מידה ליוסף לפני ירידתו למצרים",
       "scope": "segment",
@@ -1231,7 +1229,7 @@
         "blind_target_thesis_he": "מבאר את הקושי במדרש על פסוק וישחטו שעיר עזים שממנו למדו שלא אכלו אבר מן החי אף שבפשטות שחטו לטבילת הכתונת, ומפרש מתוך ניקוד הפתח שכבר שחטו מקודם לאכילתם ורק אחר כך טבלו בדם."
       },
       "source_license_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_37.31.1",
-      "source_version_title": "Be'er Mayim Chaim, Jerusalem 1991.",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Genesis_37.31.1",
       "one_line_note_he": "כדי ליישב את טעיית יעקב בדם השעיר מניח השם משמואל שאכן נתקיימה בשעיר מצות שחיטה ממש",
       "scope": "segment",
@@ -1292,7 +1290,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "במדרש פלס ומאזני משפט לה'",
       "title_he": "התמיהה במה הייתה שחיטת השעיר עונש ליוסף מידה כנגד מידה",
-      "synthesis_he": "מדרש שכל טוב, בראשית ל״ז:ב׳:ט׳: ראו במדרש שכל טוב לבראשית ל״ז ב׳ מקור שלושת עונשי יוסף מידה כנגד מידה · גור אריה על בראשית ל״ז:ב׳:ח׳: שני הספרים דנים במדרש פלס ומאזני משפט ותמהים כיצד מעשה כשר של שחיטת השעיר נעשה עונש ליוסף אף · באר מים חיים, בראשית ל״ז:ל״א:א׳: כדי ליישב את טעיית יעקב בדם השעיר מניח השם משמואל שאכן נתקיימה בשעיר מצות שחיטה ממש",
+      "synthesis_he": "מדרש שכל טוב, בראשית ל״ז:ב׳:ט׳: ראו במדרש שכל טוב לבראשית ל״ז ב׳ מקור שלושת עונשי יוסף מידה כנגד מידה · גור אריה על בראשית ל״ז:ב׳:ח׳: שני הספרים דנים במדרש פלס ומאזני משפט ותמהים כיצד מעשה כשר של שחיטת השעיר נעשה עונש ליוסף אף שלא לקה באבר מן החי. המהר״ל בגור אריה מבאר · באר מים חיים, בראשית ל״ז:ל״א:א׳: כדי ליישב את טעיית יעקב בדם השעיר מניח השם משמואל שאכן נתקיימה בשעיר מצות שחיטה ממש",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",

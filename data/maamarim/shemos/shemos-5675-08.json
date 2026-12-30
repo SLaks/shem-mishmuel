@@ -157,8 +157,10 @@
           },
           "linked_citation_ids": [
             "cit-shemos-5675-08-03",
-            "cit-shemos-5675-08-04",
             "cit-shemos-5675-08-05"
+          ],
+          "linked_parallel_ids": [
+            "par-shemos-5675-08-02"
           ]
         },
         {
@@ -458,9 +460,6 @@
           "resolves_step_id": "p1-m2",
           "linked_citation_ids": [
             "cit-shemos-5675-08-09"
-          ],
-          "linked_self_ref_ids": [
-            "sref-knal-shemos-5675-08-s02-493"
           ]
         },
         {
@@ -495,17 +494,9 @@
           },
           "resolves_step_id": "p1-m2",
           "linked_citation_ids": [
-            "cit-shemos-5675-08-02"
+            "cit-shemos-5675-08-02",
+            "cit-cue-shemos-5675-08-s02-116"
           ]
-        }
-      ],
-      "biur_notes": [
-        {
-          "note_id": "bn-shemos-5675-08-s02-knal",
-          "kind": "knal_premise",
-          "anchor_he": "כנ\"ל",
-          "explanation_he": "נסמך על המבואר לעיל באות א׳: שתי קושיות על נטילת הכהונה ממשה והורשתה לבני אהרן",
-          "target_seg_index": 1
         }
       ]
     },
@@ -744,12 +735,12 @@
         "audit_id": "aud-cit-shemos-5675-08-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -757,10 +748,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "quote_spans": [
@@ -770,10 +759,12 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_4.14",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_4.14",
+      "angle_id": "ang-fe771f0c",
+      "angle_label_he": "שתי קושיות על נטילת הכהונה ממשה והורשתה לבני אהרן"
     },
     {
       "citation_id": "cit-shemos-5675-08-05",
@@ -820,10 +811,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_3.17",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_3.17",
       "apparatus_tier": "makor",
       "extra_anchors": [
         {
@@ -873,12 +864,12 @@
         "audit_id": "aud-cit-shemos-5675-08-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8652,
+          "composite_score": 0.8656,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.8455,
+            "relevance": 0.8489,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -897,10 +888,12 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Zevachim_102a.8",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Zevachim_102a.8",
+      "angle_id": "ang-c5ac7d46",
+      "angle_label_he": "שתי קושיות על נטילת הכהונה ממשה והורשתה לבני אהרן"
     },
     {
       "citation_id": "cit-shemos-5675-08-09",
@@ -955,10 +948,10 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "source_license": "CC0",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Ramban_on_Exodus_4.13.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Exodus_4.13.1"
     },
     {
       "citation_id": "cit-shemos-5675-08-02",
@@ -1026,12 +1019,11 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "https://korenpub.co.il/collections/the-noe-edition-koren-talmud-bavli-1",
-      "angle_id": "ang-708cbe57",
-      "angle_label_he": "ביאור חטא משה מול מידת אהרן להשפיל עצמו למען ישראל"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Yoma_18a.12",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Yoma_18a.12",
+      "angle_id": "ang-708cbe57"
     },
     {
       "citation_id": "cit-cue-shemos-5675-08-s02-116",
@@ -1081,7 +1073,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-shemos-5675-08-11",
@@ -1091,13 +1084,13 @@
         "char_end": 231,
         "exact_text": "עוד מלמד שלא הי' משה פונה לעסקיו אלא מן ההר אל העם"
       },
-      "category": "rishonim",
+      "category": "midrash_halacha",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "מדרש לקח טוב, שמות י״ט:י״ד:א׳",
-      "sefaria_ref": "Midrash Lekach Tov, Exodus 19:14:1",
-      "sefaria_url": "https://www.sefaria.org/Midrash_Lekach_Tov,_Exodus_19.14.1",
-      "canonical_excerpt_he": "וירד משה מן ההר אל העם. מלמד שלא היה משה רבינו פונה לעסקיו, ולא היה יורד לתוך ביתו אלא מן ההר אל העם, ולא היה בו עסק אלא סרסור בין הקב״ה לישראל, אין לי אלא בהר סיני שלא היה פונה לעסקיו אלא מן ההר אל העם, מנין שאף באהל מועד כן, ת״ל ויצא ודבר אל בני ישראל (שמות לד לד).",
+      "display_ref_he": "מכילתא דרבי ישמעאל ג׳:ט״ו",
+      "sefaria_ref": "Mekhilta DeRabbi Yishmael, Tractate Bachodesh 3:15",
+      "sefaria_url": "https://www.sefaria.org/Mekhilta_DeRabbi_Yishmael,_Tractate_Bachodesh_3.15",
+      "canonical_excerpt_he": "...וַיְכַבְּסוּ שִׂמְלֹתָם.\"] \"וַיֵּרֶד מֹשֶׁה מִן הָהָר אֶל הָעָם\", מְלַמֵּד שֶׁלֹּא הָיָה מֹשֶׁה פּוֹנֶה לַעֲסָקָיו, וְלֹא הָיָה יוֹרֵד לְבֵיתוֹ, אֶלָּא מִן הָהָר אֶל הָעָם. אֵין לִי אֶלָּא דִּבְּרוֹת הַר סִינַי, דִּבְּרוֹת אֹהֶל מוֹעֵד מְנַיִן? תִּלְמֹד לוֹמַר: (שמות לד,לד) \"וְיָצָא וְדִבֶּר אֶל בְּנֵי יִשְׂרָאֵל אֵת אֲשֶׁר יְצֻוֶּה.\" וּמְנַיִן לְכָל הָעֲלִיּוֹת שֶׁהָיָה עוֹלֶה, בַּבֹּקֶר הָיָה עוֹלֶה? שֶׁנֶּאֱמַר: (שמות לד,ב-ד) \"וֶהְיֵה נָכוֹן לַבֹּקֶר, וְעָלִיתָ בַבֹּקֶר אֶל הַר סִינַי, וְנִצַּבְתָּ לִי שָׁם עַל רֹאשׁ הָהָר....",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -1129,16 +1122,24 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Midrash_Lekach_Tov,_Exodus_19.14.1",
+      "source_license_url": "https://www.sefaria.org/Mekhilta_DeRabbi_Yishmael,_Tractate_Bachodesh_3.15",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_Lekach_Tov,_Exodus_19.14.1",
+      "source_version_url": "https://www.sefaria.org/Mekhilta_DeRabbi_Yishmael,_Tractate_Bachodesh_3.15",
+      "apparatus_tier": "makor",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Midrash Lekach Tov, Exodus 19:14:1",
+          "display_he": "מדרש לקח טוב, שמות י״ט:י״ד:א׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        }
+      ],
       "quote_spans": [
         [
-          165,
-          202
+          69,
+          174
         ]
-      ],
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-mem-shemos-5675-08-s03-01",
@@ -1168,13 +1169,13 @@
         "audit_id": "aud-cit-mem-shemos-5675-08-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8411,
+          "composite_score": 0.7582,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.6692,
-            "relevance": 1.0,
-            "topic_alignment": 1.0,
+            "lexical_fidelity": 0.6042,
+            "relevance": 0.6805,
+            "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1185,10 +1186,10 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01642.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Esther_Rabbah,_Proem_7",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Esther_Rabbah,_Proem_7",
       "quote_spans": [
         [
           67,
@@ -1284,7 +1285,10 @@
       "scope": "source",
       "rhetorical_stance": "yesod_lineage",
       "stratum": "rishonim_supercommentaries",
-      "one_line_note_he": "הרשב״ם מקדים ומצרף את סירוב משה לשאר הממאנים ללכת כיעקב, יונה ובלעם, ומביא את הדרש שבכל מקום שנאמר חרון אף נעשה רושם בנטילת הכהונה ממשה והעברתה לאהרן, לצד הפשט של פגישת המלון."
+      "one_line_note_he": "הרשב״ם מקדים ומצרף את סירוב משה לשאר הממאנים ללכת כיעקב, יונה ובלעם, ומביא את הדרש שבכל מקום שנאמר חרון אף נעשה רושם בנטילת הכהונה ממשה והעברתה לאהרן, לצד הפשט של פגישת המלון.",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
   "theme_memberships": []

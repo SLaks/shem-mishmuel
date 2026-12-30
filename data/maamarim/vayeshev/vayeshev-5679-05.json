@@ -370,13 +370,13 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s19-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7344,
+          "composite_score": 0.7191,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.8182,
-            "relevance": 0.9522,
-            "topic_alignment": 0.8782,
+            "lexical_fidelity": 0.8053,
+            "relevance": 0.8309,
+            "topic_alignment": 0.8681,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -390,10 +390,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_84.15",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.15",
       "chain_children": [
         {
           "citation_id": "cit-iv-vayeshev-5679-05-s01-01",
@@ -417,8 +417,7 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "angle_id": "ang-00b7b451",
-      "angle_label_he": "פסק השבטים סילק חיי יוסף והצלת ראובן השיבה לו חיים"
+      "angle_id": "ang-00b7b451"
     },
     {
       "citation_id": "cit-iv-vayeshev-5679-05-s01-01",
@@ -465,10 +464,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_37.21",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_37.21",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5679-01-s19-01",
@@ -478,8 +477,6 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-00c4aaca",
-      "angle_label_he": "ביאור הצלת יוסף על ידי ראובן מתוך הציות לגזרת שמים",
       "apparatus_tier": "makor"
     },
     {
@@ -510,12 +507,12 @@
         "audit_id": "aud-cit-iv-vayeshev-5679-05-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -523,16 +520,14 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Deuteronomy_4.43",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Deuteronomy_4.43",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5679-01-s19-01",
@@ -548,9 +543,7 @@
           25
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-4cf15f92",
-      "angle_label_he": "פסק השבטים סילק חיי יוסף והצלת ראובן השיבה לו חיים"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-vayeshev-5679-05-s01-320",
@@ -581,13 +574,13 @@
         "audit_id": "aud-cit-cue-vayeshev-5679-05-s01-320",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.3491,
+          "composite_score": 0.3478,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.18,
             "relevance": 0.0,
-            "topic_alignment": 0.3057,
+            "topic_alignment": 0.2857,
             "surrounding_context": 0.9,
             "work_authority_match": 0.2,
             "span_boundary_integrity": 1.0,
@@ -601,10 +594,10 @@
           "recommended_action": "re_retrieve_with_context_constraint"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Pesachim_118a.20",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Pesachim_118a.20",
       "apparatus_tier": "remez"
     },
     {
@@ -634,13 +627,13 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s19-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5881,
+          "composite_score": 0.5917,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4783,
             "relevance": 0.9,
-            "topic_alignment": 0.1803,
+            "topic_alignment": 0.1889,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -652,10 +645,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Torat Emet 363",
-      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Mishneh_Torah,_Repentance_3.7",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Mishneh_Torah,_Repentance_3.7",
       "quote_spans": [
         [
           0,
@@ -686,7 +679,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "חילוף גירסא בדפוס בין תיבת שראו לתיבת שראוי בהשגת הראבד"
+        "girsa_variant_note_he": "חילוף גירסא בדפוס בין תיבת שראו לתיבת שראוי בהשגת הראבד",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_girsa_variant",
@@ -695,12 +689,12 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s19-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9125,
+          "composite_score": 0.912,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8585,
-            "relevance": 0.9479,
+            "relevance": 0.9427,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -713,10 +707,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "ToratEmet",
-      "source_version_url": "http://www.toratemetfreeware.com/online/d_root__035_mshnh_torh_lhrmbm.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Hasagot_HaRa'avad_on_Mishneh_Torah,_Repentance_3.7.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Hasagot_HaRa'avad_on_Mishneh_Torah,_Repentance_3.7.1",
       "quote_spans": [
         [
           52,
@@ -795,7 +789,7 @@
       "sefaria_ref": "Shem MiShmuel, Bereshit 9",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Bereshit_9",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "ונראה דלוטה בזה טעם פנימי עפ\"מ שהגיד כ\"ק אבי אדמו\"ר זצללה\"ה בענין ערי מקלט של רוצח מחמת שחטא בחיים אבד את חיותו ומש\"ה אין לו דמים ותקנת ערי מקלט היא שעכ\"פ ישיג חיים חדשים באמצעות הלויים שמהותם כשמם דבקים ונלוים לשמים וכל עבודתם היא בשיר ודבקות, והוא באשר נטפל אליהם שואב באמצעותם חיים חדשים, וע\"כ כשיצא מעיר מקלטו שוב אין לו דמים עכ\"ד, וממוצא הדברים ששורש חיים שהי' לו מכבר נסתלק ממנו והוא שצריך לשאוב חיים חדשים משורש אחר וכאלו נעשה ברי' חדשה, ובזה פרשנו דברי הזוה\"ק שבקצת מקומות שלחטא הידוע אינו מועיל תשובה, היינו משום דאמרו ז\"ל שהוא כאלו שפך דמים, וא\"כ תשובה בפשיטות שהוא לשוב למקומו הראשון זהו שאין לו, אבל מ\"מ יש לו תקנה להתחיל מחדש כאלו היום נולד, זה ודאי מועיל, ולא גרע מגר שנתגייר שהוא כקטן שנולד דמי, וא\"כ זה שהתחיל מחדש טל תורה מחייהו ושואב חיים חדשים באמצעות התורה,...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בפרשת בראשית תרע\"ט מרחיב המחבר את אותה תורת אביו האבני נזר על ערי המקלט ומוסיף שני בירורים מהותיים: כיוון ששורש חיי הרוצח נסתלק בחטאו ואין לו דמים, השראת הלוויים המקושרים לשורש החיים עושה אותו כבריה חדשה ממש השואבת חיות משורש אחר, ולכן אם יצא מעיר מקלטו שוב אין לו דמים. הבנה זו מטעימה מדוע הצלת ראובן ליוסף כנגד גזר דין השבטים דומה לעיר מקלט הנותנת חיים חדשים.",
@@ -810,8 +804,8 @@
         },
         "blind_target_thesis_he": "מביא אותו יסוד בשם אביו שבערי מקלט הרוצח שאין לו דמים שואב חיים חדשים מהלויים הדבקים בשמים בשיר, ומסיק מכאן ששורש חייו הקודם נסתלק ועליו לשאוב חיות משורש אחר ולהיעשות כבריה חדשה."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Bereshit_9",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Bereshit_9",
       "guiding_question_he": "מדוע אין לרוצח דמים כשיצא מעיר מקלטו וכיצד הופך החיבור ללוויים לבריאה חדשה",
       "scope": "segment",
@@ -839,7 +833,7 @@
       "sefaria_ref": "Shem MiShmuel, Vaetchanan 3:28-30",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vaetchanan_3.28-30",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "...יציאת מצרים ומ\"ת דכתיב בי' ולמען תהי' יראתו על פניכם לבלתי תחטאו וכל נסי המדבר, מ\"מ לא עצרו כח ונתדלדל ענינם עד שחזרו להיות ממרים כמ\"ש ממרים הייתם עם ה' מיום דעתי אתכם, ק\"ו להבא דור באי הארץ שיחזור ענינם להתנהג ע\"י טבע לחרוש ולזרוע וכדומה, ולא יראו עוד כ\"כ נסים ונפלאות כבימי משה, ויתיאשו בעצמם מלהשיג הנדרש להיות עובדי ה' באמת ובתמים, לזה הקדים משרע\"ה ענין ערי מקלט, והוא עפ\"י מה שהגיד כ\"ק אבי אדומו\"ר זצללה\"ה ענין ערי המקלט וכן כל ערי הלוים שקולטין את הרוצח, משום דרוצח שחטא ענשו הוא שניטלת ממנו חיותו ואין לו דם ומ\"מ יש לו תקנה לישב בעיר מקלטו להיות נספח אל הלוים ויהי' לו חיות באמצעות הלוים, כי כל ענין הלוים ועבודתם הוא בחיות והתלהבות ושירה, עכת\"ד, א\"כ במה שהפריש את ערי המקלט הראה אותם לדעת שאפי' מי שאין לו חיות מצד עצמו, עוד לא אבדה תקותו, כי יכול לשאוב חיים חדשים...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בפרשת ואתחנן משבץ המחבר את תורת האבני נזר על ערי מקלט ושירת הלויים בתוך משמעות ההקדמה של משה רבינו לעבר הירדן: להורות לאדם שגם מי שאיבד את חיותו מצד עצמו עוד לא אבדה תקוותו ויכול לשאוב חיים חדשים בהסתפחותו אל הלויים.",
@@ -854,8 +848,8 @@
         },
         "blind_target_thesis_he": "ערי מקלט וערי הלויים קולטים את הרוצח שניטלה חיותו כדי שיסתפח אל הלויים וישאב חיים חדשים מהתלהבותם ושירתם ללמד שלא אבדה תקוה"
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan_3.28-30",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan_3.28-30",
       "one_line_note_he": "ראו בשם משמואל ואתחנן תרע\"ה מדוע הקדים משה את ערי המקלט לחיזוק ישראל",
       "target_maamar_id": "vaeschanan-5675-04",

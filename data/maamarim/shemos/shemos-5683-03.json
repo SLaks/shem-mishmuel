@@ -308,14 +308,21 @@
             "avodah": 0.045
           },
           "linked_parallel_ids": [
-            "par-pp-shemos-5683-03-s01-besht-ur-source-karvah"
+            "par-pp-shemos-5683-03-s01-besht-ur-source-karvah",
+            "par-shemos-5683-03-02",
+            "par-shemos-5683-03-03"
           ],
           "linked_citation_ids": [
             "cit-shemos-5683-03-02",
+            "cit-cue-shemos-5683-03-s01-200",
             "cit-shemos-5683-03-01",
             "cit-mem-shemos-5683-03-s01-01",
-            "cit-shemos-5683-03-05",
-            "cit-mem-shemos-5683-03-s01-02"
+            "cit-mem-shemos-5683-03-s01-03",
+            "cit-mem-shemos-5683-03-s01-02",
+            "cit-cue-shemos-5683-03-s01-201"
+          ],
+          "linked_self_ref_ids": [
+            "sref-shemos-5683-03-s01-148"
           ]
         },
         {
@@ -356,28 +363,9 @@
             "checksum_3cons": "למה"
           },
           "linked_citation_ids": [
+            "cit-cue-shemos-5683-03-s01-203",
             "cit-shemos-5683-03-03"
           ]
-        }
-      ],
-      "biur_notes": [
-        {
-          "note_id": "bn-shemos-5683-03-s01-mus-1",
-          "kind": "kiyzua_axiom",
-          "anchor_he": "וידוע (שפלות)",
-          "explanation_he": "הכרה מפוכחת שאין כח האדם מעצמו אלא ממתנת ה׳, המביאה לפתיחות ללמוד ולהשתנות — בלי ליפול לעצבות.",
-          "root_ref": "Taanit 7a",
-          "root_display_he": "תענית ז ע״א",
-          "musag_id": "shiflut"
-        },
-        {
-          "note_id": "bn-shemos-5683-03-s01-mus-2",
-          "kind": "kiyzua_axiom",
-          "anchor_he": "וידוע (גאולה)",
-          "explanation_he": "יציאה ממיצר, שעבוד והסתר אל חירות רוחנית וגילוי אמת — הן ברמה האישית בכל יום והן ברמה הלאומית-היסטורית.",
-          "root_ref": "Psalms 69:19",
-          "root_display_he": "תהלים סט, יט",
-          "musag_id": "geulah"
         }
       ],
       "typos": [
@@ -478,12 +466,12 @@
       ],
       "ellipsis_tail_he": "וְהַסְּנֶ֖ה אֵינֶ֥נּוּ אֻכָּֽל׃",
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-aee76fd6",
-      "angle_label_he": "שליחת אש התעוררות בלב ישראל והכנה לשמיעת קול התשובה בשבת"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_3.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_3.2",
+      "angle_id": "ang-e9673a94",
+      "angle_label_he": "מעלת השפלות בישראל ובמשה ובסיני כסיבת השראת השכינה"
     },
     {
       "citation_id": "cit-cue-shemos-5683-03-s01-200",
@@ -541,7 +529,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-shemos-5683-03-01",
@@ -571,13 +560,13 @@
         "audit_id": "aud-cit-shemos-5683-03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9395,
-          "weakest_dimension": "surrounding_context",
+          "composite_score": 0.9311,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.9125,
             "relevance": 1.0,
-            "topic_alignment": 0.9016,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -595,10 +584,10 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_2.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_2.5",
       "cited_via": [
         {
           "citation_id": "cit-cue-shemos-5683-03-s01-200",
@@ -608,9 +597,7 @@
           "source_provider": "unavailable",
           "unresolved_source_id": "unres-cit-cue-shemos-5683-03-s01-200"
         }
-      ],
-      "angle_id": "ang-278fb5ee",
-      "angle_label_he": "מעלת השפלות בישראל ובמשה ובסיני כסיבת השראת השכינה"
+      ]
     },
     {
       "citation_id": "cit-mem-shemos-5683-03-s01-01",
@@ -640,12 +627,12 @@
         "audit_id": "aud-cit-mem-shemos-5683-03-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7609,
+          "composite_score": 0.7597,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.6871,
+            "relevance": 0.6762,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -657,19 +644,17 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Song_of_Songs_5.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Song_of_Songs_5.2",
       "quote_spans": [
         [
           40,
           56
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-73035fe7",
-      "angle_label_he": "שליחת אש התעוררות בלב ישראל והכנה לשמיעת קול התשובה בשבת"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-shemos-5683-03-s01-03",
@@ -716,10 +701,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_3.11-12",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_3.11-12",
       "extra_anchors": [
         {
           "char_start": 357,
@@ -761,8 +746,9 @@
           131
         ]
       ],
-      "angle_id": "ang-b637ed31",
-      "angle_label_he": "מעלת השפלות בישראל ובמשה ובסיני כסיבת השראת השכינה"
+      "angle_id": "ang-5294aa63",
+      "angle_label_he": "מעלת השפלות בישראל ובמשה ובסיני כסיבת השראת השכינה",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-shemos-5683-03-s01-02",
@@ -792,12 +778,12 @@
         "audit_id": "aud-cit-mem-shemos-5683-03-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8146,
+          "composite_score": 0.8099,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.695,
-            "relevance": 0.8662,
+            "relevance": 0.8235,
             "topic_alignment": 0.7821,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -809,13 +795,12 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Numbers_12.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Numbers_12.3",
       "apparatus_tier": "makor",
-      "angle_id": "ang-d4546084",
-      "angle_label_he": "מעלת השפלות בישראל ובמשה ובסיני כסיבת השראת השכינה"
+      "angle_id": "ang-d4546084"
     },
     {
       "citation_id": "cit-cue-shemos-5683-03-s01-201",
@@ -864,7 +849,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-shemos-5683-03-s01-203",
@@ -894,12 +880,12 @@
         "audit_id": "aud-cit-cue-shemos-5683-03-s01-203",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7392,
+          "composite_score": 0.7376,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5355,
-            "relevance": 0.8748,
+            "relevance": 0.8605,
             "topic_alignment": 0.6577,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -920,7 +906,8 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Sha'ar_Ma'amarei_Razal,_Midrashim_1.8",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sha'ar_Ma'amarei_Razal,_Midrashim_1.8"
+      "source_version_url": "https://www.sefaria.org/Sha'ar_Ma'amarei_Razal,_Midrashim_1.8",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-shemos-5683-03-03",
@@ -976,12 +963,10 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
-      "angle_id": "ang-88fb727e",
-      "angle_label_he": "מעלת השפלות בישראל ובמשה ובסיני כסיבת השראת השכינה"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Megillah_29a.10",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Megillah_29a.10"
     }
   ],
   "parallels": [
@@ -1002,8 +987,8 @@
       "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
       "sefaria_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
       "target_excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית צריך לגאול את נפשו בפרטות.",
       "relationship_type": "lineage_root",
       "rhetorical_stance": "oral_ur_source",
@@ -1030,7 +1015,7 @@
       "blueprint_step_ids": [
         "p1-m1"
       ],
-      "source_version_title": "Eichen edition. Jerusalem, 2011",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4"
     },
     {
@@ -1074,7 +1059,10 @@
       "scope": "segment",
       "rhetorical_stance": "complementary_elaboration",
       "stratum": "beshtian_chabad_general",
-      "guiding_question_he": "כיצד גורמת גדלות השגתו של משה באלקות דווקא להקטנת עצמו, ובמה מסביר זאת משך חכמה את הבחירה בסיני?"
+      "guiding_question_he": "כיצד גורמת גדלות השגתו של משה באלקות דווקא להקטנת עצמו, ובמה מסביר זאת משך חכמה את הבחירה בסיני?",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-shemos-5683-03-03",
@@ -1118,7 +1106,10 @@
       "scope": "segment",
       "rhetorical_stance": "plugta_counter_thesis",
       "stratum": "beshtian_chabad_general",
-      "one_line_note_he": "השווה את ביאור שם משמואל שמות תרפ״ג על ענוות משה לביאור ליקוטי מוהר״ן כי ההקטנה קשורה בחרון אף הנמתק ברחמנות"
+      "one_line_note_he": "השווה את ביאור שם משמואל שמות תרפ״ג על ענוות משה לביאור ליקוטי מוהר״ן כי ההקטנה קשורה בחרון אף הנמתק ברחמנות",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
   "theme_memberships": [],

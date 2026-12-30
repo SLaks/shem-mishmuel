@@ -561,35 +561,6 @@
           },
           "resolves_step_id": "p2-m1"
         }
-      ],
-      "biur_notes": [
-        {
-          "note_id": "bn-chanukah-5681-07-s02-mus-1",
-          "kind": "kiyzua_axiom",
-          "anchor_he": "כידוע (מלכות)",
-          "explanation_he": "הספירה התחתונה המקבלת מכל הספירות ומביאה את רצון ה׳ לידי גילוי מעשי בעולם; מזוהה עם השכינה, כנסת ישראל ודוד המלך.",
-          "root_ref": "Zohar 1:181a",
-          "root_display_he": "זוהר ח״א קפא ע״א",
-          "musag_id": "malchut"
-        },
-        {
-          "note_id": "bn-chanukah-5681-07-s02-mus-2",
-          "kind": "kiyzua_axiom",
-          "anchor_he": "כידוע (דעת)",
-          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
-          "root_ref": "Tanya, Likutei Amarim 3",
-          "root_display_he": "תניא ליקוטי אמרים פרק ג",
-          "musag_id": "daat"
-        },
-        {
-          "note_id": "bn-chanukah-5681-07-s02-mus-3",
-          "kind": "kiyzua_axiom",
-          "anchor_he": "כידוע (כוונה)",
-          "explanation_he": "כיוון הלב והדעת במצוה או בתפילה אל תכליתה האמיתית — עמידה נוכחת לפני ה׳ ולא עשייה מכנית.",
-          "root_ref": "Rosh Hashanah 28a",
-          "root_display_he": "ראש השנה כח ע״א",
-          "musag_id": "kavanah"
-        }
       ]
     }
   ],
@@ -621,12 +592,12 @@
         "audit_id": "aud-cit-chanukah-5681-07-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.792,
+          "composite_score": 0.7891,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6375,
-            "relevance": 0.8364,
+            "relevance": 0.8095,
             "topic_alignment": 0.7372,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -639,9 +610,9 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Orach Chaim, Vilna, 1923",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Tur,_Orach_Chayim_670.1",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Tur,_Orach_Chayim_670.1",
       "extra_anchors": [
         {
@@ -659,7 +630,7 @@
       "apparatus_tier": "makor",
       "quote_spans": [
         [
-          65,
+          61,
           103
         ]
       ],
@@ -692,13 +663,13 @@
         "audit_id": "aud-cit-chanukah-5681-07-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5836,
+          "composite_score": 0.5866,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.325,
-            "relevance": 0.5253,
-            "topic_alignment": 0.3065,
+            "relevance": 0.5648,
+            "topic_alignment": 0.303,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -712,19 +683,17 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Daniel_2.32",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Daniel_2.32",
       "quote_spans": [
         [
           80,
           117
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-5ee1951c",
-      "angle_label_he": "ניגוד יוון כנחש השקר מול נקודת האמת שבחותם כהן גדול"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-07-s02-03",
@@ -753,13 +722,13 @@
         "audit_id": "aud-cit-chanukah-5681-07-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7586,
+          "composite_score": 0.757,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5529,
             "relevance": 0.9,
-            "topic_alignment": 0.6967,
+            "topic_alignment": 0.6713,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -771,10 +740,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_35.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_35.5",
       "apparatus_tier": "remez"
     },
     {
@@ -838,14 +807,15 @@
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "אור החמה על הזוהר א׳:רע״ו:א׳",
-      "sefaria_ref": "Ohr HaChammah on Zohar 1:276:1",
-      "sefaria_url": "https://www.sefaria.org/Ohr_HaChammah_on_Zohar_1.276.1",
-      "canonical_excerpt_he": "ויברא אלדי\"ם את התנינים הגדולים דא יעקב ועשו. וקראם תנינים גדולים במה שידעת כי יש לויתן טמא וטהור והטהור הוא בת\"ת הנק' לויתן כי הוא בסוד לוי שהוא הת\"ת המערה בלויה שלו היא המ'. וכן יש לויתן נחש בריח בטומאה והוא סמאל עם לילית כנודע וכל השאר מבואר. ואו' אלין שאר דרגין דבינייהו הם המלאכים וההיכלות אשר בין המ' לקליפות. ואמר כי להיות שיעקב היא בת\"ת המתייחד עם המ' הוא אצטריך למיזל בערמה לקבל עשו דאיהו סמאל משא\"כ אברהם ויצחק ועוד עשו לא נולד בעולם. וגם כי אינן בעלה דמטרוניתא כמו יעקב.",
+      "display_ref_he": "זוהר הקדוש, תולדות ד׳:ל׳–ט׳:ע״ג",
+      "sefaria_ref": "Zohar, Toldot 4:30-9:73",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Toldot_4.30-9.73",
+      "canonical_excerpt_he": "...הָא דְּאָמַר רִבִּי שִׁמְעוֹן, מַאי דִכְתִיב, (בראשית א׳:כ״א) וַיִּבְרָא אֱלהִים אֶת הַתַּנִּינִים הַגְּדוֹלִים, דָּא יַעֲקֹב וְעֵשָׂו. (בראשית א׳:כ״א) וְאֶת כָּל נֶפֶשׁ הַחַיָּה הָרוֹמֶשֶׂת, אִלֵּין שְׁאָר דַּרְגִּין דְּבֵינַיְיהוּ, וַדַּאי אִתְעֲבִיד יַעֲקֹב חַכִּים לְקֳבְלֵיהּ דְּהַהוּא חִוְיָא אָחֳרָא וְהָכִי אִצְטְרִיךְ. וּבְגִין כָּךְ בְּכָל יַרְחָא וְיַרְחָא חַד שָׂעִיר, בְּגִין לְאַמְשָׁכָא לֵיהּ לְאַתְרֵיהּ וְיִתְפְּרַשׁ מִן סִיהֲרָא.... ......",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט מהזיכרון בשינוי שם השם ובתרגום המילה דא למילה זה"
+        "girsa_variant_note_he": "ציטוט מהזיכרון בשינוי שם השם ובתרגום המילה דא למילה זה",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -854,23 +824,24 @@
         "audit_id": "aud-cit-chanukah-5681-07-s02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6306,
+          "composite_score": 0.5959,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.7935,
-            "relevance": 0.9132,
-            "topic_alignment": 0.8589,
+            "lexical_fidelity": 0.8033,
+            "relevance": 0.9392,
+            "topic_alignment": 0.35,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.25,
+            "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.92
+            "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "SUPERCOMMENTARY_OVER_BASE"
+            "MULTI_CHAPTER_SPAN",
+            "EXPLICIT_WORK_MISMATCH"
           ],
-          "recommended_action": "prefer_base_work"
+          "recommended_action": "re_retrieve_with_context_constraint"
         }
       },
       "source_text_available": true,
@@ -884,18 +855,26 @@
           "source_provider": "sefaria"
         }
       ],
-      "source_url": "https://www.sefaria.org/Ohr_HaChammah_on_Zohar_1.276.1",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Ohr Hachama, Peremyshl, 1896-1898",
-      "source_version_url": "https://www.sefaria.org/Ohr_HaChammah_on_Zohar_1.276.1",
+      "source_url": "https://www.sefaria.org/Zohar,_Toldot_4.30-9.73",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Zohar,_Toldot_4.30-9.73",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Zohar,_Toldot_4.30-9.73",
+      "apparatus_tier": "makor",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Ohr HaChammah on Zohar 1:276:1",
+          "display_he": "אור החמה על הזוהר א׳:רע״ו:א׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        }
+      ],
       "quote_spans": [
         [
-          0,
-          44
+          65,
+          137
         ]
-      ],
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-chanukah-5681-07-s02-06",
@@ -915,7 +894,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט מהזיכרון שהחליף שם אלהים בשם הויה ובכתיב מלא"
+        "girsa_variant_note_he": "ציטוט מהזיכרון שהחליף שם אלהים בשם הויה ובכתיב מלא",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -924,12 +904,12 @@
         "audit_id": "aud-cit-chanukah-5681-07-s02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7804,
+          "composite_score": 0.7845,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.8808,
+            "relevance": 0.9174,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -942,15 +922,15 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_1.21",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_1.21",
       "cited_via": [
         {
           "citation_id": "cit-chanukah-5681-07-s02-05",
-          "sefaria_ref": "Ohr HaChammah on Zohar 1:276:1",
-          "display_he": "אור החמה על הזוהר א׳:רע״ו:א׳",
+          "sefaria_ref": "Zohar, Toldot 4:30-9:73",
+          "display_he": "זוהר הקדוש, תולדות ד׳:ל׳–ט׳:ע״ג",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
@@ -961,9 +941,9 @@
           52
         ]
       ],
-      "angle_id": "ang-8ab608f7",
-      "angle_label_he": "הקבלת שלושת האותות לזכויות יעקב אברהם ויצחק כנגד הגזירות",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-ec195fb8",
+      "angle_label_he": "ניגוד יוון כנחש השקר מול נקודת האמת שבחותם כהן גדול"
     },
     {
       "citation_id": "cit-cue-chanukah-5681-07-s02-079",
@@ -994,13 +974,13 @@
         "audit_id": "aud-cit-cue-chanukah-5681-07-s02-079",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5879,
+          "composite_score": 0.5626,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.375,
-            "relevance": 0.79,
-            "topic_alignment": 0.2435,
+            "relevance": 0.6688,
+            "topic_alignment": 0.2148,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1168,12 +1148,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-350015b1",
-      "angle_label_he": "שלוש מידות הקדושה דוד יוסף ויעקב כנגד קליפות חמור שור כלב",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Micah_7.20",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Micah_7.20",
       "apparatus_tier": "makor"
     },
     {
@@ -1195,7 +1173,8 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -1204,13 +1183,13 @@
         "audit_id": "aud-cit-mem-chanukah-5681-07-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6464,
+          "composite_score": 0.6547,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4725,
-            "relevance": 0.6962,
-            "topic_alignment": 0.3773,
+            "relevance": 0.7412,
+            "topic_alignment": 0.3853,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1221,12 +1200,12 @@
           "recommended_action": "blind_review_topic_alignment"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Proverbs_31.30",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Proverbs_31.30",
       "apparatus_tier": "remez",
-      "angle_id": "ang-f8837207",
+      "angle_id": "ang-e7ea9d09",
       "angle_label_he": "ניגוד יוון כנחש השקר מול נקודת האמת שבחותם כהן גדול"
     }
   ],
@@ -1248,7 +1227,7 @@
       "sefaria_ref": "Shem MiShmuel, Chanukah 25:1-2",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_25.1-2",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "ליל ח' ומצאו פך אחד של שמן שהי' חתום בחותמו של כהן גדול וכו', יש לפרש דהנה כ\"ק אבי אדמו\"ר זצללה\"ה הגיד דהיוונים בטומאה הם לעומת יעק\"א ע\"ה בקדושה, עכת\"ד, וכן בדין כי שלש מלכיות הראשונות הם נגד אברהם יצחק ויעקב וא\"כ יעקב הוא לעומת יון, והנה יעקב מדתו אמת והיוונים מדתם הטעאה ושקר, ויון הוא לשון הונאה כמ\"ש יחזקאל י\"ח ז' ואיש לא יונה, שם מ\"ה ח' ולא יונו עוד, ירמי' מ\"ו ט\"ז מפני חרב היונה שם נ' ט\"ז ועוד רבים, והיינו שהיוונים הטעו את ישראל למשכם אל חכמות החיצוניות כי יש לחכמות אלו הוד ויופי חיצוני ומקסם שוא, והאיש שהוא כיונה פותה אין לב לחדור אל תוכיות חכמתם נלכד בשחיתותם עד תביאהו אל הכפירה רח\"ל ואכלו זרים כחו והוא לא ידע, ובשביל זה הי' להם כח להחשיך עיניהם של ישראל בגזירתם, ומדה זו מהלכת עוד בזמנינו אלה ר\"ל וטובה השתיקה, וטבע העולם מסייע להם כי הוא עלמא דשקרא, וע\"כ הי' כחם...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "שני המאמרים פותחים במציאת פך השמן החתום בחותמו של כהן גדול ומציבים את יון ככוח השקר מול האמת. בעוד במאמרנו מזהה השם משמואל את יון עם הנחש שבנבוכדנצר שכוונתו להזיק בשקר, בדרשת חנוכה תרע\"ד מוסיף המחבר על פי דברי אביו שיון היא מלשון הונאה העומדת לעומת מדת האמת של יעקב אבינו ומטעה את ישראל ביופי החיצוני של החכמות.",
@@ -1264,8 +1243,8 @@
         "blind_target_thesis_he": "פך השמן בחותם כהן גדול והקבלת יעקב איש אמת מול יון שמדתו שקר והונאה בחכמות חיצוניות"
       },
       "target_maamar_id": "chanukah-5674-08",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_25.1-2",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah_25.1-2",
       "guiding_question_he": "מה בין תיאור מלכות יון כנחש המבקש להזיק כאן לבין הקבלתה במאמר חנוכה תרע\"ד להונאה והטעיית חכמות חיצוניות?",
       "scope": "maamar",
@@ -1292,7 +1271,7 @@
       "sefaria_ref": "Ner Mitzvah, Volume II 11",
       "sefaria_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_11",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "ולא נשאר רק פך אחד קטון, שהיה מונח בחותם של כהן גדול (שבת כא:). כי כהן גדול יש לו קדושה על קדושה, כי כהן גדול נכנס לפני ולפנים לקודש* הקדשים, וזהו* קדושה על קדושה, ומצד זה אין ליונים כח על ההיכל. ובשביל מעלה זאת, שהיא קודש הקדשים, לא היו יכולים לשלוט יון באותו פך קטון שהיה בחותמו ובהסתר של כהן גדול. כי באות הה\"א של הֵיכל, שיש בה הצירי, יש יו\"ד נחה, והיא יו\"ד נעלמת, שנשמע בקריאת הצירי. והוא מורה על מעלה עליונה נסתרת שיש בהיכל, והיא מעלת קודש הקדשים. ובזה לא שלטו היונים, כי היו\"ד שהיא נח נעלם, מורה על קודש הקדשים שהוא נסתר ונעלם בהיכל, ושם לא שלטו על קודש הקדשים, שהוא נסתר. אבל הכהן שולט אף על קודש הקדשים, שהרי כהן גדול נכנס לקודש הקדשים. לכך 'כהן' הוא במספר 'היכל', עם יו\"ד הנעלמת, שהיא כנגד קודש הקדשים. ולפיכך היה נשאר פך קטון מונח בחותמו של כהן גדול, שלא שלטו שם יונים....",
       "relationship_type": "lineage_root",
       "footnote_he": "המהרל בספר נר מצוה מייסד כי מציאת הפך בחותם של כהן גדול נובעת מקדושת לפנים מקודש הקדשים שהכהן הגדול נכנס אליה ונעלמת מהיכל החיצון, ולכן לא היה ליונים כח לשלוט בה. השם משמואל מאיר עומק זה בזווית ההתנגדות לשקר היווני: אותה נקודה נסתרת של כהן גדול מלפני ולפנים היא נקודת האמת לאמיתו הפוקחת את העיניים מול פיתוי הנחש.",
@@ -1307,8 +1286,8 @@
         },
         "blind_target_thesis_he": "היוונים לא שלטו בפך השמן שבחתימת כהן גדול מפני מעלת קודש הקדשים הנסתרת שבו שרומזת לה היוד הנחה בצירי של ההיכל."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Ner Mitzvah, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2012",
+      "source_license_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_11",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_11",
       "guiding_question_he": "כיצד מבאר המהרל את חסינותו של הפך החתום בחותם כהן גדול בקדושת קודש הקדשים לעומת יסוד השם משמואל?",
       "scope": "segment",
@@ -1335,7 +1314,7 @@
       "sefaria_ref": "Tiferet Shlomo, on Festivals, Chanukah 1",
       "sefaria_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Festivals,_Chanukah_1",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "...אכן הנ\"ל דהנה מה שהי' מונח בחותמו של כה\"ג ונעשה הנס ע\"י כה\"ג דוקא. הוא כי בחי' שמ\"ן רמז לנשמ\"ה כנודע וזהו שטמאו כל השמנים היינו הני\"ק ונשמות ישראל שנבלעו בקליפת היוונים לכן כשרחם ד' על עמו ובא עת התיקון והחנינה להוציא הני\"ק ולהגביר הקדושה והחסדים הנה הוצרך להיות זאת ע\"י כה\"ג דוקא שהוא מבחי' אב\"א שמן משחת קודש עליו בחי' קוד\"ש ושמ\"ן והוא מוזהר מכל טומאה יותר מכל אדם כמ\"ש והכהן הגדול מאחיו אשר יוצק על ראשו שמן המשחה ומלא את ידיו ללבוש את הבגדים כנ\"ל ועל כל נפשות מת לא יבא לאביו ולאמו לא יטמא. היינו להיותו בבחי' קודש עלאה להשפיע אור החסדים שזהו בחי' גדול מאחיו וזהו על ראשו שמן המשחה שבא עליו מבחי' ראש עלאה משפע י\"ג ת\"ד כמבואר וזה שמן המשח\"ה גימט' משיח....",
       "relationship_type": "complementary_angle",
       "footnote_he": "התפארת שלמה מפרש כי הטומאה שטמאו היונים את השמנים רומזת לנשמות ישראל שנבלעו בקליפת יוון, ולכן תיקונם וחילוצם התאפשר דווקא על ידי חותמו של כהן גדול, זווית המשלימה את עמידת נקודת האמת של הכהן הגדול מול נחש יוון.",
@@ -1350,8 +1329,8 @@
         },
         "blind_target_thesis_he": "שמן מרמז לנשמות ישראל שנבלעו בקליפת היוונים ונס התיקון והוצאתן נעשה דוקא על ידי פך השמן המונח בחותם כהן גדול"
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Tiferet Shlomo, Warsaw, 1867",
+      "source_license_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Festivals,_Chanukah_1",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Festivals,_Chanukah_1",
       "one_line_note_he": "ראו בתפארת שלמה על הקשר שבין חותם הכהן הגדול לגילוי ניצוצות הנשמה שנבלעו בקליפת יוון.",
       "scope": "segment",
@@ -1385,7 +1364,7 @@
       "blueprint_step_id": "p2-m1",
       "dibur_hamatchil_he": "ומצאו פך אחד של שמן",
       "title_he": "ניגוד יוון כנחש השקר מול נקודת האמת שבחותם כהן גדול",
-      "synthesis_he": "נר מצוה, חלק ב׳ י״א: המהרל בספר נר מצוה מייסד כי מציאת הפך בחותם של כהן גדול נובעת מקדושת לפנים מקודש הקדשים שהכהן · תפארת שלמה, על הזמנים ומועדים, חנוכה א׳: ראו בתפארת שלמה על הקשר שבין חותם הכהן הגדול לגילוי ניצוצות הנשמה שנבלעו בקליפת יוון. · שם משמואל, חנוכה תרע\"ד: שני המאמרים פותחים במציאת פך השמן החתום בחותמו של כהן גדול ומציבים את יון ככוח השקר מול האמת.",
+      "synthesis_he": "נר מצוה, חלק ב׳ י״א: המהרל בספר נר מצוה מייסד כי מציאת הפך בחותם של כהן גדול נובעת מקדושת לפנים מקודש הקדשים שהכהן הגדול נכנס אליה ונעלמת מהיכל החיצון, ולכן לא · תפארת שלמה, על הזמנים ומועדים, חנוכה א׳: ראו בתפארת שלמה על הקשר שבין חותם הכהן הגדול לגילוי ניצוצות הנשמה שנבלעו בקליפת יוון. · שם משמואל, חנוכה תרע\"ד: שני המאמרים פותחים במציאת פך השמן החתום בחותמו של כהן גדול ומציבים את יון ככוח השקר מול האמת. בעוד במאמרנו מזהה השם משמואל את יון עם הנחש",
       "steps": [
         {
           "stratum": "maharal_shelah_ramchal",

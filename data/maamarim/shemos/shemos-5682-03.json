@@ -219,12 +219,12 @@
         "audit_id": "aud-cit-shemos-5682-03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9205,
+          "composite_score": 0.9199,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8822,
-            "relevance": 0.9305,
+            "relevance": 0.9257,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -243,10 +243,10 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Midrash Tanchuma -- Torat Emet",
-      "source_version_url": "http://www.toratemetfreeware.com/online/a_root.html"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Midrash_Tanchuma,_Shemot_1.10",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma,_Shemot_1.10"
     },
     {
       "citation_id": "cit-mem-shemos-5682-03-s01-01",
@@ -276,13 +276,13 @@
         "audit_id": "aud-cit-mem-shemos-5682-03-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5884,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.5395,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.325,
-            "relevance": 0.421,
-            "topic_alignment": 0.4622,
+            "relevance": 0.4045,
+            "topic_alignment": 0.2321,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -290,19 +290,20 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_3.13",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_3.13",
       "quote_spans": [
         [
           64,
           91
         ]
-      ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-shemos-5682-03-s01-195",
@@ -350,10 +351,11 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Zohar Chadash",
-      "source_version_url": "http://www.toratemetfreeware.com/online/d_root__106_kblh.html"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Zohar_Chadash,_Tikuna_Kadma'ah_96",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Zohar_Chadash,_Tikuna_Kadma'ah_96",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -375,8 +377,8 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.52",
       "target_maamar_id": "chanukah-5679-05",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.52",
       "target_excerpt_he": "וי\"ל עוד דהנה בענין החטא שבעבורו התפשטו היוונים על ישראל, הב\"ח כתב שהי' אז מתרשלים בעבודה, אבל גם זה טעמא בעי אחרי שהי' ישראל במעלה עליונה בימי שמעון הצדיק שהי' הנסים כ\"כ תדורים, מאין נמשך התרשלות תיכף אחר דורו",
       "relationship_type": "self_cross_reference",
       "rhetorical_stance": "longitudinal_evolution",
@@ -399,7 +401,7 @@
       "blueprint_step_ids": [
         "p1-m1"
       ],
-      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.52"
     },
     {
@@ -418,7 +420,7 @@
       "sefaria_ref": "Gevurot Hashem 9:38",
       "sefaria_url": "https://www.sefaria.org/Gevurot_Hashem_9.38",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "ובשביל כך מדת אברהם חסד, ומדת יצחק מדת הדין, זה הפך לזה, כי הדין צריך לרדת לעומק הדין עד (-בסוף-) [הסוף], והחסד, כאשר אין יורד לסוף הדבר נקרא מדת חסד. ויעקב נגד אמצעי כמו שאמרנו למעלה. לכך מדת יעקב מדת אמת, כי האמת אין לו נטיה לא לימין ולא לשמאל, לכך יעקב הוא נגד האמצעי שאין לו ימין ושמאל, וכל זרע יעקב זרע אמת, שלא היה פסולת בזרעו, אבל אברהם ויצחק היה פסולת בזרעם. ואף על גב שהיו האבות ג', עיקר הכל הוא אברהם שממנו יצא הכל, והוא הראשון. וזהו שאמרו חז\"ל (פסחים קיז:) \"ואעשך לגוי גדול\" (בראשית יב, ב), שאומרים \"אלקי אברהם וגו'\", יכול חותמים בכולן, תלמוד לומר (שם) \"והיה ברכה\", בך חותמין, ואין חותמין בכולם. פירוש, אף על גב שהיו האבות ג', עיקר הכל וחותם הכל הוא אברהם, שהוא ראש הכל, לכך חותמין בו בלבד. והרי התבאר כי ראש אבן פינה אי אפשר שימצא בתכלית השלימות, כי לא ימצא אחד שהוא בתכלית השלימות כי אם הקב\"ה בלבד....",
       "relationship_type": "complementary_angle",
       "footnote_he": "בגבורות ה׳ מבאר המהר״ל כי מדות החסד והדין נוטות לקצוות ועל כן יצא בהן פסולת, משא״כ יעקב שהוא קו האמצע ומדת אמת.",
@@ -433,8 +435,8 @@
         },
         "blind_target_thesis_he": "מהר\"ל מבאר שמידת האמת האמצעית של יעקב גרמה שלא היתה פסולת בזרעו."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Gevurot Hashem, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2015-2020",
+      "source_license_url": "https://www.sefaria.org/Gevurot_Hashem_9.38",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gevurot_Hashem_9.38",
       "scope": "segment",
       "rhetorical_stance": "complementary_elaboration",
@@ -491,7 +493,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "שם ואף יעקב אבינו ייסר",
       "title_he": "יישוב לשון אף ביעקב וביאור את יעקב כצדיקים כיוצא בו",
-      "synthesis_he": "גבורות ה' ט׳:ל״ח: בגבורות ה׳ מבאר המהר״ל כי מדות החסד והדין נוטות לקצוות ועל כן יצא בהן פסולת, משא״כ יעקב שהוא קו · רסיסי לילה: ראייה הופכית ברסיסי לילה כי הולדת יעקב מגלה למפרע שאין פסולת גם בשורש אברהם ויצחק · שם משמואל, חנוכה תרע\"ט אות ג׳: פיתוח מקביל של היסוד בחנוכה תרע\"ט: קטרוג הערלה ופירוד ישראל ותיקון האחדות בידי הכהנים ומלכות",
+      "synthesis_he": "גבורות ה' ט׳:ל״ח: בגבורות ה׳ מבאר המהר״ל כי מדות החסד והדין נוטות לקצוות ועל כן יצא בהן פסולת, משא״כ יעקב שהוא קו האמצע ומדת אמת. · רסיסי לילה: ראייה הופכית ברסיסי לילה כי הולדת יעקב מגלה למפרע שאין פסולת גם בשורש אברהם ויצחק · שם משמואל, חנוכה תרע\"ט אות ג׳: פיתוח מקביל של היסוד בחנוכה תרע\"ט: קטרוג הערלה ופירוד ישראל ותיקון האחדות בידי הכהנים ומלכות החשמונאים",
       "steps": [
         {
           "stratum": "maharal_shelah_ramchal",
@@ -506,7 +508,7 @@
           "stratum": "polish_pshischa_kotzk_sochatchov",
           "rhetorical_stance": "plugta_counter_thesis",
           "display_ref_he": "רסיסי לילה",
-          "sefaria_ref": "Otzaria:רסיסי לילה#198",
+          "sefaria_ref": "Otzaria:רסיסי לילה",
           "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%9C%D7%90%20%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%97%D7%A1%D7%99%D7%93%D7%95%D7%AA/%D7%A8%D7%A1%D7%99%D7%A1%D7%99%20%D7%9C%D7%99%D7%9C%D7%94.txt",
           "excerpt_he": "כי בהתחלה מתחילין ממצות ציצית דרגא דיצחק שהוא התחלת שם ישראל הנימול לח' אבל אברהם אע\"ה נקרא תחלה לגרים (חגיגה ג.) והוא ההתחלה לשם ישראל והיינו רק כמו הכנה",
           "note_he": "ראייה הופכית ברסיסי לילה כי הולדת יעקב מגלה למפרע שאין פסולת גם בשורש אברהם ויצחק"

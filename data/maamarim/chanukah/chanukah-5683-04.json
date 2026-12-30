@@ -748,10 +748,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bava_Batra_25b.8",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bava_Batra_25b.8",
       "extra_anchors": [
         {
           "char_start": 1594,
@@ -782,8 +782,6 @@
           141
         ]
       ],
-      "angle_id": "ang-b3b68a9d",
-      "angle_label_he": "הקבלת אש יעקב ולהבת יוסף לנר שבת ולנר חנוכה",
       "apparatus_tier": "makor"
     },
     {
@@ -812,13 +810,13 @@
         "audit_id": "aud-cit-chanukah-5683-04-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6444,
+          "composite_score": 0.6124,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.3789,
-            "relevance": 0.7482,
-            "topic_alignment": 0.4914,
+            "lexical_fidelity": 0.3555,
+            "relevance": 0.5928,
+            "topic_alignment": 0.4245,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -830,10 +828,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pri Etz Chaim",
-      "source_version_url": "http://www.hebrew.grimoar.cz/vital/pri_ec_chajim.htm",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Pri_Etz_Chaim,_Gate_of_the_Recitation_of_the_Shema_3.12",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Pri_Etz_Chaim,_Gate_of_the_Recitation_of_the_Shema_3.12",
       "quote_spans": [
         [
           93,
@@ -869,13 +867,13 @@
         "audit_id": "aud-cit-chanukah-5683-04-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6833,
+          "composite_score": 0.6649,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4333,
-            "relevance": 0.6546,
-            "topic_alignment": 0.7844,
+            "relevance": 0.6474,
+            "topic_alignment": 0.5065,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -887,13 +885,11 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC0",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/",
-      "apparatus_tier": "remez",
-      "angle_id": "ang-20d1c906",
-      "angle_label_he": "הקבלת ארבעת כלי המשכן לארבע מלכויות וביאור נס המנורה מול"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Ramban_on_Exodus_20.8.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Exodus_20.8.1",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5683-04-s02-06",
@@ -921,12 +917,12 @@
         "audit_id": "aud-cit-chanukah-5683-04-s02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -934,25 +930,21 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Leviticus_11.7",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Leviticus_11.7",
       "quote_spans": [
         [
           78,
           106
         ]
       ],
-      "angle_id": "ang-75d667dd",
-      "angle_label_he": "הגבלת מלכות אדום החסרת צורה רק מצד חובת החזרת המלכות",
       "apparatus_tier": "makor"
     },
     {
@@ -981,12 +973,12 @@
         "audit_id": "aud-cit-chanukah-5683-04-s02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6963,
+          "composite_score": 0.7463,
           "weakest_dimension": "surrounding_context",
-          "triage_tier": "escalate",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.8833,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -995,17 +987,16 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM",
             "VERSE_ONLY_CONTEXT_MISMATCH"
           ],
           "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Torat Emet 357",
-      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Mishnah_Peah_1.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Mishnah_Peah_1.1",
       "quote_spans": [
         [
           308,
@@ -1060,18 +1051,16 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_11.9",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_11.9",
       "quote_spans": [
         [
           34,
           83
         ]
       ],
-      "angle_id": "ang-568c989e",
-      "angle_label_he": "מירוק שלש המתנות בארבע המלכויות עד לשלמות הגאולה העתידה",
       "apparatus_tier": "makor"
     },
     {
@@ -1118,13 +1107,11 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "apparatus_tier": "makor",
-      "angle_id": "ang-6e52cc6a",
-      "angle_label_he": "הקבלת ארבעת כלי המשכן לארבע מלכויות וביאור נס המנורה מול"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Deuteronomy_29.16",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Deuteronomy_29.16",
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-04-s02-10",
@@ -1152,12 +1139,12 @@
         "audit_id": "aud-cit-chanukah-5683-04-s02-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1165,26 +1152,22 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Berakhot_43b.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Berakhot_43b.3",
       "quote_spans": [
         [
           383,
           416
         ]
       ],
-      "apparatus_tier": "remez",
-      "angle_id": "ang-9a535bd6",
-      "angle_label_he": "הקבלת ארבעת כלי המשכן לארבע מלכויות וביאור נס המנורה מול"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-chanukah-5683-04-s02-11",
@@ -1230,19 +1213,17 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Daniel_3.27",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Daniel_3.27",
       "quote_spans": [
         [
           239,
           274
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-dac00e7f",
-      "angle_label_he": "הקבלת ארבעת כלי המשכן לארבע מלכויות וביאור נס המנורה מול"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-04-s02-12",
@@ -1271,12 +1252,12 @@
         "audit_id": "aud-cit-chanukah-5683-04-s02-12",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7463,
+          "composite_score": 0.743,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5772,
-            "relevance": 0.6944,
+            "relevance": 0.6653,
             "topic_alignment": 0.6902,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1289,10 +1270,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_34.9",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_34.9",
       "chain_children": [
         {
           "citation_id": "cit-iv-chanukah-5683-04-s02-01",
@@ -1308,7 +1289,7 @@
           242
         ]
       ],
-      "angle_id": "ang-4abb4d39",
+      "angle_id": "ang-413d889a",
       "angle_label_he": "הקבלת ארבעת כלי המשכן לארבע מלכויות וביאור נס המנורה מול",
       "apparatus_tier": "makor"
     },
@@ -1341,12 +1322,12 @@
         "audit_id": "aud-cit-iv-chanukah-5683-04-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8549,
+          "composite_score": 0.8443,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.7754,
+            "relevance": 0.7523,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1358,10 +1339,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_8.21",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_8.21",
       "cited_via": [
         {
           "citation_id": "cit-chanukah-5683-04-s02-12",
@@ -1377,7 +1358,7 @@
           42
         ]
       ],
-      "angle_id": "ang-6024a328",
+      "angle_id": "ang-223c9bb3",
       "angle_label_he": "הקבלת ארבעת כלי המשכן לארבע מלכויות וביאור נס המנורה מול",
       "apparatus_tier": "makor"
     },
@@ -1409,12 +1390,12 @@
         "audit_id": "aud-cit-mem-chanukah-5683-04-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7614,
+          "composite_score": 0.7593,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.6916,
+            "relevance": 0.6724,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1426,18 +1407,16 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Esther_1.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Esther_1.3",
       "quote_spans": [
         [
           86,
           102
         ]
       ],
-      "angle_id": "ang-5ded6202",
-      "angle_label_he": "רמז אותיות פסים לארבע המלכויות בבל פרס יון ואדום",
       "apparatus_tier": "makor"
     },
     {
@@ -1484,18 +1463,16 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Esther_1.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Esther_1.4",
       "quote_spans": [
         [
           0,
           47
         ]
       ],
-      "angle_id": "ang-ebfd9b60",
-      "angle_label_he": "אחיזת יון במדת החכמה שאיפשרה את טומאת השמנים שבהיכל",
       "apparatus_tier": "makor"
     },
     {
@@ -1543,10 +1520,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
       "extra_anchors": [
         {
           "char_start": 2059,
@@ -1571,9 +1548,7 @@
           256
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-ad220235",
-      "angle_label_he": "הארבע מלכיות כנגד מעלת השכל שבמוח והתשוקה שבלב"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5683-04-s02-19",
@@ -1619,19 +1594,17 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Megillah_16b.8",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Megillah_16b.8",
       "quote_spans": [
         [
           80,
           102
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-0b39ab04",
-      "angle_label_he": "הקבלת ארבעת כלי המשכן לארבע מלכויות וביאור נס המנורה מול"
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -1652,7 +1625,7 @@
       "sefaria_ref": "Shem MiShmuel, Tetzaveh 11",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Tetzaveh_11",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "...הוסיף הקב\"ה זן את עולמי ואמר לישראל את קרבני לחמי וגו', א\"כ הם ארבעה דברים, סובל, שומר, וזן, ומאיר, ויש להבין הני ארבעה מה עבידתייהו: ונראה דהנה במשנה אבות שלשה כתרים הם, כתר תורה, כתר כהונה, כתר מלכות, וכתר שם טוב עולה ע\"ג, כתר תורה זה הארון, כתר כהונה זה מזבח הזהב, כתר מלכות זה השלחן, שלשלשה כלים אלו הי' זר זהב, שמורה על כתר, כתר שם טוב איתא במדרש פ' נשא זה המנורה, וברש\"י שזה מעש\"ט, ומהר\"ל בדרך חיים הרבה להקשות וכבר דברנו בו: ונראה ששלשה כתרים אלו ירושה בישראל משלשת האבות, והיינו כענין שבא\"ע פ' נזיר שכל העולם עבדי התאוות וכל הפורש...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "במאמרנו נערכים ארבעת כלי הפנים שבמשכן – ארון, מזבח הזהב, שולחן ומנורה – כשורשי התיקון בקדושה מול ארבע המלכויות וארבע העבירות, כשהמנורה שבדרום מכניעה בחכמתה הפנימית את יוון. בפרשת תצוה תרפ\"א מקביל המחבר את אותם ארבעה כלים עצמם לארבעת הכתרים – תורה, כהונה, מלכות ושם טוב במנורה – ולארבע פעולות ההנהגה האלוקית: סובל, שומר, זן ומאיר.",
@@ -1667,8 +1640,8 @@
         },
         "blind_target_thesis_he": "ארבע בחינות של סובל ושומר וזן ומאיר כנגד ארבעת כלי המשכן וארבעת הכתרים במסכת אבות, כתר תורה ארון כתר כהונה מזבח הזהב כתר מלכות שלחן וכתר שם טוב מנורה, כירושת האבות."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Tetzaveh_11",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Tetzaveh_11",
       "guiding_question_he": "כיצד מקביל השם משמואל את ארבעת כלי המשכן בפרשת תצוה כנגד ארבעת הכתרים והנהגות ההשגחה, לעומת הקבלתם כאן כנגד ארבע המלכויות?",
       "scope": "segment",
@@ -1697,7 +1670,7 @@
       "sefaria_ref": "Peri Tzadik, Chanukah 7:1",
       "sefaria_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_7.1",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "...דהנה ענין ז' הנרות של המנורה מרמזים על התפשטות אור התורה בכל ז' המדות הק' נגד ז' הרועים שהם מרכבה לז' המדות ובכולם נמצא התפשטות חכמת התורה המרומז למנורה בדרום כמ\"ש (ב\"ב כה:) הרוצה שיחכים ידרים כו' והיינו כי בא\"א ע\"ה אי' (בב\"ר פ' סא) שזימן לו הקב\"ה ב' כליותיו כשני רבנים והיו נובעות ומלמדות אותו חכמה וגם הב' אלפים תורה התחילו מאאע\"ה. וביצחק אי'(זח\"ג פ סע\"ב) אורייתא מסטרא דגבורה קא אתייא. שהיא יראה מדתו של יצחק וכל מה שנתפשטה יותר חכמת התורה בהמדות הוא בתוקף התלהבות ביותר. וביעקב שמדתו אמת נתפשטה הארת התורה ביותר כמ\"ש (ברכות ה:) אמת זו תורה שנ' אמת קנה ואל תמכור וביוסף כ' כי בן זקונים הוא לו ואי' בב\"ר שכל הלכות שמסרו שם ועבר ליעקב מסרן לו וגם אמרו (תענית טו.) צדיקים לאורה דכ' אור זרוע לצדיק וע\"י האור הזרוע בבחי' צדיק נשפע ונתפשט הארת התורה בשפע רב כידוע....",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "שני בעלי המחשבה מבארים את עניין נס המנורה בחנוכה על פי מאמר הגמרא בבבא בתרא הרוצה להחכים ידרים וסימנך מנורה בדרום. בעוד השם משמואל בשם האבני נזר מעמיד את המנורה כמקור לחכמה פנימית מול החכמה החיצונית של היוונים, הפרי צדיק מוסיף שהתרוממות זו של אור המנורה ושבעת נרותיה מבטאת את התפשטות חכמת התורה והארתה בתוך שבע המידות הקדושות של שבעת הרועים.",
@@ -1712,8 +1685,8 @@
         },
         "blind_target_thesis_he": "ביאור נרות המנורה בחנוכה על פי הרוצה שיחכים ידרים וסימנך מנורה בדרום כהתפשטות חכמת התורה בשבע המידות ובשלושת האבות"
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pri Tzaddik, Lublin, 1901",
+      "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_7.1",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Chanukah_7.1",
       "one_line_note_he": "שני בעלי המחשבה מבארים את עניין נס המנורה בחנוכה על פי מאמר הגמרא בבבא בתרא הרוצה להחכים ידרים וסימנך מנורה בדרום",
       "scope": "segment",
@@ -1792,7 +1765,7 @@
       "blueprint_step_id": "p2-m1",
       "dibur_hamatchil_he": "הענין שבניצוח היוונים נעשה נס",
       "title_he": "הקבלת ארבעת כלי המשכן לארבע מלכויות וביאור נס המנורה מול יוון",
-      "synthesis_he": "ליקוטי הלכות ו׳:ט״ז:א׳: ראו בליקוטי הלכות המקשר את כלי המשכן – מנורה, שולחן ומזבח הקטורת – לחכמה, עשירות וגבורה. · פרי צדיק, חנוכה ז׳:א׳: שני בעלי המחשבה מבארים את עניין נס המנורה בחנוכה על פי מאמר הגמרא בבבא בתרא הרוצה להחכים ידרים · שם משמואל, תצוה תרפ\"א: במאמרנו נערכים ארבעת כלי הפנים שבמשכן – ארון, מזבח הזהב, שולחן ומנורה – כשורשי התיקון בקדושה",
+      "synthesis_he": "ליקוטי הלכות ו׳:ט״ז:א׳: ראו בליקוטי הלכות המקשר את כלי המשכן – מנורה, שולחן ומזבח הקטורת – לחכמה, עשירות וגבורה. · פרי צדיק, חנוכה ז׳:א׳: שני בעלי המחשבה מבארים את עניין נס המנורה בחנוכה על פי מאמר הגמרא בבבא בתרא הרוצה להחכים ידרים וסימנך מנורה בדרום · שם משמואל, תצוה תרפ\"א: במאמרנו נערכים ארבעת כלי הפנים שבמשכן – ארון, מזבח הזהב, שולחן ומנורה – כשורשי התיקון בקדושה מול ארבע המלכויות וארבע העבירות, כשהמנורה",
       "steps": [
         {
           "stratum": "beshtian_chabad_general",

@@ -608,7 +608,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "שינויי כתיב מלא בתיבות ויגידו ומושל והשמטת מקפים בלבד"
+        "girsa_variant_note_he": "שינויי כתיב מלא בתיבות ויגידו ומושל והשמטת מקפים בלבד",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -634,11 +635,11 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-a706bb10",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_45.26",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_45.26",
+      "angle_id": "ang-66ea44cc",
       "angle_label_he": "תמיהת חוסר האמונה של יעקב וביאור מדרגת יוסף הצדיק",
       "expounding_sources": [
         {
@@ -684,7 +685,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "גרסת דפוס חלופית בארמית בכתיב דאתקיימתא ודאיקרי מול המקור"
+        "girsa_variant_note_he": "גרסת דפוס חלופית בארמית בכתיב דאתקיימתא ודאיקרי מול המקור",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -712,7 +714,7 @@
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Vayigash_12.9",
-      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Vayigash_12.9",
       "quote_spans": [
         [
@@ -774,12 +776,12 @@
         "audit_id": "aud-cit-mem-vayigash-5677-03-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -787,10 +789,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -850,10 +850,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_45.27",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_45.27",
       "extra_anchors": [
         {
           "char_start": 1338,
@@ -868,7 +868,6 @@
         }
       ],
       "angle_id": "ang-e508eb2b",
-      "angle_label_he": "קושיא מדוע נדחה סימן עגלה ערופה וסגולת השמחה להחלשת הגלות",
       "expounding_sources": [
         {
           "sefaria_ref": "Da'at Zekenim on Genesis 45:27:1",
@@ -879,16 +878,6 @@
           "one_line_note_he": "דעת זקנים מבאר את דברי רשי על פרשת עגלה ערופה בכך שיעקב ליווה את יוסף בצאתו ולימדו את גודל מצוות הלוויה.",
           "excerpt_he": "וידברו אליו את כל דברי יוסף. פירש\"י סימן מסר להם כשפירש ממנו היה עוסק בפרשת עגלה ערופה. וצריך פי' לפי' והכי רוצה לומר כי כשפירש מאביו היה מלוה אותו כדכתי' וישלחהו שהוא לשון לויה כמו וישלחו דכתיב גבי אברהם דמתרגמינן ואלויאו. ואמר לו יוסף חזור בך ואמר לו יעקב בני גדולה לויה שעליה נתוספה פרשה אחת בתורה דכתיב ידינו לא שפכה",
           "stance": "expands"
-        },
-        {
-          "sefaria_ref": "Yismach Moshe, Vayigash 16:1",
-          "display_he": "ישמח משה, ויגש ט״ז:א׳",
-          "sefaria_url": "https://www.sefaria.org/Yismach_Moshe,_Vayigash_16.1",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "סימן העגלות ותחיית רוח יעקב",
-          "one_line_note_he": "הישמח משה מקשה אף הוא מדוע דווקא שליחת העגלות גרמה שתחיה רוח יעקב אביהם.",
-          "excerpt_he": "וירא את העגלות אשר שלח יוסף לשאת אותו, (עיין רש\"י [ד\"ה את] שנתן להם סימן שהיה עוסק בפרשת עגלה ערופה כשפירש ממנו), ותחי רוח יעקב אביהם (בראשית מה כז). להבין זה מה טעם שלח זה דוקא לסימן, ומה טעם על ידי זה ותחי רוח יעקב, ועיין בלקוטי תורה מהאר\"י זצוק\"ל בפרשת שופטים מ\"ש בזה על פי סוד. וגם אני השפל אענה חלקי, בהקדים לבאר",
-          "stance": "agrees"
         },
         {
           "sefaria_ref": "Minchat Ani on Torah, Vayigash 7",
@@ -938,12 +927,12 @@
         "audit_id": "aud-cit-mem-vayigash-5677-03-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.697,
+          "composite_score": 0.6989,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5033,
-            "relevance": 0.5816,
+            "relevance": 0.599,
             "topic_alignment": 0.6326,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -955,18 +944,16 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_46.28",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_46.28",
       "quote_spans": [
         [
           46,
           65
         ]
       ],
-      "angle_id": "ang-e2078fb7",
-      "angle_label_he": "ביאור ראיית יעקב להמשכת הברכה ושליחת יהודה ככלי מקבל ליוסף",
       "apparatus_tier": "makor"
     },
     {
@@ -989,7 +976,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "הבדל זניח של קיצור תיבת יהיה וכתיב מלא בתיבת אותם"
+        "girsa_variant_note_he": "הבדל זניח של קיצור תיבת יהיה וכתיב מלא בתיבת אותם",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -1015,10 +1003,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_15.13",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_15.13",
       "quote_spans": [
         [
           43,
@@ -1026,7 +1014,6 @@
         ]
       ],
       "angle_id": "ang-72d85a7c",
-      "angle_label_he": "טעם נוסף לירידת יעקב לקיום גזירת בארץ לא להם",
       "expounding_sources": [
         {
           "sefaria_ref": "Saadia Gaon on Genesis 15:13:1",
@@ -1069,12 +1056,12 @@
         "audit_id": "aud-cit-mem-vayigash-5677-03-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1082,25 +1069,21 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_46.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_46.4",
       "quote_spans": [
         [
           38,
           70
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-f0a30ce2",
-      "angle_label_he": "הצגת דברי המדרש ותמיהת משה על הבטחת אנכי ויישובה הפשוט"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayigash-5677-03-13",
@@ -1130,12 +1113,12 @@
         "audit_id": "aud-cit-vayigash-5677-03-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7649,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9304,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1143,16 +1126,14 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_45.28",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_45.28",
       "extra_anchors": [
         {
           "char_start": 217,
@@ -1206,7 +1187,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "הבדל בכתיב מלא בתיבת מושל ובהשמטת מקפים בלבד"
+        "girsa_variant_note_he": "הבדל בכתיב מלא בתיבת מושל ובהשמטת מקפים בלבד",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -1215,12 +1197,12 @@
         "audit_id": "aud-cit-mem-vayigash-5677-03-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9397,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7881,
+          "weakest_dimension": "relevance",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.58,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1228,14 +1210,16 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_45.26",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_45.26",
       "angle_id": "ang-d192bf80",
       "angle_label_he": "חתימת הפסוק רב עוד יוסף בני חי והעדפת מדרגתו על מלכותו",
       "expounding_sources": [
@@ -1277,7 +1261,7 @@
       "sefaria_url": "https://www.sefaria.org/Yismach_Moshe,_Vayigash_16.1",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "...... ...עוד יתכן וירא את העגלות וגו' ותחי רוח יעקב, כי בהמותיו של צדיקים נכרים לעין טוב רואי, ואפילו קלא דדהו, כעין שמצינו בזוהר הק' (ח\"ג רכ\"א ע\"ב) דהיה רבי שמעון בן יוחאי מכיר קולו של חמורו דרבי פנחס בן יאיר, ובודאי לאו משום דרגיל ביה דאם כן מאי רבותא, ועזי דרבי חנינא בן דוסא דאייתו דובי בקרנייהו יוכיחו (תענית כ\"ה ע\"א), והיא קרוב לשכל דעכו\"ם חשודין על הרביעה וגם מאכילין דבר איסור, ובהמותיו של צדיק דנשמרין מעבירה, ודאי ניכרין ובפרט דשובתין בשבת ויום טוב, ומזה הבין יעקב דדין רפיש מזרעו והבן, ועיין בעשרה מאמרות מאמר חקור דין חלק א' סוף פרק י\"ז בפסוק (בראשית ל מ) והכבשים הפריד יעקב, וכן בפסוק (שמות ט ד) והפלה ה' בין מקנה מצרים ובין מקנה ישראל, עיין שם.",
+      "target_excerpt_he": "...... ...... ...עוד יתכן וירא את העגלות וגו' ותחי רוח יעקב, כי בהמותיו של צדיקים נכרים לעין טוב רואי, ואפילו קלא דדהו, כעין שמצינו בזוהר הק' (ח\"ג רכ\"א ע\"ב) דהיה רבי שמעון בן יוחאי מכיר קולו של חמורו דרבי פנחס בן יאיר, ובודאי לאו משום דרגיל ביה דאם כן מאי רבותא, ועזי דרבי חנינא בן דוסא דאייתו דובי בקרנייהו יוכיחו (תענית כ\"ה ע\"א), והיא קרוב לשכל דעכו\"ם חשודין על הרביעה וגם מאכילין דבר איסור, ובהמותיו של צדיק דנשמרין מעבירה, ודאי ניכרין ובפרט דשובתין בשבת ויום טוב, ומזה הבין יעקב דדין רפיש מזרעו והבן, ועיין בעשרה מאמרות מאמר חקור דין חלק א' סוף פרק י\"ז בפסוק (בראשית ל מ) והכבשים הפריד יעקב, וכן בפסוק (שמות ט ד) והפלה ה' בין מקנה מצרים ובין מקנה ישראל, עיין שם.",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "התמודדות מקבילה עם קושיית המאמר מדוע החיו העגלות את רוח יעקב",
       "verification": {
@@ -1320,7 +1304,7 @@
       "sefaria_ref": "Sefat Emet, Genesis, Vayigash 1:7",
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayigash_1.7",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "ויפג לבו כו' וירא העגלות כו' שלח יוסף כו'. כי הי' קשה לו לירד למצרים. ובאמת זה היה טעם ירידת יוסף מקודם שיוסף הוא בחי' המקשר עניני עוה\"ז בכח הפנימיות שיש שם מהשי\"ת ושיתבטלו כל החצוניות והקלי' להפנימיות כנ\"ל. וזה פי' העגלות שיהי' נסבב הכל להשורש שהוא אחד. וקצת כעין זה כתב בס' קדושת לוי ע\"ש העגלות ע\"ש. וז\"ש כי לא האמין להם שדביקות יעקב בהשבטים רק ע\"י יוסף הצדיק ובאמת כתיב וישאו בני ישראל כו' יעקב אביהם שהיו מרכבה אליו. רק באמצעיות יוסף נמשך אחריהם. ומקודם כתיב לא האמין שהוא התקשרות והמשכה. רק אח\"כ שראה העגלות כו' ותחי כו' אביהם שנתקשר להם כנ\"ל וישאו בני ישראל כו':",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "השפת אמת מפרש שהעגלות מורות על סיבוב הכל חזרה אל השורש האחד, שיוסף מקשר את ענייני העולם הזה אל הפנימיות.",
@@ -1335,8 +1319,8 @@
         },
         "blind_target_thesis_he": "השפת אמת מפרש שעגלות יוסף עניינן סביבה והחזרת כל המציאות אל השורש האחד הקדוש."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_1.7",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayigash_1.7",
       "shared_anchors": [
         "Genesis 45:26"
@@ -1367,7 +1351,7 @@
       "sefaria_ref": "Bereshit Rabbah 94:3",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_94.3",
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "וַיַּעֲלוּ מִמִּצְרָיִם, וַיַּגִּדוּ לוֹ לֵאמֹר עוֹד יוֹסֵף חַי וַיָּפָג לִבּוֹ (בראשית מה, כה כו), תָּנֵי רַבִּי חִיָּא מַה טִּיבוֹ שֶׁל בַּדָּאי הַזֶּה, אֲפִלּוּ אוֹמֵר דְּבָרִים שֶׁל אֱמֶת אֵין מַאֲמִינִים אוֹתוֹ. (בראשית מה, כז): וַיַּרְא אֶת הָעֲגָלוֹת, אוֹתָן עֲגָלוֹת שֶׁשָּׁלַח פַּרְעֹה לָשֵׂאת אוֹתוֹ, הָיְתָה עֲבוֹדַת כּוֹכָבִים חֲקוּקָה עֲלֵיהֶם עָמַד יְהוּדָה וּשְׂרָפָן, לָמוּד הוּא הַשֵּׁבֶט לִהְיוֹת שׂוֹרֵף עֲבוֹדַת כּוֹכָבִים. רַבִּי לֵוִי בְּשֵׁם רַבִּי יוֹחָנָן בַּר שָׁאוּל אָמַר לָהֶם אִם יַאֲמִין לָכֶם הֲרֵי מוּטָב, וְאִם לָאו אַתֶּם אוֹמְרִים לוֹ בְּשָׁעָה שֶׁפָּרַשְׁתִּי מִמְּךָ לֹא בְּפָרָשַׁת עֶגְלָה עֲרוּפָה הָיִיתִי עוֹסֵק, הֲדָא הוּא דִכְתִיב: וַיַּרְא אֶת הָעֲגָלוֹת וַתְּחִי רוּחַ. (בראשית מה, כח): וַיֹּאמֶר יִשְׂרָאֵל רַב, רַב כֹּחוֹ שֶׁל יוֹסֵף בְּנִי, שֶׁכַּמָּה צָרוֹת...",
       "relationship_type": "lineage_root",
       "footnote_he": "בבראשית רבה מבואר שיוסף שלח סימן מפרשת עגלה ערופה להוכיח אמינותו, ועל כך אמר ישראל רב כוחו של יוסף בני.",
@@ -1382,9 +1366,9 @@
         },
         "blind_target_thesis_he": "בראשית רבה דן בחשד הבדיה ובעגלות שנשלחו כסימן עגלה ערופה או שנשרפו בידי יהודה."
       },
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_94.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_94.3",
       "shared_anchors": [
         "Genesis 45:26",
         "Genesis 45:27",
@@ -1416,7 +1400,7 @@
       "sefaria_ref": "Gur Aryeh on Bereishit 45:26:2",
       "sefaria_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_45.26.2",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "נחלף לבו והלך מלהאמין. הרמב\"ן דחה פירושו ופירש הוא \"ויפג לבו\" לשון שביתה ובטול, כמו \"עיני נגרה ולא תדמה מאין הפוגות\" (איכה ג, מט), וכן \"ויפג\" שנפסק ונתבטל חיות לבו עד שהיה כמת. ולי נראה כי לשון 'פוגת' על כל דבר שינוי, וזה נקרא 'פוגת', וכן מוכח התרגום שתרגם (כאן) 'והוי מילין פייגין על ליביה', שלא היו מיושבים על לבו, ואין דעתו נחה בזה, כי לא האמין להם. וכן נראה לי \"מאין הפוגות\" פירושו מאין שינוי. ולפירוש הרמב\"ן לא יתכן תרגום אונקלוס שתרגם 'על ליביה':",
       "relationship_type": "complementary_angle",
       "footnote_he": "בגור אריה דוחה המהר״ל את פירוש השביתה ומבאר שלשון פוגת מורה על שינוי ומילים שאינן מתיישבות על הלב.",
@@ -1431,8 +1415,8 @@
         },
         "blind_target_thesis_he": "גור אריה דן בפירוש ויפג לבו בין רש\"י והרמב\"ן ומפרש שהדברים לא היו מיושבים על לבו."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Gur Aryeh, Machon Yerushalyim, 1989-1995",
+      "source_license_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_45.26.2",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_45.26.2",
       "shared_anchors": [
         "Genesis 45:26"
@@ -1491,7 +1475,7 @@
           "display_ref_he": "ישמח משה, ויגש ט״ז:א׳",
           "sefaria_ref": "Yismach Moshe, Vayigash 16:1",
           "source_url": "https://www.sefaria.org/Yismach_Moshe,_Vayigash_16.1",
-          "excerpt_he": "...... ...עוד יתכן וירא את העגלות וגו' ותחי רוח יעקב, כי בהמותיו של צדיקים נכרים לעין טוב רואי, ואפילו קלא דדהו, כעין שמצינו בזוהר הק' (ח\"ג רכ\"א ע\"ב) דהיה",
+          "excerpt_he": "...... ...... ...עוד יתכן וירא את העגלות וגו' ותחי רוח יעקב, כי בהמותיו של צדיקים נכרים לעין טוב רואי, ואפילו קלא דדהו, כעין שמצינו בזוהר הק' (ח\"ג רכ\"א ע\"ב",
           "note_he": "התמודדות מקבילה עם קושיית המאמר מדוע החיו העגלות את רוח יעקב"
         }
       ],
@@ -1503,7 +1487,7 @@
       "blueprint_step_id": "p2-m1",
       "dibur_hamatchil_he": "אך לפי\"ז יש להבין סיפא",
       "title_he": "ביאור סוד העגלות כמשל לגלגל הירידה והעלייה והחייאת רוח יעקב",
-      "synthesis_he": "בראשית מ״ה:כ״ז: קושיא מדוע נדחה סימן עגלה ערופה וסגולת השמחה להחלשת הגלות · בראשית רבה צ״ד:ג׳: מדרש בראשית רבה על סימן עגלה ערופה ועל גודל כוחו של יוסף · דעת זקנים על בראשית מ״ה:כ״ז:א׳: דעת זקנים מבאר את דברי רשי על פרשת עגלה ערופה בכך שיעקב ליווה את יוסף בצאתו ולימדו את גודל · שפת אמת, בראשית, ויגש תרל\"א: השפת אמת מפרש שהעגלות מורות על סיבוב הכל חזרה אל השורש האחד, שיוסף מקשר את ענייני העולם הזה אל",
+      "synthesis_he": "בראשית מ״ה:כ״ז: המקור המרכזי בסוגיא: בראשית מ״ה:כ״ז. · בראשית רבה צ״ד:ג׳: מדרש בראשית רבה על סימן עגלה ערופה ועל גודל כוחו של יוסף · דעת זקנים על בראשית מ״ה:כ״ז:א׳: דעת זקנים מבאר את דברי רשי על פרשת עגלה ערופה בכך שיעקב ליווה את יוסף בצאתו ולימדו את גודל מצוות הלוויה. · שפת אמת, בראשית, ויגש תרל\"א: השפת אמת מפרש שהעגלות מורות על סיבוב הכל חזרה אל השורש האחד, שיוסף מקשר את ענייני העולם הזה אל הפנימיות.",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",
@@ -1512,7 +1496,7 @@
           "sefaria_ref": "Genesis 45:27",
           "source_url": "https://www.sefaria.org/Genesis_45.27",
           "excerpt_he": "וַיְדַבְּר֣וּ אֵלָ֗יו אֵ֣ת כׇּל־דִּבְרֵ֤י יוֹסֵף֙ אֲשֶׁ֣ר דִּבֶּ֣ר אֲלֵהֶ֔ם וַיַּרְא֙ אֶת־הָ֣עֲגָל֔וֹת אֲשֶׁר־שָׁלַ֥ח יוֹסֵ֖ף לָשֵׂ֣את אֹת֑וֹ",
-          "note_he": "קושיא מדוע נדחה סימן עגלה ערופה וסגולת השמחה להחלשת הגלות"
+          "note_he": "המקור המרכזי בסוגיא: בראשית מ״ה:כ״ז."
         },
         {
           "stratum": "chazal_piyyut_midrash",

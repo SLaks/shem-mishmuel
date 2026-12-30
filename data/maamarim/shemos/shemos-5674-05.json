@@ -200,7 +200,8 @@
             "avodah": 0.014
           },
           "linked_parallel_ids": [
-            "par-xparsha-shemos-5674-05-s01"
+            "par-xparsha-shemos-5674-05-s01",
+            "par-shemos-5674-05-03"
           ],
           "linked_citation_ids": [
             "cit-shemos-5674-05-01",
@@ -522,7 +523,9 @@
             "avodah": 0.0037
           },
           "linked_citation_ids": [
-            "cit-shemos-5674-05-04"
+            "cit-vag-shemos-5674-05-02-013",
+            "cit-cue-shemos-5674-05-s02-100",
+            "cit-mem-shemos-5674-05-s02-01"
           ]
         },
         {
@@ -587,10 +590,7 @@
             "tirutz": 0.3927,
             "avodah": 0.0414
           },
-          "resolves_step_id": "p2-m1",
-          "linked_self_ref_ids": [
-            "sref-knal-shemos-5674-05-s02-1482"
-          ]
+          "resolves_step_id": "p2-m1"
         },
         {
           "step_id": "p2-m4",
@@ -623,15 +623,6 @@
             "avodah": 0.0383
           },
           "resolves_step_id": "p2-m1"
-        }
-      ],
-      "biur_notes": [
-        {
-          "note_id": "bn-shemos-5674-05-s02-knal",
-          "kind": "knal_premise",
-          "anchor_he": "כנ\"ל",
-          "explanation_he": "נסמך על המבואר לעיל באות א׳: הצגת קושיות על סדר אות הנחש והצרעת ודחיית אות הדם",
-          "target_seg_index": 1
         }
       ],
       "typos": [
@@ -756,7 +747,14 @@
           "resolves_step_id": "p1-m2",
           "linked_citation_ids": [
             "cit-shemos-5674-05-12",
-            "cit-ob-shemos-5674-05-s03-01"
+            "cit-mem-shemos-5674-05-s03-01",
+            "cit-cue-shemos-5674-05-s03-101"
+          ],
+          "linked_parallel_ids": [
+            "par-shemos-5674-05-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-shemos-5674-05-s03-062"
           ]
         }
       ]
@@ -854,18 +852,9 @@
             "avodah": 0.3817
           },
           "resolves_step_id": "p2-m1",
-          "linked_self_ref_ids": [
-            "sref-knal-shemos-5674-05-s04-498"
+          "linked_parallel_ids": [
+            "par-shemos-5674-05-04"
           ]
-        }
-      ],
-      "biur_notes": [
-        {
-          "note_id": "bn-shemos-5674-05-s04-knal",
-          "kind": "knal_premise",
-          "anchor_he": "כנ\"ל",
-          "explanation_he": "נסמך על המבואר לעיל באות ב׳: ביאור סדר המלחמה ביצר הרע כנגד זכות שלשת האבות ומדותיהם",
-          "target_seg_index": 2
         }
       ]
     }
@@ -924,12 +913,10 @@
       ],
       "ellipsis_tail_he": "לִ֔י וְלֹ֥א יִשְׁמְע֖וּ בְּקֹלִ֑י כִּ֣י יֹֽאמְר֔וּ לֹֽא־נִרְאָ֥ה אֵלֶ֖יךָ יְהֹוָֽה׃",
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-149a52a8",
-      "angle_label_he": "יישוב טענת משה לאור ציווי ביזת מצרים בדין"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_4.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_4.1"
     },
     {
       "citation_id": "cit-shemos-5674-05-07",
@@ -978,10 +965,10 @@
       },
       "ellipsis_tail_he": "וַיָּבֵ֥א יָד֖וֹ בְּחֵיק֑וֹ וַיּ֣וֹצִאָ֔הּ וְהִנֵּ֥ה יָד֖וֹ מְצֹרַ֥עַת כַּשָּֽׁלֶג׃",
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_4.6",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_4.6",
       "quote_spans": [
         [
           0,
@@ -1039,12 +1026,12 @@
         }
       },
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-0685e971",
-      "angle_label_he": "קושיא מדוע נצרכו שלשה אותות לאחר אמונת השמיעה"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_4.8",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_4.8",
+      "angle_id": "ang-d945f66e",
+      "angle_label_he": "הצגת קושיות על סדר אות הנחש והצרעת ודחיית אות הדם"
     },
     {
       "citation_id": "cit-shemos-5674-05-10",
@@ -1105,10 +1092,10 @@
       ],
       "ellipsis_tail_he": "וְלֹ֤א יִשְׁמְעוּן֙ לְקֹלֶ֔ךָ וְלָקַחְתָּ֙ מִמֵּימֵ֣י הַיְאֹ֔ר וְשָׁפַכְתָּ֖ הַיַּבָּשָׁ֑ה וְהָי֤וּ הַמַּ֙יִם֙",
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_4.9",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_4.9",
       "extra_anchors": [
         {
           "char_start": 630,
@@ -1121,9 +1108,7 @@
             ]
           ]
         }
-      ],
-      "angle_id": "ang-030105be",
-      "angle_label_he": "קושיא מדוע נדרשו שלושה אותות ואיזה מהם גדול יותר"
+      ]
     },
     {
       "citation_id": "cit-vag-shemos-5674-05-02-013",
@@ -1212,7 +1197,7 @@
       ],
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Deuteronomy_21.10.5",
-      "source_version_title": "Be'er Mayim Chaim, Jerusalem 1991.",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Be'er_Mayim_Chaim,_Deuteronomy_21.10.5",
       "chain_children": [
         {
@@ -1228,7 +1213,8 @@
           64,
           260
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-shemos-5674-05-s02-100",
@@ -1258,12 +1244,12 @@
         "audit_id": "aud-cit-cue-shemos-5674-05-s02-100",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7332,
+          "composite_score": 0.7324,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.8157,
-            "relevance": 0.9441,
+            "relevance": 0.9369,
             "topic_alignment": 0.8762,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -1292,12 +1278,12 @@
           413
         ]
       ],
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Berakhot_5a.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Berakhot_5a.2",
       "angle_id": "ang-c9d7724a",
-      "angle_label_he": "ביאור סדר המלחמה ביצר הרע כנגד זכות שלשת האבות ומדותיהם"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-shemos-5674-05-s02-01",
@@ -1344,18 +1330,17 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_76.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_76.4",
       "quote_spans": [
         [
           62,
           126
         ]
       ],
-      "angle_id": "ang-48a36868",
-      "angle_label_he": "יישוב תרעומת משה על פי הפסיקתא ותורת קוצק והרמב״ן"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-shemos-5674-05-12",
@@ -1385,13 +1370,13 @@
         "audit_id": "aud-cit-shemos-5674-05-12",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8457,
+          "composite_score": 0.8374,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.717,
-            "relevance": 0.9,
-            "topic_alignment": 0.9098,
+            "relevance": 0.8882,
+            "topic_alignment": 0.7993,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1409,10 +1394,10 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_3.13",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_3.13",
       "extra_anchors": [
         {
           "char_start": 210,
@@ -1456,33 +1441,36 @@
         "audit_id": "aud-cit-mem-shemos-5674-05-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8028,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.6629,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.6225,
-            "relevance": 1.0,
-            "topic_alignment": 0.7256,
-            "surrounding_context": 0.9,
+            "lexical_fidelity": 0.5033,
+            "relevance": 0.7266,
+            "topic_alignment": 0.6326,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01636.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bamidbar_Rabbah_7.10",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bamidbar_Rabbah_7.10",
       "quote_spans": [
         [
           59,
           95
         ]
-      ]
+      ],
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-shemos-5674-05-s03-101",
@@ -1532,10 +1520,11 @@
           "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Midrash Rabbah, Vilna, 1878",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Bereshit_Rabbah_58.1.3"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Bereshit_Rabbah_58.1.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Bereshit_Rabbah_58.1.3",
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -1556,8 +1545,8 @@
       "sefaria_ref": "Shem MiShmuel, Vayeshev 4:8",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.4.1-11",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.4.1-11",
       "target_excerpt_he": "אך כלפי שאמרנו ענין מלכות הרביעית מפאת הרכבה שבה משלשה כחות חיצוניות נמצא בה כח רביעי גדול יותר משלשה אלה, ומפאת שהיא שקולה כשלשתן היא יתירה משלשתן, כן לעומתה בקדושה ביעק\"א ע\"ה אחר שהשיג את מעלתו ונקבצו באו בו",
       "relationship_type": "self_cross_reference",
       "rhetorical_stance": "longitudinal_evolution",
@@ -1580,7 +1569,7 @@
       "blueprint_step_ids": [
         "p1-m1"
       ],
-      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.4.1-11",
       "target_maamar_id": "vayeshev-5674-01"
     },
@@ -1601,7 +1590,7 @@
       "sefaria_ref": "Shem MiShmuel, Shemot 4:12-14",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Shemot_4.12-14",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "...עד סיפא דכל דרגין, ובזוה\"ק ויברא אלקים את התנינים הגדולים זה יעקב ועשו, וע\"כ בא אות הנחש לרמז להם שזכותו של יעקב עומד להם לסלק כח מצרים ששעבדו בהם בפרך שהוא כענין נחש, והנה חזר למטה וכחם נסתלק, ואם עדיין לא יאמינו היינו שיחשבו שזכות יעקב לבדו אולי איננו מספיק מטעם שאינם ראויין כנ\"ל, יעשה עוד אות הצרעת, דהנה צרעת הוא לבן, ומראות נגעים ע\"ב גימטריא חסד והוא חסד דקליפה ואין למעלה מעונג ואין למטה מנגע, וזה כחו של מצרים ששעבדו בישראל ומררו את חייהם בעבודה קשה בחומר ובלבנים, והנה שבה כבשרו זה לאות כי כחו של אברהם הוא חסד דקדושה ביטל את כח זה של מצרים, ואם לא יאמינו גם לשני האותות האלו, היינו שיחשבו אולי גם זכות שניהם איננו מספיק באשר הם אינם ראוין ומדת הדין יקטרג עליהם יעשה אות שלישי הוא אות הדם שמורה על מדתו של יצחק מדת הדין בקדושה, דהנה דם בקליפה הוא כחו של עשו ובב\"ר פ' ס\"ג...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בשם משמואל שמות תרע״ג מבואר במפורש שזכות יעקב אברהם ויצחק מבטלת את הנחש, החסד דקליפה והדם של מצרים.",
@@ -1617,13 +1606,17 @@
         "blind_target_thesis_he": "האותות מראים שזכות יעקב מבטלת כח הנחש וזכות אברהם מבטלת צרעת חסד הטומאה."
       },
       "target_maamar_id": "shemos-5673-01",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot_4.12-14",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot_4.12-14",
       "scope": "maamar",
       "rhetorical_stance": "longitudinal_evolution",
       "stratum": "internal_same_parsha_cross_year",
-      "one_line_note_he": "בשם משמואל שמות תרע״ג מבואר במפורש שזכות יעקב אברהם ויצחק מבטלת את הנחש, החסד דקליפה והדם של מצרים"
+      "one_line_note_he": "בשם משמואל שמות תרע״ג מבואר במפורש שזכות יעקב אברהם ויצחק מבטלת את הנחש, החסד דקליפה והדם של מצרים",
+      "self_ref_id": "sref-shemos-5674-05-s03-062",
+      "blueprint_step_ids": [
+        "p3-m1"
+      ]
     },
     {
       "parallel_id": "par-shemos-5674-05-03",
@@ -1642,7 +1635,7 @@
       "sefaria_ref": "Mei HaShiloach, Volume I, Exodus, Shemot 3",
       "sefaria_url": "https://www.sefaria.org/Mei_HaShiloach%2C_Volume_I%2C_Exodus%2C_Shemot_3",
       "source_provider": "sefaria",
-      "source_license": "CC0",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "...\"וַיֹּאמֶר מַזֶּה בְּיָדֶךָ וַיֹּאמֶר מַטֶּה וַיֹּאמֶר הַשְׁלִיכֵהוּ אַרְצָה וַיְהִי לְנָחָשׁ\". כִּי מַטֶּה רוֹמֵז עַל שׁוֹרֶשׁ הַחַיִּים כִּדְאִיתָא בַּגְּמָ' (פסחים ס\"ח.) עֲתִידִים צַדִּיקִים שֶׁיְּחַיּוּ מֵתִים, שֶׁנֶּאֱמַר \"וְאִישׁ מִשְׁעַנְתּוֹ בְּיָדוֹ\". \"הַשְׁלִיכֵהוּ אַרְצָה וַיְהִי לְנָחָשׁ\", הַיְינוּ שֶׁהֶרְאָה לוֹ שֶׁלֹּא יָצְאוּ הַדְּבָרִים הַלָּלוּ מִשּׁוֹרֶשׁ הַחַיִּים רַק הוּא גָּוֶון הַנִּרְאֶה לַחַיִּים וּבַשּׁוֹרֶשׁ אֵין בּוֹ מַמָּשׁ, כִּי ע\"ז רוֹמֵז נָחָשׁ, כִּי הָיָה לְךָ לְהָבִין הֲלֹא בִּידֵי לִבּוֹת בְּנֵי אָדָם לְהַטּוֹתָם כְּפִי רְצוֹנִי, אִם שָׁלַחְתִּי אוֹתְךָ הָיָה לְךָ לְהַאֲמִין כִּי אֶשְׁלַח בְּלִבָּם שֶׁיּוּכְרְחוּ לִשְׁמוֹעַ לְךָ. \"וַיָּנָס מֹשֶׁה מִפָּנָיו\", הַיְינוּ שֶׁהֵבִין טָעוּתוֹ....",
       "relationship_type": "dialectical_contrast",
       "footnote_he": "במי השילוח מתבאר שהמטה מורה על שורש החיים ואילו הנחש מראה שלחשש משה אין ממש בשורש, כי לבות העם בידי ה׳.",
@@ -1657,16 +1650,19 @@
         },
         "blind_target_thesis_he": "הפיכת המטה לנחש מלמדת שחששות משה לא באו משורש החיים אלא כחיצוניות נטולת ממש."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/",
+      "source_license_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Exodus,_Shemot_3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Exodus,_Shemot_3",
       "shared_anchors": [
         "Exodus 4:1"
       ],
       "scope": "segment",
       "rhetorical_stance": "plugta_counter_thesis",
       "stratum": "polish_pshischa_kotzk_sochatchov",
-      "one_line_note_he": "במי השילוח מתבאר שהמטה מורה על שורש החיים ואילו הנחש מראה שלחשש משה אין ממש בשורש, כי לבות העם בידי ה׳"
+      "one_line_note_he": "במי השילוח מתבאר שהמטה מורה על שורש החיים ואילו הנחש מראה שלחשש משה אין ממש בשורש, כי לבות העם בידי ה׳",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     },
     {
       "parallel_id": "par-shemos-5674-05-04",
@@ -1685,7 +1681,7 @@
       "sefaria_ref": "Sefat Emet, Exodus, Shemot 15:4",
       "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Exodus%2C_Shemot_15.4",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "בפסוק מה שמו מה אומר כו' אהי' כו'. והן לא יאמינו לי. המשך הפסוקים יתכן לפרש כי משה רבינו ע\"ה ידע כל השמות רק שלא ניתן לו רשות לומר רק שם הזה על העתיד כמ\"ש כה תאמר ודרשו חז\"ל בלשון הזה כו'. והיינו שעדיין לא הי' יכול להיות התגלות שם הוי' כפי מה שרצה מרע\"ה. ולכן אמר פרעה לא ידעתי את ה'. ולכן אמר מרע\"ה והן לא יאמינו: בפסוק ויאמן העם וישמעו. דהל\"ל וישמעו ויאמינו. והוא כמו הקדמת נעשה לנשמע שהמדה טובה שבנפשות בנ\"י עושי דברו והדר לשמוע. רז שמה\"ש משתמשין בו. מדה זו הולכת עמהם גם בגלות. רק שם הי' בבחי' אמונה. ואחר הגאולה הי' בהתגלות עושי דברו. ולכן כתי' ויאמן. והדר וישמעו. כי גם קודם השמיעה היו מאמינים ומצפים לישועת ה'. כדכתיב ראיתי א\"ע עמי. וממשמע שנק' עם ה'. וודאי שהאמינו בו. רק בגלות עיקר העבודה באמונה:",
       "relationship_type": "parallel_synthesis",
       "footnote_he": "בשפת אמת שמות תרמ״ה מוסבר שהקדמת האמונה לשמיעה היא כנעשה ונשמע, ועיקר העבודה בגלות היא מכוח אמונה פנימית.",
@@ -1700,8 +1696,8 @@
         },
         "blind_target_thesis_he": "שפת אמת מבאר שהאמונה קיימת בנפש ישראל גם בגלות ומקדימה את השמיעה כמו נעשה ונשמע."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefat emet, Piotrków, 1905-1908",
+      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Exodus,_Shemot_15.4",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Exodus,_Shemot_15.4",
       "shared_anchors": [
         "Exodus 4:1"
@@ -1709,7 +1705,10 @@
       "scope": "segment",
       "rhetorical_stance": "complementary_elaboration",
       "stratum": "polish_pshischa_kotzk_sochatchov",
-      "guiding_question_he": "כיצד מחזק השפת אמת שמות תרמ״ה את עוררות האמונה בישראל מתוך הקדמת ויאמן לוישמעו?"
+      "guiding_question_he": "כיצד מחזק השפת אמת שמות תרמ״ה את עוררות האמונה בישראל מתוך הקדמת ויאמן לוישמעו?",
+      "blueprint_step_ids": [
+        "p4-m1"
+      ]
     }
   ],
   "theme_memberships": [],
@@ -1743,7 +1742,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "ויען משה ויאמר והן לא",
       "title_he": "הצגת קושיות על סדר אות הנחש והצרעת ודחיית אות הדם",
-      "synthesis_he": "מי השלוח, חלק א, ספר שמות, שמות ג׳: במי השילוח מתבאר שהמטה מורה על שורש החיים ואילו הנחש מראה שלחשש משה אין ממש בשורש, כי לבות העם · שם משמואל, פרשת וישב תרע\"ד אות ח׳: פיתוח מקביל של היסוד בפרשת וישב תרע\"ד: הולדת מדרגת עצם הקדושה ביעקב משלוש השלימויות ונסיונה",
+      "synthesis_he": "מי השלוח, חלק א, ספר שמות, שמות ג׳: במי השילוח מתבאר שהמטה מורה על שורש החיים ואילו הנחש מראה שלחשש משה אין ממש בשורש, כי לבות העם בידי ה׳ · שם משמואל, פרשת וישב תרע\"ד אות ח׳: פיתוח מקביל של היסוד בפרשת וישב תרע\"ד: הולדת מדרגת עצם הקדושה ביעקב משלוש השלימויות ונסיונה ברוגז יוסף",
       "steps": [
         {
           "stratum": "polish_pshischa_kotzk_sochatchov",

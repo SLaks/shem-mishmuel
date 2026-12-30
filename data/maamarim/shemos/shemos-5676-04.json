@@ -213,7 +213,8 @@
           },
           "linked_citation_ids": [
             "cit-shemos-5676-04-03",
-            "cit-shemos-5676-04-01"
+            "cit-shemos-5676-04-01",
+            "cit-cue-shemos-5676-04-s01-132"
           ]
         },
         {
@@ -252,18 +253,15 @@
               56
             ],
             "checksum_3cons": "ויש"
-          }
-        }
-      ],
-      "biur_notes": [
-        {
-          "note_id": "bn-shemos-5676-04-s01-mus-1",
-          "kind": "kiyzua_axiom",
-          "anchor_he": "נודע (גאולה)",
-          "explanation_he": "יציאה ממיצר, שעבוד והסתר אל חירות רוחנית וגילוי אמת — הן ברמה האישית בכל יום והן ברמה הלאומית-היסטורית.",
-          "root_ref": "Psalms 69:19",
-          "root_display_he": "תהלים סט, יט",
-          "musag_id": "geulah"
+          },
+          "linked_citation_ids": [
+            "cit-cue-shemos-5676-04-s01-133",
+            "cit-mem-shemos-5676-04-s01-01",
+            "cit-cue-shemos-5676-04-s01-134"
+          ],
+          "linked_self_ref_ids": [
+            "sref-shemos-5676-04-s01-096"
+          ]
         }
       ]
     },
@@ -429,8 +427,10 @@
             "par-pp-shemos-5676-04-s02-besht-ur-source-karvah"
           ],
           "linked_citation_ids": [
+            "cit-cue-shemos-5676-04-s02-135",
             "cit-shemos-5676-04-05",
             "cit-shemos-5676-04-02",
+            "cit-mem-shemos-5676-04-s02-04",
             "cit-shemos-5676-04-06",
             "cit-mem-shemos-5676-04-s02-01",
             "cit-mem-shemos-5676-04-s02-02",
@@ -505,12 +505,11 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-aee76fd6",
-      "angle_label_he": "שליחת אש התעוררות בלב ישראל והכנה לשמיעת קול התשובה בשבת"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_3.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_3.2",
+      "angle_id": "ang-aee76fd6"
     },
     {
       "citation_id": "cit-shemos-5676-04-01",
@@ -564,10 +563,10 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_2.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_2.5"
     },
     {
       "citation_id": "cit-cue-shemos-5676-04-s01-132",
@@ -616,7 +615,8 @@
           ],
           "recommended_action": "resolve_external_source_text"
         }
-      }
+      },
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-shemos-5676-04-s01-133",
@@ -665,12 +665,12 @@
           "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Eruvin_75b.12",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Eruvin_75b.12",
       "angle_id": "ang-9db64ea6",
-      "angle_label_he": "משל הסנה כקוצים וזיקת פגם הברית אל חטא הדלטוריא וגלות"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-shemos-5676-04-s01-01",
@@ -700,12 +700,12 @@
         "audit_id": "aud-cit-mem-shemos-5676-04-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7733,
+          "composite_score": 0.7728,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.8163,
+            "relevance": 0.8124,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -717,9 +717,9 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Exodus_2.14.3",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_2.14.3",
       "quote_spans": [
         [
@@ -727,8 +727,7 @@
           151
         ]
       ],
-      "angle_id": "ang-0ebdcdce",
-      "angle_label_he": "יישוב דקדוק משה בהבחנה בין יציאה מעבדות להעלאה לחיות חדשה"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-shemos-5676-04-s01-134",
@@ -758,13 +757,13 @@
         "audit_id": "aud-cit-cue-shemos-5676-04-s01-134",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5738,
+          "composite_score": 0.5722,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.325,
-            "relevance": 0.4635,
-            "topic_alignment": 0.3146,
+            "relevance": 0.4758,
+            "topic_alignment": 0.3074,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -781,10 +780,11 @@
           32
         ]
       ],
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Netzach Yisrael, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 1997",
-      "source_version_url": "https://www.sefaria.org/Netzach_Yisrael_1.7"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Netzach_Yisrael_1.7",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Netzach_Yisrael_1.7",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-shemos-5676-04-s02-135",
@@ -814,13 +814,13 @@
         "audit_id": "aud-cit-cue-shemos-5676-04-s02-135",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7138,
+          "composite_score": 0.7133,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4725,
             "relevance": 0.9,
-            "topic_alignment": 0.5584,
+            "topic_alignment": 0.5499,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -831,10 +831,11 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_1.12.3"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Exodus_1.12.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_1.12.3",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-shemos-5676-04-05",
@@ -901,11 +902,11 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-73035fe7",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Song_of_Songs_5.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Song_of_Songs_5.2",
+      "angle_id": "ang-f60c9608",
       "angle_label_he": "שליחת אש התעוררות בלב ישראל והכנה לשמיעת קול התשובה בשבת"
     },
     {
@@ -960,12 +961,10 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01638.html",
-      "angle_id": "ang-427559ff",
-      "angle_label_he": "שליחת אש התעוררות בלב ישראל והכנה לשמיעת קול התשובה בשבת"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shir_HaShirim_Rabbah_5.2.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shir_HaShirim_Rabbah_5.2.1"
     },
     {
       "citation_id": "cit-mem-shemos-5676-04-s02-04",
@@ -995,12 +994,12 @@
         "audit_id": "aud-cit-mem-shemos-5676-04-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7742,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 0.55,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1008,16 +1007,14 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "HIGH_DISPERSION_STOCK_IDIOM"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_3.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_3.2",
       "quote_spans": [
         [
           38,
@@ -1025,7 +1022,7 @@
         ]
       ],
       "angle_id": "ang-aee76fd6",
-      "angle_label_he": "שליחת אש התעוררות בלב ישראל והכנה לשמיעת קול התשובה בשבת"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-shemos-5676-04-06",
@@ -1073,19 +1070,17 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_20.9",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_20.9",
       "quote_spans": [
         [
           68,
           120
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-095c6aed",
-      "angle_label_he": "שליחת אש התעוררות בלב ישראל והכנה לשמיעת קול התשובה בשבת"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-shemos-5676-04-s02-01",
@@ -1132,10 +1127,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Torat Emet 357",
-      "source_version_url": "http://www.toratemetfreeware.com/index.html?downloads",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Pirkei_Avot_6.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Pirkei_Avot_6.2",
       "quote_spans": [
         [
           36,
@@ -1189,10 +1184,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_6.9",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_6.9",
       "quote_spans": [
         [
           50,
@@ -1200,7 +1195,7 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "angle_id": "ang-b62d50bc",
+      "angle_id": "ang-239fef34",
       "angle_label_he": "שליחת אש התעוררות בלב ישראל והכנה לשמיעת קול התשובה בשבת"
     },
     {
@@ -1231,12 +1226,12 @@
         "audit_id": "aud-cit-mem-shemos-5676-04-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.767,
+          "composite_score": 0.7634,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5875,
-            "relevance": 0.8349,
+            "relevance": 0.8025,
             "topic_alignment": 0.6983,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1248,10 +1243,10 @@
           "recommended_action": "blind_review_lexical_fidelity"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Isaiah_14.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Isaiah_14.3",
       "quote_spans": [
         [
           42,
@@ -1259,8 +1254,7 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "angle_id": "ang-160d6745",
-      "angle_label_he": "שליחת אש התעוררות בלב ישראל והכנה לשמיעת קול התשובה בשבת"
+      "angle_id": "ang-160d6745"
     }
   ],
   "parallels": [
@@ -1325,8 +1319,8 @@
       "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
       "sefaria_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
       "target_excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית צריך לגאול את נפשו בפרטות.",
       "relationship_type": "lineage_root",
       "rhetorical_stance": "oral_ur_source",
@@ -1353,7 +1347,7 @@
       "blueprint_step_ids": [
         "p2-m1"
       ],
-      "source_version_title": "Eichen edition. Jerusalem, 2011",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4"
     }
   ],
@@ -1363,9 +1357,9 @@
       "self_ref_id": "sref-shemos-5676-04-s01-096",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 367,
+        "char_start": 366,
         "char_end": 380,
-        "exact_text": "הגדנו כבר בזה"
+        "exact_text": "שהגדנו כבר בזה"
       },
       "cue_kind": "generic_self",
       "target_unit_ref": "Shem MiShmuel, Shemot 2:1-13",

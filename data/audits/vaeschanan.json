@@ -461,7 +461,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 3:12-14:2",
-        "candidate_sefaria_ref": "Ohr HaChammah on Zohar 1:82:17",
+        "candidate_sefaria_ref": "External:זוהר הקדוש",
         "input_payload_sha256": "759e9bd89c984ec25de6dcf6d67773b0a60349f4ed423df20878f0f450ad75f5"
       },
       "deterministic_checks": {
@@ -469,7 +469,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 1.0
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-cue-vaeschanan-5675-02-s03-029",
@@ -1497,7 +1497,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 6:1-9:4",
-        "candidate_sefaria_ref": "Ohr HaChammah on Zohar 1:481:15",
+        "candidate_sefaria_ref": "External:זוהר הקדוש",
         "input_payload_sha256": "2c0fa22a59d15119fad8679bdadd2b9a9897f984ae70da6965f6326fd2bf83e8"
       },
       "deterministic_checks": {
@@ -1505,7 +1505,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.8
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-cue-vaeschanan-5678-02-s02-080",
@@ -4507,7 +4507,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 8:9",
-        "candidate_sefaria_ref": "Midrash BeChiddush on Pesach Haggadah, Magid, First Half of Hallel 4:2",
+        "candidate_sefaria_ref": "External:הגדה של פסח ד׳",
         "input_payload_sha256": "18535b63c038952546a520908501a0b416751b6a33400d82d7b01f90de08d199"
       },
       "deterministic_checks": {
@@ -4515,7 +4515,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.9
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-vaeschanan-5670-01-01",
@@ -4959,7 +4959,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 1:13-15:3",
-        "candidate_sefaria_ref": "Chidushei HaRadal on Shemot Rabbah 9:1:4",
+        "candidate_sefaria_ref": "External:שמות רבה ט׳",
         "input_payload_sha256": "7debe2e9da919e434d95cf6db04a4408ac194074e25a9a8c81a987ba7c3b4b20"
       },
       "deterministic_checks": {
@@ -4967,7 +4967,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.99
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-vaeschanan-5670-03-10",

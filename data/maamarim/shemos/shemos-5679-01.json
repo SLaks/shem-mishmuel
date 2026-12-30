@@ -370,37 +370,9 @@
             "cit-mem-shemos-5679-01-s02-05"
           ],
           "linked_self_ref_ids": [
+            "sref-shemos-5679-01-s02-det02",
             "sref-shemos-5679-01-s02-140"
           ]
-        }
-      ],
-      "biur_notes": [
-        {
-          "note_id": "bn-shemos-5679-01-s02-mus-1",
-          "kind": "kiyzua_axiom",
-          "anchor_he": "ידוע (צמצום)",
-          "explanation_he": "כיווץ והגבלת השפע או האור העליון כדי שהמקבל יוכל להכיל אותו בלי להתבטל, וכדי לפנות מקום לבחירה חופשית.",
-          "root_ref": "Etz Chaim 1:1",
-          "root_display_he": "עץ חיים היכל א שער א ענף ב",
-          "musag_id": "tzimtzum"
-        },
-        {
-          "note_id": "bn-shemos-5679-01-s02-mus-2",
-          "kind": "kiyzua_axiom",
-          "anchor_he": "ידוע (ביטול)",
-          "explanation_he": "הסרת תחושת האגו והנפרדות המלאכותית ('ישות') כדי להפוך לכלי שקוף לרצון ה׳ ולאמת.",
-          "root_ref": "Sotah 21b",
-          "root_display_he": "סוטה כא ע״ב",
-          "musag_id": "bittul"
-        },
-        {
-          "note_id": "bn-shemos-5679-01-s02-mus-3",
-          "kind": "kiyzua_axiom",
-          "anchor_he": "ידוע (כוונה)",
-          "explanation_he": "כיוון הלב והדעת במצוה או בתפילה אל תכליתה האמיתית — עמידה נוכחת לפני ה׳ ולא עשייה מכנית.",
-          "root_ref": "Rosh Hashanah 28a",
-          "root_display_he": "ראש השנה כח ע״א",
-          "musag_id": "kavanah"
         }
       ],
       "typos": [
@@ -570,13 +542,13 @@
         "audit_id": "aud-cit-shemos-5679-01-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9412,
-          "weakest_dimension": "surrounding_context",
+          "composite_score": 0.9329,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.93,
             "relevance": 1.0,
-            "topic_alignment": 0.9017,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -603,12 +575,10 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-aee76fd6",
-      "angle_label_he": "שליחת אש התעוררות בלב ישראל והכנה לשמיעת קול התשובה בשבת"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_3.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_3.2"
     },
     {
       "citation_id": "cit-shemos-5679-01-01",
@@ -639,13 +609,13 @@
         "audit_id": "aud-cit-shemos-5679-01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.856,
+          "composite_score": 0.8426,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7025,
             "relevance": 1.0,
-            "topic_alignment": 1.0,
+            "topic_alignment": 0.788,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -672,10 +642,10 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01634.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_2.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_2.5",
       "angle_id": "ang-2ac97316",
       "angle_label_he": "ביאור מחלוקת מיכאל וגבריאל בסנה כנגד סדר בריאת העולם"
     },
@@ -724,13 +694,13 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_89.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_89.3",
       "apparatus_tier": "makor",
       "angle_id": "ang-73682616",
-      "angle_label_he": "ביאור מחלוקת מיכאל וגבריאל בסנה כנגד סדר בריאת העולם"
+      "angle_label_he": "יישוב מחלוקת מיכאל וגבריאל בהקדמת הדין על מצרים קודם החסד"
     },
     {
       "citation_id": "cit-qc-shemos-5679-01-s02-01",
@@ -777,10 +747,10 @@
         }
       },
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_76.4",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_76.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_76.4",
       "quote_spans": [
         [
           67,
@@ -788,9 +758,7 @@
         ]
       ],
       "ellipsis_tail_he": "אֲנִי מִתְקַיֵּם עָלָיו, מִי שֶׁאֵינוֹ בּוֹחֵר בְּדַרְכֵיהֶם וְאֵינוֹ עוֹשֶׂה כְּמַעֲשֵׂיהֶם, אֵינִי מִתְקַיֵּם",
-      "apparatus_tier": "makor",
-      "angle_id": "ang-48a36868",
-      "angle_label_he": "יישוב תרעומת משה על פי הפסיקתא ותורת קוצק והרמב״ן"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-mem-shemos-5679-01-s02-02",
@@ -837,9 +805,9 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_47.28.1",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_47.28.1",
       "quote_spans": [
         [
@@ -847,9 +815,7 @@
           133
         ]
       ],
-      "apparatus_tier": "remez",
-      "angle_id": "ang-b9a4447d",
-      "angle_label_he": "יישוב ארבעת המדרשים בשעבוד הרוחני והגשמי ושלש סעודות שבת"
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-shemos-5679-01-s02-04",
@@ -896,17 +862,17 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_3.7",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_3.7",
       "quote_spans": [
         [
           78,
           130
         ]
       ],
-      "angle_id": "ang-d0bffb21",
+      "angle_id": "ang-f6dc41bb",
       "angle_label_he": "הזכרת ישראל ביחיד בגלות מצרים ובגאולה מצד אחדות רגש הנפש",
       "apparatus_tier": "makor"
     },
@@ -955,9 +921,9 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_1.1.3",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_1.1.3",
       "apparatus_tier": "remez",
       "quote_spans": [
@@ -966,8 +932,8 @@
           90
         ]
       ],
-      "angle_id": "ang-9b0048b0",
-      "angle_label_he": "יישוב טענת משה לאור ציווי ביזת מצרים בדין"
+      "angle_id": "ang-5eaa3074",
+      "angle_label_he": "ביאור מחלוקת מיכאל וגבריאל בסנה כנגד סדר בריאת העולם"
     },
     {
       "citation_id": "cit-mem-shemos-5679-01-s02-05",
@@ -1014,10 +980,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_97.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_97.3",
       "source_url": "https://www.sefaria.org/Bereshit_Rabbah_97.3",
       "quote_spans": [
         [
@@ -1090,8 +1056,8 @@
       "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
       "sefaria_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
       "target_excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית צריך לגאול את נפשו בפרטות.",
       "relationship_type": "lineage_root",
       "rhetorical_stance": "oral_ur_source",
@@ -1118,7 +1084,7 @@
       "blueprint_step_ids": [
         "p2-m1"
       ],
-      "source_version_title": "Eichen edition. Jerusalem, 2011",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4"
     },
     {
@@ -1137,7 +1103,7 @@
       "sefaria_ref": "Gevurot Hashem 23:7",
       "sefaria_url": "https://www.sefaria.org/Gevurot_Hashem_23.7",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "\"וירא מלאך ה'\" (שמות ג, ב), רבי יוחנן אמר, זה מיכאל. ורבי חנינא אמר, זה גבריאל (שמו\"ר ב, ה). טעם מחלוקת החכמים, כי מפני שאמר אחר כך (שמות ג, ד) \"וירא ה' כי סר לראות\", שמזה מוכיח שהיתה שם השכינה, ולפיכך יש לומר שהיה זה מיכאל, כי הוא הראשון לשכינה, כמו שאמרו במסכת ברכות (ד:) גדול מה שנאמר במיכאל ממה שנאמר בגבריאל; דאילו במיכאל נאמר (ישעיה ו, ו) \"ויעף אלי אחד מן השרפים\", ואילו בגבריאל נאמר (דניאל ט, כא) \"והאיש גבריאל וגו' מועף ביעף\". רמזו בזה כי מיכאל גדול מגבריאל, שהוא עושה שליחותו באחת, ואילו גבריאל בשתים. ולפיכך סובר, שכאן כיון שהיתה השכינה שם, בודאי מיכאל, שהוא המלאך היותר גדול, היה שם*.",
       "relationship_type": "dialectical_contrast",
       "footnote_he": "המהר״ל בגבורות ה׳ מבאר שמחלוקתם נוגעת להשראת השכינה בסנה ולגדולת מיכאל העושה שליחותו באחת לעומת גבריאל בשתיים, ולא רק להנהגת דין מול חסד.",
@@ -1152,8 +1118,8 @@
         },
         "blind_target_thesis_he": "גבורות השם מסביר שלרבי יוחנן היה זה מיכאל מפני שהשכינה הייתה שם והוא הראשון לה."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Gevurot Hashem, with footnotes and annotations by Rabbi Yehoshua D. Hartman, Machon Yerushalyim, 2015-2020",
+      "source_license_url": "https://www.sefaria.org/Gevurot_Hashem_23.7",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Gevurot_Hashem_23.7",
       "shared_anchors": [
         "Exodus 3:2",
@@ -1179,7 +1145,7 @@
       "blueprint_step_id": "p2-m1",
       "dibur_hamatchil_he": "במדרש וירא ה' אליו בלבת",
       "title_he": "יישוב מחלוקת מיכאל וגבריאל בהקדמת הדין על מצרים קודם החסד",
-      "synthesis_he": "גבורות ה' כ״ג:ז׳: המהר״ל בגבורות ה׳ מבאר שמחלוקתם נוגעת להשראת השכינה בסנה ולגדולת מיכאל העושה שליחותו באחת לעומת · תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א: משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת. · תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט: שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
+      "synthesis_he": "גבורות ה' כ״ג:ז׳: המהר״ל בגבורות ה׳ מבאר שמחלוקתם נוגעת להשראת השכינה בסנה ולגדולת מיכאל העושה שליחותו באחת לעומת גבריאל בשתיים, ולא רק להנהגת דין מול חסד. · תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א: משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת. · תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט: שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
       "steps": [
         {
           "stratum": "maharal_shelah_ramchal",
@@ -1212,6 +1178,24 @@
     }
   ],
   "self_refs": [
+    {
+      "self_ref_id": "sref-shemos-5679-01-s02-det02",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 820,
+        "char_end": 835,
+        "exact_text": "וכפי שכבר אמרנו"
+      },
+      "cue_kind": "generic_self",
+      "target_unit_ref": "Shem MiShmuel, Shemot 2:21",
+      "display_ref_he": "שם משמואל, שמות תרע\"ב",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot.2.19-22",
+      "target_excerpt_he": "וּלְפִי הָאָמוּר יוּבְנוּ מִקְרָאֵי קוֹדֶשׁ בְּמַאֲמַר הָרִאשׁוֹן לְמֹשֶׁה, רָאֹה רָאִיתִי אֶת עֳנִי עַמִּי אֲשֶׁר בְּמִצְרָיִם וְאֶת צַעֲקָתָם שָׁמַעְתִּי מִפְּנֵי נוֹגְשָׂיו כִּי יָדַעְתִּי אֶת מַכְאוֹבָיו וָאֵרֵד לְהַצִּילוֹ מִיַּד מִצְרַיִם וּלְהַעֲלוֹתוֹ וגו' וְעַתָּה הִנֵּה צַעֲקַת בְּנֵי יִשְׂרָאֵל בָּאָה אֵלָי וְגֵר וְעַתָּה לְכָה וְאֶשְׁלָחֲךָ וגו'. וְלִכְאוֹרָה בִּלְתִּי מוּבָן הַסֵּדֶר, שֶׁמִּקְרָא וְעַתָּה הִנֵּה צַעֲקַת בְּנֵי יִשְׂרָאֵל בָּאָה אֵלָי וְגֵר הָיָ' צָרִיךְ לְהִקְדִּים לַמִּקְרָא וָאֵרֵד לְהַצִּילוֹ. וְעוֹד שֶׁנִּרְאֶה לִכְאוֹרָה בְּכֶפֶל לָשׁוֹן, שֶׁהֲרֵי כְּבָר אָמַר וְאֶת צַעֲקָתָם",
+      "resolution_method": "shared_source_plus_e5",
+      "confidence": 0.95,
+      "target_maamar_id": "shemos-5672-04",
+      "target_seg_index": 3
+    },
     {
       "self_ref_id": "sref-shemos-5679-01-s02-140",
       "seg_index": 2,

@@ -729,13 +729,13 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s11-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9504,
+          "composite_score": 0.9513,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9596,
+            "lexical_fidelity": 0.9731,
             "relevance": 1.0,
-            "topic_alignment": 1.0,
+            "topic_alignment": 0.9936,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -747,10 +747,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_85.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_85.1",
       "extra_anchors": [
         {
           "char_start": 2014,
@@ -811,7 +811,7 @@
         "audit_id": "aud-cit-iv-vayeshev-5672-04-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9399,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
@@ -828,10 +828,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Jeremiah_29.11",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Jeremiah_29.11",
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5672-01-s11-01",
@@ -841,7 +841,7 @@
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-36c6c8bf",
+      "angle_id": "ang-be54c90d",
       "angle_label_he": "מעלת יהודה שדאג לצורך גבוה ולא לתיקונו ובזה האיר המשיח",
       "quote_spans": [
         [
@@ -878,7 +878,7 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s11-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7682,
+          "composite_score": 0.7679,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
@@ -896,10 +896,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC0",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "source_version_title": "Sefaria Vocalized Edition",
-      "source_version_url": "https://www.sefaria.org/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Ramban_on_Exodus_12.2.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Ramban_on_Exodus_12.2.1",
       "apparatus_tier": "remez",
       "quote_spans": [
         [
@@ -935,13 +935,13 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s11-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5672,
+          "composite_score": 0.5709,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4794,
-            "relevance": 0.7474,
-            "topic_alignment": 0.2453,
+            "relevance": 0.7741,
+            "topic_alignment": 0.2485,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -955,10 +955,10 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "William Davidson Edition - Vocalized Aramaic",
-      "source_version_url": "http://sefaria.org",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Berakhot_28b.9",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Berakhot_28b.9",
       "extra_anchors": [
         {
           "char_start": 1863,
@@ -978,9 +978,7 @@
           73
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-f0a25711",
-      "angle_label_he": "מעלת יהודה שדאג לצורך גבוה ולא לתיקונו ובזה האיר המשיח"
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s11-06",
@@ -1009,7 +1007,7 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s11-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.923,
+          "composite_score": 0.9229,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1027,19 +1025,19 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/II_Samuel_24.17",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/II_Samuel_24.17",
       "quote_spans": [
         [
           148,
           223
         ]
       ],
-      "angle_id": "ang-8fafd51f",
-      "angle_label_he": "בקשת יהודה להשתעבד תחת בנימין כמידת המלך הסובל בעד הכלל",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-15407419",
+      "angle_label_he": "מעלת יהודה שדאג לצורך גבוה ולא לתיקונו ובזה האיר המשיח"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s11-07",
@@ -1068,13 +1066,13 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s11-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5257,
+          "composite_score": 0.5189,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3156,
-            "relevance": 0.5715,
-            "topic_alignment": 0.2315,
+            "relevance": 0.5364,
+            "topic_alignment": 0.2253,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1088,19 +1086,17 @@
         }
       },
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "OYW",
-      "source_version_url": "http://mobile.tora.ws/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Pesikta_Rabbati_36.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Pesikta_Rabbati_36.1",
       "quote_spans": [
         [
           256,
           295
         ]
       ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-ca457ae9",
-      "angle_label_he": "מעלת יהודה שדאג לצורך גבוה ולא לתיקונו ובזה האיר המשיח"
+      "apparatus_tier": "makor"
     }
   ],
   "parallels": [
@@ -1121,7 +1117,7 @@
       "sefaria_ref": "Shem MiShmuel, Vayeshev 8:11-13",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayeshev_8.11-13",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "במדרש רשב\"נ פתח כי אנכי ידעתי את המחשבות שבטים הי' עסוקים במכירתו של יוסף ויוסף הי' עסוק בשקו ובתעניתו ראובן הי' עסוק בשקו ובתעניתו ויעקב הי' עסוק בשקו ובתעניתו ויהודה הי' עסוק ליקח לו אשה והקב\"ה הי' עוסק בורא אור של משיח: ונראה לפרש דהנה מצינו מהות דהמע\"ה שהוא הכנעה להש\"י עד התכלית וכל ספר תהלים מלא מזה ובודאי כן יהי' מדתו של מלך המשיח, וע\"כ כתיב בו עני ורוכב על החמור שמורה הכנעה, וכן יהי' מהות כל הדור כמ\"ש צפני' ג' י\"ב והשארתי בקרבך עם עני ודל וחסו בשם ה' ובתרגום יונתן עם ענותן ומקביל עולבן, והנה ענין הכנעה איננו כפשוטו להיות שפל...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בשני המאמרים פותח השם משמואל במדרשו של רבי שמואל בר נחמן על הקדוש ברוך הוא העוסק ובורא אורו של משיח בעת שיהודה עסוק ליקח לו אשה. כאן מבוארת מעלת יהודה שלא השתקע בתענית ובתשובה פרטית כראובן, יעקב ויוסף אלא דאג לצורך גבוה ולהקמת כלל ישראל, ואילו במאמרו האחר לפרשת וישב מבאר המחבר את מהות מלך המשיח ודוד המלך במידת ההכנעה הגמורה להשם יתברך.",
@@ -1137,8 +1133,8 @@
         "blind_target_thesis_he": "פירוש אותו מדרש המחשבות על יהודה ואורו של משיח מצד מדת ההכנעה הגמורה ושפלות הרוח לפני הבורא"
       },
       "target_maamar_id": "vayeshev-5676-02",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_8.11-13",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev_8.11-13",
       "one_line_note_he": "בשני המאמרים פותח השם משמואל במדרשו של רבי שמואל בר נחמן על הקדוש ברוך הוא העוסק ובורא אורו של משיח בעת שיהודה עסוק ליקח לו אשה.",
       "scope": "maamar",
@@ -1166,7 +1162,7 @@
       "sefaria_ref": "Tiferet Shlomo, on Torah, Vayeshev 14",
       "sefaria_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Torah,_Vayeshev_14",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "וירד יהודה מאת אחיו. במד\"ר רשב\"נ פתח כי אנכי ידעתי את המחשבות כו' שבטים היו עסוקים במכירתו של יוסף. ויוסף היה עסוק בשקו ותעניתו וכו' והקב\"ה היה עוסק ובורא אורו של משיח ע\"כ. הנה יש להעיר בדברי המאמר הזה מהו שייכות יש לכל דברי הצומות והשקים של הצדיקים הללו לברא אורו של משיח וכי לא היה עוד זמן אחר טוב ונרצה לפני הש\"י ב\"ה להוציא אורו הגדול רק בזמן הזה שכל בני יעקב חגרו שקים ואביהם עמהם. אולם כאשר נעמוד להתבונן מעט על חוקי הנהגת העולם עפ\"י הש\"י מתחלת הבריאה עד עתה. הנה זה מצאנו ראינו כי כל עניני עוה\"ז לא יכלו לצאת אל הפועל הגמור והתכלית...",
       "relationship_type": "complementary_angle",
       "footnote_he": "השם משמואל מציב את דרכו של יהודה בנטילת אשה לצורך גבוה מול שקם ותעניתם של יעקב, ראובן ויוסף העסוקים בתיקונם הפרטי, ומוצא בזאת את שורש אור המשיח. התפארת שלמה בודק אף הוא את אותו המדרש ותמה כיצד דווקא שעה זו של שקים וצומות הוכשרה לבריאת אורו של משיח, ומקשר זאת לחוקי הנהגת השם יתברך בהוצאת תכלית הבריאה אל הפועל.",
@@ -1181,8 +1177,8 @@
         },
         "blind_target_thesis_he": "התפארת שלמה מעורר תמיהה על המדרש מדוע נברא אורו של משיח דוקא בעת צומות ושקים של השבטים ופותח בדרכי הנהגת התכלית"
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Tiferet Shlomo, Warsaw, 1867",
+      "source_license_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Torah,_Vayeshev_14",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Tiferet_Shlomo,_on_Torah,_Vayeshev_14",
       "guiding_question_he": "כיצד משלימה תמיהת התפארת שלמה על השייכות שבין צומות השבטים לבריאת אורו של משיח את ההבחנה של השם משמואל בדרכו של יהודה?",
       "scope": "segment",
@@ -1201,7 +1197,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "במדרש רשב\"נ פתח כי אנכי",
       "title_he": "מעלת יהודה שדאג לצורך גבוה ולא לתיקונו ובזה האיר המשיח",
-      "synthesis_he": "תפארת שלמה, על התורה, וישב י״ד: השם משמואל מציב את דרכו של יהודה בנטילת אשה לצורך גבוה מול שקם ותעניתם של יעקב, ראובן ויוסף · שם משמואל, וישב תרע\"ו: בשני המאמרים פותח השם משמואל במדרשו של רבי שמואל בר נחמן על הקדוש ברוך הוא העוסק ובורא אורו של",
+      "synthesis_he": "תפארת שלמה, על התורה, וישב י״ד: השם משמואל מציב את דרכו של יהודה בנטילת אשה לצורך גבוה מול שקם ותעניתם של יעקב, ראובן ויוסף העסוקים בתיקונם הפרטי, ומוצא בזאת את שורש אור · שם משמואל, וישב תרע\"ו: בשני המאמרים פותח השם משמואל במדרשו של רבי שמואל בר נחמן על הקדוש ברוך הוא העוסק ובורא אורו של משיח בעת שיהודה עסוק ליקח לו אשה.",
       "steps": [
         {
           "stratum": "beshtian_chabad_general",

@@ -431,12 +431,12 @@
         "audit_id": "aud-cit-vayechi-5673-02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9397,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7881,
+          "weakest_dimension": "relevance",
+          "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 1.0,
-            "relevance": 1.0,
+            "relevance": 0.58,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -444,8 +444,10 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
       "quote_spans": [
@@ -454,12 +456,10 @@
           106
         ]
       ],
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-10d763a0",
-      "angle_label_he": "פתיחה בסתימת הפרשה וקושיא במחלוקת רבי יעקב ורבי יהודה",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_47.28",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_47.28",
       "apparatus_tier": "makor",
       "ellipsis_tail_he": "שֶׁ֣בַע שָׁנִ֔ים וְאַרְבָּעִ֥ים וּמְאַ֖ת שָׁנָֽה׃"
     },
@@ -516,7 +516,7 @@
       ],
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Idra_Zuta_1.9",
-      "source_version_title": "Vocalized Zohar, Israel 2013",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Idra_Zuta_1.9",
       "apparatus_tier": "makor"
     },
@@ -565,12 +565,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-46943888",
-      "angle_label_he": "הקבלת ארבעת יסורי יעקב אבינו לארבע המלכיות והגלויות",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Job_3.26",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Job_3.26",
       "apparatus_tier": "makor"
     },
     {
@@ -618,11 +616,11 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-94d37ae1",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Isaiah_40.27",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Isaiah_40.27",
+      "angle_id": "ang-0a4bf878",
       "angle_label_he": "יישוב לשון יחיד בויהי עפ״י דבקות יעקב ועבודת המגיד",
       "apparatus_tier": "makor"
     }
@@ -645,7 +643,7 @@
       "sefaria_ref": "Noam Elimelekh, Sefer Bereshit, Vayechi 2:2",
       "sefaria_url": "https://www.sefaria.org/Noam_Elimelekh%2C_Sefer_Bereshit%2C_Vayechi_2.2",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "וזהו ג\"כ הפירוש כאן, \"ויחי יעקב בארץ מצרים\", ששם היה עבודתו במדריגת קטנות, וזה רמז \"שבע עשרה שנה\" גימטריה טו\"ב, שהוא השם הקדוש במספר קטן, מחמת שהיה בארץ מצרים מקום הקליפות והיה עיקר העבדות לזמר עריצים, אעפ\"כ היה נחשב לו זה כשאר שנותיו שהיה עובד בהם במדריגת גדלות, וזהו \"ויהי ימי יעקב שני חייו\", פירוש שזה היה נחשב לו במנין שאר שנותיו בשוה כנ\"ל.",
       "relationship_type": "lineage_root",
       "footnote_he": "בנועם אלימלך מבואר שאף שבע עשרה שנות יעקב במצרים מקום הקליפות נחשבו בשוה לשנות גדלותו, והוא יסוד לאחדות ימיו של יעקב בהשוואה אחת.",
@@ -660,9 +658,9 @@
         },
         "blind_target_thesis_he": "נועם אלימלך מבאר שעבודת יעקב במצרים הייתה בקטנות ועם זאת נחשבה בשווה לשנות עבודתו בגדלות."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Noam Elimelech, Lvov, 1788",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%A0%D7%95%D7%A2%D7%9D_%D7%90%D7%9C%D7%99%D7%9E%D7%9C%D7%9A",
+      "source_license_url": "https://www.sefaria.org/Noam_Elimelekh,_Sefer_Bereshit,_Vayechi_2.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Noam_Elimelekh,_Sefer_Bereshit,_Vayechi_2.2",
       "shared_anchors": [
         "Genesis 47:28"
       ],
@@ -693,8 +691,8 @@
       "sefaria_ref": "Shem MiShmuel, Vayechi 6:3",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayechi_6.3",
       "source_provider": "sefaria",
-      "source_license": "Public Domain",
-      "target_excerpt_he": "...שְׁלִימָא, וְאַבְרָהָם וְיִצְחָק הָיָ' כִּמְלָכִים כמ\"ש הרמב\"ן, וְיַעֲקֹב הַמּוּבְחָר שֶׁבָּהֶן הָיָ' כׇּל יָמָיו בְּצַעַר, אַךְ הוּא הַדָּבָר שֶׁבַּאֲשֶׁר נִיתָּן עַל שֶׁכְּמוֹ לְתַקֵּן חֵטְא אדה\"ר בק\"ל שָׁנָה וְהָיָ' חֵטְא אדה\"ר מְסַלֵּק מִמֶּנּוּ הַחִיּוּת וְהַשִּׂמְחָה, זֶה עַצְמוֹ הֵבִיא עָלָיו צַעַר בְּפוֹעַל ר\"ל וכמ\"ש הזוה\"ק ח\"ב (קפ\"ד:) וְאִי אִיהוּ קַיְּימָא בַּעֲצִיבוּ יַהֲבִין לֵי' דִּינָא בְּקִבְלֵי' כְּגַוְונָא דָּא עִבְדוּ אֶת ה' בְּשִׂמְחָה חֶדְוָה דב\"נ מָשִׁיךְ לְגַבֵּי' חֶדְוָה אַחֲרָא עִלָּאָה וכו', וע\"כ יַעֲקֹב שֶׁמַּהוּתוֹ הָיָ' לִהְיוֹת בְּחִיּוּת וְשִׂמְחָה מְאֹד מְאֹד, אִם לֹא הָיָ' כ\"כ בִּשְׁלֵימוּת אַף שֶׁבְּעֵרֶךְ זוּלָתוֹ נֶחְשָׁב חִיּוּת וְשִׂמְחָה, מ\"מ לְגַבֵּי דִּידֵי' נֶחְשָׁב לְגֵרָעוֹן וְחֶסְרוֹן וְנִמְשַׁךְ לוֹ מִזֶּה צַעַר בְּפוֹעַל,...",
+      "source_license": "See Sefaria Source Edition",
+      "target_excerpt_he": "...שְׁלִימָא, וְאַבְרָהָם וְיִצְחָק הָיָ' כִּמְלָכִים כמ\"ש הרמב\"ן, וְיַעֲקֹב הַמּוּבְחָר שֶׁבָּהֶן הָיָ' כׇּל יָמָיו בְּצַעַר, אַךְ הוּא הַדָּבָר שֶׁבַּאֲשֶׁר נִיתָּן עַל שִׁכְמוֹ לְתַקֵּן חֵטְא אדה\"ר בק\"ל שָׁנָה וְהָיָ' חֵטְא אדה\"ר מְסַלֵּק מִמֶּנּוּ הַחִיּוּת וְהַשִּׂמְחָה, זֶה עַצְמוֹ הֵבִיא עָלָיו צַעַר בְּפוֹעַל ר\"ל וכמ\"ש הזוה\"ק ח\"ב (קפ\"ד:) וְאִי אִיהוּ קַיְּימָא בַּעֲצִיבוּ יַהֲבִין לֵי' דִּינָא בְּקִבְלֵי' כְּגַוְונָא דָּא עִבְדוּ אֶת ה' בְּשִׂמְחָה חֶדְוָה דב\"נ מָשִׁיךְ לְגַבֵּי' חֶדְוָה אַחֲרָא עִלָּאָה וכו', וע\"כ יַעֲקֹב שֶׁמַּהוּתוֹ הָיָ' לִהְיוֹת בְּחִיּוּת וְשִׂמְחָה מְאֹד מְאֹד, אִם לֹא הָיָ' כ\"כ בִּשְׁלֵימוּת אַף שֶׁבְּעֵרֶךְ זוּלָתוֹ נֶחְשָׁב חִיּוּת וְשִׂמְחָה, מ\"מ לְגַבֵּי דִּידֵי' נֶחְשָׁב לְגֵרָעוֹן וְחֶסְרוֹן וְנִמְשַׁךְ לוֹ מִזֶּה צַעַר בְּפוֹעַל,...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בשם משמואל ויחי תרע״ו מוסיף לבאר כי עקב שליחותו של יעקב לתקן חטא אדם הראשון, כל חסרון בשמחה נחשב לגביו צער בפועל.",
       "verification": {
@@ -708,8 +706,8 @@
         },
         "blind_target_thesis_he": "צער יעקב נבע מתיקון חטא אדם הראשון שהסיר ממנו חיות ושמחה שבהן היה עיקר מהותו."
       },
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Sefer Shem Mishmuel, Piotrkow, 1927-1934",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi_6.3",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi_6.3",
       "shared_anchors": [
         "Job 3:26"
@@ -832,7 +830,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "ויהי ימי יעקב שני חייו",
       "title_he": "יישוב לשון יחיד בויהי עפ״י דבקות יעקב ועבודת המגיד ממעזריטש",
-      "synthesis_he": "חתם סופר על התורה, ויחי י״ג: החתם סופר מפרש שעל ידי שבע עשרה שנות השלוה במצרים נתהפך הכל מרעה לטובה, בניגוד לגישת המאמר · נועם אלימלך, ספר בראשית, ויחי ב׳:ב׳: בנועם אלימלך מבואר שאף שבע עשרה שנות יעקב במצרים מקום הקליפות נחשבו בשוה לשנות גדלותו, והוא · בית אהרן א׳: השווה בבית אהרן לגילוי הטוב הגנוז מתוך חושך מצרים במסירות נפש תמידית · שם משמואל, ויחי תרע\"ו: בשם משמואל ויחי תרע״ו מוסיף לבאר כי עקב שליחותו של יעקב לתקן חטא אדם הראשון, כל חסרון בשמחה",
+      "synthesis_he": "חתם סופר על התורה, ויחי י״ג: החתם סופר מפרש שעל ידי שבע עשרה שנות השלוה במצרים נתהפך הכל מרעה לטובה, בניגוד לגישת המאמר שיעקב עבד בשוה בצרה ובשלוה. · נועם אלימלך, ספר בראשית, ויחי ב׳:ב׳: בנועם אלימלך מבואר שאף שבע עשרה שנות יעקב במצרים מקום הקליפות נחשבו בשוה לשנות גדלותו, והוא יסוד לאחדות ימיו של יעקב בהשוואה אחת. · בית אהרן א׳: השווה בבית אהרן לגילוי הטוב הגנוז מתוך חושך מצרים במסירות נפש תמידית · שם משמואל, ויחי תרע\"ו: בשם משמואל ויחי תרע״ו מוסיף לבאר כי עקב שליחותו של יעקב לתקן חטא אדם הראשון, כל חסרון בשמחה נחשב לגביו צער בפועל.",
       "steps": [
         {
           "stratum": "rishonim_supercommentaries",

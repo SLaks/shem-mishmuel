@@ -392,7 +392,6 @@
             "avodah": 0.0652
           },
           "linked_parallel_ids": [
-            "par-vayigash-5674-05-02",
             "par-vayigash-5674-05-08",
             "par-vayigash-5674-05-10"
           ],
@@ -451,17 +450,6 @@
             "dos-a73c3939af"
           ]
         }
-      ],
-      "biur_notes": [
-        {
-          "note_id": "bn-vayigash-5674-05-s01-mus-1",
-          "kind": "kiyzua_axiom",
-          "anchor_he": "ידוע (דעת)",
-          "explanation_he": "לא רק ידיעה אינטלקטואלית קרה, אלא התקשרות והפנמה עמוקה של האמת בלב עד שהיא מולידה רגש ומשנה את המעשה.",
-          "root_ref": "Tanya, Likutei Amarim 3",
-          "root_display_he": "תניא ליקוטי אמרים פרק ג",
-          "musag_id": "daat"
-        }
       ]
     }
   ],
@@ -511,10 +499,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_46.28",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_46.28",
       "extra_anchors": [
         {
           "char_start": 391,
@@ -546,7 +534,6 @@
         ]
       ],
       "angle_id": "ang-e2078fb7",
-      "angle_label_he": "ביאור ראיית יעקב להמשכת הברכה ושליחת יהודה ככלי מקבל ליוסף",
       "expounding_sources": [
         {
           "sefaria_ref": "Abarbanel on Torah, Genesis 46:28",
@@ -567,16 +554,6 @@
           "one_line_note_he": "הרד\"ק מפרש על דרך הפשט שיעקב שלח את יהודה להורות להם את הדרך לגשן.",
           "excerpt_he": "וְאֶת יְהוּדָה. יַעֲקֹב שָׁלַח לְפָנָיו אֶת יְהוּדָה אֶל יוֹסֵף שֶׁיּוֹרֶה לְפָנָיו הַדֶּרֶךְ לְגֹשֶׁן, כְּמוֹ שֶׁשָּׁלַח לוֹ יוֹסֵף ״וְיָשַׁבְתָּ בְּאֶרֶץ גֹּשֶׁן״ (בראשית מה:י). אוֹ פֵּרוּשׁוֹ לְהוֹרֹת, שֶׁיֵּצֵא לְפָנָיו קֹדֶם שֶׁיִּכָּנְסוּ לָעִיר שֶׁיּוֹרֶה אוֹתָם אָנָה יִכָּנְסוּ בָּעִיר אוֹ מַה יַּעֲשׂוּ.",
           "stance": "expands"
-        },
-        {
-          "sefaria_ref": "Aggadat Bereshit 79:6",
-          "display_he": "אגדת בראשית ע״ט:ו׳",
-          "sefaria_url": "https://www.sefaria.org/Aggadat_Bereshit_79.6",
-          "relationship_tier": "parallel_drasha",
-          "angle_label_he": "דרשת זאב וטלה בבנימין והשבטים",
-          "one_line_note_he": "אגדת בראשית ממשיכה את הדרשה על זאב וטלה ומפרשת שבנימין והשבטים התאחדו בהתוודעות יוסף.",
-          "excerpt_he": "[ו] ד\"א זאב וטלה [ירעו כאחד], משעה שנמכר יוסף לא יצא בנימין שנמשל כזאב עם השבטים שנמשלו כטלה, שנאמר שה פזורה ישראל (ירמי' נ יז), שנאמר לא ירד בני עמכם וגומר (בראשית מב לח), וכיון שנתודע יוסף ירד עמהם, שנאמר וישא עיניו וירא את בנימין וגו' (שם מג כט), וארי' כבקר יאכל תבן (ישעי' שם), בכור שור הדר לו (דברים לג יז), ונשתלח",
-          "stance": "parallel_reading"
         }
       ],
       "apparatus_tier": "makor"
@@ -601,7 +578,8 @@
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "התאמה מדויקת לכתוב מלבד קיצור תיבת ואריה והשמטת סוף הפסוק"
+        "girsa_variant_note_he": "התאמה מדויקת לכתוב מלבד קיצור תיבת ואריה והשמטת סוף הפסוק",
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_exact",
@@ -610,12 +588,12 @@
         "audit_id": "aud-cit-vayigash-5674-05-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8844,
+          "composite_score": 0.8851,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8187,
-            "relevance": 0.8561,
+            "relevance": 0.8627,
             "topic_alignment": 0.8786,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -627,18 +605,17 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Isaiah_65.25",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Isaiah_65.25",
       "quote_spans": [
         [
           0,
           70
         ]
       ],
-      "angle_id": "ang-d4a1bebc",
-      "angle_label_he": "פתיחת המדרש על הפרת הברית וקללת הנחש כסילוק חיבור וחיות",
+      "angle_id": "ang-7b19767a",
       "expounding_sources": [
         {
           "sefaria_ref": "Metzudat David on Isaiah 65:25:3",
@@ -683,7 +660,8 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "angle_label_he": "ביטול מדת הטרף לעתיד על ידי הדעת וחיבור המוח והלב"
     },
     {
       "citation_id": "cit-ob-vayigash-5674-05-s01-01",
@@ -703,7 +681,8 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_kind": "alternative_girsa"
       },
       "verification": {
         "status": "verified_paraphrase",
@@ -712,13 +691,13 @@
         "audit_id": "aud-cit-ob-vayigash-5674-05-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8174,
+          "composite_score": 0.8152,
           "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.8917,
-            "relevance": 0.8957,
-            "topic_alignment": 1.0,
+            "relevance": 0.9011,
+            "topic_alignment": 0.9563,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.65,
@@ -732,10 +711,10 @@
         }
       },
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_95.1",
-      "source_license": "CC-BY-NC",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_95.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_95.1",
       "chain_children": [
         {
           "citation_id": "cit-vayigash-5674-05-03",
@@ -800,10 +779,10 @@
         }
       },
       "sefaria_url": "https://www.sefaria.org/Jeremiah_50.17",
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Jeremiah_50.17",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Jeremiah_50.17",
       "quote_spans": [
         [
           0,
@@ -811,9 +790,7 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "ellipsis_tail_he": "אֲרָי֣וֹת הִדִּ֑יחוּ הָרִאשׁ֤וֹן אֲכָלוֹ֙ מֶ֣לֶךְ אַשּׁ֔וּר וְזֶ֤ה הָאַֽחֲרוֹן֙ עִצְּמ֔וֹ נְבוּכַדְרֶאצַּ֖ר מֶ֥לֶךְ",
-      "angle_id": "ang-0f87be10",
-      "angle_label_he": "ביטול מדת הטרף לעתיד על ידי הדעת וחיבור המוח והלב"
+      "ellipsis_tail_he": "אֲרָי֣וֹת הִדִּ֑יחוּ הָרִאשׁ֤וֹן אֲכָלוֹ֙ מֶ֣לֶךְ אַשּׁ֔וּר וְזֶ֤ה הָאַֽחֲרוֹן֙ עִצְּמ֔וֹ נְבוּכַדְרֶאצַּ֖ר מֶ֥לֶךְ"
     },
     {
       "citation_id": "cit-mem-vayigash-5674-05-s01-01",
@@ -860,18 +837,16 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Deuteronomy_33.17",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Deuteronomy_33.17",
       "quote_spans": [
         [
           0,
           29
         ]
       ],
-      "angle_id": "ang-48cc583b",
-      "angle_label_he": "הקבלת יוסף ושור לסור מרע ויהודה וארי לעשה טוב",
       "apparatus_tier": "makor",
       "ellipsis_tail_he": "וְקַרְנֵ֤י רְאֵם֙ קַרְנָ֔יו בָּהֶ֗ם עַמִּ֛ים יְנַגַּ֥ח יַחְדָּ֖ו אַפְסֵי־אָ֑רֶץ וְהֵם֙ רִבְב֣וֹת אֶפְרַ֔יִם וְהֵ֖ם"
     },
@@ -920,10 +895,10 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_1.30",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_1.30",
       "cited_via": [
         {
           "citation_id": "cit-cue-vayigash-5674-05-s01-427",
@@ -947,9 +922,9 @@
       "citation_id": "cit-cue-vayigash-5674-05-s01-427",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 545,
+        "char_start": 548,
         "char_end": 646,
-        "exact_text": "נח כי כתיב הנה נתתי וכו' ולכל חית הארץ וכו' את כל ירק עשב לאכלה ואמר הכתוב ויהי כן כי הוא טבעם ומנהגם"
+        "exact_text": "כי כתיב הנה נתתי וכו' ולכל חית הארץ וכו' את כל ירק עשב לאכלה ואמר הכתוב ויהי כן כי הוא טבעם ומנהגם"
       },
       "category": "rishonim",
       "citation_mode": "paraphrase",
@@ -972,13 +947,13 @@
         "audit_id": "aud-cit-cue-vayigash-5674-05-s01-427",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8085,
+          "composite_score": 0.8653,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6718,
-            "relevance": 0.8309,
-            "topic_alignment": 0.764,
+            "lexical_fidelity": 0.7705,
+            "relevance": 0.9,
+            "topic_alignment": 0.841,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -986,7 +961,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "chain_children": [
@@ -998,8 +973,8 @@
           "source_provider": "sefaria"
         }
       ],
-      "source_license": "CC-BY",
-      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Ramban_on_Genesis_9.5.1-2",
       "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_9.5.1-2",
       "apparatus_tier": "makor",
       "quote_spans": [
@@ -1008,8 +983,7 @@
           674
         ]
       ],
-      "angle_id": "ang-cdbb2f1f",
-      "angle_label_he": "ביטול מדת הטרף לעתיד על ידי הדעת וחיבור המוח והלב"
+      "source_version_title": "Sefaria Digital Library"
     },
     {
       "citation_id": "cit-vayigash-5674-05-04",
@@ -1057,11 +1031,11 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "CC-BY-SA",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Miqra according to the Masorah",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%9E%D7%A9%D7%AA%D7%9E%D7%A9:Dovi/%D7%9E%D7%A7%D7%A8%D7%90_%D7%A2%D7%9C_%D7%A4%D7%99_%D7%94%D7%9E%D7%A1%D7%95%D7%A8%D7%94",
-      "angle_id": "ang-70bba91d",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Isaiah_11.9",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Isaiah_11.9",
+      "angle_id": "ang-2c6c99c2",
       "angle_label_he": "ביטול מדת הטרף לעתיד על ידי הדעת וחיבור המוח והלב",
       "expounding_sources": [
         {
@@ -1123,11 +1097,11 @@
           "recommended_action": "none"
         }
       },
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-      "source_version_title": "Pentateuch with Rashi's commentary by M. Rosenbaum and A.M. Silbermann, 1929-1934",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_46.28.2",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_46.28.2",
-      "angle_id": "ang-0f890c78",
+      "angle_id": "ang-9d56ed3d",
       "angle_label_he": "ביטול מדת הטרף לעתיד על ידי הדעת וחיבור המוח והלב",
       "source_url": "https://www.sefaria.org/Rashi_on_Genesis_46.28.2",
       "quote_spans": [
@@ -1140,48 +1114,6 @@
     }
   ],
   "parallels": [
-    {
-      "parallel_id": "par-vayigash-5674-05-02",
-      "tier": "iyun",
-      "seg_index": 1,
-      "dibur_hamatchil_he": "ואת יהודה שלח לפניו אל יוסף, במדרש כתיב ",
-      "target_work": {
-        "sefer_he": "בראשית רבה",
-        "author_he": "רבותינו המפרשים וחז\"ל",
-        "intellectual_stream": "parshanut_aggadah",
-        "stream_label_he": "פרשנות המקרא ואגדתא"
-      },
-      "display_ref_he": "בראשית רבה צ״ה:א׳",
-      "sefaria_ref": "Bereshit Rabbah 95:1",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_95.1",
-      "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
-      "target_excerpt_he": "וְאֶת יְהוּדָה שָׁלַח לְפָנָיו (בראשית מו, כח), כְּתִיב (ישעיה סה, כה): זְאֵב וְטָלֶה יִרְעוּ כְאֶחָד וְאַרְיֵה כַּבָּקָר יֹאכַל תֶּבֶן, בּוֹא וּרְאֵה כָּל מַה שֶּׁהִכָּה הַקָּדוֹשׁ בָּרוּךְ הוּא בָּעוֹלָם הַזֶּה מְרַפֵּא אוֹתָן לֶעָתִיד לָבוֹא, הָעִוְרִים מִתְרַפְּאִים, שֶׁנֶּאֱמַר (ישעיה לה, ה): אָז תִּפָּקַחְנָה עֵינֵי עִוְרִים, וְהַפִּסְחִים מִתְרַפְּאִים, שֶׁנֶּאֱמַר (ישעיה לה, ו): אָז יְדַלֵּג כָּאַיָּל פִּסֵּחַ וְתָרֹן לְשׁוֹן אִלֵּם, וּכְשֵׁם שֶׁאָדָם הוֹלֵךְ כָּךְ הוּא בָּא, הוֹלֵךְ עִוֵּר וּבָא עִוֵּר, חֵרֵשׁ וּבָא חֵרֵשׁ, אִלֵּם וּבָא אִלֵּם, כְּשֵׁם שֶׁהוּא הוֹלֵךְ לָבוּשׁ כָּךְ הוּא בָּא לָבוּשׁ, מִמִּי אַתְּ לָמֵד מִשְּׁמוּאֵל, שֶׁרָאָה אוֹתוֹ שָׁאוּל מַהוּ אוֹמֵר לָאִשָּׁה (שמואל א כח, יד):...",
-      "relationship_type": "parallel_synthesis",
-      "footnote_he": "זהו מקור המדרש שעליו בנוי כל המאמר בדבר ריפוי הבריאה לעתיד והוצאת הנחש מן הכלל",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-vayigash-5674-05-02",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 3,
-          "total": 9
-        },
-        "blind_target_thesis_he": "המדרש על שליחת יהודה דורש שלעתיד לבוא ירעו זאב וטלה כאחד והשם מרפא את כל הפגועים."
-      },
-      "guiding_question_he": "איזה יסוד נרמז בדברי המדרש עצמו בהוצאת הנחש מכלל הרפואה העתידית של כל הבריאה?",
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
-      "scope": "segment",
-      "rhetorical_stance": "complementary_elaboration",
-      "stratum": "chazal_piyyut_midrash",
-      "blueprint_step_ids": [
-        "p1-m1"
-      ],
-      "sugya_dossier_id": "dos-a73c3939af"
-    },
     {
       "parallel_id": "par-vayigash-5674-05-08",
       "tier": "iyun",
@@ -1214,7 +1146,7 @@
         "blind_target_thesis_he": "אוהל יעקב מבאר את מדרש זאב וטלה ירעו כאחד לפי נבואת ישעיהו על מילוי הארץ דעה."
       },
       "source_license_url": "https://www.sefaria.org/Ohel_Ya'akov_on_Torah,_Vayigash_7.1",
-      "source_version_title": "Jerusalem, 2009",
+      "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ohel_Ya'akov_on_Torah,_Vayigash_7.1",
       "shared_anchors": [
         "Genesis 46:28",
@@ -1294,7 +1226,7 @@
       "sefaria_ref": "Bereshit Rabbah 20:5",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_20.5",
       "source_provider": "sefaria",
-      "source_license": "CC-BY-NC",
+      "source_license": "See Sefaria Source Edition",
       "target_excerpt_he": "...וְנִמְצָא לָמֵד מִמֶּנָּה, שֶׁנֶּאֱמַר (ירמיה מו, כב): קוֹלָהּ כַּנָּחָשׁ יֵלֵךְ, רַבִּי יוּדָן וְרַבִּי הוּנָא, חַד מִנְהוֹן אָמַר אַתָּה גָּרַמְתָּ לַבְּרִיּוֹת שֶׁיְהוּ מְהַלְּכֵי גְּחוּנִים עַל מֵתֵיהֶם, אַף אַתָּה עַל גְּחֹנְךָ תֵלֵךְ. אָמַר רַבִּי אֱלִיעֶזֶר אַף קִלְּלָתוֹ שֶׁל הַקָּדוֹשׁ בָּרוּךְ הוּא יֵשׁ בָּהּ בְּרָכָה, אָמַר אִלּוּלֵי שֶׁאָמַר לוֹ הַקָּדוֹשׁ בָּרוּךְ הוּא עַל גְּחֹנְךָ תֵלֵךְ, הֵיאַךְ הָיָה בּוֹרֵחַ לַכֹּתֶל וְנִכְנַס לַחֹר וְנִצֹּל. (בראשית ג, יד): וְעָפָר תֹּאכַל כָּל יְמֵי חַיֶּיךָ, אָמַר רַבִּי חִילְפָאי לֹא עָפָר מִכָּל צַד אֶלָּא בּוֹקֵעַ וְיוֹרֵד עַד שֶׁהוּא מַגִּיעַ לְסֶלַע וְשׁוֹמֵט גִּידִין שֶׁל אֲדָמָה וְאוֹכֵל. אָמַר רַבִּי לֵוִי לֶעָתִיד לָבוֹא הַכֹּל מִתְרַפְּאִין חוּץ מִנָּחָשׁ וְגִבְעוֹנִים, נָחָשׁ שֶׁנֶּאֱמַר (ישעיה סה, כה): וְנָחָשׁ עָפָר לַחְמוֹ לֹא יָרֵעוּ...",
       "relationship_type": "lineage_root",
       "footnote_he": "בבראשית רבה בפרשת בראשית מובאת המימרא על ריפוי כל הנבראים לעתיד לבוא להוציא את הנחש שהביא מכה על הכול.",
@@ -1309,9 +1241,9 @@
         },
         "blind_target_thesis_he": "בראשית רבה מלמד כי לעתיד לבוא הכל מתרפאים מלבד הנחש שהביא מכה על הכל ויאכל עפר."
       },
-      "source_license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
-      "source_version_title": "Midrash Rabbah -- TE",
-      "source_version_url": "http://www.toratemetfreeware.com/online/f_01633.html",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_20.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_20.5",
       "shared_anchors": [
         "Isaiah 65",
         "Isaiah 65:25"
@@ -1335,7 +1267,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "ואת יהודה שלח לפניו אל",
       "title_he": "ביטול מדת הטרף לעתיד על ידי הדעת וחיבור המוח והלב",
-      "synthesis_he": "בראשית מ״ו:כ״ח: ביאור ראיית יעקב להמשכת הברכה ושליחת יהודה ככלי מקבל ליוסף · בראשית רבה צ״ה:א׳: זהו מקור המדרש שעליו בנוי כל המאמר בדבר ריפוי הבריאה לעתיד והוצאת הנחש מן הכלל · בראשית רבה כ׳:ה׳: מקור דברי רבי לוי בבראשית רבה כי לעתיד הכול מתרפאים חוץ מן הנחש · אברבנאל על תורה, בראשית מ״ו:כ״ח: האברבנאל מעלה קושי בפשט הפסוק מדוע שלח יעקב את יהודה אל יוסף להורות גושנה בטרם התקבלה רשות",
+      "synthesis_he": "בראשית מ״ו:כ״ח: המקור המרכזי בסוגיא: בראשית מ״ו:כ״ח. · בראשית רבה כ׳:ה׳: מקור דברי רבי לוי בבראשית רבה כי לעתיד הכול מתרפאים חוץ מן הנחש · אברבנאל על תורה, בראשית מ״ו:כ״ח: האברבנאל מעלה קושי בפשט הפסוק מדוע שלח יעקב את יהודה אל יוסף להורות גושנה בטרם התקבלה רשות מפרעה. · אהל יעקב, ויגש ז׳:א׳: בספר אהל יעקב נשאלת אותה תמיהה על מדרש זאב וטלה, ומבואר כיצד התפשטות הדעת את ה׳ מביאה שלום אוניברסלי בין כל הברואים.",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",
@@ -1344,16 +1276,7 @@
           "sefaria_ref": "Genesis 46:28",
           "source_url": "https://www.sefaria.org/Genesis_46.28",
           "excerpt_he": "וְאֶת־יְהוּדָ֞ה שָׁלַ֤ח לְפָנָיו֙ אֶל־יוֹסֵ֔ף לְהוֹרֹ֥ת לְפָנָ֖יו גֹּ֑שְׁנָה וַיָּבֹ֖אוּ אַ֥רְצָה גֹּֽשֶׁן׃",
-          "note_he": "ביאור ראיית יעקב להמשכת הברכה ושליחת יהודה ככלי מקבל ליוסף"
-        },
-        {
-          "stratum": "chazal_piyyut_midrash",
-          "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "בראשית רבה צ״ה:א׳",
-          "sefaria_ref": "Bereshit Rabbah 95:1",
-          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_95.1",
-          "excerpt_he": "וְאֶת יְהוּדָה שָׁלַח לְפָנָיו (בראשית מו, כח), כְּתִיב (ישעיה סה, כה): זְאֵב וְטָלֶה יִרְעוּ כְאֶחָד וְאַרְיֵה כַּבָּקָר יֹאכַל תֶּבֶן, בּוֹא וּרְאֵה כָּל",
-          "note_he": "זהו מקור המדרש שעליו בנוי כל המאמר בדבר ריפוי הבריאה לעתיד והוצאת הנחש מן הכלל"
+          "note_he": "המקור המרכזי בסוגיא: בראשית מ״ו:כ״ח."
         },
         {
           "stratum": "chazal_piyyut_midrash",
@@ -1381,6 +1304,15 @@
           "source_url": "https://www.sefaria.org/Ohel_Ya%27akov_on_Torah%2C_Vayigash_7.1",
           "excerpt_he": "ואת יהודה שלח לפניו אל יוסף להורות לפניו (מ\"ו, כ\"ח). מדרש: כתיב זאב וטלה ירעו כאחד ואריה כבקר יאכל תבן (ישעיה ס\"ה, כ\"ה) בוא וראה כל מה שהכה הקב\"ה בעולם הזה",
           "note_he": "בספר אהל יעקב נשאלת אותה תמיהה על מדרש זאב וטלה, ומבואר כיצד התפשטות הדעת את ה׳ מביאה שלום אוניברסלי בין כל הברואים."
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "halachic_aggadic_bridge",
+          "display_ref_he": "אגדת בראשית ע״ט:ו׳",
+          "sefaria_ref": "Aggadat Bereshit 79:6",
+          "source_url": "https://www.sefaria.org/Aggadat_Bereshit_79.6",
+          "excerpt_he": "[ו] ד\"א זאב וטלה [ירעו כאחד], משעה שנמכר יוסף לא יצא בנימין שנמשל כזאב עם השבטים שנמשלו כטלה, שנאמר שה פזורה ישראל (ירמי' נ יז), שנאמר לא ירד בני עמכם",
+          "note_he": "הקבלה באגדת בראשית בין חיבור יהודה ויוסף להסתלקות הקנאה בין משיח בן יוסף ומשיח בן דוד"
         }
       ],
       "sugya_dossier_id": "dos-a73c3939af"
