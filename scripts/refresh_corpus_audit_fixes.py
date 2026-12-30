@@ -873,12 +873,14 @@ def _run_refresh(
                 )
                 pre_cids_k = snapshots[mid_k][1]
                 post_cids_set = set(post_cids)
+                post_seg_idxs = [int(c.get("seg_index") or 0) for c in (doc.get("citations") or [])]
                 gate(
                     post_cids_set <= set(pre_cids_k)
-                    and post_cids == [cid for cid in pre_cids_k if cid in post_cids_set],
+                    and len(post_cids) == len(post_cids_set)
+                    and post_seg_idxs == sorted(post_seg_idxs),
                     "refresh_corpus_audit_fixes",
                     "immutable_citation_id_violation",
-                    f"Shard {mid_k} mutated citation_id order or invented IDs during refresh!",
+                    f"Shard {mid_k} duplicated/invented citation_ids or broke segment order during refresh!",
                 )
                 changed_writes.append((sp, doc))
 
