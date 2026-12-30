@@ -398,8 +398,16 @@ def audit_shard_deterministic(doc: Mapping[str, Any]) -> list[ReviewDeterministi
             v_sref = str(via.get("sefaria_ref") or "").strip()
             v_cid = str(via.get("citation_id") or "")
             v_tier, _ = classify_witness_chronology(v_sref, "")
-            if v_sref.startswith(_LITURGY_REF_PREFIXES):
-                add(si, cid, "P1", "liturgy_cited_via", f"Liturgy ref in cited_via: {v_sref}")
+            if v_sref.startswith(_LITURGY_REF_PREFIXES) or (
+                sref.startswith(_LITURGY_REF_PREFIXES) and v_tier >= TIER_EARLY_ACHARONIM
+            ):
+                add(
+                    si,
+                    cid,
+                    "P1",
+                    "liturgy_cited_via",
+                    f"Liturgy ref chained with Acharon in cited_via: {sref} <- {v_sref}",
+                )
             if v_sref and sref and 0 < v_tier < c_tier:
                 add(
                     si,
@@ -452,8 +460,22 @@ def audit_shard_deterministic(doc: Mapping[str, Any]) -> list[ReviewDeterministi
             qspans = c.get("quote_spans") or []
             dspan = (c.get("diyuk_check") or {}).get("diyuk_span")
             is_remez_tier = str(c.get("apparatus_tier") or "") == "remez"
-            is_full_short_quote = cmode in ("direct_quote", "composite_quote") and wc <= 26
-            if wc >= 18 and not qspans and not is_remez_tier and not is_full_short_quote:
+            anc_wc = _non_paren_he_word_count(exact)
+            is_full_verbatim_quote = cmode in ("direct_quote", "composite_quote") and (
+                wc <= 26 or anc_wc >= int(wc * 0.82)
+            )
+            is_conceptual_paraphrase = cmode == "paraphrase" and (
+                not exact
+                or anc_wc < 3
+                or len(set(strip_diacritics(exact).split()) & set(strip_diacritics(ex).split())) < 3
+            )
+            if (
+                wc >= 18
+                and not qspans
+                and not is_remez_tier
+                and not is_full_verbatim_quote
+                and not is_conceptual_paraphrase
+            ):
                 add(
                     si,
                     cid,
@@ -464,7 +486,8 @@ def audit_shard_deterministic(doc: Mapping[str, Any]) -> list[ReviewDeterministi
             elif qspans and len(ex) > 0:
                 covered = sum(max(0, int(sp[1]) - int(sp[0])) for sp in qspans if len(sp) == 2)
                 ratio = covered / len(ex)
-                if ratio > 0.82:
+                max_cov_pcrp = 0.96 if wc >= 28 else 0.82
+                if ratio > max_cov_pcrp:
                     add(
                         si,
                         cid,

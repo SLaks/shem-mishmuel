@@ -1482,6 +1482,23 @@ class WorksRegistry:
         )
         reject_narr_al = ent_tier <= 2
 
+        from .adaptive_patterns import load_effective_pattern_set_from_disk as _load_ari_guards
+
+        _amora_pre = _load_ari_guards("amora_ari_pre_cues_he")
+        _has_unambig_ari = any(k in win_nq for k in ('אריז"ל', 'האר"י', 'האריז"ל', "כתבי הארי"))
+        _is_amora_ari = False
+        if not _has_unambig_ari and _amora_pre:
+            for _i_t, _wt in enumerate(win_toks):
+                if _wt == 'אר"י' and _i_t > 0:
+                    _prev_wt = win_toks[_i_t - 1]
+                    if (
+                        _prev_wt in _amora_pre
+                        or _prev_wt.endswith("'")
+                        or strip_proclitic_prefix(_prev_wt, _amora_pre) is not None
+                    ):
+                        _is_amora_ari = True
+                        break
+
         # Single-pass O(slices) author/era cue lookup across all pre-indexed registry authors
         cue_max_year: int | None = None
         cue_id = ""
@@ -1493,6 +1510,8 @@ class WorksRegistry:
                     continue
                 m_cue = strip_proclitic_prefix(sl, self._all_author_cue_set)
                 if m_cue is not None:
+                    if _is_amora_ari and m_cue[1] == 'אר"י':
+                        continue
                     cand_au = self._cue_to_ranked_author.get(m_cue[1])
                     if cand_au is not None and (best_hit is None or cand_au[0] < best_hit[0]):
                         best_hit = cand_au
@@ -1500,7 +1519,7 @@ class WorksRegistry:
                             break
         if best_hit is not None:
             _, cue_id, cue_max_year = best_hit
-        if _cues_in_window(self._ari_cue_set, reject_narrative_al=False):
+        if not _is_amora_ari and _cues_in_window(self._ari_cue_set, reject_narrative_al=False):
             cue_max_year = 1620
             cue_id = "vital_ari"
             cue_stream = "kabbalah_rishonim"

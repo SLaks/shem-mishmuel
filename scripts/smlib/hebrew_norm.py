@@ -1309,18 +1309,63 @@ def repair_impossible_phonological_nikud(pointed: str, next_cons: str = "") -> s
                     changed = True
                 break
 
-    # Passive participle masculine plural `-וּיָם` -> `-וּיִם` (`הָרְאוּיָם` -> `הָרְאוּיִם`, `הַמְצּוּיָם` -> `הַמְצּוּיִם`).
-    _passive_uyim_stems = ("ראוים", "קרואים", "מצוים", "תלוים", "עשוים", "בנוים", "גלוים", "צפוים", "שבוים")
-    if len(heb_indices) >= 4 and any(cons.endswith(st_u) for st_u in _passive_uyim_stems):
+    # Passive participle masculine plural `-וּיָם`/`-וּיָן` -> `-וּיִם`/`-וּיִן` (`הָרְאוּיָם` -> `הָרְאוּיִם`, `רְאוּיָן` -> `רְאוּיִן`).
+    _passive_uyim_roots = ("ראוי", "קרואי", "מצוי", "תלוי", "עשוי", "בנוי", "גלוי", "צפוי", "שבוי")
+    if (
+        len(heb_indices) >= 4
+        and cons[-1] in ("ם", "ן")
+        and any(cons[:-1].endswith(rt_u) for rt_u in _passive_uyim_roots)
+    ):
         iv_u, iy_u, im_u = heb_indices[-3], heb_indices[-2], heb_indices[-1]
         if (
             cls[iv_u][0] == "ו"
             and "\u05bc" in cls[iv_u][1]
             and cls[iy_u][0] == "י"
             and "\u05b8" in cls[iy_u][1]
-            and cls[im_u][0] == "ם"
+            and cls[im_u][0] in ("ם", "ן")
         ):
             cls[iy_u] = ("י", cls[iy_u][1].replace("\u05b8", "\u05b4"))
+            changed = True
+
+    # Definite plural `-וּיָם` verbal-noun hallucination (`הֲשִׁינּוּיָם`/`הַשִּׁינּוּיָם` -> `הַשִּׁינּוּיִם`).
+    _def_uyim_nouns = ("השינוים", "הגילוים", "הריבוים", "המילוים", "הניסוים", "הצירופים")
+    if len(heb_indices) >= 6 and any(cons.endswith(dn_u) for dn_u in _def_uyim_nouns):
+        iv_d, iy_d, im_d = heb_indices[-3], heb_indices[-2], heb_indices[-1]
+        if (
+            cls[iv_d][0] == "ו"
+            and "\u05bc" in cls[iv_d][1]
+            and cls[iy_d][0] == "י"
+            and "\u05b8" in cls[iy_d][1]
+            and cls[im_d][0] == "ם"
+        ):
+            cls[iy_d] = ("י", cls[iy_d][1].replace("\u05b8", "\u05b4"))
+            ihe_d = heb_indices[len(cons) - 7] if cons.endswith("השינוים") else -1
+            if ihe_d >= 0 and cls[ihe_d][0] == "ה":
+                cls[ihe_d] = ("ה", "\u05b7")
+                ish_d = heb_indices[len(cons) - 6]
+                if cls[ish_d][0] == "ש" and "\u05bc" not in cls[ish_d][1]:
+                    cls[ish_d] = ("ש", "\u05bc" + cls[ish_d][1])
+            changed = True
+
+    # Hiphil sibilant action-noun spurious dagesh (`הַשְּׁפָּלָה` -> `הַשְׁפָּלָה`, `שֶׁהַשְּׁפָּעָתוֹ` -> `שֶׁהַשְׁפָּעָתוֹ`, `הַשְּׁגָּחָה` -> `הַשְׁגָּחָה`).
+    from .adaptive_patterns import load_effective_pattern_set_from_disk as _load_pat_set
+
+    _hiphil_sib_stems = _load_pat_set("hiphil_sibilant_action_noun_stems_he")
+    _sib_hit = (
+        strip_proclitic_prefix(cons, _hiphil_sib_stems, allow_leading_he_drop=False) if _hiphil_sib_stems else None
+    )
+    if _sib_hit is not None:
+        _pf_sib = _sib_hit[0]
+        _ihe_s = heb_indices[len(_pf_sib)]
+        _ish_s = heb_indices[len(_pf_sib) + 1]
+        if (
+            cls[_ihe_s][0] == "ה"
+            and "\u05b7" in cls[_ihe_s][1]
+            and cls[_ish_s][0] == "ש"
+            and "\u05bc" in cls[_ish_s][1]
+            and "\u05b0" in cls[_ish_s][1]
+        ):
+            cls[_ish_s] = ("ש", cls[_ish_s][1].replace("\u05bc", ""))
             changed = True
 
     for pos_h in range(1, len(heb_indices) - 1):
@@ -1341,13 +1386,22 @@ def repair_impossible_phonological_nikud(pointed: str, next_cons: str = "") -> s
             "ו\u05b9\\2\u05bb",
             rebuilt,
         )
-    # Repair def_article_patach_missing_dagesh (`הַקֵץ -> הַקֵּץ`, `שֶׁהַשַׂר -> שֶׁהַשַּׂר`, CCC-safe with `\u05bc` included in group 3)
-    if len(cons) >= 3:
+    # Repair def_article_patach_missing_dagesh (`הַקֵץ -> הַקֵּץ`, `שֶׁהַשַׂר -> שֶׁהַשַּׂר`, CCC-safe & shva-safe via `(?!\u05b0)`)
+    if len(cons) >= 3 and _sib_hit is None:
         rebuilt = re.sub(
-            r"^((?:[^א-ת]*)(?:[ובכלמשד][\u05b0-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7]*)?ה\u05bc?\u05b7)([בגדכפתקצטסזשנמלי])([\u05b4-\u05bc\u05c1\u05c2\u05c7]+)",
+            r"^((?:[^א-ת]*)(?:[ובכלמשד][\u05b0-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7]*)?ה\u05bc?\u05b7)([בגדכפתקצטסזשנמלי])([\u05b4-\u05bc\u05c1\u05c2\u05c7]+)(?!\u05b0)",
             lambda m: m.group(0) if "\u05bc" in m.group(3) else f"{m.group(1)}{m.group(2)}\u05bc{m.group(3)}",
             rebuilt,
         )
+        if any(
+            cons.endswith(dn_sh)
+            for dn_sh in ("קדושת", "קדושה", "ברכת", "ברכה", "גאולת", "גאולה", "שכינת", "שכינה", "קליפת", "קליפה")
+        ):
+            rebuilt = re.sub(
+                r"^((?:[^א-ת]*)(?:[ובכלמשד][\u05b0-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7]*)?ה\u05bc?\u05b7)([בגדכפתקצטסזשנ])([\u05b0\u05bc\u05c1\u05c2]+)",
+                lambda m: m.group(0) if "\u05bc" in m.group(3) else m.group(1) + m.group(2) + "\u05bc" + m.group(3),
+                rebuilt,
+            )
     # Repair Hiphil infinitive sibilant spurious dagesh (`לְהַשְּׁמִיד -> לְהַשְׁמִיד`, `לְהַשְּׁגִּיחַ -> לְהַשְׁגִּיחַ`, mark-order independent)
     if len(cons) >= 6 and not cons.endswith(("ים", "ין", "ות", "ית")):
         rebuilt = re.sub(
@@ -1457,6 +1511,52 @@ def is_phonologically_impossible_nikud(pointed: str, next_cons: str = "") -> str
         )
     ):
         return "hiphil_infinitive_sibilant_dagesh"
+    if (
+        len(cons_core) >= 4
+        and cons_core[-1] in ("ם", "ן")
+        and any(
+            cons_core[:-1].endswith(rt_u)
+            for rt_u in ("ראוי", "קרואי", "מצוי", "תלוי", "עשוי", "בנוי", "גלוי", "צפוי", "שבוי")
+        )
+        and re.search(r"ו\u05bcי\u05b8[םן]$", core)
+    ):
+        return "passive_participle_uyim_uyan_kamatz"
+    if (
+        len(cons_core) >= 6
+        and any(cons_core.endswith(dn_u) for dn_u in ("השינוים", "הגילוים", "הריבוים", "המילוים", "הניסוים"))
+        and re.search(r"ו\u05bcי\u05b8ם$", core)
+    ):
+        return "def_article_plural_uyam_possessive"
+    from .adaptive_patterns import load_effective_pattern_set_from_disk as _load_pat_chk
+
+    _sib_stems_chk = _load_pat_chk("hiphil_sibilant_action_noun_stems_he")
+    _sib_chk_hit = (
+        strip_proclitic_prefix(cons_core, _sib_stems_chk, allow_leading_he_drop=False) if _sib_stems_chk else None
+    )
+    if _sib_chk_hit is not None:
+        _cls_chk = [(b, mk) for b, mk in _split_pointed_clusters(core) if "\u05d0" <= b <= "\u05ea"]
+        _off_s = len(_sib_chk_hit[0])
+        if (
+            len(_cls_chk) > _off_s + 1
+            and _cls_chk[_off_s][0] == "ה"
+            and "\u05b7" in _cls_chk[_off_s][1]
+            and _cls_chk[_off_s + 1][0] == "ש"
+            and "\u05bc" in _cls_chk[_off_s + 1][1]
+            and "\u05b0" in _cls_chk[_off_s + 1][1]
+        ):
+            return "hiphil_action_noun_sibilant_dagesh"
+    if (
+        m_hadag
+        and len(cons_core) >= 5
+        and "\u05bc" not in m_hadag.group("m1")
+        and "\u05b0" in m_hadag.group("m1")
+        and m_hadag.group("c1") not in ("מ", "י", "ל")
+        and any(
+            cons_core.endswith(dn_sh)
+            for dn_sh in ("קדושת", "קדושה", "ברכת", "ברכה", "גאולת", "גאולה", "שכינת", "שכינה", "קליפת", "קליפה")
+        )
+    ):
+        return "def_article_patach_missing_dagesh"
     m_redup = re.search(
         r"([קצטסזשנמלי])[\u05b4-\u05bb\u05c1\u05c2\u05c7]+[א-ת][\u05c1\u05c2]*\u05b0[\u05c1\u05c2]*\1([\u05b0-\u05bb\u05c1\u05c2\u05c7]*)\u05bc",
         core,

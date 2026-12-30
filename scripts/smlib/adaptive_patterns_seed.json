@@ -65,7 +65,11 @@
         "צ\"ץ=>צדי וצדי סופית (מנצפ\"ך)",
         "בהאר\"י=>בכתבי האר\"י הקדוש (רבי יצחק לוריא)",
         "זצלל\"ה=>זכר צדיק לברכה לחיי העולם הבא",
-        "זצללה\"ה=>זכר צדיק לברכה לחיי העולם הבא"
+        "זצללה\"ה=>זכר צדיק לברכה לחיי העולם הבא",
+        "וא\"ו=>וָי״ו (אות ו׳)",
+        "וא\"ו=>וי״ו (אות ו׳)",
+        "ה\"ג=>ה״ג (גימטריא שמונה)",
+        "רשב\"א=>רבי שמעון בר יוחאי (דפוס: רשב\"א)"
       ]
     },
     "citation_highlight_stop_words": {
@@ -230,6 +234,7 @@
         "לכן",
         "לפי",
         "לפיכך",
+        "מאחר",
         "מן",
         "מפני",
         "נאמר",
@@ -1672,6 +1677,61 @@
         "רש\"י",
         "ש\"ס",
         "שנאמר"
+      ]
+    },
+    "hiphil_sibilant_action_noun_stems_he": {
+      "kind": "token_set",
+      "description": "Prefix-free Hiphil sibilant action-noun stems where הַ- is the Hiphil prefix rather than the definite article (forbidding dagesh forte in שְׁ).",
+      "proclitic_aware": true,
+      "min_count": 2,
+      "min_distinct_sources": 2,
+      "min_rate": 0.9,
+      "seeds": [
+        "השגחה",
+        "השגחת",
+        "השגחתו",
+        "השחתה",
+        "השחתת",
+        "השכחה",
+        "השכחת",
+        "השכלה",
+        "השכלת",
+        "השלמה",
+        "השלמת",
+        "השמדה",
+        "השמדת",
+        "השפלה",
+        "השפלת",
+        "השפעה",
+        "השפעת",
+        "השפעתו",
+        "השפעתם",
+        "השקטה",
+        "השקטת",
+        "השקפה",
+        "השקפת"
+      ]
+    },
+    "amora_ari_pre_cues_he": {
+      "kind": "token_set",
+      "description": "Talmudic/Midrashic sage and quote cues immediately preceding אר\"י that disambiguate אמר רבי יונתן/יוחנן against כתבי האר\"י.",
+      "proclitic_aware": true,
+      "min_count": 2,
+      "min_distinct_sources": 2,
+      "min_rate": 0.9,
+      "seeds": [
+        "אמ\"ר",
+        "אמר",
+        "אר\"ש",
+        "דרש",
+        "דרשה",
+        "רבי",
+        "ריב\"ל",
+        "רשב\"ל",
+        "רשב\"נ",
+        "רשבר\"נ",
+        "תניא",
+        "תנן"
       ]
     }
   }

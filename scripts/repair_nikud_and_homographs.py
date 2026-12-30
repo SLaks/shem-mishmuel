@@ -2122,6 +2122,83 @@ def apply_collocation_guardrails(
                     layer_tags[i] = "valency_smichut_proper_noun_no_article"
                     continue
 
+        # 8b. Negative `לֹא הֱיֵ'` impossibility veto (`הֱיֵה` imperative cannot follow `לֹא` -> past `הָיָ'`).
+        if (
+            layer_tags[i] not in _PROTECTED_OVERLAY_TAGS
+            and _core in ("הי'", "הי׳")
+            and i >= 1
+            and stripped[i - 1] in ("לא", "ולא", "שלא", "דלא")
+            and ("\u05b1" in choices[i] or "\u05b5" in choices[i])
+        ):
+            geresh_h = _core[-1]
+            cand_haya = f"{lead}הָיָ{geresh_h}{trail}"
+            if na.strip_nikud(cand_haya) == na.strip_nikud(rtok):
+                choices[i] = cand_haya
+                layer_tags[i] = "valency_lo_haya_geresh"
+                continue
+
+        # 8c. Piotrkow `כפי'` after `בחפץ`/`מפרי`/`תמכו` -> `כַּפֶּי'` (Proverbs 31 כַּפֶּיהָ elision) & Aramaic `מִדְּאַגַּבֵּי'` -> `מִדְּאַגְבֵּי'`.
+        if layer_tags[i] not in _PROTECTED_OVERLAY_TAGS and _core in ("כפי'", "כפי׳") and i >= 1:
+            if matches_with_proclitics(stripped[i - 1], ("חפץ", "פרי", "תמכו")):
+                geresh_kf = _core[-1]
+                cand_kf = f"{lead}כַּפֶּי{geresh_kf}{trail}"
+                if na.strip_nikud(cand_kf) == na.strip_nikud(rtok):
+                    choices[i] = cand_kf
+                    layer_tags[i] = "valency_piotrkow_kafeha_geresh"
+                    continue
+        if _core in ("מדאגבי'", "מדאגבי׳"):
+            geresh_ag = _core[-1]
+            cand_ag = f"{lead}מִדְּאַגְבֵּי{geresh_ag}{trail}"
+            if na.strip_nikud(cand_ag) == na.strip_nikud(rtok):
+                choices[i] = cand_ag
+                layer_tags[i] = "valency_aramaic_midagbei"
+                continue
+
+        # 8d. Mispointed pausal `בֵּנִי` (tzere on bet + chirik on nun) before noun/pronoun -> `בָּנַי` (before `הם`) or construct `בְּנֵי`.
+        _bnei_hit = strip_proclitic_prefix(w, ("בני",), allow_leading_he_drop=False)
+        if (
+            layer_tags[i] not in _PROTECTED_OVERLAY_TAGS
+            and _bnei_hit is not None
+            and len(_bnei_hit[0]) <= 1
+            and i + 1 < n
+            and not raw_words[i].rstrip().endswith((".", ";", ":", "?", "!"))
+        ):
+            from smlib.hebrew_norm import _split_pointed_clusters as _spc_b
+
+            _cls_b = [(b_c, m_c) for b_c, m_c in _spc_b(choices[i]) if "\u05d0" <= b_c <= "\u05ea"]
+            if (
+                len(_cls_b) >= 3
+                and _cls_b[-3][0] == "ב"
+                and "\u05b5" in _cls_b[-3][1]
+                and _cls_b[-2][0] == "נ"
+                and "\u05b4" in _cls_b[-2][1]
+            ):
+                _pf_b = w[:-3]
+                _base_b = "בָנַי" if (not _pf_b and stripped[i + 1] == "הם") else "בְנֵי"
+                _pt_b = point_proclitic_prefix(_pf_b, "בְּנֵי") if _pf_b else ("בָּנַי" if stripped[i + 1] == "הם" else "בְּנֵי")
+                _cand_b = f"{lead}{_pt_b}{trail}"
+                if na.strip_nikud(_cand_b) == na.strip_nikud(rtok):
+                    choices[i] = _cand_b
+                    layer_tags[i] = "valency_bnei_construct_over_beni"
+                    continue
+
+        # 8e. Smichut definite-article veto (`בַּנֵּס בִּרְכַּת` -> `בְּנֵס`, `בַּמִּלְחָמֹת ל"א` -> `בְּמִלְחֲמֹת`).
+        if (
+            layer_tags[i] not in _PROTECTED_OVERLAY_TAGS
+            and i + 1 < n
+            and not raw_words[i].rstrip().endswith((",", ".", ";", ":", "?", "!"))
+        ):
+            if w == "בנס" and stripped[i + 1] in ("ברכת", "פך", "השמן", "חנוכה"):
+                choices[i] = f"{lead}בְּנֵס{trail}"
+                layer_tags[i] = "valency_smichut_no_article"
+                continue
+            if w == "במלחמת" and '"' in norm_quotes(raw_words[i + 1]):
+                cand_ml = na.project_nikud_onto_raw(rtok, f"{lead}בְּמִלְחֲמֹת{trail}") or f"{lead}בְּמִלְחֲמֹת{trail}"
+                if na.strip_nikud(cand_ml) == na.strip_nikud(rtok):
+                    choices[i] = cand_ml
+                    layer_tags[i] = "valency_smichut_no_article"
+                    continue
+
         # 9. Piotrkow trailing-geresh 3fs preposition elision (`לפני'`/`מלפני'`/`ולפני'` -> `לְפָנֶי'`/`מִלְּפָנֶי'`, never construct `לִפְנֵי`).
         if layer_tags[i] not in _PROTECTED_OVERLAY_TAGS and _core.endswith(("'", "׳")):
             lifnei_hit = strip_proclitic_prefix(w.rstrip("'׳"), ("לפני",), allow_leading_he_drop=False)
@@ -2187,6 +2264,8 @@ def apply_collocation_guardrails(
                 "שלמות": "שְׁלֵמוּת",
                 "גסות": "גַּסּוּת",
                 "עריבות": "עֲרֵיבוּת",
+                "בהמיות": "בְּהֵמִיּוּת",
+                "תמידיות": "תְּמִידִיּוּת",
             }
             prev_clean_ut = (
                 stripped[i - 1]
@@ -2233,11 +2312,20 @@ def apply_collocation_guardrails(
                 abs_hit = strip_proclitic_prefix(w, _abs_ut_only_stems, allow_leading_he_drop=False)
                 if abs_hit is not None:
                     pf_ab, st_ab = abs_hit
-                    is_sg_ctx = (
-                        prev_clean_ut in ("אין", "יש", "כל", "תכלית", "בחינת", "מדת", "מידת", "ענין", "בלי", "שום")
-                        or next_clean_ut in ("הוא", "היא", "הרי", "זה", "זו", "רוח", "כלל", "התורה", "המצות")
-                        or pf_ab in ("ה", "וה", "ב", "ל", "מ")
+                    _fem_pl_for_shleimot = _pl_nouns + (
+                        "אבנים",
+                        "שנים",
+                        "פעמים",
+                        "בריות",
+                        "פרשיות",
+                        "ברכות",
+                        "סעודות",
+                        "שבתות",
                     )
+                    is_pl_adj = st_ab in ("שלימות", "שלמות") and bool(
+                        prev_clean_ut and matches_with_proclitics(prev_clean_ut, _fem_pl_for_shleimot)
+                    )
+                    is_sg_ctx = not is_pl_adj
                     if is_sg_ctx:
                         p_ab = (
                             point_proclitic_prefix(pf_ab, _abs_ut_only_stems[st_ab])
@@ -2294,27 +2382,13 @@ def apply_collocation_guardrails(
                     repaired_core = "כַּמָּה"
                 elif phon_defect == "post_she_heh_shva":
                     repaired_core = ch_core.replace("ה\u05b0יו", "ה\u05b8יו", 1)
-                elif phon_defect in (
-                    "duplicate_combining_mark",
-                    "hiphil_infinitive_sibilant_dagesh",
-                    "word_initial_non_bgdkft_dagesh",
-                    "dagesh_after_initial_shuruk_vav",
-                    "garbled_patach_vav",
-                    "garbled_chataf_vav_shuruk",
-                    "abstract_ut_3pl_hallucination",
-                    "double_initial_shva",
-                    "initial_shva_bgdkft_dagesh",
-                    "def_article_patach_before_resh",
-                    "def_article_patach_missing_dagesh",
-                    "reduplicated_root_dagesh_after_shva",
-                    "dagesh_after_quiescent_yod",
-                ):
+                else:
                     cand_rep = repair_impossible_phonological_nikud(ch_core, nxt_c)
                     if cand_rep != ch_core and not is_phonologically_impossible_nikud(cand_rep, nxt_c):
                         repaired_core = cand_rep
-                elif w in learned_canonicals:
-                    repaired_core = learned_canonicals[w]
-                else:
+                    elif w in learned_canonicals:
+                        repaired_core = learned_canonicals[w]
+                if repaired_core is None:
                     # Prefer first Dicta option that does not violate phonological grammar
                     for opt in opts:
                         opt_clean = na.clean_dicta_option(opt).strip(na.PUNCT_TRIM)

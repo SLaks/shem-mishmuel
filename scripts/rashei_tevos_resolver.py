@@ -1268,8 +1268,10 @@ def is_exempt_gershayim_token(raw: str, start: int, end: int, norm_tok: str) -> 
         ):
             return True, "folio"
     if after_slice.startswith((".)", ":)")):
-        if (hebrew_numeral_value(norm_tok) is not None and norm_tok != 'נ"א') or (
-            norm_tok.startswith("ו") and hebrew_numeral_value(norm_tok[1:]) is not None
+        if (
+            (hebrew_numeral_value(norm_tok) is not None and norm_tok != 'נ"א')
+            or (norm_tok.startswith("ו") and hebrew_numeral_value(norm_tok[1:]) is not None)
+            or (norm_tok == 'וא"ו' and "דף" in left_ctx)
         ):
             return True, "folio"
     if after_slice.startswith((".", ":")):
@@ -1638,8 +1640,22 @@ def resolve_gershayim_token(
         first_r_tok = right_amr.split()[0].strip(".,;:?!()[]\"'") if right_amr.split() else ""
         if (
             first_r_tok in sages_set and not (first_r_tok == "יהודה" and right_amr.startswith("יהודה אמר רב"))
-        ) or right_amr.startswith("אבא בר כהנא"):
+        ) or right_amr.startswith(("אבא בר כהנא", "שמואל בר", 'שמואל ב"נ')):
             return f"{pf_he_amr}אמר רבי", None, "deterministic_context"
+
+    vav_letter_hit = strip_proclitic_prefix(norm_tok, ('וא"ו',), allow_leading_he_drop=False)
+    if vav_letter_hit is not None and vav_letter_hit[0] in ("", "ה", "ו", "ב", "כ", "ל", "מ", "ד", "ש"):
+        pf_vl = PROCLITIC_WORD_MAP.get(vav_letter_hit[0], vav_letter_hit[0])
+        return f"{pf_vl}וי״ו (אות ו׳)", None, "deterministic_context"
+
+    if norm_tok == 'ה"ג':
+        left_hg = raw[max(0, start - 28) : start]
+        wide_hg = raw[max(0, start - 65) : min(len(raw), end + 65)]
+        if re.search(r"(?:גמטריא|גימטריא|גמט['׳])\s+$", left_hg) and not re.search(r"(?:גבורות|חסדים)", wide_hg):
+            return "ה״ג (גימטריא שמונה)", None, "deterministic_context"
+
+    if norm_tok == 'רשב"א' and re.search(r"בספרי\s+$", raw[max(0, start - 16) : start]):
+        return 'רבי שמעון בר יוחאי (דפוס: רשב"א)', None, "deterministic_context"
 
     if norm_tok in ('וכ"כ', 'כ"כ'):
         conj_kk = "ו" if norm_tok.startswith("ו") else ""
@@ -1662,9 +1678,17 @@ def resolve_gershayim_token(
         is_connective_follow = bool(
             re.match(r"^(?:יש\s+לומר|י[\"״']ל|מצינו|איתא|בזה|כאן|אצל|לענין|בענין|הנה)\b", right_kk)
         )
+        sent_left_kk = re.split(r"[.!?:]", raw[max(0, start - 120) : start])[-1]
+        is_correlative_kemo = bool(
+            re.search(r"(?:^|\s)ו?(?:כמו|כשם)\s+ש", sent_left_kk)
+            and re.match(
+                r"^(?:הי['׳]|היה|היתה|יהי['׳]|יהיה|הוא|היא|אמר|עשה|מצינו|יש|צריך)(?=\s|$|[.,;:?!])",
+                right_kk,
+            )
+        )
         if not is_neg_or_deg and (
             (norm_tok == 'וכ"כ' and (is_clause_open or is_connective_follow))
-            or (norm_tok == 'כ"כ' and is_clause_open and is_connective_follow)
+            or (norm_tok == 'כ"כ' and ((is_clause_open and is_connective_follow) or is_correlative_kemo))
         ):
             return f"{conj_kk}כמו כן", None, "deterministic_context"
 
@@ -1787,6 +1811,9 @@ def resolve_geresh_token(
         return None, [f"{pf_bar}{opt}" for opt in POLYSEMOUS_GERESH["בר'"]], "polysemous_geresh"
     if norm_tok in _RABI_GERESH_MAP:
         return _RABI_GERESH_MAP[norm_tok], None, "deterministic_geresh"
+
+    if norm_tok in ("כפי'", "וכפי'") and re.search(r"(?:בחפץ|חפץ|פרי|מפרי|תמכו)\s+$", left_ctx):
+        return None, None, "skip_elision_or_unknown"
 
     pi_hit = strip_proclitic_prefix(norm_tok, ("פי'",), allow_leading_he_drop=False)
     if pi_hit is not None and pi_hit[0] in ("", "ו", "ש", "ד", "ב", "וב", "ל", "כ", "וכ"):

@@ -1417,13 +1417,108 @@ def prune_false_positive_typos_in_shard(doc: dict[str, object], *, learning_path
     return removed
 
 
+_DFUS_RT_SUGGESTIONS: dict[str, tuple[str, str]] = {
+    'שו"ב': ('שי"ב', "טעות דפוס בהחלפת יו״ד בווי״ו בסימן שי״ב"),
+    'רשב"א': ('רשב"י', "טעות דפוס בהחלפת יו״ד באל״ף בשם רשב״י בספרי"),
+    'למה"ד': ('למדה"ד', "השמטת אות דל״ת בראשי התיבות למדת הדין"),
+    'וכבש"ם': ('וכבש"ס', "טעות דפוס בהחלפת סמ״ך במ״ם סופית בתיבת וכבש״ס"),
+    'כבש"ם': ('כבש"ס', "טעות דפוס בהחלפת סמ״ך במ״ם סופית בתיבת כבש״ס"),
+    'וע"יכ': ('ועי"כ', "שיכול אותיות בראשי התיבות ועי״כ"),
+    'דכ"ה': ('פכ"ה', "טעות דפוס בהחלפת פ״א בדל״ת בציון פרק כ״ה"),
+    'ה"ה': ('ס"ה', "טעות דפוס בהחלפת סמ״ך בה״א בציון פרק ס״ה"),
+}
+
+
+def _find_contextual_print_typos_in_segment(
+    seg: dict[str, object],
+    maamar_has_simcha_shel_mitzva: bool,
+) -> list[TextTypoNoteDict]:
+    raw = str(seg.get("source_raw") or "")
+    out: list[TextTypoNoteDict] = []
+    # 1. SSOT bridge: project any `(דפוס: ...)` Rashei Tevos print-corrupted acronym into diplomatic `typos[]`
+    rts_raw = seg.get("rashei_tevos")
+    for rt in rts_raw if isinstance(rts_raw, list) else ():
+        if not isinstance(rt, dict) or "דפוס:" not in str(rt.get("expanded_he") or ""):
+            continue
+        cs_r, ce_r = int(rt.get("char_start") or 0), int(rt.get("char_end") or 0)
+        if not (0 <= cs_r < ce_r <= len(raw)):
+            continue
+        orig_rt = raw[cs_r:ce_r]
+        norm_ab = rtr.normalize_tok(orig_rt)
+        hit_df = _DFUS_RT_SUGGESTIONS.get(norm_ab)
+        if hit_df is not None:
+            sugg_ab, note_df = hit_df
+            if '"' in orig_rt:
+                sugg_fmt = sugg_ab
+            else:
+                sugg_fmt = sugg_ab.replace('"', "״")
+            out.append(
+                {
+                    "char_start": cs_r,
+                    "char_end": ce_r,
+                    "original_he": orig_rt,
+                    "suggested_he": sugg_fmt,
+                    "kind": "ocr_letter_swap" if len(sugg_ab) == len(norm_ab) else "missing_or_extra_letter",
+                    "note_he": note_df,
+                    "detection_source": "hybrid_verified",
+                }
+            )
+    # 2. Classical idiom print swaps (`ולו נאה ולא יאה -> ולו`, `שמחה של מצה -> מצוה`, `מציאתו היא רק במקום -> מציאותו`)
+    out.extend(
+        {
+            "char_start": m_lo.start("bad"),
+            "char_end": m_lo.end("bad"),
+            "original_he": m_lo.group("bad"),
+            "suggested_he": "ולו",
+            "suggested_nikud": "וְלוֹ",
+            "kind": "ocr_letter_swap",
+            "note_he": "טעות דפוס בהחלפת וי״ו באל״ף במטבע הלשון ולו נאה ולו יאה",
+            "detection_source": "hybrid_verified",
+        }
+        for m_lo in re.finditer(r"ולו\s+נאה\s+(?P<bad>ולא)\s+יאה", raw)
+    )
+    if maamar_has_simcha_shel_mitzva:
+        out.extend(
+            {
+                "char_start": m_mz.start("bad"),
+                "char_end": m_mz.end("bad"),
+                "original_he": m_mz.group("bad"),
+                "suggested_he": "מצוה",
+                "suggested_nikud": "מִצְוָה",
+                "kind": "missing_or_extra_letter",
+                "note_he": "השמטת אות וי״ו בצירוף שמחה של מצוה כבתחילת המאמר",
+                "detection_source": "hybrid_verified",
+            }
+            for m_mz in re.finditer(r"ה?שמחה\s+של\s+(?P<bad>מצה)\s+לשמחה", raw)
+        )
+    out.extend(
+        {
+            "char_start": m_mt.start("bad"),
+            "char_end": m_mt.end("bad"),
+            "original_he": m_mt.group("bad"),
+            "suggested_he": "מציאותו",
+            "suggested_nikud": "מְצִיאוּתוֹ",
+            "kind": "missing_or_extra_letter",
+            "note_he": "השמטת אות וי״ו בתיבת מציאותו",
+            "detection_source": "hybrid_verified",
+        }
+        for m_mt in re.finditer(r"(?P<bad>מציאתו)\s+היא\s+רק\s+במקום", raw)
+    )
+    return out
+
+
 def apply_known_geresh_ocr_typos_to_shard(doc: dict[str, object], *, learning_path: Path | None = None) -> int:
-    """Ensure deterministic Piotrkow geresh `ו`/`י` swaps (`אפו' -> אפי'`, `בחו' -> בחי'`) are present on `seg['typos']`."""
+    """Ensure deterministic Piotrkow geresh swaps, `(דפוס: ...)` RT swaps, and classical idiom typos are on `seg['typos']`."""
     added = 0
     segs_raw = doc.get("segments")
-    for seg in segs_raw if isinstance(segs_raw, list) else []:
+    segs_list = [s for s in segs_raw if isinstance(s, dict)] if isinstance(segs_raw, list) else []
+    has_simcha_mitzva = any("שמחה של מצוה" in str(s.get("source_raw") or "") for s in segs_list)
+    for seg in segs_list:
         raw = str(seg.get("source_raw") or "")
-        det_typos = find_geresh_ocr_swap_typos_in_text(raw, learning_path=learning_path)
+        det_typos = [
+            *find_geresh_ocr_swap_typos_in_text(raw, learning_path=learning_path),
+            *_find_contextual_print_typos_in_segment(seg, has_simcha_mitzva),
+        ]
         if not det_typos:
             continue
         replace_edits = [

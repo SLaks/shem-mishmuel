@@ -1003,8 +1003,15 @@ def find_quoted_spans(
         if round_idx == 0:
             if (
                 hit["strong_matches"] >= 2
-                and hit["score"] >= config.primary_min_score
-                and hit["density"] >= config.primary_min_density
+                and (
+                    (hit["score"] >= config.primary_min_score and hit["density"] >= config.primary_min_density)
+                    or (
+                        non_paren_words >= 25
+                        and hit["span_words"] <= 4
+                        and hit["score"] >= 4.2
+                        and hit["density"] >= 0.66
+                    )
+                )
             ) or (
                 hit["strong_matches"] == 1
                 and hit["matched_words"] >= 2
@@ -1056,8 +1063,11 @@ def find_quoted_spans(
     total_span_words = sum(s["span_words"] for s in merged)
     ratio = total_span_words / non_paren_words
     unhl = non_paren_words - total_span_words
-    relaxed_partial = non_paren_words >= 12 and ratio <= 0.72 and unhl >= 2
-    if ratio > config.max_coverage_ratio or (unhl < config.min_unhighlighted_words and not relaxed_partial):
+    relaxed_partial = (non_paren_words >= 12 and ratio <= 0.72 and unhl >= 2) or (
+        non_paren_words >= 28 and ratio <= 0.96 and unhl >= 2
+    )
+    eff_max_cov = 0.96 if (non_paren_words >= 28 and unhl >= 2) else config.max_coverage_ratio
+    if ratio > eff_max_cov or (unhl < config.min_unhighlighted_words and not relaxed_partial):
         return []
 
     left_edge_particles = _resolve_left_edge_particles(learning_path)
@@ -1113,16 +1123,16 @@ def find_quoted_spans(
 
     if not out:
         return []
-    char_cov_ratio = sum(max(0, e - s) for s, e in out) / max(1, len(excerpt))
-    if char_cov_ratio > 0.82:
-        return []
-    # Re-check coverage ceiling after adaptive left-edge extension
     ext_covered = sum(_count_non_paren_words_in_span(excerpt, s, e) for s, e in out)
     ext_ratio = ext_covered / non_paren_words
     ext_unhl = non_paren_words - ext_covered
-    if ext_ratio > config.max_coverage_ratio or (
+    allow_long_framed = non_paren_words >= 28 and ext_unhl >= 2 and ext_ratio <= 0.96
+    char_cov_ratio = sum(max(0, e - s) for s, e in out) / max(1, len(excerpt))
+    if char_cov_ratio > (0.96 if allow_long_framed else 0.82):
+        return []
+    if ext_ratio > (0.96 if allow_long_framed else config.max_coverage_ratio) or (
         ext_unhl < config.min_unhighlighted_words
-        and not (non_paren_words >= 12 and ext_ratio <= 0.75 and ext_unhl >= 2)
+        and not ((non_paren_words >= 12 and ext_ratio <= 0.75 and ext_unhl >= 2) or allow_long_framed)
     ):
         return []
     return out

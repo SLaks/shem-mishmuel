@@ -1177,17 +1177,27 @@ def classify_parallel_three_axes(
     # 2. Rhetorical Stance
     oral_rx = load_compiled_adaptive_regex_from_disk("oral_ur_reception_cues_he")
     stance: RhetoricalStance
-    if isinstance(existing_stance, str) and existing_stance in (
-        "yesod_lineage",
-        "oral_ur_source",
-        "silent_verbal_source",
-        "shared_kushya_divergent_terutz",
-        "plugta_counter_thesis",
-        "mashal_isomorphism",
-        "halachic_aggadic_bridge",
-        "longitudinal_evolution",
-        "biographical_vignette",
-        "complementary_elaboration",
+    has_oral_transmission_cue = bool(
+        oral_rx.search(ex_he)
+        or oral_rx.search(fn_he)
+        or any(k in f"{sefer_he} {fn_he} {par.get('display_ref_he') or ''}" for k in ("בעש״ט", 'בעש"ט', "בעל שם טוב"))
+    )
+    if (
+        isinstance(existing_stance, str)
+        and existing_stance
+        in (
+            "yesod_lineage",
+            "oral_ur_source",
+            "silent_verbal_source",
+            "shared_kushya_divergent_terutz",
+            "plugta_counter_thesis",
+            "mashal_isomorphism",
+            "halachic_aggadic_bridge",
+            "longitudinal_evolution",
+            "biographical_vignette",
+            "complementary_elaboration",
+        )
+        and not (existing_stance == "oral_ur_source" and not has_oral_transmission_cue)
     ):
         stance = existing_stance
     elif reliability == "biographical_tradition":
@@ -1206,7 +1216,7 @@ def classify_parallel_three_axes(
             stance = "shared_kushya_divergent_terutz"
         else:
             stance = "plugta_counter_thesis"
-    elif oral_rx.search(ex_he) or any(k in sefer_he for k in ("בעש״ט", 'בעש"ט', "תולדות יעקב יוסף", "דגל מחנה")):
+    elif has_oral_transmission_cue:
         stance = "oral_ur_source"
     elif rel_type == "lineage_root":
         if stratum == "rishonim_supercommentaries" and any(k in sefer_he for k in ("אור החיים", "אלשיך", "כלי יקר")):
@@ -1534,6 +1544,8 @@ def resolve_intra_maamar_knal_selfrefs(doc: dict[str, object]) -> int:
             win_start = max(0, cs - 130)
             win_end = min(len(sraw), ce + 160)
             local_stems = set(extract_quote_masked_residual_stems(sraw[win_start:win_end], cited_by_seg.get(sidx, ())))
+            imm_clause = re.split(r"[,.;:?!]", sraw[max(0, cs - 42) : cs])[-1]
+            head_stems = set(_tokenize_he_stems(imm_clause))
             wants_opening = "תחלת" in exact
 
             best_j = -1
@@ -1550,9 +1562,13 @@ def resolve_intra_maamar_knal_selfrefs(doc: dict[str, object]) -> int:
                     if not local_stems or not cand_stems:
                         continue
                     shared = len(local_stems.intersection(cand_stems))
-                    if shared < 2:
+                    cand_all_stems = cand_stems | set(_tokenize_he_stems(str(cand_seg.get("source_raw") or "")))
+                    head_shared = len(head_stems.intersection(cand_all_stems))
+                    if shared < 2 and head_shared == 0:
                         continue
-                    score = min(0.68, shared / max(3.5, float(min(len(local_stems), 6))))
+                    score = min(0.68, shared / max(3.5, float(min(len(local_stems), 6)))) + min(
+                        0.28, 0.18 * head_shared
+                    )
                     if cand_role == "yesod":
                         score += 0.18
                     elif cand_role in ("opening_quote", "kushya", "development"):
@@ -1601,6 +1617,43 @@ def resolve_intra_maamar_knal_selfrefs(doc: dict[str, object]) -> int:
             occupied_by_seg[sidx].append((cs, ce))
             added += 1
             break  # At most 1 clean non-overlapping knal back-ref per segment keeps reading calm
+
+    for sr_ex in existing_srs:
+        srid_ex = str(sr_ex.get("self_ref_id") or "")
+        if not srid_ex.startswith("sref-knal-") or not sr_ex.get("target_same_maamar"):
+            continue
+        sidx_k = int(cast(int, sr_ex.get("seg_index") or 0))
+        cur_tgt_j = int(cast(int, sr_ex.get("target_seg_index") or 0))
+        anc_k = sr_ex.get("source_anchor")
+        if sidx_k not in seg_profiles or not isinstance(anc_k, Mapping):
+            continue
+        sraw_k = str(seg_profiles[sidx_k][0].get("source_raw") or "")
+        cs_k = int(cast(int, anc_k.get("char_start") or 0))
+        imm_cl_k = re.split(r"[,.;:?!]", sraw_k[max(0, cs_k - 42) : cs_k])[-1]
+        h_stems_k = {st for st in _tokenize_he_stems(imm_cl_k) if len(st) >= 3}
+        if not h_stems_k or cur_tgt_j not in seg_profiles:
+            continue
+        cur_t_all = set(_tokenize_he_stems(str(seg_profiles[cur_tgt_j][0].get("source_raw") or "")))
+        if h_stems_k & cur_t_all:
+            continue
+        cand_js = [
+            j_c
+            for j_c in prior_indices
+            if j_c < sidx_k
+            and seg_profiles[j_c][2] != "year_header"
+            and bool(h_stems_k & set(_tokenize_he_stems(str(seg_profiles[j_c][0].get("source_raw") or ""))))
+        ]
+        if cand_js:
+            new_j = cand_js[-1]
+            t_seg_n, _, _, t_step_n = seg_profiles[new_j]
+            sr_ex["target_seg_index"] = new_j
+            sr_ex["target_unit_ref"] = str(t_seg_n.get("sefaria_segment_ref") or f"Shem MiShmuel, {mid}:{new_j}")
+            sr_ex["display_ref_he"] = f"לעיל במאמר זה (אות {int_to_hebrew_gematria(new_j)})"
+            sr_ex["target_excerpt_he"] = trim_word_boundary(str(t_seg_n.get("source_raw") or "").strip(), 185)
+            if t_step_n:
+                sr_ex["target_step_he"] = t_step_n
+                sr_ex["target_summary_he"] = t_step_n
+            added += 1
 
     if added > 0:
         existing_srs.sort(
@@ -2183,7 +2236,7 @@ def discover_curated_multigranularity_parallels(
                     continue
                 if not has_zero_pars and seed_usage[seed.seed_id] >= MAX_SEED_USES and mid != "vayigash-5677-01":
                     continue
-                if seed.preferred_sections and sec_id not in seed.preferred_sections and not has_zero_pars:
+                if seed.preferred_sections and sec_id not in seed.preferred_sections:
                     continue
                 # Respect validate_data chronology gate on lineage_root
                 if seed.relationship_type == "lineage_root" and seed.reliability != "primary":
@@ -2194,8 +2247,11 @@ def discover_curated_multigranularity_parallels(
                 matched_triggers = sum(
                     1 for trig in seed.trigger_stems_he if trig in clean_seg or trig in all_stems or trig in res_stems
                 )
-                req = max(2, seed.min_stem_matches - (1 if has_zero_pars else 0))
-                if matched_triggers < req:
+                if seed.seed_id == "imrei-emet-tzafnat-paneach-reception" and not any(
+                    k in clean_seg for k in ("צפנת", "פענח", "ויתנכר")
+                ):
+                    continue
+                if matched_triggers < seed.min_stem_matches:
                     continue
                 if (
                     seed.preferred_roles
