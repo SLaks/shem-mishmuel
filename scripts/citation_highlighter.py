@@ -157,7 +157,6 @@ _VAV_ONLY_ELIGIBLE_STEMS = frozenset({"את", "של", "על", "אל", "מן", "�
 
 
 @lru_cache(maxsize=32)
-@lru_cache(maxsize=32)
 def _derive_proclitic_tiers(
     active_tokens: frozenset[str],
     allow_vav_only: bool,

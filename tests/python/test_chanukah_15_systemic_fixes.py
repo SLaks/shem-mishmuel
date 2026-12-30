@@ -30,6 +30,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import citation_chain_builder as ccb
+import source_license_resolver as slr
 import citation_zone_matcher as czm
 import hebrew_ref_resolver as hrr
 import ingest_user_report as iur
@@ -528,7 +529,7 @@ class TestChanukah15SystemicFixes(unittest.TestCase):
             with open_sqlite(db_p) as conn:
                 conn.execute("CREATE TABLE segments (sefaria_ref TEXT PRIMARY KEY, he_text TEXT)")
                 conn.commit()
-                ccb.enforce_primary_source_honesty(doc, conn.cursor(), {})
+                ccb.enforce_primary_source_honesty(doc, conn.cursor(), {}, slr.SourceLicenseResolver.empty())
                 self.assertEqual(doc["citations"][0]["sefaria_ref"], "Sefat Emet, Exodus, Vaera 1:4")
                 self.assertTrue(doc["citations"][0]["source_text_available"])
                 changed = ccb.sync_shard_citation_invariants(doc, {})

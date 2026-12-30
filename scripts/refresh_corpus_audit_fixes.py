@@ -45,7 +45,11 @@ import citation_expounder_pipeline as cep
 import citation_highlighter as ch
 import parallel_retriever as pr
 import prepare_citation_review_packets as pcrp
-from shard_finalizer import enforce_severe_escalate_downgrades, scrub_collective_witness_chunks
+from shard_finalizer import (
+    enforce_severe_escalate_downgrades,
+    mine_corpus_adaptive_angle_and_honorific_patterns,
+    scrub_collective_witness_chunks,
+)
 from smlib.adaptive_learning import (
     DEFAULT_LEARNING_PATH,
     AdaptiveLearningStore,
@@ -225,79 +229,7 @@ def _mine_corpus_adaptive_angle_and_honorific_patterns(
     *,
     run_id: str,
 ) -> tuple[int, int]:
-    """Mine corpus-ubiquitous angle stems (>=45% maamar DF across >=3 sections) & recurring multi-word honorific RTs."""
-    from smlib.adaptive_patterns import record_pattern_feedback
-    from smlib.citation_graph import content_stems
-    from smlib.hebrew_norm import norm_quotes, strip_proclitics
-    from smlib.hebrew_text import strip_diacritics
-
-    n_docs = len(shard_docs)
-    if n_docs < 6:
-        return 0, 0
-    stem_mids: dict[str, list[str]] = {}
-    stem_secs: dict[str, set[str]] = {}
-    rt_mids: dict[str, list[str]] = {}
-    honorific_markers = ("עליו השלום", "זכרונו לברכה", "זכרונם לברכה", "ברוך הוא", "יתברך", "אבינו", "המלך", "הראשון")
-    for doc in shard_docs:
-        mid = str(doc.get("maamar_id") or "")
-        sec = str(doc.get("section_id") or "")
-        if not mid:
-            continue
-        doc_stems: set[str] = set()
-        doc_rts: set[str] = set()
-        for seg in doc.get("segments") or []:
-            if not isinstance(seg, Mapping):
-                continue
-            doc_stems.update(
-                st for st in content_stems(strip_diacritics(str(seg.get("source_raw") or ""))) if len(st) >= 3
-            )
-            for rt in seg.get("rashei_tevos") or ():
-                if not isinstance(rt, Mapping):
-                    continue
-                abbr = norm_quotes(str(rt.get("abbr") or "")).strip()
-                exp_h = str(rt.get("expanded_he") or "").strip()
-                if '"' in abbr and len(exp_h.split()) >= 2 and any(hm in exp_h for hm in honorific_markers):
-                    base_rt = strip_proclitics(abbr, max_strip=1, min_stem_len=3)
-                    doc_rts.add(base_rt if '"' in base_rt else abbr)
-        for st in doc_stems:
-            stem_mids.setdefault(st, []).append(mid)
-            if sec:
-                stem_secs.setdefault(st, set()).add(sec)
-        for rt_k in doc_rts:
-            rt_mids.setdefault(rt_k, []).append(mid)
-
-    n_ubiq = 0
-    df_floor = max(4, int(n_docs * 0.48))
-    for st, mids_list in sorted(stem_mids.items()):
-        if len(mids_list) >= df_floor and len(stem_secs.get(st, set())) >= 3:
-            for m_src in mids_list[:4]:
-                record_pattern_feedback(
-                    store,
-                    pattern_id="ubiquitous_angle_stems_he",
-                    tokens=(st,),
-                    action="add",
-                    source_id=m_src,
-                    run_id=run_id,
-                    example=f"maamar_df={len(mids_list)}/{n_docs}",
-                )
-            n_ubiq += 1
-
-    n_hon = 0
-    rt_floor = max(4, int(n_docs * 0.15))
-    for rt_k, mids_list in sorted(rt_mids.items()):
-        if len(mids_list) >= rt_floor:
-            for m_src in mids_list[:4]:
-                record_pattern_feedback(
-                    store,
-                    pattern_id="quote_memory_honorific_abbrs_he",
-                    tokens=(rt_k,),
-                    action="add",
-                    source_id=m_src,
-                    run_id=run_id,
-                    example=f"honorific_rt_df={len(mids_list)}/{n_docs}",
-                )
-            n_hon += 1
-    return n_ubiq, n_hon
+    return mine_corpus_adaptive_angle_and_honorific_patterns(shard_docs, store, run_id=run_id)
 
 
 def refresh_shard_in_place(
@@ -325,6 +257,14 @@ def refresh_shard_in_place(
         for s in (doc.get("segments") or [])
         if isinstance(s, dict)
     }
+    group_ctx_by_key: dict[str, list[str]] = {}
+    for c_grp in doc.get("citations") or []:
+        g_key = str(c_grp.get("angle_id") or c_grp.get("angle_label_he") or "").strip()
+        if g_key:
+            group_ctx_by_key.setdefault(g_key, []).append(
+                f"{seg_ctx_by_idx.get(int(c_grp.get('seg_index') or 0), '')} "
+                f"{c_grp.get('canonical_excerpt_he') or ''} {c_grp.get('display_ref_he') or ''}"
+            )
     ubiq_stems = load_effective_pattern_set_from_disk("ubiquitous_angle_stems_he", learning_path=learning_path)
 
     # Fix 3: sanitize any existing legacy `'כיוון: '` / dangling / ungrounded angle labels
@@ -333,7 +273,8 @@ def refresh_shard_in_place(
         if old_lbl:
             has_exps = bool(cit.get("expounding_sources"))
             cleaned_lbl = clean_complete_angle_phrase(old_lbl, learning_path=learning_path)
-            cit_ctx = seg_ctx_by_idx.get(int(cit.get("seg_index") or 0), "")
+            g_key_c = str(cit.get("angle_id") or old_lbl).strip()
+            cit_ctx = " ".join(group_ctx_by_key.get(g_key_c, [seg_ctx_by_idx.get(int(cit.get("seg_index") or 0), "")]))
             is_grounded = is_angle_label_grounded_in_maamar(
                 cleaned_lbl,
                 maamar_text,
@@ -448,12 +389,39 @@ def refresh_shard_in_place(
         )
         for c in (doc.get("citations") or [])
     }
-    if ccb.enforce_primary_source_honesty(doc, sqlite_cur, audits_by_id):
+    # Prune false-positive ocr_letter_swap print typos on common grammatical Hebrew verbs (e.g. 'נזכר' -> 'נִיכָּר')
+    _COMMON_VALID_HEB_WORDS = frozenset({"נזכר", "ונזכר", "שנזכר", "הנזכר"})
+    for seg_tp in doc.get("segments") or []:
+        if isinstance(seg_tp, dict) and seg_tp.get("typos"):
+            old_tps = list(seg_tp["typos"])
+            kept_tps = [
+                tp
+                for tp in old_tps
+                if not (
+                    str(tp.get("typo_category") or "") == "ocr_letter_swap"
+                    and str(tp.get("printed_he") or "").strip() in _COMMON_VALID_HEB_WORDS
+                )
+            ]
+            if len(kept_tps) != len(old_tps):
+                seg_tp["typos"] = kept_tps
+                changed = True
+                stats["false_positive_typos_pruned"] += len(old_tps) - len(kept_tps)
+
+    if ccb.enforce_primary_source_honesty(doc, sqlite_cur, audits_by_id, lic_resolver):
+        import citation_zone_matcher as _czm_fb
+
         for c_now in doc.get("citations") or []:
             cid_now = str(c_now.get("citation_id") or "")
             old_r, anc_ex_h = pre_refs_by_cid.get(cid_now, ("", ""))
             new_r = str(c_now.get("sefaria_ref") or "")
-            if old_r and new_r and old_r != new_r and not new_r.startswith("External:"):
+            new_ex_h = str(c_now.get("canonical_excerpt_he") or "")
+            if (
+                old_r
+                and new_r
+                and old_r != new_r
+                and not new_r.startswith("External:")
+                and _czm_fb.asymmetric_word_overlap(anc_ex_h, new_ex_h) >= 0.72
+            ):
                 feedback_events.append(("witness_upgrade", mid_doc, f"{old_r}=>{new_r}", anc_ex_h))
         sync_shard_editorial(doc, create_if_missing=False)
         changed = True
@@ -466,6 +434,10 @@ def refresh_shard_in_place(
     if ccb.sync_shard_citation_invariants(doc, audits_by_id):
         changed = True
         stats["citation_invariants_synced_shards"] += 1
+
+    if ccb.resync_opening_catalyst(doc):
+        changed = True
+        stats["opening_anchor_resynced_shards"] += 1
 
     if ccb.close_shard_citation_spans(doc):
         sync_shard_editorial(doc, create_if_missing=False)
@@ -484,12 +456,6 @@ def refresh_shard_in_place(
             doc.get("self_refs") or [],
         )
         if sub_pars != old_pars:
-            kept_pids = {str(p.get("parallel_id") or "") for p in sub_pars}
-            for p_old in old_pars:
-                if str(p_old.get("parallel_id") or "") not in kept_pids:
-                    pr_ref = str(p_old.get("sefaria_ref") or "").strip()
-                    if pr_ref and not pr_ref.startswith("Shem MiShmuel"):
-                        feedback_events.append(("parallel_reject", mid_doc, pr_ref, "subsumed_or_quote_only"))
             doc["parallels"] = sub_pars
             changed = True
             stats["parallels_subsumed_shards"] += 1

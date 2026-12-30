@@ -38,7 +38,13 @@ from smlib.corpus_quote_memory import (
     find_memory_quote_matches,
     load_corpus_quote_memory,
 )
-from smlib.hebrew_norm import matches_with_proclitics, norm_quotes, parse_hebrew_gematria, strip_proclitics
+from smlib.hebrew_norm import (
+    is_valid_proclitic_prefix,
+    matches_with_proclitics,
+    norm_quotes,
+    parse_hebrew_gematria,
+    strip_proclitics,
+)
 from smlib.hebrew_text import strip_diacritics
 from smlib.io import get_sqlite_corpus_epoch
 from smlib.logging_utils import get_logger
@@ -737,7 +743,7 @@ def resync_opening_catalyst(doc: MutableMapping[str, Any]) -> bool:
     if not cits:
         return False
     if any(c.get("usage_role") == "opening_catalyst" for c in cits):
-        return False
+        return resync_mavo_opening_anchor_and_occasion(doc)
 
     body_seg_indices = {
         int(s["seg_index"])
@@ -753,8 +759,87 @@ def resync_opening_catalyst(doc: MutableMapping[str, Any]) -> bool:
             int(c.get("source_anchor", {}).get("char_start", 0)),
         ),
     )
-    eligible[0]["usage_role"] = "opening_catalyst"
-    return True
+    changed = False
+    if not any(c.get("usage_role") == "opening_catalyst" for c in cits):
+        eligible[0]["usage_role"] = "opening_catalyst"
+        changed = True
+    if resync_mavo_opening_anchor_and_occasion(doc):
+        changed = True
+    return changed
+
+
+def resync_mavo_opening_anchor_and_occasion(doc: MutableMapping[str, Any]) -> bool:
+    """Reconcile `mavo.opening_anchor` with opening verified citations and fix `occasion` year slips (`תשרע"ו` -> `תרע"ו`)."""
+    from smlib.hebrew_text import trim_word_boundary
+
+    changed = False
+    mavo = doc.get("mavo")
+    if isinstance(mavo, dict):
+        # Fix corrupted Hebrew year tokens in occasion (`תשרע"ו` -> `תרע"ו` based on doc['year'])
+        yr_num = doc.get("year")
+        occ = str(doc.get("occasion") or "")
+        if isinstance(yr_num, int) and 5670 <= yr_num <= 5686 and "תשר" in occ:
+            fixed_occ = occ.replace("תשר", "תר")
+            doc["occasion"] = fixed_occ
+            changed = True
+
+        oa = mavo.get("opening_anchor")
+        if isinstance(oa, dict):
+            oa_ref = str(oa.get("sefaria_ref") or "").strip()
+            # 1. Fix space-delimited Bavli daf+line in opening_anchor (`Shabbat 21a 12` -> `Shabbat 21a:12`)
+            m_sp_daf = re.match(r"^(.+?\s+\d+[ab])\s+(\d+)$", oa_ref)
+            if m_sp_daf:
+                oa_ref = f"{m_sp_daf.group(1)}:{m_sp_daf.group(2)}"
+                oa["sefaria_ref"] = oa_ref
+                oa["sefaria_url"] = f"https://www.sefaria.org/{oa_ref.replace(' ', '_').replace(':', '.')}"
+                changed = True
+
+            cits = list(doc.get("citations") or [])
+            all_srefs = {str(c.get("sefaria_ref") or "").strip() for c in cits if c.get("sefaria_ref")}
+            body_segs = [
+                s
+                for s in (doc.get("segments") or [])
+                if isinstance(s, dict)
+                and not (s.get("discourse_role") == "year_header" and len(str(s.get("source_raw") or "").strip()) < 45)
+            ]
+            open_si = int(body_segs[0]["seg_index"]) if body_segs else 1
+            open_raw = str(body_segs[0].get("source_raw") or "") if body_segs else ""
+            open_verified = [
+                c
+                for c in cits
+                if int(c.get("seg_index") or 0) == open_si
+                and bool(c.get("source_text_available", True))
+                and str(c.get("sefaria_url") or "").startswith("https://www.sefaria.org/")
+                and (c.get("verification") or {}).get("status") != "unconfirmed_marked_circle"
+                and not re.search(r"\d+:\d+\s*[-–]\s*\d+:\d+", str(c.get("sefaria_ref") or ""))
+            ]
+            open_verified.sort(key=lambda c: int((c.get("source_anchor") or {}).get("char_start") or 0))
+            if (
+                open_verified
+                and oa_ref not in all_srefs
+                and oa_ref.split(":")[0] not in {r.split(":")[0] for r in all_srefs}
+            ):
+                first_c = open_verified[0]
+                first_cs = int((first_c.get("source_anchor") or {}).get("char_start") or 0)
+                oa_tier, _ = classify_witness_chronology(oa_ref, "")
+                oa_q = str(oa.get("focus_quote_he") or "")
+                oa_stems = {
+                    w for w in czm.norm_cons(oa_q).split() if len(w) >= 3 and w not in czm.STOPWORDS_HE and w != "ישראל"
+                }
+                open_head_stems = set(czm.norm_cons(open_raw[:240]).split())
+                if first_cs <= 220 and (oa_tier >= TIER_RISHONIM or len(oa_stems & open_head_stems) < 2):
+                    oa["display_ref_he"] = str(first_c.get("display_ref_he") or oa.get("display_ref_he") or "")
+                    oa["sefaria_ref"] = str(first_c["sefaria_ref"])
+                    oa["sefaria_url"] = str(first_c["sefaria_url"])
+                    f_q = str(
+                        (first_c.get("source_anchor") or {}).get("exact_text")
+                        or first_c.get("canonical_excerpt_he")
+                        or ""
+                    )
+                    if f_q:
+                        oa["focus_quote_he"] = trim_word_boundary(f_q, 120)
+                    changed = True
+    return changed
 
 
 def _phrase_in_canonical(phrase_he: str, excerpt_he: str) -> bool:
@@ -4184,6 +4269,9 @@ def resolve_anaphoric_sham_citations(
         for m in _SHAM_WORK_RE.finditer(raw):
             if _is_covered(m.start(), m.end()):
                 continue
+            tail_chk = norm_quotes(raw[m.start() : min(len(raw), m.end() + 18)])
+            if 'במק"א' in tail_chk or "במקום אחר" in tail_chk:
+                continue
             w_he = m.group("work").replace("״", '"').replace("׳", "'")
             wk_en = work_key_map.get(w_he, "")
             prev_ref = work_stack.get(wk_en, "")
@@ -4551,8 +4639,9 @@ def enforce_primary_source_honesty(
     doc: JsonObject,
     sqlite_cur: sqlite3.Cursor,
     audits_by_id: dict[str, JsonObject],
+    lic_resolver: Any,
 ) -> bool:
-    """Ensure unavailable primary works (e.g. Arizal) carry `quoted_in_witnesses[]` and synced audits."""
+    """Ensure unavailable primary works (e.g. Arizal) carry `quoted_in_witnesses[]` and rescue shadowed primary witnesses."""
     cits = doc.get("citations") or []
     if not cits:
         return False
@@ -4560,6 +4649,7 @@ def enforce_primary_source_honesty(
     store = _get_cached_learning_store()
     segs_by_idx = {int(s["seg_index"]): str(s.get("source_raw") or "") for s in doc.get("segments", [])}
     changed = False
+    earlier_maamar_srefs: set[str] = set()
 
     for cit in cits:
         sref = str(cit.get("sefaria_ref") or "").strip()
@@ -4610,9 +4700,10 @@ def enforce_primary_source_honesty(
             if isinstance(cit.get("verification"), dict):
                 cit["verification"]["status"] = "unconfirmed_marked_circle"
             changed = True
-        # Rescue unattributed supercommentaries / late anthologies shadowing a primary source (with AdaptiveLearningStore reuse & recording)
+        # Non-destructive primary-source, Chumash-Rashi & explicit-work FTS rescue (never wipes valid Sefaria refs to External: on miss)
         sref_cur = str(cit.get("sefaria_ref") or "").strip()
         if sref_cur and not reg.is_external_ref(sref_cur) and bool(cit.get("source_text_available", True)) and seg_raw:
+            from smlib.catalog import NODE_CATALOG
             from smlib.disciple_witnesses import is_registered_disciple_witness_for_window
 
             c_tier_h, _ = classify_witness_chronology(sref_cur, str(cit.get("category") or ""))
@@ -4620,56 +4711,197 @@ def enforce_primary_source_honesty(
             flags_h = {str(f) for f in (acc_h.get("action_flags") or ())}
             has_any_cue = has_local_explicit_cue(cit, seg_raw)
             cur_ent = reg.lookup_sefaria(sref_cur)
+            win_nq_h = norm_quotes(win)
+            cur_work_abbrs = [
+                norm_quotes(ab)
+                for ab, meta in reg.work_abbreviations.items()
+                if cur_ent is not None
+                and isinstance(meta, Mapping)
+                and (
+                    meta.get("work_id") == cur_ent.work_id
+                    or (bool(cur_ent.author_id) and meta.get("author_id") == cur_ent.author_id)
+                )
+            ]
             cur_work_named = bool(
-                ("Lekach Tov" in sref_cur and "לקח טוב" in win)
+                ("Lekach Tov" in sref_cur and "לקח טוב" in win_nq_h)
                 or (
                     cur_ent is not None
                     and any(
-                        al and len(al) >= 3 and al not in ("מדרש", "פירוש", "זוהר") and al in win
-                        for al in (cur_ent.sefer_he, *cur_ent.aliases_he)
+                        al and len(al) >= 3 and al not in ("מדרש", "פירוש", "זוהר") and norm_quotes(al) in win_nq_h
+                        for al in (cur_ent.sefer_he, *cur_ent.aliases_he, *cur_work_abbrs)
                     )
                 )
             )
-            is_unattr_tier5 = (
-                not has_any_cue
-                and c_tier_h >= TIER_EARLY_ACHARONIM
+            exact_h = str(sa.get("exact_text") or "").strip()
+            cur_ex_h = str(cit.get("canonical_excerpt_he") or "")
+            old_ov_h = czm.asymmetric_word_overlap(exact_h, cur_ex_h) if (exact_h and cur_ex_h) else 0.0
+            is_unattr_late = (
+                not cur_work_named
+                and c_tier_h >= TIER_RISHONIM
+                and not sref_cur.startswith(("Rashi on ", "Tosafot on ", "Ramban on ", "Mishneh Torah"))
+                and (not has_any_cue or bool(flags_h & {"SUPERCOMMENTARY_OVER_BASE", "CHAZAL_CUE_NON_CHAZAL_WITNESS"}))
                 and not is_registered_disciple_witness_for_window(sref_cur, win)
             )
             is_lekach_tov = "Lekach Tov" in sref_cur and not cur_work_named
             is_super_shadow = (
-                bool(flags_h & {"SUPERCOMMENTARY_OVER_BASE", "CHAZAL_CUE_NON_CHAZAL_WITNESS"}) and not cur_work_named
+                bool(flags_h & {"SUPERCOMMENTARY_OVER_BASE", "CHAZAL_CUE_NON_CHAZAL_WITNESS", "EXPLICIT_WORK_MISMATCH"})
+                and not cur_work_named
             )
-            if is_unattr_tier5 or is_lekach_tov or is_super_shadow:
-                exact_h = str(sa.get("exact_text") or "").strip()
+            is_rashi_non_chumash = sref_cur.startswith("Rashi on ") and not sref_cur.startswith(
+                (
+                    "Rashi on Genesis ",
+                    "Rashi on Exodus ",
+                    "Rashi on Leviticus ",
+                    "Rashi on Numbers ",
+                    "Rashi on Deuteronomy ",
+                )
+            )
+            cid_s_h = str(cit.get("citation_id") or "")
+            is_vague_or_coll = cid_s_h.startswith("cit-vag-") or bool(cit.get("collective_witnesses"))
+            dims_h = acc_h.get("dimensions") or {}
+            wam_h = float(dims_h.get("work_authority_match", 1.0))
+            is_explicit_mismatch = (
+                "EXPLICIT_WORK_MISMATCH" in flags_h
+                and wam_h <= 0.25
+                and old_ov_h < 0.35
+                and not cur_work_named
+                and not is_vague_or_coll
+            )
+            is_recycled_bmka = (
+                ('במק"א' in win_nq_h or "במקום אחר" in win_nq_h)
+                and sref_cur in earlier_maamar_srefs
+                and old_ov_h < 0.22
+                and not is_vague_or_coll
+            )
+            # Detect explicit Tanach prophet/book or `במדרש <Parsha>` contradicting `sref_cur`
+            contradicted_hint_he = ""
+            contradicted_cat = ""
+            contradicted_en_prefix = ""
+            if not cur_work_named and not is_vague_or_coll and old_ov_h < 0.30:
+                _TANACH_BOOK_CUES: tuple[tuple[str, str, str], ...] = (
+                    ("ביחזקאל", "Ezekiel ", "יחזקאל"),
+                    ("בישעיה", "Isaiah ", "ישעיהו"),
+                    ("בירמיה", "Jeremiah ", "ירמיהו"),
+                    ("בתהלים", "Psalms ", "תהילים"),
+                    ("במשלי", "Proverbs ", "משלי"),
+                    ("באיוב", "Job ", "איוב"),
+                    ("בדניאל", "Daniel ", "דניאל"),
+                    ("בקהלת", "Ecclesiastes ", "קהלת"),
+                    ("בהושע", "Hosea ", "הושע"),
+                    ("בזכריה", "Zechariah ", "זכריה"),
+                    ("במלאכי", "Malachi ", "מלאכי"),
+                )
+                has_comm_cue = any(cc in win_nq_h for cc in ('רש"י', 'רמב"ן', "תוס'", "תוספות", 'רד"ק', "מצודת"))
+                if not has_comm_cue:
+                    for cue_he, en_pref, disp_b in _TANACH_BOOK_CUES:
+                        if cue_he in win_nq_h and not sref_cur.startswith(en_pref):
+                            contradicted_hint_he = disp_b
+                            contradicted_cat = "tanach"
+                            contradicted_en_prefix = en_pref
+                            break
+                if not contradicted_hint_he and "במדרש " in win_nq_h:
+                    _VOL_TO_RABBAH = {
+                        "bereishis": ("Bereshit Rabbah", "בראשית רבה"),
+                        "shemos": ("Shemot Rabbah", "שמות רבה"),
+                        "vayikra": ("Vayikra Rabbah", "ויקרא רבה"),
+                        "bamidbar": ("Bamidbar Rabbah", "במדבר רבה"),
+                        "devarim": ("Devarim Rabbah", "דברים רבה"),
+                    }
+                    for _p_sid, _p_vid, _p_st, _p_ord, _p_th, _p_als in NODE_CATALOG.values():
+                        if _p_st == "parsha" and _p_vid in _VOL_TO_RABBAH and f"במדרש {_p_th}" in win_nq_h:
+                            rab_en, rab_he = _VOL_TO_RABBAH[_p_vid]
+                            if (
+                                rab_en not in sref_cur
+                                and _p_sid.capitalize() not in sref_cur
+                                and "Tanchuma" not in sref_cur
+                            ):
+                                contradicted_hint_he = f"{rab_he} ({_p_th})"
+                                contradicted_cat = "midrash_aggadah"
+                                contradicted_en_prefix = rab_en
+                            break
+            is_low_ov_quote = str(cit.get("citation_mode") or "") == "direct_quote" and 0.0 < old_ov_h < 0.48
+            if (
+                is_unattr_late
+                or is_lekach_tov
+                or is_super_shadow
+                or is_rashi_non_chumash
+                or is_low_ov_quote
+                or is_explicit_mismatch
+                or is_recycled_bmka
+                or bool(contradicted_hint_he)
+            ):
+                exact_exp_h = (
+                    norm_quotes(exact_h)
+                    .replace('דקב"ה', "דקודשא בריך הוא")
+                    .replace('הקב"ה', "קודשא בריך הוא")
+                    .replace('קב"ה', "קודשא בריך הוא")
+                )
                 learned_up_map = store.get_learned_witness_upgrades()
-                learned_target_ref = learned_up_map.get(sref_cur) or store.lookup_paraphrase_redirect(exact_h) or ""
+                learned_target_ref = (
+                    (learned_up_map.get(sref_cur) or store.lookup_paraphrase_redirect(exact_h) or "")
+                    if not (is_rashi_non_chumash or is_low_ov_quote or is_recycled_bmka or bool(contradicted_hint_he))
+                    else ""
+                )
                 best_row_h: tuple[Any, ...] | None = None
                 if learned_target_ref and learned_target_ref != sref_cur:
                     try:
-                        best_row_h = sqlite_cur.execute(
+                        cand_lrn = sqlite_cur.execute(
                             "SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text, "
                             "COALESCE(NULLIF(s.he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=s.sefaria_ref)) "
                             "FROM segments s WHERE s.sefaria_ref=?",
                             (learned_target_ref,),
                         ).fetchone()
+                        if cand_lrn and czm.asymmetric_word_overlap(exact_exp_h, str(cand_lrn[3] or "")) >= max(
+                            0.55, old_ov_h
+                        ):
+                            best_row_h = cand_lrn
                     except sqlite3.Error:
                         best_row_h = None
 
+                # Determine maamar's Torah book for Chumash-Rashi preference
+                sec_id_doc = str(doc.get("section_id") or "")
+                vol_book_en = ""
+                for _sid, _vid, _st, _ord, _th, _als in NODE_CATALOG.values():
+                    if _sid == sec_id_doc:
+                        vol_book_en = {
+                            "bereishis": "Genesis",
+                            "shemos": "Exodus",
+                            "vayikra": "Leviticus",
+                            "bamidbar": "Numbers",
+                            "devarim": "Deuteronomy",
+                        }.get(_vid, "")
+                        break
+
                 q_toks_h = [
                     w
-                    for w in czm.norm_cons(czm.expand_aramaic_abbrs(exact_h)).split()
+                    for w in czm.norm_cons(czm.expand_aramaic_abbrs(exact_exp_h)).split()
                     if len(w) >= 3 and w not in czm.STOPWORDS_HE
                 ]
-                if best_row_h is None and len(q_toks_h) >= 3:
+                if best_row_h is None and len(q_toks_h) >= 2:
                     probe_toks = sorted(dict.fromkeys(q_toks_h), key=len, reverse=True)[:4]
-                    fts_expr = " AND ".join(f'"{t}"' for t in probe_toks[:3])
-                    max_allowed_tier = 3 if any(z in win for z in ('זוה"ק', 'זה"ק', "זוהר")) else 2
+                    fts_clauses: list[str] = []
+                    for pt in probe_toks[:3]:
+                        if len(pt) >= 4 and (is_valid_proclitic_prefix(pt[:1]) or pt[:1] == "ד"):
+                            fts_clauses.append(f'("{pt}" OR "{pt[1:]}")')
+                        else:
+                            fts_clauses.append(f'"{pt}"')
+                    fts_expr = (
+                        " AND ".join(fts_clauses[:2])
+                        if (is_explicit_mismatch or is_recycled_bmka or bool(contradicted_hint_he))
+                        and len(fts_clauses) >= 2
+                        else " AND ".join(fts_clauses[:3])
+                    )
+                    has_lit_cue = any(lc in win_nq_h for lc in ('כמש"א', "בתפלה", "בתפילה", "בברכת", "בעמידה", 'בשמ"ע'))
+                    has_zohar_cue = any(z in win_nq_h for z in ('זוה"ק', 'זה"ק', "זוהר"))
+                    max_allowed_tier = 3 if has_zohar_cue else 2
+                    if is_rashi_non_chumash:
+                        max_allowed_tier = TIER_RISHONIM
                     try:
                         cand_rows = sqlite_cur.execute(
                             "SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text, "
                             "COALESCE(NULLIF(s.he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=s.sefaria_ref)) "
                             "FROM segments_fts f JOIN segments s ON s.rowid = f.rowid "
-                            "WHERE f.he_consonants MATCH ? LIMIT 18",
+                            "WHERE f.he_consonants MATCH ? LIMIT 28",
                             (fts_expr,),
                         ).fetchall()
                     except sqlite3.Error:
@@ -4677,7 +4909,7 @@ def enforce_primary_source_honesty(
                             cand_rows = sqlite_cur.execute(
                                 "SELECT s.sefaria_ref, '', s.category, s.he_text, s.he_ref "
                                 "FROM segments_fts f JOIN segments s ON s.rowid = f.rowid "
-                                "WHERE f.he_consonants MATCH ? LIMIT 18",
+                                "WHERE f.he_consonants MATCH ? LIMIT 28",
                                 (fts_expr,),
                             ).fetchall()
                         except sqlite3.Error:
@@ -4689,11 +4921,39 @@ def enforce_primary_source_honesty(
                         c_txt = str(crow[3] or "")
                         if not c_ref or c_ref == sref_cur or "Lekach Tov" in c_ref:
                             continue
-                        ct_num, _ = classify_witness_chronology(c_ref, c_cat)
-                        if ct_num <= 0 or ct_num > max_allowed_tier or _is_liturgy_ref(c_ref):
+                        if contradicted_en_prefix and not c_ref.startswith(contradicted_en_prefix):
                             continue
-                        ov_h = czm.asymmetric_word_overlap(exact_h, c_txt)
-                        if ov_h >= 0.52:
+                        if has_zohar_cue and (is_explicit_mismatch or is_recycled_bmka) and "Zohar" not in c_ref:
+                            continue
+                        if is_rashi_non_chumash:
+                            if not (vol_book_en and c_ref.startswith(f"Rashi on {vol_book_en} ")):
+                                continue
+                            ov_r = czm.asymmetric_word_overlap(exact_exp_h, c_txt)
+                            if ov_r >= max(0.56, old_ov_h - 0.04):
+                                cand_key = (-ov_r, 0)
+                                if best_cand is None or cand_key < (best_cand[0], best_cand[1]):
+                                    best_cand = (-ov_r, 0, crow)
+                            continue
+                        ct_num, _ = classify_witness_chronology(c_ref, c_cat)
+                        is_lit_cand = _is_liturgy_ref(c_ref)
+                        if is_lit_cand and not has_lit_cue:
+                            continue
+                        if not is_lit_cand and (ct_num <= 0 or ct_num > max_allowed_tier):
+                            continue
+                        ov_h = max(
+                            czm.asymmetric_word_overlap(exact_h, c_txt),
+                            czm.asymmetric_word_overlap(exact_exp_h, c_txt),
+                        )
+                        min_req_ov = (
+                            max(0.62, old_ov_h + 0.22)
+                            if is_low_ov_quote
+                            else (
+                                0.50
+                                if (is_explicit_mismatch or bool(contradicted_hint_he))
+                                else max(0.54, old_ov_h - 0.02)
+                            )
+                        )
+                        if ov_h >= min_req_ov:
                             cand_key = (-ov_h, ct_num)
                             if best_cand is None or cand_key < (best_cand[0], best_cand[1]):
                                 best_cand = (-ov_h, ct_num, crow)
@@ -4701,16 +4961,23 @@ def enforce_primary_source_honesty(
                         best_row_h = best_cand[2]
 
                 if best_row_h is not None:
-                    prev_wit = {
-                        "sefaria_ref": sref_cur,
-                        "display_he": str(cit.get("display_ref_he") or sref_cur),
-                        "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
-                        "source_text_available": True,
-                    }
-                    ex_wits = list(cit.get("quoted_in_witnesses") or [])
-                    if not any(w.get("sefaria_ref") == sref_cur for w in ex_wits):
-                        ex_wits.append(prev_wit)
-                    cit["quoted_in_witnesses"] = ex_wits
+                    if not (
+                        is_low_ov_quote
+                        or is_rashi_non_chumash
+                        or is_explicit_mismatch
+                        or is_recycled_bmka
+                        or bool(contradicted_hint_he)
+                    ):
+                        prev_wit = {
+                            "sefaria_ref": sref_cur,
+                            "display_he": str(cit.get("display_ref_he") or sref_cur),
+                            "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+                            "source_text_available": True,
+                        }
+                        ex_wits = list(cit.get("quoted_in_witnesses") or [])
+                        if not any(w.get("sefaria_ref") == sref_cur for w in ex_wits):
+                            ex_wits.append(prev_wit)
+                        cit["quoted_in_witnesses"] = ex_wits
                     _apply_sefaria_witness_update(
                         cit,
                         new_ref=str(best_row_h[0]),
@@ -4720,61 +4987,36 @@ def enforce_primary_source_honesty(
                         new_href=str(best_row_h[4] or ""),
                         exact_text=exact_h,
                         audits_by_id=audits_by_id,
-                        lic_resolver=None,
+                        lic_resolver=lic_resolver,
                     )
                     changed = True
-                else:
-                    if any(z in win for z in ('זוה"ק', 'זה"ק', "זוהר")):
-                        base_he_hint, base_cat_hint = "זוהר הקדוש", "zohar_kabbalah"
-                    elif any(t in win for t in ('במ"ת', "תנחומא")):
-                        base_he_hint, base_cat_hint = "מדרש תנחומא", "midrash_aggadah"
-                    elif any(m in win for m in ("מדרש", 'מד"ר', 'מ"ר', "רבה")):
-                        base_he_hint, base_cat_hint = "מדרש רבה", "midrash_aggadah"
-                    elif 'רמב"ם' in win:
-                        base_he_hint, base_cat_hint = 'משנה תורה להרמב"ם', "halacha"
-                    elif 'רמב"ן' in win:
-                        base_he_hint, base_cat_hint = 'רמב"ן על התורה', "rishonim"
-                    elif " on " in sref_cur:
-                        base_en = sref_cur.split(" on ", 1)[1].split(":")[0].strip()
-                        try:
-                            base_he_hint = hrr.resolve_hebrew_ref(base_en, "", allow_book_fallback=True)
-                        except ValueError:
-                            base_he_hint = "מדרש חז״ל"
-                        base_cat_hint = hrr.citation_category_for_ref(base_en, "midrash_aggadah")
-                    else:
-                        base_he_hint, base_cat_hint = "מאמר חז״ל", "midrash_aggadah"
-                    witness_h = {
-                        "sefaria_ref": sref_cur,
-                        "display_he": str(cit.get("display_ref_he") or sref_cur),
-                        "relationship_note_he": "מובא במפרש/ילקוט מאוחר — המקור הראשי חסר במאגר המקומי",
-                        "source_text_available": True,
-                    }
-                    ex_w2 = list(cit.get("quoted_in_witnesses") or [])
-                    if not any(w.get("sefaria_ref") == sref_cur for w in ex_w2):
-                        ex_w2.append(witness_h)
-                    cit["quoted_in_witnesses"] = ex_w2
-                    cit["sefaria_ref"] = f"External:{base_he_hint}"
+                elif (is_recycled_bmka and old_ov_h < 0.15) or (bool(contradicted_hint_he) and old_ov_h < 0.25):
+                    # Provably wrong recycled במק"א locus or explicit Tanach/Midrash-Parsha contradiction whose target leaf is absent from local SQLite
+                    fb_hint_he = contradicted_hint_he or (
+                        "זוהר הקדוש"
+                        if any(z in win_nq_h for z in ('זוה"ק', 'זה"ק', "זוהר"))
+                        else str(cit.get("display_ref_he") or sref_cur)
+                    )
+                    fb_cat = contradicted_cat or (
+                        "zohar_kabbalah" if "זוהר" in fb_hint_he else str(cit.get("category") or "other")
+                    )
+                    cit["sefaria_ref"] = f"External:{fb_hint_he}"
                     cit["sefaria_url"] = ""
-                    cit.pop("source_url", None)
-                    cit["display_ref_he"] = base_he_hint
-                    cit["category"] = base_cat_hint
+                    cit["display_ref_he"] = fb_hint_he
+                    cit["category"] = fb_cat
                     cit["source_text_available"] = False
                     cit["source_provider"] = "unavailable"
                     cit["canonical_excerpt_he"] = ""
-                    cid_h2 = str(cit.get("citation_id") or "")
                     cit["unresolved_source_id"] = (
-                        f"unres-{hashlib.sha1(f'{cid_h2}:{base_he_hint}'.encode()).hexdigest()[:10]}"
+                        f"unres-{hashlib.sha1(f'{cid_s_h}:{fb_hint_he}'.encode()).hexdigest()[:10]}"
                     )
                     cit.pop("quote_spans", None)
-                    for ea_h in cit.get("extra_anchors") or []:
-                        if isinstance(ea_h, dict):
-                            ea_h.pop("quote_spans", None)
+                    for ea in cit.get("extra_anchors") or []:
+                        if isinstance(ea, dict):
+                            ea.pop("quote_spans", None)
                     if isinstance(cit.get("diyuk_check"), dict):
                         cit["diyuk_check"].pop("diyuk_span", None)
                         cit["diyuk_check"].pop("girsa_variant_note_he", None)
-                        cit["diyuk_check"].pop("girsa_variant_kind", None)
-                    if cit.get("citation_mode") == "direct_quote":
-                        cit["citation_mode"] = "paraphrase"
                     if isinstance(cit.get("verification"), dict):
                         cit["verification"]["status"] = "unconfirmed_marked_circle"
                     changed = True
@@ -4792,6 +5034,9 @@ def enforce_primary_source_honesty(
                 if isinstance(bi, dict) and bi.get("candidate_sefaria_ref") != cit.get("sefaria_ref"):
                     bi["candidate_sefaria_ref"] = cit.get("sefaria_ref")
                     changed = True
+        final_sref = str(cit.get("sefaria_ref") or "").strip()
+        if final_sref and not reg.is_external_ref(final_sref):
+            earlier_maamar_srefs.add(final_sref)
     return changed
 
 
@@ -4807,8 +5052,73 @@ def sync_shard_citation_invariants(
     reg = get_works_registry()
     changed = False
 
+    from smlib.hebrew_text import strip_raw_chunk_suffix
+
+    # Drop redundant External: placeholders when an adjacent/wrapping verified citation in the same segment already covers the same category/chain
+    drop_ext_cids: set[str] = set()
+    for c_ext in cits:
+        cid_e = str(c_ext.get("citation_id") or "")
+        sref_e = str(c_ext.get("sefaria_ref") or "").strip()
+        if not cid_e or not sref_e.startswith("External:"):
+            continue
+        if "אבני נזר" in sref_e or "מסורת" in sref_e or "שמעתי" in sref_e:
+            continue
+        si_e = int(c_ext.get("seg_index") or 0)
+        cat_e = str(c_ext.get("category") or "")
+        anc_e = c_ext.get("source_anchor") or {}
+        cs_e, ce_e = int(anc_e.get("char_start") or 0), int(anc_e.get("char_end") or 0)
+        for c_ver in cits:
+            if c_ver is c_ext or int(c_ver.get("seg_index") or 0) != si_e:
+                continue
+            sref_v = str(c_ver.get("sefaria_ref") or "").strip()
+            if not sref_v or sref_v.startswith("External:") or not bool(c_ver.get("source_text_available", True)):
+                continue
+            anc_v = c_ver.get("source_anchor") or {}
+            cs_v, ce_v = int(anc_v.get("char_start") or 0), int(anc_v.get("char_end") or 0)
+            is_chain_wrap = cat_e == str(c_ver.get("category") or "") and (
+                c_ver.get("cited_via") == cid_e
+                or any(isinstance(n, dict) and n.get("citation_id") == cid_e for n in (c_ver.get("cited_via") or []))
+            )
+            is_adj_same_cat = (
+                cat_e
+                and cat_e == str(c_ver.get("category") or "")
+                and max(cs_e, cs_v) <= min(ce_e, ce_v) + 18
+                and any(
+                    w in sref_e
+                    for w in ("מועד קטן", "זוהר", str(c_ver.get("display_ref_he") or "").split(",")[0].strip())
+                    if len(w) >= 4
+                )
+            )
+            if is_chain_wrap or is_adj_same_cat:
+                drop_ext_cids.add(cid_e)
+                break
+    if drop_ext_cids:
+        cits = [c for c in cits if str(c.get("citation_id") or "") not in drop_ext_cids]
+        doc["citations"] = cits
+        live_cids -= drop_ext_cids
+        changed = True
+
     for cit in cits:
         sref_inv = str(cit.get("sefaria_ref") or "").strip()
+        disp_inv = str(cit.get("display_ref_he") or "").strip()
+        if disp_inv:
+            cleaned_disp_inv = strip_raw_chunk_suffix(disp_inv)
+            if cleaned_disp_inv and cleaned_disp_inv != disp_inv:
+                cit["display_ref_he"] = cleaned_disp_inv
+                changed = True
+        if "cited_via" in cit and not isinstance(cit.get("cited_via"), list):
+            cit.pop("cited_via", None)
+            changed = True
+        dc_inv = cit.get("diyuk_check")
+        if isinstance(dc_inv, dict):
+            dp_inv = str(dc_inv.get("diyuk_phrase_he") or dc_inv.get("phrase_he") or "").strip()
+            if (
+                not bool(cit.get("source_text_available", True))
+                or sref_inv.startswith("External:")
+                or (dp_inv and re.match(r"^[א-ת]\s+", dp_inv) and dc_inv.get("in_source") is False)
+            ):
+                cit.pop("diyuk_check", None)
+                changed = True
         if sref_inv and not reg.is_external_ref(sref_inv) and str(cit.get("source_provider") or "sefaria") == "sefaria":
             cur_surl = str(cit.get("sefaria_url") or "")
             if cur_surl and not cur_surl.startswith("https://www.sefaria.org/"):
@@ -6764,7 +7074,7 @@ def process_shard_chains_and_diyuk(
     ch0_post = repair_postpositive_misattached_citations(doc, sqlite_cur, audits_by_id, lic_resolver)
     ch0b = repair_wrong_witness_citations(doc, sqlite_cur, audits_by_id, lic_resolver, learning_path=learning_path)
     ch0b_uni = _unify_witnesses_within_maamar(doc, sqlite_cur, audits_by_id, lic_resolver)
-    ch0_hon = enforce_primary_source_honesty(doc, sqlite_cur, audits_by_id)
+    ch0_hon = enforce_primary_source_honesty(doc, sqlite_cur, audits_by_id, lic_resolver)
     ch0c = backfill_known_distinctive_citations(doc, sqlite_cur, audits_by_id, lic_resolver)
     ch0_vc = harvest_uncovered_cue_obligations(doc, sqlite_cur, audits_by_id, lic_resolver)
     ch0_sham = resolve_anaphoric_sham_citations(doc, sqlite_cur, audits_by_id, lic_resolver)

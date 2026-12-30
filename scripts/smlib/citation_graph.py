@@ -744,6 +744,16 @@ def is_angle_label_grounded_in_maamar(
         return False
     if len(distinctive) >= 3 and len(matched_distinctive) / len(distinctive) < 0.5:
         return False
+    # Guard against cross-maamar leaked proper nouns / Moadim (e.g. 'יעקב' leaked into a Chanukah maamar that never mentions Yaakov)
+    _PROPER_ENTITY_STEMS = frozenset(
+        content_stems(
+            "אברהם יצחק יעקב יוסף משה אהרן דוד שלמה שמואל שאול עשו ישמעאל פרעה יתרו בלעם בלק קרח פנחס "
+            "יהודה ראובן שמעון לוי בנימין אפרים מנשה אסתר מרדכי המן עמלק חנוכה פורים פסח שבועות סוכות"
+        )
+    )
+    for st in raw_lbl_stems:
+        if st in _PROPER_ENTITY_STEMS and st not in m_stems:
+            return False
     if citation_context_he:
         ctx_stems = set(content_stems(strip_diacritics(citation_context_he)))
         if ctx_stems and not any(st in ctx_stems for st in distinctive):

@@ -719,6 +719,21 @@ _LITURGICAL_SECTION_HE: dict[str, str] = {
     "Simchat Torah": "שמחת תורה",
     "Hakafot": "הקפות",
     "Tisha B'Av": "תשעה באב",
+    "Shmini Atzeret": "שמיני עצרת",
+    "Yom Tov": "יום טוב",
+    "Chol HaMoed": "חול המועד",
+    "Shabbat Chol HaMoed": "שבת חול המועד",
+    "Shabbat Chol HaMoed Pesach": "שבת חול המועד פסח",
+    "Shabbat Chol HaMoed Sukkot": "שבת חול המועד סוכות",
+    "Parashat Shekalim": "פרשת שקלים",
+    "Parshat Shekalim": "פרשת שקלים",
+    "Parashat Zachor": "פרשת זכור",
+    "Parshat Zachor": "פרשת זכור",
+    "Parashat Parah": "פרשת פרה",
+    "Parshat Parah": "פרשת פרה",
+    "Parashat HaChodesh": "פרשת החודש",
+    "Parshat HaChodesh": "פרשת החודש",
+    "Four Parshiyot": "ארבע פרשיות",
 }
 
 

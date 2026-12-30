@@ -169,9 +169,15 @@ def sync_opening_anchor(
                     "focus_quote_he": quote_req or trim_word_boundary(c["source_anchor"]["exact_text"], 90),
                 }
 
+    has_early_verified_opening = any(
+        int((c.get("source_anchor") or {}).get("char_start") or 0) <= 200
+        and not re.search(r"\d+:\d+\s*[-–]\s*\d+:\d+", str(c.get("sefaria_ref") or ""))
+        for c in confirmed_opening
+    )
     if (
         sref_req
         and disp_req
+        and not has_early_verified_opening
         and sref_req not in later_only_refs
         and hrr.strip_external_ref_prefix(sref_req)[0] is None
         and ref_matches_display_he(sref_req, disp_req)
@@ -2000,10 +2006,21 @@ def upgrade_and_rebuild_global_indexes(
         conn_score = score_stack.enter_context(open_readonly_or_empty_sqlite(DB_PATH))
         cur_score = conn_score.cursor()
         gconn_score = score_stack.enter_context(cg.open_citation_graph(graph_db_path))
+        eff_lp_upg = _effective_learning_path(DATA_DIR)
+        if eff_lp_upg is not None and len(all_shard_docs_pre) >= 6:
+            AdaptiveLearningStore.locked_update(
+                eff_lp_upg,
+                lambda st_m: sf.mine_corpus_adaptive_angle_and_honorific_patterns(
+                    list(all_shard_docs_pre.values()),
+                    st_m,
+                    run_id="assemble_and_merge_angle_honorific_v1",
+                    learning_path=eff_lp_upg,
+                ),
+            )
         corpus_memory_doc = build_corpus_quote_memory(
             sqlite_cur=cur_score,
             shard_docs=all_shard_docs_pre,
-            learning_path=_effective_learning_path(DATA_DIR),
+            learning_path=eff_lp_upg,
             write=False,
         )
         mem_refs = {

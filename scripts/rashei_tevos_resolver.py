@@ -1348,10 +1348,10 @@ def _resolve_commentator(norm_tok: str) -> str | None:
                 "ובה": f"ובדברי {def_exp}",
                 "כב": f"כמו שכתוב בדברי {def_exp}",
                 "וכב": f"וכמו שכתוב בדברי {def_exp}",
-                "ל": f"לדברי {def_exp}",
-                "לה": f"לדברי {def_exp}",
-                "ול": f"ולדברי {def_exp}",
-                "של": f"שלדברי {def_exp}",
+                "ל": f"ל{def_exp}",
+                "לה": f"ל{def_exp}",
+                "ול": f"ול{def_exp}",
+                "של": f"של{def_exp}",
                 "מ": f"מדברי {def_exp}",
                 "מה": f"מדברי {def_exp}",
             }
@@ -1562,19 +1562,40 @@ def resolve_gershayim_token(
             )
             if learned_shm is not None:
                 return learned_shm, None, "deterministic_context"
+        from smlib.adaptive_patterns import load_compiled_adaptive_regex_from_disk
+
         win_shm = raw[max(0, start - 64) : min(len(raw), end + 64)]
-        has_prayer_ctx = bool(
-            re.search(
-                r"(?:תפל[הת]|מתפלל|ברכ[הות]|עמידה|מודים|אבות|קדושה|קריאת\s+שמע|ק[\"״']ש)",
-                win_shm,
-            )
-        )
-        has_chag_ctx = bool(re.search(r"(?:סוכות|סוכה|הושענא|עצרת|שמחת\s+תורה|תשרי|חג)", win_shm))
+        prayer_rx = load_compiled_adaptive_regex_from_disk("rt_prayer_amidah_cues_he", learning_path=learning_path)
+        chag_rx = load_compiled_adaptive_regex_from_disk("rt_shemini_atzeret_cues_he", learning_path=learning_path)
+        has_prayer_ctx = bool(prayer_rx.search(win_shm) or 'ק"ש' in win_shm.replace("״", '"'))
+        has_chag_ctx = bool(chag_rx.search(win_shm))
         if has_prayer_ctx and not has_chag_ctx:
             return f"{pf_he_shm}שמונה עשרה", None, "deterministic_context"
 
+    yd_hit = strip_proclitic_prefix(norm_tok, ('י"ד',), allow_leading_he_drop=False)
+    if yd_hit is not None:
+        pf_yd = yd_hit[0]
+        right_yd = raw[end : min(len(raw), end + 28)].lstrip()
+        if re.match(
+            r"^(?:שנים|שנה|יום|ימים|חודש|חדשים|שעות|פרקים|מדות|מידות|ספרים|דברים|פנים|ידות)(?!\S|[.,;:?!])", right_yd
+        ) or re.match(r"^(?:שנים|שנה|יום|ימים|חודש|חדשים|שעות|פרקים|מדות|מידות|ספרים|דברים|פנים|ידות)\b", right_yd):
+            pf_he_yd = {
+                "": "",
+                "ב": "ב",
+                "וב": "וב",
+                "ל": "ל",
+                "מ": "מ",
+                "ש": "ש",
+                "שב": "שב",
+                "דב": "דב",
+                "כ": "כ",
+            }.get(pf_yd, CLAUSE_PREFIXES.get(pf_yd, pf_yd))
+            return f"{pf_he_yd}ארבעה עשר", None, "deterministic_context"
+
     amr_hit = strip_proclitic_prefix(norm_tok, ('אמ"ר',), allow_leading_he_drop=False)
     if amr_hit is not None:
+        from smlib.adaptive_patterns import load_effective_pattern_set_from_disk
+
         pf_amr = amr_hit[0]
         pf_he_amr = CLAUSE_PREFIXES.get(pf_amr, pf_amr)
         lrn_amr = _get_rt_learning_store(learning_path)
@@ -1590,11 +1611,11 @@ def resolve_gershayim_token(
             if learned_amr is not None:
                 return learned_amr, None, "deterministic_context"
         right_amr = raw[end : min(len(raw), end + 32)].lstrip()
-        if re.match(
-            r"^(?:יוחנן|שמעון|עקיבא|מאיר|יהודה(?!\s+אמר\s+רב)|יוסי|אליעזר|אלעזר|יהושע|טרפון|ישמעאל|"
-            r"נחמיה|חנינא|לוי|אבהו|אמי|אסי|חייא|יצחק|ברכיה|תנחומא|פנחס|אבא\s+בר\s+כהנא|חמא|אבין|יודן|הושעיא|זירא)\b",
-            right_amr,
-        ):
+        sages_set = load_effective_pattern_set_from_disk("rt_chazal_sage_followers_he", learning_path=learning_path)
+        first_r_tok = right_amr.split()[0].strip(".,;:?!()[]\"'") if right_amr.split() else ""
+        if (
+            first_r_tok in sages_set and not (first_r_tok == "יהודה" and right_amr.startswith("יהודה אמר רב"))
+        ) or right_amr.startswith("אבא בר כהנא"):
             return f"{pf_he_amr}אמר רבי", None, "deterministic_context"
 
     if norm_tok in ('וכ"כ', 'כ"כ'):

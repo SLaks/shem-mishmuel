@@ -262,7 +262,7 @@ _AUTHOR_ACTION_RE = _DynamicAuthorActionRegex()
 _NAMED_SEC_ALT = "|".join(re.escape(al_he) for al_he, _sid in _SECTION_ALIAS_PAIRS)
 _NAMED_SECTION_CUE_RE = re.compile(
     rf"(?:ו?(?:ב|ל|מ|כ)?(?:פ['׳]\s*|פרשת\s+|שבת\s+|חג\s+|יום\s+|ליל\s+|סדר\s+|מאמר\s+)|"
-    rf"(?:כבר\s+(?:אמרנו|בארנו|ביארנו|כתבנו|דברנו|דיברנו|פרשנו|פירשנו|הזכרנו)|כמ[\"״]ש|לעיל)\s+ב?)({_NAMED_SEC_ALT})(?=\s|[.,;:?!)\-\n]|$)"
+    rf"(?:כבר\s+(?:אמרנו|בארנו|ביארנו|כתבנו|דברנו|דיברנו|פרשנו|פירשנו|הזכרנו)|כמ[\"״]ש|לעיל)\s+ב)({_NAMED_SEC_ALT})(?=\s|[.,;:?!)\-\n]|$)"
 )
 
 BEIT_ABBA_CUE_RE = re.compile(
@@ -2195,6 +2195,28 @@ def sanitize_shard_self_refs(doc: JsonObject) -> bool:
             else:
                 changed = True
                 continue
+        ex_now = norm_quotes(str(anc.get("exact_text") or "")).strip()
+        if ex_now in ("ביום הראשון", "וביום הראשון"):
+            pre_ctx = norm_quotes(raw[max(0, int(anc.get("char_start") or 0) - 24) : int(anc.get("char_start") or 0)])
+            if not re.search(r"(?:אמרנו|בארנו|ביארנו|דברנו|דיברנו|הגדנו|פרשנו|פירשנו|כתבנו)\s*$", pre_ctx):
+                changed = True
+                continue
+        if re.match(r"^ו?כמ\"ש\s+(?!ב?פ\'|ב?פרשת|לעיל|כבר|במק\"א|במקום)(?!ב[א-ת]{3,})[א-ת]+$", ex_now):
+            changed = True
+            continue
+        dedup_key = (si, ex_now, t_mid, t_si)
+        if any(
+            (
+                int(k_sr.get("seg_index") or 0),
+                norm_quotes(str((k_sr.get("source_anchor") or {}).get("exact_text") or "")).strip(),
+                str(k_sr.get("target_maamar_id") or ""),
+                int(k_sr["target_seg_index"]) if isinstance(k_sr.get("target_seg_index"), int) else -1,
+            )
+            == dedup_key
+            for k_sr in kept
+        ):
+            changed = True
+            continue
         kept.append(sr)
     if len(kept) != len(srefs):
         doc["self_refs"] = kept

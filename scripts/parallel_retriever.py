@@ -1833,8 +1833,14 @@ def resolve_otzaria_display_ref_he(ext_ref: str, work_he: str, he_ref: str, he_t
         _prov, raw_t = hrr.strip_external_ref_prefix(ext_ref)
         base_work = ht.strip_raw_chunk_suffix(raw_t or "").strip(" ,;-–—")
     clean_hr = ht.strip_raw_chunk_suffix(he_ref or "").strip(" ,;-–—")
+    _prov_e, ext_title = hrr.strip_external_ref_prefix(ext_ref or "")
+    ext_title_clean = ht.strip_raw_chunk_suffix((ext_title or "").split("#")[0]).strip(" ,;-–—")
+    if ext_title_clean and len(ext_title_clean) > len(base_work) and ext_title_clean.startswith(base_work):
+        base_work = ext_title_clean
     if clean_hr and clean_hr != base_work and len(clean_hr) >= len(base_work) + 2:
-        return ht.trim_word_boundary(clean_hr, 80)
+        hr_tail = clean_hr.split(",", 1)[1].strip() if "," in clean_hr else ""
+        if not (hr_tail and len(hr_tail) <= 3 and "סי" not in hr_tail):
+            return ht.trim_word_boundary(clean_hr, 80)
 
     raw_txt = he_text or ""
     heading = ""

@@ -335,7 +335,7 @@ class TestLaminarAnaphoraAndBackfill(unittest.TestCase):
             with open_sqlite(db_p, readonly=False) as sconn:
                 cur = sconn.cursor()
                 # Primary honesty catches Arizal vs Chabad Likkutei Torah, adds quoted_in_witnesses[], and syncs audit verdict
-                ch_h = ccb.enforce_primary_source_honesty(doc, cur, audits_map)
+                ch_h = ccb.enforce_primary_source_honesty(doc, cur, audits_map, slr.SourceLicenseResolver.empty())
                 self.assertTrue(ch_h)
                 self.assertEqual(audits_map["aud-cit-ari"]["verdict"], "marked_unconfirmed")
                 c_ari: dict[str, Any] = doc["citations"][0]
@@ -932,7 +932,9 @@ class TestLaminarAnaphoraAndBackfill(unittest.TestCase):
                             },
                         ],
                     }
-                    ccb.enforce_primary_source_honesty(hon_pair, rconn2.cursor(), inv_audits)
+                    ccb.enforce_primary_source_honesty(
+                        hon_pair, rconn2.cursor(), inv_audits, slr.SourceLicenseResolver.empty()
+                    )
                     self.assertNotEqual(
                         hon_pair["citations"][0]["unresolved_source_id"],
                         hon_pair["citations"][1]["unresolved_source_id"],

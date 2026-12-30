@@ -20,6 +20,7 @@ direction inside `smlib`.
 
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 import sqlite3
 import sys
@@ -375,3 +376,87 @@ def finalize_shard(
             or ch_pp
         ),
     }
+
+
+def mine_corpus_adaptive_angle_and_honorific_patterns(
+    shard_docs: Sequence[Mapping[str, Any]],
+    store: Any,
+    *,
+    run_id: str,
+    learning_path: Path | None = None,
+) -> tuple[int, int]:
+    """Mine corpus-ubiquitous angle stems (>=48% maamar DF across >=3 sections) & recurring multi-word honorific RTs."""
+    from smlib.adaptive_patterns import load_compiled_adaptive_regex_from_disk, record_pattern_feedback
+    from smlib.citation_graph import content_stems
+    from smlib.hebrew_norm import norm_quotes, strip_proclitics
+    from smlib.hebrew_text import strip_diacritics
+
+    n_docs = len(shard_docs)
+    if n_docs < 6:
+        return 0, 0
+    hon_rx = load_compiled_adaptive_regex_from_disk("honorific_expansion_markers_he", learning_path=learning_path)
+    stem_mids: dict[str, list[str]] = {}
+    stem_secs: dict[str, set[str]] = {}
+    rt_mids: dict[str, list[str]] = {}
+    for doc in shard_docs:
+        mid = str(doc.get("maamar_id") or "")
+        sec = str(doc.get("section_id") or "")
+        if not mid:
+            continue
+        doc_stems: set[str] = set()
+        doc_rts: set[str] = set()
+        for seg in doc.get("segments") or []:
+            if not isinstance(seg, Mapping):
+                continue
+            doc_stems.update(
+                st for st in content_stems(strip_diacritics(str(seg.get("source_raw") or ""))) if len(st) >= 3
+            )
+            for rt in seg.get("rashei_tevos") or ():
+                if not isinstance(rt, Mapping):
+                    continue
+                abbr = norm_quotes(str(rt.get("abbr") or "")).strip()
+                exp_h = str(rt.get("expanded_he") or "").strip()
+                if '"' in abbr and len(exp_h.split()) >= 2 and hon_rx.search(exp_h):
+                    base_rt = strip_proclitics(abbr, max_strip=1, min_stem_len=3)
+                    doc_rts.add(base_rt if '"' in base_rt else abbr)
+        for st in doc_stems:
+            stem_mids.setdefault(st, []).append(mid)
+            if sec:
+                stem_secs.setdefault(st, set()).add(sec)
+        for rt_k in doc_rts:
+            rt_mids.setdefault(rt_k, []).append(mid)
+
+    n_ubiq = 0
+    df_floor = max(4, int(n_docs * 0.48))
+    for st, mids_list in sorted(stem_mids.items()):
+        uniq_mids = list(dict.fromkeys(mids_list))
+        if len(uniq_mids) >= df_floor and len(stem_secs.get(st, set())) >= 3:
+            for m_src in uniq_mids[:4]:
+                record_pattern_feedback(
+                    store,
+                    pattern_id="ubiquitous_angle_stems_he",
+                    tokens=(st,),
+                    action="add",
+                    source_id=m_src,
+                    run_id=run_id,
+                    example=f"maamar_df={len(uniq_mids)}/{n_docs}",
+                )
+            n_ubiq += 1
+
+    n_hon = 0
+    rt_floor = max(4, int(n_docs * 0.15))
+    for rt_k, mids_list in sorted(rt_mids.items()):
+        uniq_mids = list(dict.fromkeys(mids_list))
+        if len(uniq_mids) >= rt_floor:
+            for m_src in uniq_mids[:4]:
+                record_pattern_feedback(
+                    store,
+                    pattern_id="quote_memory_honorific_abbrs_he",
+                    tokens=(rt_k,),
+                    action="add",
+                    source_id=m_src,
+                    run_id=run_id,
+                    example=f"honorific_rt_df={len(uniq_mids)}/{n_docs}",
+                )
+            n_hon += 1
+    return n_ubiq, n_hon

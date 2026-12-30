@@ -1380,7 +1380,7 @@ def overlay_sefaria_citations(
     cits = [
         c
         for c in doc.get("citations", [])
-        if c["seg_index"] == s_idx and c["verification"]["status"] != "unconfirmed_marked_circle"
+        if c["seg_index"] == s_idx and (c.get("verification") or {}).get("status") != "unconfirmed_marked_circle"
     ]
     if not cits:
         return
@@ -2149,6 +2149,93 @@ def apply_collocation_guardrails(
                     layer_tags[i] = "colloc_learned_malformed"
                     continue
 
+        # Structural 5c: Syntactic agreement for `-יוּת` / `-וּת` abstract singular vs `-יּוֹת` / `-וֹת` plural modifier
+        if layer_tags[i] not in ("sefaria_overlay", "shingle_overlay") and len(w) >= 5 and w.endswith("ות"):
+            _pl_nouns = (
+                "כוחות",
+                "כחות",
+                "בחינות",
+                "מדות",
+                "מידות",
+                "מדרגות",
+                "מעלות",
+                "קליפות",
+                "מחשבות",
+                "מצות",
+                "מצוות",
+                "עולמות",
+                "נפשות",
+                "נשמות",
+                "אורות",
+                "אותיות",
+                "צורות",
+                "השפעות",
+                "פעולות",
+                "השגות",
+                "ידיעות",
+            )
+            _nisba_ut_stems = {
+                "חיצוניות": ("חִיצוֹנִיּוּת", "חִיצוֹנִיּוֹת"),
+                "פנימיות": ("פְּנִימִיּוּת", "פְּנִימִיּוֹת"),
+                "רוחניות": ("רוּחָנִיּוּת", "רוּחָנִיּוֹת"),
+                "גשמיות": ("גַּשְׁמִיּוּת", "גַּשְׁמִיּוֹת"),
+            }
+            _abs_ut_only_stems = {
+                "מציאות": "מְצִיאוּת",
+                "שלימות": "שְׁלֵימוּת",
+                "שלמות": "שְׁלֵמוּת",
+                "גסות": "גַּסּוּת",
+                "עריבות": "עֲרֵיבוּת",
+            }
+            prev_clean_ut = (
+                stripped[i - 1]
+                if i >= 1 and not raw_words[i - 1].rstrip().endswith((",", ".", ";", ":", "?", "!"))
+                else ""
+            )
+            next_clean_ut = (
+                stripped[i + 1]
+                if i + 1 < n and not raw_words[i].rstrip().endswith((",", ".", ";", ":", "?", "!"))
+                else ""
+            )
+            ut_hit = strip_proclitic_prefix(w, _nisba_ut_stems, allow_leading_he_drop=False)
+            if ut_hit is not None:
+                pf_ut, st_ut = ut_hit
+                sg_ut, pl_ut = _nisba_ut_stems[st_ut]
+                is_pl_mod = bool(prev_clean_ut and matches_with_proclitics(prev_clean_ut, _pl_nouns))
+                target_ut = pl_ut if is_pl_mod else sg_ut
+                p_ut = point_proclitic_prefix(pf_ut, target_ut) if pf_ut else target_ut
+                cand_ut = f"{lead}{p_ut}{trail}"
+                if (
+                    cand_ut != choices[i]
+                    and na.strip_nikud(cand_ut) == na.strip_nikud(rtok)
+                    and na.matches_printer_vowels(rtok, cand_ut)
+                ):
+                    choices[i] = cand_ut
+                    layer_tags[i] = "valency_abstract_ut_vs_plural_ot"
+            else:
+                abs_hit = strip_proclitic_prefix(w, _abs_ut_only_stems, allow_leading_he_drop=False)
+                if abs_hit is not None:
+                    pf_ab, st_ab = abs_hit
+                    is_sg_ctx = (
+                        prev_clean_ut in ("אין", "יש", "כל", "תכלית", "בחינת", "מדת", "מידת", "ענין", "בלי", "שום")
+                        or next_clean_ut in ("הוא", "היא", "הרי", "זה", "זו", "רוח", "כלל", "התורה", "המצות")
+                        or pf_ab in ("ה", "וה", "ב", "ל", "מ")
+                    )
+                    if is_sg_ctx:
+                        p_ab = (
+                            point_proclitic_prefix(pf_ab, _abs_ut_only_stems[st_ab])
+                            if pf_ab
+                            else _abs_ut_only_stems[st_ab]
+                        )
+                        cand_ab = f"{lead}{p_ab}{trail}"
+                        if (
+                            cand_ab != choices[i]
+                            and na.strip_nikud(cand_ab) == na.strip_nikud(rtok)
+                            and na.matches_printer_vowels(rtok, cand_ab)
+                        ):
+                            choices[i] = cand_ab
+                            layer_tags[i] = "valency_abstract_ut_singular"
+
         # Structural 6: Universal Hebrew phonological impossibility guard (word-agnostic)
         if layer_tags[i] not in _PROTECTED_OVERLAY_TAGS:
             _cl, ch_core, _ct = strip_outer_punct(choices[i])
@@ -2166,10 +2253,13 @@ def apply_collocation_guardrails(
                     "word_initial_non_bgdkft_dagesh",
                     "dagesh_after_initial_shuruk_vav",
                     "garbled_patach_vav",
+                    "garbled_chataf_vav_shuruk",
                     "abstract_ut_3pl_hallucination",
                     "double_initial_shva",
                     "initial_shva_bgdkft_dagesh",
                     "def_article_patach_before_resh",
+                    "def_article_patach_missing_dagesh",
+                    "reduplicated_root_dagesh_after_shva",
                     "dagesh_after_quiescent_yod",
                 ):
                     cand_rep = repair_impossible_phonological_nikud(ch_core, nxt_c)
@@ -3478,6 +3568,82 @@ def apply_post_merge_overlay_to_doc(
                     prov_prefix=f"{mid}:{rec['seg_index']}",
                 )
         propagate_canonical_vocalization_in_maamar(seg_records, mid=mid, provenance_out=provenance_out)
+        # Project unambiguous >=4-letter non-homograph vocalized tokens from each segment's own cited excerpts (e.g. Zohar 'רָחִים', 'אִתְפְּרַשׁ')
+        _poly_cons = tuple(
+            {str(r["stem"]) for r in load_rabbinic_nikud_rules()}
+            | {
+                "אבל",
+                "אותה",
+                "שנים",
+                "חטא",
+                "מטה",
+                "נחש",
+                "מצרים",
+                "עשו",
+                "אות",
+                "עול",
+                "שאול",
+                "אחיו",
+                "שם",
+                "חיות",
+            }
+        )
+        cits_by_seg_ov: dict[int, list[str]] = defaultdict(list)
+        for c_ov in doc.get("citations") or []:
+            if isinstance(c_ov, dict) and c_ov.get("canonical_excerpt_he"):
+                cits_by_seg_ov[int(c_ov.get("seg_index") or 0)].append(str(c_ov["canonical_excerpt_he"]))
+        for rec_w in seg_records:
+            s_i_w = int(rec_w["seg_index"])
+            seg_wit_map: dict[str, set[str]] = defaultdict(set)
+            for ex_w in cits_by_seg_ov.get(s_i_w, ()):
+                for m_wt in re.finditer(r"\S+", ex_w):
+                    _lw, core_wt, _tw = strip_outer_punct(m_wt.group(0))
+                    if not na.has_vowel(core_wt):
+                        continue
+                    cons_wt = na.strip_nikud(core_wt)
+                    if (
+                        len(cons_wt) >= 4
+                        and not matches_with_proclitics(cons_wt, _poly_cons)
+                        and re.fullmatch(r"[א-ת]+", cons_wt)
+                    ):
+                        seg_wit_map[cons_wt].add(canonicalize_pointed_hebrew_key(core_wt))
+            unambig_wit = {k: next(iter(v)) for k, v in seg_wit_map.items() if len(v) == 1}
+            if unambig_wit:
+                for idx_w, (_, _, rtok_w) in enumerate(rec_w["tok_spans"]):
+                    if rec_w["layer_tags"][idx_w] in ("skip", "sefaria_overlay", "shingle_overlay"):
+                        continue
+                    ld_w, cr_w, tr_w = strip_outer_punct(rtok_w)
+                    cs_w = na.strip_nikud(cr_w)
+                    if cs_w in unambig_wit:
+                        pr_w = na.project_nikud_onto_raw(rtok_w, f"{ld_w}{unambig_wit[cs_w]}{tr_w}")
+                        if pr_w and na.has_vowel(pr_w) and na.matches_printer_vowels(rtok_w, pr_w):
+                            rec_w["choices"][idx_w] = pr_w
+                            rec_w["layer_tags"][idx_w] = "segment_witness_overlay"
+            # Intra-segment >=5-letter non-homograph consistency (e.g. 'בְּחַרְקָאיָ\'', 'דִּנְזִיקִין', 'שִׂטְנוֹ')
+            seg_tok_forms: dict[str, Counter[str]] = defaultdict(Counter)
+            for ch_f in rec_w["choices"]:
+                if not na.has_vowel(ch_f):
+                    continue
+                _lf, cr_f, _tf = strip_outer_punct(ch_f)
+                cs_f = na.strip_nikud(cr_f).rstrip("'׳")
+                if len(cs_f) >= 5 and cs_f not in _poly_cons:
+                    seg_tok_forms[na.strip_nikud(cr_f)][cr_f] += 1
+            for idx_f, (_, _, rtok_f) in enumerate(rec_w["tok_spans"]):
+                if rec_w["layer_tags"][idx_f] in (
+                    "skip",
+                    "sefaria_overlay",
+                    "shingle_overlay",
+                    "segment_witness_overlay",
+                ):
+                    continue
+                ld_f, cr_f, tr_f = strip_outer_punct(rtok_f)
+                cs_full = na.strip_nikud(cr_f)
+                forms_cnt = seg_tok_forms.get(cs_full)
+                if forms_cnt and len(forms_cnt) >= 2:
+                    best_form = forms_cnt.most_common(1)[0][0]
+                    pr_f = na.project_nikud_onto_raw(rtok_f, f"{ld_f}{best_form}{tr_f}")
+                    if pr_f and na.has_vowel(pr_f) and na.matches_printer_vowels(rtok_f, pr_f):
+                        rec_w["choices"][idx_f] = pr_f
 
     oov_ov = {**na.load_overrides(OVERRIDES_PATH), **{k: v for k, v in (ctx_overrides or {}).items() if ":" not in k}}
     single_yod_lex: dict[str, str] = {}

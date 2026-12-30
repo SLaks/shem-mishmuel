@@ -1237,7 +1237,12 @@ def _score_work_authority_match(
         has_liturgical_note = bool(_LITURGICAL_GIRSA_NOTE_RE.search(g_note))
         has_oral_cue = bool(_ORAL_LITURGICAL_RE.search(probe))
         has_wording_conflict = bool(g_note) or (cit.get("citation_mode") == "direct_quote" and lexical_fidelity < 0.85)
-        if has_liturgical_note or (has_oral_cue and has_wording_conflict):
+        is_explicit_non_lit_stratum = (
+            target_cat in ("midrash_aggadah", "midrash_halacha", "bavli", "zohar_kabbalah", "tanach")
+            and not has_liturgical_note
+            and any(m in probe for m in ("מדרש", 'מד"ר', 'זוה"ק', "זוהר", 'בש"ס', "בגמ'", "בפסוק", "הכתוב"))
+        )
+        if not is_explicit_non_lit_stratum and (has_liturgical_note or (has_oral_cue and has_wording_conflict)):
             score = min(score, 0.40)
             flags.append("LITURGY_VARIANT_CONFLICT")
 

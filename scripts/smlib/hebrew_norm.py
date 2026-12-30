@@ -1283,7 +1283,12 @@ def repair_impossible_phonological_nikud(pointed: str, next_cons: str = "") -> s
         )
         if len(heb_indices) >= pref_len + 4 and has_valid_har_proc:
             sub_cons = cons[pref_len:]
-            if sub_cons.startswith("הר") and not sub_cons.startswith(_HIPHIL_HAR_PREFIXES):
+            from .adaptive_patterns import load_effective_pattern_set_from_disk
+
+            eff_hiphil_rep = (
+                tuple(load_effective_pattern_set_from_disk("hiphil_har_prefixes_he")) or _HIPHIL_HAR_PREFIXES
+            )
+            if sub_cons.startswith("הר") and not sub_cons.startswith(eff_hiphil_rep):
                 ihe = heb_indices[pref_len]
                 iresh = heb_indices[pref_len + 1]
                 b_he, m_he = cls[ihe]
@@ -1318,6 +1323,26 @@ def repair_impossible_phonological_nikud(pointed: str, next_cons: str = "") -> s
             cls[inext] = (bn, mn.replace("\u05bc", ""))
             changed = True
     rebuilt = "".join(b + mk for b, mk in cls) if changed else pointed
+    # Repair garbled_chataf_vav_shuruk (`צַעֲורֻן -> צַעֲרוּן`)
+    if re.search(r"[\u05b1\u05b2\u05b3]ו[א-ת][\u05c1\u05c2]*\u05bb", rebuilt):
+        rebuilt = re.sub(
+            r"([\u05b1\u05b2\u05b3])ו([א-ת][\u05c1\u05c2]*)\u05bb",
+            "ו\u05b9\\2\u05bb",
+            rebuilt,
+        )
+    # Repair def_article_patach_missing_dagesh (`הַקֵץ -> הַקֵּץ`, `שֶׁהַשַׂר -> שֶׁהַשַּׂר`)
+    if len(cons) >= 3:
+        rebuilt = re.sub(
+            r"^((?:[^א-ת]*)(?:[ובכלמשד][\u05b0-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7]*)?ה\u05bc?\u05b7)([בגדכפתקצטסזשנמלי])([\u05b4-\u05bb\u05c1\u05c2\u05c7]+)",
+            lambda m: m.group(0) if "\u05bc" in m.group(3) else f"{m.group(1)}{m.group(2)}\u05bc{m.group(3)}",
+            rebuilt,
+        )
+    # Repair reduplicated_root_dagesh_after_shva (`מְמַשְׁמֵּשׁ -> מְמַשְׁמֵשׁ` in either raw or CCC mark order)
+    rebuilt = re.sub(
+        r"(([קצטסזשנמלי])[\u05b4-\u05bb\u05c1\u05c2\u05c7]+[א-ת][\u05c1\u05c2]*\u05b0[\u05c1\u05c2]*)(\2[\u05b0-\u05bb\u05c1\u05c2\u05c7]*)\u05bc",
+        r"\1\3",
+        rebuilt,
+    )
     repaired = strip_spurious_leading_dagesh(rebuilt)
     return repaired if strip_diacritics(repaired) == strip_diacritics(pointed) else pointed
 
@@ -1377,8 +1402,32 @@ def is_phonologically_impossible_nikud(pointed: str, next_cons: str = "") -> str
     )
     if m_har and not re.match(r"^[בגדכפת][\u05c1\u05c2]*\u05bc", m_har.group("after")):
         har_cons = cons_core[1:] if m_har.group("proc") else cons_core
-        if not har_cons.startswith(_HIPHIL_HAR_PREFIXES):
+        from .adaptive_patterns import load_effective_pattern_set_from_disk
+
+        eff_hiphil = tuple(load_effective_pattern_set_from_disk("hiphil_har_prefixes_he")) or _HIPHIL_HAR_PREFIXES
+        if not har_cons.startswith(eff_hiphil):
             return "def_article_patach_before_resh"
+    if len(cons_core) >= 4 and re.search(r"[ֱֲֳ]ו[א-ת][ׁׂ]*ֻ", core):
+        return "garbled_chataf_vav_shuruk"
+    m_hadag = re.match(
+        r"^(?:[ובכלמשד][ְ-ׇֽֿׁׂׅׄ]*)?הּ?ַ(?P<c1>[בגדכפתקצטסזשנמלי])(?P<m1>[ְ-ׇֽֿׁׂׅׄ]*)",
+        core,
+    )
+    if (
+        m_hadag
+        and len(cons_core) >= 3
+        and m_hadag.group("m1")
+        and "\u05bc" not in m_hadag.group("m1")
+        and "\u05b0" not in m_hadag.group("m1")
+        and not any(ch in m_hadag.group("m1") for ch in ("\u05b1", "\u05b2", "\u05b3"))
+    ):
+        return "def_article_patach_missing_dagesh"
+    m_redup = re.search(
+        r"([קצטסזשנמלי])[\u05b4-\u05bb\u05c1\u05c2\u05c7]+[א-ת][\u05c1\u05c2]*\u05b0[\u05c1\u05c2]*\1([\u05b0-\u05bb\u05c1\u05c2\u05c7]*)\u05bc",
+        core,
+    )
+    if m_redup:
+        return "reduplicated_root_dagesh_after_shva"
     return None
 
 

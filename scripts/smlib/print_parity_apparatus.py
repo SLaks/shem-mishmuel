@@ -1826,6 +1826,7 @@ def annotate_segment_band2_biur_notes(
             knal_by_seg.setdefault(int(cast(int, sr.get("seg_index") or 1)), sr)
 
     total_notes = 0
+    seen_maamar_musagim: set[str] = set()
     for seg in cast(Sequence[dict[str, object]], doc.get("segments") or ()):
         if not isinstance(seg, dict) or str(seg.get("discourse_role") or "") == "year_header":
             continue
@@ -1836,8 +1837,6 @@ def annotate_segment_band2_biur_notes(
             continue
 
         notes: list[dict[str, object]] = []
-        if "seen_maamar_musagim" not in locals():
-            seen_maamar_musagim: set[str] = set()
 
         # 1. Sefirotic / Kabbalistic symbol decoding (e.g. כנסת ישראל -> מלכות, רפ״ח ניצוצין)
         for sym_he, expl_he, r_ref, r_disp, m_id in SEFIROTIC_SYMBOL_MAP:
