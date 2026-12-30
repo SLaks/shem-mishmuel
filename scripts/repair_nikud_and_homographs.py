@@ -2241,28 +2241,25 @@ def apply_collocation_guardrails(
 
         # Structural 5c: Syntactic agreement for `-יוּת` / `-וּת` abstract singular vs `-יּוֹת` / `-וֹת` plural modifier
         if layer_tags[i] not in ("sefaria_overlay", "shingle_overlay") and len(w) >= 5 and w.endswith("ות"):
-            _pl_nouns = (
-                "כוחות",
-                "כחות",
-                "בחינות",
-                "מדות",
-                "מידות",
-                "מדרגות",
-                "מעלות",
-                "קליפות",
-                "מחשבות",
-                "מצות",
-                "מצוות",
-                "עולמות",
-                "נפשות",
-                "נשמות",
-                "אורות",
-                "אותיות",
-                "צורות",
-                "השפעות",
-                "פעולות",
-                "השגות",
-                "ידיעות",
+            from smlib.adaptive_patterns import load_effective_pattern_set_from_disk as _load_ap_set_nk
+
+            _pl_nouns = tuple(
+                sorted(
+                    _load_ap_set_nk("feminine_plural_nouns_for_shleimot_he")
+                    | {
+                        "אורות",
+                        "השגות",
+                        "השפעות",
+                        "ידיעות",
+                        "כוחות",
+                        "כחות",
+                        "מעלות",
+                        "עולמות",
+                        "פעולות",
+                        "צורות",
+                        "קליפות",
+                    }
+                )
             )
             _nisba_ut_stems = {
                 "חיצוניות": ("חִיצוֹנִיּוּת", "חִיצוֹנִיּוֹת"),
@@ -2324,18 +2321,20 @@ def apply_collocation_guardrails(
                 abs_hit = strip_proclitic_prefix(w, _abs_ut_only_stems, allow_leading_he_drop=False)
                 if abs_hit is not None:
                     pf_ab, st_ab = abs_hit
-                    _fem_pl_for_shleimot = _pl_nouns + (
-                        "אבנים",
-                        "שנים",
-                        "פעמים",
-                        "בריות",
-                        "פרשיות",
-                        "ברכות",
-                        "סעודות",
-                        "שבתות",
+                    next2_clean_ut = (
+                        stripped[i + 2]
+                        if i + 2 < n
+                        and not raw_words[i].rstrip().endswith((",", ".", ";", ":", "?", "!"))
+                        and not raw_words[i + 1].rstrip().endswith((",", ".", ";", ":", "?", "!"))
+                        else ""
                     )
                     is_pl_adj = st_ab in ("שלימות", "שלמות") and bool(
-                        prev_clean_ut and matches_with_proclitics(prev_clean_ut, _fem_pl_for_shleimot)
+                        (prev_clean_ut and matches_with_proclitics(prev_clean_ut, _pl_nouns))
+                        or (
+                            next_clean_ut in ("הן", "היו", "יהיו")
+                            and next2_clean_ut
+                            and matches_with_proclitics(next2_clean_ut, _pl_nouns)
+                        )
                     )
                     is_sg_ctx = not is_pl_adj
                     if is_sg_ctx:
@@ -2353,12 +2352,56 @@ def apply_collocation_guardrails(
                             choices[i] = cand_ab
                             layer_tags[i] = "valency_abstract_ut_singular"
 
-        # Structural 5d: Construct plural (`פְּנֵי`, `עֵינֵי`, `יְדֵי`, `דִּבְרֵי`, `בְּנֵי`) before Divine Name (never 1cs `-ַי`/`-ָי`)
+        # Structural 5e: Rabbinic ketiv-qere guard — masculine `שהוא` outside direct Pentateuch verse overlays is never `שֶׁהִוא`
+        if layer_tags[i] not in _PROTECTED_OVERLAY_TAGS and "שֶׁהִוא" in choices[i] and w.endswith("שהוא"):
+            cand_shehu = choices[i].replace("שֶׁהִוא", "שֶׁהוּא")
+            if na.strip_nikud(cand_shehu) == na.strip_nikud(rtok) and na.matches_printer_vowels(rtok, cand_shehu):
+                choices[i] = cand_shehu
+                layer_tags[i] = "valency_rabbinic_shehu_lock"
+
+        # Structural 5d: Construct plural (`פְּנֵי`, `עֵינֵי`, `יְדֵי`, `דִּבְרֵי`, `בְּנֵי`) before Divine Name, reflexives, or human/proper nouns (never 1cs `-ַי`/`-ָי`/`-ִי`)
+        _nxt_cstr_tok = (
+            norm_quotes(raw_words[i + 1].strip('.,;:?!()[]" '))
+            if i + 1 < n and not raw_words[i].rstrip().endswith((",", ".", ";", ":", "?", "!"))
+            else ""
+        )
         if (
             layer_tags[i] not in _PROTECTED_OVERLAY_TAGS
-            and i + 1 < n
-            and not raw_words[i].rstrip().endswith((",", ".", ";", ":", "?", "!"))
-            and norm_quotes(raw_words[i + 1].strip('.,;:?!()[]" ')) in ("ה'", 'הקב"ה', 'השי"ת', "אלקים", "אלהים")
+            and _nxt_cstr_tok
+            and (
+                _nxt_cstr_tok
+                in (
+                    "ה'",
+                    'הקב"ה',
+                    'השי"ת',
+                    "אלקים",
+                    "אלהים",
+                    "עצמו",
+                    "עצמם",
+                    "עצמה",
+                    "עצמנו",
+                    "עצמכם",
+                    "עצמיכם",
+                    "ביתו",
+                    "ביתם",
+                    "יוסף",
+                    "יעקב",
+                    "משה",
+                    "אהרן",
+                    "אברהם",
+                    "יצחק",
+                    "דוד",
+                    "שלמה",
+                    "ישראל",
+                    "האדם",
+                    "העולם",
+                    "הכתוב",
+                    "התורה",
+                    "חכמים",
+                    'חז"ל',
+                    'רז"ל',
+                )
+            )
             and w.endswith("י")
         ):
             _div_cstr_map = {

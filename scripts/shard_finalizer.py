@@ -304,6 +304,7 @@ def sync_girsa_variant_and_note(doc: dict[str, Any]) -> tuple[int, int]:
                 can_ex_g,
                 ex_txt_g,
                 category=str(cit.get("category") or ""),
+                sefaria_ref=str(cit.get("sefaria_ref") or ""),
             )
             if new_gn != old_gn:
                 if new_gn:
@@ -336,10 +337,27 @@ def finalize_shard(
         close_spans=close_spans,
     )
     import detect_typos as dt
+    import rashei_tevos_resolver as rtr
     import temporal_selfref_resolver as tsr
+
+    # Ensure `rashei_tevos` is populated before `(דפוס: ...)` -> `typos[]` bridge runs on new shard imports (Sanity #3 M8)
+    mid_sf = str(doc.get("maamar_id") or "")
+    rt_ov_sf: dict[str, str] | None = None
+    for seg_sf in doc.get("segments") or ():
+        if isinstance(seg_sf, dict) and not seg_sf.get("rashei_tevos") and str(seg_sf.get("source_raw") or "").strip():
+            if rt_ov_sf is None:
+                rt_ov_sf = rtr.load_contextual_overrides()
+            seg_sf["rashei_tevos"] = rtr.extract_rashei_tevos(
+                str(seg_sf.get("source_raw") or ""),
+                maamar_id=mid_sf,
+                seg_index=int(seg_sf.get("seg_index") or 0),
+                contextual_overrides=rt_ov_sf,
+                learning_path=learning_path,
+            )
 
     n_pruned_tp = dt.prune_false_positive_typos_in_shard(doc, learning_path=learning_path)
     n_geresh_tp = dt.apply_known_geresh_ocr_typos_to_shard(doc, learning_path=learning_path)
+    n_rt_suppressed = rtr.suppress_rt_overlapping_non_acronym_typos(doc)
     ch_sr_san = tsr.sanitize_shard_self_refs(doc)
     ch_cw = scrub_collective_witness_chunks(doc)
     ch_exp = cep.deduplicate_maamar_expounders(doc, learning_path=learning_path)
@@ -347,7 +365,7 @@ def finalize_shard(
     ch.annotate_shard_citations(doc, learning_path=learning_path)
     has_cits = bool(doc.get("citations"))
     did_score = False
-    ch_typg = reconcile_girsa_notes_with_typos(doc) or bool(n_pruned_tp or n_geresh_tp)
+    ch_typg = reconcile_girsa_notes_with_typos(doc) or bool(n_pruned_tp or n_geresh_tp or n_rt_suppressed)
     g_up, g_cl = sync_girsa_variant_and_note(doc)
     if g_up or g_cl:
         ch_typg = True

@@ -697,8 +697,13 @@ def clean_complete_angle_phrase(
             chosen = trim_word_boundary(chosen, max_chars).rstrip(".,;:–—-· ")
     dangling = _resolve_dangling_angle_tail_stems(learning_path)
     words = [w.strip(".,;:?!–—-·") for w in chosen.split() if w.strip(".,;:?!–—-·")]
+    _divine_tokens = frozenset({"ה'", "ה׳", "ד'", "ד׳", "לה'", "לה׳", "בה'", "בה׳", "מה'", "מה׳", "וה'", "וה׳"})
     while len(words) >= 2:
-        last = words[-1].strip(".,;:?!()[]\"'״׳")
+        raw_last = words[-1].strip(".,;:?!()[]")
+        if raw_last in _divine_tokens:
+            words[-1] = raw_last.replace("'", "׳")
+            break
+        last = raw_last.strip("\"'״׳")
         if not last or (len(last) == 1 and "\u05d0" <= last <= "\u05ea") or matches_with_proclitics(last, dangling):
             words.pop()
             continue
@@ -709,6 +714,24 @@ def clean_complete_angle_phrase(
     if not is_clean_angle_label_he(candidate, learning_path=learning_path):
         return ""
     return candidate
+
+
+_DIVINE_CONSTRUCT_TAILS = frozenset(
+    {"יראת", "ברכת", "עבודת", "אהבת", "דבר", "שם", "תורת", "מצות", "בית", "כבוד", "רצון", "אור", "קדושה"}
+)
+
+
+def heal_truncated_divine_name_angle(label_he: str, context_he: str) -> str:
+    """Restore trailing `' ה׳'` when an earlier pass stripped `'ה׳'` after a construct noun attested with `'ה׳'` in `context_he`."""
+    lbl = (label_he or "").strip()
+    if not lbl or not context_he:
+        return lbl
+    toks = lbl.split()
+    if len(toks) >= 2 and toks[-1] in _DIVINE_CONSTRUCT_TAILS:
+        tail_w = toks[-1]
+        if f"{tail_w} ה'" in context_he or f"{tail_w} ה׳" in context_he or f"{tail_w} ד'" in context_he:
+            return f"{lbl} ה׳"
+    return lbl
 
 
 def is_angle_label_grounded_in_maamar(

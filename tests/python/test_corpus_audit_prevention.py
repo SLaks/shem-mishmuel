@@ -206,7 +206,7 @@ class TestCorpusAuditPrevention(unittest.TestCase):
         rnh.apply_collocation_guardrails(words, opts, choices, tags, rules=list(rules), learned_bigrams=[])
         joined = " ".join(choices)
         for expected in (
-            "בִּשְׁלֵימַת",
+            "בִּשְׁלֵימֻת",
             "עֶבְרָה",
             "פָּרֵי",
             "פָּרוֹת",

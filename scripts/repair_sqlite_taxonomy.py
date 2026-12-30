@@ -96,20 +96,26 @@ def repair_sqlite_taxonomy(
             conn.execute("ALTER TABLE segments ADD COLUMN era_year INTEGER")
         conn.commit()
 
-        rows = conn.execute("SELECT rowid, sefaria_ref, category, chronology_tier, era_year FROM segments").fetchall()
+        rows = conn.execute(
+            "SELECT rowid, sefaria_ref, category, chronology_tier, era_year, book_he, author_he, intellectual_stream, stream_label_he FROM segments"
+        ).fetchall()
         wd = ProgressWatchdog("repair_sqlite_taxonomy", total=len(rows), heartbeat_s=15.0, logger=log)
-        updates: list[tuple[str, int, int | None, int]] = []
+        updates: list[tuple[str, int, int | None, str, str, str, str, int]] = []
         cat_counts: Counter[str] = Counter()
         tier_counts: Counter[int] = Counter()
         mishnah_fixed = 0
         non_classical_demoted = 0
-        tax_cache: dict[tuple[str, str], tuple[str, int, int | None, bool]] = {}
+        tax_cache: dict[tuple[str, str], tuple[str, int, int | None, bool, str, str, str, str]] = {}
 
-        for idx, (rowid, sref, old_cat, old_tier, old_yr) in enumerate(rows, 1):
+        for idx, (rowid, sref, old_cat, old_tier, old_yr, old_bhe, old_ahe, old_strm, old_slbl) in enumerate(rows, 1):
             if idx % 50_000 == 1:
                 wd.start_item(f"row_{idx}")
             sref_s = str(sref or "")
             old_cat_s = str(old_cat or "")
+            old_bhe_s = str(old_bhe or "")
+            old_ahe_s = str(old_ahe or "")
+            old_strm_s = str(old_strm or "")
+            old_slbl_s = str(old_slbl or "")
             ck = _book_cache_key(sref_s, old_cat_s)
             cached = tax_cache.get(ck)
             if cached is None:
@@ -120,18 +126,39 @@ def repair_sqlite_taxonomy(
                     new_tier = chron.TIER_MODERN_OR_SELF
                     if new_yr is None or new_yr <= 1926:
                         new_yr = 1980
-                cached = (new_cat, new_tier, new_yr, is_nc)
+                w_ent = (
+                    reg.lookup_sefaria(sref_s)
+                    if sref_s.startswith(("Chidushei Agadot on ", "Chiddushei Agadot on "))
+                    else None
+                )
+                reg_bhe = w_ent.sefer_he if w_ent is not None else ""
+                reg_ahe = w_ent.author_he if w_ent is not None else ""
+                reg_strm = w_ent.intellectual_stream if w_ent is not None else ""
+                reg_slbl = reg.stream_labels_he.get(reg_strm, reg_strm) if reg_strm else ""
+                cached = (new_cat, new_tier, new_yr, is_nc, reg_bhe, reg_ahe, reg_strm, reg_slbl)
                 tax_cache[ck] = cached
             else:
-                new_cat, new_tier, new_yr, is_nc = cached
+                new_cat, new_tier, new_yr, is_nc, reg_bhe, reg_ahe, reg_strm, reg_slbl = cached
+            new_bhe = reg_bhe or old_bhe_s
+            new_ahe = reg_ahe or old_ahe_s
+            new_strm = reg_strm or old_strm_s
+            new_slbl = reg_slbl or old_slbl_s
             if is_nc:
                 non_classical_demoted += 1
             if old_cat_s == "mishnah_tosefta" and new_cat != "mishnah_tosefta":
                 mishnah_fixed += 1
             cat_counts[new_cat] += 1
             tier_counts[new_tier] += 1
-            if new_cat != old_cat_s or new_tier != old_tier or new_yr != old_yr:
-                updates.append((new_cat, new_tier, new_yr, int(rowid)))
+            if (
+                new_cat != old_cat_s
+                or new_tier != old_tier
+                or new_yr != old_yr
+                or new_bhe != old_bhe_s
+                or new_ahe != old_ahe_s
+                or new_strm != old_strm_s
+                or new_slbl != old_slbl_s
+            ):
+                updates.append((new_cat, new_tier, new_yr, new_bhe, new_ahe, new_strm, new_slbl, int(rowid)))
             if idx % 50_000 == 0 or idx == len(rows):
                 wd.end_item(f"row_{idx}")
 
@@ -141,7 +168,7 @@ def repair_sqlite_taxonomy(
             try:
                 for start in range(0, len(updates), batch_size):
                     conn.executemany(
-                        "UPDATE segments SET category=?, chronology_tier=?, era_year=? WHERE rowid=?",
+                        "UPDATE segments SET category=?, chronology_tier=?, era_year=?, book_he=?, author_he=?, intellectual_stream=?, stream_label_he=? WHERE rowid=?",
                         updates[start : start + batch_size],
                     )
                 blob_splits = _split_known_mega_blobs(conn)

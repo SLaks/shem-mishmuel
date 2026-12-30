@@ -940,7 +940,7 @@ POLYSEMOUS_OPTIONS: dict[str, list[str]] = {
     'שמע"ש': ["שמערב שבת", "שעל שם"],
     'ע"ה': ["עליו השלום", "עם הארץ"],
     'א"ע': ["את עצמו", "אבן עזרא", "אברהם אבינו", "אי אפשר"],
-    'הא"ע': ["האבן עזרא", "האומות העולם"],
+    'הא"ע': ["האבן עזרא", "אומות העולם"],
     'ובא"ע': ["ובאבן עזרא", "ובאת עצמו"],
     'ר"ה': ["ראש השנה", "רשות הרבים", "רב הונא"],
     'בר"ה': ["בראש השנה", "ברשות הרבים"],
@@ -1657,6 +1657,27 @@ def resolve_gershayim_token(
     if norm_tok == 'רשב"א' and re.search(r"בספרי\s+$", raw[max(0, start - 16) : start]):
         return 'רבי שמעון בר יוחאי (דפוס: רשב"א)', None, "deterministic_context"
 
+    if norm_tok in ('במ"ת', 'ובמ"ת'):
+        win_bmt = raw[max(0, start - 48) : min(len(raw), end + 56)]
+        right_bmt = raw[end : min(len(raw), end + 32)].lstrip()
+        if (
+            re.match(r"^(?:דרש|פירש|פי['׳]|כתב|מפרש|בפי['׳])\b", right_bmt)
+            or (
+                re.search(r'(?:במדרש|בב["״]ר|במד["״]ר|במ["״]ר)', win_bmt) and re.search(r"(?:דרש|פי['׳]|פירש)", win_bmt)
+            )
+        ) and not re.search(r"(?:סיני|קבלת\s+התורה|בשבועות)", win_bmt):
+            conj_bmt = "ו" if norm_tok.startswith("ו") else ""
+            return f"{conj_bmt}במתנות כהונה (דפוס: {norm_tok})", None, "deterministic_context"
+
+    bh_hit = strip_proclitic_prefix(norm_tok, ('בע"ח',), allow_leading_he_drop=False)
+    if bh_hit is not None and bh_hit[0] in ("", "ו", "ל", "כ", "מ", "ד", "ש", "ה"):
+        win_bh = raw[max(0, start - 48) : min(len(raw), end + 48)]
+        if re.search(r"(?:נושה|חוב|דוחק|לוה|מלוה|לפרוע|פרעון|שטר|גובה)", win_bh):
+            pf_bh = PROCLITIC_WORD_MAP.get(bh_hit[0], bh_hit[0])
+            if pf_bh.endswith("ה"):
+                pf_bh = pf_bh[:-1]
+            return f"{pf_bh}בעל חוב", None, "deterministic_context"
+
     if norm_tok in ('וכ"כ', 'כ"כ'):
         conj_kk = "ו" if norm_tok.startswith("ו") else ""
         lrn_kk = _get_rt_learning_store(learning_path)
@@ -1708,11 +1729,37 @@ def resolve_gershayim_token(
     if comm_exp:
         return comm_exp, None, "deterministic_commentator"
 
+    _CONSTRUCT_DEFINITE_STEMS = frozenset(
+        {
+            'או"ה',
+            'אומה"ע',
+            'רוה"ק',
+            'בהמ"ק',
+            'ביהמ"ק',
+            'ברהמ"ז',
+            'קה"ק',
+            'קוה"ק',
+            'עה"ח',
+            'בעה"ב',
+            'מה"ש',
+            'מלה"ש',
+            'כנה"ג',
+            'רה"ר',
+            'רה"י',
+            'יוה"כ',
+            'יוהכ"פ',
+            'תקה"ז',
+            'תחה"מ',
+            'א"י',
+        }
+    )
     for stem, (stem_exp, allowed_pfs) in DEFINITE_ENTRIES.items():
         if norm_tok.endswith(stem):
             pf = norm_tok[: len(norm_tok) - len(stem)]
             if pf in allowed_pfs:
                 pf_he = PROCLITIC_WORD_MAP.get(pf, pf)
+                if pf_he.endswith("ה") and stem in _CONSTRUCT_DEFINITE_STEMS:
+                    pf_he = pf_he[:-1]
                 return f"{pf_he}{stem_exp}" if pf_he else stem_exp, None, "deterministic_definite"
 
     for stem, stem_exp in sorted(NOUN_ENTRIES.items(), key=lambda kv: -len(kv[0])):
@@ -1722,6 +1769,9 @@ def resolve_gershayim_token(
                 if pf.endswith("ה") and stem_exp.startswith("ה"):
                     continue
                 pf_he = PROCLITIC_WORD_MAP[pf]
+                # Definite construct phrases (`אומות העולם`, `רוח הקודש`, `בית המקדש`) cannot take `ה-` on the nomen regens (whereas noun+adj `שהיצר הרע` does!)
+                if pf_he.endswith("ה") and stem in _CONSTRUCT_DEFINITE_STEMS:
+                    pf_he = pf_he[:-1]
                 return f"{pf_he}{stem_exp}" if pf_he else stem_exp, None, "deterministic_noun"
 
     for stem, stem_exp in sorted(CLAUSE_BASE.items(), key=lambda kv: -len(kv[0])):
@@ -1947,6 +1997,49 @@ def extract_rashei_tevos(
         )
         last_end = end
     return out
+
+
+def suppress_rt_overlapping_non_acronym_typos(doc: dict[str, object]) -> int:
+    """Remove `rashei_tevos` entries overlapping diplomatic `typos[]` whose `suggested_he` is a plain word (not an acronym)."""
+    removed = 0
+    segs_obj = doc.get("segments")
+    if not isinstance(segs_obj, list):
+        return 0
+    for seg in segs_obj:
+        if not isinstance(seg, dict):
+            continue
+        rts = seg.get("rashei_tevos")
+        typos = seg.get("typos")
+        if not isinstance(rts, list) or not rts or not isinstance(typos, list) or not typos:
+            continue
+        non_acro_spans: list[tuple[int, int]] = []
+        for tp in typos:
+            if not isinstance(tp, dict):
+                continue
+            sugg = str(tp.get("suggested_he") or "").strip()
+            if not sugg or '"' in sugg or "״" in sugg:
+                continue
+            t_cs = int(tp.get("char_start") or 0)
+            t_ce = int(tp.get("char_end") or 0)
+            if t_ce > t_cs:
+                non_acro_spans.append((t_cs, t_ce))
+        if not non_acro_spans:
+            continue
+        kept_rts = [
+            rt
+            for rt in rts
+            if not (
+                isinstance(rt, dict)
+                and any(
+                    max(int(rt.get("char_start") or 0), t_cs) < min(int(rt.get("char_end") or 0), t_ce)
+                    for t_cs, t_ce in non_acro_spans
+                )
+            )
+        ]
+        if len(kept_rts) != len(rts):
+            removed += len(rts) - len(kept_rts)
+            seg["rashei_tevos"] = kept_rts
+    return removed
 
 
 # Prefix-free canonical stems for unambiguous search expansion; proclitics attach dynamically.

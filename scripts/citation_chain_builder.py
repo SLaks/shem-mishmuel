@@ -527,13 +527,19 @@ def sanitize_and_verify_girsa_note(
     anchor_text: str,
     *,
     category: str = "",
+    sefaria_ref: str = "",
 ) -> str:
-    """Clean `'שבספריא'` wording and drop notes asserting canonical text absent from `canonical_excerpt_he`."""
+    """Clean `'שבספריא'` wording, fix non-Zohar `'לשון הזוהר'` mislabels, and drop notes asserting absent canonical text."""
     cleaned = (note or "").strip()
     if not cleaned:
         return ""
     repl_word = "בנוסח המקרא" if category == "tanach" else "בנוסח המקור"
     cleaned = re.sub(r"ש?בספריא", repl_word, cleaned)
+    if "לשון הזוהר" in cleaned and category != "zohar_kabbalah" and "Zohar" not in sefaria_ref:
+        tgt_lang = (
+            "לשון התרגום" if "Targum" in sefaria_ref else ("לשון המקרא" if category == "tanach" else "לשון המקור")
+        )
+        cleaned = cleaned.replace("לשון הזוהר", tgt_lang)
     if canonical_excerpt_he.strip():
         ex_norm = re.sub(r"[\"'״׳.,;:?!()\[\]–—\-־]+", " ", strip_diacritics(canonical_excerpt_he))
         ex_norm = re.sub(r"\s+", " ", ex_norm).strip()
@@ -632,6 +638,8 @@ def _are_chained_outer_inner(
 
     # 1. Strict anchor span containment (e.g., External:אבני נזר wrapping Sanhedrin 52a / Genesis 27:1)
     if o_cs <= i_cs and i_ce <= o_ce and (o_ce - o_cs) > (i_ce - i_cs):
+        if o_tier >= TIER_RISHONIM and i_tier <= 2 and not has_outer_cue:
+            return False
         return True
 
     # 2. Structural "<Commentator> on <BaseRef>" quoting inner <BaseRef> at or after the commentary cue
@@ -671,6 +679,13 @@ def _are_chained_outer_inner(
         ):
             return False
         gap = seg_raw[o_ce:i_cs]
+        # Never subordinate a primary T1-T2 source under an unrelated commentary when the primary source carries its own direct citation cue (`כבספרי`, `דברי הש"ס`)
+        pre_inner_nq = norm_quotes(seg_raw[max(o_ce, i_cs - 32) : min(len(seg_raw), i_cs + 14)])
+        if i_tier <= 2 and re.search(
+            r"""(?:כבספרי|בספרי|דברי\s+הש"ס|וכבש"ס|כבש"ס|בש"ס|בגמ'|בגמרא|במשנה|במדרש|במ"ר|בב"ר)\b""",
+            pre_inner_nq,
+        ):
+            return False
         if o_tier >= TIER_LATE_ACHARONIM and not _CHAIN_QUOTING_VERB_RE.search(gap):
             return False
         if (
@@ -4930,6 +4945,20 @@ def enforce_primary_source_honesty(
                     cit["verification"]["status"] = "unconfirmed_marked_circle"
                 changed = True
 
+        # Repair contradicted External: placeholder labels (`דברי רש"י חולין` mislabeled `External:רמב"ן על בראשית`)
+        sref_ext_chk = str(cit.get("sefaria_ref") or "").strip()
+        if sref_ext_chk.startswith("External:") and seg_raw:
+            win_ext_nq = norm_quotes(win)
+            if 'רמב"ן' in norm_quotes(sref_ext_chk) and 'רמב"ן' not in win_ext_nq and 'רש"י' in win_ext_nq:
+                for tr_he_e in hrr.BAVLI_TRACTATES_HE.values():
+                    if re.search(rf'רש"י\s+ב?{re.escape(tr_he_e)}\b', win_ext_nq):
+                        new_ext_d = f'רש"י על {tr_he_e}'
+                        cit["sefaria_ref"] = f"External:{new_ext_d}"
+                        cit["display_ref_he"] = new_ext_d
+                        cit["category"] = "rishonim"
+                        changed = True
+                        break
+
         # Non-destructive primary-source, Chumash-Rashi & explicit-work FTS rescue (including Otzaria:/Dicta:/Wikisource: chunks!)
         sref_cur = str(cit.get("sefaria_ref") or "").strip()
         if (
@@ -4977,11 +5006,14 @@ def enforce_primary_source_honesty(
                 and (not has_any_cue or bool(flags_h & {"SUPERCOMMENTARY_OVER_BASE", "CHAZAL_CUE_NON_CHAZAL_WITNESS"}))
                 and not is_registered_disciple_witness_for_window(sref_cur, win)
             )
-            is_lekach_tov = "Lekach Tov" in sref_cur and not cur_work_named
+            is_lekach_tov = ("Lekach Tov" in sref_cur and not cur_work_named) or (
+                sref_cur.startswith("Otzar Midrashim") and "אוצר מדרשים" not in win_nq_h
+            )
+            is_multi_ch_span = bool(re.search(r"\d+:\d+-\d+:\d+", sref_cur)) or ("MULTI_CHAPTER_SPAN" in flags_h)
             is_super_shadow = (
                 bool(flags_h & {"SUPERCOMMENTARY_OVER_BASE", "CHAZAL_CUE_NON_CHAZAL_WITNESS", "EXPLICIT_WORK_MISMATCH"})
                 and not cur_work_named
-            )
+            ) or is_multi_ch_span
             is_rashi_non_chumash = sref_cur.startswith("Rashi on ") and not sref_cur.startswith(
                 (
                     "Rashi on Genesis ",
@@ -5008,32 +5040,173 @@ def enforce_primary_source_honesty(
                 and old_ov_h < 0.22
                 and not is_vague_or_coll
             )
-            # Detect explicit Tanach prophet/book or `במדרש <Parsha>` / Rambam / tractate contradicting `sref_cur`
+            # Detect explicit commentator+parsha, Bavli tractate (all 37), Tanach book (all 39), Midrash, or work contradictions
             contradicted_hint_he = ""
             contradicted_cat = ""
             contradicted_en_prefix = ""
             is_non_sef_chunk = reg.is_external_ref(sref_cur) and not sref_cur.startswith("External:")
-            if not cur_work_named and not is_vague_or_coll and (old_ov_h < 0.30 or is_non_sef_chunk):
-                _TANACH_BOOK_CUES: tuple[tuple[str, str, str], ...] = (
-                    ("ביחזקאל", "Ezekiel ", "יחזקאל"),
-                    ("בישעיה", "Isaiah ", "ישעיהו"),
-                    ("בירמיה", "Jeremiah ", "ירמיהו"),
-                    ("בתהלים", "Psalms ", "תהילים"),
-                    ("במשלי", "Proverbs ", "משלי"),
-                    ("באיוב", "Job ", "איוב"),
-                    ("בדניאל", "Daniel ", "דניאל"),
-                    ("בקהלת", "Ecclesiastes ", "קהלת"),
-                    ("בהושע", "Hosea ", "הושע"),
-                    ("בזכריה", "Zechariah ", "זכריה"),
-                    ("במלאכי", "Malachi ", "מלאכי"),
+            pre_cue_nq = norm_quotes(seg_raw[max(0, cs - 48) : min(len(seg_raw), cs + 26)])
+            if not is_vague_or_coll:
+                _VOL_TO_TORAH_EN_HE = {
+                    "bereishis": ("Genesis", "בראשית"),
+                    "shemos": ("Exodus", "שמות"),
+                    "vayikra": ("Leviticus", "ויקרא"),
+                    "bamidbar": ("Numbers", "במדבר"),
+                    "devarim": ("Deuteronomy", "דברים"),
+                }
+                # (A) Dynamic Torah commentator + explicit Parsha (`ובאבן עזרא פ' חקת`, `הרמב"ן ריש ויקרא`, `בבעה"ט פ' ...`)
+                # Runs even when `cur_work_named` is True so wrong-book/wrong-parsha matches of the SAME commentator are caught!
+                _TORAH_COMM_SPECS: tuple[tuple[tuple[str, ...], tuple[str, ...], str, str], ...] = (
+                    (('רמב"ן',), ("Ramban on",), 'רמב"ן על', "rishonim"),
+                    (('רש"י', 'פירש"י'), ("Rashi on",), 'רש"י על', "rishonim"),
+                    (("אבן עזרא", 'ראב"ע', 'הראב"ע'), ("Ibn Ezra on",), "אבן עזרא על", "rishonim"),
+                    (("ספורנו",), ("Sforno on",), "ספורנו על", "rishonim"),
+                    (("אור החיים", 'אוה"ח'), ("Or HaChaim on",), "אור החיים על", "acharonim_chassidus"),
+                    (("כלי יקר",), ("Kli Yakar on",), "כלי יקר על", "acharonim_chassidus"),
+                    (("אלשיך",), ("Alshich on Torah",), "אלשיך על", "acharonim_chassidus"),
+                    (("בעל הטורים", 'בעה"ט'), ("Ba'al HaTurim on", "Baal HaTurim on"), "בעל הטורים על", "rishonim"),
+                    (("רבינו בחיי", "רבנו בחיי"), ("Rabbeinu Bahya,",), "רבינו בחיי על", "rishonim"),
+                    (("חזקוני",), ("Chizkuni,",), "חזקוני על", "rishonim"),
+                    (("אברבנאל",), ("Abarbanel on Torah,",), "אברבנאל על", "rishonim"),
+                    (("תולדות יצחק",), ("Toledot Yitzchak on Torah,",), "תולדות יצחק על", "acharonim_chassidus"),
+                    (("צרור המור",), ("Tzror HaMor on Torah,",), "צרור המור על", "rishonim"),
+                    (("הדר זקנים",), ("Hadar Zekenim on Torah,",), "הדר זקנים על", "rishonim"),
+                    (("דעת זקנים",), ("Daat Zekenim on",), "דעת זקנים על", "rishonim"),
                 )
+                for _cues_c, _en_pfs_c, _he_pf_c, _cat_c in _TORAH_COMM_SPECS:
+                    _matched_c = next((c_q for c_q in _cues_c if c_q in pre_cue_nq), "")
+                    if not _matched_c:
+                        continue
+                    for _p_sid, _p_vid, _p_st, _p_ord, _p_th, _p_als in NODE_CATALOG.values():
+                        if _p_st != "parsha" or _p_vid not in _VOL_TO_TORAH_EN_HE:
+                            continue
+                        _p_names = tuple(dict.fromkeys([_p_th, *(a for a in (_p_als or ()) if len(a) >= 2)]))
+                        if any(
+                            re.search(
+                                rf"""{re.escape(_matched_c)}\s+(?:ז"ל\s+)?(?:ריש|סוף|ב?פ['׳]|ב?פרשת)\s+{re.escape(_pn)}\b""",
+                                pre_cue_nq,
+                            )
+                            for _pn in _p_names
+                        ):
+                            _bk_en, _bk_he = _VOL_TO_TORAH_EN_HE[_p_vid]
+                            if not any(
+                                sref_cur.startswith(f"{_ep} {_bk_en}") or _bk_en in sref_cur for _ep in _en_pfs_c
+                            ):
+                                contradicted_hint_he = f"{_he_pf_c} {_bk_he} ({_p_th})"
+                                contradicted_cat = _cat_c
+                                contradicted_en_prefix = f"{_en_pfs_c[0]} {_bk_en} "
+                            break
+                    if contradicted_hint_he:
+                        break
+
+                # (B) Dynamic ALL 37 Bavli tractates (`hrr.BAVLI_TRACTATES_HE` + rabbinic tractate acronyms)
+                if not contradicted_hint_he:
+                    _bavli_cue_rows: list[tuple[str, str, str]] = [
+                        (tr_he, tr_en, tr_he) for tr_en, tr_he in hrr.BAVLI_TRACTATES_HE.items()
+                    ] + [
+                        ('בר"ה', "Rosh Hashanah", "ראש השנה"),
+                        ('ר"ה', "Rosh Hashanah", "ראש השנה"),
+                        ('ב"ק', "Bava Kamma", "בבא קמא"),
+                        ('ב"מ', "Bava Metzia", "בבא מציעא"),
+                        ('ב"ב', "Bava Batra", "בבא בתרא"),
+                        ('ע"ז', "Avodah Zarah", "עבודה זרה"),
+                        ('מו"ק', "Moed Katan", "מועד קטן"),
+                    ]
+                    for _tr_cue, _tr_en, _tr_he in _bavli_cue_rows:
+                        if (
+                            re.search(rf'(?:רש"י|פירש"י)\s+ב?{re.escape(_tr_cue)}\b', pre_cue_nq)
+                            and not sref_cur.startswith(f"Rashi on {_tr_en}")
+                            and _tr_he not in sref_cur
+                        ):
+                            contradicted_hint_he = f'רש"י על {_tr_he}'
+                            contradicted_cat = "rishonim"
+                            contradicted_en_prefix = f"Rashi on {_tr_en}"
+                            break
+                        if (
+                            re.search(
+                                rf"""(?:בש"ס|כבש"ס|וכבש"ס|דברי\s+הש"ס|בגמ['׳]|בגמרא)\s+{re.escape(_tr_cue)}\b""",
+                                pre_cue_nq,
+                            )
+                            and _tr_en not in sref_cur
+                            and _tr_he not in sref_cur
+                        ):
+                            contradicted_hint_he = f"תלמוד בבלי, {_tr_he}"
+                            contradicted_cat = "bavli"
+                            contradicted_en_prefix = f"{_tr_en} "
+                            break
+
+                # (C) Dynamic Tanach book + `וברש"י` (`שופטים י"ז י"ג ... וברש"י` contradicting `Rashi on Bava Metzia`)
+                if not contradicted_hint_he and sref_cur.startswith("Rashi on ") and 'רש"י' in pre_cue_nq:
+                    _wide_pre_rashi = norm_quotes(seg_raw[max(0, cs - 85) : cs + 10])
+                    for _tb_en, (_tb_he, _tb_ord) in hrr.TANACH_BOOKS_HE.items():
+                        if _tb_en[0].isdigit():
+                            continue
+                        _tb_base = _tb_he.split()[0]
+                        if (
+                            len(_tb_base) >= 3
+                            and re.search(
+                                rf"""(?:^|[\s(])ב?{re.escape(_tb_base)}\s+[א-ת]{1, 2}["״'׳][א-ת]?\b.*רש"י""",
+                                _wide_pre_rashi,
+                            )
+                            and not sref_cur.startswith(f"Rashi on {_tb_en}")
+                        ):
+                            contradicted_hint_he = f'רש"י על {_tb_he}'
+                            contradicted_cat = "rishonim"
+                            contradicted_en_prefix = f"Rashi on {_tb_en} "
+                            break
+
+                # (D) Explicit Midrash Rabbah book (`ובמ"ר ויקרא (פרשה ל' סי' ב')` contradicting `Devarim Rabbah`)
+                if not contradicted_hint_he:
+                    _CHUMASH_TO_RABBAH = (
+                        ("בראשית", "Bereshit Rabbah", "בראשית רבה"),
+                        ("שמות", "Shemot Rabbah", "שמות רבה"),
+                        ("ויקרא", "Vayikra Rabbah", "ויקרא רבה"),
+                        ("במדבר", "Bamidbar Rabbah", "במדבר רבה"),
+                        ("דברים", "Devarim Rabbah", "דברים רבה"),
+                    )
+                    for _ch_he, _rab_en, _rab_he in _CHUMASH_TO_RABBAH:
+                        if (
+                            re.search(rf'(?:במ"ר|במד"ר|במדרש\s+רבה)\s+{_ch_he}\b', pre_cue_nq)
+                            and _rab_en not in sref_cur
+                        ):
+                            contradicted_hint_he = _rab_he
+                            contradicted_cat = "midrash_aggadah"
+                            contradicted_en_prefix = f"{_rab_en} "
+                            break
+
+            if not cur_work_named and not is_vague_or_coll and not contradicted_hint_he:
+                # Explicit Maharal Gevurot Hashem (`במהר"ל בגבורות` contradicting `Ramban on Exodus`)
+                if re.search(
+                    r"""(?:מהר"ל\s+בגבורות|בגבורות\s+פ["״'׳]|בגבורות\s+ה['׳])""", pre_cue_nq
+                ) and not sref_cur.startswith("Gevurot Hashem"):
+                    contradicted_hint_he = 'גבורות ה׳ למהר"ל'
+                    contradicted_cat = "maharal"
+                    contradicted_en_prefix = "Gevurot Hashem"
+                # Explicit Matnot Kehunah (`ובמ"ת דרש` / `במת"כ` contradicting `Perush Maharzu`)
+                elif (
+                    re.search(r'(?:^|[\s,])ו?(?:המת"כ|במת"כ)(?:[\s,.:;]|$)', pre_cue_nq)
+                    or re.search(r"""(?:^|[\s,])ו?במ"ת\s+(?:דרש|פי['׳]|פירש)\b""", pre_cue_nq)
+                ) and "Matnot Kehunah" not in sref_cur:
+                    contradicted_hint_he = "מתנות כהונה על מדרש רבה"
+                    contradicted_cat = "acharonim_chassidus"
+                    contradicted_en_prefix = "Matnot Kehunah"
+
+            if (
+                not cur_work_named
+                and not is_vague_or_coll
+                and not contradicted_hint_he
+                and (old_ov_h < 0.30 or is_non_sef_chunk)
+            ):
                 has_comm_cue = any(cc in win_nq_h for cc in ('רש"י', 'רמב"ן', "תוס'", "תוספות", 'רד"ק', "מצודת"))
                 if not has_comm_cue and old_ov_h < 0.30:
-                    for cue_he, en_pref, disp_b in _TANACH_BOOK_CUES:
-                        if cue_he in win_nq_h and not sref_cur.startswith(en_pref):
-                            contradicted_hint_he = disp_b
+                    for _tb_en, (_tb_he, _tb_ord) in hrr.TANACH_BOOKS_HE.items():
+                        if _tb_en[0].isdigit() or _tb_ord <= 5:
+                            continue
+                        _tb_cue = f"ב{_tb_he.split()[0]}"
+                        if len(_tb_cue) >= 4 and _tb_cue in win_nq_h and not sref_cur.startswith(f"{_tb_en} "):
+                            contradicted_hint_he = _tb_he
                             contradicted_cat = "tanach"
-                            contradicted_en_prefix = en_pref
+                            contradicted_en_prefix = f"{_tb_en} "
                             break
                 if not contradicted_hint_he and "במדרש " in win_nq_h:
                     _VOL_TO_RABBAH = {
@@ -5059,69 +5232,11 @@ def enforce_primary_source_honesty(
                                 contradicted_cat = "midrash_aggadah"
                                 contradicted_en_prefix = rab_en
                             break
-                # Explicit <Commentator> [ריש/סוף/פ'] <Parsha/Book> contradicting sref_cur's Chumash book (`כמ"ש הרמב"ן ריש ויקרא` -> `Ramban on Exodus`)
-                if not contradicted_hint_he:
-                    _VOL_TO_TORAH_EN_HE = {
-                        "bereishis": ("Genesis", "בראשית"),
-                        "shemos": ("Exodus", "שמות"),
-                        "vayikra": ("Leviticus", "ויקרא"),
-                        "bamidbar": ("Numbers", "במדבר"),
-                        "devarim": ("Deuteronomy", "דברים"),
-                    }
-                    for _cm_cue, _cm_en, _cm_he in (
-                        ('רמב"ן', "Ramban on", 'רמב"ן על'),
-                        ('רש"י', "Rashi on", 'רש"י על'),
-                        ("ספורנו", "Sforno on", "ספורנו על"),
-                    ):
-                        if _cm_cue not in win_nq_h:
-                            continue
-                        for _p_sid, _p_vid, _p_st, _p_ord, _p_th, _p_als in NODE_CATALOG.values():
-                            if (
-                                _p_st == "parsha"
-                                and _p_vid in _VOL_TO_TORAH_EN_HE
-                                and re.search(
-                                    rf'{re.escape(_cm_cue)}\s+(?:ז"ל\s+)?(?:ריש|סוף|ב?פ\'|ב?פרשת)\s+{re.escape(_p_th)}\b',
-                                    win_nq_h,
-                                )
-                            ):
-                                _bk_en, _bk_he = _VOL_TO_TORAH_EN_HE[_p_vid]
-                                if not sref_cur.startswith(f"{_cm_en} {_bk_en} "):
-                                    contradicted_hint_he = f"{_cm_he} {_bk_he} ({_p_th})"
-                                    contradicted_cat = "rishonim"
-                                    contradicted_en_prefix = f"{_cm_en} {_bk_en} "
-                                break
-                # Explicit Bavli tractate cue contradicting Otzaria/Otzar-Midrashim wrong-tractate match (`וברש"י סוטה`, `ופירש"י בר"ה`, `כבש"ס יבמות`)
-                if not contradicted_hint_he and (
-                    (reg.is_external_ref(sref_cur) or sref_cur.startswith("Otzar Midrashim")) or old_ov_h < 0.25
-                ):
-                    for _tr_cue, _tr_en, _tr_he in (
-                        ("סוטה", "Sotah", "סוטה"),
-                        ('בר"ה', "Rosh Hashanah", "ראש השנה"),
-                        ("ראש השנה", "Rosh Hashanah", "ראש השנה"),
-                        ("יבמות", "Yevamot", "יבמות"),
-                        ("קידושין", "Kiddushin", "קידושין"),
-                    ):
-                        if (
-                            re.search(rf'(?:רש"י|פירש"י)\s+ב?{re.escape(_tr_cue)}\b', win_nq_h)
-                            and _tr_en not in sref_cur
-                            and _tr_he not in sref_cur
-                        ):
-                            contradicted_hint_he = f'רש"י על {_tr_he}'
-                            contradicted_cat = "rishonim"
-                            contradicted_en_prefix = f"Rashi on {_tr_en}"
-                            break
-                        if (
-                            re.search(rf"(?:בש\"ס|כבש\"ס|בגמ'|בגמרא)\s+{re.escape(_tr_cue)}\b", win_nq_h)
-                            and _tr_en not in sref_cur
-                            and _tr_he not in sref_cur
-                        ):
-                            contradicted_hint_he = _tr_he
-                            contradicted_cat = "bavli"
-                            contradicted_en_prefix = f"{_tr_en} "
-                            break
-                # Explicit Rambam / Bach / Matnot Kehunah / Yefe Toar / Yalkut / Famous Dicta contradictions
+                # Explicit Rambam / Bach / Yefe Toar / Yalkut / Adaptive Famous Dicta contradictions
                 exact_nq_h = norm_quotes(exact_h)
                 if not contradicted_hint_he:
+                    from smlib.adaptive_patterns import load_effective_pattern_set_from_disk as _load_ap_set_ccb
+
                     if (
                         (
                             re.search(r"מה['׳]\s+[א-ת]+\s+הל['׳]", exact_nq_h)
@@ -5151,13 +5266,6 @@ def enforce_primary_source_honesty(
                         contradicted_cat = "acharonim_chassidus"
                         contradicted_en_prefix = "Bayit Chadash"
                     elif (
-                        re.search(r'(?:^|[\s,])ו?(?:המת"כ|במת"כ)(?:[\s,.:;]|$)', win_nq_h)
-                        and "Matnot Kehunah" not in sref_cur
-                    ):
-                        contradicted_hint_he = "מתנות כהונה על מדרש רבה"
-                        contradicted_cat = "acharonim_chassidus"
-                        contradicted_en_prefix = "Matnot Kehunah"
-                    elif (
                         ('היפ"ת' in win_nq_h or 'ביפ"ת' in win_nq_h)
                         and "Yefe" not in sref_cur
                         and "Toar" not in sref_cur
@@ -5183,44 +5291,36 @@ def enforce_primary_source_honesty(
                             contradicted_hint_he = "אסתר רבה ג׳:י״ג"
                             contradicted_cat = "midrash_aggadah"
                             contradicted_en_prefix = "Esther Rabbah"
-                    elif 'לשמא דקב"ה' in win_nq_h and "Zohar" not in sref_cur:
-                        contradicted_hint_he = "זוהר הקדוש, תולדות"
-                        contradicted_cat = "zohar_kabbalah"
-                        contradicted_en_prefix = "Zohar, Toldot"
-                    elif "הביט בתורה" in exact_nq_h and not sref_cur.startswith("Bereshit Rabbah 1:"):
-                        contradicted_hint_he = "בראשית רבה א׳:א׳"
-                        contradicted_cat = "midrash_aggadah"
-                        contradicted_en_prefix = "Bereshit Rabbah 1:"
-                    elif (
-                        "חייב אדם לומר" in exact_nq_h
-                        and "מתי יגיעו" in norm_quotes(seg_raw[cs : min(len(seg_raw), ce + 36)])
-                        and "Eliyahu" not in sref_cur
-                    ):
-                        m_mati = re.search(
-                            r"מתי\s+יגיעו\s+מעשי\s+למעשה\s+אבותי", seg_raw[cs : min(len(seg_raw), ce + 48)]
-                        )
-                        if m_mati is not None:
-                            ce = cs + m_mati.end()
-                            sa["char_end"] = ce
-                            sa["exact_text"] = seg_raw[cs:ce]
-                            exact_h = sa["exact_text"]
-                            old_ov_h = 0.05
-                        contradicted_hint_he = "תנא דבי אליהו רבה פרק כ״ה"
-                        contradicted_cat = "midrash_aggadah"
-                        contradicted_en_prefix = "Tanna DeBei Eliyahu Rabbah 25"
-                    elif "יומא דנשמתא" in exact_nq_h and "יומא דנשמתא" not in czm.norm_cons(
-                        _fetch_full_source_text(cit, sqlite_cur)
-                    ):
-                        old_ov_h = 0.05
-                        contradicted_hint_he = "זוהר הקדוש (פרשת ויקהל)"
-                        contradicted_cat = "zohar_kabbalah"
-                        contradicted_en_prefix = "Zohar, Vayakhel"
                     elif sref_cur == "Bereshit Rabbah 75:8" and "שלמה" in exact_nq_h and "יוסף" in exact_nq_h:
                         old_ov_h = 0.05
                         contradicted_hint_he = "מדרש תנחומא, ויגש"
                         contradicted_cat = "midrash_aggadah"
                         contradicted_en_prefix = "Midrash Tanchuma, Vayigash"
-                    elif (
+                    else:
+                        ext_tail_nq = norm_quotes(seg_raw[cs : min(len(seg_raw), ce + 48)])
+                        for _fd_rule in sorted(_load_ap_set_ccb("famous_dicta_witness_redirects_he")):
+                            _fd_parts = _fd_rule.split("||")
+                            if len(_fd_parts) != 4:
+                                continue
+                            _fd_sub, _fd_cat, _fd_en, _fd_he = _fd_parts
+                            if (_fd_sub in win_nq_h or _fd_sub in ext_tail_nq) and not sref_cur.startswith(_fd_en):
+                                if _fd_sub == "מתי יגיעו מעשי למעשה אבותי":
+                                    m_mati = re.search(r"מתי\s+יגיעו\s+מעשי\s+למעשה\s+אבותי", ext_tail_nq)
+                                    if m_mati is not None:
+                                        ce = cs + m_mati.end()
+                                        sa["char_end"] = ce
+                                        sa["exact_text"] = seg_raw[cs:ce]
+                                        exact_h = sa["exact_text"]
+                                        old_ov_h = 0.05
+                                elif _fd_sub == "יומא דנשמתא":
+                                    if "יומא דנשמתא" in czm.norm_cons(_fetch_full_source_text(cit, sqlite_cur)):
+                                        continue
+                                    old_ov_h = 0.05
+                                contradicted_hint_he = _fd_he
+                                contradicted_cat = _fd_cat
+                                contradicted_en_prefix = _fd_en
+                                break
+                    if not contradicted_hint_he and (
                         sref_cur.startswith("Ramban on ")
                         and old_ov_h < 0.20
                         and any(
@@ -5346,13 +5446,45 @@ def enforce_primary_source_honesty(
                                 "FROM segments s WHERE s.sefaria_ref=?",
                                 (oc_sr,),
                             ).fetchone()
-                            if row_sp and (
-                                czm.asymmetric_word_overlap(exact_exp_h, str(row_sp[3] or "")) >= 0.25
-                                or "רמבן" in sref_cur
-                                or "גבורות" in sref_cur
-                            ):
+                            if row_sp and czm.asymmetric_word_overlap(exact_exp_h, str(row_sp[3] or "")) >= 0.25:
                                 best_row_h = row_sp
                                 break
+                # Primary Tanach verse rescue when an unattributed Rishon/Acharon commentary shadows a verbatim Tanach quote (`Tzror HaMor` -> `Genesis 45:9`)
+                if (
+                    best_row_h is None
+                    and not cur_work_named
+                    and not contradicted_en_prefix
+                    and c_tier_h >= TIER_RISHONIM
+                ):
+                    _t_words = [
+                        w
+                        for w in czm.norm_cons(exact_h).split()
+                        if len(w) >= 2 and w not in ("וגו", "וכו", "כתיב", "שנאמר", "דכתיב")
+                    ]
+                    if len(_t_words) >= 4:
+                        _t_idx = _get_tanach_bigram_index(sqlite_cur)
+                        _cand_trefs: set[str] = set()
+                        for _bi in range(len(_t_words) - 1):
+                            for _tr_hit in _t_idx.get(f"{_t_words[_bi]} {_t_words[_bi + 1]}", ())[:20]:
+                                _cand_trefs.add(str(_tr_hit[0]))
+                        _best_tv: tuple[float, tuple[object, ...]] | None = None
+                        for _tref_c in sorted(_cand_trefs):
+                            _trow = sqlite_cur.execute(
+                                "SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text, "
+                                "COALESCE(NULLIF(s.he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=s.sefaria_ref)) "
+                                "FROM segments s WHERE s.sefaria_ref=?",
+                                (_tref_c,),
+                            ).fetchone()
+                            if not _trow:
+                                continue
+                            _t_cons_set = set(czm.norm_cons(str(_trow[3] or "")).split())
+                            _t_shared = sum(1 for _tw in _t_words if _tw in _t_cons_set)
+                            _t_ov = czm.asymmetric_word_overlap(" ".join(_t_words), str(_trow[3] or ""))
+                            if _t_shared >= 4 and _t_ov >= 0.72:
+                                if _best_tv is None or _t_ov > _best_tv[0]:
+                                    _best_tv = (_t_ov, _trow)
+                        if _best_tv is not None:
+                            best_row_h = _best_tv[1]
                     if best_row_h is None and "דישעי" in win_nq_h:
                         # Explicit Isaiah verse inside Otzaria Rashi chunk (`מביא קרא דישעי' לכולם בשם יקרא` -> `Isaiah 40:26`)
                         row_isa = sqlite_cur.execute(
@@ -5518,7 +5650,7 @@ def enforce_primary_source_honesty(
                     cit.pop("source_url", None)
                     cit.pop("unresolved_source_id", None)
                     changed = True
-                elif (is_recycled_bmka and old_ov_h < 0.15) or (bool(contradicted_hint_he) and old_ov_h < 0.25):
+                elif (is_recycled_bmka and old_ov_h < 0.15) or bool(contradicted_hint_he):
                     # Provably wrong recycled במק"א locus or explicit Tanach/Midrash-Parsha contradiction whose target leaf is absent from local SQLite
                     fb_hint_he = contradicted_hint_he or (
                         "זוהר הקדוש"
@@ -5794,21 +5926,61 @@ def sync_shard_citation_invariants(
             if ex_h0 and ov_h0 == 0.0:
                 prune_halluc_cids.add(cid_h0)
                 continue
+        stock_prune_set = load_effective_pattern_set_from_disk("stock_idiom_prune_phrases_he")
+        formulaic_glue = load_effective_pattern_set_from_disk("formulaic_quote_glue_tokens_he")
         if (
             not sref_h0.startswith("External:")
             and c_h.get("category") != "tanach"
             and not has_cue_h0
             and len(et_h0.split()) <= 5
+            and czm.norm_cons(et_h0) in stock_prune_set
         ):
-            norm_et_h0 = czm.norm_cons(et_h0)
-            if norm_et_h0 in (
-                "קודש ואינו",
-                "אברהם יצחק יעקב",
-                "קריעת ים סוף בלי",
-                "כך עלה על דעת יהודה",
-            ):
+            prune_halluc_cids.add(cid_h0)
+            continue
+
+        # (v) Formulaic / generic-glue / `escalate` / overlapping-commentary hallucination gate (Sample 5A P0-1 & 5B #1)
+        if ex_h0 and not sref_h0.startswith("External:") and c_h.get("category") != "tanach" and not has_cue_h0:
+            ex_cons_set_h0 = set(czm.norm_cons(ex_h0).split()) if ex_h0 else set()
+            _trim_ch_h0 = ".,;:?!()[] \t\n-'\"׳״"
+            raw_anc_toks_h0 = [t.strip(_trim_ch_h0) for t in et_nq0.split() if t.strip(_trim_ch_h0)]
+            rare_shared_h0 = [
+                czm.norm_cons(t)
+                for t in raw_anc_toks_h0
+                if '"' not in norm_quotes(t)
+                and len(czm.norm_cons(t)) >= 3
+                and czm.norm_cons(t) not in czm.STOPWORDS_HE
+                and not matches_with_proclitics(czm.norm_cons(t), formulaic_glue)
+                and czm.norm_cons(t) in ex_cons_set_h0
+            ]
+            ver_st_h0 = str((c_h.get("verification") or {}).get("status") or "")
+            is_bad_flag_h0 = bool(
+                flags_h0 & {"MISSING_RARE_IDF", "CLAUSE_CROSSING_SPAN", "VERSE_ONLY_CONTEXT_MISMATCH"}
+            )
+            if cid_h0.startswith("cit-mem-") and len(dict.fromkeys(rare_shared_h0)) < 2 and ov_h0 < 0.72:
                 prune_halluc_cids.add(cid_h0)
                 continue
+            if (ver_st_h0 == "escalate" or is_bad_flag_h0) and len(dict.fromkeys(rare_shared_h0)) < 2 and ov_h0 < 0.48:
+                prune_halluc_cids.add(cid_h0)
+                continue
+            # Unattributed Tier >= 4 commentary crossing or immediately shadowing a verified Tier 1-2 primary source in the same segment
+            c_tier_inv, _ = classify_witness_chronology(sref_h0, str(c_h.get("category") or ""))
+            if c_tier_inv >= TIER_RISHONIM and len(dict.fromkeys(rare_shared_h0)) < 2:
+                crosses_verified_primary = any(
+                    other_p is not c_h
+                    and str(other_p.get("citation_id") or "") not in prune_halluc_cids
+                    and int(other_p.get("seg_index") or 0) == si_h0
+                    and bool(other_p.get("source_text_available", True))
+                    and classify_witness_chronology(
+                        str(other_p.get("sefaria_ref") or ""), str(other_p.get("category") or "")
+                    )[0]
+                    in (1, 2)
+                    and max(cs_h0, int((other_p.get("source_anchor") or {}).get("char_start") or 0) - 22)
+                    < min(ce_h0, int((other_p.get("source_anchor") or {}).get("char_end") or 0) + 22)
+                    for other_p in cits
+                )
+                if crosses_verified_primary:
+                    prune_halluc_cids.add(cid_h0)
+                    continue
 
     if prune_halluc_cids:
         for c_pr in cits:
@@ -5821,24 +5993,71 @@ def sync_shard_citation_invariants(
         live_cids -= prune_halluc_cids
         changed = True
 
-    # Sync mavo.opening_anchor leaf segment (`<= 4` delta), trim stray `ע"ה` prefix, expand mid-verse slices, & align opening verse
+    # Sync mavo.opening_anchor leaf segment (`<= 4` delta), strip editorial attribution prefixes, & expand genuine mid-verse slices
+    oa_framing_cues = load_effective_pattern_set_from_disk("opening_anchor_framing_cues_he")
     mavo_obj = doc.get("mavo")
     open_anc = mavo_obj.get("opening_anchor") if isinstance(mavo_obj, dict) else None
     if isinstance(open_anc, dict):
+        s1_open_cit = next(
+            (
+                c_oc
+                for c_oc in sorted(cits, key=lambda x: int((x.get("source_anchor") or {}).get("char_start") or 999))
+                if int(c_oc.get("seg_index") or 0) in (1, 2)
+                and str(c_oc.get("sefaria_ref") or "") == str(open_anc.get("sefaria_ref") or "")
+            ),
+            None,
+        )
+        oa_ex_cons = (
+            set(czm.norm_cons(str(s1_open_cit.get("canonical_excerpt_he") or "")).split())
+            if s1_open_cit is not None and s1_open_cit.get("canonical_excerpt_he")
+            else set()
+        )
+        _OA_STRIP_PREFIX_RE = re.compile(
+            r"^(?:"
+            r'(?:ע["״]ה|ז["״]ל)\s+'
+            r"|ביוצר\s+של\s+(?:שבת\s+)?[^\s,]+\s+(?:של\s+חנוכה\s+)?"
+            r"""|איתא\s+במהר["״]ל\s+(?:בגבורות\s+(?:פ["״'׳][א-ת]+\s+ד[א-ת"״'׳]+\s+)?)?"""
+            r"""|(?:ואלקים\s+פקוד\s+יפקוד\s+)?(?:במדרש|במ["״]ר|בב["״]ר|במד["״]ר)(?:\s+(?:רבה|רות|בראשית|שמות|ויקרא|במדבר|דברים))?(?:\s+(?:פ['׳]|פרשת|פרשה)\s+[א-ת"״'׳]+)?(?:\s+סי['׳]\s+[א-ת"״'׳]+)?\s+"""
+            r"""|במשנה\s+(?:[א-ת]+\s+)?(?:\([א-ת"״'׳:.]+\)\s*)?"""
+            r"""|\([א-ת]{1,3}["״'׳][א-ת]?[.:]\)\s+"""
+            r"""|(?:כתיב|דכתיב|שנאמר)\s+(?:(?:זכרי['׳]|ישעי['׳]|ירמי['׳]|יחזקאל|תהלים|משלי|איוב|שה"ש)\s+[א-ת]{1,2}["״'׳][א-ת]?\s+)?"""
+            r"""|(?:בזוה["״]ק|בזוהר|בבעה["״]ט|ברש["״]י|ברמב["״][םן]|בפסיקתא|בילקוט|בתנחומא)\s+"""
+            r")+"
+        )
         for q_fld in ("focus_quote_he", "anchor_text_he"):
             qv_cur = str(open_anc.get(q_fld) or "").strip()
             if qv_cur:
-                qv_trimmed = re.sub(r'^(?:ע["״]ה|ז["״]ל)\s+', "", qv_cur).strip()
+                qv_trimmed = _OA_STRIP_PREFIX_RE.sub("", qv_cur).strip()
+                if len(qv_trimmed) < 10:
+                    qv_trimmed = re.sub(r'^(?:ע["״]ה|ז["״]ל)\s+', "", qv_cur).strip()
                 if qv_trimmed and qv_trimmed != qv_cur:
                     open_anc[q_fld] = qv_trimmed
                     changed = True
-                # Expand mid-verse opening slice when seg 1 opens directly with the full quoted verse (`וירא אליו ויפול על צואריו...`)
+                # Expand mid-verse opening slice ONLY when the prepended span contains zero framing/locator tokens and matches canonical_excerpt_he
                 s1_raw = segs_raw_by_idx.get(1, "").strip()
                 if s1_raw and len(qv_trimmed) >= 14 and not s1_raw.startswith(qv_trimmed):
                     idx_qv = s1_raw.find(qv_trimmed)
                     if 4 <= idx_qv <= 28 and "," not in s1_raw[:idx_qv] and "." not in s1_raw[:idx_qv]:
-                        open_anc[q_fld] = s1_raw[: idx_qv + len(qv_trimmed)].strip()
-                        changed = True
+                        cand_pre = _OA_STRIP_PREFIX_RE.sub("", s1_raw[:idx_qv]).strip()
+                        cand_toks = [t for t in cand_pre.split() if t]
+                        has_framing_tok = any(
+                            "(" in t
+                            or ")" in t
+                            or '"' in norm_quotes(t)
+                            or "'" in norm_quotes(t)
+                            or norm_quotes(t) in oa_framing_cues
+                            or matches_with_proclitics(norm_quotes(t), oa_framing_cues)
+                            for t in cand_toks
+                        )
+                        in_canon = bool(cand_toks) and (
+                            not oa_ex_cons
+                            or all(czm.norm_cons(t) in oa_ex_cons for t in cand_toks if len(czm.norm_cons(t)) >= 2)
+                        )
+                        if cand_toks and not has_framing_tok and in_canon:
+                            expanded_oa = f"{cand_pre} {qv_trimmed}".strip()
+                            if expanded_oa in s1_raw and expanded_oa != open_anc.get(q_fld):
+                                open_anc[q_fld] = expanded_oa
+                                changed = True
         oa_ref = str(open_anc.get("sefaria_ref") or "").strip()
         oa_txt = str(open_anc.get("anchor_text_he") or open_anc.get("focus_quote_he") or "").strip()
         if oa_ref and ":" in oa_ref and oa_txt:
@@ -5943,6 +6162,14 @@ def sync_shard_citation_invariants(
 
     for cit in cits:
         sref_inv = str(cit.get("sefaria_ref") or "").strip()
+        if sref_inv.startswith(("Chidushei Agadot on ", "Chiddushei Agadot on ")):
+            if cit.get("category") != "acharonim_chassidus":
+                cit["category"] = "acharonim_chassidus"
+                changed = True
+            cur_ca_disp = str(cit.get("display_ref_he") or "").strip()
+            if cur_ca_disp.startswith("חידושי אגדות על "):
+                cit["display_ref_he"] = cur_ca_disp.replace("חידושי אגדות על ", 'חידושי אגדות מהרש"א על ', 1)
+                changed = True
         disp_inv = str(cit.get("display_ref_he") or "").strip()
         if disp_inv:
             cleaned_disp_inv = strip_raw_chunk_suffix(disp_inv)

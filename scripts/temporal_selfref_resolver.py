@@ -201,7 +201,8 @@ _PREV_SHABBAT_RE = re.compile(
     r"בפ['׳]\s+הקודמת|שבת\s+שעברה|בש[\"״]ק(?:\s+העבר)?)(?![א-ת\"״'׳])"
 )
 _PRIOR_MAAMAR_RE = re.compile(
-    r"(?<![א-ת])(?:ו|וכ|וש|וד|ומ)?(?:במאמרים?\s+הקודמים?|במאמר\s+הקודם|במאמר\s+הקדום|בליל\s+ש[\"״]ק|בליל\s+[א-ח]['׳]|"
+    r"(?<![א-ת])(?:ו|וכ|וש|וד|ומ)?(?:במאמרים?\s+הקודמים?|במאמר\s+הקודם|במאמר\s+הקדום|"
+    r"בדיבורים?\s+הקודמים?|בדיבור\s+הקודם|בליל\s+ש[\"״]ק|בליל\s+[א-ח]['׳]|"
     r"ביום\s+הראשון|ביום\s+א['׳]|אתמול|אמש|במאמר\s+הראשון)(?![א-ת\"״'׳])"
 )
 _PREV_YEAR_RE = re.compile(
@@ -444,7 +445,7 @@ def extract_self_ref_cues(
         matched_sec = re.sub(r"\s+", " ", m.group(1)).strip()
         near_win = plain[max(0, m.start() - 48) : min(len(plain), m.end() + 24)]
         has_action = bool(author_action_re.search(near_win))
-        if not has_action and not any(k in near_win for k in ("כבר", "לעיל", "במאמר", 'כמ"ש', "כמ״ש")):
+        if not has_action and not any(k in near_win for k in ("כבר", "לעיל", "במאמר", "בדיבור", 'כמ"ש', "כמ״ש")):
             continue
         for al_he, sid in _SECTION_ALIAS_PAIRS:
             if matched_sec == al_he:
@@ -2284,7 +2285,24 @@ def harvest_high_confidence_selfrefs(
                 # Only auto-ground explicit author-verb / named-section / BMAK callbacks (`פרשנו`, `אמרנו`, `ביארנו`, `במקומו`, `בפ' ...`)
                 if not cue.explicit and not any(
                     v in norm_ex
-                    for v in ("אמרנו", "פרשנו", "פירשנו", "בארנו", "ביארנו", "כתבנו", "הזכרנו", "דברנו", "דיברנו")
+                    for v in (
+                        "אמרנו",
+                        "פרשנו",
+                        "פירשנו",
+                        "בארנו",
+                        "ביארנו",
+                        "כתבנו",
+                        "הזכרנו",
+                        "דברנו",
+                        "דיברנו",
+                        "כתבתי",
+                        "אמרתי",
+                        "ביארתי",
+                        "בארתי",
+                        "פירשתי",
+                        "פרשתי",
+                        "הזכרתי",
+                    )
                 ):
                     continue
                 if any(

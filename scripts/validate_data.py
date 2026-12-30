@@ -1065,12 +1065,21 @@ def _validate_single_shard(
                         f"Exempt {ex_reason} token wrongly expanded as '{exp_he}'",
                     )
 
-        # 100% acronym & mandatory geresh completeness check
+        non_acro_typo_spans = [
+            (int(tp["char_start"]), int(tp["char_end"]))
+            for tp in seg.get("typos", [])
+            if isinstance(tp, dict)
+            and str(tp.get("suggested_he") or "").strip()
+            and '"' not in str(tp.get("suggested_he") or "")
+            and "״" not in str(tp.get("suggested_he") or "")
+        ]
+        # 100% acronym & mandatory geresh completeness check (exempting plain-word print typos like `וברמ"ז` צ"ל `וברמז`)
         for m_rt in rtr.GERSHAYIM_RE.finditer(raw):
             rs, re_pos = m_rt.start(), m_rt.end()
             ntok_rt = rtr.normalize_tok(m_rt.group(0))
             ex_flag, _ = rtr.is_exempt_gershayim_token(raw, rs, re_pos, ntok_rt)
-            if not ex_flag and (rs, re_pos) not in rt_span_set:
+            overlaps_plain_typo = any(max(rs, t_s) < min(re_pos, t_e) for t_s, t_e in non_acro_typo_spans)
+            if not ex_flag and not overlaps_plain_typo and (rs, re_pos) not in rt_span_set:
                 errs.add(
                     f"maamar({mid}).seg[{sidx}].rt({m_rt.group(0)})",
                     f"Missing rashei_tevos expansion for non-exempt acronym '{m_rt.group(0)}' at [{rs}:{re_pos}]",
@@ -1078,9 +1087,11 @@ def _validate_single_shard(
         for m_gr in rtr.GERESH_RE.finditer(raw):
             rs, re_pos = m_gr.start(), m_gr.end()
             ntok_rt = rtr.normalize_tok(m_gr.group(0))
+            overlaps_plain_gr_typo = any(max(rs, t_s) < min(re_pos, t_e) for t_s, t_e in non_acro_typo_spans)
             if (
                 ntok_rt in rtr.GERESH_UNAMBIGUOUS
                 and not rtr.is_suppressed_geresh(ntok_rt)
+                and not overlaps_plain_gr_typo
                 and (rs, re_pos) not in rt_span_set
             ):
                 errs.add(

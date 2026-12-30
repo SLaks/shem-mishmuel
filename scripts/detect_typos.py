@@ -1417,24 +1417,30 @@ def prune_false_positive_typos_in_shard(doc: dict[str, object], *, learning_path
     return removed
 
 
-_DFUS_RT_SUGGESTIONS: dict[str, tuple[str, str]] = {
-    'שו"ב': ('שי"ב', "טעות דפוס בהחלפת יו״ד בווי״ו בסימן שי״ב"),
-    'רשב"א': ('רשב"י', "טעות דפוס בהחלפת יו״ד באל״ף בשם רשב״י בספרי"),
-    'למה"ד': ('למדה"ד', "השמטת אות דל״ת בראשי התיבות למדת הדין"),
-    'וכבש"ם': ('וכבש"ס', "טעות דפוס בהחלפת סמ״ך במ״ם סופית בתיבת וכבש״ס"),
-    'כבש"ם': ('כבש"ס', "טעות דפוס בהחלפת סמ״ך במ״ם סופית בתיבת כבש״ס"),
-    'וע"יכ': ('ועי"כ', "שיכול אותיות בראשי התיבות ועי״כ"),
-    'דכ"ה': ('פכ"ה', "טעות דפוס בהחלפת פ״א בדל״ת בציון פרק כ״ה"),
-    'ה"ה': ('ס"ה', "טעות דפוס בהחלפת סמ״ך בה״א בציון פרק ס״ה"),
-}
+def _load_dfus_rt_suggestions(learning_path: Path | None = None) -> dict[str, tuple[str, str]]:
+    from smlib.adaptive_patterns import load_effective_pattern_set_from_disk
+
+    out: dict[str, tuple[str, str]] = {}
+    for entry in load_effective_pattern_set_from_disk("dfus_rt_typo_suggestions_he", learning_path=learning_path):
+        if "=>" not in entry or "||" not in entry:
+            continue
+        bad_ab, rest = entry.split("=>", 1)
+        sugg_ab, note_he = rest.split("||", 1)
+        out[rtr.normalize_tok(bad_ab.strip())] = (rtr.normalize_tok(sugg_ab.strip()), note_he.strip())
+    return out
 
 
 def _find_contextual_print_typos_in_segment(
     seg: dict[str, object],
-    maamar_has_simcha_shel_mitzva: bool,
+    maamar_full_raw: str,
+    *,
+    learning_path: Path | None = None,
 ) -> list[TextTypoNoteDict]:
+    from smlib.adaptive_patterns import load_effective_pattern_set_from_disk
+
     raw = str(seg.get("source_raw") or "")
     out: list[TextTypoNoteDict] = []
+    dfus_map = _load_dfus_rt_suggestions(learning_path=learning_path)
     # 1. SSOT bridge: project any `(דפוס: ...)` Rashei Tevos print-corrupted acronym into diplomatic `typos[]`
     rts_raw = seg.get("rashei_tevos")
     for rt in rts_raw if isinstance(rts_raw, list) else ():
@@ -1445,13 +1451,10 @@ def _find_contextual_print_typos_in_segment(
             continue
         orig_rt = raw[cs_r:ce_r]
         norm_ab = rtr.normalize_tok(orig_rt)
-        hit_df = _DFUS_RT_SUGGESTIONS.get(norm_ab)
+        hit_df = dfus_map.get(norm_ab)
         if hit_df is not None:
             sugg_ab, note_df = hit_df
-            if '"' in orig_rt:
-                sugg_fmt = sugg_ab
-            else:
-                sugg_fmt = sugg_ab.replace('"', "״")
+            sugg_fmt = sugg_ab if '"' in orig_rt else sugg_ab.replace('"', "״")
             out.append(
                 {
                     "char_start": cs_r,
@@ -1463,47 +1466,29 @@ def _find_contextual_print_typos_in_segment(
                     "detection_source": "hybrid_verified",
                 }
             )
-    # 2. Classical idiom print swaps (`ולו נאה ולא יאה -> ולו`, `שמחה של מצה -> מצוה`, `מציאתו היא רק במקום -> מציאותו`)
-    out.extend(
-        {
-            "char_start": m_lo.start("bad"),
-            "char_end": m_lo.end("bad"),
-            "original_he": m_lo.group("bad"),
-            "suggested_he": "ולו",
-            "suggested_nikud": "וְלוֹ",
-            "kind": "ocr_letter_swap",
-            "note_he": "טעות דפוס בהחלפת וי״ו באל״ף במטבע הלשון ולו נאה ולו יאה",
-            "detection_source": "hybrid_verified",
-        }
-        for m_lo in re.finditer(r"ולו\s+נאה\s+(?P<bad>ולא)\s+יאה", raw)
-    )
-    if maamar_has_simcha_shel_mitzva:
-        out.extend(
-            {
-                "char_start": m_mz.start("bad"),
-                "char_end": m_mz.end("bad"),
-                "original_he": m_mz.group("bad"),
-                "suggested_he": "מצוה",
-                "suggested_nikud": "מִצְוָה",
-                "kind": "missing_or_extra_letter",
-                "note_he": "השמטת אות וי״ו בצירוף שמחה של מצוה כבתחילת המאמר",
+    # 2. Adaptive contextual idiom & locus print swaps from `contextual_idiom_print_typos_he`
+    for rule_str in sorted(
+        load_effective_pattern_set_from_disk("contextual_idiom_print_typos_he", learning_path=learning_path)
+    ):
+        parts = rule_str.split("||")
+        if len(parts) < 6:
+            continue
+        rx_pat, sugg_he, sugg_nk, tp_kind, note_he, guard_sub = parts[:6]
+        if guard_sub and guard_sub not in maamar_full_raw:
+            continue
+        for m_ctx in re.finditer(rx_pat, raw):
+            item: TextTypoNoteDict = {
+                "char_start": m_ctx.start("bad"),
+                "char_end": m_ctx.end("bad"),
+                "original_he": m_ctx.group("bad"),
+                "suggested_he": sugg_he,
+                "kind": tp_kind,  # type: ignore[typeddict-item]
+                "note_he": note_he,
                 "detection_source": "hybrid_verified",
             }
-            for m_mz in re.finditer(r"ה?שמחה\s+של\s+(?P<bad>מצה)\s+לשמחה", raw)
-        )
-    out.extend(
-        {
-            "char_start": m_mt.start("bad"),
-            "char_end": m_mt.end("bad"),
-            "original_he": m_mt.group("bad"),
-            "suggested_he": "מציאותו",
-            "suggested_nikud": "מְצִיאוּתוֹ",
-            "kind": "missing_or_extra_letter",
-            "note_he": "השמטת אות וי״ו בתיבת מציאותו",
-            "detection_source": "hybrid_verified",
-        }
-        for m_mt in re.finditer(r"(?P<bad>מציאתו)\s+היא\s+רק\s+במקום", raw)
-    )
+            if sugg_nk:
+                item["suggested_nikud"] = sugg_nk
+            out.append(item)
     return out
 
 
@@ -1512,12 +1497,12 @@ def apply_known_geresh_ocr_typos_to_shard(doc: dict[str, object], *, learning_pa
     added = 0
     segs_raw = doc.get("segments")
     segs_list = [s for s in segs_raw if isinstance(s, dict)] if isinstance(segs_raw, list) else []
-    has_simcha_mitzva = any("שמחה של מצוה" in str(s.get("source_raw") or "") for s in segs_list)
+    maamar_full_raw = " ".join(str(s.get("source_raw") or "") for s in segs_list)
     for seg in segs_list:
         raw = str(seg.get("source_raw") or "")
         det_typos = [
             *find_geresh_ocr_swap_typos_in_text(raw, learning_path=learning_path),
-            *_find_contextual_print_typos_in_segment(seg, has_simcha_mitzva),
+            *_find_contextual_print_typos_in_segment(seg, maamar_full_raw, learning_path=learning_path),
         ]
         if not det_typos:
             continue
