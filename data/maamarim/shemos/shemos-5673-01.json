@@ -1771,16 +1771,6 @@
             "text": "“"
           },
           {
-            "raw_pos": 1181,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 1194,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 1321,
             "replace_len": 1,
             "text": "."
@@ -4655,65 +4645,6 @@
       "angle_label_he": "יישוב תרעומת משה על פי הפסיקתא ותורת קוצק והרמב״ן"
     },
     {
-      "citation_id": "cit-mem-shemos-5673-01-s11-01",
-      "seg_index": 11,
-      "source_anchor": {
-        "char_start": 1181,
-        "char_end": 1194,
-        "exact_text": "חייב אדם לומר"
-      },
-      "category": "mishnah_tosefta",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "משנה סנהדרין ד׳:ה׳",
-      "sefaria_ref": "Mishnah Sanhedrin 4:5",
-      "sefaria_url": "https://www.sefaria.org/Mishnah_Sanhedrin_4.5",
-      "canonical_excerpt_he": "...בָּרוּךְ הוּא, שֶׁאָדָם טוֹבֵעַ כַּמָּה מַטְבְּעוֹת בְּחוֹתָם אֶחָד וְכֻלָּן דּוֹמִין זֶה לָזֶה, וּמֶלֶךְ מַלְכֵי הַמְּלָכִים הַקָּדוֹשׁ בָּרוּךְ הוּא טָבַע כָּל אָדָם בְּחוֹתָמוֹ שֶׁל אָדָם הָרִאשׁוֹן וְאֵין אֶחָד מֵהֶן דּוֹמֶה לַחֲבֵרוֹ. לְפִיכָךְ כָּל אֶחָד וְאֶחָד חַיָּב לוֹמַר, בִּשְׁבִילִי נִבְרָא הָעוֹלָם. וְשֶׁמָּא תֹאמְרוּ מַה לָּנוּ וְלַצָּרָה הַזֹּאת, וַהֲלֹא כְבָר נֶאֱמַר (ויקרא ה) וְהוּא עֵד אוֹ רָאָה אוֹ יָדָע אִם לוֹא יַגִּיד וְגוֹ'. וְשֶׁמָּא תֹאמְרוּ מַה לָּנוּ לָחוּב בְּדָמוֹ שֶׁל זֶה, וַהֲלֹא כְבָר נֶאֱמַר (משלי יא) וּבַאֲבֹד רְשָׁעִים רִנָּה:",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-shemos-5673-01-s11-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7453,
-          "weakest_dimension": "relevance",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.65,
-            "relevance": 0.58,
-            "topic_alignment": 0.747,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_relevance"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Mishnah_Sanhedrin_4.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Mishnah_Sanhedrin_4.5",
-      "apparatus_tier": "makor",
-      "quote_spans": [
-        [
-          272,
-          285
-        ]
-      ]
-    },
-    {
       "citation_id": "cit-mem-shemos-5673-01-s11-02",
       "seg_index": 11,
       "source_anchor": {
@@ -5443,7 +5374,7 @@
       "scope": "segment",
       "rhetorical_stance": "complementary_elaboration",
       "stratum": "maharal_shelah_ramchal",
-      "one_line_note_he": "בחידושי אגדות לסוטה מדייק המהר״ל כי הכינוי בלשון עבודתם מורה שנוסף על המלאכה המיוחדת לכל אחד הוטלו עליהם גם מלאכות",
+      "one_line_note_he": "בחידושי אגדות לסוטה מדייק המהר״ל כי הכינוי בלשון עבודתם מורה שנוסף על המלאכה המיוחדת לכל אחד הוטלו עליהם גם מלאכות מחולפות.",
       "blueprint_step_ids": [
         "p3-m1"
       ]

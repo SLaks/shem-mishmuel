@@ -2321,16 +2321,6 @@
             "text": "."
           },
           {
-            "raw_pos": 1288,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 1300,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 1396,
             "replace_len": 0,
             "text": "”"
@@ -6700,7 +6690,7 @@
           88
         ]
       ],
-      "angle_id": "ang-6c9ea901",
+      "angle_id": "ang-1aafbc3d",
       "angle_label_he": "יישוב כפילות פסוקי הגאולה בזכות האבות מצד הכלל ומצד הפרט",
       "apparatus_tier": "remez"
     },
@@ -6903,65 +6893,6 @@
         ]
       ],
       "apparatus_tier": "remez"
-    },
-    {
-      "citation_id": "cit-mem-shemos-5677-01-s12-02",
-      "seg_index": 12,
-      "source_anchor": {
-        "char_start": 1288,
-        "char_end": 1300,
-        "exact_text": "הקב\"ה אם אני"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה פ״ז:ד׳",
-      "sefaria_ref": "Bereshit Rabbah 87:4",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_87.4",
-      "canonical_excerpt_he": "...נִתְנַסָּה, זְקֵנִי נִתְנַסָּה, וַאֲנִי אֵינִי מִתְנַסֶּה, אָמַר לוֹ הַקָּדוֹשׁ בָּרוּךְ הוּא חַיֶּיךָ שֶׁאֲנִי מְנַסֶּה אוֹתְךָ יוֹתֵר מֵהֶם. רַבִּי מְנַחְמָא בְּשֵׁם רַבִּי בֵּיבַי אָמַר כָּךְ הָיָה וֶסְתָּן שֶׁל עוֹבְדֵּי כּוֹכָבִים, כֵּיוָן שֶׁהָיָה אֶחָד מֵהֶם לוֹקֵחַ עֲבָדִים הָיָה הוֹלֵךְ לוֹ אֵצֶל אִסְטְרוֹלוֹגוֹס וְאָמַר לוֹ הִנֵּה טָבָא נַחְשָׁא טָבָא, אֵין לָשׁוֹן זֶה וַתִּשָּׂא אֶלָּא לְשׁוֹן אִסְטְרוֹלוֹגִין, הֵיךְ מָה דְאַתְּ אָמַר (דברים ד, יט): וּפֶן תִּשָּׂא עֵינֶיךָ הַשָּׁמַיְמָה וגו'....",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-shemos-5677-01-s12-02",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7709,
-          "weakest_dimension": "relevance",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.825,
-            "relevance": 0.58,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_relevance"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_87.4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_87.4",
-      "quote_spans": [
-        [
-          72,
-          114
-        ]
-      ],
-      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vc-shemos-5677-01-s12-02",

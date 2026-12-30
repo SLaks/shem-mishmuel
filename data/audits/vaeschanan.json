@@ -2494,28 +2494,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-mem-vaeschanan-5675-02-s03-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-vaeschanan-5675-02-s03-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 3:12-14:3",
-        "candidate_sefaria_ref": "Devarim Rabbah 2:10",
-        "input_payload_sha256": "319c5801a7c6acec3512cbf1811ef2f371c167ccf96391dae1881996cefb55cd"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-mem-vaeschanan-5675-03-s03-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-vaeschanan-5675-03-s03-01",
@@ -2859,28 +2837,6 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 4:9-12:4",
         "candidate_sefaria_ref": "Psalms 40:9",
         "input_payload_sha256": "d842558e03156d971c51a0e77cc091e32c2db27aadbe5a843a729ba7fe36153b"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-mem-vaeschanan-5676-03-s07-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-vaeschanan-5676-03-s07-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 4:13-23:7",
-        "candidate_sefaria_ref": "Niddah 61b:3",
-        "input_payload_sha256": "51af631c85d82341faacbefa071cc7ed2fa9c13a85bbfe36f7e41da6c0e88cb9"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,

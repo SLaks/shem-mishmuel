@@ -463,67 +463,6 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-mem-vayigash-5676-03-s01-01",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 260,
-        "char_end": 270,
-        "exact_text": "הקב\"ה אינו"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה צ״ג:י״ב",
-      "sefaria_ref": "Bereshit Rabbah 93:12",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.12",
-      "canonical_excerpt_he": "...כְּשֵׁם שֶׁלֹא פִּיֵּס יוֹסֵף אֶת אֶחָיו אֶלָּא בִּבְכִיָּה, כָּךְ הַקָּדוֹשׁ בָּרוּךְ הוּא אֵינוֹ גּוֹאֵל אֶת יִשְׂרָאֵל אֶלָּא מִתּוֹךְ בְּכִיָּה, שֶׁנֶּאֱמַר (ירמיה לא, ח): בִּבְכִי יָבֹאוּ וּבְתַחֲנוּנִים אוֹבִילֵם. ... ...לְבִנְיָמִין, אֶלָּא אָמַר רַבִּי אֶלְעָזָר בֶּן פְּדָת יוֹסֵף רָאָה בְּרוּחַ הַקֹּדֶשׁ שֶׁשְּׁנֵי בֵּית הַמִּקְדָּשׁוֹת עֲתִידִין לִבָּנוֹת בְּחֶלְקוֹ שֶׁל בִּנְיָמִין וַעֲתִידִין לֵחָרֵב, (בראשית מה, יד): וּבִנְיָמִן בָּכָה עַל צַוָּארָיו, רָאָה שֶׁמִּשְׁכַּן שִׁלֹה עָתִיד לְהֵעָשׂוֹת בְּחֶלְקוֹ שֶׁל יוֹסֵף וְעָתִיד לֵחָרֵב....",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayigash-5676-03-s01-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7577,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_93.12",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.12",
-      "quote_spans": [
-        [
-          70,
-          101
-        ]
-      ],
-      "angle_id": "ang-de7e7377",
-      "angle_label_he": "ביאור שתיקת יעקב ויוסף מגדר תשובת המשקל בברית הלשון",
-      "apparatus_tier": "remez"
-    },
-    {
       "citation_id": "cit-vayigash-5676-03-01",
       "seg_index": 1,
       "source_anchor": {
@@ -708,7 +647,9 @@
           447
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-f7b1c7c9",
+      "angle_label_he": "גלות מצרים אחזה ביעקב אבינו רק מחמת פגם קל בברית הלשון"
     },
     {
       "citation_id": "cit-vayigash-5676-03-03",
@@ -931,53 +872,6 @@
       "blueprint_step_ids": [
         "p1-m2"
       ]
-    },
-    {
-      "parallel_id": "par-pp-vayigash-5676-03-s01-mei-hashiloach-vayigas",
-      "tier": "iyun",
-      "seg_index": 1,
-      "dibur_hamatchil_he": "איתא בפסיקתא שיוסף לא רצה",
-      "target_work": {
-        "sefer_he": "מי השילוח",
-        "author_he": "רבי מרדכי יוסף ליינר מאיזביצא",
-        "intellectual_stream": "izhbitz_radzin_lublin",
-        "stream_label_he": "איזביצא–ראדזין–לובלין",
-        "reliability": "primary",
-        "court_id": "izbica"
-      },
-      "display_ref_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה",
-      "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
-      "sefaria_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
-      "target_excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
-      "relationship_type": "dialectical_contrast",
-      "rhetorical_stance": "plugta_counter_thesis",
-      "stratum": "polish_pshischa_kotzk_sochatchov",
-      "scope": "segment",
-      "footnote_he": "פלוגתא רעיונית בבית המדרש הפולני: בעוד מי השילוח מעמיד את יהודה על פריצת הגדר החיצוני מתוך בטחון מוחלט בעומק רצון ה׳, השם משמואל מדגיש שהחיבור השלם בין יהודה ליוסף נעשה דווקא בתוך גדרי ההלכה והעבודה המסודרת.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-vayigash-5676-03-s01-mei-hashiloach-vayigas",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב."
-      },
-      "guiding_question_he": "במה נבדלת תפיסת השם משמואל ביחס שבין יהודה ליוסף מדרכו הרדיקלית של בעל מי השילוח מאיזביצא?",
-      "one_line_note_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
-      "shared_kushya_he": "מהו שורש המחלוקת והחיבור שבין מדת יהודה למדת יוסף בהתגלות הגאולה?",
-      "divergent_terutz_he": "מי השילוח מעמיד את יהודה מעבר לגדר ההלכה הגלוי, ואילו השם משמואל מחבר את התעוררות הלב של יהודה לתוך המסגרת ההלכתית של יוסף.",
-      "disputed_phrase_he": "ויגש אליו יהודה",
-      "blueprint_step_ids": [
-        "p1-m1"
-      ],
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1"
     }
   ],
   "theme_memberships": [],
@@ -1025,15 +919,6 @@
           "source_url": "https://www.sefaria.org/Sefat_Emet%2C_Genesis%2C_Vayishlach_29.4",
           "excerpt_he": "...אבל יום שבת מנוחה הוא בחי' יוסף הצדיק שאע\"ג שגם הוא תולדות יעקב. אבל גוף וברית חשבינין חד. ושקול ברית מילה לכל התורה. וברית הלשון והמעור הם שקולין.",
           "note_he": "השפת אמת קובע מפורשות כי מדרגת יוסף הצדיק כוללת שברית הלשון וברית המעור שקולים זה כזה."
-        },
-        {
-          "stratum": "polish_pshischa_kotzk_sochatchov",
-          "rhetorical_stance": "plugta_counter_thesis",
-          "display_ref_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה",
-          "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
-          "source_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
-          "excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
-          "note_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב."
         }
       ]
     }

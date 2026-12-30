@@ -3563,83 +3563,6 @@
       "apparatus_tier": "remez"
     },
     {
-      "citation_id": "cit-vayeshev-5680-01-s03-04",
-      "seg_index": 3,
-      "source_anchor": {
-        "char_start": 249,
-        "char_end": 281,
-        "exact_text": "אך במה שהוציא מפיו דיבור של בטלה"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה ס״ח:י״ג",
-      "sefaria_ref": "Bereshit Rabbah 68:13",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_68.13",
-      "canonical_excerpt_he": "...אַבְנֵי... ... ...נִצָּב עָלָיו, אָמַר לָהֶם לַחֲנַנְיָה מִישָׁאֵל וַעֲזַרְיָה (דניאל ג, כו): עַבְדוֹהִי דִּי אֱלָהָא עִלָּאָה פֻּקוּ וֶאֱתוֹ. דָּבָר אַחֵר, וְהִנֵּה מַלְאֲכֵי אֱלֹהִים, זֶה דָּנִיֵּאל. עֹלִים וְיֹרְדִים בּוֹ, שֶׁעָלָה וְהוֹצִיא אֶת בִּלְעוֹ מִתּוֹךְ פִּיו, הֲדָא הוּא דִכְתִיב (ירמיה נא, מד): וּפָקַדְתִּי עַל בֵּל בְּבָבֶל וְהֹצֵאתִי אֶת בִּלְעוֹ מִפִּיו. שֶׁהָיָה לוֹ תַּנִּין אֶחָד לִנְבוּכַדְנֶצַּר וְהָיָה בּוֹלֵעַ כָּל מַה שֶׁהָיוּ מַשְּׁלִיכִין לְפָנָיו, אָמַר לוֹ נְבוּכַדְנֶצַּר לְדָנִיֵּאל, כַּמָּה כֹּחוֹ גָּדוֹל שֶׁבּוֹלֵעַ כָּל מַה...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "פרפרזה מהזיכרון של לשון המדרש תוך השלמת לשון הפסוק המלא"
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5680-01-s03-04",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.6434,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.4725,
-            "relevance": 0.8186,
-            "topic_alignment": 0.3373,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_68.13",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_68.13",
-      "angle_id": "ang-c0881607",
-      "expounding_sources": [
-        {
-          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 91:10:3",
-          "display_he": "מתנות כהונה",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "ביאור דבר של בטלה ותוכחת הנביא",
-          "one_line_note_he": "המפרש מסביר שכוונת דבר בטלה היא דיבור ללא טעם של תקלה ותומך בכך מדברי ישעיהו הנביא",
-          "excerpt_he": "של בטלה. בלי טעם ולמה פתח פיו בדבר של תקלה והשיב שכבר תפס עליו הנביא על זה שנאמר למה תאמר יעקב נסתרה דרכי מה' וגו'. שהיה לו לדעת כי הכל מיד ה' ואין דבר רע יורד מן השמים:",
-          "stance": "expands",
-          "supercommentary_of": "Midrash Rabbah",
-          "stance_note_he": "מרחיב את לשון המדרש בראיית נביא ובמשמעות מוסרית"
-        },
-        {
-          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 91:10:3",
-          "display_he": "עץ יוסף",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "עומק הכוונה בדיבור של בטלה",
-          "one_line_note_he": "מבאר שדבר של בטלה היינו תליית המאורעות במקרה ובידי אדם ולא בהשגחה פרטית",
-          "excerpt_he": "מעולם לא אמר יעקב אבינו דבר של בטלה אלא כאן אמר הקב\"ה. כצ\"ל (יפ\"ת) ור\"ל מעולם לא אמר יעקב דבר של בטלה היינו שיתלה הנהגתו במקרה ח\"ו. אלא כאן והיינו במה שאמר למה הרעותם לי שלא ה\"ל לתלות הרעה בהם אלא בהשגחה פרטית מאת ה'. ויעקב תלה במקרה שחשב שממכירת יוסף ואילך סילק הקב\"ה השגחתו מעליו. ועז\"א אמר הקב\"ה אני עוסק להמליך בנו במצרים ועבור זה היה מכירת יוסף ומעולם לא סלקתי השגחתי ממנו והוא אומר למה הרעותם לי. כאילו סלקתי",
-          "stance": "expands",
-          "supercommentary_of": "Midrash Rabbah",
-          "stance_note_he": "מרחיב את משמעות דברי המדרש ביחס לאמירת יעקב למה הרעתם לי"
-        }
-      ],
-      "apparatus_tier": "remez",
-      "source_text_available": true
-    },
-    {
       "citation_id": "cit-iv-vayeshev-5680-01-s03-01",
       "seg_index": 3,
       "source_anchor": {
@@ -5518,7 +5441,7 @@
           192
         ]
       ],
-      "angle_id": "ang-c5d1c64f",
+      "angle_id": "ang-f8496d73",
       "angle_label_he": "מעשי הנערות של יוסף נראו כפגם משולש והביאוהו לטעות בחשד",
       "expounding_sources": [
         {
@@ -5984,10 +5907,10 @@
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה צ״א:א׳",
-      "sefaria_ref": "Bereshit Rabbah 91:1",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_91.1",
-      "canonical_excerpt_he": "...יב,יד): יִסְגֹּר עַל אִישׁ וְלֹא יִפָּתֵחַ, אֵלּוּ עֲשֶׂרֶת הַשְּׁבָטִים שֶׁהָיוּ נִכְנָסִין וְיוֹצְאִין לְמִצְרַיִם וְלֹא הָיוּ יוֹדְעִים שֶׁיּוֹסֵף קַיָּם, וּלְיַעֲקֹב נִתְגַּלֶּה שֶׁיּוֹסֵף קַיָּם, שֶׁנֶּאֱמַר: וַיַּרְא יַעֲקֹב כִּי יֶשׁ שֶׁבֶר בְּמִצְרָיִם, כִּי יֶשׁ שֶׁבֶר, זֶה הָרָעָב. כִּי יֵשׁ סֵבֶר, זֶה הַשָּׂבָע. כִּי יֶשׁ שֶׁבֶר, (בראשית לט, א): וְיוֹסֵף הוּרַד מִצְרָיְמָה, כִּי יֵשׁ סֵבֶר,... ... ...בְּמִצְרָיִם, (איוב יב, יד): הֵן יַהֲרוֹס וְלֹא יִבָּנֶה, הָרַס הַקָּדוֹשׁ בָּרוּךְ הוּא עֲצָתָן שֶׁל שְׁבָטִים עוֹד לֹא נִבְנָה, (איוב יב,יד):...",
+      "display_ref_he": "בראשית רבה צ״ג:י׳",
+      "sefaria_ref": "Bereshit Rabbah 93:10",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.10",
+      "canonical_excerpt_he": "...וַיִּגָּשׁוּ, הֶרְאָה לָהֶם אֶת הַמִּילָה. (בראשית מה, ד): אֲנִי יוֹסֵף (בראשית מה, ח): וְעַתָּה לֹא אַתֶּם שְׁלַחְתֶּם וגו' וַיְשִׂימֵנִי לְאָב לְפַרְעֹה, לְפַטְרוֹן בַּסִּילְיוֹן, לְאָדוֹן, לְרִבּוֹן, מוֹשֵׁל, לְשַׁלִּיט. (בראשית מה, ט): מַהֲרוּ וַעֲלוּ אֶל אָבִי וַאֲמַרְתֶּם אֵלָיו, שֶׁלֹא תַעֲמִיד אֶת הַשָּׁעָה. (בראשית מה, יב):... ... ...אֶחָיו לַעֲנוֹת אֹתוֹ כִּי נִבְהֲלוּ מִפָּנָיו, לִכְשֶׁיָּבוֹא הַקָּדוֹשׁ בָּרוּךְ הוּא וְיוֹכִיחַ כָּל אֶחָד וְאֶחָד לְפִי מַה שֶּׁהוּא, שֶׁנֶּאֱמַר (תהלים נ, כא):...",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
@@ -6000,13 +5923,13 @@
         "audit_id": "aud-cit-vayeshev-5680-01-s10-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5619,
+          "composite_score": 0.6752,
           "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.3263,
-            "relevance": 0.5487,
-            "topic_alignment": 0.2474,
+            "lexical_fidelity": 0.4725,
+            "relevance": 0.6935,
+            "topic_alignment": 0.4478,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -6019,10 +5942,31 @@
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_91.1",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_93.10",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_91.1",
-      "apparatus_tier": "remez"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.10",
+      "apparatus_tier": "remez",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Bereshit Rabbah 91:1",
+          "display_he": "בראשית רבה צ״א:א׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        },
+        {
+          "sefaria_ref": "Bereshit Rabbah 93:10",
+          "display_he": "בראשית רבה צ״ג:י׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        },
+        {
+          "sefaria_ref": "Bereshit Rabbah 85:2",
+          "display_he": "בראשית רבה פ״ה:ב׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        }
+      ],
+      "source_text_available": true
     },
     {
       "citation_id": "cit-iv-vayeshev-5680-01-s10-01",
@@ -7468,42 +7412,6 @@
     }
   ],
   "composite_threads": [
-    {
-      "thread_id": "thr-vayeshev-5680-01-s03",
-      "seg_index": 3,
-      "blueprint_step_id": "p3-m1",
-      "dibur_hamatchil_he": "והנה כבר הגדנו פעמים רבות",
-      "title_he": "גלות מצרים אחזה ביעקב אבינו רק מחמת פגם קל בברית הלשון",
-      "synthesis_he": "בראשית רבה ס״ח:י״ג: המקור המרכזי בסוגיא: בראשית רבה ס״ח:י״ג. · מתנות כהונה: המפרש מסביר שכוונת דבר בטלה היא דיבור ללא טעם של תקלה ותומך בכך מדברי ישעיהו הנביא · שם משמואל, וישב תרפ\"א: בפרשת וישב תרפ\"א מובאת בהרחבה תורת האבני נזר הנרמזת כאן בקצרה: מכיוון שמעולם לא הוציא יעקב דיבור בטל אלא באמירת למה הרעותם לי וברית הלשון",
-      "steps": [
-        {
-          "stratum": "chazal_piyyut_midrash",
-          "rhetorical_stance": "yesod_lineage",
-          "display_ref_he": "בראשית רבה ס״ח:י״ג",
-          "sefaria_ref": "Bereshit Rabbah 68:13",
-          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_68.13",
-          "excerpt_he": "...אַבְנֵי... ... ...נִצָּב עָלָיו, אָמַר לָהֶם לַחֲנַנְיָה מִישָׁאֵל וַעֲזַרְיָה (דניאל ג, כו): עַבְדוֹהִי דִּי אֱלָהָא עִלָּאָה פֻּקוּ וֶאֱתוֹ.",
-          "note_he": "המקור המרכזי בסוגיא: בראשית רבה ס״ח:י״ג."
-        },
-        {
-          "stratum": "rishonim_supercommentaries",
-          "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "מתנות כהונה",
-          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 91:10:3",
-          "excerpt_he": "של בטלה. בלי טעם ולמה פתח פיו בדבר של תקלה והשיב שכבר תפס עליו הנביא על זה שנאמר למה תאמר יעקב נסתרה דרכי מה' וגו'. שהיה לו לדעת כי הכל מיד",
-          "note_he": "המפרש מסביר שכוונת דבר בטלה היא דיבור ללא טעם של תקלה ותומך בכך מדברי ישעיהו הנביא"
-        },
-        {
-          "stratum": "internal_same_parsha_cross_year",
-          "rhetorical_stance": "longitudinal_evolution",
-          "display_ref_he": "שם משמואל, וישב תרפ\"א",
-          "sefaria_ref": "Shem MiShmuel, Vayeshev 13",
-          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayeshev_13",
-          "excerpt_he": "...ונראה דהנה כ\"ק אבי אדומו\"ר זצללה\"ה הגיד בהא דבהגדה וירד מצרימה אנוס עפ\"י הדיבור עפ\"י דברי המדרש פרשה צ\"א מעולם לא אמר יעקב אבינו דבר של בטלה אלא כך אמר",
-          "note_he": "בפרשת וישב תרפ\"א מובאת בהרחבה תורת האבני נזר הנרמזת כאן בקצרה: מכיוון שמעולם לא הוציא יעקב דיבור בטל אלא באמירת למה הרעותם לי וברית הלשון מכוונת כנגד ברית המעור, נוצרה שם"
-        }
-      ]
-    },
     {
       "thread_id": "thr-vayeshev-5680-01-s08",
       "seg_index": 8,

@@ -1585,8 +1585,8 @@
       "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_91.10",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_91.10",
-      "angle_id": "ang-f80af8f3",
-      "angle_label_he": "הזמנת הפגם ליוסף והשבטים כפתח הכרחי לירידת הגלות",
+      "angle_id": "ang-f7b1c7c9",
+      "angle_label_he": "גלות מצרים אחזה ביעקב אבינו רק מחמת פגם קל בברית הלשון",
       "expounding_sources": [
         {
           "sefaria_ref": "Etz Yosef on Bereishit Rabbah 91:10:3",
@@ -2901,10 +2901,10 @@
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה ק׳:ט׳",
-      "sefaria_ref": "Bereshit Rabbah 100:9",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_100.9",
-      "canonical_excerpt_he": "...מַזָּלוֹת בָּרָקִיעַ. אָמַר רַבִּי שִׂמְלָאי אַתֶּם הַגּוּף וַאֲנִי הָרֹאשׁ (דברים לג, טז): תָּבוֹאתָה לְרֹאשׁ יוֹסֵף, אִין נְסִיב גּוּפָא מָה רֵישָׁא טָב, וְלֹא עוֹד אֶלָּא עַד שֶׁלֹא יְרַדְתֶּם לְכָאן הָיוּ קוֹרְאִים אוֹתִי עֶבֶד וּמֵאַחַר שֶׁיְּרַדְתֶּם לְכָאן הוֹדַעְתִּי הוֹגְנוֹסִים שֶׁלִּי, אִם כֵּן אֲנִי הוֹרֵג אֶתְכֶם, אֶתְמְהָא, אִם הוֹרֵג אֲנִי אֶתְכֶם הֵם אוֹמְרִין אֵין לִשְׁמֹר אֲמָנָה עִם זֶה, עִם אֶחָיו לֹא שָׁמַר אֲמָנָה עִם מִי הוּא מְשַׁמֵּר אֲמָנָה. הֵן אוֹמְרִין לֹא הָיוּ אֶחָיו, אֶלָּא כַּתְּ שֶׁל בַּחוּרִים רָאָה וְקָרָא אוֹתָן אֶחָיו, תֵּדַע לָךְ שֶׁהֲרֵי הוּא בַּסּוֹף הֵבִיא עֲלֵיהֶן עִלָּה וַהֲרָגָן. אָמַר מָה אֲנִי...",
+      "display_ref_he": "בראשית רבה ע״ה:ד׳",
+      "sefaria_ref": "Bereshit Rabbah 75:4",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_75.4",
+      "canonical_excerpt_he": "...יוֹסֵי יוֹסֵף קְטַנָּן שֶׁל שְׁבָטִים הָיָה וְנִזְדַּוְּגוּ לוֹ שְׁלשָׁה מַלְאָכִים, הֲדָא הוּא דִכְתִיב (בראשית לז, טו): וַיִּמְצָאֵהוּ אִישׁ (בראשית לז, טו): וַיִּשְׁאָלֵהוּ הָאִישׁ (בראשית לז, יז): וַיֹּאמֶר הָאִישׁ, זֶה שֶׁהוּא אֲבִיהֶן שֶׁל כֻּלָּן עַל אַחַת כַּמָּה וְכַמָּה. (בראשית לב, ד): לְפָנָיו, לָזֶה שֶׁבָּא שְׁעָתוֹ לִטֹּל הַמַּלְכוּת לְפָנָיו. רַבִּי יְהוֹשֻׁעַ אָמַר שָׁלַח פּוֹרְפִּירָא וּטְלָקֵיהּ קָדֳמוֹהִי, אָמַר לוֹ אֵין שְׁנֵי זַרְזִירִים יְשֵׁנִים עַל דַּף אֶחָד. (בראשית לב, ד):...",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -2919,29 +2919,38 @@
         "audit_id": "aud-cit-cue-vayeshev-5675-01-s06-114",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6315,
+          "composite_score": 0.5484,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.4286,
-            "relevance": 0.763,
-            "topic_alignment": 0.3337,
+            "lexical_fidelity": 0.2775,
+            "relevance": 0.3856,
+            "topic_alignment": 0.27,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
           "recommended_action": "blind_review_topic_alignment"
         }
       },
-      "source_url": "https://www.sefaria.org/Bereshit_Rabbah_100.9",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_100.9",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_75.4",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_100.9",
-      "apparatus_tier": "remez"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_75.4",
+      "apparatus_tier": "remez",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Bereshit Rabbah 100:9",
+          "display_he": "בראשית רבה ק׳:ט׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        }
+      ]
     }
   ],
   "parallels": [

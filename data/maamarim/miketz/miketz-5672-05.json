@@ -168,16 +168,15 @@
         "char_end": 162,
         "exact_text": "שנה הי' צריך להיות שנות רעב"
       },
-      "category": "rishonim",
+      "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
       "usage_role": "diyuk_wording",
-      "display_ref_he": "ספר הישר (מדרש) י״ב",
-      "sefaria_ref": "Sefer HaYashar (midrash), Book of Genesis, Vayigash 12",
-      "sefaria_url": "https://www.sefaria.org/Sefer_HaYashar_%28midrash%29%2C_Book_of_Genesis%2C_Vayigash_12",
-      "canonical_excerpt_he": "...ויברך יעקב את פרעה ויצא. בעת ההוא ישבו יעקב וכל בניו וכל ביתו, בארץ גושן. בשנה השנית היא, שנת שלושים ומאת שנה לחיי יעקב. ויכלכל יוסף את אביו ואת אחיו ואת כל בית אביו לפי הטף, כל ימי הרעב לא חסרו דבר. ויתן להם יוסף את מיטב כל הארץ, ויאכלו בני יעקב את טוב מצרים כל ימי יוסף. גם בגד ושמלה יתן להם יוסף לכל בית אביו שנה שנה, וישבו בני יעקב במצרים לבטח כל ימי יוסף אחיהם. ויעקב יאכל תמיד עם יוסף בשולחנו, לא סרו יעקב ובניו משולחן יוסף לילה ויום, מלבד אשר יאכלו בני יעקב בבתיהם. וכל מצרים אוכלים ושותים לחם כל ימי הרעב מבית יוסף, כי מכרו כל מצרים את כל אשר להם מפני...",
+      "display_ref_he": "בראשית רבה פ״ט:ו׳",
+      "sefaria_ref": "Bereshit Rabbah 89:6",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_89.6",
+      "canonical_excerpt_he": "...קוֹלָן נִכְנַס בְּאָזְנָיו, שֶׁבַע פָּרוֹת הַטּוֹבוֹת, שֶׁבַּע בָּנוֹת אַתָּה מוֹלִיד. שֶׁבַע פָּרוֹת הָרָעוֹת, שֶׁבַע בָּנוֹת אַתָּה קוֹבֵר. וְכֵן אָמְרוּ שֶׁבַע שִׁבֳּלִים הַטּוֹבוֹת, שֶׁבַע מַלְכֻיּוֹת אַתָּה מְכַבֵּשׁ. שֶׁבַּע שִׁבֳּלִים הָרָעוֹת, שֶׁבַע אִפַּרְכִיּוֹת מוֹרְדוֹת בָּךְ. הֲדָא הוּא דִכְתִיב (משלי יד, ו): בִּקֶּשׁ לֵץ חָכְמָה וָאָיִן, אֵלּוּ חַכְמֵי פַרְעֹה וְחַרְטֻמֵּי מִצְרַיִם. (משלי יד, ו): וְדַעַת לְנָבוֹן נָקֵל,... ... ...(משלי יד, ו): וְדַעַת לְנָבוֹן נָקֵל, זֶה יוֹסֵף.... ......",
       "source_text_available": true,
       "source_provider": "sefaria",
-      "source_url": "https://www.sefaria.org/Sefer_HaYashar_%28midrash%29%2C_Book_of_Genesis%2C_Vayigash_12",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
@@ -189,30 +188,46 @@
         "audit_id": "aud-cit-cue-miketz-5672-05-s01-072",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5873,
-          "weakest_dimension": "work_authority_match",
+          "composite_score": 0.4331,
+          "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.5529,
-            "relevance": 0.9,
-            "topic_alignment": 0.6713,
+            "lexical_fidelity": 0.18,
+            "relevance": 0.0,
+            "topic_alignment": 0.768,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.22,
+            "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "EXPLICIT_WORK_MISMATCH"
+            "MISSING_RARE_IDF"
           ],
-          "recommended_action": "re_retrieve_with_context_constraint"
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Sefer_HaYashar_%28midrash%29,_Book_of_Genesis,_Vayigash_12",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_89.6",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sefer_HaYashar_%28midrash%29,_Book_of_Genesis,_Vayigash_12",
-      "apparatus_tier": "remez"
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_89.6",
+      "apparatus_tier": "remez",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Bereshit Rabbah 89:6",
+          "display_he": "בראשית רבה פ״ט:ו׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        },
+        {
+          "sefaria_ref": "Bereshit Rabbah 98:2",
+          "display_he": "בראשית רבה צ״ח:ב׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        }
+      ],
+      "angle_id": "ang-cdb00fba",
+      "angle_label_he": "ביאור אחדות שנות השבע כאיסוף הניצוצות מול פירוד הרעב"
     },
     {
       "citation_id": "cit-mem-miketz-5672-05-s01-01",

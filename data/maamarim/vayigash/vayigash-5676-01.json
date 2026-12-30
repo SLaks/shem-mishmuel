@@ -2869,50 +2869,45 @@
         "char_end": 109,
         "exact_text": "אגלי טל"
       },
-      "category": "tanach",
+      "category": "acharonim_chassidus",
       "citation_mode": "explicit_locus",
       "usage_role": "proof_text",
-      "display_ref_he": "איוב ל״ח:כ״ח",
-      "sefaria_ref": "Job 38:28",
-      "sefaria_url": "https://www.sefaria.org/Job_38.28",
-      "canonical_excerpt_he": "הֲיֵשׁ־לַמָּטָ֥ר אָ֑ב א֥וֹ מִי־ה֝וֹלִ֗יד אֶגְלֵי־טָֽל׃",
+      "display_ref_he": "אגלי טל, הקדמה",
+      "sefaria_ref": "Otzaria:אגלי טל#11",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "...מאדומו\"ר זצ\"ל בפי' דברי הזוה\"ק שעל חטא שז\"ל אינו מועיל תשובה משום דתשובה הוא מלב כדכתיב ולבבו יבין ושב וגו'. ופגם שבזרע הוא במוח והרי הקלקול למעלה ממקום התיקון. וכן מצאתי בס' זרע קודש. וע\"כ עיון הלכה שהוא במוח. וכ\"ש מי שמחדש חדושים הרי התיקון ג\"כ במוח. ובזוה\"ק דבגלותא בתראה אתקיים בהו וימררו את חייהם בעבודה קשה זו קושיא בחומר דא ק\"ו ובלבנים דא ליבון הלכה ובכל עבודה בשדה דא ברייתא את כל עבודתם אשר עבדו בהם בפרך דא תיקו. הרי דכמו שהיה התיקון במצרים מפגם הוצאת שז\"ל כידוע ע\"י שיעבוד ועבודה גופנית....",
       "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
-      },
+      "source_provider": "otzaria",
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.5,
         "audit_id": "aud-cit-vayigash-5676-01-30",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9397,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.6158,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.68,
+            "relevance": 0.28,
+            "topic_alignment": 0.9028,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
+            "chronological_plausibility": 0.95
           },
           "action_flags": [],
-          "recommended_action": "none"
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Job_38.28",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Job_38.28",
-      "angle_id": "ang-297dfd1c",
-      "angle_label_he": "דברי המדרש וביאור תיקון הלב והשכל על ידי יהודה ויוסף",
-      "apparatus_tier": "makor"
+      "source_license": "Otzaria Open Library (Source Licenses / CC BY-NC-SA 4.0)",
+      "source_license_url": "https://github.com/Otzaria/otzaria-library",
+      "source_version_title": "Otzaria Open Jewish Library",
+      "source_version_url": "https://github.com/Otzaria/otzaria-library",
+      "apparatus_tier": "makor",
+      "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/DictaToOtzaria/%D7%A2%D7%A8%D7%95%D7%9A/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%94%D7%9C%D7%9B%D7%94/%D7%A9%D7%95%D7%9C%D7%97%D7%9F%20%D7%A2%D7%A8%D7%95%D7%9A/%D7%9E%D7%A4%D7%A8%D7%A9%D7%99%D7%9D/%D7%90%D7%92%D7%9C%D7%99%20%D7%98%D7%9C.txt"
     },
     {
       "citation_id": "cit-mem-vayigash-5676-01-s07-01",

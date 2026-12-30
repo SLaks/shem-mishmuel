@@ -1125,59 +1125,6 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-mem-vayigash-5675-05-s02-01",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 131,
-        "char_end": 138,
-        "exact_text": "קרא ק\"ש"
-      },
-      "category": "bavli",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "ברכות ס״ג ע״ב",
-      "sefaria_ref": "Berakhot 63b:11",
-      "sefaria_url": "https://www.sefaria.org/Berakhot_63b.11",
-      "canonical_excerpt_he": "אָמַר רַבִּי תַּנְחוּם בְּרֵיהּ דְּרַבִּי חִיָּיא אִישׁ כְּפַר עַכּוֹ: תֵּדַע — שֶׁהֲרֵי אָדָם קוֹרֵא קְרִיאַת שְׁמַע שַׁחֲרִית וְעַרְבִית, וְעֶרֶב אֶחָד אֵינוֹ קוֹרֵא — דּוֹמֶה כְּמִי שֶׁלֹּא קָרָא קְרִיאַת שְׁמַע מֵעוֹלָם.",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayigash-5675-05-s02-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7577,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Berakhot_63b.11",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Berakhot_63b.11",
-      "apparatus_tier": "remez"
-    },
-    {
       "citation_id": "cit-vayigash-5675-05-08",
       "seg_index": 3,
       "source_anchor": {
@@ -1244,7 +1191,7 @@
           "angle_label_he": "סתימת פרשת ויחי והסתם לב ישראל",
           "one_line_note_he": "הגור אריה מבאר בדברי רש\"י מדוע הקשה על סתימות פרשת ויחי דווקא מחמת היותה סתומה מכל וכל.",
           "excerpt_he": "ויחי יעקב למה פרשה זו סתומה. ב\"ר (צו, א). אף על גב שכמה פרשיות סתומות אינו מקשה רק בפרשה הזאת, לפי שהיא סתומה מכל וכל, שאין לה הפסק כמו שאר פרשיות סתומות. שהחלוק בין סתומות ובין פתוחות – שהסתומה היא מתחלת באותה שורה עצמה שמסיים בה הפרשה שלפניה, רק שמניח שיעור ט' אותיות, ופרשה פתוחה אינה מתחלת באותה שורה, אבל פרשה זו",
-          "stance": "disagrees"
+          "stance": "expands"
         },
         {
           "sefaria_ref": "Gur Aryeh on Bereishit 47:28:3",
@@ -1576,7 +1523,7 @@
         },
         {
           "stratum": "rishonim_supercommentaries",
-          "rhetorical_stance": "plugta_counter_thesis",
+          "rhetorical_stance": "complementary_elaboration",
           "display_ref_he": "גור אריה על בראשית מ״ז:כ״ח:א׳",
           "sefaria_ref": "Gur Aryeh on Bereishit 47:28:1",
           "source_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_47.28.1",

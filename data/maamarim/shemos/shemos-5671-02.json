@@ -556,7 +556,7 @@
       "display_ref_he": "בראשית רבה צ״ו:א׳",
       "sefaria_ref": "Bereshit Rabbah 96:1",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_96.1",
-      "canonical_excerpt_he": "וַיְחִי יַעֲקֹב בְּאֶרֶץ מִצְרַיִם (בראשית מז, כח), לָמָּה פָּרָשָׁה זוֹ סְתוּמָה מִכָּל הַפָּרָשִׁיּוֹת שֶׁל תּוֹרָה, אֶלָּא כֵּיוָן שֶׁנִּפְטַר אָבִינוּ יַעֲקֹב הִתְחִילָה שִׁעְבּוּד מִצְרַיִם עַל יִשְׂרָאֵל. דָּבָר אַחֵר, לָמָּה הִיא סְתוּמָה מִפְּנֵי שֶׁבִּקֵּשׁ יַעֲקֹב אָבִינוּ לְגַלּוֹת אֶת הַקֵּץ וְנִסְתַּם",
+      "canonical_excerpt_he": "וַיְחִי יַעֲקֹב בְּאֶרֶץ מִצְרַיִם (בראשית מז, כח), לָמָּה פָּרָשָׁה זוֹ סְתוּמָה מִכָּל הַפָּרָשִׁיּוֹת שֶׁל תּוֹרָה, אֶלָּא כֵּיוָן שֶׁנִּפְטַר אָבִינוּ יַעֲקֹב הִתְחִילָה שִׁעְבּוּד מִצְרַיִם עַל יִשְׂרָאֵל. דָּבָר אַחֵר, לָמָּה הִיא סְתוּמָה מִפְּנֵי שֶׁבִּקֵּשׁ יַעֲקֹב אָבִינוּ לְגַלּוֹת אֶת הַקֵּץ וְנִסְתַּם מִמֶּנּוּ. דָּבָר אַחֵר, לָמָּה הִיא סְתוּמָה מִפְּנֵי שֶׁסָּתַם מִמֶּנּוּ כָּל צָרוֹת שֶׁבָּעוֹלָם.",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -587,19 +587,19 @@
           "recommended_action": "none"
         }
       },
-      "quote_spans": [
-        [
-          146,
-          209
-        ]
-      ],
       "apparatus_tier": "makor",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_96.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_96.1",
-      "angle_id": "ang-78ec8d94",
-      "angle_label_he": "ביאור התחלת השעבוד הרוחני בהתקרבות יעקב למות והסתלקות הצלם"
+      "angle_id": "ang-ad3a1955",
+      "angle_label_he": "גלות מצרים אחזה ביעקב אבינו רק מחמת פגם קל בברית הלשון",
+      "quote_spans": [
+        [
+          146,
+          209
+        ]
+      ]
     },
     {
       "citation_id": "cit-shemos-5671-02-02",
@@ -660,69 +660,6 @@
       ]
     },
     {
-      "citation_id": "cit-shemos-5671-02-04",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 203,
-        "char_end": 250,
-        "exact_text": "פ' וארא כל זמן שאחד מן השבטים קיים לא הי' שעבוד"
-      },
-      "category": "zohar_kabbalah",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "ברטנורא על התורה, בראשית מ״ז:כ״ח:א׳",
-      "sefaria_ref": "External:ברטנורא על התורה, בראשית מ״ז:כ״ח:א׳",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "verification": {
-        "status": "unconfirmed_marked_circle",
-        "method": "deterministic_ngram",
-        "confidence": 1.0,
-        "audit_id": "aud-cit-shemos-5671-02-04",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.45,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.45,
-            "relevance": 0.45,
-            "topic_alignment": 0.74,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
-          },
-          "action_flags": [
-            "UNVERIFIED_EXTERNAL_TEXT"
-          ],
-          "recommended_action": "resolve_external_source_text"
-        }
-      },
-      "quoted_in_witnesses": [
-        {
-          "sefaria_ref": "Bartenura on Torah, Genesis 47:28:1",
-          "display_he": "ברטנורא על התורה, בראשית מ״ז:כ״ח:א׳",
-          "relationship_note_he": "מובא בעדות מאוחרת — המקור הראשי חסר בספריא",
-          "source_text_available": true
-        }
-      ],
-      "chain_children": [
-        {
-          "citation_id": "cit-ob-shemos-5671-02-s01-01",
-          "sefaria_ref": "Rashi on Exodus 6:16:1",
-          "display_he": "רש\"י על שמות ו׳:ט״ז:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "apparatus_tier": "makor",
-      "unresolved_source_id": "unres-c903300009"
-    },
-    {
       "citation_id": "cit-ob-shemos-5671-02-s01-01",
       "seg_index": 1,
       "source_anchor": {
@@ -771,16 +708,6 @@
       "source_license_url": "https://www.sefaria.org/Rashi_on_Exodus_6.16.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_6.16.1",
-      "cited_via": [
-        {
-          "citation_id": "cit-shemos-5671-02-04",
-          "sefaria_ref": "External:ברטנורא על התורה, בראשית מ״ז:כ״ח:א׳",
-          "display_he": "ברטנורא על התורה, בראשית מ״ז:כ״ח:א׳",
-          "source_text_available": false,
-          "source_provider": "unavailable",
-          "unresolved_source_id": "unres-c903300009"
-        }
-      ],
       "quote_spans": [
         [
           105,
