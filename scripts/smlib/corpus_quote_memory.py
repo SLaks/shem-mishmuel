@@ -34,6 +34,7 @@ if __package__ in (None, ""):
         core_hebrew_stem,
         expand_search_abbreviations,
         fold_final_letters,
+        matches_with_proclitics,
         norm_search_text,
         skeleton_word_clean,
         strip_proclitics,
@@ -52,6 +53,7 @@ else:
         core_hebrew_stem,
         expand_search_abbreviations,
         fold_final_letters,
+        matches_with_proclitics,
         norm_search_text,
         skeleton_word_clean,
         strip_proclitics,
@@ -94,8 +96,6 @@ def _is_honorific_abbr_token(raw_tok: str, honorific_set: frozenset[str]) -> boo
         return False
     if norm_q in honorific_set:
         return True
-    from .hebrew_norm import matches_with_proclitics
-
     return matches_with_proclitics(norm_q, honorific_set)
 
 
