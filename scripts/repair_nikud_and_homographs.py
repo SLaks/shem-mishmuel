@@ -3895,7 +3895,8 @@ def apply_post_merge_overlay_to_doc(
                 if ov_hit is not None and (
                     not na.has_vowel(choices[idx])
                     or (len(ov_hit[1]) >= 5 and cons_o not in _poly_cons and ov_hit[1] not in _poly_cons)
-                    or ov_hit[1] in ("איתא", "אלקות", "כנישו", "מדמא", "למיתי", "רגש")
+                    or ov_hit[1] in ("איתא", "אלקות", "כנישו", "מדמא", "למיתי")
+                    or (ov_hit[1] == "רגש" and not ov_hit[0].endswith("ה"))
                 ):
                     pf_ov, st_ov = ov_hit
                     p_ov = point_proclitic_prefix(pf_ov, oov_ov[st_ov]) if pf_ov else oov_ov[st_ov]
@@ -3921,6 +3922,22 @@ def apply_post_merge_overlay_to_doc(
                 tags[idx] = "override_cache"
         all_opts = [[] for _ in tok_spans]
         apply_collocation_guardrails([t[2] for t in tok_spans], all_opts, choices, tags)
+        for _tp_seg in seg.get("typos") or ():
+            if not isinstance(_tp_seg, dict):
+                continue
+            _tp_cs = int(_tp_seg.get("char_start") or -1)
+            _tp_ce = int(_tp_seg.get("char_end") or -1)
+            _tp_orig = str(_tp_seg.get("original_he") or "").strip()
+            _tp_sugg = str(_tp_seg.get("suggested_he") or "").strip()
+            for _t_i, (_ts_s, _ts_e, _ts_rtok) in enumerate(tok_spans):
+                if max(_ts_s, _tp_cs) < min(_ts_e, _tp_ce):
+                    _l_tp, _c_tp, _r_tp = strip_outer_punct(_ts_rtok)
+                    if _tp_orig == "דברנו" and "דברינו" in _tp_sugg and na.strip_nikud(_c_tp) == "דברנו":
+                        choices[_t_i] = f"{_l_tp}דְּבָרֵנוּ{_r_tp}"
+                        tags[_t_i] = "typo_nominal_projection"
+                    elif _tp_orig == "השתוקקת" and "השתוקקות" in _tp_sugg and na.strip_nikud(_c_tp) == "השתוקקת":
+                        choices[_t_i] = f"{_l_tp}הִשְׁתּוֹקְקֻת{_r_tp}"
+                        tags[_t_i] = "typo_nominal_projection"
         if ctx_overrides and mid:
             s_idx = seg.get("seg_index")
             for idx, (_, _, rtok) in enumerate(tok_spans):

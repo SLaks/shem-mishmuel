@@ -1316,6 +1316,60 @@ def repair_impossible_phonological_nikud(pointed: str, next_cons: str = "") -> s
         if cls[_itav_a][0] == "ת" and "\u05bc" in cls[_itav_a][1]:
             cls[_itav_a] = ("ת", cls[_itav_a][1].replace("\u05bc", ""))
             changed = True
+    # Chassidic אלקות* corrupted patach+dagesh-lamed (`אַלְּקוּתוֹ` -> `אֱלֹקוּתוֹ`)
+    _elok_pos = cons.find("אלקות")
+    if _elok_pos == 0 or (_elok_pos in (1, 2) and is_valid_proclitic_prefix(cons[:_elok_pos])):
+        _ia_e, _il_e, _ik_e, _iv_e = (
+            heb_indices[_elok_pos],
+            heb_indices[_elok_pos + 1],
+            heb_indices[_elok_pos + 2],
+            heb_indices[_elok_pos + 3],
+        )
+        if "\u05b7" in cls[_ia_e][1] and "\u05bc" in cls[_il_e][1]:
+            cls[_ia_e] = ("א", "\u05b1")
+            cls[_il_e] = ("ל", "\u05b9")
+            cls[_ik_e] = ("ק", "")
+            cls[_iv_e] = ("ו", "\u05bc")
+            changed = True
+    # Corrupted `[וכשד]?אִיְּנוּ` (`כְּאִיְּנוּ` -> `כְּאֵינוֹ`)
+    if cons in ("אינו", "כאינו", "שאינו", "ואינו", "דאינו"):
+        _iy_ai, _in_ai, _iv_ai = heb_indices[-3], heb_indices[-2], heb_indices[-1]
+        if "\u05bc" in cls[_iy_ai][1] and "\u05bc" in cls[_iv_ai][1]:
+            cls[heb_indices[-4]] = ("א", "\u05b5")
+            cls[_iy_ai] = ("י", "")
+            cls[_in_ai] = ("נ", "")
+            cls[_iv_ai] = ("ו", "\u05b9")
+            changed = True
+    # Impossible Nitpael `נִתַּC₁ְC₂ָ...` dagesh in tav (`נִתַּגְּרָה` -> `נִתְגָּרָה`, excluding 3-letter pe-nun stems)
+    for _nt_off in (0, 1):
+        if _nt_off == 1 and (not cons or cons[0] not in ("ו", "ש", "ד", "כ")):
+            continue
+        _nt_sub = cons[_nt_off:]
+        if len(_nt_sub) >= 5 and _nt_sub.startswith("נת") and not _nt_sub.startswith(("נתנ", "נתק", "נתצ", "נתש")):
+            _in_nt, _it_nt, _ic1_nt = (
+                heb_indices[_nt_off],
+                heb_indices[_nt_off + 1],
+                heb_indices[_nt_off + 2],
+            )
+            if (
+                "\u05b4" in cls[_in_nt][1]
+                and "\u05bc" in cls[_it_nt][1]
+                and "\u05b7" in cls[_it_nt][1]
+                and "\u05b0" in cls[_ic1_nt][1]
+            ):
+                cls[_it_nt] = ("ת", "\u05b0")
+                _c1_d = "\u05bc" if cls[_ic1_nt][0] in _BGDKFT else ""
+                cls[_ic1_nt] = (cls[_ic1_nt][0], f"{_c1_d}\u05b8")
+                changed = True
+    # Impossible bare final non-yod consonant carrying standalone chirik (`הַעֲבִרִ` -> `הַעֲבֵר`)
+    if len(heb_indices) >= 3:
+        _ilast = heb_indices[-1]
+        _iprev = heb_indices[-2]
+        if cls[_ilast][0] != "י" and cls[_ilast][1] == "\u05b4":
+            cls[_ilast] = (cls[_ilast][0], "")
+            if "\u05b4" in cls[_iprev][1]:
+                cls[_iprev] = (cls[_iprev][0], cls[_iprev][1].replace("\u05b4", "\u05b5"))
+            changed = True
     # Definite article `הַרְ-` before resh without dagesh -> compensatory kamatz `הָרְ-`
     # (excluding Hiphil imperatives/infinitives `הַרְבֵּה`, `הַרְבּוֹת`, `הַרְגֵּשׁ`, `הַרְאֵינִי` and construct `הַרְרֵי`).
     for pref_len in (0, 1):

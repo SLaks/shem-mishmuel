@@ -1400,6 +1400,16 @@ def _det_polysemous_shortcut(
     next_word = right_ctx.split()[0] if right_ctx.split() else ""
     nw_clean = next_word.strip(",.;:!?()[]\"'")
 
+    # `ע"ז` / `וע"ז`: after communicative/evidential/referential verbs without avodah-zarah triggers -> על זה
+    if norm_tok in ('ע"ז', 'וע"ז'):
+        conj_az = "ו" if norm_tok.startswith("ו") else ""
+        near_az = raw[max(0, start - 28) : min(len(raw), end + 28)]
+        if re.search(
+            r"(?:מעידין|מעידים|מעיד|מדבר|מדברים|כותב|כתב|כתבו|אמר|אמרו|פירש|קאי|סומך|מיוסד|מורה|הקשה|הקשו|רמז|נרמז)\s+$",
+            left_ctx,
+        ) and not re.search(r"""(?:ג["״']ע|שפ["״']ד|עכו["״']ם|פסל|אלילים)""", near_az):
+            return f"{conj_az}על זה"
+
     # `ע"כ`: followed by comma/period/colon -> עד כאן; mid-clause without quote-end punctuation -> על כן
     if norm_tok == 'ע"כ':
         if next_ch in (",", ".", ":", ";"):
@@ -1659,6 +1669,14 @@ def resolve_gershayim_token(
         if re.search(r"(?:גמטריא|גימטריא|גמט['׳])\s+$", left_hg) and not re.search(r"(?:גבורות|חסדים)", wide_hg):
             return "ה״ג (גימטריא שמונה)", None, "deterministic_context"
 
+    if norm_tok in ('רמ"א', 'ורמ"א'):
+        win_rma = raw[max(0, start - 68) : min(len(raw), end + 68)]
+        if re.search(
+            r"""(?:במדרש|במשנה|תנן|תניא|ברייתא|רי["״]א|ר["״]י\s+אומר|ר['׳]\s+[א-ת]+['׳]?\s+אמר)""", win_rma
+        ) and not re.search(r'(?:שו["״]ע|או["״]ח|יו["״]ד|אה["״]ע|חו["״]מ|הג["״]ה|בדרכי\s+משה)', win_rma):
+            conj_rma = "ו" if norm_tok.startswith("ו") else ""
+            return f"{conj_rma}רבי מאיר אומר", None, "deterministic_context"
+
     if norm_tok == 'רשב"א' and re.search(r"בספרי\s+$", raw[max(0, start - 16) : start]):
         return 'רבי שמעון בר יוחאי (דפוס: רשב"א)', None, "deterministic_context"
 
@@ -1737,30 +1755,9 @@ def resolve_gershayim_token(
     if comm_exp:
         return comm_exp, None, "deterministic_commentator"
 
-    _CONSTRUCT_DEFINITE_STEMS = frozenset(
-        {
-            'או"ה',
-            'אומה"ע',
-            'רוה"ק',
-            'בהמ"ק',
-            'ביהמ"ק',
-            'ברהמ"ז',
-            'קה"ק',
-            'קוה"ק',
-            'עה"ח',
-            'בעה"ב',
-            'מה"ש',
-            'מלה"ש',
-            'כנה"ג',
-            'רה"ר',
-            'רה"י',
-            'יוה"כ',
-            'יוהכ"פ',
-            'תקה"ז',
-            'תחה"מ',
-            'א"י',
-        }
-    )
+    from smlib.adaptive_patterns import load_effective_pattern_set_from_disk as _load_cds
+
+    _CONSTRUCT_DEFINITE_STEMS = _load_cds("construct_definite_rt_stems_he", learning_path=learning_path)
     for stem, (stem_exp, allowed_pfs) in DEFINITE_ENTRIES.items():
         if norm_tok.endswith(stem):
             pf = norm_tok[: len(norm_tok) - len(stem)]

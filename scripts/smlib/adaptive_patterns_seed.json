@@ -1802,8 +1802,6 @@
       "min_distinct_sources": 2,
       "min_rate": 0.9,
       "seeds": [
-        "אברהם",
-        "אדם",
         "אומר",
         "אומרים",
         "אינו",
@@ -1817,7 +1815,6 @@
         "גבול",
         "גדר",
         "דבר",
-        "דעת",
         "דעתו",
         "דעתם",
         "האדם",
@@ -1825,10 +1822,7 @@
         "העקידה",
         "וגבול",
         "חלקי",
-        "יוסף",
-        "יעקב",
         "יצחק",
-        "ישראל",
         "לבדו",
         "לגמרי",
         "למעלה",
@@ -1837,13 +1831,9 @@
         "מגדר",
         "מזוזה",
         "ממנו",
-        "מצרים",
-        "משה",
         "נגלה",
         "עלה",
         "ענין",
-        "עתיד",
-        "פרעה",
         "קורא",
         "ראה",
         "ראוי",
@@ -1865,6 +1855,9 @@
       "seeds": [
         "אברהם יצחק יעקב",
         "כך עלה על דעת יהודה",
+        "לקבל על עצמו להיות",
+        "צריך לקבל על עצמו",
+        "צריך לקבל על עצמו להיות",
         "קודש ואינו",
         "קריעת ים סוף בלי"
       ]
@@ -1880,7 +1873,8 @@
         "הביט בתורה||midrash_aggadah||Bereshit Rabbah 1:||בראשית רבה א׳:א׳",
         "יומא דנשמתא||zohar_kabbalah||Zohar, Vayakhel||זוהר הקדוש (פרשת ויקהל)",
         "לשמא דקב\"ה||zohar_kabbalah||Zohar, Toldot||זוהר הקדוש, תולדות",
-        "מתי יגיעו מעשי למעשה אבותי||midrash_aggadah||Tanna DeBei Eliyahu Rabbah 25||תנא דבי אליהו רבה פרק כ״ה"
+        "מתי יגיעו מעשי למעשה אבותי||midrash_aggadah||Tanna DeBei Eliyahu Rabbah 25||תנא דבי אליהו רבה פרק כ״ה",
+        "שלמה כיוסף||midrash_aggadah||Midrash Tanchuma, Vayigash||מדרש תנחומא, ויגש"
       ]
     },
     "feminine_plural_nouns_for_shleimot_he": {
@@ -1966,7 +1960,12 @@
         "שופטים\\s+(?P<bad>י[\"״]ז)\\s+י[\"״]ג\\b||ז׳||||missing_or_extra_letter||טעות דפוס בציון הפרק בשופטים (צ״ל ז׳ י״ג)||שעורים",
         "נר\\s+בגי?מטריא\\s+(?P<bad>רמ[\"״]ח)\\b||ר״ן||||ocr_letter_swap||טעות דפוס בגימטריאת נר (צ״ל ר״ן = 250, וכמבואר בהמשך ועוד שנים לעומת שני עינים)||שני עינים",
         "הי['׳]\\s+להם\\s+(?:נמי\\s+|גם\\s+)?(?P<bad>אחוזה)\\b||אחיזה||אֲחִיזָה||ocr_letter_swap||טעות דפוס בהחלפת יו״ד בווי״ו בצירוף הי׳ להם אחיזה||",
-        "בהשגחה\\s+(?P<bad>מדיוקת)\\b||מדויקת||מְדוּיֶּקֶת||ocr_letter_swap||שיכול אותיות בדפוס בתיבת מדויקת||"
+        "בהשגחה\\s+(?P<bad>מדיוקת)\\b||מדויקת||מְדוּיֶּקֶת||ocr_letter_swap||שיכול אותיות בדפוס בתיבת מדויקת||",
+        "(?:כתבו|דקדקו|הקשו|פירשו)\\s+(?P<bad>המפורשים)\\s+(?:בפסוק|על)\\b||המפרשים||הַמְּפָרְשִׁים||ocr_letter_swap||טעות דפוס בתוספת אות וי״ו בתיבת המפרשים||",
+        "(?P<bad>השתוקקת)\\s+(?:עצומה|גדולה|רבה|נפלאה)\\b||השתוקקות||הִשְׁתּוֹקְקוּת||missing_or_extra_letter||השמטת אות וי״ו בדפוס בשם העצם השתוקקות||",
+        "(?P<bad>להכנים)\\s+בלבם\\b||להכניס||לְהַכְנִיס||ocr_letter_swap||טעות דפוס בהחלפת סמ״ך במ״ם סופית בתיבת להכניס||",
+        "לרמוז\\s+על\\s+(?P<bad>מהונו)\\b||מהותו||מַהוּתוֹ||ocr_letter_swap||טעות דפוס בהחלפת תי״ו בנו״ן בתיבת מהותו||",
+        "ו?רצון\\s+(?P<bad>הי['׳])(?=\\s+(?:שיהי['׳]|ית['׳]|יתברך|כך|כן|לעשות|להטיב)[\\s,.:;?!)]|\\s+שיהי['׳]$)||ה׳||||ocr_letter_swap||טעות דפוס בתוספת אות יו״ד בשם ה׳ (צ״ל רצון ה׳)||"
       ]
     },
     "bibliographic_book_title_cues_he": {
@@ -1988,6 +1987,59 @@
         "בשו\"ת",
         "הספר",
         "הקדמת"
+      ]
+    },
+    "construct_definite_rt_stems_he": {
+      "kind": "token_set",
+      "description": "Definite construct-state Rashei Tevos stems (e.g. בהמ\"ק, רוה\"ק, יוה\"כ) whose nomen regens cannot take a doubled leading definite article ה- after proclitics.",
+      "proclitic_aware": false,
+      "min_count": 2,
+      "min_distinct_sources": 2,
+      "min_rate": 0.95,
+      "seeds": [
+        "א\"י",
+        "או\"ה",
+        "אומה\"ע",
+        "בהמ\"ק",
+        "ביהמ\"ק",
+        "בעה\"ב",
+        "ברהמ\"ז",
+        "חה\"מ",
+        "חוה\"מ",
+        "יו\"ט",
+        "יוה\"כ",
+        "יוהכ\"פ",
+        "כנה\"ג",
+        "מה\"ש",
+        "מלה\"ש",
+        "עה\"ח",
+        "קה\"ק",
+        "קוה\"ק",
+        "ר\"ה",
+        "רה\"י",
+        "רה\"ר",
+        "רוה\"ק",
+        "שמ\"ע",
+        "שמ\"ת",
+        "תחה\"מ",
+        "תקה\"ז"
+      ]
+    },
+    "explicit_rishonim_work_cues_he": {
+      "kind": "token_set",
+      "description": "Explicit philosophical/mussar Rishonim work cues (<cue_he>=><sefaria_prefix>||<canonical_he>||<category>) enforcing hard work-family honesty against verse-echo hijacks.",
+      "proclitic_aware": false,
+      "min_count": 2,
+      "min_distinct_sources": 2,
+      "min_rate": 0.95,
+      "seeds": [
+        "בחובות הלבבות=>Duties of the Heart||חובות הלבבות||rishonim",
+        "בכוזרי=>Kuzari||ספר הכוזרי||rishonim",
+        "במורה נבוכים=>Guide for the Perplexed||רמב״ם, מורה נבוכים||rishonim",
+        "בספר המורה=>Guide for the Perplexed||רמב״ם, מורה נבוכים||rishonim",
+        "בספר העיקרים=>Sefer HaIkkarim||ספר העיקרים||rishonim",
+        "בשערי תשובה=>Shaarei Teshuvah||רבינו יונה, שערי תשובה||rishonim",
+        "הכוזרי=>Kuzari||ספר הכוזרי||rishonim"
       ]
     }
   }

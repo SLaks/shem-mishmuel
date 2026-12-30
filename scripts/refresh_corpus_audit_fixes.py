@@ -402,6 +402,12 @@ def refresh_shard_in_place(
         changed = True
         stats["false_positive_typos_pruned"] += n_pruned_fp
 
+    from shard_finalizer import heal_occasion_year_label
+
+    if heal_occasion_year_label(doc):
+        changed = True
+        stats["occasion_year_labels_healed"] += 1
+
     if ccb.unify_intra_maamar_unresolved(doc, lic_resolver):
         changed = True
         stats["intra_maamar_unresolved_unified_shards"] += 1

@@ -2107,6 +2107,9 @@ def upgrade_and_rebuild_global_indexes(
                             cur_rks.append(kid)
                             target_seg["resolves_kushya_ids"] = cur_rks
             if is_run_shard:
+                from smlib.print_parity_apparatus import prune_off_section_curated_parallels as _prune_pp_am
+
+                _prune_pp_am(doc, audits_by_id=existing_audits)
                 sf.finalize_shard(
                     doc,
                     sqlite_cur=cur_score,

@@ -2302,8 +2302,6 @@ def discover_curated_multigranularity_parallels(
                     continue
                 if not has_zero_pars and seed_usage[seed.seed_id] >= MAX_SEED_USES and mid != "vayigash-5677-01":
                     continue
-                if seed.preferred_sections and sec_id not in seed.preferred_sections:
-                    continue
                 # Respect validate_data chronology gate on lineage_root
                 if seed.relationship_type == "lineage_root" and seed.reliability != "primary":
                     continue
@@ -2313,13 +2311,7 @@ def discover_curated_multigranularity_parallels(
                 matched_triggers = sum(
                     1 for trig in seed.trigger_stems_he if trig in clean_seg or trig in all_stems or trig in res_stems
                 )
-                if seed.seed_id == "imrei-emet-tzafnat-paneach-reception" and not any(
-                    k in clean_seg for k in ("צפנת", "פענח", "ויתנכר")
-                ):
-                    continue
-                if seed.seed_id == "mei-hashiloach-vayigash-yehudah-yosef-plugta" and "יהודה" not in clean_seg:
-                    continue
-                if matched_triggers < seed.min_stem_matches:
+                if _is_off_topic_curated_seed(seed, sec_id, clean_seg, matched_triggers):
                     continue
                 if (
                     seed.preferred_roles
@@ -2444,8 +2436,18 @@ def discover_curated_multigranularity_parallels(
             best_peer_mid = ""
             best_peer_seg: Mapping[str, object] | None = None
             best_ov = 0
+            _src_raws_disc = [
+                str(s.get("source_raw") or "")
+                for s in cast(Sequence[Mapping[str, object]], doc.get("segments") or ())
+                if isinstance(s, Mapping)
+            ]
             for peer_mid, peer_doc in shard_docs.items():
-                if peer_mid == mid or str(peer_doc.get("section_id") or "") == sec_id:
+                p_sec_d = str(peer_doc.get("section_id") or "")
+                if (
+                    peer_mid == mid
+                    or p_sec_d == sec_id
+                    or _is_off_holiday_xparsha_target(p_sec_d, sec_id, _src_raws_disc)
+                ):
                     continue
                 p_yr = peer_doc.get("year")
                 p_ynum = int(cast(int, p_yr.get("numeric") or 0)) if isinstance(p_yr, Mapping) else 9999
@@ -2596,7 +2598,38 @@ def _is_off_topic_curated_seed(
         return True
     if seed.seed_id == "mei-hashiloach-vayigash-yehudah-yosef-plugta" and "יהודה" not in clean_seg:
         return True
+    if seed.sefaria_ref == "Torah Or, Terumah 80a" and not any(
+        k in clean_seg for k in ("קנין", "קניין", "רשות היחיד", "רשות הרבים", "הוצאה", "בירור")
+    ):
+        return True
     return matched_triggers < seed.min_stem_matches
+
+
+_HOLIDAY_XPARSHA_KEYWORDS_HE: dict[str, tuple[str, tuple[str, ...]]] = {
+    "chanukah": ("Chanukah", ("חנוכה", "יון", "יוונים", "חשמונאי")),
+    "purim": ("Purim", ("פורים", "מגילה", "עמלק", "אסתר", "מרדכי", "המן")),
+    "pesach": ("Pesach", ("פסח", "מצרים", "מצה", "יציאת מצרים")),
+    "shavuos": ("Shavuot", ("שבועות", "מתן תורה", "סיני")),
+    "rosh_hashanah": ("Rosh Hashanah", ("ראש השנה", "שופר", "תקיעה", "מלכיות")),
+    "yom_kippur": ("Yom Kippur", ("יום הכיפורים", 'יוה"כ', "כיפור", "כפרה", "תשובה")),
+    "sukkos": ("Sukkot", ("סוכות", "סוכה", "לולב", "אתרוג", "אושפיזין", "שמחת תורה")),
+}
+
+
+def _is_off_holiday_xparsha_target(
+    target_ref_or_sec: str,
+    source_sec_id: str,
+    segs_raw: Iterable[str],
+) -> bool:
+    """Return True if a cross-parsha `par-xparsha-*` parallel points to a Yom Tov section unmentioned in `segs_raw`."""
+    norm_corpus = " ".join(norm_quotes(strip_diacritics(s)) for s in segs_raw)
+    for hol_sec, (hol_en, hol_kws) in _HOLIDAY_XPARSHA_KEYWORDS_HE.items():
+        if source_sec_id == hol_sec:
+            continue
+        if target_ref_or_sec == hol_sec or hol_en.lower() in target_ref_or_sec.lower():
+            if not any(kw in norm_corpus for kw in hol_kws):
+                return True
+    return False
 
 
 def prune_off_section_curated_parallels(
@@ -2634,6 +2667,13 @@ def prune_off_section_curated_parallels(
             if _is_off_topic_curated_seed(seed_p, sec_id_p, clean_seg_p, m_cnt_p):
                 dropped_cur_pars.append(p_item)
                 continue
+        if pid_p.startswith("par-xparsha-") and _is_off_holiday_xparsha_target(
+            str(p_item.get("target_maamar_id") or "") + " " + sref_p,
+            sec_id_p,
+            segs_raw_p.values(),
+        ):
+            dropped_cur_pars.append(p_item)
+            continue
         if pid_p.startswith("par-xparsha-"):
             fn_cur = str(p_item.get("footnote_he") or "")
             ver_p = p_item.get("verification")
@@ -2697,6 +2737,12 @@ def ensure_cross_parsha_fallback_parallels(
         has_valid_p = False
         for pi in pars_p:
             pid_i = str(pi.get("parallel_id") or "")
+            if pid_i.startswith("par-xparsha-") and _is_off_holiday_xparsha_target(
+                str(pi.get("target_maamar_id") or "") + " " + str(pi.get("sefaria_ref") or ""),
+                sec_p,
+                segs_p.values(),
+            ):
+                continue
             if pid_i.startswith("par-xparsha-"):
                 ver_xp = pi.get("verification")
                 aid_xp = str(ver_xp.get("audit_id") or "") if isinstance(ver_xp, Mapping) else ""
@@ -2761,7 +2807,8 @@ def ensure_cross_parsha_fallback_parallels(
         q_st = set(_tokenize_he_stems(yesod_p))
         best_pm, best_ps, best_ov = "", None, 0
         for pmid, pdoc in loaded_by_mid.items():
-            if pmid == mid_p or str(pdoc.get("section_id") or "") == sec_p:
+            psec_cand = str(pdoc.get("section_id") or "")
+            if pmid == mid_p or psec_cand == sec_p or _is_off_holiday_xparsha_target(psec_cand, sec_p, segs_p.values()):
                 continue
             pyr_obj = pdoc.get("year")
             pyn = int(cast(int, pyr_obj.get("numeric") or 9999)) if isinstance(pyr_obj, Mapping) else 9999
@@ -2799,6 +2846,11 @@ def ensure_cross_parsha_fallback_parallels(
                 aid_n = _clean_slug_id(f"aud-par-xparsha-{mid_p}-s{fsi:02d}")
                 pstep_w = str(best_ps.get("step_he") or "יסוד מקביל בשם משמואל")
                 disp_peer = f"{section_title_he(psec_w)} {pyhe_w} אות {int_to_hebrew_gematria(psidx_w)}"
+                for _old_xp in [op for op in pars_p if str(op.get("parallel_id") or "") == pid_n]:
+                    _old_aid = str(cast(Mapping[str, object], _old_xp.get("verification") or {}).get("audit_id") or "")
+                    if _old_aid:
+                        audits_by_id.pop(_old_aid, None)
+                pars_p = [op for op in pars_p if str(op.get("parallel_id") or "") != pid_n]
                 pars_p.append(
                     {
                         "parallel_id": pid_n,

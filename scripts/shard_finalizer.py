@@ -315,6 +315,135 @@ def sync_girsa_variant_and_note(doc: dict[str, Any]) -> tuple[int, int]:
     return upgraded, cleaned
 
 
+def heal_occasion_year_label(doc: dict[str, Any]) -> bool:
+    """Repair OCR-corrupted Hebrew year tokens inside `occasion.label_he` (e.g. `שנת תשרע"ו` -> `שנת תרע"ו`) from canonical `year_he`."""
+    import re as _re_occ
+    from smlib.hebrew_norm import norm_quotes as _nq_occ
+
+    yr_obj = doc.get("year")
+    yr_he = str(doc.get("year_he") or (yr_obj.get("hebrew") if isinstance(yr_obj, dict) else "") or "").strip()
+    occ = doc.get("occasion")
+    if not yr_he or not isinstance(occ, dict):
+        return False
+    lbl = str(occ.get("label_he") or "")
+    if not lbl:
+        return False
+    yr_nq = _nq_occ(yr_he)
+    if yr_nq.startswith("תר") and len(yr_nq) >= 4:
+        bad_tash = "תש" + yr_nq[1:]  # e.g. תרע"ו -> תשרע"ו
+        for cand_bad in (bad_tash, bad_tash.replace('"', "״")):
+            if cand_bad in lbl:
+                quote_ch = "״" if "״" in cand_bad else ('"' if '"' in cand_bad else "")
+                rep_yr = yr_nq.replace('"', quote_ch) if quote_ch else yr_he
+                occ["label_he"] = _re_occ.sub(_re_occ.escape(cand_bad), rep_yr, lbl)
+                return True
+    return False
+
+
+def complete_short_canonical_excerpts(doc: dict[str, Any], sqlite_cur: sqlite3.Cursor) -> int:
+    """Replace truncated `canonical_excerpt_he` strings when the full verified Sefaria segment is <= 560 chars."""
+    import re as _re_sh
+
+    repaired = 0
+    reg = ccb.get_works_registry()
+    for cit in doc.get("citations") or ():
+        if not isinstance(cit, dict) or not bool(cit.get("source_text_available", True)):
+            continue
+        sr = str(cit.get("sefaria_ref") or "").strip()
+        ex = str(cit.get("canonical_excerpt_he") or "")
+        if sr and not reg.is_external_ref(sr) and 0 < len(ex) < 420:
+            row = sqlite_cur.execute("SELECT he_text FROM segments WHERE sefaria_ref=?", (sr,)).fetchone()
+            if row and row[0]:
+                full_s = _re_sh.sub(r"<[^>]+>", "", str(row[0])).replace("&nbsp;", " ").strip()
+                if len(ex) + 18 < len(full_s) <= 560:
+                    cit["canonical_excerpt_he"] = full_s
+                    cit.pop("quote_spans", None)
+                    repaired += 1
+    return repaired
+
+
+def heal_parallel_one_line_notes(doc: dict[str, Any]) -> int:
+    """Heal mid-sentence truncated `one_line_note_he` summaries on parallels from `footnote_he`."""
+    healed = 0
+    for par in doc.get("parallels") or ():
+        if not isinstance(par, dict):
+            continue
+        old_oln = str(par.get("one_line_note_he") or "")
+        fn_full = str(par.get("footnote_he") or "").strip()
+        if old_oln and fn_full:
+            oln_r = old_oln.rstrip()
+            if (
+                (old_oln != oln_r or (len(oln_r) >= 110 and not oln_r.endswith((".", "!", "?", "]"))))
+                and fn_full.startswith(oln_r)
+                and len(fn_full) > len(oln_r)
+            ):
+                first_sent = fn_full.split(". ", 1)[0].strip()
+                if len(first_sent) > 155:
+                    for cl_sep in (", ורק ", ", ואילו ", ", ועל ", "; "):
+                        if cl_sep in first_sent and first_sent.index(cl_sep) >= 45:
+                            first_sent = first_sent[: first_sent.index(cl_sep)].strip()
+                            break
+                if first_sent and not first_sent.endswith((".", "!", "?", "]")):
+                    first_sent = f"{first_sent}."
+                if len(first_sent) >= 12 and first_sent != old_oln:
+                    par["one_line_note_he"] = first_sent
+                    healed += 1
+    return healed
+
+
+def sanitize_shard_angle_labels(doc: dict[str, Any], *, learning_path: Path | None = None) -> int:
+    """Heal Divine-Name truncations and drop ungrounded or mid-clause truncated `angle_label_he` strings."""
+    from smlib.citation_graph import (
+        clean_complete_angle_phrase,
+        heal_truncated_divine_name_angle,
+        is_angle_label_grounded_in_maamar,
+        is_clean_angle_label_he,
+    )
+
+    maamar_text = " ".join(
+        [
+            str((doc.get("title") or {}).get("header_he") or ""),
+            str((doc.get("mavo") or {}).get("summary_he") or ""),
+            *(
+                f"{s.get('source_raw') or ''} {s.get('step_he') or ''}"
+                for s in (doc.get("segments") or ())
+                if isinstance(s, dict)
+            ),
+        ]
+    )
+    segs_by_idx = {
+        int(s.get("seg_index") or 0): str(s.get("source_raw") or "")
+        for s in (doc.get("segments") or ())
+        if isinstance(s, dict)
+    }
+    cleaned_n = 0
+    for cit in doc.get("citations") or ():
+        if not isinstance(cit, dict) or not cit.get("angle_label_he"):
+            continue
+        old_lbl = str(cit.get("angle_label_he") or "")
+        seg_txt = segs_by_idx.get(int(cit.get("seg_index") or 0), "")
+        healed_lbl = heal_truncated_divine_name_angle(old_lbl, seg_txt or maamar_text)
+        cleaned_lbl = clean_complete_angle_phrase(healed_lbl, max_chars=92, learning_path=learning_path)
+        has_exps = bool(cit.get("expounding_sources"))
+        is_grounded = bool(
+            cleaned_lbl and is_angle_label_grounded_in_maamar(cleaned_lbl, maamar_text, learning_path=learning_path)
+        )
+        if (
+            old_lbl.startswith("כיוון:")
+            or not cleaned_lbl
+            or not is_clean_angle_label_he(cleaned_lbl, learning_path=learning_path)
+            or not is_grounded
+        ):
+            cit.pop("angle_label_he", None)
+            if not has_exps:
+                cit.pop("angle_id", None)
+            cleaned_n += 1
+        elif cleaned_lbl != old_lbl:
+            cit["angle_label_he"] = cleaned_lbl
+            cleaned_n += 1
+    return cleaned_n
+
+
 def finalize_shard(
     doc: dict[str, Any],
     *,
@@ -358,7 +487,11 @@ def finalize_shard(
     n_pruned_tp = dt.prune_false_positive_typos_in_shard(doc, learning_path=learning_path)
     n_geresh_tp = dt.apply_known_geresh_ocr_typos_to_shard(doc, learning_path=learning_path)
     n_rt_suppressed = rtr.suppress_rt_overlapping_non_acronym_typos(doc)
-    ch_sr_san = tsr.sanitize_shard_self_refs(doc)
+    ch_occ = heal_occasion_year_label(doc)
+    n_short_ex = complete_short_canonical_excerpts(doc, sqlite_cur)
+    n_par_oln = heal_parallel_one_line_notes(doc)
+    n_ang_san = sanitize_shard_angle_labels(doc, learning_path=learning_path)
+    ch_sr_san = tsr.sanitize_shard_self_refs(doc) or ch_occ or bool(n_short_ex or n_par_oln or n_ang_san)
     ch_cw = scrub_collective_witness_chunks(doc)
     ch_exp = cep.deduplicate_maamar_expounders(doc, learning_path=learning_path)
     ch_ed = sync_shard_editorial(doc, create_if_missing=create_editorial_if_missing)
