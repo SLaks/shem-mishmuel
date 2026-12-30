@@ -38,6 +38,9 @@ def test_hiphil_action_noun_sibilant_and_passive_participle_uyan_nikud() -> None
     assert repair_impossible_phonological_nikud("הַשְּׁפָּלָה") == "הַשְׁפָּלָה"
     assert repair_impossible_phonological_nikud("שֶׁהַשְּׁפָּעָתוֹ") == "שֶׁהַשְׁפָּעָתוֹ"
     assert repair_impossible_phonological_nikud("הַשְּׁגָּחָה") == "הַשְׁגָּחָה"
+    # Definite ordinals/nouns with existing dagesh + shva (`הַשְּׁלִישִׁי`) must never gain a second dagesh via mid-cluster backtracking
+    assert repair_impossible_phonological_nikud("הַשְּׁלִישִׁי") == "הַשְּׁלִישִׁי"
+    assert is_phonologically_impossible_nikud("הַשְּׁלִישִׁי") is None
 
     # Passive participle -וּיָן -> -וּיִן & definite plural verbal noun הֲשִׁינּוּיָם -> הַשִּׁינּוּיִם
     assert is_phonologically_impossible_nikud("רְאוּיָן") == "passive_participle_uyim_uyan_kamatz"

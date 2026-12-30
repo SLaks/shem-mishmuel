@@ -484,8 +484,13 @@ def audit_shard_deterministic(doc: Mapping[str, Any]) -> list[ReviewDeterministi
                     f"Long excerpt ({wc} words) has no quote_spans ({disp})",
                 )
             elif qspans and len(ex) > 0:
-                covered = sum(max(0, int(sp[1]) - int(sp[0])) for sp in qspans if len(sp) == 2)
-                ratio = covered / len(ex)
+                ex_cons_len = max(1, len(strip_diacritics(ex)))
+                covered_cons = sum(
+                    len(strip_diacritics(ex[max(0, int(sp[0])) : min(len(ex), int(sp[1]))]))
+                    for sp in qspans
+                    if len(sp) == 2 and int(sp[1]) > int(sp[0])
+                )
+                ratio = covered_cons / ex_cons_len
                 max_cov_pcrp = 0.96 if wc >= 28 else 0.82
                 if ratio > max_cov_pcrp:
                     add(

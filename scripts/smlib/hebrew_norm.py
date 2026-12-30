@@ -1389,7 +1389,7 @@ def repair_impossible_phonological_nikud(pointed: str, next_cons: str = "") -> s
     # Repair def_article_patach_missing_dagesh (`הַקֵץ -> הַקֵּץ`, `שֶׁהַשַׂר -> שֶׁהַשַּׂר`, CCC-safe & shva-safe via `(?!\u05b0)`)
     if len(cons) >= 3 and _sib_hit is None:
         rebuilt = re.sub(
-            r"^((?:[^א-ת]*)(?:[ובכלמשד][\u05b0-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7]*)?ה\u05bc?\u05b7)([בגדכפתקצטסזשנמלי])([\u05b4-\u05bc\u05c1\u05c2\u05c7]+)(?!\u05b0)",
+            r"^((?:[^א-ת]*)(?:[ובכלמשד][\u05b0-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7]*)?ה\u05bc?\u05b7)([בגדכפתקצטסזשנמלי])([\u05b4-\u05bc\u05c1\u05c2\u05c7]+)(?![\u05b0-\u05c7])",
             lambda m: m.group(0) if "\u05bc" in m.group(3) else f"{m.group(1)}{m.group(2)}\u05bc{m.group(3)}",
             rebuilt,
         )
@@ -1398,7 +1398,7 @@ def repair_impossible_phonological_nikud(pointed: str, next_cons: str = "") -> s
             for dn_sh in ("קדושת", "קדושה", "ברכת", "ברכה", "גאולת", "גאולה", "שכינת", "שכינה", "קליפת", "קליפה")
         ):
             rebuilt = re.sub(
-                r"^((?:[^א-ת]*)(?:[ובכלמשד][\u05b0-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7]*)?ה\u05bc?\u05b7)([בגדכפתקצטסזשנ])([\u05b0\u05bc\u05c1\u05c2]+)",
+                r"^((?:[^א-ת]*)(?:[ובכלמשד][\u05b0-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7]*)?ה\u05bc?\u05b7)([בגדכפתקצטסזשנ])([\u05b0\u05bc\u05c1\u05c2]+)(?![\u05b0-\u05c7])",
                 lambda m: m.group(0) if "\u05bc" in m.group(3) else m.group(1) + m.group(2) + "\u05bc" + m.group(3),
                 rebuilt,
             )
