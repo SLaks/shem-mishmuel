@@ -409,6 +409,16 @@ class WorksRegistry:
             for aid, a in self.authors.items()
             if a.death_year is not None
         )
+        cue_ranked: dict[str, tuple[int, str, int]] = {}
+        for rank_i, (aid, death_yr, cue_set) in enumerate(self._author_era_cues):
+            for cq in cue_set:
+                if cq not in cue_ranked:
+                    cue_ranked[cq] = (rank_i, aid, death_yr)
+        self._cue_to_ranked_author: dict[str, tuple[int, str, int]] = cue_ranked
+        self._all_author_cue_set: frozenset[str] = frozenset(cue_ranked.keys())
+        self._ari_cue_set: frozenset[str] = frozenset(
+            norm_quotes(c).strip() for c in ('האר"י', 'האריז"ל', 'אריז"ל', 'רח"ו', "כתבי הארי")
+        )
 
         self.non_classical_blacklist: tuple[str, ...] = tuple(
             str(x).lower() for x in (doc.get("non_classical_blacklist") or []) if str(x).strip()
@@ -1393,48 +1403,58 @@ class WorksRegistry:
 
         norm_title = _norm_title_key(ent.sefer_he if ent is not None else sref)
         is_ambig = norm_title in amb_map or any(k in norm_title for k in amb_map)
+        if ent is None:
+            return {
+                "is_ambiguous": is_ambig,
+                "compatible": True,
+                "preferred_work_id": None,
+                "reason": "ok",
+            }
 
         # Self-match fast path: when the citation's own work or author is explicitly named, allow it
-        if ent is not None:
-            own_cues: list[str] = [ent.sefer_he, *ent.aliases_he, *ent.external_work_he_aliases]
-            for abbr, meta in self.work_abbreviations.items():
-                if isinstance(meta, Mapping) and (
-                    meta.get("work_id") == ent.work_id
-                    or (bool(ent.author_id) and meta.get("author_id") == ent.author_id)
-                ):
-                    own_cues.append(abbr)
-            if ent.author_id in self.authors:
-                own_au = self.authors[ent.author_id]
-                own_cues.extend([own_au.canonical_he, *own_au.aliases_he, *own_au.abbreviations_he])
-            if _cues_in_window(own_cues, reject_narrative_al=False):
-                return {
-                    "is_ambiguous": is_ambig,
-                    "compatible": True,
-                    "preferred_work_id": ent.work_id,
-                    "reason": "ok",
-                }
+        own_cues: list[str] = [ent.sefer_he, *ent.aliases_he, *ent.external_work_he_aliases]
+        for abbr, meta in self.work_abbreviations.items():
+            if isinstance(meta, Mapping) and (
+                meta.get("work_id") == ent.work_id or (bool(ent.author_id) and meta.get("author_id") == ent.author_id)
+            ):
+                own_cues.append(abbr)
+        if ent.author_id in self.authors:
+            own_au = self.authors[ent.author_id]
+            own_cues.extend([own_au.canonical_he, *own_au.aliases_he, *own_au.abbreviations_he])
+        if _cues_in_window(own_cues, reject_narrative_al=False):
+            return {
+                "is_ambiguous": is_ambig,
+                "compatible": True,
+                "preferred_work_id": ent.work_id,
+                "reason": "ok",
+            }
 
         ent_tier = (
             ent.chronology_tier
-            if ent is not None and ent.chronology_tier is not None
-            else (
-                self.corpora[ent.corpus_id].default_chronology_tier
-                if ent is not None and ent.corpus_id in self.corpora
-                else 6
-            )
+            if ent.chronology_tier is not None
+            else (self.corpora[ent.corpus_id].default_chronology_tier if ent.corpus_id in self.corpora else 6)
         )
-        reject_narr_al = ent is not None and ent_tier <= 2
+        reject_narr_al = ent_tier <= 2
 
-        # Check explicit author/era cues inside surrounding window using pre-indexed registry authors
+        # Single-pass O(slices) author/era cue lookup across all pre-indexed registry authors
         cue_max_year: int | None = None
         cue_id = ""
         cue_stream = ""
-        for aid, death_yr, cue_set in self._author_era_cues:
-            if _cues_in_window(cue_set, reject_narrative_al=reject_narr_al):
-                cue_max_year = death_yr if cue_max_year is None else min(cue_max_year, death_yr)
-                cue_id = aid
-                break
-        if _cues_in_window(('האר"י', 'האריז"ל', 'אריז"ל', 'רח"ו', "כתבי הארי"), reject_narrative_al=False):
+        best_hit: tuple[int, str, int] | None = None
+        if self._all_author_cue_set:
+            for idx, sl in win_slices:
+                if reject_narr_al and idx > 0 and win_toks[idx - 1] == "על":
+                    continue
+                m_cue = strip_proclitic_prefix(sl, self._all_author_cue_set)
+                if m_cue is not None:
+                    cand_au = self._cue_to_ranked_author.get(m_cue[1])
+                    if cand_au is not None and (best_hit is None or cand_au[0] < best_hit[0]):
+                        best_hit = cand_au
+                        if best_hit[0] == 0:
+                            break
+        if best_hit is not None:
+            _, cue_id, cue_max_year = best_hit
+        if _cues_in_window(self._ari_cue_set, reject_narrative_al=False):
             cue_max_year = 1620
             cue_id = "vital_ari"
             cue_stream = "kabbalah_rishonim"

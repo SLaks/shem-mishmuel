@@ -21,6 +21,7 @@ from __future__ import annotations
 
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from functools import lru_cache
 import hashlib
 import json
 import math
@@ -167,6 +168,7 @@ _EDITORIAL_META_STEMS: frozenset[str] = frozenset(
 )
 
 
+@lru_cache(maxsize=8192)
 def _is_editorial_meta_token(tok: str) -> bool:
     clean = hn.norm_search_text(tok or "").strip()
     if not clean:
