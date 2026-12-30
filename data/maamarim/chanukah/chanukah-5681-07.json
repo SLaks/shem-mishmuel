@@ -814,10 +814,10 @@
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "זוהר הקדוש, תולדות ד׳:ל׳–ט׳:ע״ג",
-      "sefaria_ref": "Zohar, Toldot 4:30-9:73",
-      "sefaria_url": "https://www.sefaria.org/Zohar,_Toldot_4.30-9.73",
-      "canonical_excerpt_he": "...הָא דְּאָמַר רִבִּי שִׁמְעוֹן, מַאי דִכְתִיב, (בראשית א׳:כ״א) וַיִּבְרָא אֱלהִים אֶת הַתַּנִּינִים הַגְּדוֹלִים, דָּא יַעֲקֹב וְעֵשָׂו. (בראשית א׳:כ״א) וְאֶת כָּל נֶפֶשׁ הַחַיָּה הָרוֹמֶשֶׂת, אִלֵּין שְׁאָר דַּרְגִּין דְּבֵינַיְיהוּ, וַדַּאי אִתְעֲבִיד יַעֲקֹב חַכִּים לְקֳבְלֵיהּ דְּהַהוּא חִוְיָא אָחֳרָא וְהָכִי אִצְטְרִיךְ. וּבְגִין כָּךְ בְּכָל יַרְחָא וְיַרְחָא חַד שָׂעִיר, בְּגִין לְאַמְשָׁכָא לֵיהּ לְאַתְרֵיהּ וְיִתְפְּרַשׁ מִן סִיהֲרָא.... ......",
+      "display_ref_he": "זוהר הקדוש, תולדות ד׳:ל׳",
+      "sefaria_ref": "Zohar, Toldot 4:30",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Toldot_4.30",
+      "canonical_excerpt_he": "...יַעֲקֹב הֲוָה יָדַע דְּעֵשָׂו הֲוָה לֵיהּ לְאִתְדַּבְּקָא בְּהַהוּא חִוְיָא עֲקִימָא, וְעַל דָּא בְּכָל עוֹבָדוֹי אִתְמַשִּׁיךְ עֲלֵיהּ כְּחִוְיָא עֲקִימָא אָחֳרָא, בְּחָכְמְתָא בְּעֲקִימוּ, וְהָכִי אִצְטְרִיךְ. וְאַתְיָיא דָא, כִּי הָא דְּאָמַר רִבִּי שִׁמְעוֹן, מַאי דִכְתִיב, (בראשית א׳:כ״א) וַיִּבְרָא אֱלהִים אֶת הַתַּנִּינִים הַגְּדוֹלִים, דָּא יַעֲקֹב וְעֵשָׂו. (בראשית א׳:כ״א) וְאֶת כָּל נֶפֶשׁ הַחַיָּה הָרוֹמֶשֶׂת, אִלֵּין שְׁאָר דַּרְגִּין דְּבֵינַיְיהוּ, וַדַּאי אִתְעֲבִיד יַעֲקֹב חַכִּים לְקֳבְלֵיהּ דְּהַהוּא חִוְיָא אָחֳרָא וְהָכִי אִצְטְרִיךְ.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
@@ -831,13 +831,13 @@
         "audit_id": "aud-cit-chanukah-5681-07-s02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5959,
+          "composite_score": 0.6272,
           "weakest_dimension": "work_authority_match",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.8033,
+            "lexical_fidelity": 0.7935,
             "relevance": 0.9392,
-            "topic_alignment": 0.35,
+            "topic_alignment": 0.8589,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,
@@ -845,7 +845,6 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "MULTI_CHAPTER_SPAN",
             "EXPLICIT_WORK_MISMATCH"
           ],
           "recommended_action": "re_retrieve_with_context_constraint"
@@ -862,11 +861,10 @@
           "source_provider": "sefaria"
         }
       ],
-      "source_url": "https://www.sefaria.org/Zohar,_Toldot_4.30-9.73",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Zohar,_Toldot_4.30-9.73",
+      "source_license_url": "https://www.sefaria.org/Zohar,_Toldot_4.30",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Toldot_4.30-9.73",
+      "source_version_url": "https://www.sefaria.org/Zohar,_Toldot_4.30",
       "apparatus_tier": "makor",
       "quoted_in_witnesses": [
         {
@@ -874,14 +872,22 @@
           "display_he": "אור החמה על הזוהר א׳:רע״ו:א׳",
           "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
           "source_text_available": true
+        },
+        {
+          "sefaria_ref": "Zohar, Toldot 4:30-9:73",
+          "display_he": "זוהר הקדוש, תולדות ד׳:ל׳–ט׳:ע״ג",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
         }
       ],
       "quote_spans": [
         [
-          65,
-          137
+          298,
+          370
         ]
-      ]
+      ],
+      "angle_id": "ang-6d06e693",
+      "angle_label_he": "ניגוד יוון כנחש השקר מול נקודת האמת שבחותם כהן גדול"
     },
     {
       "citation_id": "cit-chanukah-5681-07-s02-06",
@@ -936,8 +942,8 @@
       "cited_via": [
         {
           "citation_id": "cit-chanukah-5681-07-s02-05",
-          "sefaria_ref": "Zohar, Toldot 4:30-9:73",
-          "display_he": "זוהר הקדוש, תולדות ד׳:ל׳–ט׳:ע״ג",
+          "sefaria_ref": "Zohar, Toldot 4:30",
+          "display_he": "זוהר הקדוש, תולדות ד׳:ל׳",
           "source_text_available": true,
           "source_provider": "sefaria"
         }

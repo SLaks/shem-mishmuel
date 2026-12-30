@@ -36,7 +36,7 @@
       "display_ref_he": "בראשית רבה פ״ד:ה׳",
       "sefaria_ref": "Bereshit Rabbah 84:5",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.5",
-      "focus_quote_he": "במדרש משל לנפח שהי' פתוח באמצע פלטיא ופתח בנו זהבי פתוח כנגדו וראה חבילות חבילות של קוצים"
+      "focus_quote_he": "משל לנפח שהי' פתוח באמצע פלטיא ופתח בנו זהבי פתוח כנגדו וראה חבילות חבילות של קוצים"
     },
     "kushyos": [
       {
@@ -2133,38 +2133,38 @@
       "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "kushya_target",
-      "display_ref_he": "רמב\"ם, משנה תורה",
-      "sefaria_ref": "External:רמב\"ם, משנה תורה",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
+      "display_ref_he": "רמב\"ם, הלכות תשובה ז׳:ז׳",
+      "sefaria_ref": "Mishneh Torah, Repentance 7:7",
+      "sefaria_url": "https://www.sefaria.org/Mishneh_Torah%2C_Repentance_7.7",
+      "canonical_excerpt_he": "...שֶׁנֶּאֱמַר (ישעיה א טו) \"כִּי תַרְבּוּ תְפִלָּה\" וְגוֹ'. וְעוֹשֶׂה מִצְוֹת וְטוֹרְפִין אוֹתָן בְּפָנָיו שֶׁנֶּאֱמַר (ישעיה א יב) \"מִי בִקֵּשׁ זֹאת מִיֶּדְכֶם רְמֹס חֲצֵרָי\", (מלאכי א י) \"מִי גַם בָּכֶם וְיִסְגֹּר דְּלָתַיִם\" וְגוֹ'. וְהַיּוֹם הוּא מֻדְבָּק בַּשְּׁכִינָה שֶׁנֶּאֱמַר (דברים ד ד) \"וְאַתֶּם הַדְּבֵקִים בַּה' אֱלֹהֵיכֶם\". צוֹעֵק וְנַעֲנֶה מִיָּד שֶׁנֶּאֱמַר (ישעיה סה כד) \"וְהָיָה טֶרֶם יִקְרָאוּ וַאֲנִי אֶעֱנֶה\". וְעוֹשֶׂה מִצְוֹת וּמְקַבְּלִין אוֹתָן בְּנַחַת וְשִׂמְחָה שֶׁנֶּאֱמַר (קהלת ט ז) \"כִּי כְבָר רָצָה הָאֱלֹהִים אֶת מַעֲשֶׂיךָ\". וְלֹא עוֹד...",
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5683-01-s03-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.45,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.3898,
+          "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.45,
-            "relevance": 0.45,
-            "topic_alignment": 0.74,
+            "lexical_fidelity": 0.18,
+            "relevance": 0.0,
+            "topic_alignment": 0.0853,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
+            "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "UNVERIFIED_EXTERNAL_TEXT"
+            "MISSING_RARE_IDF"
           ],
-          "recommended_action": "resolve_external_source_text"
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_provider": "unavailable",
-      "apparatus_tier": "makor",
+      "source_provider": "sefaria",
+      "apparatus_tier": "remez",
       "quoted_in_witnesses": [
         {
           "sefaria_ref": "Ramban on Exodus 30:23:1",
@@ -2173,8 +2173,11 @@
           "source_text_available": true
         }
       ],
-      "source_text_available": false,
-      "unresolved_source_id": "unres-1b856c5466"
+      "source_text_available": true,
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Mishneh_Torah,_Repentance_7.7",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Mishneh_Torah,_Repentance_7.7"
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s04-02",

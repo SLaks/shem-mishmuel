@@ -3350,54 +3350,41 @@
         "char_end": 895,
         "exact_text": "ולמי שהוא אוהב מפיו דעת ותבונה"
       },
-      "category": "midrash_aggadah",
+      "category": "bavli",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "שמות רבה מ״א:ג׳",
-      "sefaria_ref": "Shemot Rabbah 41:3",
-      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_41.3",
-      "canonical_excerpt_he": "דָּבָר אַחֵר, וַיִּתֵּן אֶל משֶׁה, הֲדָא הוּא דִכְתִיב (משלי ב, ו): כִּי ה' יִתֵּן חָכְמָה מִפִּיו דַּעַת וּתְבוּנָה, גְּדוֹלָה הַחָכְמָה וּגְדוֹלָה מִמֶּנָּה הַדַּעַת וּתְבוּנָה, הֱוֵי: כִּי ה' יִתֵּן חָכְמָה, אֲבָל לְמִי שֶׁהוּא אוֹהֵב, מִפִּיו דַּעַת וּתְבוּנָה. רַבִּי יִצְחָק וְרַבִּי לֵוִי חַד מִנְהוֹן אָמַר לְמָה",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "קיצור תחילת הדרשה והתאמת מילת הקישור להמשך המשפט"
-      },
+      "display_ref_he": "תלמוד בבלי, נדה",
+      "sefaria_ref": "External:תלמוד בבלי, נדה",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "unconfirmed_marked_circle",
         "method": "context_free_verifier_agent",
         "confidence": 0.85,
         "audit_id": "aud-cit-miketz-5673-03-28",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9397,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
+            "chronological_plausibility": 0.95
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_41.3",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_41.3",
-      "quote_spans": [
-        [
-          217,
-          264
-        ]
-      ],
       "angle_id": "ang-98a20636",
       "angle_label_he": "הגדרת השבת כאות הדעת לישראל ובחינת הכתר הפנימי הנמנע",
       "expounding_sources": [
@@ -3413,7 +3400,8 @@
           "stance_note_he": "מרחיב את הבחנת המדרש בין חכמה לבין הדעת והתבונה שניתנו לישראל"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "unresolved_source_id": "unres-9f57233e6f"
     },
     {
       "citation_id": "cit-vag-miketz-5673-03-06-015",
@@ -3757,83 +3745,7 @@
       "source_license_url": "https://www.sefaria.org/Haggai_2.11",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Haggai_2.11",
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-miketz-5673-03-s07-098",
-          "sefaria_ref": "Wikisource:הקדמת הרמב\"ם לסדר טהרות (דירינבורג)",
-          "display_he": "הקדמת הרמב\"ם לסדר טהרות (דירינבורג)",
-          "source_text_available": true,
-          "source_provider": "wikisource_he"
-        }
-      ],
       "apparatus_tier": "remez"
-    },
-    {
-      "citation_id": "cit-cue-miketz-5673-03-s07-098",
-      "seg_index": 7,
-      "source_anchor": {
-        "char_start": 341,
-        "char_end": 474,
-        "exact_text": "בהקדמתו לטהרות כי סתם תורה היא הלכות טומאה וטהרה ומסתייע ממה שאמר הקב\"ה לחגי הנביא שאל נא את הכהנים תורה שהכוונה על הלכות טומאה וטהרה"
-      },
-      "category": "rishonim",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "הקדמת הרמב\"ם לסדר טהרות (דירינבורג)",
-      "sefaria_ref": "Wikisource:הקדמת הרמב\"ם לסדר טהרות (דירינבורג)",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "וכן מה שצוה השם יתברך את הנביא בשאלה שזה אמר לו שאל נא את הכהנים תורה הנה התורה בסתם הוא הלימוד בטומאה וטהרה וידיעת דינם. וכמו זה אמרו עוד בטומאות וטהרות (חגיגה פ\"א, מ\"ח) הן הן גופי הלכות. ואיך לא יהיה כן והם הסולם המביא רוח הקדש כמו שאמרו (עבודה זרה כ' ע\"ב) וטהרה מביאה לידי קדושה וכו'. ולא אמרתי לך כל זה המאמר אלא כדי שלא תחשוב שהדיבור באלו הענינים הוא כמו הדיבור בסוכה או בלולב או בשבועת השומרים או בשבועת הדיינין עד שתעיין בו בתחלת מחשבתך ותאמר בלבך שכבר מצאת דעת איזה דבר. וכמו זה שלא תבוז מה שיגיע לך מהתועלת אחר ידיעתן ותתנהג בהן כמו במה שקדם ביאורנו...",
-      "source_text_available": true,
-      "source_provider": "wikisource_he",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.85,
-        "audit_id": "aud-cit-cue-miketz-5673-03-s07-098",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7648,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.5766,
-            "relevance": 0.9,
-            "topic_alignment": 0.6897,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
-      },
-      "chain_children": [
-        {
-          "citation_id": "cit-mem-miketz-5673-03-s07-02",
-          "sefaria_ref": "Haggai 2:11",
-          "display_he": "חגי ב׳:י״א",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "apparatus_tier": "makor",
-      "source_url": "https://he.wikisource.org/wiki/%D7%94%D7%A7%D7%93%D7%9E%D7%AA_%D7%94%D7%A8%D7%9E%D7%91%22%D7%9D_%D7%9C%D7%A1%D7%93%D7%A8_%D7%98%D7%94%D7%A8%D7%95%D7%AA_(%D7%93%D7%99%D7%A8%D7%99%D7%A0%D7%91%D7%95%D7%A8%D7%92)",
-      "source_license": "CC BY-SA 4.0 / Public Domain",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "Hebrew Wikisource (ויקיטקסט העברי)",
-      "source_version_url": "https://he.wikisource.org/wiki/%D7%94%D7%A7%D7%93%D7%9E%D7%AA_%D7%94%D7%A8%D7%9E%D7%91%22%D7%9D_%D7%9C%D7%A1%D7%93%D7%A8_%D7%98%D7%94%D7%A8%D7%95%D7%AA_(%D7%93%D7%99%D7%A8%D7%99%D7%A0%D7%91%D7%95%D7%A8%D7%92)",
-      "quote_spans": [
-        [
-          48,
-          69
-        ]
-      ]
     }
   ],
   "parallels": [
@@ -4067,15 +3979,13 @@
       "blueprint_step_id": "p6-m1",
       "dibur_hamatchil_he": "ולפי הדברים האלה יש לומר",
       "title_he": "הגדרת השבת כאות הדעת לישראל ובחינת הכתר הפנימי הנמנע מהקליפות",
-      "synthesis_he": "שמות רבה מ״א:ג׳: הגדרת השבת כאות הדעת לישראל ובחינת הכתר הפנימי הנמנע · עץ יוסף / ענף יוסף: מבאר שמפיו דעת ותבונה נדרשים על סתרי תורה שלימד השם את ישראל מפה לפה · תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א: משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
+      "synthesis_he": "תלמוד בבלי, נדה: הגדרת השבת כאות הדעת לישראל ובחינת הכתר הפנימי הנמנע · עץ יוסף / ענף יוסף: מבאר שמפיו דעת ותבונה נדרשים על סתרי תורה שלימד השם את ישראל מפה לפה · תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א: משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",
           "rhetorical_stance": "yesod_lineage",
-          "display_ref_he": "שמות רבה מ״א:ג׳",
-          "sefaria_ref": "Shemot Rabbah 41:3",
-          "source_url": "https://www.sefaria.org/Shemot_Rabbah_41.3",
-          "excerpt_he": "דָּבָר אַחֵר, וַיִּתֵּן אֶל משֶׁה, הֲדָא הוּא דִכְתִיב (משלי ב, ו): כִּי ה' יִתֵּן חָכְמָה מִפִּיו דַּעַת וּתְבוּנָה, גְּדוֹלָה הַחָכְמָה וּגְדוֹלָה",
+          "display_ref_he": "תלמוד בבלי, נדה",
+          "sefaria_ref": "External:תלמוד בבלי, נדה",
           "note_he": "הגדרת השבת כאות הדעת לישראל ובחינת הכתר הפנימי הנמנע"
         },
         {

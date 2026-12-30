@@ -638,12 +638,6 @@
           "expanded_he": "אם כן"
         },
         {
-          "char_start": 666,
-          "char_end": 671,
-          "abbr": "שאפו'",
-          "expanded_he": "שאפילו (דפוס: שאפו')"
-        },
-        {
           "char_start": 719,
           "char_end": 724,
           "abbr": "שאפי'",
@@ -1535,48 +1529,43 @@
         "char_end": 300,
         "exact_text": "וזה שבפסיקתא מביא מקרא זה על נרות חנוכה"
       },
-      "category": "midrash_aggadah",
+      "category": "bavli",
       "citation_mode": "explicit_locus",
       "usage_role": "proof_text",
-      "display_ref_he": "פסיקתא רבתי ח׳:א׳",
-      "sefaria_ref": "Pesikta Rabbati 8:1",
-      "sefaria_url": "https://www.sefaria.org/Pesikta_Rabbati_8.1",
-      "canonical_excerpt_he": "...א' י\"ב). ילמדנו רבינו מהו שידליק אדם נר שישתמש בו מן הנר של חנוכה תלמוד למדונו רבותינו א\"ר אחא בשם רב (אמר) אסור להדליק נר שישתמש בו מנר של חנוכה אבל נר של חנוכה מותר להדליק מנר של חנוכה ומהיכן למדו שמותר להדליק מנר של חנוכה א\"ר יעקב בן אבא מן המנורה שהיתה בבית קדשי הקדשים למדו ששנו רבותינו מצאם שכבו מדשנם ומדליקן מן הדולקין (תמיד פ\"ג) מה אם המנורה שהיתה לפניי ולפנים אם מצאו נר שכבה היה מדליקין מן חבירו כ\"ש נר של חנוכה מותר להדליק מנר של חנוכה אמר הקדוש ברוך הוא כשם שבעולם הזה היו הנרות דולקות בבית קדשי הקדשים כך עתיד אני לעשות כשאבנה את ירושלים מניין...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "תיאור וסיכום של דברי הפסיקתא בלשון המחבר ולא ציטוט מילולי"
-      },
+      "display_ref_he": "תלמוד בבלי, פסחים",
+      "sefaria_ref": "External:תלמוד בבלי, פסחים",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "unconfirmed_marked_circle",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
         "audit_id": "aud-cit-chanukah-5680-04-s03-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7463,
-          "weakest_dimension": "relevance",
-          "triage_tier": "review",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.68,
-            "relevance": 0.5726,
-            "topic_alignment": 0.7704,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
+            "chronological_plausibility": 0.95
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
         }
       },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Pesikta_Rabbati_8.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pesikta_Rabbati_8.1",
-      "apparatus_tier": "makor"
+      "source_provider": "unavailable",
+      "apparatus_tier": "makor",
+      "source_text_available": false,
+      "unresolved_source_id": "unres-89196351db"
     },
     {
       "citation_id": "cit-chanukah-5680-04-s03-06",

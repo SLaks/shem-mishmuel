@@ -2859,99 +2859,6 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-mem-vaeschanan-5675-01-s10-01",
-      "seg_index": 10,
-      "source_anchor": {
-        "char_start": 168,
-        "char_end": 189,
-        "exact_text": "וכאלו כל מלאכתך עשוי'"
-      },
-      "category": "rishonim",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "רש\"י על שמות כ׳:ט׳:א׳",
-      "sefaria_ref": "Rashi on Exodus 20:9:1",
-      "sefaria_url": "https://www.sefaria.org/Rashi_on_Exodus_20.9.1",
-      "canonical_excerpt_he": "ועשית כל מלאכתך. כְּשֶׁתָּבֹא שַׁבָּת יְהֵא בְעֵינֶיךָ כְּאִלּוּ כָּל מְלַאכְתְּךָ עֲשׂוּיָה, שֶׁלֹּא תְהַרְהֵר אַחַר מְלָאכָה (שם):",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט מקוצר של סוף המימרא בתוספת ויו החיבור וקיצור עשוי"
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vaeschanan-5675-01-s10-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.6397,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.4333,
-            "relevance": 0.6997,
-            "topic_alignment": 0.3695,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Exodus_20.9.1",
-      "quote_spans": [
-        [
-          55,
-          92
-        ]
-      ],
-      "angle_id": "ang-54fde757",
-      "expounding_sources": [
-        {
-          "sefaria_ref": "Sefat Emet, Exodus, Vayakhel 5:3",
-          "display_he": "שפת אמת, שמות, ויקהל תרל\"ט",
-          "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Exodus%2C_Vayakhel_5.3",
-          "relationship_tier": "parallel_drasha",
-          "angle_label_he": "תיקון המלאכה על ידי שביתת השבת",
-          "one_line_note_he": "השפת אמת מבאר שרשי כאילו כל מלאכתך עשויה מלמד שהשביתה בשבת מתקנת ומשלימה את העשייה",
-          "excerpt_he": "בפרשת ויקהל כו' אלה הדברים אשר צוה ה' לעשות. אם כי השבת הוא השביתה ממלאכה. אעפ\"כ הוא תיקון העשיה. כי ביטולו של דבר זה קיומו. ע\"י שהמעשים מתבטלים בבוא יום השבת. עי\"ז הוא דבר של קיימא. וז\"ש רש\"י שיהי' כאלו כל מלאכתך עשוי' כו'. שבאמת נעשה ונתקן ע\"י השבת כל מה שנחסר ע\"י מניעת המלאכה בשבת ויכולה שתרחם. והנה פ' ויקהל פקודי",
-          "stance": "parallel_reading"
-        },
-        {
-          "sefaria_ref": "Sefat Emet, Exodus, Yitro 9:3",
-          "display_he": "שפת אמת, שמות, יתרו תרמ\"א",
-          "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Exodus%2C_Yitro_9.3",
-          "relationship_tier": "parallel_drasha",
-          "angle_label_he": "השלמת המלאכה בביטול לשבת",
-          "one_line_note_he": "השפת אמת מבאר ברש״י שבאמונה שכל מלאכתו עשויה השבת מעניקה שלמות לכל מעשיו",
-          "excerpt_he": "ברש\"י ועשית כל\"מ. שיהי' כאילו כל מלאכתך עשוי' כו'. וע\"י אמונה זו יכולה היא שתרחם. ונותן השבת השלמה לכל הדברים המתבטלין להשבת. לכן נק' שבת שלום מעין שמו של הקב\"ה שנק' שלום. מטעם שהוא הנותן שלימות לכל. והשבת הוא שורש כל הבריאה ולמעלה בעולמות העליונים השבת הוא מימי בראשית רק שבנ\"י זכו להמשיך קדושת השבת בעוה\"ז. וז\"ש זכור",
-          "stance": "parallel_reading"
-        },
-        {
-          "sefaria_ref": "Mizrachi, Exodus 20:9:1",
-          "display_he": "מזרחי",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "מקור דברי רשי במכילתא",
-          "one_line_note_he": "המפרש מאשש את פירוש רשי בהבאת לשון המכילתא על שביתה ממחשבת עבודה בכניסת השבת",
-          "excerpt_he": "ועשית כל מלאכתך כשתבא שבת יהא בעיניך כאילו כל מלאכתך עשויה כו'. ובמכילתא אמרו וכי אפשר לבשר ודם לעשות כל מלאכתו בששה ימים אלא שבות כאילו מלאכתך עשויה דבר אחר שבות ממחשבת עבודה:",
-          "stance": "agrees",
-          "supercommentary_of": "Rashi",
-          "stance_note_he": "מאשר את פשוטו של רשי באמצעות מקורו במדרש המכילתא"
-        }
-      ],
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_20.9.1",
-      "apparatus_tier": "remez",
-      "source_version_title": "Sefaria Digital Library",
-      "angle_label_he": "יישוב יחס שמור שבלב וזכור שבמוח בליל שבת וביום השבת"
-    },
-    {
       "citation_id": "cit-mem-vaeschanan-5675-01-s10-02",
       "seg_index": 10,
       "source_anchor": {
@@ -3009,75 +2916,6 @@
       "apparatus_tier": "remez",
       "angle_id": "ang-2ba9c228",
       "angle_label_he": "האחדות השווה של זכור ושמור בדיבור אחד בשבת קודש"
-    },
-    {
-      "citation_id": "cit-mem-vaeschanan-5675-01-s11-01",
-      "seg_index": 11,
-      "source_anchor": {
-        "char_start": 264,
-        "char_end": 283,
-        "exact_text": "משרע\"ה בלשון ואתחנן"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "שמות רבה ב׳:ב׳",
-      "sefaria_ref": "Shemot Rabbah 2:2",
-      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_2.2",
-      "canonical_excerpt_he": "...מוֹצִיא הַבַּחוּרִים שֶׁיִּהְיוּ אוֹכְלִין עֵשֶׂב הַקָּשֶׁה. אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא, מִי שֶׁהוּא יוֹדֵעַ לִרְעוֹת הַצֹּאן אִישׁ לְפִי כֹחוֹ, יָבֹא וְיִרְעֶה בְּעַמִּי. הֲדָא הוּא דִכְתִיב (תהלים עח, עא): מֵאַחַר עָלוֹת הֱבִיאוֹ לִרְעוֹת בְּיַעֲקֹב עַמּוֹ. וְאַף משֶׁה לֹא בְחָנוֹ הַקָּדוֹשׁ בָּרוּךְ הוּא אֶלָּא בַּצֹּאן, אָמְרוּ רַבּוֹתֵינוּ, כְּשֶׁהָיָה משֶׁה רַבֵּינוּ עָלָיו הַשָּׁלוֹם רוֹעֶה צֹאנוֹ שֶׁל יִתְרוֹ בַּמִּדְבָּר, בָּרַח מִמֶּנּוּ גְּדִי, וְרָץ אַחֲרָיו עַד שֶׁהִגִּיעַ לַחֲסִית, כֵּיוָן שֶׁהִגִּיעַ לַחֲסִית, נִזְדַּמְּנָה לוֹ...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vaeschanan-5675-01-s11-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.6687,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.6433,
-            "relevance": 0.5929,
-            "topic_alignment": 0.7418,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_2.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_2.2",
-      "apparatus_tier": "remez",
-      "angle_id": "ang-d87169bf",
-      "angle_label_he": "מדרגת משה כמוח ישראל וטעם תפילתו בלשון ואתחנן שבעומק השכל",
-      "quoted_in_witnesses": [
-        {
-          "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
-          "display_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳",
-          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
-          "source_text_available": true
-        }
-      ],
-      "quote_spans": [
-        [
-          367,
-          400
-        ]
-      ]
     },
     {
       "citation_id": "cit-cue-vaeschanan-5675-01-s11-027",
@@ -3322,17 +3160,17 @@
         "exact_text": "כנ\"ל"
       },
       "cue_kind": "same_maamar",
-      "target_unit_ref": "Shem MiShmuel, Vaetchanan 3:5",
+      "target_unit_ref": "Shem MiShmuel, Vaetchanan 3:6",
       "target_maamar_id": "vaeschanan-5675-01",
-      "target_seg_index": 5,
+      "target_seg_index": 6,
       "target_same_maamar": true,
-      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "display_ref_he": "לעיל במאמר זה (אות ו׳)",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan.3.1-11",
-      "target_excerpt_he": "ויש לומר שמעין זה נמי ההפרש בין תפילות הסדורות מאנשי כנה\"ג ותדירה, ובין תפילה הבאה לפרקים לאיש ואיש מחמת ילדי יום, שהתפילה התדירה בשמ\"ע צריכה להיות מחמת התבוננית השכל והמוח כל ברכה",
+      "target_excerpt_he": "ויש לומר עוד דתפילת ציבור אף דתרוייהו בה בלחש ובקול מ\"מ עיקר תפילת ציבור היא בקול שבה אמרינן קדושה, וכן התקיעות מעיקר הדין דאין תוקעין בלחש, כי במוח ושכל אין דעתן של בני אדם שוות, ע\"כ",
       "resolution_method": "same_maamar_scan",
       "confidence": 0.96,
-      "target_step_he": "השוואת תפילה סדורה שבלחש לתפילת צרה שבקול וראיה מן הזוהר",
-      "target_summary_he": "השוואת תפילה סדורה שבלחש לתפילת צרה שבקול וראיה מן הזוהר"
+      "target_step_he": "טעם עיקר תפילת ציבור בקול מפני אחדות הלב של ישראל",
+      "target_summary_he": "טעם עיקר תפילת ציבור בקול מפני אחדות הלב של ישראל"
     },
     {
       "self_ref_id": "sref-vaeschanan-5675-01-s11-010",

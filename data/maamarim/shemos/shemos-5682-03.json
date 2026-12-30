@@ -249,63 +249,6 @@
       "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma,_Shemot_1.10"
     },
     {
-      "citation_id": "cit-mem-shemos-5682-03-s01-01",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 191,
-        "char_end": 214,
-        "exact_text": "אברהם ליצחק ויצחק ליעקב"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "שמות רבה ג׳:י״ג",
-      "sefaria_ref": "Shemot Rabbah 3:13",
-      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_3.13",
-      "canonical_excerpt_he": "...עָשָׂה לוֹ הַקָּדוֹשׁ בָּרוּךְ הוּא שָׁלשׁ אוֹתוֹת, כְּנֶגֶד אַבְרָהָם יִצְחָק וְיַעֲקֹב. וְלָקַחְתָּ מִמֵּימֵי הַיְּאֹר, רָמַז לוֹ שֶׁעַל יְדֵי דָּבָר שֶׁיֹּאמַר אֶל יִשְׂרָאֵל, עֲתִידִין הַמַּיִם לַהֲפֹךְ לְדָם, וְהוּא יִלְקֶה עַל יְדֵיהֶם, שֶׁכֵּן כְּתִיב (במדבר כ, י): שִׁמְעוּ נָא הַמֹּרִים, וְהִכָּה הַסֶּלַּע וְהוֹצִיא, שֶׁנֶּאֱמַר (תהלים עח, כ): הֵן הִכָּה צוּר וַיָּזוּבוּ מַיִם, וְאֵין וַיָּזוּבוּ אֶלָּא לְשׁוֹן דָּם, שֶׁנֶּאֱמַר (ויקרא טו, כה): וְאִשָּׁה כִּי יָזוּב זוֹב דָּמָהּ....",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-shemos-5682-03-s01-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.5395,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.325,
-            "relevance": 0.4045,
-            "topic_alignment": 0.2321,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_3.13",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_3.13",
-      "quote_spans": [
-        [
-          64,
-          91
-        ]
-      ],
-      "apparatus_tier": "remez"
-    },
-    {
       "citation_id": "cit-cue-shemos-5682-03-s01-195",
       "seg_index": 1,
       "source_anchor": {
@@ -385,7 +328,7 @@
       "stratum": "internal_cross_parsha",
       "scope": "maamar",
       "one_line_note_he": "פיתוח מקביל של היסוד בחנוכה תרע\"ט: קטרוג הערלה ופירוד ישראל ותיקון האחדות בידי הכהנים ומלכות החשמונאים",
-      "footnote_he": "השווה לדברי רבינו בחנוכה תרע\"ט, שם מתבאר יסוד מקביל המרחיב את מהלך המאמר כאן.",
+      "footnote_he": "השווה לדברי רבינו בחנוכה תרע\"ט אות ג׳, שם מתבאר יסוד מקביל: קטרוג הערלה ופירוד ישראל ותיקון האחדות בידי הכהנים ומלכות החשמונאים.",
       "verification": {
         "status": "verified",
         "audit_id": "aud-par-xparsha-shemos-5682-03-s01",

@@ -96,7 +96,7 @@
           "char_start": 237,
           "char_end": 243,
           "abbr": "הרוה\"ק",
-          "expanded_he": "הרוח הקודש"
+          "expanded_he": "רוח הקודש"
         },
         {
           "char_start": 385,
@@ -108,7 +108,7 @@
           "char_start": 503,
           "char_end": 509,
           "abbr": "הרוה\"ק",
-          "expanded_he": "הרוח הקודש"
+          "expanded_he": "רוח הקודש"
         },
         {
           "char_start": 822,
@@ -205,16 +205,6 @@
             "raw_pos": 355,
             "replace_len": 0,
             "text": "“"
-          },
-          {
-            "raw_pos": 975,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 1010,
-            "replace_len": 0,
-            "text": "“"
           }
         ]
       },
@@ -258,10 +248,8 @@
             "cit-vayechi-5674-02-01",
             "cit-vayechi-5674-02-02",
             "cit-vayechi-5674-02-03",
-            "cit-mem-vayechi-5674-02-s01-03",
             "cit-vayechi-5674-02-05",
-            "cit-iv-vayechi-5674-02-s01-01",
-            "cit-mem-vayechi-5674-02-s01-01"
+            "cit-iv-vayechi-5674-02-s01-01"
           ],
           "sugya_dossier_ids": [
             "dos-cb3a40361b"
@@ -312,8 +300,7 @@
             "cit-mem-vayechi-5674-02-s01-02",
             "cit-vayechi-5674-02-06",
             "cit-cue-vayechi-5674-02-s01-117",
-            "cit-cue-vayechi-5674-02-s01-118",
-            "cit-vc-vayechi-5674-02-s01-01"
+            "cit-cue-vayechi-5674-02-s01-118"
           ],
           "sugya_dossier_ids": [
             "dos-cb3a40361b"
@@ -486,63 +473,6 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-mem-vayechi-5674-02-s01-03",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 175,
-        "char_end": 188,
-        "exact_text": "שנסתלקה רוה\"ק"
-      },
-      "category": "rishonim",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "kushya_target",
-      "display_ref_he": "רש\"י על מלכים ב ב׳:ט״ז:א׳",
-      "sefaria_ref": "Rashi on II Kings 2:16:1",
-      "sefaria_url": "https://www.sefaria.org/Rashi_on_II_Kings_2.16.1",
-      "canonical_excerpt_he": "פֶּן נְשָׂאוֹ רוּחַ ה'. אֶפְשָׁר אֶמֶשׁ אָמְרוּ לוֹ: הֲיָדַעְתָּ כִּי הַיּוֹם ה' לוֹקֵחַ אֶת אֲדוֹנֶיךָ, וְעַכְשָׁיו נֶעְלָם מֵהֶם הֵיכָן הוּא, מְלַמֵּד, מִיּוֹם שֶׁנִּגְנַז אֵלִיָּהוּ הָלְכָה וְנִסְתַּלְּקָה רוּחַ הַקֹּדֶשׁ מִן הַנְּבִיאִים, וְשׁוּב לֹא הָיְתָה רוּחַ הַקֹּדֶשׁ מְרֻבָּה בְּיִשְׂרָאֵל.",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayechi-5674-02-s01-03",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9033,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.825,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_II_Kings_2.16.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_II_Kings_2.16.1",
-      "quote_spans": [
-        [
-          193,
-          224
-        ]
-      ],
-      "apparatus_tier": "remez"
-    },
-    {
       "citation_id": "cit-vayechi-5674-02-05",
       "seg_index": 1,
       "source_anchor": {
@@ -675,65 +605,6 @@
         ]
       ],
       "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-mem-vayechi-5674-02-s01-01",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 364,
-        "char_end": 379,
-        "exact_text": "שעתיד לצאת ממנו"
-      },
-      "category": "bavli",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "מגילה ט״ז ע״ב",
-      "sefaria_ref": "Megillah 16b:1",
-      "sefaria_url": "https://www.sefaria.org/Megillah_16b.1",
-      "canonical_excerpt_he": "יִכָּשֵׁל בּוֹ? דְּאָמַר רָבָא בַּר מַחְסֵיָא אָמַר רַב חָמָא בַּר גּוּרְיָא, אָמַר רַב: בִּשְׁבִיל מִשְׁקַל שְׁנֵי סְלָעִים מֵילָת שֶׁהוֹסִיף יַעֲקֹב לְיוֹסֵף מִשְּׁאָר אֶחָיו נִתְגַּלְגֵּל הַדָּבָר וְיָרְדוּ אֲבוֹתֵינוּ לְמִצְרַיִם. אָמַר רַבִּי בִּנְיָמִן בַּר יֶפֶת: רֶמֶז רָמַז לוֹ, שֶׁעָתִיד בֵּן לָצֵאת מִמֶּנּוּ, שֶׁיֵּצֵא מִלִּפְנֵי הַמֶּלֶךְ בַּחֲמִשָּׁה לְבוּשֵׁי מַלְכוּת, שֶׁנֶּאֱמַר: ״וּמׇרְדֳּכַי יָצָא בִּלְבוּשׁ מַלְכוּת תְּכֵלֶת וְגוֹ׳״.",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayechi-5674-02-s01-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7577,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Megillah_16b.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Megillah_16b.1",
-      "quote_spans": [
-        [
-          288,
-          319
-        ]
-      ],
-      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayechi-5674-02-s01-02",
@@ -895,123 +766,47 @@
       "citation_id": "cit-cue-vayechi-5674-02-s01-118",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 948,
-        "char_end": 1062,
-        "exact_text": "וזהו שפורש\"י זה שאמר הכתוב ואנכי תרגלתי לאפרים קחם על זרועותיו, תרגלתי רוחי ליעקב בשביל אפרים עד שלקחם על זרועותיו"
+        "char_start": 975,
+        "char_end": 1010,
+        "exact_text": "ואנכי תרגלתי לאפרים קחם על זרועותיו"
       },
       "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "רש\"י על בראשית מ״ח:ט׳:ב׳",
-      "sefaria_ref": "Rashi on Genesis 48:9:2",
-      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_48.9.2",
-      "canonical_excerpt_he": "ויאמר קחם נא אלי ואברכם. זֶהוּ שֶׁאָמַר הַכָּתוּב וְאָנֹכִי תִרְגַּלְתִּי לְאֶפְרַיִם קָחָם עַל זְרוֹעֹתָיו (הושע י\"א) – תִּרְגַּלְתִּי רוּחִי בְּיַעֲקֹב בִּשְׁבִיל אֶפְרַיִם עַד שֶׁלְּקָחָן עַל זְרוֹעוֹתָיו:",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
+      "display_ref_he": "רש\"י על שמות (פרשת תצוה)",
+      "sefaria_ref": "External:רש\"י על שמות (פרשת תצוה)",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "unconfirmed_marked_circle",
         "method": "context_free_verifier_agent",
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayechi-5674-02-s01-118",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9357,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.9588,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
+            "chronological_plausibility": 0.95
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_48.9.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_48.9.2",
-      "apparatus_tier": "remez",
-      "chain_children": [
-        {
-          "citation_id": "cit-vc-vayechi-5674-02-s01-01",
-          "sefaria_ref": "Hosea 11:3",
-          "display_he": "הושע י״א:ג׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ]
-    },
-    {
-      "citation_id": "cit-vc-vayechi-5674-02-s01-01",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 975,
-        "char_end": 1010,
-        "exact_text": "ואנכי תרגלתי לאפרים קחם על זרועותיו"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "הושע י״א:ג׳",
-      "sefaria_ref": "Hosea 11:3",
-      "sefaria_url": "https://www.sefaria.org/Hosea_11.3",
-      "canonical_excerpt_he": "וְאָנֹכִ֤י תִרְגַּ֙לְתִּי֙ לְאֶפְרַ֔יִם קָחָ֖ם עַל־זְרוֹעֹתָ֑יו וְלֹ֥א יָדְע֖וּ כִּ֥י רְפָאתִֽים׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.98,
-        "audit_id": "aud-cit-vc-vayechi-5674-02-s01-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Hosea_11.3",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Hosea_11.3",
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-vayechi-5674-02-s01-118",
-          "sefaria_ref": "Rashi on Genesis 48:9:2",
-          "display_he": "רש\"י על בראשית מ״ח:ט׳:ב׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "angle_id": "ang-d826534b",
-      "angle_label_he": "חזרת השכינה ליעקב לאחר שהבדיל והגביה את שורש השבטים",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "unresolved_source_id": "unres-d3d5ba1a91"
     }
   ],
   "parallels": [

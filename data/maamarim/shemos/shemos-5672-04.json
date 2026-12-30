@@ -1957,15 +1957,6 @@
       "source_license_url": "https://www.sefaria.org/Psalms_114.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Psalms_114.1",
-      "cited_via": [
-        {
-          "citation_id": "cit-mem-shemos-5672-04-s03-01",
-          "sefaria_ref": "Rashi on Judges 6:13:2",
-          "display_he": "רש\"י על שופטים ו׳:י״ג:ב׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
       "apparatus_tier": "remez",
       "angle_id": "ang-0946bda0",
       "angle_label_he": "מירוק שתי המעלות בשעבוד הכפול תחת פרעה ותחת מצרים"
@@ -2019,15 +2010,6 @@
       "source_license_url": "https://www.sefaria.org/Rashi_on_Judges_6.13.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Rashi_on_Judges_6.13.2",
-      "chain_children": [
-        {
-          "citation_id": "cit-iv-shemos-5672-04-s03-01",
-          "sefaria_ref": "Psalms 114:1",
-          "display_he": "תהלים קי״ד:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
       "quote_spans": [
         [
           152,
@@ -2618,6 +2600,27 @@
       "confidence": 0.83,
       "target_step_he": "תמיהת משה והקבלה בין שני מועדי השליחות לבריאת העולם",
       "target_summary_he": "תמיהת משה והקבלה בין שני מועדי השליחות לבריאת העולם"
+    },
+    {
+      "self_ref_id": "sref-knal-shemos-5672-04-s03-1115",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 1115,
+        "char_end": 1120,
+        "exact_text": "וכנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Shemot 2:20",
+      "target_maamar_id": "shemos-5672-04",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot.2.19-22",
+      "target_excerpt_he": "והנה יצי\"מ היתה בסגנון בריאת העולם, כי אז נתגלו עשרה המאמרות שבהם נברא העולם, וכבר דברנו מזה. וע\"כ במו שבריאת העולם בפועל ובהתגלות היתה בניסן, כן היתה היציאה ממצרים, וכן והתחלת המכות",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.96,
+      "target_step_he": "הפסקת שעבוד הנפשות בדין בתשרי לעומת יציאה ברחמים בניסן",
+      "target_summary_he": "הפסקת שעבוד הנפשות בדין בתשרי לעומת יציאה ברחמים בניסן"
     },
     {
       "self_ref_id": "sref-knal-shemos-5672-04-s04-810",

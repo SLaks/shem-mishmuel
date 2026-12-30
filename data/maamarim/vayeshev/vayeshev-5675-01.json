@@ -744,16 +744,6 @@
             "text": ":"
           },
           {
-            "raw_pos": 377,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 390,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 431,
             "replace_len": 1,
             "text": "."
@@ -1738,57 +1728,6 @@
       ]
     },
     {
-      "citation_id": "cit-vayeshev-5675-01-s02-09",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 803,
-        "char_end": 814,
-        "exact_text": "אנה ה' לידם"
-      },
-      "category": "rishonim",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "אברבנאל על התורה, במדבר י״ד:י״א:ט״ז",
-      "sefaria_ref": "Abarbanel on Torah, Numbers 14:11:16",
-      "sefaria_url": "https://www.sefaria.org/Abarbanel_on_Torah%2C_Numbers_14.11.16",
-      "canonical_excerpt_he": "ויאמר ה' אל משה עד אנה ינאצוני העם וגו' עד ויאמר ה' סלחתי כדבריך. אין ספק שאנה הוא שאלה על גבול המקום. ומתי הוא שאלה על גבול הזמן. אבל מפני שהזמן והמקום שניהם ממאמר הכמה לכן היה שיתחלפו אנה במתי פעמי' רבות כי כן מצינו החושים מתחלפי' זה בזה מפני שיצאו ממקום אחד והוא המוח. כמו שאמר ראה ריח בני וכל העם רואים את הקולות. ויהיה כפי זה הדרך אמרו עד אצה ינאצוני עד מתי ינאצוני ועד מתי לא יאמינו בי. וי\"מ בזה שבעבור שיאמר מקום על המדרג' כמ\"ש הרב המורה. לכן יאמר על מלת אנה שהיא שאלה על המקו' על המדרגה....",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "התאמת כינוי הקניין ללשון רבים לידם ושינוי שם האלוקים מהמקור"
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5675-01-s02-09",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.5893,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.4333,
-            "relevance": 0.5114,
-            "topic_alignment": 0.2982,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Abarbanel_on_Torah,_Numbers_14.11.16",
-      "source_version_url": "https://www.sefaria.org/Abarbanel_on_Torah,_Numbers_14.11.16",
-      "apparatus_tier": "remez",
-      "source_version_title": "Sefaria Digital Library"
-    },
-    {
       "citation_id": "cit-vayeshev-5675-01-s02-10",
       "seg_index": 2,
       "source_anchor": {
@@ -2502,57 +2441,6 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-vayeshev-5675-01-s04-07",
-      "seg_index": 4,
-      "source_anchor": {
-        "char_start": 377,
-        "char_end": 390,
-        "exact_text": "ויאבק איש עמו"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "בראשית ל״ב:כ״ה",
-      "sefaria_ref": "Genesis 32:25",
-      "sefaria_url": "https://www.sefaria.org/Genesis_32.25",
-      "canonical_excerpt_he": "וַיִּוָּתֵ֥ר יַעֲקֹ֖ב לְבַדּ֑וֹ וַיֵּאָבֵ֥ק אִישׁ֙ עִמּ֔וֹ עַ֖ד עֲל֥וֹת הַשָּֽׁחַר׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5675-01-s04-07",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_32.25",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_32.25",
-      "angle_id": "ang-c110d5c5",
-      "apparatus_tier": "makor"
-    },
-    {
       "citation_id": "cit-vayeshev-5675-01-s04-08",
       "seg_index": 4,
       "source_anchor": {
@@ -2774,57 +2662,6 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_25.28",
       "angle_id": "ang-e37e9e25",
-      "apparatus_tier": "remez"
-    },
-    {
-      "citation_id": "cit-vayeshev-5675-01-s05-01",
-      "seg_index": 5,
-      "source_anchor": {
-        "char_start": 31,
-        "char_end": 43,
-        "exact_text": "שאנה ה' לידם"
-      },
-      "category": "rishonim",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "אברבנאל על התורה, במדבר י״ד:י״א:ט״ז",
-      "sefaria_ref": "Abarbanel on Torah, Numbers 14:11:16",
-      "sefaria_url": "https://www.sefaria.org/Abarbanel_on_Torah%2C_Numbers_14.11.16",
-      "canonical_excerpt_he": "ויאמר ה' אל משה עד אנה ינאצוני העם וגו' עד ויאמר ה' סלחתי כדבריך. אין ספק שאנה הוא שאלה על גבול המקום. ומתי הוא שאלה על גבול הזמן. אבל מפני שהזמן והמקום שניהם ממאמר הכמה לכן היה שיתחלפו אנה במתי פעמי' רבות כי כן מצינו החושים מתחלפי' זה בזה מפני שיצאו ממקום אחד והוא המוח. כמו שאמר ראה ריח בני וכל העם רואים את הקולות. ויהיה כפי זה הדרך אמרו עד אצה ינאצוני עד מתי ינאצוני ועד מתי לא יאמינו בי. וי\"מ בזה שבעבור שיאמר מקום על המדרג' כמ\"ש הרב המורה. לכן יאמר על מלת אנה שהיא שאלה על המקו' על המדרגה....",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "התאמת לשון הפסוק לרבים ושינוי שם האלהות לצורכי המאמר"
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5675-01-s05-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.6287,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.4333,
-            "relevance": 0.5553,
-            "topic_alignment": 0.3818,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Abarbanel_on_Torah,_Numbers_14.11.16",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Abarbanel_on_Torah,_Numbers_14.11.16",
       "apparatus_tier": "remez"
     },
     {

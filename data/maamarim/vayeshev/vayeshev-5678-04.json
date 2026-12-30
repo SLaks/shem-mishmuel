@@ -934,58 +934,40 @@
       "category": "bavli",
       "citation_mode": "direct_quote",
       "usage_role": "diyuk_wording",
-      "display_ref_he": "הוריות י׳ ע״ב",
-      "sefaria_ref": "Horayot 10b:15",
-      "sefaria_url": "https://www.sefaria.org/Horayot_10b.15",
-      "canonical_excerpt_he": "וְאָמַר עוּלָּא: תָּמָר זִנְּתָה וְזִימְרִי זִינָּה. תָּמָר זִנְּתָה – יָצְאוּ מִמֶּנָּה מְלָכִים וּנְבִיאִים, זִימְרִי זִינָּה – נָפְלוּ כַּמָּה רְבָבוֹת מִיִּשְׂרָאֵל. אָמַר רַב נַחְמָן בַּר יִצְחָק: גְּדוֹלָה עֲבֵירָה לִשְׁמָהּ מִמִּצְוָה שֶׁלֹּא לִשְׁמָהּ, שֶׁנֶּאֱמַר: ״תְּבֹרַךְ מִנָּשִׁים יָעֵל אֵשֶׁת חֶבֶר הַקֵּינִי מִנָּשִׁים בָּאֹהֶל תְּבֹרָךְ״, מַאן נִינְהוּ ״נָשִׁים בָּאֹהֶל״? שָׂרָה, רִבְקָה, רָחֵל וְלֵאָה.",
-      "diyuk_check": {
-        "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "diyuk_phrase_he": "וְזִימְרִי זִינָּה.",
-        "girsa_variant_note_he": "התאמה מלאה ללשון הגמרא מלבד כתיב מלא",
-        "diyuk_span": [
-          33,
-          51
-        ]
-      },
+      "display_ref_he": "תלמוד בבלי, סוטה",
+      "sefaria_ref": "External:תלמוד בבלי, סוטה",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
       "verification": {
-        "status": "verified_girsa_variant",
+        "status": "unconfirmed_marked_circle",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
         "audit_id": "aud-cit-vayeshev-5678-01-s29-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6471,
-          "weakest_dimension": "work_authority_match",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.2,
+            "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
+            "chronological_plausibility": 0.95
           },
           "action_flags": [
-            "EXPLICIT_WORK_MISMATCH"
+            "UNVERIFIED_EXTERNAL_TEXT"
           ],
-          "recommended_action": "re_retrieve_with_context_constraint"
+          "recommended_action": "resolve_external_source_text"
         }
       },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Horayot_10b.15",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Horayot_10b.15",
-      "quote_spans": [
-        [
-          17,
-          51
-        ]
-      ],
-      "apparatus_tier": "makor"
+      "source_provider": "unavailable",
+      "apparatus_tier": "makor",
+      "source_text_available": false,
+      "unresolved_source_id": "unres-414ba4e399"
     },
     {
       "citation_id": "cit-vayeshev-5678-01-s29-02",

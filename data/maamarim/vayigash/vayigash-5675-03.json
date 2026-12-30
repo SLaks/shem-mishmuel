@@ -309,8 +309,7 @@
             "cit-vayigash-5675-03-01",
             "cit-vayigash-5675-03-02",
             "cit-mem-vayigash-5675-03-s01-01",
-            "cit-vayigash-5675-03-03",
-            "cit-mem-vayigash-5675-03-s01-02"
+            "cit-vayigash-5675-03-03"
           ],
           "sugya_dossier_ids": [
             "dos-308aba3ff9"
@@ -503,7 +502,6 @@
           },
           "resolves_step_id": "p1-m2",
           "linked_citation_ids": [
-            "cit-mem-vayigash-5675-03-s02-01",
             "cit-vayigash-5675-03-10"
           ],
           "linked_self_ref_ids": [
@@ -798,63 +796,6 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-mem-vayigash-5675-03-s01-02",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 377,
-        "char_end": 392,
-        "exact_text": "הארץ יהי' להארץ"
-      },
-      "category": "rishonim",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "רמב\"ן על בראשית י״ב:ב׳:א׳",
-      "sefaria_ref": "Ramban on Genesis 12:2:1",
-      "sefaria_url": "https://www.sefaria.org/Ramban_on_Genesis_12.2.1",
-      "canonical_excerpt_he": "...אֱלֹהִים אוֹ צַדִּיק תָּמִים, אוֹ שֶׁיֹּאמַר טַעַם לַעֲזִיבַת הָאָרֶץ שֶׁיִּהְיֶה בַּהֲלִיכָתוֹ אֶל אֶרֶץ אַחֶרֶת קִרְבַת אֱלֹהִים. וּמִנְהָג הַכָּתוּב לֵאמֹר הִתְהַלֵּךְ לְפָנַי וְתִשְׁמַע בְּקוֹלִי וְאֵיטִיבָה עִמָּךְ, כַּאֲשֶׁר בְּדָוִד וּבִשְׁלֹמֹה, וּכְעִנְיַן הַתּוֹרָה כֻּלָּהּ, \"אִם בְּחֻקֹּתַי תֵּלֵכוּ\" (ויקרא כו ג) \"אִם שָׁמֹעַ תִּשְׁמַע בְּקוֹל ה' אֱלֹהֶיךָ\" (דברים כח א), וּבְיִצְחָק אָמַר \"בַּעֲבוּר אַבְרָהָם עַבְדִּי\" (בראשית כ\"ו:כ\"ד), אֲבָל לְהַבְטִיחוֹ בַּעֲבוּר יְצִיאַת הָאָרֶץ אֵין בּוֹ טַעַם....",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayigash-5675-03-s01-02",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.8164,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.65,
-            "relevance": 1.0,
-            "topic_alignment": 0.747,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ramban_on_Genesis_12.2.1",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_12.2.1",
-      "quote_spans": [
-        [
-          65,
-          84
-        ]
-      ],
-      "apparatus_tier": "remez",
-      "source_version_title": "Sefaria Digital Library"
-    },
-    {
       "citation_id": "cit-vag-vayigash-5675-03-01-016",
       "seg_index": 1,
       "source_anchor": {
@@ -1118,66 +1059,6 @@
       "source_license_url": "https://www.sefaria.org/Sha'arei_Orah,_Second_Gate,_Ninth_Sefirah_138",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sha'arei_Orah,_Second_Gate,_Ninth_Sefirah_138",
-      "apparatus_tier": "remez"
-    },
-    {
-      "citation_id": "cit-mem-vayigash-5675-03-s02-01",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 234,
-        "char_end": 253,
-        "exact_text": "משרע\"ה את ארץ ישראל"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "מדרש אגדה, במדבר כ״א:י״ט:ב׳",
-      "sefaria_ref": "Midrash Aggadah, Numbers 21:19:2",
-      "sefaria_url": "https://www.sefaria.org/Midrash_Aggadah%2C_Numbers_21.19.2",
-      "canonical_excerpt_he": "ד\"א ומשם בארה. כיון שהגיעו ישראל אל הישוב נסתלקה מהם הבאר, ואמרו ישראל שירה עליה, שנאמר אז ישיר ישראל וגו', ולמה לא נזכר שמו של משה רבינו על הבאר, לפי שלקה על ידה, שנשבע הקב\"ה על ידה שלא יכנס משה לארץ התחילו ישראל לומר שבחה של באר:",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "אזכור מקוצר של דברי המדרש בשימוש בראשי תיבות משרעה וארץ ישראל"
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayigash-5675-03-s02-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.5124,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.4383,
-            "relevance": 0.6239,
-            "topic_alignment": 0.1571,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_topic_alignment"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Midrash_Aggadah,_Numbers_21.19.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_Aggadah,_Numbers_21.19.2",
-      "quote_spans": [
-        [
-          128,
-          137
-        ]
-      ],
       "apparatus_tier": "remez"
     },
     {

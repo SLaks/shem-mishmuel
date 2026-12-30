@@ -2286,10 +2286,11 @@
       "chain_children": [
         {
           "citation_id": "cit-ob-miketz-5672-01-s02-01",
-          "sefaria_ref": "Bereshit Rabbah 44:17",
-          "display_he": "בראשית רבה מ״ד:י״ז",
-          "source_text_available": true,
-          "source_provider": "sefaria"
+          "sefaria_ref": "External:תלמוד בבלי, חגיגה",
+          "display_he": "תלמוד בבלי, חגיגה",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-6d5ebe0cee"
         }
       ]
     },
@@ -2301,47 +2302,41 @@
         "char_end": 538,
         "exact_text": "אימה זו בבל"
       },
-      "category": "midrash_aggadah",
+      "category": "bavli",
       "citation_mode": "paraphrase",
       "usage_role": "kushya_target",
-      "display_ref_he": "בראשית רבה מ״ד:י״ז",
-      "sefaria_ref": "Bereshit Rabbah 44:17",
-      "canonical_excerpt_he": "...(בראשית טו, יב): וְהִנֵּה אֵימָה חֲשֵׁכָה גְדֹלָה נֹפֶלֶת עָלָיו. אֵימָה, זוֹ בָּבֶל, דִּכְתִיב (דניאל ג, יט): בֵּאדַיִן נְבוּכַדְנֶצַּר הִתְמְלִי חֱמָא. חֲשֵׁכָה, זוֹ מָדַי, שֶׁהֶחֱשִׁיכָה עֵינֵיהֶם שֶׁל יִשְׂרָאֵל בְּצוֹם וּבְתַעֲנִית. גְּדֹלָה, זוֹ יָוָן. רַבִּי סִימוֹן וְרַבָּנָן, רַבִּי סִימוֹן אָמַר מֵאָה וְעֶשְׂרִים דּוּכָסִים, מֵאָה וְעֶשְׂרִים אִפַּרְכוּן, מֵאָה וְעֶשְׂרִים אִסְטְרַטְלִיטִין. וְרַבָּנָן אָמְרֵי מִשִּׁשִׁים שִׁשִּׁים, דִּכְתִיב (דברים ח, טו): נָחָשׁ שָׂרָף וְעַקְרָב. נָחָשׁ, זוֹ... ... ...דִּכְתִיב (דניאל ג, יט):...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
+      "display_ref_he": "תלמוד בבלי, חגיגה",
+      "sefaria_ref": "External:תלמוד בבלי, חגיגה",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
         "confidence": 0.96,
         "audit_id": "aud-cit-ob-miketz-5672-01-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9397,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
+            "chronological_plausibility": 0.95
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
         }
       },
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_44.17",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_44.17",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_44.17",
+      "sefaria_url": "",
       "cited_via": [
         {
           "citation_id": "cit-miketz-5672-01-10",
@@ -2351,13 +2346,8 @@
           "source_provider": "sefaria"
         }
       ],
-      "quote_spans": [
-        [
-          69,
-          87
-        ]
-      ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "unresolved_source_id": "unres-6d5ebe0cee"
     },
     {
       "citation_id": "cit-miketz-5672-01-05",

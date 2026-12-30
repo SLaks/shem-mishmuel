@@ -1334,65 +1334,6 @@
       "ellipsis_tail_he": "וּלְהוּ אִצְטְרִיךְ מִלָּה, לְקַטְרְגָא בַּהֲדָהּ, וּלְאַגָּנָא עַל בַּיִת שֵׁנִי. וְכֹלָּא בְּרָזָא כַּדְקָא חֲזֵי"
     },
     {
-      "citation_id": "cit-chanukah-5679-05-s03-04",
-      "seg_index": 3,
-      "source_anchor": {
-        "char_start": 563,
-        "char_end": 588,
-        "exact_text": "דהבא על הגוי' נמשכה ערלתו"
-      },
-      "category": "bavli",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "עירובין י״ט ע״א",
-      "sefaria_ref": "Eruvin 19a:10",
-      "sefaria_url": "https://www.sefaria.org/Eruvin_19a.10",
-      "canonical_excerpt_he": "אֶלָּא הָא דִּכְתִיב: ״עוֹבְרֵי בְּעֵמֶק הַבָּכָא״, הָהוּא דִּמְחַיְּיבִי הָהִיא שַׁעְתָּא בְּגֵיהִנָּם, וְאָתֵי אַבְרָהָם אָבִינוּ וּמַסֵּיק לְהוּ וּמְקַבֵּל לְהוּ. בַּר מִיִּשְׂרָאֵל שֶׁבָּא עַל הַגּוֹיָה, דְּמָשְׁכָה עׇרְלָתוֹ וְלָא מְבַשְׁקַר לֵיהּ.",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "קיצור לשון הזוהר מהזיכרון והעברת הפועל הארמי לעברית"
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5679-05-s03-04",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.4694,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.1625,
-            "relevance": 0.2391,
-            "topic_alignment": 0.1456,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_topic_alignment"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Eruvin_19a.10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Eruvin_19a.10",
-      "quote_spans": [
-        [
-          193,
-          229
-        ]
-      ],
-      "apparatus_tier": "remez"
-    },
-    {
       "citation_id": "cit-chanukah-5679-05-s03-06",
       "seg_index": 3,
       "source_anchor": {
@@ -2468,6 +2409,24 @@
         "Zohar, Pekudei 51:736",
         "Eruvin 19a:10"
       ]
+    },
+    {
+      "self_ref_id": "sref-chanukah-5679-05-s03-det04",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 1044,
+        "char_end": 1058,
+        "exact_text": "וכבר הזכרתי זה"
+      },
+      "cue_kind": "generic_self",
+      "target_unit_ref": "Shem MiShmuel, Shemot 5:7",
+      "display_ref_he": "שם משמואל, שמות תרע\"ד",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot.5.1-13",
+      "target_excerpt_he": "וּלְפִי הָאָמוּר יֵשׁ לְפָרֵשׁ דִּבְרֵי הש\"ם נְדָרִים (ל\"ב.) אָמַר ר' אֲבָהוּ אמ\"ר אֶלְעָזָר מִפְּנֵי מָה נֶעֱנַשׁ אַבְרָהָם אָבִינוּ וְנִשְׁתַּעְבְּדוּ בָּנָיו לְמִצְרַיִם מָאתַיִם וְעֶשֶׂר שָׁנִים מִפְּנֵי שֶׁעָשָׂה אַנְגַּרְיָא בת\"ח שֶׁנֶּאֱמַר וַיָּרֶק אֶת חֲנִיכָיו יְלִידֵי בֵיתוֹ, וּשְׁמוּאֵל אָמַר מִפְּנֵי שֶׁהִפְרִיז עַל מִדּוֹתָיו שֶׁל הקב\"ה שֶׁנֶּאֱמַר בַּמָּה אֵדַע כִּי אִירָשֶׁנָּה, ור' יוֹחָנָן אָמַר שֶׁהִפְרִישׁ בְּנִי אָדָם מִלְּהִכָּנֵס תַּחַת כַּנְפֵי הַשְּׁכִינָה שֶׁנֶּאֱמַר תֶּן לִי הַנֶּפֶשׁ וְהָרְכוּשׁ קַח לָךְ, וּבְוַודַּאי אֵלּוּ וְאֵלּוּ דִּבְרֵי אֱלֹקִים חַיִּים וּמַר אָמַר חֲדָא וּמַר",
+      "resolution_method": "shared_source_plus_e5",
+      "confidence": 0.87,
+      "target_maamar_id": "shemos-5674-01",
+      "target_seg_index": 7
     },
     {
       "self_ref_id": "sref-knal-chanukah-5679-05-s03-1740",

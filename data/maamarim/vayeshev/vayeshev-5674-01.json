@@ -219,8 +219,7 @@
           },
           "linked_citation_ids": [
             "cit-vayeshev-5674-01-s02-01",
-            "cit-vayeshev-5674-01-s02-02",
-            "cit-mem-vayeshev-5674-01-s02-01"
+            "cit-vayeshev-5674-01-s02-02"
           ]
         }
       ]
@@ -874,7 +873,6 @@
           "linked_citation_ids": [
             "cit-vag-vayeshev-5674-01-04-063",
             "cit-vayeshev-5674-01-s04-09",
-            "cit-mem-vayeshev-5674-01-s04-01",
             "cit-vayeshev-5674-01-s04-11",
             "cit-vayeshev-5674-01-s04-12",
             "cit-vayeshev-5674-01-s04-13"
@@ -3232,7 +3230,6 @@
             "avodah": 0.511
           },
           "linked_citation_ids": [
-            "cit-mem-vayeshev-5674-01-s10-01",
             "cit-vayeshev-5674-01-s10-05"
           ]
         },
@@ -3724,63 +3721,6 @@
         ]
       ],
       "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-mem-vayeshev-5674-01-s02-01",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 133,
-        "char_end": 148,
-        "exact_text": "ונקרא מפי הקב\"ה"
-      },
-      "category": "bavli",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "kushya_target",
-      "display_ref_he": "סוטה ל״ו ע״ב",
-      "sefaria_ref": "Sotah 36b:10",
-      "sefaria_url": "https://www.sefaria.org/Sotah_36b.10",
-      "canonical_excerpt_he": "אָמַר רַב חָנָא בַּר בִּיזְנָא אָמַר רַבִּי שִׁמְעוֹן חֲסִידָא: יוֹסֵף שֶׁקִּידֵּשׁ שֵׁם שָׁמַיִם בַּסֵּתֶר — הוֹסִיפוּ עָלָיו אוֹת אַחַת מִשְּׁמוֹ שֶׁל הַקָּדוֹשׁ בָּרוּךְ הוּא, יְהוּדָה שֶׁקִּידֵּשׁ שֵׁם שָׁמַיִם בְּפַרְהֶסְיָא — נִקְרָא כּוּלּוֹ עַל שְׁמוֹ שֶׁל הַקָּדוֹשׁ בָּרוּךְ הוּא.",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayeshev-5674-01-s02-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7583,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.6042,
-            "relevance": 0.6819,
-            "topic_alignment": 0.7113,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Sotah_36b.10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sotah_36b.10",
-      "quote_spans": [
-        [
-          153,
-          177
-        ]
-      ],
-      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s03-01",
@@ -4868,65 +4808,6 @@
           ]
         }
       ]
-    },
-    {
-      "citation_id": "cit-mem-vayeshev-5674-01-s04-01",
-      "seg_index": 4,
-      "source_anchor": {
-        "char_start": 882,
-        "char_end": 899,
-        "exact_text": "שתבעל לטפסר תחילה"
-      },
-      "category": "rishonim",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "רש\"י על שבת כ״ג ע״א:ב׳:א׳",
-      "sefaria_ref": "Rashi on Shabbat 23a:2:1",
-      "sefaria_url": "https://www.sefaria.org/Rashi_on_Shabbat_23a.2.1",
-      "canonical_excerpt_he": "היו באותו הנס - שגזרו יוונים על כל בתולות הנשואות להיבעל לטפסר תחלה ועל יד אשה נעשה הנס:",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayeshev-5674-01-s04-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7422,
-          "weakest_dimension": "relevance",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.6083,
-            "relevance": 0.5866,
-            "topic_alignment": 0.7145,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_relevance"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Shabbat_23a.2.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Shabbat_23a.2.1",
-      "quote_spans": [
-        [
-          50,
-          67
-        ]
-      ],
-      "apparatus_tier": "remez",
-      "angle_id": "ang-8a00e937",
-      "angle_label_he": "הקבלת ארבעת יסורי יעקב אבינו לארבע המלכיות והגלויות"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s04-11",
@@ -6986,65 +6867,6 @@
         ]
       ],
       "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-mem-vayeshev-5674-01-s10-01",
-      "seg_index": 10,
-      "source_anchor": {
-        "char_start": 596,
-        "char_end": 614,
-        "exact_text": "יעק\"א ע\"ה לעבוד ה'"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה צ״ז:א׳",
-      "sefaria_ref": "Bereshit Rabbah 97:1",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_97.1",
-      "canonical_excerpt_he": "יְראוּ אֶת ה' קְדשָׁיו (תהלים לד, י), אָמַר רַבִּי עֲזַרְיָה בְּשָׁעָה שֶׁבֵּרַךְ יַעֲקֹב אָבִינוּ אֶת יוֹסֵף יָצָא וּפָנָיו מַצְהִילוֹת, וְהַשְּׁבָטִים אוֹמְרִין דִּין כָּל עַמָּא עִם קַיָּמָא בִּשְׁבִיל שֶׁהוּא מֶלֶךְ, עִם מִן דְּקַיָּמִין קַיָּמִין. אָמַר לָהֶם יַעֲקֹב אָבִינוּ יְראוּ אֶת ה' קְדשָׁיו, אֲנָא מְסַפְּקָא לְכוּלֵּיהּ.",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayeshev-5674-01-s10-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.6662,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.6042,
-            "relevance": 0.6227,
-            "topic_alignment": 0.7113,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_97.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_97.1",
-      "quote_spans": [
-        [
-          82,
-          98
-        ]
-      ],
-      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s10-05",

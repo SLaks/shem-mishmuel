@@ -1975,59 +1975,6 @@
       ]
     },
     {
-      "citation_id": "cit-vayeshev-5674-01-s17-21",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 2431,
-        "char_end": 2480,
-        "exact_text": "ושם כשחשב המינים אלו רומזים לאבות חשב הערבה ליוסף"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "ויקרא רבה ל״ב:ה׳",
-      "sefaria_ref": "Vayikra Rabbah 32:5",
-      "sefaria_url": "https://www.sefaria.org/Vayikra_Rabbah_32.5",
-      "canonical_excerpt_he": "...עַצְמָהּ מִן הָעֶרְוָה, וְנִגְדְּרוּ כָּל הַנָּשִׁים בִּזְכוּתָהּ. יוֹסֵף יָרַד לְמִצְרַיִם וְגָדַר עַצְמוֹ מִן הָעֶרְוָה, וְנִגְדְּרוּ יִשְׂרָאֵל בִּזְכוּתוֹ. אָמַר רַבִּי חִיָּא בַּר אַבָּא כְּדַאי הָיָה גְּדוּר עֶרְוָה בְּעַצְמוֹ שֶׁנִּגְאֲלוּ יִשְׂרָאֵל עַל יָדוֹ. רַב הוּנָא אָמַר בְּשֵׁם בַּר קַפָּרָא בִּשְׁבִיל אַרְבָּעָה דְּבָרִים נִגְאֲלוּ יִשְׂרָאֵל מִמִצְרַיִם, שֶׁלֹּא שִׁנּוּ אֶת שְׁמָם וְאֶת לְשׁוֹנָם וְלֹא אָמְרוּ לָשׁוֹן הָרָע, וְלֹא נִמְצָא בֵּינֵיהֶם אֶחָד מֵהֶן פָּרוּץ בְּעֶרְוָה....",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "פרפרזה וסיכום דברי המדרש בלשון המחבר תוך שמירת התוכן"
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5674-01-s17-21",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.4024,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.18,
-            "relevance": 0.0,
-            "topic_alignment": 0.2853,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_relevance"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Vayikra_Rabbah_32.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Vayikra_Rabbah_32.5",
-      "apparatus_tier": "remez"
-    },
-    {
       "citation_id": "cit-vayeshev-5674-01-s17-24",
       "seg_index": 2,
       "source_anchor": {
@@ -2412,7 +2359,7 @@
       "stratum": "internal_cross_parsha",
       "scope": "maamar",
       "one_line_note_he": "פיתוח מקביל של היסוד בפרשת מקץ תרע\"ב: תיקון פגם הפנימיות ויישוב שכר יוסף בהבחנה בין מחשבה לרגש הנפש",
-      "footnote_he": "השווה לדברי רבינו בפרשת מקץ תרע\"ב, שם מתבאר יסוד מקביל המרחיב את מהלך המאמר כאן.",
+      "footnote_he": "השווה לדברי רבינו בפרשת מקץ תרע\"ב אות ב׳, שם מתבאר יסוד מקביל: תיקון פגם הפנימיות ויישוב שכר יוסף בהבחנה בין מחשבה לרגש הנפש.",
       "verification": {
         "status": "verified",
         "audit_id": "aud-par-xparsha-vayeshev-5674-05-s01",

@@ -586,7 +586,6 @@
           },
           "linked_citation_ids": [
             "cit-cue-miketz-5675-01-s04-139",
-            "cit-mem-miketz-5675-01-s04-01",
             "cit-cue-miketz-5675-01-s04-140"
           ]
         },
@@ -1775,65 +1774,6 @@
           "supercommentary_of": "Rashi",
           "stance_note_he": "מרחיב את לשון רשי ומסביר את קושיית המאמין בשיתוף"
         }
-      ],
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-mem-miketz-5675-01-s04-01",
-      "seg_index": 4,
-      "source_anchor": {
-        "char_start": 649,
-        "char_end": 679,
-        "exact_text": "לאביו, שאמר אם הי' ברצון הקב\"ה"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה פ״ד:י״א",
-      "sefaria_ref": "Bereshit Rabbah 84:11",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.11",
-      "canonical_excerpt_he": "...וַיְסַפֵּר אֶל אָבִיו וְאֶל אֶחָיו וַיִּגְעַר בּוֹ אָבִיו, אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא כָּךְ תִּהְיוּ גוֹעֲרִים בִּנְבִיאֵיכֶם, שֶׁנֶּאֱמַר (ירמיה כט, כז): וְעַתָּה לָמָּה לֹא גָעַרְתָּ בְּיִרְמְיָהוּ הָעַנְּתֹתִי. (בראשית לז, י): וַיֹּאמֶר לוֹ מָה הַחֲלוֹם הַזֶּה אֲשֶׁר חָלָמְתָּ, רַבִּי לֵוִי בְּשֵׁם רַבִּי חָמָא בַּר חֲנִינָא כָּךְ הָיָה אָבִינוּ יַעֲקֹב סָבוּר שֶׁתְּחִיַּת הַמֵּתִים מַגַּעַת בְּיָמָיו, שֶׁנֶּאֱמַר: הֲבוֹא נָבוֹא, הֲבוֹא נָבוֹא אֲנִי וְאַחֶיךָ, נִיחָא, שֶׁמָּא אֲנִי וְאִמְּךָ, וַהֲלוֹא אִמְּךָ כְּבָר מֵתָה וְאַתְּ אוֹמֵר:...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-miketz-5675-01-s04-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.642,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.6042,
-            "relevance": 0.3706,
-            "topic_alignment": 0.7113,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_relevance"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_84.11",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.11",
-      "quote_spans": [
-        [
-          68,
-          92
-        ]
       ],
       "apparatus_tier": "makor"
     },

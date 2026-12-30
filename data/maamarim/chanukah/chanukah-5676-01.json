@@ -701,7 +701,6 @@
           },
           "linked_citation_ids": [
             "cit-chanukah-5676-01-s04-01",
-            "cit-mem-chanukah-5676-01-s04-01",
             "cit-chanukah-5676-01-s04-03"
           ]
         },
@@ -1023,10 +1022,10 @@
         "char_end": 103,
         "exact_text": "דקדק למה בנר נקיט לשון הרגיל ובמזוזה לשון הזהיר"
       },
-      "category": "maharal",
+      "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
       "usage_role": "diyuk_wording",
-      "display_ref_he": "חידושי אגדות על שבת כ״ג ע״ב:א׳",
+      "display_ref_he": "חידושי אגדות מהרש\"א על שבת כ״ג ע״ב:א׳",
       "sefaria_ref": "Chidushei Agadot on Shabbat 23b:1",
       "sefaria_url": "https://www.sefaria.org/Chidushei_Agadot_on_Shabbat_23b.1",
       "canonical_excerpt_he": "הרגיל בנר הויין כו'. בכל אינך אמר לשון הזהיר במזוזה בטלית בקידוש משום דבכל הנך האיש מוזהר עליהן ביותר משא\"כ בנר דעיקר המצוה באשה לא קאמר גבי איש רק הרגיל דהיינו מרגיל את אשתו להיות רגילה בנר ולגבי האשה הא תנן לקמן במתני' לשון זהירות על ג' דברים נשים כו' על שאינן זהירות כו. ודו\"ק:",
@@ -1342,82 +1341,6 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Weekday,_Shacharit,_Amidah,_Thanksgiving,_Al_HaNissim",
       "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-mem-chanukah-5676-01-s04-01",
-      "seg_index": 4,
-      "sefaria_ref": "Bereshit Rabbah 2:4",
-      "display_ref_he": "בראשית רבה ב׳:ד׳",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
-      "source_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
-      "category": "midrash_aggadah",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "kushya_target",
-      "source_anchor": {
-        "char_start": 180,
-        "char_end": 206,
-        "exact_text": "החשיכו עיני ישראל שהי' קשה"
-      },
-      "canonical_excerpt_he": "...וַיַּבְהִלוּ לְהָבִיא אֶת הָמָן. וְחשֶׁךְ, זֶה גָּלוּת יָוָן, שֶׁהֶחֱשִׁיכָה עֵינֵיהֶם שֶׁל יִשְׂרָאֵל בִּגְזֵרוֹתֵיהֶן, שֶׁהָיְתָה אוֹמֶרֶת לָהֶם, כִּתְבוּ עַל קֶרֶן הַשּׁוֹר שֶׁאֵין לָכֶם חֵלֶק בֵּאלֹהֵי יִשְׂרָאֵל. עַל פְּנֵי תְהוֹם, זֶה גָּלוּת מַמְלֶכֶת הָרְשָׁעָה, שֶׁאֵין לָהֶם חֵקֶר כְּמוֹ הַתְּהוֹם, מַה הַתְּהוֹם הַזֶּה אֵין לוֹ חֵקֶר, אַף הָרְשָׁעִים כֵּן. וְרוּחַ אֱלֹהִים מְרַחֶפֶת, זֶה רוּחוֹ שֶׁל מֶלֶךְ הַמָּשִׁיחַ, הֵיאַךְ מָה דְאַתְּ אָמַר (ישעיה יא, ב): וְנָחָה עָלָיו רוּחַ ה', בְּאֵיזוֹ זְכוּת מְמַשְׁמֶשֶׁת וּבָאָה, הַמְרַחֶפֶת עַל פְּנֵי הַמָּיִם, בִּזְכוּת הַתְּשׁוּבָה שֶׁנִּמְשְׁלָה כַּמַּיִם, שֶׁנֶּאֱמַר (איכה ב, יט):...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "verification": {
-        "status": "verified_exact",
-        "audit_id": "aud-cit-mem-chanukah-5676-01-s04-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.4327,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.13,
-            "relevance": 0.0957,
-            "topic_alignment": 0.1437,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_relevance"
-        },
-        "method": "sefaria_link_plus_ngram",
-        "confidence": 0.95
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
-      "expounding_sources": [
-        {
-          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 2:4:1",
-          "display_he": "עץ יוסף",
-          "relationship_tier": "primary_expounder",
-          "angle_label_he": "תכלית רמיזת הגלויות בבריאה",
-          "one_line_note_he": "המפרש מבאר בשם רבינו בחיי שכללות הגלויות וביניהן יוון נרמזו בתחילת הבריאה לתכלית הגאולה",
-          "excerpt_he": "רשב\"ל פתר קריא בגליות כו' שתהו ובהו וחשך על פני תהום שהיה בתחלת הבריאה לא היו אלא לסימן על העתיד. ולכן אמר שד' דברים הללו יצאו לפועל אח\"כ (נזה\"ק): וז\"ל רבינו בחיי ביאור המדרש הוא כי השי\"ת בפרש' זו מגיד מראשית אחרית והכתוב כללן לרמוז סוף הזמן בתחילת הזמן להורות כי תכלית כוונת הבריאה הוא לימות המשיח. וזהו תכלית המחשב' סוף המעשה עכ\"ל:",
-          "stance": "expands",
-          "supercommentary_of": "Midrash Rabbah",
-          "stance_note_he": "מרחיב את פתיחת דרשת רבי שמעון בן לקיש במשמעות הגלויות כסימן לעתיד"
-        }
-      ],
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "פרפרזה מקוצרת של לשון המדרש בשינוי סגנון קל"
-      },
-      "angle_id": "ang-2ea82c7f",
-      "angle_label_he": "מלחמת היוונים בצירוף הדיבור והמעשה אל השכל ורמז תיבת חנוכה",
-      "apparatus_tier": "remez",
-      "quote_spans": [
-        [
-          95,
-          134
-        ]
-      ]
     },
     {
       "citation_id": "cit-chanukah-5676-01-s04-03",

@@ -1013,65 +1013,6 @@
         ]
       ],
       "apparatus_tier": "remez"
-    },
-    {
-      "citation_id": "cit-chanukah-5676-03-s03-04",
-      "seg_index": 3,
-      "source_anchor": {
-        "char_start": 557,
-        "char_end": 582,
-        "exact_text": "שתיבת כה רומז למלכות שמים"
-      },
-      "category": "zohar_kabbalah",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "תיקוני זוהר כ״ז:ו׳",
-      "sefaria_ref": "Tikkunei Zohar 27:6",
-      "sefaria_url": "https://www.sefaria.org/Tikkunei_Zohar_27.6",
-      "canonical_excerpt_he": "כ\"ה אִיהִי שְׁכִינְתָּא עִלָּאָה, דְבָהּ נָפְקוּ יִשְׂרָאֵל מִמִּצְרַיִם, כְּמָה דְאַתְּ אָמַר (שמות יא ד) כֹּה אָמַר יהו\"ה כַּחֲצוֹת הַלַּיְלָה וכו', אִיהִי כ\"ה אַתְוָון דְּיִחוּדָא דְשַׁחֲרִית, וְכ\"ה אַתְוָון דְּיִחוּדָא דְעַרְבִית, וְשַׂמְתִּי כַּ\"דְכֹ\"ד שִׁמְשׁוֹתַיִךְ (ישעיהו נד יב) דָּא שְׁכִינְתָּא תַּתָּאָה, דְּאִיהִי כ\"ד אַתְוָון דְּיִחוּדָא קַדְמָאָה דְשַׁחֲרִית, וְכ\"ד אַתְוָון דְּיִחוּדָא דְעַרְבִית.",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "תרגום ופרפרזה עניינית ללשון הזוהר תוך שמירת המשמעות"
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5676-03-s03-04",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.4612,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.13,
-            "relevance": 0.1649,
-            "topic_alignment": 0.2832,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Tikkunei_Zohar_27.6",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tikkunei_Zohar_27.6",
-      "quote_spans": [
-        [
-          0,
-          32
-        ]
-      ],
-      "apparatus_tier": "remez"
     }
   ],
   "parallels": [

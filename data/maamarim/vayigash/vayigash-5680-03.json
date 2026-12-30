@@ -221,8 +221,7 @@
             "cit-cue-vayigash-5680-03-s01-539",
             "cit-cue-vayigash-5680-03-s01-540",
             "cit-mem-vayigash-5680-03-s01-01",
-            "cit-cue-vayigash-5680-03-s01-541",
-            "cit-mem-vayigash-5680-03-s01-02"
+            "cit-cue-vayigash-5680-03-s01-541"
           ],
           "sugya_dossier_ids": [
             "dos-1a5f92dbd9"
@@ -851,59 +850,6 @@
         }
       ],
       "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-mem-vayigash-5680-03-s01-02",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 708,
-        "char_end": 735,
-        "exact_text": "לגאולה ח\"ו, תבוא הגאולה ע\"י"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "מדרש שכל טוב, בראשית מ״ח:כ״ב:י׳",
-      "sefaria_ref": "Midrash Sekhel Tov, Bereshit 48:22:10",
-      "sefaria_url": "https://www.sefaria.org/Midrash_Sekhel_Tov%2C_Bereshit_48.22.10",
-      "canonical_excerpt_he": "המלאך הגואל אותי, מכאן אמרו רבותינו גדולה היא הפרנסה יותר מן הגאולה, שהגאולה ע\"י מלאך, והפרנסה ע\"י הקב\"ה, וכן הוא אומר פותח את ידיך ומשביע לכל חי רצון (תהלים קמה טז), וכן אתה דורש בפסוק יפתח ה' לך את אוצרו הטוב (דברים כח יב):",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayigash-5680-03-s01-02",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7068,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.4875,
-            "relevance": 0.7408,
-            "topic_alignment": 0.6202,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Midrash_Sekhel_Tov,_Bereshit_48.22.10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_Sekhel_Tov,_Bereshit_48.22.10",
-      "apparatus_tier": "remez",
-      "angle_id": "ang-bcb6f83a",
-      "angle_label_he": "ביאור המדרש שהתאחדות ישראל נפעלת ממלכות שמים ולא מהתעוררות"
     },
     {
       "citation_id": "cit-vayigash-5680-03-04",

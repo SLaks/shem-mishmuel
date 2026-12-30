@@ -246,7 +246,6 @@
           ],
           "linked_citation_ids": [
             "cit-vayeshev-5671-01-s04-03",
-            "cit-vayeshev-5671-01-s04-02",
             "cit-vayeshev-5671-01-s04-05",
             "cit-vayeshev-5671-01-s04-06"
           ],
@@ -341,66 +340,6 @@
         ]
       ],
       "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-vayeshev-5671-01-s04-02",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 146,
-        "char_end": 166,
-        "exact_text": "אימת קגביל לבתר דבלי"
-      },
-      "category": "bavli",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "תמורה ל״א ע״א",
-      "sefaria_ref": "Temurah 31a:7",
-      "sefaria_url": "https://www.sefaria.org/Temurah_31a.7",
-      "canonical_excerpt_he": "אֲבָל גַּבֵּי בֵּיצָה, אֵימַת גָּדְלָה? לְכִי מַסְרְחָא, וְכִי אַסְרַחָא — עַפְרָא בְּעָלְמָא הוּא, אֲפִילּוּ רַבִּי אֱלִיעֶזֶר מוֹדֶה! וְעוֹד, תַּנְיָא בְּהֶדְיָא: מוֹדֶה רַבִּי אֱלִיעֶזֶר לַחֲכָמִים בְּאֶפְרוֹחַ בֵּיצַת טְרֵפָה שֶׁמּוּתָּר! אֲמַר לֵיהּ: אִי תַּנְיָא — תַּנְיָא.",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "נוסח ארמי שונה באופן מהותי מהלשון המקבילה שבמקור"
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.89,
-        "audit_id": "aud-cit-vayeshev-5671-01-s04-02",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.3711,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.1625,
-            "relevance": 0.148,
-            "topic_alignment": 0.0292,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.4,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "MISSING_RARE_IDF",
-            "LITURGY_VARIANT_CONFLICT"
-          ],
-          "recommended_action": "prefer_liturgical_witness"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Temurah_31a.7",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Temurah_31a.7",
-      "quote_spans": [
-        [
-          23,
-          55
-        ]
-      ],
-      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5671-01-s04-05",

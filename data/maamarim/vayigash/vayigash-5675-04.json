@@ -635,73 +635,6 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-vayigash-5675-04-02",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 242,
-        "char_end": 260,
-        "exact_text": "בלבם ע\"כ אמרו יעקב"
-      },
-      "category": "bavli",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "פסחים נ״ו ע״א",
-      "sefaria_ref": "Pesachim 56a:7",
-      "sefaria_url": "https://www.sefaria.org/Pesachim_56a.7",
-      "canonical_excerpt_he": "דְּאָמַר רַבִּי שִׁמְעוֹן בֶּן לָקִישׁ: ״וַיִּקְרָא יַעֲקֹב אֶל בָּנָיו וַיֹּאמֶר הֵאָסְפוּ וְאַגִּידָה לָכֶם״. בִּיקֵּשׁ יַעֲקֹב לְגַלּוֹת לְבָנָיו קֵץ הַיָּמִין, וְנִסְתַּלְּקָה מִמֶּנּוּ שְׁכִינָה. אָמַר: שֶׁמָּא חַס וְשָׁלוֹם יֵשׁ בְּמִטָּתִי פְּסוּל, כְּאַבְרָהָם שֶׁיָּצָא מִמֶּנּוּ יִשְׁמָעֵאל, וְאָבִי יִצְחָק שֶׁיָּצָא מִמֶּנּוּ עֵשָׂו? אָמְרוּ לוֹ בּ",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.85,
-        "audit_id": "aud-cit-vayigash-5675-04-02",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.512,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.325,
-            "relevance": 0.307,
-            "topic_alignment": 0.1918,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_topic_alignment"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Pesachim_56a.7",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pesachim_56a.7",
-      "angle_id": "ang-b2032a8d",
-      "angle_label_he": "דברי הרבי מאלכסנדר על אמירת ברוך שם ביעקב ולא במשה",
-      "expounding_sources": [
-        {
-          "sefaria_ref": "Agra DeKala, Matot 6",
-          "display_he": "אגרא דכלה, מטות ו׳",
-          "sefaria_url": "https://www.sefaria.org/Agra_DeKala%2C_Matot_6",
-          "relationship_tier": "parallel_drasha",
-          "angle_label_he": "דברי השבטים ליעקב בפסחים נ\"ו",
-          "one_line_note_he": "מבאר את מעמד סילוק השכינה מיעקב ותשובת השבטים בשמע ישראל שממנו נאמר בשכמלו.",
-          "excerpt_he": "או יאמר על פי מה שאמרו רז\"ל (פסחים נ\"ו ע\"א) אצל יעקב שאמר לבניו האספו ואגידה לכם וכו', שביקש לגלות את הק\"ץ ונסתלקה הימנו שכינה כי אין חפץ הש\"י לגלות. ואמרו רז\"ל שאמר יעקב אז שמא יש ח\"ו פסול במטתי, היינו שיש בהם ח\"ו איזה חטאת, ואמרו השבטים שמע ישראל וכו' (דברים ו ד). ואמרו דורשי רשומות שראה בשמותיהם שאין בהם אותיות ח\"ט",
-          "stance": "parallel_reading"
-        }
-      ],
-      "apparatus_tier": "remez"
-    },
-    {
       "citation_id": "cit-mem-vayigash-5675-04-s03-01",
       "seg_index": 3,
       "source_anchor": {
@@ -1027,43 +960,6 @@
     }
   ],
   "composite_threads": [
-    {
-      "thread_id": "thr-vayigash-5675-04-s02",
-      "seg_index": 2,
-      "blueprint_step_id": "p2-m1",
-      "dibur_hamatchil_he": "והנה כ\"ק אדומו\"ר הכהן הגדול",
-      "title_he": "דברי הרבי מאלכסנדר על אמירת ברוך שם ביעקב ולא במשה",
-      "synthesis_he": "פסחים נ״ו ע״א: דברי הרבי מאלכסנדר על אמירת ברוך שם ביעקב ולא במשה · אגרא דכלה, מטות ו׳: מבאר את מעמד סילוק השכינה מיעקב ותשובת השבטים בשמע ישראל שממנו נאמר בשכמלו. · חידושי אגדות על פסחים נ״ו ע״א:ד׳: הסבר המהר״ל בחידושי אגדות להבדל שבין קבלת מלכות שמים ללימוד התורה",
-      "steps": [
-        {
-          "stratum": "chazal_piyyut_midrash",
-          "rhetorical_stance": "yesod_lineage",
-          "display_ref_he": "פסחים נ״ו ע״א",
-          "sefaria_ref": "Pesachim 56a:7",
-          "source_url": "https://www.sefaria.org/Pesachim_56a.7",
-          "excerpt_he": "דְּאָמַר רַבִּי שִׁמְעוֹן בֶּן לָקִישׁ: ״וַיִּקְרָא יַעֲקֹב אֶל בָּנָיו וַיֹּאמֶר הֵאָסְפוּ וְאַגִּידָה לָכֶם״. בִּיקֵּשׁ יַעֲקֹב לְגַלּוֹת לְבָנָיו",
-          "note_he": "דברי הרבי מאלכסנדר על אמירת ברוך שם ביעקב ולא במשה"
-        },
-        {
-          "stratum": "rishonim_supercommentaries",
-          "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "אגרא דכלה, מטות ו׳",
-          "sefaria_ref": "Agra DeKala, Matot 6",
-          "source_url": "https://www.sefaria.org/Agra_DeKala%2C_Matot_6",
-          "excerpt_he": "או יאמר על פי מה שאמרו רז\"ל (פסחים נ\"ו ע\"א) אצל יעקב שאמר לבניו האספו ואגידה לכם וכו', שביקש לגלות את הק\"ץ ונסתלקה הימנו שכינה כי אין חפץ הש",
-          "note_he": "מבאר את מעמד סילוק השכינה מיעקב ותשובת השבטים בשמע ישראל שממנו נאמר בשכמלו."
-        },
-        {
-          "stratum": "maharal_shelah_ramchal",
-          "rhetorical_stance": "plugta_counter_thesis",
-          "display_ref_he": "חידושי אגדות על פסחים נ״ו ע״א:ד׳",
-          "sefaria_ref": "Chidushei Agadot on Pesachim 56a:4",
-          "source_url": "https://www.sefaria.org/Chidushei_Agadot_on_Pesachim_56a.4",
-          "excerpt_he": "פתח הנראה לפי סוגיא דשמעתין כי יעקב אמרו כששמע שהיו בניו מזכירים שם שמים כשאמרו שמע ישראל ה' וגו' וכמ\"ש ביומא כשהזכיר כה\"ג השם ביוה\"כ היו עונין אחריו בשכמל",
-          "note_he": "הסבר המהר״ל בחידושי אגדות להבדל שבין קבלת מלכות שמים ללימוד התורה"
-        }
-      ]
-    },
     {
       "thread_id": "thr-vayigash-5675-04-s03",
       "seg_index": 3,

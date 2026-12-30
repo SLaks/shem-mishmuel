@@ -331,26 +331,6 @@
             "text": "”"
           },
           {
-            "raw_pos": 81,
-            "replace_len": 0,
-            "text": "’"
-          },
-          {
-            "raw_pos": 125,
-            "replace_len": 0,
-            "text": "‘"
-          },
-          {
-            "raw_pos": 210,
-            "replace_len": 0,
-            "text": "’"
-          },
-          {
-            "raw_pos": 232,
-            "replace_len": 0,
-            "text": "‘"
-          },
-          {
             "raw_pos": 258,
             "replace_len": 0,
             "text": "’"
@@ -379,16 +359,6 @@
             "raw_pos": 413,
             "replace_len": 1,
             "text": "."
-          },
-          {
-            "raw_pos": 422,
-            "replace_len": 0,
-            "text": "’"
-          },
-          {
-            "raw_pos": 431,
-            "replace_len": 0,
-            "text": "‘"
           },
           {
             "raw_pos": 477,
@@ -1617,77 +1587,73 @@
       "apparatus_tier": "remez"
     },
     {
-      "citation_id": "cit-chanukah-5681-01-s02-03",
+      "citation_id": "cit-chanukah-5681-01-s02-02",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 81,
-        "char_end": 125,
-        "exact_text": "אשריכם זורעי על כל מים משלחי רגל השור והחמור"
+        "char_start": 43,
+        "char_end": 477,
+        "exact_text": "(ה:) א\"ר יוחנן משום ר' בנאה מאי דכתיב אשריכם זורעי על כל מים משלחי רגל השור והחמור אשריהם ישראל בזמן שעוסקים בתורה ובגמ\"ח יצרם מסור בידם ואין הם מסורין ביד יצרם שנאמר אשריכם זורעי על כל מים ואין זריעה אלא צדקה שנא' זרעו לכם לצדקה וקצרו לפי חסד ואין מים אלא תורה שנא' הוי כל צמא לכו למים משלחי רגל השור והחמור תנדב\"א לעולם ישום אדם עצמו על דברי תורה כשור לעול וכחמור למשא, וברש\"י משלחי רגל משלחים ומשליכים רגלי יצה\"ר הבא על האדם מעליהם"
       },
-      "category": "tanach",
+      "category": "bavli",
       "citation_mode": "direct_quote",
       "usage_role": "kushya_target",
-      "display_ref_he": "ישעיהו ל״ב:כ׳",
-      "sefaria_ref": "Isaiah 32:20",
-      "sefaria_url": "https://www.sefaria.org/Isaiah_32.20",
-      "canonical_excerpt_he": "אַשְׁרֵיכֶ֕ם זֹרְעֵ֖י עַל־כׇּל־מָ֑יִם מְשַׁלְּחֵ֥י רֶגֶל־הַשּׁ֖וֹר וְהַחֲמֽוֹר׃ {ס}",
+      "display_ref_he": "עבודה זרה ה׳ ע״ב",
+      "sefaria_ref": "Avodah Zarah 5b:3-4",
+      "sefaria_url": "https://www.sefaria.org/Avodah_Zarah_5b.3-4",
+      "canonical_excerpt_he": "אָמַר רַבִּי יוֹחָנָן מִשּׁוּם רַבִּי בְּנָאָה, מַאי דִּכְתִיב: ״אַשְׁרֵיכֶם זֹרְעֵי עַל כׇּל מָיִם מְשַׁלְּחֵי רֶגֶל הַשּׁוֹר וְהַחֲמוֹר״? אַשְׁרֵיהֶם יִשְׂרָאֵל בִּזְמַן שֶׁעוֹסְקִין בְּתוֹרָה וּבִגְמִילוּת חֲסָדִים, יִצְרָם מָסוּר בְּיָדָם וְאֵין הֵם מְסוּרִים בְּיַד יִצְרָם, שֶׁנֶּאֱמַר: ״אַשְׁרֵיכֶם זֹרְעֵי עַל כׇּל מָיִם״, וְאֵין זְרִיעָה אֶלָּא צְדָקָה, שֶׁנֶּאֱמַר: ״זִרְעוּ לָכֶם לִצְדָקָה וְקִצְרוּ לְפִי חֶסֶד״, וְאֵין מַיִם אֶלָּא תּוֹרָה, שֶׁנֶּאֱמַר: ״הוֹי כׇּל צָמֵא לְכוּ לַמַּיִם״. ״מְשַׁלְּחֵי רֶגֶל הַשּׁוֹר וְהַחֲמוֹר״, תָּנָא דְּבֵי אֵלִיָּהוּ: לָעוֹלָם יָשִׂים אָדָם עַצְמוֹ עַל דִּבְרֵי תוֹרָה כְּשׁוֹר לְעוֹל וְכַחֲמוֹר לְמַשּׂאוֹי.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "ציטוט מלא בשינויי כתיב וראשי תיבות עם חילוף גרסה ישום ולמשא"
       },
       "verification": {
         "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-chanukah-5681-01-s02-03",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-chanukah-5681-01-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9324,
-          "weakest_dimension": "span_boundary_integrity",
-          "triage_tier": "high",
+          "composite_score": 0.7214,
+          "weakest_dimension": "surrounding_context",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.9125,
-            "surrounding_context": 0.9,
+            "lexical_fidelity": 0.8038,
+            "relevance": 0.8625,
+            "topic_alignment": 1.0,
+            "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_surrounding_context"
         }
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Isaiah_32.20",
+      "source_license_url": "https://www.sefaria.org/Avodah_Zarah_5b.3-4",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Isaiah_32.20",
-      "cited_via": [
+      "source_version_url": "https://www.sefaria.org/Avodah_Zarah_5b.3-4",
+      "chain_children": [
         {
-          "citation_id": "cit-chanukah-5681-01-s02-02",
-          "sefaria_ref": "Avodah Zarah 5b:3-4",
-          "display_he": "עבודה זרה ה׳ ע״ב",
+          "citation_id": "cit-chanukah-5681-01-s02-04",
+          "sefaria_ref": "Hosea 10:12",
+          "display_he": "הושע י׳:י״ב",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-chanukah-5681-01-s02-05",
+          "sefaria_ref": "Isaiah 55:1",
+          "display_he": "ישעיהו נ״ה:א׳",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
       ],
-      "angle_id": "ang-db65dfb9",
-      "angle_label_he": "ביאור שתי בחינות יצר הרע כשור וכחמור והכנעתם בתורה ובחסד",
-      "apparatus_tier": "makor",
-      "extra_anchors": [
-        {
-          "char_start": 210,
-          "char_end": 232,
-          "exact_text": "אשריכם זורעי על כל מים"
-        },
-        {
-          "char_start": 422,
-          "char_end": 431,
-          "exact_text": "משלחי רגל"
-        }
-      ]
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-chanukah-5681-01-s02-04",
@@ -1820,82 +1786,6 @@
           0,
           34
         ]
-      ],
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-chanukah-5681-01-s02-02",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 43,
-        "char_end": 477,
-        "exact_text": "(ה:) א\"ר יוחנן משום ר' בנאה מאי דכתיב אשריכם זורעי על כל מים משלחי רגל השור והחמור אשריהם ישראל בזמן שעוסקים בתורה ובגמ\"ח יצרם מסור בידם ואין הם מסורין ביד יצרם שנאמר אשריכם זורעי על כל מים ואין זריעה אלא צדקה שנא' זרעו לכם לצדקה וקצרו לפי חסד ואין מים אלא תורה שנא' הוי כל צמא לכו למים משלחי רגל השור והחמור תנדב\"א לעולם ישום אדם עצמו על דברי תורה כשור לעול וכחמור למשא, וברש\"י משלחי רגל משלחים ומשליכים רגלי יצה\"ר הבא על האדם מעליהם"
-      },
-      "category": "bavli",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "עבודה זרה ה׳ ע״ב",
-      "sefaria_ref": "Avodah Zarah 5b:3-4",
-      "sefaria_url": "https://www.sefaria.org/Avodah_Zarah_5b.3-4",
-      "canonical_excerpt_he": "אָמַר רַבִּי יוֹחָנָן מִשּׁוּם רַבִּי בְּנָאָה, מַאי דִּכְתִיב: ״אַשְׁרֵיכֶם זֹרְעֵי עַל כׇּל מָיִם מְשַׁלְּחֵי רֶגֶל הַשּׁוֹר וְהַחֲמוֹר״? אַשְׁרֵיהֶם יִשְׂרָאֵל בִּזְמַן שֶׁעוֹסְקִין בְּתוֹרָה וּבִגְמִילוּת חֲסָדִים, יִצְרָם מָסוּר בְּיָדָם וְאֵין הֵם מְסוּרִים בְּיַד יִצְרָם, שֶׁנֶּאֱמַר: ״אַשְׁרֵיכֶם זֹרְעֵי עַל כׇּל מָיִם״, וְאֵין זְרִיעָה אֶלָּא צְדָקָה, שֶׁנֶּאֱמַר: ״זִרְעוּ לָכֶם לִצְדָקָה וְקִצְרוּ לְפִי חֶסֶד״, וְאֵין מַיִם אֶלָּא תּוֹרָה, שֶׁנֶּאֱמַר: ״הוֹי כׇּל צָמֵא לְכוּ לַמַּיִם״. ״מְשַׁלְּחֵי רֶגֶל הַשּׁוֹר וְהַחֲמוֹר״, תָּנָא דְּבֵי אֵלִיָּהוּ: לָעוֹלָם יָשִׂים אָדָם עַצְמוֹ עַל דִּבְרֵי תוֹרָה כְּשׁוֹר לְעוֹל וְכַחֲמוֹר לְמַשּׂאוֹי.",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט מלא בשינויי כתיב וראשי תיבות עם חילוף גרסה ישום ולמשא"
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5681-01-s02-02",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7214,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.8038,
-            "relevance": 0.8625,
-            "topic_alignment": 1.0,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Avodah_Zarah_5b.3-4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Avodah_Zarah_5b.3-4",
-      "chain_children": [
-        {
-          "citation_id": "cit-chanukah-5681-01-s02-03",
-          "sefaria_ref": "Isaiah 32:20",
-          "display_he": "ישעיהו ל״ב:כ׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-chanukah-5681-01-s02-04",
-          "sefaria_ref": "Hosea 10:12",
-          "display_he": "הושע י׳:י״ב",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-chanukah-5681-01-s02-05",
-          "sefaria_ref": "Isaiah 55:1",
-          "display_he": "ישעיהו נ״ה:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
       ],
       "apparatus_tier": "makor"
     },

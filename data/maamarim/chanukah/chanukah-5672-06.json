@@ -657,57 +657,46 @@
         "char_end": 98,
         "exact_text": "בה' כלי המקדש"
       },
-      "category": "acharonim_chassidus",
+      "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "opening_catalyst",
-      "display_ref_he": "אברהם יגל על הרמב\"ם",
-      "sefaria_ref": "Dicta:אברהם יגל על הרמב\"ם (קטע שפ״ה)",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "...שכתבו זה הטעם למאפה תנור דוקא הוא משום דשאר מנחות לא איצטרכו לזה דאזלי לשיטתייהו דבעי' שמן בכלי שרת אך לרבי' ז\"ל דס\"ל דלא בעי שמן בכלי שרת אמרי' דהיינו טעמא בכל המנחות דבעי לישתן בפנים משום דחיישנן לחמוץ אך גבי לחם הפנים דקרבן צבור הוא לא חיישנן לחימוץ דזריזים טפי מהכהנים וכמ\"ש בפ' כ\"ש וכ\"כ התוספות במנחות דנ\"ה ע\"א בד\"ה כל יע\"ש : אך הא קשה לי דהיכי פס' רבי' לישתן בחוץ הא בגמ' אוקימנא לה כמ\"ד מדת יבש לא נתקדשה וכיון דרבי' פסק בה' כלי המקדש כמ\"ד נתקדשה א\"כ איך פסק בכאן דלישתן בחוץ וכ\"כ התוס' שם במנחות ד' מ\"ד נתקדשה לא אפשר דלישת מאפה תנור בחוץ ועוד קשה לס'...",
+      "display_ref_he": "רמב\"ם, הלכות עבודה זרה וחוקות הגויים א׳:ג׳",
+      "sefaria_ref": "Mishneh Torah, Foreign Worship and Customs of the Nations 1:3",
+      "sefaria_url": "https://www.sefaria.org/Mishneh_Torah,_Foreign_Worship_and_Customs_of_the_Nations_1.3",
+      "canonical_excerpt_he": "...כְּמוֹתָן חוּץ מִשֵּׁבֶט לֵוִי שֶׁעָמַד בְּמִצְוַת אָבוֹת. וּמֵעוֹלָם לֹא עָבַד שֵׁבֶט לֵוִי עֲבוֹדַת כּוֹכָבִים. וְכִמְעַט קָט הָיָה הָעִקָּר שֶׁשָּׁתַל אַבְרָהָם נֶעֱקָר וְחוֹזְרִין בְּנֵי יַעֲקֹב לְטָעוּת הָעוֹלָם וּתְעִיּוֹתָן. וּמֵאַהֲבַת ה' אוֹתָנוּ וּמִשָּׁמְרוֹ אֶת הַשְּׁבוּעָה לְאַבְרָהָם אָבִינוּ עָשָׂה משֶׁה רַבֵּנוּ רַבָּן שֶׁל כָּל הַנְּבִיאִים וּשְׁלָחוֹ. כֵּיוָן שֶׁנִּתְנַבֵּא משֶׁה רַבֵּנוּ וּבָחַר ה' יִשְׂרָאֵל לְנַחֲלָה הִכְתִּירָן בְּמִצְוֹת וְהוֹדִיעָם דֶּרֶךְ עֲבוֹדָתוֹ וּמַה יִּהְיֶה מִשְׁפַּט עֲבוֹדַת כּוֹכָבִים וְכָל הַטּוֹעִים...",
       "source_text_available": true,
-      "source_provider": "dicta_library",
-      "source_url": "https://library.dicta.org.il/",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
-      },
+      "source_provider": "sefaria",
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-chanukah-5672-06-s02-012",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7537,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
+          "composite_score": 0.3956,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.45,
+            "lexical_fidelity": 0.18,
+            "relevance": 0.0,
+            "topic_alignment": 0.178,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
+            "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
+            "MISSING_RARE_IDF"
           ],
-          "recommended_action": "blind_review_surrounding_context"
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "source_license": "CC BY-SA 4.0",
-      "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source_version_title": "אברהם יגל על הרמב\"ם · ליוורנו · 1834 · Dicta Library (ספריית דיקטה)",
-      "source_version_url": "https://library.dicta.org.il/",
-      "quote_spans": [
-        [
-          435,
-          444
-        ]
-      ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Mishneh_Torah,_Foreign_Worship_and_Customs_of_the_Nations_1.3",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Mishneh_Torah,_Foreign_Worship_and_Customs_of_the_Nations_1.3"
     },
     {
       "citation_id": "cit-chanukah-5672-06-s02-03",

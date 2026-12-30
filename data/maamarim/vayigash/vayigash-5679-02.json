@@ -407,7 +407,6 @@
             "cit-vayigash-5679-02-10",
             "cit-mem-vayigash-5679-02-s03-01",
             "cit-cue-vayigash-5679-02-s03-523",
-            "cit-vayigash-5679-02-12",
             "cit-mem-vayigash-5679-02-s03-02"
           ]
         }
@@ -1322,15 +1321,6 @@
           "recommended_action": "blind_review_surrounding_context"
         }
       },
-      "chain_children": [
-        {
-          "citation_id": "cit-vayigash-5679-02-12",
-          "sefaria_ref": "Pirkei DeRabbi Eliezer 38:9",
-          "display_he": "פרקי דרבי אליעזר ל״ח:ט׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
       "apparatus_tier": "makor",
       "source_url": "https://www.sefaria.org/Matnot_Kehunah_on_Bereshit_Rabbah_84.14.1",
       "source_license": "See Sefaria Source Edition",
@@ -1344,72 +1334,6 @@
         ]
       ],
       "ellipsis_tail_he": "אשר מועף ביעף ועיין ברמב\"ן"
-    },
-    {
-      "citation_id": "cit-vayigash-5679-02-12",
-      "seg_index": 3,
-      "source_anchor": {
-        "char_start": 159,
-        "char_end": 197,
-        "exact_text": "איש זה גבריאל המלאך שנאמר והאיש גבריאל"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "פרקי דרבי אליעזר ל״ח:ט׳",
-      "sefaria_ref": "Pirkei DeRabbi Eliezer 38:9",
-      "sefaria_url": "https://www.sefaria.org/Pirkei_DeRabbi_Eliezer_38.9",
-      "canonical_excerpt_he": "...אֹתוֹ״. וְעוֹד שֶׁרָאָה בְּנֵי פִּלַגְשֵׁי אָבִיו אוֹכְלִים בְּשַׂר אַיִל וּבְשַׂר כְּבָשִׂים כְּשֶׁהֵם חַיִּים, וְהוֹצִיא עֲלֵיהֶם דּוֹפִי אֶל יַעֲקֹב אֲבִיהֶם, שֶׁנֶּאֱמַר: ״וְלֹא יָכְלוּ דַּבְּרוֹ לְשָׁלוֹם״. אָמַר יַעֲקֹב לְיוֹסֵף: ״בְּנִי, הֲרֵי יֵשׁ לִי כַּמָּה יָמִים שֶׁלֹּא שָׁמַעְתִּי אֶת שְׁלוֹם אַחֶיךָ וְאֶת שְׁלוֹם הַצֹּאן וְתִרְאֵם״. וְהַנַּעַר הָיָה הוֹלֵךְ וְתוֹעֶה בַּדֶּרֶךְ, וּפָגַע גַּבְרִיאֵל הַמַּלְאָךְ, שֶׁנֶּאֱמַר: ״וַיִּמְצָאֵהוּ אִישׁ וְהִנֵּה תֹעֶה בַּשָּׂדֶה״. וְאֵין אִישׁ אֶלָּא גַּבְרִיאֵל, שֶׁנֶּאֱמַר: ״וְהָאִישׁ גַּבְרִיאֵל״.",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.99,
-        "audit_id": "aud-cit-vayigash-5679-02-12",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9311,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.9125,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Pirkei_DeRabbi_Eliezer_38.9",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pirkei_DeRabbi_Eliezer_38.9",
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-vayigash-5679-02-s03-523",
-          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 84:14:1",
-          "display_he": "מתנות כהונה על בראשית רבה פ״ד:י״ד:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "apparatus_tier": "remez",
-      "quote_spans": [
-        [
-          494,
-          563
-        ]
-      ]
     },
     {
       "citation_id": "cit-mem-vayigash-5679-02-s03-02",

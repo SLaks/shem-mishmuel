@@ -1218,16 +1218,6 @@
       "editorial": {
         "punct_edits": [
           {
-            "raw_pos": 357,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 393,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 465,
             "replace_len": 0,
             "text": "”"
@@ -1640,63 +1630,6 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Jerusalem_Talmud_Berakhot_1.5.3",
       "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-mem-vaeschanan-5676-03-s02-01",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 212,
-        "char_end": 230,
-        "exact_text": "הקב\"ה שמו על ישראל"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "kushya_target",
-      "display_ref_he": "שמות רבה כ״א:ה׳",
-      "sefaria_ref": "Shemot Rabbah 21:5",
-      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_21.5",
-      "canonical_excerpt_he": "...וּמַהוּ שֶׁאָמַר יוֹנָתִי, אֶלָּא אָמַר רַבִּי יוֹחָנָן אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא לְיִשְׂרָאֵל יוֹנָתִי, רְאֵה מַה כְּתִיב (הושע ז, יא): וַיְהִי אֶפְרַיִם כְּיוֹנָה פוֹתָה אֵין לֵב, אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא אֶצְלִי הֵם כְּיוֹנָה פוֹתָה, כָּל מַה שֶּׁאֲנִי גוֹזֵר עֲלֵיהֶם עוֹשִׂים וְשׁוֹמְעִים לִי, אֲבָל אֵצֶל עוֹבְדֵי כּוֹכָבִים קָשִׁים הֵם כַּחַיּוֹת, שֶׁנֶּאֱמַר (בראשית מט, ט): גּוּר אַרְיֵה יְהוּדָה, (בראשית מט, כז): בִּנְיָמִין זְאֵב יִטְרָף, (בראשית מט, יז):...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vaeschanan-5676-03-s02-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7176,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.531,
-            "relevance": 0.6433,
-            "topic_alignment": 0.6542,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_21.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_21.5",
-      "quote_spans": [
-        [
-          65,
-          89
-        ]
-      ],
-      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vaeschanan-5676-03-03",
@@ -2714,58 +2647,46 @@
       "seg_index": 10,
       "source_anchor": {
         "char_start": 357,
-        "char_end": 393,
-        "exact_text": "כי הנער בן מאה שנה ימות יהי' באומה\"ע"
+        "char_end": 380,
+        "exact_text": "כי הנער בן מאה שנה ימות"
       },
-      "category": "tanach",
+      "category": "bavli",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "ישעיהו ס״ה:כ׳",
-      "sefaria_ref": "Isaiah 65:20",
-      "sefaria_url": "https://www.sefaria.org/Isaiah_65.20",
-      "canonical_excerpt_he": "לֹא־יִהְיֶ֨ה מִשָּׁ֜ם ע֗וֹד ע֤וּל יָמִים֙ וְזָקֵ֔ן אֲשֶׁ֥ר לֹֽא־יְמַלֵּ֖א אֶת־יָמָ֑יו כִּ֣י הַנַּ֗עַר בֶּן־מֵאָ֤ה שָׁנָה֙ יָמ֔וּת וְהַ֣חוֹטֶ֔א בֶּן־מֵאָ֥ה שָׁנָ֖ה יְקֻלָּֽל׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט הפסוק בצירוף פירוש והמשך ענייני קצר במקום סיום הפסוק"
-      },
+      "display_ref_he": "תלמוד בבלי, פסחים",
+      "sefaria_ref": "External:תלמוד בבלי, פסחים",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
       "verification": {
-        "status": "verified_exact",
+        "status": "unconfirmed_marked_circle",
         "method": "context_free_verifier_agent",
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5676-03-20",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7884,
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.6488,
-            "relevance": 0.7528,
-            "topic_alignment": 0.7461,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
+            "chronological_plausibility": 0.95
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
         }
       },
-      "quote_spans": [
-        [
-          92,
-          129
-        ]
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Isaiah_65.20",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Isaiah_65.20",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "unresolved_source_id": "unres-45cec7d47a"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5676-03-s10-02",

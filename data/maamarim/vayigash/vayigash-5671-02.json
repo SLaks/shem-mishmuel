@@ -36,7 +36,7 @@
       "display_ref_he": "בראשית רבה צ״ג:ב׳",
       "sefaria_ref": "Bereshit Rabbah 93:2",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.2",
-      "focus_quote_he": "במ\"ר כי הנה המלכים נועדו עברו יחדיו"
+      "focus_quote_he": "כי הנה המלכים נועדו עברו יחדיו"
     },
     "kushyos": [
       {
@@ -970,51 +970,45 @@
         "char_end": 929,
         "exact_text": "בגבורות הקשה על היש אומרים דמחמת מכירת יוסף נגזר גלות מצרים"
       },
-      "category": "rishonim",
+      "category": "maharal",
       "citation_mode": "paraphrase",
       "usage_role": "kushya_target",
-      "display_ref_he": "רמב\"ן על שמות ב׳:כ״ג:א׳",
-      "sefaria_ref": "Ramban on Exodus 2:23:1",
-      "sefaria_url": "https://www.sefaria.org/Ramban_on_Exodus_2.23.1",
-      "canonical_excerpt_he": "...בִּמְהֵרָה. וּמִכָּל מָקוֹם בַּיָּמִים הָהֵם מִיּוֹם שֶׁמֵּת מֶלֶךְ מִצְרַיִם וַיִּצְעֲקוּ בְּנֵי יִשְׂרָאֵל וַתַּעַל שַׁוְעָתָם אֶל הָאֱלֹהִים, יָמִים מְעַטִּים הָיוּ, אֲבָל נְפָרֵשׁ כִּי יֹאמַר בַּיָּמִים הָהֵם, יְמֵי הָעִנּוּי וְהָעֲבוֹדָה הַקָּשָׁה, שֶׁהָיוּ יָמִים רַבִּים מְאֹד, כִּי אָרַךְ הַגָּלוּת מְאֹד, וְהָיָה זֶה שֶׁצָּעֲקוּ וַתַּעַל שַׁוְעָתָם וְכֵן \"וַיְהִי יָמִים רַבִּים וּדְבַר ה' הָיָה אֶל אֵלִיָּהוּ בַּשָּׁנָה הַשְּׁלִישִׁית\" (מלכים א י\"ח:א'), שֶׁהָיוּ יָמִים רַבִּים וְאֵרַע בָּהֶם זֶה:...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "סיכום קצר בלשון המחבר של דברי ספר גבורות השם"
-      },
+      "display_ref_he": "גבורות ה׳ למהר\"ל",
+      "sefaria_ref": "External:גבורות ה׳ למהר\"ל",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "unconfirmed_marked_circle",
         "method": "context_free_verifier_agent",
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayigash-5671-02-s01-340",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5133,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.3292,
-            "relevance": 0.5338,
-            "topic_alignment": 0.133,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
+            "chronological_plausibility": 0.95
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ramban_on_Exodus_2.23.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Exodus_2.23.1",
       "angle_id": "ang-3be4fb21",
       "angle_label_he": "בירור כעס יוסף ורצונו להמתין בהכנעת השבטים להשלמת תיקון",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "makor",
+      "unresolved_source_id": "unres-dee6b013b7"
     },
     {
       "citation_id": "cit-cue-vayigash-5671-02-s01-342",

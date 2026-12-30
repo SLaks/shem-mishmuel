@@ -36,7 +36,7 @@
       "display_ref_he": "בראשית רבה פ״ד:י״ג",
       "sefaria_ref": "Bereshit Rabbah 84:13",
       "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_84.13",
-      "focus_quote_he": "במדרש וישלחהו מעמק חברון והלא אין חברון נתונה אלא בהר וכתיב וישלחהו מעמק חברון אמר רבי אחא הלך ל"
+      "focus_quote_he": "וישלחהו מעמק חברון והלא אין חברון נתונה אלא בהר וכתיב וישלחהו מעמק חברון אמר רבי אחא הלך ל"
     },
     "kushyos": [
       {
@@ -2368,57 +2368,6 @@
         ]
       ],
       "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-mem-vayeshev-5674-04-s01-02",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 2502,
-        "char_end": 2517,
-        "exact_text": "מתנה ליוסף והיא"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "kushya_target",
-      "display_ref_he": "בראשית רבתי, פרשת ויחי ט׳",
-      "sefaria_ref": "Bereshit Rabbati, Parashat Vayechi 9",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbati%2C_Parashat_Vayechi_9",
-      "canonical_excerpt_he": "...וגו' (יחזקאל ל\"ו ל\"ח), בו הביא י' מכות על מצרים, בו בקע את הים, והוא המטה אשר הוציא פרח ויצץ ציץ וכו'. ד\"א ואני נתתי לך שכם אחד, זה חלק בכורה שנטל את הבכורה מראובן ונתנה ליוסף. כיצד שעשה שני בניו שבטים ונטלו נחלה בארץ כנגד שני שבטים כשם שהבכור נוטל פי שנים בנכסי אביו. אשר לקחתי מיד האמרי, וכי היכן מצינו שעשה יעקב מלחמה עם האמרי ומהנה ליוסף יותר מאחיו, אלא זו הבכורה שקנה מעשו שעשה מעשה אמרי....",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayeshev-5674-04-s01-02",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.6176,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.3683,
-            "relevance": 0.5256,
-            "topic_alignment": 0.4328,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbati,_Parashat_Vayechi_9",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbati,_Parashat_Vayechi_9",
-      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5674-01-s14-24",

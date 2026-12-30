@@ -1389,48 +1389,40 @@
       "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "diyuk_wording",
-      "display_ref_he": "רש\"י על ויקרא י׳:י״ט:א׳",
-      "sefaria_ref": "Rashi on Leviticus 10:19:1",
-      "sefaria_url": "https://www.sefaria.org/Rashi_on_Leviticus_10.19.1",
-      "canonical_excerpt_he": "וידבר אהרן. אֵין לְשׁוֹן דִּבּוּר אֶלָּא לְשׁוֹן עַז, שֶׁנֶּאֱמַר וַיְדַבֵּר הָעָם וְגוֹ' (במדבר כ\"א), אֶפְשָׁר מֹשֶׁה קָצַף עַל אֶלְעָזָר וְעַל אִיתָמָר וְאַהֲרֹן מְדַבֵּר? הָא יָדַעְתָּ שֶׁלֹּא הָיְתָה אֶלָּא מִדֶּרֶךְ כָּבוֹד; אָמְרוּ: אֵינוֹ בַדִּין שֶׁיְּהֵא אָבִינוּ יוֹשֵׁב וְאָנוּ מְדַבְּרִים לְפָנָיו, וְאֵינוֹ בַדִּין שֶׁיְּהֵא תַלְמִיד מֵשִׁיב אֶת רַבּוֹ; יָכוֹל מִפְּנֵי שֶׁלֹּא הָיָה בְאֶלְעָזָר לְהָשִׁיב? תַּ\"ל וַיֹּאמֶר אֶלְעָזָר הַכֹּהֵן אֶל אַנְשֵׁי הַצָּבָא וְגוֹמֵר (שם ל\"א), הֲרֵי כְּשֶׁרָצָה, דִּבֵּר לִפְנֵי מֹשֶׁה וְלִפְנֵי...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "source_url": "https://www.sefaria.org/Rashi_on_Leviticus_10.19.1",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
+      "display_ref_he": "רש\"י על סנהדרין",
+      "sefaria_ref": "External:רש\"י על סנהדרין",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-shemos-5673-05-s03-065",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4979,
-          "weakest_dimension": "work_authority_match",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.375,
-            "relevance": 0.5208,
-            "topic_alignment": 0.3345,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.2,
+            "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
+            "chronological_plausibility": 0.95
           },
           "action_flags": [
-            "EXPLICIT_WORK_MISMATCH"
+            "UNVERIFIED_EXTERNAL_TEXT"
           ],
-          "recommended_action": "re_retrieve_with_context_constraint"
+          "recommended_action": "resolve_external_source_text"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Leviticus_10.19.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Leviticus_10.19.1",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "makor",
+      "unresolved_source_id": "unres-e6118cc859"
     }
   ],
   "parallels": [

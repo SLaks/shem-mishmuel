@@ -2006,66 +2006,6 @@
       ]
     },
     {
-      "citation_id": "cit-chanukah-5679-08-s03-02",
-      "seg_index": 3,
-      "source_anchor": {
-        "char_start": 136,
-        "char_end": 161,
-        "exact_text": "דהבא על ארמית נמשכה ערלתו"
-      },
-      "category": "bavli",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "עירובין י״ט ע״א",
-      "sefaria_ref": "Eruvin 19a:10",
-      "sefaria_url": "https://www.sefaria.org/Eruvin_19a.10",
-      "canonical_excerpt_he": "אֶלָּא הָא דִּכְתִיב: ״עוֹבְרֵי בְּעֵמֶק הַבָּכָא״, הָהוּא דִּמְחַיְּיבִי הָהִיא שַׁעְתָּא בְּגֵיהִנָּם, וְאָתֵי אַבְרָהָם אָבִינוּ וּמַסֵּיק לְהוּ וּמְקַבֵּל לְהוּ. בַּר מִיִּשְׂרָאֵל שֶׁבָּא עַל הַגּוֹיָה, דְּמָשְׁכָה עׇרְלָתוֹ וְלָא מְבַשְׁקַר לֵיהּ.",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "נוסח דפוס חלופי ארמית במקום הגויה וקיצור לשוני בתיבת דהבא"
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5679-08-s03-02",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.4214,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.1625,
-            "relevance": 0.234,
-            "topic_alignment": 0.1278,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.4,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "MISSING_RARE_IDF",
-            "LITURGY_VARIANT_CONFLICT"
-          ],
-          "recommended_action": "prefer_liturgical_witness"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Eruvin_19a.10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Eruvin_19a.10",
-      "quote_spans": [
-        [
-          166,
-          253
-        ]
-      ],
-      "apparatus_tier": "remez"
-    },
-    {
       "citation_id": "cit-chanukah-5679-08-s03-03",
       "seg_index": 3,
       "source_anchor": {
@@ -2114,63 +2054,6 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ezekiel_7.10",
       "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-chanukah-5679-08-s03-04",
-      "seg_index": 3,
-      "source_anchor": {
-        "char_start": 209,
-        "char_end": 242,
-        "exact_text": "כת צדוק ובייתום שכפרו בתורה שבע\"פ"
-      },
-      "category": "rishonim",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "רמב\"ן על בראשית א׳:א׳:א׳",
-      "sefaria_ref": "Ramban on Genesis 1:1:1",
-      "sefaria_url": "https://www.sefaria.org/Ramban_on_Genesis_1.1.1",
-      "canonical_excerpt_he": "...וְהַפַּלָּגָה, שֶׁאֵין הַצֹּרֶךְ בָּהֶם גָּדוֹל. וְיַסְפִּיק לְאַנְשֵׁי הַתּוֹרָה בִּלְעֲדֵי הַכְּתוּבִים הָאֵלֶּה, וְיַאֲמִינוּ בִּכְלָל בַּנִּזְכָּר לָהֶם בַּעֲשֶׂרֶת הַדִּבְּרוֹת (שמות כ י): \"כִּי שֵׁשֶׁת יָמִים עָשָׂה ה' אֶת הַשָּׁמַיִם וְאֶת הָאָרֶץ אֶת הַיָּם וְאֶת כָּל אֲשֶׁר בָּם וַיָּנַח בַּיּוֹם הַשְּׁבִיעִי\", וְתִשָּׁאֵר הַיְּדִיעָה לַיְּחִידִים שֶׁבָּהֶם הֲלָכָה לְמֹשֶׁה מִסִּינַי, עִם הַתּוֹרָה שֶׁבְּעַל פֶּה....",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "סיכום היסטורי של לשון המדרש במלים קצרות מהזיכרון"
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.89,
-        "audit_id": "aud-cit-chanukah-5679-08-s03-04",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.6937,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.4832,
-            "relevance": 0.6418,
-            "topic_alignment": 0.6169,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ramban_on_Genesis_1.1.1",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Genesis_1.1.1",
-      "apparatus_tier": "makor",
-      "quote_spans": [
-        [
-          404,
-          428
-        ]
-      ],
-      "source_version_title": "Sefaria Digital Library"
     },
     {
       "citation_id": "cit-chanukah-5679-08-s04-01",

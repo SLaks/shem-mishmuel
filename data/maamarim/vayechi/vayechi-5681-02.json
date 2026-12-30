@@ -1900,47 +1900,40 @@
       "category": "bavli",
       "citation_mode": "paraphrase",
       "usage_role": "kushya_target",
-      "display_ref_he": "יבמות ע״ז ע״א",
-      "sefaria_ref": "Yevamot 77a:1",
-      "sefaria_url": "https://www.sefaria.org/Yevamot_77a.1",
-      "canonical_excerpt_he": "אַקְשִׁי לְהוּ דּוֹאֵג כֹּל הָנֵי קוּשְׁיָיתָא, אִישְׁתִּיקוּ. בָּעֵי לְאַכְרוֹזֵי עֲלֵיהּ. מִיַּד ״וַעֲמָשָׂא בֶן אִישׁ וּשְׁמוֹ יִתְרָא הַיִּשְׂרְאֵלִי אֲשֶׁר בָּא אֶל אֲבִיגַל בַּת נָחָשׁ״, וּכְתִיב, ״יֶתֶר הַיִּשְׁמְעֵאלִי״, אָמַר רָבָא: מְלַמֵּד שֶׁחָגַר חַרְבּוֹ כְּיִשְׁמָעֵאל, וְאָמַר: כׇּל מִי שֶׁאֵינוֹ שׁוֹמֵעַ הֲלָכָה זוֹ — יִדָּקֵר בַּחֶרֶב. כָּךְ מְקוּבְּלַנִי מִבֵּית דִּינוֹ שֶׁל שְׁמוּאֵל הָרָמָתִי: ״עַמּוֹנִי״, וְלֹא עַמּוֹנִית. ״מוֹאָבִי״, וְלֹא מוֹאָבִית.",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
+      "display_ref_he": "תלמוד בבלי, סנהדרין",
+      "sefaria_ref": "External:תלמוד בבלי, סנהדרין",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "unconfirmed_marked_circle",
         "method": "context_free_verifier_agent",
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-vayechi-5681-02-s02-277",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4837,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.4641,
-            "relevance": 0.8049,
-            "topic_alignment": 0.0888,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.2,
+            "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
+            "chronological_plausibility": 0.95
           },
           "action_flags": [
-            "EXPLICIT_WORK_MISMATCH"
+            "UNVERIFIED_EXTERNAL_TEXT"
           ],
-          "recommended_action": "re_retrieve_with_context_constraint"
+          "recommended_action": "resolve_external_source_text"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Yevamot_77a.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Yevamot_77a.1",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "makor",
+      "unresolved_source_id": "unres-b6dd01ae52"
     },
     {
       "citation_id": "cit-vayechi-5681-02-13",
@@ -3150,7 +3143,7 @@
       "stratum": "internal_cross_parsha",
       "scope": "maamar",
       "one_line_note_he": "פיתוח מקביל של היסוד בחנוכה תרע\"ד: פתרון הקשר בפסיקתא בין איסור מותר השמן לקדושת מצות זקנים הנצחית",
-      "footnote_he": "השווה לדברי רבינו בחנוכה תרע\"ד, שם מתבאר יסוד מקביל המרחיב את מהלך המאמר כאן.",
+      "footnote_he": "השווה לדברי רבינו בחנוכה תרע\"ד אות ה׳, שם מתבאר יסוד מקביל: פתרון הקשר בפסיקתא בין איסור מותר השמן לקדושת מצות זקנים הנצחית.",
       "verification": {
         "status": "verified",
         "audit_id": "aud-par-xparsha-vayechi-5681-02-s01",
