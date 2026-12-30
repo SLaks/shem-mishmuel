@@ -1729,7 +1729,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 8:11",
-        "candidate_sefaria_ref": "External:רמב\"ן על ויקרא כ״ג:מ׳:א׳",
+        "candidate_sefaria_ref": "External:רמב\"ם, משנה תורה הלכות תשובה",
         "input_payload_sha256": "5b616b0204aa36823c3c1487ad7286ea3e8072cafe518451fd4a7059178fabde"
       },
       "deterministic_checks": {
@@ -2186,28 +2186,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-iv-vaeschanan-5679-02-s01-02",
-      "connection_class": "citation",
-      "target_object_id": "cit-iv-vaeschanan-5679-02-s01-02",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 7:4:1",
-        "candidate_sefaria_ref": "Deuteronomy 6:4",
-        "input_payload_sha256": "9f61b476d87cfc38c54c7b01f61c80b9f75650b305793a0e62261f3861624f1a"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.92
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-iv-vaeschanan-5680-01-s02-01",
       "connection_class": "citation",
       "target_object_id": "cit-iv-vaeschanan-5680-01-s02-01",
@@ -2248,28 +2226,6 @@
         "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.94
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-iv-vaeschanan-5680-01-s02-03",
-      "connection_class": "citation",
-      "target_object_id": "cit-iv-vaeschanan-5680-01-s02-03",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 8:2",
-        "candidate_sefaria_ref": "Deuteronomy 29:23",
-        "input_payload_sha256": "445863b18fc9cfe6fcb97a410235ccccee9bce2bcd6013bad2b1ca4f7c5ab013"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.96
       },
       "verdict": "accepted"
     },
@@ -2353,28 +2309,6 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 1:8-12:4",
         "candidate_sefaria_ref": "Kiddushin 40a:12",
         "input_payload_sha256": "adc438b016d82e770977a0d094cbf3dd1673e82fa7dfc068b021bc4dbf28f547"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-mem-vaeschanan-5670-02-s04-02",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-vaeschanan-5670-02-s04-02",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 1:8-12:4",
-        "candidate_sefaria_ref": "Shemot Rabbah 2:2",
-        "input_payload_sha256": "221cd4adfa27f6b9f97b641c13148c549e5914053ea4a553fb5e1a12359c685a"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -2538,28 +2472,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-mem-vaeschanan-5675-01-s02-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-vaeschanan-5675-01-s02-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 3:1-11:2",
-        "candidate_sefaria_ref": "Shemot Rabbah 2:2",
-        "input_payload_sha256": "4362ed95fe819fbaedfba4f4e67db77963bdf619b2a17ccbd2b69a592c645551"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-mem-vaeschanan-5675-01-s08-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-vaeschanan-5675-01-s08-01",
@@ -2714,28 +2626,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-mem-vaeschanan-5675-03-s01-03",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-vaeschanan-5675-03-s01-03",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 3:15-27:1",
-        "candidate_sefaria_ref": "Devarim Rabbah 2:26",
-        "input_payload_sha256": "6900661a7fe5c920488be0d4c7874b7bb81ad10c1ccc096af44aff6ae99e7e1f"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-mem-vaeschanan-5675-03-s03-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-vaeschanan-5675-03-s03-01",
@@ -2837,28 +2727,6 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 3:15-27:7",
         "candidate_sefaria_ref": "Midrash Aggadah, Numbers 21:19:2",
         "input_payload_sha256": "ad35b7c5dfb0fb060030544b9f9c55dbae46af98718b2e74e656b095b781bdf9"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-mem-vaeschanan-5675-03-s07-03",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-vaeschanan-5675-03-s07-03",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 3:15-27:7",
-        "candidate_sefaria_ref": "Shemot Rabbah 2:2",
-        "input_payload_sha256": "54418cea7fc916bd82bd8920e2a44df546e4910fe95c10990d6fbc2b4a93d677"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -4342,50 +4210,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-mem-vaeschanan-5680-01-s17-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-vaeschanan-5680-01-s17-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 8:17",
-        "candidate_sefaria_ref": "Shemot Rabbah 2:2",
-        "input_payload_sha256": "8c0829299d5f8f1f3291a78eb1588e420ba7bff8164124afcbc79d37a633f9c0"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-mem-vaeschanan-5680-01-s19-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-vaeschanan-5680-01-s19-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 8:19",
-        "candidate_sefaria_ref": "Shemot Rabbah 2:2",
-        "input_payload_sha256": "03d172b3aa35e6d23fcfdc2d46ca71c6c04ffa1c1641007d8fcc55ad32874100"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-mem-vaeschanan-5680-01-s20-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-vaeschanan-5680-01-s20-01",
@@ -4399,28 +4223,6 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 8:20",
         "candidate_sefaria_ref": "Numbers 35:26",
         "input_payload_sha256": "622671d52c4b9a4663938caf407dfa155dee66c565ff68f0eb2c9f37f3a22162"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-mem-vaeschanan-5680-01-s20-02",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-vaeschanan-5680-01-s20-02",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 8:20",
-        "candidate_sefaria_ref": "Shemot Rabbah 2:2",
-        "input_payload_sha256": "c6a77e22b4417780ea3aac253b562599c84c8d4b95044ceb5f9dc25a57ca3441"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,

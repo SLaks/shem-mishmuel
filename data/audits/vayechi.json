@@ -2022,28 +2022,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-cue-vayechi-5674-04-s01-124",
-      "connection_class": "citation",
-      "target_object_id": "cit-cue-vayechi-5674-04-s01-124",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 4:11-12:1",
-        "candidate_sefaria_ref": "External:רש\"י על חולין קכ ע\"א",
-        "input_payload_sha256": "593aac62b567531ecfdc6379c9efa4ea428029a8e38b62fc412d1e12ac5532e9"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.0
-      },
-      "verdict": "marked_unconfirmed"
-    },
-    {
       "audit_id": "aud-cit-cue-vayechi-5674-05-s01-125",
       "connection_class": "citation",
       "target_object_id": "cit-cue-vayechi-5674-05-s01-125",
@@ -2177,7 +2155,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 4:14-16:2",
-        "candidate_sefaria_ref": "Recanati on the Torah, Lech Lecha 31",
+        "candidate_sefaria_ref": "External:יפה תואר על מדרש רבה",
         "input_payload_sha256": "48184650d9bf1b3ef3b31813380c8f725c585ecd201153514bfb3c6467d61db7"
       },
       "deterministic_checks": {
@@ -2191,7 +2169,7 @@
         "independent_target_claim_he": "היפה תואר כותב שלפי המשל לא נתכסה הקץ אלא שפחד מפני הקב\"ה לגלותו",
         "notes": "Accepted by stateless context-free verifier."
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-cue-vayechi-5674-06-s03-132",
@@ -5437,7 +5415,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 12:1-4:2",
-        "candidate_sefaria_ref": "External:אבי אדמו\"ר זצללה\"ה",
+        "candidate_sefaria_ref": "External:אבני נזר (מסורת בית אבא)",
         "input_payload_sha256": "272e0106024fa943d4290eeebf5340643bc0def2603e3944474763b2bec085fa"
       },
       "deterministic_checks": {
@@ -6136,28 +6114,6 @@
         "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.97
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-iv-vayechi-5674-01-s02-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-iv-vayechi-5674-01-s02-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 4:1-8:2",
-        "candidate_sefaria_ref": "Genesis 47:28",
-        "input_payload_sha256": "a6cb37bda1edf1aac3d1dbfdf6cd62dcc9789aaf78c2c2d36b6f6a303579c668"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.92
       },
       "verdict": "accepted"
     },
@@ -11279,28 +11235,6 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 8:17-21:5",
         "candidate_sefaria_ref": "Bereshit Rabbah 96:1",
         "input_payload_sha256": "a55ac362088e57763f09b69e854b6ee5ff2b66ff4ab9ee874bf8761f20a66825"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-mem-vayechi-5678-02-s05-02",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-vayechi-5678-02-s05-02",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 8:17-21:5",
-        "candidate_sefaria_ref": "Sanhedrin 97b:14",
-        "input_payload_sha256": "118f8586891bfcd7dcc04c8cd5bf2f3375198d69de0a140cd178003020c98efe"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -16937,7 +16871,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 5:1-11:3",
-        "candidate_sefaria_ref": "Genesis 25:27",
+        "candidate_sefaria_ref": "Midrash Tanchuma, Shemot 1:10",
         "input_payload_sha256": "bbb2592f7014d87bf232bd60953302985f61575915fe5dcd15818b54b4531034"
       },
       "deterministic_checks": {
@@ -21396,7 +21330,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 11:1-5:2",
-        "candidate_sefaria_ref": "Genesis 47:29",
+        "candidate_sefaria_ref": "Bereshit Rabbah 96:3",
         "input_payload_sha256": "a993d13530bf9990c75752619f9d58a07f46100699a9f3bf6e255e4f81e75df4"
       },
       "deterministic_checks": {
@@ -22063,28 +21997,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-vayechi-5682-01-04",
-      "connection_class": "citation",
-      "target_object_id": "cit-vayechi-5682-01-04",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 12:1-4:2",
-        "candidate_sefaria_ref": "External:אבני נזר (מסורת בית אבא)",
-        "input_payload_sha256": "3e7429d723c56d5ea8cf97f5881f49b8372e20e337a54bc01ee5a31154942235"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.0
-      },
-      "verdict": "marked_unconfirmed"
-    },
-    {
       "audit_id": "aud-cit-vayechi-5682-02-01",
       "connection_class": "citation",
       "target_object_id": "cit-vayechi-5682-02-01",
@@ -22341,35 +22253,6 @@
         "verifier_model_tier": "blind-mashgiach",
         "independent_source_claim_he": "המדרש אומר שהאחים הציעו עצמם כעבדים ליוסף במקום שייקח רק עבד אחד.",
         "independent_target_claim_he": "בראשית רבה מביא שהאחים אמרו ליוסף שביקש עבד אחד והרי כולם עבדיו.",
-        "scores": {},
-        "notes": "אומת עיוורת מול לשון ספריא."
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vayechi-5683-01-09",
-      "connection_class": "citation",
-      "target_object_id": "cit-vayechi-5683-01-09",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 13:2",
-        "candidate_sefaria_ref": "Bereshit Rabbah 44:18",
-        "input_payload_sha256": "061fef9d5d5237c68f230c7cb7e10be913afac141b700d9827fe62f32320359a"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המדרש בפרשה מד מפרש ידוע תדע שהקדוש ברוך הוא מפזר את ישראל ומכנסם.",
-        "independent_target_claim_he": "ילקוט שמעוני דורש את הכפילות בברית בין הבתרים שהקדוש ברוך הוא מפזר ומקבץ גלויות.",
         "scores": {},
         "notes": "אומת עיוורת מול לשון ספריא."
       },

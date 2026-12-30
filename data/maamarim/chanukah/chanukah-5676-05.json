@@ -121,7 +121,7 @@
           "char_start": 373,
           "char_end": 380,
           "abbr": "זצללה\"ה",
-          "expanded_he": "זכר צדיק וקדוש לברכה לחיי העולם הבא"
+          "expanded_he": "זכר צדיק לברכה לחיי העולם הבא"
         },
         {
           "char_start": 596,
@@ -918,8 +918,7 @@
           "linked_citation_ids": [
             "cit-chanukah-5676-05-s04-01",
             "cit-chanukah-5676-05-s04-02",
-            "cit-chanukah-5676-05-s04-03",
-            "cit-mem-chanukah-5676-05-s04-01"
+            "cit-chanukah-5676-05-s04-03"
           ],
           "linked_self_ref_ids": [
             "sref-knal-chanukah-5676-05-s04-65",
@@ -1027,7 +1026,10 @@
             "tirutz": 0.6493,
             "avodah": 0.147
           },
-          "resolves_step_id": "p2-m4"
+          "resolves_step_id": "p2-m4",
+          "linked_citation_ids": [
+            "cit-mem-chanukah-5676-05-s04-01"
+          ]
         },
         {
           "step_id": "p4-m5",
@@ -1820,8 +1822,8 @@
       "citation_id": "cit-mem-chanukah-5676-05-s04-01",
       "seg_index": 4,
       "source_anchor": {
-        "char_start": 231,
-        "char_end": 247,
+        "char_start": 1117,
+        "char_end": 1133,
         "exact_text": "אברהם יצחק ויעקב"
       },
       "category": "tanach",
@@ -1870,14 +1872,7 @@
       "angle_id": "ang-f97fe2fa",
       "angle_label_he": "תירוץ הקושיה מפסוק האור לישרים על ידי כוח הבריחה מהטומאה",
       "apparatus_tier": "remez",
-      "source_url": "https://www.sefaria.org/Leviticus_26.42",
-      "extra_anchors": [
-        {
-          "char_start": 1117,
-          "char_end": 1133,
-          "exact_text": "אברהם יצחק ויעקב"
-        }
-      ]
+      "source_url": "https://www.sefaria.org/Leviticus_26.42"
     },
     {
       "citation_id": "cit-mem-chanukah-5676-05-s04-02",

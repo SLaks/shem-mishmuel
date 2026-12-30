@@ -272,7 +272,6 @@
           },
           "linked_citation_ids": [
             "cit-miketz-5672-02-02",
-            "cit-miketz-5672-02-01",
             "cit-vag-miketz-5672-02-01-006",
             "cit-iv-miketz-5672-02-s01-01"
           ]
@@ -316,6 +315,9 @@
             "cit-vc-miketz-5672-02-s01-01",
             "cit-mem-miketz-5672-02-s01-01",
             "cit-cue-miketz-5672-02-s01-066"
+          ],
+          "sugya_dossier_ids": [
+            "dos-0e7f3833d9"
           ]
         }
       ],
@@ -466,15 +468,6 @@
       "source_license_url": "https://www.sefaria.org/Agra_DeKala,_Miketz_12",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Agra_DeKala,_Miketz_12",
-      "chain_children": [
-        {
-          "citation_id": "cit-iv-miketz-5672-02-s01-01",
-          "sefaria_ref": "Genesis 41:8",
-          "display_he": "בראשית מ״א:ח׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
       "motif_id": "motif-genesis-41-8-ptr-atm-6c0495",
       "collective_witnesses": [
         {
@@ -546,15 +539,6 @@
       "source_license_url": "https://www.sefaria.org/Genesis_41.8",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_41.8",
-      "cited_via": [
-        {
-          "citation_id": "cit-vag-miketz-5672-02-01-006",
-          "sefaria_ref": "Agra DeKala, Miketz 12",
-          "display_he": "אגרא דכלה, מקץ י״ב",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
       "apparatus_tier": "makor",
       "quote_spans": [
         [
@@ -778,7 +762,8 @@
       "canonical_source_ref": "Zohar, Miketz 4:32",
       "blueprint_step_ids": [
         "p1-m2"
-      ]
+      ],
+      "sugya_dossier_id": "dos-0e7f3833d9"
     },
     {
       "parallel_id": "par-miketz-5672-02-02",
@@ -827,7 +812,8 @@
       "canonical_source_ref": "Zohar, Miketz 4:32",
       "blueprint_step_ids": [
         "p1-m2"
-      ]
+      ],
+      "sugya_dossier_id": "dos-0e7f3833d9"
     }
   ],
   "theme_memberships": [],
@@ -858,7 +844,9 @@
           "excerpt_he": "...ובג\"כ רוֹצֶה ה' אֶת יְרֵאָיו וְלֹא בִּירֵאָיו כְּגַוְונָא דָּא יוֹסֵף הֲוָה עָצִיב בַּעֲצִיבוּ דְרוּחָא בַּעֲצִיבָא דְלִיבָּא דְּהֲוָה אָסִיר תַּמָּן",
           "note_he": "במאמר אחר על פרשת מקץ מבאר השם משמואל את אותו מאמר הזוהר, כי הפיוס של יוסף הוא גילוי שכל המאורעות היו מוכרחים לתכלית הנרצה, ובכך בטלה העצבות לעומת המעלה העתידה."
         }
-      ]
+      ],
+      "sugya_dossier_id": "dos-0e7f3833d9",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת מקץ תרע\"ד אות א׳"
     }
   ]
 }

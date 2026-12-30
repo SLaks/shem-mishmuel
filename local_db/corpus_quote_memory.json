@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-30T13:05:06+00:00",
-  "entry_count": 11502,
-  "core_stem_entry_count": 1470,
-  "skipgram_entry_count": 20305,
+  "generated_at": "2026-12-30T14:10:11+00:00",
+  "entry_count": 11501,
+  "core_stem_entry_count": 1465,
+  "skipgram_entry_count": 20303,
   "witness_canonical_map": {
     "Berakhot 31b:23": "I Samuel 1:13",
     "Bereshit Rabbah 100": "Deuteronomy 33:16",
@@ -78,7 +78,7 @@
     "Zohar, Miketz 11:19": "Proverbs 20:5",
     "Zohar, Miketz 11:21": "Proverbs 20:5",
     "Zohar, Miketz 1:7-8": "Genesis 40:23",
-    "Zohar, Miketz 4:1": "Psalms 147:11",
+    "Zohar, Miketz 4:1": "Genesis 41:14",
     "Zohar, Noach 29:8": "Psalms 89:10",
     "Zohar, Pinchas 129:4": "Proverbs 25:22",
     "Zohar, Toldot 4:30": "Genesis 1:21",
@@ -3486,7 +3486,7 @@
         "חכמה"
       ],
       "sefaria_ref": "Bereshit Rabbah 90:3",
-      "default_role": "kushya_target",
+      "default_role": "opening_catalyst",
       "distinct_maamarim": 2,
       "min_sqlite_df": 4,
       "sample_he": "בעבירה תבא ותקרא חכמה"
@@ -22419,7 +22419,7 @@
         "פלמ"
       ],
       "sefaria_ref": "Bereshit Rabbah 97:3",
-      "default_role": "kushya_target",
+      "default_role": "opening_catalyst",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
       "sample_he": "המלאך הגואל אותי מכל רע וגו' אמ\"ר יוסי בר חלפתא קשה היא הפרנסה כפלים כלידה, בלידה כתיב בעצב תלדי בנים, בפרנסה כתיב בעצבון תאכלנה כל ימי חייך"
@@ -22445,7 +22445,7 @@
         "פרנסה"
       ],
       "sefaria_ref": "Bereshit Rabbah 97:3",
-      "default_role": "kushya_target",
+      "default_role": "opening_catalyst",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
       "sample_he": "המלאך הגואל אותי מכל רע וגו' אמ\"ר יוסי בר חלפתא קשה היא הפרנסה כפלים כלידה, בלידה כתיב בעצב תלדי בנים, בפרנסה כתיב בעצבון תאכלנה כל ימי חייך"
@@ -32626,7 +32626,10 @@
       "default_role": "opening_catalyst",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
-      "sample_he": "וישלח פרעה ויקרא את יוסף וירצהו מן הבור"
+      "sample_he": "וישלח פרעה ויקרא את יוסף וירצהו מן הבור",
+      "canonical_over_refs": [
+        "Zohar, Miketz 4:1"
+      ]
     },
     {
       "stems": [
@@ -32652,7 +32655,10 @@
       "default_role": "opening_catalyst",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
-      "sample_he": "וישלח פרעה ויקרא את יוסף וירצהו מן הבור"
+      "sample_he": "וישלח פרעה ויקרא את יוסף וירצהו מן הבור",
+      "canonical_over_refs": [
+        "Zohar, Miketz 4:1"
+      ]
     },
     {
       "stems": [
@@ -32665,7 +32671,10 @@
       "default_role": "opening_catalyst",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
-      "sample_he": "וישלח פרעה ויקרא את יוסף וירצהו מן הבור"
+      "sample_he": "וישלח פרעה ויקרא את יוסף וירצהו מן הבור",
+      "canonical_over_refs": [
+        "Zohar, Miketz 4:1"
+      ]
     },
     {
       "stems": [
@@ -47528,38 +47537,6 @@
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
       "sample_he": "מקרא פותח את ידיך ומשביע לכל חי רצון, כן"
-    },
-    {
-      "stems": [
-        "יהה",
-        "יראו",
-        "מחלמ",
-        "חסדו"
-      ],
-      "sefaria_ref": "Psalms 147:11",
-      "default_role": "proof_text",
-      "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
-      "sample_he": "רוצה ה' את יריאיו את המיחלים לחסדו",
-      "canonical_over_refs": [
-        "Zohar, Miketz 4:1"
-      ]
-    },
-    {
-      "stems": [
-        "רצה",
-        "יהה",
-        "יראו",
-        "מחלמ"
-      ],
-      "sefaria_ref": "Psalms 147:11",
-      "default_role": "proof_text",
-      "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
-      "sample_he": "רוצה ה' את יריאיו את המיחלים לחסדו",
-      "canonical_over_refs": [
-        "Zohar, Miketz 4:1"
-      ]
     },
     {
       "stems": [
@@ -66280,7 +66257,20 @@
         "יראו"
       ],
       "sefaria_ref": "Zohar, Miketz 4:1",
-      "default_role": "proof_text",
+      "default_role": "opening_catalyst",
+      "distinct_maamarim": 1,
+      "min_sqlite_df": 0,
+      "sample_he": "אבא פתח ואמר רוצה ה' את יריאיו את המיחלים לחסדו"
+    },
+    {
+      "stems": [
+        "יהה",
+        "יראו",
+        "מחלמ",
+        "חסדו"
+      ],
+      "sefaria_ref": "Zohar, Miketz 4:1",
+      "default_role": "opening_catalyst",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
       "sample_he": "אבא פתח ואמר רוצה ה' את יריאיו את המיחלים לחסדו"
@@ -66293,7 +66283,20 @@
         "יהה"
       ],
       "sefaria_ref": "Zohar, Miketz 4:1",
-      "default_role": "proof_text",
+      "default_role": "opening_catalyst",
+      "distinct_maamarim": 1,
+      "min_sqlite_df": 0,
+      "sample_he": "אבא פתח ואמר רוצה ה' את יריאיו את המיחלים לחסדו"
+    },
+    {
+      "stems": [
+        "רצה",
+        "יהה",
+        "יראו",
+        "מחלמ"
+      ],
+      "sefaria_ref": "Zohar, Miketz 4:1",
+      "default_role": "opening_catalyst",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
       "sample_he": "אבא פתח ואמר רוצה ה' את יריאיו את המיחלים לחסדו"
@@ -70002,7 +70005,7 @@
         "תראה"
       ],
       "sefaria_ref": "Exodus 6:1",
-      "default_role": "kushya_target",
+      "default_role": "opening_catalyst",
       "distinct_maamarim": 4,
       "min_sqlite_df": 16,
       "sample_he": "וישב משה אל ה' ויאמר וגו' ויאמר ה' אל משה עתה תראה"
@@ -74250,7 +74253,7 @@
         "תקרא"
       ],
       "sefaria_ref": "Bereshit Rabbah 90:3",
-      "default_role": "kushya_target",
+      "default_role": "opening_catalyst",
       "distinct_maamarim": 2,
       "min_sqlite_df": 4,
       "sample_he": "בעבירה תבא ותקרא חכמה"
@@ -74262,7 +74265,7 @@
         "חכמה"
       ],
       "sefaria_ref": "Bereshit Rabbah 90:3",
-      "default_role": "kushya_target",
+      "default_role": "opening_catalyst",
       "distinct_maamarim": 2,
       "min_sqlite_df": 4,
       "sample_he": "בעבירה תבא ותקרא חכמה"
@@ -94585,7 +94588,7 @@
         "פרנסה"
       ],
       "sefaria_ref": "Bereshit Rabbah 97:3",
-      "default_role": "kushya_target",
+      "default_role": "opening_catalyst",
       "distinct_maamarim": 1,
       "min_sqlite_df": 8,
       "sample_he": "המלאך הגואל אותי מכל רע וגו' אמ\"ר יוסי בר חלפתא קשה היא הפרנסה כפלים כלידה, בלידה כתיב בעצב תלדי בנים, בפרנסה כתיב בעצבון תאכלנה כל ימי חייך"
@@ -94609,7 +94612,7 @@
         "קשה"
       ],
       "sefaria_ref": "Bereshit Rabbah 97:3",
-      "default_role": "kushya_target",
+      "default_role": "opening_catalyst",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
       "sample_he": "המלאך הגואל אותי מכל רע וגו' אמ\"ר יוסי בר חלפתא קשה היא הפרנסה כפלים כלידה, בלידה כתיב בעצב תלדי בנים, בפרנסה כתיב בעצבון תאכלנה כל ימי חייך"
@@ -105869,7 +105872,10 @@
       "default_role": "opening_catalyst",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
-      "sample_he": "וישלח פרעה ויקרא את יוסף וירצהו מן הבור"
+      "sample_he": "וישלח פרעה ויקרא את יוסף וירצהו מן הבור",
+      "canonical_over_refs": [
+        "Zohar, Miketz 4:1"
+      ]
     },
     {
       "stems": [
@@ -105881,7 +105887,10 @@
       "default_role": "opening_catalyst",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
-      "sample_he": "וישלח פרעה ויקרא את יוסף וירצהו מן הבור"
+      "sample_he": "וישלח פרעה ויקרא את יוסף וירצהו מן הבור",
+      "canonical_over_refs": [
+        "Zohar, Miketz 4:1"
+      ]
     },
     {
       "stems": [
@@ -105905,7 +105914,10 @@
       "default_role": "opening_catalyst",
       "distinct_maamarim": 1,
       "min_sqlite_df": 11,
-      "sample_he": "וישלח פרעה ויקרא את יוסף וירצהו מן הבור"
+      "sample_he": "וישלח פרעה ויקרא את יוסף וירצהו מן הבור",
+      "canonical_over_refs": [
+        "Zohar, Miketz 4:1"
+      ]
     },
     {
       "stems": [
@@ -105929,7 +105941,10 @@
       "default_role": "opening_catalyst",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
-      "sample_he": "וישלח פרעה ויקרא את יוסף וירצהו מן הבור"
+      "sample_he": "וישלח פרעה ויקרא את יוסף וירצהו מן הבור",
+      "canonical_over_refs": [
+        "Zohar, Miketz 4:1"
+      ]
     },
     {
       "stems": [
@@ -114274,18 +114289,6 @@
     },
     {
       "stems": [
-        "ושחמ",
-        "כמ",
-        "נמ"
-      ],
-      "sefaria_ref": "Jerusalem Talmud Horayot 3:2:24",
-      "default_role": "proof_text",
-      "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
-      "sample_he": "אין מושחין מלכים כהנים"
-    },
-    {
-      "stems": [
         "אנ",
         "וקדמ",
         "אחר"
@@ -122564,51 +122567,6 @@
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
       "sample_he": "הללי נפשי את ה'"
-    },
-    {
-      "stems": [
-        "יהה",
-        "יראו",
-        "מחלמ"
-      ],
-      "sefaria_ref": "Psalms 147:11",
-      "default_role": "proof_text",
-      "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
-      "sample_he": "רוצה ה' את יריאיו את המיחלים לחסדו",
-      "canonical_over_refs": [
-        "Zohar, Miketz 4:1"
-      ]
-    },
-    {
-      "stems": [
-        "יראו",
-        "מחלמ",
-        "חסדו"
-      ],
-      "sefaria_ref": "Psalms 147:11",
-      "default_role": "proof_text",
-      "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
-      "sample_he": "רוצה ה' את יריאיו את המיחלים לחסדו",
-      "canonical_over_refs": [
-        "Zohar, Miketz 4:1"
-      ]
-    },
-    {
-      "stems": [
-        "רצה",
-        "יהה",
-        "יראו"
-      ],
-      "sefaria_ref": "Psalms 147:11",
-      "default_role": "proof_text",
-      "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
-      "sample_he": "רוצה ה' את יריאיו את המיחלים לחסדו",
-      "canonical_over_refs": [
-        "Zohar, Miketz 4:1"
-      ]
     },
     {
       "stems": [
@@ -141394,7 +141352,43 @@
         "יהה"
       ],
       "sefaria_ref": "Zohar, Miketz 4:1",
-      "default_role": "proof_text",
+      "default_role": "opening_catalyst",
+      "distinct_maamarim": 1,
+      "min_sqlite_df": 0,
+      "sample_he": "אבא פתח ואמר רוצה ה' את יריאיו את המיחלים לחסדו"
+    },
+    {
+      "stems": [
+        "יהה",
+        "יראו",
+        "מחלמ"
+      ],
+      "sefaria_ref": "Zohar, Miketz 4:1",
+      "default_role": "opening_catalyst",
+      "distinct_maamarim": 1,
+      "min_sqlite_df": 0,
+      "sample_he": "אבא פתח ואמר רוצה ה' את יריאיו את המיחלים לחסדו"
+    },
+    {
+      "stems": [
+        "יראו",
+        "מחלמ",
+        "חסדו"
+      ],
+      "sefaria_ref": "Zohar, Miketz 4:1",
+      "default_role": "opening_catalyst",
+      "distinct_maamarim": 1,
+      "min_sqlite_df": 0,
+      "sample_he": "אבא פתח ואמר רוצה ה' את יריאיו את המיחלים לחסדו"
+    },
+    {
+      "stems": [
+        "רצה",
+        "יהה",
+        "יראו"
+      ],
+      "sefaria_ref": "Zohar, Miketz 4:1",
+      "default_role": "opening_catalyst",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
       "sample_he": "אבא פתח ואמר רוצה ה' את יריאיו את המיחלים לחסדו"
@@ -152702,45 +152696,6 @@
     },
     {
       "core_stems": [
-        "בר",
-        "יספ",
-        "יקר",
-        "ירצה"
-      ],
-      "sefaria_ref": "Genesis 41:14",
-      "default_role": "opening_catalyst",
-      "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
-      "sample_he": "וישלח פרעה ויקרא את יוסף וירצהו מן הבור"
-    },
-    {
-      "core_stems": [
-        "יספ",
-        "יקר",
-        "ירצה",
-        "פרע"
-      ],
-      "sefaria_ref": "Genesis 41:14",
-      "default_role": "opening_catalyst",
-      "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
-      "sample_he": "וישלח פרעה ויקרא את יוסף וירצהו מן הבור"
-    },
-    {
-      "core_stems": [
-        "יספ",
-        "יקר",
-        "ישלח",
-        "פרע"
-      ],
-      "sefaria_ref": "Genesis 41:14",
-      "default_role": "opening_catalyst",
-      "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
-      "sample_he": "וישלח פרעה ויקרא את יוסף וירצהו מן הבור"
-    },
-    {
-      "core_stems": [
         "ארצ",
         "ולא",
         "רעב",
@@ -157210,32 +157165,6 @@
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
       "sample_he": "מקרא פותח את ידיך ומשביע לכל חי רצון, כן"
-    },
-    {
-      "core_stems": [
-        "חסד",
-        "יהו",
-        "יראי",
-        "מחל"
-      ],
-      "sefaria_ref": "Psalms 147:11",
-      "default_role": "proof_text",
-      "distinct_maamarim": 1,
-      "min_sqlite_df": 1,
-      "sample_he": "רוצה ה' את יריאיו את המיחלים לחסדו"
-    },
-    {
-      "core_stems": [
-        "יהו",
-        "יראי",
-        "מחל",
-        "רצ"
-      ],
-      "sefaria_ref": "Psalms 147:11",
-      "default_role": "proof_text",
-      "distinct_maamarim": 1,
-      "min_sqlite_df": 1,
-      "sample_he": "רוצה ה' את יריאיו את המיחלים לחסדו"
     },
     {
       "core_stems": [
@@ -165011,7 +164940,6 @@
       "Proverbs 6:26"
     ],
     "06dd9841b870da4abfd54c886c6a83b9": [
-      "Psalms 147:11",
       "Zohar, Miketz 4:1"
     ],
     "06e38f56ebafdf0243866c2527e60aab": [
@@ -167889,7 +167817,6 @@
       "Sanhedrin 102a:8"
     ],
     "13355764b5c976c6166c9af055d52039": [
-      "Psalms 147:11",
       "Zohar, Miketz 4:1"
     ],
     "133a19cd4cd01dad9802c956981df374": [
@@ -168141,7 +168068,6 @@
       "Siddur Sefard, Shabbat Evening Meal, Atkinu Seudata 14"
     ],
     "1442d1d77f5a7aa4d677293d3b931360": [
-      "Psalms 147:11",
       "Zohar, Miketz 4:1"
     ],
     "144565a6bc20030312d640f3f0544265": [
@@ -173951,7 +173877,6 @@
       "Zohar Chadash, Vayeshev 34"
     ],
     "2bd9e083d41dc4218cbb56dd6bee6b92": [
-      "Psalms 147:11",
       "Psalms 34:8",
       "Zohar, Miketz 4:1"
     ],
@@ -182937,7 +182862,6 @@
       "Genesis 9:23"
     ],
     "5120aaa056bdee25f1b345fa55713256": [
-      "Psalms 147:11",
       "Zohar, Miketz 4:1"
     ],
     "51251c6ede5110179d10ceb6c6e16bbb": [
@@ -192638,7 +192562,6 @@
       "Zohar, Miketz 1:7-8"
     ],
     "78440cb39e29a6fd2f36daae9971c965": [
-      "Psalms 147:11",
       "Zohar, Miketz 4:1"
     ],
     "7846cac2ff263a9de72bb5be25b390a1": [
@@ -196676,7 +196599,6 @@
       "Ramban on Genesis 42:21:1"
     ],
     "89ea4f21f03695a38a32a9de07fdfb67": [
-      "Psalms 147:11",
       "Zohar, Miketz 4:1"
     ],
     "89ea5b7936fe65d9da99a78803b07211": [
@@ -197968,7 +197890,6 @@
       "Joshua 1:8"
     ],
     "8f59c19e1816b3072a3949cf8629a408": [
-      "Psalms 147:11",
       "Zohar, Miketz 4:1"
     ],
     "8f5a66b5e8f5bd65f7a8338e699d9beb": [
@@ -201915,9 +201836,6 @@
     "a016f2b11c6081ee028c69e32fbede2d": [
       "Ramban on Genesis 12:2:1"
     ],
-    "a017b0afdc0d4af4f92f524d825e9778": [
-      "Jerusalem Talmud Horayot 3:2:24"
-    ],
     "a0186419ea01d04a8b35c4799c3fd20d": [
       "Zohar, Kedoshim 8:2"
     ],
@@ -203680,7 +203598,6 @@
       "Genesis 47:28"
     ],
     "a7b831e061317da21f9da7f89a0e23e9": [
-      "Psalms 147:11",
       "Zohar, Miketz 4:1"
     ],
     "a7baf5f8f4bf0749db7f2a6d245119be": [
@@ -204026,9 +203943,6 @@
     ],
     "a93e0aba29d317fea2b12a535a0a7ad9": [
       "Genesis 47:28"
-    ],
-    "a94278340f43faf894df6baf2fec2060": [
-      "Jerusalem Talmud Horayot 3:2:24"
     ],
     "a9466777d26582321056755a97e0a336": [
       "Bereshit Rabbah 84:3"
@@ -214572,7 +214486,6 @@
       "Exodus 4:1"
     ],
     "d482bfc4287d8345b8f3055510383d08": [
-      "Psalms 147:11",
       "Zohar, Miketz 4:1"
     ],
     "d488fc64e63393690933845c395d578b": [
@@ -219811,7 +219724,6 @@
       "Bereshit Rabbah 93:12"
     ],
     "ea80391df0864ff67b10190a784b8dad": [
-      "Psalms 147:11",
       "Zohar, Miketz 4:1"
     ],
     "ea815568e7f77bb8565eaebf1be6fa7a": [
@@ -223256,7 +223168,6 @@
       "Bereshit Rabbah 69:1"
     ],
     "f882cc20893897ea2d1133a15ac22cc5": [
-      "Psalms 147:11",
       "Zohar, Miketz 4:1"
     ],
     "f882d081b89f70f1260e5ecc2647437b": [

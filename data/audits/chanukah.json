@@ -15620,34 +15620,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-chanukah-5678-02-s04-05",
-      "connection_class": "citation",
-      "target_object_id": "cit-chanukah-5678-02-s04-05",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 44:4",
-        "candidate_sefaria_ref": "Pesachim 7b",
-        "input_payload_sha256": "c494e128f6feeb3b333e4b991f2ab6db84366ce86aa51e82185976366af225e0"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.3
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "מביא את דברי הש'ס בריש פסחים שלעתיד גם עוון זוטא משתכח בחיפוש בנרות",
-        "independent_target_claim_he": "הגמרא בפסחים ז ע'ב דוחה את ההוה אמינא ש'אחפש את ירושלים בנרות' בא להקל שעוון רבה משתכח ועוון זוטר לא משתכח, ומביאה ראיה מ'נר ה' נשמת אדם' שגם עוון זוטר משתכח",
-        "notes": "Accepted by stateless context-free verifier."
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-chanukah-5678-02-s05-01",
       "connection_class": "citation",
       "target_object_id": "cit-chanukah-5678-02-s05-01",
@@ -32053,7 +32025,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 80:14",
-        "candidate_sefaria_ref": "Midrash Sekhel Tov, Bereshit 37:2:9",
+        "candidate_sefaria_ref": "Bereshit Rabbah 84:7",
         "input_payload_sha256": "579a440e5ca5e1a6c3436f53a458aca0fa73c551fc3c7bdd3dd7ef52792212aa"
       },
       "deterministic_checks": {
@@ -35009,7 +34981,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 78:3",
-        "candidate_sefaria_ref": "Bereshit Rabbah 93:2",
+        "candidate_sefaria_ref": "External:אסתר רבה ג׳:י״ג",
         "input_payload_sha256": "6aa9ba2dde6394dce58e1b98a3cce1274015c9a530e17600204a93e7ac97664a"
       },
       "deterministic_checks": {
@@ -35018,7 +34990,7 @@
         "ngram_jaccard_overlap": 0.375,
         "accuracy_triage_tier": "escalate"
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-cue-chanukah-5683-06-s03-087",
@@ -35157,28 +35129,6 @@
         "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.94
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-iv-chanukah-5674-06-s04-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-iv-chanukah-5674-06-s04-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 23:4",
-        "candidate_sefaria_ref": "Exodus 10:23",
-        "input_payload_sha256": "14c30641152ae33cb995c5638a50e4216598858319f9624a8f28e30cc8edcd53"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.92
       },
       "verdict": "accepted"
     },

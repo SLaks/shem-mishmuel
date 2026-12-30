@@ -1633,7 +1633,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 5:14:1",
-        "candidate_sefaria_ref": "External:רש״י על שמות",
+        "candidate_sefaria_ref": "Rashi on Exodus 18:10:1",
         "input_payload_sha256": "01e9f72ca376015393b7a5b2945f78c72e54f50fa85cdba781e5bccd9605f1f6"
       },
       "deterministic_checks": {
@@ -1655,7 +1655,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 5:14:1",
-        "candidate_sefaria_ref": "External:זוהר פרשת בהר",
+        "candidate_sefaria_ref": "Zohar, Behar 3:1",
         "input_payload_sha256": "1fdf8126e7136c6a0906ba1255b74c456900685c29e3353b3a55ce0abee917c6"
       },
       "deterministic_checks": {
@@ -4816,28 +4816,6 @@
         "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.96
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-iv-shemos-5677-01-s09-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-iv-shemos-5677-01-s09-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 8:1-17:9",
-        "candidate_sefaria_ref": "Esther 1:2",
-        "input_payload_sha256": "1a7eb84a5fd31ea07494021dfe47ff7ffc3fea9ab4910ee6f52793ab9f54040a"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.92
       },
       "verdict": "accepted"
     },
@@ -13426,35 +13404,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-shemos-5676-01-16",
-      "connection_class": "citation",
-      "target_object_id": "cit-shemos-5676-01-16",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 7:1-6:5",
-        "candidate_sefaria_ref": "Eruvin 53a:8",
-        "input_payload_sha256": "ecb9a6a7b24fc9439af231dbe58bce1432b5c4864af6c5041567198f22e5a639"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.99
-      },
-      "blind_agent_evaluation": {
-        "verifier_model_tier": "blind-mashgiach",
-        "independent_source_claim_he": "המאמר מסביר את הפסוק ויקם מלך חדש במשמעות שפרעה חידש את גזירותיו על ישראל.",
-        "independent_target_claim_he": "פירוש מהרזו על שמות רבה מפנה לדבריו לעיל שהכוונה בחדש שנתחדשו גזירותיו של פרעה.",
-        "scores": {},
-        "notes": "הפניה משנית בפירוש מהרזו לדבריו לעיל ולא למדרש הראשי עצמו."
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-shemos-5676-01-17",
       "connection_class": "citation",
       "target_object_id": "cit-shemos-5676-01-17",
@@ -13612,7 +13561,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 7:10-13:3",
-        "candidate_sefaria_ref": "Yalkut Shimoni on Torah 830:2",
+        "candidate_sefaria_ref": "Mishnah Sanhedrin 4:5",
         "input_payload_sha256": "088d34700f15bea16c8860ce9b671fa506e27be87508e4b6c86667ba85cb75bf"
       },
       "deterministic_checks": {
