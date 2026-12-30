@@ -208,7 +208,7 @@
       ]
     },
     {
-      "rule_id": "colloc_echad_verb",
+      "rule_id": "colloc_echad_verb_מאחד",
       "stem": "מאחד",
       "target_pointed": "מְאַחֵד",
       "allowed_prefixes": [
@@ -259,7 +259,7 @@
       ]
     },
     {
-      "rule_id": "colloc_yevanim",
+      "rule_id": "colloc_yevanim_יוונים",
       "stem": "יוונים",
       "target_pointed": "יְוָונִים",
       "allow_proclitics": true,
@@ -405,7 +405,7 @@
       }
     },
     {
-      "rule_id": "colloc_makbil",
+      "rule_id": "colloc_makbil_מקבילין",
       "stem": "מקבילין",
       "target_pointed": "מַקְבִּילִין",
       "allowed_prefixes": [
@@ -444,7 +444,7 @@
       }
     },
     {
-      "rule_id": "colloc_makbil",
+      "rule_id": "colloc_makbil_מקבילים",
       "stem": "מקבילים",
       "target_pointed": "מַקְבִּילִים",
       "allowed_prefixes": [
@@ -637,7 +637,7 @@
       ]
     },
     {
-      "rule_id": "colloc_filsofim",
+      "rule_id": "colloc_filsofim_פלסופין",
       "stem": "פלסופין",
       "target_pointed": "פִּלְסוֹפִין",
       "allowed_prefixes": [
@@ -2799,6 +2799,24 @@
         "המלך",
         "בן"
       ]
+    }
+  ],
+  "homograph_traps": [
+    {
+      "pattern": "שֶׁלָּוָה",
+      "message": "Wrong homograph שֶׁלָּוָה ('who borrowed') instead of שַׁלְוָה"
+    },
+    {
+      "pattern": "בְּשֶׁלָּוָה",
+      "message": "Wrong homograph בְּשֶׁלָּוָה instead of בְּשַׁלְוָה"
+    },
+    {
+      "pattern": "הַוֶּרֶד",
+      "message": "Wrong homograph הַוֶּרֶד ('the rose') instead of הוּרַד"
+    },
+    {
+      "pattern": "מָה עוֹל מָצְאוּ",
+      "message": "Wrong homograph מָה עוֹל מָצְאוּ instead of מֶה עָוֶל מָצְאוּ"
     }
   ]
 }

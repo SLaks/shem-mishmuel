@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-30T04:25:53.722546+00:00",
+  "generated_at": "2026-12-30T13:04:45.363329+00:00",
   "total_books": 352,
   "total_loci": 3680,
   "total_appearances": 7214,
@@ -12,14 +12,14 @@
       "shard_path": "data/indexes/sources/tanach.json",
       "book_count": 37,
       "locus_count": 1081,
-      "appearance_count": 2445,
+      "appearance_count": 2446,
       "books": [
         {
           "book_slug": "genesis",
           "title_he": "בראשית",
           "canonical_order": 1,
           "locus_count": 261,
-          "appearance_count": 808
+          "appearance_count": 809
         },
         {
           "book_slug": "exodus",
@@ -700,21 +700,21 @@
       "shard_path": "data/indexes/sources/midrash_aggadah.json",
       "book_count": 42,
       "locus_count": 476,
-      "appearance_count": 1198,
+      "appearance_count": 1205,
       "books": [
         {
           "book_slug": "bereshit-rabbah",
           "title_he": "בראשית רבה",
           "canonical_order": 1,
           "locus_count": 167,
-          "appearance_count": 605
+          "appearance_count": 604
         },
         {
           "book_slug": "shemot-rabbah",
           "title_he": "שמות רבה",
           "canonical_order": 2,
           "locus_count": 57,
-          "appearance_count": 159
+          "appearance_count": 167
         },
         {
           "book_slug": "vayikra-rabbah",
@@ -1216,7 +1216,7 @@
       "shard_path": "data/indexes/sources/rishonim.json",
       "book_count": 69,
       "locus_count": 509,
-      "appearance_count": 801,
+      "appearance_count": 793,
       "books": [
         {
           "book_slug": "halakhot-gedolot",
@@ -1447,7 +1447,7 @@
           "title_he": "השגות הרמב\"ן על ספר המצוות",
           "canonical_order": 33,
           "locus_count": 3,
-          "appearance_count": 15
+          "appearance_count": 7
         },
         {
           "book_slug": "sefer-mitzvot-gadol",

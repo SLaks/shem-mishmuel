@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-30T04:25:53.722546+00:00",
+  "generated_at": "2026-12-30T13:04:45.363329+00:00",
   "era_bands": [
     {
       "era_id": "pre_wwi_sochatchov",
@@ -29,8 +29,8 @@
     "grouped_maamarim": 357,
     "group_count": 240,
     "calendar_bridge_count": 1,
-    "evolution_edge_count": 960,
-    "verified_evolution_edge_count": 293,
+    "evolution_edge_count": 958,
+    "verified_evolution_edge_count": 294,
     "year_min": 5670,
     "year_max": 5685
   },
@@ -3472,6 +3472,10 @@
               "display_he": "בראשית רבה כ׳:י״א"
             },
             {
+              "sefaria_ref": "Bereishit Rabbah 96:3",
+              "display_he": "בראשית רבה צ״ו:ג׳"
+            },
+            {
               "sefaria_ref": "Chomat Anakh on Torah, Genesis 47:28:1",
               "display_he": "חומת אנך על התורה, בראשית מ״ז:כ״ח:א׳"
             },
@@ -3482,10 +3486,6 @@
             {
               "sefaria_ref": "Eruvin 18b:11",
               "display_he": "עירובין י״ח ע״ב"
-            },
-            {
-              "sefaria_ref": "Isaiah 41:14",
-              "display_he": "ישעיהו מ״א:י״ד"
             }
           ],
           "evolution_edges": [
@@ -8650,8 +8650,8 @@
               "display_he": "יחזקאל ל״ו:כ׳"
             },
             {
-              "sefaria_ref": "Psalms 89:3",
-              "display_he": "תהלים פ״ט:ג׳"
+              "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
+              "display_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳"
             }
           ],
           "evolution_edges": []
@@ -21914,12 +21914,12 @@
               "display_he": "פסיקתא דרב כהנא י״א:א׳"
             },
             {
-              "sefaria_ref": "Psalms 89:3",
-              "display_he": "תהלים פ״ט:ג׳"
+              "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
+              "display_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳"
             },
             {
-              "sefaria_ref": "Sanhedrin 46a:15",
-              "display_he": "סנהדרין מ״ו ע״א"
+              "sefaria_ref": "Psalms 89:3",
+              "display_he": "תהלים פ״ט:ג׳"
             }
           ],
           "evolution_edges": [
@@ -28151,6 +28151,10 @@
               "display_he": "בראשית רבה כ׳:י״א"
             },
             {
+              "sefaria_ref": "Bereishit Rabbah 96:3",
+              "display_he": "בראשית רבה צ״ו:ג׳"
+            },
+            {
               "sefaria_ref": "Chomat Anakh on Torah, Genesis 47:28:1",
               "display_he": "חומת אנך על התורה, בראשית מ״ז:כ״ח:א׳"
             },
@@ -28161,10 +28165,6 @@
             {
               "sefaria_ref": "Eruvin 18b:11",
               "display_he": "עירובין י״ח ע״ב"
-            },
-            {
-              "sefaria_ref": "Isaiah 41:14",
-              "display_he": "ישעיהו מ״א:י״ד"
             }
           ],
           "evolution_edges": [
@@ -30667,6 +30667,1099 @@
               "confidence": 1.0
             }
           ]
+        }
+      ]
+    },
+    {
+      "group_id": "cy-calendar-bridge-shemot-r-816adc931c",
+      "title_he": "גשר מועד ופרשה: שמות רבה ב׳:ב׳",
+      "basis": "calendar_bridge",
+      "anchor_ref": "Shemot Rabbah 2:2",
+      "anchor_display_he": "שמות רבה ב׳:ב׳",
+      "section_ids": [
+        "vaeschanan",
+        "vayigash",
+        "chanukah",
+        "vayeshev",
+        "vayechi",
+        "miketz"
+      ],
+      "year_span": [
+        5670,
+        5681
+      ],
+      "distinct_year_count": 11,
+      "is_calendar_bridge": true,
+      "rows": [
+        {
+          "maamar_id": "vaeschanan-5670-02",
+          "section_id": "vaeschanan",
+          "section_title_he": "פרשת ואתחנן",
+          "header_he": "חטא עונש ונחמה בכפלים וגילוי השכר על ימי הגלות",
+          "year_num": 5670,
+          "year_he": "תר\"ע",
+          "historical_era": "pre_wwi_sochatchov",
+          "opening_catalyst_he": "ישעיהו מ׳:א׳: נחמו נחמו עמי יאמר אלקיכם ע\"כ",
+          "kushya_he": "מהו עומק הכפילות שבחטא בעונש ובנחמה של ישראל?",
+          "core_yesod_he": "כוחו של מעשה נקבע גם לפי מה שנולד ממנו ולכן שלמות העבודה לעתיד מוכיחה שביטול התורה בגלות היה מחמת אונס ומצמיחה שכר כפול.",
+          "avodah_he": "לקטוע רצף של עבירות באמצעות תשובה מיידית ולשמור בלב רצון פנימי שלם לעבודת השם אף בזמן טרדות ומניעות.",
+          "shared_anchors": [
+            {
+              "sefaria_ref": "Shemot Rabbah 2:2",
+              "display_he": "שמות רבה ב׳:ב׳"
+            },
+            {
+              "sefaria_ref": "Kiddushin 40a:12",
+              "display_he": "קידושין מ׳ ע״א"
+            }
+          ],
+          "unique_anchors": [
+            {
+              "sefaria_ref": "Mishneh Torah, Repentance 9:1",
+              "display_he": "רמב\"ם, הלכות תשובה ט׳:א׳"
+            },
+            {
+              "sefaria_ref": "Isaiah 11:9",
+              "display_he": "ישעיהו י״א:ט׳"
+            },
+            {
+              "sefaria_ref": "Isaiah 40:1",
+              "display_he": "ישעיהו מ׳:א׳"
+            },
+            {
+              "sefaria_ref": "Mishneh Torah, Repentance 9:2",
+              "display_he": "רמב\"ם, הלכות תשובה ט׳:ב׳"
+            },
+            {
+              "sefaria_ref": "Isaiah 40:2",
+              "display_he": "ישעיהו מ׳:ב׳"
+            },
+            {
+              "sefaria_ref": "Pirkei Avot 4:2",
+              "display_he": "פרקי אבות ד׳:ב׳"
+            }
+          ],
+          "evolution_edges": [
+            {
+              "from_maamar_id": "vaeschanan-5670-02",
+              "to_maamar_id": "vayigash-5671-04",
+              "relation": "shared_anchor_revisit",
+              "provenance": "deterministic",
+              "shared_refs": [
+                "Shemot Rabbah 2:2"
+              ]
+            }
+          ]
+        },
+        {
+          "maamar_id": "vayigash-5671-04",
+          "section_id": "vayigash",
+          "section_title_he": "פרשת ויגש",
+          "header_he": "מדרגת יעקב ושלמים כהתעלות האכילה הגשמית",
+          "year_num": 5671,
+          "year_he": "תרע\"א",
+          "historical_era": "pre_wwi_sochatchov",
+          "opening_catalyst_he": "פסחים נ״ו ע״א: התקינו שיהו אומרים אותו בחשאי",
+          "kushya_he": "מדוע אין מביאים ראיה מיעקב שהקריב זבחים שלמים שכל בני נח הקריבו שלמים?",
+          "core_yesod_he": "קרבן שלמים מבטא שלימות שבה אף הנפש הגשמית והאכילה מתעלות לדרגת מזבח, ולכך זכה יעקב שמדרגתו הייתה מעין לעתיד לבוא.",
+          "avodah_he": "לרומם את צורכי הגוף והאכילה הגשמית עד שייעשו עבודה וקדושה הדומה להקרבה על המזבח.",
+          "shared_anchors": [
+            {
+              "sefaria_ref": "Shemot Rabbah 2:2",
+              "display_he": "שמות רבה ב׳:ב׳"
+            }
+          ],
+          "unique_anchors": [
+            {
+              "sefaria_ref": "Pesachim 56a:8",
+              "display_he": "פסחים נ״ו ע״א"
+            },
+            {
+              "sefaria_ref": "Pesachim 56a:9",
+              "display_he": "פסחים נ״ו ע״א"
+            },
+            {
+              "sefaria_ref": "Pesachim 56a:7",
+              "display_he": "פסחים נ״ו ע״א"
+            },
+            {
+              "sefaria_ref": "Isaiah 40:5",
+              "display_he": "ישעיהו מ׳:ה׳"
+            }
+          ],
+          "evolution_edges": [
+            {
+              "from_maamar_id": "vayigash-5671-04",
+              "to_maamar_id": "chanukah-5672-08",
+              "relation": "calendar_bridge",
+              "provenance": "deterministic",
+              "shared_refs": [
+                "Shemot Rabbah 2:2"
+              ]
+            }
+          ]
+        },
+        {
+          "maamar_id": "chanukah-5672-08",
+          "section_id": "chanukah",
+          "section_title_he": "חנוכה",
+          "header_he": "תעלומות חכמה בבחינת אין כחותם כהן גדול שלא נטמא",
+          "year_num": 5672,
+          "year_he": "תרע\"ב",
+          "historical_era": "pre_wwi_sochatchov",
+          "opening_catalyst_he": "שבת כ״א ע״ב: כשנכנסו יוונים להיכל טמאו כל השמנים שבהיכל... ולא מצאו אלא פך אחד של שמן שהיה מונח בחותמו של כהן גדול",
+          "kushya_he": "לפי ביאור ה'אבני נזר' שאין מגע נכרי פוסל בשמן משום שהשמן עניינו בחשאי ובפנימיות ואילו האומות הן בהתגלות – היאך היה בכוח היוונים לטמא את כל השמנים שבהיכל, ומה ייחד את פך השמן החתום בחותם כהן גדול שבו לא יכלו לשלוט?",
+          "core_yesod_he": "אף שלחכמת יוון היתה גישה אל מדרגת הפנימיות ('חכמה' ו'שמן'), אין לה שום דריסת רגל ב'פנימיות שבפנימיות' – 'תעלומות חכמה' – המתגלה אך ורק למי שמשים עצמו כ'אין' בתכלית הענווה והבושה דקדושה.",
+          "avodah_he": "להעמיק במידת הענווה והביטול העצמי ('והחכמה מאין תמצא'), שהיא החותם הפנימי השומר על טהרת הדעת והתורה מפני כל השפעה של חכמה חיצונית וגאווה.",
+          "shared_anchors": [
+            {
+              "sefaria_ref": "Shemot Rabbah 2:2",
+              "display_he": "שמות רבה ב׳:ב׳"
+            },
+            {
+              "sefaria_ref": "Numbers 12:3",
+              "display_he": "במדבר י״ב:ג׳"
+            },
+            {
+              "sefaria_ref": "Shabbat 21b:10",
+              "display_he": "שבת כ״א ע״ב"
+            }
+          ],
+          "unique_anchors": [
+            {
+              "sefaria_ref": "Bamidbar Rabbah 19:6",
+              "display_he": "במדבר רבה י״ט:ו׳"
+            },
+            {
+              "sefaria_ref": "Bamidbar Rabbah 22:7",
+              "display_he": "במדבר רבה כ״ב:ז׳"
+            },
+            {
+              "sefaria_ref": "Exodus 16:7",
+              "display_he": "שמות ט״ז:ז׳"
+            },
+            {
+              "sefaria_ref": "Job 28:12",
+              "display_he": "איוב כ״ח:י״ב"
+            },
+            {
+              "sefaria_ref": "Numbers 16:11",
+              "display_he": "במדבר ט״ז:י״א"
+            },
+            {
+              "sefaria_ref": "Deuteronomy 33:10",
+              "display_he": "דברים ל״ג:י׳"
+            }
+          ],
+          "evolution_edges": [
+            {
+              "from_maamar_id": "chanukah-5672-08",
+              "to_maamar_id": "vayeshev-5673-01",
+              "relation": "calendar_bridge",
+              "provenance": "deterministic",
+              "shared_refs": [
+                "Shemot Rabbah 2:2"
+              ]
+            }
+          ]
+        },
+        {
+          "maamar_id": "vayeshev-5673-01",
+          "section_id": "vayeshev",
+          "section_title_he": "פרשת וישב",
+          "header_he": "שמץ החטאים בסיבת גלות מצרים ותיקונם",
+          "year_num": 5673,
+          "year_he": "תרע\"ג",
+          "historical_era": "pre_wwi_sochatchov",
+          "opening_catalyst_he": "בראשית רבה פ״ד:ז׳: יוסף בן שבע עשרה שנה וגו' ואת אמר והוא נער אלא שהי' עושה מעשה נערות ממשמש בעיניו מתלה בעקי",
+          "kushya_he": "כיצד ייתכן שבשבטים קדושי עליון וביוסף הצדיק יהיה שמץ פגם או חשש חילול השם ומעשה נערות? | מדוע אירעו דווקא שלושת החטאים האלו של האחים ושלושת מעשי הנערות והדיבה של יוסף כסיבה לגלות מצרים?",
+          "core_yesod_he": "שעבוד גלות מצרים כלל את ארבע המלכויות ואת ארבעת הכוחות הרעים, ולא יכול היה לשלוט בישראל אלמלא זימן הקב״ה בהשגחה שמץ דק מאותם פגמים בשבטים וביוסף כדי לצרפם. יוסף תיקן במצרים את כל ארבע הבחינות והנחיל כוח עמידה זה לכל",
+          "avodah_he": "על האדם לעמוד באומץ קדושה ולהוכיח במקום שיש חילול השם ולא לשתוק מענווה פסולה, ולהיזהר מביזוי הזולת ומפגם העיניים והדיבור. את כוח העמידה כנגד ארבעת הכוחות החיצוניים שואב האדם מקדושת",
+          "shared_anchors": [
+            {
+              "sefaria_ref": "Shemot Rabbah 2:2",
+              "display_he": "שמות רבה ב׳:ב׳"
+            },
+            {
+              "sefaria_ref": "Bava Metzia 58b:12",
+              "display_he": "בבא מציעא נ״ח ע״ב"
+            },
+            {
+              "sefaria_ref": "Exodus 2:14",
+              "display_he": "שמות ב׳:י״ד"
+            },
+            {
+              "sefaria_ref": "Midrash Tanchuma, Vayeshev 4:4",
+              "display_he": "מדרש תנחומא, וישב ד׳:ד׳"
+            },
+            {
+              "sefaria_ref": "Pesikta Rabbati 3:1",
+              "display_he": "פסיקתא רבתי ג׳:א׳"
+            },
+            {
+              "sefaria_ref": "Commentary of Ritva on Pesach Haggadah, Magid, First Fruits Declaration 3:2",
+              "display_he": "ביאור הריטב\"א על הגדה של פסח, מגיד, ארמי אבד אבי ג׳:ב׳"
+            },
+            {
+              "sefaria_ref": "Pesach Haggadah, Maggid, First Fruits Declaration 3",
+              "display_he": "הגדה של פסח, מגיד, ארמי אבד אבי ג׳"
+            },
+            {
+              "sefaria_ref": "Bereishit Rabbah 84:7",
+              "display_he": "בראשית רבה פ״ד:ז׳"
+            }
+          ],
+          "unique_anchors": [
+            {
+              "sefaria_ref": "Abarbanel on Torah, Genesis 33:18:17",
+              "display_he": "אברבנאל על התורה, בראשית ל״ג:י״ח:י״ז"
+            },
+            {
+              "sefaria_ref": "Berachot 12b:22",
+              "display_he": "ברכות י״ב ע״ב"
+            },
+            {
+              "sefaria_ref": "Berachot 19b:2",
+              "display_he": "ברכות י״ט ע״ב"
+            },
+            {
+              "sefaria_ref": "Berachot 26b",
+              "display_he": "ברכות כ״ו ע״ב"
+            },
+            {
+              "sefaria_ref": "Bereishit Rabbah 71",
+              "display_he": "בראשית רבה ע״א"
+            },
+            {
+              "sefaria_ref": "Bereishit Rabbah 8:5",
+              "display_he": "בראשית רבה ח׳:ה׳"
+            }
+          ],
+          "evolution_edges": [
+            {
+              "from_maamar_id": "vayeshev-5673-01",
+              "to_maamar_id": "chanukah-5674-09",
+              "relation": "calendar_bridge",
+              "provenance": "deterministic",
+              "shared_refs": [
+                "Pesikta Rabbati 3:1",
+                "Shemot Rabbah 2:2"
+              ]
+            }
+          ]
+        },
+        {
+          "maamar_id": "chanukah-5674-09",
+          "section_id": "chanukah",
+          "section_title_he": "חנוכה",
+          "header_he": "זאת חנוכה ומצות זקנים: נצחיות נרות חנוכה למעלה מכל שינוי",
+          "year_num": 5674,
+          "year_he": "תרע\"ד",
+          "historical_era": "pre_wwi_sochatchov",
+          "opening_catalyst_he": "פסיקתא רבתי ג׳:א׳: בפסיקתא פרשה ג' ביום השמיני נשיא לבני מנשה ילמדנו רבנו נר של חנוכה שהותר שמן מהו צריך לעשו",
+          "kushya_he": "מאחר שאין נביא רשאי לחדש דבר מעתה אלא להוראת שעה, כיצד נתקנה מצות נר חנוכה לדורות ואף לאחר החורבן | מדוע מכונה היום השמיני זאת חנוכה מחמת קריאת חנוכת המזבח ולא על שם בהעלותך העוסקת במנורה",
+          "core_yesod_he": "חוש השכל של חכם עדיף מחוש הנבואה ומגיע למדרגת שמונה שלמעלה משבעת ימי בראשית ומן השינויים, ולכן תקנו זקנים את מצות נר חנוכה כקדושה נצחית ממש כגזירות של משה.",
+          "avodah_he": "לזכור שגם גזירות חכמים ותקנותיהם אינן מנהג חולף לשעתו, אלא יסוד קודש נצחי הממשיך הארה שלמעלה מהשתנות הזמנים והטבע.",
+          "shared_anchors": [
+            {
+              "sefaria_ref": "Shemot Rabbah 2:2",
+              "display_he": "שמות רבה ב׳:ב׳"
+            },
+            {
+              "sefaria_ref": "Pesikta Rabbati 3:1",
+              "display_he": "פסיקתא רבתי ג׳:א׳"
+            },
+            {
+              "sefaria_ref": "Ramban on Exodus 20:8:1",
+              "display_he": "רמב\"ן על שמות כ׳:ח׳:א׳"
+            }
+          ],
+          "unique_anchors": [
+            {
+              "sefaria_ref": "Deuteronomy 17:11",
+              "display_he": "דברים י״ז:י״א"
+            },
+            {
+              "sefaria_ref": "Deuteronomy 4:44",
+              "display_he": "דברים ד׳:מ״ד"
+            },
+            {
+              "sefaria_ref": "Job 22:28",
+              "display_he": "איוב כ״ב:כ״ח"
+            },
+            {
+              "sefaria_ref": "Megillah 2b",
+              "display_he": "מגילה ב׳ ע״ב"
+            },
+            {
+              "sefaria_ref": "Numbers 7:54",
+              "display_he": "במדבר ז׳:נ״ד"
+            },
+            {
+              "sefaria_ref": "Rashi on Genesis 29:27:1",
+              "display_he": "רש\"י על בראשית כ״ט:כ״ז:א׳"
+            }
+          ],
+          "evolution_edges": [
+            {
+              "from_maamar_id": "chanukah-5674-09",
+              "to_maamar_id": "vayechi-5675-02",
+              "relation": "shared_anchor_revisit",
+              "provenance": "deterministic",
+              "shared_refs": [
+                "Shemot Rabbah 2:2"
+              ]
+            }
+          ]
+        },
+        {
+          "maamar_id": "vayechi-5675-02",
+          "section_id": "vayechi",
+          "section_title_he": "פרשת ויחי",
+          "header_he": "מעלת יהושע לעומת גדעון וסוד הוראת שעה בקידוש השם",
+          "year_num": 5675,
+          "year_he": "תרע\"ה",
+          "historical_era": "wwi_refugee_lodz",
+          "opening_catalyst_he": "בראשית מ״ח:י״ט: ואולם אחיו הקטן יגדל ממנו",
+          "kushya_he": "מדוע נראה ליוסף להקדים את מנשה בזכות גדעון והלא אף הוא צפה ברוח הקודש את יהושע? | כיצד עמדה לגדעון סנגוריא לומר שאף אם רשעים היו יעשה להם נס והלא היעודים תלויים בזכות וחובה?",
+          "core_yesod_he": "סדר הטבע מקביל לסדר התורה ושינוי ממנו מותר רק כהוראת שעה לשם קידוש שם שמים בפרהסיא.",
+          "avodah_he": "להכיר בעליונות ההנהגה הקבועה של תורה ומצוות על פני גילויים חולפים של שעה.",
+          "shared_anchors": [
+            {
+              "sefaria_ref": "Shemot Rabbah 2:2",
+              "display_he": "שמות רבה ב׳:ב׳"
+            },
+            {
+              "sefaria_ref": "Deuteronomy 29:23",
+              "display_he": "דברים כ״ט:כ״ג"
+            },
+            {
+              "sefaria_ref": "Genesis 45:14",
+              "display_he": "בראשית מ״ה:י״ד"
+            },
+            {
+              "sefaria_ref": "Genesis 37:7",
+              "display_he": "בראשית ל״ז:ז׳"
+            }
+          ],
+          "unique_anchors": [
+            {
+              "sefaria_ref": "Judges 6:1",
+              "display_he": "שופטים ו׳:א׳"
+            },
+            {
+              "sefaria_ref": "Judges 6:6",
+              "display_he": "שופטים ו׳:ו׳"
+            },
+            {
+              "sefaria_ref": "Rashi on Genesis 48:19:2-3",
+              "display_he": "רש\"י על בראשית מ״ח:י״ט:ב׳–ג׳"
+            },
+            {
+              "sefaria_ref": "Rosh Hashanah 25b:1",
+              "display_he": "ראש השנה כ״ה ע״ב"
+            },
+            {
+              "sefaria_ref": "Siddur Sefard, Torah Readings, Torah Reading for Shabbat Mincha & Monday, Thursday 104",
+              "display_he": "סידור ספרד ק״ד"
+            },
+            {
+              "sefaria_ref": "Genesis 35:22",
+              "display_he": "בראשית ל״ה:כ״ב"
+            }
+          ],
+          "evolution_edges": [
+            {
+              "from_maamar_id": "vayechi-5675-02",
+              "to_maamar_id": "vaeschanan-5675-01",
+              "relation": "shared_anchor_revisit",
+              "provenance": "deterministic",
+              "shared_refs": [
+                "Shemot Rabbah 2:2"
+              ]
+            }
+          ]
+        },
+        {
+          "maamar_id": "vaeschanan-5675-01",
+          "section_id": "vaeschanan",
+          "section_title_he": "פרשת ואתחנן",
+          "header_he": "תפילת המוח והלב בלחש ובקול ומעלת לשון ואתחנן",
+          "year_num": 5675,
+          "year_he": "תרע\"ה",
+          "historical_era": "wwi_refugee_lodz",
+          "opening_catalyst_he": "דברים רבה ב׳:א׳: לו להתפלל בקול גדול כך שנו חכמים וכו'",
+          "kushya_he": "כיצד לומדים מחנה להתפלל בלחש, והרי עלי שבידו שלשלת הקבלה חשבה לשיכורה מפני שהתפללה בלחש? | כיצד אומר הזוהר ששמור הוא מידת לילה וזכור מידת יום, והרי שניהם בדיבור אחד נאמרו ועיקר הקידוש הנלמד מזכור הוא בלילה?",
+          "core_yesod_he": "תפילה הנובעת ממצוקת הלב באה בהתפעלות ובקול, ואילו תפילה הנובעת מהתבוננות המוח והשכל באה בלחש ובלא תנועה.",
+          "avodah_he": "לעסוק בתפילה הסדורה מתוך התבוננות השכל בגודל חסרונו של האדם, כדי שהמוח יעורר גם את הלב ויתחברו יחד בקדושה.",
+          "shared_anchors": [
+            {
+              "sefaria_ref": "Shemot Rabbah 2:2",
+              "display_he": "שמות רבה ב׳:ב׳"
+            },
+            {
+              "sefaria_ref": "Proverbs 22:18",
+              "display_he": "משלי כ״ב:י״ח"
+            },
+            {
+              "sefaria_ref": "Ramban on Exodus 20:8:1",
+              "display_he": "רמב\"ן על שמות כ׳:ח׳:א׳"
+            },
+            {
+              "sefaria_ref": "Rosh Hashanah 27a:2",
+              "display_he": "ראש השנה כ״ז ע״א"
+            }
+          ],
+          "unique_anchors": [
+            {
+              "sefaria_ref": "Berachot 31b:23",
+              "display_he": "ברכות ל״א ע״ב"
+            },
+            {
+              "sefaria_ref": "I Samuel 1:13",
+              "display_he": "שמואל א א׳:י״ג"
+            },
+            {
+              "sefaria_ref": "I Samuel 1:15",
+              "display_he": "שמואל א א׳:ט״ו"
+            },
+            {
+              "sefaria_ref": "Otzar Midrashim, Baraita of The 32 Midot of Aggadah 1:21",
+              "display_he": "אוצר מדרשים א׳:כ״א"
+            },
+            {
+              "sefaria_ref": "Rashi on I Samuel 1:11:1",
+              "display_he": "רש\"י על שמואל א א׳:י״א:א׳"
+            },
+            {
+              "sefaria_ref": "Rashi on Sanhedrin 74b:10:1",
+              "display_he": "רש\"י על סנהדרין ע״ד ע״ב:י׳:א׳"
+            }
+          ],
+          "evolution_edges": [
+            {
+              "from_maamar_id": "vaeschanan-5675-01",
+              "to_maamar_id": "vaeschanan-5675-03",
+              "relation": "shared_anchor_revisit",
+              "provenance": "deterministic",
+              "shared_refs": [
+                "Shemot Rabbah 2:2"
+              ]
+            }
+          ]
+        },
+        {
+          "maamar_id": "vaeschanan-5675-03",
+          "section_id": "vaeschanan",
+          "section_title_he": "פרשת ואתחנן",
+          "header_he": "טעם העברה על בקשת משה ליכנס לארץ ושתי השבועות",
+          "year_num": 5675,
+          "year_he": "תרע\"ה",
+          "historical_era": "wwi_refugee_lodz",
+          "opening_catalyst_he": "מדרש תנחומא, ואתחנן ו׳:א׳: מתקבלת הניח משה ידיו על ראשו והי' צועק ובוכה ואומר אצל מי אלך לבקש עלי רחמים אמ\"ר שמלאי",
+          "kushya_he": "מדוע נתמלא הקדוש ברוך הוא עברה על משה שצעק ובכה ליכנס לארץ לקיים מצוותיה, והלא בזוהר משבחים את המתאווה להשיג אף כשלא ניתן לו רשות? | מהו הקשר הפנימי בין שתי השבועות שנשבע הקדוש ברוך הוא על מיתת משה ועל קיום ישראל שלא",
+          "core_yesod_he": "קיום נצחי בא רק מכח מעשיהם וזיכוכם של ישראל בעצמם ולא כמתנה מגבוה, ומשה רבינו ממשיך לשמש במרום ולהזכיר שלוש עשרה מדות של רחמים כדי שיוכלו לזכות בכח מעשיהם.",
+          "avodah_he": "להתגבר על יצר הרע בעבודה עצמית ומתמדת כדי שההתעלות הרוחנית תהיה קניין נצחי ושייך לאדם בעצמו.",
+          "shared_anchors": [
+            {
+              "sefaria_ref": "Shemot Rabbah 2:2",
+              "display_he": "שמות רבה ב׳:ב׳"
+            },
+            {
+              "sefaria_ref": "Deuteronomy 29:23",
+              "display_he": "דברים כ״ט:כ״ג"
+            },
+            {
+              "sefaria_ref": "Kiddushin 40a:12",
+              "display_he": "קידושין מ׳ ע״א"
+            },
+            {
+              "sefaria_ref": "Devarim Rabbah 2:26",
+              "display_he": "דברים רבה ב׳:כ״ו"
+            },
+            {
+              "sefaria_ref": "Zechariah 13:2",
+              "display_he": "זכריה י״ג:ב׳"
+            }
+          ],
+          "unique_anchors": [
+            {
+              "sefaria_ref": "Bamidbar Rabbah 7:1",
+              "display_he": "במדבר רבה ז׳:א׳"
+            },
+            {
+              "sefaria_ref": "Deuteronomy 3:26",
+              "display_he": "דברים ג׳:כ״ו"
+            },
+            {
+              "sefaria_ref": "Ecclesiastes 12:1",
+              "display_he": "קהלת י״ב:א׳"
+            },
+            {
+              "sefaria_ref": "Exodus 19:14",
+              "display_he": "שמות י״ט:י״ד"
+            },
+            {
+              "sefaria_ref": "Genesis 3:21",
+              "display_he": "בראשית ג׳:כ״א"
+            },
+            {
+              "sefaria_ref": "Jeremiah 2:37",
+              "display_he": "ירמיהו ב׳:ל״ז"
+            }
+          ],
+          "evolution_edges": [
+            {
+              "from_maamar_id": "vaeschanan-5675-03",
+              "to_maamar_id": "vaeschanan-5676-01",
+              "relation": "shared_anchor_revisit",
+              "provenance": "deterministic",
+              "shared_refs": [
+                "Shemot Rabbah 2:2",
+                "Zechariah 13:2"
+              ]
+            }
+          ]
+        },
+        {
+          "maamar_id": "vaeschanan-5676-01",
+          "section_id": "vaeschanan",
+          "section_title_he": "פרשת ואתחנן",
+          "header_he": "בניין התפעל בואתחנן ותפילה למעלה מן הטעם בשבת",
+          "year_num": 5676,
+          "year_he": "תרע\"ו",
+          "historical_era": "wwi_refugee_lodz",
+          "opening_catalyst_he": "איוב י״ט:י״ז: וחנותי לבני בטני",
+          "kushya_he": "מדוע באה תפילת משה בבניין התפעל ואתחנן ולא בבניין קל וחננתי או וחנותי?",
+          "core_yesod_he": "תפילה המכוונת לצורך גבוה ולהפקת רצון ה׳ למעלה מן הטעם והשכל משתיקה את המקטרגים ומעוררת השפעה עליונה בלא גבול.",
+          "avodah_he": "לנצל את התעוררות הרצון העליון בשבת כדי לקבוע בנפש עבודה והתרפקות שלמעלה מן הטעם גם לימי החול.",
+          "shared_anchors": [
+            {
+              "sefaria_ref": "Shemot Rabbah 2:2",
+              "display_he": "שמות רבה ב׳:ב׳"
+            },
+            {
+              "sefaria_ref": "Netzach Yisrael 11:15",
+              "display_he": "נצח ישראל י״א:ט״ו"
+            },
+            {
+              "sefaria_ref": "Zechariah 13:2",
+              "display_he": "זכריה י״ג:ב׳"
+            }
+          ],
+          "unique_anchors": [
+            {
+              "sefaria_ref": "Bamidbar Rabbah 6:11",
+              "display_he": "במדבר רבה ו׳:י״א"
+            },
+            {
+              "sefaria_ref": "Job 19:17",
+              "display_he": "איוב י״ט:י״ז"
+            },
+            {
+              "sefaria_ref": "Machzor Rosh Hashanah Ashkenaz, Maariv, Magein Avos 1",
+              "display_he": "מחזור אשכנז לראש השנה, תפילת ערבית, מגן אבות א׳"
+            },
+            {
+              "sefaria_ref": "Rashi on Deuteronomy 3:23:1",
+              "display_he": "רש\"י על דברים ג׳:כ״ג:א׳"
+            },
+            {
+              "sefaria_ref": "Psalms 104:31",
+              "display_he": "תהלים ק״ד:ל״א"
+            },
+            {
+              "sefaria_ref": "Psalms 40:9",
+              "display_he": "תהלים מ׳:ט׳"
+            }
+          ],
+          "evolution_edges": [
+            {
+              "from_maamar_id": "vaeschanan-5676-01",
+              "to_maamar_id": "miketz-5677-01",
+              "relation": "shared_anchor_revisit",
+              "provenance": "deterministic",
+              "shared_refs": [
+                "Shemot Rabbah 2:2"
+              ]
+            }
+          ]
+        },
+        {
+          "maamar_id": "miketz-5677-01",
+          "section_id": "miketz",
+          "section_title_he": "פרשת מקץ",
+          "header_he": "בחינת שבת ביוסף הצדיק ואיחודו עם אחיו בשעת הסעודה ובחנוכה",
+          "year_num": 5677,
+          "year_he": "תרע\"ז",
+          "historical_era": "wwi_refugee_lodz",
+          "opening_catalyst_he": "בראשית רבה פ״ט:ג׳: אשרי הגבר אשר שם ה' מבטחו",
+          "kushya_he": "מדוע נחשבה השתדלותו של יוסף אצל שר המשקים לחטא שנוסף עליו עונש שתי שנים בלשון כפול ומה היה שיקול דעתו של יוסף עצמו? | מדוע סיבב יוסף תחבולות להביא את בנימין וציער את יעקב אביו במקום לבטוח בהשם?",
+          "core_yesod_he": "יוסף הוא בחינת שבת הכוללת זכור ושמור שהם מוח ולב אך בעולם המעשה אין לשבת מציאות שלמה בלא איחוד הראש עם הגוף שהם השבטים.",
+          "avodah_he": "להשתדל בעבודה ובהנהגת העולם מתוך תודעה שהאחדות עם כלל ישראל והתענוג בקדושת השבת הם המכינים את הכלי להשראת הברכה.",
+          "shared_anchors": [
+            {
+              "sefaria_ref": "Shemot Rabbah 2:2",
+              "display_he": "שמות רבה ב׳:ב׳"
+            },
+            {
+              "sefaria_ref": "Kiddushin 40a:12",
+              "display_he": "קידושין מ׳ ע״א"
+            },
+            {
+              "sefaria_ref": "Shabbat 118b:4",
+              "display_he": "שבת קי״ח ע״ב"
+            },
+            {
+              "sefaria_ref": "Proverbs 22:18",
+              "display_he": "משלי כ״ב:י״ח"
+            },
+            {
+              "sefaria_ref": "Bereishit Rabbah 100:9",
+              "display_he": "בראשית רבה ק׳:ט׳"
+            },
+            {
+              "sefaria_ref": "Numbers 32:22",
+              "display_he": "במדבר ל״ב:כ״ב"
+            },
+            {
+              "sefaria_ref": "Rashi on Exodus 6:16:1",
+              "display_he": "רש\"י על שמות ו׳:ט״ז:א׳"
+            },
+            {
+              "sefaria_ref": "Bereishit Rabbah 100",
+              "display_he": "בראשית רבה ק׳"
+            }
+          ],
+          "unique_anchors": [
+            {
+              "sefaria_ref": "Bereishit Rabbah 65:19",
+              "display_he": "בראשית רבה ס״ה:י״ט"
+            },
+            {
+              "sefaria_ref": "Genesis 22:13",
+              "display_he": "בראשית כ״ב:י״ג"
+            },
+            {
+              "sefaria_ref": "Genesis 27:20",
+              "display_he": "בראשית כ״ז:כ׳"
+            },
+            {
+              "sefaria_ref": "Midrash Tanchuma, Miketz 7:1",
+              "display_he": "מדרש תנחומא, מקץ ז׳:א׳"
+            },
+            {
+              "sefaria_ref": "Midrash Tehillim 92:4",
+              "display_he": "מדרש תהלים צ״ב:ד׳"
+            },
+            {
+              "sefaria_ref": "Pesikta DeRav Kahana 5:2",
+              "display_he": "פסיקתא דרב כהנא ה׳:ב׳"
+            }
+          ],
+          "evolution_edges": [
+            {
+              "from_maamar_id": "miketz-5677-01",
+              "to_maamar_id": "vayeshev-5681-01",
+              "relation": "deepens_mechanism",
+              "provenance": "blind_verified",
+              "shared_refs": [
+                "Genesis 37:2",
+                "Numbers 32:22",
+                "Proverbs 10:25",
+                "Shabbat 118b:4",
+                "Yoma 18a:12"
+              ],
+              "note_he": "המאמר המאוחר מעמיק בשורש שגגת יוסף והשבטים וקושר אותה לכוח הדיבור ולתיקון השבת",
+              "confidence": 0.78
+            },
+            {
+              "from_maamar_id": "miketz-5677-01",
+              "to_maamar_id": "vayigash-5677-01",
+              "relation": "calendar_bridge",
+              "provenance": "deterministic",
+              "shared_refs": [
+                "Bereishit Rabbah 100:9",
+                "Genesis 37:7",
+                "Shemot Rabbah 2:2"
+              ]
+            }
+          ]
+        },
+        {
+          "maamar_id": "vayigash-5677-01",
+          "section_id": "vayigash",
+          "section_title_he": "פרשת ויגש",
+          "header_he": "הנהגת המוח והלב בהתגלות יוסף ואחדות השבטים",
+          "year_num": 5677,
+          "year_he": "תרע\"ז",
+          "historical_era": "wwi_refugee_lodz",
+          "opening_catalyst_he": "בראשית מ״ד:י״ח: ויגש אליו יהודה",
+          "kushya_he": "מדוע המשיל המדרש את עמידת יהודה לפני יוסף לבאר עמוקה ומלאה מים צוננים? | מדוע לא התלבש משה רבינו בלבוש חיצוני של התפעלות כפי שחשבו נדב ואביהוא?",
+          "core_yesod_he": "הנהגת המוח שבבתי גואי פועלת במתינות ובנסתר בעוד הלב שבבתי בראי מאיר בהתלהבות ומתאחדים בהתכללות השבטים.",
+          "avodah_he": "להבחין במעלות שתי הדרכים שבעבודת השם ולאחד בשבת קודש את כל כוחות הנפש.",
+          "shared_anchors": [
+            {
+              "sefaria_ref": "Shemot Rabbah 2:2",
+              "display_he": "שמות רבה ב׳:ב׳"
+            },
+            {
+              "sefaria_ref": "Genesis 45:14",
+              "display_he": "בראשית מ״ה:י״ד"
+            },
+            {
+              "sefaria_ref": "Bereishit Rabbah 100:9",
+              "display_he": "בראשית רבה ק׳:ט׳"
+            },
+            {
+              "sefaria_ref": "Bereishit Rabbah 84:5",
+              "display_he": "בראשית רבה פ״ד:ה׳"
+            },
+            {
+              "sefaria_ref": "Genesis 45:1",
+              "display_he": "בראשית מ״ה:א׳"
+            },
+            {
+              "sefaria_ref": "Genesis 37:7",
+              "display_he": "בראשית ל״ז:ז׳"
+            }
+          ],
+          "unique_anchors": [
+            {
+              "sefaria_ref": "Midrash Aggadah, Leviticus 10:1:9",
+              "display_he": "מדרש אגדה, ויקרא י׳:א׳:ט׳"
+            },
+            {
+              "sefaria_ref": "Midrash Tanchuma Buber, Chukat 13:1",
+              "display_he": "מדרש תנחומא (בובר), חוקת י״ג:א׳"
+            },
+            {
+              "sefaria_ref": "Numbers 3:4",
+              "display_he": "במדבר ג׳:ד׳"
+            },
+            {
+              "sefaria_ref": "Rashi on Leviticus 10:3:1",
+              "display_he": "רש\"י על ויקרא י׳:ג׳:א׳"
+            },
+            {
+              "sefaria_ref": "Rashi on Leviticus 1:1:3",
+              "display_he": "רש\"י על ויקרא א׳:א׳:ג׳"
+            },
+            {
+              "sefaria_ref": "Rosh Hashanah 9b:2",
+              "display_he": "ראש השנה ט׳ ע״ב"
+            }
+          ],
+          "evolution_edges": [
+            {
+              "from_maamar_id": "vayigash-5677-01",
+              "to_maamar_id": "miketz-5678-03",
+              "relation": "calendar_bridge",
+              "provenance": "deterministic",
+              "shared_refs": [
+                "Shemot Rabbah 2:2"
+              ]
+            }
+          ]
+        },
+        {
+          "maamar_id": "miketz-5678-03",
+          "section_id": "miketz",
+          "section_title_he": "פרשת מקץ",
+          "header_he": "שורש גזירות יון ושלוש מצוות חנוכה כנגדן",
+          "year_num": 5678,
+          "year_he": "תרע\"ח",
+          "historical_era": "wwi_refugee_lodz",
+          "opening_catalyst_he": "ראש השנה כ״ה ע״א: ובילקוט שלח אורך",
+          "kushya_he": "מניין היה למלכות יון כוח כה גדול לגזור על חודש מילה ושבת, וכיצד הוקבלו שלוש מצוות חנוכה לגזירות אלו?",
+          "core_yesod_he": "כוח יון נובע מסילוק החיבור וביטול אות האל״ף, ואילו בריחת ישראל מחכמה חיצונית מעלה אותם אל החכמה האלוקית המאחדת ומכריעה את הטומאה.",
+          "avodah_he": "למסור את הנפש בהתרחקות מחכמות ומהנאות זרות, ובכך לזכות לחכמה אלוקית, לשמחת קודש של כל האיברים ולהארת השכל.",
+          "shared_anchors": [
+            {
+              "sefaria_ref": "Shemot Rabbah 2:2",
+              "display_he": "שמות רבה ב׳:ב׳"
+            },
+            {
+              "sefaria_ref": "Bereishit Rabbah 2:4",
+              "display_he": "בראשית רבה ב׳:ד׳"
+            },
+            {
+              "sefaria_ref": "Proverbs 10:25",
+              "display_he": "משלי י׳:כ״ה"
+            }
+          ],
+          "unique_anchors": [
+            {
+              "sefaria_ref": "Psalms 105:26",
+              "display_he": "תהלים ק״ה:כ״ו"
+            },
+            {
+              "sefaria_ref": "Ramban on Deuteronomy 34:12:4",
+              "display_he": "רמב\"ן על דברים ל״ד:י״ב:ד׳"
+            },
+            {
+              "sefaria_ref": "Yalkut Shimoni on Nach 745:4",
+              "display_he": "ילקוט שמעוני על נ\"ך תשמ״ה:ד׳"
+            },
+            {
+              "sefaria_ref": "Psalms 104:24",
+              "display_he": "תהלים ק״ד:כ״ד"
+            },
+            {
+              "sefaria_ref": "Exodus 2:2",
+              "display_he": "שמות ב׳:ב׳"
+            },
+            {
+              "sefaria_ref": "Rosh Hashanah 25a:9",
+              "display_he": "ראש השנה כ״ה ע״א"
+            }
+          ],
+          "evolution_edges": [
+            {
+              "from_maamar_id": "miketz-5678-03",
+              "to_maamar_id": "vaeschanan-5680-01",
+              "relation": "shared_anchor_revisit",
+              "provenance": "deterministic",
+              "shared_refs": [
+                "Shemot Rabbah 2:2"
+              ]
+            }
+          ]
+        },
+        {
+          "maamar_id": "vaeschanan-5680-01",
+          "section_id": "vaeschanan",
+          "section_title_he": "פרשת ואתחנן",
+          "header_he": "סוד ערי המקלט ומידת הביטול מכוח משה רבנו",
+          "year_num": 5680,
+          "year_he": "תר\"פ",
+          "historical_era": "post_wwi_poland_otwock",
+          "opening_catalyst_he": "דברים ד׳:מ״א: אז יבדיל משה שלש ערים בעבר הירדן מזרחה שמש",
+          "kushya_he": "מה מצווה יש בהפרשת ערי מקלט בעבר הירדן בעוד שאינן קולטות כלל עד שיופרשו הערים שבארץ כנען? | כיצד כתב האריז״ל שמשה חטא בהריגת המצרי ונתחייב גלות והרי כדין הרגו וקיים בכך מצוות דינים?",
+          "core_yesod_he": "תקנת הרוצח הגולה ומהות התשובה העליונה הן ביטול הישות העצמית לשאיבת חיים חדשים, וכוחו של משה רבנו כנשמה בישראל הוא המסייע לכל יחיד להגיע לביטול זה.",
+          "avodah_he": "לעבוד על ביטול הישות והענווה מתוך התקשרות לכוח הצדיקים כדי לשאוב חיות חדשה ולהפוך ירידות לעלייה.",
+          "shared_anchors": [
+            {
+              "sefaria_ref": "Shemot Rabbah 2:2",
+              "display_he": "שמות רבה ב׳:ב׳"
+            },
+            {
+              "sefaria_ref": "Deuteronomy 29:23",
+              "display_he": "דברים כ״ט:כ״ג"
+            },
+            {
+              "sefaria_ref": "Numbers 12:3",
+              "display_he": "במדבר י״ב:ג׳"
+            },
+            {
+              "sefaria_ref": "Devarim Rabbah 2:26",
+              "display_he": "דברים רבה ב׳:כ״ו"
+            },
+            {
+              "sefaria_ref": "Exodus 21:13",
+              "display_he": "שמות כ״א:י״ג"
+            }
+          ],
+          "unique_anchors": [
+            {
+              "sefaria_ref": "Bava Batra 15b:4",
+              "display_he": "בבא בתרא ט״ו ע״ב"
+            },
+            {
+              "sefaria_ref": "Bereishit Rabbah 21",
+              "display_he": "בראשית רבה כ״א"
+            },
+            {
+              "sefaria_ref": "Bereishit Rabbah 32:1",
+              "display_he": "בראשית רבה ל״ב:א׳"
+            },
+            {
+              "sefaria_ref": "Chidushei HaRadal on Bereshit Rabbah 20:5:3",
+              "display_he": "חידושי הרד״ל על בראשית רבה כ׳:ה׳:ג׳"
+            },
+            {
+              "sefaria_ref": "Chidushei HaRadal on Bereshit Rabbah 6:9:4",
+              "display_he": "חידושי הרד״ל על בראשית רבה ו׳:ט׳:ד׳"
+            },
+            {
+              "sefaria_ref": "II Chronicles 6:9",
+              "display_he": "דברי הימים ב ו׳:ט׳"
+            }
+          ],
+          "evolution_edges": [
+            {
+              "from_maamar_id": "vaeschanan-5680-01",
+              "to_maamar_id": "vayeshev-5681-01",
+              "relation": "shared_anchor_revisit",
+              "provenance": "deterministic",
+              "shared_refs": [
+                "Exodus 21:13",
+                "Shemot Rabbah 2:2"
+              ]
+            }
+          ]
+        },
+        {
+          "maamar_id": "vayeshev-5681-01",
+          "section_id": "vayeshev",
+          "section_title_he": "פרשת וישב",
+          "header_he": "פגם הדיבור כשורש השעבוד והכנת בית יעקב לגלות מצרים",
+          "year_num": 5681,
+          "year_he": "תרפ\"א",
+          "historical_era": "post_wwi_poland_otwock",
+          "opening_catalyst_he": "בראשית ל״ז:א׳: וישב יעקב בארץ מגורי אביו בארץ כנען",
+          "kushya_he": "מאחר שכל עניין מכירת יוסף היה גזירה ותחבולה מאת ה' יתברך כדי לגלגל את גלות מצרים ('כשרצית נתת בלבם לשנוא'), מדוע סיבב ה' שהדבר ייעשה על ידי השבטים עצמם באופן שיישאר בהם חטא לדורות עד עשרה הרוגי מלכות, ולא על ידי שודדים",
+          "core_yesod_he": "כוח הדיבור הוא חותם חיבור הנשמה העליונה בגוף המעניק לאדם ממשלה על הנבראים, וכאשר נפגם הדיבור מסתלקת מעלת החיבור ושורה במקומה כוח לעומתו המשעבד את האדם – וככל שקדושת הצדיק רמה יותר, אף שגגה דקה מן הדקה בדיבור או בגילוי",
+          "avodah_he": "לשמור מכל משמר על קדושת הדיבור, ובפרט ביום השבת ('שלא יהא דיבורך של שבת כדיבורך של חול'), שכן שמירת הדיבור בשבת מתקנת את שורש השעבוד ומקרבת את הגאולה.",
+          "shared_anchors": [
+            {
+              "sefaria_ref": "Shemot Rabbah 2:2",
+              "display_he": "שמות רבה ב׳:ב׳"
+            },
+            {
+              "sefaria_ref": "Bava Metzia 58b:12",
+              "display_he": "בבא מציעא נ״ח ע״ב"
+            },
+            {
+              "sefaria_ref": "Exodus 2:14",
+              "display_he": "שמות ב׳:י״ד"
+            },
+            {
+              "sefaria_ref": "Midrash Tanchuma, Vayeshev 4:4",
+              "display_he": "מדרש תנחומא, וישב ד׳:ד׳"
+            },
+            {
+              "sefaria_ref": "Shabbat 118b:4",
+              "display_he": "שבת קי״ח ע״ב"
+            },
+            {
+              "sefaria_ref": "Commentary of Ritva on Pesach Haggadah, Magid, First Fruits Declaration 3:2",
+              "display_he": "ביאור הריטב\"א על הגדה של פסח, מגיד, ארמי אבד אבי ג׳:ב׳"
+            },
+            {
+              "sefaria_ref": "Pesach Haggadah, Maggid, First Fruits Declaration 3",
+              "display_he": "הגדה של פסח, מגיד, ארמי אבד אבי ג׳"
+            },
+            {
+              "sefaria_ref": "Bereishit Rabbah 84:7",
+              "display_he": "בראשית רבה פ״ד:ז׳"
+            }
+          ],
+          "unique_anchors": [
+            {
+              "sefaria_ref": "Be'er Mayim Chaim, Genesis 45:3:1",
+              "display_he": "באר מים חיים, בראשית מ״ה:ג׳:א׳"
+            },
+            {
+              "sefaria_ref": "Genesis 1:28",
+              "display_he": "בראשית א׳:כ״ח"
+            },
+            {
+              "sefaria_ref": "Genesis 37:27",
+              "display_he": "בראשית ל״ז:כ״ז"
+            },
+            {
+              "sefaria_ref": "Genesis 41:46",
+              "display_he": "בראשית מ״א:מ״ו"
+            },
+            {
+              "sefaria_ref": "Niddah 30b",
+              "display_he": "נדה ל׳ ע״ב"
+            },
+            {
+              "sefaria_ref": "Rashi on Bereshit Rabbah 84:17:6",
+              "display_he": "רש\"י על בראשית רבה פ״ד:י״ז:ו׳"
+            }
+          ],
+          "evolution_edges": [
+            {
+              "from_maamar_id": "vayeshev-5681-01",
+              "to_maamar_id": "vayeshev-5673-01",
+              "relation": "self_ref",
+              "provenance": "explicit_self_ref",
+              "shared_refs": [
+                "Bava Metzia 58b:12",
+                "Bereishit Rabbah 79:1",
+                "Bereishit Rabbah 84:18",
+                "Bereishit Rabbah 84:5",
+                "Bereishit Rabbah 84:7"
+              ],
+              "note_he": "הפניה מפורשת של בעל השם משמואל",
+              "confidence": 1.0
+            },
+            {
+              "from_maamar_id": "vayeshev-5681-01",
+              "to_maamar_id": "chanukah-5681-03",
+              "relation": "calendar_bridge",
+              "provenance": "deterministic",
+              "shared_refs": [
+                "Bereishit Rabbah 79:1",
+                "Shemot Rabbah 2:2"
+              ]
+            }
+          ]
+        },
+        {
+          "maamar_id": "chanukah-5681-03",
+          "section_id": "chanukah",
+          "section_title_he": "חנוכה",
+          "header_he": "גזירת הפירוד של יוון וטעם היתר המלאכה בימי החנוכה",
+          "year_num": 5681,
+          "year_he": "תרפ\"א",
+          "historical_era": "post_wwi_poland_otwock",
+          "opening_catalyst_he": "רמב\"ן על ויקרא ט״ז:ח׳:א׳: שעמדה עליהם מלכות יון הרשעה להשכיחם תורתך ולהעבירם מחקי רצונך",
+          "kushya_he": "מהו ההבדל העצמי בין שתי הגזירות 'להשכיחם תורתך' ו'להעבירם מחוקי רצונך', והרי לכאורה ב'להשכיחם תורתך' כבר הכל בכלל? | מדוע לא תיקנו חכמים שיהיו ימי החנוכה יום טוב האסור בעשיית מלאכה?",
+          "core_yesod_he": "מהות מלכות יוון היא הטלת 'פירוד' בין ישראל לאביהם שבשמים (הן בדבקות האדם בתורה ממטה למעלה והן בהמשכת רצון ה' העל-שכלי ממעלה למטה), ותיקון חנוכה הוא דבקות תמידית שאינה נפסקת אפילו בתוך עסקי המלאכה הגשמית.",
+          "avodah_he": "תעודת האדם בימי חנוכה היא לחזק את קשר הדבקות בה' הן בקיום חוקי רצונו בתמימות שמעל השכל והן בכך שטרדת הפרנסה והמלאכה לא תעצור ולא תפריד את מחשבתו ולבו מדבקותו יתברך.",
+          "shared_anchors": [
+            {
+              "sefaria_ref": "Shemot Rabbah 2:2",
+              "display_he": "שמות רבה ב׳:ב׳"
+            },
+            {
+              "sefaria_ref": "Netzach Yisrael 11:15",
+              "display_he": "נצח ישראל י״א:ט״ו"
+            },
+            {
+              "sefaria_ref": "Bereishit Rabbah 79:1",
+              "display_he": "בראשית רבה ע״ט:א׳"
+            },
+            {
+              "sefaria_ref": "Bereishit Rabbah 2:4",
+              "display_he": "בראשית רבה ב׳:ד׳"
+            },
+            {
+              "sefaria_ref": "Shabbat 21b:10",
+              "display_he": "שבת כ״א ע״ב"
+            }
+          ],
+          "unique_anchors": [
+            {
+              "sefaria_ref": "Deuteronomy 6:6-7",
+              "display_he": "דברים ו׳:ו׳–ז׳"
+            },
+            {
+              "sefaria_ref": "Bereishit Rabbah 1:4",
+              "display_he": "בראשית רבה א׳:ד׳"
+            },
+            {
+              "sefaria_ref": "Deuteronomy 11:14",
+              "display_he": "דברים י״א:י״ד"
+            },
+            {
+              "sefaria_ref": "II Kings 23:25",
+              "display_he": "מלכים ב כ״ג:כ״ה"
+            },
+            {
+              "sefaria_ref": "Menachot 29b:5",
+              "display_he": "מנחות כ״ט ע״ב"
+            },
+            {
+              "sefaria_ref": "Genesis 48:16",
+              "display_he": "בראשית מ״ח:ט״ז"
+            }
+          ],
+          "evolution_edges": []
         }
       ]
     },
@@ -33305,1525 +34398,6 @@
             {
               "sefaria_ref": "Exodus 1:1",
               "display_he": "שמות א׳:א׳"
-            }
-          ],
-          "evolution_edges": []
-        }
-      ]
-    },
-    {
-      "group_id": "cy-calendar-bridge-hasagot--cfd865049b",
-      "title_he": "גשר מועד ופרשה: השגות הרמב\"ן על ספר המצוות ג׳:ג׳",
-      "basis": "calendar_bridge",
-      "anchor_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
-      "anchor_display_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳",
-      "section_ids": [
-        "chanukah",
-        "vayeshev",
-        "vaeschanan",
-        "vayigash",
-        "miketz",
-        "shemos"
-      ],
-      "year_span": [
-        5672,
-        5681
-      ],
-      "distinct_year_count": 9,
-      "is_calendar_bridge": true,
-      "rows": [
-        {
-          "maamar_id": "chanukah-5672-03",
-          "section_id": "chanukah",
-          "section_title_he": "חנוכה",
-          "header_he": "התעלות השמן והחשמונאים מעל גבולי הגשם ויישוב מלכותם בישראל",
-          "year_num": 5672,
-          "year_he": "תרע\"ב",
-          "historical_era": "pre_wwi_sochatchov",
-          "opening_catalyst_he": "שבת כ״א ע״ב: ולא היה בו אלא להדליק יום אחד ונעשה בו נס והדליקו ממנו שמונה ימים",
-          "kushya_he": "מאחר שבפך השמן היה שיעור המספיק להדליק לילה אחד בדרך הטבע, נמצא שהנס לא היה אלא בשבעה ימים בלבד – ומדוע קבעו שמונה ימי חנוכה? | כיצד ייתכן שהחשמונאים קדושי העליון שמסרו נפשם על התורה (והגמרא עצמה קוראת לאותם מנצחים",
-          "core_yesod_he": "חלות הנס ('נס' מלשון הגבהה) מגביהה את הנברא מעל גבולי הגשם והטבע אל שורש החכמה העליונה שלמעלה מכל ההפכים – הן בשמן המנורה שפשט את צורתו הטבעית והן בצדיקי החשמונאים שהתעלו במסירות נפשם מעל גבולי ההתחלקות השבטית.",
-          "avodah_he": "להתבונן בכוחה של מסירות נפש אמיתית על קדושת ה' ותורתו, המגביהה אף את גופו של האדם מעל מגבלות החומר והטבע.",
-          "shared_anchors": [
-            {
-              "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
-              "display_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳"
-            },
-            {
-              "sefaria_ref": "Psalms 104:24",
-              "display_he": "תהלים ק״ד:כ״ד"
-            }
-          ],
-          "unique_anchors": [
-            {
-              "sefaria_ref": "Isaiah 13:2",
-              "display_he": "ישעיהו י״ג:ב׳"
-            },
-            {
-              "sefaria_ref": "Isaiah 49:22",
-              "display_he": "ישעיהו מ״ט:כ״ב"
-            },
-            {
-              "sefaria_ref": "Megillah 6a:12",
-              "display_he": "מגילה ו׳ ע״א"
-            },
-            {
-              "sefaria_ref": "Midrash Tanchuma, Tazria 8:1",
-              "display_he": "מדרש תנחומא, תזריע ח׳:א׳"
-            },
-            {
-              "sefaria_ref": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Kingdom of David",
-              "display_he": "סידור אשכנז, שמונה עשרה (את צמח דוד)"
-            },
-            {
-              "sefaria_ref": "Zevachim 102a",
-              "display_he": "זבחים ק״ב ע״א"
-            }
-          ],
-          "evolution_edges": [
-            {
-              "from_maamar_id": "chanukah-5672-03",
-              "to_maamar_id": "vayeshev-5673-01",
-              "relation": "calendar_bridge",
-              "provenance": "deterministic",
-              "shared_refs": [
-                "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3"
-              ]
-            }
-          ]
-        },
-        {
-          "maamar_id": "vayeshev-5673-01",
-          "section_id": "vayeshev",
-          "section_title_he": "פרשת וישב",
-          "header_he": "שמץ החטאים בסיבת גלות מצרים ותיקונם",
-          "year_num": 5673,
-          "year_he": "תרע\"ג",
-          "historical_era": "pre_wwi_sochatchov",
-          "opening_catalyst_he": "בראשית רבה פ״ד:ז׳: יוסף בן שבע עשרה שנה וגו' ואת אמר והוא נער אלא שהי' עושה מעשה נערות ממשמש בעיניו מתלה בעקי",
-          "kushya_he": "כיצד ייתכן שבשבטים קדושי עליון וביוסף הצדיק יהיה שמץ פגם או חשש חילול השם ומעשה נערות? | מדוע אירעו דווקא שלושת החטאים האלו של האחים ושלושת מעשי הנערות והדיבה של יוסף כסיבה לגלות מצרים?",
-          "core_yesod_he": "שעבוד גלות מצרים כלל את ארבע המלכויות ואת ארבעת הכוחות הרעים, ולא יכול היה לשלוט בישראל אלמלא זימן הקב״ה בהשגחה שמץ דק מאותם פגמים בשבטים וביוסף כדי לצרפם. יוסף תיקן במצרים את כל ארבע הבחינות והנחיל כוח עמידה זה לכל",
-          "avodah_he": "על האדם לעמוד באומץ קדושה ולהוכיח במקום שיש חילול השם ולא לשתוק מענווה פסולה, ולהיזהר מביזוי הזולת ומפגם העיניים והדיבור. את כוח העמידה כנגד ארבעת הכוחות החיצוניים שואב האדם מקדושת",
-          "shared_anchors": [
-            {
-              "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
-              "display_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳"
-            },
-            {
-              "sefaria_ref": "Bava Metzia 58b:12",
-              "display_he": "בבא מציעא נ״ח ע״ב"
-            },
-            {
-              "sefaria_ref": "Exodus 2:14",
-              "display_he": "שמות ב׳:י״ד"
-            },
-            {
-              "sefaria_ref": "Midrash Tanchuma, Vayeshev 4:4",
-              "display_he": "מדרש תנחומא, וישב ד׳:ד׳"
-            },
-            {
-              "sefaria_ref": "Pesikta Rabbati 3:1",
-              "display_he": "פסיקתא רבתי ג׳:א׳"
-            },
-            {
-              "sefaria_ref": "Commentary of Ritva on Pesach Haggadah, Magid, First Fruits Declaration 3:2",
-              "display_he": "ביאור הריטב\"א על הגדה של פסח, מגיד, ארמי אבד אבי ג׳:ב׳"
-            },
-            {
-              "sefaria_ref": "Pesach Haggadah, Maggid, First Fruits Declaration 3",
-              "display_he": "הגדה של פסח, מגיד, ארמי אבד אבי ג׳"
-            },
-            {
-              "sefaria_ref": "Bereishit Rabbah 84:7",
-              "display_he": "בראשית רבה פ״ד:ז׳"
-            }
-          ],
-          "unique_anchors": [
-            {
-              "sefaria_ref": "Abarbanel on Torah, Genesis 33:18:17",
-              "display_he": "אברבנאל על התורה, בראשית ל״ג:י״ח:י״ז"
-            },
-            {
-              "sefaria_ref": "Berachot 12b:22",
-              "display_he": "ברכות י״ב ע״ב"
-            },
-            {
-              "sefaria_ref": "Berachot 19b:2",
-              "display_he": "ברכות י״ט ע״ב"
-            },
-            {
-              "sefaria_ref": "Berachot 26b",
-              "display_he": "ברכות כ״ו ע״ב"
-            },
-            {
-              "sefaria_ref": "Bereishit Rabbah 71",
-              "display_he": "בראשית רבה ע״א"
-            },
-            {
-              "sefaria_ref": "Bereishit Rabbah 8:5",
-              "display_he": "בראשית רבה ח׳:ה׳"
-            }
-          ],
-          "evolution_edges": [
-            {
-              "from_maamar_id": "vayeshev-5673-01",
-              "to_maamar_id": "chanukah-5674-09",
-              "relation": "calendar_bridge",
-              "provenance": "deterministic",
-              "shared_refs": [
-                "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
-                "Pesikta Rabbati 3:1"
-              ]
-            }
-          ]
-        },
-        {
-          "maamar_id": "chanukah-5674-09",
-          "section_id": "chanukah",
-          "section_title_he": "חנוכה",
-          "header_he": "זאת חנוכה ומצות זקנים: נצחיות נרות חנוכה למעלה מכל שינוי",
-          "year_num": 5674,
-          "year_he": "תרע\"ד",
-          "historical_era": "pre_wwi_sochatchov",
-          "opening_catalyst_he": "פסיקתא רבתי ג׳:א׳: בפסיקתא פרשה ג' ביום השמיני נשיא לבני מנשה ילמדנו רבנו נר של חנוכה שהותר שמן מהו צריך לעשו",
-          "kushya_he": "מאחר שאין נביא רשאי לחדש דבר מעתה אלא להוראת שעה, כיצד נתקנה מצות נר חנוכה לדורות ואף לאחר החורבן | מדוע מכונה היום השמיני זאת חנוכה מחמת קריאת חנוכת המזבח ולא על שם בהעלותך העוסקת במנורה",
-          "core_yesod_he": "חוש השכל של חכם עדיף מחוש הנבואה ומגיע למדרגת שמונה שלמעלה משבעת ימי בראשית ומן השינויים, ולכן תקנו זקנים את מצות נר חנוכה כקדושה נצחית ממש כגזירות של משה.",
-          "avodah_he": "לזכור שגם גזירות חכמים ותקנותיהם אינן מנהג חולף לשעתו, אלא יסוד קודש נצחי הממשיך הארה שלמעלה מהשתנות הזמנים והטבע.",
-          "shared_anchors": [
-            {
-              "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
-              "display_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳"
-            },
-            {
-              "sefaria_ref": "Pesikta Rabbati 3:1",
-              "display_he": "פסיקתא רבתי ג׳:א׳"
-            },
-            {
-              "sefaria_ref": "Ramban on Exodus 20:8:1",
-              "display_he": "רמב\"ן על שמות כ׳:ח׳:א׳"
-            }
-          ],
-          "unique_anchors": [
-            {
-              "sefaria_ref": "Deuteronomy 17:11",
-              "display_he": "דברים י״ז:י״א"
-            },
-            {
-              "sefaria_ref": "Deuteronomy 4:44",
-              "display_he": "דברים ד׳:מ״ד"
-            },
-            {
-              "sefaria_ref": "Job 22:28",
-              "display_he": "איוב כ״ב:כ״ח"
-            },
-            {
-              "sefaria_ref": "Megillah 2b",
-              "display_he": "מגילה ב׳ ע״ב"
-            },
-            {
-              "sefaria_ref": "Numbers 7:54",
-              "display_he": "במדבר ז׳:נ״ד"
-            },
-            {
-              "sefaria_ref": "Rashi on Genesis 29:27:1",
-              "display_he": "רש\"י על בראשית כ״ט:כ״ז:א׳"
-            }
-          ],
-          "evolution_edges": [
-            {
-              "from_maamar_id": "chanukah-5674-09",
-              "to_maamar_id": "vaeschanan-5675-01",
-              "relation": "shared_anchor_revisit",
-              "provenance": "deterministic",
-              "shared_refs": [
-                "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
-                "Ramban on Exodus 20:8:1"
-              ]
-            }
-          ]
-        },
-        {
-          "maamar_id": "vaeschanan-5675-01",
-          "section_id": "vaeschanan",
-          "section_title_he": "פרשת ואתחנן",
-          "header_he": "תפילת המוח והלב בלחש ובקול ומעלת לשון ואתחנן",
-          "year_num": 5675,
-          "year_he": "תרע\"ה",
-          "historical_era": "wwi_refugee_lodz",
-          "opening_catalyst_he": "דברים רבה ב׳:א׳: לו להתפלל בקול גדול כך שנו חכמים וכו'",
-          "kushya_he": "כיצד לומדים מחנה להתפלל בלחש, והרי עלי שבידו שלשלת הקבלה חשבה לשיכורה מפני שהתפללה בלחש? | כיצד אומר הזוהר ששמור הוא מידת לילה וזכור מידת יום, והרי שניהם בדיבור אחד נאמרו ועיקר הקידוש הנלמד מזכור הוא בלילה?",
-          "core_yesod_he": "תפילה הנובעת ממצוקת הלב באה בהתפעלות ובקול, ואילו תפילה הנובעת מהתבוננות המוח והשכל באה בלחש ובלא תנועה.",
-          "avodah_he": "לעסוק בתפילה הסדורה מתוך התבוננות השכל בגודל חסרונו של האדם, כדי שהמוח יעורר גם את הלב ויתחברו יחד בקדושה.",
-          "shared_anchors": [
-            {
-              "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
-              "display_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳"
-            },
-            {
-              "sefaria_ref": "Rashi on Exodus 20:9:1",
-              "display_he": "רש\"י על שמות כ׳:ט׳:א׳"
-            },
-            {
-              "sefaria_ref": "Ramban on Exodus 20:8:1",
-              "display_he": "רמב\"ן על שמות כ׳:ח׳:א׳"
-            },
-            {
-              "sefaria_ref": "Rosh Hashanah 27a:2",
-              "display_he": "ראש השנה כ״ז ע״א"
-            },
-            {
-              "sefaria_ref": "Shemot Rabbah 2:2",
-              "display_he": "שמות רבה ב׳:ב׳"
-            }
-          ],
-          "unique_anchors": [
-            {
-              "sefaria_ref": "Berachot 31b:23",
-              "display_he": "ברכות ל״א ע״ב"
-            },
-            {
-              "sefaria_ref": "I Samuel 1:13",
-              "display_he": "שמואל א א׳:י״ג"
-            },
-            {
-              "sefaria_ref": "I Samuel 1:15",
-              "display_he": "שמואל א א׳:ט״ו"
-            },
-            {
-              "sefaria_ref": "Otzar Midrashim, Baraita of The 32 Midot of Aggadah 1:21",
-              "display_he": "אוצר מדרשים א׳:כ״א"
-            },
-            {
-              "sefaria_ref": "Rashi on I Samuel 1:11:1",
-              "display_he": "רש\"י על שמואל א א׳:י״א:א׳"
-            },
-            {
-              "sefaria_ref": "Rashi on Sanhedrin 74b:10:1",
-              "display_he": "רש\"י על סנהדרין ע״ד ע״ב:י׳:א׳"
-            }
-          ],
-          "evolution_edges": [
-            {
-              "from_maamar_id": "vaeschanan-5675-01",
-              "to_maamar_id": "vaeschanan-5675-03",
-              "relation": "shared_anchor_revisit",
-              "provenance": "deterministic",
-              "shared_refs": [
-                "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
-                "Shemot Rabbah 2:2"
-              ]
-            }
-          ]
-        },
-        {
-          "maamar_id": "vaeschanan-5675-03",
-          "section_id": "vaeschanan",
-          "section_title_he": "פרשת ואתחנן",
-          "header_he": "טעם העברה על בקשת משה ליכנס לארץ ושתי השבועות",
-          "year_num": 5675,
-          "year_he": "תרע\"ה",
-          "historical_era": "wwi_refugee_lodz",
-          "opening_catalyst_he": "מדרש תנחומא, ואתחנן ו׳:א׳: מתקבלת הניח משה ידיו על ראשו והי' צועק ובוכה ואומר אצל מי אלך לבקש עלי רחמים אמ\"ר שמלאי",
-          "kushya_he": "מדוע נתמלא הקדוש ברוך הוא עברה על משה שצעק ובכה ליכנס לארץ לקיים מצוותיה, והלא בזוהר משבחים את המתאווה להשיג אף כשלא ניתן לו רשות? | מהו הקשר הפנימי בין שתי השבועות שנשבע הקדוש ברוך הוא על מיתת משה ועל קיום ישראל שלא",
-          "core_yesod_he": "קיום נצחי בא רק מכח מעשיהם וזיכוכם של ישראל בעצמם ולא כמתנה מגבוה, ומשה רבינו ממשיך לשמש במרום ולהזכיר שלוש עשרה מדות של רחמים כדי שיוכלו לזכות בכח מעשיהם.",
-          "avodah_he": "להתגבר על יצר הרע בעבודה עצמית ומתמדת כדי שההתעלות הרוחנית תהיה קניין נצחי ושייך לאדם בעצמו.",
-          "shared_anchors": [
-            {
-              "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
-              "display_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳"
-            },
-            {
-              "sefaria_ref": "Deuteronomy 29:23",
-              "display_he": "דברים כ״ט:כ״ג"
-            },
-            {
-              "sefaria_ref": "Devarim Rabbah 2:26",
-              "display_he": "דברים רבה ב׳:כ״ו"
-            },
-            {
-              "sefaria_ref": "Shemot Rabbah 2:2",
-              "display_he": "שמות רבה ב׳:ב׳"
-            }
-          ],
-          "unique_anchors": [
-            {
-              "sefaria_ref": "Bamidbar Rabbah 7:1",
-              "display_he": "במדבר רבה ז׳:א׳"
-            },
-            {
-              "sefaria_ref": "Deuteronomy 3:26",
-              "display_he": "דברים ג׳:כ״ו"
-            },
-            {
-              "sefaria_ref": "Ecclesiastes 12:1",
-              "display_he": "קהלת י״ב:א׳"
-            },
-            {
-              "sefaria_ref": "Exodus 19:14",
-              "display_he": "שמות י״ט:י״ד"
-            },
-            {
-              "sefaria_ref": "Genesis 3:21",
-              "display_he": "בראשית ג׳:כ״א"
-            },
-            {
-              "sefaria_ref": "Jeremiah 2:37",
-              "display_he": "ירמיהו ב׳:ל״ז"
-            }
-          ],
-          "evolution_edges": [
-            {
-              "from_maamar_id": "vaeschanan-5675-03",
-              "to_maamar_id": "vayigash-5677-01",
-              "relation": "shared_anchor_revisit",
-              "provenance": "deterministic",
-              "shared_refs": [
-                "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3"
-              ]
-            }
-          ]
-        },
-        {
-          "maamar_id": "vayigash-5677-01",
-          "section_id": "vayigash",
-          "section_title_he": "פרשת ויגש",
-          "header_he": "הנהגת המוח והלב בהתגלות יוסף ואחדות השבטים",
-          "year_num": 5677,
-          "year_he": "תרע\"ז",
-          "historical_era": "wwi_refugee_lodz",
-          "opening_catalyst_he": "בראשית מ״ד:י״ח: ויגש אליו יהודה",
-          "kushya_he": "מדוע המשיל המדרש את עמידת יהודה לפני יוסף לבאר עמוקה ומלאה מים צוננים? | מדוע לא התלבש משה רבינו בלבוש חיצוני של התפעלות כפי שחשבו נדב ואביהוא?",
-          "core_yesod_he": "הנהגת המוח שבבתי גואי פועלת במתינות ובנסתר בעוד הלב שבבתי בראי מאיר בהתלהבות ומתאחדים בהתכללות השבטים.",
-          "avodah_he": "להבחין במעלות שתי הדרכים שבעבודת השם ולאחד בשבת קודש את כל כוחות הנפש.",
-          "shared_anchors": [
-            {
-              "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
-              "display_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳"
-            },
-            {
-              "sefaria_ref": "Sha'ar HaKavanot, Sermons on Sabbath Night Kiddush 1:2:13",
-              "display_he": "שער הכוונות, דרושי קידוש ליל שבת א׳:ב׳:י״ג"
-            },
-            {
-              "sefaria_ref": "Bereishit Rabbah 71:5",
-              "display_he": "בראשית רבה ע״א:ה׳"
-            },
-            {
-              "sefaria_ref": "Bereishit Rabbah 84:5",
-              "display_he": "בראשית רבה פ״ד:ה׳"
-            },
-            {
-              "sefaria_ref": "Genesis 45:1",
-              "display_he": "בראשית מ״ה:א׳"
-            }
-          ],
-          "unique_anchors": [
-            {
-              "sefaria_ref": "Midrash Aggadah, Leviticus 10:1:9",
-              "display_he": "מדרש אגדה, ויקרא י׳:א׳:ט׳"
-            },
-            {
-              "sefaria_ref": "Midrash Tanchuma Buber, Chukat 13:1",
-              "display_he": "מדרש תנחומא (בובר), חוקת י״ג:א׳"
-            },
-            {
-              "sefaria_ref": "Numbers 3:4",
-              "display_he": "במדבר ג׳:ד׳"
-            },
-            {
-              "sefaria_ref": "Rashi on Leviticus 10:3:1",
-              "display_he": "רש\"י על ויקרא י׳:ג׳:א׳"
-            },
-            {
-              "sefaria_ref": "Rashi on Leviticus 1:1:3",
-              "display_he": "רש\"י על ויקרא א׳:א׳:ג׳"
-            },
-            {
-              "sefaria_ref": "Rosh Hashanah 9b:2",
-              "display_he": "ראש השנה ט׳ ע״ב"
-            }
-          ],
-          "evolution_edges": [
-            {
-              "from_maamar_id": "vayigash-5677-01",
-              "to_maamar_id": "vaeschanan-5677-01",
-              "relation": "shared_anchor_revisit",
-              "provenance": "deterministic",
-              "shared_refs": [
-                "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3"
-              ]
-            }
-          ]
-        },
-        {
-          "maamar_id": "vaeschanan-5677-01",
-          "section_id": "vaeschanan",
-          "section_title_he": "פרשת ואתחנן",
-          "header_he": "שלושת דרכי פתיחת שערי רצון בתפלה בתשובה ובשבת",
-          "year_num": 5677,
-          "year_he": "תרע\"ז",
-          "historical_era": "wwi_refugee_lodz",
-          "opening_catalyst_he": "דברים ג׳:כ״ג: ואתחנן אל ה' בעת ההוא לאמר",
-          "kushya_he": "מדוע נאמר ואתחנן בבניין התפעל ולא וחננתי או וחנותי? | מה נפקא מינה במה שחשב משה שהותר הנדר בעת ההיא ומדוע השמיענו זאת?",
-          "core_yesod_he": "תפלה המתפרצת מתכלית עומק הלב למעלה מכל גבול וגדר פותחת בעצמה את שערי הרצון העליון, ובשבת מתקיימים כל שלושת שורשי הקרבה והרצון.",
-          "avodah_he": "לעורר תפלה אמיתית מתוך עומק הלב ולאחוז בקדושת השבת כפתח טבעי לתשובה ולדבקות ברצון העליון.",
-          "shared_anchors": [
-            {
-              "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
-              "display_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳"
-            },
-            {
-              "sefaria_ref": "Rashi on Exodus 20:9:1",
-              "display_he": "רש\"י על שמות כ׳:ט׳:א׳"
-            },
-            {
-              "sefaria_ref": "Ramban on Exodus 20:8:1",
-              "display_he": "רמב\"ן על שמות כ׳:ח׳:א׳"
-            }
-          ],
-          "unique_anchors": [
-            {
-              "sefaria_ref": "Deuteronomy 3:23",
-              "display_he": "דברים ג׳:כ״ג"
-            },
-            {
-              "sefaria_ref": "Deuteronomy 4:1",
-              "display_he": "דברים ד׳:א׳"
-            },
-            {
-              "sefaria_ref": "Genesis 1:5",
-              "display_he": "בראשית א׳:ה׳"
-            },
-            {
-              "sefaria_ref": "Psalms 104:35",
-              "display_he": "תהלים ק״ד:ל״ה"
-            },
-            {
-              "sefaria_ref": "Rashi on Deuteronomy 29:12:2",
-              "display_he": "רש\"י על דברים כ״ט:י״ב:ב׳"
-            },
-            {
-              "sefaria_ref": "Rashi on Deuteronomy 3:29:1",
-              "display_he": "רש\"י על דברים ג׳:כ״ט:א׳"
-            }
-          ],
-          "evolution_edges": [
-            {
-              "from_maamar_id": "vaeschanan-5677-01",
-              "to_maamar_id": "miketz-5678-03",
-              "relation": "shared_anchor_revisit",
-              "provenance": "deterministic",
-              "shared_refs": [
-                "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3"
-              ]
-            }
-          ]
-        },
-        {
-          "maamar_id": "miketz-5678-03",
-          "section_id": "miketz",
-          "section_title_he": "פרשת מקץ",
-          "header_he": "שורש גזירות יון ושלוש מצוות חנוכה כנגדן",
-          "year_num": 5678,
-          "year_he": "תרע\"ח",
-          "historical_era": "wwi_refugee_lodz",
-          "opening_catalyst_he": "ראש השנה כ״ה ע״א: ובילקוט שלח אורך",
-          "kushya_he": "מניין היה למלכות יון כוח כה גדול לגזור על חודש מילה ושבת, וכיצד הוקבלו שלוש מצוות חנוכה לגזירות אלו?",
-          "core_yesod_he": "כוח יון נובע מסילוק החיבור וביטול אות האל״ף, ואילו בריחת ישראל מחכמה חיצונית מעלה אותם אל החכמה האלוקית המאחדת ומכריעה את הטומאה.",
-          "avodah_he": "למסור את הנפש בהתרחקות מחכמות ומהנאות זרות, ובכך לזכות לחכמה אלוקית, לשמחת קודש של כל האיברים ולהארת השכל.",
-          "shared_anchors": [
-            {
-              "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
-              "display_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳"
-            },
-            {
-              "sefaria_ref": "Psalms 104:24",
-              "display_he": "תהלים ק״ד:כ״ד"
-            },
-            {
-              "sefaria_ref": "Proverbs 10:25",
-              "display_he": "משלי י׳:כ״ה"
-            }
-          ],
-          "unique_anchors": [
-            {
-              "sefaria_ref": "Psalms 105:26",
-              "display_he": "תהלים ק״ה:כ״ו"
-            },
-            {
-              "sefaria_ref": "Ramban on Deuteronomy 34:12:4",
-              "display_he": "רמב\"ן על דברים ל״ד:י״ב:ד׳"
-            },
-            {
-              "sefaria_ref": "Yalkut Shimoni on Nach 745:4",
-              "display_he": "ילקוט שמעוני על נ\"ך תשמ״ה:ד׳"
-            },
-            {
-              "sefaria_ref": "Exodus 2:2",
-              "display_he": "שמות ב׳:ב׳"
-            },
-            {
-              "sefaria_ref": "Rosh Hashanah 25a:9",
-              "display_he": "ראש השנה כ״ה ע״א"
-            },
-            {
-              "sefaria_ref": "Bava Batra 25b:8",
-              "display_he": "בבא בתרא כ״ה ע״ב"
-            }
-          ],
-          "evolution_edges": [
-            {
-              "from_maamar_id": "miketz-5678-03",
-              "to_maamar_id": "miketz-5679-01",
-              "relation": "shared_anchor_revisit",
-              "provenance": "deterministic",
-              "shared_refs": [
-                "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3"
-              ]
-            }
-          ]
-        },
-        {
-          "maamar_id": "miketz-5679-01",
-          "section_id": "miketz",
-          "section_title_he": "פרשת מקץ",
-          "header_he": "בחינת יוסף כקדושת שבת הנעלמת מול השבטים כקדושת יום טוב",
-          "year_num": 5679,
-          "year_he": "תרע\"ט",
-          "historical_era": "post_wwi_poland_otwock",
-          "opening_catalyst_he": "בראשית רבה פ״ט:ג׳: אשרי הגבר אשר שם ה' מבטחו",
-          "kushya_he": "מדוע פתח המדרש בשבח ביטחונו של יוסף בה׳ וסיים שנענש בשנתיים על שהשתדל אצל שר המשקים? | כיצד מכנה המדרש את מכירת יוסף עצתן של שבטים ומשמע שלעתיד תיבנה עצה זו?",
-          "core_yesod_he": "קדושה עליונה ביותר כבחינת שבת ויוסף פועלת בהעלם ובלי תפיסת יד אדם, ואילו בחינת יום טוב והשבטים ממשיכה את הקדושה מטה מטה בהתגלות.",
-          "avodah_he": "לדעת שערך המעשה אינו נמדד רק בגודל ההשתדלות החיצונית אלא בהתאמתו למדרגת ההעלם או ההתגלות של האדם ושל הזמן.",
-          "shared_anchors": [
-            {
-              "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
-              "display_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳"
-            },
-            {
-              "sefaria_ref": "Sha'ar HaKavanot, Sermons on Sabbath Night Kiddush 1:2:13",
-              "display_he": "שער הכוונות, דרושי קידוש ליל שבת א׳:ב׳:י״ג"
-            },
-            {
-              "sefaria_ref": "Bereishit Rabbah 71:5",
-              "display_he": "בראשית רבה ע״א:ה׳"
-            }
-          ],
-          "unique_anchors": [
-            {
-              "sefaria_ref": "Arakhin 10b:2",
-              "display_he": "ערכין י׳ ע״ב"
-            },
-            {
-              "sefaria_ref": "Chiddushei HaRadal on Vayikra Rabbah 6:5:5",
-              "display_he": "חידושי הרד״ל על ויקרא רבה ו׳:ה׳:ה׳"
-            },
-            {
-              "sefaria_ref": "Isaiah 66:23",
-              "display_he": "ישעיהו ס״ו:כ״ג"
-            },
-            {
-              "sefaria_ref": "Ketem Paz on Zohar 346:10",
-              "display_he": "כתם פז על ספר הזהר שמ״ו:י׳"
-            },
-            {
-              "sefaria_ref": "Leviticus 23:37",
-              "display_he": "ויקרא כ״ג:ל״ז"
-            },
-            {
-              "sefaria_ref": "Maor VaShemesh, Miketz 1",
-              "display_he": "מאור ושמש, מקץ א׳"
-            }
-          ],
-          "evolution_edges": [
-            {
-              "from_maamar_id": "miketz-5679-01",
-              "to_maamar_id": "shemos-5680-01",
-              "relation": "shared_anchor_revisit",
-              "provenance": "deterministic",
-              "shared_refs": [
-                "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3"
-              ]
-            }
-          ]
-        },
-        {
-          "maamar_id": "shemos-5680-01",
-          "section_id": "shemos",
-          "section_title_he": "פרשת שמות",
-          "header_he": "טעם עיכוב הגאולה ושיתוף כבוד שמים בצערן של ישראל",
-          "year_num": 5680,
-          "year_he": "תר\"פ",
-          "historical_era": "post_wwi_poland_otwock",
-          "opening_catalyst_he": "שמות ו׳:א׳: ויאמר ה' אל משה עתה תראה אשר אעשה לפרעה כי ביד חזקה ישלחם וגו'",
-          "kushya_he": "כיצד השיב הפסוק עתה תראה על טענת משה מדוע נשלח תחילה ונצמח מזה הכבדת השעבוד? | אף שיציאת מצרים הייתה במתנת חסד, עדיין יכלו המקטרגים לטעון שלא שלמו ארבע מאות שנות שעבוד?",
-          "core_yesod_he": "אין קטרוג חל על צער השכינה, ועל כן מתגלגלים מאורעות שבהם חוצפת האויבים מביאה לידי חילול השם ומכריחה את ישועת ישראל.",
-          "avodah_he": "להשתתף בעת התפילה בצער השכינה ובפגיעת כבוד שמים ולא להתמקד רק בבקשת הצלה פרטית.",
-          "shared_anchors": [
-            {
-              "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
-              "display_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳"
-            }
-          ],
-          "unique_anchors": [
-            {
-              "sefaria_ref": "Exodus 14:19",
-              "display_he": "שמות י״ד:י״ט"
-            },
-            {
-              "sefaria_ref": "Gittin 56b:9",
-              "display_he": "גיטין נ״ו ע״ב"
-            },
-            {
-              "sefaria_ref": "Midrash Lekach Tov, Genesis 18:25:1",
-              "display_he": "מדרש לקח טוב, בראשית י״ח:כ״ה:א׳"
-            },
-            {
-              "sefaria_ref": "Rabbeinu Bahya, Shemot 5:22:1",
-              "display_he": "רבנו בחיי, שמות ה׳:כ״ב:א׳"
-            },
-            {
-              "sefaria_ref": "Pesikta DeRav Kahana 11:1",
-              "display_he": "פסיקתא דרב כהנא י״א:א׳"
-            },
-            {
-              "sefaria_ref": "Ezekiel 36:20",
-              "display_he": "יחזקאל ל״ו:כ׳"
-            }
-          ],
-          "evolution_edges": [
-            {
-              "from_maamar_id": "shemos-5680-01",
-              "to_maamar_id": "vaeschanan-5680-01",
-              "relation": "shared_anchor_revisit",
-              "provenance": "deterministic",
-              "shared_refs": [
-                "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3"
-              ]
-            }
-          ]
-        },
-        {
-          "maamar_id": "vaeschanan-5680-01",
-          "section_id": "vaeschanan",
-          "section_title_he": "פרשת ואתחנן",
-          "header_he": "סוד ערי המקלט ומידת הביטול מכוח משה רבנו",
-          "year_num": 5680,
-          "year_he": "תר\"פ",
-          "historical_era": "post_wwi_poland_otwock",
-          "opening_catalyst_he": "דברים ד׳:מ״א: אז יבדיל משה שלש ערים בעבר הירדן מזרחה שמש",
-          "kushya_he": "מה מצווה יש בהפרשת ערי מקלט בעבר הירדן בעוד שאינן קולטות כלל עד שיופרשו הערים שבארץ כנען? | כיצד כתב האריז״ל שמשה חטא בהריגת המצרי ונתחייב גלות והרי כדין הרגו וקיים בכך מצוות דינים?",
-          "core_yesod_he": "תקנת הרוצח הגולה ומהות התשובה העליונה הן ביטול הישות העצמית לשאיבת חיים חדשים, וכוחו של משה רבנו כנשמה בישראל הוא המסייע לכל יחיד להגיע לביטול זה.",
-          "avodah_he": "לעבוד על ביטול הישות והענווה מתוך התקשרות לכוח הצדיקים כדי לשאוב חיות חדשה ולהפוך ירידות לעלייה.",
-          "shared_anchors": [
-            {
-              "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
-              "display_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳"
-            },
-            {
-              "sefaria_ref": "Deuteronomy 29:23",
-              "display_he": "דברים כ״ט:כ״ג"
-            },
-            {
-              "sefaria_ref": "Devarim Rabbah 2:26",
-              "display_he": "דברים רבה ב׳:כ״ו"
-            },
-            {
-              "sefaria_ref": "Exodus 21:13",
-              "display_he": "שמות כ״א:י״ג"
-            },
-            {
-              "sefaria_ref": "Shemot Rabbah 2:2",
-              "display_he": "שמות רבה ב׳:ב׳"
-            }
-          ],
-          "unique_anchors": [
-            {
-              "sefaria_ref": "Bava Batra 15b:4",
-              "display_he": "בבא בתרא ט״ו ע״ב"
-            },
-            {
-              "sefaria_ref": "Bereishit Rabbah 21",
-              "display_he": "בראשית רבה כ״א"
-            },
-            {
-              "sefaria_ref": "Bereishit Rabbah 32:1",
-              "display_he": "בראשית רבה ל״ב:א׳"
-            },
-            {
-              "sefaria_ref": "Chidushei HaRadal on Bereshit Rabbah 20:5:3",
-              "display_he": "חידושי הרד״ל על בראשית רבה כ׳:ה׳:ג׳"
-            },
-            {
-              "sefaria_ref": "Chidushei HaRadal on Bereshit Rabbah 6:9:4",
-              "display_he": "חידושי הרד״ל על בראשית רבה ו׳:ט׳:ד׳"
-            },
-            {
-              "sefaria_ref": "II Chronicles 6:9",
-              "display_he": "דברי הימים ב ו׳:ט׳"
-            }
-          ],
-          "evolution_edges": [
-            {
-              "from_maamar_id": "vaeschanan-5680-01",
-              "to_maamar_id": "vayeshev-5681-01",
-              "relation": "shared_anchor_revisit",
-              "provenance": "deterministic",
-              "shared_refs": [
-                "Exodus 21:13",
-                "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3"
-              ]
-            }
-          ]
-        },
-        {
-          "maamar_id": "vayeshev-5681-01",
-          "section_id": "vayeshev",
-          "section_title_he": "פרשת וישב",
-          "header_he": "פגם הדיבור כשורש השעבוד והכנת בית יעקב לגלות מצרים",
-          "year_num": 5681,
-          "year_he": "תרפ\"א",
-          "historical_era": "post_wwi_poland_otwock",
-          "opening_catalyst_he": "בראשית ל״ז:א׳: וישב יעקב בארץ מגורי אביו בארץ כנען",
-          "kushya_he": "מאחר שכל עניין מכירת יוסף היה גזירה ותחבולה מאת ה' יתברך כדי לגלגל את גלות מצרים ('כשרצית נתת בלבם לשנוא'), מדוע סיבב ה' שהדבר ייעשה על ידי השבטים עצמם באופן שיישאר בהם חטא לדורות עד עשרה הרוגי מלכות, ולא על ידי שודדים",
-          "core_yesod_he": "כוח הדיבור הוא חותם חיבור הנשמה העליונה בגוף המעניק לאדם ממשלה על הנבראים, וכאשר נפגם הדיבור מסתלקת מעלת החיבור ושורה במקומה כוח לעומתו המשעבד את האדם – וככל שקדושת הצדיק רמה יותר, אף שגגה דקה מן הדקה בדיבור או בגילוי",
-          "avodah_he": "לשמור מכל משמר על קדושת הדיבור, ובפרט ביום השבת ('שלא יהא דיבורך של שבת כדיבורך של חול'), שכן שמירת הדיבור בשבת מתקנת את שורש השעבוד ומקרבת את הגאולה.",
-          "shared_anchors": [
-            {
-              "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
-              "display_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳"
-            },
-            {
-              "sefaria_ref": "Bava Metzia 58b:12",
-              "display_he": "בבא מציעא נ״ח ע״ב"
-            },
-            {
-              "sefaria_ref": "Exodus 2:14",
-              "display_he": "שמות ב׳:י״ד"
-            },
-            {
-              "sefaria_ref": "Midrash Tanchuma, Vayeshev 4:4",
-              "display_he": "מדרש תנחומא, וישב ד׳:ד׳"
-            },
-            {
-              "sefaria_ref": "Commentary of Ritva on Pesach Haggadah, Magid, First Fruits Declaration 3:2",
-              "display_he": "ביאור הריטב\"א על הגדה של פסח, מגיד, ארמי אבד אבי ג׳:ב׳"
-            },
-            {
-              "sefaria_ref": "Pesach Haggadah, Maggid, First Fruits Declaration 3",
-              "display_he": "הגדה של פסח, מגיד, ארמי אבד אבי ג׳"
-            },
-            {
-              "sefaria_ref": "Bereishit Rabbah 84:7",
-              "display_he": "בראשית רבה פ״ד:ז׳"
-            },
-            {
-              "sefaria_ref": "Exodus 21:13",
-              "display_he": "שמות כ״א:י״ג"
-            }
-          ],
-          "unique_anchors": [
-            {
-              "sefaria_ref": "Be'er Mayim Chaim, Genesis 45:3:1",
-              "display_he": "באר מים חיים, בראשית מ״ה:ג׳:א׳"
-            },
-            {
-              "sefaria_ref": "Genesis 1:28",
-              "display_he": "בראשית א׳:כ״ח"
-            },
-            {
-              "sefaria_ref": "Genesis 37:27",
-              "display_he": "בראשית ל״ז:כ״ז"
-            },
-            {
-              "sefaria_ref": "Genesis 41:46",
-              "display_he": "בראשית מ״א:מ״ו"
-            },
-            {
-              "sefaria_ref": "Niddah 30b",
-              "display_he": "נדה ל׳ ע״ב"
-            },
-            {
-              "sefaria_ref": "Rashi on Bereshit Rabbah 84:17:6",
-              "display_he": "רש\"י על בראשית רבה פ״ד:י״ז:ו׳"
-            }
-          ],
-          "evolution_edges": [
-            {
-              "from_maamar_id": "vayeshev-5681-01",
-              "to_maamar_id": "vayeshev-5673-01",
-              "relation": "self_ref",
-              "provenance": "explicit_self_ref",
-              "shared_refs": [
-                "Bava Metzia 58b:12",
-                "Bereishit Rabbah 79:1",
-                "Bereishit Rabbah 84:18",
-                "Bereishit Rabbah 84:5",
-                "Bereishit Rabbah 84:7"
-              ],
-              "note_he": "הפניה מפורשת של בעל השם משמואל",
-              "confidence": 1.0
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "group_id": "cy-calendar-bridge-shemot-r-816adc931c",
-      "title_he": "גשר מועד ופרשה: שמות רבה ב׳:ב׳",
-      "basis": "calendar_bridge",
-      "anchor_ref": "Shemot Rabbah 2:2",
-      "anchor_display_he": "שמות רבה ב׳:ב׳",
-      "section_ids": [
-        "vaeschanan",
-        "vayigash",
-        "chanukah",
-        "vayechi",
-        "miketz"
-      ],
-      "year_span": [
-        5670,
-        5681
-      ],
-      "distinct_year_count": 8,
-      "is_calendar_bridge": true,
-      "rows": [
-        {
-          "maamar_id": "vaeschanan-5670-02",
-          "section_id": "vaeschanan",
-          "section_title_he": "פרשת ואתחנן",
-          "header_he": "חטא עונש ונחמה בכפלים וגילוי השכר על ימי הגלות",
-          "year_num": 5670,
-          "year_he": "תר\"ע",
-          "historical_era": "pre_wwi_sochatchov",
-          "opening_catalyst_he": "ישעיהו מ׳:א׳: נחמו נחמו עמי יאמר אלקיכם ע\"כ",
-          "kushya_he": "מהו עומק הכפילות שבחטא בעונש ובנחמה של ישראל?",
-          "core_yesod_he": "כוחו של מעשה נקבע גם לפי מה שנולד ממנו ולכן שלמות העבודה לעתיד מוכיחה שביטול התורה בגלות היה מחמת אונס ומצמיחה שכר כפול.",
-          "avodah_he": "לקטוע רצף של עבירות באמצעות תשובה מיידית ולשמור בלב רצון פנימי שלם לעבודת השם אף בזמן טרדות ומניעות.",
-          "shared_anchors": [
-            {
-              "sefaria_ref": "Shemot Rabbah 2:2",
-              "display_he": "שמות רבה ב׳:ב׳"
-            },
-            {
-              "sefaria_ref": "Kiddushin 40a:12",
-              "display_he": "קידושין מ׳ ע״א"
-            }
-          ],
-          "unique_anchors": [
-            {
-              "sefaria_ref": "Mishneh Torah, Repentance 9:1",
-              "display_he": "רמב\"ם, הלכות תשובה ט׳:א׳"
-            },
-            {
-              "sefaria_ref": "Isaiah 11:9",
-              "display_he": "ישעיהו י״א:ט׳"
-            },
-            {
-              "sefaria_ref": "Isaiah 40:1",
-              "display_he": "ישעיהו מ׳:א׳"
-            },
-            {
-              "sefaria_ref": "Mishneh Torah, Repentance 9:2",
-              "display_he": "רמב\"ם, הלכות תשובה ט׳:ב׳"
-            },
-            {
-              "sefaria_ref": "Isaiah 40:2",
-              "display_he": "ישעיהו מ׳:ב׳"
-            },
-            {
-              "sefaria_ref": "Pirkei Avot 4:2",
-              "display_he": "פרקי אבות ד׳:ב׳"
-            }
-          ],
-          "evolution_edges": [
-            {
-              "from_maamar_id": "vaeschanan-5670-02",
-              "to_maamar_id": "vayigash-5671-04",
-              "relation": "shared_anchor_revisit",
-              "provenance": "deterministic",
-              "shared_refs": [
-                "Shemot Rabbah 2:2"
-              ]
-            }
-          ]
-        },
-        {
-          "maamar_id": "vayigash-5671-04",
-          "section_id": "vayigash",
-          "section_title_he": "פרשת ויגש",
-          "header_he": "מדרגת יעקב ושלמים כהתעלות האכילה הגשמית",
-          "year_num": 5671,
-          "year_he": "תרע\"א",
-          "historical_era": "pre_wwi_sochatchov",
-          "opening_catalyst_he": "פסחים נ״ו ע״א: התקינו שיהו אומרים אותו בחשאי",
-          "kushya_he": "מדוע אין מביאים ראיה מיעקב שהקריב זבחים שלמים שכל בני נח הקריבו שלמים?",
-          "core_yesod_he": "קרבן שלמים מבטא שלימות שבה אף הנפש הגשמית והאכילה מתעלות לדרגת מזבח, ולכך זכה יעקב שמדרגתו הייתה מעין לעתיד לבוא.",
-          "avodah_he": "לרומם את צורכי הגוף והאכילה הגשמית עד שייעשו עבודה וקדושה הדומה להקרבה על המזבח.",
-          "shared_anchors": [
-            {
-              "sefaria_ref": "Shemot Rabbah 2:2",
-              "display_he": "שמות רבה ב׳:ב׳"
-            }
-          ],
-          "unique_anchors": [
-            {
-              "sefaria_ref": "Pesachim 56a:8",
-              "display_he": "פסחים נ״ו ע״א"
-            },
-            {
-              "sefaria_ref": "Pesachim 56a:9",
-              "display_he": "פסחים נ״ו ע״א"
-            },
-            {
-              "sefaria_ref": "Pesachim 56a:7",
-              "display_he": "פסחים נ״ו ע״א"
-            },
-            {
-              "sefaria_ref": "Isaiah 40:5",
-              "display_he": "ישעיהו מ׳:ה׳"
-            }
-          ],
-          "evolution_edges": [
-            {
-              "from_maamar_id": "vayigash-5671-04",
-              "to_maamar_id": "chanukah-5672-08",
-              "relation": "calendar_bridge",
-              "provenance": "deterministic",
-              "shared_refs": [
-                "Shemot Rabbah 2:2"
-              ]
-            }
-          ]
-        },
-        {
-          "maamar_id": "chanukah-5672-08",
-          "section_id": "chanukah",
-          "section_title_he": "חנוכה",
-          "header_he": "תעלומות חכמה בבחינת אין כחותם כהן גדול שלא נטמא",
-          "year_num": 5672,
-          "year_he": "תרע\"ב",
-          "historical_era": "pre_wwi_sochatchov",
-          "opening_catalyst_he": "שבת כ״א ע״ב: כשנכנסו יוונים להיכל טמאו כל השמנים שבהיכל... ולא מצאו אלא פך אחד של שמן שהיה מונח בחותמו של כהן גדול",
-          "kushya_he": "לפי ביאור ה'אבני נזר' שאין מגע נכרי פוסל בשמן משום שהשמן עניינו בחשאי ובפנימיות ואילו האומות הן בהתגלות – היאך היה בכוח היוונים לטמא את כל השמנים שבהיכל, ומה ייחד את פך השמן החתום בחותם כהן גדול שבו לא יכלו לשלוט?",
-          "core_yesod_he": "אף שלחכמת יוון היתה גישה אל מדרגת הפנימיות ('חכמה' ו'שמן'), אין לה שום דריסת רגל ב'פנימיות שבפנימיות' – 'תעלומות חכמה' – המתגלה אך ורק למי שמשים עצמו כ'אין' בתכלית הענווה והבושה דקדושה.",
-          "avodah_he": "להעמיק במידת הענווה והביטול העצמי ('והחכמה מאין תמצא'), שהיא החותם הפנימי השומר על טהרת הדעת והתורה מפני כל השפעה של חכמה חיצונית וגאווה.",
-          "shared_anchors": [
-            {
-              "sefaria_ref": "Shemot Rabbah 2:2",
-              "display_he": "שמות רבה ב׳:ב׳"
-            },
-            {
-              "sefaria_ref": "Numbers 12:3",
-              "display_he": "במדבר י״ב:ג׳"
-            },
-            {
-              "sefaria_ref": "Shabbat 21b:10",
-              "display_he": "שבת כ״א ע״ב"
-            }
-          ],
-          "unique_anchors": [
-            {
-              "sefaria_ref": "Bamidbar Rabbah 19:6",
-              "display_he": "במדבר רבה י״ט:ו׳"
-            },
-            {
-              "sefaria_ref": "Bamidbar Rabbah 22:7",
-              "display_he": "במדבר רבה כ״ב:ז׳"
-            },
-            {
-              "sefaria_ref": "Exodus 16:7",
-              "display_he": "שמות ט״ז:ז׳"
-            },
-            {
-              "sefaria_ref": "Job 28:12",
-              "display_he": "איוב כ״ח:י״ב"
-            },
-            {
-              "sefaria_ref": "Numbers 16:11",
-              "display_he": "במדבר ט״ז:י״א"
-            },
-            {
-              "sefaria_ref": "Deuteronomy 33:10",
-              "display_he": "דברים ל״ג:י׳"
-            }
-          ],
-          "evolution_edges": [
-            {
-              "from_maamar_id": "chanukah-5672-08",
-              "to_maamar_id": "vayechi-5675-02",
-              "relation": "shared_anchor_revisit",
-              "provenance": "deterministic",
-              "shared_refs": [
-                "Shemot Rabbah 2:2"
-              ]
-            }
-          ]
-        },
-        {
-          "maamar_id": "vayechi-5675-02",
-          "section_id": "vayechi",
-          "section_title_he": "פרשת ויחי",
-          "header_he": "מעלת יהושע לעומת גדעון וסוד הוראת שעה בקידוש השם",
-          "year_num": 5675,
-          "year_he": "תרע\"ה",
-          "historical_era": "wwi_refugee_lodz",
-          "opening_catalyst_he": "בראשית מ״ח:י״ט: ואולם אחיו הקטן יגדל ממנו",
-          "kushya_he": "מדוע נראה ליוסף להקדים את מנשה בזכות גדעון והלא אף הוא צפה ברוח הקודש את יהושע? | כיצד עמדה לגדעון סנגוריא לומר שאף אם רשעים היו יעשה להם נס והלא היעודים תלויים בזכות וחובה?",
-          "core_yesod_he": "סדר הטבע מקביל לסדר התורה ושינוי ממנו מותר רק כהוראת שעה לשם קידוש שם שמים בפרהסיא.",
-          "avodah_he": "להכיר בעליונות ההנהגה הקבועה של תורה ומצוות על פני גילויים חולפים של שעה.",
-          "shared_anchors": [
-            {
-              "sefaria_ref": "Shemot Rabbah 2:2",
-              "display_he": "שמות רבה ב׳:ב׳"
-            },
-            {
-              "sefaria_ref": "Deuteronomy 29:23",
-              "display_he": "דברים כ״ט:כ״ג"
-            },
-            {
-              "sefaria_ref": "Genesis 37:7",
-              "display_he": "בראשית ל״ז:ז׳"
-            }
-          ],
-          "unique_anchors": [
-            {
-              "sefaria_ref": "Judges 6:1",
-              "display_he": "שופטים ו׳:א׳"
-            },
-            {
-              "sefaria_ref": "Judges 6:6",
-              "display_he": "שופטים ו׳:ו׳"
-            },
-            {
-              "sefaria_ref": "Rashi on Genesis 48:19:2-3",
-              "display_he": "רש\"י על בראשית מ״ח:י״ט:ב׳–ג׳"
-            },
-            {
-              "sefaria_ref": "Rosh Hashanah 25b:1",
-              "display_he": "ראש השנה כ״ה ע״ב"
-            },
-            {
-              "sefaria_ref": "Siddur Sefard, Torah Readings, Torah Reading for Shabbat Mincha & Monday, Thursday 104",
-              "display_he": "סידור ספרד ק״ד"
-            },
-            {
-              "sefaria_ref": "Genesis 35:22",
-              "display_he": "בראשית ל״ה:כ״ב"
-            }
-          ],
-          "evolution_edges": [
-            {
-              "from_maamar_id": "vayechi-5675-02",
-              "to_maamar_id": "vaeschanan-5675-01",
-              "relation": "shared_anchor_revisit",
-              "provenance": "deterministic",
-              "shared_refs": [
-                "Shemot Rabbah 2:2"
-              ]
-            }
-          ]
-        },
-        {
-          "maamar_id": "vaeschanan-5675-01",
-          "section_id": "vaeschanan",
-          "section_title_he": "פרשת ואתחנן",
-          "header_he": "תפילת המוח והלב בלחש ובקול ומעלת לשון ואתחנן",
-          "year_num": 5675,
-          "year_he": "תרע\"ה",
-          "historical_era": "wwi_refugee_lodz",
-          "opening_catalyst_he": "דברים רבה ב׳:א׳: לו להתפלל בקול גדול כך שנו חכמים וכו'",
-          "kushya_he": "כיצד לומדים מחנה להתפלל בלחש, והרי עלי שבידו שלשלת הקבלה חשבה לשיכורה מפני שהתפללה בלחש? | כיצד אומר הזוהר ששמור הוא מידת לילה וזכור מידת יום, והרי שניהם בדיבור אחד נאמרו ועיקר הקידוש הנלמד מזכור הוא בלילה?",
-          "core_yesod_he": "תפילה הנובעת ממצוקת הלב באה בהתפעלות ובקול, ואילו תפילה הנובעת מהתבוננות המוח והשכל באה בלחש ובלא תנועה.",
-          "avodah_he": "לעסוק בתפילה הסדורה מתוך התבוננות השכל בגודל חסרונו של האדם, כדי שהמוח יעורר גם את הלב ויתחברו יחד בקדושה.",
-          "shared_anchors": [
-            {
-              "sefaria_ref": "Shemot Rabbah 2:2",
-              "display_he": "שמות רבה ב׳:ב׳"
-            },
-            {
-              "sefaria_ref": "Proverbs 22:18",
-              "display_he": "משלי כ״ב:י״ח"
-            },
-            {
-              "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
-              "display_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳"
-            }
-          ],
-          "unique_anchors": [
-            {
-              "sefaria_ref": "Berachot 31b:23",
-              "display_he": "ברכות ל״א ע״ב"
-            },
-            {
-              "sefaria_ref": "I Samuel 1:13",
-              "display_he": "שמואל א א׳:י״ג"
-            },
-            {
-              "sefaria_ref": "I Samuel 1:15",
-              "display_he": "שמואל א א׳:ט״ו"
-            },
-            {
-              "sefaria_ref": "Otzar Midrashim, Baraita of The 32 Midot of Aggadah 1:21",
-              "display_he": "אוצר מדרשים א׳:כ״א"
-            },
-            {
-              "sefaria_ref": "Rashi on I Samuel 1:11:1",
-              "display_he": "רש\"י על שמואל א א׳:י״א:א׳"
-            },
-            {
-              "sefaria_ref": "Rashi on Sanhedrin 74b:10:1",
-              "display_he": "רש\"י על סנהדרין ע״ד ע״ב:י׳:א׳"
-            }
-          ],
-          "evolution_edges": [
-            {
-              "from_maamar_id": "vaeschanan-5675-01",
-              "to_maamar_id": "vaeschanan-5675-03",
-              "relation": "shared_anchor_revisit",
-              "provenance": "deterministic",
-              "shared_refs": [
-                "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
-                "Shemot Rabbah 2:2"
-              ]
-            }
-          ]
-        },
-        {
-          "maamar_id": "vaeschanan-5675-03",
-          "section_id": "vaeschanan",
-          "section_title_he": "פרשת ואתחנן",
-          "header_he": "טעם העברה על בקשת משה ליכנס לארץ ושתי השבועות",
-          "year_num": 5675,
-          "year_he": "תרע\"ה",
-          "historical_era": "wwi_refugee_lodz",
-          "opening_catalyst_he": "מדרש תנחומא, ואתחנן ו׳:א׳: מתקבלת הניח משה ידיו על ראשו והי' צועק ובוכה ואומר אצל מי אלך לבקש עלי רחמים אמ\"ר שמלאי",
-          "kushya_he": "מדוע נתמלא הקדוש ברוך הוא עברה על משה שצעק ובכה ליכנס לארץ לקיים מצוותיה, והלא בזוהר משבחים את המתאווה להשיג אף כשלא ניתן לו רשות? | מהו הקשר הפנימי בין שתי השבועות שנשבע הקדוש ברוך הוא על מיתת משה ועל קיום ישראל שלא",
-          "core_yesod_he": "קיום נצחי בא רק מכח מעשיהם וזיכוכם של ישראל בעצמם ולא כמתנה מגבוה, ומשה רבינו ממשיך לשמש במרום ולהזכיר שלוש עשרה מדות של רחמים כדי שיוכלו לזכות בכח מעשיהם.",
-          "avodah_he": "להתגבר על יצר הרע בעבודה עצמית ומתמדת כדי שההתעלות הרוחנית תהיה קניין נצחי ושייך לאדם בעצמו.",
-          "shared_anchors": [
-            {
-              "sefaria_ref": "Shemot Rabbah 2:2",
-              "display_he": "שמות רבה ב׳:ב׳"
-            },
-            {
-              "sefaria_ref": "Deuteronomy 29:23",
-              "display_he": "דברים כ״ט:כ״ג"
-            },
-            {
-              "sefaria_ref": "Kiddushin 40a:12",
-              "display_he": "קידושין מ׳ ע״א"
-            },
-            {
-              "sefaria_ref": "Devarim Rabbah 2:26",
-              "display_he": "דברים רבה ב׳:כ״ו"
-            },
-            {
-              "sefaria_ref": "Zechariah 13:2",
-              "display_he": "זכריה י״ג:ב׳"
-            },
-            {
-              "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
-              "display_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳"
-            }
-          ],
-          "unique_anchors": [
-            {
-              "sefaria_ref": "Bamidbar Rabbah 7:1",
-              "display_he": "במדבר רבה ז׳:א׳"
-            },
-            {
-              "sefaria_ref": "Deuteronomy 3:26",
-              "display_he": "דברים ג׳:כ״ו"
-            },
-            {
-              "sefaria_ref": "Ecclesiastes 12:1",
-              "display_he": "קהלת י״ב:א׳"
-            },
-            {
-              "sefaria_ref": "Exodus 19:14",
-              "display_he": "שמות י״ט:י״ד"
-            },
-            {
-              "sefaria_ref": "Genesis 3:21",
-              "display_he": "בראשית ג׳:כ״א"
-            },
-            {
-              "sefaria_ref": "Jeremiah 2:37",
-              "display_he": "ירמיהו ב׳:ל״ז"
-            }
-          ],
-          "evolution_edges": [
-            {
-              "from_maamar_id": "vaeschanan-5675-03",
-              "to_maamar_id": "vaeschanan-5676-01",
-              "relation": "shared_anchor_revisit",
-              "provenance": "deterministic",
-              "shared_refs": [
-                "Shemot Rabbah 2:2",
-                "Zechariah 13:2"
-              ]
-            }
-          ]
-        },
-        {
-          "maamar_id": "vaeschanan-5676-01",
-          "section_id": "vaeschanan",
-          "section_title_he": "פרשת ואתחנן",
-          "header_he": "בניין התפעל בואתחנן ותפילה למעלה מן הטעם בשבת",
-          "year_num": 5676,
-          "year_he": "תרע\"ו",
-          "historical_era": "wwi_refugee_lodz",
-          "opening_catalyst_he": "איוב י״ט:י״ז: וחנותי לבני בטני",
-          "kushya_he": "מדוע באה תפילת משה בבניין התפעל ואתחנן ולא בבניין קל וחננתי או וחנותי?",
-          "core_yesod_he": "תפילה המכוונת לצורך גבוה ולהפקת רצון ה׳ למעלה מן הטעם והשכל משתיקה את המקטרגים ומעוררת השפעה עליונה בלא גבול.",
-          "avodah_he": "לנצל את התעוררות הרצון העליון בשבת כדי לקבוע בנפש עבודה והתרפקות שלמעלה מן הטעם גם לימי החול.",
-          "shared_anchors": [
-            {
-              "sefaria_ref": "Shemot Rabbah 2:2",
-              "display_he": "שמות רבה ב׳:ב׳"
-            },
-            {
-              "sefaria_ref": "Netzach Yisrael 11:15",
-              "display_he": "נצח ישראל י״א:ט״ו"
-            },
-            {
-              "sefaria_ref": "Zechariah 13:2",
-              "display_he": "זכריה י״ג:ב׳"
-            }
-          ],
-          "unique_anchors": [
-            {
-              "sefaria_ref": "Bamidbar Rabbah 6:11",
-              "display_he": "במדבר רבה ו׳:י״א"
-            },
-            {
-              "sefaria_ref": "Job 19:17",
-              "display_he": "איוב י״ט:י״ז"
-            },
-            {
-              "sefaria_ref": "Machzor Rosh Hashanah Ashkenaz, Maariv, Magein Avos 1",
-              "display_he": "מחזור אשכנז לראש השנה, תפילת ערבית, מגן אבות א׳"
-            },
-            {
-              "sefaria_ref": "Rashi on Deuteronomy 3:23:1",
-              "display_he": "רש\"י על דברים ג׳:כ״ג:א׳"
-            },
-            {
-              "sefaria_ref": "Psalms 104:31",
-              "display_he": "תהלים ק״ד:ל״א"
-            },
-            {
-              "sefaria_ref": "Psalms 40:9",
-              "display_he": "תהלים מ׳:ט׳"
-            }
-          ],
-          "evolution_edges": [
-            {
-              "from_maamar_id": "vaeschanan-5676-01",
-              "to_maamar_id": "miketz-5677-01",
-              "relation": "shared_anchor_revisit",
-              "provenance": "deterministic",
-              "shared_refs": [
-                "Shemot Rabbah 2:2"
-              ]
-            }
-          ]
-        },
-        {
-          "maamar_id": "miketz-5677-01",
-          "section_id": "miketz",
-          "section_title_he": "פרשת מקץ",
-          "header_he": "בחינת שבת ביוסף הצדיק ואיחודו עם אחיו בשעת הסעודה ובחנוכה",
-          "year_num": 5677,
-          "year_he": "תרע\"ז",
-          "historical_era": "wwi_refugee_lodz",
-          "opening_catalyst_he": "בראשית רבה פ״ט:ג׳: אשרי הגבר אשר שם ה' מבטחו",
-          "kushya_he": "מדוע נחשבה השתדלותו של יוסף אצל שר המשקים לחטא שנוסף עליו עונש שתי שנים בלשון כפול ומה היה שיקול דעתו של יוסף עצמו? | מדוע סיבב יוסף תחבולות להביא את בנימין וציער את יעקב אביו במקום לבטוח בהשם?",
-          "core_yesod_he": "יוסף הוא בחינת שבת הכוללת זכור ושמור שהם מוח ולב אך בעולם המעשה אין לשבת מציאות שלמה בלא איחוד הראש עם הגוף שהם השבטים.",
-          "avodah_he": "להשתדל בעבודה ובהנהגת העולם מתוך תודעה שהאחדות עם כלל ישראל והתענוג בקדושת השבת הם המכינים את הכלי להשראת הברכה.",
-          "shared_anchors": [
-            {
-              "sefaria_ref": "Shemot Rabbah 2:2",
-              "display_he": "שמות רבה ב׳:ב׳"
-            },
-            {
-              "sefaria_ref": "Kiddushin 40a:12",
-              "display_he": "קידושין מ׳ ע״א"
-            },
-            {
-              "sefaria_ref": "Proverbs 22:18",
-              "display_he": "משלי כ״ב:י״ח"
-            },
-            {
-              "sefaria_ref": "Genesis 37:7",
-              "display_he": "בראשית ל״ז:ז׳"
-            },
-            {
-              "sefaria_ref": "Shabbat 21b:10",
-              "display_he": "שבת כ״א ע״ב"
-            }
-          ],
-          "unique_anchors": [
-            {
-              "sefaria_ref": "Bereishit Rabbah 65:19",
-              "display_he": "בראשית רבה ס״ה:י״ט"
-            },
-            {
-              "sefaria_ref": "Genesis 22:13",
-              "display_he": "בראשית כ״ב:י״ג"
-            },
-            {
-              "sefaria_ref": "Genesis 27:20",
-              "display_he": "בראשית כ״ז:כ׳"
-            },
-            {
-              "sefaria_ref": "Midrash Tanchuma, Miketz 7:1",
-              "display_he": "מדרש תנחומא, מקץ ז׳:א׳"
-            },
-            {
-              "sefaria_ref": "Midrash Tehillim 92:4",
-              "display_he": "מדרש תהלים צ״ב:ד׳"
-            },
-            {
-              "sefaria_ref": "Pesikta DeRav Kahana 5:2",
-              "display_he": "פסיקתא דרב כהנא ה׳:ב׳"
-            }
-          ],
-          "evolution_edges": [
-            {
-              "from_maamar_id": "miketz-5677-01",
-              "to_maamar_id": "vaeschanan-5680-01",
-              "relation": "shared_anchor_revisit",
-              "provenance": "deterministic",
-              "shared_refs": [
-                "Shemot Rabbah 2:2"
-              ]
-            }
-          ]
-        },
-        {
-          "maamar_id": "vaeschanan-5680-01",
-          "section_id": "vaeschanan",
-          "section_title_he": "פרשת ואתחנן",
-          "header_he": "סוד ערי המקלט ומידת הביטול מכוח משה רבנו",
-          "year_num": 5680,
-          "year_he": "תר\"פ",
-          "historical_era": "post_wwi_poland_otwock",
-          "opening_catalyst_he": "דברים ד׳:מ״א: אז יבדיל משה שלש ערים בעבר הירדן מזרחה שמש",
-          "kushya_he": "מה מצווה יש בהפרשת ערי מקלט בעבר הירדן בעוד שאינן קולטות כלל עד שיופרשו הערים שבארץ כנען? | כיצד כתב האריז״ל שמשה חטא בהריגת המצרי ונתחייב גלות והרי כדין הרגו וקיים בכך מצוות דינים?",
-          "core_yesod_he": "תקנת הרוצח הגולה ומהות התשובה העליונה הן ביטול הישות העצמית לשאיבת חיים חדשים, וכוחו של משה רבנו כנשמה בישראל הוא המסייע לכל יחיד להגיע לביטול זה.",
-          "avodah_he": "לעבוד על ביטול הישות והענווה מתוך התקשרות לכוח הצדיקים כדי לשאוב חיות חדשה ולהפוך ירידות לעלייה.",
-          "shared_anchors": [
-            {
-              "sefaria_ref": "Shemot Rabbah 2:2",
-              "display_he": "שמות רבה ב׳:ב׳"
-            },
-            {
-              "sefaria_ref": "Deuteronomy 29:23",
-              "display_he": "דברים כ״ט:כ״ג"
-            },
-            {
-              "sefaria_ref": "Numbers 12:3",
-              "display_he": "במדבר י״ב:ג׳"
-            },
-            {
-              "sefaria_ref": "Devarim Rabbah 2:26",
-              "display_he": "דברים רבה ב׳:כ״ו"
-            },
-            {
-              "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
-              "display_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳"
-            }
-          ],
-          "unique_anchors": [
-            {
-              "sefaria_ref": "Bava Batra 15b:4",
-              "display_he": "בבא בתרא ט״ו ע״ב"
-            },
-            {
-              "sefaria_ref": "Bereishit Rabbah 21",
-              "display_he": "בראשית רבה כ״א"
-            },
-            {
-              "sefaria_ref": "Bereishit Rabbah 32:1",
-              "display_he": "בראשית רבה ל״ב:א׳"
-            },
-            {
-              "sefaria_ref": "Chidushei HaRadal on Bereshit Rabbah 20:5:3",
-              "display_he": "חידושי הרד״ל על בראשית רבה כ׳:ה׳:ג׳"
-            },
-            {
-              "sefaria_ref": "Chidushei HaRadal on Bereshit Rabbah 6:9:4",
-              "display_he": "חידושי הרד״ל על בראשית רבה ו׳:ט׳:ד׳"
-            },
-            {
-              "sefaria_ref": "II Chronicles 6:9",
-              "display_he": "דברי הימים ב ו׳:ט׳"
-            }
-          ],
-          "evolution_edges": [
-            {
-              "from_maamar_id": "vaeschanan-5680-01",
-              "to_maamar_id": "chanukah-5681-03",
-              "relation": "shared_anchor_revisit",
-              "provenance": "deterministic",
-              "shared_refs": [
-                "Shemot Rabbah 2:2"
-              ]
-            }
-          ]
-        },
-        {
-          "maamar_id": "chanukah-5681-03",
-          "section_id": "chanukah",
-          "section_title_he": "חנוכה",
-          "header_he": "גזירת הפירוד של יוון וטעם היתר המלאכה בימי החנוכה",
-          "year_num": 5681,
-          "year_he": "תרפ\"א",
-          "historical_era": "post_wwi_poland_otwock",
-          "opening_catalyst_he": "רמב\"ן על ויקרא ט״ז:ח׳:א׳: שעמדה עליהם מלכות יון הרשעה להשכיחם תורתך ולהעבירם מחקי רצונך",
-          "kushya_he": "מהו ההבדל העצמי בין שתי הגזירות 'להשכיחם תורתך' ו'להעבירם מחוקי רצונך', והרי לכאורה ב'להשכיחם תורתך' כבר הכל בכלל? | מדוע לא תיקנו חכמים שיהיו ימי החנוכה יום טוב האסור בעשיית מלאכה?",
-          "core_yesod_he": "מהות מלכות יוון היא הטלת 'פירוד' בין ישראל לאביהם שבשמים (הן בדבקות האדם בתורה ממטה למעלה והן בהמשכת רצון ה' העל-שכלי ממעלה למטה), ותיקון חנוכה הוא דבקות תמידית שאינה נפסקת אפילו בתוך עסקי המלאכה הגשמית.",
-          "avodah_he": "תעודת האדם בימי חנוכה היא לחזק את קשר הדבקות בה' הן בקיום חוקי רצונו בתמימות שמעל השכל והן בכך שטרדת הפרנסה והמלאכה לא תעצור ולא תפריד את מחשבתו ולבו מדבקותו יתברך.",
-          "shared_anchors": [
-            {
-              "sefaria_ref": "Shemot Rabbah 2:2",
-              "display_he": "שמות רבה ב׳:ב׳"
-            },
-            {
-              "sefaria_ref": "Netzach Yisrael 11:15",
-              "display_he": "נצח ישראל י״א:ט״ו"
-            },
-            {
-              "sefaria_ref": "Shabbat 21b:10",
-              "display_he": "שבת כ״א ע״ב"
-            }
-          ],
-          "unique_anchors": [
-            {
-              "sefaria_ref": "Deuteronomy 6:6-7",
-              "display_he": "דברים ו׳:ו׳–ז׳"
-            },
-            {
-              "sefaria_ref": "Bereishit Rabbah 1:4",
-              "display_he": "בראשית רבה א׳:ד׳"
-            },
-            {
-              "sefaria_ref": "Deuteronomy 11:14",
-              "display_he": "דברים י״א:י״ד"
-            },
-            {
-              "sefaria_ref": "II Kings 23:25",
-              "display_he": "מלכים ב כ״ג:כ״ה"
-            },
-            {
-              "sefaria_ref": "Menachot 29b:5",
-              "display_he": "מנחות כ״ט ע״ב"
-            },
-            {
-              "sefaria_ref": "Genesis 48:16",
-              "display_he": "בראשית מ״ח:ט״ז"
             }
           ],
           "evolution_edges": []
@@ -47496,6 +47070,10 @@
               "display_he": "בראשית רבה כ׳:י״א"
             },
             {
+              "sefaria_ref": "Bereishit Rabbah 96:3",
+              "display_he": "בראשית רבה צ״ו:ג׳"
+            },
+            {
               "sefaria_ref": "Chomat Anakh on Torah, Genesis 47:28:1",
               "display_he": "חומת אנך על התורה, בראשית מ״ז:כ״ח:א׳"
             },
@@ -47506,10 +47084,6 @@
             {
               "sefaria_ref": "Eruvin 18b:11",
               "display_he": "עירובין י״ח ע״ב"
-            },
-            {
-              "sefaria_ref": "Isaiah 41:14",
-              "display_he": "ישעיהו מ״א:י״ד"
             }
           ],
           "evolution_edges": [
@@ -50635,6 +50209,10 @@
               "display_he": "יומא י״ח ע״א"
             },
             {
+              "sefaria_ref": "Shemot Rabbah 2:2",
+              "display_he": "שמות רבה ב׳:ב׳"
+            },
+            {
               "sefaria_ref": "Bereishit Rabbah 79:1",
               "display_he": "בראשית רבה ע״ט:א׳"
             },
@@ -50645,10 +50223,6 @@
             {
               "sefaria_ref": "Rashi on Genesis 47:28:1",
               "display_he": "רש\"י על בראשית מ״ז:כ״ח:א׳"
-            },
-            {
-              "sefaria_ref": "Genesis 37:2",
-              "display_he": "בראשית ל״ז:ב׳"
             }
           ],
           "unique_anchors": [
@@ -50789,12 +50363,12 @@
               "display_he": "יומא י״ח ע״א"
             },
             {
-              "sefaria_ref": "Siddur Rashi 477:1",
-              "display_he": "סידור רש\"י תע״ז:א׳"
+              "sefaria_ref": "Shemot Rabbah 2:2",
+              "display_he": "שמות רבה ב׳:ב׳"
             },
             {
-              "sefaria_ref": "Genesis 37:2",
-              "display_he": "בראשית ל״ז:ב׳"
+              "sefaria_ref": "Siddur Rashi 477:1",
+              "display_he": "סידור רש\"י תע״ז:א׳"
             }
           ],
           "unique_anchors": [
@@ -51868,8 +51442,8 @@
               "display_he": "משלי כ׳:ה׳"
             },
             {
-              "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
-              "display_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳"
+              "sefaria_ref": "Genesis 37:7",
+              "display_he": "בראשית ל״ז:ז׳"
             }
           ],
           "unique_anchors": [
@@ -54400,8 +53974,8 @@
               "display_he": "רמב\"ן על שמות כ׳:ח׳:א׳"
             },
             {
-              "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
-              "display_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳"
+              "sefaria_ref": "Shemot Rabbah 2:2",
+              "display_he": "שמות רבה ב׳:ב׳"
             }
           ],
           "unique_anchors": [
@@ -54437,8 +54011,8 @@
               "relation": "shared_anchor_revisit",
               "provenance": "deterministic",
               "shared_refs": [
-                "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
-                "Rosh Hashanah 27a:2"
+                "Rosh Hashanah 27a:2",
+                "Shemot Rabbah 2:2"
               ]
             }
           ]
@@ -54465,8 +54039,8 @@
               "display_he": "מדרש משלי א׳:ט׳"
             },
             {
-              "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
-              "display_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳"
+              "sefaria_ref": "Shemot Rabbah 2:2",
+              "display_he": "שמות רבה ב׳:ב׳"
             },
             {
               "sefaria_ref": "Proverbs 10:25",
@@ -60695,6 +60269,10 @@
               "display_he": "בראשית רבה כ׳:י״א"
             },
             {
+              "sefaria_ref": "Bereishit Rabbah 96:3",
+              "display_he": "בראשית רבה צ״ו:ג׳"
+            },
+            {
               "sefaria_ref": "Chomat Anakh on Torah, Genesis 47:28:1",
               "display_he": "חומת אנך על התורה, בראשית מ״ז:כ״ח:א׳"
             },
@@ -60705,10 +60283,6 @@
             {
               "sefaria_ref": "Eruvin 18b:11",
               "display_he": "עירובין י״ח ע״ב"
-            },
-            {
-              "sefaria_ref": "Isaiah 41:14",
-              "display_he": "ישעיהו מ״א:י״ד"
             }
           ],
           "evolution_edges": [
@@ -63374,6 +62948,10 @@
               "display_he": "בראשית רבה כ׳:י״א"
             },
             {
+              "sefaria_ref": "Bereishit Rabbah 96:3",
+              "display_he": "בראשית רבה צ״ו:ג׳"
+            },
+            {
               "sefaria_ref": "Chomat Anakh on Torah, Genesis 47:28:1",
               "display_he": "חומת אנך על התורה, בראשית מ״ז:כ״ח:א׳"
             },
@@ -63384,10 +62962,6 @@
             {
               "sefaria_ref": "Eruvin 18b:11",
               "display_he": "עירובין י״ח ע״ב"
-            },
-            {
-              "sefaria_ref": "Isaiah 41:14",
-              "display_he": "ישעיהו מ״א:י״ד"
             }
           ],
           "evolution_edges": [
@@ -67269,6 +66843,241 @@
       ]
     },
     {
+      "group_id": "cy-calendar-bridge-hasagot--cfd865049b",
+      "title_he": "גשר מועד ופרשה: השגות הרמב\"ן על ספר המצוות ג׳:ג׳",
+      "basis": "calendar_bridge",
+      "anchor_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
+      "anchor_display_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳",
+      "section_ids": [
+        "chanukah",
+        "vaeschanan",
+        "miketz",
+        "shemos"
+      ],
+      "year_span": [
+        5672,
+        5680
+      ],
+      "distinct_year_count": 4,
+      "is_calendar_bridge": true,
+      "rows": [
+        {
+          "maamar_id": "chanukah-5672-03",
+          "section_id": "chanukah",
+          "section_title_he": "חנוכה",
+          "header_he": "התעלות השמן והחשמונאים מעל גבולי הגשם ויישוב מלכותם בישראל",
+          "year_num": 5672,
+          "year_he": "תרע\"ב",
+          "historical_era": "pre_wwi_sochatchov",
+          "opening_catalyst_he": "שבת כ״א ע״ב: ולא היה בו אלא להדליק יום אחד ונעשה בו נס והדליקו ממנו שמונה ימים",
+          "kushya_he": "מאחר שבפך השמן היה שיעור המספיק להדליק לילה אחד בדרך הטבע, נמצא שהנס לא היה אלא בשבעה ימים בלבד – ומדוע קבעו שמונה ימי חנוכה? | כיצד ייתכן שהחשמונאים קדושי העליון שמסרו נפשם על התורה (והגמרא עצמה קוראת לאותם מנצחים",
+          "core_yesod_he": "חלות הנס ('נס' מלשון הגבהה) מגביהה את הנברא מעל גבולי הגשם והטבע אל שורש החכמה העליונה שלמעלה מכל ההפכים – הן בשמן המנורה שפשט את צורתו הטבעית והן בצדיקי החשמונאים שהתעלו במסירות נפשם מעל גבולי ההתחלקות השבטית.",
+          "avodah_he": "להתבונן בכוחה של מסירות נפש אמיתית על קדושת ה' ותורתו, המגביהה אף את גופו של האדם מעל מגבלות החומר והטבע.",
+          "shared_anchors": [
+            {
+              "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
+              "display_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳"
+            }
+          ],
+          "unique_anchors": [
+            {
+              "sefaria_ref": "Isaiah 13:2",
+              "display_he": "ישעיהו י״ג:ב׳"
+            },
+            {
+              "sefaria_ref": "Isaiah 49:22",
+              "display_he": "ישעיהו מ״ט:כ״ב"
+            },
+            {
+              "sefaria_ref": "Megillah 6a:12",
+              "display_he": "מגילה ו׳ ע״א"
+            },
+            {
+              "sefaria_ref": "Midrash Tanchuma, Tazria 8:1",
+              "display_he": "מדרש תנחומא, תזריע ח׳:א׳"
+            },
+            {
+              "sefaria_ref": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Kingdom of David",
+              "display_he": "סידור אשכנז, שמונה עשרה (את צמח דוד)"
+            },
+            {
+              "sefaria_ref": "Zevachim 102a",
+              "display_he": "זבחים ק״ב ע״א"
+            }
+          ],
+          "evolution_edges": [
+            {
+              "from_maamar_id": "chanukah-5672-03",
+              "to_maamar_id": "vaeschanan-5677-01",
+              "relation": "shared_anchor_revisit",
+              "provenance": "deterministic",
+              "shared_refs": [
+                "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3"
+              ]
+            }
+          ]
+        },
+        {
+          "maamar_id": "vaeschanan-5677-01",
+          "section_id": "vaeschanan",
+          "section_title_he": "פרשת ואתחנן",
+          "header_he": "שלושת דרכי פתיחת שערי רצון בתפלה בתשובה ובשבת",
+          "year_num": 5677,
+          "year_he": "תרע\"ז",
+          "historical_era": "wwi_refugee_lodz",
+          "opening_catalyst_he": "דברים ג׳:כ״ג: ואתחנן אל ה' בעת ההוא לאמר",
+          "kushya_he": "מדוע נאמר ואתחנן בבניין התפעל ולא וחננתי או וחנותי? | מה נפקא מינה במה שחשב משה שהותר הנדר בעת ההיא ומדוע השמיענו זאת?",
+          "core_yesod_he": "תפלה המתפרצת מתכלית עומק הלב למעלה מכל גבול וגדר פותחת בעצמה את שערי הרצון העליון, ובשבת מתקיימים כל שלושת שורשי הקרבה והרצון.",
+          "avodah_he": "לעורר תפלה אמיתית מתוך עומק הלב ולאחוז בקדושת השבת כפתח טבעי לתשובה ולדבקות ברצון העליון.",
+          "shared_anchors": [
+            {
+              "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
+              "display_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳"
+            }
+          ],
+          "unique_anchors": [
+            {
+              "sefaria_ref": "Deuteronomy 3:23",
+              "display_he": "דברים ג׳:כ״ג"
+            },
+            {
+              "sefaria_ref": "Deuteronomy 4:1",
+              "display_he": "דברים ד׳:א׳"
+            },
+            {
+              "sefaria_ref": "Genesis 1:5",
+              "display_he": "בראשית א׳:ה׳"
+            },
+            {
+              "sefaria_ref": "Psalms 104:35",
+              "display_he": "תהלים ק״ד:ל״ה"
+            },
+            {
+              "sefaria_ref": "Rashi on Deuteronomy 29:12:2",
+              "display_he": "רש\"י על דברים כ״ט:י״ב:ב׳"
+            },
+            {
+              "sefaria_ref": "Rashi on Deuteronomy 3:29:1",
+              "display_he": "רש\"י על דברים ג׳:כ״ט:א׳"
+            }
+          ],
+          "evolution_edges": [
+            {
+              "from_maamar_id": "vaeschanan-5677-01",
+              "to_maamar_id": "miketz-5679-01",
+              "relation": "shared_anchor_revisit",
+              "provenance": "deterministic",
+              "shared_refs": [
+                "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3"
+              ]
+            }
+          ]
+        },
+        {
+          "maamar_id": "miketz-5679-01",
+          "section_id": "miketz",
+          "section_title_he": "פרשת מקץ",
+          "header_he": "בחינת יוסף כקדושת שבת הנעלמת מול השבטים כקדושת יום טוב",
+          "year_num": 5679,
+          "year_he": "תרע\"ט",
+          "historical_era": "post_wwi_poland_otwock",
+          "opening_catalyst_he": "בראשית רבה פ״ט:ג׳: אשרי הגבר אשר שם ה' מבטחו",
+          "kushya_he": "מדוע פתח המדרש בשבח ביטחונו של יוסף בה׳ וסיים שנענש בשנתיים על שהשתדל אצל שר המשקים? | כיצד מכנה המדרש את מכירת יוסף עצתן של שבטים ומשמע שלעתיד תיבנה עצה זו?",
+          "core_yesod_he": "קדושה עליונה ביותר כבחינת שבת ויוסף פועלת בהעלם ובלי תפיסת יד אדם, ואילו בחינת יום טוב והשבטים ממשיכה את הקדושה מטה מטה בהתגלות.",
+          "avodah_he": "לדעת שערך המעשה אינו נמדד רק בגודל ההשתדלות החיצונית אלא בהתאמתו למדרגת ההעלם או ההתגלות של האדם ושל הזמן.",
+          "shared_anchors": [
+            {
+              "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
+              "display_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳"
+            }
+          ],
+          "unique_anchors": [
+            {
+              "sefaria_ref": "Arakhin 10b:2",
+              "display_he": "ערכין י׳ ע״ב"
+            },
+            {
+              "sefaria_ref": "Chiddushei HaRadal on Vayikra Rabbah 6:5:5",
+              "display_he": "חידושי הרד״ל על ויקרא רבה ו׳:ה׳:ה׳"
+            },
+            {
+              "sefaria_ref": "Isaiah 66:23",
+              "display_he": "ישעיהו ס״ו:כ״ג"
+            },
+            {
+              "sefaria_ref": "Ketem Paz on Zohar 346:10",
+              "display_he": "כתם פז על ספר הזהר שמ״ו:י׳"
+            },
+            {
+              "sefaria_ref": "Leviticus 23:37",
+              "display_he": "ויקרא כ״ג:ל״ז"
+            },
+            {
+              "sefaria_ref": "Maor VaShemesh, Miketz 1",
+              "display_he": "מאור ושמש, מקץ א׳"
+            }
+          ],
+          "evolution_edges": [
+            {
+              "from_maamar_id": "miketz-5679-01",
+              "to_maamar_id": "shemos-5680-01",
+              "relation": "shared_anchor_revisit",
+              "provenance": "deterministic",
+              "shared_refs": [
+                "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3"
+              ]
+            }
+          ]
+        },
+        {
+          "maamar_id": "shemos-5680-01",
+          "section_id": "shemos",
+          "section_title_he": "פרשת שמות",
+          "header_he": "טעם עיכוב הגאולה ושיתוף כבוד שמים בצערן של ישראל",
+          "year_num": 5680,
+          "year_he": "תר\"פ",
+          "historical_era": "post_wwi_poland_otwock",
+          "opening_catalyst_he": "שמות ו׳:א׳: ויאמר ה' אל משה עתה תראה אשר אעשה לפרעה כי ביד חזקה ישלחם וגו'",
+          "kushya_he": "כיצד השיב הפסוק עתה תראה על טענת משה מדוע נשלח תחילה ונצמח מזה הכבדת השעבוד? | אף שיציאת מצרים הייתה במתנת חסד, עדיין יכלו המקטרגים לטעון שלא שלמו ארבע מאות שנות שעבוד?",
+          "core_yesod_he": "אין קטרוג חל על צער השכינה, ועל כן מתגלגלים מאורעות שבהם חוצפת האויבים מביאה לידי חילול השם ומכריחה את ישועת ישראל.",
+          "avodah_he": "להשתתף בעת התפילה בצער השכינה ובפגיעת כבוד שמים ולא להתמקד רק בבקשת הצלה פרטית.",
+          "shared_anchors": [
+            {
+              "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
+              "display_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳"
+            }
+          ],
+          "unique_anchors": [
+            {
+              "sefaria_ref": "Exodus 14:19",
+              "display_he": "שמות י״ד:י״ט"
+            },
+            {
+              "sefaria_ref": "Gittin 56b:9",
+              "display_he": "גיטין נ״ו ע״ב"
+            },
+            {
+              "sefaria_ref": "Midrash Lekach Tov, Genesis 18:25:1",
+              "display_he": "מדרש לקח טוב, בראשית י״ח:כ״ה:א׳"
+            },
+            {
+              "sefaria_ref": "Rabbeinu Bahya, Shemot 5:22:1",
+              "display_he": "רבנו בחיי, שמות ה׳:כ״ב:א׳"
+            },
+            {
+              "sefaria_ref": "Pesikta DeRav Kahana 11:1",
+              "display_he": "פסיקתא דרב כהנא י״א:א׳"
+            },
+            {
+              "sefaria_ref": "Ezekiel 36:20",
+              "display_he": "יחזקאל ל״ו:כ׳"
+            }
+          ],
+          "evolution_edges": []
+        }
+      ]
+    },
+    {
       "group_id": "cy-calendar-bridge-zohar-pe-acbd28cd19",
       "title_he": "גשר מועד ופרשה: זוהר הקדוש, פקודי נ״א:תשל״ו",
       "basis": "calendar_bridge",
@@ -69896,6 +69705,10 @@
               "display_he": "בראשית רבה כ׳:י״א"
             },
             {
+              "sefaria_ref": "Bereishit Rabbah 96:3",
+              "display_he": "בראשית רבה צ״ו:ג׳"
+            },
+            {
               "sefaria_ref": "Chomat Anakh on Torah, Genesis 47:28:1",
               "display_he": "חומת אנך על התורה, בראשית מ״ז:כ״ח:א׳"
             },
@@ -69906,10 +69719,6 @@
             {
               "sefaria_ref": "Eruvin 18b:11",
               "display_he": "עירובין י״ח ע״ב"
-            },
-            {
-              "sefaria_ref": "Isaiah 41:14",
-              "display_he": "ישעיהו מ״א:י״ד"
             }
           ],
           "evolution_edges": [
@@ -74401,10 +74210,9 @@
         "cy-kushya-target-genesis-42-738716cebd",
         "cy-kushya-target-shabbat-22-83b7a6950c",
         "cy-kushya-target-proverbs-1-e46fa80cd6",
+        "cy-calendar-bridge-shemot-r-816adc931c",
         "cy-calendar-bridge-esther-r-314e012cfe",
         "cy-calendar-bridge-siddur-r-d3e0790a80",
-        "cy-calendar-bridge-hasagot--cfd865049b",
-        "cy-calendar-bridge-shemot-r-816adc931c",
         "cy-calendar-bridge-shabbat--a59adec774",
         "cy-calendar-bridge-ezekiel--e9cc456132",
         "cy-calendar-bridge-siddur-a-20f8703fe4",
@@ -74476,6 +74284,7 @@
         "cy-calendar-bridge-rashi-on-bf26b66116",
         "cy-calendar-bridge-rosh-has-c01c112151",
         "cy-calendar-bridge-genesis--a40e6a2394",
+        "cy-calendar-bridge-hasagot--cfd865049b",
         "cy-calendar-bridge-zohar-pe-acbd28cd19",
         "cy-calendar-bridge-bereishi-c8524dd5c7",
         "cy-calendar-bridge-deuteron-1b95756f65",
@@ -74881,7 +74690,7 @@
       "cy-calendar-bridge-isaiah-9-47a51ba92f"
     ],
     "chanukah-5674-09": [
-      "cy-calendar-bridge-hasagot--cfd865049b",
+      "cy-calendar-bridge-shemot-r-816adc931c",
       "cy-calendar-bridge-sifra-ba-80a96c735c",
       "cy-calendar-bridge-siddur-s-ef0655bce4"
     ],
@@ -75383,8 +75192,8 @@
       "cy-kushya-target-genesis-45-d01fb76327",
       "cy-kushya-target-genesis-41-58d18421fe",
       "cy-kushya-target-ramban-on--eaa1a11c35",
-      "cy-calendar-bridge-siddur-r-d3e0790a80",
       "cy-calendar-bridge-shemot-r-816adc931c",
+      "cy-calendar-bridge-siddur-r-d3e0790a80",
       "cy-calendar-bridge-ezekiel--e9cc456132",
       "cy-calendar-bridge-yoma-18a-0edac7ec8b",
       "cy-calendar-bridge-zevachim-1f395857e4",
@@ -75441,18 +75250,18 @@
       "cy-calendar-bridge-rashi-on-f34af94ff7"
     ],
     "miketz-5678-03": [
-      "cy-calendar-bridge-hasagot--cfd865049b",
+      "cy-calendar-bridge-shemot-r-816adc931c",
       "cy-calendar-bridge-rosh-has-c01c112151",
       "cy-high-idf-anchor-exodus-2-7de670e320"
     ],
     "miketz-5679-01": [
       "cy-opening-anchor-bereishit-9a3830bb43",
       "cy-kushya-target-job-12-14-d1897fb4d2",
-      "cy-calendar-bridge-hasagot--cfd865049b",
       "cy-calendar-bridge-ezekiel--e9cc456132",
       "cy-calendar-bridge-isaiah-4-433d8d45e1",
       "cy-calendar-bridge-bereishi-c8709cb656",
       "cy-calendar-bridge-bereishi-a48a179c7e",
+      "cy-calendar-bridge-hasagot--cfd865049b",
       "cy-calendar-bridge-psalms-1-0c133a51bb"
     ],
     "miketz-5680-01": [
@@ -75714,7 +75523,6 @@
     "vaeschanan-5675-01": [
       "cy-opening-anchor-devarim-r-6888faed73",
       "cy-kushya-target-ramban-on--8f54d0251a",
-      "cy-calendar-bridge-hasagot--cfd865049b",
       "cy-calendar-bridge-shemot-r-816adc931c",
       "cy-calendar-bridge-megillah-76ce2144dd",
       "cy-calendar-bridge-rosh-has-d9eae08bfd"
@@ -75723,7 +75531,6 @@
       "cy-opening-anchor-devarim-r-9b6c1462ca"
     ],
     "vaeschanan-5675-03": [
-      "cy-calendar-bridge-hasagot--cfd865049b",
       "cy-calendar-bridge-shemot-r-816adc931c"
     ],
     "vaeschanan-5675-04": [
@@ -75784,7 +75591,6 @@
     ],
     "vaeschanan-5680-01": [
       "cy-opening-anchor-deuterono-fed84c19b2",
-      "cy-calendar-bridge-hasagot--cfd865049b",
       "cy-calendar-bridge-shemot-r-816adc931c",
       "cy-high-idf-anchor-yoma-86b-0a1e917e0c"
     ],
@@ -75880,8 +75686,8 @@
     "vayechi-5675-02": [
       "cy-opening-anchor-genesis-4-11158e0e04",
       "cy-kushya-target-ezekiel-36-c247f14a38",
-      "cy-calendar-bridge-esther-r-314e012cfe",
       "cy-calendar-bridge-shemot-r-816adc931c",
+      "cy-calendar-bridge-esther-r-314e012cfe",
       "cy-calendar-bridge-bereishi-c8524dd5c7",
       "cy-calendar-bridge-midrash--cb6d867297"
     ],
@@ -76025,7 +75831,7 @@
     ],
     "vayeshev-5673-01": [
       "cy-opening-anchor-bereishit-37fc02041b",
-      "cy-calendar-bridge-hasagot--cfd865049b",
+      "cy-calendar-bridge-shemot-r-816adc931c",
       "cy-calendar-bridge-yoma-18a-0edac7ec8b",
       "cy-calendar-bridge-vayikra--d6013bd40e",
       "cy-calendar-bridge-pirkei-a-ce9e72f3be",
@@ -76221,7 +76027,7 @@
       "cy-kushya-target-bereishit--0399ecaacc",
       "cy-kushya-target-midrash-mi-29e8d4bbbf",
       "cy-kushya-target-isaiah-63--4cd0526eaa",
-      "cy-calendar-bridge-hasagot--cfd865049b",
+      "cy-calendar-bridge-shemot-r-816adc931c",
       "cy-calendar-bridge-yoma-18a-0edac7ec8b",
       "cy-calendar-bridge-genesis--f59f414844",
       "cy-calendar-bridge-bereishi-65f7a76887",
@@ -76399,7 +76205,7 @@
       "cy-opening-anchor-genesis-4-c0553cc7ad",
       "cy-kushya-target-proverbs-2-04076b7c7d",
       "cy-kushya-target-bereishit--e5eea50b68",
-      "cy-calendar-bridge-hasagot--cfd865049b",
+      "cy-calendar-bridge-shemot-r-816adc931c",
       "cy-calendar-bridge-bereishi-c8709cb656",
       "cy-calendar-bridge-proverbs-352d01fbdc",
       "cy-calendar-bridge-genesis--a879415e21"

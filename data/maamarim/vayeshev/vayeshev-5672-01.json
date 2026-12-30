@@ -1820,18 +1820,6 @@
         "k2"
       ],
       "step_he": "יישוב עניין יעקב והמדרש: אסור להקדים שלווה בלא עבודת הבירור",
-      "typos": [
-        {
-          "char_start": 1136,
-          "char_end": 1142,
-          "original_he": "ובההיא",
-          "suggested_he": "ובההוא",
-          "kind": "ocr_letter_swap",
-          "note_he": "טעות בלשון התרגום בהחלפת ווי״ו ביו״ד בתיבת ובההוא",
-          "detection_source": "citation_compare",
-          "suggested_nikud": "וּבְהַהוּא"
-        }
-      ],
       "blueprint_moves": [
         {
           "step_id": "p7-m1",
@@ -3215,13 +3203,13 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s05-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7989,
+          "composite_score": 0.841,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.637,
+            "lexical_fidelity": 0.7216,
             "relevance": 0.9,
-            "topic_alignment": 0.7369,
+            "topic_alignment": 0.8028,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3229,7 +3217,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -3300,7 +3288,9 @@
           126
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-1222926a",
+      "angle_label_he": "בירור חלקי הקדושה מצריך ניקיון על ידי הכנעה"
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s05-06",
@@ -5081,23 +5071,21 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s07-24",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5683,
-          "weakest_dimension": "relevance",
-          "triage_tier": "escalate",
+          "composite_score": 0.7621,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.475,
-            "relevance": 0.274,
-            "topic_alignment": 0.4525,
+            "lexical_fidelity": 0.6062,
+            "relevance": 0.7073,
+            "topic_alignment": 0.7128,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
