@@ -512,7 +512,7 @@ test.describe("Citation, Parallel & Blind Audit Drawers", () => {
     await waitForReaderReady(page, c5673.title.header_he);
 
     const alDrawer = page.getByRole("dialog", {
-      name: /עיין בפנים: סידור אשכנז ז׳/,
+      name: /עיין בפנים: סידור אשכנז.*ז׳/,
     });
     await expect(alDrawer).toBeVisible({ timeout: 15_000 });
     const alExcerpt = assertDefined(

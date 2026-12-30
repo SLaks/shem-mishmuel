@@ -1208,11 +1208,21 @@ _CANONICAL_GERESH_POINTED_STEMS: dict[str, str] = {
 
 def _active_geresh_ocr_swap_rules(learning_path: Path | None = None) -> dict[str, tuple[str, str, str]]:
     """Overlay baseline Piotrkow geresh `ו`/`י` swaps with promoted `typo.learned_ocr_pairs` geresh stems."""
+    from smlib.adaptive_patterns import load_effective_pattern_set_from_disk
+
     rules = dict(_KNOWN_GERESH_OCR_SWAPS)
     eff_lp = resolve_learning_path(SHARDS_DIR, learning_path)
+    valid_non_typo = {
+        rtr.normalize_tok(t)
+        for t in load_effective_pattern_set_from_disk("valid_hebrew_non_typo_words_he", learning_path=eff_lp)
+    }
     if eff_lp is not None and eff_lp.exists():
         lstore = get_cached_learning_store(eff_lp)
+        valid_non_typo.update(rtr.normalize_tok(t) for t in lstore.get_active_set("typo", "known_good_words"))
         for bad_g, pay in sorted(lstore.get_active_payloads("typo", "learned_ocr_pairs").items()):
+            norm_bad = rtr.normalize_tok(bad_g)
+            if norm_bad in valid_non_typo:
+                continue
             sugg_g = str((pay or {}).get("suggested_he") or "").strip()
             if bad_g not in rules and bad_g.endswith("'") and sugg_g.endswith("'") and bad_g != sugg_g:
                 nk_g = _CANONICAL_GERESH_POINTED_STEMS.get(sugg_g, "")
@@ -1227,12 +1237,16 @@ def mine_rare_geresh_ocr_swaps_to_learning(
     run_id: str,
 ) -> int:
     """Frontier 3: Mine rare `'-`ending Piotrkow print-swap tokens 1 OCR-confused edit from `GERESH_UNAMBIGUOUS`."""
-    from smlib.adaptive_patterns import record_pattern_feedback
+    from smlib.adaptive_patterns import get_effective_pattern_tokens, record_pattern_feedback
     from smlib.hebrew_norm import strip_proclitic_prefix
 
     geresh_counts: Counter[str] = Counter()
     mids_by_geresh: dict[str, set[str]] = defaultdict(set)
     unambig_stems = set(rtr.GERESH_UNAMBIGUOUS.keys())
+    valid_geresh_stems = {
+        rtr.normalize_tok(t) for t in get_effective_pattern_tokens("valid_hebrew_non_typo_words_he", store)
+    }
+    valid_geresh_stems.update(rtr.normalize_tok(t) for t in store.get_active_set("typo", "known_good_words"))
     for doc in shard_docs:
         mid = str(doc.get("maamar_id") or "").strip()
         if not mid:
@@ -1258,6 +1272,7 @@ def mine_rare_geresh_ocr_swaps_to_learning(
             continue
         if (
             rare_tok in unambig_stems
+            or rare_tok in valid_geresh_stems
             or rare_tok in _PIOTRKOW_ELISION_EXTRA_BASES
             or rare_tok in na.SKIP_GERESH_EXACT - set(_KNOWN_GERESH_OCR_SWAPS)
         ):
@@ -1268,6 +1283,8 @@ def mine_rare_geresh_ocr_swaps_to_learning(
             cand_bases.append(rare_tok[1:])
         matched_pair: tuple[str, str] | None = None
         for cb in cand_bases:
+            if cb in valid_geresh_stems:
+                continue
             stem_body = cb[:-1]
             nbrs: list[tuple[int, str]] = []
             for pos_i, ch in enumerate(stem_body):
@@ -1378,10 +1395,16 @@ def prune_false_positive_typos_in_shard(doc: dict[str, object], *, learning_path
                 continue
             t_kind = str(tp.get("kind") or tp.get("typo_category") or "").strip()
             t_orig = strip_diacritics(str(tp.get("original_he") or tp.get("printed_he") or "")).strip()
+            t_orig_norm = rtr.normalize_tok(t_orig)
             if (
                 t_kind == "ocr_letter_swap"
                 and t_orig
-                and (t_orig in valid_stems or matches_with_proclitics(t_orig, valid_stems))
+                and (
+                    t_orig in valid_stems
+                    or t_orig_norm in valid_stems
+                    or matches_with_proclitics(t_orig, valid_stems)
+                    or matches_with_proclitics(t_orig_norm, valid_stems)
+                )
             ):
                 removed += 1
                 continue

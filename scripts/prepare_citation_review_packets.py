@@ -1252,13 +1252,14 @@ def _format_parallels_block(doc: Mapping[str, Any]) -> str:
                 f"stratum=`{stratum}`" if stratum else "",
                 f"prov={prov}" if prov else "",
                 f"target_mid=`{tmid}`" if tmid else "",
-                f"self_ref=`{srid}`" if srid else "",
+                f"unified_with_self_ref=`{srid}`" if srid else "",
             )
             if t
         )
         extra_suffix = f" | {extra_tags}" if extra_tags else ""
+        sref_label = f"ext_db_key=`{sref}`" if "#" in sref and prov != "sefaria" else f"`{sref}`"
         lines.append(
-            f"- **P{idx}** `{pid}` | seg {si} | **{tier}** · `{rel}` · `{stream}` | **{disp}** (`{sref}`) | {auth}{extra_suffix}"
+            f"- **P{idx}** `{pid}` | seg {si} | **{tier}** · `{rel}` · `{stream}` | **{disp}** ({sref_label}) | {auth}{extra_suffix}"
         )
         if dh:
             lines.append(f"  - DH: `{dh}`")

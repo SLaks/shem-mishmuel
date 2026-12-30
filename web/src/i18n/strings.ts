@@ -2925,6 +2925,11 @@ const PROVIDER_HOST_PATTERNS: readonly (readonly [string, string])[] =
     (pair): readonly [string, string] => [pair[0] ?? "", pair[1] ?? ""],
   );
 
+const PROVIDER_GITHUB_PATH_PREFIXES: readonly (readonly [string, string])[] =
+  lexicon.taxonomy.provider_github_path_prefixes.map(
+    (pair): readonly [string, string] => [pair[0] ?? "", pair[1] ?? ""],
+  );
+
 function normalizeProviderId(provider: string | null | undefined): string {
   const raw = (provider ?? "").trim().toLowerCase();
   return PROVIDER_ID_ALIASES[raw] ?? raw;
@@ -2953,11 +2958,10 @@ export function inferSourceProviderFromUrl(
             return pid;
           }
         }
-        if (
-          (host === "github.com" || host === "raw.githubusercontent.com") &&
-          pathLow.includes("/sivan22/otzaria")
-        ) {
-          return "otzaria";
+        if (host === "github.com" || host === "raw.githubusercontent.com") {
+          for (const [ghPfx, ghPid] of PROVIDER_GITHUB_PATH_PREFIXES) {
+            if (ghPfx !== "" && pathLow.includes(ghPfx)) return ghPid;
+          }
         }
         if (host.includes("tashma")) return "tashma";
         if (host.includes("otzaria")) return "otzaria";
@@ -2968,7 +2972,11 @@ export function inferSourceProviderFromUrl(
       for (const [dom, pid] of PROVIDER_HOST_PATTERNS) {
         if (dom !== "" && u.includes(dom)) return pid;
       }
-      if (u.includes("sivan22/otzaria") || u.startsWith("otzaria/")) {
+      for (const [ghPfx, ghPid] of PROVIDER_GITHUB_PATH_PREFIXES) {
+        const barePfx = ghPfx.replace(/^\/+/, "");
+        if (barePfx !== "" && u.includes(barePfx)) return ghPid;
+      }
+      if (u.startsWith("otzaria/")) {
         return "otzaria";
       }
     }

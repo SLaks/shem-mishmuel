@@ -1923,9 +1923,10 @@ def apply_collocation_guardrails(
             and w.endswith("ו")
             and len(w) >= 4
             and not w.startswith(("ב", "ל", "כ", "מ"))
+            and w not in ("אינו", "שאינו", "ואינו", "כולו", "שכולו")
             and choices[i].rstrip(".,;:?!()[]\"'״׳–—- ").endswith("וֹ")
             and i + 1 < n
-            and stripped[i + 1] in ("את", "אותו", "אותה", "אותם", "אותן")
+            and stripped[i + 1] in ("את", "אותו", "אותה", "אותם", "אותן", "אותנו", "אותך", "אתכם", "אתכן")
         ):
             nxt_c_val = stripped[i + 1]
             cand_3pl = [
@@ -2197,11 +2198,27 @@ def apply_collocation_guardrails(
                 if i + 1 < n and not raw_words[i].rstrip().endswith((",", ".", ";", ":", "?", "!"))
                 else ""
             )
+            prev2_clean_ut = (
+                stripped[i - 2]
+                if i >= 2
+                and not raw_words[i - 2].rstrip().endswith((",", ".", ";", ":", "?", "!"))
+                and not raw_words[i - 1].rstrip().endswith((",", ".", ";", ":", "?", "!"))
+                else ""
+            )
             ut_hit = strip_proclitic_prefix(w, _nisba_ut_stems, allow_leading_he_drop=False)
             if ut_hit is not None:
                 pf_ut, st_ut = ut_hit
                 sg_ut, pl_ut = _nisba_ut_stems[st_ut]
-                is_pl_mod = bool(prev_clean_ut and matches_with_proclitics(prev_clean_ut, _pl_nouns))
+                is_pl_mod = bool(
+                    (prev_clean_ut and matches_with_proclitics(prev_clean_ut, _pl_nouns))
+                    or (
+                        prev2_clean_ut
+                        and matches_with_proclitics(prev2_clean_ut, _pl_nouns)
+                        and prev_clean_ut.endswith("ות")
+                        and strip_proclitic_prefix(prev_clean_ut, _nisba_ut_stems, allow_leading_he_drop=False) is None
+                        and next_clean_ut not in ("הוא", "היא", "הרי", "זה", "זו")
+                    )
+                )
                 target_ut = pl_ut if is_pl_mod else sg_ut
                 p_ut = point_proclitic_prefix(pf_ut, target_ut) if pf_ut else target_ut
                 cand_ut = f"{lead}{p_ut}{trail}"
@@ -2236,6 +2253,34 @@ def apply_collocation_guardrails(
                             choices[i] = cand_ab
                             layer_tags[i] = "valency_abstract_ut_singular"
 
+        # Structural 5d: Construct plural (`פְּנֵי`, `עֵינֵי`, `יְדֵי`, `דִּבְרֵי`, `בְּנֵי`) before Divine Name (never 1cs `-ַי`/`-ָי`)
+        if (
+            layer_tags[i] not in _PROTECTED_OVERLAY_TAGS
+            and i + 1 < n
+            and not raw_words[i].rstrip().endswith((",", ".", ";", ":", "?", "!"))
+            and norm_quotes(raw_words[i + 1].strip('.,;:?!()[]" ')) in ("ה'", 'הקב"ה', 'השי"ת', "אלקים", "אלהים")
+            and w.endswith("י")
+        ):
+            _div_cstr_map = {
+                "פני": "פְּנֵי",
+                "עיני": "עֵינֵי",
+                "ידי": "יְדֵי",
+                "דברי": "דִּבְרֵי",
+                "בני": "בְּנֵי",
+            }
+            cstr_hit = strip_proclitic_prefix(w, _div_cstr_map, allow_leading_he_drop=False)
+            if cstr_hit is not None:
+                pf_dc, st_dc = cstr_hit
+                p_dc = point_proclitic_prefix(pf_dc, _div_cstr_map[st_dc]) if pf_dc else _div_cstr_map[st_dc]
+                cand_dc = f"{lead}{p_dc}{trail}"
+                if (
+                    cand_dc != choices[i]
+                    and na.strip_nikud(cand_dc) == na.strip_nikud(rtok)
+                    and na.matches_printer_vowels(rtok, cand_dc)
+                ):
+                    choices[i] = cand_dc
+                    layer_tags[i] = "valency_construct_before_divine_name"
+
         # Structural 6: Universal Hebrew phonological impossibility guard (word-agnostic)
         if layer_tags[i] not in _PROTECTED_OVERLAY_TAGS:
             _cl, ch_core, _ct = strip_outer_punct(choices[i])
@@ -2250,6 +2295,8 @@ def apply_collocation_guardrails(
                 elif phon_defect == "post_she_heh_shva":
                     repaired_core = ch_core.replace("ה\u05b0יו", "ה\u05b8יו", 1)
                 elif phon_defect in (
+                    "duplicate_combining_mark",
+                    "hiphil_infinitive_sibilant_dagesh",
                     "word_initial_non_bgdkft_dagesh",
                     "dagesh_after_initial_shuruk_vav",
                     "garbled_patach_vav",
@@ -3673,13 +3720,19 @@ def apply_post_merge_overlay_to_doc(
             ov_proj: str | None = None
             if cons_o in oov_ov:
                 ov_proj = na.project_nikud_onto_raw(rtok, f"{lead_o}{oov_ov[cons_o]}{trail_o}")
-            elif not na.has_vowel(choices[idx]):
+            else:
                 ov_hit = strip_proclitic_prefix(cons_o, oov_ov, allow_leading_he_drop=False)
-                if ov_hit is not None:
+                if ov_hit is not None and (
+                    not na.has_vowel(choices[idx])
+                    or (len(ov_hit[1]) >= 5 and cons_o not in _poly_cons and ov_hit[1] not in _poly_cons)
+                    or ov_hit[1] in ("איתא", "אלקות", "כנישו", "מדמא", "למיתי")
+                ):
                     pf_ov, st_ov = ov_hit
                     p_ov = point_proclitic_prefix(pf_ov, oov_ov[st_ov]) if pf_ov else oov_ov[st_ov]
                     ov_proj = na.project_nikud_onto_raw(rtok, f"{lead_o}{p_ov}{trail_o}")
-                elif len(cons_o) >= 4 and cons_o.endswith("יי"):
+                elif not na.has_vowel(choices[idx]):
+                    ov_hit = None
+                if ov_proj is None and not na.has_vowel(choices[idx]) and len(cons_o) >= 4 and cons_o.endswith("יי"):
                     sing_cons = cons_o[:-1]
                     sing_p = oov_ov.get(sing_cons) or single_yod_lex.get(sing_cons)
                     if sing_p is None:

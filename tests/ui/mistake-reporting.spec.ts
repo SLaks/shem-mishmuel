@@ -91,7 +91,7 @@ test.describe("Mistake Reporting & AI Prompt Collection UI", () => {
     });
 
     // 1. Report from text selection toolbar (short Hebrew phrase)
-    const snippet = "סוּמָא מוֹלִיד";
+    const snippet = "סוֹמֵא מוֹלִיד";
     await selectSubstringInLocator(page, seg2.locator("p").first(), snippet);
     const selToolbar = page.getByRole("toolbar", { name: "פעולות טקסט נבחר" });
     await expect(selToolbar).toBeVisible();
@@ -249,7 +249,7 @@ test.describe("Mistake Reporting & AI Prompt Collection UI", () => {
     await modal.getByRole("button", { name: "סגור" }).click();
 
     // 3. Select text in segment 2 and click the SEGMENT GUTTER flag button
-    const phrase2 = "אֵין סוּמָא מוֹלִיד";
+    const phrase2 = "אֵין סוֹמֵא מוֹלִיד";
     await selectSubstringInLocator(page, seg2.locator("p").first(), phrase2);
     await seg2.getByRole("button", { name: /דווח שגיאה בקטע/ }).click();
 

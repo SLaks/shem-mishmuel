@@ -1248,6 +1248,13 @@ def repair_impossible_phonological_nikud(pointed: str, next_cons: str = "") -> s
                     cls[ip0] = (cons[0], f"{d0}\u05b4")
             changed = True
 
+    # Deduplicate repeated identical combining codepoints inside any single consonant cluster (`הַנֶּּפֶשׁ` -> `הַנֶּפֶשׁ`, `הַשּּׁוֹחַד` -> `הַשּׁוֹחַד`)
+    for idx_dup in heb_indices:
+        b_dup, m_dup = cls[idx_dup]
+        if len(m_dup) > 1 and len(set(m_dup)) < len(m_dup):
+            cls[idx_dup] = (b_dup, "".join(dict.fromkeys(m_dup)))
+            changed = True
+
     # Repair garbled patach before unpointed medial vav (`תְּפִלַּות` -> `תְּפִלּוֹת`, `דְּמִפַּורְסַם` -> `דְּמִפּוּרְסַם`)
     for pos_v in range(1, len(heb_indices) - 1):
         ip_c = heb_indices[pos_v - 1]
@@ -1334,11 +1341,22 @@ def repair_impossible_phonological_nikud(pointed: str, next_cons: str = "") -> s
             "ו\u05b9\\2\u05bb",
             rebuilt,
         )
-    # Repair def_article_patach_missing_dagesh (`הַקֵץ -> הַקֵּץ`, `שֶׁהַשַׂר -> שֶׁהַשַּׂר`)
+    # Repair def_article_patach_missing_dagesh (`הַקֵץ -> הַקֵּץ`, `שֶׁהַשַׂר -> שֶׁהַשַּׂר`, CCC-safe with `\u05bc` included in group 3)
     if len(cons) >= 3:
         rebuilt = re.sub(
-            r"^((?:[^א-ת]*)(?:[ובכלמשד][\u05b0-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7]*)?ה\u05bc?\u05b7)([בגדכפתקצטסזשנמלי])([\u05b4-\u05bb\u05c1\u05c2\u05c7]+)",
+            r"^((?:[^א-ת]*)(?:[ובכלמשד][\u05b0-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7]*)?ה\u05bc?\u05b7)([בגדכפתקצטסזשנמלי])([\u05b4-\u05bc\u05c1\u05c2\u05c7]+)",
             lambda m: m.group(0) if "\u05bc" in m.group(3) else f"{m.group(1)}{m.group(2)}\u05bc{m.group(3)}",
+            rebuilt,
+        )
+    # Repair Hiphil infinitive sibilant spurious dagesh (`לְהַשְּׁמִיד -> לְהַשְׁמִיד`, `לְהַשְּׁגִּיחַ -> לְהַשְׁגִּיחַ`, mark-order independent)
+    if len(cons) >= 6 and not cons.endswith(("ים", "ין", "ות", "ית")):
+        rebuilt = re.sub(
+            r"^((?:[^א-ת]*)(?:[ושכ][\u05b0-\u05bd\u05c1\u05c2\u05c7]*)?ל\u05b0ה\u05b7)([שסזצ])([\u05b0\u05bc\u05c1\u05c2]*)([א-ת][\u05b0-\u05bd\u05c1\u05c2\u05c7]*\u05b4י?[א-ת][\u05b0-\u05bd\u05c1\u05c2\u05c7]*)$",
+            lambda m: (
+                m.group(1) + m.group(2) + m.group(3).replace("\u05bc", "") + m.group(4)
+                if ("\u05bc" in m.group(3) and "\u05b0" in m.group(3))
+                else m.group(0)
+            ),
             rebuilt,
         )
     # Repair reduplicated_root_dagesh_after_shva (`מְמַשְׁמֵּשׁ -> מְמַשְׁמֵשׁ` in either raw or CCC mark order)
@@ -1369,6 +1387,10 @@ def is_phonologically_impossible_nikud(pointed: str, next_cons: str = "") -> str
     core = canonicalize_pointed_hebrew_key((pointed or "").strip(".,;:?!()[]\"'״׳–—- "))
     if not core:
         return None
+    for _m_cl in re.finditer(r"[א-ת]([\u05b0-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7]{2,})", core):
+        _mks = _m_cl.group(1)
+        if len(set(_mks)) < len(_mks):
+            return "duplicate_combining_mark"
     if _INITIAL_GUTTURAL_SHVA_RE.search(core):
         return "initial_guttural_shva"
     if _POST_SHE_HEH_SHVA_RE.search(core):
@@ -1426,6 +1448,15 @@ def is_phonologically_impossible_nikud(pointed: str, next_cons: str = "") -> str
         and not any(ch in m_hadag.group("m1") for ch in ("\u05b1", "\u05b2", "\u05b3"))
     ):
         return "def_article_patach_missing_dagesh"
+    if (
+        len(cons_core) >= 6
+        and not cons_core.endswith(("ים", "ין", "ות", "ית"))
+        and re.match(
+            r"^(?:[ושכ][\u05b0-\u05bd\u05c1\u05c2\u05c7]*)?ל\u05b0ה\u05b7[שסזצ][\u05b0\u05bc\u05c1\u05c2]*\u05bc[\u05b0\u05c1\u05c2]*[א-ת][\u05b0-\u05bd\u05c1\u05c2\u05c7]*\u05b4י?[א-ת][\u05b0-\u05bd\u05c1\u05c2\u05c7]*$",
+            core,
+        )
+    ):
+        return "hiphil_infinitive_sibilant_dagesh"
     m_redup = re.search(
         r"([קצטסזשנמלי])[\u05b4-\u05bb\u05c1\u05c2\u05c7]+[א-ת][\u05c1\u05c2]*\u05b0[\u05c1\u05c2]*\1([\u05b0-\u05bb\u05c1\u05c2\u05c7]*)\u05bc",
         core,

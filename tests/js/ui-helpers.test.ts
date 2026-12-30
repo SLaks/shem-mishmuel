@@ -333,6 +333,7 @@ describe("Note 98 UI & SSOT parity helpers", () => {
     assert.equal(inferSourceProviderFromUrl(null, "https://example.com/search?q=otzaria"), "sefaria");
     assert.equal(inferSourceProviderFromUrl(null, "https://en.wikipedia.org/wiki/Tashma"), "sefaria");
     assert.equal(inferSourceProviderFromUrl(null, "https://github.com/sivan22/otzaria-library/blob/main/a.txt"), "otzaria");
+    assert.equal(inferSourceProviderFromUrl(null, "https://github.com/Otzaria/otzaria-library/blob/main/Otzaria/a.txt"), "otzaria");
     assert.equal(inferSourceProviderFromUrl(null, "https://www.sefaria.org/Genesis.1.1"), "sefaria");
     assert.equal(inferSourceProviderFromUrl(null, "https://he.wikisource.org/wiki/Foo"), "wikisource_he");
   });

@@ -794,6 +794,7 @@ class AdaptiveLearningStore:
         self.doc = doc
         self._degraded = bool(degraded)
         self._gold_doc_override = gold_doc_override
+        self._mutation_seq: int = 0
         self._ensure_structure()
 
     @property
@@ -978,6 +979,12 @@ class AdaptiveLearningStore:
                     f"Refusing locked_update on {target}: store loaded in degraded state after parse failure."
                 )
             result = updater(store)
+            try:
+                approx_sz = target.stat().st_size if target.exists() else 0
+            except OSError:
+                approx_sz = 0
+            if approx_sz >= 6_500_000 or len(json.dumps(store.doc, ensure_ascii=False)) >= 6_500_000:
+                store.compact_store()
             store.doc["updated_at"] = _utc_now()
             atomic_write_json(target, store.doc, indent=None)
             return result
@@ -1055,6 +1062,7 @@ class AdaptiveLearningStore:
             cur_p.update(payload)
             entry["payload"] = cur_p
 
+        self._mutation_seq += 1
         return _recompute_status(entry, policy, protected=(norm_key in protected_keys))
 
     def record_channel_metric(self, pipeline: str, channel: str, *, outcome: str) -> None:
@@ -1167,6 +1175,7 @@ class AdaptiveLearningStore:
         if note:
             entry["note"] = note
         entry["pinned_at"] = _utc_now()
+        self._mutation_seq += 1
         return entry
 
     def revoke(self, pipeline: str, list_name: str, key: str, *, note: str = "") -> dict[str, Any]:
@@ -1183,6 +1192,7 @@ class AdaptiveLearningStore:
         if note:
             entry["note"] = note
         entry["revoked_at"] = _utc_now()
+        self._mutation_seq += 1
         return entry
 
     def detect_channel_drift(self, *, min_samples: int = 20, min_precision: float = 0.15) -> list[dict[str, Any]]:
@@ -1273,6 +1283,8 @@ class AdaptiveLearningStore:
                         if isinstance(exs, list) and len(exs) > max_observing_examples:
                             ent["examples"] = exs[:max_observing_examples]
                             trimmed_examples += 1
+        if pruned_entries or demoted_entries or trimmed_examples:
+            self._mutation_seq += 1
         return {
             "pruned_entries": pruned_entries,
             "demoted_entries": demoted_entries,

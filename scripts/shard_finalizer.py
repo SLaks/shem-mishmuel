@@ -533,6 +533,7 @@ def mine_all_corpus_learning(
         run_id=f"{run_id}:ang_hon",
         learning_path=learning_path,
     )
+    comp = store.compact_store()
     return {
         "edge_particles": n_edge,
         "note88_patterns": n_pat,
@@ -541,4 +542,5 @@ def mine_all_corpus_learning(
         "geresh_ocr_swaps": n_ger,
         "ubiquitous_angles": n_ang,
         "honorific_abbrs": n_hon,
+        "compacted_pruned": int(comp.get("pruned_entries", 0)),
     }

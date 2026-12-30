@@ -789,6 +789,11 @@ class WorksRegistry:
         ("opensiddur.org", "opensiddur"),
     )
 
+    PROVIDER_GITHUB_PATH_PREFIXES: tuple[tuple[str, str], ...] = (
+        ("/sivan22/otzaria", "otzaria"),
+        ("/otzaria/otzaria-library", "otzaria"),
+    )
+
     def normalize_provider_id(self, provider: str) -> str:
         raw = (provider or "").strip().lower()
         return self.PROVIDER_ID_ALIASES.get(raw, raw)
@@ -817,8 +822,10 @@ class WorksRegistry:
                 for dom, pid in self.PROVIDER_HOST_PATTERNS:
                     if host == dom or host.endswith(f".{dom}"):
                         return pid
-                if host in ("github.com", "raw.githubusercontent.com") and "/sivan22/otzaria" in path_low:
-                    return "otzaria"
+                if host in ("github.com", "raw.githubusercontent.com"):
+                    for gh_pfx, gh_pid in self.PROVIDER_GITHUB_PATH_PREFIXES:
+                        if gh_pfx in path_low:
+                            return gh_pid
                 if "tashma" in host:
                     return "tashma"
                 if "otzaria" in host:
@@ -827,7 +834,10 @@ class WorksRegistry:
                 for dom, pid in self.PROVIDER_HOST_PATTERNS:
                     if dom in u:
                         return pid
-                if "sivan22/otzaria" in u or u.startswith("otzaria/"):
+                for gh_pfx, gh_pid in self.PROVIDER_GITHUB_PATH_PREFIXES:
+                    if gh_pfx.lstrip("/") in u:
+                        return gh_pid
+                if u.startswith("otzaria/"):
                     return "otzaria"
         return explicit or "sefaria"
 
@@ -1096,6 +1106,7 @@ class WorksRegistry:
             "provider_id_aliases": dict(self.PROVIDER_ID_ALIASES),
             "ref_prefix_providers": [[k, v] for k, v in self.REF_PREFIX_PROVIDERS],
             "provider_host_patterns": [[k, v] for k, v in self.PROVIDER_HOST_PATTERNS],
+            "provider_github_path_prefixes": [[k, v] for k, v in self.PROVIDER_GITHUB_PATH_PREFIXES],
         }
 
     def export_web_sefer_aliases(self) -> list[dict[str, Any]]:

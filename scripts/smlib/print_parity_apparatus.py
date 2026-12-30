@@ -1283,10 +1283,12 @@ def apply_cross_granularity_subsumption(
         if str(c.get("sefaria_ref") or "").strip() and not str(c.get("sefaria_ref") or "").startswith("External:")
     }
     cited_by_seg: dict[int, list[str]] = defaultdict(list)
+    all_cited_excerpts: list[str] = []
     for c in citations:
         cex = str(c.get("canonical_excerpt_he") or "")
         if cex:
             cited_by_seg[int(cast(int, c.get("seg_index") or 1))].append(cex)
+            all_cited_excerpts.append(cex)
 
     filtered: list[dict[str, object]] = []
     seen_par_keys: set[tuple[str, str]] = set()
@@ -1312,6 +1314,13 @@ def apply_cross_granularity_subsumption(
         p_ex = str(par.get("target_excerpt_he") or "")
         seg_cited = cited_by_seg.get(p_si, [])
         if p_ex and seg_cited and is_quote_only_parallel(p_ex, seg_cited):
+            continue
+        if (
+            p_ex
+            and all_cited_excerpts
+            and str(par.get("tier") or "") == "ayen_od"
+            and is_quote_only_parallel(p_ex, all_cited_excerpts)
+        ):
             continue
         filtered.append(par)
 

@@ -215,6 +215,7 @@ def _store_snapshot_key(
     return (
         tp_key,
         id(store),
+        int(getattr(store, "_mutation_seq", 0)),
         str(store.doc.get("updated_at") or ""),
         add_len,
         sup_len,
