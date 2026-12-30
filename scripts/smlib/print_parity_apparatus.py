@@ -43,7 +43,9 @@ from .hebrew_norm import (
     int_to_hebrew_gematria,
     norm_quotes,
 )
-from .hebrew_text import strip_diacritics, trim_word_boundary
+from .citation_matcher import is_quote_only_parallel
+from .year_refs import lookup_year_he
+from .hebrew_text import strip_diacritics, strip_raw_chunk_suffix, trim_word_boundary
 from .io import atomic_write_json, fast_loads, fetch_segments_map_by_refs, get_segments_schema_meta
 from .paths import LOCAL_DB_DIR
 from .schemas import (
@@ -1243,6 +1245,20 @@ def _parallel_chapter_group_key(ref_str: str) -> str:
     return ref_str.rsplit(":", 1)[0] if ":" in ref_str else ref_str
 
 
+def _unit_refs_overlap(ref_a: str, ref_b: str) -> bool:
+    if not ref_a or not ref_b:
+        return False
+    if ref_a == ref_b:
+        return True
+    m_a = re.match(r"^(Shem MiShmuel,\s+.+?\s+\d+):(\d+)(?:-(\d+))?$", ref_a)
+    m_b = re.match(r"^(Shem MiShmuel,\s+.+?\s+\d+):(\d+)(?:-(\d+))?$", ref_b)
+    if not m_a or not m_b or m_a.group(1) != m_b.group(1):
+        return False
+    a0, a1 = int(m_a.group(2)), int(m_a.group(3) or m_a.group(2))
+    b0, b1 = int(m_b.group(2)), int(m_b.group(3) or m_b.group(2))
+    return max(a0, b0) <= min(a1, b1)
+
+
 def apply_cross_granularity_subsumption(
     parallels: list[dict[str, object]],
     citations: Sequence[Mapping[str, object]],
@@ -1250,38 +1266,53 @@ def apply_cross_granularity_subsumption(
 ) -> list[dict[str, object]]:
     """Enforce Maamar > Segment > Source roll-up and join intra-corpus parallels to `self_refs` via `self_ref_id`."""
     sr_by_target: dict[str, str] = {}
+    sr_unit_pairs: list[tuple[str, str]] = []
     for sr in self_refs:
         srid = str(sr.get("self_ref_id") or "")
         t_mid = str(sr.get("target_maamar_id") or "")
-        t_uref = str(sr.get("target_unit_ref") or "")
+        t_uref = str(sr.get("target_unit_ref") or sr.get("target_ref") or "")
         if srid and t_mid:
             sr_by_target[t_mid] = srid
         if srid and t_uref:
             sr_by_target[t_uref] = srid
+            sr_unit_pairs.append((t_uref, srid))
 
-    inline_direct_refs = {
+    all_inline_cit_refs = {
         str(c.get("sefaria_ref") or "").strip()
         for c in citations
-        if c.get("citation_mode") in ("direct_quote", "explicit_locus")
+        if str(c.get("sefaria_ref") or "").strip() and not str(c.get("sefaria_ref") or "").startswith("External:")
     }
-    cited_excerpts = [str(c.get("canonical_excerpt_he") or "") for c in citations if c.get("canonical_excerpt_he")]
+    cited_by_seg: dict[int, list[str]] = defaultdict(list)
+    for c in citations:
+        cex = str(c.get("canonical_excerpt_he") or "")
+        if cex:
+            cited_by_seg[int(cast(int, c.get("seg_index") or 1))].append(cex)
 
     filtered: list[dict[str, object]] = []
+    seen_par_keys: set[tuple[str, str]] = set()
     for raw_par in parallels:
         par = dict(raw_par)
         sref = str(par.get("sefaria_ref") or "").strip()
-        # Cross-link self_ref_id so UI never renders duplicate SelfRef + Parallel cards
-        t_mid = str(par.get("target_maamar_id") or "")
+        t_mid = str(par.get("target_maamar_id") or "").strip()
         matched_srid = sr_by_target.get(t_mid) or sr_by_target.get(sref)
+        if not matched_srid and sref.startswith("Shem MiShmuel"):
+            matched_srid = next((sid for uref, sid in sr_unit_pairs if _unit_refs_overlap(sref, uref)), "")
         if matched_srid:
             par["self_ref_id"] = matched_srid
 
-        # Block pure direct-citation echoes with <25% novel non-quote content
-        if sref in inline_direct_refs:
-            t_all = _tokenize_he_stems(str(par.get("target_excerpt_he") or ""))
-            t_res = extract_quote_masked_residual_stems(str(par.get("target_excerpt_he") or ""), cited_excerpts)
-            if len(t_res) / max(1, len(t_all)) < 0.25:
+        if sref and not sref.startswith("External:"):
+            if sref in all_inline_cit_refs:
                 continue
+            pkey = (sref, t_mid)
+            if pkey in seen_par_keys:
+                continue
+            seen_par_keys.add(pkey)
+
+        p_si = int(cast(int, par.get("seg_index") or 1))
+        p_ex = str(par.get("target_excerpt_he") or "")
+        seg_cited = cited_by_seg.get(p_si, [])
+        if p_ex and seg_cited and is_quote_only_parallel(p_ex, seg_cited):
+            continue
         filtered.append(par)
 
     # Group by external work chapter/siman prefix to roll up >= 2 segment hits to Maamar scope
@@ -1805,11 +1836,17 @@ def annotate_segment_band2_biur_notes(
             continue
 
         notes: list[dict[str, object]] = []
+        if "seen_maamar_musagim" not in locals():
+            seen_maamar_musagim: set[str] = set()
 
         # 1. Sefirotic / Kabbalistic symbol decoding (e.g. כנסת ישראל -> מלכות, רפ״ח ניצוצין)
         for sym_he, expl_he, r_ref, r_disp, m_id in SEFIROTIC_SYMBOL_MAP:
+            if m_id and m_id in seen_maamar_musagim:
+                continue
             norm_sym = norm_quotes(sym_he)
-            if norm_sym in clean_raw and len(notes) < 3:
+            if re.search(rf"(?<![א-ת]){re.escape(norm_sym)}(?![א-ת])", clean_raw) and len(notes) < 3:
+                if m_id:
+                    seen_maamar_musagim.add(m_id)
                 note_obj = SegmentBiurNote(
                     note_id=f"bn-{mid}-s{sidx:02d}-sym-{len(notes) + 1}",
                     kind="sefirotic_symbol",
@@ -1821,21 +1858,37 @@ def annotate_segment_band2_biur_notes(
                 )
                 notes.append(note_obj.model_dump(mode="json", exclude_none=True))
 
-        # 2. Epistemic shorthand `כידוע` / `כנודע` axiom unpacking OR philosophical term (`היולי`, `חומר וצורה`)
-        kiyzua_m = kiyzua_rx.search(sraw)
+        # 2. Epistemic shorthand `כידוע` / `כנודע` axiom unpacking (<= 48-char local proximity, true `כ-` shorthand) OR philosophical term
+        kiyzua_spans = [
+            (m_k.start(), m_k.end(), m_k.group(0).strip())
+            for m_k in kiyzua_rx.finditer(sraw)
+            if m_k.group(0).strip() not in ("ידוע", "נודע", "מפורסם")
+        ]
         for m_id, term_he, intuition_he, r_ref, r_disp in musag_lookup:
             if len(notes) >= 3:
                 break
-            if any(n.get("musag_id") == m_id for n in notes):
+            if m_id in seen_maamar_musagim or any(n.get("musag_id") == m_id for n in notes):
                 continue
             norm_term = norm_quotes(term_he)
             is_phil = m_id in ("hiyuli", "chomer_vetzurah", "koach_ufoel", "igulim_veyosher", "cheftza_vegavra")
-            if norm_term in clean_raw and (is_phil or kiyzua_m is not None):
-                kind: SegmentBiurNoteKind = "kiyzua_axiom" if kiyzua_m is not None else "philosophical_term"
+            term_matches = list(re.finditer(rf"(?<![א-ת]){re.escape(norm_term)}(?![א-ת])", clean_raw))
+            if not term_matches:
+                continue
+            near_kiyzua = next(
+                (
+                    k_txt
+                    for ks, ke, k_txt in kiyzua_spans
+                    if any(abs(tm.start() - ke) <= 48 or abs(ks - tm.end()) <= 48 for tm in term_matches)
+                ),
+                "",
+            )
+            if is_phil or near_kiyzua:
+                seen_maamar_musagim.add(m_id)
+                kind: SegmentBiurNoteKind = "kiyzua_axiom" if near_kiyzua else "philosophical_term"
                 note_obj = SegmentBiurNote(
                     note_id=f"bn-{mid}-s{sidx:02d}-mus-{len(notes) + 1}",
                     kind=kind,
-                    anchor_he=term_he if not kiyzua_m else f"{kiyzua_m.group(0).strip()} ({term_he})",
+                    anchor_he=term_he if not near_kiyzua else f"{near_kiyzua} ({term_he})",
                     explanation_he=trim_word_boundary(intuition_he, 145),
                     root_ref=r_ref or None,
                     root_display_he=r_disp or None,
@@ -2553,8 +2606,12 @@ def build_sugya_dossiers_and_composite_threads(
 
             # Step Layer 2: Multi-stratum parallels on this segment
             for par in seg_pars:
-                pref = str(par.get("sefaria_ref") or "").strip()
-                pdisp = str(par.get("display_ref_he") or "").strip()
+                pref = strip_raw_chunk_suffix(str(par.get("sefaria_ref") or "").strip())
+                pdisp = strip_raw_chunk_suffix(str(par.get("display_ref_he") or "").strip())
+                yr_p = lookup_year_he(pref)
+                if yr_p and yr_p not in pdisp:
+                    base_pdisp = re.sub(r"\s+[א-ת]{1,3}[״׳\"']?[א-ת]?(?::[א-ת״׳\"']+)*$", "", pdisp).strip()
+                    pdisp = f"{base_pdisp} {yr_p}".strip()
                 if not pref or not pdisp or pref in seen_refs:
                     continue
                 seen_refs.add(pref)
@@ -2595,7 +2652,7 @@ def build_sugya_dossiers_and_composite_threads(
                 if isinstance(moves, list) and moves and isinstance(moves[0], Mapping)
                 else None
             )
-            synth_parts = [f"{st.display_ref_he}: {trim_word_boundary(st.note_he, 95)}" for st in steps[:4]]
+            synth_parts = [f"{st.display_ref_he}: {trim_word_boundary(st.note_he, 140)}" for st in steps[:4]]
             synth_he = " · ".join(synth_parts)
 
             tid = f"thr-{mid}-s{sidx:02d}"

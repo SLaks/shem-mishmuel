@@ -45,7 +45,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 from smlib.adaptive_learning import is_plausible_rt_expansion
 from smlib.blind import gate
 from smlib.chronology import TIER_EARLY_ACHARONIM, TIER_LATE_ACHARONIM, classify_witness_chronology
-from smlib.citation_graph import is_clean_angle_label_he
+from smlib.citation_graph import is_angle_label_grounded_in_maamar, is_clean_angle_label_he
 from smlib.citation_matcher import is_quote_only_parallel, trim_trailing_dangling_anchor_tail
 from smlib.disciple_witnesses import is_registered_disciple_witness_for_window
 from smlib.editorial_sync import verify_segment_editorial_parity
@@ -82,7 +82,7 @@ _OTZARIA_CHUNK_RE = RAW_CHUNK_MARKER_RE
 _PAREN_RE = re.compile(r"\([^()]*\)")
 _ZOHAR_MULTI_SEC_RE = re.compile(r"^Zohar,\s+.+\s+\d+:(\d+)")
 _YEAR_WORK_DISPLAY_RE = re.compile(r"(?:שפת אמת|שם משמואל)")
-_ANAPHORA_OPEN_RE = re.compile(r"^(?:ביה|איהו|אמאי|וכד|האי|וביה|דביה|ליה|עליה|תמן|והכי|ועוד)\b")
+_ANAPHORA_OPEN_RE = re.compile(r"^(?:ביה|אמאי|וביה|דביה|ליה|עליה|תמן|והכי)\b")
 _CHAPTER_INDEX_TAIL_RE = re.compile(
     r"(?:^|[\s,])(?:\d+(?::\d+)?|[א-ת]{1,3}[\"\u05F4\u05F3'][א-ת]?(?::[א-ת]{1,3}[\"\u05F4\u05F3'][א-ת]?)?|[א-ת]{1,3}:[א-ת]{1,3})$"
 )
@@ -338,7 +338,9 @@ def audit_shard_deterministic(doc: Mapping[str, Any]) -> list[ReviewDeterministi
                 f"Unattributed Tier {c_tier} Acharon citation without explicit cue: {disp} ({sref})",
             )
 
-        if "SUPERCOMMENTARY_OVER_BASE" in flags or ("Lekach Tov" in sref and raw and not has_local_explicit_cue(c, raw)):
+        if "SUPERCOMMENTARY_OVER_BASE" in flags or (
+            "Lekach Tov" in sref and raw and not has_local_explicit_cue(c, raw)
+        ):
             add(
                 si,
                 cid,
@@ -382,6 +384,15 @@ def audit_shard_deterministic(doc: Mapping[str, Any]) -> list[ReviewDeterministi
         albl = str(c.get("angle_label_he") or "").strip()
         if albl and not is_clean_angle_label_he(albl):
             add(si, cid, "P0", "garbled_angle_label", f"Garbled angle_label_he: {albl!r}")
+        elif albl:
+            mavo_h = (
+                f"{(doc.get('title') or {}).get('header_he') or ''} {(doc.get('mavo') or {}).get('summary_he') or ''}"
+            )
+            maamar_full_h = " ".join([mavo_h, *(f"{s.get('source_raw') or ''} {s.get('step_he') or ''}" for s in segs)])
+            seg_obj_a = segs_by_idx.get(si) or {}
+            cit_ctx_h = f"{mavo_h} {seg_obj_a.get('source_raw') or ''} {seg_obj_a.get('step_he') or ''}"
+            if not is_angle_label_grounded_in_maamar(albl, maamar_full_h, citation_context_he=cit_ctx_h):
+                add(si, cid, "P1", "ungrounded_angle_label", f"Ungrounded cross-maamar angle_label_he: {albl!r}")
 
         for via in c.get("cited_via") or []:
             v_sref = str(via.get("sefaria_ref") or "").strip()
@@ -440,7 +451,9 @@ def audit_shard_deterministic(doc: Mapping[str, Any]) -> list[ReviewDeterministi
             wc = _non_paren_he_word_count(ex)
             qspans = c.get("quote_spans") or []
             dspan = (c.get("diyuk_check") or {}).get("diyuk_span")
-            if wc >= 12 and not qspans:
+            is_remez_tier = str(c.get("apparatus_tier") or "") == "remez"
+            is_full_short_quote = cmode in ("direct_quote", "composite_quote") and wc <= 26
+            if wc >= 18 and not qspans and not is_remez_tier and not is_full_short_quote:
                 add(
                     si,
                     cid,
@@ -952,7 +965,9 @@ def _format_header_block(doc: Mapping[str, Any], issues: Sequence[ReviewDetermin
         f"- **Header**: {hdr}",
     ]
     if occ_lbl or occ_tags or occ_spec:
-        occ_parts = [p for p in (occ_lbl, f"special={occ_spec}" if occ_spec else "", f"tags={occ_tags}" if occ_tags else "") if p]
+        occ_parts = [
+            p for p in (occ_lbl, f"special={occ_spec}" if occ_spec else "", f"tags={occ_tags}" if occ_tags else "") if p
+        ]
         lines.append(f"- **Occasion**: {' · '.join(occ_parts)}")
     lines.extend(
         [
@@ -973,7 +988,9 @@ def _format_header_block(doc: Mapping[str, Any], issues: Sequence[ReviewDetermin
     if corrs:
         lines.append(f"- **Maamar Correspondences ({len(corrs)})**:")
         for cr in corrs:
-            pairs_s = "; ".join(f"{pr.get('source_he', '')} <-> {pr.get('target_he', '')}" for pr in (cr.get("pairs") or [])[:6])
+            pairs_s = "; ".join(
+                f"{pr.get('source_he', '')} <-> {pr.get('target_he', '')}" for pr in (cr.get("pairs") or [])[:6]
+            )
             lines.append(f"  - `{cr.get('kind', '')}` **{cr.get('title_he', '')}**: {pairs_s}")
     threads = list(doc.get("composite_threads") or [])
     if threads:

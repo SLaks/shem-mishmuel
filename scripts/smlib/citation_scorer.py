@@ -1200,8 +1200,14 @@ def _score_work_authority_match(
                 "מפרש",
             )
         )
+        wide_comm_probe = hn.norm_quotes(strip_diacritics(seg_raw[max(0, cs - 95) : min(len(seg_raw), ce + 18)]))
+        has_wide_comm = (
+            has_comm_cue
+            or any(cn in wide_comm_probe for cn in comm_names)
+            or any(kw in wide_comm_probe for kw in ('רש"י', 'פירש"י', 'רמב"ן', 'עכ"ל'))
+        )
         base_seg = ctx.segments_by_ref.get(base_tanach_ref)
-        if not has_comm_cue and base_seg:
+        if not has_wide_comm and base_seg:
             anc_toks = [
                 hn.skeleton_vav_yod(w)
                 for w in hn.norm_search_text(anc_cons, expand_abbr=True).split()
@@ -1212,7 +1218,8 @@ def _score_work_authority_match(
                 for w in hn.norm_search_text(str(base_seg.get("he_text") or ""), expand_abbr=True).split()
                 if len(w) >= 2 and w not in hn.STOPWORDS_HE
             ]
-            if len(anc_toks) >= 3 and len(set(anc_toks) & set(base_toks)) >= 3:
+            non_verse_toks = set(anc_toks) - set(base_toks)
+            if len(anc_toks) >= 3 and len(set(anc_toks) & set(base_toks)) >= 3 and len(non_verse_toks) <= 1:
                 score = min(score, 0.25)
                 flags.append("SUPERCOMMENTARY_OVER_BASE")
 
@@ -1250,7 +1257,7 @@ def _score_work_authority_match(
     #     a Rishon/Acharon commentary cannot directly satisfy an explicit Chazal attribution.
     if not is_ext_ref and target_tier >= chron.TIER_RISHONIM and not cit.get("cited_via"):
         probe_norm_c = hn.norm_quotes(probe)
-        if any(cm in probe_norm_c for cm in _CHAZAL_EXPLICIT_CUES):
+        if any(cm in probe_norm_c for cm in (*_CHAZAL_EXPLICIT_CUES, 'חכז"ל', 'חכמז"ל')):
             score = min(score, 0.22)
             flags.append("CHAZAL_CUE_NON_CHAZAL_WITNESS")
 

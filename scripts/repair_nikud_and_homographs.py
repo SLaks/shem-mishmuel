@@ -1297,11 +1297,22 @@ def propagate_canonical_vocalization_in_maamar(
         )
         is_zachor_shamor_seg = has_seg_zachor and has_seg_shamor
 
+        rec_opts = rec.get("all_opts")
         for idx, (rtok, core, ch, tg) in enumerate(zip(raw_words, cores, choices, tags, strict=True)):
-            if tg in ("skip", "sefaria_overlay", "shingle_overlay", "shadow_idiom_overlay", "ctx_override"):
+            if tg in (
+                "skip",
+                "sefaria_overlay",
+                "shingle_overlay",
+                "shadow_idiom_overlay",
+                "ctx_override",
+                "override_cache",
+            ) or tg.startswith(("colloc_", "valency_")):
                 continue
             if len(na.HEBREW_LETTER_RE.findall(core)) < 2:
                 continue
+            tok_opts = rec_opts[idx] if isinstance(rec_opts, list) and idx < len(rec_opts) else ()
+            distinct_tok_opts = {na.clean_dicta_option(o).strip(na.PUNCT_TRIM) for o in tok_opts if na.has_vowel(o)}
+            is_polysemous_unigram = len(distinct_tok_opts) >= 2
             target_core = ""
             proj: str | None = None
             if idx > 0 and (cores[idx - 1], core) in bigram_map and len(bigram_map[(cores[idx - 1], core)]) == 1:
@@ -1312,7 +1323,11 @@ def propagate_canonical_vocalization_in_maamar(
                 and len(next_bigram_map[(core, cores[idx + 1])]) == 1
             ):
                 target_core = next(iter(next_bigram_map[(core, cores[idx + 1])]))
-            elif len(na.HEBREW_LETTER_RE.findall(core)) >= 3 and len(unigram_map.get(core, set())) == 1:
+            elif (
+                not is_polysemous_unigram
+                and len(na.HEBREW_LETTER_RE.findall(core)) >= 3
+                and len(unigram_map.get(core, set())) == 1
+            ):
                 target_core = next(iter(unigram_map[core]))
 
             if target_core:
@@ -1744,10 +1759,27 @@ def apply_collocation_guardrails(
                     layer_tags[i] = "colloc_haadam_not_edom"
                     continue
 
+        # Structural 3b: Piotrkow trailing-geresh future `יהי'`/`תהי'` -> `יִהְיֶ'`/`תִּהְיֶ'` (jussive `יְהִי` never carries trailing geresh)
+        if layer_tags[i] != "sefaria_overlay" and _core.endswith(("'", "׳")):
+            yh_hit = strip_proclitic_prefix(w.rstrip("'׳"), ("יהי", "תהי"), allow_leading_he_drop=False)
+            if yh_hit is not None:
+                pf_yh, st_yh = yh_hit
+                base_yh = "יִהְיֶ" if st_yh == "יהי" else "תִּהְיֶ"
+                pointed_yh = point_proclitic_prefix(pf_yh, base_yh) if pf_yh else base_yh
+                cand_yh = f"{lead}{pointed_yh}{_core[-1]}{trail}"
+                if (
+                    cand_yh != choices[i]
+                    and na.strip_nikud(cand_yh) == na.strip_nikud(rtok)
+                    and na.matches_printer_vowels(rtok, cand_yh)
+                ):
+                    choices[i] = cand_yh
+                    layer_tags[i] = "colloc_piotrkow_yihyeh_geresh"
+                    continue
+
         # Structural 4: Temporal preposition (`אחר`/`לאחר`/`קודם`/`בעת`/`בשעת`) + verbal noun ending in `וּ` -> `וֹ`
         if (
             i >= 1
-            and layer_tags[i] not in ("sefaria_overlay", "shingle_overlay", "canonical_repeat_overlay")
+            and layer_tags[i] not in ("sefaria_overlay", "shingle_overlay")
             and not raw_words[i - 1].endswith((",", ".", ";", ":", "?", "!", ")"))
             and matches_with_proclitics(stripped[i - 1], ("אחר", "קודם", "בעת", "בשעת"))
             and "\u05b5" not in choices[i - 1]
@@ -1769,7 +1801,7 @@ def apply_collocation_guardrails(
         if (
             m_vav_hip is not None
             and i >= 1
-            and layer_tags[i] not in ("sefaria_overlay", "shingle_overlay", "canonical_repeat_overlay")
+            and layer_tags[i] not in ("sefaria_overlay", "shingle_overlay")
             and stripped[i - 1] in ("וכו'", "וכו׳", "וכו")
             and (
                 i + 1 >= n
@@ -1859,7 +1891,7 @@ def apply_collocation_guardrails(
             if applied_rule:
                 continue
 
-        _PROTECTED_OVERLAY_TAGS = {"sefaria_overlay", "shingle_overlay", "canonical_repeat_overlay"}
+        _PROTECTED_OVERLAY_TAGS = {"sefaria_overlay", "shingle_overlay"}
 
         # Universal Grammar Valency Laws (word-agnostic, zero hardcoded word lists):
         # 1. Post-`של` inseparable-preposition `בְּ-` veto (`של בְּטָלֶה` -> `בַּטָּלָה`).
@@ -2136,6 +2168,8 @@ def apply_collocation_guardrails(
                     "garbled_patach_vav",
                     "abstract_ut_3pl_hallucination",
                     "double_initial_shva",
+                    "initial_shva_bgdkft_dagesh",
+                    "def_article_patach_before_resh",
                     "dagesh_after_quiescent_yod",
                 ):
                     cand_rep = repair_impossible_phonological_nikud(ch_core, nxt_c)
@@ -3014,14 +3048,16 @@ def _process_layers_1_to_3_single_shard(
             "step_he": seg.get("step_he") or doc.get("mavo", {}).get("summary_he", ""),
         }
 
-    # Propagate canonical vocalizations across intra-maamar repeats (decoupled from citation anaphora)
+    # Propagate canonical vocalizations across intra-maamar repeats, then re-enforce collocation guardrails
     shard_stats["repeat_propagations"] += propagate_canonical_vocalization_in_maamar(
         list(seg_states.values()),
         mid=mid,
         provenance_out=shard_prov,
     )
+    for st_re in seg_states.values():
+        apply_collocation_guardrails(st_re["raw_words"], st_re["all_opts"], st_re["choices"], st_re["layer_tags"])
 
-    # Layer 3C: persistent contextual overrides (preserve Sefaria, shingle, and repeat overlays)
+    # Layer 3C: persistent contextual overrides (preserve Sefaria and shingle overlays)
     for s_idx, st in seg_states.items():
         st_raw = st["raw_words"]
         st_choices = st["choices"]
@@ -3443,6 +3479,17 @@ def apply_post_merge_overlay_to_doc(
                 )
         propagate_canonical_vocalization_in_maamar(seg_records, mid=mid, provenance_out=provenance_out)
 
+    oov_ov = {**na.load_overrides(OVERRIDES_PATH), **{k: v for k, v in (ctx_overrides or {}).items() if ":" not in k}}
+    single_yod_lex: dict[str, str] = {}
+    for rec_lex in seg_records:
+        for ch_w in rec_lex["choices"]:
+            if not na.has_vowel(ch_w):
+                continue
+            _, ch_body, _ = strip_outer_punct(ch_w)
+            cons_b = na.strip_nikud(ch_body)
+            if len(cons_b) >= 3 and cons_b.endswith("י") and not cons_b.endswith("יי") and ch_body.endswith("י"):
+                single_yod_lex.setdefault(cons_b, ch_body)
+
     for rec in seg_records:
         seg = rec["seg"]
         raw = rec["raw"]
@@ -3450,12 +3497,45 @@ def apply_post_merge_overlay_to_doc(
         tok_spans = rec["tok_spans"]
         choices = rec["choices"]
         tags = rec["layer_tags"]
+        for idx, (_, _, rtok) in enumerate(tok_spans):
+            if tags[idx] in ("skip", "sefaria_overlay", "shingle_overlay"):
+                continue
+            lead_o, core_o, trail_o = strip_outer_punct(rtok)
+            cons_o = na.strip_nikud(core_o)
+            if not cons_o:
+                continue
+            ov_proj: str | None = None
+            if cons_o in oov_ov:
+                ov_proj = na.project_nikud_onto_raw(rtok, f"{lead_o}{oov_ov[cons_o]}{trail_o}")
+            elif not na.has_vowel(choices[idx]):
+                ov_hit = strip_proclitic_prefix(cons_o, oov_ov, allow_leading_he_drop=False)
+                if ov_hit is not None:
+                    pf_ov, st_ov = ov_hit
+                    p_ov = point_proclitic_prefix(pf_ov, oov_ov[st_ov]) if pf_ov else oov_ov[st_ov]
+                    ov_proj = na.project_nikud_onto_raw(rtok, f"{lead_o}{p_ov}{trail_o}")
+                elif len(cons_o) >= 4 and cons_o.endswith("יי"):
+                    sing_cons = cons_o[:-1]
+                    sing_p = oov_ov.get(sing_cons) or single_yod_lex.get(sing_cons)
+                    if sing_p is None:
+                        nis_pool = {**single_yod_lex, **oov_ov}
+                        nis_hit = strip_proclitic_prefix(sing_cons, nis_pool, allow_leading_he_drop=False)
+                        if nis_hit is not None:
+                            sing_p = (
+                                point_proclitic_prefix(nis_hit[0], nis_pool[nis_hit[1]])
+                                if nis_hit[0]
+                                else nis_pool[nis_hit[1]]
+                            )
+                    if sing_p:
+                        ov_proj = na.project_nikud_onto_raw(rtok, f"{lead_o}{sing_p}{trail_o}")
+            if ov_proj and na.has_vowel(ov_proj) and na.matches_printer_vowels(rtok, ov_proj):
+                choices[idx] = ov_proj
+                tags[idx] = "override_cache"
         all_opts = [[] for _ in tok_spans]
         apply_collocation_guardrails([t[2] for t in tok_spans], all_opts, choices, tags)
         if ctx_overrides and mid:
             s_idx = seg.get("seg_index")
             for idx, (_, _, rtok) in enumerate(tok_spans):
-                if tags[idx] in ("skip", "sefaria_overlay", "shingle_overlay", "canonical_repeat_overlay"):
+                if tags[idx] in ("skip", "sefaria_overlay", "shingle_overlay"):
                     continue
                 ckey = f"{mid}:{s_idx}:{idx}:{na.strip_nikud(rtok)}"
                 if ckey in ctx_overrides:

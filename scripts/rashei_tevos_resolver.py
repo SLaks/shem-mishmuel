@@ -1546,6 +1546,84 @@ def resolve_gershayim_token(
         if re.search(r"(?:שבתות|מועדים|רגלים|חגים)\s+$", left_yt):
             return f"{pf_yt}ימים טובים", None, "deterministic_context"
 
+    shm_hit = strip_proclitic_prefix(norm_tok, ('שמ"ע',), allow_leading_he_drop=False)
+    if shm_hit is not None:
+        pf_shm = shm_hit[0]
+        pf_he_shm = PROCLITIC_WORD_MAP.get(pf_shm, pf_shm)
+        lrn_shm = _get_rt_learning_store(learning_path)
+        if lrn_shm is not None:
+            l_toks_s = re.findall(r"\S+", raw[:start])
+            r_toks_s = re.findall(r"\S+", raw[end:])
+            learned_shm = lrn_shm.lookup_rt_context_prior(
+                norm_tok,
+                prev_tok=l_toks_s[-1] if l_toks_s else "",
+                next_tok=r_toks_s[0] if r_toks_s else "",
+                allowed_options=[f"{pf_he_shm}שמונה עשרה", f"{pf_he_shm}שמיני עצרת"],
+            )
+            if learned_shm is not None:
+                return learned_shm, None, "deterministic_context"
+        win_shm = raw[max(0, start - 64) : min(len(raw), end + 64)]
+        has_prayer_ctx = bool(
+            re.search(
+                r"(?:תפל[הת]|מתפלל|ברכ[הות]|עמידה|מודים|אבות|קדושה|קריאת\s+שמע|ק[\"״']ש)",
+                win_shm,
+            )
+        )
+        has_chag_ctx = bool(re.search(r"(?:סוכות|סוכה|הושענא|עצרת|שמחת\s+תורה|תשרי|חג)", win_shm))
+        if has_prayer_ctx and not has_chag_ctx:
+            return f"{pf_he_shm}שמונה עשרה", None, "deterministic_context"
+
+    amr_hit = strip_proclitic_prefix(norm_tok, ('אמ"ר',), allow_leading_he_drop=False)
+    if amr_hit is not None:
+        pf_amr = amr_hit[0]
+        pf_he_amr = CLAUSE_PREFIXES.get(pf_amr, pf_amr)
+        lrn_amr = _get_rt_learning_store(learning_path)
+        if lrn_amr is not None:
+            l_toks_a = re.findall(r"\S+", raw[:start])
+            r_toks_a = re.findall(r"\S+", raw[end:])
+            learned_amr = lrn_amr.lookup_rt_context_prior(
+                norm_tok,
+                prev_tok=l_toks_a[-1] if l_toks_a else "",
+                next_tok=r_toks_a[0] if r_toks_a else "",
+                allowed_options=[f"{pf_he_amr}אמר רבי", f"{pf_he_amr}אמר רב"],
+            )
+            if learned_amr is not None:
+                return learned_amr, None, "deterministic_context"
+        right_amr = raw[end : min(len(raw), end + 32)].lstrip()
+        if re.match(
+            r"^(?:יוחנן|שמעון|עקיבא|מאיר|יהודה(?!\s+אמר\s+רב)|יוסי|אליעזר|אלעזר|יהושע|טרפון|ישמעאל|"
+            r"נחמיה|חנינא|לוי|אבהו|אמי|אסי|חייא|יצחק|ברכיה|תנחומא|פנחס|אבא\s+בר\s+כהנא|חמא|אבין|יודן|הושעיא|זירא)\b",
+            right_amr,
+        ):
+            return f"{pf_he_amr}אמר רבי", None, "deterministic_context"
+
+    if norm_tok in ('וכ"כ', 'כ"כ'):
+        conj_kk = "ו" if norm_tok.startswith("ו") else ""
+        lrn_kk = _get_rt_learning_store(learning_path)
+        if lrn_kk is not None:
+            l_toks_k = re.findall(r"\S+", raw[:start])
+            r_toks_k = re.findall(r"\S+", raw[end:])
+            learned_kk = lrn_kk.lookup_rt_context_prior(
+                norm_tok,
+                prev_tok=l_toks_k[-1] if l_toks_k else "",
+                next_tok=r_toks_k[0] if r_toks_k else "",
+                allowed_options=[f"{conj_kk}כמו כן", f"{conj_kk}כל כך"],
+            )
+            if learned_kk is not None:
+                return learned_kk, None, "deterministic_context"
+        left_kk = raw[max(0, start - 24) : start]
+        right_kk = raw[end : min(len(raw), end + 28)].lstrip()
+        is_neg_or_deg = bool(re.search(r"(?:לא|אין|אינו|אינה|אינם|אפילו|אפי['׳]|יותר|עד|הוא|היא)\s+$", left_kk))
+        is_clause_open = start == 0 or bool(re.search(r"[,.:;?!]\s*$", left_kk))
+        is_connective_follow = bool(
+            re.match(r"^(?:יש\s+לומר|י[\"״']ל|מצינו|איתא|בזה|כאן|אצל|לענין|בענין|הנה)\b", right_kk)
+        )
+        if not is_neg_or_deg and (
+            (norm_tok == 'וכ"כ' and (is_clause_open or is_connective_follow))
+            or (norm_tok == 'כ"כ' and is_clause_open and is_connective_follow)
+        ):
+            return f"{conj_kk}כמו כן", None, "deterministic_context"
+
     if norm_tok in CLAUSE_BASE and norm_tok not in POLYSEMOUS_OPTIONS:
         return CLAUSE_BASE[norm_tok], None, "deterministic_direct"
 

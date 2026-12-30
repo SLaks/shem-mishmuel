@@ -47,10 +47,10 @@ class TestWave3CoverageAndSSOT(unittest.TestCase):
                 {
                     "parallel_id": "par-chanukah-5671-01-01",
                     "seg_index": 1,
-                    "dibur_hamatchil_he": "מגן אבות (קטע 12)",
+                    "dibur_hamatchil_he": "אור שברא",
                     "display_ref_he": "מגן אבות (קטע 12)",
-                    "sefaria_ref": "Genesis 1:1",
-                    "target_excerpt_he": "בראשית ברא אלהים",
+                    "sefaria_ref": "Otzaria:מגן אבות:12",
+                    "target_excerpt_he": "האור הגנוז שנברא ביום הראשון לאדם ונגנז לצדיקים לעתיד לבוא",
                     "footnote_he": "ביאור קצר על אור הגנוז.",
                     "target_work": {"sefer_he": "מגן אבות"},
                 }
@@ -72,6 +72,8 @@ class TestWave3CoverageAndSSOT(unittest.TestCase):
             ctx = CitationCorpusContext.from_sqlite(db_p, dry_run=True)
             stats: Counter[str] = Counter()
             with open_sqlite(db_p, readonly=True) as con:
+                import source_license_resolver as slr
+
                 rcaf.refresh_shard_in_place(
                     doc,
                     sqlite_cur=con.cursor(),
@@ -80,6 +82,10 @@ class TestWave3CoverageAndSSOT(unittest.TestCase):
                     ctx=ctx,
                     learning_path=Path(td) / "lrn.json",
                     stats=stats,
+                    audits_by_id={},
+                    lic_resolver=slr.SourceLicenseResolver.empty(),
+                    musagim_entries=[],
+                    feedback_events=[],
                 )
             self.assertFalse(has_raw_chunk_marker(doc["parallels"][0]["display_ref_he"]))
 

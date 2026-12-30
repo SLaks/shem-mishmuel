@@ -241,6 +241,17 @@ class SourceLicenseResolver:
         self._sorted_books: list[str] = sorted(self.sef_by_book, key=len, reverse=True)
         self._load_external_catalogs()
 
+    @classmethod
+    def empty(cls) -> SourceLicenseResolver:
+        inst = cls.__new__(cls)
+        inst.sef_by_ref = {}
+        inst.sef_by_book = {}
+        inst.dicta_by_title = {}
+        inst.dicta_by_slug = {}
+        inst.otzaria_by_title = {}
+        inst._sorted_books = []
+        return inst
+
     @staticmethod
     def _scandir_manifest_digest(dirs: tuple[Path, ...]) -> str:
         entries: list[str] = []
@@ -674,6 +685,48 @@ def _apply_license_fields(obj: dict[str, Any], lic_info: dict[str, str]) -> bool
     return changed
 
 
+def _reconcile_item_provider_and_urls(obj: dict[str, object]) -> tuple[str, bool]:
+    """Ensure `source_provider` and `source_url`/`sefaria_url` agree with authoritative `sefaria_ref`."""
+    changed = False
+    sref = str(obj.get("sefaria_ref") or "").strip()
+    prov = str(obj.get("source_provider") or "sefaria").strip() or "sefaria"
+    prefix_map = (
+        ("Otzaria:", "otzaria"),
+        ("JewishBooks:", "jewishbooks"),
+        ("Wikisource:", "wikisource_he"),
+        ("Dicta:", "dicta_library"),
+    )
+    inferred_prov = ""
+    for pfx, target_p in prefix_map:
+        if sref.startswith(pfx):
+            inferred_prov = target_p
+            break
+    if inferred_prov and prov != inferred_prov:
+        prov = inferred_prov
+        obj["source_provider"] = prov
+        changed = True
+    elif not inferred_prov and not sref.startswith("External:") and obj.get("source_provider") != prov:
+        obj["source_provider"] = prov
+        changed = True
+
+    surl = str(obj.get("source_url") or "").strip()
+    sef_url = str(obj.get("sefaria_url") or "").strip()
+    if prov == "sefaria":
+        if surl and "sefaria.org" not in surl:
+            obj.pop("source_url", None)
+            surl = ""
+            changed = True
+        if sef_url and "sefaria.org" not in sef_url and sref and not sref.startswith("External:"):
+            obj["sefaria_url"] = f"https://www.sefaria.org/{sref.replace(' ', '_').replace(':', '.')}"
+            changed = True
+    elif sef_url and "sefaria.org" not in sef_url:
+        if not surl:
+            obj["source_url"] = sef_url
+        obj.pop("sefaria_url", None)
+        changed = True
+    return prov, changed
+
+
 def enrich_shard_licenses(
     shard_doc: dict[str, Any],
     resolver: SourceLicenseResolver,
@@ -689,12 +742,13 @@ def enrich_shard_licenses(
             or cit.get("verification", {}).get("status") == "unconfirmed_marked_circle"
         )
         if is_unavail:
+            if cit.get("source_url"):
+                cit.pop("source_url", None)
+                changed = True
             changed |= _apply_license_fields(cit, {})
             continue
-        prov = str(cit.get("source_provider") or "sefaria")
-        if cit.get("source_provider") != prov:
-            cit["source_provider"] = prov
-            changed = True
+        prov, prov_ch = _reconcile_item_provider_and_urls(cit)
+        changed |= prov_ch
         lic_info = res.resolve(
             prov,
             sefaria_ref=str(cit.get("sefaria_ref") or ""),
@@ -705,10 +759,8 @@ def enrich_shard_licenses(
         changed |= _apply_license_fields(cit, lic_info)
 
     for par in shard_doc.get("parallels", []):
-        prov = str(par.get("source_provider") or "sefaria")
-        if par.get("source_provider") != prov:
-            par["source_provider"] = prov
-            changed = True
+        prov, prov_ch = _reconcile_item_provider_and_urls(par)
+        changed |= prov_ch
         lic_info = res.resolve(
             prov,
             sefaria_ref=str(par.get("sefaria_ref") or ""),

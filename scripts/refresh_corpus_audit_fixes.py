@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 import sqlite3
 import sys
@@ -68,7 +69,7 @@ from smlib.hebrew_norm import center_chiddush_excerpt, check_excerpt_footnote_en
 from smlib.hebrew_text import RAW_CHUNK_MARKER_RE, strip_raw_chunk_suffix
 from smlib.io import ensure_utf8_stdio, fast_loads, open_sqlite
 from smlib.logging_utils import get_logger
-from smlib.schemas import resolve_run_scope
+from smlib.schemas import JsonObject, resolve_run_scope
 
 DATA_DIR = ROOT / "data"
 MAAMARIM_DIR = DATA_DIR / "maamarim"
@@ -98,30 +99,34 @@ def _fetch_full_parallel_text(sqlite_cur: sqlite3.Cursor, par: dict[str, Any]) -
     if not sref:
         return ("", "", "")
     if sref.startswith("Otzaria:") or str(par.get("source_provider") or "") == "otzaria":
-        row = sqlite_cur.execute(
-            "SELECT he_text, work_he, he_ref FROM external_segments WHERE ext_ref=? LIMIT 1",
+        try:
+            row = sqlite_cur.execute(
+                "SELECT he_text, work_he, he_ref FROM external_segments WHERE ext_ref=? LIMIT 1",
+                (sref,),
+            ).fetchone()
+            if row:
+                return (str(row[0] or ""), str(row[1] or ""), str(row[2] or ""))
+        except sqlite3.OperationalError:
+            pass
+    try:
+        row_seg = sqlite_cur.execute(
+            "SELECT he_text, '', he_ref FROM segments WHERE sefaria_ref=? LIMIT 1",
             (sref,),
         ).fetchone()
-        if row:
-            return (str(row[0] or ""), str(row[1] or ""), str(row[2] or ""))
-    row_seg = sqlite_cur.execute(
-        "SELECT he_text, '', he_ref FROM segments WHERE sefaria_ref=? LIMIT 1",
-        (sref,),
-    ).fetchone()
-    if row_seg:
-        return (str(row_seg[0] or ""), "", str(row_seg[2] or ""))
-    row_sm = sqlite_cur.execute(
+        if row_seg:
+            return (str(row_seg[0] or ""), "", str(row_seg[2] or ""))
+    except sqlite3.OperationalError:
+        pass
+    for sql_q in (
         "SELECT he_text, section_title_he, he_ref FROM shem_mishmuel_corpus WHERE unit_ref=? LIMIT 1",
-        (sref,),
-    ).fetchone()
-    if row_sm:
-        return (str(row_sm[0] or ""), str(row_sm[1] or ""), str(row_sm[2] or ""))
-    row_ext = sqlite_cur.execute(
         "SELECT he_text, work_he, he_ref FROM external_segments WHERE ext_ref=? LIMIT 1",
-        (sref,),
-    ).fetchone()
-    if row_ext:
-        return (str(row_ext[0] or ""), str(row_ext[1] or ""), str(row_ext[2] or ""))
+    ):
+        try:
+            row_opt = sqlite_cur.execute(sql_q, (sref,)).fetchone()
+            if row_opt:
+                return (str(row_opt[0] or ""), str(row_opt[1] or ""), str(row_opt[2] or ""))
+        except sqlite3.OperationalError:
+            continue
     return ("", "", "")
 
 
@@ -214,6 +219,87 @@ def _refresh_parallels(
     return changed
 
 
+def _mine_corpus_adaptive_angle_and_honorific_patterns(
+    shard_docs: Sequence[Mapping[str, Any]],
+    store: AdaptiveLearningStore,
+    *,
+    run_id: str,
+) -> tuple[int, int]:
+    """Mine corpus-ubiquitous angle stems (>=45% maamar DF across >=3 sections) & recurring multi-word honorific RTs."""
+    from smlib.adaptive_patterns import record_pattern_feedback
+    from smlib.citation_graph import content_stems
+    from smlib.hebrew_norm import norm_quotes, strip_proclitics
+    from smlib.hebrew_text import strip_diacritics
+
+    n_docs = len(shard_docs)
+    if n_docs < 6:
+        return 0, 0
+    stem_mids: dict[str, list[str]] = {}
+    stem_secs: dict[str, set[str]] = {}
+    rt_mids: dict[str, list[str]] = {}
+    honorific_markers = ("עליו השלום", "זכרונו לברכה", "זכרונם לברכה", "ברוך הוא", "יתברך", "אבינו", "המלך", "הראשון")
+    for doc in shard_docs:
+        mid = str(doc.get("maamar_id") or "")
+        sec = str(doc.get("section_id") or "")
+        if not mid:
+            continue
+        doc_stems: set[str] = set()
+        doc_rts: set[str] = set()
+        for seg in doc.get("segments") or []:
+            if not isinstance(seg, Mapping):
+                continue
+            doc_stems.update(
+                st for st in content_stems(strip_diacritics(str(seg.get("source_raw") or ""))) if len(st) >= 3
+            )
+            for rt in seg.get("rashei_tevos") or ():
+                if not isinstance(rt, Mapping):
+                    continue
+                abbr = norm_quotes(str(rt.get("abbr") or "")).strip()
+                exp_h = str(rt.get("expanded_he") or "").strip()
+                if '"' in abbr and len(exp_h.split()) >= 2 and any(hm in exp_h for hm in honorific_markers):
+                    base_rt = strip_proclitics(abbr, max_strip=1, min_stem_len=3)
+                    doc_rts.add(base_rt if '"' in base_rt else abbr)
+        for st in doc_stems:
+            stem_mids.setdefault(st, []).append(mid)
+            if sec:
+                stem_secs.setdefault(st, set()).add(sec)
+        for rt_k in doc_rts:
+            rt_mids.setdefault(rt_k, []).append(mid)
+
+    n_ubiq = 0
+    df_floor = max(4, int(n_docs * 0.48))
+    for st, mids_list in sorted(stem_mids.items()):
+        if len(mids_list) >= df_floor and len(stem_secs.get(st, set())) >= 3:
+            for m_src in mids_list[:4]:
+                record_pattern_feedback(
+                    store,
+                    pattern_id="ubiquitous_angle_stems_he",
+                    tokens=(st,),
+                    action="add",
+                    source_id=m_src,
+                    run_id=run_id,
+                    example=f"maamar_df={len(mids_list)}/{n_docs}",
+                )
+            n_ubiq += 1
+
+    n_hon = 0
+    rt_floor = max(4, int(n_docs * 0.15))
+    for rt_k, mids_list in sorted(rt_mids.items()):
+        if len(mids_list) >= rt_floor:
+            for m_src in mids_list[:4]:
+                record_pattern_feedback(
+                    store,
+                    pattern_id="quote_memory_honorific_abbrs_he",
+                    tokens=(rt_k,),
+                    action="add",
+                    source_id=m_src,
+                    run_id=run_id,
+                    example=f"honorific_rt_df={len(mids_list)}/{n_docs}",
+                )
+            n_hon += 1
+    return n_ubiq, n_hon
+
+
 def refresh_shard_in_place(
     doc: dict[str, Any],
     *,
@@ -223,10 +309,23 @@ def refresh_shard_in_place(
     overrides: dict[str, Any],
     learning_path: Path,
     stats: Counter[str],
+    audits_by_id: dict[str, JsonObject],
+    lic_resolver: Any,
+    musagim_entries: list[dict[str, object]],
+    feedback_events: list[tuple[str, str, str, str]],
 ) -> bool:
     """Apply all deterministic audit fixes idempotently to one shard without touching raw/nikud/citation_id."""
+    from smlib.adaptive_patterns import load_effective_pattern_set_from_disk
+
     changed = False
     maamar_text = _build_maamar_text(doc)
+    mavo_hdr = f"{(doc.get('title') or {}).get('header_he') or ''} {(doc.get('mavo') or {}).get('summary_he') or ''}"
+    seg_ctx_by_idx = {
+        int(s.get("seg_index") or 0): f"{mavo_hdr} {s.get('source_raw') or ''} {s.get('step_he') or ''}"
+        for s in (doc.get("segments") or [])
+        if isinstance(s, dict)
+    }
+    ubiq_stems = load_effective_pattern_set_from_disk("ubiquitous_angle_stems_he", learning_path=learning_path)
 
     # Fix 3: sanitize any existing legacy `'כיוון: '` / dangling / ungrounded angle labels
     for cit in doc.get("citations") or []:
@@ -234,13 +333,21 @@ def refresh_shard_in_place(
         if old_lbl:
             has_exps = bool(cit.get("expounding_sources"))
             cleaned_lbl = clean_complete_angle_phrase(old_lbl, learning_path=learning_path)
+            cit_ctx = seg_ctx_by_idx.get(int(cit.get("seg_index") or 0), "")
+            is_grounded = is_angle_label_grounded_in_maamar(
+                cleaned_lbl,
+                maamar_text,
+                citation_context_he=cit_ctx,
+                learning_path=learning_path,
+                preloaded_ubiquitous_stems=ubiq_stems,
+            )
             if (
                 old_lbl.startswith("כיוון:")
                 or not cleaned_lbl
                 or not is_clean_angle_label_he(cleaned_lbl, learning_path=learning_path)
-                or not is_angle_label_grounded_in_maamar(cleaned_lbl, maamar_text)
+                or not is_grounded
             ):
-                if has_exps and cleaned_lbl and is_angle_label_grounded_in_maamar(cleaned_lbl, maamar_text):
+                if has_exps and cleaned_lbl and is_grounded:
                     cit["angle_label_he"] = cleaned_lbl
                 else:
                     cit.pop("angle_label_he", None)
@@ -281,6 +388,12 @@ def refresh_shard_in_place(
         changed = True
         stats["geresh_ocr_typos_added"] += n_geresh_tp
 
+    import temporal_selfref_resolver as tsr_san
+
+    if tsr_san.sanitize_shard_self_refs(doc):
+        changed = True
+        stats["selfrefs_sanitized_shards"] += 1
+
     for sr_norm in doc.get("self_refs") or []:
         if isinstance(sr_norm, dict) and sr_norm.get("resolution_method") == "deterministic_idf_selfref":
             sr_norm["resolution_method"] = "shared_source_plus_e5"
@@ -318,26 +431,75 @@ def refresh_shard_in_place(
                 changed = True
                 stats["girsa_notes_cleaned"] += 1
 
-    # Fix 4a: span closure (ellipsis bridging, topic-NP trim, bracket balance, left-edge polarity/quantifier recovery)
+    # Fix 4a: primary-source honesty rescue (recording witness upgrades), Zohar anaphora stitching, invariant sync & span closure
+    from shard_finalizer import assign_two_tier_makor_remez
     from smlib.editorial_sync import sync_shard_editorial, verify_segment_editorial_parity
+    from smlib.print_parity_apparatus import (
+        annotate_segment_band2_biur_notes,
+        apply_cross_granularity_subsumption,
+        bind_apparatus_to_blueprint_moves,
+    )
+    import source_license_resolver as slr
+
+    pre_refs_by_cid = {
+        str(c.get("citation_id") or ""): (
+            str(c.get("sefaria_ref") or ""),
+            str((c.get("source_anchor") or {}).get("exact_text") or ""),
+        )
+        for c in (doc.get("citations") or [])
+    }
+    if ccb.enforce_primary_source_honesty(doc, sqlite_cur, audits_by_id):
+        for c_now in doc.get("citations") or []:
+            cid_now = str(c_now.get("citation_id") or "")
+            old_r, anc_ex_h = pre_refs_by_cid.get(cid_now, ("", ""))
+            new_r = str(c_now.get("sefaria_ref") or "")
+            if old_r and new_r and old_r != new_r and not new_r.startswith("External:"):
+                feedback_events.append(("witness_upgrade", mid_doc, f"{old_r}=>{new_r}", anc_ex_h))
+        sync_shard_editorial(doc, create_if_missing=False)
+        changed = True
+        stats["primary_honesty_rescued_shards"] += 1
+
+    if ccb._stitch_anaphoric_context(doc, sqlite_cur):
+        changed = True
+        stats["zohar_anaphora_stitched_shards"] += 1
+
+    if ccb.sync_shard_citation_invariants(doc, audits_by_id):
+        changed = True
+        stats["citation_invariants_synced_shards"] += 1
 
     if ccb.close_shard_citation_spans(doc):
-        sync_shard_editorial(doc)
+        sync_shard_editorial(doc, create_if_missing=False)
         changed = True
         stats["citation_spans_closed_shards"] += 1
 
-    # Fix 4: adaptive-learning quote_spans + laminar quote_spans x diyuk_span
-    n_hl = ch.annotate_shard_citations(doc, overrides=overrides, learning_path=learning_path)
-    if n_hl:
+    # Fix 7 + Fix 1: Otzaria headings, chiddush excerpt centering, DH repair, cross-granularity subsumption
+    if _refresh_parallels(doc, sqlite_cur, stats):
         changed = True
-        stats["citations_rehighlighted"] += n_hl
 
-    # Fix 5: intra-maamar expounder dedup & Rishonim Jaccard collapse
-    if cep.deduplicate_maamar_expounders(doc):
+    old_pars = list(doc.get("parallels") or [])
+    if old_pars:
+        sub_pars = apply_cross_granularity_subsumption(
+            old_pars,
+            doc.get("citations") or [],
+            doc.get("self_refs") or [],
+        )
+        if sub_pars != old_pars:
+            kept_pids = {str(p.get("parallel_id") or "") for p in sub_pars}
+            for p_old in old_pars:
+                if str(p_old.get("parallel_id") or "") not in kept_pids:
+                    pr_ref = str(p_old.get("sefaria_ref") or "").strip()
+                    if pr_ref and not pr_ref.startswith("Shem MiShmuel"):
+                        feedback_events.append(("parallel_reject", mid_doc, pr_ref, "subsumed_or_quote_only"))
+            doc["parallels"] = sub_pars
+            changed = True
+            stats["parallels_subsumed_shards"] += 1
+
+    # Fix 5: intra-maamar & cross-compartment expounder dedup & year-ref normalization
+    if cep.deduplicate_maamar_expounders(doc, learning_path=learning_path):
         changed = True
         stats["expounders_deduped_shards"] += 1
 
-    # Fix 6: strict Tier 5+ cited_via links + collective_witnesses chunk scrub
+    # Fix 6: strict chronological & non-liturgy cited_via links + collective_witnesses chunk scrub
     if ccb.link_citation_chains(doc):
         changed = True
         stats["chains_relinked_shards"] += 1
@@ -346,9 +508,29 @@ def refresh_shard_in_place(
         changed = True
         stats["collective_witness_scrubbed"] += 1
 
-    # Fix 7 + Fix 1: Otzaria headings, chiddush excerpt centering, DH repair
-    if _refresh_parallels(doc, sqlite_cur, stats):
+    # Refresh Band-2 biur notes (word-bounded, maamar-deduped, <=48-char kiyzua proximity)
+    old_bnotes = [list(s.get("biur_notes") or []) for s in (doc.get("segments") or []) if isinstance(s, dict)]
+    annotate_segment_band2_biur_notes(doc, musagim_entries)
+    new_bnotes = [list(s.get("biur_notes") or []) for s in (doc.get("segments") or []) if isinstance(s, dict)]
+    if new_bnotes != old_bnotes:
+        bind_apparatus_to_blueprint_moves(doc)
         changed = True
+        stats["biur_notes_refreshed_shards"] += 1
+
+    # Fix 4: adaptive-learning quote_spans + laminar quote_spans x diyuk_span + makor/remez tier sync
+    n_hl = ch.annotate_shard_citations(doc, overrides=overrides, learning_path=learning_path)
+    if n_hl:
+        changed = True
+        stats["citations_rehighlighted"] += n_hl
+
+    ch_tier_r, _ = assign_two_tier_makor_remez(doc)
+    if ch_tier_r:
+        changed = True
+        stats["makor_remez_reassigned_shards"] += 1
+
+    if slr.enrich_shard_licenses(doc, lic_resolver):
+        changed = True
+        stats["licenses_reconciled_shards"] += 1
 
     # Fix 6 + Fix 2: rescore all citations with avail=False <= 0.45, cue-masking & dispersion guard
     if doc.get("citations"):
@@ -439,6 +621,11 @@ def _run_refresh(
                 store,
                 run_id="refresh_geresh_swaps_v1",
             )
+            _mine_corpus_adaptive_angle_and_honorific_patterns(
+                shard_only_docs,
+                store,
+                run_id="refresh_angle_honorific_patterns_v1",
+            )
             return n_edge, n_pat, n_nk, n_rt
 
         mined, mined_pat, mined_nk, mined_rt = AdaptiveLearningStore.locked_update(learning_path, _mine_all_patterns)
@@ -487,6 +674,13 @@ def _run_refresh(
             stats["selfrefs_harvested"] += n_sr_all
             for sr_mid in sr_changed_mids:
                 _sync_sr_ed(loaded_by_mid[sr_mid], create_if_missing=False)
+        import source_license_resolver as _slr_init
+        from smlib.adaptive_learning import make_parallel_pair_key
+        from smlib.print_parity_apparatus import load_merged_curated_musagim_entries
+
+        lic_res_shared = _slr_init.SourceLicenseResolver()
+        musagim_shared = load_merged_curated_musagim_entries(write_back=False)
+        refresh_fb_events: list[tuple[str, str, str, str]] = []
         for sp, doc in loaded:
             mid_k = str(doc.get("maamar_id") or sp.stem)
             did_change = refresh_shard_in_place(
@@ -497,6 +691,10 @@ def _run_refresh(
                 overrides=overrides,
                 learning_path=learning_path,
                 stats=stats,
+                audits_by_id=audits_by_id_pre,
+                lic_resolver=lic_res_shared,
+                musagim_entries=musagim_shared,
+                feedback_events=refresh_fb_events,
             )
             if enforce_severe_escalate_downgrades(doc, audits_by_id=audits_by_id_pre):
                 _sync_sr_ed(doc, create_if_missing=False)
@@ -523,8 +721,44 @@ def _run_refresh(
                 )
                 changed_writes.append((sp, doc))
 
-    # Ordered atomic commit of shards + indexes first, then optional citation_graph Stage 0 re-clustering
+    # Persist verified rescue & subsumption feedback into AdaptiveLearningStore when not dry_run
     if not dry_run:
+        if refresh_fb_events:
+
+            def _record_refresh_fb(store_fb: AdaptiveLearningStore) -> int:
+                rec_cnt = 0
+                for kind_fb, mid_fb, payload_fb, ex_fb in refresh_fb_events:
+                    if kind_fb == "witness_upgrade" and "=>" in payload_fb:
+                        o_r, n_r = payload_fb.split("=>", 1)
+                        store_fb.record_witness_upgrade(
+                            o_r,
+                            n_r,
+                            anchor_text=ex_fb,
+                            source_id=mid_fb,
+                            run_id="refresh_primary_honesty_v1",
+                        )
+                        if ex_fb:
+                            store_fb.record_paraphrase_redirect(
+                                ex_fb,
+                                n_r,
+                                source_id=mid_fb,
+                                run_id="refresh_primary_honesty_v1",
+                            )
+                        rec_cnt += 1
+                    elif kind_fb == "parallel_reject" and payload_fb:
+                        store_fb.record_observation(
+                            "parallel",
+                            "rejected_pairs",
+                            make_parallel_pair_key(mid_fb, payload_fb),
+                            outcome="reject",
+                            source_id=mid_fb,
+                            run_id="refresh_parallel_subsumption_v1",
+                            example=ex_fb,
+                        )
+                        rec_cnt += 1
+                return rec_cnt
+
+            AdaptiveLearningStore.locked_update(learning_path, _record_refresh_fb)
         all_shard_docs: dict[str, dict[str, Any]] = {str(d.get("maamar_id") or sp.stem): d for sp, d in loaded}
         for sp in sorted(MAAMARIM_DIR.glob("*/*.json")):
             if sp.stem not in all_shard_docs:

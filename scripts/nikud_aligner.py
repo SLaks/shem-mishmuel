@@ -89,6 +89,8 @@ EXPLICIT_GERESH_EXPANSIONS: dict[str, str] = {
     "בחי'": "בחינת",
     "הו'": "הוא",
     "אבו'": "אבוא",
+    "יהי'": "יהיה",
+    "תהי'": "תהיה",
 }
 
 
@@ -495,16 +497,17 @@ def project_nikud_onto_raw(raw_token: str, pointed_token: str) -> str | None:
                 return None
             prev_c, prev_m = out_clusters[-1]
             if prev_c == "י":
-                # Raw has doubled 'יי' (e.g., היינו -> הַיְנוּ or דיין -> דַּיָּן)
-                if "\u05bc" in prev_m and VOWEL_ONLY_RE.search(prev_m):
-                    # Move consonant vowel from first י to second י? Keep דַּיָּן pattern: יָּ + י or י + יָּ
-                    out_clusters.append(("י", ""))
-                elif (
+                # Raw has doubled 'יי' (e.g., היינו -> הַיְנוּ, דיין -> דַּיָּן, or Piotrkow nisba הגשמיי <- הַגַּשְׁמִי)
+                if ("\u05bc" in prev_m and VOWEL_ONLY_RE.search(prev_m)) or (
                     CHIRIK_TZERE_SEGOL_RE.search(prev_m)
                     or "\u05b0" in prev_m
                     or "\u05b7" in prev_m
                     or "\u05b8" in prev_m
                 ):
+                    out_clusters.append(("י", ""))
+                elif prev_m == "" and len(out_clusters) >= 2 and "\u05b4" in out_clusters[-2][1]:
+                    # Piotrkow philosophical `-יי` nisba (`גשמיי`/`מעשיי`/`סגוליי` <- `-ִי` -> `-ִיִּי`)
+                    out_clusters[-1] = ("י", "\u05bc\u05b4")
                     out_clusters.append(("י", ""))
                 else:
                     return None
@@ -579,6 +582,10 @@ def _vocalize_single_proclitic(proclitic: str, stem_clusters: list[tuple[str, st
             stem_clusters[0] = (fc, "\u05bc" + fm)
         return "ה\u05b7"
     if proclitic == "ד":
+        if first_has_shva:
+            if fc in ("ב", "ג", "ד", "כ", "פ", "ת") and "\u05bc" in fm:
+                stem_clusters[0] = (fc, fm.replace("\u05bc", ""))
+            return "דּ\u05b4"
         return "דּ\u05b0"
     return None
 

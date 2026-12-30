@@ -711,16 +711,44 @@ def clean_complete_angle_phrase(
     return candidate
 
 
-def is_angle_label_grounded_in_maamar(label_he: str, maamar_text: str) -> bool:
-    """True when >= 1 distinctive content stem (len >= 3, non-stopword) from `label_he` appears in `maamar_text`."""
+def is_angle_label_grounded_in_maamar(
+    label_he: str,
+    maamar_text: str,
+    *,
+    citation_context_he: str = "",
+    learning_path: Path | None = None,
+    preloaded_ubiquitous_stems: frozenset[str] | None = None,
+) -> bool:
+    """True when `label_he` is substantively grounded in `maamar_text` beyond corpus-ubiquitous stems."""
     lbl_body = re.sub(r"^כיוון:\s*", "", (label_he or "").strip())
     if not lbl_body or re.fullmatch(r"כיוון\s+\d+", lbl_body):
         return False
     m_stems = set(content_stems(strip_diacritics(maamar_text or "")))
     if not m_stems:
         return False
-    lbl_stems = [st for st in content_stems(strip_diacritics(lbl_body)) if len(st) >= 3]
-    return any(st in m_stems for st in lbl_stems)
+    raw_lbl_stems = list(dict.fromkeys(st for st in content_stems(strip_diacritics(lbl_body)) if len(st) >= 3))
+    if not raw_lbl_stems:
+        return False
+    if preloaded_ubiquitous_stems is not None:
+        ubiq = preloaded_ubiquitous_stems
+    else:
+        from .adaptive_patterns import load_effective_pattern_set_from_disk
+
+        ubiq = load_effective_pattern_set_from_disk("ubiquitous_angle_stems_he", learning_path=learning_path)
+    distinctive = [st for st in raw_lbl_stems if st not in ubiq]
+    if not distinctive:
+        return False
+    matched_distinctive = [st for st in distinctive if st in m_stems]
+    req = 1 if len(distinctive) == 1 else min(2, len(distinctive))
+    if len(matched_distinctive) < req:
+        return False
+    if len(distinctive) >= 3 and len(matched_distinctive) / len(distinctive) < 0.5:
+        return False
+    if citation_context_he:
+        ctx_stems = set(content_stems(strip_diacritics(citation_context_he)))
+        if ctx_stems and not any(st in ctx_stems for st in distinctive):
+            return False
+    return True
 
 
 def _build_natural_angle_label(

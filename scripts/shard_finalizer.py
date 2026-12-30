@@ -295,6 +295,9 @@ def finalize_shard(
         lic_resolver=lic_resolver,
         close_spans=close_spans,
     )
+    import temporal_selfref_resolver as tsr
+
+    ch_sr_san = tsr.sanitize_shard_self_refs(doc)
     ch_cw = scrub_collective_witness_chunks(doc)
     ch_exp = cep.deduplicate_maamar_expounders(doc)
     ch_ed = sync_shard_editorial(doc, create_if_missing=create_editorial_if_missing)
@@ -354,7 +357,7 @@ def finalize_shard(
     return {
         "chains_changed": bool(ch_chain or ch_cw or ch_down or ch_split or ch_pp_cit),
         "expounders_changed": bool(ch_exp),
-        "editorial_changed": bool(ch_ed or ch_typg or ch_bp or (ch_pp and not ch_pp_cit)),
+        "editorial_changed": bool(ch_ed or ch_sr_san or ch_typg or ch_bp or (ch_pp and not ch_pp_cit)),
         "rescored": did_score,
         "licenses_changed": bool(ch_lic),
         "changed": bool(
@@ -364,6 +367,7 @@ def finalize_shard(
             or ch_down
             or ch_exp
             or ch_ed
+            or ch_sr_san
             or did_score
             or ch_lic
             or ch_tier

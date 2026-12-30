@@ -797,7 +797,18 @@ def _extend_span_for_leading_edge_particle(
             if matches_with_proclitics(p_clean, (cand_stem,)):
                 p_stem = cand_stem
                 break
+    neg_family = frozenset({"לא", "אין", "אינו", "אינה", "אינם", "אינן", "אי", "בלי", "מבלי", "לבלתי", "לית"})
+    is_neg_particle = matches_with_proclitics(p_clean, ("לא", "אין", "בלי", "לית"))
     matched = any(matches_with_proclitics(ew, (p_stem,)) for ew in evidence_words)
+    if not matched and is_neg_particle:
+        matched = any(ew in neg_family or matches_with_proclitics(ew, neg_family) for ew in evidence_words)
+        if not matched:
+            span_plain_words = strip_diacritics(excerpt[span_start:span_end]).split()[:6]
+            has_restrictive_correlative = any(w.strip(".,;:?!()[]\"'״׳") in ("אלא", "רק") for w in span_plain_words)
+            if has_restrictive_correlative:
+                matched = True
+            elif matches_with_proclitics(p_clean, ("לא", "אין")):
+                return (-1, -1)
     if not matched:
         return (span_start, span_end)
 
@@ -1064,6 +1075,8 @@ def find_quoted_spans(
             anchor_char_start=anchor_start,
             left_edge_particles=left_edge_particles,
         )
+        if start < 0 or end <= start:
+            continue
         next_span_lim = ex_toks[merged[idx_m + 1]["ex_first"]].start if idx_m + 1 < len(merged) else len(excerpt)
         _r_start, cand_r_end = _extend_span_for_trailing_edge_particle(
             excerpt,
@@ -1098,6 +1111,11 @@ def find_quoted_spans(
         if 0 <= start < end <= len(excerpt) and excerpt[start:end].strip():
             out.append([start, end])
 
+    if not out:
+        return []
+    char_cov_ratio = sum(max(0, e - s) for s, e in out) / max(1, len(excerpt))
+    if char_cov_ratio > 0.82:
+        return []
     # Re-check coverage ceiling after adaptive left-edge extension
     ext_covered = sum(_count_non_paren_words_in_span(excerpt, s, e) for s, e in out)
     ext_ratio = ext_covered / non_paren_words

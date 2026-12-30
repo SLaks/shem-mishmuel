@@ -1347,6 +1347,69 @@
         "וגו'",
         "גומר"
       ]
+    },
+    "ubiquitous_angle_stems_he": {
+      "kind": "token_set",
+      "description": "High-document-frequency corpus-ubiquitous stems excluded from single-handedly grounding cross-maamar interpretive angle labels.",
+      "proclitic_aware": false,
+      "min_count": 3,
+      "min_distinct_sources": 3,
+      "min_rate": 0.9,
+      "seeds": [
+        "ישראל",
+        "ישרל",
+        "השמ",
+        "אלק",
+        "אלה",
+        "אדמ",
+        "עולמ",
+        "עלמ",
+        "דבר",
+        "בחינ",
+        "בחינת",
+        "ענינ",
+        "מעש",
+        "תור",
+        "תורה",
+        "מצו",
+        "מצות",
+        "קדוש",
+        "קדש",
+        "הקב",
+        "שבת",
+        "טבע",
+        "מקומ",
+        "זמנ",
+        "כלל",
+        "פרט",
+        "גדול",
+        "עיקר"
+      ]
+    },
+    "quote_memory_honorific_abbrs_he": {
+      "kind": "token_set",
+      "description": "Recurring multi-word honorific and Divine-Name acronyms excluded from standalone quote-memory ngram expansion unless paired with >= 2 non-honorific content tokens.",
+      "proclitic_aware": true,
+      "min_count": 3,
+      "min_distinct_sources": 3,
+      "min_rate": 0.9,
+      "seeds": [
+        "משרע\"ה",
+        "מרע\"ה",
+        "הקב\"ה",
+        "קב\"ה",
+        "השי\"ת",
+        "שי\"ת",
+        "יעק\"א",
+        "יעקאע\"ה",
+        "אאע\"ה",
+        "דהמע\"ה",
+        "דוהמע\"ה",
+        "אדה\"ר",
+        "בנ\"י",
+        "א\"י",
+        "רוה\"ק"
+      ]
     }
   }
 }

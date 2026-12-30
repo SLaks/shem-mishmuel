@@ -57,7 +57,7 @@ from smlib.adaptive_patterns import (
     load_effective_pattern_set_from_disk,
     record_pattern_feedback,
 )
-from smlib.hebrew_norm import extract_conceptual_stems, norm_quotes
+from smlib.hebrew_norm import extract_conceptual_stems, is_valid_proclitic_prefix, norm_quotes
 from smlib.io import (
     atomic_write_json,
     bump_sqlite_corpus_epoch,
@@ -197,15 +197,15 @@ _EXTERNAL_MENTION_GUARD_RE = re.compile(
 )
 
 _PREV_SHABBAT_RE = re.compile(
-    r"(?:בשבת\s+העבר|בפרשה\s+הקודמת|בשבוע\s+העבר|בשבת\s+שלפני\s+זה|בסדרא\s+הקודמת|"
-    r"בפ['׳]\s+הקודמת|שבת\s+שעברה|בש[\"״]ק(?:\s+העבר)?)"
+    r"(?<![א-ת])(?:ו|וכ|וש|וד|ומ)?(?:בשבת\s+העבר|בפרשה\s+הקודמת|בשבוע\s+העבר|בשבת\s+שלפני\s+זה|בסדרא\s+הקודמת|"
+    r"בפ['׳]\s+הקודמת|שבת\s+שעברה|בש[\"״]ק(?:\s+העבר)?)(?![א-ת\"״'׳])"
 )
 _PRIOR_MAAMAR_RE = re.compile(
-    r"(?:במאמרים?\s+הקודמים?|במאמר\s+הקודם|במאמר\s+הקדום|בליל\s+ש[\"״]ק|בליל\s+[א-ח]['׳]|"
-    r"ביום\s+הראשון|ביום\s+א['׳]|אתמול|אמש|במאמר\s+הראשון)"
+    r"(?<![א-ת])(?:ו|וכ|וש|וד|ומ)?(?:במאמרים?\s+הקודמים?|במאמר\s+הקודם|במאמר\s+הקדום|בליל\s+ש[\"״]ק|בליל\s+[א-ח]['׳]|"
+    r"ביום\s+הראשון|ביום\s+א['׳]|אתמול|אמש|במאמר\s+הראשון)(?![א-ת\"״'׳])"
 )
 _PREV_YEAR_RE = re.compile(
-    r"(?:אשתקד|בשנה\s+שעברה|בשנה\s+העברה|לשנה\s+שעברה|בשנים\s+(?:קדומות|הקודמות|קדמוניות|עברו)|בכל\s+שנה)"
+    r"(?<![א-ת])(?:ו|וכ|וש|וד|ומ|מ|כ)?(?:אשתקד|בשנה\s+שעברה|בשנה\s+העברה|לשנה\s+שעברה|בשנים\s+(?:קדומות|הקודמות|קדמוניות|עברו)|בכל\s+שנה)(?![א-ת\"״'׳])"
 )
 _SELF_V_STEMS = (
     r"(?:ביארנו|בארנו|אמרנו|דיברנו|דברנו|פירשנו|פרשנו|כתבנו|"
@@ -2136,6 +2136,70 @@ def backfill_assembled_selfref_targets(shard_docs: dict[str, JsonObject]) -> Jso
         "self_refs_linked": self_refs_linked,
         "parallels_linked": parallels_linked,
     }
+
+
+def sanitize_shard_self_refs(doc: JsonObject) -> bool:
+    """Drop mid-word false self-refs & self-pointing segment loops, and snap proclitic-sliced anchors to whole words."""
+    srefs = doc.get("self_refs")
+    if not isinstance(srefs, list) or not srefs:
+        return False
+    mid = str(doc.get("maamar_id") or "")
+    segs_raw = {
+        int(s["seg_index"]): str(s.get("source_raw") or "")
+        for s in (doc.get("segments") or [])
+        if isinstance(s, dict) and "seg_index" in s
+    }
+    segs_subs = {
+        int(s["seg_index"]): list((s.get("editorial") or {}).get("sub_segments") or [])
+        for s in (doc.get("segments") or [])
+        if isinstance(s, dict) and "seg_index" in s
+    }
+    kept: list[JsonObject] = []
+    changed = False
+    for sr in srefs:
+        if not isinstance(sr, dict):
+            continue
+        si = int(sr.get("seg_index") or 0)
+        raw = segs_raw.get(si, "")
+        t_mid = str(sr.get("target_maamar_id") or "")
+        t_si_raw = sr.get("target_seg_index")
+        t_si = int(t_si_raw) if isinstance(t_si_raw, int) else -1
+        if mid and t_mid == mid and t_si == si:
+            changed = True
+            continue
+        anc = sr.get("source_anchor")
+        if not isinstance(anc, dict) or not raw:
+            kept.append(sr)
+            continue
+        cs = int(anc.get("char_start") or 0)
+        ce = int(anc.get("char_end") or 0)
+        if cs < 0 or ce <= cs or ce > len(raw):
+            changed = True
+            continue
+        # Drop mid-word suffix false matches (e.g. 'אמש' inside 'אמשכם')
+        if 0 < ce < len(raw) and ("א" <= raw[ce - 1] <= "ת") and ("א" <= raw[ce] <= "ת"):
+            changed = True
+            continue
+        # Snap 1..2 letter valid proclitic slices on the left edge outward to the word start
+        if 0 < cs < len(raw) and ("א" <= raw[cs - 1] <= "ת") and ("א" <= raw[cs] <= "ת"):
+            w_start = cs
+            while w_start > 0 and ("א" <= raw[w_start - 1] <= "ת"):
+                w_start -= 1
+            pref_slice = raw[w_start:cs]
+            subs = segs_subs.get(si, [])
+            same_sub = not subs or any(int(sb["raw_start"]) <= w_start and ce <= int(sb["raw_end"]) for sb in subs)
+            if 1 <= len(pref_slice) <= 2 and is_valid_proclitic_prefix(pref_slice) and same_sub:
+                anc["char_start"] = w_start
+                anc["exact_text"] = raw[w_start:ce]
+                changed = True
+            else:
+                changed = True
+                continue
+        kept.append(sr)
+    if len(kept) != len(srefs):
+        doc["self_refs"] = kept
+        changed = True
+    return changed
 
 
 def harvest_high_confidence_selfrefs(

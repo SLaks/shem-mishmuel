@@ -622,6 +622,106 @@ def _split_prefix_and_locator(sefaria_ref: str) -> tuple[str, str]:
     return s, ""
 
 
+_LITURGICAL_SECTION_HE: dict[str, str] = {
+    "Weekday": "ימי חול",
+    "Shacharit": "שחרית",
+    "Mincha": "מנחה",
+    "Maariv": "מעריב",
+    "Musaf": "מוסף",
+    "Neilah": "נעילה",
+    "Amidah": "שמונה עשרה",
+    "Thanksgiving": "מודים (על הנסים)",
+    "Al HaNissim": "על הנסים",
+    "Al HaNisim": "על הנסים",
+    "Kingdom of David": "ברכת צמח דוד",
+    "Sanctity of the Day": "קדושת היום",
+    "Sanctity of God's Name": "קדושת השם",
+    "Patriarchs": "אבות",
+    "Divine Might": "גבורות",
+    "Preparatory Prayers": "ברכות השחר",
+    "Morning Blessings": "ברכות השחר",
+    "Tallit": "ברכת ציצית",
+    "Tefillin": "תפילין",
+    "Pesukei Dezimra": "פסוקי דזמרה",
+    "Kriat Shema": "קריאת שמע",
+    "Shema": "קריאת שמע",
+    "Tachanun": "תחנון",
+    "Concluding Prayers": "סיום התפילה",
+    "Aleinu": "עלינו לשבח",
+    "Shabbat": "שבת",
+    "Kabbalat Shabbat": "קבלת שבת",
+    "Lekha Dodi": "לכה דודי",
+    "Shabbat Evening": "ליל שבת",
+    "Shabbat Eve Mincha": "מנחה לערב שבת",
+    "Shabbat Eve Maariv": "מעריב ליל שבת",
+    "Vayechulu": "ויכולו",
+    "Shabbat Evening Meal": "סעודת ליל שבת",
+    "Shabbat Day Meal": "סעודת יום שבת",
+    "Seudah Shlishit": "סעודה שלישית",
+    "Kiddush": "קידוש",
+    "Zemirot": "זמירות",
+    "Zemirot for Shabbat Evening": "זמירות לליל שבת",
+    "Kol Mekadesh": "כל מקדש שביעי",
+    "Atkinu Seudata": "אתקינו סעודתא",
+    "Bnei Heichala": "בני היכלא",
+    "Azamer Bishvachin": "אזמר בשבחין",
+    "Asader LiSeudata": "אסדר לסעודתא",
+    "Motzaei Shabbat": "מוצאי שבת",
+    "Havdalah": "הבדלה",
+    "Melava Malka Zemirot": "זמירות מלווה מלכה",
+    "Torah Readings": "קריאת התורה",
+    "Torah Reading for Shabbat Mincha & Monday, Thursday": "קריאת התורה למנחת שבת ושני וחמישי",
+    "Monday, Thursday": "שני וחמישי",
+    "Torah Reading for Shabbat Mincha &": "קריאת התורה למנחת שבת",
+    "Berachot": "ברכות",
+    "Birkat Hanehenin": "ברכות הנהנין",
+    "Birkat HaMazon": "ברכת המזון",
+    "Eating": "",
+    "Brachot Achronot": "ברכה אחרונה",
+    "Al Hamichyah": "על המחיה",
+    "Festivals": "מועדים",
+    "Three Festivals": "שלוש רגלים",
+    "Hallel": "הלל",
+    "Rosh Chodesh": "ראש חודש",
+    "Musaf for Rosh Chodesh": "מוסף לראש חודש",
+    "Musaf Amidah for Rosh Chodesh": "עמידת מוסף לראש חודש",
+    "Chanukah": "חנוכה",
+    "Candle Lighting": "הדלקת נרות",
+    "Menorah Lighting": "הדלקת נרות חנוכה",
+    "Service for Lighting Chanukah Candles": "סדר הדלקת נרות חנוכה",
+    "Hanerot Halalu": "הנרות הללו",
+    "Ma'oz Tzur": "מעוז צור",
+    "Maoz Tzur": "מעוז צור",
+    "Purim": "פורים",
+    "Pesach": "פסח",
+    "Passover": "פסח",
+    "Seder": "ליל הסדר",
+    "Maggid": "מגיד",
+    "Haggadah": "הגדה של פסח",
+    "Counting of the Omer": "ספירת העומר",
+    "Shavuot": "שבועות",
+    "Akdamut": "אקדמות",
+    "Rosh Hashanah": "ראש השנה",
+    "Malchuyot": "מלכויות",
+    "Malkhuyot": "מלכויות",
+    "Zichronot": "זכרונות",
+    "Zikhronot": "זכרונות",
+    "Shofarot": "שופרות",
+    "Selichot": "סליחות",
+    "Yom Kippur": "יום כיפור",
+    "Kol Nidrei": "כל נדרי",
+    "Vidui": "וידוי",
+    "Avodah": "סדר העבודה",
+    "Sukkot": "סוכות",
+    "Hoshanot": "הושענות",
+    "Hoshana Rabbah": "הושענא רבה",
+    "Shemini Atzeret": "שמיני עצרת",
+    "Simchat Torah": "שמחת תורה",
+    "Hakafot": "הקפות",
+    "Tisha B'Av": "תשעה באב",
+}
+
+
 def _resolve_prefix_he(en_prefix: str) -> str | None:
     """Resolve an English Sefaria node path to Hebrew via tables, commentarial rule, and local cache."""
     clean_p = en_prefix.strip().rstrip(",")
@@ -629,6 +729,26 @@ def _resolve_prefix_he(en_prefix: str) -> str | None:
         return CANONICAL_PREFIX_HE[clean_p]
     if clean_p in _PREFIX_HE_MAP and not ASCII_ALPHA_RE.search(_PREFIX_HE_MAP[clean_p]):
         return _PREFIX_HE_MAP[clean_p]
+
+    m_machzor = re.match(
+        r"^Machzor\s+(.+?)(?:\s+(Ashkenaz|Sefard|Sephard|Edot HaMizrach|Italian))?$",
+        clean_p,
+    )
+    if m_machzor and "," not in clean_p:
+        fest_en = m_machzor.group(1).strip()
+        nus_en = (m_machzor.group(2) or "").strip()
+        fest_he = _LITURGICAL_SECTION_HE.get(fest_en)
+        nus_map = {
+            "Ashkenaz": "אשכנז",
+            "Sefard": "ספרד",
+            "Sephard": "ספרד",
+            "Edot HaMizrach": "עדות המזרח",
+            "Italian": "איטליה",
+            "": "",
+        }
+        if fest_he and nus_en in nus_map:
+            nus_he = nus_map[nus_en]
+            return f"מחזור {fest_he} {nus_he}".strip()
 
     # "<Commentator> on (the )?Torah" (with or without trailing ", <Book/Parsha>")
     m_on_torah = re.match(r"^([^,]+?)\s+on\s+(?:the\s+)?Torah(?:,\s*(.+))?$", clean_p)
@@ -712,6 +832,9 @@ def _resolve_prefix_he(en_prefix: str) -> str | None:
                     rem_he.append(f"שער יחוד המעשה{suf}")
                 elif re.match(r"^(?:Part\s+IV|Volume\s+Two)\b", rp):
                     rem_he.append("חלק ד׳" if "IV" in rp else "חלק ב׳")
+                elif (lit_he := _LITURGICAL_SECTION_HE.get(rp)) is not None:
+                    if lit_he:
+                        rem_he.append(lit_he)
                 else:
                     all_ok = False
                     break
@@ -1039,6 +1162,8 @@ def resolve_hebrew_ref(sefaria_ref: str, fallback_he: str = "", allow_book_fallb
         if validate_display_ref_completeness(sref, cand) is None:
             return cand
 
+    is_hierarchical_liturgy = "," in en_prefix and sref.startswith(("Siddur ", "Machzor "))
+
     # Fast indexed SQLite PK point lookup before triggering a full cache load
     exact_hit = _EXACT_HE_REFS.get(sref)
     if exact_hit is None:
@@ -1046,7 +1171,12 @@ def resolve_hebrew_ref(sefaria_ref: str, fallback_he: str = "", allow_book_fallb
     if exact_hit is not None:
         cand = _normalize_hebrew_ref(exact_hit, sref)
         cache_tail_has_locus = bool(re.search(r"[׳״]", cand.split(",")[-1]))
-        if (not sec_tail or cache_tail_has_locus) and validate_display_ref_completeness(sref, cand) is None:
+        liturgy_truncated = is_hierarchical_liturgy and cand.count(",") < en_prefix.count(",")
+        if (
+            not liturgy_truncated
+            and (not sec_tail or cache_tail_has_locus)
+            and validate_display_ref_completeness(sref, cand) is None
+        ):
             return cand
 
     # Only fall back to loading raw index/text/link JSON caches if deterministic + PK lookup missed
@@ -1054,7 +1184,12 @@ def resolve_hebrew_ref(sefaria_ref: str, fallback_he: str = "", allow_book_fallb
     if sref in _EXACT_HE_REFS:
         cand = _normalize_hebrew_ref(_EXACT_HE_REFS[sref], sref)
         cache_tail_has_locus = bool(re.search(r"[׳״]", cand.split(",")[-1]))
-        if (not sec_tail or cache_tail_has_locus) and validate_display_ref_completeness(sref, cand) is None:
+        liturgy_truncated = is_hierarchical_liturgy and cand.count(",") < en_prefix.count(",")
+        if (
+            not liturgy_truncated
+            and (not sec_tail or cache_tail_has_locus)
+            and validate_display_ref_completeness(sref, cand) is None
+        ):
             return cand
 
     # Resolve hierarchically via tables, commentator rule, comma-composition & cached index schemas

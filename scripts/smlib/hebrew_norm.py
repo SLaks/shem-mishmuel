@@ -1103,8 +1103,45 @@ _DAGESH_AFTER_INITIAL_SHURUK_VAV_RE = re.compile(r"^(ו\u05bc[א-ת][\u05b0-\u05
 _DOUBLE_INITIAL_SHVA_RE = re.compile(
     r"^([בכלד][\u05bc\u05c1\u05c2]*)\u05b0([\u05bc\u05c1\u05c2]*[א-ת][\u05bc\u05c1\u05c2]*)\u05b0"
 )
+_INITIAL_SHVA_BGDKFT_DAGESH_RE = re.compile(
+    r"^([בכלומד][\u05bc\u05c1\u05c2]*)\u05b0([בגדכפת][\u05b0-\u05bb\u05c1\u05c2\u05c7]*)\u05bc"
+)
 _QUIESCENT_YOD_DAGESH_RE = re.compile(
     r"([א-ת][\u05bc\u05c1\u05c2]*[\u05b5\u05b6][\u05bc\u05c1\u05c2]*י)([קכפבתגד][\u05b0-\u05bb\u05c7]*)\u05bc"
+)
+_HIPHIL_HAR_PREFIXES: tuple[str, ...] = (
+    "הרבה",
+    "הרבו",
+    "הרגש",
+    "הרגיש",
+    "הראה",
+    "הראי",
+    "הראת",
+    "הראנ",
+    "הרחק",
+    "הרחיק",
+    "הרחב",
+    "הרחיב",
+    "הרכב",
+    "הרכיב",
+    "הרגל",
+    "הרגיל",
+    "הרשעה",
+    "הרשעת",
+    "הרשיע",
+    "הררי",
+    "הרצא",
+    "הרפא",
+    "הרפי",
+    "הרגז",
+    "הרגיז",
+    "הרגע",
+    "הרגיע",
+    "הרוח",
+    "הרויח",
+    "הרעב",
+    "הרעש",
+    "הרעד",
 )
 _VALID_3PL_MUT_VERB_STEMS: frozenset[str] = frozenset({"ימותו", "תמותו"})
 
@@ -1235,33 +1272,18 @@ def repair_impossible_phonological_nikud(pointed: str, next_cons: str = "") -> s
             cls[i0] = (b0, new_m0)
             cls[i1] = (b1, new_m1)
             changed = True
+        elif (b0 in ("ב", "כ", "ל") or b0 in ("ו", "ד")) and "\u05b0" in m0 and b1 in _BGDKFT and "\u05bc" in m1:
+            cls[i1] = (b1, m1.replace("\u05bc", ""))
+            changed = True
     # Definite article `הַרְ-` before resh without dagesh -> compensatory kamatz `הָרְ-`
     # (excluding Hiphil imperatives/infinitives `הַרְבֵּה`, `הַרְבּוֹת`, `הַרְגֵּשׁ`, `הַרְאֵינִי` and construct `הַרְרֵי`).
-    _hiphil_har_prefixes = (
-        "הרבה",
-        "הרבו",
-        "הרגש",
-        "הרגיש",
-        "הראה",
-        "הראי",
-        "הראת",
-        "הראנ",
-        "הרחק",
-        "הרחיק",
-        "הרחב",
-        "הרחיב",
-        "הרכב",
-        "הרכיב",
-        "הרגל",
-        "הרגיל",
-        "הרשע",
-        "הרשיע",
-        "הררי",
-    )
     for pref_len in (0, 1):
-        if len(heb_indices) >= pref_len + 4 and (pref_len == 0 or cons[0] in ("ו", "ש", "ד", "מ")):
+        has_valid_har_proc = (
+            pref_len == 0 or cons[0] in ("ו", "ש", "ד") or (cons[0] == "מ" and "\u05b5" in cls[heb_indices[0]][1])
+        )
+        if len(heb_indices) >= pref_len + 4 and has_valid_har_proc:
             sub_cons = cons[pref_len:]
-            if sub_cons.startswith("הר") and not sub_cons.startswith(_hiphil_har_prefixes):
+            if sub_cons.startswith("הר") and not sub_cons.startswith(_HIPHIL_HAR_PREFIXES):
                 ihe = heb_indices[pref_len]
                 iresh = heb_indices[pref_len + 1]
                 b_he, m_he = cls[ihe]
@@ -1341,47 +1363,21 @@ def is_phonologically_impossible_nikud(pointed: str, next_cons: str = "") -> str
         return "abstract_ut_3pl_hallucination"
     if _DOUBLE_INITIAL_SHVA_RE.search(core) and not cons_core.startswith(("שתי", "שתים")):
         return "double_initial_shva"
+    if (
+        len(cons_core) >= 3
+        and _INITIAL_SHVA_BGDKFT_DAGESH_RE.search(core)
+        and not cons_core.startswith(("שתי", "שתים"))
+    ):
+        return "initial_shva_bgdkft_dagesh"
     if _QUIESCENT_YOD_DAGESH_RE.search(core):
         return "dagesh_after_quiescent_yod"
-    m_har = re.match(r"^(?P<proc>[ושד][\u05b0-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7]*|מ\u05bc?\u05b5)?ה\u05bc?\u05b7ר\u05b0(?P<after>.*)", core)
+    m_har = re.match(
+        r"^(?P<proc>[ושד][\u05b0-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7]*|מ\u05bc?\u05b5)?ה\u05bc?\u05b7ר\u05b0(?P<after>.*)",
+        core,
+    )
     if m_har and not re.match(r"^[בגדכפת][\u05c1\u05c2]*\u05bc", m_har.group("after")):
         har_cons = cons_core[1:] if m_har.group("proc") else cons_core
-        if not har_cons.startswith(
-            (
-                "הרבה",
-                "הרבו",
-                "הרגש",
-                "הרגיש",
-                "הראה",
-                "הראי",
-                "הראת",
-                "הראנ",
-                "הרחק",
-                "הרחיק",
-                "הרחב",
-                "הרחיב",
-                "הרכב",
-                "הרכיב",
-                "הרגל",
-                "הרגיל",
-                "הרשעה",
-                "הרשעת",
-                "הרשיע",
-                "הררי",
-                "הרצא",
-                "הרפא",
-                "הרפי",
-                "הרגז",
-                "הרגיז",
-                "הרגע",
-                "הרגיע",
-                "הרוח",
-                "הרויח",
-                "הרעב",
-                "הרעש",
-                "הרעד",
-            )
-        ):
+        if not har_cons.startswith(_HIPHIL_HAR_PREFIXES):
             return "def_article_patach_before_resh"
     return None
 

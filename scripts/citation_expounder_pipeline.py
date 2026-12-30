@@ -223,12 +223,32 @@ def _shingle_jaccard(a: set[tuple[str, str, str]], b: set[tuple[str, str, str]])
     return len(a & b) / len(a | b)
 
 
-def deduplicate_maamar_expounders(doc: dict[str, Any]) -> bool:
-    """Deduplicate `(base_ref, expounder_ref)` across a maamar and collapse near-duplicate Rishonim (`>= 0.75`)."""
+def deduplicate_maamar_expounders(
+    doc: dict[str, Any],
+    *,
+    learning_path: Path | None = None,
+) -> bool:
+    """Deduplicate expounders within/across compartments (`parallels`, same-seg `citations`, learned rejections) & normalize refs."""
     cits = doc.get("citations") or []
     if not cits:
         return False
+    from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, get_cached_learning_store
+    from smlib.hebrew_text import strip_raw_chunk_suffix
+    from smlib.year_refs import has_hebrew_year, is_year_indexed_ref
+
+    eff_lp = DEFAULT_LEARNING_PATH if learning_path is None else learning_path
+    lrn_exp = get_cached_learning_store(eff_lp) if eff_lp.exists() else None
     changed = False
+    par_refs = {
+        str(p.get("sefaria_ref") or "").strip()
+        for p in (doc.get("parallels") or [])
+        if isinstance(p, dict) and str(p.get("sefaria_ref") or "").strip()
+    }
+    cit_refs_by_seg: dict[int, set[str]] = defaultdict(set)
+    for c_seg in cits:
+        sr_seg = str(c_seg.get("sefaria_ref") or "").strip()
+        if sr_seg:
+            cit_refs_by_seg[int(c_seg.get("seg_index") or 0)].add(sr_seg)
     # Track best owner citation for each `(base_ref, expounder_ref)` across the maamar
     owner_by_pair: dict[tuple[str, str], tuple[int, int, str]] = {}
     for cit in cits:
@@ -258,8 +278,31 @@ def deduplicate_maamar_expounders(doc: dict[str, Any]) -> bool:
         cid = str(cit.get("citation_id") or "")
         kept: list[dict[str, Any]] = []
         kept_shingles: list[tuple[int, set[tuple[str, str, str]]]] = []
+        seg_i = int(cit.get("seg_index") or 0)
+        seen_on_cit: set[str] = set()
         for exp in exps:
             e_ref = str(exp.get("sefaria_ref") or "").strip()
+            if e_ref and not e_ref.startswith("External:"):
+                if (
+                    e_ref == base_ref
+                    or e_ref in seen_on_cit
+                    or e_ref in par_refs
+                    or (e_ref in cit_refs_by_seg.get(seg_i, set()) and e_ref != base_ref)
+                    or (lrn_exp is not None and base_ref and lrn_exp.is_rejected_expounder(base_ref, e_ref))
+                ):
+                    changed = True
+                    continue
+                seen_on_cit.add(e_ref)
+            old_edisp = str(exp.get("display_he") or "").strip()
+            new_edisp = strip_raw_chunk_suffix(old_edisp) if old_edisp else ""
+            if e_ref and is_year_indexed_ref(e_ref) and not has_hebrew_year(new_edisp):
+                try:
+                    new_edisp = hrr.resolve_hebrew_ref(e_ref, new_edisp)
+                except ValueError:
+                    pass
+            if new_edisp and new_edisp != old_edisp:
+                exp["display_he"] = new_edisp
+                changed = True
             pair = (base_ref, e_ref)
             if base_ref and e_ref and owner_by_pair.get(pair, (0, 0, cid))[2] != cid:
                 changed = True
@@ -784,13 +827,23 @@ def run_stage0(
         )
         angle_map_by_ref[bref] = cg.get_angle_groups_for_base_ref(graph_conn, bref)
 
+    from smlib.adaptive_patterns import load_effective_pattern_set_from_disk
+
+    ubiq_angle_stems = load_effective_pattern_set_from_disk("ubiquitous_angle_stems_he", learning_path=learning_path)
     for sp, doc in loaded_docs:
         mid = str(doc.get("maamar_id") or "")
         doc_changed = False
+        mavo_hdr = (
+            f"{(doc.get('title') or {}).get('header_he') or ''} {(doc.get('mavo') or {}).get('summary_he') or ''}"
+        )
+        seg_ctx_by_idx = {
+            int(s.get("seg_index") or 0): f"{mavo_hdr} {s.get('source_raw') or ''} {s.get('step_he') or ''}"
+            for s in (doc.get("segments") or [])
+            if isinstance(s, dict)
+        }
         maamar_text = " ".join(
             [
-                str((doc.get("title") or {}).get("header_he") or ""),
-                str((doc.get("mavo") or {}).get("summary_he") or ""),
+                mavo_hdr,
                 *(
                     f"{s.get('source_raw') or ''} {s.get('step_he') or ''}"
                     for s in (doc.get("segments") or [])
@@ -820,7 +873,13 @@ def run_stage0(
                     is_multi_or_exp
                     and albl
                     and cg.is_clean_angle_label_he(albl, learning_path=learning_path)
-                    and cg.is_angle_label_grounded_in_maamar(albl, maamar_text)
+                    and cg.is_angle_label_grounded_in_maamar(
+                        albl,
+                        maamar_text,
+                        citation_context_he=seg_ctx_by_idx.get(si, ""),
+                        learning_path=learning_path,
+                        preloaded_ubiquitous_stems=ubiq_angle_stems,
+                    )
                 ):
                     if cit.get("angle_id") != aid or cit.get("angle_label_he") != albl:
                         cit["angle_id"] = aid

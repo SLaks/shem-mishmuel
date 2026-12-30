@@ -80,6 +80,25 @@ log = get_logger("smlib.corpus_quote_memory")
 _WS_TOK_RE = re.compile(r"\S+")
 
 
+def _load_honorific_abbr_set(learning_path: Path | None = None) -> frozenset[str]:
+    if __package__ in (None, ""):
+        from smlib.adaptive_patterns import load_effective_pattern_set_from_disk
+    else:
+        from .adaptive_patterns import load_effective_pattern_set_from_disk
+    return load_effective_pattern_set_from_disk("quote_memory_honorific_abbrs_he", learning_path=learning_path)
+
+
+def _is_honorific_abbr_token(raw_tok: str, honorific_set: frozenset[str]) -> bool:
+    norm_q = raw_tok.strip(".,;:?!()[] \t\n-'\"׳״").replace("״", '"').replace("׳", "'")
+    if '"' not in norm_q or not honorific_set:
+        return False
+    if norm_q in honorific_set:
+        return True
+    from .hebrew_norm import matches_with_proclitics
+
+    return matches_with_proclitics(norm_q, honorific_set)
+
+
 def _fold_suffix_mem_nun(word: str) -> str:
     """Normalize final letters and plural/pronominal `ם`/`ן` suffixes (`ראשיהם` <-> `ראשיהן`, `יושבין` <-> `יושבים`)."""
     s = fold_final_letters(word)
@@ -106,7 +125,9 @@ def _canonicalize_midrash_ref(sref: str) -> str:
     return sref
 
 
-def _core_stem_for_tok(word: str) -> str:
+def _core_stem_for_tok(word: str, honorific_set: frozenset[str] = frozenset()) -> str:
+    if honorific_set and _is_honorific_abbr_token(word, honorific_set):
+        return ""
     norm = norm_search_text(expand_search_abbreviations(word))
     if not norm:
         return ""
@@ -125,11 +146,19 @@ def _core_stem_for_tok(word: str) -> str:
     return _fold_suffix_mem_nun(sk) if len(sk) >= 2 and sk not in STOPWORDS_HE else ""
 
 
-def _tokenize_with_spans(text: str) -> list[tuple[int, int, str, str]]:
+def _tokenize_with_spans(
+    text: str,
+    *,
+    honorific_set: frozenset[str] | None = None,
+) -> list[tuple[int, int, str, str]]:
     """Return `[(char_start, char_end, raw_tok, content_stem_or_empty), ...]`."""
+    hon = _load_honorific_abbr_set() if honorific_set is None else honorific_set
     out: list[tuple[int, int, str, str]] = []
     for m in _WS_TOK_RE.finditer(text or ""):
         raw = m.group(0)
+        if _is_honorific_abbr_token(raw, hon):
+            out.append((m.start(), m.end(), raw, ""))
+            continue
         norm = norm_search_text(expand_search_abbreviations(raw))
         if not norm or norm in STOPWORDS_HE:
             out.append((m.start(), m.end(), raw, ""))
@@ -256,13 +285,16 @@ def build_corpus_quote_memory(
                     continue
                 if store is not None and store.is_non_citational_phrase(ex):
                     continue
-                tok_spans = _tokenize_with_spans(ex)
+                hon_build = _load_honorific_abbr_set(eff_learning)
+                tok_spans = _tokenize_with_spans(ex, honorific_set=hon_build)
                 toks = [st for _, _, _, st in tok_spans if st]
                 if len(toks) < 2:
                     continue
                 if not is_secondary_witness:
                     c_stems = list(
-                        dict.fromkeys(cs for _, _, raw_w, _ in tok_spans if (cs := _core_stem_for_tok(raw_w)))
+                        dict.fromkeys(
+                            cs for _, _, raw_w, _ in tok_spans if (cs := _core_stem_for_tok(raw_w, hon_build))
+                        )
                     )
                     if 3 <= len(c_stems) <= 6:
                         for i_cs in range(max(0, len(c_stems) - 3 + 1)):
@@ -544,7 +576,8 @@ def find_memory_quote_matches(raw_text: str, memory_doc: dict[str, Any]) -> list
     if not raw_text or (not entries and not core_entries and not skip_entries):
         return []
 
-    toks = _tokenize_with_spans(raw_text)
+    hon_match = _load_honorific_abbr_set()
+    toks = _tokenize_with_spans(raw_text, honorific_set=hon_match)
     content_toks = [(i, cs, ce, raw, st) for i, (cs, ce, raw, st) in enumerate(toks) if st]
     if len(content_toks) < 2:
         return []
@@ -589,7 +622,9 @@ def find_memory_quote_matches(raw_text: str, memory_doc: dict[str, Any]) -> list
     # Inflection-tolerant morphological core-stem window match (e.g. `והחשיכו עיני ישראל בגזירתם` -> `Bereshit Rabbah 2:4`)
     if core_entries:
         core_toks = [
-            (i, cs, ce, raw, cst) for i, (cs, ce, raw, _st) in enumerate(toks) if (cst := _core_stem_for_tok(raw))
+            (i, cs, ce, raw, cst)
+            for i, (cs, ce, raw, _st) in enumerate(toks)
+            if (cst := _core_stem_for_tok(raw, hon_match))
         ]
         if len(core_toks) >= 3:
             seen_core_hits: set[tuple[int, int, str]] = set()
@@ -622,6 +657,7 @@ def find_memory_quote_matches(raw_text: str, memory_doc: dict[str, Any]) -> list
         skip_toks: list[tuple[int, int, int, str]] = [
             (word_ord, m_w.start(), m_w.end(), sk_stem)
             for word_ord, m_w in enumerate(re.finditer(r"\S+", raw_text))
+            if not _is_honorific_abbr_token(m_w.group(0), hon_match)
             for sk_stem in consonantal_skeleton_token(m_w.group(0))
         ]
         if len(skip_toks) >= 3:

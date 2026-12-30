@@ -483,7 +483,6 @@ class TestCitationReviewPackets(unittest.TestCase):
             )
             self.assertNotEqual(res.returncode, 0)
 
-
     def test_pointed_source_nikud_projection_and_cross_compartment_audits(self) -> None:
         from smlib.hebrew_text import is_hebrew_combining_mark, strip_diacritics
         from smlib.nikud_audit import is_talmudic_folio_locator
@@ -492,6 +491,7 @@ class TestCitationReviewPackets(unittest.TestCase):
         self.assertTrue(is_talmudic_folio_locator("(יוד.)"))
         self.assertFalse(is_talmudic_folio_locator("הגשמיי"))
         from smlib.hebrew_norm import is_phonologically_impossible_nikud
+
         self.assertIsNone(is_phonologically_impossible_nikud("הַרְגָּשׁוֹת"))
         self.assertIsNone(is_phonologically_impossible_nikud("הַרְכָּבָה"))
         self.assertIsNone(is_phonologically_impossible_nikud("הַרְאֵינִי"))
@@ -607,7 +607,13 @@ class TestCitationReviewPackets(unittest.TestCase):
             ],
         )
         doc["mavo"]["kushyos"] = [
-            {"kushya_id": "k1", "label_he": "קושיא א", "question_he": "מדוע?", "raised_in_seg": 2, "resolved_in_segs": [2]}
+            {
+                "kushya_id": "k1",
+                "label_he": "קושיא א",
+                "question_he": "מדוע?",
+                "raised_in_seg": 2,
+                "resolved_in_segs": [2],
+            }
         ]
         issues = pcrp.audit_shard_deterministic(doc)
         classes = {iss.defect_class for iss in issues}

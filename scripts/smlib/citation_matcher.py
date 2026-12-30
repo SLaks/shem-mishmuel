@@ -1832,6 +1832,34 @@ def close_citation_spans(
                 if trim_ce < new_ce and _same_sub(new_cs, trim_ce):
                     new_ce = trim_ce
 
+                post_slice = raw[new_cs:new_ce]
+                for o_ch_p, c_ch_p in (("[", "]"), ("(", ")")):
+                    if post_slice.count(o_ch_p) != post_slice.count(c_ch_p):
+                        p_stack: list[int] = []
+                        unmatched_c = -1
+                        for idx_p, ch_p in enumerate(post_slice):
+                            if ch_p == o_ch_p:
+                                p_stack.append(idx_p)
+                            elif ch_p == c_ch_p:
+                                if p_stack:
+                                    p_stack.pop()
+                                elif unmatched_c == -1:
+                                    unmatched_c = idx_p
+                        if unmatched_c >= 0 and unmatched_c < 14:
+                            cand_p_cs = min(new_ce, new_cs + unmatched_c + 1)
+                            while cand_p_cs < new_ce and raw[cand_p_cs] in " ,.;:?!":
+                                cand_p_cs += 1
+                            if new_ce - cand_p_cs >= 6:
+                                new_cs = cand_p_cs
+                                post_slice = raw[new_cs:new_ce]
+                        elif p_stack and (len(post_slice) - p_stack[-1]) < 14:
+                            cand_p_ce = new_cs + p_stack[-1]
+                            while cand_p_ce > new_cs and raw[cand_p_ce - 1] in " ,.;:?!":
+                                cand_p_ce -= 1
+                            if cand_p_ce - new_cs >= 6:
+                                new_ce = cand_p_ce
+                                post_slice = raw[new_cs:new_ce]
+
             while new_cs > 0 and "\u05d0" <= raw[new_cs - 1] <= "\u05ea" and "\u05d0" <= raw[new_cs] <= "\u05ea":
                 if not _same_sub(new_cs - 1, new_ce):
                     break
