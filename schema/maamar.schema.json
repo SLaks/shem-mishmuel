@@ -1199,6 +1199,12 @@
         },
         "sugya_dossier_id": {
           "type": "string"
+        },
+        "girsa_note_he": {
+          "type": "string"
+        },
+        "biur_note_he": {
+          "type": "string"
         }
       }
     },
@@ -1341,6 +1347,9 @@
           "items": {
             "$ref": "#/$defs/CorrespondencePair"
           }
+        },
+        "source_ref_he": {
+          "type": "string"
         }
       }
     },
@@ -1406,6 +1415,11 @@
             "ocr_lattice",
             "hybrid_verified"
           ]
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
         }
       }
     },
@@ -1893,6 +1907,9 @@
           "type": "string"
         },
         "target_step_he": {
+          "type": "string"
+        },
+        "audit_id": {
           "type": "string"
         }
       }

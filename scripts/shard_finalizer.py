@@ -276,6 +276,44 @@ def score_and_enforce_status_lattice(
     return enforce_severe_escalate_downgrades(doc, audits_by_id=audits_by_id)
 
 
+def sync_girsa_variant_and_note(doc: dict[str, Any]) -> tuple[int, int]:
+    """Upgrade deterministic proclitic-swap `alternative_girsa` diffs and sanitize/verify all `girsa_variant_note_he` strings."""
+    import enrich_phase2_apparatus as epa
+
+    upgraded = 0
+    cleaned = 0
+    for cit in doc.get("citations") or []:
+        dc = cit.get("diyuk_check")
+        if not isinstance(dc, dict):
+            continue
+        ex_txt_g = str((cit.get("source_anchor") or {}).get("exact_text") or "")
+        can_ex_g = str(cit.get("canonical_excerpt_he") or "")
+        if (
+            ex_txt_g
+            and can_ex_g
+            and str(cit.get("citation_mode") or "") in ("direct_quote", "composite_quote", "paraphrase")
+        ):
+            g_diff = epa.compute_girsa_word_diff(ex_txt_g, can_ex_g)
+            if g_diff.heuristic_kind == "alternative_girsa" and dc.get("girsa_variant_kind") != "alternative_girsa":
+                dc["girsa_variant_kind"] = "alternative_girsa"
+                upgraded += 1
+        if dc.get("girsa_variant_note_he"):
+            old_gn = str(dc.get("girsa_variant_note_he") or "")
+            new_gn = ccb.sanitize_and_verify_girsa_note(
+                old_gn,
+                can_ex_g,
+                ex_txt_g,
+                category=str(cit.get("category") or ""),
+            )
+            if new_gn != old_gn:
+                if new_gn:
+                    dc["girsa_variant_note_he"] = new_gn
+                else:
+                    dc.pop("girsa_variant_note_he", None)
+                cleaned += 1
+    return upgraded, cleaned
+
+
 def finalize_shard(
     doc: dict[str, Any],
     *,
@@ -287,6 +325,7 @@ def finalize_shard(
     close_spans: bool = True,
     create_editorial_if_missing: bool = False,
     re_score: bool = False,
+    learning_path: Path | None = None,
 ) -> FinalizeShardResult:
     """Run deterministic chain/editorial/highlight/score/apparatus/CRF/license finalization idempotently."""
     ch_chain = ccb.process_shard_chains_and_diyuk(
@@ -296,16 +335,22 @@ def finalize_shard(
         lic_resolver=lic_resolver,
         close_spans=close_spans,
     )
+    import detect_typos as dt
     import temporal_selfref_resolver as tsr
 
+    n_pruned_tp = dt.prune_false_positive_typos_in_shard(doc, learning_path=learning_path)
+    n_geresh_tp = dt.apply_known_geresh_ocr_typos_to_shard(doc, learning_path=learning_path)
     ch_sr_san = tsr.sanitize_shard_self_refs(doc)
     ch_cw = scrub_collective_witness_chunks(doc)
-    ch_exp = cep.deduplicate_maamar_expounders(doc)
+    ch_exp = cep.deduplicate_maamar_expounders(doc, learning_path=learning_path)
     ch_ed = sync_shard_editorial(doc, create_if_missing=create_editorial_if_missing)
-    ch.annotate_shard_citations(doc)
+    ch.annotate_shard_citations(doc, learning_path=learning_path)
     has_cits = bool(doc.get("citations"))
     did_score = False
-    ch_typg = reconcile_girsa_notes_with_typos(doc)
+    ch_typg = reconcile_girsa_notes_with_typos(doc) or bool(n_pruned_tp or n_geresh_tp)
+    g_up, g_cl = sync_girsa_variant_and_note(doc)
+    if g_up or g_cl:
+        ch_typg = True
     ch_down = False
     if has_cits and (
         (bool(ctx.segments_by_ref) and (re_score or ch_chain or ch_ed or ch_typg)) or _shard_needs_rescore(doc)
@@ -317,7 +362,7 @@ def finalize_shard(
     if did_score or ch_down:
         if sync_shard_editorial(doc, create_if_missing=create_editorial_if_missing):
             ch_ed = True
-        ch.annotate_shard_citations(doc)
+        ch.annotate_shard_citations(doc, learning_path=learning_path)
 
     is_moed_sec = is_moed_section(str(doc.get("section_id") or ""))
     ch_bp = annotate_shard_blueprint_moves(doc, is_moed=is_moed_sec)
@@ -349,7 +394,7 @@ def finalize_shard(
             did_score = True
         if sync_shard_editorial(doc, create_if_missing=create_editorial_if_missing):
             ch_ed = True
-        ch.annotate_shard_citations(doc)
+        ch.annotate_shard_citations(doc, learning_path=learning_path)
         if annotate_shard_blueprint_moves(doc, is_moed=is_moed_sec):
             ch_bp = True
         bind_apparatus_to_blueprint_moves(doc)
@@ -460,3 +505,40 @@ def mine_corpus_adaptive_angle_and_honorific_patterns(
                 )
             n_hon += 1
     return n_ubiq, n_hon
+
+
+def mine_all_corpus_learning(
+    shard_docs: Sequence[Mapping[str, Any]],
+    store: Any,
+    *,
+    run_id: str,
+    learning_path: Path | None = None,
+) -> dict[str, int]:
+    """Unified SSOT adaptive-learning miner shared across assemble_and_merge, enrich_corpus_post_import, and refresh_corpus_audit_fixes."""
+    import detect_typos as dt
+    from smlib.adaptive_learning import (
+        mine_corpus_nikud_and_rt_consensus,
+        mine_corpus_span_edge_particles,
+    )
+    from smlib.obligation_ledger import mine_and_record_note88_pattern_feedback
+
+    docs_list = list(shard_docs)
+    n_edge = mine_corpus_span_edge_particles(docs_list, store, run_id=f"{run_id}:edge")
+    n_pat = mine_and_record_note88_pattern_feedback(docs_list, store, run_id=f"{run_id}:note88")
+    n_nk, n_rt = mine_corpus_nikud_and_rt_consensus(docs_list, store, run_id=f"{run_id}:nk_rt")
+    n_ger = dt.mine_rare_geresh_ocr_swaps_to_learning(docs_list, store, run_id=f"{run_id}:geresh")
+    n_ang, n_hon = mine_corpus_adaptive_angle_and_honorific_patterns(
+        docs_list,
+        store,
+        run_id=f"{run_id}:ang_hon",
+        learning_path=learning_path,
+    )
+    return {
+        "edge_particles": n_edge,
+        "note88_patterns": n_pat,
+        "nikud_consensus": n_nk,
+        "rt_consensus": n_rt,
+        "geresh_ocr_swaps": n_ger,
+        "ubiquitous_angles": n_ang,
+        "honorific_abbrs": n_hon,
+    }

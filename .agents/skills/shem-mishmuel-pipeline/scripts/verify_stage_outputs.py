@@ -103,11 +103,9 @@ log = get_logger("verify_stage_outputs")
 
 NIKUD_ALL_RE = DIACRITICS_RE
 HEB_WORD_RE = re.compile(r"[\u05D0-\u05EA]{2,}")
-EXPLICIT_CUE_RE = re.compile(
-    r"(?:^|(?<=[\s(\[\"']))(?:[ושדכבלמה]{1,2})?"
-    r"(?:כתיב|שנאמר|מדרש|מ\"ר|ש\"ס|גמרא|רש\"י|רמב\"ן|זוה\"ק|זוהר|מהר\"ל)"
-    r"(?=$|[\s.,;:?!()\[\]\"'״׳])"
-)
+from smlib.adaptive_patterns import compile_explicit_source_cue_regex
+
+EXPLICIT_CUE_RE = compile_explicit_source_cue_regex(with_capture_clause=False)
 
 
 def _get_vague_cue_re(run_dir: Path | None = None) -> re.Pattern[str]:

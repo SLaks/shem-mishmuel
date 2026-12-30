@@ -1041,14 +1041,14 @@ class AdaptiveLearningStore:
         if isinstance(srcs, list) and src not in srcs and len(srcs) < 50:
             srcs.append(src)
 
-        ex = str(example or "").strip()
+        ex = trim_word_boundary(str(example or "").strip(), 120)
         exs = entry.setdefault("examples", [])
         if ex and isinstance(exs, list) and ex not in exs and len(exs) < 3:
-            exs.append(trim_word_boundary(ex, 120))
+            exs.append(ex)
 
         if run_id:
             entry["last_run"] = run_id
-        if payload:
+        if payload and (outcome == "accept" or not isinstance(entry.get("payload"), dict)):
             cur_p = entry.get("payload")
             if not isinstance(cur_p, dict):
                 cur_p = {}

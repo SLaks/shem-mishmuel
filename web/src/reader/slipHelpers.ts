@@ -9,7 +9,8 @@ import type {
   Maamar,
   UnresolvedSearchLink,
 } from "../types/corpus.ts";
-import { buildRawToPointedMap } from "./makorSegments.ts";
+import { getDisplaySegmentText } from "../../hebrew-text.ts";
+import { getCachedRawToPointedMap } from "./makorSegments.ts";
 
 /**
  * Build standard Sefaria / Hebrew Wikisource / Google search fallback links for
@@ -220,8 +221,8 @@ export function extractRelevantSnippet(
 
   const raw = seg.source_raw;
   if (raw === "") return null;
-  const display = showNikud && seg.source_nikud ? seg.source_nikud : raw;
-  const rawToPointed = buildRawToPointedMap(raw, display);
+  const display = getDisplaySegmentText(seg, showNikud);
+  const rawToPointed = getCachedRawToPointedMap(seg, raw, display);
 
   const range = findAnchorRange(maamar, raw, segIndex, refId, sefariaRef, fallbackAnchorText);
   if (range !== null) {
@@ -391,7 +392,7 @@ export function extractPointedAnchorText(
   const s = Math.max(0, Math.min(raw.length, charStart));
   const e = Math.max(s, Math.min(raw.length, charEnd));
   if (e <= s) return fallbackText;
-  const rawToPointed = buildRawToPointedMap(raw, pointed);
+  const rawToPointed = getCachedRawToPointedMap(seg, raw, pointed);
   const pStart = rawToPointed[s] ?? 0;
   const pEnd = rawToPointed[e] ?? pointed.length;
   const slice = pointed.slice(pStart, pEnd).trim();

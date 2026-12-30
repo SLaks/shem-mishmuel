@@ -477,7 +477,6 @@ export interface Citation {
   readonly source_version_title?: string;
   readonly source_version_url?: string;
   readonly quote_spans?: readonly (readonly [number, number])[];
-  readonly parent_citation_id?: string;
   readonly motif_id?: string;
   readonly unresolved_source_id?: string;
   readonly cited_via?: readonly CitationChainNode[];

@@ -2912,28 +2912,18 @@ export function providerLabelUi(lang: UiLang, provider: string | null | undefine
   return lang === "en" ? row.en : row.he;
 }
 
-const PROVIDER_ID_ALIASES: Readonly<Record<string, string>> = {
-  dicta: "dicta_library",
-  wikisource: "wikisource_he",
-  external: "otzaria",
-  curated: "curated_print",
-};
+const PROVIDER_ID_ALIASES: Readonly<Record<string, string>> =
+  lexicon.taxonomy.provider_id_aliases;
 
-const REF_PREFIX_PROVIDER_ENTRIES: readonly (readonly [string, string])[] = [
-  ["chabadlibrary:", "chabadlibrary"],
-  ["jewishbooks:", "jewishbooks"],
-  ["hebrewbooks:", "hebrewbooks"],
-  ["wikisource:", "wikisource_he"],
-  ["opensiddur:", "opensiddur"],
-  ["alhatorah:", "alhatorah"],
-  ["benyehuda:", "benyehuda"],
-  ["external:", "otzaria"],
-  ["otzaria:", "otzaria"],
-  ["curated:", "curated_print"],
-  ["tashma:", "tashma"],
-  ["dicta:", "dicta_library"],
-  ["daat:", "daat"],
-];
+const REF_PREFIX_PROVIDER_ENTRIES: readonly (readonly [string, string])[] =
+  lexicon.taxonomy.ref_prefix_providers.map(
+    (pair): readonly [string, string] => [pair[0] ?? "", pair[1] ?? ""],
+  );
+
+const PROVIDER_HOST_PATTERNS: readonly (readonly [string, string])[] =
+  lexicon.taxonomy.provider_host_patterns.map(
+    (pair): readonly [string, string] => [pair[0] ?? "", pair[1] ?? ""],
+  );
 
 function normalizeProviderId(provider: string | null | undefined): string {
   const raw = (provider ?? "").trim().toLowerCase();
@@ -2951,20 +2941,37 @@ export function inferSourceProviderFromUrl(
   const u = (url ?? "").trim().toLowerCase();
   if (u !== "") {
     for (const [pfx, pid] of REF_PREFIX_PROVIDER_ENTRIES) {
-      if (u.startsWith(pfx)) return pid;
+      if (pfx !== "" && u.startsWith(pfx)) return pid;
     }
-    if (u.includes("sefaria.org")) return "sefaria";
-    if (u.includes("wikisource.org")) return "wikisource_he";
-    if (u.includes("dicta.org.il")) return "dicta_library";
-    if (u.includes("jewishbooks.org.il")) return "jewishbooks";
-    if (u.includes("otzaria") || u.includes("sivan22/otzaria")) return "otzaria";
-    if (u.includes("tashma")) return "tashma";
-    if (u.includes("alhatorah.org")) return "alhatorah";
-    if (u.includes("hebrewbooks.org")) return "hebrewbooks";
-    if (u.includes("chabadlibrary.org")) return "chabadlibrary";
-    if (u.includes("daat.ac.il")) return "daat";
-    if (u.includes("benyehuda.org")) return "benyehuda";
-    if (u.includes("opensiddur.org")) return "opensiddur";
+    if (u.startsWith("http://") || u.startsWith("https://")) {
+      try {
+        const parsed = new URL(u);
+        const host = parsed.hostname.toLowerCase();
+        const pathLow = parsed.pathname.toLowerCase();
+        for (const [dom, pid] of PROVIDER_HOST_PATTERNS) {
+          if (dom !== "" && (host === dom || host.endsWith(`.${dom}`))) {
+            return pid;
+          }
+        }
+        if (
+          (host === "github.com" || host === "raw.githubusercontent.com") &&
+          pathLow.includes("/sivan22/otzaria")
+        ) {
+          return "otzaria";
+        }
+        if (host.includes("tashma")) return "tashma";
+        if (host.includes("otzaria")) return "otzaria";
+      } catch {
+        // Fall through to explicit || "sefaria" on malformed URLs
+      }
+    } else {
+      for (const [dom, pid] of PROVIDER_HOST_PATTERNS) {
+        if (dom !== "" && u.includes(dom)) return pid;
+      }
+      if (u.includes("sivan22/otzaria") || u.startsWith("otzaria/")) {
+        return "otzaria";
+      }
+    }
   }
   return explicit || "sefaria";
 }

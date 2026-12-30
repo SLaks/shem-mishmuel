@@ -1,5 +1,6 @@
 import { memo, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Highlight, SegmentNote } from "../../../study-store.ts";
+import { getDisplaySegmentText } from "../../../hebrew-text.ts";
 import { formatRefUi } from "../../../ui-helpers.ts";
 import {
   ROLE_LABELS,
@@ -409,7 +410,7 @@ export const SegmentCard = memo(function SegmentCard({
               data-copy-seg={sIdx}
               title={dict.copyWithCitBtn}
               aria-label={dict.copyWithCitBtn}
-              onClick={() => { onCopySeg(segment.source_nikud ?? segment.source_raw, sIdx); }
+              onClick={() => { onCopySeg(getDisplaySegmentText(segment, showNikud), sIdx); }
               }
             >
               <CopyIcon size={15} />

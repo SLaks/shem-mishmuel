@@ -24,16 +24,23 @@ export { buildRawToPointedMap };
 
 const RAW_TO_POINTED_CACHE = new WeakMap<
   Segment,
-  { readonly pointed: string; readonly map: readonly number[] }
+  { readonly raw: string; readonly pointed: string; readonly map: readonly number[] }
 >();
 
-function getCachedRawToPointedMap(segment: Segment, raw: string, pointed: string): readonly number[] {
+export function getCachedRawToPointedMap(
+  segment: Segment,
+  raw: string,
+  pointed: string,
+): readonly number[] {
+  if (raw === pointed) {
+    return buildRawToPointedMap(raw, pointed);
+  }
   const cached = RAW_TO_POINTED_CACHE.get(segment);
-  if (cached?.pointed === pointed) {
+  if (cached?.raw === raw && cached.pointed === pointed) {
     return cached.map;
   }
   const map = buildRawToPointedMap(raw, pointed);
-  RAW_TO_POINTED_CACHE.set(segment, { pointed, map });
+  RAW_TO_POINTED_CACHE.set(segment, { raw, pointed, map });
   return map;
 }
 

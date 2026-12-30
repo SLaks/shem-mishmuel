@@ -1,6 +1,6 @@
 import type { NumberedCitation } from "./makorSegments.ts";
 import type { BlueprintStageKind, BlueprintStageNode } from "../components/reader/ArgumentBlueprint.tsx";
-import { intToGematria } from "../utils/format.ts";
+import { getDisplaySegmentText, intToGematria } from "../utils/format.ts";
 import { compute3ConsChecksum, resolveWordSpanInText, type BlueprintMoveSpec } from "./blueprintDomMapper.ts";
 import type { ConnectedBacklinkItem } from "../components/reader/BacklinksFooter.tsx";
 import type { CompassNodeItem, CompassQuadrantsData } from "../components/reader/CompassEgoGraph.tsx";
@@ -372,7 +372,7 @@ export function buildMaamarBlueprintNodes(
     const seg = segByIdx.get(mv.seg_index);
     const resolvedSlice =
       seg !== undefined
-        ? resolveWordSpanInText(seg.source_nikud ?? seg.source_raw, mv.phrase_span)
+        ? resolveWordSpanInText(getDisplaySegmentText(seg, true), mv.phrase_span)
         : null;
     const primaryKushya = kushyaBySeg.get(mv.seg_index);
     return {
@@ -408,7 +408,7 @@ function extractSegmentSnippet(
   if (segIndex === undefined || segIndex <= 0) return undefined;
   const seg = maamar.segments.find((s) => s.seg_index === segIndex);
   if (seg === undefined) return undefined;
-  const text = (seg.source_nikud || seg.source_raw).trim();
+  const text = getDisplaySegmentText(seg, true).trim();
   if (text === "") return undefined;
   return truncateAtWordBoundary(text, maxLen);
 }

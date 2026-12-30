@@ -31,7 +31,7 @@ import {
 } from "../../lib/graphNodeDetail.ts";
 import type { CompiledGraphIndex } from "../../lib/graphQuery.ts";
 import { resolveMasterIdForText } from "../../lib/masterLookup.ts";
-import { getAppBridgeActions } from "../../state/appBridge.ts";
+import { getAppBridgeActions, useAppSelector } from "../../state/appBridge.ts";
 import type { EntitySnippetItem } from "../../state/entityPopupStore.ts";
 import type {
   CompassDirection,
@@ -41,6 +41,7 @@ import type {
   UiLang,
 } from "../../types/corpus.ts";
 import {
+  getDisplaySegmentText,
   intToGematria,
   normalizeExternalUrl,
   truncateAtWordBoundary,
@@ -104,6 +105,7 @@ export const EntitySnippetPopup = memo(function EntitySnippetPopup({
   const dict = getUiStrings(uiLang);
   const dir = getUiDir(uiLang);
   const actions = getAppBridgeActions();
+  const showNikud = useAppSelector((s) => s.showNikud);
   const popupRef = useRef<HTMLElement | null>(null);
   const [coords, setCoords] = useState<PopupCoords>({
     left: 16,
@@ -339,7 +341,7 @@ export const EntitySnippetPopup = memo(function EntitySnippetPopup({
     ) {
       const seg = targetMaamar.segments.find((s) => s.seg_index === item.targetSegIndex);
       if (seg !== undefined) {
-        const text = (seg.source_nikud || seg.source_raw).trim();
+        const text = getDisplaySegmentText(seg, showNikud).trim();
         if (text !== "") return truncateAtWordBoundary(text, 300);
       }
     }
@@ -351,10 +353,10 @@ export const EntitySnippetPopup = memo(function EntitySnippetPopup({
       (s) => s.discourse_role !== "year_header" && s.source_raw.trim().length > 20,
     );
     if (firstSeg !== undefined) {
-      return truncateAtWordBoundary(firstSeg.source_nikud ?? firstSeg.source_raw, 300);
+      return truncateAtWordBoundary(getDisplaySegmentText(firstSeg, showNikud), 300);
     }
     return undefined;
-  }, [isMaamar, item.targetSegIndex, targetMaamar]);
+  }, [isMaamar, item.targetSegIndex, showNikud, targetMaamar]);
 
   const effectiveFragment = isMaamar
     ? (targetFragmentHe ?? item.fragmentHe)

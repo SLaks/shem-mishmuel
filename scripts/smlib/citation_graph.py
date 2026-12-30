@@ -729,12 +729,13 @@ def is_angle_label_grounded_in_maamar(
     raw_lbl_stems = list(dict.fromkeys(st for st in content_stems(strip_diacritics(lbl_body)) if len(st) >= 3))
     if not raw_lbl_stems:
         return False
-    if preloaded_ubiquitous_stems is not None:
-        ubiq = preloaded_ubiquitous_stems
-    else:
-        from .adaptive_patterns import load_effective_pattern_set_from_disk
+    from .adaptive_patterns import load_effective_pattern_set_from_disk
 
-        ubiq = load_effective_pattern_set_from_disk("ubiquitous_angle_stems_he", learning_path=learning_path)
+    ubiq = (
+        preloaded_ubiquitous_stems
+        if preloaded_ubiquitous_stems is not None
+        else load_effective_pattern_set_from_disk("ubiquitous_angle_stems_he", learning_path=learning_path)
+    )
     distinctive = [st for st in raw_lbl_stems if st not in ubiq]
     if not distinctive:
         return False
@@ -744,15 +745,11 @@ def is_angle_label_grounded_in_maamar(
         return False
     if len(distinctive) >= 3 and len(matched_distinctive) / len(distinctive) < 0.5:
         return False
-    # Guard against cross-maamar leaked proper nouns / Moadim (e.g. 'יעקב' leaked into a Chanukah maamar that never mentions Yaakov)
-    _PROPER_ENTITY_STEMS = frozenset(
-        content_stems(
-            "אברהם יצחק יעקב יוסף משה אהרן דוד שלמה שמואל שאול עשו ישמעאל פרעה יתרו בלעם בלק קרח פנחס "
-            "יהודה ראובן שמעון לוי בנימין אפרים מנשה אסתר מרדכי המן עמלק חנוכה פורים פסח שבועות סוכות"
-        )
-    )
+    # Guard against cross-maamar leaked proper nouns / Moadim across all 68 sections via adaptive pattern registry
+    prop_seeds = load_effective_pattern_set_from_disk("proper_entity_and_moed_stems_he", learning_path=learning_path)
+    prop_stems = frozenset(st_p for w_p in prop_seeds for st_p in content_stems(w_p))
     for st in raw_lbl_stems:
-        if st in _PROPER_ENTITY_STEMS and st not in m_stems:
+        if st in prop_stems and st not in m_stems:
             return False
     if citation_context_he:
         ctx_stems = set(content_stems(strip_diacritics(citation_context_he)))

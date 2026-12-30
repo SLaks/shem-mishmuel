@@ -182,8 +182,9 @@ _DEFAULT_STOPWORDS: frozenset[str] = frozenset(
 )
 
 
-@lru_cache(maxsize=4)
-def _load_lexicon_cached(resolved_path: str) -> dict[str, Any]:
+@lru_cache(maxsize=8)
+def _load_lexicon_cached(resolved_path: str, mtime_ns: int, size_bytes: int) -> dict[str, Any]:
+    del mtime_ns, size_bytes
     p = Path(resolved_path)
     if not p.exists():
         return {}
@@ -191,9 +192,12 @@ def _load_lexicon_cached(resolved_path: str) -> dict[str, Any]:
 
 
 def load_matching_lexicon(path: Path | None = None) -> dict[str, Any]:
-    """Load the canonical cross-language matching lexicon (`web/matching-lexicon.json`)."""
+    """Load the canonical cross-language matching lexicon (`web/matching-lexicon.json`) with mtime invalidation."""
     p = path if path is not None else LEXICON_PATH
-    return _load_lexicon_cached(str(p.resolve()))
+    if not p.exists():
+        return {}
+    st = p.stat()
+    return _load_lexicon_cached(str(p.resolve()), int(st.st_mtime_ns), int(st.st_size))
 
 
 def norm_quotes(text: str | None) -> str:
@@ -1272,7 +1276,7 @@ def repair_impossible_phonological_nikud(pointed: str, next_cons: str = "") -> s
             cls[i0] = (b0, new_m0)
             cls[i1] = (b1, new_m1)
             changed = True
-        elif (b0 in ("ב", "כ", "ל") or b0 in ("ו", "ד")) and "\u05b0" in m0 and b1 in _BGDKFT and "\u05bc" in m1:
+        elif b0 in ("ב", "כ", "ל", "ו", "ד", "מ") and "\u05b0" in m0 and b1 in _BGDKFT and "\u05bc" in m1:
             cls[i1] = (b1, m1.replace("\u05bc", ""))
             changed = True
     # Definite article `הַרְ-` before resh without dagesh -> compensatory kamatz `הָרְ-`
@@ -1323,7 +1327,7 @@ def repair_impossible_phonological_nikud(pointed: str, next_cons: str = "") -> s
             cls[inext] = (bn, mn.replace("\u05bc", ""))
             changed = True
     rebuilt = "".join(b + mk for b, mk in cls) if changed else pointed
-    # Repair garbled_chataf_vav_shuruk (`צַעֲורֻן -> צַעֲרוּן`)
+    # Repair garbled_chataf_vav_shuruk (`צַעֲורֻן -> צַעוֹרֻן`, preserving consonant skeleton)
     if re.search(r"[\u05b1\u05b2\u05b3]ו[א-ת][\u05c1\u05c2]*\u05bb", rebuilt):
         rebuilt = re.sub(
             r"([\u05b1\u05b2\u05b3])ו([א-ת][\u05c1\u05c2]*)\u05bb",
@@ -1432,7 +1436,7 @@ def is_phonologically_impossible_nikud(pointed: str, next_cons: str = "") -> str
 
 
 def int_to_hebrew_gematria(n: int, *, punctuate: bool = True) -> str:
-    """Format a positive integer into standard Hebrew gematria (`ט״ו`, `ט״ז`, thousands `ב׳קט״ו`)."""
+    """Format a positive integer (1..9999) into Hebrew gematria (`ט״ו`, `ט״ז`); returns `str(n)` for `<= 0` or `>= 10_000`."""
     if n <= 0 or n >= 10_000:
         return str(n)
     thousands, rem = divmod(n, 1000)

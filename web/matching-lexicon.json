@@ -103,7 +103,9 @@
     "עי'": "עיין",
     "וכו'": "וכולי",
     "כו'": "כולי",
-    "וגו'": "וגומר"
+    "וגו'": "וגומר",
+    "ברי'": "בריה",
+    "דכתי'": "דכתיב"
   },
   "search_abbreviations": {
     "הקב\"ה": "הקדוש ברוך הוא",
@@ -2744,6 +2746,116 @@
       "Tashma:",
       "HebrewBooks:",
       "Curated:"
+    ],
+    "provider_id_aliases": {
+      "dicta": "dicta_library",
+      "wikisource": "wikisource_he",
+      "external": "otzaria",
+      "curated": "curated_print"
+    },
+    "ref_prefix_providers": [
+      [
+        "chabadlibrary:",
+        "chabadlibrary"
+      ],
+      [
+        "jewishbooks:",
+        "jewishbooks"
+      ],
+      [
+        "hebrewbooks:",
+        "hebrewbooks"
+      ],
+      [
+        "wikisource:",
+        "wikisource_he"
+      ],
+      [
+        "opensiddur:",
+        "opensiddur"
+      ],
+      [
+        "alhatorah:",
+        "alhatorah"
+      ],
+      [
+        "benyehuda:",
+        "benyehuda"
+      ],
+      [
+        "external:",
+        "otzaria"
+      ],
+      [
+        "otzaria:",
+        "otzaria"
+      ],
+      [
+        "curated:",
+        "curated_print"
+      ],
+      [
+        "tashma:",
+        "tashma"
+      ],
+      [
+        "dicta:",
+        "dicta_library"
+      ],
+      [
+        "daat:",
+        "daat"
+      ]
+    ],
+    "provider_host_patterns": [
+      [
+        "sefaria.org",
+        "sefaria"
+      ],
+      [
+        "wikisource.org",
+        "wikisource_he"
+      ],
+      [
+        "dicta.org.il",
+        "dicta_library"
+      ],
+      [
+        "jewishbooks.org.il",
+        "jewishbooks"
+      ],
+      [
+        "otzaria.org",
+        "otzaria"
+      ],
+      [
+        "tashma.jewishoffice.co.il",
+        "tashma"
+      ],
+      [
+        "alhatorah.org",
+        "alhatorah"
+      ],
+      [
+        "hebrewbooks.org",
+        "hebrewbooks"
+      ],
+      [
+        "chabadlibrary.org",
+        "chabadlibrary"
+      ],
+      [
+        "daat.ac.il",
+        "daat"
+      ],
+      [
+        "benyehuda.org",
+        "benyehuda"
+      ],
+      [
+        "opensiddur.org",
+        "opensiddur"
+      ]
     ]
   },
   "proclitics": {

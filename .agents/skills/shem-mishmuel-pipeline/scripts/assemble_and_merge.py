@@ -716,7 +716,11 @@ def compile_run_shards(
                     "source_raw": s_raw,
                     "source_nikud": enforce_exact_consonants(s_raw, seg["source_nikud"]),
                     "rashei_tevos": rtr.extract_rashei_tevos(
-                        s_raw, maamar_id=mid, seg_index=s_idx, contextual_overrides=rt_overrides
+                        s_raw,
+                        maamar_id=mid,
+                        seg_index=s_idx,
+                        contextual_overrides=rt_overrides,
+                        learning_path=_effective_learning_path(DATA_DIR),
                     ),
                 }
                 if not is_yr_hdr:
@@ -1265,9 +1269,10 @@ def upgrade_and_rebuild_global_indexes(
     typo_overrides = dt.load_typo_overrides()
     nikud_ctx_overrides = dt.load_contextual_nikud_overrides()
     curated_gloss_trims, curated_gloss_drops = gf.load_curated_gloss_overrides()
-    cue_pat = re.compile(
-        r"(?:^|(?<=[\s(\[\"']))(?:[ושדכבלמה]{1,2})?(?:כתיב|שנאמר|מדרש|מ\"ר|ש\"ס|גמרא|רש\"י|רמב\"ן|זוה\"ק|זוהר|מהר\"ל)\s+([^.,:;]{12,75})"
-    )
+    from smlib.adaptive_patterns import compile_explicit_source_cue_regex
+
+    eff_lp_fts = _effective_learning_path(DATA_DIR)
+    cue_pat = compile_explicit_source_cue_regex(with_capture_clause=True, learning_path=eff_lp_fts)
     quote_memory_doc = load_corpus_quote_memory()
     fts_skips = SkipCounter("assemble_fts_backfill", logger=log)
 
@@ -1295,7 +1300,11 @@ def upgrade_and_rebuild_global_indexes(
             for bseg in doc["segments"]:
                 s_idx = bseg["seg_index"]
                 bseg["rashei_tevos"] = rtr.extract_rashei_tevos(
-                    bseg["source_raw"], maamar_id=mid, seg_index=s_idx, contextual_overrides=rt_overrides
+                    bseg["source_raw"],
+                    maamar_id=mid,
+                    seg_index=s_idx,
+                    contextual_overrides=rt_overrides,
+                    learning_path=eff_lp_fts,
                 )
                 if bseg.get("glosses_he"):
                     cleaned_gl = gf.apply_curated_gloss_overrides_to_list(
@@ -2007,13 +2016,30 @@ def upgrade_and_rebuild_global_indexes(
         cur_score = conn_score.cursor()
         gconn_score = score_stack.enter_context(cg.open_citation_graph(graph_db_path))
         eff_lp_upg = _effective_learning_path(DATA_DIR)
+        if len(all_shard_docs_pre) >= 2:
+            _n_sr_harv, sr_harv_mids = tsr.harvest_high_confidence_selfrefs(
+                all_shard_docs_pre,
+                conn_score,
+                store=(
+                    AdaptiveLearningStore.load(eff_lp_upg)
+                    if (eff_lp_upg and eff_lp_upg.is_file())
+                    else AdaptiveLearningStore(ROOT / "local_db" / "pipeline_learning.json", {})
+                ),
+            )
+            if _n_sr_harv:
+                from smlib.editorial_sync import sync_shard_editorial as _sync_ed_harv
+
+                for sr_h_mid in sr_harv_mids:
+                    _sync_ed_harv(all_shard_docs_pre[sr_h_mid], create_if_missing=False)
+                    sp_h, _ = all_shards[sr_h_mid]
+                    changed_shard_writes.append((sp_h, all_shard_docs_pre[sr_h_mid]))
         if eff_lp_upg is not None and len(all_shard_docs_pre) >= 6:
             AdaptiveLearningStore.locked_update(
                 eff_lp_upg,
-                lambda st_m: sf.mine_corpus_adaptive_angle_and_honorific_patterns(
+                lambda st_m: sf.mine_all_corpus_learning(
                     list(all_shard_docs_pre.values()),
                     st_m,
-                    run_id="assemble_and_merge_angle_honorific_v1",
+                    run_id="assemble_and_merge_corpus_learning_v1",
                     learning_path=eff_lp_upg,
                 ),
             )
@@ -2574,8 +2600,17 @@ def merge_option_c_existing(run_dir: Path) -> list[tuple[str, JsonObject]]:
             else:
                 seg.pop("step_he", None)
 
-            gl_res = _resolve_glosses(
-                s_raw, b_obj.get("gl"), rt_spans=seg.get("rashei_tevos", []), seen_keys=seen_gl_keys_merge
+            optc_trims, optc_drops = gf.load_curated_gloss_overrides()
+            gl_res = _resolve_glosses(s_raw, b_obj.get("gl"), rt_spans=seg.get("rashei_tevos", []), seen_keys=set())
+            gl_res = gf.apply_curated_gloss_overrides_to_list(
+                mid,
+                s_i,
+                s_raw,
+                gl_res,
+                seg.get("rashei_tevos", []),
+                trims=optc_trims,
+                obvious_drops=optc_drops,
+                seen_keys=seen_gl_keys_merge,
             )
             if gl_res:
                 seg["glosses_he"] = gl_res

@@ -4,6 +4,7 @@
 
 import {
   clampNumber,
+  getDisplaySegmentText,
   isHebrewCombiningMark,
   stripNikud as stripNikudStr,
 } from "../../hebrew-text.ts";
@@ -18,6 +19,8 @@ import {
   stripExtPrefix,
   type CitationAvailabilityFields,
 } from "../../ui-helpers.ts";
+
+export { getDisplaySegmentText };
 
 export {
   EXTERNAL_REF_PREFIXES,
@@ -147,6 +150,13 @@ export function truncateAtWordBoundary(
   // Never leave trailing combining marks detached or cut in the middle of a mark cluster.
   while (end > 0 && isHebrewCombiningMark(trimmed[end] ?? "")) {
     end -= 1;
+  }
+  // If maxLen landed inside the very first consonant+nikud cluster, advance past cluster 0 so at least one glyph remains.
+  if (end === 0 && trimmed.length > 0) {
+    end = 1;
+    while (end < trimmed.length && isHebrewCombiningMark(trimmed[end] ?? "")) {
+      end += 1;
+    }
   }
   const slice = trimmed.slice(0, end);
   const lastSpace = slice.lastIndexOf(" ");

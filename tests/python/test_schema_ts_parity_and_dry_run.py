@@ -117,6 +117,17 @@ class TestSchemaTypeScriptParity(unittest.TestCase):
             ("CompositeSugyaStep", "CompositeSugyaStep"),
             ("CompositeSugyaThread", "CompositeSugyaThread"),
         )
+        cm_schema = json.loads((REPO_ROOT / "schema" / "collective-motifs.schema.json").read_text(encoding="utf-8"))
+        cm_wit_props = {
+            prop
+            for def_obj in (cm_schema.get("$defs") or {}).values()
+            if isinstance(def_obj, dict)
+            for prop in (def_obj.get("properties") or {}).keys()
+        }
+        allowed_runtime_only: dict[str, set[str]] = {
+            "Citation": {"_num"},
+            "CollectiveMotifWitness": cm_wit_props,
+        }
         for schema_def, ts_iface in mapping:
             self.assertIn(schema_def, defs)
             schema_props = set((defs[schema_def].get("properties") or {}).keys())
@@ -126,6 +137,12 @@ class TestSchemaTypeScriptParity(unittest.TestCase):
                 missing_in_ts,
                 [],
                 f"schema/maamar.schema.json $defs.{schema_def} fields missing from TS {ts_iface}: {missing_in_ts}",
+            )
+            extra_in_ts = sorted(ts_fields - schema_props - allowed_runtime_only.get(ts_iface, set()))
+            self.assertEqual(
+                extra_in_ts,
+                [],
+                f"TS {ts_iface} declares unschema'd fields absent from maamar.schema.json $defs.{schema_def}: {extra_in_ts}",
             )
 
 

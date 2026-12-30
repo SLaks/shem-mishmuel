@@ -25,6 +25,7 @@ import {
   SINGLE_PROCLITICS,
   stripHebrewDiacritics,
 } from "../../hebrew-text.ts";
+import lexicon from "../../matching-lexicon.json" with { type: "json" };
 import type { Citation } from "../types/corpus.ts";
 
 export {
@@ -38,66 +39,27 @@ export {
 
 const NON_HEBREW_OR_ASCII_WORD_RE = /[^\u05D0-\u05EAA-Za-z0-9\s]/g;
 
-const PIOTRKOW_TOKEN_EXPANSIONS: Readonly<Record<string, string>> = {
-  "שיהי'": "שיהיה",
-  "שהי'": "שהיה",
-  "והי'": "והיה",
-  "יהי'": "יהיה",
-  "תהי'": "תהיה",
-  "אהי'": "אהיה",
-  "יחי'": "יחיה",
-  "הי'": "היה",
-  "ואפי'": "ואפילו",
-  "שאפי'": "שאפילו",
-  "דאפי'": "דאפילו",
-  "אפי'": "אפילו",
-  "שבבחי'": "שבבחינת",
-  "ובבחי'": "ובבחינת",
-  "בבחי'": "בבחינת",
-  "לבחי'": "לבחינת",
-  "מבחי'": "מבחינת",
-  "מהבחי'": "מהבחינת",
-  "הבחי'": "הבחינה",
-  "ובחי'": "ובחינת",
-  "שבחי'": "שבחינת",
-  "כבחי'": "כבחינת",
-  "בחי'": "בחינת",
-  "דאי'": "דאיתא",
-  "אי'": "איתא",
-  "כתי'": "כתיב",
-  "דכתי'": "דכתיב",
-  "אמרי'": "אמרינן",
-  "ברי'": "בריה",
-  "הוי'": "יהוה",
-};
+function buildQuoteNormalizedExpansionMap(
+  entries: Readonly<Record<string, string>>,
+  extras?: Readonly<Record<string, string>>,
+): Readonly<Record<string, string>> {
+  const out: Record<string, string> = {};
+  for (const [k, v] of Object.entries(entries)) {
+    out[normalizeHebrewQuotes(k)] = normalizeHebrewQuotes(v);
+  }
+  if (extras) {
+    for (const [k, v] of Object.entries(extras)) {
+      out[normalizeHebrewQuotes(k)] = normalizeHebrewQuotes(v);
+    }
+  }
+  return out;
+}
 
-const DIVINE_TOKEN_EXPANSIONS: Readonly<Record<string, string>> = {
-  אלקים: "אלהים",
-  אלוקים: "אלהים",
-  אלוהים: "אלהים",
-  באלקים: "באלהים",
-  לאלקים: "לאלהים",
-  מאלקים: "מאלהים",
-  ואלקים: "ואלהים",
-  שאלקים: "שאלהים",
-  האלקים: "האלהים",
-  אלקי: "אלהי",
-  אלוקי: "אלהי",
-  באלקי: "באלהי",
-  לאלקי: "לאלהי",
-  אלקינו: "אלהינו",
-  אלוקינו: "אלהינו",
-  אלקיך: "אלהיך",
-  אלוקיך: "אלהיך",
-  אלקיו: "אלהיו",
-  אלוקיו: "אלהיו",
-  אלקיכם: "אלהיכם",
-  אלוקיכם: "אלהיכם",
-  "ה'": "יהוה",
-  יי: "יהוה",
-  'י"י': "יהוה",
-  הויה: "יהוה",
-};
+const PIOTRKOW_TOKEN_EXPANSIONS: Readonly<Record<string, string>> =
+  buildQuoteNormalizedExpansionMap(lexicon.piotrkow_contractions, { "הוי'": "יהוה" });
+
+const DIVINE_TOKEN_EXPANSIONS: Readonly<Record<string, string>> =
+  buildQuoteNormalizedExpansionMap(lexicon.divine_name_tokens);
 
 const ELLIPSIS_TOKENS: ReadonlySet<string> = new Set([
   "וגו'",

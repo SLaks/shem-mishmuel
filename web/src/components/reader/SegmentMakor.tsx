@@ -75,6 +75,12 @@ function renderMakorNode(node: MakorNode): ReactNode {
           key={node.key}
           className="text-typo"
           tabIndex={node.tabIndex}
+          role={node.tabIndex !== undefined ? "note" : undefined}
+          aria-label={
+            node.tabIndex !== undefined && node.sugg !== ""
+              ? `צ״ל: ${node.sugg}`
+              : undefined
+          }
           title=""
           data-typo-id={node.typoId}
           data-typo-orig={node.orig}
@@ -96,6 +102,12 @@ function renderMakorNode(node: MakorNode): ReactNode {
           key={node.key}
           className={`rt-abbr${node.hasTypo ? " rt-has-typo" : ""}`}
           tabIndex={node.tabIndex}
+          role={node.tabIndex !== undefined ? "note" : undefined}
+          aria-label={
+            node.tabIndex !== undefined && node.expanded !== ""
+              ? `ר״ת: ${node.expanded}`
+              : undefined
+          }
           title=""
           data-rt-id={node.rtId}
           data-expanded={node.expanded}
@@ -116,6 +128,12 @@ function renderMakorNode(node: MakorNode): ReactNode {
           key={node.key}
           className={cls}
           tabIndex={node.tabIndex}
+          role={node.tabIndex !== undefined ? "note" : undefined}
+          aria-label={
+            node.tabIndex !== undefined && node.gloss !== ""
+              ? `${node.phrase}: ${node.gloss}`
+              : undefined
+          }
           title=""
           data-gloss-id={node.glossId}
           data-gloss-phrase={node.phrase}

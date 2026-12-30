@@ -253,6 +253,7 @@ def build_corpus_quote_memory(
     # Track Tier >= TIER_EARLY_ACHARONIM secondary refs separately so they never win as standalone primary entries,
     # while still being captured in `canonical_over_refs` and `witness_canonical_map`.
     secondary_by_sig: dict[tuple[str, ...], set[str]] = defaultdict(set)
+    hon_build = _load_honorific_abbr_set(eff_learning)
     for mid, doc in sorted(docs.items()):
         for cit in doc.get("citations") or []:
             mode = str(cit.get("citation_mode") or "")
@@ -285,7 +286,6 @@ def build_corpus_quote_memory(
                     continue
                 if store is not None and store.is_non_citational_phrase(ex):
                     continue
-                hon_build = _load_honorific_abbr_set(eff_learning)
                 tok_spans = _tokenize_with_spans(ex, honorific_set=hon_build)
                 toks = [st for _, _, _, st in tok_spans if st]
                 if len(toks) < 2:

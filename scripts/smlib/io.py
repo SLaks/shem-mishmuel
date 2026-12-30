@@ -20,6 +20,7 @@ import sqlite3
 import sys
 import tempfile
 import threading
+import weakref
 import time
 import re
 from pathlib import Path
@@ -373,14 +374,31 @@ def read_json(
         raise
 
 
+_LIVE_FILE_CACHES: weakref.WeakSet[FileBackedCache[Any]] = weakref.WeakSet()
+
+
+def _reset_file_caches_after_fork() -> None:
+    for cache_inst in list(_LIVE_FILE_CACHES):
+        cache_inst._reset_locks_after_fork()
+
+
+if hasattr(os, "register_at_fork"):
+    os.register_at_fork(after_in_child=_reset_file_caches_after_fork)
+
+
 class FileBackedCache(Generic[_T]):
-    """Thread-safe single-flight cache keyed on `(norm_path, st_ino, st_mtime_ns, st_size)`."""
+    """Thread-safe, fork-safe single-flight cache keyed on `(norm_path, st_ino, st_mtime_ns, st_size)`."""
 
     def __init__(self, loader: Callable[[Path], _T]) -> None:
         self._loader = loader
         self._lock = threading.Lock()
         self._entries: dict[str, tuple[tuple[int, int, int], _T]] = {}
         self._key_locks: dict[str, threading.RLock] = {}
+        _LIVE_FILE_CACHES.add(self)
+
+    def _reset_locks_after_fork(self) -> None:
+        self._lock = threading.Lock()
+        self._key_locks = {}
 
     @staticmethod
     def _stat_sig(p: Path) -> tuple[int, int, int]:

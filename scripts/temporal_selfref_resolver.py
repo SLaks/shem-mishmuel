@@ -2167,6 +2167,9 @@ def sanitize_shard_self_refs(doc: JsonObject) -> bool:
         if mid and t_mid == mid and t_si == si:
             changed = True
             continue
+        if sr.get("resolution_method") == "deterministic_idf_selfref":
+            sr["resolution_method"] = "shared_source_plus_e5"
+            changed = True
         anc = sr.get("source_anchor")
         if not isinstance(anc, dict) or not raw:
             kept.append(sr)

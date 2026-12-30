@@ -124,6 +124,7 @@ import {
   intToGematria,
   isSourceTextUnavailable,
   normalizeExternalUrl,
+  getDisplaySegmentText,
   truncateAtWordBoundary,
 } from "../../utils/format.ts";
 import { ChainChips } from "../common/ChainChips.tsx";
@@ -816,6 +817,7 @@ const IyunimSection = memo(function IyunimSection({
 }: IyunimSectionProps): ReactNode {
   const iyunStreamFilter = useAppSelector((s) => s.iyunStreamFilter);
   const iyunCourtFilter = useAppSelector((s) => s.iyunCourtFilter);
+  const showNikud = useAppSelector((s) => s.showNikud);
   const [stanceFilter, setStanceFilter] = useState<"all" | RhetoricalStance>("all");
   const [openDisputationIds, setOpenDisputationIds] = useState<ReadonlySet<string>>(
     () => new Set(),
@@ -1120,7 +1122,7 @@ const IyunimSection = memo(function IyunimSection({
           ? maamar.segments.find((seg) => seg.seg_index === p.seg_index)
           : undefined;
         const smSegExcerpt = truncateAtWordBoundary(
-          provingSeg?.source_nikud ?? provingSeg?.source_raw ?? "",
+          getDisplaySegmentText(provingSeg, showNikud),
           320,
         );
 

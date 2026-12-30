@@ -276,6 +276,14 @@ def enrich_all_existing_works(
                     shard_docs,
                     run_id=f"{sync_run_id}:print_parity",
                 )
+                import shard_finalizer as _sf_enrich
+
+                sync_stats["unified_corpus_mining"] = _sf_enrich.mine_all_corpus_learning(
+                    list(shard_docs.values()),
+                    store,
+                    run_id=f"{sync_run_id}:mine_all",
+                    learning_path=eff_learning,
+                )
 
             AdaptiveLearningStore.locked_update(eff_learning, _apply_learning_sync)
             summary["learning_sync"] = sync_stats

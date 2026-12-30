@@ -272,3 +272,22 @@ export function readRecordStringOrNumber(
   }
   return fallback;
 }
+
+export interface SegmentTextLike {
+  readonly source_raw: string;
+  readonly source_nikud?: string | null | undefined;
+}
+
+/**
+ * Return `source_nikud` when `showNikud` is enabled and non-empty, otherwise `source_raw`.
+ */
+export function getDisplaySegmentText(
+  segment: SegmentTextLike | null | undefined,
+  showNikud = true,
+): string {
+  if (!segment) return "";
+  if (showNikud && typeof segment.source_nikud === "string" && segment.source_nikud !== "") {
+    return segment.source_nikud;
+  }
+  return segment.source_raw;
+}

@@ -183,55 +183,45 @@ def get_seed_pattern_tuple(pattern_id: str, *, seed_path: Path | None = None) ->
     return tuple(out)
 
 
-_EFFECTIVE_SET_CACHE: dict[
-    tuple[str, int, str, tuple[tuple[str, str, int, int], ...], tuple[tuple[str, str, int, int], ...], str, str],
-    frozenset[str],
-] = {}
-_EFFECTIVE_TUPLE_CACHE: dict[
-    tuple[str, int, str, tuple[tuple[str, str, int, int], ...], tuple[tuple[str, str, int, int], ...], str, str],
-    tuple[str, ...],
-] = {}
+_SNAPSHOT_SET_CACHE: dict[tuple[Any, ...], dict[str, frozenset[str]]] = {}
+_SNAPSHOT_TUPLE_CACHE: dict[tuple[Any, ...], dict[str, tuple[str, ...]]] = {}
 
 
-def _bucket_pattern_sig(bucket_map: object, prefix: str) -> tuple[tuple[str, str, int, int], ...]:
-    if not isinstance(bucket_map, dict):
-        return ()
-    rows: list[tuple[str, str, int, int]] = []
-    for k, ent in sorted(bucket_map.items()):
-        if isinstance(k, str) and k.startswith(prefix) and isinstance(ent, dict):
-            rows.append(
-                (
-                    k,
-                    str(ent.get("status") or "observing"),
-                    int(ent.get("accepts", 0) or 0),
-                    int(ent.get("rejects", 0) or 0),
-                )
-            )
-    return tuple(rows)
+def _aux_file_sig(p: Path) -> tuple[int, int]:
+    try:
+        st = p.stat()
+        return (int(st.st_mtime_ns), int(st.st_size))
+    except OSError:
+        return (0, 0)
 
 
-def _pattern_store_cache_key(
-    pattern_id: str,
+def _store_snapshot_key(
     store: AdaptiveLearningStore,
     target_path: Path,
     seed_path: Path | None,
-) -> tuple[str, int, str, tuple[tuple[str, str, int, int], ...], tuple[tuple[str, str, int, int], ...], str, str]:
-    bucket = (store.doc.get("pipelines") or {}).get(PATTERN_PIPELINE_NAME, {})
-    prefix = f"{pattern_id}::"
-    add_sig = _bucket_pattern_sig(bucket.get(ADDITIONS_LIST_NAME) if isinstance(bucket, dict) else None, prefix)
-    sup_sig = _bucket_pattern_sig(bucket.get(SUPPRESSIONS_LIST_NAME) if isinstance(bucket, dict) else None, prefix)
+) -> tuple[Any, ...]:
     import os
 
-    sp_key = "" if seed_path is None else str(seed_path)
+    eff_seed = ADAPTIVE_PATTERNS_SEED_PATH if seed_path is None else Path(seed_path)
     tp_key = os.path.normpath(str(target_path)) if target_path.is_absolute() else str(target_path.resolve())
+    sp_key = os.path.normpath(str(eff_seed)) if eff_seed.is_absolute() else str(eff_seed.resolve())
+    bucket = (store.doc.get("pipelines") or {}).get(PATTERN_PIPELINE_NAME, {})
+    add_map = bucket.get(ADDITIONS_LIST_NAME) if isinstance(bucket, dict) else None
+    sup_map = bucket.get(SUPPRESSIONS_LIST_NAME) if isinstance(bucket, dict) else None
+    add_len = len(add_map) if isinstance(add_map, dict) else 0
+    sup_len = len(sup_map) if isinstance(sup_map, dict) else 0
+    gold_p = target_path.parent.parent / "data" / "gold_overrides.json"
+    quar_p = target_path.parent / "learning_quarantine.json"
     return (
         tp_key,
         id(store),
         str(store.doc.get("updated_at") or ""),
-        add_sig,
-        sup_sig,
+        add_len,
+        sup_len,
         sp_key,
-        pattern_id,
+        _aux_file_sig(eff_seed),
+        _aux_file_sig(gold_p),
+        _aux_file_sig(quar_p),
     )
 
 
@@ -241,19 +231,23 @@ def load_effective_pattern_set_from_disk(
     learning_path: Path | None = None,
     seed_path: Path | None = None,
 ) -> frozenset[str]:
-    """Load effective pattern set merging seed registry with cached disk `pipeline_learning.json`."""
+    """Load effective pattern set in O(1) on cache hit, invalidating on store/seed/gold/quarantine updates."""
     target = DEFAULT_LEARNING_PATH if learning_path is None else Path(learning_path)
     if not target.is_file():
         return get_seed_pattern_set(pattern_id, seed_path=seed_path)
     store = get_cached_learning_store(target)
-    ck = _pattern_store_cache_key(pattern_id, store, target, seed_path)
-    hit = _EFFECTIVE_SET_CACHE.get(ck)
+    sk = _store_snapshot_key(store, target, seed_path)
+    per_pat = _SNAPSHOT_SET_CACHE.get(sk)
+    if per_pat is None:
+        if len(_SNAPSHOT_SET_CACHE) > 32:
+            _SNAPSHOT_SET_CACHE.clear()
+        per_pat = {}
+        _SNAPSHOT_SET_CACHE[sk] = per_pat
+    hit = per_pat.get(pattern_id)
     if hit is not None:
         return hit
     res = get_effective_pattern_tokens(pattern_id, store, seed_path=seed_path)
-    if len(_EFFECTIVE_SET_CACHE) > 512:
-        _EFFECTIVE_SET_CACHE.clear()
-    _EFFECTIVE_SET_CACHE[ck] = res
+    per_pat[pattern_id] = res
     return res
 
 
@@ -263,19 +257,23 @@ def load_effective_pattern_tuple_from_disk(
     learning_path: Path | None = None,
     seed_path: Path | None = None,
 ) -> tuple[str, ...]:
-    """Load effective ordered pattern tuple merging seed registry with cached disk `pipeline_learning.json`."""
+    """Load effective ordered pattern tuple in O(1) on cache hit, invalidating on store/seed/gold/quarantine updates."""
     target = DEFAULT_LEARNING_PATH if learning_path is None else Path(learning_path)
     if not target.is_file():
         return get_seed_pattern_tuple(pattern_id, seed_path=seed_path)
     store = get_cached_learning_store(target)
-    ck = _pattern_store_cache_key(pattern_id, store, target, seed_path)
-    hit = _EFFECTIVE_TUPLE_CACHE.get(ck)
+    sk = _store_snapshot_key(store, target, seed_path)
+    per_pat = _SNAPSHOT_TUPLE_CACHE.get(sk)
+    if per_pat is None:
+        if len(_SNAPSHOT_TUPLE_CACHE) > 32:
+            _SNAPSHOT_TUPLE_CACHE.clear()
+        per_pat = {}
+        _SNAPSHOT_TUPLE_CACHE[sk] = per_pat
+    hit = per_pat.get(pattern_id)
     if hit is not None:
         return hit
     res = get_effective_pattern_tuple(pattern_id, store, seed_path=seed_path)
-    if len(_EFFECTIVE_TUPLE_CACHE) > 512:
-        _EFFECTIVE_TUPLE_CACHE.clear()
-    _EFFECTIVE_TUPLE_CACHE[ck] = res
+    per_pat[pattern_id] = res
     return res
 
 
@@ -307,14 +305,12 @@ def _flex_quote_escape(token: str) -> str:
 
 @lru_cache(maxsize=256)
 def _compile_cached_regex(
-    pattern_id: str,
     tokens_key: tuple[str, ...],
     eff_prefix: str,
     suffix_expr: str,
     flags: int,
     quote_flexible: bool,
 ) -> re.Pattern[str]:
-    del pattern_id
     if not tokens_key:
         return re.compile(r"(?!x)x", flags)
     esc = _flex_quote_escape if quote_flexible else re.escape
@@ -338,7 +334,7 @@ def compile_adaptive_regex(
         sorted(get_effective_pattern_tokens(pattern_id, store, seed_path=seed_path), key=lambda t: (-len(t), t))
     )
     eff_prefix = (_PROCLITIC_PREFIX_EXPR if spec.proclitic_aware else "") if prefix_expr is None else prefix_expr
-    return _compile_cached_regex(pattern_id, tokens, eff_prefix, suffix_expr, flags, quote_flexible)
+    return _compile_cached_regex(tokens, eff_prefix, suffix_expr, flags, quote_flexible)
 
 
 def load_compiled_adaptive_regex_from_disk(
@@ -351,17 +347,28 @@ def load_compiled_adaptive_regex_from_disk(
     learning_path: Path | None = None,
     seed_path: Path | None = None,
 ) -> re.Pattern[str]:
-    """Compile an `mtime_ns`-invalidated adaptive regex directly from disk `pipeline_learning.json` + seed registry."""
-    target = DEFAULT_LEARNING_PATH if learning_path is None else Path(learning_path)
+    """Compile an `mtime_ns`-invalidated adaptive regex using the O(1) snapshot effective-set cache."""
     spec = get_pattern_spec(pattern_id, seed_path=seed_path)
-    eff_set = (
-        get_effective_pattern_tokens(pattern_id, get_cached_learning_store(target), seed_path=seed_path)
-        if target.is_file()
-        else get_seed_pattern_set(pattern_id, seed_path=seed_path)
-    )
+    eff_set = load_effective_pattern_set_from_disk(pattern_id, learning_path=learning_path, seed_path=seed_path)
     tokens = tuple(sorted(eff_set, key=lambda t: (-len(t), t)))
     eff_prefix = (_PROCLITIC_PREFIX_EXPR if spec.proclitic_aware else "") if prefix_expr is None else prefix_expr
-    return _compile_cached_regex(pattern_id, tokens, eff_prefix, suffix_expr, flags, quote_flexible)
+    return _compile_cached_regex(tokens, eff_prefix, suffix_expr, flags, quote_flexible)
+
+
+def compile_explicit_source_cue_regex(
+    *,
+    with_capture_clause: bool = False,
+    learning_path: Path | None = None,
+) -> re.Pattern[str]:
+    """SSOT explicit classical citation cue regex shared across assemble_and_merge and verify_stage_outputs."""
+    lead = r"(?:^|(?<=[\s(\[\"']))" + _PROCLITIC_PREFIX_EXPR
+    tail = r"\s+([^.,:;]{12,75})" if with_capture_clause else r"(?=$|[\s.,;:?!()\[\]\"'״׳])"
+    return load_compiled_adaptive_regex_from_disk(
+        "explicit_source_cue_markers_he",
+        prefix_expr=lead,
+        suffix_expr=tail,
+        learning_path=learning_path,
+    )
 
 
 def record_pattern_feedback(
@@ -408,7 +415,7 @@ def record_pattern_feedback(
     promoted = 0
     for raw_tok in tokens:
         tok = _norm_pattern_token(str(raw_tok or ""))
-        if not tok:
+        if not tok or len(tok) < 2 or "::" in tok or "<" in tok or ">" in tok or not re.search(r"[\u05D0-\u05EA]", tok):
             continue
         key = make_pattern_overlay_key(pattern_id, tok)
         was_active = isinstance(bucket.get(key), dict) and _entry_active_for_spec(bucket[key], spec, mode=mode)
@@ -450,7 +457,7 @@ def record_pattern_feedback(
         if not was_active and is_active:
             promoted += 1
 
-    if scoped_run_key:
+    if scoped_run_key and recorded > 0:
         store.mark_run_applied(PATTERN_PIPELINE_NAME, scoped_run_key)
     return {"recorded": recorded, "promoted": promoted, "skipped_already_applied": 0}
 

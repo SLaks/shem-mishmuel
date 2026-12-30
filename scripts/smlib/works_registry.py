@@ -18,12 +18,13 @@ import argparse
 import json
 import os
 import re
+import urllib.parse
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
 import sys
-from typing import Any
+from typing import Any, ClassVar
 
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -750,22 +751,54 @@ class WorksRegistry:
                 return self._provider_prefix_map.get(pfx.lower(), "otzaria")
         return None
 
+    PROVIDER_ID_ALIASES: ClassVar[dict[str, str]] = {
+        "dicta": "dicta_library",
+        "wikisource": "wikisource_he",
+        "external": "otzaria",
+        "curated": "curated_print",
+    }
+
+    REF_PREFIX_PROVIDERS: tuple[tuple[str, str], ...] = (
+        ("chabadlibrary:", "chabadlibrary"),
+        ("jewishbooks:", "jewishbooks"),
+        ("hebrewbooks:", "hebrewbooks"),
+        ("wikisource:", "wikisource_he"),
+        ("opensiddur:", "opensiddur"),
+        ("alhatorah:", "alhatorah"),
+        ("benyehuda:", "benyehuda"),
+        ("external:", "otzaria"),
+        ("otzaria:", "otzaria"),
+        ("curated:", "curated_print"),
+        ("tashma:", "tashma"),
+        ("dicta:", "dicta_library"),
+        ("daat:", "daat"),
+    )
+
+    PROVIDER_HOST_PATTERNS: tuple[tuple[str, str], ...] = (
+        ("sefaria.org", "sefaria"),
+        ("wikisource.org", "wikisource_he"),
+        ("dicta.org.il", "dicta_library"),
+        ("jewishbooks.org.il", "jewishbooks"),
+        ("otzaria.org", "otzaria"),
+        ("tashma.jewishoffice.co.il", "tashma"),
+        ("alhatorah.org", "alhatorah"),
+        ("hebrewbooks.org", "hebrewbooks"),
+        ("chabadlibrary.org", "chabadlibrary"),
+        ("daat.ac.il", "daat"),
+        ("benyehuda.org", "benyehuda"),
+        ("opensiddur.org", "opensiddur"),
+    )
+
     def normalize_provider_id(self, provider: str) -> str:
         raw = (provider or "").strip().lower()
-        aliases = {
-            "dicta": "dicta_library",
-            "wikisource": "wikisource_he",
-            "external": "otzaria",
-            "curated": "curated_print",
-        }
-        return aliases.get(raw, raw)
+        return self.PROVIDER_ID_ALIASES.get(raw, raw)
 
     def infer_source_provider_from_url(
         self,
         provider: str | None = None,
         url: str | None = None,
     ) -> str:
-        """Resolve canonical `provider_id` from an explicit provider tag and/or external URL/ref.
+        """Resolve canonical `provider_id` from an explicit provider tag and/or external URL/ref via hostname matching.
 
         Matches `web/src/i18n/strings.ts:inferSourceProviderFromUrl` 1-to-1 across all 14 providers.
         """
@@ -774,33 +807,28 @@ class WorksRegistry:
             return explicit
         u = (url or "").strip().lower()
         if u:
-            ref_prov = self.extract_provider_from_ref(u)
-            if ref_prov is not None:
-                return ref_prov
-            if "sefaria.org" in u:
-                return "sefaria"
-            if "wikisource.org" in u:
-                return "wikisource_he"
-            if "dicta.org.il" in u:
-                return "dicta_library"
-            if "jewishbooks.org.il" in u:
-                return "jewishbooks"
-            if "otzaria" in u or "sivan22/otzaria" in u:
-                return "otzaria"
-            if "tashma" in u:
-                return "tashma"
-            if "alhatorah.org" in u:
-                return "alhatorah"
-            if "hebrewbooks.org" in u:
-                return "hebrewbooks"
-            if "chabadlibrary.org" in u:
-                return "chabadlibrary"
-            if "daat.ac.il" in u:
-                return "daat"
-            if "benyehuda.org" in u:
-                return "benyehuda"
-            if "opensiddur.org" in u:
-                return "opensiddur"
+            for pfx, pid in self.REF_PREFIX_PROVIDERS:
+                if u.startswith(pfx):
+                    return pid
+            if u.startswith(("http://", "https://")):
+                parsed = urllib.parse.urlparse(u)
+                host = (parsed.hostname or "").lower()
+                path_low = (parsed.path or "").lower()
+                for dom, pid in self.PROVIDER_HOST_PATTERNS:
+                    if host == dom or host.endswith(f".{dom}"):
+                        return pid
+                if host in ("github.com", "raw.githubusercontent.com") and "/sivan22/otzaria" in path_low:
+                    return "otzaria"
+                if "tashma" in host:
+                    return "tashma"
+                if "otzaria" in host:
+                    return "otzaria"
+            else:
+                for dom, pid in self.PROVIDER_HOST_PATTERNS:
+                    if dom in u:
+                        return pid
+                if "sivan22/otzaria" in u or u.startswith("otzaria/"):
+                    return "otzaria"
         return explicit or "sefaria"
 
     def get_non_classical_blacklist(self) -> tuple[str, ...]:
@@ -1065,6 +1093,9 @@ class WorksRegistry:
             "provider_labels": {p.provider_id: {"he": p.label_he, "en": p.label_en} for p in providers_ordered},
             "author_labels_en": author_labels_en,
             "external_ref_prefixes": list(self.get_external_ref_prefixes()),
+            "provider_id_aliases": dict(self.PROVIDER_ID_ALIASES),
+            "ref_prefix_providers": [[k, v] for k, v in self.REF_PREFIX_PROVIDERS],
+            "provider_host_patterns": [[k, v] for k, v in self.PROVIDER_HOST_PATTERNS],
         }
 
     def export_web_sefer_aliases(self) -> list[dict[str, Any]]:
@@ -1106,6 +1137,10 @@ class WorksRegistry:
             return d
 
         lex = json.loads(raw_text, object_pairs_hook=_detect_dups)
+        piot = dict(lex.get("piotrkow_contractions") or {})
+        piot.setdefault("ברי'", "בריה")
+        piot.setdefault("דכתי'", "דכתיב")
+        lex["piotrkow_contractions"] = piot
         search_abbr = dict(lex.get("search_abbreviations") or {})
         if search_abbr.get('מהר"י') == "רבי יעקב":
             search_abbr['מהר"י'] = "מורנו הרב יצחק"

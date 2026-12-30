@@ -1826,6 +1826,22 @@ def annotate_segment_band2_biur_notes(
             knal_by_seg.setdefault(int(cast(int, sr.get("seg_index") or 1)), sr)
 
     total_notes = 0
+    compiled_sefirotic = [
+        (sym_he, expl_he, r_ref, r_disp, m_id, re.compile(rf"(?<![א-ת]){re.escape(norm_quotes(sym_he))}(?![א-ת])"))
+        for sym_he, expl_he, r_ref, r_disp, m_id in SEFIROTIC_SYMBOL_MAP
+    ]
+    compiled_musag = [
+        (
+            m_id,
+            term_he,
+            intuition_he,
+            r_ref,
+            r_disp,
+            m_id in ("hiyuli", "chomer_vetzurah", "koach_ufoel", "igulim_veyosher", "cheftza_vegavra"),
+            re.compile(rf"(?<![א-ת]){re.escape(norm_quotes(term_he))}(?![א-ת])"),
+        )
+        for m_id, term_he, intuition_he, r_ref, r_disp in musag_lookup
+    ]
     seen_maamar_musagim: set[str] = set()
     for seg in cast(Sequence[dict[str, object]], doc.get("segments") or ()):
         if not isinstance(seg, dict) or str(seg.get("discourse_role") or "") == "year_header":
@@ -1839,11 +1855,10 @@ def annotate_segment_band2_biur_notes(
         notes: list[dict[str, object]] = []
 
         # 1. Sefirotic / Kabbalistic symbol decoding (e.g. כנסת ישראל -> מלכות, רפ״ח ניצוצין)
-        for sym_he, expl_he, r_ref, r_disp, m_id in SEFIROTIC_SYMBOL_MAP:
+        for sym_he, expl_he, r_ref, r_disp, m_id, sym_rx in compiled_sefirotic:
             if m_id and m_id in seen_maamar_musagim:
                 continue
-            norm_sym = norm_quotes(sym_he)
-            if re.search(rf"(?<![א-ת]){re.escape(norm_sym)}(?![א-ת])", clean_raw) and len(notes) < 3:
+            if sym_rx.search(clean_raw) and len(notes) < 3:
                 if m_id:
                     seen_maamar_musagim.add(m_id)
                 note_obj = SegmentBiurNote(
@@ -1863,14 +1878,12 @@ def annotate_segment_band2_biur_notes(
             for m_k in kiyzua_rx.finditer(sraw)
             if m_k.group(0).strip() not in ("ידוע", "נודע", "מפורסם")
         ]
-        for m_id, term_he, intuition_he, r_ref, r_disp in musag_lookup:
+        for m_id, term_he, intuition_he, r_ref, r_disp, is_phil, term_rx in compiled_musag:
             if len(notes) >= 3:
                 break
             if m_id in seen_maamar_musagim or any(n.get("musag_id") == m_id for n in notes):
                 continue
-            norm_term = norm_quotes(term_he)
-            is_phil = m_id in ("hiyuli", "chomer_vetzurah", "koach_ufoel", "igulim_veyosher", "cheftza_vegavra")
-            term_matches = list(re.finditer(rf"(?<![א-ת]){re.escape(norm_term)}(?![א-ת])", clean_raw))
+            term_matches = list(term_rx.finditer(clean_raw))
             if not term_matches:
                 continue
             near_kiyzua = next(
@@ -2608,7 +2621,7 @@ def build_sugya_dossiers_and_composite_threads(
                 pref = strip_raw_chunk_suffix(str(par.get("sefaria_ref") or "").strip())
                 pdisp = strip_raw_chunk_suffix(str(par.get("display_ref_he") or "").strip())
                 yr_p = lookup_year_he(pref)
-                if yr_p and yr_p not in pdisp:
+                if yr_p and norm_quotes(yr_p) not in norm_quotes(pdisp):
                     base_pdisp = re.sub(r"\s+[א-ת]{1,3}[״׳\"']?[א-ת]?(?::[א-ת״׳\"']+)*$", "", pdisp).strip()
                     pdisp = f"{base_pdisp} {yr_p}".strip()
                 if not pref or not pdisp or pref in seen_refs:

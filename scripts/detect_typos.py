@@ -1350,6 +1350,50 @@ def find_geresh_ocr_swap_typos_in_text(
     return found
 
 
+def prune_false_positive_typos_in_shard(doc: dict[str, object], *, learning_path: Path | None = None) -> int:
+    """Prune false-positive `ocr_letter_swap` print typos on valid Hebrew words (e.g. `נזכר`) via adaptive pattern + learning store."""
+    from smlib.adaptive_learning import DEFAULT_LEARNING_PATH, get_cached_learning_store
+    from smlib.adaptive_patterns import load_effective_pattern_set_from_disk
+    from smlib.hebrew_norm import matches_with_proclitics
+    from smlib.hebrew_text import strip_diacritics
+
+    valid_stems = set(
+        load_effective_pattern_set_from_disk("valid_hebrew_non_typo_words_he", learning_path=learning_path)
+    )
+    eff_lp = DEFAULT_LEARNING_PATH if learning_path is None else Path(learning_path)
+    if eff_lp.is_file():
+        l_store = get_cached_learning_store(eff_lp)
+        if not l_store.degraded:
+            valid_stems.update(l_store.get_active_set("typo", "known_good_words"))
+
+    removed = 0
+    segs_raw = doc.get("segments")
+    for seg in segs_raw if isinstance(segs_raw, list) else []:
+        if not isinstance(seg, dict) or not seg.get("typos"):
+            continue
+        old_tps = list(seg["typos"])
+        kept_tps = []
+        for tp in old_tps:
+            if not isinstance(tp, dict):
+                continue
+            t_kind = str(tp.get("kind") or tp.get("typo_category") or "").strip()
+            t_orig = strip_diacritics(str(tp.get("original_he") or tp.get("printed_he") or "")).strip()
+            if (
+                t_kind == "ocr_letter_swap"
+                and t_orig
+                and (t_orig in valid_stems or matches_with_proclitics(t_orig, valid_stems))
+            ):
+                removed += 1
+                continue
+            kept_tps.append(tp)
+        if len(kept_tps) != len(old_tps):
+            if kept_tps:
+                seg["typos"] = kept_tps
+            else:
+                seg.pop("typos", None)
+    return removed
+
+
 def apply_known_geresh_ocr_typos_to_shard(doc: dict[str, object], *, learning_path: Path | None = None) -> int:
     """Ensure deterministic Piotrkow geresh `ו`/`י` swaps (`אפו' -> אפי'`, `בחו' -> בחי'`) are present on `seg['typos']`."""
     added = 0

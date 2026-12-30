@@ -15,7 +15,7 @@
 
 import { externalOriginFetch } from "../../hashed-fetch.ts";
 import {
-  buildRawToPointedMap,
+  getDisplaySegmentText,
   countHebrewLetters,
   foldFinalHebrewLetters,
   hasHebrewCombiningMarks,
@@ -25,6 +25,7 @@ import {
   normalizeHebrewQuotes,
   stripHebrewDiacritics,
 } from "../../hebrew-text.ts";
+import { getCachedRawToPointedMap } from "../reader/makorSegments.ts";
 import type { Maamar, TopicItem, TopicsDocument } from "../types/corpus.ts";
 import {
   coreHebrewStem,
@@ -281,8 +282,8 @@ function extractConcordanceSnippetFromSegment(
 
   if (matchStart < 0 || matchEnd <= matchStart) return null;
 
-  const display = showNikud && seg.source_nikud ? seg.source_nikud : raw;
-  const rawToPointed = buildRawToPointedMap(raw, display);
+  const display = getDisplaySegmentText(seg, showNikud);
+  const rawToPointed = getCachedRawToPointedMap(seg, raw, display);
 
   let winStart = Math.max(0, matchStart - radius);
   while (winStart > 0 && winStart < matchStart && !/\s/.test(raw[winStart - 1] ?? "")) {

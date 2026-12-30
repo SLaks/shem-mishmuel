@@ -82,47 +82,74 @@ class NikudAuditDefect:
 
 def is_talmudic_folio_locator(raw_tok: str) -> bool:
     """Return True for parenthetical Bavli/Zohar daf-amud locators such as `(יח:)`, `(יוד.)`, or `קיח.)`."""
+    from .hebrew_norm import parse_canonical_hebrew_gematria
+
     trimmed = (raw_tok or "").strip(",;\"'״׳ ")
     if not any(br in trimmed for br in ("(", ")", "[", "]")):
         return False
-    return bool(_FOLIO_LOCATOR_RE.match(trimmed))
+    if not _FOLIO_LOCATOR_RE.match(trimmed):
+        return False
+    letters = "".join(HEBREW_LETTER_RE.findall(trimmed))
+    if not letters:
+        return False
+    if letters == "יוד":
+        return True
+    if any(ch in letters for ch in "ךםןףץ") or letters in ("רמז", "פרק", "ריש", "סוף", "שמע"):
+        return False
+    gval = parse_canonical_hebrew_gematria(letters)
+    return gval is not None and 2 <= gval <= 310
+
+
+_HEB_OR_MARK_CLASS = r"\u05D0-\u05EA\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7"
 
 
 @lru_cache(maxsize=8)
-def _load_declarative_homograph_traps_cached(resolved_path: str) -> tuple[tuple[str, str], ...]:
-    traps: list[tuple[str, str]] = list(HOMOGRAPH_TRAP_PATTERNS)
-    seen = {canonicalize_pointed_hebrew_key(pat) for pat, _ in traps}
+def _load_compiled_homograph_traps_cached(
+    resolved_path: str,
+    mtime_ns: int,
+    size_bytes: int,
+) -> tuple[tuple[str, str, re.Pattern[str]], ...]:
+    del mtime_ns, size_bytes
+    raw_traps: list[tuple[str, str]] = list(HOMOGRAPH_TRAP_PATTERNS)
+    seen = {canonicalize_pointed_hebrew_key(pat) for pat, _ in raw_traps}
     p = Path(resolved_path)
-    if not p.exists():
-        return tuple(traps)
-    doc = fast_loads(p.read_bytes())
-    if not isinstance(doc, dict):
-        return tuple(traps)
-    for item in doc.get("homograph_traps") or []:
-        if isinstance(item, dict):
-            pat = str(item.get("pattern") or item.get("pointed") or "").strip()
-            msg = str(item.get("message") or f"Wrong homograph {pat}").strip()
-            c_pat = canonicalize_pointed_hebrew_key(pat)
-            if pat and c_pat not in seen:
-                seen.add(c_pat)
-                traps.append((pat, msg))
-    for rule in doc.get("rules") or []:
-        if not isinstance(rule, dict):
-            continue
-        rid = str(rule.get("rule_id") or "nikud_rule")
-        for fp in rule.get("forbidden_pointed") or []:
-            pat = str(fp).strip()
-            c_pat = canonicalize_pointed_hebrew_key(pat)
-            if pat and c_pat not in seen:
-                seen.add(c_pat)
-                traps.append((pat, f"Forbidden pointed form ({rid}): {pat}"))
-    return tuple(traps)
+    if p.exists():
+        doc = fast_loads(p.read_bytes())
+        if isinstance(doc, dict):
+            for item in doc.get("homograph_traps") or []:
+                if isinstance(item, dict):
+                    pat = str(item.get("pattern") or item.get("pointed") or "").strip()
+                    msg = str(item.get("message") or f"Wrong homograph {pat}").strip()
+                    c_pat = canonicalize_pointed_hebrew_key(pat)
+                    if pat and c_pat not in seen:
+                        seen.add(c_pat)
+                        raw_traps.append((pat, msg))
+            for rule in doc.get("rules") or []:
+                if not isinstance(rule, dict):
+                    continue
+                rid = str(rule.get("rule_id") or "nikud_rule")
+                for fp in rule.get("forbidden_pointed") or []:
+                    pat = str(fp).strip()
+                    c_pat = canonicalize_pointed_hebrew_key(pat)
+                    if pat and c_pat not in seen:
+                        seen.add(c_pat)
+                        raw_traps.append((pat, f"Forbidden pointed form ({rid}): {pat}"))
+    compiled: list[tuple[str, str, re.Pattern[str]]] = []
+    for pat, msg in raw_traps:
+        c_pat = canonicalize_pointed_hebrew_key(pat)
+        if c_pat:
+            rx = re.compile(rf"(?<![{_HEB_OR_MARK_CLASS}]){re.escape(c_pat)}(?![{_HEB_OR_MARK_CLASS}])")
+            compiled.append((pat, msg, rx))
+    return tuple(compiled)
 
 
 def load_declarative_homograph_traps(rules_path: Path | None = None) -> tuple[tuple[str, str], ...]:
-    """Merge hardcoded baseline traps with declarative `homograph_traps` / `forbidden_pointed` entries."""
-    eff_path = ROOT / "local_db" / "rabbinic_nikud_rules.json" if rules_path is None else rules_path
-    return _load_declarative_homograph_traps_cached(str(eff_path.resolve()))
+    """Merge hardcoded baseline traps with declarative `homograph_traps` / `forbidden_pointed` entries (mtime-invalidated)."""
+    eff_path = ROOT / "local_db" / "rabbinic_nikud_rules.json" if rules_path is None else Path(rules_path)
+    st_sig = (int(eff_path.stat().st_mtime_ns), int(eff_path.stat().st_size)) if eff_path.exists() else (0, 0)
+    return tuple(
+        (pat, msg) for pat, msg, _rx in _load_compiled_homograph_traps_cached(str(eff_path.resolve()), *st_sig)
+    )
 
 
 def load_learned_malformed_bad_keys(learning_path: Path | None = None) -> frozenset[str]:
@@ -250,9 +277,10 @@ def scan_segment_nikud_defects(
             )
         )
 
-    for pat, msg in load_declarative_homograph_traps(rules_path):
-        c_pat = canonicalize_pointed_hebrew_key(pat)
-        if c_pat and re.search(rf"(?<![\u05D0-\u05EA]){re.escape(c_pat)}(?![\u05D0-\u05EA])", nk_canon):
+    eff_rp = ROOT / "local_db" / "rabbinic_nikud_rules.json" if rules_path is None else Path(rules_path)
+    rp_sig = (int(eff_rp.stat().st_mtime_ns), int(eff_rp.stat().st_size)) if eff_rp.exists() else (0, 0)
+    for pat, msg, trap_rx in _load_compiled_homograph_traps_cached(str(eff_rp.resolve()), *rp_sig):
+        if trap_rx.search(nk_canon):
             defects.append(
                 NikudAuditDefect(
                     defect_class="nikud_homograph_or_syntactic_trap",

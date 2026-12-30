@@ -313,3 +313,28 @@ describe("formatNumericHebrewYear", () => {
     assert.equal(formatNumericHebrewYear(null), "");
   });
 });
+
+import { getDisplaySegmentText } from "../../web/hebrew-text.ts";
+import { truncateAtWordBoundary } from "../../web/src/utils/format.ts";
+import { inferSourceProviderFromUrl } from "../../web/src/i18n/strings.ts";
+
+describe("Note 98 UI & SSOT parity helpers", () => {
+  it("truncateAtWordBoundary preserves first pointed cluster when maxLen lands inside combining marks", () => {
+    assert.equal(truncateAtWordBoundary("בְּרֵאשִׁית", 2), "בְּ…");
+  });
+
+  it("getDisplaySegmentText respects showNikud toggle", () => {
+    const seg = { source_raw: "בראשית", source_nikud: "בְּרֵאשִׁית" };
+    assert.equal(getDisplaySegmentText(seg, true), "בְּרֵאשִׁית");
+    assert.equal(getDisplaySegmentText(seg, false), "בראשית");
+  });
+
+  it("inferSourceProviderFromUrl parses URL hostnames rather than substring query params", () => {
+    assert.equal(inferSourceProviderFromUrl(null, "https://example.com/search?q=otzaria"), "sefaria");
+    assert.equal(inferSourceProviderFromUrl(null, "https://en.wikipedia.org/wiki/Tashma"), "sefaria");
+    assert.equal(inferSourceProviderFromUrl(null, "https://github.com/sivan22/otzaria-library/blob/main/a.txt"), "otzaria");
+    assert.equal(inferSourceProviderFromUrl(null, "https://www.sefaria.org/Genesis.1.1"), "sefaria");
+    assert.equal(inferSourceProviderFromUrl(null, "https://he.wikisource.org/wiki/Foo"), "wikisource_he");
+  });
+});
+

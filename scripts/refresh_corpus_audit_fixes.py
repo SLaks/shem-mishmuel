@@ -54,8 +54,6 @@ from smlib.adaptive_learning import (
     DEFAULT_LEARNING_PATH,
     AdaptiveLearningStore,
     get_cached_learning_store,
-    mine_corpus_nikud_and_rt_consensus,
-    mine_corpus_span_edge_particles,
 )
 from smlib.audits_store import load_audits_doc
 from smlib.blind import gate
@@ -229,7 +227,9 @@ def _mine_corpus_adaptive_angle_and_honorific_patterns(
     *,
     run_id: str,
 ) -> tuple[int, int]:
-    return mine_corpus_adaptive_angle_and_honorific_patterns(shard_docs, store, run_id=run_id)
+    return mine_corpus_adaptive_angle_and_honorific_patterns(
+        shard_docs, store, run_id=run_id, learning_path=DEFAULT_LEARNING_PATH
+    )
 
 
 def refresh_shard_in_place(
@@ -245,6 +245,7 @@ def refresh_shard_in_place(
     lic_resolver: Any,
     musagim_entries: list[dict[str, object]],
     feedback_events: list[tuple[str, str, str, str]],
+    rt_ctx_ov: dict[str, str] | None = None,
 ) -> bool:
     """Apply all deterministic audit fixes idempotently to one shard without touching raw/nikud/citation_id."""
     from smlib.adaptive_patterns import load_effective_pattern_set_from_disk
@@ -306,7 +307,7 @@ def refresh_shard_in_place(
     import enrich_phase2_apparatus as epa
     import rashei_tevos_resolver as rtr
 
-    rt_ctx_ov = rtr.load_contextual_overrides()
+    eff_rt_ctx_ov = rt_ctx_ov if rt_ctx_ov is not None else rtr.load_contextual_overrides()
     mid_doc = str(doc.get("maamar_id") or "")
     for seg in doc.get("segments") or []:
         if not isinstance(seg, dict):
@@ -316,7 +317,7 @@ def refresh_shard_in_place(
             str(seg.get("source_raw") or ""),
             maamar_id=mid_doc,
             seg_index=s_i,
-            contextual_overrides=rt_ctx_ov,
+            contextual_overrides=eff_rt_ctx_ov,
             learning_path=learning_path,
         )
         if new_rts != (seg.get("rashei_tevos") or []):
@@ -335,42 +336,16 @@ def refresh_shard_in_place(
         changed = True
         stats["selfrefs_sanitized_shards"] += 1
 
-    for sr_norm in doc.get("self_refs") or []:
-        if isinstance(sr_norm, dict) and sr_norm.get("resolution_method") == "deterministic_idf_selfref":
-            sr_norm["resolution_method"] = "shared_source_plus_e5"
-            changed = True
-            stats["selfref_methods_normalized"] += 1
+    from shard_finalizer import sync_girsa_variant_and_note
 
-    for cit in doc.get("citations") or []:
-        dc = cit.get("diyuk_check")
-        if isinstance(dc, dict):
-            ex_txt_g = str((cit.get("source_anchor") or {}).get("exact_text") or "")
-            can_ex_g = str(cit.get("canonical_excerpt_he") or "")
-            if (
-                ex_txt_g
-                and can_ex_g
-                and str(cit.get("citation_mode") or "") in ("direct_quote", "composite_quote", "paraphrase")
-            ):
-                g_diff = epa.compute_girsa_word_diff(ex_txt_g, can_ex_g)
-                if g_diff.heuristic_kind == "alternative_girsa" and dc.get("girsa_variant_kind") != "alternative_girsa":
-                    dc["girsa_variant_kind"] = "alternative_girsa"
-                    changed = True
-                    stats["girsa_variant_kind_upgraded"] += 1
-        if isinstance(dc, dict) and dc.get("girsa_variant_note_he"):
-            old_gn = str(dc.get("girsa_variant_note_he") or "")
-            new_gn = ccb.sanitize_and_verify_girsa_note(
-                old_gn,
-                str(cit.get("canonical_excerpt_he") or ""),
-                str((cit.get("source_anchor") or {}).get("exact_text") or ""),
-                category=str(cit.get("category") or ""),
-            )
-            if new_gn != old_gn:
-                if new_gn:
-                    dc["girsa_variant_note_he"] = new_gn
-                else:
-                    dc.pop("girsa_variant_note_he", None)
-                changed = True
-                stats["girsa_notes_cleaned"] += 1
+    del epa
+    g_up_cnt, g_cl_cnt = sync_girsa_variant_and_note(doc)
+    if g_up_cnt:
+        changed = True
+        stats["girsa_variant_kind_upgraded"] += g_up_cnt
+    if g_cl_cnt:
+        changed = True
+        stats["girsa_notes_cleaned"] += g_cl_cnt
 
     # Fix 4a: primary-source honesty rescue (recording witness upgrades), Zohar anaphora stitching, invariant sync & span closure
     from shard_finalizer import assign_two_tier_makor_remez
@@ -389,23 +364,10 @@ def refresh_shard_in_place(
         )
         for c in (doc.get("citations") or [])
     }
-    # Prune false-positive ocr_letter_swap print typos on common grammatical Hebrew verbs (e.g. 'נזכר' -> 'נִיכָּר')
-    _COMMON_VALID_HEB_WORDS = frozenset({"נזכר", "ונזכר", "שנזכר", "הנזכר"})
-    for seg_tp in doc.get("segments") or []:
-        if isinstance(seg_tp, dict) and seg_tp.get("typos"):
-            old_tps = list(seg_tp["typos"])
-            kept_tps = [
-                tp
-                for tp in old_tps
-                if not (
-                    str(tp.get("typo_category") or "") == "ocr_letter_swap"
-                    and str(tp.get("printed_he") or "").strip() in _COMMON_VALID_HEB_WORDS
-                )
-            ]
-            if len(kept_tps) != len(old_tps):
-                seg_tp["typos"] = kept_tps
-                changed = True
-                stats["false_positive_typos_pruned"] += len(old_tps) - len(kept_tps)
+    n_pruned_fp = dt.prune_false_positive_typos_in_shard(doc, learning_path=learning_path)
+    if n_pruned_fp:
+        changed = True
+        stats["false_positive_typos_pruned"] += n_pruned_fp
 
     if ccb.enforce_primary_source_honesty(doc, sqlite_cur, audits_by_id, lic_resolver):
         pre_dedup_cits = list(doc.get("citations") or [])
@@ -464,6 +426,19 @@ def refresh_shard_in_place(
             doc.get("self_refs") or [],
         )
         if sub_pars != old_pars:
+            kept_pids = {str(p.get("parallel_id") or "") for p in sub_pars if isinstance(p, dict)}
+            for p_old in old_pars:
+                if isinstance(p_old, dict) and str(p_old.get("parallel_id") or "") not in kept_pids:
+                    p_sref_sub = str(p_old.get("sefaria_ref") or "").strip()
+                    if p_sref_sub:
+                        feedback_events.append(
+                            (
+                                "parallel_reject",
+                                mid_doc,
+                                f"{int(p_old.get('seg_index') or 0)}||{p_sref_sub}",
+                                str(p_old.get("sm_anchor_he") or ""),
+                            )
+                        )
             doc["parallels"] = sub_pars
             changed = True
             stats["parallels_subsumed_shards"] += 1
@@ -568,39 +543,23 @@ def _run_refresh(
     )
 
     if not dry_run:
-        from smlib.obligation_ledger import mine_and_record_note88_pattern_feedback
+        from shard_finalizer import mine_all_corpus_learning
 
         shard_only_docs = [d for _, d in loaded]
 
         def _mine_all_patterns(store: AdaptiveLearningStore) -> tuple[int, int, int, int]:
-            n_edge = mine_corpus_span_edge_particles(
+            m_res = mine_all_corpus_learning(
                 shard_only_docs,
                 store,
                 run_id="refresh_corpus_audit_fixes_v1",
+                learning_path=learning_path,
             )
-            n_pat = mine_and_record_note88_pattern_feedback(
-                shard_only_docs,
-                store,
-                run_id="refresh_note88_patterns_v1",
+            return (
+                m_res["edge_particles"],
+                m_res["note88_patterns"],
+                m_res["nikud_consensus"],
+                m_res["rt_consensus"],
             )
-            import detect_typos as _dt_mine
-
-            n_nk, n_rt = mine_corpus_nikud_and_rt_consensus(
-                shard_only_docs,
-                store,
-                run_id="refresh_nikud_rt_consensus_v1",
-            )
-            _dt_mine.mine_rare_geresh_ocr_swaps_to_learning(
-                shard_only_docs,
-                store,
-                run_id="refresh_geresh_swaps_v1",
-            )
-            _mine_corpus_adaptive_angle_and_honorific_patterns(
-                shard_only_docs,
-                store,
-                run_id="refresh_angle_honorific_patterns_v1",
-            )
-            return n_edge, n_pat, n_nk, n_rt
 
         mined, mined_pat, mined_nk, mined_rt = AdaptiveLearningStore.locked_update(learning_path, _mine_all_patterns)
         print(
@@ -657,8 +616,11 @@ def _run_refresh(
         from smlib.adaptive_learning import make_parallel_pair_key
         from smlib.print_parity_apparatus import load_merged_curated_musagim_entries
 
+        import rashei_tevos_resolver as _rtr_shared
+
         lic_res_shared = _slr_init.SourceLicenseResolver()
         musagim_shared = load_merged_curated_musagim_entries(write_back=False)
+        rt_ctx_shared = _rtr_shared.load_contextual_overrides()
         refresh_fb_events: list[tuple[str, str, str, str]] = []
         for sp, doc in loaded:
             mid_k = str(doc.get("maamar_id") or sp.stem)
@@ -674,6 +636,7 @@ def _run_refresh(
                 lic_resolver=lic_res_shared,
                 musagim_entries=musagim_shared,
                 feedback_events=refresh_fb_events,
+                rt_ctx_ov=rt_ctx_shared,
             )
             if enforce_severe_escalate_downgrades(doc, audits_by_id=audits_by_id_pre):
                 _sync_sr_ed(doc, create_if_missing=False)
