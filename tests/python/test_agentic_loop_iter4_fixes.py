@@ -81,6 +81,13 @@ def test_valency_shleimut_lo_haya_bnei_and_kafeha() -> None:
     assert choices_v[7] == "בָּנַי"
     assert choices_v[9] == "וּבְנֵי"
 
+    # 3. Shadowed stem fallback: וברית המעור -> הַמָּעוֹר even when stem 'המעור' also exists in rules
+    toks_hm: list[str] = ["וברית", "המעור"]
+    choices_hm = ["וּבְרִית", "הַמְעֻוָּר"]
+    tags_hm = ["dicta", "dicta"]
+    rnh.apply_collocation_guardrails(toks_hm, [[], []], choices_hm, tags_hm)
+    assert choices_hm[1] == "הַמָּעוֹר"
+
 
 def test_rashei_tevos_vav_letter_folio_elision_and_dfus_typo_bridge() -> None:
     # Letter וא"ו vs folio (דף וא"ו.)

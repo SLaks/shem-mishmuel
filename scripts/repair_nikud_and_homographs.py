@@ -1815,79 +1815,91 @@ def apply_collocation_guardrails(
                 layer_tags[i] = "colloc_prose_future_vav"
                 continue
 
-        # Declarative rules from local_db/rabbinic_nikud_rules.json (proclitic-aware & consonant-locked)
-        cand_hit = strip_proclitic_prefix(w, rule_stems, allow_leading_he_drop=False)
-        if cand_hit is not None:
-            matched_stem = cand_hit[1]
+        # Declarative rules from local_db/rabbinic_nikud_rules.json (proclitic-aware & multi-stem shadow-safe)
+        cand_stems = [
+            *([w] if w in rule_stems else ()),
+            *(
+                w[_plen_r:]
+                for _plen_r in (1, 2, 3)
+                if len(w) > _plen_r
+                and w[_plen_r] not in ('"', "'")
+                and is_valid_proclitic_prefix(w[:_plen_r])
+                and w[_plen_r:] in rule_stems
+            ),
+        ]
+        if cand_stems:
             applied_rule = False
-            for rule in rules_by_stem.get(matched_stem, ()):
-                if rule.get("skip_if_sefaria_overlay") and layer_tags[i] == "sefaria_overlay":
-                    continue
-                forb_win = rule.get("forbid_window")
-                if isinstance(forb_win, dict):
-                    fr = int(forb_win.get("radius", 3))
-                    f_toks = set(forb_win.get("tokens") or [])
-                    use_fp = bool(forb_win.get("match_proclitics", False))
-                    nbr_list = stripped[max(0, i - fr) : min(n, i + fr + 1)]
-                    if any(_tok_in_set(nb, f_toks, use_proclitics=use_fp) for nb in nbr_list):
-                        ani_toks = set(forb_win.get("animal_tokens") or [])
-                        ani_sub = forb_win.get("if_animal_chosen_contains")
-                        if (
-                            ani_toks
-                            and any(_tok_in_set(nb, ani_toks, use_proclitics=use_fp) for nb in nbr_list)
-                            and ani_sub
-                            and ani_sub in choices[i]
-                        ):
-                            layer_tags[i] = str(forb_win.get("animal_tag") or "colloc_chayos_animal")
+            for matched_stem in cand_stems:
+                if applied_rule:
+                    break
+                for rule in rules_by_stem.get(matched_stem, ()):
+                    if rule.get("skip_if_sefaria_overlay") and layer_tags[i] == "sefaria_overlay":
                         continue
-                pref = _rule_matches_token(rule, w, i, stripped, opts, choices[i], raw_words=raw_words)
-                if pref is None:
-                    continue
+                    forb_win = rule.get("forbid_window")
+                    if isinstance(forb_win, dict):
+                        fr = int(forb_win.get("radius", 3))
+                        f_toks = set(forb_win.get("tokens") or [])
+                        use_fp = bool(forb_win.get("match_proclitics", False))
+                        nbr_list = stripped[max(0, i - fr) : min(n, i + fr + 1)]
+                        if any(_tok_in_set(nb, f_toks, use_proclitics=use_fp) for nb in nbr_list):
+                            ani_toks = set(forb_win.get("animal_tokens") or [])
+                            ani_sub = forb_win.get("if_animal_chosen_contains")
+                            if (
+                                ani_toks
+                                and any(_tok_in_set(nb, ani_toks, use_proclitics=use_fp) for nb in nbr_list)
+                                and ani_sub
+                                and ani_sub in choices[i]
+                            ):
+                                layer_tags[i] = str(forb_win.get("animal_tag") or "colloc_chayos_animal")
+                            continue
+                    pref = _rule_matches_token(rule, w, i, stripped, opts, choices[i], raw_words=raw_words)
+                    if pref is None:
+                        continue
 
-                pref_subs = rule.get("prefer_dicta_substrings") or []
-                forb_subs = rule.get("forbid_dicta_substrings") or []
-                picked_opt = None
-                if pref_subs:
-                    picked_opt = next(
-                        (o for o in opts if any(s in o for s in pref_subs) and not any(b in o for b in forb_subs)),
-                        None,
-                    )
-                if picked_opt:
-                    new_pointed = picked_opt
-                else:
-                    pointed_body = point_proclitic_prefix(pref, str(rule["target_pointed"]))
-                    geresh_suf = (
-                        _core[-1]
-                        if _core and _core[-1] in ("'", "\u05f3") and not pointed_body.endswith(("'", "\u05f3"))
-                        else ""
-                    )
-                    new_pointed = f"{lead}{pointed_body}{geresh_suf}{trail}"
-                if na.strip_nikud(new_pointed) != na.strip_nikud(rtok):
-                    continue
-                choices[i] = new_pointed
-                layer_tags[i] = str(rule["rule_id"])
+                    pref_subs = rule.get("prefer_dicta_substrings") or []
+                    forb_subs = rule.get("forbid_dicta_substrings") or []
+                    picked_opt = None
+                    if pref_subs:
+                        picked_opt = next(
+                            (o for o in opts if any(s in o for s in pref_subs) and not any(b in o for b in forb_subs)),
+                            None,
+                        )
+                    if picked_opt:
+                        new_pointed = picked_opt
+                    else:
+                        pointed_body = point_proclitic_prefix(pref, str(rule["target_pointed"]))
+                        geresh_suf = (
+                            _core[-1]
+                            if _core and _core[-1] in ("'", "\u05f3") and not pointed_body.endswith(("'", "\u05f3"))
+                            else ""
+                        )
+                        new_pointed = f"{lead}{pointed_body}{geresh_suf}{trail}"
+                    if na.strip_nikud(new_pointed) != na.strip_nikud(rtok):
+                        continue
+                    choices[i] = new_pointed
+                    layer_tags[i] = str(rule["rule_id"])
 
-                pfn = rule.get("post_fix_next")
-                if isinstance(pfn, dict) and i + 1 < n and stripped[i + 1] == pfn.get("when_token"):
-                    nl, _, nt = strip_outer_punct(raw_words[i + 1])
-                    nxt_p = f"{nl}{pfn['pointed']}{nt}"
-                    if na.strip_nikud(nxt_p) == na.strip_nikud(raw_words[i + 1]):
-                        choices[i + 1] = nxt_p
-                        layer_tags[i + 1] = str(rule["rule_id"])
+                    pfn = rule.get("post_fix_next")
+                    if isinstance(pfn, dict) and i + 1 < n and stripped[i + 1] == pfn.get("when_token"):
+                        nl, _, nt = strip_outer_punct(raw_words[i + 1])
+                        nxt_p = f"{nl}{pfn['pointed']}{nt}"
+                        if na.strip_nikud(nxt_p) == na.strip_nikud(raw_words[i + 1]):
+                            choices[i + 1] = nxt_p
+                            layer_tags[i + 1] = str(rule["rule_id"])
 
-                pfp = rule.get("post_fix_prev")
-                if isinstance(pfp, dict):
-                    pr = int(pfp.get("radius", 2))
-                    for k in range(max(0, i - pr), i):
-                        if stripped[k] == pfp.get("when_token"):
-                            kl, _, kt = strip_outer_punct(raw_words[k])
-                            prv_p = f"{kl}{pfp['pointed']}{kt}"
-                            if na.strip_nikud(prv_p) == na.strip_nikud(raw_words[k]):
-                                choices[k] = prv_p
-                                layer_tags[k] = str(rule["rule_id"])
+                    pfp = rule.get("post_fix_prev")
+                    if isinstance(pfp, dict):
+                        pr = int(pfp.get("radius", 2))
+                        for k in range(max(0, i - pr), i):
+                            if stripped[k] == pfp.get("when_token"):
+                                kl, _, kt = strip_outer_punct(raw_words[k])
+                                prv_p = f"{kl}{pfp['pointed']}{kt}"
+                                if na.strip_nikud(prv_p) == na.strip_nikud(raw_words[k]):
+                                    choices[k] = prv_p
+                                    layer_tags[k] = str(rule["rule_id"])
 
-                applied_rule = True
-                break
+                    applied_rule = True
+                    break
             if applied_rule:
                 continue
 
