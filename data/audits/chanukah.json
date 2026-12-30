@@ -6740,7 +6740,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 18:4",
-        "candidate_sefaria_ref": "External:פירוש הרמב\"ן על שיר השירים",
+        "candidate_sefaria_ref": "Song of Songs 2:7",
         "input_payload_sha256": "9276a5c139460fea86c2fefd8184d4cc70eaeade11e7fd77a59d4557550d5db5"
       },
       "deterministic_checks": {
@@ -11603,7 +11603,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 33:2",
-        "candidate_sefaria_ref": "Sefer Yereim 301:1",
+        "candidate_sefaria_ref": "External:בית חדש (ב\"ח), אורח חיים",
         "input_payload_sha256": "cbdbe20d2903ab078a9a6d5ec1f37213cd6fee4abd0c446bb893bb15af2fa546"
       },
       "deterministic_checks": {
@@ -11617,7 +11617,7 @@
         "independent_target_claim_he": "הב\"ח באורח חיים סימן תרע כותב במפורש שבחנוכה 'עיקר הגזירה היתה על שהתרשלו בעבודה'.",
         "notes": "Accepted by stateless context-free verifier."
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-chanukah-5676-06-s02-06",
@@ -12386,19 +12386,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 35:2",
-        "candidate_sefaria_ref": "External:פירוש הרמב\"ן על שיר השירים",
+        "candidate_sefaria_ref": "Song of Songs 2:7",
         "input_payload_sha256": "7d6075fbbe8fe510c2353500ca98b23d44bafacd0d2470458b97dc4ba47f84ab"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-chanukah-5677-01-s02-05",
@@ -53016,6 +53016,40 @@
           "total": 8.0
         },
         "notes": "Verified multi-granularity Beit Midrash parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-xparsha-chanukah-5671-03-s01",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-xparsha-chanukah-5671-03-s01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, chanukah-5671-03:1",
+        "candidate_sefaria_ref": "Shem MiShmuel, Miketz 1:7",
+        "input_payload_sha256": "971d593f975f2419e3e2d7ef2f0f2648221987ea1abab11955e03e077e4c9ecc"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.55
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_cross_parsha_stem",
+        "independent_source_claim_he": "טעם טימוי השמנים ביוון ותיקונו על ידי התלהבות חנוכה",
+        "independent_target_claim_he": "טעם טימוי השמנים ביוון ותיקונו על ידי התלהבות חנוכה",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Cross-parsha intra-corpus conceptual parallel."
       },
       "verdict": "accepted"
     }

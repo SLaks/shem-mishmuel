@@ -525,7 +525,19 @@
           "resolves_step_id": "p1-m2",
           "linked_citation_ids": [
             "cit-mem-vayechi-5673-04-s02-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayechi-5673-04-s02-1080"
           ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vayechi-5673-04-s02-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: תמיהת השבטים על ברכת יוסף וביאור מהות הברכה כתוספת",
+          "target_seg_index": 1
         }
       ]
     },
@@ -1721,11 +1733,17 @@
           "recommended_action": "re_retrieve_with_context_constraint"
         }
       },
-      "apparatus_tier": "remez",
+      "apparatus_tier": "makor",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Tosafot_on_Arakhin_11a.11.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tosafot_on_Arakhin_11a.11.1"
+      "source_version_url": "https://www.sefaria.org/Tosafot_on_Arakhin_11a.11.1",
+      "quote_spans": [
+        [
+          264,
+          274
+        ]
+      ]
     }
   ],
   "parallels": [
@@ -1922,6 +1940,27 @@
   "theme_memberships": [],
   "self_refs": [
     {
+      "self_ref_id": "sref-knal-vayechi-5673-04-s02-1080",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1080,
+        "char_end": 1084,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayechi 3:16",
+      "target_maamar_id": "vayechi-5673-04",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.3.16-19",
+      "target_excerpt_he": "במדרש יראו את ה' קדושיו כי אין מחסור ליראיו אמר ר' עזרי' בשעה שברך יעקב אבינו את יוסף יצא ופניו מצהילות והשבטים אומרים דין כל עמא עם קיימא בשביל שהוא מלך עם מאן דקיימין קיימין אמר להם",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.597,
+      "target_step_he": "תמיהת השבטים על ברכת יוסף וביאור מהות הברכה כתוספת",
+      "target_summary_he": "תמיהת השבטים על ברכת יוסף וביאור מהות הברכה כתוספת"
+    },
+    {
       "self_ref_id": "sref-knal-vayechi-5673-04-s03-390",
       "seg_index": 3,
       "source_anchor": {
@@ -1979,8 +2018,7 @@
           "excerpt_he": "וְיֵשׁ שְׁנֵי מִינֵי שָׁלוֹם: יֵשׁ שָׁלוֹם בַּעֲצָמָיו, כִּי תְּחִלָּה צָרִיךְ אָדָם לִרְאוֹת שֶׁיִּהְיֶה שָׁלוֹם בַּעֲצָמָיו, כִּי לִפְעָמִים אֵין שָׁלוֹם",
           "note_he": "ליקוטי מוהר\"ן המקשר את כי אין מחסור ליראיו לשלום בעצמיו"
         }
-      ],
-      "sugya_dossier_id": "dos-0e033e9fa4"
+      ]
     }
   ]
 }

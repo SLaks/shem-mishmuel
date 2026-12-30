@@ -36,7 +36,7 @@
       "display_ref_he": "סידור אשכנז, שבת, ליל שבת, זמירות לליל שבת, כל מקדש",
       "sefaria_ref": "Siddur Ashkenaz, Shabbat, Shabbat Evening, Zemirot for Shabbat Evening, Kol Mekadesh",
       "sefaria_url": "https://www.sefaria.org/Siddur_Ashkenaz,_Shabbat,_Shabbat_Evening,_Zemirot_for_Shabbat_Evening,_Kol_Mekadesh",
-      "focus_quote_he": "זכור ושמור להקם שמחם בבנין שלם באור פניך תבהיקם ירוין מדשן ביתך ונחל עדניך"
+      "focus_quote_he": "בזמירות נוטרי ליום השביעי זכור ושמור להקם שמחם בבנין שלם באור פניך תבהיקם ירוין מדשן ביתך ונחל עדניך"
     },
     "kushyos": [
       {
@@ -1593,7 +1593,7 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Degel_Machaneh_Ephraim,_Addenda_47",
       "scope": "segment",
-      "rhetorical_stance": "oral_ur_source",
+      "rhetorical_stance": "complementary_elaboration",
       "stratum": "beshtian_chabad_general",
       "blueprint_step_ids": [
         "p1-m1"
@@ -1997,6 +1997,27 @@
       "shared_source_refs": [
         "Psalms 36:9"
       ]
+    },
+    {
+      "self_ref_id": "sref-knal-vayigash-5674-02-s02-390",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 390,
+        "char_end": 394,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayigash 4:8",
+      "target_maamar_id": "vayigash-5674-02",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.4.8-9",
+      "target_excerpt_he": "בזמירות נוטרי ליום השביעי זכור ושמור להקם שמחם בבנין שלם באור פניך תבהיקם ירוין מדשן ביתך ונחל עדניך תשקם, נראה דהנה כבר אמרנו שיוסף הוא זכור ויהודה הוא שמור, שיוסף הוא בבחינת הראש",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.96,
+      "target_step_he": "הקבלת יוסף ויהודה לשלש מצות הארץ והגוף הנפש והשכל",
+      "target_summary_he": "הקבלת יוסף ויהודה לשלש מצות הארץ והגוף הנפש והשכל"
     }
   ],
   "composite_threads": [
@@ -2037,7 +2058,7 @@
         },
         {
           "stratum": "beshtian_chabad_general",
-          "rhetorical_stance": "oral_ur_source",
+          "rhetorical_stance": "complementary_elaboration",
           "display_ref_he": "דגל מחנה אפרים, לקוטים מ״ז",
           "sefaria_ref": "Degel Machaneh Ephraim, Addenda 47",
           "source_url": "https://www.sefaria.org/Degel_Machaneh_Ephraim%2C_Addenda_47",

@@ -1031,7 +1031,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 4:24-28:3",
-        "candidate_sefaria_ref": "Otzaria:תלמוד בבלי ברכות רשי (קטע קס״א)",
+        "candidate_sefaria_ref": "External:רש\"י על ראש השנה",
         "input_payload_sha256": "5e55579d17e506fce9e3cbd158995ce789e3d26c8f51122bb34062ded5c8c8d4"
       },
       "deterministic_checks": {
@@ -1039,7 +1039,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 1.0
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-cue-vaeschanan-5676-04-s04-056",
@@ -1729,15 +1729,15 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 8:11",
-        "candidate_sefaria_ref": "External:רמב\"ם, משנה תורה הלכות תשובה",
+        "candidate_sefaria_ref": "Mishneh Torah, Repentance 7:4",
         "input_payload_sha256": "5b616b0204aa36823c3c1487ad7286ea3e8072cafe518451fd4a7059178fabde"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 1.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-vaeschanan-5680-01-s11-095",

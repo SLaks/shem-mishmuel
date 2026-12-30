@@ -346,9 +346,6 @@
             "tirutz": 0.038,
             "avodah": 0.0124
           },
-          "linked_parallel_ids": [
-            "par-pp-shemos-5678-01-s02-maharal-gevurot-hashem"
-          ],
           "linked_citation_ids": [
             "cit-shemos-5678-01-06",
             "cit-iv-shemos-5678-01-s02-01"
@@ -1144,9 +1141,6 @@
             "tirutz": 0.1477,
             "avodah": 0.0414
           },
-          "linked_parallel_ids": [
-            "par-pp-shemos-5678-01-s06-torah-or-terumah-80a-s"
-          ],
           "linked_citation_ids": [
             "cit-mem-shemos-5678-01-s06-01"
           ]
@@ -2329,8 +2323,8 @@
           "note_id": "bn-shemos-5678-01-s13-knal",
           "kind": "knal_premise",
           "anchor_he": "כנ\"ל",
-          "explanation_he": "נסמך על המבואר לעיל באות י״א: השוואת גאולת מצרים לשיתוף הרחמים והדין בבריאה",
-          "target_seg_index": 11
+          "explanation_he": "נסמך על המבואר לעיל באות י׳: חילוק בין אמונת הפקודה לפתרון שלש הטענות",
+          "target_seg_index": 10
         }
       ],
       "typos": [
@@ -2716,7 +2710,8 @@
           },
           "resolves_step_id": "p9-m2",
           "linked_self_ref_ids": [
-            "sref-knal-shemos-5678-01-s16-189"
+            "sref-knal-shemos-5678-01-s16-189",
+            "sref-knal-shemos-5678-01-s16-315"
           ]
         }
       ],
@@ -6428,96 +6423,6 @@
   ],
   "parallels": [
     {
-      "parallel_id": "par-pp-shemos-5678-01-s02-maharal-gevurot-hashem",
-      "tier": "iyun",
-      "seg_index": 2,
-      "dibur_hamatchil_he": "ויאמר משה אל האלקים הנה",
-      "target_work": {
-        "sefer_he": "גבורות ה׳",
-        "author_he": "מהר״ל מפראג",
-        "intellectual_stream": "maharal",
-        "stream_label_he": "מהר״ל מפראג",
-        "reliability": "primary"
-      },
-      "display_ref_he": "גבורות ה׳ למהר״ל, פרק ג׳",
-      "sefaria_ref": "Gevurot Hashem 3:2",
-      "sefaria_url": "https://www.sefaria.org/Gevurot_Hashem.3.2",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Gevurot_Hashem.3.2",
-      "target_excerpt_he": "שהיו ישראל במצרים כמו שנבלע העובר בבטן אמו, כי כן היו ישראל במצרים כמו העובר שמתהוה בבטן אמו ולבסוף יוצא כאשר נשלם הוייתו, וכור הברזל מברר את הכסף מן הסיגים עד שנעשו אומה שלמה.",
-      "relationship_type": "lineage_root",
-      "rhetorical_stance": "mashal_isomorphism",
-      "stratum": "maharal_shelah_ramchal",
-      "scope": "segment",
-      "footnote_he": "המהר״ל בגבורות ה׳ מבאר את כפילות המשלים של גלות מצרים – 'כור הברזל' המצרף ומזקק את הפסולת, ו'עובר בבטן אמו' המתהווה בהעלם עד גמר צורתו בלידת הגאולה.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-shemos-5678-01-s02-maharal-gevurot-hashem",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים."
-      },
-      "guiding_question_he": "מה משלימים שני המשלים של כור הברזל ועובר במעי אמו בביאור מהות גלות מצרים לפי המהר״ל?",
-      "one_line_note_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים.",
-      "also_in_anthology": [
-        "ילקוט שמעוני ואתחנן רמז תתכ״ז"
-      ],
-      "blueprint_step_ids": [
-        "p2-m1"
-      ],
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Gevurot_Hashem.3.2"
-    },
-    {
-      "parallel_id": "par-pp-shemos-5678-01-s06-torah-or-terumah-80a-s",
-      "tier": "iyun",
-      "seg_index": 6,
-      "dibur_hamatchil_he": "והנה מובן שמדת הרחמים שייך",
-      "target_work": {
-        "sefer_he": "תורה אור",
-        "author_he": "רבי שניאור זלמן מלאדי (בעל התניא)",
-        "intellectual_stream": "classic_chassidus",
-        "stream_label_he": "חסידות קלאסית",
-        "reliability": "primary",
-        "court_id": "chabad"
-      },
-      "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
-      "sefaria_ref": "Torah Or, Terumah 80a",
-      "sefaria_url": "https://www.sefaria.org/Torah_Or",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Torah_Or",
-      "target_excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל אחר כך החפץ לרשותו.",
-      "relationship_type": "halachic_bridge",
-      "rhetorical_stance": "halachic_aggadic_bridge",
-      "stratum": "beshtian_chabad_general",
-      "scope": "segment",
-      "footnote_he": "בעל התניא בתורה אור מבאר את עליית בירורי ששת ימי המעשה לקדושת השבת על פי משל הלכתי מדיני קניין כסף: ירידת הכוחות לברר ניצוצות בחול היא נתינת הדמים שעל ידה נשלם הקניין בשבת.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-shemos-5678-01-s06-torah-or-terumah-80a-s",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
-      },
-      "guiding_question_he": "כיצד משמש משל קניין הכסף בתורה אור לביאור היחס בין עבודת הבירורים בימי המעשה לבין עליית השבת?",
-      "one_line_note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
-      "blueprint_step_ids": [
-        "p6-m1"
-      ],
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Torah_Or"
-    },
-    {
       "parallel_id": "par-shemos-5678-01-04",
       "tier": "iyun",
       "seg_index": 5,
@@ -6694,17 +6599,17 @@
         "exact_text": "כנ\"ל"
       },
       "cue_kind": "same_maamar",
-      "target_unit_ref": "Shem MiShmuel, Shemot 9:11",
+      "target_unit_ref": "Shem MiShmuel, Shemot 9:10",
       "target_maamar_id": "shemos-5678-01",
-      "target_seg_index": 11,
+      "target_seg_index": 10,
       "target_same_maamar": true,
-      "display_ref_he": "לעיל במאמר זה (אות י״א)",
+      "display_ref_he": "לעיל במאמר זה (אות י׳)",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot.9",
-      "target_excerpt_he": "ונראה דבעיקר טענתו דמאחר שהזהירם על ביזת מצרים מכח שהיציאה היא היא במדת הדין, ושוב יש שלשה טענות הנ\"ל. וי\"ל עפי\"מ שידוע שיצ\"מ הי' מענין בריאת עולם. וכמו שהעולם נברא במדת הרחמים ושתפה",
+      "target_excerpt_he": "אך לפי דרכינו תרי מילי נינהו אמונת הפקודה ואמונת תירוץ שלשה טענות הנ\"ל. דבעצם הפקודה האמינו בלי האותות, וכמו שאמר הקב\"ה ושמעו לקולך, אבל יתכן שעם אמונת הפקודה יפחדו מחמת שלש קושיות הנ\"ל",
       "resolution_method": "same_maamar_scan",
       "confidence": 0.86,
-      "target_step_he": "השוואת גאולת מצרים לשיתוף הרחמים והדין בבריאה",
-      "target_summary_he": "השוואת גאולת מצרים לשיתוף הרחמים והדין בבריאה"
+      "target_step_he": "חילוק בין אמונת הפקודה לפתרון שלש הטענות",
+      "target_summary_he": "חילוק בין אמונת הפקודה לפתרון שלש הטענות"
     },
     {
       "self_ref_id": "sref-shemos-5678-01-s13-128",
@@ -6744,6 +6649,27 @@
       "confidence": 0.83,
       "target_step_he": "קושיא מדוע נצרכו שלשה אותות לאחר אמונת השמיעה",
       "target_summary_he": "קושיא מדוע נצרכו שלשה אותות לאחר אמונת השמיעה"
+    },
+    {
+      "self_ref_id": "sref-knal-shemos-5678-01-s16-315",
+      "seg_index": 16,
+      "source_anchor": {
+        "char_start": 315,
+        "char_end": 319,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Shemot 9:13",
+      "target_maamar_id": "shemos-5678-01",
+      "target_seg_index": 13,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות י״ג)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot.9",
+      "target_excerpt_he": "ונראה לפרש ששלשה אותות אלו סילקו את שלש טענות ישראל הנ\"ל, דאף שכבר אמר להם אם חפץ הקב\"ה בגאולתכם שפירשנו שהיא למעלה מן הטעם, עתה באותות אלו הראה להם האיך יסתלקו טענותם, ואף ששתפה למדת",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.96,
+      "target_step_he": "ביאור אות הנחש כפתרון לטענת עבודה זרה",
+      "target_summary_he": "ביאור אות הנחש כפתרון לטענת עבודה זרה"
     },
     {
       "self_ref_id": "sref-shemos-5678-01-s17-132",
@@ -6830,17 +6756,17 @@
         "exact_text": "כנ\"ל"
       },
       "cue_kind": "same_maamar",
-      "target_unit_ref": "Shem MiShmuel, Shemot 9:2",
+      "target_unit_ref": "Shem MiShmuel, Shemot 9:18",
       "target_maamar_id": "shemos-5678-01",
-      "target_seg_index": 2,
+      "target_seg_index": 18,
       "target_same_maamar": true,
-      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "display_ref_he": "לעיל במאמר זה (אות י״ח)",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot.9",
-      "target_excerpt_he": "ויאמר משה אל האלקים הנה אנכי בא אל בני ישראל וגו' ואמרו לי מה שמו מה אומר אליהם וגו'. כל הפרשה עד ואני ידעתי כי לא יתן אתכם מלך מצרים להלוך ולא ביד חזקה ושלחתי את ידי והכיתי את מצרים",
+      "target_excerpt_he": "והנה באות צרעת הגדנו לעיל שרמז להם שישראל זכו להיות למעלה מהזמן, והנה ביצחק מצינו שיחד הקב\"ה שמו עליו בחייו מה שלא נמצא בשאר צדיקים, והטעם מפני שכהו עיניו, ואף שגם יעקב כבדו עיניו מזוקן",
       "resolution_method": "same_maamar_scan",
       "confidence": 0.83,
-      "target_step_he": "פתיחה בקושיות על סדר טענות משה ומהות לשון והן",
-      "target_summary_he": "פתיחה בקושיות על סדר טענות משה ומהות לשון והן"
+      "target_step_he": "הקבלת אות הצרעת למעלת יצחק שלמעלה מן הזמן",
+      "target_summary_he": "הקבלת אות הצרעת למעלת יצחק שלמעלה מן הזמן"
     },
     {
       "self_ref_id": "sref-shemos-5678-01-s19-det15",

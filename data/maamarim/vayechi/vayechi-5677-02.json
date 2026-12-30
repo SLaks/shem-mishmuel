@@ -36,7 +36,7 @@
       "display_ref_he": "בראשית מ״ט:ג׳–ד׳",
       "sefaria_ref": "Genesis 49:3-4",
       "sefaria_url": "https://www.sefaria.org/Genesis_49.3-4",
-      "focus_quote_he": "וראשית אוני יתר שאת ויתר עז פחז כמים אל תותר כי עלית משכבי אביך וגו'"
+      "focus_quote_he": "ראובן בכורי אתה כוחי וראשית אוני יתר שאת ויתר עז פחז כמים אל תותר כי עלית משכבי אביך וגו'"
     },
     "kushyos": [
       {
@@ -1917,61 +1917,6 @@
       "angle_label_he": "הנגדת יעקב המקובץ והדבוק בשורשו אל מדת עשו המפוזר והמפורד"
     },
     {
-      "citation_id": "cit-mem-vayechi-5677-02-s02-01",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 665,
-        "char_end": 687,
-        "exact_text": "שלא ראה טיפת קרי מימיו"
-      },
-      "category": "rishonim",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "רש\"י על בראשית מ״ט:ד׳:א׳",
-      "sefaria_ref": "Rashi on Genesis 49:4:1",
-      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_49.4.1",
-      "canonical_excerpt_he": "פחז כמים. הַפַּחַז וְהַבֶּהָלָה אֲשֶׁר מִהַרְתָּ לְהַרְאוֹת כַּעַסְךָ כַּמַּיִם הַלָּלוּ הַמְמַהֲרִים לִמְרוּצָתָם, לְכָךְ",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayechi-5677-02-s02-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.3722,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.0,
-            "relevance": 0.0,
-            "topic_alignment": 0.0875,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_49.4.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_49.4.1",
-      "angle_id": "ang-5bf2824f",
-      "apparatus_tier": "remez",
-      "source_url": "https://www.sefaria.org/Rashi_on_Genesis_49.4.1"
-    },
-    {
       "citation_id": "cit-qc-vayechi-5677-02-s02-01",
       "seg_index": 2,
       "source_anchor": {
@@ -2459,60 +2404,6 @@
         ]
       ],
       "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-vayechi-5677-02-fts20",
-      "seg_index": 5,
-      "source_anchor": {
-        "char_start": 414,
-        "char_end": 436,
-        "exact_text": "שלא ראה טיפת קרי מימיו"
-      },
-      "category": "rishonim",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "רש\"י על בראשית מ״ט:ד׳:א׳",
-      "sefaria_ref": "Rashi on Genesis 49:4:1",
-      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_49.4.1",
-      "canonical_excerpt_he": "פחז כמים. הַפַּחַז וְהַבֶּהָלָה אֲשֶׁר מִהַרְתָּ לְהַרְאוֹת כַּעַסְךָ כַּמַּיִם הַלָּלוּ הַמְמַהֲרִים לִמְרוּצָתָם, לְכָךְ",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-vayechi-5677-02-fts20",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.3722,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.0,
-            "relevance": 0.0,
-            "topic_alignment": 0.0875,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_49.4.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_49.4.1",
-      "angle_id": "ang-5bf2824f",
-      "apparatus_tier": "remez",
-      "source_url": "https://www.sefaria.org/Rashi_on_Genesis_49.4.1"
     },
     {
       "citation_id": "cit-cue-vayechi-5677-02-s05-223",

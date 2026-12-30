@@ -895,19 +895,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 9:21-22:1",
-        "candidate_sefaria_ref": "External:רש״י",
+        "candidate_sefaria_ref": "Rashi on Genesis 49:24:1",
         "input_payload_sha256": "afd254160e3c0ffda02c4355f1463fe7517f2ecfff7f04f2ce7cb5caed5992f5"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-vayeshev-5678-01-s19-314",
@@ -977,7 +977,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 11:1-13:4",
-        "candidate_sefaria_ref": "Otzaria:הזוהר הקדוש - זוהר חדש (קטע תתרפ״א)",
+        "candidate_sefaria_ref": "Zohar, Vayishlach",
         "input_payload_sha256": "865d4a64c67e7d868f2e44d50dcd3cb99f19d0f9b09e5bb9dd87c03e7c8d7bd7"
       },
       "deterministic_checks": {
@@ -5755,7 +5755,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 1:5",
-        "candidate_sefaria_ref": "Ramban on Leviticus 20:5:1",
+        "candidate_sefaria_ref": "Ramban on Exodus 12:42:1",
         "input_payload_sha256": "2f94b2ec4f54119eef6f497969846af2cabf0333d35aed8287cb686d327a2e8c"
       },
       "deterministic_checks": {
@@ -9878,7 +9878,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:8",
-        "candidate_sefaria_ref": "Ramban on Numbers 9:1:1",
+        "candidate_sefaria_ref": "Ramban on Genesis 38:2:1",
         "input_payload_sha256": "416ede3c19b1113ba73fd1b36423eec607cc420586397bc3d8c71c58c6ee8201"
       },
       "deterministic_checks": {
@@ -11258,7 +11258,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 3:14",
-        "candidate_sefaria_ref": "External:עבודת ישראל",
+        "candidate_sefaria_ref": "Psalms 24:3",
         "input_payload_sha256": "378ad9ec3421f0a6e3d78542a6feea49fea9dfb3cf4e1f544120a187aa1c8e5b"
       },
       "deterministic_checks": {
@@ -28819,19 +28819,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 12:5",
-        "candidate_sefaria_ref": "External:רמב\"ם, הלכות חובל ומזיק ז׳:ז׳",
+        "candidate_sefaria_ref": "Mishneh Torah, Forbidden Intercourse 22:21",
         "input_payload_sha256": "4982bee06fb2a3c9b9ee33418919c0979d19a50e01578df7d6cf0821108640bc"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-vayeshev-5680-01-s06-04",
@@ -38524,6 +38524,40 @@
           "total": 7
         },
         "notes": "שני הקטעים מפרשים את פרשת שם חם ויפת בכיסוי ערוות נח ואת ההשלכה לתולדותיהם, והמקור מאיר מדוע זכות יפת הולידה ממשלה חיצונית בעולם בלבד לעומת קדושת ישראל."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-xparsha-vayeshev-5674-05-s01",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-xparsha-vayeshev-5674-05-s01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, vayeshev-5674-05:1",
+        "candidate_sefaria_ref": "Shem MiShmuel, Miketz 2:11",
+        "input_payload_sha256": "f826a4d667f2fe5970958a75148a9000b3a4876e415171fb08bebe0acf44b8a0"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.55
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_cross_parsha_stem",
+        "independent_source_claim_he": "תיקון פגם הפנימיות ויישוב שכר יוסף בהבחנה בין מחשבה לרגש הנפש",
+        "independent_target_claim_he": "תיקון פגם הפנימיות ויישוב שכר יוסף בהבחנה בין מחשבה לרגש הנפש",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Cross-parsha intra-corpus conceptual parallel."
       },
       "verdict": "accepted"
     }

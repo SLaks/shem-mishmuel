@@ -1255,96 +1255,45 @@
   ],
   "parallels": [
     {
-      "parallel_id": "par-pp-shemos-5676-04-s02-torah-or-terumah-80a-s",
-      "tier": "iyun",
-      "seg_index": 2,
-      "dibur_hamatchil_he": "ויש לומר שעתה כשהגיע עת",
+      "parallel_id": "par-xparsha-shemos-5676-04-s01",
+      "tier": "ayen_od",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "וירא מלאך ה' אליו בלבת",
       "target_work": {
-        "sefer_he": "תורה אור",
-        "author_he": "רבי שניאור זלמן מלאדי (בעל התניא)",
-        "intellectual_stream": "classic_chassidus",
-        "stream_label_he": "חסידות קלאסית",
-        "reliability": "primary",
-        "court_id": "chabad"
+        "sefer_he": "שם משמואל",
+        "author_he": "רבי שמואל בורנשטיין מסוכטשוב",
+        "intellectual_stream": "intra_shem_mishmuel",
+        "stream_label_he": "בתוך שם משמואל",
+        "court_id": "sochatchov",
+        "reliability": "primary"
       },
-      "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
-      "sefaria_ref": "Torah Or, Terumah 80a",
-      "sefaria_url": "https://www.sefaria.org/Torah_Or",
+      "display_ref_he": "שם משמואל, חנוכה תרע\"ב אות ב׳",
+      "sefaria_ref": "Shem MiShmuel, Chanukah 3:2",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.3",
+      "target_maamar_id": "chanukah-5672-02",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Torah_Or",
-      "target_excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל אחר כך החפץ לרשותו.",
-      "relationship_type": "halachic_bridge",
-      "rhetorical_stance": "halachic_aggadic_bridge",
-      "stratum": "beshtian_chabad_general",
-      "scope": "segment",
-      "footnote_he": "בעל התניא בתורה אור מבאר את עליית בירורי ששת ימי המעשה לקדושת השבת על פי משל הלכתי מדיני קניין כסף: ירידת הכוחות לברר ניצוצות בחול היא נתינת הדמים שעל ידה נשלם הקניין בשבת.",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.3",
+      "target_excerpt_he": "כשנכנסו יוונים להיכל טמאו כל השמנים שבהיכל, וכשגברו מלכות בית חשמונאי ונצחום בדקו ולא מצאו אלא פך אחד של שמן שהי' מונח בחותמו של כה\"ג, הנה שמן הוא חכמה כבהש\"ס מפני ששמן זית מצוי להם לפיכך חכמה מצוי' בהם, וכתיב",
+      "relationship_type": "self_cross_reference",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "scope": "maamar",
+      "one_line_note_he": "פיתוח מקביל של היסוד בחנוכה תרע\"ב: היראה כשורש השמן והחכמה לעומת חוצפת יוון ונקודת כהן גדול",
+      "footnote_he": "השווה לדברי רבינו בחנוכה תרע\"ב, שם מתבאר יסוד מקביל המרחיב את מהלך המאמר כאן.",
       "verification": {
         "status": "verified",
-        "audit_id": "aud-par-pp-shemos-5676-04-s02-torah-or-terumah-80a-s",
+        "audit_id": "aud-par-xparsha-shemos-5676-04-s01",
         "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
+          "shared_anchor": 1,
+          "conceptual_depth": 3,
           "pedagogical_value": 2,
-          "total": 8
+          "total": 6
         },
-        "blind_target_thesis_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
+        "blind_target_thesis_he": "היראה כשורש השמן והחכמה לעומת חוצפת יוון ונקודת כהן גדול"
       },
-      "guiding_question_he": "כיצד משמש משל קניין הכסף בתורה אור לביאור היחס בין עבודת הבירורים בימי המעשה לבין עליית השבת?",
-      "one_line_note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
-      "blueprint_step_ids": [
-        "p2-m1"
-      ],
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Torah_Or"
-    },
-    {
-      "parallel_id": "par-pp-shemos-5676-04-s02-besht-ur-source-karvah",
-      "tier": "iyun",
-      "seg_index": 2,
-      "dibur_hamatchil_he": "ויש לומר שעתה כשהגיע עת הגאולה הראה",
-      "target_work": {
-        "sefer_he": "תולדות יעקב יוסף",
-        "author_he": "רבי יעקב יוסף מפולנאה (בשם הבעש״ט)",
-        "intellectual_stream": "classic_chassidus",
-        "stream_label_he": "חסידות קלאסית",
-        "reliability": "primary",
-        "court_id": "besht_maggid"
-      },
-      "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
-      "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
-      "sefaria_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
-      "target_excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית צריך לגאול את נפשו בפרטות.",
-      "relationship_type": "lineage_root",
-      "rhetorical_stance": "oral_ur_source",
-      "stratum": "beshtian_chabad_general",
-      "scope": "segment",
-      "footnote_he": "שורש תורת הבעש״ט המצוטט במקביל בתולדות יעקב יוסף ('כמו ששמעתי') ובדגל מחנה אפרים ('מקובל מאדוני אבי זקני'): הגאולה הפרטית של הנפש משעבוד היצר קודמת ומכינה את הגאולה הכללית.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-shemos-5676-04-s02-besht-ur-source-karvah",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
-      },
-      "guiding_question_he": "כיצד מתלכדים התולדות יעקב יוסף ודגל מחנה אפרים בשחזור תורת הבעש״ט על גאולת הנפש הפרטית?",
-      "one_line_note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
-      "also_in_anthology": [
-        "דגל מחנה אפרים פרשת ויחי",
-        "בעל שם טוב על התורה ויחי"
-      ],
-      "blueprint_step_ids": [
-        "p2-m1"
-      ],
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4"
+      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.3"
     }
   ],
   "theme_memberships": [],

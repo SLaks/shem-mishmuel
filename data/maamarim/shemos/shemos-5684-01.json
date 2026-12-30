@@ -313,8 +313,6 @@
             "avodah": 0.0309
           },
           "linked_parallel_ids": [
-            "par-pp-shemos-5684-01-s02-maharal-gevurot-hashem",
-            "par-pp-shemos-5684-01-s02-torah-or-terumah-80a-s",
             "par-shemos-5684-01-03",
             "par-shemos-5684-01-05"
           ],
@@ -839,98 +837,6 @@
   ],
   "parallels": [
     {
-      "parallel_id": "par-pp-shemos-5684-01-s02-maharal-gevurot-hashem",
-      "tier": "iyun",
-      "seg_index": 2,
-      "dibur_hamatchil_he": "וכאשר יענו אותו כן ירבה",
-      "target_work": {
-        "sefer_he": "גבורות ה׳",
-        "author_he": "מהר״ל מפראג",
-        "intellectual_stream": "maharal",
-        "stream_label_he": "מהר״ל מפראג",
-        "reliability": "primary"
-      },
-      "display_ref_he": "גבורות ה׳ למהר״ל, פרק ג׳",
-      "sefaria_ref": "Gevurot Hashem 3:2",
-      "sefaria_url": "https://www.sefaria.org/Gevurot_Hashem.3.2",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Gevurot_Hashem.3.2",
-      "target_excerpt_he": "שהיו ישראל במצרים כמו שנבלע העובר בבטן אמו, כי כן היו ישראל במצרים כמו העובר שמתהוה בבטן אמו ולבסוף יוצא כאשר נשלם הוייתו, וכור הברזל מברר את הכסף מן הסיגים עד שנעשו אומה שלמה.",
-      "relationship_type": "lineage_root",
-      "rhetorical_stance": "mashal_isomorphism",
-      "stratum": "maharal_shelah_ramchal",
-      "scope": "segment",
-      "footnote_he": "המהר״ל בגבורות ה׳ מבאר את כפילות המשלים של גלות מצרים – 'כור הברזל' המצרף ומזקק את הפסולת, ו'עובר בבטן אמו' המתהווה בהעלם עד גמר צורתו בלידת הגאולה.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-shemos-5684-01-s02-maharal-gevurot-hashem",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים."
-      },
-      "guiding_question_he": "מה משלימים שני המשלים של כור הברזל ועובר במעי אמו בביאור מהות גלות מצרים לפי המהר״ל?",
-      "one_line_note_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים.",
-      "also_in_anthology": [
-        "ילקוט שמעוני ואתחנן רמז תתכ״ז"
-      ],
-      "blueprint_step_ids": [
-        "p2-m1"
-      ],
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Gevurot_Hashem.3.2",
-      "sugya_dossier_id": "dos-057a50dfcb"
-    },
-    {
-      "parallel_id": "par-pp-shemos-5684-01-s02-torah-or-terumah-80a-s",
-      "tier": "iyun",
-      "seg_index": 2,
-      "dibur_hamatchil_he": "וכאשר יענו אותו כן ירבה וכן יפרוץ",
-      "target_work": {
-        "sefer_he": "תורה אור",
-        "author_he": "רבי שניאור זלמן מלאדי (בעל התניא)",
-        "intellectual_stream": "classic_chassidus",
-        "stream_label_he": "חסידות קלאסית",
-        "reliability": "primary",
-        "court_id": "chabad"
-      },
-      "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
-      "sefaria_ref": "Torah Or, Terumah 80a",
-      "sefaria_url": "https://www.sefaria.org/Torah_Or",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Torah_Or",
-      "target_excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל אחר כך החפץ לרשותו.",
-      "relationship_type": "halachic_bridge",
-      "rhetorical_stance": "halachic_aggadic_bridge",
-      "stratum": "beshtian_chabad_general",
-      "scope": "segment",
-      "footnote_he": "בעל התניא בתורה אור מבאר את עליית בירורי ששת ימי המעשה לקדושת השבת על פי משל הלכתי מדיני קניין כסף: ירידת הכוחות לברר ניצוצות בחול היא נתינת הדמים שעל ידה נשלם הקניין בשבת.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-shemos-5684-01-s02-torah-or-terumah-80a-s",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
-      },
-      "guiding_question_he": "כיצד משמש משל קניין הכסף בתורה אור לביאור היחס בין עבודת הבירורים בימי המעשה לבין עליית השבת?",
-      "one_line_note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
-      "blueprint_step_ids": [
-        "p2-m1"
-      ],
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Torah_Or",
-      "sugya_dossier_id": "dos-057a50dfcb"
-    },
-    {
       "parallel_id": "par-shemos-5684-01-03",
       "tier": "ayen_od",
       "seg_index": 2,
@@ -1080,7 +986,7 @@
       "blueprint_step_id": "p2-m1",
       "dibur_hamatchil_he": "וכאשר יענו אותו כן ירבה",
       "title_he": "החלשת כוחות החיצונים במחשבת הגוים וסיבת ששה בכרס אחד",
-      "synthesis_he": "משכיל לדוד, שמות א׳:י״ב:א׳: שים לב לראיית משכיל לדוד מפסוק פרו וישרצו כי כ״ף הדמיון משווה בין מחשבת העינוי למחשבת הריבוי · גבורות ה׳ למהר״ל, פרק ג׳: ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים. · פלא יועץ מ״ז:ז׳: פלא יועץ מחבר את הפסוק וכאשר יענו אותו כן ירבה עם דברי המקובלים על אשר שלט האדם באדם לרע לו, כרמז לבירור ניצוצי הקדושה מתוך הקליפות. · גור אריה על שמות א׳:י״ב:א׳: עיין בגור אריה בהסבר מדוע נכתב יענו וירבה בלשון עתיד כנגד נתינת לב המצריים ומאמר חז״ל אתם אומרים פן ירבה",
+      "synthesis_he": "משכיל לדוד, שמות א׳:י״ב:א׳: שים לב לראיית משכיל לדוד מפסוק פרו וישרצו כי כ״ף הדמיון משווה בין מחשבת העינוי למחשבת הריבוי · פלא יועץ מ״ז:ז׳: פלא יועץ מחבר את הפסוק וכאשר יענו אותו כן ירבה עם דברי המקובלים על אשר שלט האדם באדם לרע לו, כרמז לבירור ניצוצי הקדושה מתוך הקליפות. · גור אריה על שמות א׳:י״ב:א׳: עיין בגור אריה בהסבר מדוע נכתב יענו וירבה בלשון עתיד כנגד נתינת לב המצריים ומאמר חז״ל אתם אומרים פן ירבה",
       "steps": [
         {
           "stratum": "rishonim_supercommentaries",
@@ -1090,15 +996,6 @@
           "source_url": "https://www.sefaria.org/Maskil_LeDavid%2C_Exodus_1.12.1",
           "excerpt_he": "וכאשר וכולי בכל מה וכו׳ פי׳ דק״ל לרש״י דמל׳ כאשר משמע דר״ל דכיון שעשו זה לענותם אזי הקב״ה עשה זה להפרותם שכך מתפרשת מלת כאש׳ כמו ויהי כאשר ראה יעקב את רחל",
           "note_he": "שים לב לראיית משכיל לדוד מפסוק פרו וישרצו כי כ״ף הדמיון משווה בין מחשבת העינוי למחשבת הריבוי"
-        },
-        {
-          "stratum": "maharal_shelah_ramchal",
-          "rhetorical_stance": "mashal_isomorphism",
-          "display_ref_he": "גבורות ה׳ למהר״ל, פרק ג׳",
-          "sefaria_ref": "Gevurot Hashem 3:2",
-          "source_url": "https://www.sefaria.org/Gevurot_Hashem.3.2",
-          "excerpt_he": "שהיו ישראל במצרים כמו שנבלע העובר בבטן אמו, כי כן היו ישראל במצרים כמו העובר שמתהוה בבטן אמו ולבסוף יוצא כאשר נשלם הוייתו, וכור הברזל מברר את הכסף מן",
-          "note_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים."
         },
         {
           "stratum": "maharal_shelah_ramchal",
@@ -1117,18 +1014,10 @@
           "source_url": "https://www.sefaria.org/Gur_Aryeh_on_Shemot_1.12.1",
           "excerpt_he": "בכל מה שהם נותנים לב לענות וכו'. פירוש הא דכתיב \"יענו\" דמשמע לשון עתיד, והוי למכתב 'וכאשר ענו אותם' לא לשון עתיד, אלא 'כל מה שנותנים לב לענות' דהיינו לעתיד",
           "note_he": "עיין בגור אריה בהסבר מדוע נכתב יענו וירבה בלשון עתיד כנגד נתינת לב המצריים ומאמר חז״ל אתם אומרים פן ירבה"
-        },
-        {
-          "stratum": "beshtian_chabad_general",
-          "rhetorical_stance": "halachic_aggadic_bridge",
-          "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
-          "sefaria_ref": "Torah Or, Terumah 80a",
-          "source_url": "https://www.sefaria.org/Torah_Or",
-          "excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל",
-          "note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
         }
       ],
-      "sugya_dossier_id": "dos-057a50dfcb"
+      "sugya_dossier_id": "dos-057a50dfcb",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת שמות תרע\"ב אות א׳"
     }
   ]
 }

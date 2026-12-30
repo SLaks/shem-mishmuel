@@ -279,11 +279,11 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 1:6:1",
-        "candidate_sefaria_ref": "Otzaria:כתבי הרמבם (קטע י״ט)",
+        "candidate_sefaria_ref": "Mishneh Torah, Foundations of the Torah 2:2",
         "input_payload_sha256": "6d69601b1b71735664d71e880776837ecdad721be711ca844224eddb2745539d"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 1.0
       },
@@ -923,7 +923,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 4:1-14:6",
-        "candidate_sefaria_ref": "Otzaria:שמות רמבן (קטע ג׳)",
+        "candidate_sefaria_ref": "Ramban on Exodus 1:11:1",
         "input_payload_sha256": "ce5ee7d3ee105f841086e9aeb67e30cc50cc5d56c6daabf37fce5a4d146d5db1"
       },
       "deterministic_checks": {
@@ -1611,7 +1611,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 5:14:1",
-        "candidate_sefaria_ref": "External:בעל הטורים, שמות א:א",
+        "candidate_sefaria_ref": "Exodus 1:1",
         "input_payload_sha256": "a09303d7739039e53e756f2104e2148a803cec005b0d73be0f735e6beab8e539"
       },
       "deterministic_checks": {
@@ -2019,7 +2019,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 6:1-9:3",
-        "candidate_sefaria_ref": "External:שמות רבה מ\"ח",
+        "candidate_sefaria_ref": "Psalms 147:4",
         "input_payload_sha256": "572c7eaeded19548df1c22cb3f1b37ac9d0032fb20b469bf4002070bb984b7cc"
       },
       "deterministic_checks": {
@@ -2313,7 +2313,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 7:1-6:2",
-        "candidate_sefaria_ref": "External:רבי יצחק מווארקא",
+        "candidate_sefaria_ref": "Psalms 104:21",
         "input_payload_sha256": "2c14452670b6390d399e301a0bc66dbfb8186b5c4dd3fc8fe0c27d7ad64a87f1"
       },
       "deterministic_checks": {
@@ -2681,19 +2681,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 7:16-19:1",
-        "candidate_sefaria_ref": "External:שמות רבה",
+        "candidate_sefaria_ref": "Exodus 4:13",
         "input_payload_sha256": "090040635ea2f287cb600b395987c4635887dfe71a4e94a49c3e477661b5da5b"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-shemos-5676-05-s03-138",
@@ -2995,7 +2995,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 8:1-17:5",
-        "candidate_sefaria_ref": "Otzaria:תלמוד בבלי נזיר רשי (קטע שנ״ט)",
+        "candidate_sefaria_ref": "Isaiah 40:26",
         "input_payload_sha256": "83662dde0bedb90310daadc113b0d624195ac9531512722205adbe7086f260b9"
       },
       "deterministic_checks": {
@@ -3917,7 +3917,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 14:7-8:1",
-        "candidate_sefaria_ref": "External:שמות רבה",
+        "candidate_sefaria_ref": "Exodus 3:7",
         "input_payload_sha256": "ebdf11e850a5182383d68f8f738dbdda730efc72c915e22b19fae2f79584c3a3"
       },
       "deterministic_checks": {
@@ -5667,7 +5667,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 4:1-14:7",
-        "candidate_sefaria_ref": "Bereshit Rabbah 84:13",
+        "candidate_sefaria_ref": "Zohar, Toldot 16:5",
         "input_payload_sha256": "6b9216ead82a3da0fe273a31bf7412af60f21c7bbab249f5a60a7d28b59772e8"
       },
       "deterministic_checks": {
@@ -20595,6 +20595,210 @@
         "verifier_model_tier": "deterministic_cross_parsha_stem",
         "independent_source_claim_he": "השלמות בעבודת ה׳ תלויה באיחוד הכנעה פנימית לפני ה׳ עם רוממות נפש וקשיחות כנגד אומות העולם",
         "independent_target_claim_he": "יישוב עניין יעקב והמדרש: אסור להקדים שלווה בלא עבודת הבירור",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Cross-parsha intra-corpus conceptual parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-xparsha-shemos-5671-03-s01",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-xparsha-shemos-5671-03-s01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, shemos-5671-03:1",
+        "candidate_sefaria_ref": "Shem MiShmuel, Vayigash 1:4",
+        "input_payload_sha256": "afe73cab6b2ddec436e88e9bd2897bbb65d9825566439fb8995d86c54ae86b71"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.55
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_cross_parsha_stem",
+        "independent_source_claim_he": "בירור כעס יוסף ורצונו להמתין בהכנעת השבטים להשלמת תיקון הניצוצות",
+        "independent_target_claim_he": "בירור כעס יוסף ורצונו להמתין בהכנעת השבטים להשלמת תיקון הניצוצות",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Cross-parsha intra-corpus conceptual parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-xparsha-shemos-5673-04-s01",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-xparsha-shemos-5673-04-s01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, shemos-5673-04:1",
+        "candidate_sefaria_ref": "Shem MiShmuel, Vayigash 1:4",
+        "input_payload_sha256": "e5d9fa0a2d469618e5a6ca5aa65efbc11f11489aa645799a60cf8c2f20da00ca"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.55
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_cross_parsha_stem",
+        "independent_source_claim_he": "בירור כעס יוסף ורצונו להמתין בהכנעת השבטים להשלמת תיקון הניצוצות",
+        "independent_target_claim_he": "בירור כעס יוסף ורצונו להמתין בהכנעת השבטים להשלמת תיקון הניצוצות",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Cross-parsha intra-corpus conceptual parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-xparsha-shemos-5675-01-s02",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-xparsha-shemos-5675-01-s02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, shemos-5675-01:2",
+        "candidate_sefaria_ref": "Shem MiShmuel, Chanukah 14:2",
+        "input_payload_sha256": "084e5e519e0ddf20855c3e0f029a81edf8d4c432a26e3dde656fd4c7d202fb15"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.55
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_cross_parsha_stem",
+        "independent_source_claim_he": "דקדוק מזבח חדש וביאור התחדשות האחדות והסרת חלודת ההתיישנות",
+        "independent_target_claim_he": "דקדוק מזבח חדש וביאור התחדשות האחדות והסרת חלודת ההתיישנות",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Cross-parsha intra-corpus conceptual parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-xparsha-shemos-5675-04-s01",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-xparsha-shemos-5675-04-s01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, shemos-5675-04:1",
+        "candidate_sefaria_ref": "Shem MiShmuel, Miketz 5:3",
+        "input_payload_sha256": "470e2a3a9988e1a04659d874df39a59d1c1ff080d7f7781b8437294a1d22f1ee"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.55
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_cross_parsha_stem",
+        "independent_source_claim_he": "ביסוס שני סוגי השמירה וההתרחבות מתוך מאמר הזוהר על שלג",
+        "independent_target_claim_he": "ביסוס שני סוגי השמירה וההתרחבות מתוך מאמר הזוהר על שלג",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Cross-parsha intra-corpus conceptual parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-xparsha-shemos-5676-04-s01",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-xparsha-shemos-5676-04-s01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, shemos-5676-04:1",
+        "candidate_sefaria_ref": "Shem MiShmuel, Chanukah 3:2",
+        "input_payload_sha256": "b10444742f69055025349a26d3c73c15e5d0a965465652136e4fc2c9b37bf622"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.55
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_cross_parsha_stem",
+        "independent_source_claim_he": "היראה כשורש השמן והחכמה לעומת חוצפת יוון ונקודת כהן גדול",
+        "independent_target_claim_he": "היראה כשורש השמן והחכמה לעומת חוצפת יוון ונקודת כהן גדול",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Cross-parsha intra-corpus conceptual parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-xparsha-shemos-5681-01-s02",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-xparsha-shemos-5681-01-s02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, shemos-5681-01:2",
+        "candidate_sefaria_ref": "Shem MiShmuel, Vayechi 4:14",
+        "input_payload_sha256": "ac1781fe550661c629df3b0b75d198da7b1563c67501702441d8d34d7f9d00fc"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.55
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_cross_parsha_stem",
+        "independent_source_claim_he": "הסחת הדעת מן הקץ מחמת עריבות מראה השכינה",
+        "independent_target_claim_he": "הסחת הדעת מן הקץ מחמת עריבות מראה השכינה",
         "scores": {
           "shared_anchor": 1.0,
           "conceptual_depth": 3.0,

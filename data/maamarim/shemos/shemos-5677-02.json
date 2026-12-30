@@ -479,9 +479,6 @@
             "tirutz": 0.0987,
             "avodah": 0.008
           },
-          "linked_parallel_ids": [
-            "par-pp-shemos-5677-02-s02-torah-or-terumah-80a-s"
-          ],
           "linked_citation_ids": [
             "cit-shemos-5677-02-04"
           ]
@@ -902,14 +899,14 @@
             "avodah": 0.3549
           },
           "resolves_step_id": "p1-m2",
-          "linked_parallel_ids": [
-            "par-pp-shemos-5677-02-s05-besht-ur-source-karvah"
-          ],
           "linked_citation_ids": [
             "cit-mem-shemos-5677-02-s05-01",
             "cit-mem-shemos-5677-02-s05-02",
             "cit-cue-shemos-5677-02-s05-174",
             "cit-shemos-5677-02-05"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-shemos-5677-02-s05-758"
           ]
         }
       ],
@@ -919,6 +916,13 @@
           "kind": "enumerated_referent",
           "anchor_he": "שלשה ענינים",
           "explanation_he": "סימון המבנה בקטע זה: חיזוק ישראל בגלות מצרים ולימוד לדורנו בסבל הגלות."
+        },
+        {
+          "note_id": "bn-shemos-5677-02-s05-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: קושית הזוהר בשני השמות וביאור שררה ויושר בשם ישראל",
+          "target_seg_index": 1
         }
       ],
       "typos": [
@@ -1604,98 +1608,6 @@
   ],
   "parallels": [
     {
-      "parallel_id": "par-pp-shemos-5677-02-s02-torah-or-terumah-80a-s",
-      "tier": "iyun",
-      "seg_index": 2,
-      "dibur_hamatchil_he": "ענין השלישי שמורה עליו שם",
-      "target_work": {
-        "sefer_he": "תורה אור",
-        "author_he": "רבי שניאור זלמן מלאדי (בעל התניא)",
-        "intellectual_stream": "classic_chassidus",
-        "stream_label_he": "חסידות קלאסית",
-        "reliability": "primary",
-        "court_id": "chabad"
-      },
-      "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
-      "sefaria_ref": "Torah Or, Terumah 80a",
-      "sefaria_url": "https://www.sefaria.org/Torah_Or",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Torah_Or",
-      "target_excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל אחר כך החפץ לרשותו.",
-      "relationship_type": "halachic_bridge",
-      "rhetorical_stance": "halachic_aggadic_bridge",
-      "stratum": "beshtian_chabad_general",
-      "scope": "segment",
-      "footnote_he": "בעל התניא בתורה אור מבאר את עליית בירורי ששת ימי המעשה לקדושת השבת על פי משל הלכתי מדיני קניין כסף: ירידת הכוחות לברר ניצוצות בחול היא נתינת הדמים שעל ידה נשלם הקניין בשבת.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-shemos-5677-02-s02-torah-or-terumah-80a-s",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
-      },
-      "guiding_question_he": "כיצד משמש משל קניין הכסף בתורה אור לביאור היחס בין עבודת הבירורים בימי המעשה לבין עליית השבת?",
-      "one_line_note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
-      "blueprint_step_ids": [
-        "p2-m1"
-      ],
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Torah_Or"
-    },
-    {
-      "parallel_id": "par-pp-shemos-5677-02-s05-besht-ur-source-karvah",
-      "tier": "iyun",
-      "seg_index": 5,
-      "dibur_hamatchil_he": "והנה ישראל שירדו לגלות הוצרכו",
-      "target_work": {
-        "sefer_he": "תולדות יעקב יוסף",
-        "author_he": "רבי יעקב יוסף מפולנאה (בשם הבעש״ט)",
-        "intellectual_stream": "classic_chassidus",
-        "stream_label_he": "חסידות קלאסית",
-        "reliability": "primary",
-        "court_id": "besht_maggid"
-      },
-      "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
-      "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
-      "sefaria_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
-      "target_excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית צריך לגאול את נפשו בפרטות.",
-      "relationship_type": "lineage_root",
-      "rhetorical_stance": "oral_ur_source",
-      "stratum": "beshtian_chabad_general",
-      "scope": "segment",
-      "footnote_he": "שורש תורת הבעש״ט המצוטט במקביל בתולדות יעקב יוסף ('כמו ששמעתי') ובדגל מחנה אפרים ('מקובל מאדוני אבי זקני'): הגאולה הפרטית של הנפש משעבוד היצר קודמת ומכינה את הגאולה הכללית.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-shemos-5677-02-s05-besht-ur-source-karvah",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
-      },
-      "guiding_question_he": "כיצד מתלכדים התולדות יעקב יוסף ודגל מחנה אפרים בשחזור תורת הבעש״ט על גאולת הנפש הפרטית?",
-      "one_line_note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
-      "also_in_anthology": [
-        "דגל מחנה אפרים פרשת ויחי",
-        "בעל שם טוב על התורה ויחי"
-      ],
-      "blueprint_step_ids": [
-        "p5-m1"
-      ],
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4"
-    },
-    {
       "parallel_id": "par-shemos-5677-02-03",
       "tier": "iyun",
       "seg_index": 1,
@@ -1788,5 +1700,28 @@
       ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-shemos-5677-02-s05-758",
+      "seg_index": 5,
+      "source_anchor": {
+        "char_start": 758,
+        "char_end": 762,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Shemot 8:18",
+      "target_maamar_id": "shemos-5677-02",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot.8.18-22",
+      "target_excerpt_he": "ואלה שמות בנ\"י הבאים מצרימה וגו'. ובזוה\"ק מקשה את יעקב אתו מבעי לי', ותירץ עדה\"א, ויש לומר נמי ע\"ד אגדה, דהנה יש לדקדק לכתב או אידי ואידי יעקב או אידי ואידי ישראל, אך נראה עפי\"מ שהגדנו",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.96,
+      "target_step_he": "קושית הזוהר בשני השמות וביאור שררה ויושר בשם ישראל",
+      "target_summary_he": "קושית הזוהר בשני השמות וביאור שררה ויושר בשם ישראל"
+    }
+  ]
 }

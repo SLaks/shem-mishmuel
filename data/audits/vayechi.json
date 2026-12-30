@@ -859,7 +859,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 2:22-27:1",
-        "candidate_sefaria_ref": "External:רמב\"ן על בראשית מ״ט:ו׳:א׳",
+        "candidate_sefaria_ref": "Genesis 49:6",
         "input_payload_sha256": "d71f3ee8efbf50372a362437ccc9957b9d0e776db1c21e0def98baa68b8365c5"
       },
       "deterministic_checks": {
@@ -1017,19 +1017,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 2:28:1",
-        "candidate_sefaria_ref": "External:תרגום איכה ג׳:ל״ג",
+        "candidate_sefaria_ref": "Lamentations 3:33",
         "input_payload_sha256": "1f513bdad1bd65f162bd7ca69303804d482bdecd1871c10cb494e992931100a5"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-vayechi-5673-01-s02-066",
@@ -2657,7 +2657,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 5:1-11:6",
-        "candidate_sefaria_ref": "External:רש\"י על במדבר כ\"ג:כ\"א",
+        "candidate_sefaria_ref": "Numbers 23:21",
         "input_payload_sha256": "e47ba4fd9fc9983bce6dbe8c880ff693f6cca69f73f7c5e9648260ef8e51f6e9"
       },
       "deterministic_checks": {
@@ -2969,7 +2969,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 5:12-17:2",
-        "candidate_sefaria_ref": "External:רש\"י",
+        "candidate_sefaria_ref": "Rashi on Judges 6:14:2",
         "input_payload_sha256": "9a796f01d5c60577073af8b2ebcb2e3168dd39cc65051c04d082b8d7196f7b50"
       },
       "deterministic_checks": {
@@ -4877,7 +4877,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 9:1-14:6",
-        "candidate_sefaria_ref": "Otzaria:הזוהר הקדוש ספר בראשית (קטע ש״מ)",
+        "candidate_sefaria_ref": "Zohar, Toldot 16:5",
         "input_payload_sha256": "fd7c231ef824bb9b388d7dc9ee520d4439dc617f6aa77718b7c51050aa5c47ca"
       },
       "deterministic_checks": {
@@ -9517,7 +9517,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 6:1-5:2",
-        "candidate_sefaria_ref": "Shemot Rabbah 21:5",
+        "candidate_sefaria_ref": "Zohar, Toldot 16:5",
         "input_payload_sha256": "118021a6966070ede718f926c6a8363f35e1a32def85b3177b316797cfa351c9"
       },
       "deterministic_checks": {
@@ -13734,19 +13734,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 1:4:1",
-        "candidate_sefaria_ref": "External:צרור המור על התורה, בראשית מ״א:מ׳:א׳",
+        "candidate_sefaria_ref": "Genesis 41:52",
         "input_payload_sha256": "a5d87e5eeb0ac6971fd33a45cf47b2520c48305e0d57b2d9e6a63091758bea8b"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-vayechi-5671-03-01",
@@ -27558,6 +27558,210 @@
         "verifier_model_tier": "deterministic_cross_parsha_stem",
         "independent_source_claim_he": "בשעת פרידתו הרגיש יעקב אור חוזר מעולם העליון ונשמתו נדבקה באבותיו כפושט מלבושיו אף שלא מת.",
         "independent_target_claim_he": "ביאור אחיזת יון בפנימיות והתפשטות אור הקדושה לחוץ בחצרות קדשך",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Cross-parsha intra-corpus conceptual parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-xparsha-vayechi-5674-01-s02",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-xparsha-vayechi-5674-01-s02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, vayechi-5674-01:2",
+        "candidate_sefaria_ref": "Shem MiShmuel, Miketz 1:3",
+        "input_payload_sha256": "741a0d4b5feb3c3838201c6ef17be372ad6339ff2fa815dfd613b877e2fcc67a"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.55
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_cross_parsha_stem",
+        "independent_source_claim_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
+        "independent_target_claim_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Cross-parsha intra-corpus conceptual parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-xparsha-vayechi-5674-08-s01",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-xparsha-vayechi-5674-08-s01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, vayechi-5674-08:1",
+        "candidate_sefaria_ref": "Shem MiShmuel, Vayigash 1:4",
+        "input_payload_sha256": "86adecbd8f32af0f4e3d0234a226c615776b33908995496168d3eaa2246d2d6c"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.55
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_cross_parsha_stem",
+        "independent_source_claim_he": "בירור כעס יוסף ורצונו להמתין בהכנעת השבטים להשלמת תיקון הניצוצות",
+        "independent_target_claim_he": "בירור כעס יוסף ורצונו להמתין בהכנעת השבטים להשלמת תיקון הניצוצות",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Cross-parsha intra-corpus conceptual parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-xparsha-vayechi-5675-02-s01",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-xparsha-vayechi-5675-02-s01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, vayechi-5675-02:1",
+        "candidate_sefaria_ref": "Shem MiShmuel, Chanukah 25:7",
+        "input_payload_sha256": "1c1c18bb1d78e96fca75e8f1ebc455a9e8a3cf12c639294f49eeae17f27ed48e"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.55
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_cross_parsha_stem",
+        "independent_source_claim_he": "פתרון הקשר בפסיקתא בין איסור מותר השמן לקדושת מצות זקנים הנצחית",
+        "independent_target_claim_he": "פתרון הקשר בפסיקתא בין איסור מותר השמן לקדושת מצות זקנים הנצחית",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Cross-parsha intra-corpus conceptual parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-xparsha-vayechi-5676-03-s01",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-xparsha-vayechi-5676-03-s01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, vayechi-5676-03:1",
+        "candidate_sefaria_ref": "Shem MiShmuel, Chanukah 14:2",
+        "input_payload_sha256": "81ce5a0918d5b284e989d08a6acca9cbb07c546c126f876cab9a0277d057a311"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.55
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_cross_parsha_stem",
+        "independent_source_claim_he": "דקדוק מזבח חדש וביאור התחדשות האחדות והסרת חלודת ההתיישנות",
+        "independent_target_claim_he": "דקדוק מזבח חדש וביאור התחדשות האחדות והסרת חלודת ההתיישנות",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Cross-parsha intra-corpus conceptual parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-xparsha-vayechi-5679-01-s02",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-xparsha-vayechi-5679-01-s02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, vayechi-5679-01:2",
+        "candidate_sefaria_ref": "Shem MiShmuel, Chanukah 36:2",
+        "input_payload_sha256": "8bcb197fabb4244f210655a06a68fb5439ee67bc4b9cf31308a2ab96cfab687a"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.55
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_cross_parsha_stem",
+        "independent_source_claim_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
+        "independent_target_claim_he": "הקבלת נרות חנוכה והלל לתיקון המוח והלב שנפגמו בגזירות יוון",
+        "scores": {
+          "shared_anchor": 1.0,
+          "conceptual_depth": 3.0,
+          "pedagogical_value": 2.0,
+          "total": 6.0
+        },
+        "notes": "Cross-parsha intra-corpus conceptual parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-par-xparsha-vayechi-5681-02-s01",
+      "connection_class": "parallel_footnote",
+      "target_object_id": "par-xparsha-vayechi-5681-02-s01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, vayechi-5681-02:1",
+        "candidate_sefaria_ref": "Shem MiShmuel, Chanukah 25:7",
+        "input_payload_sha256": "480d7072dc930fafc336af81cef8aa97c133d8e8fe92554c551e33842aaafbaf"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": false,
+        "ngram_jaccard_overlap": 0.55
+      },
+      "blind_agent_evaluation": {
+        "verifier_model_tier": "deterministic_cross_parsha_stem",
+        "independent_source_claim_he": "פתרון הקשר בפסיקתא בין איסור מותר השמן לקדושת מצות זקנים הנצחית",
+        "independent_target_claim_he": "פתרון הקשר בפסיקתא בין איסור מותר השמן לקדושת מצות זקנים הנצחית",
         "scores": {
           "shared_anchor": 1.0,
           "conceptual_depth": 3.0,

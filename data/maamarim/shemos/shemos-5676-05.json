@@ -164,16 +164,6 @@
             "raw_pos": 334,
             "replace_len": 0,
             "text": "“"
-          },
-          {
-            "raw_pos": 368,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 383,
-            "replace_len": 0,
-            "text": "“"
           }
         ]
       },
@@ -256,7 +246,6 @@
             "checksum_3cons": "ויש"
           },
           "linked_citation_ids": [
-            "cit-vc-shemos-5676-05-s01-01",
             "cit-cue-shemos-5676-05-s01-048"
           ]
         }
@@ -699,7 +688,19 @@
           ],
           "linked_parallel_ids": [
             "par-shemos-5676-05-02"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-shemos-5676-05-s04-823"
           ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-shemos-5676-05-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: הצגת דברי המדרש ותמיהת משה על הבטחת אנכי ויישובה הפשוט",
+          "target_seg_index": 1
         }
       ]
     }
@@ -734,8 +735,8 @@
         "audit_id": "aud-cit-shemos-5676-05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.938,
-          "weakest_dimension": "span_boundary_integrity",
+          "composite_score": 0.9543,
+          "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
@@ -743,7 +744,7 @@
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -755,7 +756,13 @@
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Exodus_3.11-12",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Exodus_3.11-12"
+      "source_version_url": "https://www.sefaria.org/Exodus_3.11-12",
+      "quote_spans": [
+        [
+          36,
+          312
+        ]
+      ]
     },
     {
       "citation_id": "cit-ob-shemos-5676-05-s01-01",
@@ -887,7 +894,7 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-vc-shemos-5676-05-s01-01",
+      "citation_id": "cit-cue-shemos-5676-05-s01-048",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 368,
@@ -895,26 +902,23 @@
         "exact_text": "שלח נא ביד תשלח"
       },
       "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "citation_mode": "paraphrase",
+      "usage_role": "kushya_target",
       "display_ref_he": "שמות ד׳:י״ג",
       "sefaria_ref": "Exodus 4:13",
+      "sefaria_url": "https://www.sefaria.org/Exodus_4.13",
       "canonical_excerpt_he": "וַיֹּ֖אמֶר בִּ֣י אֲדֹנָ֑י שְֽׁלַֽח־נָ֖א בְּיַד־תִּשְׁלָֽח׃",
       "source_text_available": true,
       "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
       "verification": {
         "status": "verified_exact",
         "method": "deterministic_ngram",
-        "confidence": 0.98,
-        "audit_id": "aud-cit-vc-shemos-5676-05-s01-01",
+        "confidence": 0.5,
+        "audit_id": "aud-cit-cue-shemos-5676-05-s01-048",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9304,
-          "weakest_dimension": "span_boundary_integrity",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
@@ -922,7 +926,7 @@
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -930,77 +934,15 @@
           "recommended_action": "none"
         }
       },
-      "sefaria_url": "https://www.sefaria.org/Exodus_4.13",
+      "apparatus_tier": "makor",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Exodus_4.13",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Exodus_4.13",
-      "apparatus_tier": "makor",
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-shemos-5676-05-s01-048",
-          "sefaria_ref": "External:שמות רבה",
-          "display_he": "שמות רבה",
-          "source_text_available": false,
-          "source_provider": "unavailable",
-          "unresolved_source_id": "unres-cit-cue-shemos-5676-05-s01-048"
-        }
-      ]
-    },
-    {
-      "citation_id": "cit-cue-shemos-5676-05-s01-048",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 356,
-        "char_end": 424,
-        "exact_text": "במדרש בפסוק שלח נא ביד תשלח משמע דאם הי' שולח מלאך להוציאם הי' מרוצה"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "paraphrase",
-      "usage_role": "kushya_target",
-      "display_ref_he": "שמות רבה",
-      "sefaria_ref": "External:שמות רבה",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-shemos-5676-05-s01-048",
-      "verification": {
-        "status": "unconfirmed_marked_circle",
-        "method": "deterministic_ngram",
-        "confidence": 0.5,
-        "audit_id": "aud-cit-cue-shemos-5676-05-s01-048",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.45,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.45,
-            "relevance": 0.45,
-            "topic_alignment": 0.74,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
-          },
-          "action_flags": [
-            "UNVERIFIED_EXTERNAL_TEXT"
-          ],
-          "recommended_action": "resolve_external_source_text"
-        }
-      },
-      "chain_children": [
-        {
-          "citation_id": "cit-vc-shemos-5676-05-s01-01",
-          "sefaria_ref": "Exodus 4:13",
-          "display_he": "שמות ד׳:י״ג",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "apparatus_tier": "makor"
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true
+      }
     },
     {
       "citation_id": "cit-shemos-5676-05-03",
@@ -1701,6 +1643,29 @@
           "note_he": "פיתוח מקביל של היסוד בפרשת ויחי תרע\"ד: אחיזת יפת בחיצוניות מפלת גוג ומדרגת הפנימיות של שבת"
         }
       ]
+    }
+  ],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-shemos-5676-05-s04-823",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 823,
+        "char_end": 827,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Shemot 7:16",
+      "target_maamar_id": "shemos-5676-05",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot.7.16-19",
+      "target_excerpt_he": "מי אנכי כי אלך אל פרעה וכי אוציא את בנ\"י ממצרים ויאמר כי אהי' עמך וזה לך האות כי אנכי שלחתיך בהוציאך את העם ממצרים תעבדון את האלקים על ההר הזה, נראה לפרש דהנה במדרש שאמר משה רבון",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.96,
+      "target_step_he": "הצגת דברי המדרש ותמיהת משה על הבטחת אנכי ויישובה הפשוט",
+      "target_summary_he": "הצגת דברי המדרש ותמיהת משה על הבטחת אנכי ויישובה הפשוט"
     }
   ]
 }

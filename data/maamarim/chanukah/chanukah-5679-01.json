@@ -824,7 +824,19 @@
           "resolves_step_id": "p2-m3",
           "linked_citation_ids": [
             "cit-chanukah-5679-01-s04-03"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5679-01-s04-916"
           ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5679-01-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון",
+          "target_seg_index": 2
         }
       ]
     },
@@ -2247,6 +2259,29 @@
         }
       ],
       "sugya_dossier_id": "dos-b75d728c28"
+    }
+  ],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-chanukah-5679-01-s04-916",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 916,
+        "char_end": 920,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 48:2",
+      "target_maamar_id": "chanukah-5679-01",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.48",
+      "target_excerpt_he": "ע\"ד הקושיא בנס חנוכה למה הי' צורך הנס כל עיקר, הלא טומאה דחוי' בציבור, נראה ליישב, דהנה במד\"ר והארץ היתה תהו ובוהו וחושך ע\"פ תהום, תוהו זו מלכות בבל, ובוהו זו מלכות מדי, וחושך זו יון, ע",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.497,
+      "target_step_he": "שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון",
+      "target_summary_he": "שני סוגי חושך וייחוד אור יום ראשון לדחות חושך יון"
     }
   ]
 }

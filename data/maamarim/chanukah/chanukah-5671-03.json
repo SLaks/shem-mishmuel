@@ -381,48 +381,45 @@
   ],
   "parallels": [
     {
-      "parallel_id": "par-pp-chanukah-5671-03-s01-avnei-nezer-yd-talmud",
-      "tier": "iyun",
+      "parallel_id": "par-xparsha-chanukah-5671-03-s01",
+      "tier": "ayen_od",
       "seg_index": 1,
       "dibur_hamatchil_he": "יש לומר הטעם דסעודת חנוכה",
       "target_work": {
-        "sefer_he": "אגלי טל",
-        "author_he": "רבי אברהם בורנשטיין מסוכטשוב (בעל האבני נזר)",
-        "intellectual_stream": "sochatchov_avnei_nezer",
-        "stream_label_he": "בית סוכטשוב – אבני נזר",
-        "reliability": "primary",
-        "court_id": "sochatchov"
+        "sefer_he": "שם משמואל",
+        "author_he": "רבי שמואל בורנשטיין מסוכטשוב",
+        "intellectual_stream": "intra_shem_mishmuel",
+        "stream_label_he": "בתוך שם משמואל",
+        "court_id": "sochatchov",
+        "reliability": "primary"
       },
-      "display_ref_he": "אגלי טל, הקדמה (גדרי לימוד תורה לשמה)",
-      "sefaria_ref": "Otzaria:אגלי טל#1",
-      "sefaria_url": "",
-      "source_provider": "otzaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "target_excerpt_he": "עיקר מצות תלמוד תורה לשמה הוא שישמח ויתענג בלימודו, ואז דברי התורה נבלעים בדמו ונעשה האדם עצמו מאוחד עם התורה מן הכח אל הפועל.",
-      "relationship_type": "lineage_root",
-      "rhetorical_stance": "yesod_lineage",
-      "stratum": "polish_pshischa_kotzk_sochatchov",
-      "scope": "segment",
-      "footnote_he": "הקדמת האגלי טל המפורסמת של אביו היא אבן הפינה בשיטת סוכטשוב: השמחה והתענוג בלימוד התורה ובמצוות אינם תוספת חיצונית אלא הכלי המוציא את האדם מן הכח אל הפועל ומדביק את פנימיותו בקדושה.",
+      "display_ref_he": "שם משמואל, פרשת מקץ תרע\"א אות א׳",
+      "sefaria_ref": "Shem MiShmuel, Miketz 1:7",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.1.7",
+      "target_maamar_id": "miketz-5671-04",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.1.7",
+      "target_excerpt_he": "טמאו כל השמנים שבהיכל, נראה שהיוונים הרשעים בכוונה טמאו, דאל\"ה הול\"ל נטמאו, ואף שבודאי ודעו דטומאה דחוי' בציבור, והטעם בזה י\"ל עפ\"י דברי הש\"ס סוטה (מ\"ט.) רשב\"א אומר טהרה בטלה טעם וריח, ובודאי אם כן הוא בגשמיות",
+      "relationship_type": "self_cross_reference",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "scope": "maamar",
+      "one_line_note_he": "פיתוח מקביל של היסוד בפרשת מקץ תרע\"א: טעם טימוי השמנים ביוון ותיקונו על ידי התלהבות חנוכה",
+      "footnote_he": "השווה לדברי רבינו בפרשת מקץ תרע\"א, שם מתבאר יסוד מקביל המרחיב את מהלך המאמר כאן.",
       "verification": {
         "status": "verified",
-        "audit_id": "aud-par-pp-chanukah-5671-03-s01-avnei-nezer-yd-talmud",
+        "audit_id": "aud-par-xparsha-chanukah-5671-03-s01",
         "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
+          "shared_anchor": 1,
+          "conceptual_depth": 3,
           "pedagogical_value": 2,
-          "total": 8
+          "total": 6
         },
-        "blind_target_thesis_he": "יסוד הקדמת האגלי טל בעניין השמחה והתענוג בתורה כהוצאה מן הכח אל הפועל."
+        "blind_target_thesis_he": "טעם טימוי השמנים ביוון ותיקונו על ידי התלהבות חנוכה"
       },
-      "source_url": "https://github.com/Sivan22/otzaria-library",
-      "guiding_question_he": "כיצד משמש יסוד השמחה בלימוד התורה בהקדמת האגלי טל כמפתח להוצאת כוחות הנפש מן הכח אל הפועל?",
-      "one_line_note_he": "יסוד הקדמת האגלי טל בעניין השמחה והתענוג בתורה כהוצאה מן הכח אל הפועל.",
-      "blueprint_step_ids": [
-        "p1-m1"
-      ],
-      "source_version_url": "https://github.com/Sivan22/otzaria-library"
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.1.7"
     }
   ],
   "theme_memberships": []

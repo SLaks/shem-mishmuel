@@ -196,6 +196,9 @@
             "cit-mem-shemos-5675-04-s01-01",
             "cit-vc-shemos-5675-04-s01-01",
             "cit-shemos-5675-04-06"
+          ],
+          "linked_parallel_ids": [
+            "par-xparsha-shemos-5675-04-s01"
           ]
         }
       ]
@@ -351,9 +354,6 @@
             "avodah": 0.0052
           },
           "resolves_step_id": "p1-m1",
-          "linked_parallel_ids": [
-            "par-pp-shemos-5675-04-s02-imrei-emet-tzafnat-pan"
-          ],
           "linked_citation_ids": [
             "cit-shemos-5675-04-07",
             "cit-iv-shemos-5675-04-s02-01"
@@ -522,11 +522,6 @@
             "avodah": 0.0141
           },
           "resolves_step_id": "p1-m1",
-          "linked_parallel_ids": [
-            "par-pp-shemos-5675-04-s03-sefat-emet-miketz-5632",
-            "par-pp-shemos-5675-04-s03-pri-tzaddik-vayigash-1",
-            "par-pp-shemos-5675-04-s03-mei-hashiloach-vayigas"
-          ],
           "linked_citation_ids": [
             "cit-shemos-5675-04-02",
             "cit-mem-shemos-5675-04-s03-01",
@@ -727,7 +722,19 @@
           "linked_citation_ids": [
             "cit-iv-shemos-5675-04-s04-01",
             "cit-cue-shemos-5675-04-s04-113"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-shemos-5675-04-s04-304"
           ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-shemos-5675-04-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: ביאור שיוסף מקיים את הקדושה והפרוץ גרם לכוח המצרים",
+          "target_seg_index": 3
         }
       ]
     }
@@ -787,11 +794,17 @@
           "source_provider": "sefaria"
         }
       ],
-      "apparatus_tier": "remez",
+      "apparatus_tier": "makor",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_1.8",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_1.8"
+      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_1.8",
+      "quote_spans": [
+        [
+          3,
+          405
+        ]
+      ]
     },
     {
       "citation_id": "cit-shemos-5675-04-03",
@@ -1751,182 +1764,48 @@
   ],
   "parallels": [
     {
-      "parallel_id": "par-pp-shemos-5675-04-s02-imrei-emet-tzafnat-pan",
+      "parallel_id": "par-xparsha-shemos-5675-04-s01",
       "tier": "ayen_od",
-      "seg_index": 2,
-      "dibur_hamatchil_he": "וע\"ז פתחי רבנן פיתחא להאי",
+      "seg_index": 1,
+      "dibur_hamatchil_he": "במדרש רבנן פתחין פתחא להאי",
       "target_work": {
-        "sefer_he": "אמרי אמת",
-        "author_he": "רבי אברהם מרדכי אלתר מגור",
-        "intellectual_stream": "kotzk_gur_peshischa",
-        "stream_label_he": "בית קוצק–גור–פשיסחא",
-        "reliability": "downstream_reception",
-        "court_id": "gur"
+        "sefer_he": "שם משמואל",
+        "author_he": "רבי שמואל בורנשטיין מסוכטשוב",
+        "intellectual_stream": "intra_shem_mishmuel",
+        "stream_label_he": "בתוך שם משמואל",
+        "court_id": "sochatchov",
+        "reliability": "primary"
       },
-      "display_ref_he": "אמרי אמת, פרשת מקץ–ויגש ד״ה צפנת פענח",
-      "sefaria_ref": "Otzaria:אמרי אמת#142",
-      "sefaria_url": "",
-      "source_provider": "otzaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "target_excerpt_he": "ויקרא פרעה שם יוסף צפנת פענח, דקדק האמרי אמת שלפי פירוש רש״י מפרש הצפונות היה צריך להיקרא פענח צפונות, אלא שמרמז על כחו של יוסף להסתיר את עצמו, וזהו צפנת פענח שהיה מצפין את הנגלה.",
-      "relationship_type": "complementary_angle",
-      "rhetorical_stance": "complementary_elaboration",
-      "stratum": "downstream_reception",
-      "scope": "segment",
-      "footnote_he": "בהמשך לשיטת פשיסחא וסוכטשוב בהסתר הצדיק, מדייק האמרי אמת מסדר התיבות 'צפנת פענח' (ולא 'פענח צפונות') שעיקר כחו של יוסף היה להצפין ולהסתיר גם את מה שגלוי.",
+      "display_ref_he": "שם משמואל, פרשת מקץ תרע\"ד אות ג׳",
+      "sefaria_ref": "Shem MiShmuel, Miketz 5:3",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.5.1-11",
+      "target_maamar_id": "miketz-5674-01",
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.5.1-11",
+      "target_excerpt_he": "ונראה דהנה בזוה\"ק ח\"א (רל\"ח:) בפסוק לא תירא לביתה משלג כי כל בותה לבש שנים, אל תקרי שָנים אלא שנַים, מילה ופריעה, ציצית ותפילין, מזוזה ונר חנוכה, היינו שמצילין מדינה של גיהנם שהוא תריסר ירחין פלגא מנייהו באשא",
+      "relationship_type": "self_cross_reference",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "scope": "maamar",
+      "one_line_note_he": "פיתוח מקביל של היסוד בפרשת מקץ תרע\"ד: ביסוס שני סוגי השמירה וההתרחבות מתוך מאמר הזוהר על שלג",
+      "footnote_he": "השווה לדברי רבינו בפרשת מקץ תרע\"ד, שם מתבאר יסוד מקביל המרחיב את מהלך המאמר כאן.",
       "verification": {
         "status": "verified",
-        "audit_id": "aud-par-pp-shemos-5675-04-s02-imrei-emet-tzafnat-pan",
+        "audit_id": "aud-par-xparsha-shemos-5675-04-s01",
         "blind_scores": {
           "shared_anchor": 1,
           "conceptual_depth": 3,
           "pedagogical_value": 2,
           "total": 6
         },
-        "blind_target_thesis_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה."
+        "blind_target_thesis_he": "ביסוס שני סוגי השמירה וההתרחבות מתוך מאמר הזוהר על שלג"
       },
-      "source_url": "https://github.com/Sivan22/otzaria-library",
-      "one_line_note_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה.",
       "blueprint_step_ids": [
-        "p2-m1"
-      ],
-      "source_version_url": "https://github.com/Sivan22/otzaria-library"
-    },
-    {
-      "parallel_id": "par-pp-shemos-5675-04-s03-sefat-emet-miketz-5632",
-      "tier": "iyun",
-      "seg_index": 3,
-      "dibur_hamatchil_he": "והנה במדרש וימת יוסף וגו'",
-      "target_work": {
-        "sefer_he": "שפת אמת",
-        "author_he": "רבי יהודה אריה ליב אלתר מגור",
-        "intellectual_stream": "kotzk_gur_peshischa",
-        "stream_label_he": "בית קוצק–גור–פשיסחא",
-        "reliability": "primary",
-        "court_id": "gur"
-      },
-      "display_ref_he": "שפת אמת, בראשית, מקץ תרל״ב ד״ה מה שלא הכירו",
-      "sefaria_ref": "Sefat Emet, Genesis, Miketz 2:4",
-      "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz.2.4",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz.2.4",
-      "target_excerpt_he": "מה שלא הכירו בו השבטים שהוא יוסף, כי זה כח יוסף הצדיק ויהי בבית אדוניו כו', שיכול להסתיר עצמו שלא יהיה ניכר על פניו את מהותו וקדושתו.",
-      "relationship_type": "lineage_root",
-      "rhetorical_stance": "yesod_lineage",
-      "stratum": "polish_pshischa_kotzk_sochatchov",
-      "scope": "segment",
-      "footnote_he": "השפת אמת מעמיד את אי-זיהויו של יוסף על ידי אחיו לא כחסרון בהבחנת השבטים אלא כמעלת הצדיק המסוגל להצניע את מהותו הפנימית בתוך תהלוכותיו החיצוניות.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-shemos-5675-04-s03-sefat-emet-miketz-5632",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו."
-      },
-      "guiding_question_he": "כיצד מבאר השפת אמת את יכולתו של יוסף להסתיר את צדקתו בפני אחיו הקדושים?",
-      "one_line_note_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו.",
-      "blueprint_step_ids": [
-        "p3-m1"
+        "p1-m1"
       ],
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz.2.4"
-    },
-    {
-      "parallel_id": "par-pp-shemos-5675-04-s03-pri-tzaddik-vayigash-1",
-      "tier": "iyun",
-      "seg_index": 3,
-      "dibur_hamatchil_he": "במדרש וימת יוסף וגו' אעפ\"י שמת יוסף",
-      "target_work": {
-        "sefer_he": "פרי צדיק",
-        "author_he": "רבי צדוק הכהן מלובלין",
-        "intellectual_stream": "izhbitz_radzin_lublin",
-        "stream_label_he": "איזביצא–ראדזין–לובלין",
-        "reliability": "primary",
-        "court_id": "lublin_kozhnitz"
-      },
-      "display_ref_he": "פרי צדיק, בראשית, ויגש אות י״ג",
-      "sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
-      "sefaria_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
-      "target_excerpt_he": "וירא יוסף את אחיו ויכירם ויתנכר אליהם, יש לומר שמפני שעלה על דעתו פן יכירוהו אחיו שהיו קדושי עליון על ידי הזיו מאור פניו שלו, ועל זה התגבר שהטמין והסתיר את המאור פנים שלו בקרבו שלא יכירוהו.",
-      "relationship_type": "parallel_synthesis",
-      "rhetorical_stance": "complementary_elaboration",
-      "stratum": "polish_pshischa_kotzk_sochatchov",
-      "scope": "segment",
-      "footnote_he": "רבי צדוק הכהן מלובלין מבאר ש'ויתנכר אליהם' היינו פעולה פנימית של הטמנת זיו הקדושה שבעצם פניו, כי לפני אחים קדושי עליון נדרשה התגברות מיוחדת להעלים את מאור צדקתו.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-shemos-5675-04-s03-pri-tzaddik-vayigash-1",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון."
-      },
-      "guiding_question_he": "מהו פירוש 'ויתנכר אליהם' לפי הפרי צדיק ומדוע נצרכה התגברות להסתיר את מאור פניו?",
-      "one_line_note_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
-      "blueprint_step_ids": [
-        "p3-m1"
-      ],
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1"
-    },
-    {
-      "parallel_id": "par-pp-shemos-5675-04-s03-mei-hashiloach-vayigas",
-      "tier": "iyun",
-      "seg_index": 3,
-      "dibur_hamatchil_he": "אעפ\"י שמת יוסף ואחיו אלקיהם לא מת",
-      "target_work": {
-        "sefer_he": "מי השילוח",
-        "author_he": "רבי מרדכי יוסף ליינר מאיזביצא",
-        "intellectual_stream": "izhbitz_radzin_lublin",
-        "stream_label_he": "איזביצא–ראדזין–לובלין",
-        "reliability": "primary",
-        "court_id": "izbica"
-      },
-      "display_ref_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה",
-      "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
-      "sefaria_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
-      "target_excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
-      "relationship_type": "dialectical_contrast",
-      "rhetorical_stance": "plugta_counter_thesis",
-      "stratum": "polish_pshischa_kotzk_sochatchov",
-      "scope": "segment",
-      "footnote_he": "פלוגתא רעיונית בבית המדרש הפולני: בעוד מי השילוח מעמיד את יהודה על פריצת הגדר החיצוני מתוך בטחון מוחלט בעומק רצון ה׳, השם משמואל מדגיש שהחיבור השלם בין יהודה ליוסף נעשה דווקא בתוך גדרי ההלכה והעבודה המסודרת.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-shemos-5675-04-s03-mei-hashiloach-vayigas",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב."
-      },
-      "guiding_question_he": "במה נבדלת תפיסת השם משמואל ביחס שבין יהודה ליוסף מדרכו הרדיקלית של בעל מי השילוח מאיזביצא?",
-      "one_line_note_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
-      "shared_kushya_he": "מהו שורש המחלוקת והחיבור שבין מדת יהודה למדת יוסף בהתגלות הגאולה?",
-      "divergent_terutz_he": "מי השילוח מעמיד את יהודה מעבר לגדר ההלכה הגלוי, ואילו השם משמואל מחבר את התעוררות הלב של יהודה לתוך המסגרת ההלכתית של יוסף.",
-      "disputed_phrase_he": "ויגש אליו יהודה",
-      "blueprint_step_ids": [
-        "p3-m1"
-      ],
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1"
+      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.5.1-11"
     }
   ],
   "theme_memberships": [],
@@ -1946,6 +1825,27 @@
       "target_excerpt_he": "יש להתבונן שמצות מילה ניתן לאברהם אבינו ע\"ה בשם אל ש', וי\"ל הטעם בפשיטות לפי מה דאיתא בספה\"ק בטעם מצות מילה, שביום השמיני אחר דאיתישב בי' חילא דהאי עלמא שורה קדושה עליונה על כל נפש מישראל, ושמיני רומז למה שעל הטבע, כי הטבע היא שבעה, ובכל מה שבטבע אין צורך לסלק הערלה, אך למה שלמעלה מהטבע צריך לסלק הערלה לבל יהי' לה אחיזה במה שלמעלה מהטבע ותתחזק ותתקף עוד יותר, והנה שם אל ש' פרשו בו שאמר לעולמו די, והיינו שלא אז לבד בפעם אחת רק בכל עת הוא אומר די לבל תתפשט הקדושה יותר לבל יאחזו בה החיצונים, ועיין בספר עבודת ישראל פ' וארא, וע\"כ בשם הזה השומר שלא תתפשט הקדושה למקומות שאינם ראויים, צוה על המילה, ובזה תוכחות מגולה ללב איש שידקדק במעשיו שהקלקול לא ע",
       "resolution_method": "blind_verified",
       "confidence": 0.85
+    },
+    {
+      "self_ref_id": "sref-knal-shemos-5675-04-s04-304",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 304,
+        "char_end": 308,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Shemot 6:16",
+      "target_maamar_id": "shemos-5675-04",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot.6.14-17",
+      "target_excerpt_he": "והנה במדרש וימת יוסף וגו' אעפ\"י שמת יוסף ואחיו אלקיהם לא מת אלא ובני ישראל פרו וישרצו וגו', ביאור הדברים דצדיק הוא במדריגת חי וממנו כח הולדה, וע\"כ אמר אעפ\"י שמת יוסף ואחיו שהי' כולם",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.96,
+      "target_step_he": "ביאור שיוסף מקיים את הקדושה והפרוץ גרם לכוח המצרים",
+      "target_summary_he": "ביאור שיוסף מקיים את הקדושה והפרוץ גרם לכוח המצרים"
     }
   ]
 }

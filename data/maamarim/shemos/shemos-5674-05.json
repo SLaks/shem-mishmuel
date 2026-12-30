@@ -590,7 +590,10 @@
             "tirutz": 0.3927,
             "avodah": 0.0414
           },
-          "resolves_step_id": "p2-m1"
+          "resolves_step_id": "p2-m1",
+          "linked_self_ref_ids": [
+            "sref-knal-shemos-5674-05-s02-1482"
+          ]
         },
         {
           "step_id": "p2-m4",
@@ -645,6 +648,15 @@
           "note_he": "טעות דפוס בהחלפת חי״ת בתי״ו בתיבת והבוחר",
           "detection_source": "corpus_hapax",
           "suggested_nikud": "וְהַבּוֹחֵר"
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-shemos-5674-05-s02-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: הצגת קושיות על סדר אות הנחש והצרעת ודחיית אות הדם",
+          "target_seg_index": 1
         }
       ]
     },
@@ -854,7 +866,19 @@
           "resolves_step_id": "p2-m1",
           "linked_parallel_ids": [
             "par-shemos-5674-05-04"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-shemos-5674-05-s04-498"
           ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-shemos-5674-05-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: ביאור סדר המלחמה ביצר הרע כנגד זכות שלשת האבות ומדותיהם",
+          "target_seg_index": 2
         }
       ]
     }
@@ -1696,6 +1720,27 @@
   "theme_memberships": [],
   "self_refs": [
     {
+      "self_ref_id": "sref-knal-shemos-5674-05-s02-1482",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 1482,
+        "char_end": 1486,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Shemot 5:17",
+      "target_maamar_id": "shemos-5674-05",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot.5.17-20",
+      "target_excerpt_he": "ויען משה ויאמר והן לא יאמינו וגו'. ונצטוה לעשות אות המטה שנהפך לנחש וחזר ונעשה מטה למען יאמינו וכו' ויאמר ה' לו עוד הבא ידך בחיקך וגו' והנה שבה כבשרו והי' אם לא יאמינו לך ולא ישמעו לקול",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.663,
+      "target_step_he": "הצגת קושיות על סדר אות הנחש והצרעת ודחיית אות הדם",
+      "target_summary_he": "הצגת קושיות על סדר אות הנחש והצרעת ודחיית אות הדם"
+    },
+    {
       "self_ref_id": "sref-shemos-5674-05-s03-062",
       "seg_index": 3,
       "source_anchor": {
@@ -1715,6 +1760,27 @@
       "shared_source_refs": [
         "Bamidbar Rabbah 7:10"
       ]
+    },
+    {
+      "self_ref_id": "sref-knal-shemos-5674-05-s04-498",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 498,
+        "char_end": 502,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Shemot 5:18",
+      "target_maamar_id": "shemos-5674-05",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot.5.17-20",
+      "target_excerpt_he": "ונראה דהנה בש\"ס ברכות לעולם ירגיז אדם יצה\"ט על יצה\"ר אם נצחו מוטב ואם לאו יעסוק בתורה, אם נצחו מוטב ואם לאו יקרא ק\"ש אם נצחי מוטב ואם לאו יזכור לו יום המיתה, והמפרשים דקדקו למה לא יזכור",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.96,
+      "target_step_he": "ביאור סדר המלחמה ביצר הרע כנגד זכות שלשת האבות ומדותיהם",
+      "target_summary_he": "ביאור סדר המלחמה ביצר הרע כנגד זכות שלשת האבות ומדותיהם"
     }
   ],
   "composite_threads": [

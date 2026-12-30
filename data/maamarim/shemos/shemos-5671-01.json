@@ -689,8 +689,6 @@
             "avodah": 0.0266
           },
           "linked_parallel_ids": [
-            "par-pp-shemos-5671-01-s02-torah-or-terumah-80a-s",
-            "par-pp-shemos-5671-01-s02-mei-hashiloach-vayigas",
             "par-shemos-5671-01-03"
           ],
           "linked_citation_ids": [
@@ -873,7 +871,19 @@
           },
           "linked_citation_ids": [
             "cit-mem-shemos-5671-01-s03-01"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-shemos-5671-01-s03-89"
           ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-shemos-5671-01-s03-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: ביטול החיות בפגם הברית והתחדשות העבודה כל יום",
+          "target_seg_index": 2
         }
       ]
     }
@@ -1790,99 +1800,6 @@
   ],
   "parallels": [
     {
-      "parallel_id": "par-pp-shemos-5671-01-s02-torah-or-terumah-80a-s",
-      "tier": "iyun",
-      "seg_index": 2,
-      "dibur_hamatchil_he": "במ\"ר רבנן פתחין פתחא להאי",
-      "target_work": {
-        "sefer_he": "תורה אור",
-        "author_he": "רבי שניאור זלמן מלאדי (בעל התניא)",
-        "intellectual_stream": "classic_chassidus",
-        "stream_label_he": "חסידות קלאסית",
-        "reliability": "primary",
-        "court_id": "chabad"
-      },
-      "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
-      "sefaria_ref": "Torah Or, Terumah 80a",
-      "sefaria_url": "https://www.sefaria.org/Torah_Or",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Torah_Or",
-      "target_excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל אחר כך החפץ לרשותו.",
-      "relationship_type": "halachic_bridge",
-      "rhetorical_stance": "halachic_aggadic_bridge",
-      "stratum": "beshtian_chabad_general",
-      "scope": "segment",
-      "footnote_he": "בעל התניא בתורה אור מבאר את עליית בירורי ששת ימי המעשה לקדושת השבת על פי משל הלכתי מדיני קניין כסף: ירידת הכוחות לברר ניצוצות בחול היא נתינת הדמים שעל ידה נשלם הקניין בשבת.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-shemos-5671-01-s02-torah-or-terumah-80a-s",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
-      },
-      "guiding_question_he": "כיצד משמש משל קניין הכסף בתורה אור לביאור היחס בין עבודת הבירורים בימי המעשה לבין עליית השבת?",
-      "one_line_note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
-      "blueprint_step_ids": [
-        "p2-m1"
-      ],
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Torah_Or",
-      "sugya_dossier_id": "dos-ddb682ed00"
-    },
-    {
-      "parallel_id": "par-pp-shemos-5671-01-s02-mei-hashiloach-vayigas",
-      "tier": "iyun",
-      "seg_index": 2,
-      "dibur_hamatchil_he": "במ\"ר רבנן פתחין פתחא להאי קרא מהכא",
-      "target_work": {
-        "sefer_he": "מי השילוח",
-        "author_he": "רבי מרדכי יוסף ליינר מאיזביצא",
-        "intellectual_stream": "izhbitz_radzin_lublin",
-        "stream_label_he": "איזביצא–ראדזין–לובלין",
-        "reliability": "primary",
-        "court_id": "izbica"
-      },
-      "display_ref_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה",
-      "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
-      "sefaria_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
-      "target_excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
-      "relationship_type": "dialectical_contrast",
-      "rhetorical_stance": "plugta_counter_thesis",
-      "stratum": "polish_pshischa_kotzk_sochatchov",
-      "scope": "segment",
-      "footnote_he": "פלוגתא רעיונית בבית המדרש הפולני: בעוד מי השילוח מעמיד את יהודה על פריצת הגדר החיצוני מתוך בטחון מוחלט בעומק רצון ה׳, השם משמואל מדגיש שהחיבור השלם בין יהודה ליוסף נעשה דווקא בתוך גדרי ההלכה והעבודה המסודרת.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-shemos-5671-01-s02-mei-hashiloach-vayigas",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב."
-      },
-      "guiding_question_he": "במה נבדלת תפיסת השם משמואל ביחס שבין יהודה ליוסף מדרכו הרדיקלית של בעל מי השילוח מאיזביצא?",
-      "one_line_note_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
-      "shared_kushya_he": "מהו שורש המחלוקת והחיבור שבין מדת יהודה למדת יוסף בהתגלות הגאולה?",
-      "divergent_terutz_he": "מי השילוח מעמיד את יהודה מעבר לגדר ההלכה הגלוי, ואילו השם משמואל מחבר את התעוררות הלב של יהודה לתוך המסגרת ההלכתית של יוסף.",
-      "disputed_phrase_he": "ויגש אליו יהודה",
-      "blueprint_step_ids": [
-        "p2-m1"
-      ],
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
-      "sugya_dossier_id": "dos-ddb682ed00"
-    },
-    {
       "parallel_id": "par-shemos-5671-01-03",
       "tier": "iyun",
       "seg_index": 2,
@@ -1986,26 +1903,8 @@
       "blueprint_step_id": "p2-m1",
       "dibur_hamatchil_he": "במ\"ר רבנן פתחין פתחא להאי",
       "title_he": "ביטול החיות בפגם הברית והתחדשות העבודה כל יום",
-      "synthesis_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א: משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת. · מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה: פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב. · שפת אמת, שמות, שמות תרל\"א: בשפת אמת לשמות תרל״א מתבאר שהפרת הברית מחסרת את בחינת יוסף שממנה באה ההתחדשות, ועל ידי דביקות ואמונה בפנימיות חיות השם נעלם כל מיצר ומתעוררת · שם משמואל, נצבים תרע\"ה: בשם משמואל נצבים תרע״ה מתבאר שהיצר הרע נקרא מלך זקן וכסיל משום שמעצמו אינו בעל חידוש, ורק כשאין נוטלים את כח החידוש לעבודת השם הוא נוטל אותו",
+      "synthesis_he": "שפת אמת, שמות, שמות תרל\"א: בשפת אמת לשמות תרל״א מתבאר שהפרת הברית מחסרת את בחינת יוסף שממנה באה ההתחדשות, ועל ידי דביקות ואמונה בפנימיות חיות השם נעלם כל מיצר ומתעוררת · שם משמואל, נצבים תרע\"ה: בשם משמואל נצבים תרע״ה מתבאר שהיצר הרע נקרא מלך זקן וכסיל משום שמעצמו אינו בעל חידוש, ורק כשאין נוטלים את כח החידוש לעבודת השם הוא נוטל אותו",
       "steps": [
-        {
-          "stratum": "beshtian_chabad_general",
-          "rhetorical_stance": "halachic_aggadic_bridge",
-          "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
-          "sefaria_ref": "Torah Or, Terumah 80a",
-          "source_url": "https://www.sefaria.org/Torah_Or",
-          "excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל",
-          "note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
-        },
-        {
-          "stratum": "polish_pshischa_kotzk_sochatchov",
-          "rhetorical_stance": "plugta_counter_thesis",
-          "display_ref_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה",
-          "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
-          "source_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
-          "excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
-          "note_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב."
-        },
         {
           "stratum": "polish_pshischa_kotzk_sochatchov",
           "rhetorical_stance": "yesod_lineage",
@@ -2025,6 +1924,29 @@
           "note_he": "בשם משמואל נצבים תרע״ה מתבאר שהיצר הרע נקרא מלך זקן וכסיל משום שמעצמו אינו בעל חידוש, ורק כשאין נוטלים את כח החידוש לעבודת השם הוא נוטל אותו ומתגבר בכל יום."
         }
       ]
+    }
+  ],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-shemos-5671-01-s03-89",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 89,
+        "char_end": 93,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Shemot 1:2",
+      "target_maamar_id": "shemos-5671-01",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot.1.1-3",
+      "target_excerpt_he": "במ\"ר רבנן פתחין פתחא להאי קרא מהכא בה' בגדו כי בנים זרים ילדו עתה יאכלם חדש את חלקיהם, ללמדך כשמת יוסף הפרו ברית מילה אמרו נהי' כמצריים, מכאן אתה למד שמשה מלן ביציאתן ממצרים, וכיון שעשו",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.96,
+      "target_step_he": "ביטול החיות בפגם הברית והתחדשות העבודה כל יום",
+      "target_summary_he": "ביטול החיות בפגם הברית והתחדשות העבודה כל יום"
     }
   ]
 }

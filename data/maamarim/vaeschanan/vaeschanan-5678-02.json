@@ -1263,7 +1263,8 @@
             "cit-vaeschanan-5678-02-02"
           ],
           "linked_self_ref_ids": [
-            "sref-knal-vaeschanan-5678-02-s10-446"
+            "sref-knal-vaeschanan-5678-02-s10-446",
+            "sref-knal-vaeschanan-5678-02-s10-991"
           ]
         }
       ],
@@ -1272,8 +1273,8 @@
           "note_id": "bn-vaeschanan-5678-02-s10-knal",
           "kind": "knal_premise",
           "anchor_he": "כנ\"ל",
-          "explanation_he": "נסמך על המבואר לעיל באות ג׳: יסוד הזוהר והכוזרי שכוחות הטומאה נמשכים למקום שממנו נסתלקה הקדושה",
-          "target_seg_index": 3
+          "explanation_he": "נסמך על המבואר לעיל באות ט׳: הגדרת הנחמה ומשל הסוחר העובר ימים עבור רווח גדול",
+          "target_seg_index": 9
         }
       ]
     }
@@ -2334,17 +2335,38 @@
         "exact_text": "כנ\"ל"
       },
       "cue_kind": "same_maamar",
-      "target_unit_ref": "Shem MiShmuel, Vaetchanan 6:12",
+      "target_unit_ref": "Shem MiShmuel, Vaetchanan 6:18",
       "target_maamar_id": "vaeschanan-5678-02",
-      "target_seg_index": 3,
+      "target_seg_index": 9,
       "target_same_maamar": true,
-      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "display_ref_he": "לעיל במאמר זה (אות ט׳)",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan.6.10-19",
-      "target_excerpt_he": "ובעניותן י\"ל עפ\"י טעם הזוה\"ק (בויחי ר\"כ.) בטומאת מת, שמת ישראל מטמא ומת עכו\"ם אינו מטמא, שישראל באשר יש בו נשמה קדושה בהסתלקותה מתאווין כחות הטומאה לדבוק במקומה [והאו\"ח משלו משל לכוס של",
+      "target_excerpt_he": "ומתנחמת בכפלים היינו דהנה תנחומין הם הגדלת טובה עד שכל הצרות שעברו עליו שוה לו כדי להגיע לאותה טובה, ואז ידע וישכיל שגם למפרע אולי היו נותנים לו לברור אחת משתי אלה, או לחדול מהרעות",
       "resolution_method": "same_maamar_scan",
       "confidence": 0.847,
-      "target_step_he": "יסוד הזוהר והכוזרי שכוחות הטומאה נמשכים למקום שממנו נסתלקה הקדושה",
-      "target_summary_he": "יסוד הזוהר והכוזרי שכוחות הטומאה נמשכים למקום שממנו נסתלקה הקדושה"
+      "target_step_he": "הגדרת הנחמה ומשל הסוחר העובר ימים עבור רווח גדול",
+      "target_summary_he": "הגדרת הנחמה ומשל הסוחר העובר ימים עבור רווח גדול"
+    },
+    {
+      "self_ref_id": "sref-knal-vaeschanan-5678-02-s10-991",
+      "seg_index": 10,
+      "source_anchor": {
+        "char_start": 991,
+        "char_end": 995,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vaetchanan 6:18",
+      "target_maamar_id": "vaeschanan-5678-02",
+      "target_seg_index": 9,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ט׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan.6.10-19",
+      "target_excerpt_he": "ומתנחמת בכפלים היינו דהנה תנחומין הם הגדלת טובה עד שכל הצרות שעברו עליו שוה לו כדי להגיע לאותה טובה, ואז ידע וישכיל שגם למפרע אולי היו נותנים לו לברור אחת משתי אלה, או לחדול מהרעות",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.86,
+      "target_step_he": "הגדרת הנחמה ומשל הסוחר העובר ימים עבור רווח גדול",
+      "target_summary_he": "הגדרת הנחמה ומשל הסוחר העובר ימים עבור רווח גדול"
     }
   ],
   "composite_threads": [

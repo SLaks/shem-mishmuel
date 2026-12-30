@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "dataset_stage": "pilot_sections",
-  "generated_at": "2026-12-30T14:09:51.512957+00:00",
+  "generated_at": "2026-12-30T15:44:16.941373+00:00",
   "work": {
     "title_he": "שם משמואל",
     "author_he": "רבי שמואל בורנשטיין מסוכטשוב (בעל ה'שם משמואל')",
@@ -24,9 +24,9 @@
         "license_summary_en": "Base corpus (Shem MiShmuel first Piotrkow print, Public Domain) and cited texts retain each Sefaria source edition's open license (Public Domain, CC0, CC-BY, CC-BY-SA, CC-BY-NC).",
         "license_url": "https://www.sefaria.org/terms",
         "attribution_url": "https://www.sefaria.org/",
-        "item_count": 7025,
+        "item_count": 6900,
         "license_breakdown": {
-          "See Sefaria Source Edition": 7025
+          "See Sefaria Source Edition": 6900
         }
       },
       {
@@ -77,11 +77,11 @@
         "license_summary_en": "Texts sourced via Otzaria preserve their upstream origin license (Dicta CC BY-SA 4.0, National Library of Israel Public Domain, Wikisource CC BY-SA 4.0, or CC BY-NC-SA 4.0).",
         "license_url": "https://github.com/Otzaria/otzaria-library",
         "attribution_url": "https://github.com/Otzaria/otzaria-library",
-        "item_count": 147,
+        "item_count": 110,
         "license_breakdown": {
           "CC BY-SA 4.0": 9,
-          "Otzaria Open Library (Source Licenses / CC BY-NC-SA 4.0)": 67,
-          "Public Domain": 67,
+          "Otzaria Open Library (Source Licenses / CC BY-NC-SA 4.0)": 61,
+          "Public Domain": 36,
           "Public Domain (Project Ben-Yehuda)": 1,
           "See Source Edition": 3
         }
@@ -93,12 +93,12 @@
     "total_maamarim": 381,
     "total_segments": 1643,
     "local_db_indexed_segments": 1161280,
-    "citations_verified_deterministic": 3279,
-    "citations_verified_blind_agent": 2637,
-    "citations_unconfirmed_marked": 517,
-    "parallels_verified_blind_agent": 1274,
-    "parallels_tier1_iyun": 818,
-    "parallels_tier2_ayen_od": 456,
+    "citations_verified_deterministic": 3255,
+    "citations_verified_blind_agent": 2617,
+    "citations_unconfirmed_marked": 499,
+    "parallels_verified_blind_agent": 1156,
+    "parallels_tier1_iyun": 705,
+    "parallels_tier2_ayen_od": 451,
     "parallels_rejected_by_verifier": 0,
     "themes_verified_blind_agent": 23
   },

@@ -916,7 +916,19 @@
           ],
           "sugya_dossier_ids": [
             "dos-26528074fb"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-miketz-5671-01-s04-699"
           ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-miketz-5671-01-s04-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ג׳: החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
+          "target_seg_index": 3
         }
       ]
     }
@@ -2979,6 +2991,27 @@
       "confidence": 0.483,
       "target_step_he": "קושיא על לשון המדרש בעצת השבטים ובבניינה העתידי",
       "target_summary_he": "קושיא על לשון המדרש בעצת השבטים ובבניינה העתידי"
+    },
+    {
+      "self_ref_id": "sref-knal-miketz-5671-01-s04-699",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 699,
+        "char_end": 703,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Miketz 1:3",
+      "target_maamar_id": "miketz-5671-01",
+      "target_seg_index": 3,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ג׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Miketz.1.1-4",
+      "target_excerpt_he": "ונראה דהנה בשבת אין בו מצות שמחה רק עונג וביו\"ט יש בו מצות שמחה, וי\"ל בזה הטעם משום דשבת הוא יומא דנשמתא והוא לגמרי פנימיות כמו הנשמה שהיא נעלמה בתוך הגוף, וע\"כ אין בו מצות שמחה ששמחה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.567,
+      "target_step_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
+      "target_summary_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
     }
   ],
   "composite_threads": [

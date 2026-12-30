@@ -3270,7 +3270,7 @@
           },
           "resolves_step_id": "p4-m1",
           "linked_self_ref_ids": [
-            "sref-vayeshev-5677-01-s11-448"
+            "sref-knal-vayeshev-5677-01-s11-888"
           ]
         },
         {
@@ -3872,6 +3872,9 @@
             "cit-vayeshev-5677-01-s14-08",
             "cit-vayeshev-5677-01-s14-09",
             "cit-vayeshev-5677-01-s14-10"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vayeshev-5677-01-s14-943"
           ]
         }
       ],
@@ -3880,8 +3883,8 @@
           "note_id": "bn-vayeshev-5677-01-s14-knal",
           "kind": "knal_premise",
           "anchor_he": "כנ\"ל",
-          "explanation_he": "נסמך על המבואר לעיל באות י״א: השבטים צפו ברוח הקודש את ירבעם ולכן תמהו על מלוכת יוסף",
-          "target_seg_index": 11
+          "explanation_he": "נסמך על המבואר לעיל באות י״ב: הליכת השבטים לשכם היתה תפילה לדחיית מלכות יוסף ומניעת הפיצול",
+          "target_seg_index": 12
         }
       ]
     }
@@ -5661,7 +5664,7 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s06-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9016,
+          "composite_score": 0.911,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -5670,7 +5673,7 @@
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -5683,7 +5686,15 @@
       "source_license_url": "https://www.sefaria.org/Sanhedrin_102a.9",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sanhedrin_102a.9",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "quote_spans": [
+        [
+          43,
+          256
+        ]
+      ],
+      "angle_id": "ang-dd80a7f7",
+      "angle_label_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה"
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s06-04",
@@ -9461,17 +9472,17 @@
         "exact_text": "כנ\"ל"
       },
       "cue_kind": "same_maamar",
-      "target_unit_ref": "Shem MiShmuel, Vayeshev 9:7",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 9:6",
       "target_maamar_id": "vayeshev-5677-01",
-      "target_seg_index": 7,
+      "target_seg_index": 6,
       "target_same_maamar": true,
-      "display_ref_he": "לעיל במאמר זה (אות ז׳)",
+      "display_ref_he": "לעיל במאמר זה (אות ו׳)",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.9.1-14",
-      "target_excerpt_he": "ולפי האמור יש ליתן טעם מה שמלך הראשון שקודם דהמע\"ה לא הי' מזרע יוסף, אחר שזרע יוסף הי' אז עלול לחטא ואמרו ז\"ל ראוי הי' מחלוקותו של ירבעם להיות בימי שבע בן בכרי, אלא שא\"כ לא הי' נתיסד",
+      "target_excerpt_he": "אך יש להבין למה לא נבחר למלך הראשון מזרע יוסף כמו לעתיד משיח בן יוסף ונבחר שאול משבט בנימין במקומו, ונראה דהנה מה שירבעם בא לכלל חטא העגלים אף שהי' אדם גדול מאד כאמרם ז\"ל בפסוק מלכים",
       "resolution_method": "same_maamar_scan",
       "confidence": 0.817,
-      "target_step_he": "העברת המלוכה הראשונה מזרע יוסף לבנימין כדי להגן על בית דוד",
-      "target_summary_he": "העברת המלוכה הראשונה מזרע יוסף לבנימין כדי להגן על בית דוד"
+      "target_step_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה",
+      "target_summary_he": "סיבת אי בחירת מלך מזרע יוסף מפני שורש פגם השתיקה"
     },
     {
       "self_ref_id": "sref-knal-vayeshev-5677-01-s11-0",
@@ -9513,6 +9524,27 @@
       "target_seg_index": 10
     },
     {
+      "self_ref_id": "sref-knal-vayeshev-5677-01-s11-888",
+      "seg_index": 11,
+      "source_anchor": {
+        "char_start": 888,
+        "char_end": 892,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 9:8",
+      "target_maamar_id": "vayeshev-5677-01",
+      "target_seg_index": 8,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ח׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.9.1-14",
+      "target_excerpt_he": "והנה ענין שתיקה במקום הראוי למללא שנחשב לפגם הדיבור, מצינו נמי ביהודה שהורידוהו אחיו מגדולתו כשראו בצרת אביהם אמרו אתה אמרת למכרו אלו אמרת להשיבו אל אביו היינו שומעים לך, ולכאורה אינו",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.96,
+      "target_step_he": "הורדת יהודה מגדולתו משום ששתיקתו נחשבה פגם במדת המלוכה",
+      "target_summary_he": "הורדת יהודה מגדולתו משום ששתיקתו נחשבה פגם במדת המלוכה"
+    },
+    {
       "self_ref_id": "sref-knal-vayeshev-5677-01-s14-372",
       "seg_index": 14,
       "source_anchor": {
@@ -9521,17 +9553,38 @@
         "exact_text": "כנ\"ל"
       },
       "cue_kind": "same_maamar",
-      "target_unit_ref": "Shem MiShmuel, Vayeshev 9:11",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 9:12",
       "target_maamar_id": "vayeshev-5677-01",
-      "target_seg_index": 11,
+      "target_seg_index": 12,
       "target_same_maamar": true,
-      "display_ref_he": "לעיל במאמר זה (אות י״א)",
+      "display_ref_he": "לעיל במאמר זה (אות י״ב)",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.9.1-14",
-      "target_excerpt_he": "ולפי האמור יתבאר תמיהתם המלוך תמלוך עלינו, ונקדים עוד הקדמה קטנה דהנה אמרו ז\"ל חכם עדיף מנביא, ויש לפרש עפ\"י מה שאיתא במפרשים שחכם יודע את הנעלם ורואה את הנולד, אף שעדיין הוא דבר שלא בא",
+      "target_excerpt_he": "ומעתה יש לפרש הא דהלכו לרעות את עצמן, שאין הפירוש מזונות גשמיים, אלא ענין מלוכה נקרא בכתוב רועה כמ\"ש אתה תרעה את עמי ישראל וכהנה רבות, והיינו אחר ששמעו מחלום יוסף שעתיד למלוך וצפו",
       "resolution_method": "same_maamar_scan",
       "confidence": 0.787,
-      "target_step_he": "השבטים צפו ברוח הקודש את ירבעם ולכן תמהו על מלוכת יוסף",
-      "target_summary_he": "השבטים צפו ברוח הקודש את ירבעם ולכן תמהו על מלוכת יוסף"
+      "target_step_he": "הליכת השבטים לשכם היתה תפילה לדחיית מלכות יוסף ומניעת הפיצול",
+      "target_summary_he": "הליכת השבטים לשכם היתה תפילה לדחיית מלכות יוסף ומניעת הפיצול"
+    },
+    {
+      "self_ref_id": "sref-knal-vayeshev-5677-01-s14-943",
+      "seg_index": 14,
+      "source_anchor": {
+        "char_start": 943,
+        "char_end": 947,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 9:5",
+      "target_maamar_id": "vayeshev-5677-01",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.9.1-14",
+      "target_excerpt_he": "ונראה דכענין זה הי' מלוכת שאול קודם מלוכת דוד, והכוונה ששאול יגמר כל המלחמות באשר הוא הי' מבני' של רחל וכמו תעודת משיח בן יוסף, ואח\"כ יופיע מלוכת דוד המלך דוגמת משיח בן דוד לעתיד שיהי'",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.597,
+      "target_step_he": "מלכות שאול כהקדמה למלכות דוד וסיבת מלחמות דוד בבנין המקדש",
+      "target_summary_he": "מלכות שאול כהקדמה למלכות דוד וסיבת מלחמות דוד בבנין המקדש"
     }
   ],
   "composite_threads": [

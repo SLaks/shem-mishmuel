@@ -422,10 +422,7 @@
             "yesod": 0.2991,
             "tirutz": 0.1654,
             "avodah": 0.008
-          },
-          "linked_parallel_ids": [
-            "par-pp-shemos-5675-08-s02-pri-tzaddik-vayigash-1"
-          ]
+          }
         },
         {
           "step_id": "p2-m2",
@@ -460,6 +457,9 @@
           "resolves_step_id": "p1-m2",
           "linked_citation_ids": [
             "cit-shemos-5675-08-09"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-shemos-5675-08-s02-493"
           ]
         },
         {
@@ -497,6 +497,15 @@
             "cit-shemos-5675-08-02",
             "cit-cue-shemos-5675-08-s02-116"
           ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-shemos-5675-08-s02-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: שתי קושיות על נטילת הכהונה ממשה והורשתה לבני אהרן",
+          "target_seg_index": 1
         }
       ]
     },
@@ -1197,50 +1206,6 @@
   ],
   "parallels": [
     {
-      "parallel_id": "par-pp-shemos-5675-08-s02-pri-tzaddik-vayigash-1",
-      "tier": "iyun",
-      "seg_index": 2,
-      "dibur_hamatchil_he": "ונראה לפרש עפ\"י מה דאיתא",
-      "target_work": {
-        "sefer_he": "פרי צדיק",
-        "author_he": "רבי צדוק הכהן מלובלין",
-        "intellectual_stream": "izhbitz_radzin_lublin",
-        "stream_label_he": "איזביצא–ראדזין–לובלין",
-        "reliability": "primary",
-        "court_id": "lublin_kozhnitz"
-      },
-      "display_ref_he": "פרי צדיק, בראשית, ויגש אות י״ג",
-      "sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
-      "sefaria_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
-      "target_excerpt_he": "וירא יוסף את אחיו ויכירם ויתנכר אליהם, יש לומר שמפני שעלה על דעתו פן יכירוהו אחיו שהיו קדושי עליון על ידי הזיו מאור פניו שלו, ועל זה התגבר שהטמין והסתיר את המאור פנים שלו בקרבו שלא יכירוהו.",
-      "relationship_type": "parallel_synthesis",
-      "rhetorical_stance": "complementary_elaboration",
-      "stratum": "polish_pshischa_kotzk_sochatchov",
-      "scope": "segment",
-      "footnote_he": "רבי צדוק הכהן מלובלין מבאר ש'ויתנכר אליהם' היינו פעולה פנימית של הטמנת זיו הקדושה שבעצם פניו, כי לפני אחים קדושי עליון נדרשה התגברות מיוחדת להעלים את מאור צדקתו.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-shemos-5675-08-s02-pri-tzaddik-vayigash-1",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון."
-      },
-      "guiding_question_he": "מהו פירוש 'ויתנכר אליהם' לפי הפרי צדיק ומדוע נצרכה התגברות להסתיר את מאור פניו?",
-      "one_line_note_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
-      "blueprint_step_ids": [
-        "p2-m1"
-      ],
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1"
-    },
-    {
       "parallel_id": "par-shemos-5675-08-02",
       "tier": "ayen_od",
       "seg_index": 1,
@@ -1287,5 +1252,28 @@
       ]
     }
   ],
-  "theme_memberships": []
+  "theme_memberships": [],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-shemos-5675-08-s02-493",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 493,
+        "char_end": 497,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Shemot 6:28",
+      "target_maamar_id": "shemos-5675-08",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot.6.28-31",
+      "target_excerpt_he": "ויחר אף ה' במשה. במדרש מה חרון אף הי' שם שנטלה כהונה ממשה ונתנה לאהרן, אמרו ז\"ל הלא אהרן אתיך הלוי וכי מאחר שאמר אחיך איני יודע שהוא לוי אלא א\"ל ראוי היית להיות כהן והוא לוי ולפי שאתה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.763,
+      "target_step_he": "שתי קושיות על נטילת הכהונה ממשה והורשתה לבני אהרן",
+      "target_summary_he": "שתי קושיות על נטילת הכהונה ממשה והורשתה לבני אהרן"
+    }
+  ]
 }

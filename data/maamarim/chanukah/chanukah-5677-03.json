@@ -919,7 +919,19 @@
             "yesod": 0.0859,
             "tirutz": 0.2583,
             "avodah": 0.5991
-          }
+          },
+          "linked_self_ref_ids": [
+            "sref-knal-chanukah-5677-03-s03-1166"
+          ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-chanukah-5677-03-s03-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: השוואת נרות המקדש לחיפוש ירושלים כמבחן להתלהבות פנימיות הלב",
+          "target_seg_index": 2
         }
       ]
     }
@@ -2289,6 +2301,29 @@
           "note_he": "בשני המקומות מפרש השם משמואל את נבואת צפניה ואת סוגיית אור הנר יפה לבדיקה כבחינת תודעה עצמית של הלב למרגלות הגאולה. במאמר האחר לחנוכה ההליכה מדרגה לדרגה באור החנוכה"
         }
       ]
+    }
+  ],
+  "self_refs": [
+    {
+      "self_ref_id": "sref-knal-chanukah-5677-03-s03-1166",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 1166,
+        "char_end": 1170,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Chanukah 37:2",
+      "target_maamar_id": "chanukah-5677-03",
+      "target_seg_index": 2,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.37",
+      "target_excerpt_he": "בפסיקתא פרשה ח' אמר הקב\"ה כשם שבעוה\"ז היו הנרות בבית ק\"ק [הגה לפני ק\"ק] כך עתיד אני לעשות כשאבנה את ירושלים מנין ממה שמשלים בנביא אחפש את ירושלים בנרות, ויש להבין מה ענין זה לזה, ונראה",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.733,
+      "target_step_he": "השוואת נרות המקדש לחיפוש ירושלים כמבחן להתלהבות פנימיות הלב",
+      "target_summary_he": "השוואת נרות המקדש לחיפוש ירושלים כמבחן להתלהבות פנימיות הלב"
     }
   ]
 }

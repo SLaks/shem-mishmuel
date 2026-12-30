@@ -2994,7 +2994,7 @@
         "audit_id": "aud-cit-vayeshev-5672-01-s03-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7133,
+          "composite_score": 0.7226,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
@@ -3003,7 +3003,7 @@
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -3018,7 +3018,13 @@
       "source_license_url": "https://www.sefaria.org/Pesachim_87b.14",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Pesachim_87b.14",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "quote_spans": [
+        [
+          26,
+          250
+        ]
+      ]
     },
     {
       "citation_id": "cit-cue-vayeshev-5672-01-s04-294",
@@ -4233,7 +4239,22 @@
       "source_version_url": "https://www.sefaria.org/Genesis_37.1",
       "angle_id": "ang-bf104e81",
       "angle_label_he": "תמיהת הגמרא והמדרש מדוע נענש יעקב על שביקש שלווה",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Genesis 37:1",
+          "display_he": "בראשית ל״ז:א׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        },
+        {
+          "sefaria_ref": "Midrash Tanchuma, Shemot 1:10",
+          "display_he": "מדרש תנחומא, שמות א׳:י׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        }
+      ],
+      "source_text_available": true
     },
     {
       "citation_id": "cit-vayeshev-5672-01-s07-03",
@@ -5820,6 +5841,27 @@
       "target_excerpt_he": "והנה ידוע דכל חלקי הקדושה שמוציאים ממקום שהי' טבועים שם צריכין נקיון, וכמו בגשמיות שיש ל\"ט מלאכות שהם ל\"ט תקונים עדי יהי' לו עלי' באמצעות האדם וכמשל הפת שצריך נקיון מהפסולת ע\"י י\"א",
       "resolution_method": "same_maamar_scan",
       "confidence": 0.83,
+      "target_step_he": "בירור חלקי הקדושה מצריך ניקיון על ידי הכנעה, שפלות ויסורי הגלות",
+      "target_summary_he": "בירור חלקי הקדושה מצריך ניקיון על ידי הכנעה, שפלות ויסורי הגלות"
+    },
+    {
+      "self_ref_id": "sref-knal-vayeshev-5672-01-s07-481",
+      "seg_index": 7,
+      "source_anchor": {
+        "char_start": 481,
+        "char_end": 485,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 2:5",
+      "target_maamar_id": "vayeshev-5672-01",
+      "target_seg_index": 5,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.2.1-8",
+      "target_excerpt_he": "והנה ידוע דכל חלקי הקדושה שמוציאים ממקום שהי' טבועים שם צריכין נקיון, וכמו בגשמיות שיש ל\"ט מלאכות שהם ל\"ט תקונים עדי יהי' לו עלי' באמצעות האדם וכמשל הפת שצריך נקיון מהפסולת ע\"י י\"א",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.96,
       "target_step_he": "בירור חלקי הקדושה מצריך ניקיון על ידי הכנעה, שפלות ויסורי הגלות",
       "target_summary_he": "בירור חלקי הקדושה מצריך ניקיון על ידי הכנעה, שפלות ויסורי הגלות"
     },

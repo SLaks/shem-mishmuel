@@ -36,7 +36,7 @@
       "display_ref_he": "שמות ב׳:י״א–י״ב",
       "sefaria_ref": "Exodus 2:11-12",
       "sefaria_url": "https://www.sefaria.org/Exodus_2.11-12",
-      "focus_quote_he": "איש עברי מאחיו ויפן כה וכה וירא כי אין איש ויך את המצרי"
+      "focus_quote_he": "וירא איש מצרי מכה איש עברי מאחיו ויפן כה וכה וירא כי אין איש ויך את המצרי"
     },
     "kushyos": [
       {
@@ -225,10 +225,6 @@
             "tirutz": 0.0219,
             "avodah": 0.0111
           },
-          "linked_parallel_ids": [
-            "par-pp-shemos-5676-03-s01-maharal-gevurot-hashem",
-            "par-pp-shemos-5676-03-s01-besht-ur-source-karvah"
-          ],
           "linked_citation_ids": [
             "cit-shemos-5676-03-01",
             "cit-ob-shemos-5676-03-s01-01",
@@ -567,17 +563,14 @@
             "avodah": 0.0812
           },
           "resolves_step_id": "p1-m2",
-          "linked_parallel_ids": [
-            "par-pp-shemos-5676-03-s03-torah-or-terumah-80a-s",
-            "par-pp-shemos-5676-03-s03-kotzk-emet-veemunah-ne"
-          ],
           "linked_citation_ids": [
             "cit-cue-shemos-5676-03-s03-128",
             "cit-cue-shemos-5676-03-s03-129",
             "cit-shemos-5676-03-09"
           ],
           "linked_self_ref_ids": [
-            "sref-shemos-5676-03-s03-091"
+            "sref-shemos-5676-03-s03-091",
+            "sref-knal-shemos-5676-03-s03-844"
           ]
         },
         {
@@ -628,6 +621,15 @@
           "detection_source": "dittography",
           "suggested_nikud": "הַשֵּׁנִי שְׁנֵי"
         }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-shemos-5676-03-s03-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות א׳: הכאת המצרי וכלל הבירור בגלות מצרים ואיסור הישיבה בה",
+          "target_seg_index": 1
+        }
       ]
     },
     {
@@ -636,7 +638,7 @@
       "discourse_role": "avodah_application",
       "resolves_kushya_ids": [],
       "source_raw": "וממוצא דבר שכל איש שמשיג מעלה הן ברוחניות הן בגשמיות מחויב להשגיח בשבעה עינים שיהי' בטהרה כי כל המעלות שמשיג האדם הוא ע\"י בירורים כידוע וא\"כ צריכין שמירה מעולה, וע\"כ נמצא לפעמים שאדם נעשה משופע בחסדים טובים הן בבני הן בחיי והן במזוני נעשה עוד גרוע ממה שהי' מקודם, הכל הוא מטעם זה, השי\"ת ישמור את עמו ישראל לעד:",
-      "source_nikud": "וּמִמּוֹצָא דָּבָר שֶׁכׇּל אִישׁ שֶׁמַּשִּׂיג מַעֲלָה הֵן בְּרוּחָנִיּוּת הֵן בְּגַשְׁמִיּוּת מְחוּיָּב לְהַשְׁגִּיחַ בְּשִׁבְעָה עֵינַיִם שֶׁיִּהְיֶ' בְּטָהֳרָה כִּי כָּל הַמַּעֲלוֹת שֶׁמַּשִּׂיג הָאָדָם הוּא ע\"י בֵּירוּרִים כַּיָּדוּעַ וא\"כ צְרִיכִין שְׁמִירָה מְעוּלָּה, וע\"כ נִמְצָא לִפְעָמִים שֶׁאָדָם נַעֲשֶׂה מְשׁוּפָּע בַּחֲסָדִים טוֹבִים הֵן בִּבְנֵי הֵן בְּחַיַּי וְהֵן בִּמְזוֹנֵי נַעֲשֶׂה עוֹד גָּרוּעַ מִמַּה שֶׁהָיָ' מִקּוֹדֶם, הַכֹּל הוּא מִטַּעַם זֶה, השי\"ת יִשְׁמוֹר אֶת עַמּוֹ יִשְׂרָאֵל לָעַד:",
+      "source_nikud": "וּמִמּוֹצָא דָּבָר שֶׁכׇּל אִישׁ שֶׁמַּשִּׂיג מַעֲלָה הֵן בְּרוּחָנִיּוּת הֵן בְּגַשְׁמִיּוּת מְחוּיָּב לְהַשְׁגִּיחַ בְּשִׁבְעָה עֵינַיִם שֶׁיִּהְיֶ' בְּטָהֳרָה כִּי כָּל הַמַּעֲלוֹת שֶׁמַּשִּׂיג הָאָדָם הוּא ע\"י בֵּירוּרִים כַּיָּדוּעַ וא\"כ צְרִיכִין שְׁמִירָה מְעוּלָּה, וע\"כ נִמְצָא לִפְעָמִים שֶׁאָדָם נַעֲשֶׂה מְשׁוּפָּע בַּחֲסָדִים טוֹבִים הֵן בִּבְנֵי הֵן בְּחַיֵּי וְהֵן בִּמְזוֹנֵי נַעֲשֶׂה עוֹד גָּרוּעַ מִמַּה שֶׁהָיָ' מִקּוֹדֶם, הַכֹּל הוּא מִטַּעַם זֶה, השי\"ת יִשְׁמוֹר אֶת עַמּוֹ יִשְׂרָאֵל לָעַד:",
       "rashei_tevos": [
         {
           "char_start": 118,
@@ -1582,194 +1584,6 @@
   ],
   "parallels": [
     {
-      "parallel_id": "par-pp-shemos-5676-03-s01-maharal-gevurot-hashem",
-      "tier": "iyun",
-      "seg_index": 1,
-      "dibur_hamatchil_he": "וירא איש מצרי מכה איש",
-      "target_work": {
-        "sefer_he": "גבורות ה׳",
-        "author_he": "מהר״ל מפראג",
-        "intellectual_stream": "maharal",
-        "stream_label_he": "מהר״ל מפראג",
-        "reliability": "primary"
-      },
-      "display_ref_he": "גבורות ה׳ למהר״ל, פרק ג׳",
-      "sefaria_ref": "Gevurot Hashem 3:2",
-      "sefaria_url": "https://www.sefaria.org/Gevurot_Hashem.3.2",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Gevurot_Hashem.3.2",
-      "target_excerpt_he": "שהיו ישראל במצרים כמו שנבלע העובר בבטן אמו, כי כן היו ישראל במצרים כמו העובר שמתהוה בבטן אמו ולבסוף יוצא כאשר נשלם הוייתו, וכור הברזל מברר את הכסף מן הסיגים עד שנעשו אומה שלמה.",
-      "relationship_type": "lineage_root",
-      "rhetorical_stance": "mashal_isomorphism",
-      "stratum": "maharal_shelah_ramchal",
-      "scope": "segment",
-      "footnote_he": "המהר״ל בגבורות ה׳ מבאר את כפילות המשלים של גלות מצרים – 'כור הברזל' המצרף ומזקק את הפסולת, ו'עובר בבטן אמו' המתהווה בהעלם עד גמר צורתו בלידת הגאולה.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-shemos-5676-03-s01-maharal-gevurot-hashem",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים."
-      },
-      "guiding_question_he": "מה משלימים שני המשלים של כור הברזל ועובר במעי אמו בביאור מהות גלות מצרים לפי המהר״ל?",
-      "one_line_note_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים.",
-      "also_in_anthology": [
-        "ילקוט שמעוני ואתחנן רמז תתכ״ז"
-      ],
-      "blueprint_step_ids": [
-        "p1-m1"
-      ],
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Gevurot_Hashem.3.2"
-    },
-    {
-      "parallel_id": "par-pp-shemos-5676-03-s01-besht-ur-source-karvah",
-      "tier": "iyun",
-      "seg_index": 1,
-      "dibur_hamatchil_he": "וירא איש מצרי מכה איש עברי מאחיו",
-      "target_work": {
-        "sefer_he": "תולדות יעקב יוסף",
-        "author_he": "רבי יעקב יוסף מפולנאה (בשם הבעש״ט)",
-        "intellectual_stream": "classic_chassidus",
-        "stream_label_he": "חסידות קלאסית",
-        "reliability": "primary",
-        "court_id": "besht_maggid"
-      },
-      "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
-      "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
-      "sefaria_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
-      "target_excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית צריך לגאול את נפשו בפרטות.",
-      "relationship_type": "lineage_root",
-      "rhetorical_stance": "oral_ur_source",
-      "stratum": "beshtian_chabad_general",
-      "scope": "segment",
-      "footnote_he": "שורש תורת הבעש״ט המצוטט במקביל בתולדות יעקב יוסף ('כמו ששמעתי') ובדגל מחנה אפרים ('מקובל מאדוני אבי זקני'): הגאולה הפרטית של הנפש משעבוד היצר קודמת ומכינה את הגאולה הכללית.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-shemos-5676-03-s01-besht-ur-source-karvah",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
-      },
-      "guiding_question_he": "כיצד מתלכדים התולדות יעקב יוסף ודגל מחנה אפרים בשחזור תורת הבעש״ט על גאולת הנפש הפרטית?",
-      "one_line_note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
-      "also_in_anthology": [
-        "דגל מחנה אפרים פרשת ויחי",
-        "בעל שם טוב על התורה ויחי"
-      ],
-      "blueprint_step_ids": [
-        "p1-m1"
-      ],
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4"
-    },
-    {
-      "parallel_id": "par-pp-shemos-5676-03-s03-torah-or-terumah-80a-s",
-      "tier": "iyun",
-      "seg_index": 3,
-      "dibur_hamatchil_he": "ולפי האמור יובן ענין דתן",
-      "target_work": {
-        "sefer_he": "תורה אור",
-        "author_he": "רבי שניאור זלמן מלאדי (בעל התניא)",
-        "intellectual_stream": "classic_chassidus",
-        "stream_label_he": "חסידות קלאסית",
-        "reliability": "primary",
-        "court_id": "chabad"
-      },
-      "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
-      "sefaria_ref": "Torah Or, Terumah 80a",
-      "sefaria_url": "https://www.sefaria.org/Torah_Or",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Torah_Or",
-      "target_excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל אחר כך החפץ לרשותו.",
-      "relationship_type": "halachic_bridge",
-      "rhetorical_stance": "halachic_aggadic_bridge",
-      "stratum": "beshtian_chabad_general",
-      "scope": "segment",
-      "footnote_he": "בעל התניא בתורה אור מבאר את עליית בירורי ששת ימי המעשה לקדושת השבת על פי משל הלכתי מדיני קניין כסף: ירידת הכוחות לברר ניצוצות בחול היא נתינת הדמים שעל ידה נשלם הקניין בשבת.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-shemos-5676-03-s03-torah-or-terumah-80a-s",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
-      },
-      "guiding_question_he": "כיצד משמש משל קניין הכסף בתורה אור לביאור היחס בין עבודת הבירורים בימי המעשה לבין עליית השבת?",
-      "one_line_note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
-      "blueprint_step_ids": [
-        "p3-m1"
-      ],
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Torah_Or"
-    },
-    {
-      "parallel_id": "par-pp-shemos-5676-03-s03-kotzk-emet-veemunah-ne",
-      "tier": "iyun",
-      "seg_index": 3,
-      "dibur_hamatchil_he": "ולפי האמור יובן ענין דתן ואבירם דהנה",
-      "target_work": {
-        "sefer_he": "אמת ואמונה",
-        "author_he": "רבי מנחם מנדל מקוצק",
-        "intellectual_stream": "kotzk_gur_peshischa",
-        "stream_label_he": "בית קוצק–גור–פשיסחא",
-        "reliability": "oral_tradition",
-        "court_id": "kotzk"
-      },
-      "display_ref_he": "אמת ואמונה, נקודת האמת שבלב",
-      "sefaria_ref": "Otzaria:אמת ואמונה#125",
-      "sefaria_url": "",
-      "source_provider": "otzaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "target_excerpt_he": "אמר הרבי מקוצק: הקדוש ברוך הוא מבקש מן האדם נקודת אמת פנימית אחת שאינה משועבדת להרגל ולמנהג מלומדה, ואפילו ניצוץ אמת אחד דוחה חושך רב.",
-      "relationship_type": "dialectical_contrast",
-      "rhetorical_stance": "shared_kushya_divergent_terutz",
-      "stratum": "polish_pshischa_kotzk_sochatchov",
-      "scope": "segment",
-      "footnote_he": "שורש קוצקאי המשותף לקושיא על מצוות אנשים מלומדה: בקוצק הדגש הוא על ביקורת חריפה נגד החיצוניות, ואילו השם משמואל מפתח מכאן דרך עבודה הדרגתית שבה הנקודה הפנימית מחיה ומקדשת גם את הלבושים החיצוניים.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-shemos-5676-03-s03-kotzk-emet-veemunah-ne",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "תביעת נקודת האמת של הרבי מקוצק מול בניין העבודה ההדרגתי בשם משמואל."
-      },
-      "source_url": "https://github.com/Sivan22/otzaria-library",
-      "guiding_question_he": "כיצד ממתן ובונה השם משמואל את תביעת האמת החריפה של קוצק לכדי בניין עבודה המעלה גם את החיצוניות?",
-      "one_line_note_he": "תביעת נקודת האמת של הרבי מקוצק מול בניין העבודה ההדרגתי בשם משמואל.",
-      "shared_kushya_he": "כיצד ניצלים מעבודה חיצונית של מצוות אנשים מלומדה בשעת הסתר וקטנות?",
-      "divergent_terutz_he": "בקוצק שוללים כל תנועה חיצונית בלא התלהטות אמת, ואילו בסוכטשוב הנקודה הפנימית פועלת מתוך המעשה ההלכתי ומזככת אותו.",
-      "also_in_anthology": [
-        "אהל תורה קוצק",
-        "שיח שרפי קודש קוצק"
-      ],
-      "blueprint_step_ids": [
-        "p3-m1"
-      ],
-      "source_version_url": "https://github.com/Sivan22/otzaria-library"
-    },
-    {
       "parallel_id": "par-shemos-5676-03-05",
       "tier": "ayen_od",
       "seg_index": 2,
@@ -1836,64 +1650,48 @@
       "shared_source_refs": [
         "Yalkut Shimoni on Torah 830:2"
       ]
-    }
-  ],
-  "composite_threads": [
-    {
-      "thread_id": "thr-shemos-5676-03-s01",
-      "seg_index": 1,
-      "blueprint_step_id": "p1-m1",
-      "dibur_hamatchil_he": "וירא איש מצרי מכה איש",
-      "title_he": "הכאת המצרי וכלל הבירור בגלות מצרים ואיסור הישיבה בה",
-      "synthesis_he": "גבורות ה׳ למהר״ל, פרק ג׳: ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים. · תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט: שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
-      "steps": [
-        {
-          "stratum": "maharal_shelah_ramchal",
-          "rhetorical_stance": "mashal_isomorphism",
-          "display_ref_he": "גבורות ה׳ למהר״ל, פרק ג׳",
-          "sefaria_ref": "Gevurot Hashem 3:2",
-          "source_url": "https://www.sefaria.org/Gevurot_Hashem.3.2",
-          "excerpt_he": "שהיו ישראל במצרים כמו שנבלע העובר בבטן אמו, כי כן היו ישראל במצרים כמו העובר שמתהוה בבטן אמו ולבסוף יוצא כאשר נשלם הוייתו, וכור הברזל מברר את הכסף מן",
-          "note_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים."
-        },
-        {
-          "stratum": "beshtian_chabad_general",
-          "rhetorical_stance": "oral_ur_source",
-          "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
-          "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
-          "source_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
-          "excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית",
-          "note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
-        }
-      ]
     },
     {
-      "thread_id": "thr-shemos-5676-03-s03",
+      "self_ref_id": "sref-knal-shemos-5676-03-s03-844",
       "seg_index": 3,
-      "blueprint_step_id": "p3-m1",
-      "dibur_hamatchil_he": "ולפי האמור יובן ענין דתן",
-      "title_he": "טהרת הטוב הנשאב מהקליפות וחטא דתן ואבירם בגאות קין",
-      "synthesis_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א: משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת. · אמת ואמונה, נקודת האמת שבלב: תביעת נקודת האמת של הרבי מקוצק מול בניין העבודה ההדרגתי בשם משמואל.",
-      "steps": [
-        {
-          "stratum": "beshtian_chabad_general",
-          "rhetorical_stance": "halachic_aggadic_bridge",
-          "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
-          "sefaria_ref": "Torah Or, Terumah 80a",
-          "source_url": "https://www.sefaria.org/Torah_Or",
-          "excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל",
-          "note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
-        },
-        {
-          "stratum": "polish_pshischa_kotzk_sochatchov",
-          "rhetorical_stance": "shared_kushya_divergent_terutz",
-          "display_ref_he": "אמת ואמונה, נקודת האמת שבלב",
-          "sefaria_ref": "Otzaria:אמת ואמונה",
-          "source_url": "https://github.com/Sivan22/otzaria-library",
-          "excerpt_he": "אמר הרבי מקוצק: הקדוש ברוך הוא מבקש מן האדם נקודת אמת פנימית אחת שאינה משועבדת להרגל ולמנהג מלומדה, ואפילו ניצוץ אמת אחד דוחה חושך רב.",
-          "note_he": "תביעת נקודת האמת של הרבי מקוצק מול בניין העבודה ההדרגתי בשם משמואל."
-        }
-      ]
+      "source_anchor": {
+        "char_start": 844,
+        "char_end": 848,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Shemot 7:10",
+      "target_maamar_id": "shemos-5676-03",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot.7.10-13",
+      "target_excerpt_he": "וירא איש מצרי מכה איש עברי מאחיו ויפן כה וכה וירא כי אין איש ויך את המצרי, וברש\"י ראה מה עשה לו בבית ומה עשה לו בשדה וירא שאין איש עתיד לצאת ממנו שיתגייר, נראה דהנה כל גלות מצרים הי'",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.93,
+      "target_step_he": "הכאת המצרי וכלל הבירור בגלות מצרים ואיסור הישיבה בה",
+      "target_summary_he": "הכאת המצרי וכלל הבירור בגלות מצרים ואיסור הישיבה בה"
+    },
+    {
+      "self_ref_id": "sref-knal-shemos-5676-03-s03-991",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 991,
+        "char_end": 995,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Shemot 7:10",
+      "target_maamar_id": "shemos-5676-03",
+      "target_seg_index": 1,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Shemot.7.10-13",
+      "target_excerpt_he": "וירא איש מצרי מכה איש עברי מאחיו ויפן כה וכה וירא כי אין איש ויך את המצרי, וברש\"י ראה מה עשה לו בבית ומה עשה לו בשדה וירא שאין איש עתיד לצאת ממנו שיתגייר, נראה דהנה כל גלות מצרים הי'",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.65,
+      "target_step_he": "הכאת המצרי וכלל הבירור בגלות מצרים ואיסור הישיבה בה",
+      "target_summary_he": "הכאת המצרי וכלל הבירור בגלות מצרים ואיסור הישיבה בה"
     }
   ]
 }

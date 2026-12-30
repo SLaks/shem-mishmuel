@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-30T14:09:51.512957+00:00",
+  "generated_at": "2026-12-30T15:44:16.941373+00:00",
   "stats": {
-    "dossier_count": 63,
-    "total_occurrences": 176,
-    "deduplicated_occurrence_count": 113,
-    "multi_stratum_count": 63
+    "dossier_count": 59,
+    "total_occurrences": 166,
+    "deduplicated_occurrence_count": 107,
+    "multi_stratum_count": 59
   },
   "dossiers": [
     {
@@ -764,15 +764,6 @@
       ],
       "occurrences": [
         {
-          "maamar_id": "shemos-5672-04",
-          "section_id": "shemos",
-          "year_he": "תרע\"ב",
-          "seg_index": 2,
-          "dibur_hamatchil_he": "והנה יצי\"מ היתה בסגנון בריאת",
-          "local_delta_he": "הפסקת שעבוד הנפשות בדין בתשרי לעומת יציאה ברחמים בניסן",
-          "is_primary_note": false
-        },
-        {
           "maamar_id": "vayigash-5671-03",
           "section_id": "vayigash",
           "year_he": "תרע\"א",
@@ -797,9 +788,9 @@
       "anchor_ref": "Bereshit Rabbah 96:1",
       "anchor_display_he": "בראשית רבה צ״ו:א׳",
       "title_he": "סוגיית בראשית רבה צ״ו:א׳",
-      "synthesis_he": "רמב\"ם, הלכות יסודי התורה ז׳:ד׳: ברמב״ם בהלכות יסודי התורה נפסק שאין הנבואה שורה אלא מתוך שמחה וטוב לב, מה שמאיר · דרשות הר\"ן ה׳:כ״ד: הסבר הר״ן על תלות הכוח הנבואי והמדמה בהפעלת הלב ובשמחה · של״ה הקדוש, פרשת ויחי, דרך חיים תוכחת מוסר אות ג׳: תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו. · תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א: משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
-      "primary_maamar_id": "shemos-5671-02",
-      "primary_seg_index": 1,
+      "synthesis_he": "רמב\"ם, הלכות יסודי התורה ז׳:ד׳: ברמב״ם בהלכות יסודי התורה נפסק שאין הנבואה שורה אלא מתוך שמחה וטוב לב, מה שמאיר · דרשות הר\"ן ה׳:כ״ד: הסבר הר״ן על תלות הכוח הנבואי והמדמה בהפעלת הלב ובשמחה · של״ה הקדוש, פרשת ויחי, דרך חיים תוכחת מוסר אות ג׳: תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו. · דרך חיים ה׳:ד׳:ח׳: בדרך חיים מבאר המהר\"ל כי יעקב הוא תכלית האבות וסופם, ולכן כשם שאברהם הראה את",
+      "primary_maamar_id": "vayechi-5674-06",
+      "primary_seg_index": 3,
       "musag_ids": [],
       "witnesses": [
         {
@@ -830,52 +821,34 @@
           "role_note_he": "תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו."
         },
         {
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "דרך חיים ה׳:ד׳:ח׳",
+          "sefaria_ref": "Derekh Chayyim 5:4:8",
+          "source_url": "https://www.sefaria.org/Derekh_Chayyim_5.4.8",
+          "excerpt_he": "וכמו שהראה הקב\"ה לאברהם את שעבוד מצרים והגאולה, כך הראה ליעקב סוף כל הגליות, וכמו שאמרו* (ב\"ר צו, א) בקש יעקב לגלות את הקץ, נסתלקה ממנו שכינה. וזה כי יעקב",
+          "role_note_he": "בדרך חיים מבאר המהר\"ל כי יעקב הוא תכלית האבות וסופם, ולכן כשם שאברהם הראה את ההתחלה כך נמסר ליעקב סוף כל הגלויות"
+        },
+        {
           "stratum": "beshtian_chabad_general",
-          "rhetorical_stance": "halachic_aggadic_bridge",
-          "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
-          "sefaria_ref": "Torah Or, Terumah 80a",
-          "source_url": "https://www.sefaria.org/Torah_Or",
-          "excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל",
-          "role_note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "באר מים חיים, בראשית מ״ט:ב׳:א׳",
+          "sefaria_ref": "Be'er Mayim Chaim, Genesis 49:2:1",
+          "source_url": "https://www.sefaria.org/Be%27er_Mayim_Chaim%2C_Genesis_49.2.1",
+          "excerpt_he": "הקבצו ושמעו וגו' ושמעו אל וגו'. אומרו שני פעמים ושמעו יתכוון על דרך אומרם ז\"ל (בראשית רבה צ\"ח, ב') ביקש לגלות להם את הקץ ונסתלקה הימנו שכינה וכו', ונמצאת",
+          "role_note_he": "ביאור כפילות הלשון ושמעו בין הדבר הכללי של הקץ לדבריו הפרטיים לכל שבט"
         },
         {
           "stratum": "polish_pshischa_kotzk_sochatchov",
           "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "פרי צדיק, בראשית, ויגש אות י״ג",
-          "sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
-          "source_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
-          "excerpt_he": "וירא יוסף את אחיו ויכירם ויתנכר אליהם, יש לומר שמפני שעלה על דעתו פן יכירוהו אחיו שהיו קדושי עליון על ידי הזיו מאור פניו שלו, ועל זה התגבר שהטמין והסתיר את",
-          "role_note_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון."
-        },
-        {
-          "stratum": "polish_pshischa_kotzk_sochatchov",
-          "rhetorical_stance": "plugta_counter_thesis",
-          "display_ref_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה",
-          "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
-          "source_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
-          "excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
-          "role_note_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב."
-        },
-        {
-          "stratum": "internal_cross_parsha",
-          "rhetorical_stance": "longitudinal_evolution",
-          "display_ref_he": "שם משמואל, שמות תרע\"ג",
-          "sefaria_ref": "Shem MiShmuel, Shemot 4:15",
-          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Shemot_4.15",
-          "excerpt_he": "...הי' יותר יוצדק לומר אשר באו שהוא לשון עבר, אלא שבודאי שכשבאו למצרים כל אחד ואחד קשר עצמו בקשר אמיץ בהשי\"ת והוסיפו לעצמן דביקות ואומץ הלב לבל יטמעו בין",
-          "role_note_he": "בשם משמואל שמות תרע״ג מתבאר שיוסף סבל עליו את משאוי מצרים כך שישראל לא הרגישו בסכנה והקשר עלול היה להתרופף, לעומת יעקב שראה את עצמו תמיד כמתחיל מחדש."
+          "display_ref_he": "מחשבות חרוץ ח׳:י״ג",
+          "sefaria_ref": "Machshavot Charutz 8:13",
+          "source_url": "https://www.sefaria.org/Machshavot_Charutz_8.13",
+          "excerpt_he": "...ידי זה והשיב לב אבות וגו' (כמה שכתוב סוף עדיות) דידוע דהאבות כבר תיקנו חטא אדם הראשון אלא שהם תיקנו רק מצד עצמם ושרשם שהם אבות העולם, אבל מצד ההתפשטות",
+          "role_note_he": "המחבר מבאר כי קודם הבירור נראים לבבות האבות והבנים כמופרדים, וידיעת הקץ שייכת רק למי שכבר נשלם למעלה מהבחירה."
         }
       ],
       "occurrences": [
-        {
-          "maamar_id": "shemos-5671-02",
-          "section_id": "shemos",
-          "year_he": "תרע\"א",
-          "seg_index": 1,
-          "dibur_hamatchil_he": "להבין מה שנראה במדרשים חלוקים",
-          "local_delta_he": "יישוב ארבעת המדרשים בשעבוד הרוחני והגשמי ושלש סעודות שבת",
-          "is_primary_note": true
-        },
         {
           "maamar_id": "vayechi-5671-03",
           "section_id": "vayechi",
@@ -892,7 +865,7 @@
           "seg_index": 3,
           "dibur_hamatchil_he": "אך ברש\"י איתא דעת אחרת",
           "local_delta_he": "סילוק השכינה לפי רש״י והזוהר מחמת צער הגלויות",
-          "is_primary_note": false
+          "is_primary_note": true
         }
       ]
     },
@@ -1075,88 +1048,12 @@
       ]
     },
     {
-      "dossier_id": "dos-192376f3b0",
-      "anchor_ref": "Esther Rabbah 1:10",
-      "anchor_display_he": "אסתר רבה א׳:י׳",
-      "title_he": "סוגיית אסתר רבה א׳:י׳",
-      "synthesis_he": "אסתר רבה א׳:י׳: הקשת גניבת השכל האלוקי בחילול התורה לגניבת המנוחה בחילול · מתנות כהונה: המפרש מציע שני ביאורים לניב הארמי ומבהיר שכוונתו להטחת דברים כלפי מעלה · תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א: משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת. · שם משמואל, חנוכה תרע\"ט: בשני המקומות מביא השם משמואל את ביאור אביו האבני נזר למדרש אסתר תנו ימים כנגד",
-      "primary_maamar_id": "chanukah-5678-04",
-      "primary_seg_index": 3,
-      "musag_ids": [],
-      "witnesses": [
-        {
-          "stratum": "chazal_piyyut_midrash",
-          "rhetorical_stance": "yesod_lineage",
-          "display_ref_he": "אסתר רבה א׳:י׳",
-          "sefaria_ref": "Esther Rabbah 1:10",
-          "source_url": "https://www.sefaria.org/Esther_Rabbah_1.10",
-          "excerpt_he": "בַּיָּמִים הָהֵם (אסתר א, ב), זֶה הוּא אֶחָד מִן הַמְּקוֹמוֹת שֶׁהָיוּ מַלְאֲכֵי הַשָּׁרֵת מְדַדִּין פִּיתְקִין לִפְנֵי הַקָּדוֹשׁ בָּרוּךְ הוּא",
-          "role_note_he": "הקשת גניבת השכל האלוקי בחילול התורה לגניבת המנוחה בחילול"
-        },
-        {
-          "stratum": "rishonim_supercommentaries",
-          "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "מתנות כהונה",
-          "sefaria_ref": "Matnot Kehunah on Esther Rabbah 1:10:2",
-          "excerpt_he": "מדרין פתקין. זורקין צרורות כד\"א שקל קלא פתק ביה או פי' כותבי גזירות כמו פתקה של חוה פתקה של ירושלים ור\"ל הטיחו דברים כלפי מעלה:",
-          "role_note_he": "המפרש מציע שני ביאורים לניב הארמי ומבהיר שכוונתו להטחת דברים כלפי מעלה"
-        },
-        {
-          "stratum": "beshtian_chabad_general",
-          "rhetorical_stance": "halachic_aggadic_bridge",
-          "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
-          "sefaria_ref": "Torah Or, Terumah 80a",
-          "source_url": "https://www.sefaria.org/Torah_Or",
-          "excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל",
-          "role_note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
-        },
-        {
-          "stratum": "internal_same_parsha_cross_year",
-          "rhetorical_stance": "mashal_isomorphism",
-          "display_ref_he": "שם משמואל, חנוכה תרע\"ט",
-          "sefaria_ref": "Shem MiShmuel, Chanukah 54",
-          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Chanukah_54",
-          "excerpt_he": "...האפיקורסות בישראל ואז הי' כח צדוק ובייתוס שכפרו בתורה שבע\"פ, והנה תורה שבכתב היא סתומה וחתומה כתובה על גשם הקלף ותורה שבע\"פ היא החכמה והפנימית של תורה",
-          "role_note_he": "בשני המקומות מביא השם משמואל את ביאור אביו האבני נזר למדרש אסתר תנו ימים כנגד ימים, שכל פגם בקדושה אצל ישראל מוסר את אור אותה בחינה לידי האומות. בחנוכה תרע\"ט משלים הרבי"
-        },
-        {
-          "stratum": "internal_cross_parsha",
-          "rhetorical_stance": "longitudinal_evolution",
-          "display_ref_he": "שם משמואל, וישלח תרע\"ו",
-          "sefaria_ref": "Shem MiShmuel, Vayishlach 7:20",
-          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayishlach_7.20",
-          "excerpt_he": "...גרם לו זה ששלח אליו מלאכים והשיג גיאות מזה ע\"כ הרשיע עוד יותר, וזהו ענין מצרים שצד הרע יש לו יניקה ממנו עכת\"ד, ויש לפרש על דרך זה באופן אחר בהקדם דברי",
-          "role_note_he": "בשם משמואל וישלח תרע״ו מובא במלואו פירוש האבני נזר למדרש אסתר כי כשישראל פוגמים בשבת לוקחים אומות העולם את המנוחה, וזהו הדבר שהוזכר כאן בקיצור."
-        }
-      ],
-      "occurrences": [
-        {
-          "maamar_id": "chanukah-5678-04",
-          "section_id": "chanukah",
-          "year_he": "תרע\"ח",
-          "seg_index": 3,
-          "dibur_hamatchil_he": "ונראה לומר עפי\"מ שהגיד כ\"ק",
-          "local_delta_he": "הקשת גניבת השכל האלוקי בחילול התורה לגניבת המנוחה בחילול שבת",
-          "is_primary_note": true
-        },
-        {
-          "maamar_id": "shemos-5677-01",
-          "section_id": "shemos",
-          "year_he": "תרע\"ז",
-          "seg_index": 9,
-          "dibur_hamatchil_he": "ומעתה נבא לביאור מה שאמר",
-          "local_delta_he": "ביאור לשון היחיד של פרעה בלקיחת כוח האחדות מישראל",
-          "is_primary_note": false
-        }
-      ]
-    },
-    {
       "dossier_id": "dos-d1a9ea580b",
       "anchor_ref": "Exodus 1:1",
       "anchor_display_he": "שמות א׳:א׳",
       "title_he": "סוגיית שמות א׳:א׳",
-      "synthesis_he": "אור הצפון ו׳: באור הצפון מבואר הכתוב הנני נשפט אותך כמלמד שגם הקב״ה כביכול נשפט עם האדם בבחינת · אור חדש ג׳:א׳:ו׳: באור חדש מבאר המהר״ל שבישראל אין כליה ולכן המכה אינה עומדת בפני עצמה אלא נובעת · תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט: שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל. · מאור ושמש, שמות ג׳: במאור ושמש מבואר שדברי רוח הקודש הם נצחיים, ולכן בקריאת שמות השבטים נתלבש כח",
-      "primary_maamar_id": "shemos-5675-02",
+      "synthesis_he": "אור הצפון ו׳: באור הצפון מבואר הכתוב הנני נשפט אותך כמלמד שגם הקב״ה כביכול נשפט עם האדם בבחינת · אור חדש ג׳:א׳:ו׳: באור חדש מבאר המהר״ל שבישראל אין כליה ולכן המכה אינה עומדת בפני עצמה אלא נובעת · מאור ושמש, שמות ג׳: במאור ושמש מבואר שדברי רוח הקודש הם נצחיים, ולכן בקריאת שמות השבטים נתלבש כח · חידושי הרי\"ם על התורה, שמות ג׳: בחידושי הרי״ם על התורה מבואר כי מה שמצירים לישראל מכוון לעצם הגאולה בתוספות",
+      "primary_maamar_id": "shemos-5673-03",
       "primary_seg_index": 1,
       "musag_ids": [],
       "witnesses": [
@@ -1180,16 +1077,7 @@
         },
         {
           "stratum": "beshtian_chabad_general",
-          "rhetorical_stance": "oral_ur_source",
-          "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
-          "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
-          "source_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
-          "excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית",
-          "role_note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
-        },
-        {
-          "stratum": "beshtian_chabad_general",
-          "rhetorical_stance": "oral_ur_source",
+          "rhetorical_stance": "complementary_elaboration",
           "display_ref_he": "מאור ושמש, שמות ג׳",
           "sefaria_ref": "Maor VaShemesh, Shemot 3",
           "source_url": "https://www.sefaria.org/Maor_VaShemesh%2C_Shemot_3",
@@ -1198,12 +1086,12 @@
         },
         {
           "stratum": "polish_pshischa_kotzk_sochatchov",
-          "rhetorical_stance": "yesod_lineage",
+          "rhetorical_stance": "complementary_elaboration",
           "display_ref_he": "חידושי הרי\"ם על התורה, שמות ג׳",
           "sefaria_ref": "Chiddushei HaRim on Torah, Shemot 3",
           "source_url": "https://www.sefaria.org/Chiddushei_HaRim_on_Torah%2C_Shemot_3",
           "excerpt_he": "...וגם כבר הזכירו פ' ויגש. אולם במדרש חז\"ל השבטים ע\"ש גאולתם נק' ראובן כי ראה ה' שמעון וישמע ה' כו' וכן כולם ע\"ש. מבואר כי לעולם מה שמצירין את ישראל המכוון",
-          "role_note_he": "בחידושי הרי״ם מבואר שכל מיצר נועד לתוספת בירור וגאולה, ושמות השבטים שהולכים עמהם מבטאים את מהותם ותכליתם הקדומה."
+          "role_note_he": "בחידושי הרי״ם על התורה מבואר כי מה שמצירים לישראל מכוון לעצם הגאולה בתוספות בירור וטובה, ולכן השמות המורים על הגאולה הולכים עמם כבר בכניסתם למצרים."
         },
         {
           "stratum": "internal_same_parsha_cross_year",
@@ -1222,6 +1110,15 @@
           "source_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.2.1-8",
           "excerpt_he": "והנה יעקב אע\"ה אחר שבא שלם מעשו ומלבן והשלים כל הברורים השייכים לחלק נשמתו נאמר בו שמירת שבת, ויחן את פני העיר שקבע תחומין, אך אז התחיל בירור הנוגע לכל",
           "role_note_he": "פיתוח מקביל של היסוד בפרשת וישב תרע\"ב: יישוב עניין יעקב והמדרש: אסור להקדים שלווה בלא עבודת הבירור"
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, חנוכה תרע\"ב אות ב׳",
+          "sefaria_ref": "Shem MiShmuel, Chanukah 3:2",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel,_Chanukah.3",
+          "excerpt_he": "כשנכנסו יוונים להיכל טמאו כל השמנים שבהיכל, וכשגברו מלכות בית חשמונאי ונצחום בדקו ולא מצאו אלא פך אחד של שמן שהי' מונח בחותמו של כה\"ג, הנה שמן הוא חכמה",
+          "role_note_he": "פיתוח מקביל של היסוד בחנוכה תרע\"ב: היראה כשורש השמן והחכמה לעומת חוצפת יוון ונקודת כהן גדול"
         }
       ],
       "occurrences": [
@@ -1232,7 +1129,7 @@
           "seg_index": 1,
           "dibur_hamatchil_he": "במדרש ואלה שמות בני ישראל",
           "local_delta_he": "ביאור שיתוף השכינה בצרת ישראל והתעלות התפילה אל צער כביכול",
-          "is_primary_note": false
+          "is_primary_note": true
         },
         {
           "maamar_id": "shemos-5674-02",
@@ -1250,7 +1147,7 @@
           "seg_index": 1,
           "dibur_hamatchil_he": "במד\"ר ואלה שמות בני ישראל",
           "local_delta_he": "טעם חזרת שמות השבטים כדי להקדים הרפואה של הגאולה לגלות",
-          "is_primary_note": true
+          "is_primary_note": false
         },
         {
           "maamar_id": "shemos-5683-01",
@@ -1277,20 +1174,11 @@
       "anchor_ref": "Exodus 1:12",
       "anchor_display_he": "שמות א׳:י״ב",
       "title_he": "סוגיית שמות א׳:י״ב",
-      "synthesis_he": "משכיל לדוד, שמות א׳:י״ב:א׳: שים לב לראיית משכיל לדוד מפסוק פרו וישרצו כי כ״ף הדמיון משווה בין מחשבת העינוי · אור החיים על שמות א׳:י״ב:א׳: האור החיים מביא את דברי הזוהר על עת אשר שלט האדם באדם לרע לו, ומבאר שכשיעור · גבורות ה׳ למהר״ל, פרק ג׳: ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים. · פלא יועץ מ״ז:ז׳: פלא יועץ מחבר את הפסוק וכאשר יענו אותו כן ירבה עם דברי המקובלים על אשר שלט האדם",
-      "primary_maamar_id": "shemos-5684-01",
-      "primary_seg_index": 2,
+      "synthesis_he": "אור החיים על שמות א׳:י״ב:א׳: האור החיים מביא את דברי הזוהר על עת אשר שלט האדם באדם לרע לו, ומבאר שכשיעור · משכיל לדוד, שמות א׳:י״ב:א׳: שים לב לראיית משכיל לדוד מפסוק פרו וישרצו כי כ״ף הדמיון משווה בין מחשבת העינוי · פלא יועץ מ״ז:ז׳: הפלא יועץ קושר בין הכתוב וכאשר יענו אותו לבין שלטון אדם דקליפה באדם דקדושה · גור אריה על שמות א׳:י״ב:א׳: עיין בגור אריה בהסבר מדוע נכתב יענו וירבה בלשון עתיד כנגד נתינת לב המצריים ומאמר",
+      "primary_maamar_id": "shemos-5672-02",
+      "primary_seg_index": 1,
       "musag_ids": [],
       "witnesses": [
-        {
-          "stratum": "rishonim_supercommentaries",
-          "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "משכיל לדוד, שמות א׳:י״ב:א׳",
-          "sefaria_ref": "Maskil LeDavid, Exodus 1:12:1",
-          "source_url": "https://www.sefaria.org/Maskil_LeDavid%2C_Exodus_1.12.1",
-          "excerpt_he": "וכאשר וכולי בכל מה וכו׳ פי׳ דק״ל לרש״י דמל׳ כאשר משמע דר״ל דכיון שעשו זה לענותם אזי הקב״ה עשה זה להפרותם שכך מתפרשת מלת כאש׳ כמו ויהי כאשר ראה יעקב את רחל",
-          "role_note_he": "שים לב לראיית משכיל לדוד מפסוק פרו וישרצו כי כ״ף הדמיון משווה בין מחשבת העינוי למחשבת הריבוי"
-        },
         {
           "stratum": "rishonim_supercommentaries",
           "rhetorical_stance": "silent_verbal_source",
@@ -1301,13 +1189,13 @@
           "role_note_he": "האור החיים מביא את דברי הזוהר על עת אשר שלט האדם באדם לרע לו, ומבאר שכשיעור העינוי ממש מתברר חלק הטוב ונסמך אל הטוב והרע נפרץ מישראל."
         },
         {
-          "stratum": "maharal_shelah_ramchal",
-          "rhetorical_stance": "mashal_isomorphism",
-          "display_ref_he": "גבורות ה׳ למהר״ל, פרק ג׳",
-          "sefaria_ref": "Gevurot Hashem 3:2",
-          "source_url": "https://www.sefaria.org/Gevurot_Hashem.3.2",
-          "excerpt_he": "שהיו ישראל במצרים כמו שנבלע העובר בבטן אמו, כי כן היו ישראל במצרים כמו העובר שמתהוה בבטן אמו ולבסוף יוצא כאשר נשלם הוייתו, וכור הברזל מברר את הכסף מן",
-          "role_note_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים."
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "משכיל לדוד, שמות א׳:י״ב:א׳",
+          "sefaria_ref": "Maskil LeDavid, Exodus 1:12:1",
+          "source_url": "https://www.sefaria.org/Maskil_LeDavid%2C_Exodus_1.12.1",
+          "excerpt_he": "וכאשר וכולי בכל מה וכו׳ פי׳ דק״ל לרש״י דמל׳ כאשר משמע דר״ל דכיון שעשו זה לענותם אזי הקב״ה עשה זה להפרותם שכך מתפרשת מלת כאש׳ כמו ויהי כאשר ראה יעקב את רחל",
+          "role_note_he": "שים לב לראיית משכיל לדוד מפסוק פרו וישרצו כי כ״ף הדמיון משווה בין מחשבת העינוי למחשבת הריבוי"
         },
         {
           "stratum": "maharal_shelah_ramchal",
@@ -1316,7 +1204,7 @@
           "sefaria_ref": "Pele Yoetz 47:7",
           "source_url": "https://www.sefaria.org/Pele_Yoetz_47.7",
           "excerpt_he": "וכבר אמרו (שמו\"ר כא ה) ופרעה הקריב (שמות יד י) שהקריב את ישראל לאביהם שבשמים. ואמרו (מגילה יד, א) גדולה הסרת טבעת שהסיר אחשורוש ונתן להמן יותר מארבעים",
-          "role_note_he": "פלא יועץ מחבר את הפסוק וכאשר יענו אותו כן ירבה עם דברי המקובלים על אשר שלט האדם באדם לרע לו, כרמז לבירור ניצוצי הקדושה מתוך הקליפות."
+          "role_note_he": "הפלא יועץ קושר בין הכתוב וכאשר יענו אותו לבין שלטון אדם דקליפה באדם דקדושה, ומבאר שלפי עומק הגלות והשעבוד כן מתרבה בירור ניצוצי הקדושה."
         },
         {
           "stratum": "maharal_shelah_ramchal",
@@ -1328,13 +1216,13 @@
           "role_note_he": "עיין בגור אריה בהסבר מדוע נכתב יענו וירבה בלשון עתיד כנגד נתינת לב המצריים ומאמר חז״ל אתם אומרים פן ירבה"
         },
         {
-          "stratum": "beshtian_chabad_general",
-          "rhetorical_stance": "halachic_aggadic_bridge",
-          "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
-          "sefaria_ref": "Torah Or, Terumah 80a",
-          "source_url": "https://www.sefaria.org/Torah_Or",
-          "excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל",
-          "role_note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
+          "stratum": "maharal_shelah_ramchal",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "חידושי אגדות למהר״ל סוטה",
+          "sefaria_ref": "Otzaria:חידושי אגדות למהר״ל סוטה",
+          "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/MoreBooks/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%AA%D7%9C%D7%9E%D7%95%D7%93%20%D7%91%D7%91%D7%9C%D7%99/%D7%90%D7%97%D7%A8%D7%95%D7%A0%D7%99%D7%9D/%D7%97%D7%99%D7%93%D7%95%D7%A9%D7%99%20%D7%90%D7%92%D7%93%D7%95%D7%AA%20%D7%9C%D7%9E%D7%94%D7%A8%D7%B4%D7%9C/%D7%97%D7%99%D7%93%D7%95%D7%A9%D7%99%20%D7%90%D7%92%D7%93%D7%95%D7%AA%20%D7%9C%D7%9E%D7%94%D7%A8%D7%B4%D7%9C%20%D7%A1%D7%95%D7%98%D7%94.txt",
+          "excerpt_he": "*) ע׳ גבורות שם. וכאשר יענו אותו כן ירבה וכן יפרוץ כן רבה וכן פרץ מבעיא ליה אמר ריש לקיש רוח הקודש מבשרתן כן ירבה וכן יפרוץ כי השיעבוד הוא למעטם ועי״ז",
+          "role_note_he": "בחדושי אגדות סוטה מבאר המהר״ל שהשעבוד מחליש את החומר ועל ידי כך נדבקים הנפש והרוח בכח קדוש, ולכן רוח הקודש מבשרת ריבוי כמידת העינוי."
         },
         {
           "stratum": "polish_pshischa_kotzk_sochatchov",
@@ -1354,7 +1242,7 @@
           "seg_index": 1,
           "dibur_hamatchil_he": "וכאשר יענו אותו כן ירבה",
           "local_delta_he": "בירור ניצוצות הטוב מן המצרים מיד בשעת מחשבת העינוי",
-          "is_primary_note": false
+          "is_primary_note": true
         },
         {
           "maamar_id": "shemos-5677-03",
@@ -1372,7 +1260,7 @@
           "seg_index": 2,
           "dibur_hamatchil_he": "וכאשר יענו אותו כן ירבה",
           "local_delta_he": "החלשת כוחות החיצונים במחשבת הגוים וסיבת ששה בכרס אחד",
-          "is_primary_note": true
+          "is_primary_note": false
         }
       ]
     },
@@ -1873,13 +1761,13 @@
           "role_note_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון."
         },
         {
-          "stratum": "downstream_reception",
-          "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "אמרי אמת, פרשת מקץ–ויגש ד״ה צפנת פענח",
-          "sefaria_ref": "Otzaria:אמרי אמת",
+          "stratum": "polish_pshischa_kotzk_sochatchov",
+          "rhetorical_stance": "biographical_vignette",
+          "display_ref_he": "שיח שרפי קודש, מעשה בזקני חסידי פשיסחא",
+          "sefaria_ref": "Otzaria:שיח שרפי קודש",
           "source_url": "https://github.com/Sivan22/otzaria-library",
-          "excerpt_he": "ויקרא פרעה שם יוסף צפנת פענח, דקדק האמרי אמת שלפי פירוש רש״י מפרש הצפונות היה צריך להיקרא פענח צפונות, אלא שמרמז על כחו של יוסף להסתיר את עצמו, וזהו צפנת",
-          "role_note_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה."
+          "excerpt_he": "[מסופר שכשבאו זקני חסידי פשיסחא לתהות על קנקנו, נענה ואמר: הכתוב מספר שהשבטים לא הכירו את יוסף וחשבוהו למצרי, ותמוה שיחשבו את יוסף הצדיק למצרי, אלא שהצדיק",
+          "role_note_he": "[תולדות ומעשה רב: תשובת הרבי לזקני חסידי פשיסחא על הסתרת יוסף הצדיק.]"
         }
       ],
       "occurrences": [
@@ -3317,20 +3205,11 @@
       "anchor_ref": "Genesis 48:8",
       "anchor_display_he": "בראשית מ״ח:ח׳",
       "title_he": "סוגיית בראשית מ״ח:ח׳",
-      "synthesis_he": "ברטנורא על התורה, בראשית מ״ח:ח׳:א׳: הברטנורא מיישב שזכות יעקב הגנה על בניו ממש אף כשיצאו מהם רשעים כיהודה, בשונה · מזרחי, בראשית מ״ח:ח׳:א׳: עיין במזרחי המיישב בין פירוש רש\"י לתנחומא בקשר לשאלת יעקב ותשובת יוסף · לבוש האורה מ״ח:ט׳:א׳: בלבוש האורה מבואר שאם היה פגם ייחוס לא הייתה תפילת יוסף מועלת, ולכן הראה שהאם · ישמח משה, ויצא י״ג:א׳: עיין בישמח משה המקשר את ירבעם אחאב ויהוא לאחיזת לבן במידת היסוד של יוסף",
+      "synthesis_he": "מזרחי, בראשית מ״ח:ח׳:א׳: עיין במזרחי המיישב בין פירוש רש\"י לתנחומא בקשר לשאלת יעקב ותשובת יוסף · לבוש האורה מ״ח:ט׳:א׳: בלבוש האורה מבואר שאם היה פגם ייחוס לא הייתה תפילת יוסף מועלת, ולכן הראה שהאם · ישמח משה, ויצא י״ג:א׳: עיין בישמח משה המקשר את ירבעם אחאב ויהוא לאחיזת לבן במידת היסוד של יוסף · בעלי ברית אברם ד׳: בבעלי ברית אברם מבואר כי מאחר שבהווה הם צדיקים ואין אדם נידון אלא לשעה, בירכם",
       "primary_maamar_id": "vayechi-5672-03",
       "primary_seg_index": 1,
       "musag_ids": [],
       "witnesses": [
-        {
-          "stratum": "rishonim_supercommentaries",
-          "rhetorical_stance": "plugta_counter_thesis",
-          "display_ref_he": "ברטנורא על התורה, בראשית מ״ח:ח׳:א׳",
-          "sefaria_ref": "Bartenura on Torah, Genesis 48:8:1",
-          "source_url": "https://www.sefaria.org/Bartenura_on_Torah%2C_Genesis_48.8.1",
-          "excerpt_he": "...י\"ל דמשום דכתי' וירא ישראל ובסמוך כתי' לא יוכל לראות וקשין קראי אהדדי משום הכי הוצרך רש\"י להוציא מלת וירא ממשמעה ולפרש אותה לשון בזיון כמו אל תראוני",
-          "role_note_he": "הברטנורא מיישב שזכות יעקב הגנה על בניו ממש אף כשיצאו מהם רשעים כיהודה, בשונה מבני בנו שלא הגנה עליהם באותה מידה."
-        },
         {
           "stratum": "rishonim_supercommentaries",
           "rhetorical_stance": "complementary_elaboration",
@@ -3377,6 +3256,15 @@
           "role_note_he": "עומק בבית אהרן על קישור השורש על ידי יוסף לחכמה עליונה שאין בה שמאל ופגם"
         },
         {
+          "stratum": "beshtian_chabad_general",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "עוד יוסף חי; דרשות כ׳",
+          "sefaria_ref": "Od Yosef Chai; Derashot, Vayechi 20",
+          "source_url": "https://www.sefaria.org/Od_Yosef_Chai%3B_Derashot%2C_Vayechi_20",
+          "excerpt_he": "והנה ידוע כי יצחק אע\"ה בירך את יעקב בשם אלהים, דכתיב ויתן לך האלהים מטל השמים, ולכן גם יעקב אע\"ה בא לברך את מנשה ואפרים בשם אלהים ובעת שהתחיל לכוין בו כדי",
+          "role_note_he": "דיוק בעוד יוסף חי בסדר האותיות של מי אלה לעומת שם אלהים כביטוי לחסד ודין"
+        },
+        {
           "stratum": "internal_same_parsha_cross_year",
           "rhetorical_stance": "longitudinal_evolution",
           "display_ref_he": "שם משמואל, ויחי תרפ\"ב",
@@ -3412,92 +3300,6 @@
           "seg_index": 1,
           "dibur_hamatchil_he": "וירא ישראל את בני יוסף",
           "local_delta_he": "ציטוט פסוקי ברכת בני יוסף ודברי רש״י על סילוק השכינה",
-          "is_primary_note": false
-        }
-      ]
-    },
-    {
-      "dossier_id": "dos-c7f13c32c9",
-      "anchor_ref": "Genesis 49:1",
-      "anchor_display_he": "בראשית מ״ט:א׳",
-      "title_he": "סוגיית בראשית מ״ט:א׳",
-      "synthesis_he": "של״ה הקדוש, פרשת ויחי, דרך חיים תוכחת מוסר אות ג׳: תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו. · בית יעקב על התורה, ויחי נ״ה:ב׳: בבית יעקב על התורה מבואר על פי הזוהר כי מאחרית הימים נברר הר בית ה׳ שכולו טוב · אמת ואמונה, נקודת האמת שבלב: תביעת נקודת האמת של הרבי מקוצק מול בניין העבודה ההדרגתי בשם משמואל. · אבני נזר, אורח חיים סימן תק״א: שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים.",
-      "primary_maamar_id": "vayechi-5674-05",
-      "primary_seg_index": 1,
-      "musag_ids": [],
-      "witnesses": [
-        {
-          "stratum": "maharal_shelah_ramchal",
-          "rhetorical_stance": "yesod_lineage",
-          "display_ref_he": "של״ה הקדוש, פרשת ויחי, דרך חיים תוכחת מוסר אות ג׳",
-          "sefaria_ref": "Shnei Luchot HaBrit, Torah Shebikhtav, Vayechi, Derekh Chayim 3",
-          "source_url": "https://www.sefaria.org/Shnei_Luchot_HaBrit,_Torah_Shebikhtav,_Vayechi,_Derekh_Chayim.3",
-          "excerpt_he": "האספו ואגידה לכם את אשר יקרא אתכם באחרית הימים, ביקש יעקב לגלות להם את הקץ, ועל כן אמר לשון האספו כי אי אפשר לקץ שיבא כשיש ביניכם שנאת חנם, רק צריכים אתם",
-          "role_note_he": "תנאי האחדות ואסיפת הלבבות לגילוי הקץ בברכת יעקב לבניו."
-        },
-        {
-          "stratum": "polish_pshischa_kotzk_sochatchov",
-          "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "בית יעקב על התורה, ויחי נ״ה:ב׳",
-          "sefaria_ref": "Beit Yaakov on Torah, Vayechi 55:2",
-          "source_url": "https://www.sefaria.org/Beit_Yaakov_on_Torah%2C_Vayechi_55.2",
-          "excerpt_he": "...היינו שאין דבר בטל כתוב בתורה, אלא שבאמת גילה בעומק לבם של ישראל הכל, רק מה שנסתם ממנו היינו שלא יהיה בתקיפות בגלוי עד אחרית הימים, כדכתיב (ישעיהו ב׳:ב׳",
-          "role_note_he": "בבית יעקב על התורה מבואר על פי הזוהר כי מאחרית הימים נברר הר בית ה׳ שכולו טוב ואין בו אחיזה לסטרא אחרא ולספיקות"
-        },
-        {
-          "stratum": "polish_pshischa_kotzk_sochatchov",
-          "rhetorical_stance": "shared_kushya_divergent_terutz",
-          "display_ref_he": "אמת ואמונה, נקודת האמת שבלב",
-          "sefaria_ref": "Otzaria:אמת ואמונה",
-          "source_url": "https://github.com/Sivan22/otzaria-library",
-          "excerpt_he": "אמר הרבי מקוצק: הקדוש ברוך הוא מבקש מן האדם נקודת אמת פנימית אחת שאינה משועבדת להרגל ולמנהג מלומדה, ואפילו ניצוץ אמת אחד דוחה חושך רב.",
-          "role_note_he": "תביעת נקודת האמת של הרבי מקוצק מול בניין העבודה ההדרגתי בשם משמואל."
-        },
-        {
-          "stratum": "polish_pshischa_kotzk_sochatchov",
-          "rhetorical_stance": "halachic_aggadic_bridge",
-          "display_ref_he": "אבני נזר, אורח חיים סימן תק״א",
-          "sefaria_ref": "Otzaria:אבני נזר אורח חיים",
-          "source_url": "https://github.com/Sivan22/otzaria-library",
-          "excerpt_he": "בעיקר מצות נר חנוכה איש וביתו להאיר פתח הבית מבחוץ עד שתכלה רגל מן השוק, דעיקר תקנת חכמים היא המשכת האור אל מקום החושך ורשות הרבים.",
-          "role_note_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים."
-        },
-        {
-          "stratum": "polish_pshischa_kotzk_sochatchov",
-          "rhetorical_stance": "plugta_counter_thesis",
-          "display_ref_he": "מי השילוח (איזביצא), חלק א׳, פרשת ויגש ד״ה ויגש אליו יהודה",
-          "sefaria_ref": "Mei HaShiloach, Volume I, Genesis, Vayigash 1",
-          "source_url": "https://www.sefaria.org/Mei_HaShiloach,_Volume_I,_Genesis,_Vayigash.1",
-          "excerpt_he": "יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
-          "role_note_he": "פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב."
-        },
-        {
-          "stratum": "internal_same_parsha_cross_year",
-          "rhetorical_stance": "longitudinal_evolution",
-          "display_ref_he": "שם משמואל, ויחי תרע\"ו",
-          "sefaria_ref": "Shem MiShmuel, Vayechi 6:18",
-          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayechi_6.18",
-          "excerpt_he": "...הוא אומר ואחר תאסף [לפי גירסת התנחומא] ויש לפרש דהנה ההפרש בין לשון אסיפה בבני אדם ובין לשון קיבוץ, כי לשון אסיפה הוא יותר התאחדות בלב ונפש מלשון קיבוץ",
-          "role_note_he": "בשם משמואל ויחי תרע״ו מתבאר אותו מדרש על פי ההבחנה שלשון אסיפה מורה על התאחדות מחוץ לפנים בלב ונפש, בניגוד לקיבוץ גופים בלבד."
-        }
-      ],
-      "occurrences": [
-        {
-          "maamar_id": "vayechi-5674-05",
-          "section_id": "vayechi",
-          "year_he": "תרע\"ד",
-          "seg_index": 1,
-          "dibur_hamatchil_he": "האספו ואגידה לכם את אשר",
-          "local_delta_he": "אחיזת יפת בחיצוניות מפלת גוג ומדרגת הפנימיות של שבת",
-          "is_primary_note": true
-        },
-        {
-          "maamar_id": "vayechi-5676-03",
-          "section_id": "vayechi",
-          "year_he": "תרע\"ו",
-          "seg_index": 1,
-          "dibur_hamatchil_he": "האספו ואגידה לכם את אשר",
-          "local_delta_he": "פתיחת אסיפת יעקב וביאור ההבדל בין אסיפת הנפש לקיבוץ הגופים",
           "is_primary_note": false
         }
       ]
@@ -3896,82 +3698,6 @@
       ]
     },
     {
-      "dossier_id": "dos-d8c1531ff6",
-      "anchor_ref": "Obadiah 1:18",
-      "anchor_display_he": "עובדיה א׳:י״ח",
-      "title_he": "סוגיית עובדיה א׳:י״ח",
-      "synthesis_he": "בראשית רבה ע״ה:ה׳: הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת · מתנות כהונה: המפרש מתרגם את הלשון רבהון דרמאי ויהיבתיה בחפתי ומבאר שזה משל לניצחון והכנעה · גור אריה על בראשית ל׳:כ״ה:א׳: בגור אריה מבאר המהר\"ל שהלהבה יוצאת מן האש, וכך יוסף מוציא לפועל ובשלימות את כוחו · שפת אמת, בראשית, וישב תרל\"ג: בשפת אמת וישב תרל\"ג מפורש שיעקב הוא בחינת האש שלמעלה מהטבע ויוסף הוא הלהבה",
-      "primary_maamar_id": "miketz-5678-01",
-      "primary_seg_index": 5,
-      "musag_ids": [],
-      "witnesses": [
-        {
-          "stratum": "chazal_piyyut_midrash",
-          "rhetorical_stance": "yesod_lineage",
-          "display_ref_he": "בראשית רבה ע״ה:ה׳",
-          "sefaria_ref": "Bereshit Rabbah 75:5",
-          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_75.5",
-          "excerpt_he": "...לָבָן גַּרְתִּי, לָבָן, דְּהוּא רַבְּהוֹן דְּרַמָּאֵי יְהִיבְתֵּיהּ בַּחֶפְתִּי לְהַהוּא גַּבְרָא עַל אַחַת כַּמָּה וְכַמָּה, וְלָמָּה עִם לָבָן",
-          "role_note_he": "הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת"
-        },
-        {
-          "stratum": "rishonim_supercommentaries",
-          "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "מתנות כהונה",
-          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 75:5:4",
-          "excerpt_he": "דהוא רבהון כו'. שהוא הרב על כל הרמאים נתתיו בבית ידי כלומר נצחתיו כפי רצוני והוא משל ממי שמנצח חבירו שאומר הכרחתיו עד שנתתיו בבית ידי כ\"פ",
-          "role_note_he": "המפרש מתרגם את הלשון רבהון דרמאי ויהיבתיה בחפתי ומבאר שזה משל לניצחון והכנעה"
-        },
-        {
-          "stratum": "maharal_shelah_ramchal",
-          "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "גור אריה על בראשית ל׳:כ״ה:א׳",
-          "sefaria_ref": "Gur Aryeh on Bereishit 30:25:1",
-          "source_url": "https://www.sefaria.org/Gur_Aryeh_on_Bereishit_30.25.1",
-          "excerpt_he": "...אבל כאשר יצא כח יעקב לפעל ... ...אבל כאשר יצא כח יעקב לפעל ... ...אבל כאשר יצא כח יעקב לפעל, שהם הבנים, ובפרט יוסף שהוא נקרא בנו, אז נמצא בפעל ובשלימות.",
-          "role_note_he": "בגור אריה מבאר המהר\"ל שהלהבה יוצאת מן האש, וכך יוסף מוציא לפועל ובשלימות את כוחו של יעקב כנגד התנגדות עשו."
-        },
-        {
-          "stratum": "polish_pshischa_kotzk_sochatchov",
-          "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "שפת אמת, בראשית, וישב תרל\"ג",
-          "sefaria_ref": "Sefat Emet, Genesis, Vayeshev 3:3",
-          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayeshev_3.3",
-          "excerpt_he": "תולדות יעקב יוסף. דכתיב בית יעקב אש כו' יוסף להבה כו'. יעקב הוא התורה כה דברי כאש והוא למעלה מהטבע. רק העצה להיות נכנס אור התורה בנפש האדם. הוא על ידי החשק",
-          "role_note_he": "בשפת אמת וישב תרל\"ג מפורש שיעקב הוא בחינת האש שלמעלה מהטבע ויוסף הוא הלהבה המביאה את אור התורה בחשק למרחוק."
-        },
-        {
-          "stratum": "downstream_reception",
-          "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "אמרי אמת, פרשת מקץ–ויגש ד״ה צפנת פענח",
-          "sefaria_ref": "Otzaria:אמרי אמת",
-          "source_url": "https://github.com/Sivan22/otzaria-library",
-          "excerpt_he": "ויקרא פרעה שם יוסף צפנת פענח, דקדק האמרי אמת שלפי פירוש רש״י מפרש הצפונות היה צריך להיקרא פענח צפונות, אלא שמרמז על כחו של יוסף להסתיר את עצמו, וזהו צפנת",
-          "role_note_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה."
-        }
-      ],
-      "occurrences": [
-        {
-          "maamar_id": "miketz-5678-01",
-          "section_id": "miketz",
-          "year_he": "תרע\"ח",
-          "seg_index": 5,
-          "dibur_hamatchil_he": "והנה בית יעקב אש הוא",
-          "local_delta_he": "הבדל אש יעקב שלהבה של יוסף המושכת ניצוצות כבאבן השואבת",
-          "is_primary_note": true
-        },
-        {
-          "maamar_id": "vayechi-5680-01",
-          "section_id": "vayechi",
-          "year_he": "תר\"פ",
-          "seg_index": 6,
-          "dibur_hamatchil_he": "ונראה עוד לומר עפי\"מ שפרשנו",
-          "local_delta_he": "הבחנת אש יעקב המגינה מקרוב מול להבת יוסף מרחוק",
-          "is_primary_note": false
-        }
-      ]
-    },
-    {
       "dossier_id": "dos-ca4222e5ea",
       "anchor_ref": "Proverbs 20:5",
       "anchor_display_he": "משלי כ׳:ה׳",
@@ -4080,83 +3806,6 @@
           "seg_index": 2,
           "dibur_hamatchil_he": "בזוה\"ק (ר\"א:) מים עמוקים בלב",
           "local_delta_he": "הצגת דברי הזוהר ותמיהת אריכות צער האחים והאב לאחר הווידוי",
-          "is_primary_note": false
-        }
-      ]
-    },
-    {
-      "dossier_id": "dos-0e033e9fa4",
-      "anchor_ref": "Psalms 34:10",
-      "anchor_display_he": "תהלים ל״ד:י׳",
-      "title_he": "סוגיית תהלים ל״ד:י׳",
-      "synthesis_he": "זוהר הקדוש, יתרו י״ד:רמ״ח: בזוהר הקדוש מבואר שאין יראה אלא במקום שבו נמצאת השלמות, ועל פי הפסוק כי אין · קדושת לוי, ליקוטים צ״ו: קדושת לוי מבאר שהצדיק מוסיף יראה דווקא כשהוא רואה שאין לו מחסור בעולם הזה, מתוך · ליקוטי מוהר\"ן י״ד:ח׳:ב׳: ליקוטי מוהר\"ן המקשר את כי אין מחסור ליראיו לשלום בעצמיו · פרי צדיק, בראשית, ויגש י״ג:א׳: הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
-      "primary_maamar_id": "vayechi-5673-04",
-      "primary_seg_index": 3,
-      "musag_ids": [],
-      "witnesses": [
-        {
-          "stratum": "kabbalah_zohar_lurianic",
-          "rhetorical_stance": "yesod_lineage",
-          "display_ref_he": "זוהר הקדוש, יתרו י״ד:רמ״ח",
-          "sefaria_ref": "Zohar, Yitro 14:248",
-          "source_url": "https://www.sefaria.org/Zohar,_Yitro_14.248",
-          "excerpt_he": "אֲמֵינָא לֵיהּ, אִי הָכִי, אֲמַאי תַּרְגּוּמוֹ דְּחִילוּ, וְלָא שְׁלִים. אָמַר לִי, לֵית דְּחִילוּ אֶלָּא בְּאֲתָר דְּהַוְי שְׁלֵימוּתָא שְׁכִיחַ, וּבְכָל",
-          "role_note_he": "בזוהר הקדוש מבואר שאין יראה אלא במקום שבו נמצאת השלמות, ועל פי הפסוק כי אין מחסור ליראיו מוכח שדווקא במקום היראה מתקיימת השלמות ללא חיסרון."
-        },
-        {
-          "stratum": "beshtian_chabad_general",
-          "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "קדושת לוי, ליקוטים צ״ו",
-          "sefaria_ref": "Kedushat Levi, Likutim 96",
-          "source_url": "https://www.sefaria.org/Kedushat_Levi%2C_Likutim_96",
-          "excerpt_he": "יראו את ה' קדושיו כי אין מחסור ליראיו. (תהלים לד, י) נראה לבאר דאיתא בגמרא דברכות (יז:) בכל יום בת קול יוצאת מהר חורב ומכרזת כל העולם כולו ניזון בשביל",
-          "role_note_he": "קדושת לוי מבאר שהצדיק מוסיף יראה דווקא כשהוא רואה שאין לו מחסור בעולם הזה, מתוך חשש שמא מנכים לו מזכויותיו, וכך השפע עצמו מעורר אצלו יראה יתרה."
-        },
-        {
-          "stratum": "beshtian_chabad_general",
-          "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "ליקוטי מוהר\"ן י״ד:ח׳:ב׳",
-          "sefaria_ref": "Likutei Moharan 14:8:2",
-          "source_url": "https://www.sefaria.org/Likutei_Moharan_14.8.2",
-          "excerpt_he": "וְיֵשׁ שְׁנֵי מִינֵי שָׁלוֹם: יֵשׁ שָׁלוֹם בַּעֲצָמָיו, כִּי תְּחִלָּה צָרִיךְ אָדָם לִרְאוֹת שֶׁיִּהְיֶה שָׁלוֹם בַּעֲצָמָיו, כִּי לִפְעָמִים אֵין שָׁלוֹם",
-          "role_note_he": "ליקוטי מוהר\"ן המקשר את כי אין מחסור ליראיו לשלום בעצמיו"
-        },
-        {
-          "stratum": "polish_pshischa_kotzk_sochatchov",
-          "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "פרי צדיק, בראשית, ויגש י״ג:א׳",
-          "sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
-          "source_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
-          "excerpt_he": "וירא יוסף את אחיו ויכירם ויתנכר אליהם, יש לומר שמפני שעלה על דעתו פן יכירוהו אחיו שהיו קדושי עליון על ידי הזיו מאור פניו שלו, ועל זה התגבר שהטמין והסתיר את",
-          "role_note_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון."
-        },
-        {
-          "stratum": "downstream_reception",
-          "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "אמרי אמת, פרשת מקץ–ויגש ד״ה צפנת פענח",
-          "sefaria_ref": "Otzaria:אמרי אמת",
-          "source_url": "https://github.com/Sivan22/otzaria-library",
-          "excerpt_he": "ויקרא פרעה שם יוסף צפנת פענח, דקדק האמרי אמת שלפי פירוש רש״י מפרש הצפונות היה צריך להיקרא פענח צפונות, אלא שמרמז על כחו של יוסף להסתיר את עצמו, וזהו צפנת",
-          "role_note_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה."
-        }
-      ],
-      "occurrences": [
-        {
-          "maamar_id": "vayechi-5673-04",
-          "section_id": "vayechi",
-          "year_he": "תרע\"ג",
-          "seg_index": 3,
-          "dibur_hamatchil_he": "אך יעקב השיב להם יראו",
-          "local_delta_he": "תשובת יעקב שיראת השם מרחיקה את חלק הרע מן הברכה",
-          "is_primary_note": true
-        },
-        {
-          "maamar_id": "vayechi-5681-02",
-          "section_id": "vayechi",
-          "year_he": "תרפ\"א",
-          "seg_index": 6,
-          "dibur_hamatchil_he": "והנה במדרש ריש פרשה צ\"ז",
-          "local_delta_he": "הוכחת יעקב לאחים שברכת יוסף בגלוי היא בזכות יראתו",
           "is_primary_note": false
         }
       ]
@@ -5595,7 +5244,7 @@
       "anchor_ref": "Shemot Rabbah 2:5",
       "anchor_display_he": "שמות רבה ב׳:ה׳",
       "title_he": "סוגיית שמות רבה ב׳:ה׳",
-      "synthesis_he": "ספר החינוך: בספר החינוך מבואר כי האדם נפעל כפי פעולותיו, ולכן מצות האבלות קובעת במחשבה את · גבורות ה' כ״ג:כ״ד: בגבורות ה׳ מובאות שתי שיטות במדרש על הסנה: לפי רבי יוסי הוא מורה על קושי השעבוד · תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט: שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל. · שפת אמת, שמות, בשלח תרל\"ז: שפת אמת בשלח תרל״ז מבאר שהקושי ביציאת מצרים נבע מכך שנגאלו קודם הזמן ובלא זכות",
+      "synthesis_he": "ספר החינוך: בספר החינוך מבואר כי האדם נפעל כפי פעולותיו, ולכן מצות האבלות קובעת במחשבה את · גבורות ה' כ״ג:כ״ד: בגבורות ה׳ מובאות שתי שיטות במדרש על הסנה: לפי רבי יוסי הוא מורה על קושי השעבוד · שפת אמת, שמות, בשלח תרל\"ז: שפת אמת בשלח תרל״ז מבאר שהקושי ביציאת מצרים נבע מכך שנגאלו קודם הזמן ובלא זכות · שם משמואל, בשלח תרע\"א: שם משמואל בשלח תרע״א עומד על אותה קושיא מדרשית שיציאת מצרים קשה מקריעת ים סוף אף",
       "primary_maamar_id": "shemos-5674-04",
       "primary_seg_index": 1,
       "musag_ids": [],
@@ -5617,15 +5266,6 @@
           "source_url": "https://www.sefaria.org/Gevurot_Hashem_23.24",
           "excerpt_he": "ורבי יוסי מפרש התם (שמו\"ר ב, ה) לכך נגלה עליו בסנה, כי היו ישראל בשעבוד קשה, ואין אילן קשה מן הסנה. רמז בזה כי לפי המדה שנוהגת עם ישראל באותה שעה, במדה",
           "role_note_he": "בגבורות ה׳ מובאות שתי שיטות במדרש על הסנה: לפי רבי יוסי הוא מורה על קושי השעבוד, ולפי רבי יוחנן על נבדלות ישראל כגדר המשלים את העולם."
-        },
-        {
-          "stratum": "beshtian_chabad_general",
-          "rhetorical_stance": "oral_ur_source",
-          "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
-          "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
-          "source_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
-          "excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית",
-          "role_note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
         },
         {
           "stratum": "polish_pshischa_kotzk_sochatchov",

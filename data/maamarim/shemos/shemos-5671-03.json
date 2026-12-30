@@ -650,230 +650,46 @@
   ],
   "parallels": [
     {
-      "parallel_id": "par-pp-shemos-5671-03-s01-sefat-emet-miketz-5632",
-      "tier": "iyun",
+      "parallel_id": "par-xparsha-shemos-5671-03-s01",
+      "tier": "ayen_od",
       "seg_index": 1,
       "dibur_hamatchil_he": "במ\"ר בני בכורי ישראל, כאן",
       "target_work": {
-        "sefer_he": "שפת אמת",
-        "author_he": "רבי יהודה אריה ליב אלתר מגור",
-        "intellectual_stream": "kotzk_gur_peshischa",
-        "stream_label_he": "בית קוצק–גור–פשיסחא",
-        "reliability": "primary",
-        "court_id": "gur"
+        "sefer_he": "שם משמואל",
+        "author_he": "רבי שמואל בורנשטיין מסוכטשוב",
+        "intellectual_stream": "intra_shem_mishmuel",
+        "stream_label_he": "בתוך שם משמואל",
+        "court_id": "sochatchov",
+        "reliability": "primary"
       },
-      "display_ref_he": "שפת אמת, בראשית, מקץ תרל״ב ד״ה מה שלא הכירו",
-      "sefaria_ref": "Sefat Emet, Genesis, Miketz 2:4",
-      "sefaria_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz.2.4",
+      "display_ref_he": "שם משמואל, פרשת ויגש תרע\"א אות א׳",
+      "sefaria_ref": "Shem MiShmuel, Vayigash 1:4",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.1.4",
+      "target_maamar_id": "vayigash-5671-02",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz.2.4",
-      "target_excerpt_he": "מה שלא הכירו בו השבטים שהוא יוסף, כי זה כח יוסף הצדיק ויהי בבית אדוניו כו', שיכול להסתיר עצמו שלא יהיה ניכר על פניו את מהותו וקדושתו.",
-      "relationship_type": "lineage_root",
-      "rhetorical_stance": "yesod_lineage",
-      "stratum": "polish_pshischa_kotzk_sochatchov",
-      "scope": "segment",
-      "footnote_he": "השפת אמת מעמיד את אי-זיהויו של יוסף על ידי אחיו לא כחסרון בהבחנת השבטים אלא כמעלת הצדיק המסוגל להצניע את מהותו הפנימית בתוך תהלוכותיו החיצוניות.",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.1.4",
+      "target_excerpt_he": "במ\"ר כי הנה המלכים נועדו עברו יחדיו זה נתמלא עברה על זה וזה נתמלא עברה על זה, ולכאורה יפלא למה נתמלא יוסף עברה על יהודה, בשלמא יהודה על יוסף ניחא, אבל יוסף על יהודה מה כעס הי' לו עליו, והלא מבואר במ\"ר שכל",
+      "relationship_type": "self_cross_reference",
+      "rhetorical_stance": "longitudinal_evolution",
+      "stratum": "internal_cross_parsha",
+      "scope": "maamar",
+      "one_line_note_he": "פיתוח מקביל של היסוד בפרשת ויגש תרע\"א: בירור כעס יוסף ורצונו להמתין בהכנעת השבטים להשלמת תיקון הניצוצות",
+      "footnote_he": "השווה לדברי רבינו בפרשת ויגש תרע\"א, שם מתבאר יסוד מקביל המרחיב את מהלך המאמר כאן.",
       "verification": {
         "status": "verified",
-        "audit_id": "aud-par-pp-shemos-5671-03-s01-sefat-emet-miketz-5632",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו."
-      },
-      "guiding_question_he": "כיצד מבאר השפת אמת את יכולתו של יוסף להסתיר את צדקתו בפני אחיו הקדושים?",
-      "one_line_note_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו.",
-      "blueprint_step_ids": [
-        "p1-m1"
-      ],
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz.2.4"
-    },
-    {
-      "parallel_id": "par-pp-shemos-5671-03-s01-pri-tzaddik-vayigash-1",
-      "tier": "iyun",
-      "seg_index": 1,
-      "dibur_hamatchil_he": "במ\"ר בני בכורי ישראל, כאן חתם הקב\"ה",
-      "target_work": {
-        "sefer_he": "פרי צדיק",
-        "author_he": "רבי צדוק הכהן מלובלין",
-        "intellectual_stream": "izhbitz_radzin_lublin",
-        "stream_label_he": "איזביצא–ראדזין–לובלין",
-        "reliability": "primary",
-        "court_id": "lublin_kozhnitz"
-      },
-      "display_ref_he": "פרי צדיק, בראשית, ויגש אות י״ג",
-      "sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
-      "sefaria_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
-      "target_excerpt_he": "וירא יוסף את אחיו ויכירם ויתנכר אליהם, יש לומר שמפני שעלה על דעתו פן יכירוהו אחיו שהיו קדושי עליון על ידי הזיו מאור פניו שלו, ועל זה התגבר שהטמין והסתיר את המאור פנים שלו בקרבו שלא יכירוהו.",
-      "relationship_type": "parallel_synthesis",
-      "rhetorical_stance": "complementary_elaboration",
-      "stratum": "polish_pshischa_kotzk_sochatchov",
-      "scope": "segment",
-      "footnote_he": "רבי צדוק הכהן מלובלין מבאר ש'ויתנכר אליהם' היינו פעולה פנימית של הטמנת זיו הקדושה שבעצם פניו, כי לפני אחים קדושי עליון נדרשה התגברות מיוחדת להעלים את מאור צדקתו.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-shemos-5671-03-s01-pri-tzaddik-vayigash-1",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון."
-      },
-      "guiding_question_he": "מהו פירוש 'ויתנכר אליהם' לפי הפרי צדיק ומדוע נצרכה התגברות להסתיר את מאור פניו?",
-      "one_line_note_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון.",
-      "blueprint_step_ids": [
-        "p1-m1"
-      ],
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1"
-    },
-    {
-      "parallel_id": "par-pp-shemos-5671-03-s01-imrei-emet-tzafnat-pan",
-      "tier": "ayen_od",
-      "seg_index": 1,
-      "dibur_hamatchil_he": "כאן חתם הקב\"ה על הבכורה, נראה ביאור",
-      "target_work": {
-        "sefer_he": "אמרי אמת",
-        "author_he": "רבי אברהם מרדכי אלתר מגור",
-        "intellectual_stream": "kotzk_gur_peshischa",
-        "stream_label_he": "בית קוצק–גור–פשיסחא",
-        "reliability": "downstream_reception",
-        "court_id": "gur"
-      },
-      "display_ref_he": "אמרי אמת, פרשת מקץ–ויגש ד״ה צפנת פענח",
-      "sefaria_ref": "Otzaria:אמרי אמת#142",
-      "sefaria_url": "",
-      "source_provider": "otzaria",
-      "source_license": "Public Domain",
-      "source_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "target_excerpt_he": "ויקרא פרעה שם יוסף צפנת פענח, דקדק האמרי אמת שלפי פירוש רש״י מפרש הצפונות היה צריך להיקרא פענח צפונות, אלא שמרמז על כחו של יוסף להסתיר את עצמו, וזהו צפנת פענח שהיה מצפין את הנגלה.",
-      "relationship_type": "complementary_angle",
-      "rhetorical_stance": "complementary_elaboration",
-      "stratum": "downstream_reception",
-      "scope": "segment",
-      "footnote_he": "בהמשך לשיטת פשיסחא וסוכטשוב בהסתר הצדיק, מדייק האמרי אמת מסדר התיבות 'צפנת פענח' (ולא 'פענח צפונות') שעיקר כחו של יוסף היה להצפין ולהסתיר גם את מה שגלוי.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-shemos-5671-03-s01-imrei-emet-tzafnat-pan",
+        "audit_id": "aud-par-xparsha-shemos-5671-03-s01",
         "blind_scores": {
           "shared_anchor": 1,
           "conceptual_depth": 3,
           "pedagogical_value": 2,
           "total": 6
         },
-        "blind_target_thesis_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה."
+        "blind_target_thesis_he": "בירור כעס יוסף ורצונו להמתין בהכנעת השבטים להשלמת תיקון הניצוצות"
       },
-      "source_url": "https://github.com/Sivan22/otzaria-library",
-      "one_line_note_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה.",
-      "blueprint_step_ids": [
-        "p1-m1"
-      ],
-      "source_version_url": "https://github.com/Sivan22/otzaria-library"
-    },
-    {
-      "parallel_id": "par-pp-shemos-5671-03-s01-maharal-gevurot-hashem",
-      "tier": "iyun",
-      "seg_index": 1,
-      "dibur_hamatchil_he": "הבכורה, נראה ביאור הדברים עפ\"י מה",
-      "target_work": {
-        "sefer_he": "גבורות ה׳",
-        "author_he": "מהר״ל מפראג",
-        "intellectual_stream": "maharal",
-        "stream_label_he": "מהר״ל מפראג",
-        "reliability": "primary"
-      },
-      "display_ref_he": "גבורות ה׳ למהר״ל, פרק ג׳",
-      "sefaria_ref": "Gevurot Hashem 3:2",
-      "sefaria_url": "https://www.sefaria.org/Gevurot_Hashem.3.2",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Gevurot_Hashem.3.2",
-      "target_excerpt_he": "שהיו ישראל במצרים כמו שנבלע העובר בבטן אמו, כי כן היו ישראל במצרים כמו העובר שמתהוה בבטן אמו ולבסוף יוצא כאשר נשלם הוייתו, וכור הברזל מברר את הכסף מן הסיגים עד שנעשו אומה שלמה.",
-      "relationship_type": "lineage_root",
-      "rhetorical_stance": "mashal_isomorphism",
-      "stratum": "maharal_shelah_ramchal",
-      "scope": "segment",
-      "footnote_he": "המהר״ל בגבורות ה׳ מבאר את כפילות המשלים של גלות מצרים – 'כור הברזל' המצרף ומזקק את הפסולת, ו'עובר בבטן אמו' המתהווה בהעלם עד גמר צורתו בלידת הגאולה.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-shemos-5671-03-s01-maharal-gevurot-hashem",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים."
-      },
-      "guiding_question_he": "מה משלימים שני המשלים של כור הברזל ועובר במעי אמו בביאור מהות גלות מצרים לפי המהר״ל?",
-      "one_line_note_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים.",
-      "also_in_anthology": [
-        "ילקוט שמעוני ואתחנן רמז תתכ״ז"
-      ],
-      "blueprint_step_ids": [
-        "p1-m1"
-      ],
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Gevurot_Hashem.3.2"
+      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayigash.1.4"
     }
   ],
-  "theme_memberships": [],
-  "composite_threads": [
-    {
-      "thread_id": "thr-shemos-5671-03-s01",
-      "seg_index": 1,
-      "blueprint_step_id": "p1-m1",
-      "dibur_hamatchil_he": "במ\"ר בני בכורי ישראל, כאן",
-      "title_he": "ביאור מעלת הבכורה ביחידיות ישראל בתשובה קודם הערבות",
-      "synthesis_he": "גבורות ה׳ למהר״ל, פרק ג׳: ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים. · שפת אמת, בראשית, מקץ תרל״ב ד״ה מה שלא הכירו: כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו. · פרי צדיק, בראשית, ויגש אות י״ג: הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון. · אמרי אמת, פרשת מקץ–ויגש ד״ה צפנת פענח: המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה.",
-      "steps": [
-        {
-          "stratum": "maharal_shelah_ramchal",
-          "rhetorical_stance": "mashal_isomorphism",
-          "display_ref_he": "גבורות ה׳ למהר״ל, פרק ג׳",
-          "sefaria_ref": "Gevurot Hashem 3:2",
-          "source_url": "https://www.sefaria.org/Gevurot_Hashem.3.2",
-          "excerpt_he": "שהיו ישראל במצרים כמו שנבלע העובר בבטן אמו, כי כן היו ישראל במצרים כמו העובר שמתהוה בבטן אמו ולבסוף יוצא כאשר נשלם הוייתו, וכור הברזל מברר את הכסף מן",
-          "note_he": "ביאור המהר״ל למשל העובר במעי אמו וכור הברזל בהתהוות ישראל במצרים."
-        },
-        {
-          "stratum": "polish_pshischa_kotzk_sochatchov",
-          "rhetorical_stance": "yesod_lineage",
-          "display_ref_he": "שפת אמת, בראשית, מקץ תרל״ב ד״ה מה שלא הכירו",
-          "sefaria_ref": "Sefat Emet, Genesis, Miketz 2:4",
-          "source_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz.2.4",
-          "excerpt_he": "מה שלא הכירו בו השבטים שהוא יוסף, כי זה כח יוסף הצדיק ויהי בבית אדוניו כו', שיכול להסתיר עצמו שלא יהיה ניכר על פניו את מהותו וקדושתו.",
-          "note_he": "כח יוסף הצדיק להסתיר את מהותו הפנימית עד שאפילו השבטים לא הכירוהו."
-        },
-        {
-          "stratum": "polish_pshischa_kotzk_sochatchov",
-          "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "פרי צדיק, בראשית, ויגש אות י״ג",
-          "sefaria_ref": "Pri Tzaddik, Genesis, Vayigash 13:1",
-          "source_url": "https://www.sefaria.org/Pri_Tzaddik,_Genesis,_Vayigash.13.1",
-          "excerpt_he": "וירא יוסף את אחיו ויכירם ויתנכר אליהם, יש לומר שמפני שעלה על דעתו פן יכירוהו אחיו שהיו קדושי עליון על ידי הזיו מאור פניו שלו, ועל זה התגבר שהטמין והסתיר את",
-          "note_he": "הטמנת זיו מאור הפנים של יוסף בקרבו כדי שלא יכירוהו אחיו קדושי עליון."
-        },
-        {
-          "stratum": "downstream_reception",
-          "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "אמרי אמת, פרשת מקץ–ויגש ד״ה צפנת פענח",
-          "sefaria_ref": "Otzaria:אמרי אמת",
-          "source_url": "https://github.com/Sivan22/otzaria-library",
-          "excerpt_he": "ויקרא פרעה שם יוסף צפנת פענח, דקדק האמרי אמת שלפי פירוש רש״י מפרש הצפונות היה צריך להיקרא פענח צפונות, אלא שמרמז על כחו של יוסף להסתיר את עצמו, וזהו צפנת",
-          "note_he": "המשך השיטה בדור שאחריו: דיוק האמרי אמת ב'צפנת פענח' – מצפין את הנגלה."
-        }
-      ]
-    }
-  ]
+  "theme_memberships": []
 }

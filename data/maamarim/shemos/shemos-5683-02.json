@@ -237,9 +237,8 @@
           },
           "linked_citation_ids": [
             "cit-shemos-5683-02-01",
-            "cit-cue-shemos-5683-02-s01-198",
-            "cit-shemos-5683-02-04",
             "cit-shemos-5683-02-05",
+            "cit-shemos-5683-02-04",
             "cit-shemos-5683-02-03",
             "cit-vc-shemos-5683-02-s01-01",
             "cit-mem-shemos-5683-02-s01-01"
@@ -398,8 +397,6 @@
           },
           "resolves_step_id": "p1-m1",
           "linked_parallel_ids": [
-            "par-pp-shemos-5683-02-s02-torah-or-terumah-80a-s",
-            "par-pp-shemos-5683-02-s02-besht-ur-source-karvah",
             "par-shemos-5683-02-05",
             "par-shemos-5683-02-06",
             "par-shemos-5683-02-07",
@@ -531,66 +528,71 @@
       "source_version_url": "https://www.sefaria.org/Exodus_1.1"
     },
     {
-      "citation_id": "cit-cue-shemos-5683-02-s01-198",
+      "citation_id": "cit-shemos-5683-02-05",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 117,
-        "char_end": 220,
-        "exact_text": "דהשבטים על שם גאולתן של ישראל נקראו ראובן ע\"ש כי ראה ראיתי את עני עמי, שמעון ע\"ש כי שמעתי את צעקתם וכו'"
+        "char_start": 166,
+        "char_end": 186,
+        "exact_text": "ראה ראיתי את עני עמי"
       },
-      "category": "midrash_aggadah",
-      "citation_mode": "paraphrase",
+      "category": "tanach",
+      "citation_mode": "direct_quote",
       "usage_role": "kushya_target",
-      "display_ref_he": "שמות רבה",
-      "sefaria_ref": "External:שמות רבה",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-shemos-5683-02-s01-198",
+      "display_ref_he": "שמות ג׳:ז׳",
+      "sefaria_ref": "Exodus 3:7",
+      "sefaria_url": "https://www.sefaria.org/Exodus_3.7",
+      "canonical_excerpt_he": "וַיֹּ֣אמֶר יְהֹוָ֔ה רָאֹ֥ה רָאִ֛יתִי אֶת־עֳנִ֥י עַמִּ֖י אֲשֶׁ֣ר בְּמִצְרָ֑יִם וְאֶת־צַעֲקָתָ֤ם שָׁמַ֙עְתִּי֙ מִפְּנֵ֣י נֹֽגְשָׂ֔יו כִּ֥י יָדַ֖עְתִּי אֶת־מַכְאֹבָֽיו׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": true,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "בפסוק נאמר ראה ראיתי ללא המילה כי."
+      },
       "verification": {
-        "status": "unconfirmed_marked_circle",
-        "method": "deterministic_ngram",
-        "confidence": 0.5,
-        "audit_id": "aud-cit-cue-shemos-5683-02-s01-198",
+        "status": "verified_girsa_variant",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.85,
+        "audit_id": "aud-cit-shemos-5683-02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.45,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.45,
-            "relevance": 0.45,
-            "topic_alignment": 0.74,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
+            "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "UNVERIFIED_EXTERNAL_TEXT"
-          ],
-          "recommended_action": "resolve_external_source_text"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
-      "chain_children": [
+      "cited_via": [
         {
           "citation_id": "cit-shemos-5683-02-04",
           "sefaria_ref": "Shemot Rabbah 1:5",
           "display_he": "שמות רבה א׳:ה׳",
           "source_text_available": true,
           "source_provider": "sefaria"
-        },
-        {
-          "citation_id": "cit-shemos-5683-02-05",
-          "sefaria_ref": "Exodus 3:7",
-          "display_he": "שמות ג׳:ז׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
         }
       ],
-      "apparatus_tier": "makor"
+      "quote_spans": [
+        [
+          20,
+          55
+        ]
+      ],
+      "apparatus_tier": "makor",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_3.7",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_3.7"
     },
     {
       "citation_id": "cit-shemos-5683-02-04",
@@ -652,97 +654,12 @@
         }
       ],
       "apparatus_tier": "makor",
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-shemos-5683-02-s01-198",
-          "sefaria_ref": "External:שמות רבה",
-          "display_he": "שמות רבה",
-          "source_text_available": false,
-          "source_provider": "unavailable",
-          "unresolved_source_id": "unres-cit-cue-shemos-5683-02-s01-198"
-        }
-      ],
       "quote_spans": [
         [
           67,
           109
         ]
       ]
-    },
-    {
-      "citation_id": "cit-shemos-5683-02-05",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 166,
-        "char_end": 186,
-        "exact_text": "ראה ראיתי את עני עמי"
-      },
-      "category": "tanach",
-      "citation_mode": "direct_quote",
-      "usage_role": "kushya_target",
-      "display_ref_he": "שמות ג׳:ז׳",
-      "sefaria_ref": "Exodus 3:7",
-      "sefaria_url": "https://www.sefaria.org/Exodus_3.7",
-      "canonical_excerpt_he": "וַיֹּ֣אמֶר יְהֹוָ֔ה רָאֹ֥ה רָאִ֛יתִי אֶת־עֳנִ֥י עַמִּ֖י אֲשֶׁ֣ר בְּמִצְרָ֑יִם וְאֶת־צַעֲקָתָ֤ם שָׁמַ֙עְתִּי֙ מִפְּנֵ֣י נֹֽגְשָׂ֔יו כִּ֥י יָדַ֖עְתִּי אֶת־מַכְאֹבָֽיו׃",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": true,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "בפסוק נאמר ראה ראיתי ללא המילה כי."
-      },
-      "verification": {
-        "status": "verified_girsa_variant",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.85,
-        "audit_id": "aud-cit-shemos-5683-02-05",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9397,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "cited_via": [
-        {
-          "citation_id": "cit-cue-shemos-5683-02-s01-198",
-          "sefaria_ref": "External:שמות רבה",
-          "display_he": "שמות רבה",
-          "source_text_available": false,
-          "source_provider": "unavailable",
-          "unresolved_source_id": "unres-cit-cue-shemos-5683-02-s01-198"
-        },
-        {
-          "citation_id": "cit-shemos-5683-02-04",
-          "sefaria_ref": "Shemot Rabbah 1:5",
-          "display_he": "שמות רבה א׳:ה׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          20,
-          55
-        ]
-      ],
-      "apparatus_tier": "makor",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Exodus_3.7",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Exodus_3.7"
     },
     {
       "citation_id": "cit-shemos-5683-02-03",
@@ -1024,98 +941,6 @@
     }
   ],
   "parallels": [
-    {
-      "parallel_id": "par-pp-shemos-5683-02-s02-torah-or-terumah-80a-s",
-      "tier": "iyun",
-      "seg_index": 2,
-      "dibur_hamatchil_he": "ובזה יובן הענין דהשבטים ע\"ש",
-      "target_work": {
-        "sefer_he": "תורה אור",
-        "author_he": "רבי שניאור זלמן מלאדי (בעל התניא)",
-        "intellectual_stream": "classic_chassidus",
-        "stream_label_he": "חסידות קלאסית",
-        "reliability": "primary",
-        "court_id": "chabad"
-      },
-      "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
-      "sefaria_ref": "Torah Or, Terumah 80a",
-      "sefaria_url": "https://www.sefaria.org/Torah_Or",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Torah_Or",
-      "target_excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל אחר כך החפץ לרשותו.",
-      "relationship_type": "halachic_bridge",
-      "rhetorical_stance": "halachic_aggadic_bridge",
-      "stratum": "beshtian_chabad_general",
-      "scope": "segment",
-      "footnote_he": "בעל התניא בתורה אור מבאר את עליית בירורי ששת ימי המעשה לקדושת השבת על פי משל הלכתי מדיני קניין כסף: ירידת הכוחות לברר ניצוצות בחול היא נתינת הדמים שעל ידה נשלם הקניין בשבת.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-shemos-5683-02-s02-torah-or-terumah-80a-s",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
-      },
-      "guiding_question_he": "כיצד משמש משל קניין הכסף בתורה אור לביאור היחס בין עבודת הבירורים בימי המעשה לבין עליית השבת?",
-      "one_line_note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
-      "blueprint_step_ids": [
-        "p2-m1"
-      ],
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Torah_Or"
-    },
-    {
-      "parallel_id": "par-pp-shemos-5683-02-s02-besht-ur-source-karvah",
-      "tier": "iyun",
-      "seg_index": 2,
-      "dibur_hamatchil_he": "ובזה יובן הענין דהשבטים ע\"ש גאולתן של",
-      "target_work": {
-        "sefer_he": "תולדות יעקב יוסף",
-        "author_he": "רבי יעקב יוסף מפולנאה (בשם הבעש״ט)",
-        "intellectual_stream": "classic_chassidus",
-        "stream_label_he": "חסידות קלאסית",
-        "reliability": "primary",
-        "court_id": "besht_maggid"
-      },
-      "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
-      "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
-      "sefaria_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
-      "target_excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית צריך לגאול את נפשו בפרטות.",
-      "relationship_type": "lineage_root",
-      "rhetorical_stance": "oral_ur_source",
-      "stratum": "beshtian_chabad_general",
-      "scope": "segment",
-      "footnote_he": "שורש תורת הבעש״ט המצוטט במקביל בתולדות יעקב יוסף ('כמו ששמעתי') ובדגל מחנה אפרים ('מקובל מאדוני אבי זקני'): הגאולה הפרטית של הנפש משעבוד היצר קודמת ומכינה את הגאולה הכללית.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-shemos-5683-02-s02-besht-ur-source-karvah",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
-      },
-      "guiding_question_he": "כיצד מתלכדים התולדות יעקב יוסף ודגל מחנה אפרים בשחזור תורת הבעש״ט על גאולת הנפש הפרטית?",
-      "one_line_note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
-      "also_in_anthology": [
-        "דגל מחנה אפרים פרשת ויחי",
-        "בעל שם טוב על התורה ויחי"
-      ],
-      "blueprint_step_ids": [
-        "p2-m1"
-      ],
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4"
-    },
     {
       "parallel_id": "par-shemos-5683-02-03",
       "tier": "iyun",
@@ -1482,7 +1307,7 @@
         }
       ],
       "sugya_dossier_id": "dos-d1a9ea580b",
-      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת שמות תרע\"ה אות א׳"
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת שמות תרע\"ג אות א׳"
     },
     {
       "thread_id": "thr-shemos-5683-02-s02",
@@ -1490,7 +1315,7 @@
       "blueprint_step_id": "p2-m1",
       "dibur_hamatchil_he": "ובזה יובן הענין דהשבטים ע\"ש",
       "title_he": "קדימת הגאולה לגלות והשוואתה לקדימת השבת לאדם הראשון",
-      "synthesis_he": "אהל יעקב, שמות ד׳:ד׳: עמוד על השוני בין הכנת הגואל מדאגה פן לא נהיה ראויים לבין הגאולה כסיבה מהותית לגלות · תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א: משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת. · תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט: שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל. · ליקוטי הלכות אורח חיים ג: השווה להקדמת פרשת שמירת השבת קודם חטא העגל כגילוי נוסף של הקדמת הרפואה למכה",
+      "synthesis_he": "אהל יעקב, שמות ד׳:ד׳: עמוד על השוני בין הכנת הגואל מדאגה פן לא נהיה ראויים לבין הגאולה כסיבה מהותית לגלות · ליקוטי הלכות אורח חיים ג: השווה להקדמת פרשת שמירת השבת קודם חטא העגל כגילוי נוסף של הקדמת הרפואה למכה · פרי צדיק, שמות א׳:א׳: הפרי צדיק קושר את שמות השבטים לשורש כל הנפשות ולאותיות התורה, ומבאר כי קדושת הראייה בראובן והשמיעה בשמעון היא שהביאה לראייה ולשמיעה של הקב״ה · שם משמואל, שמות תרע\"ה: בשם משמואל שמות תרע״ה מובא אותו מהלך ממש, ומפורש בו כי המכה והגלות אינן נקמה על העבר אלא הכנה למתן תורה ולגאולה העתידה, עד שהשמות מראים",
       "steps": [
         {
           "stratum": "maharal_shelah_ramchal",
@@ -1500,24 +1325,6 @@
           "source_url": "https://www.sefaria.org/Ohel_Ya%27akov_on_Torah%2C_Shemot_4.4",
           "excerpt_he": "...ועל דרך ויתערבו בגוים וילמדו מעשיהם (תהלים ק\"ו, ל\"ה). הקב\"ה להיותו שוקד בטובת ישראל זה דרכו להכין הרפואה קודם אל המכה היינו שהוא מכין הגואל קודם העת",
           "note_he": "עמוד על השוני בין הכנת הגואל מדאגה פן לא נהיה ראויים לבין הגאולה כסיבה מהותית לגלות"
-        },
-        {
-          "stratum": "beshtian_chabad_general",
-          "rhetorical_stance": "halachic_aggadic_bridge",
-          "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
-          "sefaria_ref": "Torah Or, Terumah 80a",
-          "source_url": "https://www.sefaria.org/Torah_Or",
-          "excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל",
-          "note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
-        },
-        {
-          "stratum": "beshtian_chabad_general",
-          "rhetorical_stance": "oral_ur_source",
-          "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
-          "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
-          "source_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
-          "excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית",
-          "note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
         },
         {
           "stratum": "beshtian_chabad_general",
@@ -1536,6 +1343,15 @@
           "source_url": "https://www.sefaria.org/Peri_Tzadik%2C_Shemot_1.1",
           "excerpt_he": "...צ' הוא נ' ו'. ש' ג' ווין. א' ב' יודין ובאמצע ו' וכדומה. והגם דגם בזה אין החשבון מכוון ששים ריבוא אבל תפסו המספר ששים ריבוא שהיו בדור המדבר מקבלי התורה.",
           "note_he": "הפרי צדיק קושר את שמות השבטים לשורש כל הנפשות ולאותיות התורה, ומבאר כי קדושת הראייה בראובן והשמיעה בשמעון היא שהביאה לראייה ולשמיעה של הקב״ה בגאולת ישראל."
+        },
+        {
+          "stratum": "internal_cross_parsha",
+          "rhetorical_stance": "longitudinal_evolution",
+          "display_ref_he": "שם משמואל, שמות תרע\"ה",
+          "sefaria_ref": "Shem MiShmuel, Shemot 6:10",
+          "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Shemot_6.10",
+          "excerpt_he": "...הַדְּבָרִים שֶׁאֵין כַּוָּונַת הַכָּאָה לְיִשְׂרָאֵל ע\"ד עוֹנֶשׁ וּנְקָמָה עַל לְשֶׁעָבַר אֶלָּא לִמְרֻקָּם וּלְזֻכְּכֶם לְמַעַן יִהְיוּ רְאוּיִים",
+          "note_he": "בשם משמואל שמות תרע״ה מובא אותו מהלך ממש, ומפורש בו כי המכה והגלות אינן נקמה על העבר אלא הכנה למתן תורה ולגאולה העתידה, עד שהשמות מראים כאילו הגאולה כבר מצויה."
         }
       ]
     }

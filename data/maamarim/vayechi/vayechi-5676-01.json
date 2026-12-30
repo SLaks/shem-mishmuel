@@ -997,7 +997,7 @@
         "audit_id": "aud-cit-vayechi-5676-01-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8967,
+          "composite_score": 0.906,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
@@ -1006,7 +1006,7 @@
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.88,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
@@ -1048,7 +1048,13 @@
       ],
       "apparatus_tier": "makor",
       "angle_id": "ang-9493db73",
-      "angle_label_he": "קושיא על דברי הזוהר בחיי יעקב ותיקון ק״ל שנות פגם הברית"
+      "angle_label_he": "קושיא על דברי הזוהר בחיי יעקב ותיקון ק״ל שנות פגם הברית",
+      "quote_spans": [
+        [
+          25,
+          299
+        ]
+      ]
     },
     {
       "citation_id": "cit-mem-vayechi-5676-01-s02-01",
@@ -1058,13 +1064,13 @@
         "char_end": 281,
         "exact_text": "כולי' לשמא דקב\"ה"
       },
-      "category": "midrash_aggadah",
+      "category": "zohar_kabbalah",
       "citation_mode": "implicit_allusion",
       "usage_role": "kushya_target",
-      "display_ref_he": "שמות רבה כ״א:ה׳",
-      "sefaria_ref": "Shemot Rabbah 21:5",
-      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_21.5",
-      "canonical_excerpt_he": "...וּמַהוּ שֶׁאָמַר יוֹנָתִי, אֶלָּא אָמַר רַבִּי יוֹחָנָן אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא לְיִשְׂרָאֵל יוֹנָתִי, רְאֵה מַה כְּתִיב (הושע ז, יא): וַיְהִי אֶפְרַיִם כְּיוֹנָה פוֹתָה אֵין לֵב, אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא אֶצְלִי הֵם כְּיוֹנָה פוֹתָה, כָּל מַה שֶּׁאֲנִי גוֹזֵר עֲלֵיהֶם עוֹשִׂים וְשׁוֹמְעִים לִי, אֲבָל אֵצֶל עוֹבְדֵי כּוֹכָבִים קָשִׁים הֵם כַּחַיּוֹת, שֶׁנֶּאֱמַר (בראשית מט, ט): גּוּר אַרְיֵה יְהוּדָה, (בראשית מט, כז): בִּנְיָמִין זְאֵב יִטְרָף, (בראשית מט, יז):...",
+      "display_ref_he": "זוהר הקדוש, תולדות ט״ז:ה׳",
+      "sefaria_ref": "Zohar, Toldot 16:5",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Toldot_16.5",
+      "canonical_excerpt_he": "תָּא חֲזֵי, יַעֲקֹב כָּל עוֹבָדוֹי הֲווּ לִשְׁמָא דְקוּדְשָׁא בְּרִיךְ הוּא, וּבְגִין כָּךְ קוּדְשָׁא בְּרִיךְ הוּא הֲוָה עִמֵּיהּ תָּדִיר, דְּלָא אַעֲדֵי מִנֵּיהּ שְׁכִינְתָּא. דְּהָא בְּשַׁעְתָּא דְּקָרָא לֵיהּ יִצְחָק לְעֵשָׂו בְּרֵיהּ, יַעֲקֹב לָא הֲוָה תַמָּן, וּשְׁכִינְתָּא אוֹדָעַת לָהּ לְרִבְקָה, וְרִבְקָה אוֹדָעַת לֵיהּ לְיַעֲקֹב.",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -1078,13 +1084,13 @@
         "audit_id": "aud-cit-mem-vayechi-5676-01-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5776,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.7134,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.325,
-            "relevance": 0.4537,
-            "topic_alignment": 0.3112,
+            "lexical_fidelity": 0.4875,
+            "relevance": 0.8003,
+            "topic_alignment": 0.6202,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1092,20 +1098,20 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_21.5",
+      "source_license_url": "https://www.sefaria.org/Zohar,_Toldot_16.5",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_21.5",
+      "source_version_url": "https://www.sefaria.org/Zohar,_Toldot_16.5",
+      "apparatus_tier": "remez",
       "quote_spans": [
         [
-          65,
-          89
+          41,
+          75
         ]
-      ],
-      "apparatus_tier": "remez"
+      ]
     },
     {
       "citation_id": "cit-ari-vayechi-5676-01-s02-01",
@@ -1157,7 +1163,13 @@
       "source_license_url": "https://www.sefaria.org/Sha'ar_HaPesukim,_Parashat_Vayigash.7",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Sha'ar_HaPesukim,_Parashat_Vayigash.7",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "makor",
+      "quote_spans": [
+        [
+          123,
+          137
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayechi-5676-01-09",

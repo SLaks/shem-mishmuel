@@ -322,7 +322,6 @@
             "avodah": 0.0195
           },
           "linked_parallel_ids": [
-            "par-pp-shemos-5675-02-s01-besht-ur-source-karvah",
             "par-shemos-5675-02-05"
           ],
           "linked_citation_ids": [
@@ -456,9 +455,6 @@
             "tirutz": 0.3511,
             "avodah": 0.2868
           },
-          "linked_parallel_ids": [
-            "par-pp-shemos-5675-02-s02-torah-or-terumah-80a-s"
-          ],
           "linked_citation_ids": [
             "cit-shemos-5675-02-07"
           ]
@@ -1024,99 +1020,6 @@
   ],
   "parallels": [
     {
-      "parallel_id": "par-pp-shemos-5675-02-s01-besht-ur-source-karvah",
-      "tier": "iyun",
-      "seg_index": 1,
-      "dibur_hamatchil_he": "במד\"ר ואלה שמות בני ישראל",
-      "target_work": {
-        "sefer_he": "תולדות יעקב יוסף",
-        "author_he": "רבי יעקב יוסף מפולנאה (בשם הבעש״ט)",
-        "intellectual_stream": "classic_chassidus",
-        "stream_label_he": "חסידות קלאסית",
-        "reliability": "primary",
-        "court_id": "besht_maggid"
-      },
-      "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
-      "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
-      "sefaria_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
-      "target_excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית צריך לגאול את נפשו בפרטות.",
-      "relationship_type": "lineage_root",
-      "rhetorical_stance": "oral_ur_source",
-      "stratum": "beshtian_chabad_general",
-      "scope": "segment",
-      "footnote_he": "שורש תורת הבעש״ט המצוטט במקביל בתולדות יעקב יוסף ('כמו ששמעתי') ובדגל מחנה אפרים ('מקובל מאדוני אבי זקני'): הגאולה הפרטית של הנפש משעבוד היצר קודמת ומכינה את הגאולה הכללית.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-shemos-5675-02-s01-besht-ur-source-karvah",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
-      },
-      "guiding_question_he": "כיצד מתלכדים התולדות יעקב יוסף ודגל מחנה אפרים בשחזור תורת הבעש״ט על גאולת הנפש הפרטית?",
-      "one_line_note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל.",
-      "also_in_anthology": [
-        "דגל מחנה אפרים פרשת ויחי",
-        "בעל שם טוב על התורה ויחי"
-      ],
-      "blueprint_step_ids": [
-        "p1-m1"
-      ],
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
-      "sugya_dossier_id": "dos-d1a9ea580b"
-    },
-    {
-      "parallel_id": "par-pp-shemos-5675-02-s02-torah-or-terumah-80a-s",
-      "tier": "iyun",
-      "seg_index": 2,
-      "dibur_hamatchil_he": "וממוצא הדברים ששמות השבטים שמורה",
-      "target_work": {
-        "sefer_he": "תורה אור",
-        "author_he": "רבי שניאור זלמן מלאדי (בעל התניא)",
-        "intellectual_stream": "classic_chassidus",
-        "stream_label_he": "חסידות קלאסית",
-        "reliability": "primary",
-        "court_id": "chabad"
-      },
-      "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
-      "sefaria_ref": "Torah Or, Terumah 80a",
-      "sefaria_url": "https://www.sefaria.org/Torah_Or",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Torah_Or",
-      "target_excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל אחר כך החפץ לרשותו.",
-      "relationship_type": "halachic_bridge",
-      "rhetorical_stance": "halachic_aggadic_bridge",
-      "stratum": "beshtian_chabad_general",
-      "scope": "segment",
-      "footnote_he": "בעל התניא בתורה אור מבאר את עליית בירורי ששת ימי המעשה לקדושת השבת על פי משל הלכתי מדיני קניין כסף: ירידת הכוחות לברר ניצוצות בחול היא נתינת הדמים שעל ידה נשלם הקניין בשבת.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-shemos-5675-02-s02-torah-or-terumah-80a-s",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
-      },
-      "guiding_question_he": "כיצד משמש משל קניין הכסף בתורה אור לביאור היחס בין עבודת הבירורים בימי המעשה לבין עליית השבת?",
-      "one_line_note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
-      "blueprint_step_ids": [
-        "p2-m1"
-      ],
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Torah_Or"
-    },
-    {
       "parallel_id": "par-shemos-5675-02-03",
       "tier": "iyun",
       "seg_index": 1,
@@ -1250,7 +1153,7 @@
         "Exodus 1:1"
       ],
       "scope": "segment",
-      "rhetorical_stance": "oral_ur_source",
+      "rhetorical_stance": "complementary_elaboration",
       "stratum": "beshtian_chabad_general",
       "one_line_note_he": "במאור ושמש מבואר שדברי רוח הקודש הם נצחיים, ולכן בקריאת שמות השבטים נתלבש כח נצחי שהמשיך משרשו את הגאולה בבואם",
       "sugya_dossier_id": "dos-d1a9ea580b",
@@ -1267,7 +1170,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "במד\"ר ואלה שמות בני ישראל",
       "title_he": "טעם חזרת שמות השבטים כדי להקדים הרפואה של הגאולה לגלות",
-      "synthesis_he": "אור חדש ג׳:א׳:ו׳: באור חדש מבאר המהר״ל שבישראל אין כליה ולכן המכה אינה עומדת בפני עצמה אלא נובעת מן הרפואה המזומנת לה, ועל כן הסיבה קודמת למסובב. · תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט: שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל. · מאור ושמש, שמות ג׳: במאור ושמש מבואר שדברי רוח הקודש הם נצחיים, ולכן בקריאת שמות השבטים נתלבש כח נצחי שהמשיך משרשו את הגאולה בבואם · חידושי הרי\"ם על התורה, שמות ג׳: בחידושי הרי״ם מבואר שכל מיצר נועד לתוספת בירור וגאולה, ושמות השבטים שהולכים עמהם מבטאים את מהותם ותכליתם הקדומה.",
+      "synthesis_he": "אור חדש ג׳:א׳:ו׳: באור חדש מבאר המהר״ל שבישראל אין כליה ולכן המכה אינה עומדת בפני עצמה אלא נובעת מן הרפואה המזומנת לה, ועל כן הסיבה קודמת למסובב. · מאור ושמש, שמות ג׳: במאור ושמש מבואר שדברי רוח הקודש הם נצחיים, ולכן בקריאת שמות השבטים נתלבש כח נצחי שהמשיך משרשו את הגאולה בבואם · חידושי הרי\"ם על התורה, שמות ג׳: בחידושי הרי״ם מבואר שכל מיצר נועד לתוספת בירור וגאולה, ושמות השבטים שהולכים עמהם מבטאים את מהותם ותכליתם הקדומה.",
       "steps": [
         {
           "stratum": "maharal_shelah_ramchal",
@@ -1280,16 +1183,7 @@
         },
         {
           "stratum": "beshtian_chabad_general",
-          "rhetorical_stance": "oral_ur_source",
-          "display_ref_he": "תולדות יעקב יוסף (שמיני) ודגל מחנה אפרים בשם הבעש״ט",
-          "sefaria_ref": "Toldot Yaakov Yosef, Shemini 4",
-          "source_url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Shemini.4",
-          "excerpt_he": "כמו ששמעתי ממורי פירוש הפסוק קרבה אל נפשי גאלה, כי כמו שהיה גלות מצרים וגאולת מצרים בכללות האומה, כך יש בפרטות כל אדם בכל יום, וקודם שיתפלל על גאולה כללית",
-          "note_he": "שחזור שורש תורת הבעש״ט מפי תלמידיו על הקדמת גאולת הנפש הפרטית לגאולת הכלל."
-        },
-        {
-          "stratum": "beshtian_chabad_general",
-          "rhetorical_stance": "oral_ur_source",
+          "rhetorical_stance": "complementary_elaboration",
           "display_ref_he": "מאור ושמש, שמות ג׳",
           "sefaria_ref": "Maor VaShemesh, Shemot 3",
           "source_url": "https://www.sefaria.org/Maor_VaShemesh%2C_Shemot_3",
@@ -1306,7 +1200,8 @@
           "note_he": "בחידושי הרי״ם מבואר שכל מיצר נועד לתוספת בירור וגאולה, ושמות השבטים שהולכים עמהם מבטאים את מהותם ותכליתם הקדומה."
         }
       ],
-      "sugya_dossier_id": "dos-d1a9ea580b"
+      "sugya_dossier_id": "dos-d1a9ea580b",
+      "see_dossier_ref_he": "וראה בהרחבה בעיון המאוחד: פרשת שמות תרע\"ג אות א׳"
     }
   ],
   "self_refs": [

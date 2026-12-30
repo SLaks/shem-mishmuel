@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-30T14:09:51.512957+00:00",
+  "generated_at": "2026-12-30T15:44:16.941373+00:00",
   "stats": {
     "total_maamarim_indexed": 381,
     "pair_count": 280,
-    "cross_parsha_pair_count": 244,
-    "external_piece_pair_count": 36
+    "cross_parsha_pair_count": 250,
+    "external_piece_pair_count": 30
   },
   "matches": [
     {
@@ -117,8 +117,8 @@
       "is_cross_parsha": true,
       "arc_signature": "O→K→Y→T",
       "arc_similarity": 0.75,
-      "concept_similarity": 0.932,
-      "combined_score": 0.863,
+      "concept_similarity": 0.936,
+      "combined_score": 0.865,
       "rhetorical_stance": "halachic_aggadic_bridge",
       "shared_operators": [
         "koach_poel"
@@ -148,31 +148,6 @@
         }
       ],
       "summary_he": "הקבלה מבנית בין חנוכה לפרשת מקץ (פתיחה ← קושיא ← יסוד ← תירוץ)."
-    },
-    {
-      "match_id": "bpm-ext-007f5ee003",
-      "source_maamar_id": "shemos-5673-01",
-      "target_kind": "external_discourse",
-      "target_id": "Otzaria:אגלי טל#12",
-      "target_sefaria_ref": "Otzaria:אגלי טל#12",
-      "target_display_he": "אגלי טל",
-      "is_cross_parsha": false,
-      "arc_signature": "O→K→Y→K→Y→T→K→T",
-      "arc_similarity": 0.82,
-      "concept_similarity": 0.86,
-      "combined_score": 0.845,
-      "rhetorical_stance": "halachic_aggadic_bridge",
-      "shared_operators": [],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "yesod",
-          "source_step_id": "p4-m1",
-          "source_summary_he": "ייחוס שלוש המידות ביישנים רחמנים וגומלי חסדים לשלושת האבות",
-          "target_summary_he": "יסוד בעל האגלי טל בגדר מלאכת בורר כתשתית לעבודת הבירורים בחול מול טהרת השבת."
-        }
-      ],
-      "summary_he": "יסוד בעל האגלי טל בגדר מלאכת בורר כתשתית לעבודת הבירורים בחול מול טהרת השבת."
     },
     {
       "match_id": "bpm-ext-1a121f0196",
@@ -313,33 +288,6 @@
       "summary_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים."
     },
     {
-      "match_id": "bpm-ext-3bb92461d9",
-      "source_maamar_id": "vayechi-5674-01",
-      "target_kind": "external_discourse",
-      "target_id": "Otzaria:אגלי טל#12",
-      "target_sefaria_ref": "Otzaria:אגלי טל#12",
-      "target_display_he": "אגלי טל",
-      "is_cross_parsha": false,
-      "arc_signature": "K→Y→K→Y→T→Y→T→A",
-      "arc_similarity": 0.82,
-      "concept_similarity": 0.86,
-      "combined_score": 0.845,
-      "rhetorical_stance": "halachic_aggadic_bridge",
-      "shared_operators": [],
-      "shared_musag_ids": [
-        "geulah"
-      ],
-      "stage_alignments": [
-        {
-          "stage": "yesod",
-          "source_step_id": "p3-m2",
-          "source_summary_he": "שבזמנים מקודשים דהיינו שבתות ויום טוב דכלהו ערקין לנוקבא",
-          "target_summary_he": "יסוד בעל האגלי טל בגדר מלאכת בורר כתשתית לעבודת הבירורים בחול מול טהרת השבת."
-        }
-      ],
-      "summary_he": "יסוד בעל האגלי טל בגדר מלאכת בורר כתשתית לעבודת הבירורים בחול מול טהרת השבת."
-    },
-    {
       "match_id": "bpm-ext-480641a9c6",
       "source_maamar_id": "vayigash-5677-01",
       "target_kind": "external_discourse",
@@ -417,31 +365,6 @@
       "summary_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים."
     },
     {
-      "match_id": "bpm-ext-5597203aff",
-      "source_maamar_id": "shemos-5675-06",
-      "target_kind": "external_discourse",
-      "target_id": "Otzaria:אבני נזר אורח חיים#4501",
-      "target_sefaria_ref": "Otzaria:אבני נזר אורח חיים#4501",
-      "target_display_he": "אבני נזר, אורח חיים סימן תק״א",
-      "is_cross_parsha": false,
-      "arc_signature": "K→Y→T",
-      "arc_similarity": 0.82,
-      "concept_similarity": 0.86,
-      "combined_score": 0.845,
-      "rhetorical_stance": "halachic_aggadic_bridge",
-      "shared_operators": [],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "yesod",
-          "source_step_id": "p3-m1",
-          "source_summary_he": "פירוש מקרב גוי כעובר השמוט מתוך מעי בהמה",
-          "target_summary_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים."
-        }
-      ],
-      "summary_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים."
-    },
-    {
       "match_id": "bpm-ext-5fe24448e2",
       "source_maamar_id": "chanukah-5672-04",
       "target_kind": "external_discourse",
@@ -497,36 +420,6 @@
         }
       ],
       "summary_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים."
-    },
-    {
-      "match_id": "bpm-ext-6cd5fa6278",
-      "source_maamar_id": "shemos-5674-01",
-      "target_kind": "external_discourse",
-      "target_id": "Otzaria:אגלי טל#12",
-      "target_sefaria_ref": "Otzaria:אגלי טל#12",
-      "target_display_he": "אגלי טל",
-      "is_cross_parsha": false,
-      "arc_signature": "O→K→Y→K→Y→K→Y→T",
-      "arc_similarity": 0.82,
-      "concept_similarity": 0.86,
-      "combined_score": 0.845,
-      "rhetorical_stance": "halachic_aggadic_bridge",
-      "shared_operators": [
-        "koach_poel",
-        "shlichut"
-      ],
-      "shared_musag_ids": [
-        "malchut"
-      ],
-      "stage_alignments": [
-        {
-          "stage": "yesod",
-          "source_step_id": "p3-m2",
-          "source_summary_he": "טעם קריאת שלשת הדברים מתנה שאינה שייכת מטבע החומר",
-          "target_summary_he": "יסוד בעל האגלי טל בגדר מלאכת בורר כתשתית לעבודת הבירורים בחול מול טהרת השבת."
-        }
-      ],
-      "summary_he": "יסוד בעל האגלי טל בגדר מלאכת בורר כתשתית לעבודת הבירורים בחול מול טהרת השבת."
     },
     {
       "match_id": "bpm-ext-74b73921d5",
@@ -601,31 +494,6 @@
           "stage": "yesod",
           "source_step_id": "p3-m1",
           "source_summary_he": "תכלית ביאת האדם והגלות היא ללקט ולהעלות חלקי קדושה",
-          "target_summary_he": "יסוד בעל האגלי טל בגדר מלאכת בורר כתשתית לעבודת הבירורים בחול מול טהרת השבת."
-        }
-      ],
-      "summary_he": "יסוד בעל האגלי טל בגדר מלאכת בורר כתשתית לעבודת הבירורים בחול מול טהרת השבת."
-    },
-    {
-      "match_id": "bpm-ext-8098b1968e",
-      "source_maamar_id": "shemos-5673-05",
-      "target_kind": "external_discourse",
-      "target_id": "Otzaria:אגלי טל#12",
-      "target_sefaria_ref": "Otzaria:אגלי טל#12",
-      "target_display_he": "אגלי טל",
-      "is_cross_parsha": false,
-      "arc_signature": "K→Y→T→A",
-      "arc_similarity": 0.82,
-      "concept_similarity": 0.86,
-      "combined_score": 0.845,
-      "rhetorical_stance": "halachic_aggadic_bridge",
-      "shared_operators": [],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "yesod",
-          "source_step_id": "p1-m3",
-          "source_summary_he": "דברי המילדות ומהר״ל על דקות חומר ישראל המביאה חיות וזריזות",
           "target_summary_he": "יסוד בעל האגלי טל בגדר מלאכת בורר כתשתית לעבודת הבירורים בחול מול טהרת השבת."
         }
       ],
@@ -871,33 +739,6 @@
       "summary_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים."
     },
     {
-      "match_id": "bpm-ext-babd9a1fa9",
-      "source_maamar_id": "vayechi-5676-03",
-      "target_kind": "external_discourse",
-      "target_id": "Otzaria:אבני נזר אורח חיים#4501",
-      "target_sefaria_ref": "Otzaria:אבני נזר אורח חיים#4501",
-      "target_display_he": "אבני נזר, אורח חיים סימן תק״א",
-      "is_cross_parsha": false,
-      "arc_signature": "O→K→Y→T→A",
-      "arc_similarity": 0.82,
-      "concept_similarity": 0.86,
-      "combined_score": 0.845,
-      "rhetorical_stance": "halachic_aggadic_bridge",
-      "shared_operators": [
-        "koach_poel"
-      ],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "yesod",
-          "source_step_id": "p2-m1",
-          "source_summary_he": "התאחדות הגופים הנפרדים באמצעות הנשמות העומדות למעלה מן הגוף",
-          "target_summary_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים."
-        }
-      ],
-      "summary_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים."
-    },
-    {
       "match_id": "bpm-ext-bfa37cd6d9",
       "source_maamar_id": "chanukah-5675-01",
       "target_kind": "external_discourse",
@@ -1102,56 +943,6 @@
       "summary_he": "שו״ת אבני נזר בגדרי נר חנוכה ופרסומי ניסא כרקע להארת החוץ מתוך הפנים."
     },
     {
-      "match_id": "bpm-vayechi-5672-01--vayeshev-5678-01",
-      "source_maamar_id": "vayechi-5672-01",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "vayeshev-5678-01",
-      "target_maamar_id": "vayeshev-5678-01",
-      "target_display_he": "שם משמואל, פרשת וישב תרע\"ח (תיקון סור מרע של עשו בידי יעקב ויוסף וארבע)",
-      "is_cross_parsha": true,
-      "arc_signature": "O→K→Y→T→K→Y→K→Y",
-      "arc_similarity": 1.0,
-      "concept_similarity": 0.749,
-      "combined_score": 0.844,
-      "rhetorical_stance": "halachic_aggadic_bridge",
-      "shared_operators": [
-        "koach_poel",
-        "muktzeh"
-      ],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "opening",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p2-m1",
-          "source_summary_he": "ויחי יעקב בארץ מצרים שבע עשרה שנה,",
-          "target_summary_he": "פתיחה בפירש״י על אריכות ישיבת יעקב לעומת קיצור תולדות עשו"
-        },
-        {
-          "stage": "kushya",
-          "source_step_id": "p2-m2",
-          "target_step_id": "p3-m1",
-          "source_summary_he": "ויש להבין דמאחר שהי' שנים אלו בתכלית השלימות איך הי' בחו\"ל שאיננה ראוי לשלימות",
-          "target_summary_he": "תמיהה על משל המרגליות כיצד עשו מהווה סיבה לישיבת יעקב"
-        },
-        {
-          "stage": "yesod",
-          "source_step_id": "p3-m1",
-          "target_step_id": "p7-m1",
-          "source_summary_he": "ביאור דברי הזוהר על עץ החיים לעומת תהפוכות עץ הדעת",
-          "target_summary_he": "שורש משותף ליעקב ועשו כעץ החיים וכעץ הדעת טוב ורע"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p3-m2",
-          "target_step_id": "p10-m1",
-          "source_summary_he": "איסור אכילת עץ החיים לאחר החטא ומשמעות החרב המתהפכת",
-          "target_summary_he": "מעבר גזירות עבדות ועינוי של עשו אל שכמו של יעקב"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין פרשת ויחי לפרשת וישב (פתיחה ← קושיא ← יסוד ← תירוץ ← קושיא ← יסוד ← קושיא ← יסוד)."
-    },
-    {
       "match_id": "bpm-miketz-5681-01--vayeshev-5675-05",
       "source_maamar_id": "miketz-5681-01",
       "target_kind": "shem_mishmuel_maamar",
@@ -1254,6 +1045,56 @@
         }
       ],
       "summary_he": "הקבלה מבנית בין פרשת ואתחנן לפרשת ויחי (פתיחה ← קושיא ← יסוד ← תירוץ ← עבודה)."
+    },
+    {
+      "match_id": "bpm-vayechi-5672-01--vayeshev-5678-01",
+      "source_maamar_id": "vayechi-5672-01",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "vayeshev-5678-01",
+      "target_maamar_id": "vayeshev-5678-01",
+      "target_display_he": "שם משמואל, פרשת וישב תרע\"ח (תיקון סור מרע של עשו בידי יעקב ויוסף וארבע)",
+      "is_cross_parsha": true,
+      "arc_signature": "O→K→Y→T→K→Y→K→Y",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.713,
+      "combined_score": 0.822,
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "shared_operators": [
+        "koach_poel",
+        "muktzeh"
+      ],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "opening",
+          "source_step_id": "p2-m1",
+          "target_step_id": "p2-m1",
+          "source_summary_he": "ויחי יעקב בארץ מצרים שבע עשרה שנה,",
+          "target_summary_he": "פתיחה בפירש״י על אריכות ישיבת יעקב לעומת קיצור תולדות עשו"
+        },
+        {
+          "stage": "kushya",
+          "source_step_id": "p2-m2",
+          "target_step_id": "p3-m1",
+          "source_summary_he": "ויש להבין דמאחר שהי' שנים אלו בתכלית השלימות איך הי' בחו\"ל שאיננה ראוי לשלימות",
+          "target_summary_he": "תמיהה על משל המרגליות כיצד עשו מהווה סיבה לישיבת יעקב"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p3-m1",
+          "target_step_id": "p7-m1",
+          "source_summary_he": "ביאור דברי הזוהר על עץ החיים לעומת תהפוכות עץ הדעת",
+          "target_summary_he": "שורש משותף ליעקב ועשו כעץ החיים וכעץ הדעת טוב ורע"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p3-m2",
+          "target_step_id": "p10-m1",
+          "source_summary_he": "איסור אכילת עץ החיים לאחר החטא ומשמעות החרב המתהפכת",
+          "target_summary_he": "מעבר גזירות עבדות ועינוי של עשו אל שכמו של יעקב"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין פרשת ויחי לפרשת וישב (פתיחה ← קושיא ← יסוד ← תירוץ ← קושיא ← יסוד ← קושיא ← יסוד)."
     },
     {
       "match_id": "bpm-chanukah-5676-05--vayeshev-5674-03",
@@ -1386,57 +1227,6 @@
         }
       ],
       "summary_he": "הקבלה מבנית בין פרשת מקץ לחנוכה (קושיא ← יסוד ← תירוץ ← קושיא ← יסוד ← קושיא ← יסוד ← תירוץ)."
-    },
-    {
-      "match_id": "bpm-shemos-5674-01--vayeshev-5680-01",
-      "source_maamar_id": "shemos-5674-01",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "vayeshev-5680-01",
-      "target_maamar_id": "vayeshev-5680-01",
-      "target_display_he": "שם משמואל, פרשת וישב תר\"פ (מכירת יוסף ודיבת האחים: גדרי והייתם נקיים)",
-      "is_cross_parsha": true,
-      "arc_signature": "O→K→Y→K→Y→K→Y→T",
-      "arc_similarity": 1.0,
-      "concept_similarity": 0.655,
-      "combined_score": 0.786,
-      "rhetorical_stance": "halachic_aggadic_bridge",
-      "shared_operators": [
-        "koach_poel"
-      ],
-      "shared_musag_ids": [
-        "malchut"
-      ],
-      "stage_alignments": [
-        {
-          "stage": "opening",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p2-m1",
-          "source_summary_he": "פתיחה במדרש על יסורי האהבה ושלש מתנות טובות לישראל",
-          "target_summary_he": "בענין מכירת יוסף הכל תמהו היתכן שלצדיקים קדושי עליון כמותם שהקב\"ה כרת עמם ברית"
-        },
-        {
-          "stage": "kushya",
-          "source_step_id": "p3-m1",
-          "target_step_id": "p2-m2",
-          "source_summary_he": "ביאור הקבלת ארץ ישראל לנפש התורה לרוח ועולם הבא לנשמה",
-          "target_summary_he": "למה נענשו ע\"ז עונש חמור עשרה הרוגי מלכות כידוע בזוה\"ק,"
-        },
-        {
-          "stage": "yesod",
-          "source_step_id": "p3-m2",
-          "target_step_id": "p3-m1",
-          "source_summary_he": "טעם קריאת שלשת הדברים מתנה שאינה שייכת מטבע החומר",
-          "target_summary_he": "יסוד מאביו הקדוש ששליטת גלות מצריכה אחיזה והשתוות עם המשעבד"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p8-m1",
-          "target_step_id": "p5-m3",
-          "source_summary_he": "סיכום שלשת הפגמים הדקים באברהם שהצריכו מירוק במצרים",
-          "target_summary_he": "האחים לא עברו עבירה אלא התנהגותם נחשבה לחסרון רק לפי גדלותם"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין פרשת שמות לפרשת וישב (פתיחה ← קושיא ← יסוד ← קושיא ← יסוד ← קושיא ← יסוד ← תירוץ)."
     },
     {
       "match_id": "bpm-miketz-5678-01--vayechi-5678-01",
@@ -1686,6 +1476,48 @@
       "summary_he": "הקבלה מבנית בין פרשת שמות לחנוכה (קושיא ← יסוד ← תירוץ ← קושיא ← יסוד ← תירוץ ← יסוד ← תירוץ)."
     },
     {
+      "match_id": "bpm-miketz-5676-01--vayeshev-5674-03",
+      "source_maamar_id": "miketz-5676-01",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "vayeshev-5674-03",
+      "target_maamar_id": "vayeshev-5674-03",
+      "target_display_he": "שם משמואל, פרשת וישב תרע\"ד (שני חלומות יוסף, קדושת השבת ושורש הגאולה מול)",
+      "is_cross_parsha": true,
+      "arc_signature": "K→Y→K→T→K→Y→T→Y",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.636,
+      "combined_score": 0.774,
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "shared_operators": [
+        "muktzeh"
+      ],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "kushya",
+          "source_step_id": "p2-m1",
+          "target_step_id": "p1-m1",
+          "source_summary_he": "דיוק במספר שתי שנות המאסר ובלשון המדרש והזוהר",
+          "target_summary_he": "סוד שני חלומות יוסף בארץ ובשמים כחיבור שמים וארץ"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p3-m1",
+          "target_step_id": "p1-m2",
+          "source_summary_he": "דברי חידושי הרי״ם שנגד גזירת השכחה זכו למדת הזכירה",
+          "target_summary_he": "הולדת יוסף בגיל צ\"א כגימטריא של שילוב השמות שמים וארץ"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p5-m1",
+          "target_step_id": "p1-m4",
+          "source_summary_he": "ובמ\"ש יתישב הלשון כשעמדה מלכות יון הרשעה,",
+          "target_summary_he": "מדת יוסף והשבת כשורש הגאולה וכניגוד להסתרת הפנים של עמלק"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין פרשת מקץ לפרשת וישב (קושיא ← יסוד ← קושיא ← תירוץ ← קושיא ← יסוד ← תירוץ ← יסוד)."
+    },
+    {
       "match_id": "bpm-vayeshev-5672-01--miketz-5681-01",
       "source_maamar_id": "vayeshev-5672-01",
       "target_kind": "shem_mishmuel_maamar",
@@ -1734,6 +1566,57 @@
         }
       ],
       "summary_he": "הקבלה מבנית בין פרשת וישב לפרשת מקץ (פתיחה ← קושיא ← יסוד ← קושיא ← יסוד ← קושיא ← יסוד ← תירוץ)."
+    },
+    {
+      "match_id": "bpm-shemos-5674-01--vayeshev-5680-01",
+      "source_maamar_id": "shemos-5674-01",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "vayeshev-5680-01",
+      "target_maamar_id": "vayeshev-5680-01",
+      "target_display_he": "שם משמואל, פרשת וישב תר\"פ (מכירת יוסף ודיבת האחים: גדרי והייתם נקיים)",
+      "is_cross_parsha": true,
+      "arc_signature": "O→K→Y→K→Y→K→Y→T",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.629,
+      "combined_score": 0.77,
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "shared_operators": [
+        "koach_poel"
+      ],
+      "shared_musag_ids": [
+        "malchut"
+      ],
+      "stage_alignments": [
+        {
+          "stage": "opening",
+          "source_step_id": "p2-m1",
+          "target_step_id": "p2-m1",
+          "source_summary_he": "פתיחה במדרש על יסורי האהבה ושלש מתנות טובות לישראל",
+          "target_summary_he": "בענין מכירת יוסף הכל תמהו היתכן שלצדיקים קדושי עליון כמותם שהקב\"ה כרת עמם ברית"
+        },
+        {
+          "stage": "kushya",
+          "source_step_id": "p3-m1",
+          "target_step_id": "p2-m2",
+          "source_summary_he": "ביאור הקבלת ארץ ישראל לנפש התורה לרוח ועולם הבא לנשמה",
+          "target_summary_he": "למה נענשו ע\"ז עונש חמור עשרה הרוגי מלכות כידוע בזוה\"ק,"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p3-m2",
+          "target_step_id": "p3-m1",
+          "source_summary_he": "טעם קריאת שלשת הדברים מתנה שאינה שייכת מטבע החומר",
+          "target_summary_he": "יסוד מאביו הקדוש ששליטת גלות מצריכה אחיזה והשתוות עם המשעבד"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p8-m1",
+          "target_step_id": "p5-m3",
+          "source_summary_he": "סיכום שלשת הפגמים הדקים באברהם שהצריכו מירוק במצרים",
+          "target_summary_he": "האחים לא עברו עבירה אלא התנהגותם נחשבה לחסרון רק לפי גדלותם"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין פרשת שמות לפרשת וישב (פתיחה ← קושיא ← יסוד ← קושיא ← יסוד ← קושיא ← יסוד ← תירוץ)."
     },
     {
       "match_id": "bpm-vayigash-5678-01--vayeshev-5678-01",
@@ -1791,6 +1674,50 @@
         }
       ],
       "summary_he": "הקבלה מבנית בין פרשת ויגש לפרשת וישב (פתיחה ← קושיא ← יסוד ← קושיא ← יסוד ← תירוץ ← יסוד ← תירוץ)."
+    },
+    {
+      "match_id": "bpm-miketz-5678-03--vayeshev-5674-03",
+      "source_maamar_id": "miketz-5678-03",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "vayeshev-5674-03",
+      "target_maamar_id": "vayeshev-5674-03",
+      "target_display_he": "שם משמואל, פרשת וישב תרע\"ד (שני חלומות יוסף, קדושת השבת ושורש הגאולה מול)",
+      "is_cross_parsha": true,
+      "arc_signature": "K→Y→T",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.626,
+      "combined_score": 0.768,
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "shared_operators": [
+        "muktzeh"
+      ],
+      "shared_musag_ids": [
+        "yesod"
+      ],
+      "stage_alignments": [
+        {
+          "stage": "kushya",
+          "source_step_id": "p1-m1",
+          "target_step_id": "p1-m1",
+          "source_summary_he": "שיוך שלוש הגזירות לדוד יוסף ומשה ושורש כוח יון בפירוד",
+          "target_summary_he": "סוד שני חלומות יוסף בארץ ובשמים כחיבור שמים וארץ"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p2-m1",
+          "target_step_id": "p1-m2",
+          "source_summary_he": "הבריחה מחכמות חיצוניות זיכתה את ישראל בחכמה אלוקית המבטלת את הטומאה",
+          "target_summary_he": "הולדת יוסף בגיל צ\"א כגימטריא של שילוב השמות שמים וארץ"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p3-m1",
+          "target_step_id": "p1-m4",
+          "source_summary_he": "הקבלת הודאה הלל ונר חנוכה למידות דוד יוסף ומשה כנגד הגזירות",
+          "target_summary_he": "מדת יוסף והשבת כשורש הגאולה וכניגוד להסתרת הפנים של עמלק"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין פרשת מקץ לפרשת וישב (קושיא ← יסוד ← תירוץ)."
     },
     {
       "match_id": "bpm-vayigash-5676-01--vayechi-5678-01",
@@ -1902,8 +1829,8 @@
       "is_cross_parsha": true,
       "arc_signature": "K→Y→T",
       "arc_similarity": 1.0,
-      "concept_similarity": 0.614,
-      "combined_score": 0.761,
+      "concept_similarity": 0.611,
+      "combined_score": 0.759,
       "rhetorical_stance": "halachic_aggadic_bridge",
       "shared_operators": [
         "koach_poel",
@@ -1936,12 +1863,12 @@
       "summary_he": "הקבלה מבנית בין פרשת ויחי לחנוכה (קושיא ← יסוד ← תירוץ)."
     },
     {
-      "match_id": "bpm-miketz-5678-03--shemos-5673-06",
-      "source_maamar_id": "miketz-5678-03",
+      "match_id": "bpm-shemos-5673-06--miketz-5678-03",
+      "source_maamar_id": "shemos-5673-06",
       "target_kind": "shem_mishmuel_maamar",
-      "target_id": "shemos-5673-06",
-      "target_maamar_id": "shemos-5673-06",
-      "target_display_he": "שם משמואל, פרשת שמות תרע\"ג (מעלת הבכורה שנתגלתה בתשובת היחידים והצורך)",
+      "target_id": "miketz-5678-03",
+      "target_maamar_id": "miketz-5678-03",
+      "target_display_he": "שם משמואל, פרשת מקץ תרע\"ח (שורש גזירות יון ושלוש מצוות חנוכה כנגדן)",
       "is_cross_parsha": true,
       "arc_signature": "K→Y→T",
       "arc_similarity": 1.0,
@@ -1957,25 +1884,72 @@
           "stage": "kushya",
           "source_step_id": "p1-m1",
           "target_step_id": "p1-m1",
-          "source_summary_he": "שיוך שלוש הגזירות לדוד יוסף ומשה ושורש כוח יון בפירוד",
-          "target_summary_he": "ויאמר ה' למשה עתה תראה אשר אעשה לפרעה."
+          "source_summary_he": "ויאמר ה' למשה עתה תראה אשר אעשה לפרעה.",
+          "target_summary_he": "שיוך שלוש הגזירות לדוד יוסף ומשה ושורש כוח יון בפירוד"
         },
         {
           "stage": "yesod",
           "source_step_id": "p2-m1",
           "target_step_id": "p2-m1",
-          "source_summary_he": "הבריחה מחכמות חיצוניות זיכתה את ישראל בחכמה אלוקית המבטלת את הטומאה",
-          "target_summary_he": "צורך הצירוף במצרים עבור מעלת הבכורה שנתגלתה בתשובת היחיד"
+          "source_summary_he": "צורך הצירוף במצרים עבור מעלת הבכורה שנתגלתה בתשובת היחיד",
+          "target_summary_he": "הבריחה מחכמות חיצוניות זיכתה את ישראל בחכמה אלוקית המבטלת את הטומאה"
         },
         {
           "stage": "tirutz",
-          "source_step_id": "p3-m1",
-          "target_step_id": "p2-m2",
-          "source_summary_he": "הקבלת הודאה הלל ונר חנוכה למידות דוד יוסף ומשה כנגד הגזירות",
-          "target_summary_he": "גזירות איסוף התבן ושלילת השבת בחנו כל יחיד בפני עצמו"
+          "source_step_id": "p2-m2",
+          "target_step_id": "p3-m1",
+          "source_summary_he": "גזירות איסוף התבן ושלילת השבת בחנו כל יחיד בפני עצמו",
+          "target_summary_he": "הקבלת הודאה הלל ונר חנוכה למידות דוד יוסף ומשה כנגד הגזירות"
         }
       ],
-      "summary_he": "הקבלה מבנית בין פרשת מקץ לפרשת שמות (קושיא ← יסוד ← תירוץ)."
+      "summary_he": "הקבלה מבנית בין פרשת שמות לפרשת מקץ (קושיא ← יסוד ← תירוץ)."
+    },
+    {
+      "match_id": "bpm-vayigash-5674-02--chanukah-5683-06",
+      "source_maamar_id": "vayigash-5674-02",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "chanukah-5683-06",
+      "target_maamar_id": "chanukah-5683-06",
+      "target_display_he": "שם משמואל, חנוכה תרפ\"ג (נרות הלל והודאה כנגד אורות יעקב יוסף ודוד מול)",
+      "is_cross_parsha": true,
+      "arc_signature": "O→K→Y→T",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.603,
+      "combined_score": 0.754,
+      "rhetorical_stance": "longitudinal_evolution",
+      "shared_operators": [],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "opening",
+          "source_step_id": "p1-m1",
+          "target_step_id": "p2-m1",
+          "source_summary_he": "זיווג יוסף כראש ויהודה כלב בהשפעת השבת לכלל ישראל",
+          "target_summary_he": "שלוש הקליפות הכלולות ביוון לפי ראשי תיבות חשך חמור שור כלב"
+        },
+        {
+          "stage": "kushya",
+          "source_step_id": "p1-m2",
+          "target_step_id": "p3-m1",
+          "source_summary_he": "סדר מצות ארץ ישראל ומלך ועמלק כהקדמה לבית הבחירה",
+          "target_summary_he": "הכללת כל מלכות בקליפות קודמותיה וביאור קליפות בבל מדי ויון"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p1-m3",
+          "target_step_id": "p4-m1",
+          "source_summary_he": "הקבלת שלש המצוות לגוף נפש ושכל ורמזן בהפטרת יחזקאל",
+          "target_summary_he": "הכנעת דוד המלך ותשוקתו בקדושה כמידת החמור מול קליפת ישמעאל"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p2-m1",
+          "target_step_id": "p5-m1",
+          "source_summary_he": "שלש סעודות שבת כתיקון גוף נפש ושכל כנגד עמלק",
+          "target_summary_he": "שלוש גזירות יוון בחודש מילה ושבת כנגד דוד יוסף ויעקב"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין פרשת ויגש לחנוכה (פתיחה ← קושיא ← יסוד ← תירוץ)."
     },
     {
       "match_id": "bpm-shemos-5676-01--vayechi-5680-01",
@@ -2033,53 +2007,6 @@
         }
       ],
       "summary_he": "הקבלה מבנית בין פרשת שמות לפרשת ויחי (פתיחה ← קושיא ← יסוד ← תירוץ ← עבודה)."
-    },
-    {
-      "match_id": "bpm-vayigash-5674-02--chanukah-5683-06",
-      "source_maamar_id": "vayigash-5674-02",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "chanukah-5683-06",
-      "target_maamar_id": "chanukah-5683-06",
-      "target_display_he": "שם משמואל, חנוכה תרפ\"ג (נרות הלל והודאה כנגד אורות יעקב יוסף ודוד מול)",
-      "is_cross_parsha": true,
-      "arc_signature": "O→K→Y→T",
-      "arc_similarity": 1.0,
-      "concept_similarity": 0.6,
-      "combined_score": 0.752,
-      "rhetorical_stance": "longitudinal_evolution",
-      "shared_operators": [],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "opening",
-          "source_step_id": "p1-m1",
-          "target_step_id": "p2-m1",
-          "source_summary_he": "זיווג יוסף כראש ויהודה כלב בהשפעת השבת לכלל ישראל",
-          "target_summary_he": "שלוש הקליפות הכלולות ביוון לפי ראשי תיבות חשך חמור שור כלב"
-        },
-        {
-          "stage": "kushya",
-          "source_step_id": "p1-m2",
-          "target_step_id": "p3-m1",
-          "source_summary_he": "סדר מצות ארץ ישראל ומלך ועמלק כהקדמה לבית הבחירה",
-          "target_summary_he": "הכללת כל מלכות בקליפות קודמותיה וביאור קליפות בבל מדי ויון"
-        },
-        {
-          "stage": "yesod",
-          "source_step_id": "p1-m3",
-          "target_step_id": "p4-m1",
-          "source_summary_he": "הקבלת שלש המצוות לגוף נפש ושכל ורמזן בהפטרת יחזקאל",
-          "target_summary_he": "הכנעת דוד המלך ותשוקתו בקדושה כמידת החמור מול קליפת ישמעאל"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p5-m1",
-          "source_summary_he": "שלש סעודות שבת כתיקון גוף נפש ושכל כנגד עמלק",
-          "target_summary_he": "שלוש גזירות יוון בחודש מילה ושבת כנגד דוד יוסף ויעקב"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין פרשת ויגש לחנוכה (פתיחה ← קושיא ← יסוד ← תירוץ)."
     },
     {
       "match_id": "bpm-vaeschanan-5678-01--vayigash-5673-01",
@@ -2171,97 +2098,6 @@
         }
       ],
       "summary_he": "הקבלה מבנית בין חנוכה לפרשת מקץ (פתיחה ← קושיא ← יסוד ← תירוץ ← יסוד ← תירוץ)."
-    },
-    {
-      "match_id": "bpm-miketz-5676-01--vayeshev-5674-03",
-      "source_maamar_id": "miketz-5676-01",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "vayeshev-5674-03",
-      "target_maamar_id": "vayeshev-5674-03",
-      "target_display_he": "שם משמואל, פרשת וישב תרע\"ד (שני חלומות יוסף, קדושת השבת ושורש הגאולה מול)",
-      "is_cross_parsha": true,
-      "arc_signature": "K→Y→K→T→K→Y→T→Y",
-      "arc_similarity": 1.0,
-      "concept_similarity": 0.594,
-      "combined_score": 0.749,
-      "rhetorical_stance": "halachic_aggadic_bridge",
-      "shared_operators": [
-        "muktzeh"
-      ],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "kushya",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p1-m1",
-          "source_summary_he": "דיוק במספר שתי שנות המאסר ובלשון המדרש והזוהר",
-          "target_summary_he": "סוד שני חלומות יוסף בארץ ובשמים כחיבור שמים וארץ"
-        },
-        {
-          "stage": "yesod",
-          "source_step_id": "p3-m1",
-          "target_step_id": "p1-m2",
-          "source_summary_he": "דברי חידושי הרי״ם שנגד גזירת השכחה זכו למדת הזכירה",
-          "target_summary_he": "הולדת יוסף בגיל צ\"א כגימטריא של שילוב השמות שמים וארץ"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p5-m1",
-          "target_step_id": "p1-m4",
-          "source_summary_he": "ובמ\"ש יתישב הלשון כשעמדה מלכות יון הרשעה,",
-          "target_summary_he": "מדת יוסף והשבת כשורש הגאולה וכניגוד להסתרת הפנים של עמלק"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין פרשת מקץ לפרשת וישב (קושיא ← יסוד ← קושיא ← תירוץ ← קושיא ← יסוד ← תירוץ ← יסוד)."
-    },
-    {
-      "match_id": "bpm-chanukah-5678-01--vayechi-5673-01",
-      "source_maamar_id": "chanukah-5678-01",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "vayechi-5673-01",
-      "target_maamar_id": "vayechi-5673-01",
-      "target_display_he": "שם משמואל, פרשת ויחי תרע\"ג (בריאת שמים וארץ חדשים בחידושי תורתו של יעקב)",
-      "is_cross_parsha": true,
-      "arc_signature": "K→Y→T→A",
-      "arc_similarity": 1.0,
-      "concept_similarity": 0.591,
-      "combined_score": 0.747,
-      "rhetorical_stance": "halachic_aggadic_bridge",
-      "shared_operators": [
-        "koach_poel"
-      ],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "kushya",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p2-m1",
-          "source_summary_he": "דיון הגמרא בטעם קיום מצות חנוכה בשל פרסום הנס לדורות",
-          "target_summary_he": "ויהי יעקב בארץ מצרים וגו' במדרש למה פרשה זו סתומה מכל פרשיות שבתורה אלא"
-        },
-        {
-          "stage": "yesod",
-          "source_step_id": "p3-m2",
-          "target_step_id": "p3-m2",
-          "source_summary_he": "תליית חג השבועות בחודש השלישי כתקופת הבחנת הגיורת במדרש",
-          "target_summary_he": "ביאור המדרש עפ״י הזוהר שמתחדושי תורה נעשים שמים וארץ"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p4-m1",
-          "target_step_id": "p6-m1",
-          "source_summary_he": "חנוכה בחודש השלישי אחר תשרי כעצרת למען חלות קיום התורה",
-          "target_summary_he": "סירוב התורה לאבות וזכיית יעקב בשלוות שבע עשרה שנה במצרים"
-        },
-        {
-          "stage": "avodah",
-          "source_step_id": "p7-m1",
-          "target_step_id": "p12-m1",
-          "source_summary_he": "המשכת הנקודה הפנימית שבאדם בחנוכה אל הגוף הנפש והשכל",
-          "target_summary_he": "סגולת לימוד רזי התורה והלכה לטהרת המוח והלב בתנאי קדושה"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין חנוכה לפרשת ויחי (קושיא ← יסוד ← תירוץ ← עבודה)."
     },
     {
       "match_id": "bpm-vayeshev-5677-01--vayigash-5678-01",
@@ -2420,17 +2256,17 @@
       "summary_he": "הקבלה מבנית בין פרשת וישב לפרשת מקץ (פתיחה ← קושיא ← יסוד ← תירוץ)."
     },
     {
-      "match_id": "bpm-vayeshev-5673-04--miketz-5681-01",
-      "source_maamar_id": "vayeshev-5673-04",
+      "match_id": "bpm-miketz-5672-04--chanukah-5683-06",
+      "source_maamar_id": "miketz-5672-04",
       "target_kind": "shem_mishmuel_maamar",
-      "target_id": "miketz-5681-01",
-      "target_maamar_id": "miketz-5681-01",
-      "target_display_he": "שם משמואל, פרשת מקץ תרפ\"א (שני כוחות שמו של יוסף אסיפה והוספה מול עשו)",
+      "target_id": "chanukah-5683-06",
+      "target_maamar_id": "chanukah-5683-06",
+      "target_display_he": "שם משמואל, חנוכה תרפ\"ג (נרות הלל והודאה כנגד אורות יעקב יוסף ודוד מול)",
       "is_cross_parsha": true,
       "arc_signature": "O→K→Y→T",
       "arc_similarity": 1.0,
-      "concept_similarity": 0.572,
-      "combined_score": 0.735,
+      "concept_similarity": 0.571,
+      "combined_score": 0.734,
       "rhetorical_stance": "halachic_aggadic_bridge",
       "shared_operators": [
         "koach_poel"
@@ -2441,32 +2277,32 @@
           "stage": "opening",
           "source_step_id": "p1-m1",
           "target_step_id": "p2-m1",
-          "source_summary_he": "הצגת דברי רש״י שעמק חברון הוא עצה עמוקה של אברהם",
-          "target_summary_he": "פתיחה במדרש על תוספת השנתיים ליוסף בעקבות בקשתו משר המשקים"
+          "source_summary_he": "הנגדת תפארת התורה של יעקב לגיאות ועזות קליפת יוון",
+          "target_summary_he": "שלוש הקליפות הכלולות ביוון לפי ראשי תיבות חשך חמור שור כלב"
         },
         {
           "stage": "kushya",
-          "source_step_id": "p1-m2",
+          "source_step_id": "p2-m1",
           "target_step_id": "p3-m1",
-          "source_summary_he": "קושיא מדוע מכונה גזירת הגלות עצה עמוקה ולא עונש גרידא",
-          "target_summary_he": "הגדרת שם יוסף כשילוב כוח האסיפה פנימה וכוח ההוספה וההתחדשות"
+          "source_summary_he": "הצגת פגם החכמה החיצונית כנגד פנימיות יעקב ותיקונו בימי חנוכה",
+          "target_summary_he": "הכללת כל מלכות בקליפות קודמותיה וביאור קליפות בבל מדי ויון"
         },
         {
           "stage": "yesod",
-          "source_step_id": "p1-m5",
-          "target_step_id": "p4-m2",
-          "source_summary_he": "מצוות ומקדשים כהגעלה המרחיקה הרע ותורה כליבון השורף אותו",
-          "target_summary_he": "ויש לומר שזהו שבמדרש ריש וישב כינוסו וכינוס בניו הצילו מיד עשו,"
+          "source_step_id": "p2-m2",
+          "target_step_id": "p4-m1",
+          "source_summary_he": "הצורך ברגש הנפש בהלל ותמיהת שכר יוסף בעולם הזה",
+          "target_summary_he": "הכנעת דוד המלך ותשוקתו בקדושה כמידת החמור מול קליפת ישמעאל"
         },
         {
           "stage": "tirutz",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p9-m1",
-          "source_summary_he": "גיהנם כליבון ושעבוד מלכיות כהגעלה השואבת את הרע בהתגברות האדם",
-          "target_summary_he": "ניגוד יוסף לעשו המפוזר והמפורד האוטם לבו מהארת נשמות שבראשו"
+          "source_step_id": "p2-m3",
+          "target_step_id": "p5-m1",
+          "source_summary_he": "הבחנת חובת הלבבות בין שכר המעשה הגלוי לשכר מצפון הלב",
+          "target_summary_he": "שלוש גזירות יוון בחודש מילה ושבת כנגד דוד יוסף ויעקב"
         }
       ],
-      "summary_he": "הקבלה מבנית בין פרשת וישב לפרשת מקץ (פתיחה ← קושיא ← יסוד ← תירוץ)."
+      "summary_he": "הקבלה מבנית בין פרשת מקץ לחנוכה (פתיחה ← קושיא ← יסוד ← תירוץ)."
     },
     {
       "match_id": "bpm-shemos-5673-03--vayechi-5674-06",
@@ -2509,17 +2345,17 @@
       "summary_he": "הקבלה מבנית בין פרשת שמות לפרשת ויחי (קושיא ← יסוד ← תירוץ)."
     },
     {
-      "match_id": "bpm-miketz-5672-04--chanukah-5683-06",
-      "source_maamar_id": "miketz-5672-04",
+      "match_id": "bpm-vayeshev-5673-04--miketz-5681-01",
+      "source_maamar_id": "vayeshev-5673-04",
       "target_kind": "shem_mishmuel_maamar",
-      "target_id": "chanukah-5683-06",
-      "target_maamar_id": "chanukah-5683-06",
-      "target_display_he": "שם משמואל, חנוכה תרפ\"ג (נרות הלל והודאה כנגד אורות יעקב יוסף ודוד מול)",
+      "target_id": "miketz-5681-01",
+      "target_maamar_id": "miketz-5681-01",
+      "target_display_he": "שם משמואל, פרשת מקץ תרפ\"א (שני כוחות שמו של יוסף אסיפה והוספה מול עשו)",
       "is_cross_parsha": true,
       "arc_signature": "O→K→Y→T",
       "arc_similarity": 1.0,
-      "concept_similarity": 0.569,
-      "combined_score": 0.733,
+      "concept_similarity": 0.57,
+      "combined_score": 0.734,
       "rhetorical_stance": "halachic_aggadic_bridge",
       "shared_operators": [
         "koach_poel"
@@ -2530,32 +2366,79 @@
           "stage": "opening",
           "source_step_id": "p1-m1",
           "target_step_id": "p2-m1",
-          "source_summary_he": "הנגדת תפארת התורה של יעקב לגיאות ועזות קליפת יוון",
-          "target_summary_he": "שלוש הקליפות הכלולות ביוון לפי ראשי תיבות חשך חמור שור כלב"
+          "source_summary_he": "הצגת דברי רש״י שעמק חברון הוא עצה עמוקה של אברהם",
+          "target_summary_he": "פתיחה במדרש על תוספת השנתיים ליוסף בעקבות בקשתו משר המשקים"
         },
         {
           "stage": "kushya",
-          "source_step_id": "p2-m1",
+          "source_step_id": "p1-m2",
           "target_step_id": "p3-m1",
-          "source_summary_he": "הצגת פגם החכמה החיצונית כנגד פנימיות יעקב ותיקונו בימי חנוכה",
-          "target_summary_he": "הכללת כל מלכות בקליפות קודמותיה וביאור קליפות בבל מדי ויון"
+          "source_summary_he": "קושיא מדוע מכונה גזירת הגלות עצה עמוקה ולא עונש גרידא",
+          "target_summary_he": "הגדרת שם יוסף כשילוב כוח האסיפה פנימה וכוח ההוספה וההתחדשות"
         },
         {
           "stage": "yesod",
-          "source_step_id": "p2-m2",
-          "target_step_id": "p4-m1",
-          "source_summary_he": "הצורך ברגש הנפש בהלל ותמיהת שכר יוסף בעולם הזה",
-          "target_summary_he": "הכנעת דוד המלך ותשוקתו בקדושה כמידת החמור מול קליפת ישמעאל"
+          "source_step_id": "p1-m5",
+          "target_step_id": "p4-m2",
+          "source_summary_he": "מצוות ומקדשים כהגעלה המרחיקה הרע ותורה כליבון השורף אותו",
+          "target_summary_he": "ויש לומר שזהו שבמדרש ריש וישב כינוסו וכינוס בניו הצילו מיד עשו,"
         },
         {
           "stage": "tirutz",
-          "source_step_id": "p2-m3",
-          "target_step_id": "p5-m1",
-          "source_summary_he": "הבחנת חובת הלבבות בין שכר המעשה הגלוי לשכר מצפון הלב",
-          "target_summary_he": "שלוש גזירות יוון בחודש מילה ושבת כנגד דוד יוסף ויעקב"
+          "source_step_id": "p2-m1",
+          "target_step_id": "p9-m1",
+          "source_summary_he": "גיהנם כליבון ושעבוד מלכיות כהגעלה השואבת את הרע בהתגברות האדם",
+          "target_summary_he": "ניגוד יוסף לעשו המפוזר והמפורד האוטם לבו מהארת נשמות שבראשו"
         }
       ],
-      "summary_he": "הקבלה מבנית בין פרשת מקץ לחנוכה (פתיחה ← קושיא ← יסוד ← תירוץ)."
+      "summary_he": "הקבלה מבנית בין פרשת וישב לפרשת מקץ (פתיחה ← קושיא ← יסוד ← תירוץ)."
+    },
+    {
+      "match_id": "bpm-chanukah-5674-05--miketz-5681-02",
+      "source_maamar_id": "chanukah-5674-05",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "miketz-5681-02",
+      "target_maamar_id": "miketz-5681-02",
+      "target_display_he": "שם משמואל, פרשת מקץ תרפ\"א (שלימות השבת באחדות השבטים ועליית היין בסעודת)",
+      "is_cross_parsha": true,
+      "arc_signature": "K→Y→K→Y→T→A",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.567,
+      "combined_score": 0.731,
+      "rhetorical_stance": "longitudinal_evolution",
+      "shared_operators": [],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "kushya",
+          "source_step_id": "p2-m1",
+          "target_step_id": "p1-m1",
+          "source_summary_he": "דקדוק אביו מדוע גזרו היוונים על החודש ותירוצו שהטבע כפוף לתורה",
+          "target_summary_he": "וישתו וישכרו עמו, וברש\"י ומיום שמכרוהו לא שתו יין ולא הוא שתה יין ואותו"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p2-m3",
+          "target_step_id": "p2-m1",
+          "source_summary_he": "דברי האור החיים בחידוש הבריאה בשבת וההקבלה לחידוש כח הלבנה בחודש",
+          "target_summary_he": "יסוד תלות שמירת השבת בשלמות הבריאה ובחיבור שנים עשר השבטים"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p4-m1",
+          "target_step_id": "p3-m1",
+          "source_summary_he": "יחוס חודש טבת לשבט דן ושאלת אזכור דנני וחייבני בדברי רחל",
+          "target_summary_he": "הטעם שנמנעו מן היין בהיעדר עליית העולמות ושלמות הבריאה"
+        },
+        {
+          "stage": "avodah",
+          "source_step_id": "p4-m2",
+          "target_step_id": "p5-m1",
+          "source_summary_he": "החיוב והסרת הסמיכה מבשר ודם עוררו ברחל תפילה מעומק הלב",
+          "target_summary_he": "ביאור חיוב אמירת על הניסים בסעודת שבת חנוכה"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין חנוכה לפרשת מקץ (קושיא ← יסוד ← קושיא ← יסוד ← תירוץ ← עבודה)."
     },
     {
       "match_id": "bpm-vayigash-5681-02--shemos-5674-01",
@@ -2607,53 +2490,6 @@
       "summary_he": "הקבלה מבנית בין פרשת ויגש לפרשת שמות (פתיחה ← קושיא ← יסוד ← תירוץ)."
     },
     {
-      "match_id": "bpm-chanukah-5674-05--miketz-5681-02",
-      "source_maamar_id": "chanukah-5674-05",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "miketz-5681-02",
-      "target_maamar_id": "miketz-5681-02",
-      "target_display_he": "שם משמואל, פרשת מקץ תרפ\"א (שלימות השבת באחדות השבטים ועליית היין בסעודת)",
-      "is_cross_parsha": true,
-      "arc_signature": "K→Y→K→Y→T→A",
-      "arc_similarity": 1.0,
-      "concept_similarity": 0.564,
-      "combined_score": 0.73,
-      "rhetorical_stance": "longitudinal_evolution",
-      "shared_operators": [],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "kushya",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p1-m1",
-          "source_summary_he": "דקדוק אביו מדוע גזרו היוונים על החודש ותירוצו שהטבע כפוף לתורה",
-          "target_summary_he": "וישתו וישכרו עמו, וברש\"י ומיום שמכרוהו לא שתו יין ולא הוא שתה יין ואותו"
-        },
-        {
-          "stage": "yesod",
-          "source_step_id": "p2-m3",
-          "target_step_id": "p2-m1",
-          "source_summary_he": "דברי האור החיים בחידוש הבריאה בשבת וההקבלה לחידוש כח הלבנה בחודש",
-          "target_summary_he": "יסוד תלות שמירת השבת בשלמות הבריאה ובחיבור שנים עשר השבטים"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p4-m1",
-          "target_step_id": "p3-m1",
-          "source_summary_he": "יחוס חודש טבת לשבט דן ושאלת אזכור דנני וחייבני בדברי רחל",
-          "target_summary_he": "הטעם שנמנעו מן היין בהיעדר עליית העולמות ושלמות הבריאה"
-        },
-        {
-          "stage": "avodah",
-          "source_step_id": "p4-m2",
-          "target_step_id": "p5-m1",
-          "source_summary_he": "החיוב והסרת הסמיכה מבשר ודם עוררו ברחל תפילה מעומק הלב",
-          "target_summary_he": "ביאור חיוב אמירת על הניסים בסעודת שבת חנוכה"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין חנוכה לפרשת מקץ (קושיא ← יסוד ← קושיא ← יסוד ← תירוץ ← עבודה)."
-    },
-    {
       "match_id": "bpm-vayeshev-5683-02--miketz-5677-01",
       "source_maamar_id": "vayeshev-5683-02",
       "target_kind": "shem_mishmuel_maamar",
@@ -2697,47 +2533,46 @@
       "summary_he": "הקבלה מבנית בין פרשת וישב לפרשת מקץ (קושיא ← יסוד ← תירוץ)."
     },
     {
-      "match_id": "bpm-chanukah-5676-01--miketz-5677-01",
-      "source_maamar_id": "chanukah-5676-01",
+      "match_id": "bpm-chanukah-5674-03--vayeshev-5674-03",
+      "source_maamar_id": "chanukah-5674-03",
       "target_kind": "shem_mishmuel_maamar",
-      "target_id": "miketz-5677-01",
-      "target_maamar_id": "miketz-5677-01",
-      "target_display_he": "שם משמואל, פרשת מקץ תרע\"ז (בחינת שבת ביוסף הצדיק ואיחודו עם אחיו בשעת)",
+      "target_id": "vayeshev-5674-03",
+      "target_maamar_id": "vayeshev-5674-03",
+      "target_display_he": "שם משמואל, פרשת וישב תרע\"ד (שני חלומות יוסף, קדושת השבת ושורש הגאולה מול)",
       "is_cross_parsha": true,
-      "arc_signature": "K→Y→T→K→Y→T",
+      "arc_signature": "K→Y→T",
       "arc_similarity": 1.0,
-      "concept_similarity": 0.561,
-      "combined_score": 0.728,
-      "rhetorical_stance": "halachic_aggadic_bridge",
-      "shared_operators": [
-        "koach_poel",
-        "muktzeh"
+      "concept_similarity": 0.562,
+      "combined_score": 0.729,
+      "rhetorical_stance": "longitudinal_evolution",
+      "shared_operators": [],
+      "shared_musag_ids": [
+        "yesod"
       ],
-      "shared_musag_ids": [],
       "stage_alignments": [
         {
           "stage": "kushya",
           "source_step_id": "p2-m1",
-          "target_step_id": "p2-m1",
-          "source_summary_he": "שאלת המהרש״א בדבר לשון הרגיל בנר לעומת הזהיר במזוזה",
-          "target_summary_he": "במדרש אשרי הגבר אשר שם ה' מבטחו זה יוסף ולא פנה אל רהבים ע\"י"
+          "target_step_id": "p1-m1",
+          "source_summary_he": "דקדוק המהרשא מדוע במצות נר נאמר הרגיל ולא לשון זהירות כבאחרות",
+          "target_summary_he": "סוד שני חלומות יוסף בארץ ובשמים כחיבור שמים וארץ"
         },
         {
           "stage": "yesod",
           "source_step_id": "p2-m3",
-          "target_step_id": "p3-m1",
-          "source_summary_he": "הבדל מחשבה כהתנוצצות והרהור כהתפשטות וכוח התקשרותם כתרין רעין",
-          "target_summary_he": "יוסף הוא בחינת שבת הכוללת שלמות המוח והלב כזכור ושמור"
+          "target_step_id": "p1-m2",
+          "source_summary_he": "תשוקת נשמת ישראל כלהב עולה מול הטומאה שפירושה טמטום וסתימת הלב",
+          "target_summary_he": "הולדת יוסף בגיל צ\"א כגימטריא של שילוב השמות שמים וארץ"
         },
         {
           "stage": "tirutz",
           "source_step_id": "p3-m1",
-          "target_step_id": "p5-m1",
-          "source_summary_he": "משל נר המצוה שמן פתילה וכלי כנגד מחשבה הרהור קול ומעשה",
-          "target_summary_he": "ליוסף שבמדרגת שבת נחשבה ההשתדלות החיצונית כחוסר ביטחון וכחילול שבת"
+          "target_step_id": "p1-m4",
+          "source_summary_he": "לימוד מנרות חנוכה ושבת לעבוד בהארה מתחדשת ולא מתוך הרגל מלומד",
+          "target_summary_he": "מדת יוסף והשבת כשורש הגאולה וכניגוד להסתרת הפנים של עמלק"
         }
       ],
-      "summary_he": "הקבלה מבנית בין חנוכה לפרשת מקץ (קושיא ← יסוד ← תירוץ ← קושיא ← יסוד ← תירוץ)."
+      "summary_he": "הקבלה מבנית בין חנוכה לפרשת וישב (קושיא ← יסוד ← תירוץ)."
     },
     {
       "match_id": "bpm-miketz-5672-07--vayigash-5672-05",
@@ -2822,6 +2657,49 @@
       "summary_he": "הקבלה מבנית בין פרשת שמות לפרשת ויגש (פתיחה ← קושיא ← יסוד ← תירוץ)."
     },
     {
+      "match_id": "bpm-chanukah-5676-01--miketz-5677-01",
+      "source_maamar_id": "chanukah-5676-01",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "miketz-5677-01",
+      "target_maamar_id": "miketz-5677-01",
+      "target_display_he": "שם משמואל, פרשת מקץ תרע\"ז (בחינת שבת ביוסף הצדיק ואיחודו עם אחיו בשעת)",
+      "is_cross_parsha": true,
+      "arc_signature": "K→Y→T→K→Y→T",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.56,
+      "combined_score": 0.727,
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "shared_operators": [
+        "koach_poel",
+        "muktzeh"
+      ],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "kushya",
+          "source_step_id": "p2-m1",
+          "target_step_id": "p2-m1",
+          "source_summary_he": "שאלת המהרש״א בדבר לשון הרגיל בנר לעומת הזהיר במזוזה",
+          "target_summary_he": "במדרש אשרי הגבר אשר שם ה' מבטחו זה יוסף ולא פנה אל רהבים ע\"י"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p2-m3",
+          "target_step_id": "p3-m1",
+          "source_summary_he": "הבדל מחשבה כהתנוצצות והרהור כהתפשטות וכוח התקשרותם כתרין רעין",
+          "target_summary_he": "יוסף הוא בחינת שבת הכוללת שלמות המוח והלב כזכור ושמור"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p3-m1",
+          "target_step_id": "p5-m1",
+          "source_summary_he": "משל נר המצוה שמן פתילה וכלי כנגד מחשבה הרהור קול ומעשה",
+          "target_summary_he": "ליוסף שבמדרגת שבת נחשבה ההשתדלות החיצונית כחוסר ביטחון וכחילול שבת"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין חנוכה לפרשת מקץ (קושיא ← יסוד ← תירוץ ← קושיא ← יסוד ← תירוץ)."
+    },
+    {
       "match_id": "bpm-vayeshev-5679-03--vayigash-5676-03",
       "source_maamar_id": "vayeshev-5679-03",
       "target_kind": "shem_mishmuel_maamar",
@@ -2860,6 +2738,55 @@
         }
       ],
       "summary_he": "הקבלה מבנית בין פרשת וישב לפרשת ויגש (קושיא ← יסוד ← תירוץ)."
+    },
+    {
+      "match_id": "bpm-chanukah-5673-08--miketz-5673-03",
+      "source_maamar_id": "chanukah-5673-08",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "miketz-5673-03",
+      "target_maamar_id": "miketz-5673-03",
+      "target_display_he": "שם משמואל, פרשת מקץ תרע\"ג (בחינת הדעת המיוחדת לישראל בפתרון החלום בשבת)",
+      "is_cross_parsha": true,
+      "arc_signature": "O→K→Y→T",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.556,
+      "combined_score": 0.725,
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "shared_operators": [
+        "koach_poel"
+      ],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "opening",
+          "source_step_id": "p1-m1",
+          "target_step_id": "p1-m1",
+          "source_summary_he": "דברי האבני נזר על ראש חודש טבת ושורש שרו של עשו",
+          "target_summary_he": "דיוק האחדות בפרות ובשבלים הטובות לעומת הפירוד שברעות על פי הזוהר"
+        },
+        {
+          "stage": "kushya",
+          "source_step_id": "p1-m2",
+          "target_step_id": "p2-m1",
+          "source_summary_he": "משל הקשת בהצטברות דחקות יוון לפריצת עוז למעלה מן הטבע",
+          "target_summary_he": "קושיית כישלון החרטומים בפתרון החלום מחמת חוסר ידיעתם במדרגת הקדושה העליונה"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p1-m3",
+          "target_step_id": "p3-m1",
+          "source_summary_he": "השגת שורש חכמת יוון ושורש עשו להכללת ראשית טבת בקדושה",
+          "target_summary_he": "ובזה יש לפרש דברי המדרש ביקש לץ חכמה ואין אלו חכמי פרעה וחרטומי מצרים"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p2-m3",
+          "target_step_id": "p5-m1",
+          "source_summary_he": "הבחנה בשם עשו בין אות העין שבקדושה לאותיות השו",
+          "target_summary_he": "יישוב המדרש בכישלון החרטומים מחוסר דעת לעומת הצלחת יוסף בהבחנת הקדושה"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין חנוכה לפרשת מקץ (פתיחה ← קושיא ← יסוד ← תירוץ)."
     },
     {
       "match_id": "bpm-shemos-5677-05--vaeschanan-5677-02",
@@ -2966,55 +2893,6 @@
       "summary_he": "הקבלה מבנית בין פרשת ויחי לפרשת וישב (פתיחה ← קושיא ← יסוד ← קושיא ← יסוד ← תירוץ ← קושיא ← יסוד)."
     },
     {
-      "match_id": "bpm-chanukah-5673-08--miketz-5673-03",
-      "source_maamar_id": "chanukah-5673-08",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "miketz-5673-03",
-      "target_maamar_id": "miketz-5673-03",
-      "target_display_he": "שם משמואל, פרשת מקץ תרע\"ג (בחינת הדעת המיוחדת לישראל בפתרון החלום בשבת)",
-      "is_cross_parsha": true,
-      "arc_signature": "O→K→Y→T",
-      "arc_similarity": 1.0,
-      "concept_similarity": 0.553,
-      "combined_score": 0.723,
-      "rhetorical_stance": "halachic_aggadic_bridge",
-      "shared_operators": [
-        "koach_poel"
-      ],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "opening",
-          "source_step_id": "p1-m1",
-          "target_step_id": "p1-m1",
-          "source_summary_he": "דברי האבני נזר על ראש חודש טבת ושורש שרו של עשו",
-          "target_summary_he": "דיוק האחדות בפרות ובשבלים הטובות לעומת הפירוד שברעות על פי הזוהר"
-        },
-        {
-          "stage": "kushya",
-          "source_step_id": "p1-m2",
-          "target_step_id": "p2-m1",
-          "source_summary_he": "משל הקשת בהצטברות דחקות יוון לפריצת עוז למעלה מן הטבע",
-          "target_summary_he": "קושיית כישלון החרטומים בפתרון החלום מחמת חוסר ידיעתם במדרגת הקדושה העליונה"
-        },
-        {
-          "stage": "yesod",
-          "source_step_id": "p1-m3",
-          "target_step_id": "p3-m1",
-          "source_summary_he": "השגת שורש חכמת יוון ושורש עשו להכללת ראשית טבת בקדושה",
-          "target_summary_he": "ובזה יש לפרש דברי המדרש ביקש לץ חכמה ואין אלו חכמי פרעה וחרטומי מצרים"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p2-m3",
-          "target_step_id": "p5-m1",
-          "source_summary_he": "הבחנה בשם עשו בין אות העין שבקדושה לאותיות השו",
-          "target_summary_he": "יישוב המדרש בכישלון החרטומים מחוסר דעת לעומת הצלחת יוסף בהבחנת הקדושה"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין חנוכה לפרשת מקץ (פתיחה ← קושיא ← יסוד ← תירוץ)."
-    },
-    {
       "match_id": "bpm-chanukah-5674-04--vayeshev-5672-01",
       "source_maamar_id": "chanukah-5674-04",
       "target_kind": "shem_mishmuel_maamar",
@@ -3113,14 +2991,14 @@
       "summary_he": "הקבלה מבנית בין פרשת מקץ לפרשת ויגש (קושיא ← יסוד ← תירוץ)."
     },
     {
-      "match_id": "bpm-vayigash-5673-04--vayechi-5673-01",
-      "source_maamar_id": "vayigash-5673-04",
+      "match_id": "bpm-vayechi-5673-01--vayigash-5673-04",
+      "source_maamar_id": "vayechi-5673-01",
       "target_kind": "shem_mishmuel_maamar",
-      "target_id": "vayechi-5673-01",
-      "target_maamar_id": "vayechi-5673-01",
-      "target_display_he": "שם משמואל, פרשת ויחי תרע\"ג (בריאת שמים וארץ חדשים בחידושי תורתו של יעקב)",
+      "target_id": "vayigash-5673-04",
+      "target_maamar_id": "vayigash-5673-04",
+      "target_display_he": "שם משמואל, פרשת ויגש תרע\"ג (סימן עגלה ערופה וכוח השמחה להחלשת תוקף הגלות)",
       "is_cross_parsha": true,
-      "arc_signature": "K→T→Y→T→A",
+      "arc_signature": "K→Y→K→Y→T→A",
       "arc_similarity": 1.0,
       "concept_similarity": 0.55,
       "combined_score": 0.721,
@@ -3132,84 +3010,44 @@
       "stage_alignments": [
         {
           "stage": "kushya",
-          "source_step_id": "p1-m1",
-          "target_step_id": "p2-m1",
-          "source_summary_he": "קושיא מדוע נדחה סימן עגלה ערופה וסגולת השמחה להחלשת הגלות",
-          "target_summary_he": "ויהי יעקב בארץ מצרים וגו' במדרש למה פרשה זו סתומה מכל פרשיות שבתורה אלא"
+          "source_step_id": "p2-m1",
+          "target_step_id": "p1-m1",
+          "source_summary_he": "ויהי יעקב בארץ מצרים וגו' במדרש למה פרשה זו סתומה מכל פרשיות שבתורה אלא",
+          "target_summary_he": "קושיא מדוע נדחה סימן עגלה ערופה וסגולת השמחה להחלשת הגלות"
         },
         {
           "stage": "yesod",
-          "source_step_id": "p3-m1",
-          "target_step_id": "p3-m2",
-          "source_summary_he": "ריפוי שיתוק הלב מן השמחה הפתאומית על ידי מעט עצב",
-          "target_summary_he": "ביאור המדרש עפ״י הזוהר שמתחדושי תורה נעשים שמים וארץ"
+          "source_step_id": "p3-m2",
+          "target_step_id": "p3-m1",
+          "source_summary_he": "ביאור המדרש עפ״י הזוהר שמתחדושי תורה נעשים שמים וארץ",
+          "target_summary_he": "ריפוי שיתוק הלב מן השמחה הפתאומית על ידי מעט עצב"
         },
         {
           "stage": "tirutz",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p6-m1",
-          "source_summary_he": "ביאור הזוהר והארי בסיבת מניעת הזכרת עגלה ערופה מפני העצב",
-          "target_summary_he": "סירוב התורה לאבות וזכיית יעקב בשלוות שבע עשרה שנה במצרים"
+          "source_step_id": "p6-m1",
+          "target_step_id": "p2-m1",
+          "source_summary_he": "סירוב התורה לאבות וזכיית יעקב בשלוות שבע עשרה שנה במצרים",
+          "target_summary_he": "ביאור הזוהר והארי בסיבת מניעת הזכרת עגלה ערופה מפני העצב"
         },
         {
           "stage": "avodah",
-          "source_step_id": "p4-m1",
-          "target_step_id": "p12-m1",
-          "source_summary_he": "טעם זמירות מוצאי שבת בשמחה להחלשת כוח הגלות בימי החול",
-          "target_summary_he": "סגולת לימוד רזי התורה והלכה לטהרת המוח והלב בתנאי קדושה"
+          "source_step_id": "p12-m1",
+          "target_step_id": "p4-m1",
+          "source_summary_he": "סגולת לימוד רזי התורה והלכה לטהרת המוח והלב בתנאי קדושה",
+          "target_summary_he": "טעם זמירות מוצאי שבת בשמחה להחלשת כוח הגלות בימי החול"
         }
       ],
-      "summary_he": "הקבלה מבנית בין פרשת ויגש לפרשת ויחי (קושיא ← תירוץ ← יסוד ← תירוץ ← עבודה)."
+      "summary_he": "הקבלה מבנית בין פרשת ויחי לפרשת ויגש (קושיא ← יסוד ← קושיא ← יסוד ← תירוץ ← עבודה)."
     },
     {
-      "match_id": "bpm-shemos-5676-06--vayigash-5675-05",
-      "source_maamar_id": "shemos-5676-06",
+      "match_id": "bpm-chanukah-5678-01--vayechi-5673-01",
+      "source_maamar_id": "chanukah-5678-01",
       "target_kind": "shem_mishmuel_maamar",
-      "target_id": "vayigash-5675-05",
-      "target_maamar_id": "vayigash-5675-05",
-      "target_display_he": "שם משמואל, פרשת ויגש תרע\"ה (קריאת שמע של יעקב בהתחלת גלות מצרים והכנעת)",
+      "target_id": "vayechi-5673-01",
+      "target_maamar_id": "vayechi-5673-01",
+      "target_display_he": "שם משמואל, פרשת ויחי תרע\"ג (בריאת שמים וארץ חדשים בחידושי תורתו של יעקב)",
       "is_cross_parsha": true,
-      "arc_signature": "K→Y→T",
-      "arc_similarity": 1.0,
-      "concept_similarity": 0.548,
-      "combined_score": 0.72,
-      "rhetorical_stance": "longitudinal_evolution",
-      "shared_operators": [],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "kushya",
-          "source_step_id": "p1-m1",
-          "target_step_id": "p1-m1",
-          "source_summary_he": "חשש ישראל משיעבוד ארבע מאות שנה והוצאתם בזכות קבלת התורה",
-          "target_summary_he": "דברי רש״י בקריאת שמע של יעקב ובזכותה להושעת משוח מלחמה"
-        },
-        {
-          "stage": "yesod",
-          "source_step_id": "p1-m2",
-          "target_step_id": "p1-m3",
-          "source_summary_he": "הקבלת אותות הנחש הצרעת והדם לשלושת חטאי הדורות הקדומים",
-          "target_summary_he": "ביסוס קבלת עול מלכות שמים ככח המכריע כנגד אומות העולם"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p1-m3",
-          "target_step_id": "p2-m1",
-          "source_summary_he": "ביאור חזרת הנחש והצרעת לקדמותם לעומת הישארות אות הדם במקומו",
-          "target_summary_he": "הכללת כל הגלויות במצרים והטעם שיעקב קרא שמע ולא יוסף"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין פרשת שמות לפרשת ויגש (קושיא ← יסוד ← תירוץ)."
-    },
-    {
-      "match_id": "bpm-vayechi-5673-03--chanukah-5676-05",
-      "source_maamar_id": "vayechi-5673-03",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "chanukah-5676-05",
-      "target_maamar_id": "chanukah-5676-05",
-      "target_display_he": "שם משמואל, חנוכה תרע\"ו (צדיקים לאורה וישרים לשמחה והארת החושך בבריחה)",
-      "is_cross_parsha": true,
-      "arc_signature": "K→Y→T",
+      "arc_signature": "K→Y→T→A",
       "arc_similarity": 1.0,
       "concept_similarity": 0.548,
       "combined_score": 0.72,
@@ -3221,27 +3059,34 @@
       "stage_alignments": [
         {
           "stage": "kushya",
-          "source_step_id": "p1-m1",
+          "source_step_id": "p2-m1",
           "target_step_id": "p2-m1",
-          "source_summary_he": "במדרש וימאן אביו ויאמר ידעתי בני ידעתי,",
-          "target_summary_he": "מחלוקת הראשונים בתענית האם ישרים עדיפים מצדיקים או להפך"
+          "source_summary_he": "דיון הגמרא בטעם קיום מצות חנוכה בשל פרסום הנס לדורות",
+          "target_summary_he": "ויהי יעקב בארץ מצרים וגו' במדרש למה פרשה זו סתומה מכל פרשיות שבתורה אלא"
         },
         {
           "stage": "yesod",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p2-m2",
-          "source_summary_he": "יישוב מעשה ראובן במדרש שלא חטא לפי פשטותו",
-          "target_summary_he": "הגדרת מידת הצדיק כיוסף שומר הברית והישר כיעקב בישרות השכל"
+          "source_step_id": "p3-m2",
+          "target_step_id": "p3-m2",
+          "source_summary_he": "תליית חג השבועות בחודש השלישי כתקופת הבחנת הגיורת במדרש",
+          "target_summary_he": "ביאור המדרש עפ״י הזוהר שמתחדושי תורה נעשים שמים וארץ"
         },
         {
           "stage": "tirutz",
-          "source_step_id": "p2-m2",
-          "target_step_id": "p2-m3",
-          "source_summary_he": "ביאור פנימיות מעשה ראובן ויהודה לעומת שטחיות המעשה",
-          "target_summary_he": "הדבקים במידת יוסף זוכים לאורה והדבקים במידת יעקב זוכים לשמחה"
+          "source_step_id": "p4-m1",
+          "target_step_id": "p6-m1",
+          "source_summary_he": "חנוכה בחודש השלישי אחר תשרי כעצרת למען חלות קיום התורה",
+          "target_summary_he": "סירוב התורה לאבות וזכיית יעקב בשלוות שבע עשרה שנה במצרים"
+        },
+        {
+          "stage": "avodah",
+          "source_step_id": "p7-m1",
+          "target_step_id": "p12-m1",
+          "source_summary_he": "המשכת הנקודה הפנימית שבאדם בחנוכה אל הגוף הנפש והשכל",
+          "target_summary_he": "סגולת לימוד רזי התורה והלכה לטהרת המוח והלב בתנאי קדושה"
         }
       ],
-      "summary_he": "הקבלה מבנית בין פרשת ויחי לחנוכה (קושיא ← יסוד ← תירוץ)."
+      "summary_he": "הקבלה מבנית בין חנוכה לפרשת ויחי (קושיא ← יסוד ← תירוץ ← עבודה)."
     },
     {
       "match_id": "bpm-chanukah-5680-08--vayechi-5676-01",
@@ -3389,48 +3234,6 @@
       "summary_he": "הקבלה מבנית בין פרשת ואתחנן לפרשת ויגש (קושיא ← משל ← יסוד ← קושיא ← יסוד ← תירוץ ← יסוד ← תירוץ)."
     },
     {
-      "match_id": "bpm-chanukah-5674-03--miketz-5678-03",
-      "source_maamar_id": "chanukah-5674-03",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "miketz-5678-03",
-      "target_maamar_id": "miketz-5678-03",
-      "target_display_he": "שם משמואל, פרשת מקץ תרע\"ח (שורש גזירות יון ושלוש מצוות חנוכה כנגדן)",
-      "is_cross_parsha": true,
-      "arc_signature": "K→Y→T",
-      "arc_similarity": 1.0,
-      "concept_similarity": 0.542,
-      "combined_score": 0.716,
-      "rhetorical_stance": "longitudinal_evolution",
-      "shared_operators": [],
-      "shared_musag_ids": [
-        "yesod"
-      ],
-      "stage_alignments": [
-        {
-          "stage": "kushya",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p1-m1",
-          "source_summary_he": "דקדוק המהרשא מדוע במצות נר נאמר הרגיל ולא לשון זהירות כבאחרות",
-          "target_summary_he": "שיוך שלוש הגזירות לדוד יוסף ומשה ושורש כוח יון בפירוד"
-        },
-        {
-          "stage": "yesod",
-          "source_step_id": "p2-m3",
-          "target_step_id": "p2-m1",
-          "source_summary_he": "תשוקת נשמת ישראל כלהב עולה מול הטומאה שפירושה טמטום וסתימת הלב",
-          "target_summary_he": "הבריחה מחכמות חיצוניות זיכתה את ישראל בחכמה אלוקית המבטלת את הטומאה"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p3-m1",
-          "target_step_id": "p3-m1",
-          "source_summary_he": "לימוד מנרות חנוכה ושבת לעבוד בהארה מתחדשת ולא מתוך הרגל מלומד",
-          "target_summary_he": "הקבלת הודאה הלל ונר חנוכה למידות דוד יוסף ומשה כנגד הגזירות"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין חנוכה לפרשת מקץ (קושיא ← יסוד ← תירוץ)."
-    },
-    {
       "match_id": "bpm-chanukah-5679-08--vayeshev-5680-01",
       "source_maamar_id": "chanukah-5679-08",
       "target_kind": "shem_mishmuel_maamar",
@@ -3527,6 +3330,46 @@
         }
       ],
       "summary_he": "הקבלה מבנית בין חנוכה לפרשת מקץ (פתיחה ← קושיא ← יסוד ← קושיא ← יסוד ← תירוץ)."
+    },
+    {
+      "match_id": "bpm-chanukah-5681-06--vayeshev-5674-03",
+      "source_maamar_id": "chanukah-5681-06",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "vayeshev-5674-03",
+      "target_maamar_id": "vayeshev-5674-03",
+      "target_display_he": "שם משמואל, פרשת וישב תרע\"ד (שני חלומות יוסף, קדושת השבת ושורש הגאולה מול)",
+      "is_cross_parsha": true,
+      "arc_signature": "K→Y→T",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.536,
+      "combined_score": 0.712,
+      "rhetorical_stance": "longitudinal_evolution",
+      "shared_operators": [],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "kushya",
+          "source_step_id": "p2-m1",
+          "target_step_id": "p1-m1",
+          "source_summary_he": "הסבר נר שבת משום שלום ביתו כשלום פנימי בלב האדם",
+          "target_summary_he": "סוד שני חלומות יוסף בארץ ובשמים כחיבור שמים וארץ"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p3-m1",
+          "target_step_id": "p1-m2",
+          "source_summary_he": "הפיכת חושך יוון לאש ישראל הדוחה חושך מבחוץ",
+          "target_summary_he": "הולדת יוסף בגיל צ\"א כגימטריא של שילוב השמות שמים וארץ"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p4-m1",
+          "target_step_id": "p1-m4",
+          "source_summary_he": "הקבלת נר חנוכה ונר שבת למשיח בן יוסף אליהו ובן דוד",
+          "target_summary_he": "מדת יוסף והשבת כשורש הגאולה וכניגוד להסתרת הפנים של עמלק"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין חנוכה לפרשת וישב (קושיא ← יסוד ← תירוץ)."
     },
     {
       "match_id": "bpm-miketz-5672-02--vayigash-5674-06",
@@ -3974,6 +3817,48 @@
       "summary_he": "הקבלה מבנית בין פרשת ויגש לחנוכה (קושיא ← יסוד ← תירוץ)."
     },
     {
+      "match_id": "bpm-chanukah-5685-01--shemos-5672-01",
+      "source_maamar_id": "chanukah-5685-01",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "shemos-5672-01",
+      "target_maamar_id": "shemos-5672-01",
+      "target_display_he": "שם משמואל, פרשת שמות תרע\"ב (שאלת משה בזכות הגאולה ומירוק חטא דור המבול)",
+      "is_cross_parsha": true,
+      "arc_signature": "K→Y→T",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.525,
+      "combined_score": 0.705,
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "shared_operators": [
+        "koach_poel"
+      ],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "kushya",
+          "source_step_id": "p2-m1",
+          "target_step_id": "p2-m1",
+          "source_summary_he": "דיוק בלשון הגמרא והטור שבכ\"ה בכסלו כל ימי החנוכה",
+          "target_summary_he": "תמיהה על שינוי דעת משה בין שאלת החטא לשאלת הזכות"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p2-m2",
+          "target_step_id": "p4-m1",
+          "source_summary_he": "דברי הרב חיים ויטל על התכללות האורות במילה ובמצוות והרשימו",
+          "target_summary_he": "תפקיד הגיהינום בהחלשת הזוהמא כתנאי מקדים לגלגול ולהשלמת הנשמה"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p2-m3",
+          "target_step_id": "p5-m1",
+          "source_summary_he": "התכללות כל שמונת הימים בכ\"ה בכסלו במדה הראשונה שבכתר",
+          "target_summary_he": "ביאור מירוק נשמות אדם הראשון באמצעות המבול ואחר כך מצרים"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין חנוכה לפרשת שמות (קושיא ← יסוד ← תירוץ)."
+    },
+    {
       "match_id": "bpm-shemos-5677-01--vayechi-5676-01",
       "source_maamar_id": "shemos-5677-01",
       "target_kind": "shem_mishmuel_maamar",
@@ -4014,48 +3899,6 @@
         }
       ],
       "summary_he": "הקבלה מבנית בין פרשת שמות לפרשת ויחי (קושיא ← יסוד ← תירוץ ← קושיא ← יסוד ← קושיא ← יסוד ← קושיא)."
-    },
-    {
-      "match_id": "bpm-chanukah-5685-01--shemos-5672-01",
-      "source_maamar_id": "chanukah-5685-01",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "shemos-5672-01",
-      "target_maamar_id": "shemos-5672-01",
-      "target_display_he": "שם משמואל, פרשת שמות תרע\"ב (שאלת משה בזכות הגאולה ומירוק חטא דור המבול)",
-      "is_cross_parsha": true,
-      "arc_signature": "K→Y→T",
-      "arc_similarity": 1.0,
-      "concept_similarity": 0.523,
-      "combined_score": 0.704,
-      "rhetorical_stance": "halachic_aggadic_bridge",
-      "shared_operators": [
-        "koach_poel"
-      ],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "kushya",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p2-m1",
-          "source_summary_he": "דיוק בלשון הגמרא והטור שבכ\"ה בכסלו כל ימי החנוכה",
-          "target_summary_he": "תמיהה על שינוי דעת משה בין שאלת החטא לשאלת הזכות"
-        },
-        {
-          "stage": "yesod",
-          "source_step_id": "p2-m2",
-          "target_step_id": "p4-m1",
-          "source_summary_he": "דברי הרב חיים ויטל על התכללות האורות במילה ובמצוות והרשימו",
-          "target_summary_he": "תפקיד הגיהינום בהחלשת הזוהמא כתנאי מקדים לגלגול ולהשלמת הנשמה"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p2-m3",
-          "target_step_id": "p5-m1",
-          "source_summary_he": "התכללות כל שמונת הימים בכ\"ה בכסלו במדה הראשונה שבכתר",
-          "target_summary_he": "ביאור מירוק נשמות אדם הראשון באמצעות המבול ואחר כך מצרים"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין חנוכה לפרשת שמות (קושיא ← יסוד ← תירוץ)."
     },
     {
       "match_id": "bpm-miketz-5674-05--vayigash-5675-02",
@@ -4316,6 +4159,48 @@
       "summary_he": "הקבלה מבנית בין פרשת שמות לפרשת ויגש (קושיא ← תירוץ)."
     },
     {
+      "match_id": "bpm-vayechi-5673-03--chanukah-5676-05",
+      "source_maamar_id": "vayechi-5673-03",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "chanukah-5676-05",
+      "target_maamar_id": "chanukah-5676-05",
+      "target_display_he": "שם משמואל, חנוכה תרע\"ו (צדיקים לאורה וישרים לשמחה והארת החושך בבריחה)",
+      "is_cross_parsha": true,
+      "arc_signature": "K→Y→T",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.514,
+      "combined_score": 0.699,
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "shared_operators": [
+        "koach_poel"
+      ],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "kushya",
+          "source_step_id": "p1-m1",
+          "target_step_id": "p2-m1",
+          "source_summary_he": "במדרש וימאן אביו ויאמר ידעתי בני ידעתי,",
+          "target_summary_he": "מחלוקת הראשונים בתענית האם ישרים עדיפים מצדיקים או להפך"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p2-m1",
+          "target_step_id": "p2-m2",
+          "source_summary_he": "יישוב מעשה ראובן במדרש שלא חטא לפי פשטותו",
+          "target_summary_he": "הגדרת מידת הצדיק כיוסף שומר הברית והישר כיעקב בישרות השכל"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p2-m2",
+          "target_step_id": "p2-m3",
+          "source_summary_he": "ביאור פנימיות מעשה ראובן ויהודה לעומת שטחיות המעשה",
+          "target_summary_he": "הדבקים במידת יוסף זוכים לאורה והדבקים במידת יעקב זוכים לשמחה"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין פרשת ויחי לחנוכה (קושיא ← יסוד ← תירוץ)."
+    },
+    {
       "match_id": "bpm-vayechi-5673-05--vayigash-5674-02",
       "source_maamar_id": "vayechi-5673-05",
       "target_kind": "shem_mishmuel_maamar",
@@ -4401,46 +4286,6 @@
         }
       ],
       "summary_he": "הקבלה מבנית בין פרשת וישב לפרשת ויגש (קושיא ← יסוד ← תירוץ)."
-    },
-    {
-      "match_id": "bpm-chanukah-5681-06--vayeshev-5674-03",
-      "source_maamar_id": "chanukah-5681-06",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "vayeshev-5674-03",
-      "target_maamar_id": "vayeshev-5674-03",
-      "target_display_he": "שם משמואל, פרשת וישב תרע\"ד (שני חלומות יוסף, קדושת השבת ושורש הגאולה מול)",
-      "is_cross_parsha": true,
-      "arc_signature": "K→Y→T",
-      "arc_similarity": 1.0,
-      "concept_similarity": 0.511,
-      "combined_score": 0.697,
-      "rhetorical_stance": "longitudinal_evolution",
-      "shared_operators": [],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "kushya",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p1-m1",
-          "source_summary_he": "הסבר נר שבת משום שלום ביתו כשלום פנימי בלב האדם",
-          "target_summary_he": "סוד שני חלומות יוסף בארץ ובשמים כחיבור שמים וארץ"
-        },
-        {
-          "stage": "yesod",
-          "source_step_id": "p3-m1",
-          "target_step_id": "p1-m2",
-          "source_summary_he": "הפיכת חושך יוון לאש ישראל הדוחה חושך מבחוץ",
-          "target_summary_he": "הולדת יוסף בגיל צ\"א כגימטריא של שילוב השמות שמים וארץ"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p4-m1",
-          "target_step_id": "p1-m4",
-          "source_summary_he": "הקבלת נר חנוכה ונר שבת למשיח בן יוסף אליהו ובן דוד",
-          "target_summary_he": "מדת יוסף והשבת כשורש הגאולה וכניגוד להסתרת הפנים של עמלק"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין חנוכה לפרשת וישב (קושיא ← יסוד ← תירוץ)."
     },
     {
       "match_id": "bpm-vayeshev-5673-03--vayigash-5672-01",
@@ -4854,6 +4699,62 @@
         }
       ],
       "summary_he": "הקבלה מבנית בין פרשת ויחי לפרשת מקץ (פתיחה ← קושיא ← יסוד ← קושיא ← יסוד ← תירוץ ← קושיא ← יסוד)."
+    },
+    {
+      "match_id": "bpm-chanukah-5676-07--vayeshev-5680-01",
+      "source_maamar_id": "chanukah-5676-07",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "vayeshev-5680-01",
+      "target_maamar_id": "vayeshev-5680-01",
+      "target_display_he": "שם משמואל, פרשת וישב תר\"פ (מכירת יוסף ודיבת האחים: גדרי והייתם נקיים)",
+      "is_cross_parsha": true,
+      "arc_signature": "O→K→Y→T→A",
+      "arc_similarity": 0.8,
+      "concept_similarity": 0.62,
+      "combined_score": 0.688,
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "shared_operators": [
+        "koach_poel"
+      ],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "opening",
+          "source_step_id": "p2-m1",
+          "target_step_id": "p2-m1",
+          "source_summary_he": "חלוקת מצוות חנוכה למצוות הראייה בעין בנרות ומצוות הדיבור בפה בהלל",
+          "target_summary_he": "בענין מכירת יוסף הכל תמהו היתכן שלצדיקים קדושי עליון כמותם שהקב\"ה כרת עמם ברית"
+        },
+        {
+          "stage": "kushya",
+          "source_step_id": "p2-m2",
+          "target_step_id": "p2-m2",
+          "source_summary_he": "נטילת קדושת העין והפה מידי היוונים בני יפת לאחר הניצחון",
+          "target_summary_he": "למה נענשו ע\"ז עונש חמור עשרה הרוגי מלכות כידוע בזוה\"ק,"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p2-m3",
+          "target_step_id": "p3-m1",
+          "source_summary_he": "השתלשלות פגם העין והפה מפגם הברית המקלקל את המוח ואת הלב",
+          "target_summary_he": "יסוד מאביו הקדוש ששליטת גלות מצריכה אחיזה והשתוות עם המשעבד"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p3-m1",
+          "target_step_id": "p5-m3",
+          "source_summary_he": "סיום שעבוד המלכויות ויציאה לחירות עולם על ידי תיקון פגם הברית",
+          "target_summary_he": "האחים לא עברו עבירה אלא התנהגותם נחשבה לחסרון רק לפי גדלותם"
+        },
+        {
+          "stage": "avodah",
+          "source_step_id": "p4-m1",
+          "target_step_id": "p14-m1",
+          "source_summary_he": "עבודת תיקון פגם הברית בימי חנוכה והשלמתה לחירות עולם ביום השמיני",
+          "target_summary_he": "השבת מתקנת גם את שלושת מעשי יוסף בהילוך נחת, בנר ובבגדים"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין חנוכה לפרשת וישב (פתיחה ← קושיא ← יסוד ← תירוץ ← עבודה)."
     },
     {
       "match_id": "bpm-chanukah-5677-01--vayeshev-5679-01",
@@ -5289,6 +5190,79 @@
       "summary_he": "הקבלה מבנית בין פרשת וישב לפרשת ואתחנן (פתיחה ← קושיא ← יסוד ← קושיא ← יסוד ← תירוץ ← יסוד ← תירוץ)."
     },
     {
+      "match_id": "bpm-chanukah-5673-12--miketz-5672-06",
+      "source_maamar_id": "chanukah-5673-12",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "miketz-5672-06",
+      "target_maamar_id": "miketz-5672-06",
+      "target_display_he": "שם משמואל, פרשת מקץ תרע\"ב (סוד יום השמיני זאת חנוכה וחיבור הפרטים לכלל)",
+      "is_cross_parsha": true,
+      "arc_signature": "Y→T",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.488,
+      "combined_score": 0.682,
+      "rhetorical_stance": "longitudinal_evolution",
+      "shared_operators": [],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "yesod",
+          "source_step_id": "p2-m1",
+          "target_step_id": "p1-m1",
+          "source_summary_he": "ביאור שם זאת חנוכה ככינוס כל האורות בדומה לחנוכת הנשיאים",
+          "target_summary_he": "ענין יום השמיני דחנוכה הנקרא בפי כל זאת חנוכה דהנה בכתבי האר\"י לקרות בכל"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p2-m2",
+          "target_step_id": "p1-m2",
+          "source_summary_he": "כלול ששת המידות האחרונות משלוש עשרה מידות רחמים ביום השמיני",
+          "target_summary_he": "ויש לומר דהנה בכל מקום השלמה מאיר ובא ברכה ושירה על דבר הנשלם כמ\"ש"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין חנוכה לפרשת מקץ (יסוד ← תירוץ)."
+    },
+    {
+      "match_id": "bpm-shemos-5676-06--vayigash-5675-05",
+      "source_maamar_id": "shemos-5676-06",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "vayigash-5675-05",
+      "target_maamar_id": "vayigash-5675-05",
+      "target_display_he": "שם משמואל, פרשת ויגש תרע\"ה (קריאת שמע של יעקב בהתחלת גלות מצרים והכנעת)",
+      "is_cross_parsha": true,
+      "arc_signature": "K→Y→T",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.487,
+      "combined_score": 0.682,
+      "rhetorical_stance": "longitudinal_evolution",
+      "shared_operators": [],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "kushya",
+          "source_step_id": "p1-m1",
+          "target_step_id": "p1-m1",
+          "source_summary_he": "חשש ישראל משיעבוד ארבע מאות שנה והוצאתם בזכות קבלת התורה",
+          "target_summary_he": "דברי רש״י בקריאת שמע של יעקב ובזכותה להושעת משוח מלחמה"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p1-m2",
+          "target_step_id": "p1-m3",
+          "source_summary_he": "הקבלת אותות הנחש הצרעת והדם לשלושת חטאי הדורות הקדומים",
+          "target_summary_he": "ביסוס קבלת עול מלכות שמים ככח המכריע כנגד אומות העולם"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p1-m3",
+          "target_step_id": "p2-m1",
+          "source_summary_he": "ביאור חזרת הנחש והצרעת לקדמותם לעומת הישארות אות הדם במקומו",
+          "target_summary_he": "הכללת כל הגלויות במצרים והטעם שיעקב קרא שמע ולא יוסף"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין פרשת שמות לפרשת ויגש (קושיא ← יסוד ← תירוץ)."
+    },
+    {
       "match_id": "bpm-chanukah-5684-02--vaeschanan-5675-03",
       "source_maamar_id": "chanukah-5684-02",
       "target_kind": "shem_mishmuel_maamar",
@@ -5298,8 +5272,8 @@
       "is_cross_parsha": true,
       "arc_signature": "K→Y→T→A",
       "arc_similarity": 1.0,
-      "concept_similarity": 0.487,
-      "combined_score": 0.682,
+      "concept_similarity": 0.485,
+      "combined_score": 0.681,
       "rhetorical_stance": "halachic_aggadic_bridge",
       "shared_operators": [
         "koach_poel"
@@ -5421,39 +5395,6 @@
           "source_step_id": "p1-m2",
           "target_step_id": "p1-m2",
           "source_summary_he": "ובזה יובן הלשון של שמונת ימי חנוכה,",
-          "target_summary_he": "ויש לומר דהנה בכל מקום השלמה מאיר ובא ברכה ושירה על דבר הנשלם כמ\"ש"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין חנוכה לפרשת מקץ (יסוד ← תירוץ)."
-    },
-    {
-      "match_id": "bpm-chanukah-5673-12--miketz-5672-06",
-      "source_maamar_id": "chanukah-5673-12",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "miketz-5672-06",
-      "target_maamar_id": "miketz-5672-06",
-      "target_display_he": "שם משמואל, פרשת מקץ תרע\"ב (סוד יום השמיני זאת חנוכה וחיבור הפרטים לכלל)",
-      "is_cross_parsha": true,
-      "arc_signature": "Y→T",
-      "arc_similarity": 1.0,
-      "concept_similarity": 0.484,
-      "combined_score": 0.68,
-      "rhetorical_stance": "longitudinal_evolution",
-      "shared_operators": [],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "yesod",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p1-m1",
-          "source_summary_he": "ביאור שם זאת חנוכה ככינוס כל האורות בדומה לחנוכת הנשיאים",
-          "target_summary_he": "ענין יום השמיני דחנוכה הנקרא בפי כל זאת חנוכה דהנה בכתבי האר\"י לקרות בכל"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p2-m2",
-          "target_step_id": "p1-m2",
-          "source_summary_he": "כלול ששת המידות האחרונות משלוש עשרה מידות רחמים ביום השמיני",
           "target_summary_he": "ויש לומר דהנה בכל מקום השלמה מאיר ובא ברכה ושירה על דבר הנשלם כמ\"ש"
         }
       ],
@@ -5690,62 +5631,6 @@
       "summary_he": "הקבלה מבנית בין פרשת ואתחנן לפרשת ויחי (פתיחה ← קושיא ← יסוד ← תירוץ ← עבודה)."
     },
     {
-      "match_id": "bpm-chanukah-5676-07--vayeshev-5680-01",
-      "source_maamar_id": "chanukah-5676-07",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "vayeshev-5680-01",
-      "target_maamar_id": "vayeshev-5680-01",
-      "target_display_he": "שם משמואל, פרשת וישב תר\"פ (מכירת יוסף ודיבת האחים: גדרי והייתם נקיים)",
-      "is_cross_parsha": true,
-      "arc_signature": "O→K→Y→T→A",
-      "arc_similarity": 0.8,
-      "concept_similarity": 0.604,
-      "combined_score": 0.678,
-      "rhetorical_stance": "halachic_aggadic_bridge",
-      "shared_operators": [
-        "koach_poel"
-      ],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "opening",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p2-m1",
-          "source_summary_he": "חלוקת מצוות חנוכה למצוות הראייה בעין בנרות ומצוות הדיבור בפה בהלל",
-          "target_summary_he": "בענין מכירת יוסף הכל תמהו היתכן שלצדיקים קדושי עליון כמותם שהקב\"ה כרת עמם ברית"
-        },
-        {
-          "stage": "kushya",
-          "source_step_id": "p2-m2",
-          "target_step_id": "p2-m2",
-          "source_summary_he": "נטילת קדושת העין והפה מידי היוונים בני יפת לאחר הניצחון",
-          "target_summary_he": "למה נענשו ע\"ז עונש חמור עשרה הרוגי מלכות כידוע בזוה\"ק,"
-        },
-        {
-          "stage": "yesod",
-          "source_step_id": "p2-m3",
-          "target_step_id": "p3-m1",
-          "source_summary_he": "השתלשלות פגם העין והפה מפגם הברית המקלקל את המוח ואת הלב",
-          "target_summary_he": "יסוד מאביו הקדוש ששליטת גלות מצריכה אחיזה והשתוות עם המשעבד"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p3-m1",
-          "target_step_id": "p5-m3",
-          "source_summary_he": "סיום שעבוד המלכויות ויציאה לחירות עולם על ידי תיקון פגם הברית",
-          "target_summary_he": "האחים לא עברו עבירה אלא התנהגותם נחשבה לחסרון רק לפי גדלותם"
-        },
-        {
-          "stage": "avodah",
-          "source_step_id": "p4-m1",
-          "target_step_id": "p14-m1",
-          "source_summary_he": "עבודת תיקון פגם הברית בימי חנוכה והשלמתה לחירות עולם ביום השמיני",
-          "target_summary_he": "השבת מתקנת גם את שלושת מעשי יוסף בהילוך נחת, בנר ובבגדים"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין חנוכה לפרשת וישב (פתיחה ← קושיא ← יסוד ← תירוץ ← עבודה)."
-    },
-    {
       "match_id": "bpm-chanukah-5681-10--vayeshev-5673-05",
       "source_maamar_id": "chanukah-5681-10",
       "target_kind": "shem_mishmuel_maamar",
@@ -5833,6 +5718,48 @@
         }
       ],
       "summary_he": "הקבלה מבנית בין חנוכה לפרשת מקץ (קושיא ← יסוד ← קושיא ← יסוד ← תירוץ ← עבודה)."
+    },
+    {
+      "match_id": "bpm-chanukah-5681-11--shemos-5672-01",
+      "source_maamar_id": "chanukah-5681-11",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "shemos-5672-01",
+      "target_maamar_id": "shemos-5672-01",
+      "target_display_he": "שם משמואל, פרשת שמות תרע\"ב (שאלת משה בזכות הגאולה ומירוק חטא דור המבול)",
+      "is_cross_parsha": true,
+      "arc_signature": "K→Y→T",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.477,
+      "combined_score": 0.676,
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "shared_operators": [
+        "koach_poel"
+      ],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "kushya",
+          "source_step_id": "p2-m1",
+          "target_step_id": "p2-m1",
+          "source_summary_he": "תמיהת האבני נזר בגזירת יוון על החודש ושליטת ישראל בטבע",
+          "target_summary_he": "תמיהה על שינוי דעת משה בין שאלת החטא לשאלת הזכות"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p4-m1",
+          "target_step_id": "p4-m1",
+          "source_summary_he": "הבחנה בין מסלול החמה הקבוע בלא חידוש לבין התחדשות הלבנה",
+          "target_summary_he": "תפקיד הגיהינום בהחלשת הזוהמא כתנאי מקדים לגלגול ולהשלמת הנשמה"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p4-m2",
+          "target_step_id": "p5-m1",
+          "source_summary_he": "חכמת ישראל המתחדשת בכל עת מדבקותה במקור החכמה העליונה",
+          "target_summary_he": "ביאור מירוק נשמות אדם הראשון באמצעות המבול ואחר כך מצרים"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין חנוכה לפרשת שמות (קושיא ← יסוד ← תירוץ)."
     },
     {
       "match_id": "bpm-miketz-5673-06--shemos-5674-02",
@@ -5941,48 +5868,6 @@
         }
       ],
       "summary_he": "הקבלה מבנית בין פרשת ויחי לפרשת שמות (קושיא ← יסוד ← תירוץ ← עבודה)."
-    },
-    {
-      "match_id": "bpm-chanukah-5681-11--shemos-5672-01",
-      "source_maamar_id": "chanukah-5681-11",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "shemos-5672-01",
-      "target_maamar_id": "shemos-5672-01",
-      "target_display_he": "שם משמואל, פרשת שמות תרע\"ב (שאלת משה בזכות הגאולה ומירוק חטא דור המבול)",
-      "is_cross_parsha": true,
-      "arc_signature": "K→Y→T",
-      "arc_similarity": 1.0,
-      "concept_similarity": 0.474,
-      "combined_score": 0.674,
-      "rhetorical_stance": "halachic_aggadic_bridge",
-      "shared_operators": [
-        "koach_poel"
-      ],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "kushya",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p2-m1",
-          "source_summary_he": "תמיהת האבני נזר בגזירת יוון על החודש ושליטת ישראל בטבע",
-          "target_summary_he": "תמיהה על שינוי דעת משה בין שאלת החטא לשאלת הזכות"
-        },
-        {
-          "stage": "yesod",
-          "source_step_id": "p4-m1",
-          "target_step_id": "p4-m1",
-          "source_summary_he": "הבחנה בין מסלול החמה הקבוע בלא חידוש לבין התחדשות הלבנה",
-          "target_summary_he": "תפקיד הגיהינום בהחלשת הזוהמא כתנאי מקדים לגלגול ולהשלמת הנשמה"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p4-m2",
-          "target_step_id": "p5-m1",
-          "source_summary_he": "חכמת ישראל המתחדשת בכל עת מדבקותה במקור החכמה העליונה",
-          "target_summary_he": "ביאור מירוק נשמות אדם הראשון באמצעות המבול ואחר כך מצרים"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין חנוכה לפרשת שמות (קושיא ← יסוד ← תירוץ)."
     },
     {
       "match_id": "bpm-chanukah-5671-06--miketz-5677-06",
@@ -6172,6 +6057,46 @@
       "summary_he": "הקבלה מבנית בין חנוכה לפרשת שמות (קושיא ← יסוד ← תירוץ)."
     },
     {
+      "match_id": "bpm-chanukah-5678-05--vaeschanan-5676-02",
+      "source_maamar_id": "chanukah-5678-05",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "vaeschanan-5676-02",
+      "target_maamar_id": "vaeschanan-5676-02",
+      "target_display_he": "שם משמואל, פרשת ואתחנן תרע\"ו (תפילה הנענית טרם יקראו כדי להקדים את המקטרגים)",
+      "is_cross_parsha": true,
+      "arc_signature": "K→Y→T",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.469,
+      "combined_score": 0.671,
+      "rhetorical_stance": "longitudinal_evolution",
+      "shared_operators": [],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "kushya",
+          "source_step_id": "p2-m1",
+          "target_step_id": "p1-m1",
+          "source_summary_he": "השוואת אסתר וחנוכה כסוף הניסים בניתנו לכתוב ושלא ניתנו לכתוב",
+          "target_summary_he": "תמיהה במענה טרם יקראו לעומת תאוות ה׳ לשמוע תפילת צדיקים"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p3-m1",
+          "target_step_id": "p2-m1",
+          "source_summary_he": "ונראה דסוף של דבר הוא כולל כל אשר לפניו,",
+          "target_summary_he": "מענה קודם הוצאת התפילה בפה כדי שלא יבחינו המקטרגים במחשבה"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p5-m1",
+          "target_step_id": "p3-m1",
+          "source_summary_he": "הצורך בקבלת התורה ברצון המקבל וקבלת תורה שבעל פה בחנוכה מאהבה",
+          "target_summary_he": "יישוב הסתירה בפסוק ששמיעת הדיון והקטרוג היא טעם הקדמת המענה"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין חנוכה לפרשת ואתחנן (קושיא ← יסוד ← תירוץ)."
+    },
+    {
       "match_id": "bpm-miketz-5671-04--shemos-5679-01",
       "source_maamar_id": "miketz-5671-04",
       "target_kind": "shem_mishmuel_maamar",
@@ -6317,6 +6242,48 @@
         }
       ],
       "summary_he": "הקבלה מבנית בין חנוכה לפרשת מקץ (פתיחה ← קושיא ← יסוד ← תירוץ ← עבודה)."
+    },
+    {
+      "match_id": "bpm-chanukah-5679-03--vayechi-5678-02",
+      "source_maamar_id": "chanukah-5679-03",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "vayechi-5678-02",
+      "target_maamar_id": "vayechi-5678-02",
+      "target_display_he": "שם משמואל, פרשת ויחי תרע\"ח (אשר יקרא אתכם באחרית הימים: גילוי הקץ)",
+      "is_cross_parsha": true,
+      "arc_signature": "K→Y→K→Y→K→Y→T→Y",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.467,
+      "combined_score": 0.669,
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "shared_operators": [
+        "koach_poel"
+      ],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "kushya",
+          "source_step_id": "p2-m1",
+          "target_step_id": "p1-m1",
+          "source_summary_he": "קושיה מדוע נמשלו נרות האורה של ישראל לפרי שבעים האומות",
+          "target_summary_he": "פתיחה בקושיא על לשון מקרה הנאמר בגילוי הקץ ועתידות ישראל"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p4-m1",
+          "target_step_id": "p3-m1",
+          "source_summary_he": "חילוק הכוונה והמעשה בקיום המצוות ותיקון עולם הנגלה",
+          "target_summary_he": "יישוב מחלוקת התנאים בהתעוררות תשובה מלמעלה בבוא הקץ"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p7-m1",
+          "target_step_id": "p5-m1",
+          "source_summary_he": "התעלות ימי הסוכות לקראת שמיני עצרת ממעטת את פרי האומות",
+          "target_summary_he": "הבחנה בין קץ הצרות שבדניאל לקריאת התשובה שבדברי יעקב"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין חנוכה לפרשת ויחי (קושיא ← יסוד ← קושיא ← יסוד ← קושיא ← יסוד ← תירוץ ← יסוד)."
     },
     {
       "match_id": "bpm-shemos-5675-06--vayechi-5674-08",
@@ -6708,55 +6675,6 @@
       "summary_he": "הקבלה מבנית בין פרשת ויחי לפרשת ויגש (קושיא ← יסוד ← קושיא ← משל ← יסוד ← תירוץ ← יסוד ← תירוץ)."
     },
     {
-      "match_id": "bpm-vayigash-5675-04--chanukah-5680-01",
-      "source_maamar_id": "vayigash-5675-04",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "chanukah-5680-01",
-      "target_maamar_id": "chanukah-5680-01",
-      "target_display_he": "שם משמואל, חנוכה תר\"פ (חנו כ\"ה: התכללות שמונת הימים בכ\"ה תיבות של)",
-      "is_cross_parsha": true,
-      "arc_signature": "K→Y→T→A",
-      "arc_similarity": 1.0,
-      "concept_similarity": 0.462,
-      "combined_score": 0.666,
-      "rhetorical_stance": "halachic_aggadic_bridge",
-      "shared_operators": [
-        "koach_poel"
-      ],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "kushya",
-          "source_step_id": "p1-m1",
-          "target_step_id": "p2-m1",
-          "source_summary_he": "השאלה מדוע לא למדו שלמי בני נח מיעקב ועבודת הכלל",
-          "target_summary_he": "קושיא על לשון הברייתא הקוראת ליום כ\"ה לבדו ימי חנוכה שמונה"
-        },
-        {
-          "stage": "yesod",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p3-m1",
-          "source_summary_he": "דברי הרבי מאלכסנדר על אמירת ברוך שם ביעקב ולא במשה",
-          "target_summary_he": "הבאת מאמר רש\"י שבזכות קריאת שמע לבדה ראויים ישראל לישועה במלחמה"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p3-m1",
-          "target_step_id": "p5-m1",
-          "source_summary_he": "התאחדות שבעים נפש בהתגלות הכבוד ותירוץ ההוכחה ממעמד סיני",
-          "target_summary_he": "והנה יתרון האור מן החושך, כי לעומת החושך שקדום ימתק אח\"כ האור ביותר שאת"
-        },
-        {
-          "stage": "avodah",
-          "source_step_id": "p4-m1",
-          "target_step_id": "p7-m1",
-          "source_summary_he": "קדושת סעודת שבת כאכילת קדשים מתוך סוד האחדות בגלות",
-          "target_summary_he": "ביאור הנוסח הנרות הללו קודש הם כחידוש שכל הימים מקור קדושה"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין פרשת ויגש לחנוכה (קושיא ← יסוד ← תירוץ ← עבודה)."
-    },
-    {
       "match_id": "bpm-miketz-5674-07--vayigash-5674-03",
       "source_maamar_id": "miketz-5674-07",
       "target_kind": "shem_mishmuel_maamar",
@@ -6928,48 +6846,6 @@
       "summary_he": "הקבלה מבנית בין פרשת וישב לחנוכה (פתיחה ← קושיא ← יסוד ← קושיא ← יסוד ← קושיא ← יסוד ← תירוץ)."
     },
     {
-      "match_id": "bpm-chanukah-5679-03--vayeshev-5672-01",
-      "source_maamar_id": "chanukah-5679-03",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "vayeshev-5672-01",
-      "target_maamar_id": "vayeshev-5672-01",
-      "target_display_he": "שם משמואל, פרשת וישב תרע\"ב (שלוות הצדיקים, בירור הגלות ואור חנוכה)",
-      "is_cross_parsha": true,
-      "arc_signature": "K→Y→K→Y→K→Y→T→Y",
-      "arc_similarity": 0.75,
-      "concept_similarity": 0.61,
-      "combined_score": 0.663,
-      "rhetorical_stance": "halachic_aggadic_bridge",
-      "shared_operators": [
-        "koach_poel"
-      ],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "kushya",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p2-m3",
-          "source_summary_he": "קושיה מדוע נמשלו נרות האורה של ישראל לפרי שבעים האומות",
-          "target_summary_he": "דיוק בלשון המדרש בין יושבים שלווה לבין מבקשים לישב בשלווה"
-        },
-        {
-          "stage": "yesod",
-          "source_step_id": "p4-m1",
-          "target_step_id": "p3-m1",
-          "source_summary_he": "חילוק הכוונה והמעשה בקיום המצוות ותיקון עולם הנגלה",
-          "target_summary_he": "תכלית ביאת האדם והגלות היא ללקט ולהעלות חלקי קדושה"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p7-m1",
-          "target_step_id": "p5-m4",
-          "source_summary_he": "התעלות ימי הסוכות לקראת שמיני עצרת ממעטת את פרי האומות",
-          "target_summary_he": "האבות וכל הצדיקים נחשבים גרים בעולם כדי ללקט אורות ולנקותם בשפלות"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין חנוכה לפרשת וישב (קושיא ← יסוד ← קושיא ← יסוד ← קושיא ← יסוד ← תירוץ ← יסוד)."
-    },
-    {
       "match_id": "bpm-miketz-5677-02--vayechi-5671-04",
       "source_maamar_id": "miketz-5677-02",
       "target_kind": "shem_mishmuel_maamar",
@@ -6994,6 +6870,55 @@
         }
       ],
       "summary_he": "הקבלה מבנית בין פרשת מקץ לפרשת ויחי (קושיא)."
+    },
+    {
+      "match_id": "bpm-chanukah-5683-02--miketz-5673-03",
+      "source_maamar_id": "chanukah-5683-02",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "miketz-5673-03",
+      "target_maamar_id": "miketz-5673-03",
+      "target_display_he": "שם משמואל, פרשת מקץ תרע\"ג (בחינת הדעת המיוחדת לישראל בפתרון החלום בשבת)",
+      "is_cross_parsha": true,
+      "arc_signature": "K→Y→T→A",
+      "arc_similarity": 0.6,
+      "concept_similarity": 0.7,
+      "combined_score": 0.662,
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "shared_operators": [
+        "koach_poel"
+      ],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "kushya",
+          "source_step_id": "p2-m1",
+          "target_step_id": "p2-m1",
+          "source_summary_he": "רמז פתילות ושמנים הפסולים בשבת וכשרים לנפשות העולות בחנוכה",
+          "target_summary_he": "קושיית כישלון החרטומים בפתרון החלום מחמת חוסר ידיעתם במדרגת הקדושה העליונה"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p2-m2",
+          "target_step_id": "p3-m1",
+          "source_summary_he": "הבחנה בין חושך כהיעדר האור לבין חושך ממשי כמלכות יוון",
+          "target_summary_he": "ובזה יש לפרש דברי המדרש ביקש לץ חכמה ואין אלו חכמי פרעה וחרטומי מצרים"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p3-m1",
+          "target_step_id": "p5-m1",
+          "source_summary_he": "יתרון אור חנוכה הבוקע בתוך החול על סילוק הדינים שבשבת",
+          "target_summary_he": "יישוב המדרש בכישלון החרטומים מחוסר דעת לעומת הצלחת יוסף בהבחנת הקדושה"
+        },
+        {
+          "stage": "avodah",
+          "source_step_id": "p4-m1",
+          "target_step_id": "p6-m4",
+          "source_summary_he": "נצחיות נר חנוכה בגלות ופירוש הדלקה בחצרות קדשך מעבר למחיצות",
+          "target_summary_he": "הבחנה בין פנימיות הכתר שבטהרה לחיצוניותו שבקליפה"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין חנוכה לפרשת מקץ (קושיא ← יסוד ← תירוץ ← עבודה)."
     },
     {
       "match_id": "bpm-chanukah-5683-05--miketz-5671-04",
@@ -7134,46 +7059,6 @@
       "summary_he": "הקבלה מבנית בין חנוכה לפרשת ויחי (פתיחה ← קושיא ← יסוד ← תירוץ ← עבודה)."
     },
     {
-      "match_id": "bpm-chanukah-5683-01--miketz-5678-03",
-      "source_maamar_id": "chanukah-5683-01",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "miketz-5678-03",
-      "target_maamar_id": "miketz-5678-03",
-      "target_display_he": "שם משמואל, פרשת מקץ תרע\"ח (שורש גזירות יון ושלוש מצוות חנוכה כנגדן)",
-      "is_cross_parsha": true,
-      "arc_signature": "K→Y→T",
-      "arc_similarity": 1.0,
-      "concept_similarity": 0.453,
-      "combined_score": 0.661,
-      "rhetorical_stance": "longitudinal_evolution",
-      "shared_operators": [],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "kushya",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p1-m1",
-          "source_summary_he": "הקבלת שבעת הנרות ושמונת ימי חנוכה לשבעה רועים ושמונה נסיכי אדם",
-          "target_summary_he": "שיוך שלוש הגזירות לדוד יוסף ומשה ושורש כוח יון בפירוד"
-        },
-        {
-          "stage": "yesod",
-          "source_step_id": "p3-m1",
-          "target_step_id": "p2-m1",
-          "source_summary_he": "שמונת הנסיכים כהגבהת הלב וממשלת השכל למעלה משבע המידות",
-          "target_summary_he": "הבריחה מחכמות חיצוניות זיכתה את ישראל בחכמה אלוקית המבטלת את הטומאה"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p4-m1",
-          "target_step_id": "p3-m1",
-          "source_summary_he": "שבעת נרות המנורה כהכנעה וביטול שבע המידות במקדש לשם חכמה",
-          "target_summary_he": "הקבלת הודאה הלל ונר חנוכה למידות דוד יוסף ומשה כנגד הגזירות"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין חנוכה לפרשת מקץ (קושיא ← יסוד ← תירוץ)."
-    },
-    {
       "match_id": "bpm-miketz-5672-08--vayigash-5673-02",
       "source_maamar_id": "miketz-5672-08",
       "target_kind": "shem_mishmuel_maamar",
@@ -7291,6 +7176,46 @@
           "target_step_id": "p3-m1",
           "source_summary_he": "יישוב העדר סעודה בחנוכה מפני שזכר מקור הברכה ממשיך לפרטים",
           "target_summary_he": "שאלת היעדר חובת הסעודה בחנוכה ובברית מילה לעומת יצחק"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין חנוכה לפרשת מקץ (קושיא ← יסוד ← תירוץ)."
+    },
+    {
+      "match_id": "bpm-chanukah-5683-01--miketz-5678-03",
+      "source_maamar_id": "chanukah-5683-01",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "miketz-5678-03",
+      "target_maamar_id": "miketz-5678-03",
+      "target_display_he": "שם משמואל, פרשת מקץ תרע\"ח (שורש גזירות יון ושלוש מצוות חנוכה כנגדן)",
+      "is_cross_parsha": true,
+      "arc_signature": "K→Y→T",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.451,
+      "combined_score": 0.66,
+      "rhetorical_stance": "longitudinal_evolution",
+      "shared_operators": [],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "kushya",
+          "source_step_id": "p2-m1",
+          "target_step_id": "p1-m1",
+          "source_summary_he": "הקבלת שבעת הנרות ושמונת ימי חנוכה לשבעה רועים ושמונה נסיכי אדם",
+          "target_summary_he": "שיוך שלוש הגזירות לדוד יוסף ומשה ושורש כוח יון בפירוד"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p3-m1",
+          "target_step_id": "p2-m1",
+          "source_summary_he": "שמונת הנסיכים כהגבהת הלב וממשלת השכל למעלה משבע המידות",
+          "target_summary_he": "הבריחה מחכמות חיצוניות זיכתה את ישראל בחכמה אלוקית המבטלת את הטומאה"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p4-m1",
+          "target_step_id": "p3-m1",
+          "source_summary_he": "שבעת נרות המנורה כהכנעה וביטול שבע המידות במקדש לשם חכמה",
+          "target_summary_he": "הקבלת הודאה הלל ונר חנוכה למידות דוד יוסף ומשה כנגד הגזירות"
         }
       ],
       "summary_he": "הקבלה מבנית בין חנוכה לפרשת מקץ (קושיא ← יסוד ← תירוץ)."
@@ -7434,102 +7359,6 @@
       "summary_he": "הקבלה מבנית בין חנוכה לפרשת שמות (פתיחה ← קושיא ← יסוד ← תירוץ)."
     },
     {
-      "match_id": "bpm-chanukah-5683-02--vayigash-5673-04",
-      "source_maamar_id": "chanukah-5683-02",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "vayigash-5673-04",
-      "target_maamar_id": "vayigash-5673-04",
-      "target_display_he": "שם משמואל, פרשת ויגש תרע\"ג (סימן עגלה ערופה וכוח השמחה להחלשת תוקף הגלות)",
-      "is_cross_parsha": true,
-      "arc_signature": "K→Y→T→A",
-      "arc_similarity": 1.0,
-      "concept_similarity": 0.45,
-      "combined_score": 0.659,
-      "rhetorical_stance": "halachic_aggadic_bridge",
-      "shared_operators": [
-        "koach_poel"
-      ],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "kushya",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p1-m1",
-          "source_summary_he": "רמז פתילות ושמנים הפסולים בשבת וכשרים לנפשות העולות בחנוכה",
-          "target_summary_he": "קושיא מדוע נדחה סימן עגלה ערופה וסגולת השמחה להחלשת הגלות"
-        },
-        {
-          "stage": "yesod",
-          "source_step_id": "p2-m2",
-          "target_step_id": "p3-m1",
-          "source_summary_he": "הבחנה בין חושך כהיעדר האור לבין חושך ממשי כמלכות יוון",
-          "target_summary_he": "ריפוי שיתוק הלב מן השמחה הפתאומית על ידי מעט עצב"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p3-m1",
-          "target_step_id": "p2-m1",
-          "source_summary_he": "יתרון אור חנוכה הבוקע בתוך החול על סילוק הדינים שבשבת",
-          "target_summary_he": "ביאור הזוהר והארי בסיבת מניעת הזכרת עגלה ערופה מפני העצב"
-        },
-        {
-          "stage": "avodah",
-          "source_step_id": "p4-m1",
-          "target_step_id": "p4-m1",
-          "source_summary_he": "נצחיות נר חנוכה בגלות ופירוש הדלקה בחצרות קדשך מעבר למחיצות",
-          "target_summary_he": "טעם זמירות מוצאי שבת בשמחה להחלשת כוח הגלות בימי החול"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין חנוכה לפרשת ויגש (קושיא ← יסוד ← תירוץ ← עבודה)."
-    },
-    {
-      "match_id": "bpm-vayigash-5677-04--vayeshev-5675-03",
-      "source_maamar_id": "vayigash-5677-04",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "vayeshev-5675-03",
-      "target_maamar_id": "vayeshev-5675-03",
-      "target_display_he": "שם משמואל, פרשת וישב תרע\"ה (כתונת הפסים ומדרגת יוסף כממוצע הקורע את הים)",
-      "is_cross_parsha": true,
-      "arc_signature": "O→K→Y→T",
-      "arc_similarity": 1.0,
-      "concept_similarity": 0.451,
-      "combined_score": 0.659,
-      "rhetorical_stance": "longitudinal_evolution",
-      "shared_operators": [],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "opening",
-          "source_step_id": "p1-m1",
-          "target_step_id": "p1-m1",
-          "source_summary_he": "תכלית ישיבת הצדיקים בעולם הזה להשלים עצמם וזולתם",
-          "target_summary_he": "דברי המדרש שקריעת הים באה בשביל השנאה וכתונת הפסים"
-        },
-        {
-          "stage": "kushya",
-          "source_step_id": "p1-m2",
-          "target_step_id": "p1-m2",
-          "source_summary_he": "הגעת יעקב לשלמות צורת אדם הראשון בשם ישראל",
-          "target_summary_he": "קושית התלייה במכירת יוסף ובשנאה לשם קריעת הים"
-        },
-        {
-          "stage": "yesod",
-          "source_step_id": "p1-m3",
-          "target_step_id": "p2-m1",
-          "source_summary_he": "הישארות יעקב בחיים כדי לחזק את בניו לפני הגלות",
-          "target_summary_he": "יוסף והשבת כממוצעים המחברים בין עולם המעשה למדרגה עליונה"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p3-m1",
-          "source_summary_he": "תמיהת הזוהר על קבורת יעקב ויישובה בהעמדת יוסף במקומו במצרים",
-          "target_summary_he": "והנה ישראל נקראו עברים ע\"ש עברו ים וכבר אמרנו שישראל קנו אז מדריגה למעלה"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין פרשת ויגש לפרשת וישב (פתיחה ← קושיא ← יסוד ← תירוץ)."
-    },
-    {
       "match_id": "bpm-chanukah-5680-03--vaeschanan-5675-04",
       "source_maamar_id": "chanukah-5680-03",
       "target_kind": "shem_mishmuel_maamar",
@@ -7631,53 +7460,6 @@
         }
       ],
       "summary_he": "הקבלה מבנית בין חנוכה לפרשת מקץ (פתיחה ← קושיא ← יסוד ← קושיא ← יסוד ← תירוץ ← עבודה)."
-    },
-    {
-      "match_id": "bpm-chanukah-5672-01--shemos-5674-01",
-      "source_maamar_id": "chanukah-5672-01",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "shemos-5674-01",
-      "target_maamar_id": "shemos-5674-01",
-      "target_display_he": "שם משמואל, פרשת שמות תרע\"ד (שלש מתנות טובות ושורש גלות מצרים וארבע)",
-      "is_cross_parsha": true,
-      "arc_signature": "O→K→Y→T",
-      "arc_similarity": 1.0,
-      "concept_similarity": 0.446,
-      "combined_score": 0.657,
-      "rhetorical_stance": "longitudinal_evolution",
-      "shared_operators": [],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "opening",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p2-m1",
-          "source_summary_he": "רמז פרק הזמן המדויק שבין כ\"ה באלול לכ\"ה בכסלו",
-          "target_summary_he": "פתיחה במדרש על יסורי האהבה ושלש מתנות טובות לישראל"
-        },
-        {
-          "stage": "kushya",
-          "source_step_id": "p2-m2",
-          "target_step_id": "p3-m1",
-          "source_summary_he": "מדרש שלושת חודשי ההבחנה במתן תורה ובגיורת לפי המהר\"ל",
-          "target_summary_he": "ביאור הקבלת ארץ ישראל לנפש התורה לרוח ועולם הבא לנשמה"
-        },
-        {
-          "stage": "yesod",
-          "source_step_id": "p2-m3",
-          "target_step_id": "p3-m2",
-          "source_summary_he": "הקבלת שלושת העולמות לנפש בכבד רוח בלב ונשמה במוח",
-          "target_summary_he": "טעם קריאת שלשת הדברים מתנה שאינה שייכת מטבע החומר"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p2-m4",
-          "target_step_id": "p8-m1",
-          "source_summary_he": "הצורך בשלושה חודשים להשלמת זיכוך גוף נפש ושכל",
-          "target_summary_he": "סיכום שלשת הפגמים הדקים באברהם שהצריכו מירוק במצרים"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין חנוכה לפרשת שמות (פתיחה ← קושיא ← יסוד ← תירוץ)."
     },
     {
       "match_id": "bpm-chanukah-5673-09--miketz-5677-06",
@@ -7849,12 +7631,12 @@
       "summary_he": "הקבלה מבנית בין חנוכה לפרשת מקץ (קושיא ← יסוד)."
     },
     {
-      "match_id": "bpm-chanukah-5677-02--vayeshev-5674-02",
+      "match_id": "bpm-chanukah-5677-02--miketz-5677-03",
       "source_maamar_id": "chanukah-5677-02",
       "target_kind": "shem_mishmuel_maamar",
-      "target_id": "vayeshev-5674-02",
-      "target_maamar_id": "vayeshev-5674-02",
-      "target_display_he": "שם משמואל, פרשת וישב תרע\"ד (ענותנותו של יוסף, הפסקת חבל הכסף ותיקון הברית)",
+      "target_id": "miketz-5677-03",
+      "target_maamar_id": "miketz-5677-03",
+      "target_display_he": "שם משמואל, פרשת מקץ תרע\"ז (פתילות ושמנים הכשרים בחנוכה והבדל נרות המנורה)",
       "is_cross_parsha": true,
       "arc_signature": "K→Y→T",
       "arc_similarity": 1.0,
@@ -7869,24 +7651,24 @@
           "source_step_id": "p2-m1",
           "target_step_id": "p1-m1",
           "source_summary_he": "הקבלת שתי תקנות חנוכה לכפילות הצרה של כניסה להיכל וטומאת השמנים",
-          "target_summary_he": "תמיהה כיצד סיפר יוסף לשון הרע ואיך שנאו השבטים ראשם"
+          "target_summary_he": "הצגת הקושיא מדוע הותרו בחנוכה פתילות ושמנים הפסולים בשבת ובמקדש"
         },
         {
           "stage": "yesod",
           "source_step_id": "p2-m2",
           "target_step_id": "p1-m2",
           "source_summary_he": "משמעות חילול בניין ההיכל כסילוק הקדושה לעומת צרת טומאת השמנים",
-          "target_summary_he": "חובת התוכחה המוטלת על יוסף והמנעותו ממנה מחמת קטנותו וענוותנותו"
+          "target_summary_he": "מדרש נחמת אהרן בהדלקת הנרות והסבר רש״י בחיסור היוד אצל הנשיאים"
         },
         {
           "stage": "tirutz",
           "source_step_id": "p2-m3",
           "target_step_id": "p1-m3",
           "source_summary_he": "המקדש וההיכל כלבם של ישראל המאחד את כל חלקי האומה",
-          "target_summary_he": "דברי הזוהר שהמנעות מתוכחה היא פגם הדיבור המוביל לדיבת יוסף"
+          "target_summary_he": "ביאור אות יוד כלשון עתיד ומחשבה ותעודת הנשיאים לפתוח פתח לישראל"
         }
       ],
-      "summary_he": "הקבלה מבנית בין חנוכה לפרשת וישב (קושיא ← יסוד ← תירוץ)."
+      "summary_he": "הקבלה מבנית בין חנוכה לפרשת מקץ (קושיא ← יסוד ← תירוץ)."
     },
     {
       "match_id": "bpm-chanukah-5683-04--miketz-5676-03",
@@ -7927,6 +7709,53 @@
         }
       ],
       "summary_he": "הקבלה מבנית בין חנוכה לפרשת מקץ (קושיא ← יסוד ← תירוץ)."
+    },
+    {
+      "match_id": "bpm-vayeshev-5675-01--chanukah-5673-08",
+      "source_maamar_id": "vayeshev-5675-01",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "chanukah-5673-08",
+      "target_maamar_id": "chanukah-5673-08",
+      "target_display_he": "שם משמואל, חנוכה תרע\"ג (בליעת ראשית טבת בקדושת חנוכה ובירור שורש עשו)",
+      "is_cross_parsha": true,
+      "arc_signature": "O→K→Y→T",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.445,
+      "combined_score": 0.656,
+      "rhetorical_stance": "longitudinal_evolution",
+      "shared_operators": [],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "opening",
+          "source_step_id": "p2-m1",
+          "target_step_id": "p1-m1",
+          "source_summary_he": "יסוד האבני נזר שגלות מצריכה צירוף ושייכות כלשהי",
+          "target_summary_he": "דברי האבני נזר על ראש חודש טבת ושורש שרו של עשו"
+        },
+        {
+          "stage": "kushya",
+          "source_step_id": "p2-m2",
+          "target_step_id": "p1-m2",
+          "source_summary_he": "דיבורו הבטל של יעקב כפתח לירידתו לגלות מצרים",
+          "target_summary_he": "משל הקשת בהצטברות דחקות יוון לפריצת עוז למעלה מן הטבע"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p4-m3",
+          "target_step_id": "p1-m3",
+          "source_summary_he": "ביאור שתי הופעות השר כתלמיד חכם וכגוי בגמרא",
+          "target_summary_he": "השגת שורש חכמת יוון ושורש עשו להכללת ראשית טבת בקדושה"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p4-m4",
+          "target_step_id": "p2-m3",
+          "source_summary_he": "ייחוס הפגיעה לבעלי כישרון המוח ולבעלי כישרון הלב",
+          "target_summary_he": "הבחנה בשם עשו בין אות העין שבקדושה לאותיות השו"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין פרשת וישב לחנוכה (פתיחה ← קושיא ← יסוד ← תירוץ)."
     },
     {
       "match_id": "bpm-chanukah-5674-02--vayeshev-5678-02",
@@ -8159,51 +7988,46 @@
       "summary_he": "הקבלה מבנית בין פרשת שמות לפרשת ויגש (קושיא ← יסוד ← תירוץ ← עבודה)."
     },
     {
-      "match_id": "bpm-vayeshev-5675-01--chanukah-5673-08",
-      "source_maamar_id": "vayeshev-5675-01",
+      "match_id": "bpm-chanukah-5681-02--shemos-5672-01",
+      "source_maamar_id": "chanukah-5681-02",
       "target_kind": "shem_mishmuel_maamar",
-      "target_id": "chanukah-5673-08",
-      "target_maamar_id": "chanukah-5673-08",
-      "target_display_he": "שם משמואל, חנוכה תרע\"ג (בליעת ראשית טבת בקדושת חנוכה ובירור שורש עשו)",
+      "target_id": "shemos-5672-01",
+      "target_maamar_id": "shemos-5672-01",
+      "target_display_he": "שם משמואל, פרשת שמות תרע\"ב (שאלת משה בזכות הגאולה ומירוק חטא דור המבול)",
       "is_cross_parsha": true,
-      "arc_signature": "O→K→Y→T",
+      "arc_signature": "K→Y→T",
       "arc_similarity": 1.0,
-      "concept_similarity": 0.442,
-      "combined_score": 0.654,
-      "rhetorical_stance": "longitudinal_evolution",
-      "shared_operators": [],
+      "concept_similarity": 0.44,
+      "combined_score": 0.653,
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "shared_operators": [
+        "koach_poel"
+      ],
       "shared_musag_ids": [],
       "stage_alignments": [
         {
-          "stage": "opening",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p1-m1",
-          "source_summary_he": "יסוד האבני נזר שגלות מצריכה צירוף ושייכות כלשהי",
-          "target_summary_he": "דברי האבני נזר על ראש חודש טבת ושורש שרו של עשו"
-        },
-        {
           "stage": "kushya",
-          "source_step_id": "p2-m2",
-          "target_step_id": "p1-m2",
-          "source_summary_he": "דיבורו הבטל של יעקב כפתח לירידתו לגלות מצרים",
-          "target_summary_he": "משל הקשת בהצטברות דחקות יוון לפריצת עוז למעלה מן הטבע"
+          "source_step_id": "p2-m1",
+          "target_step_id": "p2-m1",
+          "source_summary_he": "פתיחת קושיית הבית יוסף מדוע תיקנו שמונה ימים להנס",
+          "target_summary_he": "תמיהה על שינוי דעת משה בין שאלת החטא לשאלת הזכות"
         },
         {
           "stage": "yesod",
-          "source_step_id": "p4-m3",
-          "target_step_id": "p1-m3",
-          "source_summary_he": "ביאור שתי הופעות השר כתלמיד חכם וכגוי בגמרא",
-          "target_summary_he": "השגת שורש חכמת יוון ושורש עשו להכללת ראשית טבת בקדושה"
+          "source_step_id": "p3-m1",
+          "target_step_id": "p4-m1",
+          "source_summary_he": "ההבדל בין ישועות המתלבשות בטבע לנסים שלמעלה מהטבע",
+          "target_summary_he": "תפקיד הגיהינום בהחלשת הזוהמא כתנאי מקדים לגלגול ולהשלמת הנשמה"
         },
         {
           "stage": "tirutz",
-          "source_step_id": "p4-m4",
-          "target_step_id": "p2-m3",
-          "source_summary_he": "ייחוס הפגיעה לבעלי כישרון המוח ולבעלי כישרון הלב",
-          "target_summary_he": "הבחנה בשם עשו בין אות העין שבקדושה לאותיות השו"
+          "source_step_id": "p5-m1",
+          "target_step_id": "p5-m1",
+          "source_summary_he": "התפשטות פך השמן ממהותו הטבעית כתנאי לחידוש הפלא",
+          "target_summary_he": "ביאור מירוק נשמות אדם הראשון באמצעות המבול ואחר כך מצרים"
         }
       ],
-      "summary_he": "הקבלה מבנית בין פרשת וישב לחנוכה (פתיחה ← קושיא ← יסוד ← תירוץ)."
+      "summary_he": "הקבלה מבנית בין חנוכה לפרשת שמות (קושיא ← יסוד ← תירוץ)."
     },
     {
       "match_id": "bpm-shemos-5682-02--vaeschanan-5676-02",
@@ -8279,48 +8103,6 @@
       "summary_he": "הקבלה מבנית בין פרשת ויגש לפרשת מקץ (קושיא ← תירוץ)."
     },
     {
-      "match_id": "bpm-chanukah-5681-02--shemos-5672-01",
-      "source_maamar_id": "chanukah-5681-02",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "shemos-5672-01",
-      "target_maamar_id": "shemos-5672-01",
-      "target_display_he": "שם משמואל, פרשת שמות תרע\"ב (שאלת משה בזכות הגאולה ומירוק חטא דור המבול)",
-      "is_cross_parsha": true,
-      "arc_signature": "K→Y→T",
-      "arc_similarity": 1.0,
-      "concept_similarity": 0.439,
-      "combined_score": 0.652,
-      "rhetorical_stance": "halachic_aggadic_bridge",
-      "shared_operators": [
-        "koach_poel"
-      ],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "kushya",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p2-m1",
-          "source_summary_he": "פתיחת קושיית הבית יוסף מדוע תיקנו שמונה ימים להנס",
-          "target_summary_he": "תמיהה על שינוי דעת משה בין שאלת החטא לשאלת הזכות"
-        },
-        {
-          "stage": "yesod",
-          "source_step_id": "p3-m1",
-          "target_step_id": "p4-m1",
-          "source_summary_he": "ההבדל בין ישועות המתלבשות בטבע לנסים שלמעלה מהטבע",
-          "target_summary_he": "תפקיד הגיהינום בהחלשת הזוהמא כתנאי מקדים לגלגול ולהשלמת הנשמה"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p5-m1",
-          "target_step_id": "p5-m1",
-          "source_summary_he": "התפשטות פך השמן ממהותו הטבעית כתנאי לחידוש הפלא",
-          "target_summary_he": "ביאור מירוק נשמות אדם הראשון באמצעות המבול ואחר כך מצרים"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין חנוכה לפרשת שמות (קושיא ← יסוד ← תירוץ)."
-    },
-    {
       "match_id": "bpm-shemos-5682-01--vayigash-5672-06",
       "source_maamar_id": "shemos-5682-01",
       "target_kind": "shem_mishmuel_maamar",
@@ -8352,53 +8134,6 @@
         }
       ],
       "summary_he": "הקבלה מבנית בין פרשת שמות לפרשת ויגש (קושיא ← תירוץ)."
-    },
-    {
-      "match_id": "bpm-vayeshev-5676-02--chanukah-5678-02",
-      "source_maamar_id": "vayeshev-5676-02",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "chanukah-5678-02",
-      "target_maamar_id": "chanukah-5678-02",
-      "target_display_he": "שם משמואל, חנוכה תרע\"ח (אור הנרות הפוקח עיניים לראות נגעי הלב ולהתחדש)",
-      "is_cross_parsha": true,
-      "arc_signature": "O→K→Y→T",
-      "arc_similarity": 1.0,
-      "concept_similarity": 0.439,
-      "combined_score": 0.652,
-      "rhetorical_stance": "longitudinal_evolution",
-      "shared_operators": [],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "opening",
-          "source_step_id": "p1-m1",
-          "target_step_id": "p2-m1",
-          "source_summary_he": "מדרש על עסקי השבטים ויהודה בעוד הקדוש ברוך הוא בורא משיח",
-          "target_summary_he": "היפוך חשכת יון לאור לישראל וקביעות האור העליון בנרות חנוכה"
-        },
-        {
-          "stage": "kushya",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p3-m1",
-          "source_summary_he": "מהות דוד המלך ומלך המשיח ודורו היא הכנעה גמורה להשם",
-          "target_summary_he": "פקיחת העיניים באור הנרות להכרת שפלות הלב והתחדשות באהבה"
-        },
-        {
-          "stage": "yesod",
-          "source_step_id": "p2-m2",
-          "target_step_id": "p5-m1",
-          "source_summary_he": "הכנעה אינה שפלות פשוטה העלולה להביא לידי ייאוש והתרשלות",
-          "target_summary_he": "מירוק האדם וישועתו מתוך הכרת מומיו והתפרצות הלל ואהבה"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p3-m1",
-          "target_step_id": "p5-m2",
-          "source_summary_he": "יעקב והשבטים ראו עצמם אבודים בגיהנום ונשארו בשק ובתענית",
-          "target_summary_he": "שורש זכות יפת בכסוי ערות נח לעומת פגם חם"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין פרשת וישב לחנוכה (פתיחה ← קושיא ← יסוד ← תירוץ)."
     },
     {
       "match_id": "bpm-vayigash-5672-02--miketz-5677-01",
@@ -8495,6 +8230,46 @@
         }
       ],
       "summary_he": "הקבלה מבנית בין חנוכה לפרשת וישב (פתיחה ← קושיא ← יסוד ← תירוץ ← עבודה)."
+    },
+    {
+      "match_id": "bpm-chanukah-5672-02--vayeshev-5674-03",
+      "source_maamar_id": "chanukah-5672-02",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "vayeshev-5674-03",
+      "target_maamar_id": "vayeshev-5674-03",
+      "target_display_he": "שם משמואל, פרשת וישב תרע\"ד (שני חלומות יוסף, קדושת השבת ושורש הגאולה מול)",
+      "is_cross_parsha": true,
+      "arc_signature": "K→Y→T",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.436,
+      "combined_score": 0.65,
+      "rhetorical_stance": "longitudinal_evolution",
+      "shared_operators": [],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "kushya",
+          "source_step_id": "p2-m1",
+          "target_step_id": "p1-m1",
+          "source_summary_he": "פתיחה ממעשה טומאת השמנים ומציאת פך השמן בחותם כהן גדול",
+          "target_summary_he": "סוד שני חלומות יוסף בארץ ובשמים כחיבור שמים וארץ"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p2-m2",
+          "target_step_id": "p1-m2",
+          "source_summary_he": "זיקת החכמה ליראה וראיית השכל וגימטריית היכל בשם אדנות",
+          "target_summary_he": "הולדת יוסף בגיל צ\"א כגימטריא של שילוב השמות שמים וארץ"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p2-m3",
+          "target_step_id": "p1-m4",
+          "source_summary_he": "טמטום הלב בעזות היונים האוטמים את שפע החכמה האלוקית",
+          "target_summary_he": "מדת יוסף והשבת כשורש הגאולה וכניגוד להסתרת הפנים של עמלק"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין חנוכה לפרשת וישב (קושיא ← יסוד ← תירוץ)."
     },
     {
       "match_id": "bpm-chanukah-5677-04--vayigash-5675-03",
@@ -8716,46 +8491,6 @@
       "summary_he": "הקבלה מבנית בין פרשת ויגש לפרשת מקץ (קושיא ← תירוץ)."
     },
     {
-      "match_id": "bpm-chanukah-5678-05--vaeschanan-5676-02",
-      "source_maamar_id": "chanukah-5678-05",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "vaeschanan-5676-02",
-      "target_maamar_id": "vaeschanan-5676-02",
-      "target_display_he": "שם משמואל, פרשת ואתחנן תרע\"ו (תפילה הנענית טרם יקראו כדי להקדים את המקטרגים)",
-      "is_cross_parsha": true,
-      "arc_signature": "K→Y→T",
-      "arc_similarity": 1.0,
-      "concept_similarity": 0.433,
-      "combined_score": 0.648,
-      "rhetorical_stance": "longitudinal_evolution",
-      "shared_operators": [],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "kushya",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p1-m1",
-          "source_summary_he": "השוואת אסתר וחנוכה כסוף הניסים בניתנו לכתוב ושלא ניתנו לכתוב",
-          "target_summary_he": "תמיהה במענה טרם יקראו לעומת תאוות ה׳ לשמוע תפילת צדיקים"
-        },
-        {
-          "stage": "yesod",
-          "source_step_id": "p3-m1",
-          "target_step_id": "p2-m1",
-          "source_summary_he": "ונראה דסוף של דבר הוא כולל כל אשר לפניו,",
-          "target_summary_he": "מענה קודם הוצאת התפילה בפה כדי שלא יבחינו המקטרגים במחשבה"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p5-m1",
-          "target_step_id": "p3-m1",
-          "source_summary_he": "הצורך בקבלת התורה ברצון המקבל וקבלת תורה שבעל פה בחנוכה מאהבה",
-          "target_summary_he": "יישוב הסתירה בפסוק ששמיעת הדיון והקטרוג היא טעם הקדמת המענה"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין חנוכה לפרשת ואתחנן (קושיא ← יסוד ← תירוץ)."
-    },
-    {
       "match_id": "bpm-miketz-5671-01--vayechi-5674-05",
       "source_maamar_id": "miketz-5671-01",
       "target_kind": "shem_mishmuel_maamar",
@@ -8834,46 +8569,6 @@
         }
       ],
       "summary_he": "הקבלה מבנית בין פרשת מקץ לפרשת וישב (קושיא ← יסוד ← קושיא ← יסוד ← תירוץ)."
-    },
-    {
-      "match_id": "bpm-vayeshev-5671-04--vayigash-5676-03",
-      "source_maamar_id": "vayeshev-5671-04",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "vayigash-5676-03",
-      "target_maamar_id": "vayigash-5676-03",
-      "target_display_he": "שם משמואל, פרשת ויגש תרע\"ו (התרחקות יוסף מלהתייחד עם אביו ותיקון ברית)",
-      "is_cross_parsha": true,
-      "arc_signature": "K→Y→T",
-      "arc_similarity": 1.0,
-      "concept_similarity": 0.432,
-      "combined_score": 0.648,
-      "rhetorical_stance": "longitudinal_evolution",
-      "shared_operators": [],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "kushya",
-          "source_step_id": "p1-m1",
-          "target_step_id": "p1-m1",
-          "source_summary_he": "ספק ראובן אם רשאי להציל את יוסף כנגד רצון השמים",
-          "target_summary_he": "שאלת הימנעות יוסף מהתייחדות עם יעקב ורמיזה לטעם שתיקתו במצרים"
-        },
-        {
-          "stage": "yesod",
-          "source_step_id": "p1-m2",
-          "target_step_id": "p1-m2",
-          "source_summary_he": "ראובן הסיק מהשמעו את הבת קול שעליו להציל את יוסף",
-          "target_summary_he": "הסבר שתיקת יוסף כתיקון המשקל לפגם הוצאת הדיבה על אחיו"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p1-m3",
-          "target_step_id": "p1-m3",
-          "source_summary_he": "הגבלת הצלת ראובן להרחקת המיתה בלבד כדי שיתקיימו החלומות",
-          "target_summary_he": "תורת האבני נזר על הקבלת ברית הלשון והמעור כפתח לירידת יעקב לגלות"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין פרשת וישב לפרשת ויגש (קושיא ← יסוד ← תירוץ)."
     },
     {
       "match_id": "bpm-chanukah-5678-04--vayigash-5676-01",
@@ -9022,6 +8717,46 @@
         }
       ],
       "summary_he": "הקבלה מבנית בין פרשת ויחי לחנוכה (קושיא ← יסוד ← תירוץ ← יסוד ← תירוץ ← עבודה)."
+    },
+    {
+      "match_id": "bpm-vayeshev-5671-04--vayigash-5676-03",
+      "source_maamar_id": "vayeshev-5671-04",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "vayigash-5676-03",
+      "target_maamar_id": "vayigash-5676-03",
+      "target_display_he": "שם משמואל, פרשת ויגש תרע\"ו (התרחקות יוסף מלהתייחד עם אביו ותיקון ברית)",
+      "is_cross_parsha": true,
+      "arc_signature": "K→Y→T",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.429,
+      "combined_score": 0.646,
+      "rhetorical_stance": "longitudinal_evolution",
+      "shared_operators": [],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "kushya",
+          "source_step_id": "p1-m1",
+          "target_step_id": "p1-m1",
+          "source_summary_he": "ספק ראובן אם רשאי להציל את יוסף כנגד רצון השמים",
+          "target_summary_he": "שאלת הימנעות יוסף מהתייחדות עם יעקב ורמיזה לטעם שתיקתו במצרים"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p1-m2",
+          "target_step_id": "p1-m2",
+          "source_summary_he": "ראובן הסיק מהשמעו את הבת קול שעליו להציל את יוסף",
+          "target_summary_he": "הסבר שתיקת יוסף כתיקון המשקל לפגם הוצאת הדיבה על אחיו"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p1-m3",
+          "target_step_id": "p1-m3",
+          "source_summary_he": "הגבלת הצלת ראובן להרחקת המיתה בלבד כדי שיתקיימו החלומות",
+          "target_summary_he": "תורת האבני נזר על הקבלת ברית הלשון והמעור כפתח לירידת יעקב לגלות"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין פרשת וישב לפרשת ויגש (קושיא ← יסוד ← תירוץ)."
     },
     {
       "match_id": "bpm-chanukah-5679-05--miketz-5677-03",
@@ -9278,46 +9013,6 @@
       "summary_he": "הקבלה מבנית בין חנוכה לפרשת וישב (פתיחה ← קושיא ← יסוד ← תירוץ)."
     },
     {
-      "match_id": "bpm-chanukah-5683-07--vayeshev-5673-02",
-      "source_maamar_id": "chanukah-5683-07",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "vayeshev-5673-02",
-      "target_maamar_id": "vayeshev-5673-02",
-      "target_display_he": "שם משמואל, פרשת וישב תרע\"ג (ענין שכם בהתחזקות השבטים ויוסף)",
-      "is_cross_parsha": true,
-      "arc_signature": "K→Y→T",
-      "arc_similarity": 1.0,
-      "concept_similarity": 0.422,
-      "combined_score": 0.641,
-      "rhetorical_stance": "longitudinal_evolution",
-      "shared_operators": [],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "kushya",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p1-m1",
-          "source_summary_he": "הבדל מספר שמונה שלמעלה מסדר הניסים משבעה של הטבע",
-          "target_summary_he": "תמיהה על פירוש רש״י שהשבטים הלכו לשכם לרעות את עצמם"
-        },
-        {
-          "stage": "yesod",
-          "source_step_id": "p2-m2",
-          "target_step_id": "p1-m2",
-          "source_summary_he": "החילוק בזוהר בין קודש בעצמותו לבין קדוש הנמשך מן הקודש",
-          "target_summary_he": "ביאור האבני נזר שמשמעות שכם היא חלק והתנשאות"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p2-m3",
-          "target_step_id": "p1-m3",
-          "source_summary_he": "הכללת כל שמונת ימי החנוכה בהוראת היום השמיני שהוא קודש",
-          "target_summary_he": "השבטים הלכו לשכם להחליף כוח ולהינצל מן הייאוש המפיל"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין חנוכה לפרשת וישב (קושיא ← יסוד ← תירוץ)."
-    },
-    {
       "match_id": "bpm-vaeschanan-5670-04--vayigash-5673-01",
       "source_maamar_id": "vaeschanan-5670-04",
       "target_kind": "shem_mishmuel_maamar",
@@ -9391,16 +9086,16 @@
       "summary_he": "הקבלה מבנית בין פרשת ויגש לפרשת מקץ (קושיא)."
     },
     {
-      "match_id": "bpm-chanukah-5680-02--miketz-5680-01",
-      "source_maamar_id": "chanukah-5680-02",
+      "match_id": "bpm-chanukah-5672-01--miketz-5676-02",
+      "source_maamar_id": "chanukah-5672-01",
       "target_kind": "shem_mishmuel_maamar",
-      "target_id": "miketz-5680-01",
-      "target_maamar_id": "miketz-5680-01",
-      "target_display_he": "שם משמואל, פרשת מקץ תר\"פ (סוד הדעת שבשמירת הברית בפתרון חלום פרעה ובנס)",
+      "target_id": "miketz-5676-02",
+      "target_maamar_id": "miketz-5676-02",
+      "target_display_he": "שם משמואל, פרשת מקץ תרע\"ו (סגולת כ״ה בכסלו להתחלת עבודה וטעם שלושת)",
       "is_cross_parsha": true,
-      "arc_signature": "K→Y→T→A",
-      "arc_similarity": 1.0,
-      "concept_similarity": 0.419,
+      "arc_signature": "O→K→Y→T",
+      "arc_similarity": 0.5,
+      "concept_similarity": 0.725,
       "combined_score": 0.64,
       "rhetorical_stance": "longitudinal_evolution",
       "shared_operators": [],
@@ -9408,34 +9103,67 @@
       "stage_alignments": [
         {
           "stage": "kushya",
-          "source_step_id": "p2-m1",
+          "source_step_id": "p2-m2",
+          "target_step_id": "p1-m1",
+          "source_summary_he": "מדרש שלושת חודשי ההבחנה במתן תורה ובגיורת לפי המהר\"ל",
+          "target_summary_he": "סגולת כ״ה בכסלו להתחלת עבודה וגלילת האבן בנס חנוכה"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p2-m4",
           "target_step_id": "p2-m1",
-          "source_summary_he": "קושיא על הדלקה בחצרות קדשך ותפיסת שאר האומות בחיצוניות בלבד",
-          "target_summary_he": "המדרש על פתרון החרטומים והקושיא מה חידש הכתוב"
+          "source_summary_he": "הצורך בשלושה חודשים להשלמת זיכוך גוף נפש ושכל",
+          "target_summary_he": "טעם שלושת החודשים מכ״ה באלול כהמתנת גיורת לקבלת התורה"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין חנוכה לפרשת מקץ (פתיחה ← קושיא ← יסוד ← תירוץ)."
+    },
+    {
+      "match_id": "bpm-vayeshev-5676-02--chanukah-5678-02",
+      "source_maamar_id": "vayeshev-5676-02",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "chanukah-5678-02",
+      "target_maamar_id": "chanukah-5678-02",
+      "target_display_he": "שם משמואל, חנוכה תרע\"ח (אור הנרות הפוקח עיניים לראות נגעי הלב ולהתחדש)",
+      "is_cross_parsha": true,
+      "arc_signature": "O→K→Y→T",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.417,
+      "combined_score": 0.639,
+      "rhetorical_stance": "longitudinal_evolution",
+      "shared_operators": [],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "opening",
+          "source_step_id": "p1-m1",
+          "target_step_id": "p2-m1",
+          "source_summary_he": "מדרש על עסקי השבטים ויהודה בעוד הקדוש ברוך הוא בורא משיח",
+          "target_summary_he": "היפוך חשכת יון לאור לישראל וקביעות האור העליון בנרות חנוכה"
+        },
+        {
+          "stage": "kushya",
+          "source_step_id": "p2-m1",
+          "target_step_id": "p3-m1",
+          "source_summary_he": "מהות דוד המלך ומלך המשיח ודורו היא הכנעה גמורה להשם",
+          "target_summary_he": "פקיחת העיניים באור הנרות להכרת שפלות הלב והתחדשות באהבה"
         },
         {
           "stage": "yesod",
           "source_step_id": "p2-m2",
-          "target_step_id": "p5-m2",
-          "source_summary_he": "חריגות מלכות יון שחתרה לטמא את פנימיות ישראל כעונש שריפת בת כהן",
-          "target_summary_he": "תלות הדעת בשמירת הברית ובהבדלת הטומאה מן הטהרה"
+          "target_step_id": "p5-m1",
+          "source_summary_he": "הכנעה אינה שפלות פשוטה העלולה להביא לידי ייאוש והתרשלות",
+          "target_summary_he": "מירוק האדם וישועתו מתוך הכרת מומיו והתפרצות הלל ואהבה"
         },
         {
           "stage": "tirutz",
-          "source_step_id": "p2-m5",
-          "target_step_id": "p6-m1",
-          "source_summary_he": "ראיה שמאור הנס יצא אל החוץ כפירושו של חצרות קדשך",
-          "target_summary_he": "ביאור מאמר חז״ל יש חכמה באומות ואין תורה"
-        },
-        {
-          "stage": "avodah",
           "source_step_id": "p3-m1",
-          "target_step_id": "p12-m1",
-          "source_summary_he": "ביאור ההבחנה בין הלל על הצלה להודאה על תוספת קדושה",
-          "target_summary_he": "סגולת חנוכה לדורות לתיקון הברית והתעלות למעלה מגבול"
+          "target_step_id": "p5-m2",
+          "source_summary_he": "יעקב והשבטים ראו עצמם אבודים בגיהנום ונשארו בשק ובתענית",
+          "target_summary_he": "שורש זכות יפת בכסוי ערות נח לעומת פגם חם"
         }
       ],
-      "summary_he": "הקבלה מבנית בין חנוכה לפרשת מקץ (קושיא ← יסוד ← תירוץ ← עבודה)."
+      "summary_he": "הקבלה מבנית בין פרשת וישב לחנוכה (פתיחה ← קושיא ← יסוד ← תירוץ)."
     },
     {
       "match_id": "bpm-miketz-5673-04--vayigash-5675-01",
@@ -9621,39 +9349,6 @@
       "summary_he": "הקבלה מבנית בין פרשת ויחי לפרשת מקץ (פתיחה ← קושיא ← יסוד ← תירוץ)."
     },
     {
-      "match_id": "bpm-miketz-5676-02--chanukah-5672-01",
-      "source_maamar_id": "miketz-5676-02",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "chanukah-5672-01",
-      "target_maamar_id": "chanukah-5672-01",
-      "target_display_he": "שם משמואל, חנוכה תרע\"ב (זמן חנוכה בכ\"ה בכסלו כהשלמת שלושת חודשי זיכוך)",
-      "is_cross_parsha": true,
-      "arc_signature": "K→T",
-      "arc_similarity": 0.5,
-      "concept_similarity": 0.721,
-      "combined_score": 0.637,
-      "rhetorical_stance": "longitudinal_evolution",
-      "shared_operators": [],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "kushya",
-          "source_step_id": "p1-m1",
-          "target_step_id": "p2-m2",
-          "source_summary_he": "סגולת כ״ה בכסלו להתחלת עבודה וגלילת האבן בנס חנוכה",
-          "target_summary_he": "מדרש שלושת חודשי ההבחנה במתן תורה ובגיורת לפי המהר\"ל"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p2-m4",
-          "source_summary_he": "טעם שלושת החודשים מכ״ה באלול כהמתנת גיורת לקבלת התורה",
-          "target_summary_he": "הצורך בשלושה חודשים להשלמת זיכוך גוף נפש ושכל"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין פרשת מקץ לחנוכה (קושיא ← תירוץ)."
-    },
-    {
       "match_id": "bpm-shemos-5683-02--vayigash-5677-02",
       "source_maamar_id": "shemos-5683-02",
       "target_kind": "shem_mishmuel_maamar",
@@ -9774,6 +9469,53 @@
       "summary_he": "הקבלה מבנית בין פרשת ויחי לפרשת מקץ (פתיחה ← קושיא ← יסוד ← תירוץ ← עבודה)."
     },
     {
+      "match_id": "bpm-miketz-5680-03--chanukah-5673-08",
+      "source_maamar_id": "miketz-5680-03",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "chanukah-5673-08",
+      "target_maamar_id": "chanukah-5673-08",
+      "target_display_he": "שם משמואל, חנוכה תרע\"ג (בליעת ראשית טבת בקדושת חנוכה ובירור שורש עשו)",
+      "is_cross_parsha": true,
+      "arc_signature": "O→K→Y→T",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.412,
+      "combined_score": 0.636,
+      "rhetorical_stance": "longitudinal_evolution",
+      "shared_operators": [],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "opening",
+          "source_step_id": "p1-m1",
+          "target_step_id": "p1-m1",
+          "source_summary_he": "הבאת דברי הרמב״ן והירושלמי באיסור המלוכה לכהנים ובעונש החשמונאים",
+          "target_summary_he": "דברי האבני נזר על ראש חודש טבת ושורש שרו של עשו"
+        },
+        {
+          "stage": "kushya",
+          "source_step_id": "p1-m2",
+          "target_step_id": "p1-m2",
+          "source_summary_he": "תמיהה כיצד עברו הצדיקים והסנהדרין על מקרא מפורש בתורה",
+          "target_summary_he": "משל הקשת בהצטברות דחקות יוון לפריצת עוז למעלה מן הטבע"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p2-m1",
+          "target_step_id": "p1-m3",
+          "source_summary_he": "זכיית יהודה במלכות מחמת קידוש השם בפרהסיא שיתגלה כבוד שמים בעולם",
+          "target_summary_he": "השגת שורש חכמת יוון ושורש עשו להכללת ראשית טבת בקדושה"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p2-m3",
+          "target_step_id": "p2-m3",
+          "source_summary_he": "טעם הדעה הנוספת מן ההיקש שפסוק לא יסור מכוון לבעלי שררה",
+          "target_summary_he": "הבחנה בשם עשו בין אות העין שבקדושה לאותיות השו"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין פרשת מקץ לחנוכה (פתיחה ← קושיא ← יסוד ← תירוץ)."
+    },
+    {
       "match_id": "bpm-vayechi-5681-02--vaeschanan-5670-04",
       "source_maamar_id": "vayechi-5681-02",
       "target_kind": "shem_mishmuel_maamar",
@@ -9819,46 +9561,6 @@
         }
       ],
       "summary_he": "הקבלה מבנית בין פרשת ויחי לפרשת ואתחנן (פתיחה ← קושיא ← יסוד ← תירוץ ← יסוד ← תירוץ ← קושיא ← תירוץ)."
-    },
-    {
-      "match_id": "bpm-chanukah-5672-02--vayeshev-5674-03",
-      "source_maamar_id": "chanukah-5672-02",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "vayeshev-5674-03",
-      "target_maamar_id": "vayeshev-5674-03",
-      "target_display_he": "שם משמואל, פרשת וישב תרע\"ד (שני חלומות יוסף, קדושת השבת ושורש הגאולה מול)",
-      "is_cross_parsha": true,
-      "arc_signature": "K→Y→T",
-      "arc_similarity": 1.0,
-      "concept_similarity": 0.412,
-      "combined_score": 0.635,
-      "rhetorical_stance": "longitudinal_evolution",
-      "shared_operators": [],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "kushya",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p1-m1",
-          "source_summary_he": "פתיחה ממעשה טומאת השמנים ומציאת פך השמן בחותם כהן גדול",
-          "target_summary_he": "סוד שני חלומות יוסף בארץ ובשמים כחיבור שמים וארץ"
-        },
-        {
-          "stage": "yesod",
-          "source_step_id": "p2-m2",
-          "target_step_id": "p1-m2",
-          "source_summary_he": "זיקת החכמה ליראה וראיית השכל וגימטריית היכל בשם אדנות",
-          "target_summary_he": "הולדת יוסף בגיל צ\"א כגימטריא של שילוב השמות שמים וארץ"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p2-m3",
-          "target_step_id": "p1-m4",
-          "source_summary_he": "טמטום הלב בעזות היונים האוטמים את שפע החכמה האלוקית",
-          "target_summary_he": "מדת יוסף והשבת כשורש הגאולה וכניגוד להסתרת הפנים של עמלק"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין חנוכה לפרשת וישב (קושיא ← יסוד ← תירוץ)."
     },
     {
       "match_id": "bpm-chanukah-5676-06--miketz-5672-06",
@@ -9920,49 +9622,16 @@
       "summary_he": "הקבלה מבנית בין פרשת מקץ לפרשת ויגש (קושיא)."
     },
     {
-      "match_id": "bpm-miketz-5676-04--vayigash-5674-06",
-      "source_maamar_id": "miketz-5676-04",
+      "match_id": "bpm-chanukah-5674-07--vayeshev-5672-04",
+      "source_maamar_id": "chanukah-5674-07",
       "target_kind": "shem_mishmuel_maamar",
-      "target_id": "vayigash-5674-06",
-      "target_maamar_id": "vayigash-5674-06",
-      "target_display_he": "שם משמואל, פרשת ויגש תרע\"ד (זיכוך הכיסופים החומריים ביד יוסף קודם מסירתם)",
+      "target_id": "vayeshev-5672-04",
+      "target_maamar_id": "vayeshev-5672-04",
+      "target_display_he": "שם משמואל, פרשת וישב תרע\"ב (עבודת הצורך גבוה ושורש אורו של משיח)",
       "is_cross_parsha": true,
-      "arc_signature": "K→T",
-      "arc_similarity": 1.0,
-      "concept_similarity": 0.412,
-      "combined_score": 0.635,
-      "rhetorical_stance": "longitudinal_evolution",
-      "shared_operators": [],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "kushya",
-          "source_step_id": "p1-m1",
-          "target_step_id": "p1-m1",
-          "source_summary_he": "תמיהת האחים על השבת הכסף לעומת קבלת חשד הריגול כדרך הטבע",
-          "target_summary_he": "תמיהת העיכוב בליקוט הכסף ביד יוסף קודם הבאתו לפרעה"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p1-m2",
-          "source_summary_he": "רמז תיבת זאת בהנהגת התורה המתלבשת ושולטת בתוך סדר הטבע",
-          "target_summary_he": "יסוד האבני נזר שהכסף מסמל את ההשתוקקות שלעתידה להתקדש"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין פרשת מקץ לפרשת ויגש (קושיא ← תירוץ)."
-    },
-    {
-      "match_id": "bpm-miketz-5680-03--chanukah-5673-08",
-      "source_maamar_id": "miketz-5680-03",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "chanukah-5673-08",
-      "target_maamar_id": "chanukah-5673-08",
-      "target_display_he": "שם משמואל, חנוכה תרע\"ג (בליעת ראשית טבת בקדושת חנוכה ובירור שורש עשו)",
-      "is_cross_parsha": true,
-      "arc_signature": "O→K→Y→T",
-      "arc_similarity": 1.0,
-      "concept_similarity": 0.41,
+      "arc_signature": "O→K→Y→T→A",
+      "arc_similarity": 0.8,
+      "concept_similarity": 0.533,
       "combined_score": 0.634,
       "rhetorical_stance": "longitudinal_evolution",
       "shared_operators": [],
@@ -9970,34 +9639,34 @@
       "stage_alignments": [
         {
           "stage": "opening",
-          "source_step_id": "p1-m1",
+          "source_step_id": "p2-m1",
           "target_step_id": "p1-m1",
-          "source_summary_he": "הבאת דברי הרמב״ן והירושלמי באיסור המלוכה לכהנים ובעונש החשמונאים",
-          "target_summary_he": "דברי האבני נזר על ראש חודש טבת ושורש שרו של עשו"
+          "source_summary_he": "מזל גדי שטבעו הקפיצה ורמז חכמי האמת על קין והבל וחנוכה",
+          "target_summary_he": "מדרש על עסקי השבטים ויהודה שלקח אשה ונברא אור משיח"
         },
         {
           "stage": "kushya",
-          "source_step_id": "p1-m2",
+          "source_step_id": "p2-m2",
           "target_step_id": "p1-m2",
-          "source_summary_he": "תמיהה כיצד עברו הצדיקים והסנהדרין על מקרא מפורש בתורה",
-          "target_summary_he": "משל הקשת בהצטברות דחקות יוון לפריצת עוז למעלה מן הטבע"
+          "source_summary_he": "הבחנת מהות קין כישות וקנין מול מהות הבל כביטול עצמי גמור",
+          "target_summary_he": "פירוש הרבי מפרשיסחא שיהודה החל מחדש ודיוק הרבי מקאצק בדבריו"
         },
         {
           "stage": "yesod",
-          "source_step_id": "p2-m1",
+          "source_step_id": "p2-m3",
           "target_step_id": "p1-m3",
-          "source_summary_he": "זכיית יהודה במלכות מחמת קידוש השם בפרהסיא שיתגלה כבוד שמים בעולם",
-          "target_summary_he": "השגת שורש חכמת יוון ושורש עשו להכללת ראשית טבת בקדושה"
+          "source_summary_he": "מעלת שתי המדות כשהן במידה ראויה והנפילה מהן בקפיצה שלא בהדרגה",
+          "target_summary_he": "מגמת אברהם אבינו וזרעו להקים אומה שלמה הקוראה בשם ה'"
         },
         {
           "stage": "tirutz",
-          "source_step_id": "p2-m3",
-          "target_step_id": "p2-m3",
-          "source_summary_he": "טעם הדעה הנוספת מן ההיקש שפסוק לא יסור מכוון לבעלי שררה",
-          "target_summary_he": "הבחנה בשם עשו בין אות העין שבקדושה לאותיות השו"
+          "source_step_id": "p2-m4",
+          "target_step_id": "p1-m4",
+          "source_summary_he": "מעלת הקפיצה הנכבדת ממטה למעלה מעבר למדרגתו כדוגמת אברהם ויוסף",
+          "target_summary_he": "השוואת יהודה לרבן יוחנן בן זכאי העובד בלא פנייה לעצמו"
         }
       ],
-      "summary_he": "הקבלה מבנית בין פרשת מקץ לחנוכה (פתיחה ← קושיא ← יסוד ← תירוץ)."
+      "summary_he": "הקבלה מבנית בין חנוכה לפרשת וישב (פתיחה ← קושיא ← יסוד ← תירוץ ← עבודה)."
     },
     {
       "match_id": "bpm-vayechi-5674-02--shemos-5683-02",
@@ -10106,6 +9775,39 @@
         }
       ],
       "summary_he": "הקבלה מבנית בין חנוכה לפרשת מקץ (קושיא)."
+    },
+    {
+      "match_id": "bpm-miketz-5676-04--vayigash-5674-06",
+      "source_maamar_id": "miketz-5676-04",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "vayigash-5674-06",
+      "target_maamar_id": "vayigash-5674-06",
+      "target_display_he": "שם משמואל, פרשת ויגש תרע\"ד (זיכוך הכיסופים החומריים ביד יוסף קודם מסירתם)",
+      "is_cross_parsha": true,
+      "arc_signature": "K→T",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.406,
+      "combined_score": 0.632,
+      "rhetorical_stance": "longitudinal_evolution",
+      "shared_operators": [],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "kushya",
+          "source_step_id": "p1-m1",
+          "target_step_id": "p1-m1",
+          "source_summary_he": "תמיהת האחים על השבת הכסף לעומת קבלת חשד הריגול כדרך הטבע",
+          "target_summary_he": "תמיהת העיכוב בליקוט הכסף ביד יוסף קודם הבאתו לפרעה"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p2-m1",
+          "target_step_id": "p1-m2",
+          "source_summary_he": "רמז תיבת זאת בהנהגת התורה המתלבשת ושולטת בתוך סדר הטבע",
+          "target_summary_he": "יסוד האבני נזר שהכסף מסמל את ההשתוקקות שלעתידה להתקדש"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין פרשת מקץ לפרשת ויגש (קושיא ← תירוץ)."
     },
     {
       "match_id": "bpm-vayigash-5677-01--miketz-5679-01",
@@ -10367,6 +10069,53 @@
       "summary_he": "הקבלה מבנית בין פרשת ויחי לפרשת שמות (קושיא ← תירוץ)."
     },
     {
+      "match_id": "bpm-chanukah-5673-02--vayeshev-5674-05",
+      "source_maamar_id": "chanukah-5673-02",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "vayeshev-5674-05",
+      "target_maamar_id": "vayeshev-5674-05",
+      "target_display_he": "שם משמואל, פרשת וישב תרע\"ד (תיקון מחשבה דיבור ומעשה כנגד שלשת שרי פרעה)",
+      "is_cross_parsha": true,
+      "arc_signature": "O→K→Y→T",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.399,
+      "combined_score": 0.627,
+      "rhetorical_stance": "longitudinal_evolution",
+      "shared_operators": [],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "opening",
+          "source_step_id": "p2-m1",
+          "target_step_id": "p1-m1",
+          "source_summary_he": "הבחנה לשונית ומהותית בין המושגים ריב דין ונקמה",
+          "target_summary_he": "הקבלת שרי פרעה לורידין קנה וושט בצואר האדם"
+        },
+        {
+          "stage": "kushya",
+          "source_step_id": "p2-m2",
+          "target_step_id": "p2-m1",
+          "source_summary_he": "תיאור מצבם הקשה והמדוכא של ישראל בימי גזירות יון",
+          "target_summary_he": "הקבלת שלשת השרים בטומאה כנגד שלשת האבות בקדושה"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p2-m3",
+          "target_step_id": "p2-m2",
+          "source_summary_he": "יאוש הנשארים מהצלה עד שציפו רק למיתה על קידוש השם",
+          "target_summary_he": "שיוך השרים למחשבה דיבור ומעשה והכנעת שר הטבחים בבית פוטיפר"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p3-m1",
+          "target_step_id": "p3-m2",
+          "source_summary_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני",
+          "target_summary_he": "הוכחה מסעודת שבת שעניינה עונג הנותן כח למעשה ימי החול"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין חנוכה לפרשת וישב (פתיחה ← קושיא ← יסוד ← תירוץ)."
+    },
+    {
       "match_id": "bpm-chanukah-5681-09--vaeschanan-5675-03",
       "source_maamar_id": "chanukah-5681-09",
       "target_kind": "shem_mishmuel_maamar",
@@ -10416,6 +10165,46 @@
       "summary_he": "הקבלה מבנית בין חנוכה לפרשת ואתחנן (קושיא ← יסוד ← תירוץ ← עבודה)."
     },
     {
+      "match_id": "bpm-chanukah-5683-07--vayeshev-5673-02",
+      "source_maamar_id": "chanukah-5683-07",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "vayeshev-5673-02",
+      "target_maamar_id": "vayeshev-5673-02",
+      "target_display_he": "שם משמואל, פרשת וישב תרע\"ג (ענין שכם בהתחזקות השבטים ויוסף)",
+      "is_cross_parsha": true,
+      "arc_signature": "K→Y→T",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.398,
+      "combined_score": 0.627,
+      "rhetorical_stance": "longitudinal_evolution",
+      "shared_operators": [],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "kushya",
+          "source_step_id": "p2-m1",
+          "target_step_id": "p1-m1",
+          "source_summary_he": "הבדל מספר שמונה שלמעלה מסדר הניסים משבעה של הטבע",
+          "target_summary_he": "תמיהה על פירוש רש״י שהשבטים הלכו לשכם לרעות את עצמם"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p2-m2",
+          "target_step_id": "p1-m2",
+          "source_summary_he": "החילוק בזוהר בין קודש בעצמותו לבין קדוש הנמשך מן הקודש",
+          "target_summary_he": "ביאור האבני נזר שמשמעות שכם היא חלק והתנשאות"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p2-m3",
+          "target_step_id": "p1-m3",
+          "source_summary_he": "הכללת כל שמונת ימי החנוכה בהוראת היום השמיני שהוא קודש",
+          "target_summary_he": "השבטים הלכו לשכם להחליף כוח ולהינצל מן הייאוש המפיל"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין חנוכה לפרשת וישב (קושיא ← יסוד ← תירוץ)."
+    },
+    {
       "match_id": "bpm-miketz-5677-05--vayechi-5674-03",
       "source_maamar_id": "miketz-5677-05",
       "target_kind": "shem_mishmuel_maamar",
@@ -10442,46 +10231,44 @@
       "summary_he": "הקבלה מבנית בין פרשת מקץ לפרשת ויחי (יסוד)."
     },
     {
-      "match_id": "bpm-chanukah-5677-06--shemos-5672-01",
-      "source_maamar_id": "chanukah-5677-06",
+      "match_id": "bpm-chanukah-5672-08--miketz-5677-03",
+      "source_maamar_id": "chanukah-5672-08",
       "target_kind": "shem_mishmuel_maamar",
-      "target_id": "shemos-5672-01",
-      "target_maamar_id": "shemos-5672-01",
-      "target_display_he": "שם משמואל, פרשת שמות תרע\"ב (שאלת משה בזכות הגאולה ומירוק חטא דור המבול)",
+      "target_id": "miketz-5677-03",
+      "target_maamar_id": "miketz-5677-03",
+      "target_display_he": "שם משמואל, פרשת מקץ תרע\"ז (פתילות ושמנים הכשרים בחנוכה והבדל נרות המנורה)",
       "is_cross_parsha": true,
-      "arc_signature": "K→Y→T",
+      "arc_signature": "K→Y→T→Y→T",
       "arc_similarity": 1.0,
       "concept_similarity": 0.397,
       "combined_score": 0.626,
-      "rhetorical_stance": "halachic_aggadic_bridge",
-      "shared_operators": [
-        "koach_poel"
-      ],
+      "rhetorical_stance": "longitudinal_evolution",
+      "shared_operators": [],
       "shared_musag_ids": [],
       "stage_alignments": [
         {
           "stage": "kushya",
           "source_step_id": "p2-m1",
-          "target_step_id": "p2-m1",
-          "source_summary_he": "טומאת השמנים כרמז לזוהמה הרוחנית שהטילו היוונים בנפשות ישראל",
-          "target_summary_he": "תמיהה על שינוי דעת משה בין שאלת החטא לשאלת הזכות"
+          "target_step_id": "p1-m1",
+          "source_summary_he": "פתיחה בטומאת השמנים בהיכל והשארות פך אחד בחותם כהן גדול",
+          "target_summary_he": "הצגת הקושיא מדוע הותרו בחנוכה פתילות ושמנים הפסולים בשבת ובמקדש"
         },
         {
           "stage": "yesod",
-          "source_step_id": "p2-m2",
-          "target_step_id": "p4-m1",
-          "source_summary_he": "רתיחת תורת חכמי המשנה הדוחה את הזוהמה אל החוץ כקלחת",
-          "target_summary_he": "תפקיד הגיהינום בהחלשת הזוהמא כתנאי מקדים לגלגול ולהשלמת הנשמה"
+          "source_step_id": "p2-m5",
+          "target_step_id": "p1-m2",
+          "source_summary_he": "יכולת יון לטמא השמנים בהיכל מחמת אחיזתה בפנימיות החכמה",
+          "target_summary_he": "מדרש נחמת אהרן בהדלקת הנרות והסבר רש״י בחיסור היוד אצל הנשיאים"
         },
         {
           "stage": "tirutz",
-          "source_step_id": "p2-m3",
-          "target_step_id": "p5-m1",
-          "source_summary_he": "הלידה בזמן מפלת יוון וביטול הלימוד כרמז לניתוק החיבור לתורה",
-          "target_summary_he": "ביאור מירוק נשמות אדם הראשון באמצעות המבול ואחר כך מצרים"
+          "source_step_id": "p3-m1",
+          "target_step_id": "p1-m3",
+          "source_summary_he": "השגת תעלומות חכמה שמעל אחיזת יון דוקא בבחינת אפס ואין",
+          "target_summary_he": "ביאור אות יוד כלשון עתיד ומחשבה ותעודת הנשיאים לפתוח פתח לישראל"
         }
       ],
-      "summary_he": "הקבלה מבנית בין חנוכה לפרשת שמות (קושיא ← יסוד ← תירוץ)."
+      "summary_he": "הקבלה מבנית בין חנוכה לפרשת מקץ (קושיא ← יסוד ← תירוץ ← יסוד ← תירוץ)."
     },
     {
       "match_id": "bpm-vayeshev-5672-05--shemos-5674-05",
@@ -10568,91 +10355,46 @@
       "summary_he": "הקבלה מבנית בין פרשת ויגש לפרשת ויחי (יסוד ← תירוץ)."
     },
     {
-      "match_id": "bpm-chanukah-5673-02--vayeshev-5674-05",
-      "source_maamar_id": "chanukah-5673-02",
+      "match_id": "bpm-chanukah-5677-06--shemos-5672-01",
+      "source_maamar_id": "chanukah-5677-06",
       "target_kind": "shem_mishmuel_maamar",
-      "target_id": "vayeshev-5674-05",
-      "target_maamar_id": "vayeshev-5674-05",
-      "target_display_he": "שם משמואל, פרשת וישב תרע\"ד (תיקון מחשבה דיבור ומעשה כנגד שלשת שרי פרעה)",
+      "target_id": "shemos-5672-01",
+      "target_maamar_id": "shemos-5672-01",
+      "target_display_he": "שם משמואל, פרשת שמות תרע\"ב (שאלת משה בזכות הגאולה ומירוק חטא דור המבול)",
       "is_cross_parsha": true,
-      "arc_signature": "O→K→Y→T",
+      "arc_signature": "K→Y→T",
       "arc_similarity": 1.0,
-      "concept_similarity": 0.395,
+      "concept_similarity": 0.396,
       "combined_score": 0.625,
-      "rhetorical_stance": "longitudinal_evolution",
-      "shared_operators": [],
+      "rhetorical_stance": "halachic_aggadic_bridge",
+      "shared_operators": [
+        "koach_poel"
+      ],
       "shared_musag_ids": [],
       "stage_alignments": [
         {
-          "stage": "opening",
+          "stage": "kushya",
           "source_step_id": "p2-m1",
-          "target_step_id": "p1-m1",
-          "source_summary_he": "הבחנה לשונית ומהותית בין המושגים ריב דין ונקמה",
-          "target_summary_he": "הקבלת שרי פרעה לורידין קנה וושט בצואר האדם"
+          "target_step_id": "p2-m1",
+          "source_summary_he": "טומאת השמנים כרמז לזוהמה הרוחנית שהטילו היוונים בנפשות ישראל",
+          "target_summary_he": "תמיהה על שינוי דעת משה בין שאלת החטא לשאלת הזכות"
         },
         {
-          "stage": "kushya",
+          "stage": "yesod",
           "source_step_id": "p2-m2",
-          "target_step_id": "p2-m1",
-          "source_summary_he": "תיאור מצבם הקשה והמדוכא של ישראל בימי גזירות יון",
-          "target_summary_he": "הקבלת שלשת השרים בטומאה כנגד שלשת האבות בקדושה"
+          "target_step_id": "p4-m1",
+          "source_summary_he": "רתיחת תורת חכמי המשנה הדוחה את הזוהמה אל החוץ כקלחת",
+          "target_summary_he": "תפקיד הגיהינום בהחלשת הזוהמא כתנאי מקדים לגלגול ולהשלמת הנשמה"
         },
         {
-          "stage": "yesod",
+          "stage": "tirutz",
           "source_step_id": "p2-m3",
-          "target_step_id": "p2-m2",
-          "source_summary_he": "יאוש הנשארים מהצלה עד שציפו רק למיתה על קידוש השם",
-          "target_summary_he": "שיוך השרים למחשבה דיבור ומעשה והכנעת שר הטבחים בבית פוטיפר"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p3-m1",
-          "target_step_id": "p3-m2",
-          "source_summary_he": "התעוררות לדורות לנפש המתיאשת כשהיא מיצרה על מצבה הרוחני",
-          "target_summary_he": "הוכחה מסעודת שבת שעניינה עונג הנותן כח למעשה ימי החול"
+          "target_step_id": "p5-m1",
+          "source_summary_he": "הלידה בזמן מפלת יוון וביטול הלימוד כרמז לניתוק החיבור לתורה",
+          "target_summary_he": "ביאור מירוק נשמות אדם הראשון באמצעות המבול ואחר כך מצרים"
         }
       ],
-      "summary_he": "הקבלה מבנית בין חנוכה לפרשת וישב (פתיחה ← קושיא ← יסוד ← תירוץ)."
-    },
-    {
-      "match_id": "bpm-chanukah-5681-03--vayechi-5674-08",
-      "source_maamar_id": "chanukah-5681-03",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "vayechi-5674-08",
-      "target_maamar_id": "vayechi-5674-08",
-      "target_display_he": "שם משמואל, פרשת ויחי תרע\"ד (סוד הגאולה הכפולה של ישראל והקשר לעצמות יוסף)",
-      "is_cross_parsha": true,
-      "arc_signature": "K→Y→T→K",
-      "arc_similarity": 1.0,
-      "concept_similarity": 0.394,
-      "combined_score": 0.625,
-      "rhetorical_stance": "longitudinal_evolution",
-      "shared_operators": [],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "kushya",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p1-m1",
-          "source_summary_he": "קושיא מדוע נכפל בנוסח על הנסים להשכיחם תורתך ולהעבירם מחקי רצונך",
-          "target_summary_he": "שאלת הגאולה הכפולה והבדל מציאות ישראל משאר האומות"
-        },
-        {
-          "stage": "yesod",
-          "source_step_id": "p3-m1",
-          "target_step_id": "p2-m1",
-          "source_summary_he": "ייחוס בבל לעבודה זרה מדי לגילוי עריות ויוון לשפיכות דמים",
-          "target_summary_he": "היפרדות ישראל מן החומריות כהכנה הכרחית לקבלת התורה"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p4-m2",
-          "target_step_id": "p2-m2",
-          "source_summary_he": "היעדר השכחה אצל המלאכים ומשה רבינו מחמת דביקותם התמידית",
-          "target_summary_he": "קריעת ים סוף כביטול החומר מפני הצורה"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין חנוכה לפרשת ויחי (קושיא ← יסוד ← תירוץ ← קושיא)."
+      "summary_he": "הקבלה מבנית בין חנוכה לפרשת שמות (קושיא ← יסוד ← תירוץ)."
     },
     {
       "match_id": "bpm-shemos-5682-03--vayigash-5671-04",
@@ -10686,46 +10428,6 @@
         }
       ],
       "summary_he": "הקבלה מבנית בין פרשת שמות לפרשת ויגש (קושיא ← תירוץ)."
-    },
-    {
-      "match_id": "bpm-chanukah-5672-08--miketz-5678-03",
-      "source_maamar_id": "chanukah-5672-08",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "miketz-5678-03",
-      "target_maamar_id": "miketz-5678-03",
-      "target_display_he": "שם משמואל, פרשת מקץ תרע\"ח (שורש גזירות יון ושלוש מצוות חנוכה כנגדן)",
-      "is_cross_parsha": true,
-      "arc_signature": "K→Y→T→Y→T",
-      "arc_similarity": 1.0,
-      "concept_similarity": 0.394,
-      "combined_score": 0.624,
-      "rhetorical_stance": "longitudinal_evolution",
-      "shared_operators": [],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "kushya",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p1-m1",
-          "source_summary_he": "פתיחה בטומאת השמנים בהיכל והשארות פך אחד בחותם כהן גדול",
-          "target_summary_he": "שיוך שלוש הגזירות לדוד יוסף ומשה ושורש כוח יון בפירוד"
-        },
-        {
-          "stage": "yesod",
-          "source_step_id": "p2-m5",
-          "target_step_id": "p2-m1",
-          "source_summary_he": "יכולת יון לטמא השמנים בהיכל מחמת אחיזתה בפנימיות החכמה",
-          "target_summary_he": "הבריחה מחכמות חיצוניות זיכתה את ישראל בחכמה אלוקית המבטלת את הטומאה"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p3-m1",
-          "target_step_id": "p3-m1",
-          "source_summary_he": "השגת תעלומות חכמה שמעל אחיזת יון דוקא בבחינת אפס ואין",
-          "target_summary_he": "הקבלת הודאה הלל ונר חנוכה למידות דוד יוסף ומשה כנגד הגזירות"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין חנוכה לפרשת מקץ (קושיא ← יסוד ← תירוץ ← יסוד ← תירוץ)."
     },
     {
       "match_id": "bpm-chanukah-5673-01--vayeshev-5675-02",
@@ -11134,39 +10836,6 @@
       "summary_he": "הקבלה מבנית בין פרשת ואתחנן לפרשת ויגש (קושיא ← יסוד ← תירוץ)."
     },
     {
-      "match_id": "bpm-vayeshev-5683-03--chanukah-5678-05",
-      "source_maamar_id": "vayeshev-5683-03",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "chanukah-5678-05",
-      "target_maamar_id": "chanukah-5678-05",
-      "target_display_he": "שם משמואל, חנוכה תרע\"ח (פורים וחנוכה כחותם הנסים: קבלת תורה שבעל פה)",
-      "is_cross_parsha": true,
-      "arc_signature": "K→T",
-      "arc_similarity": 0.667,
-      "concept_similarity": 0.593,
-      "combined_score": 0.621,
-      "rhetorical_stance": "longitudinal_evolution",
-      "shared_operators": [],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "kushya",
-          "source_step_id": "p1-m1",
-          "target_step_id": "p2-m1",
-          "source_summary_he": "מצוות נרות והודאה בחנוכה כנגד אחיזת יפת בראייה והגדה מול חם",
-          "target_summary_he": "השוואת אסתר וחנוכה כסוף הניסים בניתנו לכתוב ושלא ניתנו לכתוב"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p5-m1",
-          "source_summary_he": "אובדן מעלת יוון בקלקול המוח והלב וחיזוק ישראל לשמירת הלב והעיניים",
-          "target_summary_he": "הצורך בקבלת התורה ברצון המקבל וקבלת תורה שבעל פה בחנוכה מאהבה"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין פרשת וישב לחנוכה (קושיא ← תירוץ)."
-    },
-    {
       "match_id": "bpm-vayigash-5679-03--vayechi-5671-02",
       "source_maamar_id": "vayigash-5679-03",
       "target_kind": "shem_mishmuel_maamar",
@@ -11287,64 +10956,17 @@
       "summary_he": "הקבלה מבנית בין חנוכה לפרשת וישב (פתיחה ← קושיא ← יסוד ← תירוץ ← יסוד ← תירוץ)."
     },
     {
-      "match_id": "bpm-chanukah-5674-07--vayeshev-5672-04",
-      "source_maamar_id": "chanukah-5674-07",
+      "match_id": "bpm-vaeschanan-5670-06--chanukah-5678-05",
+      "source_maamar_id": "vaeschanan-5670-06",
       "target_kind": "shem_mishmuel_maamar",
-      "target_id": "vayeshev-5672-04",
-      "target_maamar_id": "vayeshev-5672-04",
-      "target_display_he": "שם משמואל, פרשת וישב תרע\"ב (עבודת הצורך גבוה ושורש אורו של משיח)",
-      "is_cross_parsha": true,
-      "arc_signature": "O→K→Y→T→A",
-      "arc_similarity": 0.8,
-      "concept_similarity": 0.509,
-      "combined_score": 0.619,
-      "rhetorical_stance": "longitudinal_evolution",
-      "shared_operators": [],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "opening",
-          "source_step_id": "p2-m1",
-          "target_step_id": "p1-m1",
-          "source_summary_he": "מזל גדי שטבעו הקפיצה ורמז חכמי האמת על קין והבל וחנוכה",
-          "target_summary_he": "מדרש על עסקי השבטים ויהודה שלקח אשה ונברא אור משיח"
-        },
-        {
-          "stage": "kushya",
-          "source_step_id": "p2-m2",
-          "target_step_id": "p1-m2",
-          "source_summary_he": "הבחנת מהות קין כישות וקנין מול מהות הבל כביטול עצמי גמור",
-          "target_summary_he": "פירוש הרבי מפרשיסחא שיהודה החל מחדש ודיוק הרבי מקאצק בדבריו"
-        },
-        {
-          "stage": "yesod",
-          "source_step_id": "p2-m3",
-          "target_step_id": "p1-m3",
-          "source_summary_he": "מעלת שתי המדות כשהן במידה ראויה והנפילה מהן בקפיצה שלא בהדרגה",
-          "target_summary_he": "מגמת אברהם אבינו וזרעו להקים אומה שלמה הקוראה בשם ה'"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p2-m4",
-          "target_step_id": "p1-m4",
-          "source_summary_he": "מעלת הקפיצה הנכבדת ממטה למעלה מעבר למדרגתו כדוגמת אברהם ויוסף",
-          "target_summary_he": "השוואת יהודה לרבן יוחנן בן זכאי העובד בלא פנייה לעצמו"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין חנוכה לפרשת וישב (פתיחה ← קושיא ← יסוד ← תירוץ ← עבודה)."
-    },
-    {
-      "match_id": "bpm-miketz-5678-02--vayeshev-5674-03",
-      "source_maamar_id": "miketz-5678-02",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "vayeshev-5674-03",
-      "target_maamar_id": "vayeshev-5674-03",
-      "target_display_he": "שם משמואל, פרשת וישב תרע\"ד (שני חלומות יוסף, קדושת השבת ושורש הגאולה מול)",
+      "target_id": "chanukah-5678-05",
+      "target_maamar_id": "chanukah-5678-05",
+      "target_display_he": "שם משמואל, חנוכה תרע\"ח (פורים וחנוכה כחותם הנסים: קבלת תורה שבעל פה)",
       "is_cross_parsha": true,
       "arc_signature": "K→Y→T",
       "arc_similarity": 1.0,
-      "concept_similarity": 0.383,
-      "combined_score": 0.618,
+      "concept_similarity": 0.385,
+      "combined_score": 0.619,
       "rhetorical_stance": "longitudinal_evolution",
       "shared_operators": [],
       "shared_musag_ids": [],
@@ -11352,26 +10974,146 @@
         {
           "stage": "kushya",
           "source_step_id": "p1-m1",
+          "target_step_id": "p2-m1",
+          "source_summary_he": "מעלת ט״ו באב ויוהכ״פ על פי יסוד יתרון האור מן החושך",
+          "target_summary_he": "השוואת אסתר וחנוכה כסוף הניסים בניתנו לכתוב ושלא ניתנו לכתוב"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p1-m2",
+          "target_step_id": "p3-m1",
+          "source_summary_he": "הרגשת הקירוב המיוחדת בימים אלו דווקא מתוך תקופת הריחוק שקדמה להם",
+          "target_summary_he": "ונראה דסוף של דבר הוא כולל כל אשר לפניו,"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p1-m3",
+          "target_step_id": "p5-m1",
+          "source_summary_he": "הנחת האהבה בחפץ של מצוה בריבוי תורה מט״ו באב ובמצוות סוכות",
+          "target_summary_he": "הצורך בקבלת התורה ברצון המקבל וקבלת תורה שבעל פה בחנוכה מאהבה"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין פרשת ואתחנן לחנוכה (קושיא ← יסוד ← תירוץ)."
+    },
+    {
+      "match_id": "bpm-vayeshev-5683-03--chanukah-5678-05",
+      "source_maamar_id": "vayeshev-5683-03",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "chanukah-5678-05",
+      "target_maamar_id": "chanukah-5678-05",
+      "target_display_he": "שם משמואל, חנוכה תרע\"ח (פורים וחנוכה כחותם הנסים: קבלת תורה שבעל פה)",
+      "is_cross_parsha": true,
+      "arc_signature": "K→T",
+      "arc_similarity": 0.667,
+      "concept_similarity": 0.59,
+      "combined_score": 0.619,
+      "rhetorical_stance": "longitudinal_evolution",
+      "shared_operators": [],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "kushya",
+          "source_step_id": "p1-m1",
+          "target_step_id": "p2-m1",
+          "source_summary_he": "מצוות נרות והודאה בחנוכה כנגד אחיזת יפת בראייה והגדה מול חם",
+          "target_summary_he": "השוואת אסתר וחנוכה כסוף הניסים בניתנו לכתוב ושלא ניתנו לכתוב"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p2-m1",
+          "target_step_id": "p5-m1",
+          "source_summary_he": "אובדן מעלת יוון בקלקול המוח והלב וחיזוק ישראל לשמירת הלב והעיניים",
+          "target_summary_he": "הצורך בקבלת התורה ברצון המקבל וקבלת תורה שבעל פה בחנוכה מאהבה"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין פרשת וישב לחנוכה (קושיא ← תירוץ)."
+    },
+    {
+      "match_id": "bpm-vayeshev-5672-06--chanukah-5673-08",
+      "source_maamar_id": "vayeshev-5672-06",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "chanukah-5673-08",
+      "target_maamar_id": "chanukah-5673-08",
+      "target_display_he": "שם משמואל, חנוכה תרע\"ג (בליעת ראשית טבת בקדושת חנוכה ובירור שורש עשו)",
+      "is_cross_parsha": true,
+      "arc_signature": "O→K→Y→T",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.384,
+      "combined_score": 0.618,
+      "rhetorical_stance": "longitudinal_evolution",
+      "shared_operators": [],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "opening",
+          "source_step_id": "p1-m1",
           "target_step_id": "p1-m1",
+          "source_summary_he": "הפרדת תיבת וימאן בשלשלת ובפסיק מורה שמיאן בלא טעם והתחכמות",
+          "target_summary_he": "דברי האבני נזר על ראש חודש טבת ושורש שרו של עשו"
+        },
+        {
+          "stage": "kushya",
+          "source_step_id": "p1-m2",
+          "target_step_id": "p1-m2",
+          "source_summary_he": "אין לדחות עבירה בשכל המתעוור משוחד היצר המדמה עבירה כמצווה",
+          "target_summary_he": "משל הקשת בהצטברות דחקות יוון לפריצת עוז למעלה מן הטבע"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p1-m3",
+          "target_step_id": "p1-m3",
+          "source_summary_he": "אף מול חזיונות הכוכבים ניצל יוסף בזכות מיאון מעצם נפשו",
+          "target_summary_he": "השגת שורש חכמת יוון ושורש עשו להכללת ראשית טבת בקדושה"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p1-m4",
+          "target_step_id": "p2-m3",
+          "source_summary_he": "יוסף הוריש טבע זה לישראל המואסים ברע בניגוד לפילוסופי יוון",
+          "target_summary_he": "הבחנה בשם עשו בין אות העין שבקדושה לאותיות השו"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין פרשת וישב לחנוכה (פתיחה ← קושיא ← יסוד ← תירוץ)."
+    },
+    {
+      "match_id": "bpm-miketz-5678-02--vayigash-5680-01",
+      "source_maamar_id": "miketz-5678-02",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "vayigash-5680-01",
+      "target_maamar_id": "vayigash-5680-01",
+      "target_display_he": "שם משמואל, פרשת ויגש תר\"פ (עומק הנסיון של האחים והתיקון של תשובה סגי)",
+      "is_cross_parsha": true,
+      "arc_signature": "K→Y→T",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.382,
+      "combined_score": 0.617,
+      "rhetorical_stance": "longitudinal_evolution",
+      "shared_operators": [],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "kushya",
+          "source_step_id": "p1-m1",
+          "target_step_id": "p2-m1",
           "source_summary_he": "קושיית חסרון לשון השובע בפתרון החלום הטוב ודחיית תירוץ הרמב״ן",
-          "target_summary_he": "סוד שני חלומות יוסף בארץ ובשמים כחיבור שמים וארץ"
+          "target_summary_he": "תוקף השכל הבלתי משתנה של יוסף והשפעתו לאיחוד השבטים"
         },
         {
           "stage": "yesod",
           "source_step_id": "p2-m1",
-          "target_step_id": "p1-m2",
+          "target_step_id": "p3-m2",
           "source_summary_he": "דיוק לשון האחדות בפרות והקבלת החלומות לחריש וקציר",
-          "target_summary_he": "הולדת יוסף בגיל צ\"א כגימטריא של שילוב השמות שמים וארץ"
+          "target_summary_he": "הגדרת תשובה סגי הכוללת את כל האיברים והשכל בכלל"
         },
         {
           "stage": "tirutz",
           "source_step_id": "p3-m1",
-          "target_step_id": "p1-m4",
+          "target_step_id": "p4-m1",
           "source_summary_he": "תירוץ חסרון אזכור השובע מפני שהשורש הרוחני כולל הכל ממילא",
-          "target_summary_he": "מדת יוסף והשבת כשורש הגאולה וכניגוד להסתרת הפנים של עמלק"
+          "target_summary_he": "השוואת פגם מכירת ראש ישראל לחטא הדורש תשובה שכלית"
         }
       ],
-      "summary_he": "הקבלה מבנית בין פרשת מקץ לפרשת וישב (קושיא ← יסוד ← תירוץ)."
+      "summary_he": "הקבלה מבנית בין פרשת מקץ לפרשת ויגש (קושיא ← יסוד ← תירוץ)."
     },
     {
       "match_id": "bpm-vaeschanan-5675-05--vayigash-5680-01",
@@ -11412,53 +11154,6 @@
         }
       ],
       "summary_he": "הקבלה מבנית בין פרשת ואתחנן לפרשת ויגש (קושיא ← יסוד ← תירוץ)."
-    },
-    {
-      "match_id": "bpm-vayeshev-5672-06--chanukah-5673-08",
-      "source_maamar_id": "vayeshev-5672-06",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "chanukah-5673-08",
-      "target_maamar_id": "chanukah-5673-08",
-      "target_display_he": "שם משמואל, חנוכה תרע\"ג (בליעת ראשית טבת בקדושת חנוכה ובירור שורש עשו)",
-      "is_cross_parsha": true,
-      "arc_signature": "O→K→Y→T",
-      "arc_similarity": 1.0,
-      "concept_similarity": 0.382,
-      "combined_score": 0.617,
-      "rhetorical_stance": "longitudinal_evolution",
-      "shared_operators": [],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "opening",
-          "source_step_id": "p1-m1",
-          "target_step_id": "p1-m1",
-          "source_summary_he": "הפרדת תיבת וימאן בשלשלת ובפסיק מורה שמיאן בלא טעם והתחכמות",
-          "target_summary_he": "דברי האבני נזר על ראש חודש טבת ושורש שרו של עשו"
-        },
-        {
-          "stage": "kushya",
-          "source_step_id": "p1-m2",
-          "target_step_id": "p1-m2",
-          "source_summary_he": "אין לדחות עבירה בשכל המתעוור משוחד היצר המדמה עבירה כמצווה",
-          "target_summary_he": "משל הקשת בהצטברות דחקות יוון לפריצת עוז למעלה מן הטבע"
-        },
-        {
-          "stage": "yesod",
-          "source_step_id": "p1-m3",
-          "target_step_id": "p1-m3",
-          "source_summary_he": "אף מול חזיונות הכוכבים ניצל יוסף בזכות מיאון מעצם נפשו",
-          "target_summary_he": "השגת שורש חכמת יוון ושורש עשו להכללת ראשית טבת בקדושה"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p1-m4",
-          "target_step_id": "p2-m3",
-          "source_summary_he": "יוסף הוריש טבע זה לישראל המואסים ברע בניגוד לפילוסופי יוון",
-          "target_summary_he": "הבחנה בשם עשו בין אות העין שבקדושה לאותיות השו"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין פרשת וישב לחנוכה (פתיחה ← קושיא ← יסוד ← תירוץ)."
     },
     {
       "match_id": "bpm-chanukah-5672-05--vayeshev-5675-02",
@@ -11581,46 +11276,6 @@
       "summary_he": "הקבלה מבנית בין פרשת מקץ לפרשת וישב (יסוד)."
     },
     {
-      "match_id": "bpm-vaeschanan-5670-03--shemos-5672-01",
-      "source_maamar_id": "vaeschanan-5670-03",
-      "target_kind": "shem_mishmuel_maamar",
-      "target_id": "shemos-5672-01",
-      "target_maamar_id": "shemos-5672-01",
-      "target_display_he": "שם משמואל, פרשת שמות תרע\"ב (שאלת משה בזכות הגאולה ומירוק חטא דור המבול)",
-      "is_cross_parsha": true,
-      "arc_signature": "K→Y→T",
-      "arc_similarity": 1.0,
-      "concept_similarity": 0.379,
-      "combined_score": 0.615,
-      "rhetorical_stance": "longitudinal_evolution",
-      "shared_operators": [],
-      "shared_musag_ids": [],
-      "stage_alignments": [
-        {
-          "stage": "kushya",
-          "source_step_id": "p1-m1",
-          "target_step_id": "p2-m1",
-          "source_summary_he": "הצגת הסתירה בדברי ישראל בין ראיית החיות בדיבור לבין חשש המיתה",
-          "target_summary_he": "תמיהה על שינוי דעת משה בין שאלת החטא לשאלת הזכות"
-        },
-        {
-          "stage": "yesod",
-          "source_step_id": "p2-m2",
-          "target_step_id": "p4-m1",
-          "source_summary_he": "הצורך בהתעוררות התחתונים ושתשוקת ישראל היא שעוררה את טל התחיה",
-          "target_summary_he": "תפקיד הגיהינום בהחלשת הזוהמא כתנאי מקדים לגלגול ולהשלמת הנשמה"
-        },
-        {
-          "stage": "tirutz",
-          "source_step_id": "p2-m3",
-          "target_step_id": "p5-m1",
-          "source_summary_he": "חשש ישראל שמתוך הרגל תיחלש התשוקה ולא יתעורר שוב טל התחיה",
-          "target_summary_he": "ביאור מירוק נשמות אדם הראשון באמצעות המבול ואחר כך מצרים"
-        }
-      ],
-      "summary_he": "הקבלה מבנית בין פרשת ואתחנן לפרשת שמות (קושיא ← יסוד ← תירוץ)."
-    },
-    {
       "match_id": "bpm-vayeshev-5675-09--chanukah-5676-07",
       "source_maamar_id": "vayeshev-5675-09",
       "target_kind": "shem_mishmuel_maamar",
@@ -11673,6 +11328,399 @@
         }
       ],
       "summary_he": "הקבלה מבנית בין פרשת וישב לחנוכה (פתיחה ← קושיא ← יסוד ← תירוץ ← יסוד ← תירוץ ← עבודה)."
+    },
+    {
+      "match_id": "bpm-chanukah-5673-05--miketz-5677-03",
+      "source_maamar_id": "chanukah-5673-05",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "miketz-5677-03",
+      "target_maamar_id": "miketz-5677-03",
+      "target_display_he": "שם משמואל, פרשת מקץ תרע\"ז (פתילות ושמנים הכשרים בחנוכה והבדל נרות המנורה)",
+      "is_cross_parsha": true,
+      "arc_signature": "K→Y→T",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.377,
+      "combined_score": 0.614,
+      "rhetorical_stance": "longitudinal_evolution",
+      "shared_operators": [],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "kushya",
+          "source_step_id": "p1-m1",
+          "target_step_id": "p1-m1",
+          "source_summary_he": "תמיהה מדוע נר חנוכה מייחד ברכה לרואה משאר מצוות פרסום הנס",
+          "target_summary_he": "הצגת הקושיא מדוע הותרו בחנוכה פתילות ושמנים הפסולים בשבת ובמקדש"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p2-m1",
+          "target_step_id": "p1-m2",
+          "source_summary_he": "חילוק בין קרבנות לנרות המנורה המצריכים גם תועלת הארה לכבוד הפלטין",
+          "target_summary_he": "מדרש נחמת אהרן בהדלקת הנרות והסבר רש״י בחיסור היוד אצל הנשיאים"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p3-m1",
+          "target_step_id": "p1-m3",
+          "source_summary_he": "הטעמת מחלוקת כבתה זקוק לה לפי חלוקת המצוה להדלקה ולהארה",
+          "target_summary_he": "ביאור אות יוד כלשון עתיד ומחשבה ותעודת הנשיאים לפתוח פתח לישראל"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין חנוכה לפרשת מקץ (קושיא ← יסוד ← תירוץ)."
+    },
+    {
+      "match_id": "bpm-vayechi-5672-06--vayigash-5674-06",
+      "source_maamar_id": "vayechi-5672-06",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "vayigash-5674-06",
+      "target_maamar_id": "vayigash-5674-06",
+      "target_display_he": "שם משמואל, פרשת ויגש תרע\"ד (זיכוך הכיסופים החומריים ביד יוסף קודם מסירתם)",
+      "is_cross_parsha": true,
+      "arc_signature": "K→T",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.377,
+      "combined_score": 0.614,
+      "rhetorical_stance": "longitudinal_evolution",
+      "shared_operators": [],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "kushya",
+          "source_step_id": "p1-m1",
+          "target_step_id": "p1-m1",
+          "source_summary_he": "העדפת האחים להיכנע ליוסף כדי להינצל משעבוד מצרים",
+          "target_summary_he": "תמיהת העיכוב בליקוט הכסף ביד יוסף קודם הבאתו לפרעה"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p1-m2",
+          "target_step_id": "p1-m2",
+          "source_summary_he": "הדרכת העבודה בימי השובבים בשבירת הלב יותר מתעניות",
+          "target_summary_he": "יסוד האבני נזר שהכסף מסמל את ההשתוקקות שלעתידה להתקדש"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין פרשת ויחי לפרשת ויגש (קושיא ← תירוץ)."
+    },
+    {
+      "match_id": "bpm-vayechi-5674-01--shemos-5675-01",
+      "source_maamar_id": "vayechi-5674-01",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "shemos-5675-01",
+      "target_maamar_id": "shemos-5675-01",
+      "target_display_he": "שם משמואל, פרשת שמות תרע\"ה (מעלת השכל הפרטי ותשוקת הלב הכללית בשמות ישראל)",
+      "is_cross_parsha": true,
+      "arc_signature": "K→Y→K→Y→T→Y→T→A",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.377,
+      "combined_score": 0.614,
+      "rhetorical_stance": "longitudinal_evolution",
+      "shared_operators": [],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "kushya",
+          "source_step_id": "p2-m1",
+          "target_step_id": "p2-m1",
+          "source_summary_he": "פתיחה בסתימת הפרשה וקושיא במחלוקת רבי יעקב ורבי יהודה",
+          "target_summary_he": "קושיות הזוהר והשינוי בין השמות יעקב וישראל בפסוק הפתיחה"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p3-m2",
+          "target_step_id": "p3-m1",
+          "source_summary_he": "שבזמנים מקודשים דהיינו שבתות ויום טוב דכלהו ערקין לנוקבא",
+          "target_summary_he": "ונראה דהנה במדרש לקמן פ' מ\"ח הנזכר בסמוך מפרש קרא הנ\"ל מונה מספר לכוכבים"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p5-m1",
+          "target_step_id": "p4-m1",
+          "source_summary_he": "זכור ושמור וביאור זמירות השבת כפתיחת המוח והלב",
+          "target_summary_he": "יישוב דברי המדרש שהדמיון למלאכים הוא בשני אופני הריצוי"
+        },
+        {
+          "stage": "avodah",
+          "source_step_id": "p8-m1",
+          "target_step_id": "p9-m1",
+          "source_summary_he": "מנשה כנושה בעבודה ויעקב המקדים פעולה לצמאון",
+          "target_summary_he": "קישור הכפילות לשבת ולזמירות פתורא ומנרתא כנגד לב ומוח"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין פרשת ויחי לפרשת שמות (קושיא ← יסוד ← קושיא ← יסוד ← תירוץ ← יסוד ← תירוץ ← עבודה)."
+    },
+    {
+      "match_id": "bpm-chanukah-5672-03--vayeshev-5673-02",
+      "source_maamar_id": "chanukah-5672-03",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "vayeshev-5673-02",
+      "target_maamar_id": "vayeshev-5673-02",
+      "target_display_he": "שם משמואל, פרשת וישב תרע\"ג (ענין שכם בהתחזקות השבטים ויוסף)",
+      "is_cross_parsha": true,
+      "arc_signature": "K→Y→T→K→T",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.375,
+      "combined_score": 0.612,
+      "rhetorical_stance": "longitudinal_evolution",
+      "shared_operators": [],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "kushya",
+          "source_step_id": "p2-m1",
+          "target_step_id": "p1-m1",
+          "source_summary_he": "הצגת קושית הבית יוסף מדוע חוגגים שמונה ימים ולא שבעה",
+          "target_summary_he": "תמיהה על פירוש רש״י שהשבטים הלכו לשכם לרעות את עצמם"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p2-m3",
+          "target_step_id": "p1-m2",
+          "source_summary_he": "הגבהת הנס המפשיטה מן השמן את צורתו הגשמית המוגבלת",
+          "target_summary_he": "ביאור האבני נזר שמשמעות שכם היא חלק והתנשאות"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p2-m5",
+          "target_step_id": "p1-m3",
+          "source_summary_he": "פתרון הקושיא שכל שמונת הימים דלק שמן ניסי ולא טבעי",
+          "target_summary_he": "השבטים הלכו לשכם להחליף כוח ולהינצל מן הייאוש המפיל"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין חנוכה לפרשת וישב (קושיא ← יסוד ← תירוץ ← קושיא ← תירוץ)."
+    },
+    {
+      "match_id": "bpm-vayeshev-5679-02--miketz-5674-03",
+      "source_maamar_id": "vayeshev-5679-02",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "miketz-5674-03",
+      "target_maamar_id": "miketz-5674-03",
+      "target_display_he": "שם משמואל, פרשת מקץ תרע\"ד (שלש מצות חנוכה כנגד גוף נפש ושכל וקדושת הנר)",
+      "is_cross_parsha": true,
+      "arc_signature": "O→K→Y→T",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.374,
+      "combined_score": 0.612,
+      "rhetorical_stance": "longitudinal_evolution",
+      "shared_operators": [],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "opening",
+          "source_step_id": "p1-m1",
+          "target_step_id": "p1-m1",
+          "source_summary_he": "במדרש פלס ומאזני משפט לה' אמר לו הקב\"ה אתה אמרת חשודים בניך על אמה\"ח",
+          "target_summary_he": "הנה בחנוכה תקנו שלש מצות הדלקת הנרות,"
+        },
+        {
+          "stage": "kushya",
+          "source_step_id": "p1-m2",
+          "target_step_id": "p1-m2",
+          "source_summary_he": "ויש להבין בשלמא הנך תרי אחרונים שהי' בזה צער ועונש ליוסף שייך לומר בהם",
+          "target_summary_he": "למה לפי שהיא בת מלכים כך כל מה שפעל אדם עם נפשו אינו יוצא"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p2-m2",
+          "target_step_id": "p2-m1",
+          "source_summary_he": "יישוב הטעות מחמת האור הרוחני שנוצר בשעיר על ידי השחיטה",
+          "target_summary_he": "ויש לומר שזכו לזה מחמת שהיוונים הי' כל ענינם חכמות חיצוניות,"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p2-m3",
+          "target_step_id": "p3-m1",
+          "source_summary_he": "מחלוקת יוסף והאחים בדין בן נח באכילה משחיטה קודם יציאת הנפש",
+          "target_summary_he": "טעם הימנעות מקביעת זכר לקרבנות בגבולים מחמת חשש אחיזת החיצונים"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין פרשת וישב לפרשת מקץ (פתיחה ← קושיא ← יסוד ← תירוץ)."
+    },
+    {
+      "match_id": "bpm-vayigash-5673-05--vayechi-5671-02",
+      "source_maamar_id": "vayigash-5673-05",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "vayechi-5671-02",
+      "target_maamar_id": "vayechi-5671-02",
+      "target_display_he": "שם משמואל, פרשת ויחי תרע\"א (סדר ברכת מנשה ואפרים לעומת שמור וזכור בשבת)",
+      "is_cross_parsha": true,
+      "arc_signature": "K",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.374,
+      "combined_score": 0.612,
+      "rhetorical_stance": "longitudinal_evolution",
+      "shared_operators": [],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "kushya",
+          "source_step_id": "p1-m1",
+          "target_step_id": "p1-m1",
+          "source_summary_he": "ביאור קריאת שמע בראיית יוסף מתוך גילוי היחוד השלם לעתיד",
+          "target_summary_he": "הקבלת מנשה ואפרים לשמור וזכור וטעם הקדמת אפרים בקידוש"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין פרשת ויגש לפרשת ויחי (קושיא)."
+    },
+    {
+      "match_id": "bpm-chanukah-5680-02--miketz-5680-01",
+      "source_maamar_id": "chanukah-5680-02",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "miketz-5680-01",
+      "target_maamar_id": "miketz-5680-01",
+      "target_display_he": "שם משמואל, פרשת מקץ תר\"פ (סוד הדעת שבשמירת הברית בפתרון חלום פרעה ובנס)",
+      "is_cross_parsha": true,
+      "arc_signature": "K→Y→T→A",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.373,
+      "combined_score": 0.611,
+      "rhetorical_stance": "longitudinal_evolution",
+      "shared_operators": [],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "kushya",
+          "source_step_id": "p2-m1",
+          "target_step_id": "p2-m1",
+          "source_summary_he": "קושיא על הדלקה בחצרות קדשך ותפיסת שאר האומות בחיצוניות בלבד",
+          "target_summary_he": "המדרש על פתרון החרטומים והקושיא מה חידש הכתוב"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p2-m2",
+          "target_step_id": "p5-m2",
+          "source_summary_he": "חריגות מלכות יון שחתרה לטמא את פנימיות ישראל כעונש שריפת בת כהן",
+          "target_summary_he": "תלות הדעת בשמירת הברית ובהבדלת הטומאה מן הטהרה"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p2-m5",
+          "target_step_id": "p6-m1",
+          "source_summary_he": "ראיה שמאור הנס יצא אל החוץ כפירושו של חצרות קדשך",
+          "target_summary_he": "ביאור מאמר חז״ל יש חכמה באומות ואין תורה"
+        },
+        {
+          "stage": "avodah",
+          "source_step_id": "p3-m1",
+          "target_step_id": "p12-m1",
+          "source_summary_he": "ביאור ההבחנה בין הלל על הצלה להודאה על תוספת קדושה",
+          "target_summary_he": "סגולת חנוכה לדורות לתיקון הברית והתעלות למעלה מגבול"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין חנוכה לפרשת מקץ (קושיא ← יסוד ← תירוץ ← עבודה)."
+    },
+    {
+      "match_id": "bpm-vayeshev-5672-03--vayigash-5673-01",
+      "source_maamar_id": "vayeshev-5672-03",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "vayigash-5673-01",
+      "target_maamar_id": "vayigash-5673-01",
+      "target_display_he": "שם משמואל, פרשת ויגש תרע\"ג (התאחדות יהודה ויוסף כשלימות המוח והלב בישראל)",
+      "is_cross_parsha": true,
+      "arc_signature": "O→K→Y→T",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.372,
+      "combined_score": 0.611,
+      "rhetorical_stance": "longitudinal_evolution",
+      "shared_operators": [],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "opening",
+          "source_step_id": "p1-m1",
+          "target_step_id": "p2-m1",
+          "source_summary_he": "דיוק בלשון לכו ונהרגהו שבמקום אחר משמש לזירוז לשון עמידה",
+          "target_summary_he": "הבאת מדרש רבה המשווה את משא יהודה ויוסף לדלייה מבאר עמוקה"
+        },
+        {
+          "stage": "kushya",
+          "source_step_id": "p1-m2",
+          "target_step_id": "p2-m2",
+          "source_summary_he": "הבאת דברי האבני נזר שהשבטים לא פעלו בכעס אלא ברצון ושיקול",
+          "target_summary_he": "סתירת פשט המדרש והזוהר מיהו הבאר העמוקה ומיהו איש התבונות הדולה"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p1-m3",
+          "target_step_id": "p3-m1",
+          "source_summary_he": "פירוש לכו היינו לכו מבחינת השנאה הפסולה לדון ותלבשו רצון טהור",
+          "target_summary_he": "השפעת מידות המוח והלב של יוסף ויהודה בנפש כל ישראל"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p1-m4",
+          "target_step_id": "p4-m4",
+          "source_summary_he": "דברי הרבי מאלכסנדר שאף חוסר סובלנות לעוולה נחשב נגיעה הפוסלת לדין",
+          "target_summary_he": "עדינות ישראל לפני השכינה מול עזותם כחיות כמידת דוד המלך"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין פרשת וישב לפרשת ויגש (פתיחה ← קושיא ← יסוד ← תירוץ)."
+    },
+    {
+      "match_id": "bpm-chanukah-5677-09--shemos-5675-04",
+      "source_maamar_id": "chanukah-5677-09",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "shemos-5675-04",
+      "target_maamar_id": "shemos-5675-04",
+      "target_display_he": "שם משמואל, פרשת שמות תרע\"ה (הפרת ברית המילה וביאור המשך גזירות מצרים מתוך)",
+      "is_cross_parsha": true,
+      "arc_signature": "K→Y→T",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.372,
+      "combined_score": 0.61,
+      "rhetorical_stance": "longitudinal_evolution",
+      "shared_operators": [],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "kushya",
+          "source_step_id": "p2-m1",
+          "target_step_id": "p1-m1",
+          "source_summary_he": "דברי התוספות בשבת שפך השמן היה מונח בקרקע בלי היסט",
+          "target_summary_he": "פתיחה במדרש הפרת המילה וקושיית גזירות מתוך ברכת ה׳"
+        },
+        {
+          "stage": "yesod",
+          "source_step_id": "p2-m2",
+          "target_step_id": "p2-m1",
+          "source_summary_he": "קושיה מתוספות במגילה מדוע לא הקילו חכמים גם בהדלקת המנורה",
+          "target_summary_he": "זיקה בין שם שדי והעמדת גבול לעולם ובין פרשת המילה"
+        },
+        {
+          "stage": "tirutz",
+          "source_step_id": "p2-m3",
+          "target_step_id": "p3-m1",
+          "source_summary_he": "הקישור למנחות שבית חוניו נאמר בנבואת ישעיהו בארץ מצרים",
+          "target_summary_he": "ביאור שיוסף מקיים את הקדושה והפרוץ גרם לכוח המצרים"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין חנוכה לפרשת שמות (קושיא ← יסוד ← תירוץ)."
+    },
+    {
+      "match_id": "bpm-vayeshev-5671-05--vayigash-5673-05",
+      "source_maamar_id": "vayeshev-5671-05",
+      "target_kind": "shem_mishmuel_maamar",
+      "target_id": "vayigash-5673-05",
+      "target_maamar_id": "vayigash-5673-05",
+      "target_display_he": "שם משמואל, פרשת ויגש תרע\"ג (קריאת שמע של יעקב בראיית יוסף וגילוי אחדות)",
+      "is_cross_parsha": true,
+      "arc_signature": "K",
+      "arc_similarity": 1.0,
+      "concept_similarity": 0.37,
+      "combined_score": 0.61,
+      "rhetorical_stance": "longitudinal_evolution",
+      "shared_operators": [],
+      "shared_musag_ids": [],
+      "stage_alignments": [
+        {
+          "stage": "kushya",
+          "source_step_id": "p1-m1",
+          "target_step_id": "p1-m1",
+          "source_summary_he": "הורדת האדם ממדרגותיו הגבוהות כתנאי הכרחי לקיום נסיון אמיתי",
+          "target_summary_he": "ביאור קריאת שמע בראיית יוסף מתוך גילוי היחוד השלם לעתיד"
+        }
+      ],
+      "summary_he": "הקבלה מבנית בין פרשת וישב לפרשת ויגש (קושיא)."
     }
   ]
 }

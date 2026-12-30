@@ -195,8 +195,7 @@
           ],
           "linked_citation_ids": [
             "cit-chanukah-5671-01-s08-01",
-            "cit-cue-chanukah-5671-05-s01-001",
-            "cit-chanukah-5671-01-s08-04"
+            "cit-cue-chanukah-5671-05-s01-001"
           ],
           "sugya_dossier_ids": [
             "dos-b5e96f5cb9"
@@ -306,59 +305,6 @@
       "source_license_url": "https://www.sefaria.org/Zohar,_Idra_Rabba_16.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Idra_Rabba_16.3",
-      "apparatus_tier": "remez"
-    },
-    {
-      "citation_id": "cit-chanukah-5671-01-s08-04",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 442,
-        "char_end": 466,
-        "exact_text": "דלא בגבורות וכח יגבר איש"
-      },
-      "category": "rishonim",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "רמב\"ן על שמות כ׳:ג׳:ב׳",
-      "sefaria_ref": "Ramban on Exodus 20:3:2",
-      "sefaria_url": "https://www.sefaria.org/Ramban_on_Exodus_20.3.2",
-      "canonical_excerpt_he": "...פֹּנִים אֶל אֱלֹהִים אֲחֵרִים יְקַנֵּא בָּהֶם הַשֵּׁם כַּאֲשֶׁר הָאִישׁ מְקַנֵּא בְּאִשְׁתּוֹ בְּלֶכְתָּהּ לַאֲחֵרִים, וּבְעַבְדּוֹ בַּעֲשׂוֹת לוֹ אָדוֹן אַחֵר. וְלֹא יֹאמַר הַכָּתוּב כֵּן בִּשְׁאָר הָעַמִּים אֲשֶׁר חָלַק לָהֶם צִבְאוֹת שָׁמַיִם: וּבְכָאן אֲנִי מַזְכִּיר מַה שֶׁיּוֹרוּ הַכְּתוּבִים בְּעִנְיַן ע\"ז, כִּי הָיוּ שְׁלֹשָׁה מִינִין, הָרִאשׁוֹנִים הֵחֵלּוּ לַעֲבֹד אֶת הַמַּלְאָכִים שֶׁהֵם הַשְּׂכָלִים הַנִּבְדָּלִים בַּעֲבוּר שֶׁיָּדְעוּ לְמִקְצָתָם שְׂרָרָה עַל הָאֻמּוֹת, כְּעִנְיָן שֶׁכָּתוּב (דניאל י כ) שַׂר מַלְכוּת יָוָן וְשַׂר מַלְכוּת...",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "הרחבת לשון הפסוק מהזיכרון בתוספת תיבת בגבורות לפני וכח"
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.89,
-        "audit_id": "aud-cit-chanukah-5671-01-s08-04",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.3829,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.0,
-            "relevance": 0.0,
-            "topic_alignment": 0.2554,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ramban_on_Exodus_20.3.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Exodus_20.3.2",
       "apparatus_tier": "remez"
     }
   ],

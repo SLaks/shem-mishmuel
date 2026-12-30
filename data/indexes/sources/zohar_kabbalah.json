@@ -152,32 +152,6 @@
               "source_version_title": "Otzaria Open Jewish Library"
             },
             {
-              "sefaria_ref": "Otzaria:הזוהר הקדוש ספר בראשית (קטע ש״מ)",
-              "sefaria_url": "",
-              "display_ref_he": "הזוהר הקדוש ספר בראשית (קטע ש״מ)",
-              "sort_key": "Otzaria:הזוהר הקדוש ספר בראשית (קטע ש״מ)",
-              "canonical_snippet_he": "...(איוב כ''ה) עוֹשֶׂה שָׁלוֹם בִּמְרוֹמָיו, מַאי שָׁמַיִם מְלַמֵּד שֶׁגָבַל הַקָּדוֹשׁ בָּרוּךְ הוּא אֵשׁ וּמַיִם וּטְפָחַן זֶה בָּזֶה וְעָשָׂה מֶהֵן רֹאשׁ לִדְבַרָיו שֶׁנֶּאֱמַר...",
-              "appearances": [
-                {
-                  "maamar_id": "vayechi-5679-01",
-                  "seg_index": 6,
-                  "reference_kind": "citation",
-                  "ref_id": "cit-cue-vayechi-5679-01-s06-259",
-                  "role_in_maamar": "proof_text",
-                  "role_label_he": "ראיה וסיוע",
-                  "scite_intent": "reinterprets_or_supports",
-                  "year_he": "תרע\"ט",
-                  "section_title_he": "פרשת ויחי",
-                  "maamar_header_he": "ביאור גאולה כפולה כנגד שלימת המוח והלב"
-                }
-              ],
-              "source_provider": "otzaria",
-              "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OraytaToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%A7%D7%91%D7%9C%D7%94/%D7%96%D7%95%D7%94%D7%A8/%D7%94%D7%96%D7%95%D7%94%D7%A8%20%D7%94%D7%A7%D7%93%D7%95%D7%A9%20-%20%D7%A1%D7%A4%D7%A8%20%D7%91%D7%A8%D7%90%D7%A9%D7%99%D7%AA.txt",
-              "source_license": "Otzaria Open Library (Source Licenses / CC BY-NC-SA 4.0)",
-              "source_license_url": "https://github.com/Otzaria/otzaria-library",
-              "source_version_title": "Otzaria Open Jewish Library"
-            },
-            {
               "sefaria_ref": "Otzaria:פירוש מאמר הזוהר ריש משפטים (קטע א׳)",
               "sefaria_url": "",
               "display_ref_he": "פירוש מאמר הזוהר ריש משפטים (קטע א׳)",
@@ -1117,6 +1091,18 @@
                   "maamar_header_he": "הגזירה המשולשת, מידות שלושת האבות ושלושת אותות משה"
                 },
                 {
+                  "maamar_id": "vayechi-5676-01",
+                  "seg_index": 2,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-mem-vayechi-5676-01-s02-01",
+                  "role_in_maamar": "kushya_target",
+                  "role_label_he": "מוקד הקושיא",
+                  "scite_intent": "targets_with_kushya",
+                  "year_he": "תרע\"ו",
+                  "section_title_he": "פרשת ויחי",
+                  "maamar_header_he": "סוד חיות יעקב במצרים ושמחת תיקון פגם הברית"
+                },
+                {
                   "maamar_id": "vayechi-5678-01",
                   "seg_index": 5,
                   "reference_kind": "citation",
@@ -1126,7 +1112,23 @@
                   "scite_intent": "echoes_without_naming",
                   "year_he": "תרע\"ח",
                   "section_title_he": "פרשת ויחי",
-                  "maamar_header_he": "סתומה היא פרשה זו: שורש הגלות, סתימת השכל והלב ומעלת תורה ושבת"
+                  "maamar_header_he": "סתומה היא פרשה זו: שורש הגלות, סתימת השכל והלב ומעלת תורה ושבת",
+                  "angle_id": "ang-bd992a0e",
+                  "angle_label_he": "הגדרת מידת יעקב כאיש תם ויושב אוהלים בהיפוך מעשו"
+                },
+                {
+                  "maamar_id": "vayechi-5679-01",
+                  "seg_index": 6,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-cue-vayechi-5679-01-s06-259",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "reinterprets_or_supports",
+                  "year_he": "תרע\"ט",
+                  "section_title_he": "פרשת ויחי",
+                  "maamar_header_he": "ביאור גאולה כפולה כנגד שלימת המוח והלב",
+                  "angle_id": "ang-bd992a0e",
+                  "angle_label_he": "הגדרת מידת יעקב כאיש תם ויושב אוהלים בהיפוך מעשו"
                 }
               ],
               "source_provider": "sefaria",
@@ -1363,8 +1365,20 @@
               "sefaria_url": "https://www.sefaria.org/Zohar,_Vayishlach",
               "display_ref_he": "זוהר הקדוש, וישלח",
               "sort_key": "s0018",
-              "canonical_snippet_he": "...בְּגִין דְּאָמְרוּ תַּעְלָא בְּעִדָנֵיהּ סָגִיד לֵיהּ, לָאו הָכִי. דְּהָא עֵשָׂו כְּאֵל אַחֵר הֲוָה, וְיַעֲקֹב לא יִסְגוֹד לְהַהוּא סִטְרָא וּלְהַהוּא חוּלָקָא כְּלַל. (פתח רבי...",
+              "canonical_snippet_he": "...בְּעִדָנֵיהּ סָגִיד לֵיהּ, לָאו הָכִי. דְּהָא עֵשָׂו כְּאֵל אַחֵר הֲוָה, וְיַעֲקֹב לא יִסְגוֹד לְהַהוּא סִטְרָא וּלְהַהוּא חוּלָקָא כְּלַל. (פתח רבי אבא ואמר) אֶלָא כְּתִיב,...",
               "appearances": [
+                {
+                  "maamar_id": "vayeshev-5679-01",
+                  "seg_index": 4,
+                  "reference_kind": "citation",
+                  "ref_id": "cit-cue-vayeshev-5679-01-s04-132",
+                  "role_in_maamar": "proof_text",
+                  "role_label_he": "ראיה וסיוע",
+                  "scite_intent": "reinterprets_or_supports",
+                  "year_he": "תרע\"ט",
+                  "section_title_he": "פרשת וישב",
+                  "maamar_header_he": "שתי מדרגות בשם ישראל ומירוק צרת יוסף ואור חנוכה"
+                },
                 {
                   "maamar_id": "vayeshev-5679-01",
                   "seg_index": 6,
@@ -1379,7 +1393,6 @@
                 }
               ],
               "source_provider": "sefaria",
-              "source_url": "https://www.sefaria.org/Zohar,_Vayishlach",
               "source_license": "See Sefaria Source Edition",
               "source_license_url": "https://www.sefaria.org/Zohar,_Vayishlach",
               "source_version_title": "Sefaria Digital Library"
@@ -1687,18 +1700,6 @@
                   "angle_label_he": "המלכת אות עין ברוגז ושלטון טובת עין בבניין חודש טבת"
                 },
                 {
-                  "maamar_id": "chanukah-5672-07",
-                  "seg_index": 6,
-                  "reference_kind": "citation",
-                  "ref_id": "cit-chanukah-5672-06-s09-01",
-                  "role_in_maamar": "proof_text",
-                  "role_label_he": "ראיה וסיוע",
-                  "scite_intent": "echoes_without_naming",
-                  "year_he": "תרע\"ב",
-                  "section_title_he": "חנוכה",
-                  "maamar_header_he": "סוד התהפכות הרע לטוב בחודש טבת על פי ספר יצירה"
-                },
-                {
                   "maamar_id": "chanukah-5681-12",
                   "seg_index": 1,
                   "reference_kind": "citation",
@@ -1723,7 +1724,7 @@
               "sefaria_url": "https://www.sefaria.org/Zohar,_Vayeshev_12.6",
               "display_ref_he": "זוהר הקדוש, וישב י״ב:ו׳–ז׳",
               "sort_key": "s0019.0012.0006.0007",
-              "canonical_snippet_he": "...בְּעַלְמָא דְּלָא טָעִים טַעְמָא דְמוֹתָא בְּלֵילְיָא, וְרוּחַ מְסָאֲבָא שַׁרְיָא עַל הַהוּא גוּפָא. מַאי טַעְמָא, בְּגִין דְּנִשְׁמָתָא קַדִּישָׁא אִסְתַּלְּקַת מִנֵּיהּ...",
+              "canonical_snippet_he": "...בְּלֵילְיָא, וְרוּחַ מְסָאֲבָא שַׁרְיָא עַל הַהוּא גוּפָא. מַאי טַעְמָא, בְּגִין דְּנִשְׁמָתָא קַדִּישָׁא אִסְתַּלְּקַת מִנֵּיהּ דְּבַר נָשׁ, וְנָפְקַת מִנֵּיהּ. וְעַל...",
               "appearances": [
                 {
                   "maamar_id": "vayeshev-5681-01",
@@ -1816,31 +1817,6 @@
               "source_provider": "sefaria",
               "source_license": "See Sefaria Source Edition",
               "source_license_url": "https://www.sefaria.org/Zohar,_Vayeshev_23.4",
-              "source_version_title": "Sefaria Digital Library"
-            },
-            {
-              "sefaria_ref": "Zohar, Vayeshev 23:5",
-              "sefaria_url": "https://www.sefaria.org/Zohar,_Vayeshev_23.5",
-              "display_ref_he": "זוהר הקדוש, וישב כ״ג:ה׳",
-              "sort_key": "s0019.0023.0005",
-              "canonical_snippet_he": "אָמַר לֵיהּ, בְּגִין דָא לָא אִתְחַבַּל, דְּהָא הַהוּא דִיוּקְנֵיהּ דְּבַר נָשׁ זַכָּאָה, אִיהוּ מַלְאָכָא מַמָּשׁ, דִּסְגִיר פּוּמָא, וְקָשִׁיר לוֹן, לְנַטְרָא לֵיהּ, דְּלָא...",
-              "appearances": [
-                {
-                  "maamar_id": "vayeshev-5677-03",
-                  "seg_index": 1,
-                  "reference_kind": "citation",
-                  "ref_id": "cit-vayeshev-5677-01-s21-22",
-                  "role_in_maamar": "proof_text",
-                  "role_label_he": "ראיה וסיוע",
-                  "scite_intent": "echoes_without_naming",
-                  "year_he": "תרע\"ז",
-                  "section_title_he": "פרשת וישב",
-                  "maamar_header_he": "השלכת יוסף לבור כמירוק מדת הברית ועליה אל צלם אלקים"
-                }
-              ],
-              "source_provider": "sefaria",
-              "source_license": "See Sefaria Source Edition",
-              "source_license_url": "https://www.sefaria.org/Zohar,_Vayeshev_23.5",
               "source_version_title": "Sefaria Digital Library"
             },
             {
@@ -2639,23 +2615,11 @@
             },
             {
               "sefaria_ref": "Zohar, Vayigash 11:116",
-              "sefaria_url": "https://www.sefaria.org/Zohar%2C_Vayigash_11.116",
+              "sefaria_url": "https://www.sefaria.org/Zohar,_Vayigash_11.116",
               "display_ref_he": "זוהר הקדוש, ויגש י״א:קט״ז",
               "sort_key": "s0021.0011.0116",
-              "canonical_snippet_he": "...לְוָיָה, וּבְלָא אֲכִילָה אִשְׁתַּדַּר, וְהֲוָה מַה דְּהֲוָה. וְכַד אָמַר יַעֲקֹב, (בראשית ל״ז:ל״ה) טָרוֹף טוֹרַף יוֹסֵף, אָמַר, כִּי אֵרֵד אֶל בְּנִי אָבֵל שְׁאוֹלָה, דְּאֲנָא...",
+              "canonical_snippet_he": "תָּא חֲזֵי, יוֹסֵף כַּד אִתְפְּרַשׁ מֵאֲבוֹי, בְּלָא לְוָיָה, וּבְלָא אֲכִילָה אִשְׁתַּדַּר, וְהֲוָה מַה דְּהֲוָה. וְכַד אָמַר יַעֲקֹב, (בראשית ל״ז:ל״ה) טָרוֹף טוֹרַף יוֹסֵף,...",
               "appearances": [
-                {
-                  "maamar_id": "vayigash-5673-01",
-                  "seg_index": 7,
-                  "reference_kind": "citation",
-                  "ref_id": "cit-mem-vayigash-5673-01-s07-02",
-                  "role_in_maamar": "proof_text",
-                  "role_label_he": "ראיה וסיוע",
-                  "scite_intent": "reinterprets_or_supports",
-                  "year_he": "תרע\"ג",
-                  "section_title_he": "פרשת ויגש",
-                  "maamar_header_he": "התאחדות יהודה ויוסף כשלימות המוח והלב בישראל"
-                },
                 {
                   "maamar_id": "vayigash-5673-04",
                   "seg_index": 2,
@@ -2809,7 +2773,7 @@
               "sefaria_url": "https://www.sefaria.org/Zohar,_Vayechi_16.112",
               "display_ref_he": "זוהר הקדוש, ויחי ט״ז:קי״ב",
               "sort_key": "s0022.0016.0112",
-              "canonical_snippet_he": "...עֲלֵיהּ כְּתִיב, (איוב ג׳:כ״ו) לֹא שָׁלַוְתִּי וְלֹא שָׁקַטְתִּי וְלא נָחְתִּי וַיָּבֹא רֹגֶז. בָּתַר דְּנָחַת לְמִצְרַיִם, אִקְרֵי וַיְחִי. חָמָא לִבְרֵיהּ מַלְכָּא, חָמָא לְכָל...",
+              "canonical_snippet_he": "וְהָכָא אִקְרֵי וַיְחִי. דְּהָא כָּל יוֹמוֹי לָא אִקְרֵי וַיְחִי, בְּגִין דְּכָל יוֹמוֹי בְּצַעֲרָא הֲווּ, בְּצַעֲרָא אִשְׁתַּכְּחָן, עֲלֵיהּ כְּתִיב, (איוב ג׳:כ״ו) לֹא...",
               "appearances": [
                 {
                   "maamar_id": "vayechi-5672-01",
@@ -3521,7 +3485,7 @@
               "sefaria_url": "https://www.sefaria.org/Zohar%2C_Shemot_46.1",
               "display_ref_he": "זוהר הקדוש, שמות מ״ו:א׳",
               "sort_key": "s0031.0046.0001",
-              "canonical_snippet_he": "...כֵּיוָן שֶׁנָּפַל הַשַּׂר שֶׁלָּהֶם, כְּתִיב וַיָּמָת מֶלֶךְ מִצְרַיִם, וּמִיָּד וַיֵּאָנְחוּ בְּנֵי יִשְׂרָאֵל מִן הָעֲבוֹדָה וַיִזְעָקוּ וַתַּעַל שַׁוְעָתָם אֶל הָאֱלֹהִים....",
+              "canonical_snippet_he": "אָמַר רִבִּי יְהוּדָה, בֹּא וּרְאֵה שֶׁכַּךְ הוּא, שֶׁכָּל זְמָן שֶׁהַשַׂר שֶׁלָּהֶם נִתְנָה לוֹ שְׂרָרָה עַל יִשְׂרָאֵל, לא נִשְׁמַע צַעֲקָתָם שֶׁל יִשְׂרָאֵל, כֵּיוָן שֶׁנָּפַל...",
               "appearances": [
                 {
                   "maamar_id": "vayechi-5679-01",
@@ -5225,31 +5189,6 @@
               "source_version_title": "Sefaria Digital Library"
             },
             {
-              "sefaria_ref": "Zohar, Emor 39:13",
-              "sefaria_url": "https://www.sefaria.org/Zohar,_Emor_39.13",
-              "display_ref_he": "זוהר הקדוש, אמור ל״ט:י״ג",
-              "sort_key": "s0058.0039.0013",
-              "canonical_snippet_he": "...דָּא בְּדָא. כֵּיוָן דְּאִתְכְּלִיל בַּהֲדֵיהּ וַיָּבֵא לוֹן יַיִן דָּא יַיִן דְּמִנְטְרָא יַיִן דְּהוּא חֲדוּ דְלִבָּא רָזָא דְּעָלְמָא דְאָתֵי כְּדֵין וַיָּרַח אֶת רֵיחַ...",
-              "appearances": [
-                {
-                  "maamar_id": "vayeshev-5674-05",
-                  "seg_index": 2,
-                  "reference_kind": "citation",
-                  "ref_id": "cit-vayeshev-5674-01-s17-10",
-                  "role_in_maamar": "proof_text",
-                  "role_label_he": "ראיה וסיוע",
-                  "scite_intent": "echoes_without_naming",
-                  "year_he": "תרע\"ד",
-                  "section_title_he": "פרשת וישב",
-                  "maamar_header_he": "תיקון מחשבה דיבור ומעשה כנגד שלשת שרי פרעה"
-                }
-              ],
-              "source_provider": "sefaria",
-              "source_license": "See Sefaria Source Edition",
-              "source_license_url": "https://www.sefaria.org/Zohar,_Emor_39.13",
-              "source_version_title": "Sefaria Digital Library"
-            },
-            {
               "sefaria_ref": "Zohar, Emor 40:16",
               "sefaria_url": "https://www.sefaria.org/Zohar,_Emor_40.16",
               "display_ref_he": "זוהר הקדוש, אמור מ׳:ט״ז",
@@ -6227,7 +6166,7 @@
               "sefaria_url": "https://www.sefaria.org/Zohar%2C_Addenda%2C_Volume_II_9.6",
               "display_ref_he": "זוהר הקדוש, תוספות, כרך ב ט׳:ו׳",
               "sort_key": "s0102.s0222.0009.0006",
-              "canonical_snippet_he": "(שמות כ׳:ח׳) זָכוֹר אֵת יוֹם הַשַׁבָּת לְקַדְשׁוֹ, בְּרָזָא דִּבְּרִית, דְּהוּא יְסוֹד דְאֲחִיד בֵּיהּ יוֹסֵף. וְעַל דָא אִקְרֵי שַׁבָּת, דְּהָא יוֹסֵף כָּל אִקְרֵי, שַׁבָּת נָמֵי...",
+              "canonical_snippet_he": "...בְּרָזָא דִּבְּרִית, דְּהוּא יְסוֹד דְאֲחִיד בֵּיהּ יוֹסֵף. וְעַל דָא אִקְרֵי שַׁבָּת, דְּהָא יוֹסֵף כָּל אִקְרֵי, שַׁבָּת נָמֵי כָּ\"ל דְּכָל עִנוּגָא וְתַפְנוּקַא נָפִיק מִנֵּיהּ...",
               "appearances": [
                 {
                   "maamar_id": "vayigash-5681-04",
@@ -6379,57 +6318,6 @@
           "title_he": "זוהר חדש",
           "canonical_order": 2,
           "loci": [
-            {
-              "sefaria_ref": "Otzaria:הזוהר הקדוש - זוהר חדש (קטע תתרפ״א)",
-              "sefaria_url": "",
-              "display_ref_he": "הזוהר הקדוש - זוהר חדש (קטע תתרפ״א)",
-              "sort_key": "Otzaria:הזוהר הקדוש - זוהר חדש (קטע תתרפ״א)",
-              "canonical_snippet_he": "...דַּהֲווֹ חָמָאן. וְאַף עַל גַּב דְּקוֹל דְּבָרִים אִיהוּ, וְאִיהוּ הֲוָה מְמַלֵּל, וְלָא הֲוָה מְמַלֵּל אֶלָּא מִלָּה, דְּאִינוּן אַתְוָון, כְּמָא דְּאִיתְּמָר. אָנֹכִי הָכָא...",
-              "appearances": [
-                {
-                  "maamar_id": "vayeshev-5679-01",
-                  "seg_index": 4,
-                  "reference_kind": "citation",
-                  "ref_id": "cit-cue-vayeshev-5679-01-s04-132",
-                  "role_in_maamar": "proof_text",
-                  "role_label_he": "ראיה וסיוע",
-                  "scite_intent": "reinterprets_or_supports",
-                  "year_he": "תרע\"ט",
-                  "section_title_he": "פרשת וישב",
-                  "maamar_header_he": "שתי מדרגות בשם ישראל ומירוק צרת יוסף ואור חנוכה"
-                }
-              ],
-              "source_provider": "otzaria",
-              "source_url": "https://github.com/Otzaria/otzaria-library/blob/main/OraytaToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%9C%D7%90%20%D7%9E%D7%9E%D7%95%D7%99%D7%99%D7%9F/%D7%A7%D7%91%D7%9C%D7%94/%D7%96%D7%95%D7%94%D7%A8/%D7%94%D7%96%D7%95%D7%94%D7%A8%20%D7%94%D7%A7%D7%93%D7%95%D7%A9%20-%20%D7%96%D7%95%D7%94%D7%A8%20%D7%97%D7%93%D7%A9.txt",
-              "source_license": "Otzaria Open Library (Source Licenses / CC BY-NC-SA 4.0)",
-              "source_license_url": "https://github.com/Otzaria/otzaria-library",
-              "source_version_title": "Otzaria Open Jewish Library"
-            },
-            {
-              "sefaria_ref": "Zohar Chadash, Bereshit 297",
-              "sefaria_url": "https://www.sefaria.org/Zohar_Chadash,_Bereshit_297",
-              "display_ref_he": "זוהר חדש, פרשת בראשית רצ״ז",
-              "sort_key": "s0011.0297",
-              "canonical_snippet_he": "ר' יְהוּדָה אוֹמֵר, לֹא נִבְרָא אֶלָּא בִּשְׁבִיל הַיִּרְאָה, שֶׁנִּקְרֵאת רֵאשִׁית, שֶׁנֶּאֱמַר (משלי א׳:ז׳) יִרְאַת ה' רֵאשִׁית דָּעַת. וּמְנָא לָן שֶׁהָעוֹלָם נִבְרָא עַל פִּי...",
-              "appearances": [
-                {
-                  "maamar_id": "vayigash-5673-01",
-                  "seg_index": 5,
-                  "reference_kind": "citation",
-                  "ref_id": "cit-vayigash-5673-01-27",
-                  "role_in_maamar": "kushya_target",
-                  "role_label_he": "מוקד הקושיא",
-                  "scite_intent": "targets_with_kushya",
-                  "year_he": "תרע\"ג",
-                  "section_title_he": "פרשת ויגש",
-                  "maamar_header_he": "התאחדות יהודה ויוסף כשלימות המוח והלב בישראל"
-                }
-              ],
-              "source_provider": "sefaria",
-              "source_license": "See Sefaria Source Edition",
-              "source_license_url": "https://www.sefaria.org/Zohar_Chadash,_Bereshit_297",
-              "source_version_title": "Sefaria Digital Library"
-            },
             {
               "sefaria_ref": "Zohar Chadash, Bereshit 333",
               "sefaria_url": "https://www.sefaria.org/Zohar_Chadash,_Bereshit_333",
@@ -7204,7 +7092,7 @@
                   "ref_id": "cit-cue-shemos-5671-02-s01-013",
                   "role_in_maamar": "proof_text",
                   "role_label_he": "ראיה וסיוע",
-                  "scite_intent": "reinterprets_or_supports",
+                  "scite_intent": "quotes_verbatim_corroboration",
                   "year_he": "תרע\"א",
                   "section_title_he": "פרשת שמות",
                   "maamar_header_he": "יישוב ארבעת המדרשים בהתחלת השעבוד ושלש סעודות שבת"
@@ -7572,7 +7460,7 @@
               "sefaria_url": "https://www.sefaria.org/Tikkunei_Zohar_145.5",
               "display_ref_he": "תיקוני זוהר קמ״ה:ה׳",
               "sort_key": "0145.0005",
-              "canonical_snippet_he": "...יהו\"ה קָנָנִי רֵאשִׁית דַּרְכּוֹ (משלי א כב), כְּגַוְונָא דָא בְּרֵאשִׁית, כֹּלָּא אִיהִי נְקוּדָה חֲדָא, אִיהִי רֵאשִׁית, וְאִיהִי אוֹת בְּרִית, וְאִיהִי אוֹת שַׁבָּת, וְאִיהִי...",
+              "canonical_snippet_he": "...יִרְאָ\"ה בְּרִי\"ת שַׁבָּ\"ת, כְּגַוְונָא דָא יִרְאַ\"ת בְּרֵאשִׁי\"ת, בְּרִי\"ת בְּרֵאשִׁי\"ת, שַׁבָּ\"ת בְּרֵאשִׁי\"ת, וְהַאי נְקוּדָה אִיהִי רֵאשִׁית, יהו\"ה קָנָנִי רֵאשִׁית דַּרְכּוֹ...",
               "appearances": [
                 {
                   "maamar_id": "vayechi-5671-01",
@@ -9442,39 +9330,6 @@
               "canonical_snippet_he": "האספו ואגידה לכם את אשר יקרא אתכם באחרית הימים, ביקש יעקב לגלות להם את הקץ, ועל כן אמר לשון האספו כי אי אפשר לקץ שיבא כשיש ביניכם שנאת חנם, רק צריכים אתם להיות כולכם באסיפה אחת",
               "appearances": [
                 {
-                  "maamar_id": "shemos-5671-05",
-                  "seg_index": 1,
-                  "reference_kind": "parallel_footnote",
-                  "ref_id": "par-pp-shemos-5671-05-s01-shelah-vayechi-derech",
-                  "role_in_maamar": "lineage_root",
-                  "role_label_he": "שורש היסוד",
-                  "year_he": "תרע\"א",
-                  "section_title_he": "פרשת שמות",
-                  "maamar_header_he": "טעם גזירת פרעה ודחיית התעוררות התחתונים בגאולת מצרים"
-                },
-                {
-                  "maamar_id": "shemos-5675-01",
-                  "seg_index": 5,
-                  "reference_kind": "parallel_footnote",
-                  "ref_id": "par-pp-shemos-5675-01-s05-shelah-vayechi-derech",
-                  "role_in_maamar": "lineage_root",
-                  "role_label_he": "שורש היסוד",
-                  "year_he": "תרע\"ה",
-                  "section_title_he": "פרשת שמות",
-                  "maamar_header_he": "מעלת השכל הפרטי ותשוקת הלב הכללית בשמות ישראל ויעקב"
-                },
-                {
-                  "maamar_id": "shemos-5677-01",
-                  "seg_index": 10,
-                  "reference_kind": "parallel_footnote",
-                  "ref_id": "par-pp-shemos-5677-01-s10-shelah-vayechi-derech",
-                  "role_in_maamar": "lineage_root",
-                  "role_label_he": "שורש היסוד",
-                  "year_he": "תרע\"ז",
-                  "section_title_he": "פרשת שמות",
-                  "maamar_header_he": "מעלת ישראל מצד הכלל ומצד הפרט ושורש גלות מצרים"
-                },
-                {
                   "maamar_id": "vayechi-5671-03",
                   "seg_index": 1,
                   "reference_kind": "parallel_footnote",
@@ -9497,17 +9352,6 @@
                   "maamar_header_he": "סיבת כיסוי הקץ מיעקב אבינו בין גילוי השכינה לצער הגלות"
                 },
                 {
-                  "maamar_id": "vayechi-5676-03",
-                  "seg_index": 1,
-                  "reference_kind": "parallel_footnote",
-                  "ref_id": "par-pp-vayechi-5676-03-s01-shelah-vayechi-derech",
-                  "role_in_maamar": "lineage_root",
-                  "role_label_he": "שורש היסוד",
-                  "year_he": "תרע\"ו",
-                  "section_title_he": "פרשת ויחי",
-                  "maamar_header_he": "אסיפת הלבבות כהכנה למפלת גוג ולבנין המקדש שלעתיד"
-                },
-                {
                   "maamar_id": "vayechi-5678-02",
                   "seg_index": 1,
                   "reference_kind": "parallel_footnote",
@@ -9517,28 +9361,6 @@
                   "year_he": "תרע\"ח",
                   "section_title_he": "פרשת ויחי",
                   "maamar_header_he": "אשר יקרא אתכם באחרית הימים: גילוי הקץ, התעוררות התשובה והבחנה בין יקרה ליקרא"
-                },
-                {
-                  "maamar_id": "vayechi-5681-02",
-                  "seg_index": 1,
-                  "reference_kind": "parallel_footnote",
-                  "ref_id": "par-pp-vayechi-5681-02-s01-shelah-vayechi-derech",
-                  "role_in_maamar": "lineage_root",
-                  "role_label_he": "שורש היסוד",
-                  "year_he": "תרפ\"א",
-                  "section_title_he": "פרשת ויחי",
-                  "maamar_header_he": "טעם הסתרת הקץ ומעלת יראת השם המרחיקה חיצונים"
-                },
-                {
-                  "maamar_id": "vayeshev-5674-05",
-                  "seg_index": 2,
-                  "reference_kind": "parallel_footnote",
-                  "ref_id": "par-pp-vayeshev-5674-05-s02-shelah-vayechi-derech",
-                  "role_in_maamar": "lineage_root",
-                  "role_label_he": "שורש היסוד",
-                  "year_he": "תרע\"ד",
-                  "section_title_he": "פרשת וישב",
-                  "maamar_header_he": "תיקון מחשבה דיבור ומעשה כנגד שלשת שרי פרעה"
                 },
                 {
                   "maamar_id": "vayigash-5675-01",

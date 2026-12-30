@@ -1191,7 +1191,19 @@
             "cit-vaeschanan-5677-01-15",
             "cit-cue-vaeschanan-5677-01-s10-065",
             "cit-vaeschanan-5677-01-16"
+          ],
+          "linked_self_ref_ids": [
+            "sref-knal-vaeschanan-5677-01-s10-944"
           ]
+        }
+      ],
+      "biur_notes": [
+        {
+          "note_id": "bn-vaeschanan-5677-01-s10-knal",
+          "kind": "knal_premise",
+          "anchor_he": "כנ\"ל",
+          "explanation_he": "נסמך על המבואר לעיל באות ח׳: ביאור לשון ואתחנן כהתפרצות תחנונים מתכלית עומק הלב",
+          "target_seg_index": 8
         }
       ]
     },
@@ -1701,8 +1713,8 @@
           "note_id": "bn-vaeschanan-5677-01-s15-knal",
           "kind": "knal_premise",
           "anchor_he": "כנ\"ל",
-          "explanation_he": "נסמך על המבואר לעיל באות ה׳: הבדל בין תפלה מוגבלת בלב לתפלה הפורצת ומעוררת רצון עליון",
-          "target_seg_index": 5
+          "explanation_he": "נסמך על המבואר לעיל באות י׳: הקדמת משה את דחיית תפלתו כדי לחזק את ישראל ברחמי השם",
+          "target_seg_index": 10
         }
       ]
     },
@@ -4167,6 +4179,27 @@
       "target_summary_he": "ביאור לשון ואתחנן כהתפרצות תחנונים מתכלית עומק הלב"
     },
     {
+      "self_ref_id": "sref-knal-vaeschanan-5677-01-s10-944",
+      "seg_index": 10,
+      "source_anchor": {
+        "char_start": 944,
+        "char_end": 948,
+        "exact_text": "כנ\"ל"
+      },
+      "cue_kind": "same_maamar",
+      "target_unit_ref": "Shem MiShmuel, Vaetchanan 5:8",
+      "target_maamar_id": "vaeschanan-5677-01",
+      "target_seg_index": 8,
+      "target_same_maamar": true,
+      "display_ref_he": "לעיל במאמר זה (אות ח׳)",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan.5.1-16",
+      "target_excerpt_he": "ולפי\"ז י\"ל נמי דלשון תחנונים שהוא העשירי יוצא מתכלית עומק הלב, אחר שנתמלא הלב על כל גדותיו ואין לו עוד מקום להכיל, עד שנתפרצה התפלה בכח גדול מאד, שתפלה זו עולה למעלה למעלה מכל גדר וגבול",
+      "resolution_method": "same_maamar_scan",
+      "confidence": 0.633,
+      "target_step_he": "ביאור לשון ואתחנן כהתפרצות תחנונים מתכלית עומק הלב",
+      "target_summary_he": "ביאור לשון ואתחנן כהתפרצות תחנונים מתכלית עומק הלב"
+    },
+    {
       "self_ref_id": "sref-vaeschanan-5677-01-s15-det02",
       "seg_index": 15,
       "source_anchor": {
@@ -4193,17 +4226,17 @@
         "exact_text": "כנ\"ל"
       },
       "cue_kind": "same_maamar",
-      "target_unit_ref": "Shem MiShmuel, Vaetchanan 5:5",
+      "target_unit_ref": "Shem MiShmuel, Vaetchanan 5:10",
       "target_maamar_id": "vaeschanan-5677-01",
-      "target_seg_index": 5,
+      "target_seg_index": 10,
       "target_same_maamar": true,
-      "display_ref_he": "לעיל במאמר זה (אות ה׳)",
+      "display_ref_he": "לעיל במאמר זה (אות י׳)",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vaetchanan.5.1-16",
-      "target_excerpt_he": "ולפי\"ז מובן שלאו כל תפלות המתפללים שוין יש שהיגון שבלבבו עוד מצא מקום בקירות לבבו אלא שמצטער ומתפלל להוושע, ובאשר היא מוגבלת עדיין בתוך הלב, כן לעומתו עולה למעלה נמי רק בגבול ידוע, אבל",
+      "target_excerpt_he": "וי\"ל בטעמו של דבר שהודיע לנו מרע\"ה את כל אלה, דהנה מרע\"ה בא להוכיח את ישראל, ועם התוכחה בא נמי לחזק ידים רפות לבל יפלו ביאוש הנורא לומר הן בעוד מרע\"ה חי עמנו באנו לכל הקלקולים האלה, מה",
       "resolution_method": "same_maamar_scan",
       "confidence": 0.86,
-      "target_step_he": "הבדל בין תפלה מוגבלת בלב לתפלה הפורצת ומעוררת רצון עליון",
-      "target_summary_he": "הבדל בין תפלה מוגבלת בלב לתפלה הפורצת ומעוררת רצון עליון"
+      "target_step_he": "הקדמת משה את דחיית תפלתו כדי לחזק את ישראל ברחמי השם",
+      "target_summary_he": "הקדמת משה את דחיית תפלתו כדי לחזק את ישראל ברחמי השם"
     },
     {
       "self_ref_id": "sref-knal-vaeschanan-5677-01-s16-279",
