@@ -212,6 +212,11 @@ class TestAgenticLoopIter1Fixes(unittest.TestCase):
             )
             by_abbr_v = {r["abbr"]: r["expanded_he"] for r in rts_vkk}
             self.assertEqual(by_abbr_v.get('וכ"כ'), "וכמו כן")
+            from smlib.adaptive_learning import is_plausible_rt_expansion
+
+            self.assertTrue(is_plausible_rt_expansion('שמ"ע', "שמונה עשרה", learning_path=lp))
+            self.assertTrue(is_plausible_rt_expansion('בשמ"ע', "בשמונה עשרה", learning_path=lp))
+            self.assertFalse(is_plausible_rt_expansion('י"ד', "שמונה עשרה", learning_path=lp))
 
     def test_adaptive_ubiquitous_angles_and_honorific_quote_memory_loop(self) -> None:
         with tempfile.TemporaryDirectory() as td:

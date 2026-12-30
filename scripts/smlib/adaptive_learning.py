@@ -674,7 +674,10 @@ def is_plausible_rt_expansion(
             if g_strip2_canon is not None and g_strip2_canon > 0:
                 a_gem_cands.add(g_strip2_canon)
         if num_val is not None:
-            return num_val in a_gem_cands
+            if num_val in a_gem_cands:
+                return True
+            if len(a_cons) < 3 or len(e_words) < 2:
+                return False
         canon_cands: set[int] = set()
         gc_full = parse_canonical_hebrew_gematria(a_raw)
         if gc_full is not None and gc_full > 0:
