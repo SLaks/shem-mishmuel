@@ -270,6 +270,8 @@ def deduplicate_maamar_expounders(
             if pair not in owner_by_pair or cand_key < owner_by_pair[pair]:
                 owner_by_pair[pair] = cand_key
 
+    seen_exp_by_seg: dict[int, set[str]] = defaultdict(set)
+    _DISAGREE_MARKERS = ("חולק", "בניגוד", "אולם", "אך", "דוחה", "מקשה", "לעומת", "הפך", "שלא כ", "ולא כ", "ולא סבירא")
     for cit in cits:
         exps = cit.get("expounding_sources")
         if not isinstance(exps, list) or not exps:
@@ -288,11 +290,20 @@ def deduplicate_maamar_expounders(
                     or e_ref in seen_on_cit
                     or e_ref in par_refs
                     or (e_ref in cit_refs_by_seg.get(seg_i, set()) and e_ref != base_ref)
+                    or e_ref in seen_exp_by_seg[seg_i]
                     or (lrn_exp is not None and base_ref and lrn_exp.is_rejected_expounder(base_ref, e_ref))
                 ):
                     changed = True
                     continue
                 seen_on_cit.add(e_ref)
+            if exp.get("stance") == "disagrees":
+                _exp_notes = " ".join(
+                    str(exp.get(_nk) or "")
+                    for _nk in ("one_line_note_he", "relation_note_he", "relationship_note_he", "summary_he")
+                )
+                if not any(_dm in _exp_notes for _dm in _DISAGREE_MARKERS):
+                    exp["stance"] = "expands"
+                    changed = True
             old_edisp = str(exp.get("display_he") or "").strip()
             new_edisp = strip_raw_chunk_suffix(old_edisp) if old_edisp else ""
             if e_ref and is_year_indexed_ref(e_ref) and not has_hebrew_year(new_edisp):
@@ -321,6 +332,8 @@ def deduplicate_maamar_expounders(
                 continue
             kept.append(exp)
             kept_shingles.append((e_tier, e_sh))
+            if e_ref and not e_ref.startswith("External:"):
+                seen_exp_by_seg[seg_i].add(e_ref)
         if len(kept) != len(exps):
             changed = True
         if kept:

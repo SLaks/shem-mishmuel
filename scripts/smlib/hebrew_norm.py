@@ -1286,6 +1286,36 @@ def repair_impossible_phonological_nikud(pointed: str, next_cons: str = "") -> s
         elif b0 in ("ב", "כ", "ל", "ו", "ד", "מ") and "\u05b0" in m0 and b1 in _BGDKFT and "\u05bc" in m1:
             cls[i1] = (b1, m1.replace("\u05bc", ""))
             changed = True
+    # Attenuated proclitic ב/כ/ל + chirik (optionally preceded by וְ) before BGDKFT with shva+dagesh (לִדְּבָרִים -> לִדְבָרִים, בִּתְּחִילָּה -> בִּתְחִילָּה)
+    for _p_off in (0, 1):
+        if _p_off == 1 and not (
+            len(heb_indices) >= 5 and cls[heb_indices[0]][0] == "ו" and "\u05b0" in cls[heb_indices[0]][1]
+        ):
+            continue
+        if len(heb_indices) >= _p_off + 4:
+            _ip, _ib = heb_indices[_p_off], heb_indices[_p_off + 1]
+            _bp, _mp = cls[_ip]
+            _bb, _mb = cls[_ib]
+            _sub_c = cons[_p_off:]
+            _is_lev = _sub_c.startswith("לב") and (_sub_c in ("לבך", "לבכם", "לבכן") or _sub_c.startswith("לבב"))
+            _is_piel_4 = len(_sub_c) == 4 and _sub_c[-1] in ("ו", "ה")
+            if (
+                _bp in ("ב", "כ", "ל")
+                and "\u05b4" in _mp
+                and _bb in _BGDKFT
+                and "\u05b0" in _mb
+                and "\u05bc" in _mb
+                and not _is_lev
+                and not _is_piel_4
+            ):
+                cls[_ib] = (_bb, _mb.replace("\u05bc", ""))
+                changed = True
+    # Aramaic emphatic diphthong -ייתָּא -> -ייתָא (מִדְּאוֹרַיְיתָּא / דְּאוֹרַיְיתָּא -> -יְיתָא)
+    if len(heb_indices) >= 5 and cons.endswith("ייתא"):
+        _itav_a = heb_indices[-2]
+        if cls[_itav_a][0] == "ת" and "\u05bc" in cls[_itav_a][1]:
+            cls[_itav_a] = ("ת", cls[_itav_a][1].replace("\u05bc", ""))
+            changed = True
     # Definite article `הַרְ-` before resh without dagesh -> compensatory kamatz `הָרְ-`
     # (excluding Hiphil imperatives/infinitives `הַרְבֵּה`, `הַרְבּוֹת`, `הַרְגֵּשׁ`, `הַרְאֵינִי` and construct `הַרְרֵי`).
     for pref_len in (0, 1):
@@ -1476,6 +1506,8 @@ def is_phonologically_impossible_nikud(pointed: str, next_cons: str = "") -> str
         return "initial_shva_bgdkft_dagesh"
     if _QUIESCENT_YOD_DAGESH_RE.search(core):
         return "dagesh_after_quiescent_yod"
+    if len(cons_core) >= 5 and cons_core.endswith("ייתא") and re.search(r"י[ְ-ׇ]*ת[ְ-ׇֻׁׂ]*ּ[ְ-ׇ]*א$", core):
+        return "aramaic_diphthong_tav_dagesh"
     m_har = re.match(
         r"^(?P<proc>[ושד][\u05b0-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7]*|מ\u05bc?\u05b5)?ה\u05bc?\u05b7ר\u05b0(?P<after>.*)",
         core,

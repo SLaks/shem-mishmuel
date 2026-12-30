@@ -1542,6 +1542,19 @@ def _tok_in_set(tok: str, cues: Collection[str], *, use_proclitics: bool = False
     return t in cues
 
 
+def _tok_pair_in_set(
+    stripped_tok: str,
+    core_tok: str,
+    cues: Collection[str],
+    *,
+    use_proclitics: bool = False,
+    strip_q: bool = False,
+) -> bool:
+    """Match neighbor token against `cues` preserving Piotrkow trailing geresh (`הי'`, `בחי'`, `עלי'`)."""
+    cands = (core_tok, stripped_tok) if core_tok and core_tok != stripped_tok else (stripped_tok,)
+    return any(_tok_in_set(cand, cues, use_proclitics=use_proclitics, strip_q=strip_q) for cand in cands)
+
+
 def _rule_matches_token(
     rule: Mapping[str, object],
     w: str,
@@ -1551,6 +1564,7 @@ def _rule_matches_token(
     chosen: str,
     *,
     raw_words: Sequence[str] = (),
+    core_tokens: Sequence[str] = (),
 ) -> str | None:
     """Return matched proclitic prefix `''` or non-empty string if `rule` fires at index `i`, else `None`."""
     stem = str(rule["stem"])
@@ -1571,6 +1585,7 @@ def _rule_matches_token(
         pref = ""
 
     n = len(stripped)
+    cores = list(core_tokens) if len(core_tokens) == n else stripped
     if rule.get("require_chosen_sin_or_unpointed"):
         if "\u05e9\u05c2" not in chosen and na.has_vowel(chosen):
             return None
@@ -1586,12 +1601,14 @@ def _rule_matches_token(
     )
     req_prev = rule.get("require_prev")
     if isinstance(req_prev, (list, tuple, set, frozenset)) and (
-        i < 1 or prev_has_clause_punct or stripped[i - 1] not in req_prev
+        i < 1 or prev_has_clause_punct or not _tok_pair_in_set(stripped[i - 1], cores[i - 1], req_prev)
     ):
         return None
     req_prev_proc = rule.get("require_prev_stems_proclitic")
     if isinstance(req_prev_proc, (list, tuple, set, frozenset)) and (
-        i < 1 or prev_has_clause_punct or not matches_with_proclitics(stripped[i - 1], req_prev_proc)
+        i < 1
+        or prev_has_clause_punct
+        or not _tok_pair_in_set(stripped[i - 1], cores[i - 1], req_prev_proc, use_proclitics=True)
     ):
         return None
     forbid_prev = rule.get("forbid_prev")
@@ -1599,17 +1616,17 @@ def _rule_matches_token(
         isinstance(forbid_prev, (list, tuple, set, frozenset))
         and i >= 1
         and not prev_has_clause_punct
-        and stripped[i - 1] in forbid_prev
+        and _tok_pair_in_set(stripped[i - 1], cores[i - 1], forbid_prev)
     ):
         return None
     fp_unless = rule.get("forbid_prev_unless_next2")
-    if isinstance(fp_unless, Mapping) and i >= 1 and stripped[i - 1] == fp_unless.get("prev"):
-        if not (i + 2 < n and stripped[i + 2] == fp_unless.get("next2")):
+    if isinstance(fp_unless, Mapping) and i >= 1 and fp_unless.get("prev") in (stripped[i - 1], cores[i - 1]):
+        if not (i + 2 < n and fp_unless.get("next2") in (stripped[i + 2], cores[i + 2])):
             return None
 
     req_next = rule.get("require_next")
     if isinstance(req_next, (list, tuple, set, frozenset)) and (
-        i + 1 >= n or cur_has_clause_punct or stripped[i + 1] not in req_next
+        i + 1 >= n or cur_has_clause_punct or not _tok_pair_in_set(stripped[i + 1], cores[i + 1], req_next)
     ):
         return None
     forbid_next = rule.get("forbid_next")
@@ -1617,7 +1634,7 @@ def _rule_matches_token(
         isinstance(forbid_next, (list, tuple, set, frozenset))
         and i + 1 < n
         and not cur_has_clause_punct
-        and stripped[i + 1] in forbid_next
+        and _tok_pair_in_set(stripped[i + 1], cores[i + 1], forbid_next)
     ):
         return None
     req_next_pref = rule.get("require_next_prefixes")
@@ -1629,18 +1646,21 @@ def _rule_matches_token(
     req_prev_win = rule.get("require_prev_window")
     if isinstance(req_prev_win, Mapping):
         r = int(req_prev_win.get("radius", 3))
-        before = stripped[max(0, i - r) : i]
         p_cues = set(req_prev_win.get("tokens") or [])
         use_p = bool(req_prev_win.get("match_proclitics", False))
-        if not any(_tok_in_set(nb, p_cues, use_proclitics=use_p) for nb in before):
+        if not any(
+            _tok_pair_in_set(stripped[k], cores[k], p_cues, use_proclitics=use_p) for k in range(max(0, i - r), i)
+        ):
             return None
     req_next_win = rule.get("require_next_window")
     if isinstance(req_next_win, Mapping):
         r = int(req_next_win.get("radius", 3))
-        after = stripped[i + 1 : min(n, i + 1 + r)]
         n_cues = set(req_next_win.get("tokens") or [])
         use_p = bool(req_next_win.get("match_proclitics", False))
-        if not any(_tok_in_set(nb, n_cues, use_proclitics=use_p) for nb in after):
+        if not any(
+            _tok_pair_in_set(stripped[k], cores[k], n_cues, use_proclitics=use_p)
+            for k in range(i + 1, min(n, i + 1 + r))
+        ):
             return None
 
     req_win = rule.get("require_window")
@@ -1649,23 +1669,25 @@ def _rule_matches_token(
         cues = set(req_win.get("stems") or [])
         use_p = bool(req_win.get("match_proclitics", False))
         strip_q = bool(req_win.get("strip_quotes", False))
-        nbrs = stripped[max(0, i - r) : min(n, i + r + 1)]
-        if not any(_tok_in_set(nb, cues, use_proclitics=use_p, strip_q=strip_q) for nb in nbrs):
+        if not any(
+            _tok_pair_in_set(stripped[k], cores[k], cues, use_proclitics=use_p, strip_q=strip_q)
+            for k in range(max(0, i - r), min(n, i + r + 1))
+        ):
             return None
 
     req_any_win = rule.get("require_any_window")
     if isinstance(req_any_win, Mapping):
         pr = int(req_any_win.get("prev_radius", 3))
         nr = int(req_any_win.get("next_radius", 3))
-        before = set(stripped[max(0, i - pr) : i])
-        after = set(stripped[i + 1 : min(n, i + nr + 1)])
+        before = set(stripped[max(0, i - pr) : i]) | set(cores[max(0, i - pr) : i])
+        after = set(stripped[i + 1 : min(n, i + nr + 1)]) | set(cores[i + 1 : min(n, i + nr + 1)])
         if not (
             (before & set(req_any_win.get("prev_tokens") or [])) or (after & set(req_any_win.get("next_tokens") or []))
         ):
             return None
 
     req_seg = rule.get("require_segment_tokens")
-    if isinstance(req_seg, (list, tuple, set)) and not (set(stripped) & {str(x) for x in req_seg}):
+    if isinstance(req_seg, (list, tuple, set)) and not ((set(stripped) | set(cores)) & {str(x) for x in req_seg}):
         return None
 
     req_par = rule.get("require_parallel_cue")
@@ -1699,6 +1721,7 @@ def apply_collocation_guardrails(
 ) -> None:
     """Layer 3: universal phonological laws, declarative rules, and adaptive nikud learning."""
     stripped = [na.strip_nikud(w).strip(na.PUNCT_TRIM) for w in raw_words]
+    core_tokens = [norm_quotes(strip_outer_punct(na.strip_nikud(w))[1]) for w in raw_words]
     n = len(raw_words)
     active_rules = list(rules) if rules is not None else list(_cached_rabbinic_rules(str(RABBINIC_RULES_PATH)))
     if learned_bigrams is None or learned_malformed is None or learned_canonicals is None:
@@ -1815,16 +1838,17 @@ def apply_collocation_guardrails(
                 layer_tags[i] = "colloc_prose_future_vav"
                 continue
 
-        # Declarative rules from local_db/rabbinic_nikud_rules.json (proclitic-aware & multi-stem shadow-safe)
+        # Declarative rules from local_db/rabbinic_nikud_rules.json (proclitic-aware, geresh-preserving & multi-stem shadow-safe)
+        cw_rule = core_tokens[i] if core_tokens[i] else w
         cand_stems = [
-            *([w] if w in rule_stems else ()),
+            *([cw_rule] if cw_rule in rule_stems else ()),
             *(
-                w[_plen_r:]
+                cw_rule[_plen_r:]
                 for _plen_r in (1, 2, 3)
-                if len(w) > _plen_r
-                and w[_plen_r] not in ('"', "'")
-                and is_valid_proclitic_prefix(w[:_plen_r])
-                and w[_plen_r:] in rule_stems
+                if len(cw_rule) > _plen_r
+                and cw_rule[_plen_r] not in ('"', "'")
+                and is_valid_proclitic_prefix(cw_rule[:_plen_r])
+                and cw_rule[_plen_r:] in rule_stems
             ),
         ]
         if cand_stems:
@@ -1840,19 +1864,34 @@ def apply_collocation_guardrails(
                         fr = int(forb_win.get("radius", 3))
                         f_toks = set(forb_win.get("tokens") or [])
                         use_fp = bool(forb_win.get("match_proclitics", False))
-                        nbr_list = stripped[max(0, i - fr) : min(n, i + fr + 1)]
-                        if any(_tok_in_set(nb, f_toks, use_proclitics=use_fp) for nb in nbr_list):
+                        win_rng = range(max(0, i - fr), min(n, i + fr + 1))
+                        if any(
+                            _tok_pair_in_set(stripped[k], core_tokens[k], f_toks, use_proclitics=use_fp)
+                            for k in win_rng
+                        ):
                             ani_toks = set(forb_win.get("animal_tokens") or [])
                             ani_sub = forb_win.get("if_animal_chosen_contains")
                             if (
                                 ani_toks
-                                and any(_tok_in_set(nb, ani_toks, use_proclitics=use_fp) for nb in nbr_list)
+                                and any(
+                                    _tok_pair_in_set(stripped[k], core_tokens[k], ani_toks, use_proclitics=use_fp)
+                                    for k in win_rng
+                                )
                                 and ani_sub
                                 and ani_sub in choices[i]
                             ):
                                 layer_tags[i] = str(forb_win.get("animal_tag") or "colloc_chayos_animal")
                             continue
-                    pref = _rule_matches_token(rule, w, i, stripped, opts, choices[i], raw_words=raw_words)
+                    pref = _rule_matches_token(
+                        rule,
+                        cw_rule,
+                        i,
+                        stripped,
+                        opts,
+                        choices[i],
+                        raw_words=raw_words,
+                        core_tokens=core_tokens,
+                    )
                     if pref is None:
                         continue
 
@@ -1868,6 +1907,8 @@ def apply_collocation_guardrails(
                         new_pointed = picked_opt
                     else:
                         pointed_body = point_proclitic_prefix(pref, str(rule["target_pointed"]))
+                        if _core and _core[-1] in ("'", "\u05f3") and pointed_body.endswith(("'", "\u05f3")):
+                            pointed_body = f"{pointed_body[:-1]}{_core[-1]}"
                         geresh_suf = (
                             _core[-1]
                             if _core and _core[-1] in ("'", "\u05f3") and not pointed_body.endswith(("'", "\u05f3"))
@@ -3854,7 +3895,7 @@ def apply_post_merge_overlay_to_doc(
                 if ov_hit is not None and (
                     not na.has_vowel(choices[idx])
                     or (len(ov_hit[1]) >= 5 and cons_o not in _poly_cons and ov_hit[1] not in _poly_cons)
-                    or ov_hit[1] in ("איתא", "אלקות", "כנישו", "מדמא", "למיתי")
+                    or ov_hit[1] in ("איתא", "אלקות", "כנישו", "מדמא", "למיתי", "רגש")
                 ):
                     pf_ov, st_ov = ov_hit
                     p_ov = point_proclitic_prefix(pf_ov, oov_ov[st_ov]) if pf_ov else oov_ov[st_ov]

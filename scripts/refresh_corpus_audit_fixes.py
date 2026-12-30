@@ -219,6 +219,28 @@ def _refresh_parallels(
         elif old_dh:
             used_dhs.add(old_dh)
 
+        old_oln = str(par.get("one_line_note_he") or "")
+        fn_full = str(par.get("footnote_he") or "").strip()
+        if old_oln and fn_full:
+            oln_r = old_oln.rstrip()
+            if (
+                (old_oln != oln_r or (len(oln_r) >= 110 and not oln_r.endswith((".", "!", "?", "]"))))
+                and fn_full.startswith(oln_r)
+                and len(fn_full) > len(oln_r)
+            ):
+                first_sent = fn_full.split(". ", 1)[0].strip()
+                if len(first_sent) > 155:
+                    for cl_sep in (", ורק ", ", ואילו ", ", ועל ", "; "):
+                        if cl_sep in first_sent and first_sent.index(cl_sep) >= 45:
+                            first_sent = first_sent[: first_sent.index(cl_sep)].strip()
+                            break
+                if first_sent and not first_sent.endswith((".", "!", "?", "]")):
+                    first_sent = f"{first_sent}."
+                if len(first_sent) >= 12 and first_sent != old_oln:
+                    par["one_line_note_he"] = first_sent
+                    changed = True
+                    stats["parallel_one_line_notes_healed"] += 1
+
     return changed
 
 
@@ -379,6 +401,27 @@ def refresh_shard_in_place(
     if n_pruned_fp:
         changed = True
         stats["false_positive_typos_pruned"] += n_pruned_fp
+
+    if ccb.unify_intra_maamar_unresolved(doc, lic_resolver):
+        changed = True
+        stats["intra_maamar_unresolved_unified_shards"] += 1
+
+    for _c_short in doc.get("citations") or ():
+        if not isinstance(_c_short, dict) or not bool(_c_short.get("source_text_available", True)):
+            continue
+        _sr_sh = str(_c_short.get("sefaria_ref") or "").strip()
+        _ex_sh = str(_c_short.get("canonical_excerpt_he") or "")
+        if _sr_sh and not ccb.get_works_registry().is_external_ref(_sr_sh) and 0 < len(_ex_sh) < 420:
+            _row_sh = sqlite_cur.execute("SELECT he_text FROM segments WHERE sefaria_ref=?", (_sr_sh,)).fetchone()
+            if _row_sh and _row_sh[0]:
+                import re as _re_sh
+
+                _full_sh = _re_sh.sub(r"<[^>]+>", "", str(_row_sh[0])).replace("&nbsp;", " ").strip()
+                if len(_ex_sh) + 18 < len(_full_sh) <= 560:
+                    _c_short["canonical_excerpt_he"] = _full_sh
+                    _c_short.pop("quote_spans", None)
+                    changed = True
+                    stats["short_canonical_excerpts_completed"] += 1
 
     if ccb.enforce_primary_source_honesty(doc, sqlite_cur, audits_by_id, lic_resolver):
         pre_dedup_cits = list(doc.get("citations") or [])

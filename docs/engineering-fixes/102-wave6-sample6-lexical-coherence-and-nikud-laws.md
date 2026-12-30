@@ -1,0 +1,36 @@
+# 102. Agentic Review Loop Wave 6: Lexical/Parsha Coherence, Supercommentary-Base Self-Healing, Bibliographic Otzaria Routing & Phonological Nikud Laws
+
+## Summary
+
+Generalizes all systemic root causes surfaced by Disjoint Sample 6 (`14` fresh maamarim across `23` review packets in Slices 6A & 6B, excluding all `70` Sample 1–5 maamarim) across all 68 Parsha and Yom Tov sections:
+
+1. **RT-Driven `אר"י` Disambiguation, Chronological `cited_via` Guard, Enclosed Ghost `External:` Pruning & Intra-Maamar `הנ"ל` Reuse (`obligation_ledger.py`, `citation_chain_builder.py`)**:
+   - Prevents `extract_segment_obligations` from binding 3-letter `אר"י` to Arizal when the segment's own `rashei_tevos` table expands `אר"י` to `אמר רבי...` (e.g. `אר"י ומשם עתידין ליגאל` -> `אמר רבי יוחנן`), and merges/prunes existing `External:כתבי האר"י` ghost citations into adjacent Talmud/Midrash citations in `sync_shard_citation_invariants`.
+   - Blocks `midrash_aggadah` / `midrash_halacha` citations from serving as `cited_via` parents of `bavli` / `yerushalmi` / `mishnah_tosefta` citations in `_are_chained_outer_inner`.
+   - Prunes enclosed ghost `External:` citations when a wider verified citation covers the span and another verified citation in the same segment resolves the named work, plus unmentioned `External:ברטנורא` duplicates shadowing verified `Rashi on <Torah>` citations.
+   - Upgrades `External:<author>` back-references carrying `הנ"ל` / `כנ"ל` / `הנז"ל` in `unify_intra_maamar_unresolved` (wired into `refresh_corpus_audit_fixes.py` as well as `assemble_and_merge.py`) to an earlier uniquely resolved primary citation of the same author/category in the same maamar (`המהר"ל הנ"ל` -> `Ner Mitzvah, Volume I 27`).
+2. **Supercommentary-Expounder Self-Healing, All-Stratum Tuple-Key Tanach Rescue & Acronym-Expanded Clause-Window Honesty (`citation_chain_builder.py`)**:
+   - Self-heals low-overlap / `LEXICAL_COLLAPSE` citations whose own `expounding_sources` point to `<Supercommentary> on <BaseRef>` (`Nedarim 9b:5-6` with `Matnot Kehunah on Bamidbar Rabbah 15:6:3` -> `Bamidbar Rabbah 15:6`).
+   - Fixes tuple-keyed `(w0_skel, w1_skel)` bigram lookups against `_get_tanach_bigram_index` in `enforce_primary_source_honesty` and extends verbatim `>= 4`-token primary Tanach rescue across all non-Tanach strata (`Aggadat Bereshit 56:1` on `כי ה' הוא האלקים וגו' אין עוד` -> `Deuteronomy 4:39`).
+   - Adds intra-maamar primary reuse (`Midrash Yelamdenu` -> `Bereshit Rabbah 93:8`), acronym-expanded forward-clause work-scoped FTS rescue (`Ner Mitzvah, Volume II 22` -> `Ner Mitzvah, Volume I 8`; `Bereshit Rabbah 48:9` -> `Bereshit Rabbah 93:9`; `Megalleh Amukkot` -> `Bereshit Rabbah 88:5`), zero-overlap explicit-cue honesty demotion (`External:זוהר הקדוש`, `External:תרגום אונקלוס`, `External:מדרש רבה`), `<= 3`-word `< 2`-rare-stem `cit-mem-*` pruning, and Parsha-contradicting `extra_anchors` detachment (`ריש ויקרא` detached from `Zohar, Pinchas`).
+3. **Expanded Bibliographic Book-Title Framing + `external_segments` Otzaria Routing (`adaptive_patterns_seed.json`, `citation_chain_builder.py`)**:
+   - Introduces declarative adaptive group `bibliographic_book_title_cues_he` (`בהקדמת`, `בהקדמה לספר`, `בספרו`, `בספר`, `בפירוש`, `בחידושי`, `בשו"ת`, `לספר`, etc.) and queries `external_segments` before falling back to `External:ספר ...`, upgrading both corpus `Job 38:28` book-title collisions (`ובהקדמת אגלי טל`, `בהקדמה לספר אגלי טל`) directly to `Otzaria:אגלי טל#11`.
+4. **Cross-Compartment Parallel Subsumption, Expounder Hygiene & Short-Excerpt/Note Completion (`print_parity_apparatus.py`, `citation_expounder_pipeline.py`, `refresh_corpus_audit_fixes.py`)**:
+   - Deduplicates `Otzaria:מדרש רבה...` parallels against same-segment verified Sefaria `* Rabbah` citations, gates `mei-hashiloach-vayigash-yehudah-yosef-plugta` on `יהודה` appearing in the segment, deduplicates identical expounders across citations in the same segment, repairs `25` unsubstantiated `stance: "disagrees"` expounder labels to `"expands"`, completes truncated short (`<= 560`-char) Sefaria `canonical_excerpt_he` passages (`Berakhot 29b:7`), and heals mid-sentence truncated `one_line_note_he` fields on parallels.
+5. **Universal Phonological Laws, 26 Shadow-Safe Nikud Rules, Geresh-Preserving Collocation Dispatch, Contextual RT Disambiguation & Diplomatic Print Typos (`hebrew_norm.py`, `rabbinic_nikud_rules.json`, `rabbinic_nikud_overrides.json`, `rashei_tevos_resolver.py`, `adaptive_patterns_seed.json`)**:
+   - Adds universal phonological repairs for attenuated proclitic `[ובכל]` + chirik before BGDKFT shva+dagesh (`לִדְּבָרִים -> לִדְבָרִים`, `בִּתְּחִילָּה -> בִּתְחִילָּה`, preserving `לִבְּךָ` and 4-consonant Piel 3pl `כִּבְּדוּ`), Aramaic emphatic diphthong `-ייתָּא -> -ייתָא` (`מִדְּאוֹרַיְיתָּא`, `5` hits), Hiphil `הרהיב`/`הרהב` (`וְהַרְהִיבַת`), and proclitic `רגש` inheritance (`בְּרֶגֶשׁ`, `8+` hits), geresh-preserving collocation dispatch in `repair_nikud_and_homographs.py` (preserving Piotrkow trailing geresh on `עלי'`/`מארי'`/`אלי'`/`יחי'`/`אד'` and neighbor cues `הי'`/`בחי'` while isolating non-geresh homographs like `עלי`/`ושתי`), alongside `7` unconditional overrides and `26` shadow-safe contextual rules (`297` total).
+   - Disambiguates `ה"א` after biblical divine-subject verbs (`המטיר ה"א` -> `ה׳ אלקים`, preserving `ה"א אחרונה` -> `האות ה׳`), correlative `כ"כ` (`כמו ש... וגו' כ"כ יאמרו` -> `כמו כן`), and proclitic-prefixed singular authorities before `ז"ל` (`וברב ז"ל` -> `זכרונו לברכה`), plus diplomatic print typos (`נר בגמטריא רמ"ח -> צ"ל ר״ן`, `הי' להם נמי אחוזה -> צ"ל אחיזה`, `בהשגחה מדיוקת -> צ"ל מדויקת`).
+
+## Details
+
+### Architectural Integration & Future-Import Parity
+
+Every Wave 6 improvement runs inside the canonical pipeline modules shared by `.agents/skills/shem-mishmuel-pipeline/scripts/assemble_and_merge.py`, `scripts/shard_finalizer.py`, `scripts/repair_nikud_and_homographs.py`, and `scripts/refresh_corpus_audit_fixes.py`:
+
+- **Obligation & Citation Chain Layer**: `obligation_ledger.extract_segment_obligations`, `citation_chain_builder.unify_intra_maamar_unresolved`, `citation_chain_builder.enforce_primary_source_honesty`, `citation_chain_builder.link_citation_chains`, and `citation_chain_builder.sync_shard_citation_invariants`.
+- **Apparatus & Expounder Layer**: `smlib.print_parity_apparatus` (`CURATED_CLASSICAL_IDIOM_WITNESSES`, `discover_curated_multigranularity_parallels`, `prune_off_section_curated_parallels`, `apply_cross_granularity_subsumption`) and `citation_expounder_pipeline.deduplicate_maamar_expounders`.
+- **Nikud, Rashei Tevos & Typo Layer**: `smlib.hebrew_norm.repair_impossible_phonological_nikud`, `local_db/rabbinic_nikud_rules.json`, `local_db/rabbinic_nikud_overrides.json`, `rashei_tevos_resolver.resolve_gershayim_token`, `detect_typos.apply_known_geresh_ocr_typos_to_shard`, and `scripts/smlib/adaptive_patterns_seed.json`.
+
+### Verification
+
+Covered by [test_agentic_loop_iter6_fixes.py](../../tests/python/test_agentic_loop_iter6_fixes.py) alongside the full Python (`pytest -n auto` normal + `-O`), TypeScript (`npm run check`), documentation (`verify_docs.py`), and strict corpus validation (`validate_data.py --strict-editorial`) suites.

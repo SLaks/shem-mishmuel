@@ -284,6 +284,26 @@ CURATED_CLASSICAL_IDIOM_WITNESSES: tuple[CuratedIdiomWitness, ...] = (
         trigger_phrases_he=("יצרו של אדם מתגבר עליו בכל יום", "הגדול מחבירו יצרו גדול ממנו"),
         required_stems_he=("יצרו", "מתגבר", "יום"),
     ),
+    CuratedIdiomWitness(
+        witness_id="berakhot-12b-acharei-eineichem",
+        sefaria_ref="Berakhot 12b:22",
+        display_ref_he="ברכות י״ב ע״ב",
+        category="bavli",
+        sefaria_url="https://www.sefaria.org/Berakhot.12b.22",
+        canonical_excerpt_he="דתניא אחרי לבבכם זו מינות אחרי עיניכם זה הרהור עבירה",
+        trigger_phrases_he=("אחרי עיניכם זו זנות", "אחרי עיניכם זה הרהור עבירה"),
+        required_stems_he=("אחרי", "עיניכם"),
+    ),
+    CuratedIdiomWitness(
+        witness_id="kiddushin-40a-machshavah-tovah",
+        sefaria_ref="Kiddushin 40a:12",
+        display_ref_he="קידושין מ׳ ע״א",
+        category="bavli",
+        sefaria_url="https://www.sefaria.org/Kiddushin.40a.12",
+        canonical_excerpt_he="מחשבה טובה מצרפה למעשה שנאמר אז נדברו יראי ה׳ איש אל רעהו",
+        trigger_phrases_he=("מחשבה טובה מצרפה למעשה", "מחשבה טובה הקב״ה מצרפה למעשה", "מחשבה טובה מצרפה הקב״ה למעשה"),
+        required_stems_he=("מחשבה", "טובה", "מצרפה", "למעשה"),
+    ),
 )
 
 
@@ -1325,6 +1345,17 @@ def apply_cross_granularity_subsumption(
         seg_cited = cited_by_seg.get(p_si, [])
         if p_ex and seg_cited and is_quote_only_parallel(p_ex, seg_cited):
             continue
+        if sref.startswith("Otzaria:מדרש רבה") and p_ex:
+            p_st_r = set(_tokenize_he_stems(p_ex))
+            if p_st_r and any(
+                int(cast(int, c_r.get("seg_index") or 0)) == p_si
+                and "Rabbah" in str(c_r.get("sefaria_ref") or "")
+                and len(p_st_r & set(_tokenize_he_stems(str(c_r.get("canonical_excerpt_he") or ""))))
+                / max(1, min(len(p_st_r), len(set(_tokenize_he_stems(str(c_r.get("canonical_excerpt_he") or ""))))))
+                >= 0.45
+                for c_r in citations
+            ):
+                continue
         if (
             p_ex
             and all_cited_excerpts
@@ -2286,6 +2317,8 @@ def discover_curated_multigranularity_parallels(
                     k in clean_seg for k in ("צפנת", "פענח", "ויתנכר")
                 ):
                     continue
+                if seed.seed_id == "mei-hashiloach-vayigash-yehudah-yosef-plugta" and "יהודה" not in clean_seg:
+                    continue
                 if matched_triggers < seed.min_stem_matches:
                     continue
                 if (
@@ -2548,6 +2581,24 @@ def discover_curated_multigranularity_parallels(
     return added_total
 
 
+def _is_off_topic_curated_seed(
+    seed: CuratedParallelSeed,
+    section_id: str,
+    clean_seg: str,
+    matched_triggers: int,
+) -> bool:
+    """Single source of truth for whether a curated `par-pp-*` parallel seed fails section or topic-entity gating."""
+    if seed.preferred_sections and section_id not in seed.preferred_sections:
+        return True
+    if seed.seed_id == "imrei-emet-tzafnat-paneach-reception" and not any(
+        k in clean_seg for k in ("צפנת", "פענח", "ויתנכר")
+    ):
+        return True
+    if seed.seed_id == "mei-hashiloach-vayigash-yehudah-yosef-plugta" and "יהודה" not in clean_seg:
+        return True
+    return matched_triggers < seed.min_stem_matches
+
+
 def prune_off_section_curated_parallels(
     doc: dict[str, object],
     *,
@@ -2568,9 +2619,9 @@ def prune_off_section_curated_parallels(
         for s in cast(Sequence[Mapping[str, object]], doc.get("segments") or ())
         if isinstance(s, Mapping)
     }
-    pruned = 0
     repaired = 0
     kept_cur_pars: list[dict[str, object]] = []
+    dropped_cur_pars: list[dict[str, object]] = []
     for p_item in cur_pars_raw:
         pid_p = str(p_item.get("parallel_id") or "")
         sref_p = str(p_item.get("sefaria_ref") or "")
@@ -2580,19 +2631,8 @@ def prune_off_section_curated_parallels(
             clean_seg_p = norm_quotes(strip_diacritics(sraw_p))
             stems_p = set(_tokenize_he_stems(sraw_p))
             m_cnt_p = sum(1 for tr in seed_p.trigger_stems_he if tr in clean_seg_p or tr in stems_p)
-            off_sec = bool(seed_p.preferred_sections and sec_id_p not in seed_p.preferred_sections)
-            off_tzafnat = seed_p.seed_id == "imrei-emet-tzafnat-paneach-reception" and not any(
-                k in clean_seg_p for k in ("צפנת", "פענח", "ויתנכר")
-            )
-            if off_sec or off_tzafnat or m_cnt_p < seed_p.min_stem_matches:
-                aid_p = str(cast(Mapping[str, object], p_item.get("verification") or {}).get("audit_id") or "")
-                if aid_p:
-                    audits_by_id.pop(aid_p, None)
-                if feedback_events is not None:
-                    feedback_events.append(
-                        ("parallel_reject", mid_doc, f"{int(cast(int, p_item.get('seg_index') or 0))}||{sref_p}", "")
-                    )
-                pruned += 1
+            if _is_off_topic_curated_seed(seed_p, sec_id_p, clean_seg_p, m_cnt_p):
+                dropped_cur_pars.append(p_item)
                 continue
         if pid_p.startswith("par-xparsha-"):
             fn_cur = str(p_item.get("footnote_he") or "")
@@ -2611,8 +2651,23 @@ def prune_off_section_curated_parallels(
         kept_cur_pars.append(p_item)
     if not kept_cur_pars and cur_pars_raw:
         kept_cur_pars.append(cur_pars_raw[0])
+        dropped_cur_pars = [p for p in dropped_cur_pars if p is not cur_pars_raw[0]]
         _sc_fb, st_fb, _ = classify_parallel_three_axes(kept_cur_pars[0], doc)
         kept_cur_pars[0]["rhetorical_stance"] = st_fb
+    for p_drop in dropped_cur_pars:
+        aid_p = str(cast(Mapping[str, object], p_drop.get("verification") or {}).get("audit_id") or "")
+        if aid_p:
+            audits_by_id.pop(aid_p, None)
+        if feedback_events is not None:
+            feedback_events.append(
+                (
+                    "parallel_reject",
+                    mid_doc,
+                    f"{int(cast(int, p_drop.get('seg_index') or 0))}||{str(p_drop.get('sefaria_ref') or '')}",
+                    "",
+                )
+            )
+    pruned = len(dropped_cur_pars)
     if pruned > 0 or repaired > 0:
         doc["parallels"] = kept_cur_pars
     return pruned, repaired
@@ -2693,7 +2748,7 @@ def ensure_cross_parsha_fallback_parallels(
             sr_i = segs_p.get(int(cast(int, pi.get("seg_index") or 1)), "")
             cl_i = norm_quotes(strip_diacritics(sr_i))
             mc_i = sum(1 for tr in sd_i.trigger_stems_he if tr in cl_i or tr in set(_tokenize_he_stems(sr_i)))
-            if not (sd_i.preferred_sections and sec_p not in sd_i.preferred_sections) and mc_i >= sd_i.min_stem_matches:
+            if not _is_off_topic_curated_seed(sd_i, sec_p, cl_i, mc_i):
                 has_valid_p = True
                 break
         if has_valid_p:

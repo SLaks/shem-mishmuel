@@ -506,7 +506,19 @@ def extract_segment_obligations(
                     and abbr_norm.endswith(al_n)
                 ]
                 base_len = max(matched_alias_lens) if matched_alias_lens else len(abbr_norm)
-                if not exp or base_len >= 3:
+                exp_words_0 = exp.split() if exp else []
+                is_non_auth_rt_exp = bool(
+                    len(exp_words_0) >= 2
+                    and (
+                        (
+                            strip_proclitic_prefix(exp_words_0[0], ("אמר",), allow_leading_he_drop=False) is not None
+                            and exp_words_0[1] in ("רבי", "רב")
+                        )
+                        or (exp_words_0[0] == "האות")
+                        or (exp in ("כמו כן", "כל כך"))
+                    )
+                )
+                if not is_non_auth_rt_exp and (not exp or base_len >= 3):
                     auth_hit = cand_abbr_hit
                 else:
                     exp_norm = norm_search_text(exp, expand_abbr=False)

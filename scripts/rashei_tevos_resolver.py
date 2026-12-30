@@ -1527,10 +1527,15 @@ def resolve_gershayim_token(
         if re.search(r"ב[\"״']ה\s+$", left_ctx):
             return ("וברוך שמו" if norm_tok.startswith("ו") else "ברוך שמו"), None, "deterministic_context"
 
+    if norm_tok == 'ה"א':
+        left_ha = raw[max(0, start - 24) : start]
+        if re.search(r"(?:המטיר|ברא|עשות|וייצר|ויטע|ויקח|ויצו|ויבן)\s+$", left_ha):
+            return "ה׳ אלקים", None, "deterministic_context"
+
     if norm_tok == 'ז"ל':
         left_ctx = raw[max(0, start - 24) : start]
         if re.search(
-            r"(?:האר[\"״']י|הרמב[\"״']ן|רש[\"״']י|האלשיך|המהר[\"״']ל|אדומו[\"״']ר|הרב|הבעש[\"״']ט|בעש[\"״']ט)\s+$",
+            r"(?:^|\s)[ובלכמשה]*(?:רב|רבינו|אר[\"״']י|אריז[\"״']ל|רמב[\"״'][םן]|רש[\"״']י|ראב[\"״']ע|רמ[\"״']א|אלשיך|מהר[\"״']ל|מהרש[\"״']א|של[\"״']ה|גר[\"״']א|אדומו[\"״']ר|אאמו[\"״']ר|בעש[\"״']ט|ט[\"״']ז|ש[\"״']ך|ב[\"״']ח|מג[\"״']א)\s+$",
             left_ctx,
         ):
             return "זכרונו לברכה", None, "deterministic_context"
@@ -1702,9 +1707,12 @@ def resolve_gershayim_token(
         sent_left_kk = re.split(r"[.!?:]", raw[max(0, start - 120) : start])[-1]
         is_correlative_kemo = bool(
             re.search(r"(?:^|\s)ו?(?:כמו|כשם)\s+ש", sent_left_kk)
-            and re.match(
-                r"^(?:הי['׳]|היה|היתה|יהי['׳]|יהיה|הוא|היא|אמר|עשה|מצינו|יש|צריך)(?=\s|$|[.,;:?!])",
-                right_kk,
+            and (
+                re.search(r"(?:וגו['׳]|וכו['׳])\s+$", left_kk)
+                or re.match(
+                    r"^(?:הי['׳]|היה|היתה|היו|יהי['׳]|יהיה|יהיו|הוא|היא|אמר|אמרו|יאמר|יאמרו|עשה|עשו|יעשה|יעשו|מצינו|נמצא|ימצא|יש|צריך|צריכין)(?=\s|$|[.,;:?!])",
+                    right_kk,
+                )
             )
         )
         if not is_neg_or_deg and (
