@@ -2693,6 +2693,66 @@
       "apparatus_tier": "makor"
     },
     {
+      "citation_id": "cit-mem-miketz-5673-03-s04-02",
+      "seg_index": 4,
+      "source_anchor": {
+        "char_start": 844,
+        "char_end": 868,
+        "exact_text": "חונן לאדם דעת והוא כענין"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "במדבר רבה י״א:ו׳",
+      "sefaria_ref": "Bamidbar Rabbah 11:6",
+      "sefaria_url": "https://www.sefaria.org/Bamidbar_Rabbah_11.6",
+      "canonical_excerpt_he": "...וּשְׁמוּרִים וּשְׁכִינָה בֵּינֵיהֶם, וּמִנַּיִן אַף חֲנוּנֵי בְּדַעַת וּבְבִינָה, תַּלְמוּד לוֹמַר וִיחֻנֶךָּ, כְּמָה דִּמְצַלֵּינַן: אַתָּה חוֹנֵן לְאָדָם דַּעַת וּמְלַמֵּד לֶאֱנוֹשׁ בִּינָה. דָּבָר אַחֵר, וִיחֻנֶךָּ, יִתֵּן בָּכֶם דַּעַת שֶׁתִּהְיוּ חוֹנְנִים זֶה אֶת זֶה וּמְרַחֲמִים זֶה אֶת זֶה, כָּעִנְיָן שֶׁנֶּאֱמַר (דברים יג, יח): וְנָתַן לְךָ רַחֲמִים וגו'. דָּבָר אַחֵר, וִיחֻנֶךָּ, יָחוֹן אוֹתְךָ בְּבָנִים, כְּמָה דְתֵימָא (בראשית לג, ה): הַיְלָדִים אֲשֶׁר חָנַן אֱלֹהִים אֶת עַבְדֶּךָ, וְאוֹמֵר (בראשית מג, כט): אֱלֹהִים יָחְנְךָ בְּנִי. דָּבָר...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "קיצור ציטוט התפילה וחיבורו ללשון המדרש כענין בהשמטת דברי ביניים"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-miketz-5673-03-s04-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6721,
+          "weakest_dimension": "work_authority_match",
+          "triage_tier": "review",
+          "dimensions": {
+            "lexical_fidelity": 0.617,
+            "relevance": 0.893,
+            "topic_alignment": 0.7213,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.4,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "LITURGY_VARIANT_CONFLICT"
+          ],
+          "recommended_action": "prefer_liturgical_witness"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bamidbar_Rabbah_11.6",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bamidbar_Rabbah_11.6",
+      "quote_spans": [
+        [
+          144,
+          165
+        ]
+      ],
+      "apparatus_tier": "remez"
+    },
+    {
       "citation_id": "cit-cue-miketz-5673-03-s04-095",
       "seg_index": 4,
       "source_anchor": {
@@ -3782,50 +3842,6 @@
       "blueprint_step_ids": [
         "p1-m1"
       ]
-    },
-    {
-      "parallel_id": "par-pp-miketz-5673-03-s06-torah-or-terumah-80a-s",
-      "tier": "iyun",
-      "seg_index": 6,
-      "dibur_hamatchil_he": "ולפי הדברים האלה יש לומר",
-      "target_work": {
-        "sefer_he": "תורה אור",
-        "author_he": "רבי שניאור זלמן מלאדי (בעל התניא)",
-        "intellectual_stream": "classic_chassidus",
-        "stream_label_he": "חסידות קלאסית",
-        "reliability": "primary",
-        "court_id": "chabad"
-      },
-      "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
-      "sefaria_ref": "Torah Or, Terumah 80a",
-      "sefaria_url": "https://www.sefaria.org/Torah_Or",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Torah_Or",
-      "target_excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל אחר כך החפץ לרשותו.",
-      "relationship_type": "halachic_bridge",
-      "rhetorical_stance": "halachic_aggadic_bridge",
-      "stratum": "beshtian_chabad_general",
-      "scope": "segment",
-      "footnote_he": "בעל התניא בתורה אור מבאר את עליית בירורי ששת ימי המעשה לקדושת השבת על פי משל הלכתי מדיני קניין כסף: ירידת הכוחות לברר ניצוצות בחול היא נתינת הדמים שעל ידה נשלם הקניין בשבת.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-miketz-5673-03-s06-torah-or-terumah-80a-s",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
-      },
-      "guiding_question_he": "כיצד משמש משל קניין הכסף בתורה אור לביאור היחס בין עבודת הבירורים בימי המעשה לבין עליית השבת?",
-      "one_line_note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
-      "blueprint_step_ids": [
-        "p6-m1"
-      ],
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Torah_Or"
     }
   ],
   "theme_memberships": [],
@@ -3910,42 +3926,6 @@
       "confidence": 0.83,
       "target_step_he": "הגדרת השבת כאות הדעת לישראל ובחינת הכתר הפנימי הנמנע מהקליפות",
       "target_summary_he": "הגדרת השבת כאות הדעת לישראל ובחינת הכתר הפנימי הנמנע מהקליפות"
-    }
-  ],
-  "composite_threads": [
-    {
-      "thread_id": "thr-miketz-5673-03-s06",
-      "seg_index": 6,
-      "blueprint_step_id": "p6-m1",
-      "dibur_hamatchil_he": "ולפי הדברים האלה יש לומר",
-      "title_he": "הגדרת השבת כאות הדעת לישראל ובחינת הכתר הפנימי הנמנע מהקליפות",
-      "synthesis_he": "תלמוד בבלי, נדה: הגדרת השבת כאות הדעת לישראל ובחינת הכתר הפנימי הנמנע · עץ יוסף / ענף יוסף: מבאר שמפיו דעת ותבונה נדרשים על סתרי תורה שלימד השם את ישראל מפה לפה · תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א: משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
-      "steps": [
-        {
-          "stratum": "chazal_piyyut_midrash",
-          "rhetorical_stance": "yesod_lineage",
-          "display_ref_he": "תלמוד בבלי, נדה",
-          "sefaria_ref": "External:תלמוד בבלי, נדה",
-          "note_he": "הגדרת השבת כאות הדעת לישראל ובחינת הכתר הפנימי הנמנע"
-        },
-        {
-          "stratum": "rishonim_supercommentaries",
-          "rhetorical_stance": "complementary_elaboration",
-          "display_ref_he": "עץ יוסף / ענף יוסף",
-          "sefaria_ref": "Etz Yosef on Shemot Rabbah 41:3:1",
-          "excerpt_he": "הה\"ד כי ה' יתן חכמה. כדמסיק שנדרש מקרא זה על ישראל שלמדם ה' מפה לפה דהיינו מפיו דעת ותבונה והיינו סתרי תורה. ואיידי דמייתי לה דריש ליה בהא",
-          "note_he": "מבאר שמפיו דעת ותבונה נדרשים על סתרי תורה שלימד השם את ישראל מפה לפה"
-        },
-        {
-          "stratum": "beshtian_chabad_general",
-          "rhetorical_stance": "halachic_aggadic_bridge",
-          "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
-          "sefaria_ref": "Torah Or, Terumah 80a",
-          "source_url": "https://www.sefaria.org/Torah_Or",
-          "excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל",
-          "note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
-        }
-      ]
     }
   ]
 }

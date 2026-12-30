@@ -3001,6 +3001,62 @@
       "apparatus_tier": "remez"
     },
     {
+      "citation_id": "cit-vayeshev-5679-01-s02-04",
+      "seg_index": 2,
+      "source_anchor": {
+        "char_start": 180,
+        "char_end": 203,
+        "exact_text": "וקפץ עליו רוגזו של יוסף"
+      },
+      "category": "rishonim",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "רש\"י על בראשית ל״ז:ב׳:א׳",
+      "sefaria_ref": "Rashi on Genesis 37:2:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_37.2.1",
+      "canonical_excerpt_he": "...שֶׁל יַעֲקֹב לֹא עָבַד אֵצֶל לָבָן אֶלָּא בְרָחֵל, וְשֶׁהָיָה זִיו אִיקוֹנִין שֶׁל יוֹסֵף דּוֹמֶה לוֹ, וְכָל מַה שֶּׁאֵרַע לְיַעֲקֹב אֵרַע לְיוֹסֵף: זֶה נִשְׂטַם וְזֶה נִשְׂטַם, זֶה אָחִיו מְבַקֵּשׁ לְהָרְגוֹ וְזֶה אֶחָיו מְבַקְּשִׁים לְהָרְגוֹ, וְכֵן הַרְבֵּה בִּבְ\"רַ. וְעוֹד נִדְרָשׁ בּוֹ וישב, בִּקֵּשׁ יַעֲקֹב לֵישֵׁב בְּשַׁלְוָה, קָפַץ עָלָיו רָגְזוֹ שֶׁל יוֹסֵף – צַדִּיקִים מְבַקְּשִׁים לֵישֵׁב בְּשַׁלְוָה, אָמַר הַקָּבָּ\"ה לֹא דַיָּן לַצַּדִּיקִים מַה שֶּׁמְּתֻקָּן לָהֶם לָעוֹלָם הַבָּא, אֶלָּא שֶׁמְּבַקְּשִׁים לֵישֵׁב בְּשַׁלְוָה בָּעוֹלָם הַזֶּה:",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": false
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5679-01-s02-04",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9283,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 0.8833,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_37.2.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_37.2.1",
+      "quote_spans": [
+        [
+          339,
+          371
+        ]
+      ],
+      "apparatus_tier": "remez"
+    },
+    {
       "citation_id": "cit-vayeshev-5679-01-s03-01",
       "seg_index": 3,
       "source_anchor": {
@@ -3979,8 +4035,8 @@
         },
         {
           "citation_id": "cit-vayeshev-5679-01-s05-06",
-          "sefaria_ref": "Vayikra Rabbah 13:5",
-          "display_he": "ויקרא רבה י״ג:ה׳",
+          "sefaria_ref": "Tzror HaMor on Torah, Exodus 31:13:1",
+          "display_he": "צרור המור על התורה, שמות ל״א:י״ג:א׳",
           "source_text_available": true,
           "source_provider": "sefaria"
         }
@@ -3995,13 +4051,13 @@
         "char_end": 395,
         "exact_text": "בסעודת אחשורוש וממעשה ושתי"
       },
-      "category": "midrash_aggadah",
+      "category": "rishonim",
       "citation_mode": "implicit_allusion",
       "usage_role": "proof_text",
-      "display_ref_he": "ויקרא רבה י״ג:ה׳",
-      "sefaria_ref": "Vayikra Rabbah 13:5",
-      "sefaria_url": "https://www.sefaria.org/Vayikra_Rabbah_13.5",
-      "canonical_excerpt_he": "......חַדָּה וְקַלָּה בִּגְזֵרוֹתֶיהָ עַל יִשְׂרָאֵל, וְאוֹמֵר לָהֶם כִּתְבוּ עַל קֶרֶן הַשּׁוֹר שֶׁאֵין לְיִשְׂרָאֵל חֵלֶק בֵּאלֹהֵי יִשְׂרָאֵל. (בראשית ב, יד): הַהֹלֵךְ קִדְמַת אַשּׁוּר, אָמַר רַב הוּנָא כָּל הַמַּלְכֻיּוֹת נִקְרְאוּ עַל שֵׁם אַשּׁוּר, שֶׁהָיוּ מְאַשְׁרִין עַצְמָן מִיִּשְׂרָאֵל. אָמַר רַבִּי יוֹסֵי בְּרַבִּי חֲנִינָא, כָּל הַמַּלְכֻיּוֹת נִקְרְאוּ עַל שֵׁם מִצְרַיִם, עַל שֵׁם שֶׁהָיוּ מְצֵירִין לְיִשְׂרָאֵל. (בראשית ב, יד): וְהַנָּהָר הָרְבִיעִי הוּא פְרָת, הוּא אֱדוֹם שֶׁפָּרָת וְרָבָת בִּתְפִלָּתוֹ שֶׁל זָקֵן.... ...... ......",
+      "display_ref_he": "צרור המור על התורה, שמות ל״א:י״ג:א׳",
+      "sefaria_ref": "Tzror HaMor on Torah, Exodus 31:13:1",
+      "sefaria_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah%2C_Exodus_31.13.1",
+      "canonical_excerpt_he": "...להורות על ג' שבתות הרמוזים בפרשת ויכולו. ושם הארכתי בהם ובענין ג' סעודות. ולפי הפשט נראה שרמז שבתותי על שתי שבתות המיוחדים בשנה. והם שבת הגדול ושבת בנתים. וזהו אך את שבתותי תשמורו כי אות היא ביני וביניכם. ר\"ל שהם אות על קדושת הגוף ועל קדושת הנפש. שבת הגדול הוא רמז לגאולת הגוף שבו נגאלו ממצרים. שבת בנתים הוא רמז על גאולת הנפש. כי לפי חטאתם ורוע הכנתם ממצרים וממעשה העגל. לא נגאלו גאולה אמיתית עד יוה\"כ. ולכן ושמרתם את השבת הידוע. הוא רמז לשבת הגדול. ולפי שגאולת מצרים היתה בלילה. ומכת מצרים היתה במדת כה אמר ה'. שהיא פחד לילה. אמר לשון נקבה מחלליה מות יומת....",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
@@ -4013,30 +4069,30 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s05-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5061,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.513,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.1625,
-            "relevance": 0.2891,
-            "topic_alignment": 0.5443,
+            "lexical_fidelity": 0.4144,
+            "relevance": 0.791,
+            "topic_alignment": 0.1716,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
+            "work_authority_match": 0.22,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "MISSING_RARE_IDF"
+            "EXPLICIT_WORK_MISMATCH"
           ],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "re_retrieve_with_context_constraint"
         }
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Vayikra_Rabbah_13.5",
+      "source_license_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah,_Exodus_31.13.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Vayikra_Rabbah_13.5",
+      "source_version_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah,_Exodus_31.13.1",
       "cited_via": [
         {
           "citation_id": "cit-cue-vayeshev-5679-01-s05-135",
@@ -4047,22 +4103,7 @@
           "unresolved_source_id": "unres-cit-cue-vayeshev-5679-01-s05-135"
         }
       ],
-      "apparatus_tier": "remez",
-      "source_text_available": true,
-      "quoted_in_witnesses": [
-        {
-          "sefaria_ref": "Vayikra Rabbah 13:5",
-          "display_he": "ויקרא רבה י״ג:ה׳",
-          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
-          "source_text_available": true
-        },
-        {
-          "sefaria_ref": "Vayikra Rabbah 29:2",
-          "display_he": "ויקרא רבה כ״ט:ב׳",
-          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
-          "source_text_available": true
-        }
-      ]
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-cue-vayeshev-5679-01-s05-136",

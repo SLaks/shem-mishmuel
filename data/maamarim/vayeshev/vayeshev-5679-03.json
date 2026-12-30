@@ -424,6 +424,16 @@
             "text": "."
           },
           {
+            "raw_pos": 622,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 638,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 682,
             "replace_len": 1,
             "text": "."
@@ -683,14 +693,7 @@
           481
         ]
       ],
-      "apparatus_tier": "makor",
-      "extra_anchors": [
-        {
-          "char_start": 294,
-          "char_end": 349,
-          "exact_text": "שמעולם לא יצא מפיו דבר של בטלה רק פעם אחת כבמדרש פ' מקץ"
-        }
-      ]
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s16-03",
@@ -892,6 +895,89 @@
       "angle_label_he": "משמעות הביקורת במדרש על גערת יעקב ביוסף על חלומו הנבואי"
     },
     {
+      "citation_id": "cit-vayeshev-5679-01-s16-04",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 294,
+        "char_end": 349,
+        "exact_text": "שמעולם לא יצא מפיו דבר של בטלה רק פעם אחת כבמדרש פ' מקץ"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה צ״א:י׳",
+      "sefaria_ref": "Bereshit Rabbah 91:10",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_91.10",
+      "canonical_excerpt_he": "...בַּר חֲנִינָא מֵעוֹלָם לֹא אָמַר יַעֲקֹב אָבִינוּ דָּבָר שֶׁל בַּטָּלָה, אֶלָּא כָּךְ אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא, אֲנִי עוֹסֵק לְהַמְלִיךְ אֶת בְּנוֹ בְּמִצְרַיִם וְהוּא אוֹמֵר לָמָּה הֲרֵעֹתֶם לִי, הִיא דְּהוּא אָמַר (ישעיה מ, כז): נִסְתְּרָה דַּרְכִּי מֵה' וּמֵאֱלֹהַי וגו'. (בראשית מג, ז): וַיֹּאמְרוּ שָׁאוֹל שָׁאַל הָאִישׁ וגו', אָמַר רַבִּי אַבָּא בַּר כַּהֲנָא אֲפִלּוּ עֲצֵי עֲרִיסוֹתֵנוּ גִּלָּה לָנוּ. (בראשית מג, ח): וַיֹּאמֶר יְהוּדָה אֶל יִשְׂרָאֵל אָבִיו, מוּטָב תְּהֵא נֶפֶשׁ אַחַת בְּסָפֵק וְלֹא כֻּלָּם בְּוַדַּאי. (בראשית מג, ט): אָנֹכִי...",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "פרפרזה וסיכום תוכן המדרש בלשון המחבר מהזיכרון"
+      },
+      "verification": {
+        "status": "verified_paraphrase",
+        "method": "context_free_verifier_agent",
+        "confidence": 0.92,
+        "audit_id": "aud-cit-vayeshev-5679-01-s16-04",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6645,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.3931,
+            "relevance": 0.7626,
+            "topic_alignment": 0.5827,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
+        }
+      },
+      "source_provider": "sefaria",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_91.10",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_91.10",
+      "quote_spans": [
+        [
+          53,
+          74
+        ]
+      ],
+      "expounding_sources": [
+        {
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 91:10:3",
+          "display_he": "מתנות כהונה",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "ביאור תוכחת יעקב",
+          "one_line_note_he": "מפרש מדוע נתפס יעקב על דברי בטלה שהיה לו להאמין שהכל מיד השם לטובה",
+          "excerpt_he": "של בטלה. בלי טעם ולמה פתח פיו בדבר של תקלה והשיב שכבר תפס עליו הנביא על זה שנאמר למה תאמר יעקב נסתרה דרכי מה' וגו'. שהיה לו לדעת כי הכל מיד ה' ואין דבר רע יורד מן השמים:",
+          "stance": "agrees",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מאשר ומבאר את פשט לשון המדרש וטעם התוכחה"
+        },
+        {
+          "sefaria_ref": "Etz Yosef on Bereishit Rabbah 91:10:3",
+          "display_he": "עץ יוסף",
+          "relationship_tier": "primary_expounder",
+          "angle_label_he": "הגהת הנוסח וביאור ההשגחה",
+          "one_line_note_he": "המפרש מגיה את נוסח המדרש ומבאר שדבר של בטלה פירושו תליית המאורעות במקרה במקום בהשגחה פרטית מאת השם",
+          "excerpt_he": "מעולם לא אמר יעקב אבינו דבר של בטלה אלא כאן אמר הקב\"ה. כצ\"ל (יפ\"ת) ור\"ל מעולם לא אמר יעקב דבר של בטלה היינו שיתלה הנהגתו במקרה ח\"ו. אלא כאן והיינו במה שאמר למה הרעותם לי שלא ה\"ל לתלות הרעה בהם אלא בהשגחה פרטית מאת ה'. ויעקב תלה במקרה שחשב שממכירת יוסף ואילך סילק הקב\"ה השגחתו מעליו. ועז\"א אמר הקב\"ה אני עוסק להמליך בנו במצרים ועבור זה היה מכירת יוסף ומעולם לא סלקתי השגחתי ממנו והוא אומר למה הרעותם לי. כאילו סלקתי",
+          "stance": "expands",
+          "supercommentary_of": "Midrash Rabbah",
+          "stance_note_he": "מרחיב את עומק דברי המדרש בהסבר אמוני להאשמת יעקב את בניו"
+        }
+      ],
+      "angle_id": "ang-0b4f5799",
+      "angle_label_he": "משמעות הביקורת במדרש על גערת יעקב ביוסף על חלומו הנבואי",
+      "apparatus_tier": "makor"
+    },
+    {
       "citation_id": "cit-cue-vayeshev-5679-03-s02-318",
       "seg_index": 2,
       "source_anchor": {
@@ -1040,7 +1126,20 @@
       "source_license_url": "https://www.sefaria.org/Pesach_Haggadah,_Magid,_First_Fruits_Declaration_3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Pesach_Haggadah,_Magid,_First_Fruits_Declaration_3",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "extra_anchors": [
+        {
+          "char_start": 622,
+          "char_end": 638,
+          "exact_text": "אנוס עפ\"י הדיבור",
+          "quote_spans": [
+            [
+              23,
+              49
+            ]
+          ]
+        }
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5679-01-s17-03",
@@ -1253,66 +1352,6 @@
         [
           110,
           139
-        ]
-      ],
-      "apparatus_tier": "remez"
-    },
-    {
-      "citation_id": "cit-vayeshev-5679-01-s17-07",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 622,
-        "char_end": 638,
-        "exact_text": "אנוס עפ\"י הדיבור"
-      },
-      "category": "rishonim",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "ביאור הריטב\"א על הגדה של פסח, מגיד, ארמי אבד אבי ג׳:ב׳",
-      "sefaria_ref": "Commentary of Ritva on Pesach Haggadah, Magid, First Fruits Declaration 3:2",
-      "sefaria_url": "https://www.sefaria.org/Commentary_of_Ritva_on_Pesach_Haggadah,_Magid,_First_Fruits_Declaration_3.2",
-      "canonical_excerpt_he": "ואמרו אנוס על פי הדיבור, כי היה יודע הגזירה הבאה ואעפ\"כ לא שב לאחור.",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 1.0,
-        "audit_id": "aud-cit-vayeshev-5679-01-s17-07",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7577,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
-        }
-      },
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "source_url": "https://www.sefaria.org/Commentary_of_Ritva_on_Pesach_Haggadah,_Magid,_First_Fruits_Declaration_3.2",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Commentary_of_Ritva_on_Pesach_Haggadah,_Magid,_First_Fruits_Declaration_3.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Commentary_of_Ritva_on_Pesach_Haggadah,_Magid,_First_Fruits_Declaration_3.2",
-      "quote_spans": [
-        [
-          6,
-          23
         ]
       ],
       "apparatus_tier": "remez"
@@ -1687,8 +1726,17 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "במדרש ויגער בו אביו, אמר",
       "title_he": "משמעות הביקורת במדרש על גערת יעקב ביוסף על חלומו הנבואי",
-      "synthesis_he": "בראשית רבה פ״ד:י״ב: ראו בבראשית רבה פ״ד י״ב כיצד רשם יעקב ברוח הקודש את מועד החלום והתרחשותו · גור אריה על בראשית ל״ז:י׳:ב׳: ראו בגור אריה למהר״ל על ל״ז י׳ שאף לפי הפשט לא פקפק יעקב באמיתות החלום · ישמח משה, וישב י״ג:א׳: הישמח משה והשם משמואל פותחים באותה סתירה: יעקב הכיר שהחלום אמיתי ונבואי כמפורש באביו שמר את הדבר, ומדוע אפוא גער בו. הישמח משה מפרש ברמה",
+      "synthesis_he": "בראשית רבה צ״א:י׳: משמעות הביקורת במדרש על גערת יעקב ביוסף על חלומו הנבואי · בראשית רבה פ״ד:י״ב: ראו בבראשית רבה פ״ד י״ב כיצד רשם יעקב ברוח הקודש את מועד החלום והתרחשותו · מתנות כהונה: מפרש מדוע נתפס יעקב על דברי בטלה שהיה לו להאמין שהכל מיד השם לטובה · גור אריה על בראשית ל״ז:י׳:ב׳: ראו בגור אריה למהר״ל על ל״ז י׳ שאף לפי הפשט לא פקפק יעקב באמיתות החלום",
       "steps": [
+        {
+          "stratum": "chazal_piyyut_midrash",
+          "rhetorical_stance": "yesod_lineage",
+          "display_ref_he": "בראשית רבה צ״א:י׳",
+          "sefaria_ref": "Bereshit Rabbah 91:10",
+          "source_url": "https://www.sefaria.org/Bereshit_Rabbah_91.10",
+          "excerpt_he": "...בַּר חֲנִינָא מֵעוֹלָם לֹא אָמַר יַעֲקֹב אָבִינוּ דָּבָר שֶׁל בַּטָּלָה, אֶלָּא כָּךְ אָמַר הַקָּדוֹשׁ בָּרוּךְ הוּא, אֲנִי עוֹסֵק לְהַמְלִיךְ אֶת",
+          "note_he": "משמעות הביקורת במדרש על גערת יעקב ביוסף על חלומו הנבואי"
+        },
         {
           "stratum": "chazal_piyyut_midrash",
           "rhetorical_stance": "yesod_lineage",
@@ -1697,6 +1745,14 @@
           "source_url": "https://www.sefaria.org/Bereshit_Rabbah_84.12",
           "excerpt_he": "וַיְקַנְאוּ בוֹ אֶחָיו וְאָבִיו שָׁמַר (בראשית לז, יא), אָמַר רַבִּי לֵוִי נָטַל קוּלְמוּס וְכָתַב בְּאֵיזֶה יוֹם וּבְאֵיזֶה שָׁעָה בְּאֵיזֶה מָקוֹם. אָמַר",
           "note_he": "ראו בבראשית רבה פ״ד י״ב כיצד רשם יעקב ברוח הקודש את מועד החלום והתרחשותו"
+        },
+        {
+          "stratum": "rishonim_supercommentaries",
+          "rhetorical_stance": "complementary_elaboration",
+          "display_ref_he": "מתנות כהונה",
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 91:10:3",
+          "excerpt_he": "של בטלה. בלי טעם ולמה פתח פיו בדבר של תקלה והשיב שכבר תפס עליו הנביא על זה שנאמר למה תאמר יעקב נסתרה דרכי מה' וגו'. שהיה לו לדעת כי הכל מיד",
+          "note_he": "מפרש מדוע נתפס יעקב על דברי בטלה שהיה לו להאמין שהכל מיד השם לטובה"
         },
         {
           "stratum": "maharal_shelah_ramchal",

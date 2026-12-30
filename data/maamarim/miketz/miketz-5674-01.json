@@ -2572,12 +2572,13 @@
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
       "usage_role": "kushya_target",
-      "display_ref_he": "שמות רבה ב׳:ה׳",
-      "sefaria_ref": "Shemot Rabbah 2:5",
-      "sefaria_url": "https://www.sefaria.org/Shemot_Rabbah_2.5",
-      "canonical_excerpt_he": "...וְדִבְּרָה עִמּוֹ מִתּוֹךְ הַסְּנֶה. רַבִּי אֱלִיעֶזֶר אוֹמֵר, מָה הַסְּנֶה שָׁפָל מִכָּל הָאִילָנוֹת שֶׁבָּעוֹלָם, כָּךְ הָיוּ יִשְׂרָאֵל שְׁפָלִים וִיְרוּדִים לְמִצְרַיִם, לְפִיכָךְ נִגְלָה עֲלֵיהֶם הַקָּדוֹשׁ, בָּרוּךְ הוּא וּגְאָלָם, שֶׁנֶּאֱמַר (שמות ג, ח): וָאֵרֵד לְהַצִּילוֹ מִיַּד מִצְרַיִם. רַבִּי יוֹסֵי אוֹמֵר, כְּשֵׁם שֶׁהַסְּנֶה קָשֶׁה מִכָּל הָאִילָנוֹת, וְכָל עוֹף שֶׁנִּכְנַס לְתוֹךְ הַסְּנֶה אֵין יוֹצֵא בְּשָׁלוֹם, כָּךְ הָיָה שִׁעְבּוּד מִצְרַיִם קָשֶׁה לִפְנֵי הַמָּקוֹם מִכָּל הַשִּׁעְבּוּדִים שֶׁבָּעוֹלָם, שֶׁנֶּאֱמַר (שמות...",
+      "display_ref_he": "מדרש תנחומא (בובר), וישב ט״ו:ג׳",
+      "sefaria_ref": "Midrash Tanchuma Buber, Vayeshev 15:3",
+      "sefaria_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Vayeshev_15.3",
+      "canonical_excerpt_he": "ויוסף הורד מצרימה. הורד השבט למצרים, למה הדבר דומה, לפרה שהיו מבקשים להכניסה למקולין, ולא היתה מבקשת ליכנס, מה עשו, נטלו בנה (לבית המזבח) והכניסוהו למקולין, והתחיל בנה גועה, ונכנסה אמו אחריו שלא בטובתה, כך יעקב אבינו ובניו היו הפרה, שנאמר כי כפרה סוררה (הושע ד טז), ויוסף ירד תחלה למצרים, לקיים גזירה שנגזרה על הזקן שנאמר ועבדום וענו אותם וגו' (בראשית טו יג), והיה יעקב מתירא לירד, מה עשה הקב\"ה הוריד יוסף למצרים, ומשך לאביו שלא בטובתו, לכך נאמר ויוסף הורד מצרימה.",
       "source_text_available": true,
       "source_provider": "sefaria",
+      "source_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Vayeshev_15.3",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true,
@@ -2590,13 +2591,13 @@
         "audit_id": "aud-cit-cue-miketz-5674-01-s02-108",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5376,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.4295,
+          "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.245,
-            "relevance": 0.3663,
-            "topic_alignment": 0.3229,
+            "lexical_fidelity": 0.31,
+            "relevance": 0.0404,
+            "topic_alignment": 0.2175,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2606,34 +2607,14 @@
           "action_flags": [
             "MISSING_RARE_IDF"
           ],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_2.5",
+      "source_license_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Vayeshev_15.3",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shemot_Rabbah_2.5",
-      "apparatus_tier": "remez",
-      "quoted_in_witnesses": [
-        {
-          "sefaria_ref": "Midrash Tanchuma Buber, Vayeshev 15:3",
-          "display_he": "מדרש תנחומא (בובר), וישב ט״ו:ג׳",
-          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
-          "source_text_available": true
-        },
-        {
-          "sefaria_ref": "Shemot Rabbah 2:5",
-          "display_he": "שמות רבה ב׳:ה׳",
-          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
-          "source_text_available": true
-        },
-        {
-          "sefaria_ref": "Shemot Rabbah 1:8",
-          "display_he": "שמות רבה א׳:ח׳",
-          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
-          "source_text_available": true
-        }
-      ]
+      "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma_Buber,_Vayeshev_15.3",
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-miketz-5674-01-08",

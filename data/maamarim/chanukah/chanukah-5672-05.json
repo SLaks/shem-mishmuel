@@ -1250,10 +1250,10 @@
       "category": "maharal",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "נר מצוה, חלק א׳ ל״א",
-      "sefaria_ref": "Ner Mitzvah, Volume I 31",
-      "sefaria_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_I_31",
-      "canonical_excerpt_he": "והנה דניאל שראה החיה (-השניה-) [השלישית] שהיא נמר, ונבוכדנצר ראה אותה נחושת (דניאל ב, לט), הכל הוא ענין אחד, כי נאמר על העז פנים - כמו שהוא נמר שהוא עז- \"ומצחך נחושה\" (ישעיה מח, ד). ויראה כי בשביל כך היה לנמר שראה דניאל ד' גדפין של עוף (דניאל ז, ו), שבשביל שהיו עזים, הלכו לכבוש את כל העולם. כי מי שאינו עז, יש בו כובד הטבע, ומבקש ההנחה, ואינו מבקש התנועה. אבל מי שהוא עז, הוא כמו אש, כמו שאמר[נו] למעלה, כי העז הוא כמו אש, אשר אין לו ההנחה כלל. ולכך היה מלכות הזה משוטט בכל העולם....",
+      "display_ref_he": "נר מצוה, חלק ב׳ ב׳",
+      "sefaria_ref": "Ner Mitzvah, Volume II 2",
+      "sefaria_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_2",
+      "canonical_excerpt_he": "והתבאר כי מלכות יון הוא מוכן להתנגד לישראל במה שיש להם תורה ומצות אלקיות. כי אל מלכות זו שייך לה החכמה שהיא שכל האדם בלבד, לא השכל האלקי הנבדל, אשר היא התורה האלקית, שהיא השכל הנבדל האלקי לגמרי. וכן אל בית המקדש, שיש לו מעלה אלקית קדושה, הם מתנגדים ביותר לה, המלכות הזאת. כי התורה ובית המקדש הם שתי מדרגות זו על זו, כמו שאמרו בכל מקום שנים אלו יחד (אבות פ\"ה מ\"כ); 'יהי רצון מלפניך ה' אלקינו שיבנה בית המקדש במהרה בימינו*, ותן חלקינו בתורתך', כמו שהוא מבואר במקום אחר. ולכך היו מתנגדים אל המצות התורה ולבית המקדש בפרט.",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
@@ -1266,13 +1266,13 @@
         "audit_id": "aud-cit-chanukah-5672-05-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6207,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.585,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.4286,
-            "relevance": 0.7462,
-            "topic_alignment": 0.3275,
+            "lexical_fidelity": 0.3263,
+            "relevance": 0.5171,
+            "topic_alignment": 0.3313,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1280,36 +1280,21 @@
             "chronological_plausibility": 0.92
           },
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_I_31",
+      "source_license_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_2",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_I_31",
-      "apparatus_tier": "remez",
-      "quoted_in_witnesses": [
-        {
-          "sefaria_ref": "Ner Mitzvah, Volume II 2",
-          "display_he": "נר מצוה, חלק ב׳ ב׳",
-          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
-          "source_text_available": true
-        },
-        {
-          "sefaria_ref": "Ner Mitzvah, Volume I 31",
-          "display_he": "נר מצוה, חלק א׳ ל״א",
-          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
-          "source_text_available": true
-        },
-        {
-          "sefaria_ref": "Ner Mitzvah, Volume II 28",
-          "display_he": "נר מצוה, חלק ב׳ כ״ח",
-          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
-          "source_text_available": true
-        }
+      "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_2",
+      "quote_spans": [
+        [
+          74,
+          121
+        ]
       ],
-      "source_text_available": true
+      "apparatus_tier": "makor"
     },
     {
       "citation_id": "cit-cue-chanukah-5672-05-s02-009",

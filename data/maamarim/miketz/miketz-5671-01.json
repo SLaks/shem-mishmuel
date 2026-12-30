@@ -704,6 +704,7 @@
           },
           "resolves_step_id": "p3-m1",
           "linked_citation_ids": [
+            "cit-iv-miketz-5671-01-s03-02",
             "cit-cue-miketz-5671-01-s03-048",
             "cit-iv-miketz-5671-01-s03-01",
             "cit-miketz-5671-01-s03-prov21",
@@ -1720,6 +1721,63 @@
       "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים"
     },
     {
+      "citation_id": "cit-iv-miketz-5671-01-s03-02",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 1584,
+        "char_end": 1610,
+        "exact_text": "יוסף להשבטים אתם הגוף ואני"
+      },
+      "category": "tanach",
+      "citation_mode": "paraphrase",
+      "usage_role": "proof_text",
+      "display_ref_he": "רות",
+      "sefaria_ref": "External:רות",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
+      "verification": {
+        "status": "unconfirmed_marked_circle",
+        "method": "deterministic_ngram",
+        "confidence": 0.97,
+        "audit_id": "aud-cit-iv-miketz-5671-01-s03-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 0.95
+          },
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
+        }
+      },
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-miketz-5671-01-s03-048",
+          "sefaria_ref": "Bereshit Rabbah 100",
+          "display_he": "בראשית רבה ק׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ],
+      "angle_id": "ang-4c73bd60",
+      "angle_label_he": "החילוק בין עבודת שבת ויום טוב ביוסף והשבטים",
+      "apparatus_tier": "makor",
+      "unresolved_source_id": "unres-24721019d9"
+    },
+    {
       "citation_id": "cit-cue-miketz-5671-01-s03-048",
       "seg_index": 3,
       "source_anchor": {
@@ -1766,6 +1824,14 @@
         }
       },
       "chain_children": [
+        {
+          "citation_id": "cit-iv-miketz-5671-01-s03-02",
+          "sefaria_ref": "External:רות",
+          "display_he": "רות",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-24721019d9"
+        },
         {
           "citation_id": "cit-iv-miketz-5671-01-s03-01",
           "sefaria_ref": "Deuteronomy 33:16",

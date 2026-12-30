@@ -196,7 +196,8 @@
           ],
           "linked_citation_ids": [
             "cit-vayigash-5672-03-03",
-            "cit-vayigash-5672-03-s01-eccl8"
+            "cit-vayigash-5672-03-s01-eccl8",
+            "cit-vayigash-5672-03-s01-bm84a"
           ],
           "sugya_dossier_ids": [
             "dos-c818e24d03"
@@ -454,6 +455,66 @@
         ]
       ],
       "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-vayigash-5672-03-s01-bm84a",
+      "seg_index": 1,
+      "source_anchor": {
+        "char_start": 246,
+        "char_end": 278,
+        "exact_text": "ושופרי' דיעקב מעין שופרי' דאדה\"ר"
+      },
+      "category": "bavli",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "בבא מציעא פ״ד ע״א",
+      "sefaria_ref": "Bava Metzia 84a:8",
+      "sefaria_url": "https://www.sefaria.org/Bava_Metzia_84a.8",
+      "canonical_excerpt_he": "אִינִי? וְהָאָמַר מָר: שׁוּפְרֵיהּ דְּרַב כָּהֲנָא מֵעֵין שׁוּפְרֵיהּ דְּרַבִּי אֲבָהוּ, שׁוּפְרֵיהּ דְּרַבִּי אֲבָהוּ מֵעֵין שׁוּפְרֵיהּ דְּיַעֲקֹב אָבִינוּ, שׁוּפְרֵיהּ דְּיַעֲקֹב אָבִינוּ מֵעֵין שׁוּפְרֵיהּ דְּאָדָם הָרִאשׁוֹן! וְאִילּוּ רַבִּי יוֹחָנָן לָא קָא חָשֵׁיב לֵיהּ! שָׁאנֵי רַבִּי יוֹחָנָן, דְּהַדְרַת פָּנִים לָא הַוְיָא לֵיהּ.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "ציטוט מהזיכרון בהשמטת תיבת אבינו ושימוש בקיצורים"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.99,
+        "audit_id": "aud-cit-vayigash-5672-03-s01-bm84a",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.5173,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.4333,
+            "relevance": 0.524,
+            "topic_alignment": 0.1969,
+            "surrounding_context": 0.45,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "VERSE_ONLY_CONTEXT_MISMATCH"
+          ],
+          "recommended_action": "blind_review_topic_alignment"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bava_Metzia_84a.8",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bava_Metzia_84a.8",
+      "quote_spans": [
+        [
+          159,
+          229
+        ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5672-03-02",

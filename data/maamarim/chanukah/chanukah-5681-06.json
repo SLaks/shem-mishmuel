@@ -231,8 +231,7 @@
           },
           "linked_parallel_ids": [
             "par-chanukah-5681-06-02",
-            "par-chanukah-5681-06-03",
-            "par-pp-chanukah-5681-06-s02-torah-or-terumah-80a-s"
+            "par-chanukah-5681-06-03"
           ],
           "linked_citation_ids": [
             "cit-chanukah-5681-06-s02-01",
@@ -251,7 +250,7 @@
       "sefaria_segment_ref": "Shem MiShmuel, Chanukah 68:3",
       "discourse_role": "yesod",
       "source_raw": "והנה היוונים החשיכו עיניהם של ישראל וכשגברו מלכות בית חשמונאי ונצחום נהפך הדבר והי' אור ישראל לאש וקדושו ללהב ונתקיים הכתוב להבה תלהט רשעים, ומעין זה נשאר לדורות שאור ישראל מאיר אף מחוץ לגבול הקדושה, וזה שעושין פועל דמיוני לזה ומדליקין על פתח ביתם מבחוץ, ומעט האור ידחה רב חושך:",
-      "source_nikud": "וְהִנֵּה הַיְּוָונִים הֶחְשִׁיכוּ עֵינֵיהֶם שֶׁל יִשְׂרָאֵל וּכְשֶׁגָּבְרוּ מַלְכוּת בֵּית חַשְׁמוֹנַאי וְנִצְּחוּם נֶהְפַּךְ הַדָּבָר וְהָיָ' אוֹר יִשְׂרָאֵל לְאֵשׁ וּקְדוֹשׁוֹ לְלַהַב וְנִתְקַיֵּים הַכָּתוּב לֶהָבָה תְּלַהֵט רְשָׁעִים, וּמֵעֵין זֶה נִשְׁאַר לְדוֹרוֹת שֶׁאוֹר יִשְׂרָאֵל מֵאִיר אַף מִחוּץ לִגְבוּל הַקְּדוּשָּׁה, וְזֶה שֶׁעוֹשִׂין פּוֹעַל דִּמְיוֹנִי לָזֶה וּמַדְלִיקִין עַל פֶּתַח בֵּיתָם מִבַּחוּץ, וּמְעַט הָאוֹר יִדְחֶה רַב חוֹשֶׁךְ:",
+      "source_nikud": "וְהִנֵּה הַיְּוָונִים הֶחְשִׁיכוּ עֵינֵיהֶם שֶׁל יִשְׂרָאֵל וּכְשֶׁגָּבְרוּ מַלְכוּת בֵּית חַשְׁמוֹנַאי וְנִצְּחוּם נֶהְפַּךְ הַדָּבָר וְהָיָ' אוֹר יִשְׂרָאֵל לְאֵשׁ וּקְדוֹשׁוֹ לְלַהַב וְנִתְקַיֵּים הַכָּתוּב לֶהָבָה תְּלַהֵט רְשָׁעִים, וּמֵעֵין זֶה נִשְׁאַר לְדוֹרוֹת שֶׁאוֹר יִשְׂרָאֵל מֵאִיר אַף מִחוּץ לִגְבוּל הַקְּדוּשָּׁה, וְזֶה שֶׁעוֹשִׂין פּוֹעַל דִּמְיוֹנִי לָזֶה וּמַדְלִיקִין עַל פֶּתַח בֵּיתָם מִבַּחוּץ, וּמְעַט הָאוֹר יִדְחֶה רַב חוֹשֶׁךְ:",
       "rashei_tevos": [],
       "resolves_kushya_ids": [],
       "editorial": {
@@ -314,6 +313,7 @@
           },
           "resolves_step_id": "p2-m1",
           "linked_citation_ids": [
+            "cit-mem-chanukah-5681-06-s03-02",
             "cit-mem-chanukah-5681-06-s03-01",
             "cit-chanukah-5681-06-s03-01",
             "cit-chanukah-5681-06-s03-02",
@@ -708,6 +708,66 @@
         ]
       ],
       "apparatus_tier": "makor"
+    },
+    {
+      "citation_id": "cit-mem-chanukah-5681-06-s03-02",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 5,
+        "char_end": 35,
+        "exact_text": "היוונים החשיכו עיניהם של ישראל"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "בראשית רבה ב׳:ד׳",
+      "sefaria_ref": "Bereshit Rabbah 2:4",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
+      "canonical_excerpt_he": "...לְהָבִיא אֶת הָמָן. וְחשֶׁךְ, זֶה גָּלוּת יָוָן, שֶׁהֶחֱשִׁיכָה עֵינֵיהֶם שֶׁל יִשְׂרָאֵל בִּגְזֵרוֹתֵיהֶן, שֶׁהָיְתָה אוֹמֶרֶת לָהֶם, כִּתְבוּ עַל קֶרֶן הַשּׁוֹר שֶׁאֵין לָכֶם חֵלֶק בֵּאלֹהֵי יִשְׂרָאֵל. עַל פְּנֵי תְהוֹם, זֶה גָּלוּת מַמְלֶכֶת הָרְשָׁעָה, שֶׁאֵין לָהֶם חֵקֶר כְּמוֹ הַתְּהוֹם, מַה הַתְּהוֹם הַזֶּה אֵין לוֹ חֵקֶר, אַף הָרְשָׁעִים כֵּן. וְרוּחַ אֱלֹהִים מְרַחֶפֶת, זֶה רוּחוֹ שֶׁל מֶלֶךְ הַמָּשִׁיחַ, הֵיאַךְ מָה דְאַתְּ אָמַר (ישעיה יא, ב):...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "קיצור וניסוח מחודש של לשון המדרש היוונים החשיכו במקום גלות יון שהחשיכה"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-chanukah-5681-06-s03-02",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.6004,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
+          "dimensions": {
+            "lexical_fidelity": 0.4417,
+            "relevance": 0.3424,
+            "topic_alignment": 0.5118,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [
+            "MISSING_RARE_IDF"
+          ],
+          "recommended_action": "blind_review_relevance"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_2.4",
+      "quote_spans": [
+        [
+          52,
+          92
+        ]
+      ],
+      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-chanukah-5681-06-s03-01",
@@ -1470,51 +1530,6 @@
       "blueprint_step_ids": [
         "p4-m1"
       ]
-    },
-    {
-      "parallel_id": "par-pp-chanukah-5681-06-s02-torah-or-terumah-80a-s",
-      "tier": "iyun",
-      "seg_index": 2,
-      "dibur_hamatchil_he": "ענין מה שמקדימין נ\"ח לנר",
-      "target_work": {
-        "sefer_he": "תורה אור",
-        "author_he": "רבי שניאור זלמן מלאדי (בעל התניא)",
-        "intellectual_stream": "classic_chassidus",
-        "stream_label_he": "חסידות קלאסית",
-        "reliability": "primary",
-        "court_id": "chabad"
-      },
-      "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
-      "sefaria_ref": "Torah Or, Terumah 80a",
-      "sefaria_url": "https://www.sefaria.org/Torah_Or",
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Torah_Or",
-      "target_excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל אחר כך החפץ לרשותו.",
-      "relationship_type": "halachic_bridge",
-      "rhetorical_stance": "halachic_aggadic_bridge",
-      "stratum": "beshtian_chabad_general",
-      "scope": "segment",
-      "footnote_he": "בעל התניא בתורה אור מבאר את עליית בירורי ששת ימי המעשה לקדושת השבת על פי משל הלכתי מדיני קניין כסף: ירידת הכוחות לברר ניצוצות בחול היא נתינת הדמים שעל ידה נשלם הקניין בשבת.",
-      "verification": {
-        "status": "verified",
-        "audit_id": "aud-par-pp-chanukah-5681-06-s02-torah-or-terumah-80a-s",
-        "blind_scores": {
-          "shared_anchor": 2,
-          "conceptual_depth": 4,
-          "pedagogical_value": 2,
-          "total": 8
-        },
-        "blind_target_thesis_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
-      },
-      "guiding_question_he": "כיצד משמש משל קניין הכסף בתורה אור לביאור היחס בין עבודת הבירורים בימי המעשה לבין עליית השבת?",
-      "one_line_note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת.",
-      "blueprint_step_ids": [
-        "p2-m1"
-      ],
-      "sugya_dossier_id": "dos-c4d9f1a218",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Torah_Or"
     }
   ],
   "theme_memberships": [
@@ -1552,7 +1567,7 @@
       "blueprint_step_id": "p2-m1",
       "dibur_hamatchil_he": "ענין מה שמקדימין נ\"ח לנר",
       "title_he": "הסבר נר שבת משום שלום ביתו כשלום פנימי בלב האדם",
-      "synthesis_he": "נר מצוה, חלק ב׳ כ״א: השם משמואל מבאר בשם האבני נזר ששלום ביתו של נר שבת הוא פיוס בין הגוף המושך לחומריות לבין הנשמה המושכת לרוחניות. המהרל בספר נר מצוה מעגן יסוד · תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א: משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת. · שם משמואל, חנוכה תרע\"ג: בשני המאמרים מביא המחבר את דברי אביו האבני נזר שנר שבת משום שלום ביתו מכוון לשלום בין הנשמה לגוף שהוא בית הנשמה. אולם בעוד שבחנוכה תרע\"ג",
+      "synthesis_he": "נר מצוה, חלק ב׳ כ״א: השם משמואל מבאר בשם האבני נזר ששלום ביתו של נר שבת הוא פיוס בין הגוף המושך לחומריות לבין הנשמה המושכת לרוחניות. המהרל בספר נר מצוה מעגן יסוד · שם משמואל, חנוכה תרע\"ג: בשני המאמרים מביא המחבר את דברי אביו האבני נזר שנר שבת משום שלום ביתו מכוון לשלום בין הנשמה לגוף שהוא בית הנשמה. אולם בעוד שבחנוכה תרע\"ג",
       "steps": [
         {
           "stratum": "maharal_shelah_ramchal",
@@ -1562,15 +1577,6 @@
           "source_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_21",
           "excerpt_he": "...ועוד, כי כאשר הושלם העולם, קבל העולם צורה האלקית, כמו שהגוף מן האדם כאשר הושלם, מקבל הנשמה האלקית, שנקראת 'נר', כמו שהתבאר למעלה כי יקרא הנשמה 'נר'. וכך",
           "note_he": "השם משמואל מבאר בשם האבני נזר ששלום ביתו של נר שבת הוא פיוס בין הגוף המושך לחומריות לבין הנשמה המושכת לרוחניות. המהרל בספר נר מצוה מעגן יסוד זה בתורת הצורה והחומר: הנשמה"
-        },
-        {
-          "stratum": "beshtian_chabad_general",
-          "rhetorical_stance": "halachic_aggadic_bridge",
-          "display_ref_he": "תורה אור (בעל התניא), פרשת תרומה דף פ׳ ע״א",
-          "sefaria_ref": "Torah Or, Terumah 80a",
-          "source_url": "https://www.sefaria.org/Torah_Or",
-          "excerpt_he": "לכן אומרים בברכה מעין שבע דמעלי שבתא קונה שמים וארץ, כי עליות העולמות בשבת מכל מה שנתברר בששת ימי המעשה הוא כמשל הקנין שהלוקח נותן תחלה כסף ועל ידי זה מקבל",
-          "note_he": "משל הלכתי מדיני קניין לביאור עליית בירורי ששת ימי המעשה לרשות היחיד בשבת."
         },
         {
           "stratum": "internal_same_parsha_cross_year",

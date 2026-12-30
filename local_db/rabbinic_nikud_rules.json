@@ -3,6 +3,368 @@
   "description": "Declarative prefix-free Rabbinic/Chassidic nikud collocation guardrails. Proclitic variants and vocalization are computed automatically by smlib.hebrew_norm, and every rule is strictly consonant-lock checked at load time.",
   "rules": [
     {
+      "rule_id": "colloc_leheiter_halachic_permission",
+      "stem": "להיתר",
+      "target_pointed": "לְהֵיתֵּר",
+      "allowed_prefixes": [
+        "",
+        "ו"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_window": {
+        "radius": 5,
+        "match_proclitics": true,
+        "stems": [
+          "מפורש",
+          "בתורה",
+          "אסור",
+          "איסור",
+          "מותר",
+          "חכמים",
+          "גזרו",
+          "להחמיר"
+        ]
+      }
+    },
+    {
+      "rule_id": "colloc_heram_hiphil_3mp_obj",
+      "stem": "הראם",
+      "target_pointed": "הֶרְאָם",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ש"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "השי\"ת",
+        "הקב\"ה",
+        "ה'",
+        "הש\"י",
+        "אלקים",
+        "נסים",
+        "אותות"
+      ]
+    },
+    {
+      "rule_id": "colloc_vayeritzuhu_verse_quote",
+      "stem": "ויריצוהו",
+      "target_pointed": "וַיְרִיצוּהוּ",
+      "allowed_prefixes": [
+        ""
+      ],
+      "require_prev": [
+        "כתיב",
+        "שנאמר",
+        "דכתיב",
+        "כמ\"ש",
+        "הכתוב"
+      ]
+    },
+    {
+      "rule_id": "colloc_shorah_participle_rests",
+      "stem": "שורה",
+      "target_pointed": "שׁוֹרָה",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ש"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "בו",
+        "בה",
+        "בהם",
+        "עליו",
+        "עליהם",
+        "עליה",
+        "עלי'",
+        "ברכה",
+        "קדושה",
+        "שכינה",
+        "השכינה"
+      ]
+    },
+    {
+      "rule_id": "colloc_kechayot_wild_beasts",
+      "stem": "כחיות",
+      "target_pointed": "כְּחַיּוֹת",
+      "allowed_prefixes": [
+        "",
+        "ו"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_window": {
+        "radius": 4,
+        "match_proclitics": true,
+        "stems": [
+          "קשים",
+          "נעשים",
+          "נגדן",
+          "רעות",
+          "השדה",
+          "יער",
+          "טרף"
+        ]
+      }
+    },
+    {
+      "rule_id": "colloc_sheshavat_past_verb_after_goy",
+      "stem": "ששבת",
+      "target_pointed": "שֶׁשָּׁבַת",
+      "allowed_prefixes": [
+        "",
+        "ו"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_prev": [
+        "גוי",
+        "עכו\"ם",
+        "נכרי"
+      ]
+    },
+    {
+      "rule_id": "colloc_sheshavat_past_verb_divine_subj",
+      "stem": "ששבת",
+      "target_pointed": "שֶׁשָּׁבַת",
+      "allowed_prefixes": [
+        "",
+        "ו"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "השי\"ת",
+        "הקב\"ה",
+        "ה'",
+        "הש\"י",
+        "ממלאכתו",
+        "בו"
+      ]
+    },
+    {
+      "rule_id": "colloc_haol_yoke_of_heaven",
+      "stem": "העול",
+      "target_pointed": "הָעוֹל",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ב",
+        "ל",
+        "מ",
+        "כ"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_segment_tokens": [
+        "עול",
+        "מלכות",
+        "לסבול",
+        "סובלים",
+        "קבלת"
+      ]
+    },
+    {
+      "rule_id": "colloc_taam_tasted_verb_after_neg_or_metikut",
+      "stem": "טעם",
+      "target_pointed": "טָעַם",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ש"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "מתיקות",
+        "טעם"
+      ],
+      "forbid_prev": [
+        "מה",
+        "איזה",
+        "בלי",
+        "בלא",
+        "אין",
+        "יש",
+        "משום",
+        "מחמת",
+        "מפני"
+      ]
+    },
+    {
+      "rule_id": "colloc_shehara_definite_evil",
+      "stem": "שהרע",
+      "target_pointed": "שֶׁהָרַע",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "כ"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "הוא",
+        "בו",
+        "בהם",
+        "שבו",
+        "שלו",
+        "אינו",
+        "מתגבר",
+        "שולט"
+      ]
+    },
+    {
+      "rule_id": "colloc_rubbo_majority_before_tov_ra",
+      "stem": "רבו",
+      "target_pointed": "רֻבּוֹ",
+      "allowed_prefixes": [
+        "",
+        "ו"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_prev": [
+        "אם",
+        "ואם",
+        "שאם",
+        "כי",
+        "שזה"
+      ],
+      "require_next": [
+        "רע",
+        "טוב",
+        "זכיות",
+        "עונות",
+        "כך"
+      ]
+    },
+    {
+      "rule_id": "colloc_bassar_shel_angelic_prince",
+      "stem": "בשר",
+      "target_pointed": "בַּשַּׂר",
+      "allowed_prefixes": [
+        "",
+        "ו"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "של"
+      ],
+      "require_next_window": {
+        "radius": 2,
+        "tokens": [
+          "עשו",
+          "מצרים",
+          "פרס",
+          "יון",
+          "אדום",
+          "מלך",
+          "אומה"
+        ]
+      }
+    },
+    {
+      "rule_id": "colloc_leyesh_ontological_entity",
+      "stem": "ליש",
+      "target_pointed": "לְיֵשׁ",
+      "allowed_prefixes": [
+        "",
+        "ו"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_any_window": {
+        "prev_radius": 2,
+        "next_radius": 2,
+        "prev_tokens": [
+          "נחשב",
+          "נחשבין",
+          "נחשבים",
+          "נחשבת",
+          "להיות",
+          "נעשה"
+        ],
+        "next_tokens": [
+          "בפ\"ע",
+          "בפני",
+          "גמור",
+          "ונפרד"
+        ]
+      }
+    },
+    {
+      "rule_id": "colloc_hamar_bitter_adjective",
+      "stem": "המר",
+      "target_pointed": "הַמָּר",
+      "allowed_prefixes": [
+        ""
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_prev_stems_proclitic": [
+        "עונש",
+        "צער",
+        "גלות",
+        "מוות",
+        "מות",
+        "דין",
+        "סבל",
+        "כאב"
+      ]
+    },
+    {
+      "rule_id": "colloc_sheinnah_piel_providence",
+      "stem": "שאנה",
+      "target_pointed": "שֶׁאִנָּה",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "כ"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "ה'",
+        "השי\"ת",
+        "הקב\"ה",
+        "לידו",
+        "לידם",
+        "להם"
+      ]
+    },
+    {
+      "rule_id": "colloc_shenitzchu_piel_victory",
+      "stem": "שנצחו",
+      "target_pointed": "שֶׁנִּצְּחוּ",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "כ"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "בניו",
+        "החשמונאים",
+        "ישראל",
+        "את"
+      ]
+    },
+    {
+      "rule_id": "colloc_reisho_poverty_proverbs",
+      "stem": "רישו",
+      "target_pointed": "רֵישׁוֹ",
+      "allowed_prefixes": [
+        ""
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_prev": [
+        "את"
+      ],
+      "require_window": {
+        "radius": 6,
+        "match_proclitics": true,
+        "stems": [
+          "עמלו",
+          "ישכח",
+          "דלות",
+          "עניות",
+          "רישם"
+        ]
+      }
+    },
+    {
       "rule_id": "colloc_avel_mourner_predicate",
       "stem": "אבל",
       "target_pointed": "אָבֵל",

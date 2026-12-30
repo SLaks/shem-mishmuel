@@ -514,7 +514,8 @@
             "cit-vaeschanan-5675-02-05",
             "cit-cue-vaeschanan-5675-02-s03-029",
             "cit-vaeschanan-5675-02-06",
-            "cit-cue-vaeschanan-5675-02-s03-030"
+            "cit-cue-vaeschanan-5675-02-s03-030",
+            "cit-mem-vaeschanan-5675-02-s03-01"
           ],
           "linked_self_ref_ids": [
             "sref-knal-vaeschanan-5675-02-s03-290"
@@ -1081,6 +1082,64 @@
       "source_license_url": "https://www.sefaria.org/Numbers_21.7",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Numbers_21.7",
+      "apparatus_tier": "remez"
+    },
+    {
+      "citation_id": "cit-mem-vaeschanan-5675-02-s03-01",
+      "seg_index": 3,
+      "source_anchor": {
+        "char_start": 414,
+        "char_end": 433,
+        "exact_text": "מובטח שתפילתו נשמעת"
+      },
+      "category": "midrash_aggadah",
+      "citation_mode": "implicit_allusion",
+      "usage_role": "proof_text",
+      "display_ref_he": "דברים רבה ב׳:י׳",
+      "sefaria_ref": "Devarim Rabbah 2:10",
+      "sefaria_url": "https://www.sefaria.org/Devarim_Rabbah_2.10",
+      "canonical_excerpt_he": "...וְאִם קָרָא קְרִיאַת שְׁמַע וְנִתְפַּלֵּל מִיָּד, יְהֵא מֻבְטָח שֶׁתְּפִלָּתוֹ נִשְׁמַעַת. אָמַר רַבִּי יְהוּדָה בְּרַבִּי סִימוֹן אַתְּ מוֹצֵא עֲבוֹדַת כּוֹכָבִים קְרוֹבָה וּרְחוֹקָה, וְהַקָּדוֹשׁ בָּרוּךְ הוּא רָחוֹק וְקָרוֹב. כֵּיצַד עֲבוֹדַת כּוֹכָבִים קְרוֹבָה, עוֹבֵד כּוֹכָבִים עוֹשֶׂה עֲבוֹדַת כּוֹכָבִים וּמַעֲמִידָהּ בְּתוֹךְ בֵּיתוֹ אֶצְלוֹ, הֲרֵי קָרוֹב. וּמִנַּיִן שֶׁהִיא רְחוֹקָה, שֶׁנֶּאֱמַר (ישעיה מו, ז):...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
+      "diyuk_check": {
+        "has_verbal_diyuk": false,
+        "diyuk_phrase_in_sefaria": true,
+        "girsa_variant_note_he": "קיצור קל של הלשון בהשמטת תיבת יהא וכתיב מלא"
+      },
+      "verification": {
+        "status": "verified_exact",
+        "method": "deterministic_ngram",
+        "confidence": 0.95,
+        "audit_id": "aud-cit-mem-vaeschanan-5675-02-s03-01",
+        "accuracy_scores": {
+          "scorer_version": "1.3.0",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
+          "dimensions": {
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
+            "surrounding_context": 0.9,
+            "work_authority_match": 0.95,
+            "span_boundary_integrity": 1.0,
+            "chain_coherence": 1.0,
+            "chronological_plausibility": 1.0
+          },
+          "action_flags": [],
+          "recommended_action": "none"
+        }
+      },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Devarim_Rabbah_2.10",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Devarim_Rabbah_2.10",
+      "quote_spans": [
+        [
+          59,
+          92
+        ]
+      ],
       "apparatus_tier": "remez"
     }
   ],
