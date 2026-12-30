@@ -211,16 +211,6 @@
         ],
         "punct_edits": [
           {
-            "raw_pos": 29,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 51,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 363,
             "replace_len": 1,
             "text": "."
@@ -351,13 +341,13 @@
         "char_end": 51,
         "exact_text": "רוצה ה' את יראיו את המיחלים לחסדו"
       },
-      "category": "tanach",
+      "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
       "usage_role": "opening_catalyst",
-      "display_ref_he": "תהלים קמ״ז:י״א",
-      "sefaria_ref": "Psalms 147:11",
-      "sefaria_url": "https://www.sefaria.org/Psalms_147.11",
-      "canonical_excerpt_he": "רוֹצֶ֣ה יְ֭הֹוָה אֶת־יְרֵאָ֑יו אֶת־הַֽמְיַחֲלִ֥ים לְחַסְדּֽוֹ׃",
+      "display_ref_he": "זוהר הקדוש, מקץ ד׳:א׳",
+      "sefaria_ref": "Zohar, Miketz 4:1",
+      "sefaria_url": "https://www.sefaria.org/Zohar,_Miketz_4.1",
+      "canonical_excerpt_he": "וַיִּשְׁלַח פַּרְעֹה וַיִּקְרָא אֶת יוֹסֵף וַיְרִיצֻהוּ מִן הַבּוֹר וְגו'. רִבִּי אַבָּא פָּתַח וְאָמַר, (תהילים קמ״ז:י״א) רוֹצֶה יְיָ אֶת יְרֵאָיו אֶת הַמְיַחֲלִים לְחַסְדּוֹ. כַּמָּה קוּדְשָׁא בְּרִיךְ הוּא, אִתְרָעֵי בְּהוּ בְּצַדִּיקַיָא, בְּגִין דְּצַדִּיקַיָא אִינוּן עַבְדִּין (שלמא ועבדי) שְׁלָמָא לְעֵילָא, וְעַ",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -369,69 +359,6 @@
         "method": "deterministic_ngram",
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5672-02-02",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.6682,
-          "weakest_dimension": "work_authority_match",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.25,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "EXPLICIT_WORK_MISMATCH"
-          ],
-          "recommended_action": "re_retrieve_with_context_constraint"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_147.11",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_147.11",
-      "extra_anchors": [
-        {
-          "char_start": 968,
-          "char_end": 996,
-          "exact_text": "ה' את יראיו את המיחלים לחסדו"
-        }
-      ],
-      "angle_id": "ang-eee6a7b9",
-      "angle_label_he": "העלאת יוסף מן העצבות לבחינת הרצון כדי להשיג פתרון כללי",
-      "apparatus_tier": "remez",
-      "ellipsis_tail_he": "שַׁבְּחִ֣י יְ֭רוּשָׁלַ͏ִם אֶת־יְהֹוָ֑ה הַֽלְלִ֖י אֱלֹהַ֣יִךְ צִיּֽוֹן׃"
-    },
-    {
-      "citation_id": "cit-miketz-5672-02-01",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 29,
-        "char_end": 51,
-        "exact_text": "יראיו את המיחלים לחסדו"
-      },
-      "category": "zohar_kabbalah",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "זוהר הקדוש, מקץ ד׳:ל״ב",
-      "sefaria_ref": "Zohar, Miketz 4:32",
-      "sefaria_url": "https://www.sefaria.org/Zohar,_Miketz_4.32",
-      "canonical_excerpt_he": "וַיִּשְׁלַח פַּרְעֹה וַיִּקְרָא אֶת יוֹסֵף וַיְרִיצֻהוּ מִן הַבּוֹר וְגו'. רִבִּי אַבָּא פָּתַח וְאָמַר, (תהילים קמ״ז:י״א) רוֹצֶה יְיָ אֶת יְרֵאָיו אֶת הַמְיַחֲלִים לְחַסְדּוֹ. כַּמָּה קוּדְשָׁא בְּרִיךְ הוּא, אִתְרָעֵי בְּהוּ בְּצַדִּיקַיָא, בְּגִין דְּצַדִּיקַיָא אִינוּן עַבְדִּין (שלמא ועבדי) שְׁלָמָא לְעֵילָא, וְעַבְדֵי שְׁלָמָה לְתַתָּא, וְאָעֳלִין כַּל",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 1.0,
-        "audit_id": "aud-cit-miketz-5672-02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9397,
@@ -452,17 +379,40 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Zohar,_Miketz_4.32",
+      "source_license_url": "https://www.sefaria.org/Zohar,_Miketz_4.1",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Miketz_4.32",
+      "source_version_url": "https://www.sefaria.org/Zohar,_Miketz_4.1",
+      "extra_anchors": [
+        {
+          "char_start": 968,
+          "char_end": 996,
+          "exact_text": "ה' את יראיו את המיחלים לחסדו",
+          "quote_spans": [
+            [
+              130,
+              175
+            ]
+          ]
+        }
+      ],
+      "angle_id": "ang-63fea6b8",
+      "angle_label_he": "העלאת יוסף מן העצבות לבחינת הרצון כדי להשיג פתרון כללי",
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "שַׁבְּחִ֣י יְ֭רוּשָׁלַ͏ִם אֶת־יְהֹוָ֑ה הַֽלְלִ֖י אֱלֹהַ֣יִךְ צִיּֽוֹן׃",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Psalms 147:11",
+          "display_he": "תהלים קמ״ז:י״א",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        }
+      ],
       "quote_spans": [
         [
-          139,
+          123,
           175
         ]
-      ],
-      "apparatus_tier": "makor",
-      "ellipsis_tail_he": "כַּמָּה קוּדְשָׁא בְּרִיךְ הוּא, אִתְרָעֵי בְּהוּ בְּצַדִּיקַיָא, בְּגִין דְּצַדִּיקַיָא אִינוּן עַבְדִּין (שלמא"
+      ]
     },
     {
       "citation_id": "cit-vag-miketz-5672-02-01-006",
@@ -738,10 +688,6 @@
       "canonical_excerpt_he": "",
       "source_text_available": false,
       "source_provider": "unavailable",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
       "verification": {
         "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
