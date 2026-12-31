@@ -1567,6 +1567,18 @@ def resolve_gershayim_token(
         if "תיקן" in left_ctx or re.match(r"^(?:נצוצין|ניצוצין|בר(?:\s|$|[,.]))", right_ctx):
             return "מאתיים ושניים", None, "deterministic_context"
 
+    if norm_tok in ('ר"ח', 'ור"ח'):
+        conj_rch = "ו" if norm_tok.startswith("ו") else ""
+        right_rch = raw[end : min(len(raw), end + 32)].lstrip()
+        if re.match(r"^בר\s+פפא\b", right_rch):
+            return f"{conj_rch}רבי חנינא", None, "deterministic_context"
+        if re.match(r"^בר\s+גוריא\b", right_rch):
+            return f"{conj_rch}רב חמא", None, "deterministic_context"
+        if re.match(r"^(?:בר\s+אבא|אמר\s+הקיש)\b", right_rch):
+            return f"{conj_rch}רבי חייא", None, "deterministic_context"
+        if re.match(r"^(?:לא\s+פליג|פליג|סבר)\b", right_rch) and re.search(r"ר(?:בי|['׳])\s+חנינא\b", raw):
+            return f"{conj_rch}רבי חנינא", None, "deterministic_context"
+
     yt_hit = strip_proclitic_prefix(norm_tok, ('יו"ט',), allow_leading_he_drop=False)
     if yt_hit is not None:
         pf_yt = yt_hit[0]
@@ -1859,6 +1871,15 @@ def resolve_geresh_token(
             return f"{pf}פרשת", None, "deterministic_geresh_parsha_name"
         p_opts = expand_proclitic_options_map(norm_tok, POLYSEMOUS_GERESH)
         return None, p_opts, "polysemous_geresh"
+
+    dvr_hit = strip_proclitic_prefix(norm_tok, ("דבר'",), allow_leading_he_drop=False)
+    if dvr_hit is not None:
+        right_dvr = right_ctx.lstrip()
+        if re.match(
+            r'^(?:המדרש|הכתוב|התורה|חז["״]ל|חכז["״]ל|חכמז["״]ל|רז["״]ל|הזוה["״]ק|הזוהר|הש["״]ס|הנביא|המשנה|הגמרא|התנא|רבינו|הרב)\b',
+            right_dvr,
+        ):
+            return f"{dvr_hit[0]}דברי", None, "deterministic_geresh"
 
     bar_hit = strip_proclitic_prefix(norm_tok, ("בר'",), allow_leading_he_drop=False)
     if bar_hit is not None and bar_hit[0] in ("", "ו", "ש", "ד"):

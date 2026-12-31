@@ -432,19 +432,52 @@ def refresh_shard_parallels_hygiene(
     doc: dict[str, Any],
     sqlite_cur: sqlite3.Cursor,
     *,
+    audits_by_id: MutableMapping[str, dict[str, Any]],
     stats: MutableMapping[str, int] | None = None,
+    feedback_events: list[tuple[str, str, str, str]] | None = None,
 ) -> bool:
-    """SSOT parallel hygiene pass: Otzaria display_ref_he resolution, chiddush excerpt recentering, DH repair, & one-line note healing."""
+    """SSOT parallel hygiene pass: self-parallel pruning, WorksRegistry author_he sync, oral_ur_source verification, Otzaria display_ref_he resolution, chiddush excerpt recentering, DH repair, & one-line note healing."""
     from collections import Counter as _Counter_ph
     import parallel_retriever as pr
     from smlib.citation_matcher import is_quote_only_parallel
     from smlib.hebrew_norm import center_chiddush_excerpt, check_excerpt_footnote_entailment
     from smlib.hebrew_text import RAW_CHUNK_MARKER_RE, strip_raw_chunk_suffix
+    from smlib.print_parity_apparatus import CURATED_BEIT_MIDRASH_PARALLELS, classify_parallel_three_axes
+    from smlib.works_registry import get_works_registry
 
-    pars = doc.get("parallels") or []
+    pars = list(doc.get("parallels") or [])
     if not pars:
         return False
     changed = False
+    mid_self = str(doc.get("maamar_id") or "").strip()
+    reg_ph = get_works_registry()
+    curated_seeds_by_ref = {sd.sefaria_ref: sd for sd in CURATED_BEIT_MIDRASH_PARALLELS}
+
+    # 0. Prune self-parallels (`target_maamar_id == maamar_id`) and record `parallel_reject` feedback
+    kept_pars: list[dict[str, Any]] = []
+    for p_chk in pars:
+        if not isinstance(p_chk, dict):
+            continue
+        t_mid_chk = str(p_chk.get("target_maamar_id") or "").strip()
+        sref_chk = str(p_chk.get("sefaria_ref") or "").strip()
+        if mid_self and (t_mid_chk == mid_self or sref_chk.startswith(f"Shem MiShmuel, {mid_self}:")):
+            changed = True
+            if stats is not None:
+                stats["self_parallels_pruned"] = stats.get("self_parallels_pruned", 0) + 1
+            aid_sp = str((p_chk.get("verification") or {}).get("audit_id") or "")
+            if aid_sp:
+                audits_by_id.pop(aid_sp, None)
+            if feedback_events is not None:
+                feedback_events.append(
+                    ("parallel_reject", mid_self, f"{int(p_chk.get('seg_index') or 0)}||{sref_chk}", "")
+                )
+            continue
+        kept_pars.append(p_chk)
+    if len(kept_pars) != len(pars):
+        doc["parallels"] = kept_pars
+        pars = kept_pars
+    if not pars:
+        return changed
     segs_by_idx = {
         int(s["seg_index"]): str(s.get("source_raw") or "")
         for s in (doc.get("segments") or ())
@@ -464,6 +497,51 @@ def refresh_shard_parallels_hygiene(
         sref = str(par.get("sefaria_ref") or "").strip()
         old_disp = str(par.get("display_ref_he") or "").strip()
         old_ex = str(par.get("target_excerpt_he") or "")
+
+        # Sync canonical WorksRegistry `author_he` on non-SM parallels (fixing Be'er Mayim Chaim author attribution drift)
+        if sref and not sref.startswith("Shem MiShmuel"):
+            is_ext_w = reg_ph.is_external_ref(sref) or str(par.get("source_provider") or "") not in ("", "sefaria")
+            w_ent_p = reg_ph.lookup_any("external_segments" if is_ext_w else "segments", sref)
+            tw_obj = par.get("target_work")
+            if w_ent_p is not None and w_ent_p.author_he and isinstance(tw_obj, dict):
+                cur_tw_auth = str(tw_obj.get("author_he") or "").strip()
+                if (
+                    cur_tw_auth
+                    and "בשם" not in cur_tw_auth
+                    and "מסורת" not in cur_tw_auth
+                    and w_ent_p.author_he not in cur_tw_auth
+                    and cur_tw_auth not in w_ent_p.author_he
+                ):
+                    tw_obj["author_he"] = w_ent_p.author_he
+                    if "author_he" in par:
+                        par["author_he"] = w_ent_p.author_he
+                    changed = True
+                    if stats is not None:
+                        stats["parallel_authors_synced"] = stats.get("parallel_authors_synced", 0) + 1
+
+        # Sync curated seed verbatim `target_excerpt_he` when `par-pp-*` matches a curated seed
+        if str(par.get("parallel_id") or "").startswith("par-pp-") and sref in curated_seeds_by_ref:
+            seed_ex = curated_seeds_by_ref[sref].target_excerpt_he
+            if seed_ex and old_ex != seed_ex:
+                par["target_excerpt_he"] = seed_ex
+                old_ex = seed_ex
+                changed = True
+
+        # Re-verify `oral_ur_source` rhetorical_stance against updated target-excerpt oral cue rule
+        if par.get("rhetorical_stance") == "oral_ur_source":
+            _sc_ax, st_ax, _str_ax = classify_parallel_three_axes(par, doc)
+            if st_ax != "oral_ur_source":
+                par["rhetorical_stance"] = st_ax
+                changed = True
+                if stats is not None:
+                    stats["parallel_stances_repaired"] = stats.get("parallel_stances_repaired", 0) + 1
+
+        # Grammatical gender agreement cleanup (`המדרש כורכת` -> `המדרש כורך`)
+        for note_fld in ("footnote_he", "one_line_note_he"):
+            nv = str(par.get(note_fld) or "")
+            if "המדרש כורכת" in nv:
+                par[note_fld] = nv.replace("המדרש כורכת", "המדרש כורך")
+                changed = True
         is_otz = sref.startswith("Otzaria:") or str(par.get("source_provider") or "") == "otzaria"
         needs_cutoff_fix = bool(old_ex and (old_ex.startswith("...") or old_ex.endswith("...") or len(old_ex) >= 500))
         full_txt = ""
@@ -740,7 +818,12 @@ def finalize_shard(
     n_rt_suppressed = rtr.suppress_rt_overlapping_non_acronym_typos(doc)
     ch_occ = heal_occasion_year_label(doc)
     n_short_ex_post = complete_short_canonical_excerpts(doc, sqlite_cur)
-    ch_par_hyg = refresh_shard_parallels_hygiene(doc, sqlite_cur)
+    ch_par_hyg = refresh_shard_parallels_hygiene(
+        doc,
+        sqlite_cur,
+        audits_by_id=audits_by_id,
+        feedback_events=feedback_events,
+    )
     old_pars_sf: list[dict[str, object]] = [p for p in (doc.get("parallels") or ()) if isinstance(p, dict)]
     if old_pars_sf:
         sub_pars_sf = apply_cross_granularity_subsumption(

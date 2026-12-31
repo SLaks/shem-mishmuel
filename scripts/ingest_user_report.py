@@ -226,11 +226,11 @@ def classify_item_signature(item: dict[str, Any]) -> str:
         sel_w = sel.split()
         if len(sel_w) >= 3 and sel_w[0].lstrip("והבכלמש") == sel_w[1].lstrip("והבכלמש"):
             return "span_boundary_error"
-        if any(
-            ref_he.startswith(p) and ":" not in ref_he
-            for p in ('רש"י על ', "רש״י על ", "ספורנו על ", 'רמב"ן על ', "רמב״ן על ", "אור החיים על ", "כלי יקר על ")
-        ):
-            return "unresolved_digitized_commentator"
+        if ":" not in ref_he and " על " in ref_he:
+            import citation_chain_builder as _ccb_cls
+
+            if _ccb_cls._match_commentator_en_prefixes(ref_he):
+                return "unresolved_digitized_commentator"
         if not ctx and not tid.startswith("cit-cue-"):
             return "secondary_work_hijack"
     if ttype == "selection":
@@ -561,22 +561,18 @@ def run_sibling_sweep(
                         ):
                             counts["quote_span_highlight_overshoot"] += 1
                 if "unresolved_digitized_commentator" in counts:
+                    import citation_chain_builder as _ccb_sw
+
                     for c_sw in scits:
                         rf_sw = str(c_sw.get("display_ref_he") or "")
                         if (
-                            str(c_sw.get("sefaria_ref") or "").startswith("External:")
-                            or c_sw.get("source_text_available") is False
-                        ) and any(
-                            rf_sw.startswith(p) and ":" not in rf_sw
-                            for p in (
-                                'רש"י על ',
-                                "רש״י על ",
-                                "ספורנו על ",
-                                'רמב"ן על ',
-                                "רמב״ן על ",
-                                "אור החיים על ",
-                                "כלי יקר על ",
+                            (
+                                str(c_sw.get("sefaria_ref") or "").startswith("External:")
+                                or c_sw.get("source_text_available") is False
                             )
+                            and ":" not in rf_sw
+                            and " על " in rf_sw
+                            and _ccb_sw._match_commentator_en_prefixes(rf_sw)
                         ):
                             counts["unresolved_digitized_commentator"] += 1
                 if "unworthy_or_glue_citation" in counts or "secondary_work_hijack" in counts:
@@ -965,8 +961,16 @@ def audit_corpus_process(
                     metrics["tier5plus_cited_via"] += 1
                 if v_ref.startswith(("Siddur ", "Machzor ", "Pesach Haggadah")):
                     metrics["liturgy_cited_via"] += 1
-            if get_works_registry().is_secondary_anthology_ref(sref) and sref.startswith("Midrash Lekach Tov"):
-                metrics["lekach_tov_citations"] += 1
+            if get_works_registry().is_secondary_anthology_ref(sref):
+                if sref.startswith("Midrash Lekach Tov"):
+                    metrics["lekach_tov_citations"] += 1
+                seg_for_anth = next(
+                    (sg for sg in (doc.get("segments") or []) if int(sg.get("seg_index") or 0) == si), {}
+                )
+                if not has_local_explicit_cue(c, str(seg_for_anth.get("source_raw") or "")):
+                    metrics["unattributed_secondary_anthologies"] = (
+                        metrics.get("unattributed_secondary_anthologies", 0) + 1
+                    )
             s_url_c = str(c.get("source_url") or "")
             sef_url_c = str(c.get("sefaria_url") or "")
             if s_url_c and sef_url_c and "sefaria.org/" in s_url_c and "sefaria.org/" in sef_url_c:

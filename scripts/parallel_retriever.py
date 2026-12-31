@@ -1343,6 +1343,37 @@ def _score_dense_e5_channel(
         add_score(stbl, rkey, "dense_e5", rrf_pts, dense_cos=cos_sc)
 
 
+_SM_RANGE_REF_RE = re.compile(r"^(.+\s+\d+):(\d+)-(\d+)$")
+_SM_SEG_REF_RE = re.compile(r"^(.+\s+\d+):(\d+)$")
+
+
+def _is_own_maamar_unit_ref(
+    uref_cand: str,
+    own_ref: str,
+    own_seg_refs: tuple[str, ...] | set[str] | frozenset[str] = (),
+    mid: str = "",
+) -> bool:
+    """Return True if `uref_cand` belongs to the source maamar itself (including segment-inside-range refs)."""
+    uc = (uref_cand or "").strip()
+    oref = (own_ref or "").strip()
+    if (
+        not uc
+        or uc == oref
+        or (oref and uc.startswith(f"{oref}:"))
+        or uc in own_seg_refs
+        or (mid and f", {mid}:" in uc)
+    ):
+        return True
+    if oref:
+        m_rng = _SM_RANGE_REF_RE.match(oref)
+        m_seg = _SM_SEG_REF_RE.match(uc)
+        if m_rng and m_seg and m_rng.group(1) == m_seg.group(1):
+            lo_s, hi_s = int(m_rng.group(2)), int(m_rng.group(3))
+            if lo_s <= int(m_seg.group(2)) <= hi_s:
+                return True
+    return False
+
+
 def _score_intra_sm_channel(
     con: sqlite3.Connection,
     add_score: Any,
@@ -1358,15 +1389,17 @@ def _score_intra_sm_channel(
 ) -> None:
     if not has_sm_table:
         return
-    mid = prof["maamar_id"]
+    mid = str(prof.get("maamar_id") or "")
     min_thresh = (
         0.35
         if centroids_active
         else (dense_min_hybrid_raw if dense_min_hybrid_raw is not None else cfg.dense_min_hybrid_raw)
     )
     own_ref = str(prof.get("own_ch_ref") or "").strip()
+    own_seg_refs: set[str] = {str(x) for x in (prof.get("unit_segment_refs") or ()) if x}
+
     for r_i, (cos_sc, _stbl, uref, _strm, _wk) in enumerate(dense_sm_rows, 1):
-        if uref == own_ref:
+        if _is_own_maamar_unit_ref(uref, own_ref, own_seg_refs, mid):
             continue
         add_score(
             "shem_mishmuel_corpus",
@@ -1378,14 +1411,16 @@ def _score_intra_sm_channel(
     if fts_q:
         try:
             sm_fts = con.execute(
-                """SELECT unit_ref, bm25(shem_mishmuel_corpus_fts) as rsc
-                   FROM shem_mishmuel_corpus_fts
+                """SELECT f.unit_ref, bm25(shem_mishmuel_corpus_fts) as rsc
+                   FROM shem_mishmuel_corpus_fts f
+                   LEFT JOIN shem_mishmuel_corpus c ON c.unit_ref = f.unit_ref
                    WHERE shem_mishmuel_corpus_fts MATCH ?
+                     AND COALESCE(c.maamar_id, '') != ?
                    ORDER BY rsc LIMIT 20""",
-                (fts_q,),
+                (fts_q, str(mid or "")),
             ).fetchall()
             for r_i, (uref, _rsc) in enumerate(sm_fts, 1):
-                if uref == own_ref:
+                if _is_own_maamar_unit_ref(uref, own_ref, own_seg_refs, mid):
                     continue
                 add_score("shem_mishmuel_corpus", uref, "intra_sm_bm25", (1.1 / (25 + r_i)) * 30.0)
         except sqlite3.OperationalError as e:

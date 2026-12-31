@@ -2578,6 +2578,13 @@ def rebuild_and_commit_corpus_indexes(
                             st_obj["parallel_count"] = p_tot
                             st_obj["iyun_count"] = p_iyun
                             st_obj["ayen_od_count"] = p_ayen
+                        if mid in shard_docs:
+                            t_ids_now = [
+                                str(tm.get("theme_id") or "")
+                                for tm in (shard_docs[mid].get("theme_memberships") or ())
+                                if isinstance(tm, Mapping) and str(tm.get("theme_id") or "").strip()
+                            ]
+                            m_entry["theme_ids"] = list(dict.fromkeys(t_ids_now))
         index_writes.append((toc_path, toc_doc))
 
     _LOG.info("[commit:%s] Building sources/unresolved/audits/indexes across %d shard(s)...", stage, len(shard_docs))

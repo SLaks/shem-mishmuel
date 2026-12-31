@@ -1290,8 +1290,9 @@ def trim_trailing_dangling_anchor_tail(
         if len(raw[cs:cand_ce].split()) >= 3:
             return cand_ce
 
-    # 2. Unpunctuated trailing authorial opener not attested as bigram `(w_{-2}, w_{-1})` in witness
-    if last_cl not in dangling_tails or last_cl in ("אלא", "אל", "על", "של", "את", "ואת"):
+    # 2. Unpunctuated trailing authorial opener or bare preposition not attested as bigram `(w_{-2}, w_{-1})` in witness
+    _BARE_DANGLING_PREPS = ("אל", "על", "של", "את", "ואת")
+    if (last_cl not in dangling_tails and last_cl not in _BARE_DANGLING_PREPS) or last_cl == "אלא":
         return ce
     if last_cl == "מה" and prev_cl in ("מפני", "לשם", "במה", "כמה", "על"):
         return ce
@@ -1311,7 +1312,8 @@ def trim_trailing_dangling_anchor_tail(
 
     after_tail = norm_quotes(raw[ce : min(len(raw), ce + 24)]).lstrip()
     should_trim = (
-        last_cl in ("הרי", "נראה", "דהנה", "והנה")
+        last_cl in _BARE_DANGLING_PREPS
+        or last_cl in ("הרי", "נראה", "דהנה", "והנה")
         or (last_cl in ("כמו", "כשם") and after_tail.startswith(("ש", "ד", "ב")))
         or (last_cl == "לא" and bool(re.match(r"^(?:כתיב|נאמר|כתב|אמר|הוזכר|מזכיר)\b", after_tail)))
         or (citation_mode == "direct_quote" and last_cl in ("ואין", "אין", "ולא", "לא", "עד", "כי", "כדי"))

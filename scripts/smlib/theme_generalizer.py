@@ -35,6 +35,23 @@ from .hebrew_norm import STOPWORDS_HE, canonical_prefix_free_stem, fold_final_le
 from .hebrew_text import strip_diacritics, strip_edge_punct, trim_word_boundary
 
 AUTO_THEME_SLUG_RE = re.compile(r"^(?:auto-)?theme-(?:top-)?\d+$")
+_SKELETAL_SLUG_TOKEN_RE = re.compile(r"^(?:shsht|ymy|bkplym|chtah|kth|alyba|[bcdfghklmnprstvz]{4,})$")
+_HE_REF_LOCUS_TAIL_RE = re.compile(
+    r"\s+[א-ת]{1,3}[׳״\"'](?:[א-ת]{1,2}[׳״\"']?)?(?::[א-ת]{1,3}[׳״\"']?)+(?:\s+ע[״\"'׳][אב])?"
+    r"|\s+[א-ת]{1,3}(?:[״\"'][א-ת])?[׳״]?\s+ע[״\"'׳][אב]"
+    r"|\s+[א-ת]{1,2}[׳״]:[א-ת]{1,2}[׳״]?"
+)
+
+
+def _has_skeletal_translit_token(theme_id: str) -> bool:
+    return any(_SKELETAL_SLUG_TOKEN_RE.match(tok) for tok in (theme_id or "").split("-") if tok)
+
+
+def _strip_he_ref_locus_tail(text_he: str) -> str:
+    """Strip raw Sefaria chapter/verse/sub-commentary coordinates (`צ׳:א׳:ה׳`, `כ״ו:א׳`) from theme titles/questions."""
+    cleaned = _HE_REF_LOCUS_TAIL_RE.sub("", text_he or "")
+    return re.sub(r"\s+", " ", cleaned).strip()
+
 
 # 1. Eight Canonical Sochatchov Halachic-to-Aggadic Operators
 HALACHIC_OPERATORS: dict[str, tuple[str, tuple[str, ...]]] = {
@@ -129,8 +146,16 @@ _CONCEPT_SLUG_LEXICON: tuple[tuple[str, str], ...] = (
     ("שיתוף כבוד שמים בצערן של ישראל", "chillul-hashem-vetzaar-hashechinah"),
     ("חילול השם וצער השכינה", "chillul-hashem-vetzaar-hashechinah"),
     ("צער השכינה וחילול השם", "chillul-hashem-vetzaar-hashechinah"),
+    ("קבלת עול מלכות שמים בעבודת הקודש", "kabalat-ol-malchut-shamayim-avodah"),
     ("קבלת עול מלכות שמים", "kabalat-ol-malchut-shamayim"),
     ("עול מלכות שמים", "ol-malchut-shamayim"),
+    ("חטאה בכפלים ולקתה בכפלים", "chataah-bekiflayim-laktah-bekiflayim"),
+    ("חטאה בכפלים", "chataah-bekiflayim"),
+    ("ולקתה בכפלים", "laktah-bekiflayim"),
+    ("שבת וששת ימי המעשה", "shabbat-sheshet-yemei-hamaaseh"),
+    ("ששת ימי המעשה", "sheshet-yemei-hamaaseh"),
+    ("עקידת יצחק", "akeidat-yitzchak"),
+    ("תנא דבי אליהו", "tanna-debei-eliyahu"),
     ("ברית הלשון וברית המעור", "brit-halashon-ubrit-hamaor"),
     ("משיח בן יוסף ובן דוד", "mashiach-ben-yosef-uben-david"),
     ("שבת זכור ושמור", "shabbat-zachor-veshamor"),
@@ -1088,11 +1113,13 @@ def discover_and_promote_cross_section_themes(
         last_hdr, last_yesod, *_ = profiles[shared_mids[-1]]
         disp_a = disp_global.get(ref_a, ref_a)
         disp_b = disp_global.get(ref_b, ref_b)
+        work_a = _strip_he_ref_locus_tail(disp_a.split(",")[0].strip()) or disp_a
+        work_b = _strip_he_ref_locus_tail(disp_b.split(",")[0].strip()) or disp_b
         concept_head = " ו".join(dict.fromkeys(t for t in surface_terms if len(t) >= 3))
         synth_title = trim_word_boundary(
-            f"{concept_head}: הזיקה בין {disp_a} לבין {disp_b}"
+            f"{concept_head}: הזיקה בין {work_a} לבין {work_b}"
             if concept_head
-            else f"הזיקה הפנימית בין {disp_a} לבין {disp_b}",
+            else f"הזיקה הפנימית בין {work_a} לבין {work_b}",
             110,
         )
         synth_exec = trim_word_boundary(
@@ -1111,7 +1138,7 @@ def discover_and_promote_cross_section_themes(
         yr_l_raw = shard_docs[shared_mids[-1]].get("year")
         yr_first = str(yr_f_raw.get("hebrew") or "") if isinstance(yr_f_raw, Mapping) else ""
         yr_last = str(yr_l_raw.get("hebrew") or "") if isinstance(yr_l_raw, Mapping) else ""
-        synth_q = f"מהו היסוד המשותף הקושר את {disp_a} ואת {disp_b} במהלכי השם משמואל לאורך השנים והפרשיות?"
+        synth_q = f"מהו היסוד המשותף הקושר את {work_a} ואת {work_b} במהלכי השם משמואל לאורך השנים והפרשיות?"
         synth_evol = (
             f"המהלך נפתח ב{yr_first} ({sec_title_by_id.get(str(shard_docs[shared_mids[0]].get('section_id') or ''), '')}) "
             f"ומתרחב עד {yr_last} ({sec_title_by_id.get(str(shard_docs[shared_mids[-1]].get('section_id') or ''), '')}) "
@@ -1306,13 +1333,32 @@ def generalize_and_reslug_themes_corpus(
     used_slugs: set[str] = set()
     for th in raw_themes:
         tid = str(th.get("theme_id") or "")
-        if tid and not AUTO_THEME_SLUG_RE.match(tid):
+        if tid and not AUTO_THEME_SLUG_RE.match(tid) and not _has_skeletal_translit_token(tid):
             used_slugs.add(tid)
 
+    sanitized_titles = False
     slug_map: dict[str, str] = dict(merged_pre_map)
     for th in raw_themes:
         old_tid = str(th.get("theme_id") or "")
         title_he = str(th.get("title_he") or "").strip()
+        q_he_cur = str(th.get("core_question_he") or "").strip()
+        if "הזיקה בין " in title_he:
+            clean_t = _strip_he_ref_locus_tail(title_he)
+            if clean_t and clean_t != title_he:
+                aliases_pre = [
+                    str(a) for a in _as_list(th.get("search_aliases_he")) if isinstance(a, str) and a.strip()
+                ]
+                if title_he not in aliases_pre:
+                    aliases_pre.append(title_he)
+                th["search_aliases_he"] = aliases_pre
+                th["title_he"] = clean_t
+                title_he = clean_t
+                sanitized_titles = True
+        if "הקושר את " in q_he_cur:
+            clean_q = _strip_he_ref_locus_tail(q_he_cur)
+            if clean_q and clean_q != q_he_cur:
+                th["core_question_he"] = clean_q
+                sanitized_titles = True
         syn_he = str(th.get("executive_synthesis_he") or "").strip()
         raw_pw = th.get("study_pathway")
         pathway = [p for p in raw_pw if isinstance(p, Mapping)] if isinstance(raw_pw, list) else []
@@ -1328,7 +1374,7 @@ def generalize_and_reslug_themes_corpus(
             or (was_generalized and ex_share >= demote_ex_scope_floor)
         )
 
-        if AUTO_THEME_SLUG_RE.match(old_tid):
+        if AUTO_THEME_SLUG_RE.match(old_tid) or _has_skeletal_translit_token(old_tid):
             new_tid = generate_semantic_theme_slug(
                 title_he,
                 syn_he,
@@ -1420,7 +1466,120 @@ def generalize_and_reslug_themes_corpus(
             th_a["contrasts_with"] = sorted(dict.fromkeys(contrasts))
 
     themes_doc["schema_version"] = "1.1.0"
-    if not slug_map and not dropped_audit_ids and not promoted_new:
+
+    # High-precision cross-corpus `theme_memberships` enrollment:
+    # 1. Guarantee 100% of `study_pathway` shards carry their theme membership.
+    # 2. Enroll non-pathway shards (`< 3` memberships) that cite `>= 1` `shared_canonical_anchors`
+    #    AND share `>= 2` non-ubiquitous concept stems (or a multi-word canonical concept phrase)
+    #    with `title_he`, respecting contrastive-twin polarity vetoes.
+    ubiq_stem_cap = max(4, int(total_docs * 0.22))
+    multi_word_concepts = tuple(ph for ph, _sl in _CONCEPT_SLUG_LEXICON if " " in ph and len(ph) >= 7)
+    theme_match_specs: list[tuple[str, str, set[str], set[str], tuple[str, ...]]] = []
+    pathway_membership_changed = False
+    for th_m in raw_themes:
+        tid_m = str(th_m.get("theme_id") or "").strip()
+        if not tid_m:
+            continue
+        t_title_m = str(th_m.get("title_he") or "").strip()
+        t_plain_m = norm_quotes(strip_diacritics(t_title_m))
+        anc_refs_m: set[str] = set()
+        for anc_o in _as_list(th_m.get("shared_canonical_anchors")):
+            if isinstance(anc_o, Mapping):
+                sr_a = str(anc_o.get("sefaria_ref") or "").strip()
+                if sr_a:
+                    anc_refs_m.add(sr_a)
+                    parts_a = sr_a.split(":")
+                    if len(parts_a) >= 2:
+                        anc_refs_m.add(":".join(parts_a[:2]))
+        t_stems_m = {
+            st
+            for st in _extract_concept_stems_ordered(t_title_m)
+            if len(st) >= 3 and stem_df.get(st, 0) <= ubiq_stem_cap
+        }
+        t_phrases_m = tuple(ph for ph in multi_word_concepts if ph in t_plain_m)
+        theme_match_specs.append((tid_m, t_title_m, anc_refs_m, t_stems_m, t_phrases_m))
+
+        pw_steps = [p for p in _as_list(th_m.get("study_pathway")) if isinstance(p, Mapping)]
+        for idx_p, st_p in enumerate(pw_steps, start=1):
+            mid_p = str(st_p.get("maamar_id") or "").strip()
+            sdoc_p = shard_docs.get(mid_p)
+            if not isinstance(sdoc_p, dict):
+                continue
+            tm_cur_p = [dict(x) for x in _as_list(sdoc_p.get("theme_memberships")) if isinstance(x, Mapping)]
+            mapped_cur_ids = {
+                slug_map.get(str(x.get("theme_id") or ""), str(x.get("theme_id") or "")) for x in tm_cur_p
+            }
+            if tid_m not in mapped_cur_ids:
+                ang_p = trim_word_boundary(
+                    str(st_p.get("distinctive_angle_he") or t_title_m).strip(),
+                    180,
+                )
+                tm_cur_p.append(
+                    {
+                        "theme_id": tid_m,
+                        "centrality": "flagship" if idx_p == 1 else "core",
+                        "distinctive_contribution_he": ang_p,
+                    }
+                )
+                sdoc_p["theme_memberships"] = tm_cur_p
+                pathway_membership_changed = True
+
+    enrolled_supporting = False
+    for _mid_s, sdoc_s in sorted(shard_docs.items()):
+        hdr_s, yesod_s, blob_s, _raw_s, refs_s, _disp_s = _extract_shard_thesis_profile(sdoc_s)
+        raw_title_s = sdoc_s.get("title")
+        sub_s = str(raw_title_s.get("subtitle_he") or "").strip() if isinstance(raw_title_s, Mapping) else ""
+        full_thesis_s = norm_quotes(strip_diacritics(f"{blob_s} {sub_s}"))
+        s_stems = set(_extract_concept_stems_ordered(full_thesis_s))
+        expanded_refs_s = set(refs_s)
+        for r_s in list(refs_s):
+            p_rs = r_s.split(":")
+            if len(p_rs) >= 2:
+                expanded_refs_s.add(":".join(p_rs[:2]))
+
+        tm_list_s = [dict(x) for x in _as_list(sdoc_s.get("theme_memberships")) if isinstance(x, Mapping)]
+        cur_tids_s = {slug_map.get(str(x.get("theme_id") or ""), str(x.get("theme_id") or "")) for x in tm_list_s}
+        if len(cur_tids_s) >= 3:
+            continue
+
+        scored_hits: list[tuple[float, str, str]] = []
+        for tid_m, t_title_m, anc_refs_m, t_stems_m, t_phrases_m in theme_match_specs:
+            if tid_m in cur_tids_s or are_contrastive_twin_themes(t_title_m, full_thesis_s):
+                continue
+            has_anc = bool(anc_refs_m & expanded_refs_s)
+            shared_st = len(t_stems_m & s_stems)
+            has_phr = any(ph in full_thesis_s for ph in t_phrases_m)
+            if (has_anc and (has_phr or shared_st >= 2)) or (
+                has_phr and len(t_stems_m) >= 2 and shared_st >= max(3, math.ceil(len(t_stems_m) * 0.65))
+            ):
+                sc_hit = (2.5 if has_anc else 0.0) + (2.0 if has_phr else 0.0) + 0.5 * shared_st
+                cent_s = "core" if (has_anc and has_phr) else "supporting"
+                scored_hits.append((sc_hit, tid_m, cent_s))
+
+        if scored_hits:
+            scored_hits.sort(key=lambda item: (-item[0], item[1]))
+            contrib_txt = trim_word_boundary(yesod_s or hdr_s, 180)
+            if contrib_txt:
+                for _sc_h, tid_add, cent_add in scored_hits[: max(0, 3 - len(cur_tids_s))]:
+                    tm_list_s.append(
+                        {
+                            "theme_id": tid_add,
+                            "centrality": cent_add,
+                            "distinctive_contribution_he": contrib_txt,
+                        }
+                    )
+                    cur_tids_s.add(tid_add)
+                    enrolled_supporting = True
+                sdoc_s["theme_memberships"] = tm_list_s
+
+    if not (
+        slug_map
+        or dropped_audit_ids
+        or promoted_new
+        or sanitized_titles
+        or pathway_membership_changed
+        or enrolled_supporting
+    ):
         return {}
 
     for sdoc in shard_docs.values():

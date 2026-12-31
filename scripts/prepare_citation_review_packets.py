@@ -30,6 +30,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from collections.abc import Mapping, Sequence
+from functools import lru_cache
 import json
 from pathlib import Path
 import random
@@ -46,7 +47,12 @@ from smlib.adaptive_learning import is_plausible_rt_expansion
 from smlib.blind import gate
 from smlib.chronology import TIER_EARLY_ACHARONIM, TIER_LATE_ACHARONIM, classify_witness_chronology
 from smlib.citation_graph import is_angle_label_grounded_in_maamar, is_clean_angle_label_he
-from smlib.citation_matcher import is_quote_only_parallel, trim_trailing_dangling_anchor_tail
+from smlib.citation_matcher import (
+    close_citation_spans,
+    is_quote_only_parallel,
+    trim_trailing_dangling_anchor_tail,
+)
+from smlib.corpus_quote_memory import count_predicative_quote_memory_stems
 from smlib.disciple_witnesses import is_registered_disciple_witness_for_window
 from smlib.editorial_sync import verify_segment_editorial_parity
 from smlib.hebrew_norm import is_valid_proclitic_prefix, matches_with_proclitics
@@ -72,6 +78,35 @@ from smlib.works_registry import infer_source_provider_from_url
 from smlib.year_refs import has_hebrew_year, is_year_indexed_ref
 
 DEFAULT_SHARDS_DIR = ROOT / "data" / "maamarim"
+DEFAULT_THEMES_PATH = ROOT / "data" / "themes.json"
+
+
+@lru_cache(maxsize=4)
+def _load_live_themes_map_cached(resolved_path: str, mtime_ns: int, size_bytes: int) -> dict[str, str]:
+    del mtime_ns, size_bytes
+    doc = read_json(Path(resolved_path))
+    if not isinstance(doc, dict):
+        return {}
+    return {
+        str(t.get("theme_id") or ""): str(t.get("title_he") or "")
+        for t in (doc.get("themes") or [])
+        if isinstance(t, dict) and t.get("theme_id")
+    }
+
+
+def _load_live_themes_map() -> dict[str, str]:
+    if not DEFAULT_THEMES_PATH.is_file():
+        return {}
+    st = DEFAULT_THEMES_PATH.stat()
+    return _load_live_themes_map_cached(str(DEFAULT_THEMES_PATH.resolve()), int(st.st_mtime_ns), int(st.st_size))
+
+
+def _has_repeated_boundary_quote_span_overshoot(excerpt: str, exact_anchor: str, qa: int, qb: int) -> bool:
+    import citation_highlighter as _ch_pcrp
+
+    return _ch_pcrp.has_repeated_boundary_quote_span_overshoot(excerpt, exact_anchor, qa, qb)
+
+
 HARD_MAX_PACKET_BYTES = 44_000
 DEFAULT_MAX_PACKET_BYTES = 40_000
 DEFAULT_SEED = 20261218
@@ -188,6 +223,33 @@ def audit_shard_deterministic(doc: Mapping[str, Any]) -> list[ReviewDeterministi
     srefs: list[Mapping[str, Any]] = list(doc.get("self_refs") or [])
     pars: list[Mapping[str, Any]] = list(doc.get("parallels") or [])
     segs: list[Mapping[str, Any]] = list(doc.get("segments") or [])
+
+    import maamar_splitter as _ms_pcrp
+
+    for split_si in _ms_pcrp.detect_bundled_shard_splits(dict(doc)):
+        add(
+            split_si,
+            f"seg-{split_si}",
+            "P0",
+            "unsplit_separate_maamar",
+            f"Segment {split_si} opens a bundled separate maamar and must be split into its own shard",
+        )
+
+    live_themes_map = _load_live_themes_map()
+    seen_theme_ids: set[str] = set()
+    for tm in doc.get("theme_memberships") or []:
+        if not isinstance(tm, Mapping):
+            continue
+        tm_id = str(tm.get("theme_id") or "").strip()
+        tm_contrib = str(tm.get("distinctive_contribution_he") or "").strip()
+        if not tm_id or (live_themes_map and tm_id not in live_themes_map):
+            add(0, tm_id or "theme", "P1", "invalid_theme_membership", f"Unknown or dangling theme_id {tm_id!r}")
+        elif tm_id in seen_theme_ids:
+            add(0, tm_id, "P1", "invalid_theme_membership", f"Duplicate theme_membership {tm_id!r}")
+        elif not tm_contrib:
+            add(0, tm_id, "P1", "invalid_theme_membership", f"Empty distinctive_contribution_he on theme {tm_id!r}")
+        if tm_id:
+            seen_theme_ids.add(tm_id)
 
     segs_by_idx: dict[int, Mapping[str, Any]] = {int(s.get("seg_index") or 0): s for s in segs}
     cits_by_seg: dict[int, list[Mapping[str, Any]]] = {}
@@ -352,10 +414,7 @@ def audit_shard_deterministic(doc: Mapping[str, Any]) -> list[ReviewDeterministi
             )
 
         if "SUPERCOMMENTARY_OVER_BASE" in flags or (
-            _wr_pcrp.is_secondary_anthology_ref(sref)
-            and sref.startswith("Midrash Lekach Tov")
-            and raw
-            and not has_local_explicit_cue(c, raw)
+            _wr_pcrp.is_secondary_anthology_ref(sref) and raw and not has_local_explicit_cue(c, raw)
         ):
             add(
                 si,
@@ -364,6 +423,34 @@ def audit_shard_deterministic(doc: Mapping[str, Any]) -> list[ReviewDeterministi
                 "supercommentary_or_secondary_shadow",
                 f"Supercommentary or late anthology shadowing primary source: {disp} ({sref})",
             )
+
+        if (
+            cmode == "implicit_allusion"
+            and cid.startswith("cit-mem-")
+            and exact
+            and raw
+            and not has_local_explicit_cue(c, raw)
+            and count_predicative_quote_memory_stems(exact) < 2
+        ):
+            add(
+                si,
+                cid,
+                "P1",
+                "unworthy_non_predicative_quote_memory",
+                f"Non-predicative entity/quantifier quote-memory match (<2 predicative stems): {exact!r} -> {sref}",
+            )
+
+        if (sref.startswith("External:") or not avail) and ":" not in disp and " על " in disp:
+            import citation_chain_builder as _ccb_pcrp
+
+            if _ccb_pcrp.match_commentator_en_prefixes(disp):
+                add(
+                    si,
+                    cid,
+                    "P2",
+                    "unresolved_digitized_commentator",
+                    f"Locus-less External stub for digitized commentator: {disp!r} ({sref})",
+                )
 
         url_err = _check_provider_and_url_mismatch(
             str(c.get("source_provider") or ""),
@@ -521,6 +608,14 @@ def audit_shard_deterministic(doc: Mapping[str, Any]) -> list[ReviewDeterministi
                         continue
                     qa, qb = int(sp[0]), int(sp[1])
                     if 0 <= qa < qb <= len(ex):
+                        if exact and _has_repeated_boundary_quote_span_overshoot(ex, exact, qa, qb):
+                            add(
+                                si,
+                                cid,
+                                "P1",
+                                "quote_span_highlight_overshoot",
+                                f"quote_spans overshoots into repeated boundary word: «{trim_word_boundary(ex[qa:qb], 48)}» vs {exact!r}",
+                            )
                         pre_plain = strip_diacritics(ex[max(0, qa - 14) : qa]).strip()
                         pre_tail = pre_plain.split()[-1] if pre_plain.split() else ""
                         if pre_tail and matches_with_proclitics(pre_tail, _NEGATION_BASE_STEMS):
@@ -661,6 +756,24 @@ def audit_shard_deterministic(doc: Mapping[str, Any]) -> list[ReviewDeterministi
         for p_msg in verify_segment_editorial_parity(dict(seg), [dict(x) for x in sc], [dict(x) for x in sr]):
             add(si, f"seg-{si}", "P0", "editorial_parity_issue", p_msg)
 
+        if raw_seg and sc:
+            probe_sc = [dict(c_item) for c_item in sc]
+            for pc_item in probe_sc:
+                pc_item["source_anchor"] = dict(pc_item.get("source_anchor") or {})
+                if "extra_anchors" in pc_item:
+                    pc_item["extra_anchors"] = [dict(ea) for ea in (pc_item.get("extra_anchors") or [])]
+            seg_subs_p = list((seg.get("editorial") or {}).get("sub_segments") or [])
+            if close_citation_spans(raw_seg, probe_sc, seg_index=si, seg_subs=seg_subs_p):
+                for orig_ci, new_ci in zip(sc, probe_sc, strict=False):
+                    if (orig_ci.get("source_anchor") or {}) != (new_ci.get("source_anchor") or {}):
+                        add(
+                            si,
+                            str(orig_ci.get("citation_id") or f"seg-{si}"),
+                            "P1",
+                            "anchor_span_boundary_drift",
+                            f"Anchor span drifts from boundary closure: {(orig_ci.get('source_anchor') or {}).get('exact_text')!r} -> {(new_ci.get('source_anchor') or {}).get('exact_text')!r}",
+                        )
+
         for nk_def in scan_segment_nikud_defects(seg, sc, preloaded_malformed_bad=malformed_bad):
             add(
                 si,
@@ -746,6 +859,40 @@ def audit_shard_deterministic(doc: Mapping[str, Any]) -> list[ReviewDeterministi
         p_tmid = str(p.get("target_maamar_id") or "").strip()
         p_ex = str(p.get("target_excerpt_he") or "")
         p_fn = str(p.get("footnote_he") or "")
+
+        if p_tmid and p_tmid == mid:
+            add(
+                psi,
+                pid,
+                "P0",
+                "self_parallel_loop",
+                f"Parallel targets its own maamar_id {mid!r} ({psref})",
+            )
+
+        p_tw = p.get("target_work")
+        if isinstance(p_tw, Mapping) and psref and not psref.startswith("Shem MiShmuel"):
+            from smlib.works_registry import get_works_registry as _get_wr_par
+
+            _wr_par = _get_wr_par()
+            _is_ext_p = _wr_par.is_external_ref(psref) or str(p.get("source_provider") or "") not in ("", "sefaria")
+            _p_ent = _wr_par.lookup_any("external_segments" if _is_ext_p else "segments", psref)
+            _cur_p_auth = str(p_tw.get("author_he") or "").strip()
+            if (
+                _p_ent is not None
+                and _p_ent.author_he
+                and _cur_p_auth
+                and "בשם" not in _cur_p_auth
+                and "מסורת" not in _cur_p_auth
+                and _p_ent.author_he not in _cur_p_auth
+                and _cur_p_auth not in _p_ent.author_he
+            ):
+                add(
+                    psi,
+                    pid,
+                    "P1",
+                    "parallel_author_registry_mismatch",
+                    f"Parallel target_work.author_he {_cur_p_auth!r} != WorksRegistry {_p_ent.author_he!r} ({psref})",
+                )
 
         if _OTZARIA_CHUNK_RE.search(pdisp):
             add(psi, pid, "P0", "raw_otzaria_chunk_ref", f"Raw Otzaria chunk ID in parallel display_ref_he: {pdisp!r}")
@@ -1047,8 +1194,19 @@ def _format_header_block(doc: Mapping[str, Any], issues: Sequence[ReviewDetermin
             lines.append(
                 f"  - `{th.get('thread_id', '')}` seg {th.get('seg_index', '')} **{th.get('title_he', '')}**: {th.get('synthesis_he', '')} [{steps_s}]"
             )
+    tms = list(doc.get("theme_memberships") or [])
+    if tms:
+        live_themes_hdr = _load_live_themes_map()
+        lines.append(f"- **Themes ({len(tms)})**:")
+        for tm in tms:
+            tm_id = str(tm.get("theme_id") or "")
+            tm_title = live_themes_hdr.get(tm_id, "")
+            tm_lbl = f"**{tm_title}** (`{tm_id}`)" if tm_title else f"`{tm_id}`"
+            lines.append(f"  - {tm_lbl} [{tm.get('centrality', '')}]: {tm.get('distinctive_contribution_he', '')}")
+    else:
+        lines.append("- **Themes**: (none)")
     lines.append(
-        f"- **Counts**: segs={len(segs)}, cits={len(doc.get('citations') or [])}, pars={len(doc.get('parallels') or [])}, self_refs={len(doc.get('self_refs') or [])}, rashei_tevos={rt_total}, typos={typo_total}"
+        f"- **Counts**: segs={len(segs)}, cits={len(doc.get('citations') or [])}, pars={len(doc.get('parallels') or [])}, self_refs={len(doc.get('self_refs') or [])}, rashei_tevos={rt_total}, typos={typo_total}, themes={len(tms)}"
     )
     if issues:
         lines.append(f"- **Deterministic Pre-Check Alerts ({len(issues)})**:")

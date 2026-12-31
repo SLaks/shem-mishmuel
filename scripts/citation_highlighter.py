@@ -929,6 +929,68 @@ def _extend_span_for_trailing_edge_particle(
     return (span_start, ext_ends[-1][1] if ext_ends else span_end)
 
 
+_BOUNDARY_WORD_SCAN_RE = re.compile(r'[\u05D0-\u05EA"״\'׳]+')
+
+
+def _boundary_stem_tokens(text: str) -> list[tuple[int, int, str]]:
+    from smlib.corpus_quote_memory import content_stem_for_word
+    from smlib.hebrew_norm import STOPWORDS_HE
+
+    plain = strip_diacritics(text)
+    out: list[tuple[int, int, str]] = []
+    for m in _BOUNDARY_WORD_SCAN_RE.finditer(plain):
+        w_nq = norm_quotes(m.group(0)).strip("\"'")
+        if len(w_nq) < 3 or w_nq in STOPWORDS_HE or w_nq in ("לה", "בה", "בו", "לו", "זה", "זו"):
+            continue
+        st = content_stem_for_word(w_nq)
+        if len(st) >= 2 and st not in STOPWORDS_HE:
+            out.append((m.start(), m.end(), st))
+    return out
+
+
+def has_repeated_boundary_quote_span_overshoot(excerpt: str, exact_anchor: str, qa: int, qb: int) -> bool:
+    """Return True when `excerpt[qa:qb]` starts and ends with the same content stem more times than `exact_anchor`."""
+    if not excerpt or not exact_anchor or not (0 <= qa < qb <= len(excerpt)):
+        return False
+    span_toks = _boundary_stem_tokens(excerpt[qa:qb])
+    anc_toks = _boundary_stem_tokens(exact_anchor)
+    if len(span_toks) < 3 or not anc_toks:
+        return False
+    head_st = span_toks[0][2]
+    tail_st = span_toks[-1][2]
+    if head_st != tail_st:
+        return False
+    span_cnt = sum(1 for _, _, st in span_toks if st == tail_st)
+    anc_cnt = sum(1 for _, _, st in anc_toks if st == tail_st)
+    return span_cnt > anc_cnt
+
+
+def trim_repeated_boundary_quote_span_overshoot(excerpt: str, exact_anchor: str, qa: int, qb: int) -> tuple[int, int]:
+    """Trim a trailing repeated boundary token when `excerpt[qa:qb]` overshoots into the next clause's repeated head word."""
+    if not has_repeated_boundary_quote_span_overshoot(excerpt, exact_anchor, qa, qb):
+        return (qa, qb)
+    prev_tok = _prev_token_span(excerpt, qb)
+    if prev_tok is None:
+        return (qa, qb)
+    cand_end = prev_tok[0]
+    while cand_end > qa and (excerpt[cand_end - 1].isspace() or excerpt[cand_end - 1] in ",.;:?!-–—"):
+        cand_end -= 1
+    while cand_end > qa:
+        tail_info = _prev_token_span(excerpt, cand_end)
+        if tail_info is None:
+            break
+        t_clean = norm_quotes(strip_diacritics(tail_info[2])).strip(".,;:?!()[]\"'״׳–—-")
+        if _is_trailing_dangling(t_clean) or t_clean in ("ואחר", 'ואח"כ', "כך", "עליו", "עליהם", "מקבל"):
+            cand_end = tail_info[0]
+            while cand_end > qa and (excerpt[cand_end - 1].isspace() or excerpt[cand_end - 1] in ",.;:?!-–—"):
+                cand_end -= 1
+        else:
+            break
+    if cand_end > qa and _count_non_paren_words_in_span(excerpt, qa, cand_end) >= 2:
+        return (qa, cand_end)
+    return (qa, qb)
+
+
 def enforce_laminar_quote_and_diyuk_spans(
     quote_spans: list[list[int]],
     diyuk_span: list[int] | None,
@@ -1140,6 +1202,7 @@ def find_quoted_spans(
             if end > out[-1][1]:
                 out[-1][1] = end
             continue
+        start, end = trim_repeated_boundary_quote_span_overshoot(excerpt, anchor_text, start, end)
         if 0 <= start < end <= len(excerpt) and excerpt[start:end].strip():
             out.append([start, end])
 
@@ -1515,6 +1578,18 @@ def annotate_citation(
                 if ov_d:
                     d_span, _ = resolve_diyuk_substring(raw_excerpt, ov_d)
 
+    if q_spans and anc.get("exact_text"):
+        q_spans = [
+            [ts, te]
+            for sp in q_spans
+            if len(sp) == 2
+            for ts, te in (
+                trim_repeated_boundary_quote_span_overshoot(
+                    raw_excerpt, str(anc.get("exact_text") or ""), int(sp[0]), int(sp[1])
+                ),
+            )
+            if 0 <= ts < te <= len(raw_excerpt)
+        ]
     q_spans, d_span = enforce_laminar_quote_and_diyuk_spans(q_spans, d_span, raw_excerpt)
 
     if q_spans:

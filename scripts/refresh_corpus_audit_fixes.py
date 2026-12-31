@@ -92,10 +92,19 @@ def _refresh_parallels(
     doc: dict[str, Any],
     sqlite_cur: sqlite3.Cursor,
     stats: Counter[str],
+    *,
+    audits_by_id: dict[str, JsonObject],
+    feedback_events: list[tuple[str, str, str, str]] | None = None,
 ) -> bool:
     from shard_finalizer import refresh_shard_parallels_hygiene
 
-    return refresh_shard_parallels_hygiene(doc, sqlite_cur, stats=stats)
+    return refresh_shard_parallels_hygiene(
+        doc,
+        sqlite_cur,
+        stats=stats,
+        audits_by_id=audits_by_id,
+        feedback_events=feedback_events,
+    )
 
 
 def _mine_corpus_adaptive_angle_and_honorific_patterns(
@@ -303,7 +312,7 @@ def refresh_shard_in_place(
         stats["off_topic_curated_parallels_pruned"] += n_pp_pruned
         stats["parallel_stances_repaired"] += n_pp_rep
 
-    if _refresh_parallels(doc, sqlite_cur, stats):
+    if _refresh_parallels(doc, sqlite_cur, stats, audits_by_id=audits_by_id, feedback_events=feedback_events):
         changed = True
 
     old_pars = list(doc.get("parallels") or [])
@@ -591,7 +600,7 @@ def _run_refresh(
 
                         disp_fb, rhs_fb = payload_fb.split("=>", 1)
                         sref_fb, _, cat_fb = rhs_fb.partition("||")
-                        if disp_fb and sref_fb and any(ch_d.isdigit() for ch_d in disp_fb):
+                        if disp_fb and sref_fb and ccb._has_specific_locus_coord(disp_fb):
                             store_fb.record_external_resolution_feedback(
                                 f"refresh_ext_res:{mid_fb}:{sref_fb}",
                                 [
@@ -695,11 +704,53 @@ def _run_refresh(
         else:
             log.warning("Graph DB directory missing (%s); skipped citation_graph stage0 re-clustering.", graph_db_path)
 
+        # Post-hygiene fallback rescue if self-parallel pruning emptied any shard's parallels
+        post_fallback_mids = ensure_cross_parsha_fallback_parallels(loaded_by_mid, audits_by_id_pre)
+        if post_fallback_mids:
+            assert_audits_doc["audits"] = list(audits_by_id_pre.values())
+            changed_by_path.update(
+                {
+                    sp_pf: doc_pf
+                    for sp_pf, doc_pf in loaded
+                    if str(doc_pf.get("maamar_id") or sp_pf.stem) in post_fallback_mids
+                }
+            )
+
+        themes_doc_commit: dict[str, Any] | None = None
+        themes_path_ref = DATA_DIR / "themes.json"
+        if len(shard_paths) == len(all_shard_docs) and themes_path_ref.is_file():
+            from smlib.io import serialize_json_bytes
+            from smlib.theme_generalizer import generalize_and_reslug_themes_corpus
+
+            themes_doc_mut = fast_loads(themes_path_ref.read_bytes())
+            if isinstance(themes_doc_mut, dict):
+                pre_tm_bytes = {
+                    mid_t: serialize_json_bytes(doc_t.get("theme_memberships") or [])
+                    for mid_t, doc_t in all_shard_docs.items()
+                }
+                pre_themes_bytes = serialize_json_bytes(themes_doc_mut)
+                generalize_and_reslug_themes_corpus(
+                    themes_doc_mut,
+                    all_shard_docs,
+                    global_audits_doc=assert_audits_doc,
+                    learning_path=learning_path,
+                    run_id="refresh_theme_generalization_v1",
+                )
+                if serialize_json_bytes(themes_doc_mut) != pre_themes_bytes:
+                    themes_doc_commit = themes_doc_mut
+                path_by_mid_all = {str(d.get("maamar_id") or sp.stem): sp for sp, d in loaded}
+                for mid_t, doc_t in all_shard_docs.items():
+                    if serialize_json_bytes(doc_t.get("theme_memberships") or []) != pre_tm_bytes[mid_t]:
+                        sp_t = path_by_mid_all.get(mid_t)
+                        if sp_t is not None:
+                            changed_by_path[sp_t] = doc_t
+
         final_writes = list(changed_by_path.items())
         rebuild_and_commit_corpus_indexes(
             data_dir=DATA_DIR,
             shard_docs=all_shard_docs,
             audits_doc=assert_audits_doc,
+            themes_doc=themes_doc_commit,
             sqlite_path=sqlite_path,
             changed_shard_writes=final_writes,
             stage="refresh_corpus_audit_fixes",

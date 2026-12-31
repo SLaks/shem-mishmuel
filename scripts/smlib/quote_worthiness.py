@@ -26,7 +26,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 from .adaptive_learning import AdaptiveLearningStore
 from .adaptive_patterns import load_compiled_adaptive_regex_from_disk
-from .chronology import TIER_EARLY_ACHARONIM, TIER_RISHONIM, classify_witness_chronology
+from .chronology import TIER_EARLY_ACHARONIM, TIER_LATE_ACHARONIM, TIER_RISHONIM, classify_witness_chronology
 from .hebrew_norm import (
     STOPWORDS_HE,
     deduplicate_proclitic_aliases,
@@ -803,6 +803,19 @@ def evaluate_citation_worthiness(
         ):
             return WorthinessDecision(False, orig_mode, False, False, False, log_odds, "bare_introducer_glue")
 
+    # 3a-0. Singleton `cit-vag-*` unattributed Late Acharonim without `collective_witnesses`
+    if (
+        cid.startswith("cit-vag-")
+        and not cit.get("collective_witnesses")
+        and tier >= TIER_LATE_ACHARONIM
+        and (
+            not explicit_cue or ("EXPLICIT_WORK_MISMATCH" in ver_flags and "UNATTRIBUTED_LATE_CONCURRENCY" in ver_flags)
+        )
+    ):
+        return WorthinessDecision(
+            False, orig_mode, False, False, True, log_odds, "singleton_vague_late_acharon_mismatch"
+        )
+
     if not explicit_cue and "EXPLICIT_WORK_MISMATCH" in ver_flags and tier >= TIER_RISHONIM:
         return WorthinessDecision(False, orig_mode, False, False, True, log_odds, "explicit_work_mismatch")
 
@@ -812,7 +825,20 @@ def evaluate_citation_worthiness(
     if not explicit_cue and is_glue and tier >= TIER_RISHONIM:
         return WorthinessDecision(False, orig_mode, False, False, False, log_odds, "syntactic_discourse_glue")
 
-    # 3b. Unattributed secondary Midrash anthologies (`Midrash Lekach Tov`, `Midrash Aggadah`) & entity/quantifier-only memory allusions
+    # 3b. Entity/quantifier-only `cit-mem-*` allusions across ALL categories (including Tanach: e.g. `'אברהם יצחק ויעקב' -> Leviticus 26:42`)
+    if not explicit_cue and (
+        (cid.startswith("cit-mem-") and orig_mode == "implicit_allusion")
+        or (cat != "tanach" and orig_mode == "implicit_allusion")
+    ):
+        from .corpus_quote_memory import count_predicative_quote_memory_stems
+
+        pred_cnt = count_predicative_quote_memory_stems(exact, learning_path=store.path)
+        if pred_cnt <= 1:
+            return WorthinessDecision(
+                False, orig_mode, False, False, False, log_odds, "entity_or_quantifier_only_allusion"
+            )
+
+    # 3b-ter. Unattributed secondary Midrash anthologies (`Midrash Lekach Tov`, `Midrash Sekhel Tov`, `Midrash Aggadah`) & low-confidence memory allusions
     if not explicit_cue and cat != "tanach":
         is_sec_anth = reg.is_secondary_anthology_ref(sref) or sref.startswith(("Midrash Lekach Tov", "Midrash Aggadah"))
         if is_sec_anth and (
@@ -821,14 +847,6 @@ def evaluate_citation_worthiness(
             return WorthinessDecision(
                 False, orig_mode, False, False, True, log_odds, "unattributed_secondary_anthology_allusion"
             )
-        if cid.startswith("cit-mem-") or orig_mode == "implicit_allusion":
-            from .corpus_quote_memory import count_predicative_quote_memory_stems
-
-            pred_cnt = count_predicative_quote_memory_stems(exact, learning_path=store.path)
-            if pred_cnt <= 1:
-                return WorthinessDecision(
-                    False, orig_mode, False, False, False, log_odds, "entity_or_quantifier_only_allusion"
-                )
         if cid.startswith("cit-mem-") and orig_mode == "implicit_allusion":
             acc_sc = (cit.get("verification") or {}).get("accuracy_scores") or {}
             if "VERSE_ONLY_CONTEXT_MISMATCH" in ver_flags or (

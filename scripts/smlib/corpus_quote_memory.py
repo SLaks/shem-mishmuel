@@ -67,6 +67,7 @@ else:
 __all__ = [
     "DEFAULT_MEMORY_PATH",
     "build_corpus_quote_memory",
+    "content_stem_for_word",
     "load_corpus_quote_memory",
     "find_memory_quote_matches",
     "count_predicative_quote_memory_stems",
@@ -149,15 +150,27 @@ def _fold_suffix_mem_nun(word: str) -> str:
     return s
 
 
+_TWO_LETTER_PREDICATIVE_WORDS_HE: frozenset[str] = frozenset(
+    {"מת", "חי", "רע", "קם", "בא", "שב", "רם", "דן", "זז", "נח"}
+)
+
+
 def _content_stem(word: str) -> str:
     """Reduce one Hebrew word to a proclitic-stripped, final-folded vav/yod skeleton."""
     norm = norm_search_text(expand_search_abbreviations(word))
     if not norm:
         return ""
     w = norm.split()[0]
+    if w in _TWO_LETTER_PREDICATIVE_WORDS_HE:
+        return _fold_suffix_mem_nun(w)
     st = _fold_suffix_mem_nun(strip_proclitics(w, max_strip=2, min_stem_len=3))
     sk = skeleton_word_clean(st) or st
     return _fold_suffix_mem_nun(sk)
+
+
+def content_stem_for_word(word: str) -> str:
+    """Public SSOT content-stem normalizer shared with highlight/review boundary detectors."""
+    return _content_stem(word)
 
 
 def _canonicalize_midrash_ref(sref: str) -> str:
@@ -174,6 +187,8 @@ def _core_stem_for_tok(word: str, honorific_set: frozenset[str] = frozenset()) -
     if not norm:
         return ""
     w = norm.split()[0]
+    if w in _TWO_LETTER_PREDICATIVE_WORDS_HE:
+        return _fold_suffix_mem_nun(w)
     if len(w) < 3 or w in STOPWORDS_HE:
         return ""
     cs = core_hebrew_stem(w, fold_finals=True)
@@ -205,12 +220,17 @@ def _tokenize_with_spans(
         if not norm or norm in STOPWORDS_HE:
             out.append((m.start(), m.end(), raw, ""))
             continue
-        w = norm.split()[0]
-        if len(w) < 3:
+        sub_words = norm.split()
+        emitted_any = False
+        for w in sub_words:
+            if w in STOPWORDS_HE or (len(w) < 3 and w not in _TWO_LETTER_PREDICATIVE_WORDS_HE):
+                continue
+            stem = _content_stem(w)
+            if stem:
+                out.append((m.start(), m.end(), w if len(sub_words) > 1 else raw, stem))
+                emitted_any = True
+        if not emitted_any:
             out.append((m.start(), m.end(), raw, ""))
-            continue
-        stem = _content_stem(w)
-        out.append((m.start(), m.end(), raw, stem))
     return out
 
 

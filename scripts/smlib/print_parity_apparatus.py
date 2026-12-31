@@ -361,6 +361,7 @@ CURATED_BEIT_MIDRASH_PARALLELS: tuple[CuratedParallelSeed, ...] = (
         trigger_stems_he=("יוסף", "להסתיר", "פניו", "הכירו", "אחיו"),
         min_stem_matches=3,
         preferred_sections=("vayigash", "miketz"),
+        required_any_tokens=("ויתנכר", "נתנכר", "התנכר", "מתנכר", "התנכרות"),
     ),
     # Photo 2 [מח] Segregated Downstream Dynasty Reception (Imrei Emet on Tzafnat Paneach)
     CuratedParallelSeed(
@@ -652,7 +653,7 @@ CURATED_BEIT_MIDRASH_PARALLELS: tuple[CuratedParallelSeed, ...] = (
         rhetorical_stance="plugta_counter_thesis",
         stratum="polish_pshischa_kotzk_sochatchov",
         scope="segment",
-        target_excerpt_he="יוסף הוא בחינת יראת שמים וגדר ההלכה השומרת על הסדר הגלוי, ויהודה הוא בחינת בירור עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני עד שמתגלה שהכל מאתו יתברך.",
+        target_excerpt_he="ויגש אליו יהודה בי אדני ידבר נא עבדך דבר באזני אדני ואל יחר אפך בעבדך כי כמוך כפרעה. היינו כי יהודה ויוסף היו שני מדות מחולקים, כי יוסף היה מדתו יראת שמים וגדר שלא לצאת חוץ מן הקו וההלכה, ויהודה היה מדתו שמסר נפשו תמיד לברר עומק רצון ה׳ גם במקום שנראה היפך הגדר החיצוני.",
         footnote_he="פלוגתא רעיונית בבית המדרש הפולני: בעוד מי השילוח מעמיד את יהודה על פריצת הגדר החיצוני מתוך בטחון מוחלט בעומק רצון ה׳, השם משמואל מדגיש שהחיבור השלם בין יהודה ליוסף נעשה דווקא בתוך גדרי ההלכה והעבודה המסודרת.",
         guiding_question_he="במה נבדלת תפיסת השם משמואל ביחס שבין יהודה ליוסף מדרכו הרדיקלית של בעל מי השילוח מאיזביצא?",
         one_line_note_he="פלוגתא: איזביצא על פריצת הגדר ביהודה מול סינתזת ההלכה והפנימיות בסוכטשוב.",
@@ -1202,8 +1203,8 @@ def classify_parallel_three_axes(
     oral_rx = load_compiled_adaptive_regex_from_disk("oral_ur_reception_cues_he")
     stance: RhetoricalStance
     has_oral_transmission_cue = bool(
-        oral_rx.search(ex_he)
-        or oral_rx.search(fn_he)
+        reliability == "oral_tradition"
+        or oral_rx.search(ex_he)
         or any(k in f"{sefer_he} {fn_he} {par.get('display_ref_he') or ''}" for k in ("בעש״ט", 'בעש"ט', "בעל שם טוב"))
     )
     if (

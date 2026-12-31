@@ -99,10 +99,104 @@ _HITPAEL_INF_U_RE = re.compile(
     )
 )
 _NIPHAL_PL_FUTURE_RE = re.compile(
-    canonicalize_pointed_hebrew_key(r"^(?P<pf>[וְוּשֶׁ]*)?(?P<pers>יִ|תִּ|תִ)(?P<c1>[א-ת])ָּ(?P<c2>[א-ת])ְ(?P<c3>[א-ת])וּ$")
+    canonicalize_pointed_hebrew_key(r"^(?P<pf>(?:וְ|וּ|שֶׁ)*)?(?P<pers>יִ|יִּ|תִּ|תִ)(?P<c1>[א-ת])ָּ(?P<c2>[א-ת])ְ(?P<c3>[א-ת])וּ$")
+)
+_NIPHAL_SG_FUTURE_RE = re.compile(
+    canonicalize_pointed_hebrew_key(r"^(?P<pf>(?:וְ|וּ|שֶׁ)*)?(?P<pers>יִ|יִּ|תִּ|תִ)(?P<c1>[א-ת])ָּ(?P<c2>[א-ת])ֵ(?P<c3>[א-ת])$")
+)
+_QUAD_PIEL_PARTICIPLE_PATACH_RE = re.compile(
+    canonicalize_pointed_hebrew_key(
+        r"^(?P<pf>(?:וְ|וּ|הַ|שֶׁ|בְּ|כְּ|לְ|מִ|מֵ)*)מַ(?P<c1>[א-ת][ּ]?)ְ(?P<rest>[א-ת][ּ]?ְ[א-ת][ּ]?[ְ-ׇ]*[א-ת].*)$"
+    )
+)
+_HUFAL_STRONG_CHOLEM_RE = re.compile(
+    canonicalize_pointed_hebrew_key(
+        r"^(?P<pf>(?:וְ|וּ|הַ|שֶׁ|בְּ|כְּ|לְ|מִ|מֵ)*)מוֹ(?P<c1>[א-ת][ׁׂ]?)ְ"
+        r"(?P<rest>(?:(?:[בגדכפת]ֶּ|[אעחרהלמנסזצקש][ׁׂ]?ֶ)(?:ה|[א-ת][ׁׂ]?ֶת)"
+        r"|(?:[בגדכפת]ָּ|[אעחרהלמנסזצקש][ׁׂ]?ָ)[א-ת][ׁׂ]?(?:ִים|וֹת|ָה)?))$"
+    )
 )
 _TSERE_YOD_SUFFIX = canonicalize_pointed_hebrew_key("ֵי")
+_CHIRIK_YOD_SUFFIX = canonicalize_pointed_hebrew_key("ִי")
 _SHURUK_SUFFIX = canonicalize_pointed_hebrew_key("וּ")
+_ELOKEI_GENITIVE_COMPLEMENTS_HE: frozenset[str] = frozenset(
+    {
+        "ישראל",
+        "אברהם",
+        "יצחק",
+        "יעקב",
+        "אבותינו",
+        "אבותיכם",
+        "אבותם",
+        "אביו",
+        "אביך",
+        "אבי",
+        "השמים",
+        "הארץ",
+        "עולם",
+        "צבאות",
+        "הרוחות",
+        "קדם",
+        "מרום",
+        "נכר",
+        "העבריים",
+        "העברים",
+    }
+)
+_ACHER_SINGULAR_NOUN_HEADS_HE: frozenset[str] = frozenset(
+    {
+        "אופן",
+        "מקום",
+        "איש",
+        "בן",
+        "אדם",
+        "לשון",
+        "דין",
+        "חטא",
+        "דבר",
+        "ענין",
+        "עניין",
+        "צד",
+        "מין",
+        "טעם",
+        "עולם",
+        "בנין",
+        "בניין",
+        "סדר",
+        "יום",
+        "פעם",
+        "כח",
+        "אור",
+        "כתוב",
+        "פסוק",
+        "שער",
+    }
+)
+_NEGATIVE_JUSSIVE_FOLLOWERS_HE: frozenset[str] = frozenset(
+    {
+        "יאבד",
+        "תקברנו",
+        "תקברני",
+        "תקרי",
+        "תירא",
+        "תיראו",
+        "יאמר",
+        "תאמר",
+        "תפן",
+        "ירך",
+        "תתמה",
+        "יתמה",
+        "תשכח",
+        "תסט",
+    }
+)
+_HASHPAAT_2MS_KEY = canonicalize_pointed_hebrew_key("הִשְׁפַּעְתָּ")
+_ACHER_TSERE_KEY = canonicalize_pointed_hebrew_key("אַחֵר")
+_KEDOSHAH_ADJ_KEY = canonicalize_pointed_hebrew_key("קְדוֹשָׁה")
+_EL_SEGOL_KEYS: dict[str, str] = {
+    canonicalize_pointed_hebrew_key("אֶל"): "אַל",
+    canonicalize_pointed_hebrew_key("וְאֶל"): "וְאַל",
+}
 
 
 def _split_outer_punct(tok: str) -> tuple[str, str, str]:
@@ -210,6 +304,31 @@ def repair_contextual_morph_nikud_token(
                             tag_n2,
                             f"Passive Niphal plural verb governing transitive את (expected Qal active): {raw_tok}",
                         )
+            m_nip_sg = _NIPHAL_SG_FUTURE_RE.match(cur_clean_key)
+            if m_nip_sg is not None:
+                c1, c2, c3 = m_nip_sg.group("c1"), m_nip_sg.group("c2"), m_nip_sg.group("c3")
+                root3 = f"{c1}{c2}{c3}"
+                deponent_roots = load_effective_pattern_set_from_disk(
+                    "deponent_niphal_roots_he",
+                    learning_path=learning_path,
+                )
+                if (
+                    root3 not in deponent_roots
+                    and c1 not in "אהחע"
+                    and c3 not in "אהחעי"
+                    and f"{tag_n2}:{root3}" not in suppressed
+                ):
+                    pf_s = m_nip_sg.group("pf") or ""
+                    pers_raw = m_nip_sg.group("pers")
+                    pers_s = "תִּ" if (pers_raw.startswith("ת") and not pf_s) else pers_raw
+                    c2_dag = "ּ" if c2 in "בגדכפת" else ""
+                    fixed_qal_sg = f"{lead}{pf_s}{pers_s}{c1}ְ{c2}{c2_dag}ֹ{c3}{trail}"
+                    if strip_diacritics(fixed_qal_sg) == raw_cons_full:
+                        return (
+                            fixed_qal_sg,
+                            tag_n2,
+                            f"Passive Niphal singular verb governing transitive את (expected Qal active): {raw_tok}",
+                        )
 
     # Law N3: Singular nisba `-ִי` adjective pointed as construct plural `-ֵי`
     if cur_clean_key.endswith(_TSERE_YOD_SUFFIX):
@@ -220,8 +339,15 @@ def repair_contextual_morph_nikud_token(
                 learning_path=learning_path,
             )
             hit_ns = strip_proclitic_prefix(cur_cons, nisba_stems, allow_leading_he_drop=False)
+            is_elokei_construct = (
+                hit_ns is not None
+                and hit_ns[1] in ("אלקי", "אלהי")
+                and not cur_ended_clause
+                and next_cons in _ELOKEI_GENITIVE_COMPLEMENTS_HE
+            )
             if (
                 hit_ns is not None
+                and not is_elokei_construct
                 and is_valid_proclitic_prefix(hit_ns[0])
                 and f"{tag_n3}:{hit_ns[1]}" not in suppressed
             ):
@@ -252,6 +378,136 @@ def repair_contextual_morph_nikud_token(
                             tag_n3,
                             f"Singular nisba adjective pointed as construct plural -ֵי: {raw_tok}",
                         )
+
+    # Law N4: 4-radical Pi'el participle mispointed with Hif'il patach `מַ-` instead of `מְ-` (`מַקְטְרִיגִים -> מְקַטְרִיגִים`)
+    m_quad = _QUAD_PIEL_PARTICIPLE_PATACH_RE.match(cur_clean_key)
+    if m_quad is not None:
+        tag_n4 = "colloc_quadriliteral_piel_participle"
+        if f"{tag_n4}:{cur_cons}" not in suppressed:
+            stem_after_mem = strip_diacritics(m_quad.group("c1") + m_quad.group("rest"))
+            for pl_suf in ("ים", "ות", "ין"):
+                if len(stem_after_mem) > 4 and stem_after_mem.endswith(pl_suf):
+                    stem_after_mem = stem_after_mem[: -len(pl_suf)]
+                    break
+            # Drop plene yod before last root consonant (`קטריג -> קטרג`)
+            if len(stem_after_mem) == 5 and stem_after_mem[3] in ("י", "ו"):
+                stem_after_mem = stem_after_mem[:3] + stem_after_mem[4:]
+            if (
+                len(stem_after_mem) >= 4
+                and not stem_after_mem.endswith("א")
+                and f"{tag_n4}:{stem_after_mem}" not in suppressed
+            ):
+                pf_q = m_quad.group("pf") or ""
+                c1_q = m_quad.group("c1")
+                rest_q = m_quad.group("rest")
+                fixed_quad = f"{lead}{pf_q}מְ{c1_q}ַ{rest_q}{trail}"
+                if strip_diacritics(fixed_quad) == raw_cons_full:
+                    return (
+                        fixed_quad,
+                        tag_n4,
+                        f"Quadriliteral Pi'el participle pointed with Hif'il patach מַ- instead of מְ-: {raw_tok}",
+                    )
+
+    # Law N3b: Construct divine title `אֱלֹקֵי`/`אֱלֹהֵי` mispointed as nisba `אֱלֹקִי` before genitive complement (`אֱלֹקִי יִשְׂרָאֵל -> אֱלֹקֵי יִשְׂרָאֵל`)
+    if (
+        not cur_ended_clause
+        and cur_clean_key.endswith(_CHIRIK_YOD_SUFFIX)
+        and next_cons in _ELOKEI_GENITIVE_COMPLEMENTS_HE
+    ):
+        hit_el = strip_proclitic_prefix(cur_cons, ("אלקי", "אלהי"), allow_leading_he_drop=False)
+        tag_n3b = "colloc_elokei_construct_tsere"
+        if hit_el is not None and is_valid_proclitic_prefix(hit_el[0]) and f"{tag_n3b}:{cur_cons}" not in suppressed:
+            fixed_el = f"{lead}{cur_clean_key[:-2]}ֵי{trail}"
+            if strip_diacritics(fixed_el) == raw_cons_full:
+                return (
+                    fixed_el,
+                    tag_n3b,
+                    f"Construct divine title pointed with chirik -ִי instead of tsere -ֵי before {next_cons}: {raw_tok}",
+                )
+
+    # Law N5: Strong-root Huf'al participle mispointed with cholem `מוֹCְCֶה` instead of `מוּCְCֶה` (`וּמוֹבְנֶה -> וּמוּבְנֶה`)
+    m_huf = _HUFAL_STRONG_CHOLEM_RE.match(cur_clean_key)
+    if m_huf is not None and m_huf.group("c1")[0] not in "ויאהחע":
+        tag_n5 = "colloc_hufal_shuruk_over_cholem"
+        if f"{tag_n5}:{cur_cons}" not in suppressed:
+            pf_h = m_huf.group("pf") or ""
+            fixed_huf = f"{lead}{pf_h}מוּ{m_huf.group('c1')}ְ{m_huf.group('rest')}{trail}"
+            if strip_diacritics(fixed_huf) == raw_cons_full:
+                return (
+                    fixed_huf,
+                    tag_n5,
+                    f"Strong-root Huf'al participle pointed with cholem מוֹ- instead of shuruk מוּ-: {raw_tok}",
+                )
+
+    # Law N6: Construct action noun `הַשְׁפָּעַת` mispointed as 2ms past verb `הִשְׁפַּעְתָּ` before a noun complement
+    if not cur_ended_clause and next_cons and cur_clean_key.endswith(_HASHPAAT_2MS_KEY):
+        hit_hp = strip_proclitic_prefix(cur_cons, ("השפעת",), allow_leading_he_drop=False)
+        tag_n6 = "colloc_hashpaat_construct_over_2ms"
+        if hit_hp is not None and is_valid_proclitic_prefix(hit_hp[0]) and f"{tag_n6}:{cur_cons}" not in suppressed:
+            pref_part = cur_clean_key[: -len(_HASHPAAT_2MS_KEY)]
+            fixed_hp = f"{lead}{pref_part}הַשְׁפָּעַת{trail}"
+            if strip_diacritics(fixed_hp) == raw_cons_full:
+                return (
+                    fixed_hp,
+                    tag_n6,
+                    f"Construct action noun הַשְׁפָּעַת mispointed as 2ms verb הִשְׁפַּעְתָּ before {next_cons}: {raw_tok}",
+                )
+
+    # Law N7: Preposition `אַחַר` ("after") mispointed as adjective `אַחֵר` ("another") before `שֶׁ-`/`הַ-`/`זֶה`/`כֵּן`
+    if not cur_ended_clause and next_cons and cur_clean_key.endswith(_ACHER_TSERE_KEY):
+        hit_ach = strip_proclitic_prefix(cur_cons, ("אחר",), allow_leading_he_drop=False)
+        tag_n7 = "colloc_achar_preposition_over_acher"
+        if (
+            hit_ach is not None
+            and hit_ach[0] in ("", "ו", "ש", "ד", "מ", "כ", "ל")
+            and f"{tag_n7}:{cur_cons}" not in suppressed
+            and not next_cons.startswith(("הי'", "הי׳", "היה", "היתה"))
+            and (
+                prev_ended_clause
+                or not prev_cons
+                or not matches_with_proclitics(prev_cons, _ACHER_SINGULAR_NOUN_HEADS_HE)
+            )
+            and (
+                next_cons.startswith(("ש", "ה"))
+                or next_cons in ("זה", "זאת", "כן", "כך", "מותו", "מיתתו", "צאתו", "בואו", "חטא", "גמר", "חצות")
+            )
+        ):
+            pref_ach = cur_clean_key[: -len(_ACHER_TSERE_KEY)]
+            fixed_ach = f"{lead}{pref_ach}אַחַר{trail}"
+            if strip_diacritics(fixed_ach) == raw_cons_full:
+                return (
+                    fixed_ach,
+                    tag_n7,
+                    f"Preposition אַחַר ('after') mispointed as adjective אַחֵר before {next_cons}: {raw_tok}",
+                )
+
+    # Law N8: Abstract noun `קְדוּשָּׁה` ("holiness") mispointed as fem. adj. `קְדוֹשָׁה` after `בּוֹ`/`בָּהּ`/`לוֹ`/`לָהּ`
+    if (
+        not prev_ended_clause
+        and cur_clean_key == _KEDOSHAH_ADJ_KEY
+        and prev_cons in ("בו", "בה", "בהם", "בהן", "לו", "לה")
+        and f"colloc_kedushah_noun_after_prep:{cur_cons}" not in suppressed
+    ):
+        fixed_ked = f"{lead}קְדוּשָּׁה{trail}"
+        if strip_diacritics(fixed_ked) == raw_cons_full:
+            return (
+                fixed_ked,
+                "colloc_kedushah_noun_after_prep",
+                f"Abstract noun קְדוּשָּׁה mispointed as adjective קְדוֹשָׁה after {prev_cons}: {raw_tok}",
+            )
+
+    # Law N9: Negative jussive particle `(וְ)אַל` mispointed as directional preposition `(וְ)אֶל` before jussive verb
+    if not cur_ended_clause and cur_clean_key in _EL_SEGOL_KEYS and next_cons in _NEGATIVE_JUSSIVE_FOLLOWERS_HE:
+        tag_n9 = "colloc_al_negative_jussive_over_el"
+        if f"{tag_n9}:{cur_cons}" not in suppressed:
+            fixed_al = f"{lead}{_EL_SEGOL_KEYS[cur_clean_key]}{trail}"
+            if strip_diacritics(fixed_al) == raw_cons_full:
+                return (
+                    fixed_al,
+                    tag_n9,
+                    f"Negative jussive particle {_EL_SEGOL_KEYS[cur_clean_key]} mispointed as preposition before {next_cons}: {raw_tok}",
+                )
+
     return None
 
 

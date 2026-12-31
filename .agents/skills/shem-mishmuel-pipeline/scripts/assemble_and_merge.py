@@ -1691,6 +1691,20 @@ def upgrade_and_rebuild_global_indexes(
             all_shards[mid] = (sp, doc)
     fts_skips.log_summary()
 
+    import maamar_splitter as _ms_gate
+
+    unsplit_bundled: list[str] = []
+    for mid_b, (_sp_b, doc_b) in sorted(all_shards.items()):
+        if run_mids is None or mid_b in run_mids:
+            split_pts = _ms_gate.detect_bundled_shard_splits(doc_b)
+            if split_pts:
+                unsplit_bundled.append(f"{mid_b} (seg {split_pts})")
+    if unsplit_bundled:
+        raise RuntimeError(
+            "Bundled separate maamarim detected during assemble_and_merge (run maamar_splitter first): "
+            + ", ".join(unsplit_bundled)
+        )
+
     # Canonicalize Topics across ALL shards (merging near-synonymous stems!)
     raw_topic_Stream: list[tuple[str, str, str, list[int], str]] = []
     seen_mid_term: set[tuple[str, str]] = set()
