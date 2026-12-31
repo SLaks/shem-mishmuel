@@ -170,6 +170,10 @@ _ACHER_SINGULAR_NOUN_HEADS_HE: frozenset[str] = frozenset(
         "כתוב",
         "פסוק",
         "שער",
+        "אל",
+        "אלוה",
+        "אלקים",
+        "אלהים",
     }
 )
 _NEGATIVE_JUSSIVE_FOLLOWERS_HE: frozenset[str] = frozenset(
@@ -461,7 +465,7 @@ def repair_contextual_morph_nikud_token(
             hit_ach is not None
             and hit_ach[0] in ("", "ו", "ש", "ד", "מ", "כ", "ל")
             and f"{tag_n7}:{cur_cons}" not in suppressed
-            and not next_cons.startswith(("הי'", "הי׳", "היה", "היתה"))
+            and not next_cons.startswith(("הי'", "הי׳", "היה", "היתה", "הוה", "הויא", "הוי"))
             and (
                 prev_ended_clause
                 or not prev_cons

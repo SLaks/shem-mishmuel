@@ -386,6 +386,7 @@ def refresh_shard_in_place(
         new_modes = [str(c.get("citation_mode") or "") for c in doc["citations"]]
         new_scores = [(c.get("verification") or {}).get("accuracy_scores") or {} for c in doc["citations"]]
         if new_modes != old_modes:
+            ccb.close_shard_citation_spans(doc)
             sync_shard_editorial(doc, create_if_missing=False)
             ch.annotate_shard_citations(doc, overrides=overrides, learning_path=learning_path)
             changed = True
@@ -763,7 +764,11 @@ def _run_refresh(
         if len(shard_paths) == len(all_shard_docs):
             import validate_data as _vd_ratchet
 
-            _vd_ratchet.ratchet_citation_audit_baseline(list(all_shard_docs.values()), dry_run=False)
+            _vd_ratchet.ratchet_citation_audit_baseline(
+                list(all_shard_docs.values()),
+                dry_run=False,
+                precomputed_issues=after_issues,
+            )
     else:
         after_issues = []
         for _sp, doc in loaded:

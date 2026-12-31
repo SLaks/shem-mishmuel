@@ -1901,6 +1901,7 @@ def ratchet_citation_audit_baseline(
     *,
     baseline_path: Path | None = None,
     dry_run: bool = False,
+    precomputed_issues: list[Any] | None = None,
 ) -> JsonObject:
     """Compute deterministic P0/P1 citation audit counts and monotonically ratchet `citation_audit_baseline.json`."""
     import prepare_citation_review_packets as pcrp
@@ -1912,10 +1913,13 @@ def ratchet_citation_audit_baseline(
     else:
         docs_iter = shard_docs
 
-    issues = []
-    for d in docs_iter:
-        if isinstance(d, dict):
-            issues.extend(pcrp.audit_shard_deterministic(d))
+    if precomputed_issues is not None:
+        issues = list(precomputed_issues)
+    else:
+        issues = []
+        for d in docs_iter:
+            if isinstance(d, dict):
+                issues.extend(pcrp.audit_shard_deterministic(d))
     summary = pcrp.summarize_audit_issues(issues, len(docs_iter))
     p1_by_class: dict[str, int] = {}
     for iss in issues:

@@ -5615,6 +5615,43 @@ def enforce_primary_source_honesty(
                         cit["category"] = _erw_cat
                         changed = True
                         break
+            # Rescue `External:משנה <tractate>` against `Mishnah <Tractate> %` in local SQLite (`External:משנה כריתות` -> `Mishnah Keritot 3:8`)
+            if str(cit.get("sefaria_ref") or "").startswith("External:משנה ") and len(_ex_ext_txt.split()) >= 4:
+                _m_tr_he = str(cit.get("sefaria_ref") or "").removeprefix("External:משנה ").split(",")[0].strip()
+                for _tr_en_m, _tr_he_m in hrr.BAVLI_TRACTATES_HE.items():
+                    if _m_tr_he.startswith(_tr_he_m):
+                        _m_rows = sqlite_cur.execute(
+                            "SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text, "
+                            "COALESCE(NULLIF(s.he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=s.sefaria_ref)) "
+                            "FROM segments s WHERE s.sefaria_ref LIKE ? LIMIT 50",
+                            (f"Mishnah {_tr_en_m} %",),
+                        ).fetchall()
+                        _best_m: tuple[float, tuple[object, ...]] | None = None
+                        for _mr in _m_rows:
+                            _mov = czm.asymmetric_word_overlap(_ex_ext_txt, str(_mr[3] or ""))
+                            if _mov >= 0.45 and (_best_m is None or _mov > _best_m[0]):
+                                _best_m = (_mov, _mr)
+                        if _best_m is not None:
+                            _mr0 = _best_m[1]
+                            _apply_sefaria_witness_update(
+                                cit,
+                                new_ref=str(_mr0[0]),
+                                new_url=str(_mr0[1] or ""),
+                                new_cat="mishnah_tosefta",
+                                new_text=str(_mr0[3]),
+                                new_href=str(_mr0[4] or ""),
+                                exact_text=_ex_ext_txt,
+                                audits_by_id=audits_by_id,
+                                lic_resolver=lic_resolver,
+                            )
+                            cit["source_provider"] = "sefaria"
+                            cit["source_text_available"] = True
+                            cit.pop("source_url", None)
+                            cit.pop("unresolved_source_id", None)
+                            if isinstance(cit.get("verification"), dict):
+                                cit["verification"]["status"] = "verified_paraphrase"
+                            changed = True
+                        break
             # Enrich bare External:רש"י על <tractate> display_ref_he when explicit folio `(כ"ח.)` immediately follows `ce`
             if str(cit.get("sefaria_ref") or "").startswith('External:רש"י על '):
                 _cur_ed = str(cit.get("display_ref_he") or "")
@@ -5805,7 +5842,7 @@ def enforce_primary_source_honesty(
                             pre_cue_nq,
                         ) and not sref_cur.startswith(f"Mishnah {_tr_en}"):
                             contradicted_hint_he = f"משנה {_tr_he}"
-                            contradicted_cat = "mishnah"
+                            contradicted_cat = "mishnah_tosefta"
                             contradicted_en_prefix = f"Mishnah {_tr_en} "
                             break
                         if (
@@ -6786,7 +6823,7 @@ def enforce_primary_source_honesty(
                 cur_ex_cons_set = set(czm.norm_cons(cur_ex_h).split()) if cur_ex_h else set()
                 shared_q_toks = (
                     [w for w in q_toks_h if w in cur_ex_cons_set]
-                    if (is_unattr_late or is_super_shadow or is_lekach_tov) and cur_ex_cons_set
+                    if (is_unattr_late or is_super_shadow or is_lekach_tov or is_sec_anthology_h) and cur_ex_cons_set
                     else []
                 )
                 eff_q_toks = shared_q_toks if len(dict.fromkeys(shared_q_toks)) >= 2 else q_toks_h
@@ -6875,7 +6912,7 @@ def enforce_primary_source_honesty(
                             else 0.0
                         )
                         is_primary_upgrade_hit = (
-                            (is_unattr_late or is_super_shadow or is_lekach_tov)
+                            (is_unattr_late or is_super_shadow or is_lekach_tov or is_sec_anthology_h)
                             and ct_num < c_tier_h
                             and ov_shared >= 0.75
                             and ov_h >= max(0.18, old_ov_h - 0.03)
@@ -6886,7 +6923,10 @@ def enforce_primary_source_honesty(
                             if (is_explicit_mismatch or bool(contradicted_hint_he))
                             else (
                                 max(0.62, old_ov_h + 0.22)
-                                if (is_low_ov_quote and not (is_unattr_late or is_super_shadow or is_lekach_tov))
+                                if (
+                                    is_low_ov_quote
+                                    and not (is_unattr_late or is_super_shadow or is_lekach_tov or is_sec_anthology_h)
+                                )
                                 else max(0.54, old_ov_h - 0.02)
                             )
                         )
@@ -6897,6 +6937,78 @@ def enforce_primary_source_honesty(
                                 best_cand = (-eff_ov_rank, ct_num, crow)
                     if best_cand is not None:
                         best_row_h = best_cand[2]
+                    # Contiguous stem-bigram OR-of-AND FTS fallback when author framing words dilute 3-term longest-word AND
+                    if (
+                        best_row_h is None
+                        and not is_rashi_non_chumash
+                        and not contradicted_en_prefix
+                        and (is_unattr_late or is_super_shadow or is_lekach_tov or is_sec_anthology_h)
+                        and len(dict.fromkeys(q_toks_h)) >= 3
+                    ):
+                        _u_bg = list(dict.fromkeys(q_toks_h))[:6]
+                        _bg_terms = [
+                            f'("{t}" OR "{t[1:]}")'
+                            if len(t) >= 4 and (is_valid_proclitic_prefix(t[:1]) or t[:1] == "ד")
+                            else f'"{t}"'
+                            for t in _u_bg
+                        ]
+                        _bg_expr = " OR ".join(
+                            f"({_bg_terms[k]} AND {_bg_terms[k + 1]})" for k in range(len(_bg_terms) - 1)
+                        )
+                        try:
+                            _bg_rows = sqlite_cur.execute(
+                                "SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text, "
+                                "COALESCE(NULLIF(s.he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=s.sefaria_ref)) "
+                                "FROM segments_fts f JOIN segments s ON s.rowid = f.rowid "
+                                "WHERE segments_fts MATCH ? LIMIT 32",
+                                (_bg_expr,),
+                            ).fetchall()
+                        except sqlite3.Error:
+                            _bg_rows = []
+                        _best_bg: tuple[int, float, int, tuple[Any, ...]] | None = None
+                        for _bgr in _bg_rows:
+                            _bg_ref = str(_bgr[0] or "")
+                            _bg_cat = str(_bgr[2] or "")
+                            _bg_txt = str(_bgr[3] or "")
+                            if (
+                                not _bg_ref
+                                or _bg_ref == sref_cur
+                                or reg.is_secondary_anthology_ref(_bg_ref)
+                                or _bg_ref.startswith(("Midrash Aggadah", "Midrash Lekach Tov", "Otzar Midrashim"))
+                            ):
+                                continue
+                            if _is_liturgy_ref(_bg_ref) and not has_lit_cue:
+                                continue
+                            _bg_tier, _ = classify_witness_chronology(_bg_ref, _bg_cat)
+                            if _bg_tier <= 0 or _bg_tier > max_allowed_tier or _bg_tier >= c_tier_h:
+                                continue
+                            _bg_w_raw = czm.norm_cons(_bg_txt).split()
+                            _bg_w_set = set(_bg_w_raw) | {
+                                w[1:]
+                                for w in _bg_w_raw
+                                if len(w) >= 4 and (is_valid_proclitic_prefix(w[:1]) or w[:1] == "ד")
+                            }
+                            _bg_shared = sum(
+                                1
+                                for qt in _u_bg
+                                if qt in _bg_w_set
+                                or (
+                                    len(qt) >= 4
+                                    and (is_valid_proclitic_prefix(qt[:1]) or qt[:1] == "ד")
+                                    and qt[1:] in _bg_w_set
+                                )
+                            )
+                            _bg_ov = max(
+                                czm.asymmetric_word_overlap(exact_h, _bg_txt),
+                                czm.asymmetric_word_overlap(exact_exp_h, _bg_txt),
+                                _bg_shared / max(1, len(_u_bg)),
+                            )
+                            if _bg_shared >= 3 and _bg_ov >= 0.35:
+                                _bg_key = (-_bg_shared, -_bg_ov, _bg_tier)
+                                if _best_bg is None or _bg_key < _best_bg[:3]:
+                                    _best_bg = (*_bg_key, _bgr)
+                        if _best_bg is not None:
+                            best_row_h = _best_bg[3]
 
                 # Law 4B: Intra-maamar primary reuse & acronym-expanded clause work-scoped FTS rescue on strictly low-overlap non-Tanach citations
                 if (
@@ -7270,6 +7382,9 @@ def sync_shard_citation_invariants(
         cid_h0 = str(c_h.get("citation_id") or "")
         sref_h0 = str(c_h.get("sefaria_ref") or "").strip()
         si_h0 = int(c_h.get("seg_index") or 0)
+        if c_h.get("category") in ("mishnah", "tosefta"):
+            c_h["category"] = "mishnah_tosefta"
+            changed = True
         anc_h0 = c_h.get("source_anchor") or {}
         et_h0 = str(anc_h0.get("exact_text") or "").strip()
         et_nq0 = norm_quotes(et_h0)
@@ -7513,6 +7628,66 @@ def sync_shard_citation_invariants(
                     z_anc["exact_text"] = seg_raw_h0[z_cs:dk_end]
                 prune_halluc_cids.add(cid_h0)
                 continue
+
+        # (ii-b) Post-cue zero-overlap span after `<quoted_clause> כבש"ס/במדרש <work> [locus]` -> snap onto preceding quote
+        _ex_snap = str(c_h.get("canonical_excerpt_he") or "")
+        if (
+            _ex_snap
+            and not sref_h0.startswith("External:")
+            and bool(c_h.get("source_text_available", True))
+            and seg_raw_h0
+            and cs_h0 > 12
+            and czm.asymmetric_word_overlap(et_h0, _ex_snap) == 0.0
+            and len(_stem_set_for_text(et_h0) & _stem_set_for_text(_ex_snap)) == 0
+        ):
+            _w_base = max(0, cs_h0 - 96)
+            _pre_snap = seg_raw_h0[_w_base:cs_h0]
+            _pre_snap_nq = norm_quotes(_pre_snap)
+            if len(_pre_snap_nq) == len(_pre_snap):
+                _m_pcue = re.search(
+                    r'\s+(?:ו?כ?ב?(?:ש"ס|גמ\'|גמרא|משנה|מדרש|מד"ר|זוה"ק|זוהר)|כדאיתא\s+ב[א-ת"\']+)(?:\s+[א-ת"\'()]+){0,2}\s*$',
+                    _pre_snap_nq,
+                )
+                if _m_pcue is not None:
+                    _before_cue = _pre_snap[: _m_pcue.start()]
+                    _last_dlm = max(_before_cue.rfind(d_ch) for d_ch in (",", ":", ";", "."))
+                    _rel_s = (_last_dlm + 1) if _last_dlm >= 0 else 0
+                    while _rel_s < _m_pcue.start() and _pre_snap[_rel_s].isspace():
+                        _rel_s += 1
+                    for _conn_pf in ('וע"כ ', 'ע"כ ', "והנה ", "כי "):
+                        if norm_quotes(_pre_snap[_rel_s : _m_pcue.start()]).startswith(_conn_pf):
+                            _rel_s += len(_conn_pf)
+                            break
+                    _rel_e = _m_pcue.start()
+                    while _rel_e > _rel_s and _pre_snap[_rel_e - 1].isspace():
+                        _rel_e -= 1
+                    _ncs_q = _w_base + _rel_s
+                    _nce_q = _w_base + _rel_e
+                    _cand_q = seg_raw_h0[_ncs_q:_nce_q]
+                    _ex_st_snap = _stem_set_for_text(_ex_snap)
+                    _q_st_snap = _stem_set_for_text(_cand_q)
+                    _overlaps_other = any(
+                        _oc is not c_h
+                        and str(_oc.get("citation_id") or "") not in prune_halluc_cids
+                        and int(_oc.get("seg_index") or 0) == si_h0
+                        and max(_ncs_q, int((_oc.get("source_anchor") or {}).get("char_start") or 0))
+                        < min(_nce_q, int((_oc.get("source_anchor") or {}).get("char_end") or 0))
+                        for _oc in cits
+                    )
+                    if (
+                        not _overlaps_other
+                        and len(_cand_q.split()) >= 3
+                        and (
+                            len(_q_st_snap & _ex_st_snap) >= 2 or czm.asymmetric_word_overlap(_cand_q, _ex_snap) >= 0.30
+                        )
+                    ):
+                        anc_h0["char_start"] = _ncs_q
+                        anc_h0["char_end"] = _nce_q
+                        anc_h0["exact_text"] = _cand_q
+                        c_h.pop("quote_spans", None)
+                        cs_h0, ce_h0, et_h0 = _ncs_q, _nce_q, _cand_q
+                        et_nq0 = norm_quotes(et_h0)
+                        changed = True
 
         # (iii) Non-Tanach `cit-mem-*` slice strictly enclosed inside a longer verified non-Tanach citation anchor
         if cid_h0.startswith("cit-mem-") and c_h.get("category") != "tanach":

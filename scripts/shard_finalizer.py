@@ -878,6 +878,8 @@ def finalize_shard(
     if has_cits and ccb.sanitize_paraphrase_girsa_status(doc):
         ch_down = True
     if did_score or ch_down:
+        if ccb.close_shard_citation_spans(doc):
+            ch_chain = True
         if sync_shard_editorial(doc, create_if_missing=create_editorial_if_missing):
             ch_ed = True
         ch.annotate_shard_citations(doc, learning_path=learning_path)

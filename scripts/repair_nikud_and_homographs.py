@@ -1814,19 +1814,22 @@ def apply_collocation_guardrails(
         #   - Law N1: Hitpael infinitive construct + 3ms suffix (`עַל הִתְרַחֲקוֹ`, `בְּהִתְחַזְּקוֹ`) `-וּ` -> `-וֹ`
         #   - Law N2: Passive Niphal plural future (`יִסָּתְמוּ אֶת`, `יִפָּגְמוּ אֶת`) -> active Qal (`יִסְתְּמוּ`, `יִפְגְּמוּ`)
         #   - Law N3: Singular nisba `-ִי` adjective pointed as construct plural `-ֵי` (`בִּלְבוּשׁ חוּמְרֵי מְאֹד` -> `חוּמְרִי`)
-        if layer_tags[i] != "sefaria_overlay":
-            from smlib.nikud_audit import repair_contextual_morph_nikud_token as _repair_ctx_morph
+        from smlib.nikud_audit import repair_contextual_morph_nikud_token as _repair_ctx_morph
 
-            _morph_fix = _repair_ctx_morph(
-                choices[i],
-                rtok,
-                raw_words[i - 1] if i >= 1 else "",
-                raw_words[i + 1] if i + 1 < n else "",
-            )
-            if _morph_fix is not None and na.strip_nikud(_morph_fix[0]) == na.strip_nikud(rtok):
-                choices[i] = _morph_fix[0]
-                layer_tags[i] = _morph_fix[1]
-                continue
+        _morph_fix = _repair_ctx_morph(
+            choices[i],
+            rtok,
+            raw_words[i - 1] if i >= 1 else "",
+            raw_words[i + 1] if i + 1 < n else "",
+        )
+        if (
+            _morph_fix is not None
+            and (layer_tags[i] != "sefaria_overlay" or _morph_fix[1] == "colloc_al_negative_jussive_over_el")
+            and na.strip_nikud(_morph_fix[0]) == na.strip_nikud(rtok)
+        ):
+            choices[i] = _morph_fix[0]
+            layer_tags[i] = _morph_fix[1]
+            continue
 
         # Structural 4: Temporal preposition (`אחר`/`לאחר`/`קודם`/`בעת`/`בשעת`) + verbal noun ending in `וּ` -> `וֹ`
         if (

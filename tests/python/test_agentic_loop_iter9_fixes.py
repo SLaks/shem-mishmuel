@@ -416,6 +416,98 @@ class TestWave9ReviewerAndGeneralizedFixes(unittest.TestCase):
         self.assertEqual(len(enrolled_tms), 1)
         self.assertEqual(enrolled_tms[0]["theme_id"], "shabbat-sheshet-yemei-hamaaseh")
 
+    def test_keel_acher_havah_guard_post_cue_quote_snap_and_anthology_bigram_rescue(self) -> None:
+        # Law N7 must preserve adjective `אַחֵר` after `כְּאֵל` / before Aramaic copula `הֲוָה`, while repairing jussive `וְאֶל יֹאבַד`
+        self.assertIsNone(repair_contextual_morph_nikud_token("אַחֵר", "אחר", "כְּאֵל", "הֲוָה"))
+        fix_al = repair_contextual_morph_nikud_token("וְאֶל", "ואל", "כָּמוֹהוּ", "יֹאבַד")
+        self.assertIsNotNone(fix_al)
+        assert fix_al is not None
+        self.assertEqual(fix_al[0], "וְאַל")
+        self.assertEqual(fix_al[1], "colloc_al_negative_jussive_over_el")
+
+        # Contiguous stem-bigram FTS primary rescue upgrades late anthology when author framing dilutes 3-word longest-token AND
+        conn = _make_memory_db()
+        conn.execute(
+            "INSERT INTO segments (sefaria_ref, category, he_text, he_consonants, he_ref, sefaria_url) VALUES (?, ?, ?, ?, ?, ?)",
+            (
+                "Pirkei Avot 1:12",
+                "mishnah_tosefta",
+                "הלל אומר הוי מתלמידיו של אהרן אוהב שלום ורודף שלום אוהב את הבריות",
+                "הלל אומר הוי מתלמידיו של אהרן אוהב שלום ורודף שלום אוהב את הבריות",
+                "פרקי אבות א׳:י״ב",
+                "https://www.sefaria.org/Pirkei_Avot.1.12",
+            ),
+        )
+        conn.execute(
+            "INSERT INTO segments_fts (rowid, sefaria_ref, he_consonants) SELECT rowid, sefaria_ref, he_consonants FROM segments"
+        )
+        doc_anth: dict[str, Any] = {
+            "maamar_id": "miketz-5673-01",
+            "section_id": "miketz",
+            "segments": [
+                {
+                    "seg_index": 2,
+                    "source_raw": "הכהנים זרע אהרן אוהב שלום ורודף שלום ומאחד את לבבות ישראל",
+                }
+            ],
+            "citations": [
+                {
+                    "citation_id": "cit-anth-1",
+                    "seg_index": 2,
+                    "category": "midrash_aggadah",
+                    "citation_mode": "direct_quote",
+                    "display_ref_he": "אוצר מדרשים מ״ב",
+                    "sefaria_ref": "Otzar Midrashim, Midrash Gadol u'Gedolah 42",
+                    "sefaria_url": "https://www.sefaria.org/Otzar_Midrashim",
+                    "canonical_excerpt_he": "השלום חביב מכלם שנאמר וישם לך שלום",
+                    "source_text_available": True,
+                    "source_provider": "sefaria",
+                    "source_anchor": {
+                        "char_start": 7,
+                        "char_end": 57,
+                        "exact_text": "זרע אהרן אוהב שלום ורודף שלום ומאחד את לבבות ישראל",
+                    },
+                    "verification": {"status": "verified_quote", "audit_id": "aud-anth-1"},
+                }
+            ],
+        }
+        auds: dict[str, dict[str, Any]] = {}
+        self.assertTrue(ccb.enforce_primary_source_honesty(doc_anth, conn.cursor(), auds, slr.SourceLicenseResolver()))
+        self.assertEqual(doc_anth["citations"][0]["sefaria_ref"], "Pirkei Avot 1:12")
+
+        # Post-cue zero-overlap span snaps onto preceding quoted clause before `כבש"ס תענית`
+        raw_snap = (
+            'להניחה בחפץ של מצוה, וע"כ מחמשה עשר באב ואילך מאן דלא מוסיף כו\' כבש"ס תענית ל"א כי החפץ הוא התגברות התורה'
+        )
+        cs_post = raw_snap.index('ל"א כי החפץ')
+        doc_snap: dict[str, Any] = {
+            "maamar_id": "vaeschanan-5670-06",
+            "section_id": "vaeschanan",
+            "segments": [{"seg_index": 1, "source_raw": raw_snap}],
+            "citations": [
+                {
+                    "citation_id": "cit-cue-snap-1",
+                    "seg_index": 1,
+                    "category": "bavli",
+                    "citation_mode": "paraphrase",
+                    "display_ref_he": "תענית ל״א ע״א",
+                    "sefaria_ref": "Taanit 31a:2",
+                    "canonical_excerpt_he": "מכאן ואילך דמוסיף יוסיף ודלא מוסיף יאסף",
+                    "source_text_available": True,
+                    "source_anchor": {
+                        "char_start": cs_post,
+                        "char_end": len(raw_snap),
+                        "exact_text": raw_snap[cs_post:],
+                    },
+                    "verification": {"status": "verified_paraphrase", "audit_id": "aud-snap-1"},
+                }
+            ],
+        }
+        self.assertTrue(ccb.sync_shard_citation_invariants(doc_snap, {}))
+        self.assertIn("מאן דלא מוסיף", doc_snap["citations"][0]["source_anchor"]["exact_text"])
+        self.assertNotIn("כי החפץ", doc_snap["citations"][0]["source_anchor"]["exact_text"])
+        conn.close()
+
 
 if __name__ == "__main__":
     unittest.main()
