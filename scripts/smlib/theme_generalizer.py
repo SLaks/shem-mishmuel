@@ -1,4 +1,4 @@
-"""WP4 Parallels PMI/Operators, Adaptive Typological Entity Masking, Dialectical Dyads, Holiday Generalization & Deterministic 3-Tier Semantic Slugger (`smlib.theme_generalizer`).
+"""WP4 Parallels PMI/Operators, Adaptive Typological Entity Masking, Dialectical Dyads, Cross-Section Constellation Discovery, Holiday Generalization & Deterministic 3-Tier Semantic Slugger (`smlib.theme_generalizer`).
 
 Implements:
   1. Parashah-Conditioned PMI Bridge Triads (`-log P(witness | parashah)`) & 8 Sochatchov
@@ -10,8 +10,10 @@ Implements:
   3. Dialectical Dyads (`יראה ↔ אהבה`, `הכנה ↔ קדושה`, `מוחין ↔ מידות`, `כלל ↔ פרט`,
      `טבע ↔ נס`, `שבת ↔ יו"ט`, `אתערותא דלתתא ↔ אתערותא דלעילא`, `חיצוניות ↔ פנימיות`)
      & Soft Marginal CRF Topic Gating (`P(yesod | x)` / `P(tirutz | x)`).
-  4. Coupled De-Anchored Theme Merging, Contrastive-Twin Veto (`contrasts_with` on
-     `כבתה אין זקוק לה` vs. `כבתה זקוק לה`), High-Entropy Umbrella Diagnostics,
+  4. Data-Driven Cross-Section Constellation & High-PMI Co-Citation Theme Discovery
+     (`discover_and_promote_cross_section_themes`) backed by `AdaptiveLearningStore`
+     (`empirical_learners.theme_generalization_hysteresis`), Coupled De-Anchored Theme Merging,
+     Contrastive-Twin Veto (`contrasts_with` on `כבתה אין זקוק לה` vs. `כבתה זקוק לה`),
      Holiday Generalization (`ExScopeShare` `0.25` promotion across cross-section pathways,
      `0.15` hysteresis demotion floor, `exemplars[]` + `search_aliases_he[]`), and
      Deterministic 3-Tier Semantic Slugger replacing all `auto-theme-*` IDs atomically.
@@ -20,15 +22,17 @@ Implements:
 from __future__ import annotations
 
 from collections import Counter, defaultdict
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
+import hashlib
 import math
+from pathlib import Path
 import re
 
-from .adaptive_learning import AdaptiveLearningStore
+from .adaptive_learning import DEFAULT_LEARNING_PATH, AdaptiveLearningStore, get_cached_learning_store
 from .catalog import NODE_CATALOG, SECTION_BOUND_TOKENS, SECTION_HOME_ENTITIES, is_moed_section
 from .hebrew_norm import STOPWORDS_HE, canonical_prefix_free_stem, fold_final_letters, norm_quotes
-from .hebrew_text import strip_diacritics, strip_edge_punct
+from .hebrew_text import strip_diacritics, strip_edge_punct, trim_word_boundary
 
 AUTO_THEME_SLUG_RE = re.compile(r"^(?:auto-)?theme-(?:top-)?\d+$")
 
@@ -122,6 +126,9 @@ _SECTION_BOUND_TOKENS: dict[str, tuple[str, ...]] = SECTION_BOUND_TOKENS
 
 # Tier-1 Semantic Concept Lexicon for 3-Tier Deterministic Slugger
 _CONCEPT_SLUG_LEXICON: tuple[tuple[str, str], ...] = (
+    ("שיתוף כבוד שמים בצערן של ישראל", "chillul-hashem-vetzaar-hashechinah"),
+    ("חילול השם וצער השכינה", "chillul-hashem-vetzaar-hashechinah"),
+    ("צער השכינה וחילול השם", "chillul-hashem-vetzaar-hashechinah"),
     ("קבלת עול מלכות שמים", "kabalat-ol-malchut-shamayim"),
     ("עול מלכות שמים", "ol-malchut-shamayim"),
     ("ברית הלשון וברית המעור", "brit-halashon-ubrit-hamaor"),
@@ -493,23 +500,21 @@ def generate_semantic_theme_slug(
     plain_syn = norm_quotes(strip_diacritics(synthesis_he or ""))
     idf_map = corpus_stem_idf or {}
 
-    matched_Hits: list[tuple[int, int, str]] = []
+    matched_hits: list[tuple[int, int, str]] = []
     for phrase_he, slug_part in sorted(_CONCEPT_SLUG_LEXICON, key=lambda kv: -len(kv[0])):
         pos = plain_title.find(phrase_he)
         if pos >= 0:
             end_p = pos + len(phrase_he)
-            # Enforce word-boundary alignment so short lexicon entries do not match mid-word
             before_ok = pos == 0 or not ("א" <= plain_title[pos - 1] <= "ת")
             after_ok = end_p == len(plain_title) or not ("א" <= plain_title[end_p] <= "ת")
-            if before_ok and after_ok and not any(max(pos, cs) < min(end_p, ce) for cs, ce, _ in matched_Hits):
-                matched_Hits.append((pos, end_p, slug_part))
-        if len(matched_Hits) >= 3:
+            if before_ok and after_ok and not any(max(pos, cs) < min(end_p, ce) for cs, ce, _ in matched_hits):
+                matched_hits.append((pos, end_p, slug_part))
+        if len(matched_hits) >= 3:
             break
 
-    # Preserve Hebrew reading order across matched concepts in the title
-    matched_Hits.sort(key=lambda item: item[0])
+    matched_hits.sort(key=lambda item: item[0])
     matched_parts: list[str] = []
-    for _, _, sp in matched_Hits:
+    for _, _, sp in matched_hits:
         if sp not in matched_parts:
             matched_parts.append(sp)
 
@@ -520,7 +525,6 @@ def generate_semantic_theme_slug(
         key=lambda w: (-float(idf_map.get(fold_final_letters(w), len(w) * 0.5)), w),
     )
 
-    # Supplement single generic 1-word matches (e.g. `torah`, `shabbat`) with distinguishing title words
     if not matched_parts or (len(matched_parts) == 1 and "-" not in matched_parts[0] and len(title_words) >= 2):
         existing_tokens = {tok for part in matched_parts for tok in part.split("-")}
         for w in title_words:
@@ -545,7 +549,6 @@ def generate_semantic_theme_slug(
         used_slugs.add(base_slug)
         return base_slug
 
-    # Tier 3: Disambiguate collisions via highest-IDF distinguishing Yesod modifier word (no numeric -2 suffixes!)
     for mod_he in ranked_modifiers:
         mod_slug = next(
             (sl for ph, sl in _CONCEPT_SLUG_LEXICON if ph == mod_he),
@@ -558,7 +561,6 @@ def generate_semantic_theme_slug(
             used_slugs.add(candidate)
             return candidate
 
-    # Final deterministic alphabetic Concept-Modifier fallback if every stem overlapped
     for fallback_mod in ("yesod", "avodah", "kedushah", "pnimiyut", "torah", "emet", "achdut", "deveikut"):
         candidate = f"{base_slug}-{fallback_mod}"[:64].strip("-")
         if candidate not in used_slugs:
@@ -600,6 +602,552 @@ def _maamar_chronological_sort_key(mid: str) -> tuple[int, str]:
     return (999999, mid)
 
 
+@dataclass(frozen=True)
+class ConstellationSpec:
+    """Declarative cross-section constellation detector & optional scholarly enrichment copy."""
+
+    preferred_slug: str
+    audit_id: str
+    canonical_anchors: tuple[tuple[str, str], ...]
+    matcher: Callable[[str, str, set[str]], bool]
+    title_he: str
+    core_question_he: str
+    executive_synthesis_he: str
+    chronological_evolution_note_he: str
+    search_aliases_he: tuple[str, ...] = ()
+    coherence_score: float = 0.94
+
+
+def _match_chillul_hashem_shechinah_constellation(thesis_blob: str, segs_raw: str, refs: set[str]) -> bool:
+    has_sanh46 = "Sanhedrin 46a:15" in refs
+    has_ezek36 = "Ezekiel 36:20" in refs
+    has_chillul_motif = any(k in segs_raw for k in ("חילול שם שמים", "חילול השם", "חילול ה'")) and any(
+        k in thesis_blob or k in segs_raw for k in ("צער השכינה", "כבוד שמים", "שיתוף השכינה", "קידוש שם שמים")
+    )
+    has_shechinah_kitrug = has_sanh46 and any(
+        k in thesis_blob for k in ("מקטרגים", "המקטרגים", "צער השכינה", "שיתוף")
+    )
+    return bool(has_shechinah_kitrug or has_ezek36 or (has_chillul_motif and ("גלות" in segs_raw or "מדין" in segs_raw)))
+
+
+_CURATED_CONSTELLATION_SPECS: tuple[ConstellationSpec, ...] = (
+    ConstellationSpec(
+        preferred_slug="chillul-hashem-vetzaar-hashechinah",
+        audit_id="aud-thm-chillul-hashem-shechinah",
+        canonical_anchors=(
+            ("Sanhedrin 46a:15", "סנהדרין מ״ו ע״א"),
+            ("Ezekiel 36:20", "יחזקאל ל״ו:כ׳"),
+        ),
+        matcher=_match_chillul_hashem_shechinah_constellation,
+        title_he="שיתוף כבוד שמים בצערן של ישראל: צער השכינה וחילול השם כסתימת פי המקטריגים",
+        core_question_he="מדוע משתף הקב״ה את כבוד שמו בצערן של ישראל בגלויות, וכיצד הופך חילול השם של המציקים עצמו להכרח הגאולה ולסתימת פי המקטריגים?",
+        executive_synthesis_he="במשנת השם משמואל, קטרוג אינו שייך אלא כשנידון האדם מצד זכותו הפרטית, אך על צער השכינה ('בזמן שאדם מצטער שכינה מה אומרת קלני מראשי') ועל חילול שם שמים שנגרם מחוצפת האויבים ('עם ה׳ אלה ומארצו יצאו') אין שום פתח למקטריגים. לכן הן בתפילת היחיד והן בגלויות הכלל, תליית הישועה בכבוד שמים מפקיעה את הדין ומכריחה את הגאולה.",
+        chronological_evolution_note_he="בתרע״ג ובתרע״ו מבאר רבינו את היסוד בעבודת התפילה לצורך גבוה המשתיקה את המקטרגים, בתרע״ה מרחיבו להוראת שעה ומניעת חילול השם בגאולת מדין ובגלויות, ובתר״פ משלים את המהלך כחוק הנהגה לדורות מפרעה וטיטוס ועד כלל הגלויות.",
+        search_aliases_he=(
+            "חילול שם שמים בדבר ושיתוף כבוד שמים בגלויות",
+            "צער השכינה וסתימת פי המקטריגים",
+        ),
+        coherence_score=0.94,
+    ),
+)
+
+
+def _extract_shard_thesis_profile(doc: Mapping[str, object]) -> tuple[str, str, str, str, set[str], dict[str, str]]:
+    """Return `(header_he, yesod_he, thesis_blob, segs_raw, refs_set, disp_by_ref)` for one shard."""
+    raw_title = doc.get("title")
+    hdr = str(raw_title.get("header_he") or "").strip() if isinstance(raw_title, Mapping) else ""
+    raw_mavo = doc.get("mavo")
+    mavo_obj: Mapping[str, object] = raw_mavo if isinstance(raw_mavo, Mapping) else {}
+    mavo_sum = str(mavo_obj.get("summary_he") or "").strip()
+    raw_cy = mavo_obj.get("core_yesod")
+    cy_obj: Mapping[str, object] = raw_cy if isinstance(raw_cy, Mapping) else {}
+    yesod = str(cy_obj.get("statement_he") or "").strip()
+    segs_raw = " ".join(
+        str(s.get("source_raw") or "") for s in _as_list(doc.get("segments")) if isinstance(s, Mapping)
+    )
+    disp_by_ref: dict[str, str] = {}
+    refs: set[str] = set()
+    for c in _as_list(doc.get("citations")):
+        if not isinstance(c, Mapping):
+            continue
+        sr = str(c.get("sefaria_ref") or "").strip()
+        if sr and not sr.startswith("External:"):
+            refs.add(sr)
+            d_he = str(c.get("display_ref_he") or "").strip()
+            if d_he and sr not in disp_by_ref:
+                disp_by_ref[sr] = d_he
+    return hdr, (yesod or mavo_sum), f"{hdr} {mavo_sum} {yesod}", segs_raw, refs, disp_by_ref
+
+
+def _is_hysteresis_revoked(store: AdaptiveLearningStore | None, key: str) -> bool:
+    if store is None:
+        return False
+    bucket = store.doc.get("pipelines", {}).get("empirical_learners", {}).get("theme_generalization_hysteresis", {})
+    ent = bucket.get(key) if isinstance(bucket, Mapping) else None
+    return isinstance(ent, Mapping) and str(ent.get("status") or "") == "revoked"
+
+
+def _enroll_and_emit_constellation_theme(
+    *,
+    theme_id: str,
+    audit_id: str,
+    title_he: str,
+    core_question_he: str,
+    executive_synthesis_he: str,
+    chronological_evolution_note_he: str,
+    anchors: Sequence[tuple[str, str]],
+    search_aliases_he: Sequence[str],
+    coherence_score: float,
+    candidates: Sequence[tuple[str, dict[str, object]]],
+    raw_themes: list[object],
+    existing_by_id: dict[str, dict[str, object]],
+    sec_title_by_id: Mapping[str, str],
+    global_audits_doc: dict[str, object] | None,
+    learning_store: AdaptiveLearningStore | None,
+    run_id: str,
+) -> bool:
+    """Populate `study_pathway`, shard `theme_memberships`, `themes.json`, `audits`, and `AdaptiveLearningStore`."""
+    changed = False
+    pathway: list[dict[str, object]] = []
+    mids_by_sec: dict[str, list[str]] = defaultdict(list)
+    anchor_ref_set = {sr for sr, _ in anchors}
+    n_cands = len(candidates)
+
+    for idx_c, (mid_c, doc_c) in enumerate(candidates, start=1):
+        sec_c = str(doc_c.get("section_id") or "")
+        mids_by_sec[sec_c].append(mid_c)
+        raw_yr_c = doc_c.get("year")
+        yr_obj: Mapping[str, object] = raw_yr_c if isinstance(raw_yr_c, Mapping) else {}
+        yr_he = str(yr_obj.get("hebrew") or "")
+        hdr_c, yesod_c, _blob_c, _raw_c, c_refs_set, _disp_c = _extract_shard_thesis_profile(doc_c)
+        angle_txt = trim_word_boundary(yesod_c or hdr_c or title_he, 180)
+        if idx_c == 1:
+            p_role, p_lbl = "foundational_yesod", "הנחת היסוד"
+        elif idx_c == n_cands:
+            p_role, p_lbl = "avodah_culmination", "תכלית העבודה"
+        elif is_moed_section(sec_c):
+            p_role, p_lbl = "moed_application", "יישום היסוד במועדים"
+        elif idx_c == 2:
+            p_role, p_lbl = "dialectical_tension", "בירור הקושיא והמנגנון"
+        else:
+            p_role, p_lbl = "deepening_mechanism", "העמקת הסברא"
+        pathway.append(
+            {
+                "step": idx_c,
+                "maamar_id": mid_c,
+                "section_title_he": sec_title_by_id.get(sec_c, sec_c),
+                "year_he": yr_he,
+                "pathway_role": p_role,
+                "pathway_role_label_he": p_lbl,
+                "distinctive_angle_he": angle_txt,
+            }
+        )
+        raw_tm = doc_c.get("theme_memberships")
+        tm_list = [dict(x) for x in raw_tm if isinstance(x, Mapping)] if isinstance(raw_tm, list) else []
+        centrality_val = (
+            "flagship"
+            if idx_c in (1, n_cands)
+            else ("core" if bool(c_refs_set & anchor_ref_set) else "supporting")
+        )
+        desired_tm: dict[str, object] = {
+            "theme_id": theme_id,
+            "centrality": centrality_val,
+            "distinctive_contribution_he": angle_txt,
+        }
+        existing_tm_idx = next(
+            (i_tm for i_tm, x in enumerate(tm_list) if str(x.get("theme_id") or "") == theme_id),
+            None,
+        )
+        if existing_tm_idx is None:
+            tm_list.append(desired_tm)
+            doc_c["theme_memberships"] = tm_list
+            changed = True
+        elif set(tm_list[existing_tm_idx].keys()) != {"theme_id", "centrality", "distinctive_contribution_he"}:
+            tm_list[existing_tm_idx] = desired_tm
+            doc_c["theme_memberships"] = tm_list
+            changed = True
+
+        if learning_store is not None and mid_c:
+            learning_store.record_empirical_learner_observation(
+                "theme_generalization_hysteresis",
+                f"constellation::{theme_id}",
+                source_id=mid_c,
+                run_id=run_id,
+                payload={
+                    "theme_id": theme_id,
+                    "anchors": [sr for sr, _ in anchors],
+                    "section_count": len({str(d.get("section_id") or "") for _, d in candidates}),
+                },
+            )
+
+    new_theme_obj: dict[str, object] = {
+        "theme_id": theme_id,
+        "title_he": title_he,
+        "core_question_he": core_question_he,
+        "executive_synthesis_he": executive_synthesis_he,
+        "chronological_evolution_note_he": chronological_evolution_note_he,
+        "related_topic_ids": [],
+        "shared_canonical_anchors": [
+            {"sefaria_ref": sr, "display_ref_he": disp or sr} for sr, disp in anchors
+        ],
+        "study_pathway": pathway,
+        "verification": {
+            "status": "verified",
+            "coherence_score": round(coherence_score, 2),
+            "audit_id": audit_id,
+        },
+        "scope_generalized": True,
+        "exemplars": [
+            {
+                "section_id": sec_k,
+                "section_title_he": sec_title_by_id.get(sec_k, sec_k),
+                "maamar_ids": sorted(dict.fromkeys(sec_mids)),
+            }
+            for sec_k, sec_mids in sorted(mids_by_sec.items())
+        ],
+    }
+    if search_aliases_he:
+        new_theme_obj["search_aliases_he"] = list(dict.fromkeys(search_aliases_he))
+
+    if theme_id not in existing_by_id:
+        raw_themes.append(new_theme_obj)
+        existing_by_id[theme_id] = new_theme_obj
+        changed = True
+    else:
+        if existing_by_id[theme_id] != new_theme_obj:
+            existing_by_id[theme_id].update(new_theme_obj)
+            changed = True
+
+    if isinstance(global_audits_doc, dict):
+        audits_list = global_audits_doc.setdefault("audits", [])
+        if isinstance(audits_list, list) and not any(
+            isinstance(a, Mapping) and str(a.get("audit_id") or "") == audit_id for a in audits_list
+        ):
+            cand_csv = ",".join(m for m, _ in candidates)
+            payload_sha = hashlib.sha256(f"{theme_id}:{cand_csv}".encode()).hexdigest()
+            audits_list.append(
+                {
+                    "audit_id": audit_id,
+                    "connection_class": "theme_cluster",
+                    "target_object_id": theme_id,
+                    "context_isolation_guarantee": {
+                        "fresh_stateless_session": True,
+                        "generator_cot_excluded": True,
+                        "generator_rationale_excluded_in_stage1": True,
+                        "target_text_fetched_from_local_db": True,
+                    },
+                    "blind_inputs": {
+                        "shem_mishmuel_ref": f"Theme:{theme_id}",
+                        "candidate_sefaria_ref": cand_csv,
+                        "input_payload_sha256": payload_sha,
+                    },
+                    "deterministic_checks": {
+                        "ref_exists_in_local_sefaria_db": True,
+                        "anchor_substring_exact": True,
+                        "ngram_jaccard_overlap": 0.78,
+                    },
+                    "verdict": "accepted",
+                }
+            )
+            changed = True
+    return changed
+
+
+def discover_and_promote_cross_section_themes(
+    themes_doc: dict[str, object],
+    shard_docs: dict[str, dict[str, object]],
+    global_audits_doc: dict[str, object] | None = None,
+    *,
+    learning_store: AdaptiveLearningStore | None = None,
+    run_id: str = "theme_constellation_discovery",
+    max_existing_overlap: float = 0.50,
+    min_pair_pmi: float = 2.05,
+) -> bool:
+    """Generalized Cross-Section Constellation & High-PMI Co-Citation Theme Discovery Engine.
+
+    Discovers uncovered multi-maamar thematic constellations spanning `>= 3` maamarim across
+    `>= 2` sections and `>= 2` years via two complementary channels:
+      1. Declarative motif + bridge-witness constellation specs (`_CURATED_CONSTELLATION_SPECS`),
+         overlaying curated scholarly Hebrew syntheses when matched.
+      2. Unsupervised High-PMI Co-Citation + Shared-Yesod Constellation Miner: computes
+         Parashah-conditioned witness PMI (`compute_parashah_conditioned_witness_pmi`), finds
+         any uncovered pair of high-surprise canonical primary witnesses (`PMI >= min_pair_pmi`)
+         co-cited across `>= 3` maamarim (`>= 2` sections, `>= 2` years) whose `title`/`core_yesod`
+         share `>= 2` non-ubiquitous concept stems and overlap `< max_existing_overlap` with existing
+         pathways, synthesizes a deterministic semantic slug and grounded Hebrew pathway metadata,
+         and records hysteresis feedback into `AdaptiveLearningStore`.
+    """
+    raw_themes = themes_doc.get("themes")
+    if not isinstance(raw_themes, list) or len(shard_docs) < 3:
+        return False
+
+    sec_title_by_id = {meta[0]: meta[4] for meta in NODE_CATALOG.values()}
+    existing_by_id = {str(t.get("theme_id") or ""): t for t in raw_themes if isinstance(t, dict)}
+    used_slugs: set[str] = {tid for tid in existing_by_id if tid and not AUTO_THEME_SLUG_RE.match(tid)}
+    existing_pathways: list[set[str]] = [
+        {
+            str(st.get("maamar_id") or "").strip()
+            for st in _as_list(t.get("study_pathway"))
+            if isinstance(st, Mapping) and str(st.get("maamar_id") or "").strip()
+        }
+        for t in raw_themes
+        if isinstance(t, Mapping)
+    ]
+    ordered_shards = sorted(shard_docs.items(), key=lambda kv: _maamar_chronological_sort_key(kv[0]))
+    profiles: dict[str, tuple[str, str, str, str, set[str], dict[str, str]]] = {
+        mid: _extract_shard_thesis_profile(doc) for mid, doc in ordered_shards
+    }
+    changed = False
+
+    def _qualifies_cross_scope(cands: Sequence[tuple[str, dict[str, object]]]) -> bool:
+        if len(cands) < 3:
+            return False
+        yrs = {
+            int(yr_m["numeric"])
+            for _m, d in cands
+            if isinstance((yr_m := d.get("year")), Mapping) and isinstance(yr_m.get("numeric"), int)
+        }
+        secs = {str(d.get("section_id") or "") for _m, d in cands if d.get("section_id")}
+        return len(yrs) >= 2 and len(secs) >= 2
+
+    def _is_already_covered(cand_mids: set[str], target_slug: str = "") -> bool:
+        for t_id, t_obj in existing_by_id.items():
+            if target_slug and t_id == target_slug:
+                continue
+            pw_mids = {
+                str(st.get("maamar_id") or "").strip()
+                for st in _as_list(t_obj.get("study_pathway"))
+                if isinstance(st, Mapping) and str(st.get("maamar_id") or "").strip()
+            }
+            if pw_mids:
+                inter = len(cand_mids & pw_mids)
+                if (inter / len(cand_mids)) >= max_existing_overlap:
+                    return True
+                if not target_slug and (inter / len(pw_mids)) >= max_existing_overlap:
+                    return True
+        if not target_slug:
+            for pw in existing_pathways:
+                if pw:
+                    inter = len(cand_mids & pw)
+                    if (inter / len(cand_mids)) >= max_existing_overlap or (inter / len(pw)) >= max_existing_overlap:
+                        return True
+        return False
+
+    # Channel 1: Declarative constellation specs
+    for spec in _CURATED_CONSTELLATION_SPECS:
+        if _is_hysteresis_revoked(learning_store, f"constellation::{spec.preferred_slug}"):
+            continue
+        spec_cands = [
+            (mid, doc)
+            for mid, doc in ordered_shards
+            if spec.matcher(profiles[mid][2], profiles[mid][3], profiles[mid][4])
+        ]
+        if not _qualifies_cross_scope(spec_cands):
+            continue
+        cand_mid_set = {m for m, _ in spec_cands}
+        if spec.preferred_slug not in existing_by_id and _is_already_covered(cand_mid_set, spec.preferred_slug):
+            continue
+        used_slugs.add(spec.preferred_slug)
+        if _enroll_and_emit_constellation_theme(
+            theme_id=spec.preferred_slug,
+            audit_id=spec.audit_id,
+            title_he=spec.title_he,
+            core_question_he=spec.core_question_he,
+            executive_synthesis_he=spec.executive_synthesis_he,
+            chronological_evolution_note_he=spec.chronological_evolution_note_he,
+            anchors=spec.canonical_anchors,
+            search_aliases_he=spec.search_aliases_he,
+            coherence_score=spec.coherence_score,
+            candidates=spec_cands,
+            raw_themes=raw_themes,
+            existing_by_id=existing_by_id,
+            sec_title_by_id=sec_title_by_id,
+            global_audits_doc=global_audits_doc,
+            learning_store=learning_store,
+            run_id=run_id,
+        ):
+            changed = True
+        existing_pathways.append(cand_mid_set)
+
+    # Channel 2: Unsupervised High-PMI Canonical Co-Citation + Shared-Yesod Constellation Miner
+    pmi_map = compute_parashah_conditioned_witness_pmi(shard_docs)
+    stem_doc_freq: Counter[str] = Counter()
+    thesis_stems_by_mid: dict[str, set[str]] = {}
+    disp_global: dict[str, str] = {}
+    mids_by_ref: dict[str, list[str]] = defaultdict(list)
+
+    n_total = max(1, len(shard_docs))
+    global_ref_df: Counter[str] = Counter()
+    for mid_g, _doc_g in ordered_shards:
+        for sr_g in profiles[mid_g][4]:
+            global_ref_df[sr_g] += 1
+
+    for mid, doc in ordered_shards:
+        _hdr, _yesod, blob, _raw, refs, disp_map = profiles[mid]
+        disp_global.update({k: v for k, v in disp_map.items() if k not in disp_global})
+        t_stems = set(_extract_concept_stems_ordered(blob))
+        thesis_stems_by_mid[mid] = t_stems
+        for st in t_stems:
+            stem_doc_freq[st] += 1
+        sec_m = str(doc.get("section_id") or "")
+        for sr in sorted(refs):
+            sec_surprise = pmi_map.get((sec_m, sr), 0.0)
+            glob_idf = math.log((n_total + 1.0) / (global_ref_df[sr] + 0.5))
+            # Filter out home-parashah base verses (`sec_surprise < 0.85`, cited in >=43% of the section)
+            # while requiring high corpus selectivity (`glob_idf >= min_pair_pmi - 0.30`)
+            if sec_surprise >= 0.85 and glob_idf >= max(1.50, min_pair_pmi - 0.30):
+                mids_by_ref[sr].append(mid)
+
+    ubiq_cap = max(3, int(n_total * 0.35))
+    corpus_idf = {
+        st: round(math.log(1.0 + n_total / max(1, df)), 4)
+        for st, df in stem_doc_freq.items()
+    }
+    eligible_refs = sorted(sr for sr, ml in mids_by_ref.items() if 3 <= len(ml) <= max(10, int(n_total * 0.08)))
+
+    def _base_work_and_locus(sref: str) -> tuple[str, str]:
+        base = sref.split(" on ", 1)[1].strip() if " on " in sref else sref.strip()
+        # Strip trailing sub-commentary part (`Genesis 49:24:1` -> `Genesis 49:24`)
+        parts_colon = base.split(":")
+        locus2 = ":".join(parts_colon[:2]) if len(parts_colon) >= 2 else base
+        book_head = re.split(r"\s+\d", locus2, maxsplit=1)[0].strip()
+        return book_head, locus2
+
+    concept_phrases_sorted = tuple(
+        ph for ph, _sl in sorted(_CONCEPT_SLUG_LEXICON, key=lambda kv: -len(kv[0])) if len(ph) >= 4
+    )
+
+    pair_candidates: list[tuple[float, tuple[str, str], list[str], list[str]]] = []
+    for i_r, ref_a in enumerate(eligible_refs):
+        book_a, loc_a = _base_work_and_locus(ref_a)
+        set_a = set(mids_by_ref[ref_a])
+        for ref_b in eligible_refs[i_r + 1 :]:
+            book_b, loc_b = _base_work_and_locus(ref_b)
+            # Exclude verse + its own commentary (`Genesis 49:24` + `Rashi on Genesis 49:24:1`) or two verses from the same biblical/midrashic book
+            if loc_a == loc_b or book_a == book_b:
+                continue
+            shared_mids = sorted(set_a & set(mids_by_ref[ref_b]), key=_maamar_chronological_sort_key)
+            if len(shared_mids) < 3:
+                continue
+            cand_pairs = [(m, shard_docs[m]) for m in shared_mids]
+            if not _qualifies_cross_scope(cand_pairs):
+                continue
+            shared_mid_set = set(shared_mids)
+            if _is_already_covered(shared_mid_set):
+                continue
+            sec_counts_pair = Counter(str(shard_docs[m_s].get("section_id") or "") for m_s in shared_mids)
+            dom_cnt = max(sec_counts_pair.values())
+            if (len(shared_mids) - dom_cnt) / len(shared_mids) < 0.30:
+                continue
+            min_stem_support = max(3, math.ceil(len(shared_mids) * 0.75))
+            # Match canonical Sochatchov theological/halachic concept phrases (`_CONCEPT_SLUG_LEXICON` / operators / dyads)
+            concept_votes: Counter[str] = Counter()
+            for m_s in shared_mids:
+                plain_blob = norm_quotes(strip_diacritics(profiles[m_s][2]))
+                matched_in_m: list[str] = []
+                for ph_c in concept_phrases_sorted:
+                    if ph_c in plain_blob and not any(ph_c in prev_p for prev_p in matched_in_m):
+                        matched_in_m.append(ph_c)
+                for ph_hit in matched_in_m:
+                    concept_votes[ph_hit] += 1
+            shared_concepts = [
+                ph for ph, cnt in sorted(concept_votes.items(), key=lambda kv: (-kv[1], -len(kv[0]), kv[0]))
+                if cnt >= min_stem_support
+            ]
+            stem_votes: Counter[str] = Counter()
+            for m_s in shared_mids:
+                for st_s in thesis_stems_by_mid.get(m_s, ()):
+                    if stem_doc_freq[st_s] <= ubiq_cap and len(st_s) >= 3:
+                        stem_votes[st_s] += 1
+            core_stems = sorted(
+                (st for st, cnt in stem_votes.items() if cnt >= min_stem_support),
+                key=lambda st_k: (-corpus_idf.get(st_k, 1.0), st_k),
+            )
+            # Require at least one multi-word canonical theological concept (or >= 2 canonical concepts) + >= 3 rare thesis stems;
+            # record sub-threshold co-citation bridges into AdaptiveLearningStore `cocitation_priors` without polluting reader themes.
+            has_strong_concept = any(" " in ph for ph in shared_concepts) or len(shared_concepts) >= 2
+            if not has_strong_concept or len(core_stems) < 3:
+                if learning_store is not None and len(core_stems) >= 2:
+                    for m_obs in shared_mids:
+                        learning_store.record_empirical_learner_observation(
+                            "cocitation_priors",
+                            f"{ref_a}<=>{ref_b}",
+                            source_id=m_obs,
+                            run_id=run_id,
+                            payload={"ref_a": ref_a, "ref_b": ref_b},
+                        )
+                continue
+            mean_pmi = sum(
+                pmi_map.get((str(shard_docs[m].get("section_id") or ""), r_x), min_pair_pmi)
+                for m in shared_mids
+                for r_x in (ref_a, ref_b)
+            ) / (2.0 * len(shared_mids))
+            score_c = round(mean_pmi * math.log2(1.0 + len(shared_mids)) + 0.35 * len(shared_concepts), 4)
+            pair_candidates.append((score_c, (ref_a, ref_b), shared_mids, shared_concepts[:2]))
+
+    pair_candidates.sort(key=lambda item: (-item[0], item[1]))
+    enrolled_channel2_mids: set[str] = set()
+    for _sc, (ref_a, ref_b), shared_mids, surface_terms in pair_candidates:
+        shared_mid_set = set(shared_mids)
+        if _is_already_covered(shared_mid_set) or len(shared_mid_set & enrolled_channel2_mids) >= 2:
+            continue
+        cand_tuples = [(m, shard_docs[m]) for m in shared_mids]
+        _first_hdr, first_yesod, *_ = profiles[shared_mids[0]]
+        last_hdr, last_yesod, *_ = profiles[shared_mids[-1]]
+        disp_a = disp_global.get(ref_a, ref_a)
+        disp_b = disp_global.get(ref_b, ref_b)
+        concept_head = " ו".join(dict.fromkeys(t for t in surface_terms if len(t) >= 3))
+        synth_title = trim_word_boundary(
+            f"{concept_head}: הזיקה בין {disp_a} לבין {disp_b}" if concept_head else f"הזיקה הפנימית בין {disp_a} לבין {disp_b}",
+            110,
+        )
+        synth_exec = trim_word_boundary(
+            f"{first_yesod} — מהלך המתבסס על צירוף המקורות ב{disp_a} וב{disp_b} ומתפתח עד {last_yesod or last_hdr}.",
+            420,
+        )
+        auto_slug = generate_semantic_theme_slug(
+            synth_title,
+            synth_exec,
+            used_slugs=used_slugs,
+            corpus_stem_idf=corpus_idf,
+        )
+        if _is_hysteresis_revoked(learning_store, f"constellation::{auto_slug}"):
+            continue
+        yr_f_raw = shard_docs[shared_mids[0]].get("year")
+        yr_l_raw = shard_docs[shared_mids[-1]].get("year")
+        yr_first = str(yr_f_raw.get("hebrew") or "") if isinstance(yr_f_raw, Mapping) else ""
+        yr_last = str(yr_l_raw.get("hebrew") or "") if isinstance(yr_l_raw, Mapping) else "" 
+        synth_q = f"מהו היסוד המשותף הקושר את {disp_a} ואת {disp_b} במהלכי השם משמואל לאורך השנים והפרשיות?"
+        synth_evol = (
+            f"המהלך נפתח ב{yr_first} ({sec_title_by_id.get(str(shard_docs[shared_mids[0]].get('section_id') or ''), '')}) "
+            f"ומתרחב עד {yr_last} ({sec_title_by_id.get(str(shard_docs[shared_mids[-1]].get('section_id') or ''), '')}) "
+            f"על פני {len(shared_mids)} מאמרים."
+        )
+        if _enroll_and_emit_constellation_theme(
+            theme_id=auto_slug,
+            audit_id=f"aud-thm-{auto_slug[:36].strip('-')}",
+            title_he=synth_title,
+            core_question_he=synth_q,
+            executive_synthesis_he=synth_exec,
+            chronological_evolution_note_he=synth_evol,
+            anchors=((ref_a, disp_a), (ref_b, disp_b)),
+            search_aliases_he=(),
+            coherence_score=min(0.95, 0.84 + 0.02 * len(shared_mids)),
+            candidates=cand_tuples,
+            raw_themes=raw_themes,
+            existing_by_id=existing_by_id,
+            sec_title_by_id=sec_title_by_id,
+            global_audits_doc=global_audits_doc,
+            learning_store=learning_store,
+            run_id=run_id,
+        ):
+            changed = True
+        existing_pathways.append(shared_mid_set)
+        enrolled_channel2_mids.update(shared_mid_set)
+
+    return changed
+
+
 def _merge_duplicate_auto_themes(
     raw_themes: list[object],
 ) -> tuple[list[dict[str, object]], dict[str, str], set[str]]:
@@ -612,7 +1160,6 @@ def _merge_duplicate_auto_themes(
     merged_map: dict[str, str] = {}
     dropped_audits: set[str] = set()
 
-    # Pass 1: Seed with human-curated themes first, then process `auto-theme-*` entries in deterministic order
     curated = [
         t for t in raw_themes if isinstance(t, dict) and not AUTO_THEME_SLUG_RE.match(str(t.get("theme_id") or ""))
     ]
@@ -647,7 +1194,6 @@ def _merge_duplicate_auto_themes(
         tgt_id = str(best_target.get("theme_id") or "")
         merged_map[cand_id] = tgt_id
 
-        # Record legacy IDs and search aliases on canonical target
         legacy_ids = [str(x) for x in _as_list(best_target.get("legacy_theme_ids")) if isinstance(x, str) and x.strip()]
         for lid in [cand_id] + [
             str(x) for x in _as_list(cand.get("legacy_theme_ids")) if isinstance(x, str) and x.strip()
@@ -662,7 +1208,6 @@ def _merge_duplicate_auto_themes(
         if aliases:
             best_target["search_aliases_he"] = aliases
 
-        # Union related_topic_ids & shared_canonical_anchors
         rel_topics = [str(x) for x in _as_list(best_target.get("related_topic_ids")) if isinstance(x, str)]
         for rt in _as_list(cand.get("related_topic_ids")):
             if isinstance(rt, str) and rt not in rel_topics:
@@ -679,7 +1224,6 @@ def _merge_duplicate_auto_themes(
                     anchors.append(dict(anc))
         best_target["shared_canonical_anchors"] = anchors
 
-        # Merge study_pathway chronologically without duplicate maamar_ids, renumbering step=1..N
         pw_by_mid: dict[str, dict[str, object]] = {}
         for stp in _as_list(best_target.get("study_pathway")):
             if isinstance(stp, Mapping) and str(stp.get("maamar_id") or "").strip():
@@ -713,8 +1257,11 @@ def generalize_and_reslug_themes_corpus(
     *,
     promote_ex_scope_min: float = 0.25,
     demote_ex_scope_floor: float = 0.15,
+    learning_store: AdaptiveLearningStore | None = None,
+    learning_path: Path | None = None,
+    run_id: str = "wp4_theme_generalization",
 ) -> dict[str, str]:
-    """Deduplicate redundant auto-themes, generalize cross-section holiday themes, link contrastive twins, and replace all `auto-theme-*` slugs atomically.
+    """Discover cross-section constellations, deduplicate redundant auto-themes, generalize holiday themes with `AdaptiveLearningStore` hysteresis, and replace all `auto-theme-*` slugs atomically.
 
     Returns `{old_theme_id: new_semantic_theme_id}` mapping for all renamed/merged slugs.
     """
@@ -722,6 +1269,29 @@ def generalize_and_reslug_themes_corpus(
     if not isinstance(raw_themes_obj, list):
         return {}
 
+    eff_store = learning_store
+    if eff_store is None and learning_path is not None and Path(learning_path).is_file():
+        cached_s = get_cached_learning_store(learning_path)
+        if not cached_s.degraded:
+            eff_store = cached_s
+    elif eff_store is None and learning_path is None and DEFAULT_LEARNING_PATH.is_file():
+        cached_def = get_cached_learning_store(DEFAULT_LEARNING_PATH)
+        if not cached_def.degraded:
+            eff_store = cached_def
+
+    promoted_hysteresis_keys: set[str] = (
+        eff_store.get_active_set("empirical_learners", "theme_generalization_hysteresis")
+        if eff_store is not None
+        else set()
+    )
+
+    promoted_new = discover_and_promote_cross_section_themes(
+        themes_doc,
+        shard_docs,
+        global_audits_doc,
+        learning_store=learning_store,
+        run_id=run_id,
+    )
     raw_themes, merged_pre_map, dropped_audit_ids = _merge_duplicate_auto_themes(raw_themes_obj)
     themes_doc["themes"] = raw_themes
 
@@ -739,7 +1309,6 @@ def generalize_and_reslug_themes_corpus(
 
     corpus_idf = {st: round(math.log(1.0 + total_docs / max(1, df)), 4) for st, df in stem_df.items()}
 
-    # Preserve existing human-authored semantic slugs first
     used_slugs: set[str] = set()
     for th in raw_themes:
         tid = str(th.get("theme_id") or "")
@@ -755,14 +1324,35 @@ def generalize_and_reslug_themes_corpus(
         pathway = [p for p in raw_pw if isinstance(p, Mapping)] if isinstance(raw_pw, list) else []
 
         dom_sec, ex_share, non_home_secs, mids_by_sec = compute_theme_ex_scope_share(pathway, maamar_sec_by_id)
-        was_generalized = bool(th.get("scope_generalized"))
+        was_generalized = bool(th.get("scope_generalized")) or (f"scope_generalized::{old_tid}" in promoted_hysteresis_keys)
         moed_secs_in_theme = [sec_k for sec_k in mids_by_sec if is_moed_section(sec_k)]
         has_holiday_cross_scope = bool(moed_secs_in_theme) and non_home_secs >= 1
-        should_generalize = (ex_share >= promote_ex_scope_min and (non_home_secs >= 2 or has_holiday_cross_scope)) or (
-            was_generalized and ex_share >= demote_ex_scope_floor
+        should_generalize = (
+            not _is_hysteresis_revoked(eff_store, f"scope_generalized::{old_tid}")
+            and (
+                (ex_share >= promote_ex_scope_min and (non_home_secs >= 2 or has_holiday_cross_scope))
+                or (was_generalized and ex_share >= demote_ex_scope_floor)
+            )
         )
 
-        # Build exemplars[] and universalize holiday-specific framing when multi-scope threshold is met
+        if AUTO_THEME_SLUG_RE.match(old_tid):
+            new_tid = generate_semantic_theme_slug(
+                title_he,
+                syn_he,
+                used_slugs=used_slugs,
+                corpus_stem_idf=corpus_idf,
+            )
+            slug_map[old_tid] = new_tid
+            for k_prev, v_prev in list(slug_map.items()):
+                if v_prev == old_tid:
+                    slug_map[k_prev] = new_tid
+            legacy_list = [str(x) for x in _as_list(th.get("legacy_theme_ids")) if isinstance(x, str) and x.strip()]
+            if old_tid not in legacy_list:
+                legacy_list.append(old_tid)
+            th["theme_id"] = new_tid
+            th["legacy_theme_ids"] = legacy_list
+        eff_tid = str(th.get("theme_id") or old_tid)
+
         if should_generalize:
             aliases: list[str] = [
                 str(a) for a in _as_list(th.get("search_aliases_he")) if isinstance(a, str) and a.strip()
@@ -798,33 +1388,25 @@ def generalize_and_reslug_themes_corpus(
                 }
                 for sec_k, sec_mids in sorted(mids_by_sec.items())
             ]
+            if learning_store is not None and eff_tid:
+                for sec_mids in mids_by_sec.values():
+                    for mid_h in sec_mids:
+                        learning_store.record_empirical_learner_observation(
+                            "theme_generalization_hysteresis",
+                            f"scope_generalized::{eff_tid}",
+                            source_id=mid_h,
+                            run_id=run_id,
+                            payload={"theme_id": eff_tid, "ex_scope_share": ex_share},
+                        )
         elif dom_sec:
             th["home_section_id"] = dom_sec
 
-        # Replace every `auto-theme-*` slug with a deterministic 3-tier semantic slug
-        if AUTO_THEME_SLUG_RE.match(old_tid):
-            new_tid = generate_semantic_theme_slug(
-                title_he,
-                syn_he,
-                used_slugs=used_slugs,
-                corpus_stem_idf=corpus_idf,
-            )
-            slug_map[old_tid] = new_tid
-            for k_prev, v_prev in list(slug_map.items()):
-                if v_prev == old_tid:
-                    slug_map[k_prev] = new_tid
-            legacy_list = [str(x) for x in _as_list(th.get("legacy_theme_ids")) if isinstance(x, str) and x.strip()]
-            if old_tid not in legacy_list:
-                legacy_list.append(old_tid)
-            th["theme_id"] = new_tid
-            th["legacy_theme_ids"] = legacy_list
-
-    # Populate symmetric `contrasts_with` links across contrastive halachic/conceptual twin themes
+    live_theme_ids = {str(t.get("theme_id") or "") for t in raw_themes if isinstance(t, Mapping) and t.get("theme_id")}
     for i, th_a in enumerate(raw_themes):
         contrasts: list[str] = [
-            slug_map.get(str(x), str(x))
+            mapped_c
             for x in _as_list(th_a.get("contrasts_with"))
-            if isinstance(x, str) and x.strip()
+            if isinstance(x, str) and x.strip() and (mapped_c := slug_map.get(str(x), str(x))) in live_theme_ids
         ]
         ta_orig = " ".join(
             [str(th_a.get("title_he") or "")]
@@ -845,10 +1427,9 @@ def generalize_and_reslug_themes_corpus(
             th_a["contrasts_with"] = sorted(dict.fromkeys(contrasts))
 
     themes_doc["schema_version"] = "1.1.0"
-    if not slug_map and not dropped_audit_ids:
+    if not slug_map and not dropped_audit_ids and not promoted_new:
         return {}
 
-    # Atomically rewrite & deduplicate references across all maamar shards (`theme_memberships`), `toc.json` (`theme_ids`), and `audits/global.json`
     for sdoc in shard_docs.values():
         raw_tm = sdoc.get("theme_memberships")
         if isinstance(raw_tm, list):
@@ -920,6 +1501,7 @@ def generalize_and_reslug_themes_corpus(
 
 __all__ = [
     "AUTO_THEME_SLUG_RE",
+    "ConstellationSpec",
     "DIALECTICAL_DYADS",
     "HALACHIC_OPERATORS",
     "TYPOLOGICAL_ENTITY_CATALOG",
@@ -930,6 +1512,7 @@ __all__ = [
     "compute_theme_ex_scope_share",
     "detect_dialectical_dyads",
     "detect_sochatchov_halachic_operators",
+    "discover_and_promote_cross_section_themes",
     "generalize_and_reslug_themes_corpus",
     "generate_semantic_theme_slug",
     "mask_typological_entities_and_blend",

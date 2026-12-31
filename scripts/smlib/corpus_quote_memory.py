@@ -69,6 +69,7 @@ __all__ = [
     "build_corpus_quote_memory",
     "load_corpus_quote_memory",
     "find_memory_quote_matches",
+    "count_predicative_quote_memory_stems",
 ]
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -88,6 +89,47 @@ def _load_honorific_abbr_set(learning_path: Path | None = None) -> frozenset[str
     else:
         from .adaptive_patterns import load_effective_pattern_set_from_disk
     return load_effective_pattern_set_from_disk("quote_memory_honorific_abbrs_he", learning_path=learning_path)
+
+
+def _load_non_citational_quote_memory_stems(learning_path: Path | None = None) -> frozenset[str]:
+    if __package__ in (None, ""):
+        from smlib.adaptive_patterns import load_effective_pattern_set_from_disk
+    else:
+        from .adaptive_patterns import load_effective_pattern_set_from_disk
+    raw_set = load_effective_pattern_set_from_disk("quote_memory_non_citational_stems_he", learning_path=learning_path)
+    stems: set[str] = set()
+    for item in raw_set:
+        st = _content_stem(item)
+        if st:
+            stems.add(st)
+        cs = _core_stem_for_tok(item)
+        if cs:
+            stems.add(cs)
+    return frozenset(stems)
+
+
+def count_predicative_quote_memory_stems(
+    text: str,
+    *,
+    learning_path: Path | None = None,
+    preloaded_non_cit_stems: frozenset[str] | None = None,
+) -> int:
+    """Count distinct non-entity, non-quantifier predicative content stems in `text`."""
+    hon = _load_honorific_abbr_set(learning_path)
+    non_cit = (
+        _load_non_citational_quote_memory_stems(learning_path)
+        if preloaded_non_cit_stems is None
+        else preloaded_non_cit_stems
+    )
+    pred_stems: set[str] = set()
+    for _cs, _ce, raw_w, st in _tokenize_with_spans(text, honorific_set=hon):
+        if not st or st in non_cit:
+            continue
+        core_s = _core_stem_for_tok(raw_w, hon)
+        if core_s and core_s in non_cit:
+            continue
+        pred_stems.add(st)
+    return len(pred_stems)
 
 
 def _is_honorific_abbr_token(raw_tok: str, honorific_set: frozenset[str]) -> bool:
@@ -254,6 +296,8 @@ def build_corpus_quote_memory(
     # while still being captured in `canonical_over_refs` and `witness_canonical_map`.
     secondary_by_sig: dict[tuple[str, ...], set[str]] = defaultdict(set)
     hon_build = _load_honorific_abbr_set(eff_learning)
+    non_cit_build = _load_non_citational_quote_memory_stems(eff_learning)
+    reg_build = get_works_registry()
     for mid, doc in sorted(docs.items()):
         for cit in doc.get("citations") or []:
             mode = str(cit.get("citation_mode") or "")
@@ -276,7 +320,11 @@ def build_corpus_quote_memory(
             if not sref:
                 continue
             cit_cat = str(cit.get("category") or "")
-            is_secondary_witness = classify_witness_chronology(sref, cit_cat)[0] >= TIER_EARLY_ACHARONIM
+            is_secondary_witness = (
+                classify_witness_chronology(sref, cit_cat)[0] >= TIER_EARLY_ACHARONIM
+                or reg_build.is_secondary_anthology_ref(sref)
+                or sref.startswith(("Midrash Aggadah", "Midrash Lekach Tov"))
+            )
             role = str(cit.get("usage_role") or "proof_text")
             for anc in [cit.get("source_anchor")] + list(cit.get("extra_anchors") or []):
                 if not isinstance(anc, dict):
@@ -299,7 +347,7 @@ def build_corpus_quote_memory(
                     if 3 <= len(c_stems) <= 6:
                         for i_cs in range(max(0, len(c_stems) - 3 + 1)):
                             sub_bag = tuple(sorted(c_stems[i_cs : i_cs + min(4, len(c_stems) - i_cs)]))
-                            if len(sub_bag) >= 3:
+                            if len(sub_bag) >= 3 and len({s for s in sub_bag if s not in non_cit_build}) >= 2:
                                 c_rec = core_bag_stats[sub_bag].setdefault(
                                     sref,
                                     {"mids": set(), "roles": [], "cats": [], "sample": trim_word_boundary(ex, 160)},
@@ -312,7 +360,7 @@ def build_corpus_quote_memory(
                 for n in (3, 4):
                     for i in range(max(0, len(toks) - n + 1)):
                         sig = tuple(toks[i : i + n])
-                        if len(set(sig)) < 2:
+                        if len(set(sig)) < 2 or len({s for s in sig if s not in non_cit_build}) < 2:
                             continue
                         if is_secondary_witness:
                             secondary_by_sig[sig].add(sref)
@@ -324,7 +372,7 @@ def build_corpus_quote_memory(
                         rec["roles"].append(role)
                         if cit_cat:
                             rec["cats"].append(cit_cat)
-                if len(toks) == 2 and len(set(toks)) == 2:
+                if len(toks) == 2 and len(set(toks)) == 2 and len({s for s in toks if s not in non_cit_build}) >= 2:
                     sig2 = tuple(toks)
                     if is_secondary_witness:
                         secondary_by_sig[sig2].add(sref)

@@ -437,6 +437,21 @@ def seed_sqlite_from_tracked_witnesses(
                     if sref_q and samp and sref_q not in seg_rows:
                         _register_witness(sref_q, sref_q, samp, "", "sefaria")
 
+    supp_path = LOCAL_DB_DIR / "supplemental_sefaria_witnesses.json"
+    if supp_path.is_file():
+        supp_doc = fast_loads(supp_path.read_bytes())
+        if isinstance(supp_doc, dict):
+            for w_row in supp_doc.get("witnesses") or []:
+                if isinstance(w_row, dict):
+                    _register_witness(
+                        str(w_row.get("sefaria_ref") or ""),
+                        str(w_row.get("display_ref_he") or ""),
+                        str(w_row.get("he_text") or ""),
+                        str(w_row.get("category") or "rishonim"),
+                        str(w_row.get("provider") or "sefaria"),
+                        str(w_row.get("sefaria_url") or ""),
+                    )
+
     from smlib.print_parity_apparatus import (
         CURATED_BEIT_MIDRASH_PARALLELS,
         CURATED_CLASSICAL_IDIOM_WITNESSES,

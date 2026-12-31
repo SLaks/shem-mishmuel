@@ -240,7 +240,9 @@ def iter_explicit_quote_cue_windows(
             max_toks = 14 if stratum_id == "tanach" else 18
             for tm in re.finditer(r"\S+", sub_tail):
                 rt = tm.group(0)
-                clean_rt = norm_quotes(rt.strip('.,;:?!()[]"״“”‘’'))
+                from .hebrew_norm import expand_piotrkow_contractions as _exp_pc_ol
+
+                clean_rt = _exp_pc_ol(norm_quotes(rt.strip('.,;:?!()[]"״“”‘’')))
                 if not clean_rt or clean_rt in ("וגו'", "וגו׳", "וכו'", "וכו׳"):
                     break
                 if clean_rt in gloss_stops:
@@ -682,16 +684,19 @@ def extract_segment_obligations(
         content_probe = [w for w in head_words[:5] if len(w) >= 3 and w not in STOPWORDS_HE]
         if len(content_probe) < 2:
             continue
-        has_tanach_hit = False
-        if sqlite_cur is not None:
+        _cue_core_v = norm_quotes(cue_surf).lstrip("ובלכמשד")
+        _is_strict_scripture_only_cue = _cue_core_v in ('המד"א', 'הד"א', 'כמד"א', 'מהד"א', 'כמש"נ')
+        has_tanach_hit = _is_strict_scripture_only_cue
+        if not has_tanach_hit and sqlite_cur is not None:
             try:
-                fts_probe = " ".join(f'"{w}"' for w in content_probe[:3])
+                fts_probe = " ".join(f'"{w}"' for w in content_probe[:2])
                 v_rows = sqlite_cur.execute(
                     "SELECT s.he_text FROM segments_fts f JOIN segments s ON s.rowid = f.rowid "
-                    "WHERE segments_fts MATCH ? AND s.category = 'tanach' AND s.word_count <= 160 LIMIT 8",
+                    "WHERE segments_fts MATCH ? AND s.category = 'tanach' AND s.word_count <= 160 LIMIT 30",
                     (fts_probe,),
                 ).fetchall()
                 q_sk3 = [fold_final_letters(skeleton_vav_yod(w)) for w in head_words[:3]]
+                q_sk4 = [fold_final_letters(skeleton_vav_yod(w)) for w in head_words[:4]]
                 for (v_htxt,) in v_rows:
                     v_sk = [
                         fold_final_letters(skeleton_vav_yod(w))
@@ -699,6 +704,12 @@ def extract_segment_obligations(
                         if w
                     ]
                     if any(v_sk[idx_v : idx_v + 3] == q_sk3 for idx_v in range(max(0, len(v_sk) - 2))):
+                        has_tanach_hit = True
+                        break
+                    if len(q_sk4) == 4 and any(
+                        sum(1 for qa, vb in zip(q_sk4, v_sk[idx_v : idx_v + 4], strict=True) if qa == vb) >= 3
+                        for idx_v in range(max(0, len(v_sk) - 3))
+                    ):
                         has_tanach_hit = True
                         break
             except sqlite3.Error as exc:

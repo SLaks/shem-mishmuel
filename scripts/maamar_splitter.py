@@ -286,9 +286,9 @@ def propose_chapter_splits(html_segs: list[str], plain_segs: list[str] | None = 
         bold_words = [w for w in bold.split() if len(w) >= 2]
         cont_rx = _get_continuation_open_re()
         fresh_rx = _get_fresh_topic_open_re()
-        is_cont = bool(cont_rx.match(txt))
-        has_multi_bold = len(bold_words) >= 2 and not cont_rx.match(bold)
-        has_fresh = bool(fresh_rx.match(txt)) and not is_cont
+        has_fresh = bool(fresh_rx.match(txt))
+        is_cont = bool(cont_rx.match(txt)) and not has_fresh
+        has_multi_bold = len(bold_words) >= 2 and (bool(fresh_rx.match(bold)) or not cont_rx.match(bold))
         # A plain non-continuation opening with bold marker also hints at a new maamar
         if has_multi_bold or has_fresh or (bold and not is_cont and not txt.startswith("ו")):
             starts.append(s_idx)
@@ -298,6 +298,50 @@ def propose_chapter_splits(html_segs: list[str], plain_segs: list[str] | None = 
         en = (starts[idx + 1] - 1) if idx + 1 < len(starts) else n
         groups.append([st, en])
     return has_hdr, groups
+
+
+def detect_bundled_shard_splits(
+    doc: dict[str, Any],
+    *,
+    learning_path: Path | None = None,
+) -> list[int]:
+    """Return 1-based `seg_index` split points inside an assembled shard that open a separate discourse.
+
+    Fires when a body segment (`seg_index >= 3`, following a terminal `:` on the preceding body segment)
+    opens with a `splitter_fresh_topic_openers` cue (`עוד יש לומר בענין ...`) and NOT a continuation cue.
+    """
+    segs = [s for s in (doc.get("segments") or []) if isinstance(s, dict)]
+    if not segs:
+        return []
+    fresh_rx = _get_fresh_topic_open_re(learning_path=learning_path)
+    if len(segs) == 1:
+        only_seg = segs[0]
+        s_idx_only = int(only_seg.get("seg_index") or 0)
+        only_raw = norm_quotes(str(only_seg.get("source_raw") or "")).lstrip()
+        if s_idx_only >= 3 and only_seg.get("discourse_role") != "year_header" and fresh_rx.match(only_raw):
+            return [s_idx_only]
+        return []
+    if len(segs) < 3:
+        return []
+    split_starts: list[int] = []
+    for idx in range(2, len(segs)):
+        prev_seg = segs[idx - 1]
+        cur_seg = segs[idx]
+        if prev_seg.get("discourse_role") == "year_header" or cur_seg.get("discourse_role") == "year_header":
+            continue
+        prev_raw = str(prev_seg.get("source_raw") or "").rstrip()
+        cur_raw = norm_quotes(str(cur_seg.get("source_raw") or "")).lstrip()
+        if not prev_raw.endswith(":") or not cur_raw:
+            continue
+        if (
+            idx == len(segs) - 1
+            and cur_seg.get("discourse_role") == "chasima"
+            and not cur_raw.startswith(("עוד יש לומר בענין", 'עוד י"ל בענין'))
+        ):
+            continue
+        if fresh_rx.match(cur_raw):
+            split_starts.append(int(cur_seg.get("seg_index") or (idx + 1)))
+    return split_starts
 
 
 def compact_seg_preview(plain: str) -> str:

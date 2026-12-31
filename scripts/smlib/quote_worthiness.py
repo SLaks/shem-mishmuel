@@ -812,6 +812,32 @@ def evaluate_citation_worthiness(
     if not explicit_cue and is_glue and tier >= TIER_RISHONIM:
         return WorthinessDecision(False, orig_mode, False, False, False, log_odds, "syntactic_discourse_glue")
 
+    # 3b. Unattributed secondary Midrash anthologies (`Midrash Lekach Tov`, `Midrash Aggadah`) & entity/quantifier-only memory allusions
+    if not explicit_cue and cat != "tanach":
+        is_sec_anth = reg.is_secondary_anthology_ref(sref) or sref.startswith(("Midrash Lekach Tov", "Midrash Aggadah"))
+        if is_sec_anth and (
+            "VERSE_ONLY_CONTEXT_MISMATCH" in ver_flags or cid.startswith("cit-mem-") or orig_mode == "implicit_allusion"
+        ):
+            return WorthinessDecision(
+                False, orig_mode, False, False, True, log_odds, "unattributed_secondary_anthology_allusion"
+            )
+        if cid.startswith("cit-mem-") or orig_mode == "implicit_allusion":
+            from .corpus_quote_memory import count_predicative_quote_memory_stems
+
+            pred_cnt = count_predicative_quote_memory_stems(exact, learning_path=store.path)
+            if pred_cnt <= 1:
+                return WorthinessDecision(
+                    False, orig_mode, False, False, False, log_odds, "entity_or_quantifier_only_allusion"
+                )
+        if cid.startswith("cit-mem-") and orig_mode == "implicit_allusion":
+            acc_sc = (cit.get("verification") or {}).get("accuracy_scores") or {}
+            if "VERSE_ONLY_CONTEXT_MISMATCH" in ver_flags or (
+                acc_sc.get("triage_tier") == "escalate" and float(acc_sc.get("composite_score") or 1.0) < 0.70
+            ):
+                return WorthinessDecision(
+                    False, orig_mode, False, False, False, log_odds, "low_confidence_memory_allusion"
+                )
+
     if not explicit_cue and tier >= TIER_EARLY_ACHARONIM:
         w_ent = reg.lookup_sefaria(sref)
         w_key = w_ent.work_id if w_ent is not None else sref.split(",", 1)[0].strip()

@@ -18,6 +18,8 @@ CLI modes:
 
 from __future__ import annotations
 
+from collections.abc import Sequence
+
 import argparse
 import hashlib
 import json
@@ -865,17 +867,28 @@ def _extend_span_for_trailing_edge_particle(
     *,
     max_end: int | None = None,
     right_edge_particles: frozenset[str],
+    unconsumed_anchor_tail: Sequence[str] | None = None,
 ) -> tuple[int, int]:
     """Magnetically extend `span_end` rightward by 1..2 anchor-attested trailing particles/clitics/short words."""
     limit_end = len(excerpt) if max_end is None else min(len(excerpt), max_end)
     if span_end >= limit_end or not anchor_text:
         return (span_start, span_end)
-    anc_raw_toks = [
-        norm_quotes(strip_diacritics(m.group(0))).strip(".,;:?!()[]–—-") for m in _EDGE_WORD_RX.finditer(anchor_text)
-    ]
-    anc_tail = [w for w in anc_raw_toks if w and w not in ("וגו'", "וגו׳", "וכו'", "וכו׳")][-3:]
-    if not anc_tail:
-        return (span_start, span_end)
+    if unconsumed_anchor_tail is not None:
+        anc_tail = [
+            norm_quotes(strip_diacritics(w)).strip(".,;:?!()[]–—-")
+            for w in unconsumed_anchor_tail
+            if w and norm_quotes(strip_diacritics(w)).strip(".,;:?!()[]–—-") not in ("וגו'", "וגו׳", "וכו'", "וכו׳")
+        ][:2]
+        if not anc_tail:
+            return (span_start, span_end)
+    else:
+        anc_raw_toks = [
+            norm_quotes(strip_diacritics(m.group(0))).strip(".,;:?!()[]–—-")
+            for m in _EDGE_WORD_RX.finditer(anchor_text)
+        ]
+        anc_tail = [w for w in anc_raw_toks if w and w not in ("וגו'", "וגו׳", "וכו'", "וכו׳")][-3:]
+        if not anc_tail:
+            return (span_start, span_end)
 
     skip_meta = frozenset({"וגו'", "וגו׳", "וכו'", "וכו׳", "פי'", "פירש", "כלומר", 'עכ"ל', 'עכ"ד'})
     from smlib.adaptive_patterns import load_effective_pattern_set_from_disk
@@ -901,8 +914,12 @@ def _extend_span_for_trailing_edge_particle(
             or n_bare in right_edge_particles
             or matches_with_proclitics(n_bare, right_edge_particles)
         )
-        check_window = anc_tail if is_particle else anc_tail[-2:]
-        if any(_right_token_matches_anchor_word(n_preserve, aw) for aw in check_window):
+        if unconsumed_anchor_tail is not None:
+            step_idx = len(ext_ends)
+            check_window = [anc_tail[step_idx]] if step_idx < len(anc_tail) else []
+        else:
+            check_window = anc_tail if is_particle else anc_tail[-2:]
+        if check_window and any(_right_token_matches_anchor_word(n_preserve, aw) for aw in check_window):
             ext_ends.append((n_bare, n_end))
             cur_end = n_end
         else:
@@ -1053,6 +1070,8 @@ def find_quoted_spans(
         gap_w = sum(1 for k in range(prev["ex_last"] + 1, cur["ex_first"]) if not ex_toks[k].in_paren)
         if gap_w <= config.merge_gap_words:
             prev["ex_last"] = cur["ex_last"]
+            prev["an_first"] = min(int(prev["an_first"]), int(cur["an_first"]))
+            prev["an_last"] = max(int(prev["an_last"]), int(cur["an_last"]))
             prev["matched_words"] += cur["matched_words"]
             prev["strong_matches"] += cur["strong_matches"]
             prev["score"] += cur["score"]
@@ -1088,6 +1107,8 @@ def find_quoted_spans(
         if start < 0 or end <= start:
             continue
         next_span_lim = ex_toks[merged[idx_m + 1]["ex_first"]].start if idx_m + 1 < len(merged) else len(excerpt)
+        next_an_lim = int(merged[idx_m + 1]["an_first"]) if idx_m + 1 < len(merged) else len(an_toks)
+        unconsumed_tail = [an_toks[k].raw for k in range(int(s["an_last"]) + 1, next_an_lim) if not used_an[k]]
         _r_start, cand_r_end = _extend_span_for_trailing_edge_particle(
             excerpt,
             start,
@@ -1095,6 +1116,7 @@ def find_quoted_spans(
             anchor_text,
             max_end=next_span_lim,
             right_edge_particles=right_edge_particles,
+            unconsumed_anchor_tail=unconsumed_tail,
         )
         if cand_r_end > end:
             added_w = _count_non_paren_words_in_span(excerpt, start, cand_r_end) - _count_non_paren_words_in_span(

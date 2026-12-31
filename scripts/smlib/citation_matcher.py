@@ -1572,6 +1572,11 @@ def close_citation_spans(
                 anc_stems,
                 anc_ex,
                 is_commentary=is_comm_cit,
+                is_tanach=(str(cit.get("category") or "") == "tanach"),
+                is_verbatim_primary=(
+                    str(cit.get("category") or "") in ("tanach", "mishnah_tosefta", "midrash_halacha", "liturgy")
+                    and str(cit.get("citation_mode") or "") in ("direct_quote", "exact_quote")
+                ),
             )
             # 2a. Clip mid-span / trailing explanatory gloss transitions (`מאי בכוחך`, `שפירושו`) on Scripture quotes
             if str(cit.get("category") or "") == "tanach" and (w1 - w0) >= 2:

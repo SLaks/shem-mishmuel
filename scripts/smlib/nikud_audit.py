@@ -1,11 +1,13 @@
-"""Single Source of Truth (SSOT) for deterministic Nikud (`source_nikud`) defect detection.
+"""Single Source of Truth (SSOT) for deterministic Nikud (`source_nikud`) defect detection & contextual morphology repair.
 
 Consolidates consonant-lock drift checks, unvocalized Hebrew token detection (exempting
 acronyms, contractions, and parenthetical Talmudic daf/amud locators like `(יח:)` / `(יוד.)`),
 universal phonological nikud checks (`is_phonologically_impossible_nikud`), learned malformed
-nikud forms (`nikud.learned_malformed_repairs`), syntactic nikud traps, and declarative
-homograph traps (`local_db/rabbinic_nikud_rules.json`) so `prepare_citation_review_packets.py`,
-`ingest_user_report.py`, and `validate_data.py` share one implementation.
+nikud forms (`nikud.learned_malformed_repairs`), adaptive contextual morphological valency/nisba
+laws (`repair_contextual_morph_nikud_token` / `detect_contextual_morph_nikud_trap`), syntactic
+nikud traps, and declarative homograph traps (`local_db/rabbinic_nikud_rules.json`) so
+`repair_nikud_and_homographs.py`, `prepare_citation_review_packets.py`, `ingest_user_report.py`,
+and `validate_data.py` share one implementation.
 """
 
 from __future__ import annotations
@@ -18,7 +20,13 @@ import re
 from typing import Any, Literal
 
 from .adaptive_learning import DEFAULT_LEARNING_PATH, get_cached_learning_store
-from .hebrew_norm import is_phonologically_impossible_nikud
+from .adaptive_patterns import load_effective_pattern_set_from_disk
+from .hebrew_norm import (
+    is_phonologically_impossible_nikud,
+    is_valid_proclitic_prefix,
+    matches_with_proclitics,
+    strip_proclitic_prefix,
+)
 from .hebrew_text import (
     HEBREW_LETTER_RE,
     canonicalize_pointed_hebrew_key,
@@ -31,9 +39,11 @@ __all__ = [
     "HOMOGRAPH_TRAP_PATTERNS",
     "SYNTACTIC_NIKUD_TRAP_RE",
     "NikudAuditDefect",
+    "detect_contextual_morph_nikud_trap",
     "is_talmudic_folio_locator",
     "load_declarative_homograph_traps",
     "load_learned_malformed_bad_keys",
+    "repair_contextual_morph_nikud_token",
     "scan_segment_nikud_defects",
 ]
 
@@ -62,6 +72,8 @@ SYNTACTIC_NIKUD_TRAP_RE = re.compile(_SYNTACTIC_NIKUD_TRAP_SRC)
 _FOLIO_LOCATOR_RE = re.compile(r"^[\(\[]?[א-ת]{1,4}[.:][\)\]]?$")
 _SUBWORD_SPLIT_RE = re.compile(r"[\u05BE\-–—/]")
 _QUOTE_CHARS = ('"', "״", "'", "׳", "”", "“", "’", "‘")
+_OUTER_PUNCT_CHARS = ".,;:?!()[]{}«»\"'״׳”’“‘–—- "
+_CLAUSE_BREAK_SUFFIXES = (",", ".", ";", ":", "?", "!", ")", "]")
 
 
 @dataclass(frozen=True, slots=True)
@@ -78,6 +90,194 @@ class NikudAuditDefect:
     token_index: int
     token_pointed: str
     detail: str
+
+
+_HITPAEL_INF_U_RE = re.compile(
+    canonicalize_pointed_hebrew_key(
+        r"^(?:[וּוְשֶׁהַ]*)?(?:(?P<proc>[בְּבְכְּכְמֵמִ])?(?:הִתְ|הִשְׁתַּ|הִסְתַּ|הִזְדַּ|הִצְטַ|הִטַּ|הִדַּ))"
+        r"[\u05D0-\u05EA\u05B0-\u05C7]{2,}וּ$"
+    )
+)
+_NIPHAL_PL_FUTURE_RE = re.compile(
+    canonicalize_pointed_hebrew_key(
+        r"^(?P<pf>[וְוּשֶׁ]*)?(?P<pers>יִ|תִּ|תִ)(?P<c1>[א-ת])ָּ(?P<c2>[א-ת])ְ(?P<c3>[א-ת])וּ$"
+    )
+)
+_TSERE_YOD_SUFFIX = canonicalize_pointed_hebrew_key("ֵי")
+_SHURUK_SUFFIX = canonicalize_pointed_hebrew_key("וּ")
+
+
+def _split_outer_punct(tok: str) -> tuple[str, str, str]:
+    start = 0
+    end = len(tok)
+    while start < end and tok[start] in _OUTER_PUNCT_CHARS:
+        start += 1
+    while end > start and tok[end - 1] in _OUTER_PUNCT_CHARS:
+        end -= 1
+    return tok[:start], tok[start:end], tok[end:]
+
+
+def _load_suppressed_morph_rules(learning_path: Path | None = None) -> frozenset[str]:
+    eff_lp = DEFAULT_LEARNING_PATH if learning_path is None else Path(learning_path)
+    if not eff_lp.exists():
+        return frozenset()
+    store = get_cached_learning_store(eff_lp)
+    if store.degraded:
+        return frozenset()
+    return frozenset(store.get_active_set("nikud", "suppressed_morph_rules"))
+
+
+def repair_contextual_morph_nikud_token(
+    pointed_tok: str,
+    raw_tok: str,
+    prev_raw_tok: str,
+    next_raw_tok: str,
+    *,
+    learning_path: Path | None = None,
+    preloaded_suppressed_morph: frozenset[str] | None = None,
+) -> tuple[str, str, str] | None:
+    """SSOT contextual morphological repair & audit detector shared by `nikud_audit` and `repair_nikud_and_homographs`.
+
+    Reads adaptive pattern sets (`infinitive_governing_prepositions_he`, `deponent_niphal_roots_he`,
+    `nisba_singular_adjective_stems_he`, `nisba_degree_or_break_followers_he`, `nisba_singular_noun_heads_he`)
+    and honors `AdaptiveLearningStore` `nikud.suppressed_morph_rules` (`<layer_tag>:<cons>`).
+
+    Returns `(repaired_pointed_tok, layer_tag, defect_detail)` when a consonant-locked repair fires,
+    or `None` when the pointed token satisfies all contextual valency/infinitive/nisba laws.
+    """
+    lead, body, trail = _split_outer_punct(pointed_tok)
+    if not body:
+        return None
+    cur_clean_key = canonicalize_pointed_hebrew_key(body)
+    cur_cons = strip_diacritics(cur_clean_key)
+    if not cur_cons:
+        return None
+    raw_cons_full = strip_diacritics(raw_tok)
+    prev_cons = strip_diacritics(prev_raw_tok).strip(_OUTER_PUNCT_CHARS)
+    next_cons = strip_diacritics(next_raw_tok).strip(_OUTER_PUNCT_CHARS)
+    prev_ended_clause = prev_raw_tok.rstrip().endswith(_CLAUSE_BREAK_SUFFIXES)
+    cur_ended_clause = raw_tok.rstrip().endswith(_CLAUSE_BREAK_SUFFIXES)
+    suppressed = (
+        _load_suppressed_morph_rules(learning_path)
+        if preloaded_suppressed_morph is None
+        else preloaded_suppressed_morph
+    )
+
+    # Law N1: Hitpael infinitive construct + 3ms suffix pointed `-וּ` instead of `-וֹ`
+    if not cur_cons.endswith("נו") and cur_clean_key.endswith(_SHURUK_SUFFIX):
+        tag_n1 = "colloc_hitpael_infinitive_3ms"
+        if f"{tag_n1}:{cur_cons}" not in suppressed:
+            m_hit = _HITPAEL_INF_U_RE.match(cur_clean_key)
+            if m_hit is not None:
+                gov_preps = load_effective_pattern_set_from_disk(
+                    "infinitive_governing_prepositions_he",
+                    learning_path=learning_path,
+                )
+                w_novav = cur_cons[1:] if cur_cons.startswith("ו") else cur_cons
+                has_bkm_proc = bool(m_hit.group("proc")) or w_novav.startswith(
+                    ("בהת", "כהת", "מהת", "בהשת", "בהסת", "בהזד", "בהצט")
+                )
+                after_prep = bool(not prev_ended_clause and prev_cons in gov_preps)
+                if has_bkm_proc or after_prep:
+                    fixed_hit = f"{lead}{cur_clean_key[:-2]}וֹ{trail}"
+                    if strip_diacritics(fixed_hit) == raw_cons_full:
+                        return (
+                            fixed_hit,
+                            tag_n1,
+                            f"Hitpael infinitive 3ms suffix pointed -וּ instead of -וֹ: {raw_tok}",
+                        )
+
+    # Law N2: Passive Niphal plural future (`יִCָּCְCוּ` / `תִּCָּCְCוּ`) directly governing transitive `אֶת`
+    if not cur_ended_clause and next_cons == "את":
+        tag_n2 = "colloc_qal_transitive_over_niphal"
+        if f"{tag_n2}:{cur_cons}" not in suppressed:
+            m_nip = _NIPHAL_PL_FUTURE_RE.match(cur_clean_key)
+            if m_nip is not None:
+                c1, c2, c3 = m_nip.group("c1"), m_nip.group("c2"), m_nip.group("c3")
+                root3 = f"{c1}{c2}{c3}"
+                deponent_roots = load_effective_pattern_set_from_disk(
+                    "deponent_niphal_roots_he",
+                    learning_path=learning_path,
+                )
+                if root3 not in deponent_roots and c1 not in "אהחע" and f"{tag_n2}:{root3}" not in suppressed:
+                    pf_s = m_nip.group("pf") or ""
+                    pers_raw = m_nip.group("pers")
+                    pers_s = "תִּ" if (pers_raw.startswith("ת") and not pf_s) else pers_raw
+                    c2_dag = "ּ" if c2 in "בגדכפת" else ""
+                    c2_vow = "ֲ" if c2 in "אהחע" else "ְ"
+                    fixed_qal = f"{lead}{pf_s}{pers_s}{c1}ְ{c2}{c2_dag}{c2_vow}{c3}וּ{trail}"
+                    if strip_diacritics(fixed_qal) == raw_cons_full:
+                        return (
+                            fixed_qal,
+                            tag_n2,
+                            f"Passive Niphal plural verb governing transitive את (expected Qal active): {raw_tok}",
+                        )
+
+    # Law N3: Singular nisba `-ִי` adjective pointed as construct plural `-ֵי`
+    if cur_clean_key.endswith(_TSERE_YOD_SUFFIX):
+        tag_n3 = "colloc_singular_nisba_chirik"
+        if f"{tag_n3}:{cur_cons}" not in suppressed:
+            nisba_stems = load_effective_pattern_set_from_disk(
+                "nisba_singular_adjective_stems_he",
+                learning_path=learning_path,
+            )
+            hit_ns = strip_proclitic_prefix(cur_cons, nisba_stems, allow_leading_he_drop=False)
+            if (
+                hit_ns is not None
+                and is_valid_proclitic_prefix(hit_ns[0])
+                and f"{tag_n3}:{hit_ns[1]}" not in suppressed
+            ):
+                adv_followers = load_effective_pattern_set_from_disk(
+                    "nisba_degree_or_break_followers_he",
+                    learning_path=learning_path,
+                )
+                sg_heads = load_effective_pattern_set_from_disk(
+                    "nisba_singular_noun_heads_he",
+                    learning_path=learning_path,
+                )
+                is_deg_next = next_cons in adv_followers or next_cons in ("וכו'", "וכו׳")
+                is_sg_prev = bool(not prev_ended_clause and prev_cons and matches_with_proclitics(prev_cons, sg_heads))
+                if cur_ended_clause or is_deg_next or is_sg_prev:
+                    repaired_body = cur_clean_key[:-2] + "ִי"
+                    if hit_ns[1] == "גשמי":
+                        repaired_body = repaired_body.replace(
+                            canonicalize_pointed_hebrew_key("גִּשְׁמִי"),
+                            canonicalize_pointed_hebrew_key("גַּשְׁמִי"),
+                        ).replace(
+                            canonicalize_pointed_hebrew_key("גִשְׁמִי"),
+                            canonicalize_pointed_hebrew_key("גַשְׁמִי"),
+                        )
+                    fixed_ns = f"{lead}{repaired_body}{trail}"
+                    if strip_diacritics(fixed_ns) == raw_cons_full:
+                        return (
+                            fixed_ns,
+                            tag_n3,
+                            f"Singular nisba adjective pointed as construct plural -ֵי: {raw_tok}",
+                        )
+    return None
+
+
+def detect_contextual_morph_nikud_trap(
+    cur_clean_key: str,
+    raw_tok: str,
+    prev_raw_tok: str,
+    next_raw_tok: str,
+    *,
+    learning_path: Path | None = None,
+    preloaded_suppressed_morph: frozenset[str] | None = None,
+) -> str | None:
+    """Return a deterministic defect detail if `cur_clean_key`/`raw_tok` violates contextual transitivity/infinitive/nisba laws."""
+    probe_pointed = raw_tok if has_diacritics(raw_tok) else cur_clean_key
+    probe_raw = raw_tok if strip_diacritics(raw_tok) == strip_diacritics(probe_pointed) else cur_clean_key
+    res = repair_contextual_morph_nikud_token(
+        probe_pointed,
+        probe_raw,
+        prev_raw_tok,
+        next_raw_tok,
+        learning_path=learning_path,
+        preloaded_suppressed_morph=preloaded_suppressed_morph,
+    )
+    return res[2] if res is not None else None
 
 
 def is_talmudic_folio_locator(raw_tok: str) -> bool:
@@ -205,6 +405,7 @@ def scan_segment_nikud_defects(
         if preloaded_malformed_bad is not None
         else load_learned_malformed_bad_keys(learning_path)
     )
+    suppressed_morph = _load_suppressed_morph_rules(learning_path)
     tanach_spans = [
         (int(a.get("char_start") or 0), int(a.get("char_end") or 0))
         for c_t in seg_citations
@@ -243,6 +444,25 @@ def scan_segment_nikud_defects(
                     token_index=ti,
                     token_pointed=raw_tok,
                     detail=f"Matches active learned_malformed_repairs bad form: {t_key!r}",
+                )
+            )
+            continue
+        morph_trap = detect_contextual_morph_nikud_trap(
+            t_key,
+            raw_tok,
+            nk_raw_toks[ti - 1] if ti >= 1 else "",
+            nk_raw_toks[ti + 1] if ti + 1 < len(nk_raw_toks) else "",
+            learning_path=learning_path,
+            preloaded_suppressed_morph=suppressed_morph,
+        )
+        if morph_trap:
+            defects.append(
+                NikudAuditDefect(
+                    defect_class="nikud_homograph_or_syntactic_trap",
+                    severity="P1",
+                    token_index=ti,
+                    token_pointed=raw_tok,
+                    detail=morph_trap,
                 )
             )
             continue

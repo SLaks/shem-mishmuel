@@ -1810,6 +1810,24 @@ def apply_collocation_guardrails(
                     layer_tags[i] = "colloc_piotrkow_yihyeh_geresh"
                     continue
 
+        # Structural 4a-4c (SSOT via smlib.nikud_audit + adaptive_patterns + suppressed_morph_rules):
+        #   - Law N1: Hitpael infinitive construct + 3ms suffix (`עַל הִתְרַחֲקוֹ`, `בְּהִתְחַזְּקוֹ`) `-וּ` -> `-וֹ`
+        #   - Law N2: Passive Niphal plural future (`יִסָּתְמוּ אֶת`, `יִפָּגְמוּ אֶת`) -> active Qal (`יִסְתְּמוּ`, `יִפְגְּמוּ`)
+        #   - Law N3: Singular nisba `-ִי` adjective pointed as construct plural `-ֵי` (`בִּלְבוּשׁ חוּמְרֵי מְאֹד` -> `חוּמְרִי`)
+        if layer_tags[i] != "sefaria_overlay":
+            from smlib.nikud_audit import repair_contextual_morph_nikud_token as _repair_ctx_morph
+
+            _morph_fix = _repair_ctx_morph(
+                choices[i],
+                rtok,
+                raw_words[i - 1] if i >= 1 else "",
+                raw_words[i + 1] if i + 1 < n else "",
+            )
+            if _morph_fix is not None and na.strip_nikud(_morph_fix[0]) == na.strip_nikud(rtok):
+                choices[i] = _morph_fix[0]
+                layer_tags[i] = _morph_fix[1]
+                continue
+
         # Structural 4: Temporal preposition (`אחר`/`לאחר`/`קודם`/`בעת`/`בשעת`) + verbal noun ending in `וּ` -> `וֹ`
         if (
             i >= 1

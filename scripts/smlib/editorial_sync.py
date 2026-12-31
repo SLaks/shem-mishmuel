@@ -437,8 +437,11 @@ def trim_anchor_token_bounds(
     canonical_excerpt_he: str = "",
     *,
     is_commentary: bool = False,
+    is_tanach: bool = False,
+    is_verbatim_primary: bool = False,
 ) -> tuple[int, int]:
     """Trim swallowed Parsha/Tractate/Halacha locators, meta-bridges, comma+conjunctions, commentary cues, and post-break tails."""
+    eff_verbatim = bool(is_tanach or is_verbatim_primary)
     loc_single, loc_multi = _canonical_locator_names()
     bavli_single, hilchot_words = _canonical_bavli_and_hilchot_names()
 
@@ -482,6 +485,42 @@ def trim_anchor_token_bounds(
             w0 += 1
             changed_head = True
             continue
+        # 1b. Duplicate-stem framing prefix (`בבריאת [העולם] עולם חסד יבנה` -> `עולם חסד יבנה`)
+        if (w1 - w0) >= 2 and canonical_excerpt_he.strip():
+            st0 = fold_final_letters(
+                skeleton_vav_yod(
+                    strip_proclitics(norm_search_text(clean_t0, expand_abbr=False), max_strip=1, min_stem_len=3)
+                )
+            )
+            clean_t1 = _clean_tok(str(toks[w0 + 1]["raw"]))
+            st1 = fold_final_letters(
+                skeleton_vav_yod(
+                    strip_proclitics(norm_search_text(clean_t1, expand_abbr=False), max_strip=1, min_stem_len=3)
+                )
+            )
+            if len(st0) >= 3 and st0 == st1:
+                src_seq = [
+                    fold_final_letters(skeleton_vav_yod(strip_proclitics(sw, max_strip=1, min_stem_len=3)))
+                    for sw in norm_search_text(canonical_excerpt_he.replace("־", " "), expand_abbr=False).split()
+                    if sw
+                ]
+                has_geminate_in_witness = any(
+                    src_seq[i_s] == st0 and src_seq[i_s + 1] == st0 for i_s in range(len(src_seq) - 1)
+                )
+                if not has_geminate_in_witness:
+                    w0 += 1
+                    changed_head = True
+                    continue
+        # 1c. Verbatim-primary distant-word / speech-subject prefix trim (`שאמרו [הגוים] עם ה' אלה ומארצו יצאו` -> `עם ה' אלה ומארצו יצאו`)
+        if eff_verbatim and (w1 - w0) >= 3 and canonical_excerpt_he.strip() and raw_full:
+            cur_cs_t = int(toks[w0]["cs"])
+            nxt_cs_t = int(toks[w0 + 1]["cs"])
+            cur_ce_t = int(toks[w1]["ce"])
+            al_t = _aligned_bounds(raw_full[cur_cs_t:cur_ce_t], canonical_excerpt_he)
+            if al_t is not None and (cur_cs_t + al_t[0]) >= nxt_cs_t:
+                w0 += 1
+                changed_head = True
+                continue
         # Pre-complementizer topic-framing NP head (`בענין גלות [מצרים] שישראל...` -> `שישראל...`)
         if pre_txt and canonical_excerpt_he.strip() and (w1 - w0) >= 4:
             pre_tail = re.split(r"[.?!,:;()\[\]]", pre_txt[max(0, len(pre_txt) - 40) :])[-1]
@@ -566,6 +605,30 @@ def trim_anchor_token_bounds(
             if not _aligned_bounds(tail_sub, canonical_excerpt_he) and _aligned_bounds(head_sub, canonical_excerpt_he):
                 w1 = k - 1
                 break
+
+    # 4. Verbatim-primary sentence-period mid-anchor split guard (`ואלה שמות. שקולים הן ישראל` -> `ואלה שמות`)
+    _ABBR_PERIOD_EXEMPT = frozenset({"סי", "סעי", "עמ", "שו"})
+    if eff_verbatim and (w1 - w0) >= 2:
+        for k_p in range(w0 + 1, w1):
+            rk_p = str(toks[k_p]["raw"]).rstrip()
+            ck_p = _clean_tok(rk_p)
+            if (
+                rk_p.endswith(".")
+                and len(ck_p) >= 2
+                and '"' not in rk_p
+                and "'" not in rk_p
+                and "״" not in rk_p
+                and "׳" not in rk_p
+                and ck_p not in _ABBR_PERIOD_EXEMPT
+            ):
+                nxt_raw_p = str(toks[k_p + 1]["raw"])
+                nxt_clean_p = _clean_tok(nxt_raw_p)
+                strict_src_stems = _source_stem_set(canonical_excerpt_he) if canonical_excerpt_he.strip() else src_stems
+                if matches_with_proclitics(nxt_clean_p, _EXTENDED_CLAUSE_BREAKS) or not _token_matches_source(
+                    nxt_raw_p, strict_src_stems
+                ):
+                    w1 = k_p
+                    break
 
     return w0, w1
 

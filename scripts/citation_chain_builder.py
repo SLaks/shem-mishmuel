@@ -4766,6 +4766,119 @@ def unify_intra_maamar_unresolved(doc: JsonObject, lic_resolver: Any) -> bool:
     return changed
 
 
+
+from functools import lru_cache as _ccb_lru_cache
+
+
+@_ccb_lru_cache(maxsize=1)
+def _get_registry_commentator_prefix_map() -> tuple[tuple[tuple[str, ...], tuple[str, ...]], ...]:
+    """Build dynamic Hebrew-commentator -> Sefaria-English-prefix index from `WorksRegistry` + baseline aliases."""
+    from smlib.works_registry import get_works_registry as _gwr_comm
+
+    reg_c = _gwr_comm()
+    by_en_pref: dict[str, set[str]] = {}
+    baseline: tuple[tuple[tuple[str, ...], str], ...] = (
+        (("שפתי חכמים",), "Siftei Chakhamim on "),
+        (("אור החיים", 'אוה"ח', "אור החיים הקדוש"), "Or HaChaim on "),
+        (("כלי יקר", "הכלי יקר"), "Kli Yakar on "),
+        (("דעת זקנים", "דעת זקנים מבעלי התוספות"), "Daat Zekenim on "),
+        (("בעל הטורים", "הטור על התורה"), "Baal HaTurim on "),
+        (("טור הארוך",), "Tur HaAroch on "),
+        (("אבן עזרא", 'ראב"ע', 'הראב"ע'), "Ibn Ezra on "),
+        (("מצודת דוד", "מצודות"), "Metzudat David on "),
+        (("מצודת ציון",), "Metzudat Zion on "),
+        (('רמב"ן', 'הרמב"ן'), "Ramban on "),
+        (('רשב"ם', 'הרשב"ם'), "Rashbam on "),
+        (("ספורנו", "הספורנו"), "Sforno on "),
+        (("חזקוני", "החזקוני"), "Chizkuni on "),
+        (('רד"ק', 'הרד"ק'), "Radak on "),
+        (('רלב"ג', 'הרלב"ג'), "Ralbag on "),
+        (("אלשיך", "האלשיך", "אלשיך הקדוש"), "Alshich on "),
+        (("העמק דבר", 'הנצי"ב'), "Haamek Davar on "),
+        (("אברבנאל", "האברבנאל"), "Abarbanel on "),
+        (("גור אריה",), "Gur Aryeh on "),
+        (("מזרחי", 'הרא"ם'), "Mizrahi on "),
+        (('מלבי"ם', 'המלבי"ם'), "Malbim on "),
+        (("תרגום אונקלוס", "אונקלוס"), "Onkelos "),
+        (("תרגום יונתן", 'תרגום יב"ע'), "Targum Jonathan on "),
+        (('רש"י', 'פירוש רש"י'), "Rashi on "),
+    )
+    for he_keys, en_p in baseline:
+        bucket = by_en_pref.setdefault(en_p, set())
+        for hk in he_keys:
+            bucket.add(norm_quotes(strip_diacritics(hk)).strip())
+
+    book_suffix_rx = re.compile(
+        r'\s+על\s+(?:התורה|תורה|נביאים|כתובים|תנ"ך|בראשית|שמות|ויקרא|במדבר|דברים|יהושע|שופטים|שמואל|מלכים|ישעיהו?|ירמיהו?|יחזקאל|תהי?לים|משלי|איוב|שיר השירים|רות|איכה|קהלת|אסתר|דניאל|עזרא|נחמיה|דברי הימים).*$'
+    )
+    for w_ent in reg_c.works:
+        on_prefs = tuple(
+            dict.fromkeys(
+                sp if sp.endswith(" ") else f"{sp} "
+                for sp in w_ent.sefaria_prefixes
+                if " on " in sp or sp.startswith("Onkelos")
+            )
+        )
+        if not on_prefs:
+            continue
+        # Strip specific book tails from prefixes (`Rashi on Genesis` -> `Rashi on `)
+        generic_on_prefs: list[str] = []
+        for sp in on_prefs:
+            if " on " in sp:
+                head_on = sp.split(" on ", 1)[0].strip() + " on "
+                if head_on not in generic_on_prefs:
+                    generic_on_prefs.append(head_on)
+            elif sp.startswith("Onkelos"):
+                if "Onkelos " not in generic_on_prefs:
+                    generic_on_prefs.append("Onkelos ")
+        if not generic_on_prefs:
+            continue
+        raw_he_names = [w_ent.sefer_he, *w_ent.aliases_he, *w_ent.external_work_he_aliases]
+        he_clean_set: set[str] = set()
+        for rn in raw_he_names:
+            cn = norm_quotes(strip_diacritics(str(rn or ""))).strip()
+            if not cn:
+                continue
+            cn_base = book_suffix_rx.sub("", cn).strip()
+            if cn_base.startswith("פירוש ") and len(cn_base) > 8:
+                he_clean_set.add(cn_base[len("פירוש ") :].strip())
+            if len(cn_base) >= 3:
+                he_clean_set.add(cn_base)
+                if not cn_base.startswith("ה") and '"' not in cn_base and " " not in cn_base:
+                    he_clean_set.add(f"ה{cn_base}")
+        for gp in generic_on_prefs:
+            by_en_pref.setdefault(gp, set()).update(he_clean_set)
+
+    # Sort longest Hebrew alias groups first, keeping Rashi last so supercommentaries (`שפתי חכמים`, `גור אריה`) win first
+    ordered_items: list[tuple[tuple[str, ...], tuple[str, ...]]] = []
+    for en_p, he_set in sorted(
+        by_en_pref.items(),
+        key=lambda kv: (1 if kv[0] == "Rashi on " else 0, -max((len(x) for x in kv[1]), default=0), kv[0]),
+    ):
+        he_tup = tuple(sorted((x for x in he_set if len(x) >= 3), key=lambda s: (-len(s), s)))
+        if he_tup:
+            ordered_items.append((he_tup, (en_p,)))
+    return tuple(ordered_items)
+
+
+def _match_commentator_en_prefixes(ext_title_nq: str) -> tuple[str, ...]:
+    """Resolve a normalized `External:<Commentator...>` title to Sefaria `<Commentator> on ` prefixes."""
+    probe = norm_quotes(strip_diacritics(ext_title_nq or "")).strip()
+    if not probe:
+        return ()
+    out: list[str] = []
+    for he_keys, en_prefs in _get_registry_commentator_prefix_map():
+        if any(
+            probe == hk or probe.startswith((f"{hk} על ", f"פירוש {hk}", f"ב{hk} ", f"ה{hk} על "))
+            for hk in he_keys
+        ):
+            for ep in en_prefs:
+                if ep not in out:
+                    out.append(ep)
+            break
+    return tuple(out)
+
+
 def enforce_primary_source_honesty(
     doc: JsonObject,
     sqlite_cur: sqlite3.Cursor,
@@ -4908,24 +5021,71 @@ def enforce_primary_source_honesty(
                             ).fetchone()
                             if rescued_ext_row:
                                 break
-                # (b) External:רש"י (`וכברש"י שם`) adjacent to a verified Tanach verse in the same segment
-                if rescued_ext_row is None and ext_title_nq in ('רש"י', 'פירוש רש"י', 'פירוש רש"י על התורה'):
-                    near_verses = [
-                        str(vc.get("sefaria_ref") or "")
-                        for vc in (doc.get("citations") or ())
-                        if isinstance(vc, dict)
-                        and int(vc.get("seg_index") or 0) == si_cur
-                        and vc.get("category") == "tanach"
-                        and abs(int((vc.get("source_anchor") or {}).get("char_end") or 0) - cs) <= 140
-                    ]
-                    for nv_ref in near_verses:
-                        r_rows = sqlite_cur.execute(
-                            "SELECT sefaria_ref, sefaria_url, category, he_text, he_ref FROM segments WHERE sefaria_ref LIKE ? ORDER BY sefaria_ref LIMIT 3",
-                            (f"Rashi on {nv_ref}%",),
-                        ).fetchall()
-                        if len(r_rows) == 1 or (r_rows and "שם" in exact_ext_nq):
-                            rescued_ext_row = r_rows[0]
-                            break
+                # (b) Registry-driven External:<Commentator> (`רש"י`, `ספורנו`, `רמב"ן`, `אלשיך`, `אור החיים`, `כלי יקר`, `העמק דבר`, etc.)
+                #     Checks promoted `AdaptiveLearningStore` `learned_external_resolutions` first, then resolves dynamically
+                #     against `WorksRegistry` commentator prefixes adjacent to any verified Tanach verse in the segment.
+                if rescued_ext_row is None:
+                    _store_ext_b = _get_cached_learning_store()
+                    if any(ch_d.isdigit() for ch_d in ext_title_nq):
+                        _learned_ext = _store_ext_b.lookup_learned_external_resolution(ext_title_nq)
+                        if _learned_ext is not None and _learned_ext.sefaria_ref:
+                            rescued_ext_row = sqlite_cur.execute(
+                                "SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text, "
+                                "COALESCE(NULLIF(s.he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=s.sefaria_ref)) "
+                                "FROM segments s WHERE s.sefaria_ref=? LIMIT 1",
+                                (_learned_ext.sefaria_ref,),
+                            ).fetchone()
+                if rescued_ext_row is None:
+                    _matched_comm_prefs = _match_commentator_en_prefixes(ext_title_nq)
+                    if _matched_comm_prefs:
+                        from smlib.hebrew_norm import extract_conceptual_stems as _ecs_cb
+
+                        _near_v_pairs = sorted(
+                            (
+                                abs(int((vc.get("source_anchor") or {}).get("char_end") or 0) - cs),
+                                str(vc.get("sefaria_ref") or ""),
+                            )
+                            for vc in (doc.get("citations") or ())
+                            if isinstance(vc, dict)
+                            and int(vc.get("seg_index") or 0) == si_cur
+                            and vc.get("category") == "tanach"
+                            and str(vc.get("sefaria_ref") or "")
+                            and not str(vc.get("sefaria_ref") or "").startswith("External:")
+                            and abs(int((vc.get("source_anchor") or {}).get("char_end") or 0) - cs) <= 195
+                        )
+                        _anc_cb_stems = _ecs_cb(str(sa.get("exact_text") or ""))
+                        for _dist_v, nv_ref in _near_v_pairs:
+                            for _matched_comm_en in _matched_comm_prefs:
+                                r_rows = sqlite_cur.execute(
+                                    "SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text, "
+                                    "COALESCE(NULLIF(s.he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=s.sefaria_ref)) "
+                                    "FROM segments s WHERE s.sefaria_ref LIKE ? ORDER BY s.sefaria_ref LIMIT 8",
+                                    (f"{_matched_comm_en}{nv_ref}%",),
+                                ).fetchall()
+                                # Guard against prefix bleed (`Exodus 5:2` matching `Exodus 5:20`)
+                                r_rows = [
+                                    _rr
+                                    for _rr in r_rows
+                                    if str(_rr[0]) == f"{_matched_comm_en}{nv_ref}"
+                                    or str(_rr[0]).startswith(f"{_matched_comm_en}{nv_ref}:")
+                                ]
+                                if len(r_rows) == 1:
+                                    rescued_ext_row = r_rows[0]
+                                    break
+                                if len(r_rows) > 1:
+                                    _best_cr = max(
+                                        r_rows,
+                                        key=lambda _rr: (
+                                            len(_anc_cb_stems & _ecs_cb(str(_rr[3] or ""))),
+                                            czm.asymmetric_word_overlap(
+                                                str(sa.get("exact_text") or ""), str(_rr[3] or "")
+                                            ),
+                                        ),
+                                    )
+                                    rescued_ext_row = _best_cr
+                                    break
+                            if rescued_ext_row is not None:
+                                break
                 # (c) External:משנה תורה -> Mishneh Torah FTS match on surrounding clause stems
                 if rescued_ext_row is None and ("משנה תורה" in ext_title_nq or 'רמב"ם' in ext_title_nq):
                     from smlib.hebrew_norm import extract_conceptual_stems as _ext_cs_mt
@@ -5719,9 +5879,34 @@ def enforce_primary_source_honesty(
                 )
             )
             is_uncued_reg_super = bool(reg.is_supercommentary_ref(sref_cur) and not cur_work_named)
+            is_sec_anthology_h = bool(
+                not cur_work_named
+                and (
+                    reg.is_secondary_anthology_ref(sref_cur)
+                    or sref_cur.startswith(("Midrash Aggadah", "Midrash Lekach Tov"))
+                )
+            )
+            from smlib.adaptive_patterns import load_compiled_adaptive_regex_from_disk as _lcar_chz
+
+            _chazal_attr_rx = _lcar_chz(
+                "chazal_wrapper_attribution_cues_he",
+                prefix_expr=r"(?:^|[\s(\[\"'])(?:[ובהלמשכד]{0,2})",
+                suffix_expr=r"(?=$|[\s.,;:?!)\]'\"״׳])",
+            )
+            _has_chazal_cue_h = bool(_chazal_attr_rx.search(win_nq_h))
+            is_uncued_tanach_wrapper_h = bool(
+                not is_vague_or_coll
+                and cit.get("category") != "tanach"
+                and not cur_work_named
+                and not _has_chazal_cue_h
+                and len(exact_h.split()) >= 5
+                and old_ov_h >= 0.72
+            )
             if (
                 is_ext_non_quote_stub
                 or is_uncued_reg_super
+                or is_sec_anthology_h
+                or is_uncued_tanach_wrapper_h
                 or is_unattr_late
                 or is_lekach_tov
                 or is_super_shadow
@@ -5982,6 +6167,8 @@ def enforce_primary_source_honesty(
                     and not contradicted_en_prefix
                     and (
                         (not cur_work_named and c_tier_h >= TIER_RISHONIM)
+                        or is_sec_anthology_h
+                        or is_uncued_tanach_wrapper_h
                         or _has_verse_marker_h
                         or (not cur_work_named and old_ov_h < 0.35)
                     )
@@ -6005,7 +6192,11 @@ def enforce_primary_source_honesty(
                             for _tr_hit in _t_idx.get((_t_sk_words[_bi], _t_sk_words[_bi + 1]), ())[:20]:
                                 _cand_trefs.add(str(_tr_hit[0]))
                         _best_tv: tuple[float, tuple[object, ...]] | None = None
-                        _min_t_ov = 0.72 if c_tier_h >= TIER_RISHONIM else max(0.75, old_ov_h + 0.25)
+                        _min_t_ov = (
+                            0.72
+                            if (c_tier_h >= TIER_RISHONIM or is_sec_anthology_h)
+                            else (0.86 if is_uncued_tanach_wrapper_h else max(0.75, old_ov_h + 0.25))
+                        )
                         for _tref_c in sorted(_cand_trefs):
                             _trow = sqlite_cur.execute(
                                 "SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text, "
@@ -6044,6 +6235,79 @@ def enforce_primary_source_honesty(
                         ).fetchone()
                         if _ex21_row:
                             best_row_h = _ex21_row
+                    # Law 2B-Paraphrase: Adaptive `paraphrase_to_primary_redirects` O(1) lookup + generalized Tanach verse paraphrase rescue
+                    # (uses `tanach_paraphrase_synonym_pairs_he`, prioritizing home book `vol_book_en` with full-Tanach FTS fallback)
+                    if best_row_h is None and is_sec_anthology_h and 2 <= len(_t_sk_words) <= 7:
+                        _store_p2p = _get_cached_learning_store()
+                        _learned_p2p_ref = _store_p2p.lookup_paraphrase_redirect(exact_h)
+                        if _learned_p2p_ref:
+                            _p2p_row = sqlite_cur.execute(
+                                "SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text, "
+                                "COALESCE(NULLIF(s.he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=s.sefaria_ref)) "
+                                "FROM segments s WHERE s.sefaria_ref=? LIMIT 1",
+                                (_learned_p2p_ref,),
+                            ).fetchone()
+                            if _p2p_row is not None:
+                                best_row_h = _p2p_row
+                                cit["citation_mode"] = "paraphrase"
+                    if best_row_h is None and is_sec_anthology_h and 2 <= len(_t_sk_words) <= 7:
+                        from smlib.adaptive_patterns import load_effective_pattern_set_from_disk as _lep_par
+                        from smlib.hebrew_norm import fold_final_letters as _ffl_tv
+                        from smlib.hebrew_norm import strip_proclitics as _sp1_tv
+
+                        _syn_raw = _lep_par("tanach_paraphrase_synonym_pairs_he")
+                        _syn_pairs = [
+                            (parts[0].strip(), parts[1].strip())
+                            for item_s in _syn_raw
+                            if "=>" in item_s and len(parts := item_s.split("=>", 1)) == 2
+                        ]
+                        _syn_skip_prefixes = tuple(
+                            dict.fromkeys(
+                                x
+                                for rab_w, bib_w in _syn_pairs
+                                for x in (rab_w, _ffl_tv(rab_w), bib_w, _ffl_tv(bib_w))
+                                if len(x) >= 3
+                            )
+                        )
+                        _par_rare = [
+                            w
+                            for w in _t_words
+                            if len(w) >= 4
+                            and w not in czm.STOPWORDS_HE
+                            and (not _syn_skip_prefixes or not w.startswith(_syn_skip_prefixes))
+                        ]
+                        if len(_par_rare) >= 2:
+                            _par_stems = [_sp1_tv(w, max_strip=1, min_stem_len=3) for w in _par_rare[:3]]
+                            _fts_q_par = " AND ".join(f'"{st_w}"' for st_w in _par_stems[:2])
+                            _book_scopes = [f"{vol_book_en} %", "%"] if vol_book_en else ["%"]
+                            for _b_scope in _book_scopes:
+                                try:
+                                    _pv_rows = sqlite_cur.execute(
+                                        "SELECT s.sefaria_ref, s.sefaria_url, s.category, s.he_text, "
+                                        "COALESCE(NULLIF(s.he_ref, ''), (SELECT he_ref FROM seg_he_refs WHERE sefaria_ref=s.sefaria_ref)) "
+                                        "FROM segments_fts f JOIN segments s ON s.rowid = f.rowid "
+                                        "WHERE f.he_consonants MATCH ? AND s.category='tanach' AND s.sefaria_ref LIKE ? LIMIT 12",
+                                        (_fts_q_par, _b_scope),
+                                    ).fetchall()
+                                except sqlite3.Error:
+                                    _pv_rows = []
+                                for _pvr in _pv_rows:
+                                    _pv_txt = _nst_tv(str(_pvr[3] or ""), expand_abbr=False)
+                                    _has_syn_swap = any(
+                                        (rab_w in exact_h or _ffl_tv(rab_w) in _nst_tv(exact_h, expand_abbr=False))
+                                        and (bib_w in str(_pvr[3] or "") or _ffl_tv(bib_w) in _pv_txt)
+                                        for rab_w, bib_w in _syn_pairs
+                                    )
+                                    _req_ov = 0.60 if _b_scope != "%" else 0.72
+                                    if all(st_w in _pv_txt for st_w in _par_stems) and (
+                                        _has_syn_swap
+                                        or czm.asymmetric_word_overlap(" ".join(_t_words), str(_pvr[3] or "")) >= _req_ov
+                                    ):
+                                        best_row_h = _pvr
+                                        cit["citation_mode"] = "paraphrase"
+                                        break
+                                if best_row_h is not None:
+                                    break
                     if best_row_h is None and "דישעי" in win_nq_h:
                         # Explicit Isaiah verse inside Otzaria Rashi chunk (`מביא קרא דישעי' לכולם בשם יקרא` -> `Isaiah 40:26`)
                         row_isa = sqlite_cur.execute(
@@ -6516,6 +6780,8 @@ def enforce_primary_source_honesty(
 def sync_shard_citation_invariants(
     doc: JsonObject,
     audits_by_id: dict[str, JsonObject],
+    *,
+    feedback_events: list[tuple[str, str, str, str]] | None = None,
 ) -> bool:
     """Enforce non-overlapping `extra_anchors`, live `cited_via`/`chain_children` IDs, and audit parity."""
     cits = list(doc.get("citations") or [])
@@ -6606,6 +6872,45 @@ def sync_shard_citation_invariants(
         ):
             prune_halluc_cids.add(cid_h0)
             continue
+
+        # Prune unattributed secondary-anthology allusions (`Midrash Lekach Tov, Genesis 18:25:1` on `חילול שם שמים [יש] בדבר`) & entity/quantifier/low-score `cit-mem-*`
+        if c_h.get("category") != "tanach" and not sref_h0.startswith("External:"):
+            _seg_raw_w0 = segs_raw_by_idx.get(si_h0, "")
+            if _seg_raw_w0 and (
+                cid_h0.startswith("cit-mem-")
+                or reg.is_secondary_anthology_ref(sref_h0)
+                or sref_h0.startswith(("Midrash Lekach Tov", "Midrash Aggadah"))
+            ):
+                _store_w0 = _get_cached_learning_store()
+                from smlib.io import open_readonly_or_empty_sqlite as _open_ro_w0
+
+                with _open_ro_w0(":memory:") as _mem_w0:
+                    _dec_w0 = evaluate_citation_worthiness(
+                        c_h,
+                        _seg_raw_w0,
+                        seg_citations=[oc for oc in cits if int(oc.get("seg_index") or 0) == si_h0],
+                        sqlite_cur=_mem_w0.cursor(),
+                        store=_store_w0,
+                        reg=reg,
+                    )
+                if not _dec_w0.keep and _dec_w0.reason in (
+                    "unattributed_secondary_anthology_allusion",
+                    "entity_or_quantifier_only_allusion",
+                    "low_confidence_memory_allusion",
+                    "adaptive_non_citational_phrase",
+                    "adaptive_non_citational_metalanguage",
+                ):
+                    if feedback_events is not None:
+                        feedback_events.append(
+                            (
+                                "non_citational_prune",
+                                str(doc.get("maamar_id") or ""),
+                                f"{sref_h0}||{_dec_w0.reason}",
+                                str((c_h.get("source_anchor") or {}).get("exact_text") or ""),
+                            )
+                        )
+                    prune_halluc_cids.add(cid_h0)
+                    continue
 
         # Prune legacy `cit-mem-*` honorific-only hallucinations (`מרע"ה -> Shemot Rabbah 2:2`, `שהקב"ה -> Sanhedrin 97b:14`)
         if cid_h0.startswith("cit-mem-") and not sref_h0.startswith("External:"):
@@ -7958,16 +8263,64 @@ def _match_scoped_verbatim_quote(
                 cand_recs = list(tanach_idx.get((alt_w0, q_sk[1]), ()))
                 if cand_recs:
                     q_sk = [alt_w0, *q_sk[1:]]
+        if len(q_sk) >= 4:
+            seen_sr_q = {r[0] for r in cand_recs}
+            for alt_bi in ((q_sk[1], q_sk[2]), (q_sk[2], q_sk[3])):
+                if all(len(x) >= 2 for x in alt_bi):
+                    for extra_r in tanach_idx.get(alt_bi, ()):
+                        if extra_r[0] not in seen_sr_q:
+                            cand_recs.append(extra_r)
+                            seen_sr_q.add(extra_r[0])
         if not cand_recs:
             return None
+
+        _PHON_GROUPS = (
+            frozenset({"ז", "ס", "ש"}),
+            frozenset({"ט", "ת"}),
+            frozenset({"כ", "ק"}),
+            frozenset({"א", "ע", "ה"}),
+        )
+
+        def _is_1edit_or_phon_tok(a: str, b: str) -> bool:
+            if a == b:
+                return True
+            if len(a) < 3 or len(b) < 3 or abs(len(a) - len(b)) > 1:
+                return False
+            if len(a) == len(b):
+                diffs = [(ca, cb) for ca, cb in zip(a, b, strict=True) if ca != cb]
+                if len(diffs) == 1:
+                    ca, cb = diffs[0]
+                    return any(ca in g and cb in g for g in _PHON_GROUPS) or True
+                return False
+            shorter, longer = (a, b) if len(a) < len(b) else (b, a)
+            return any(longer[:idx_d] + longer[idx_d + 1 :] == shorter for idx_d in range(len(longer)))
+
         best_v: tuple[int, str, str, str, str, str] | None = None
         for sr, surl, htxt, href, v_sk in cand_recs:
             for span_l in range(len(q_sk), 2, -1):
                 sub_q = tuple(q_sk[:span_l])
                 if any(v_sk[pos : pos + span_l] == sub_q for pos in range(max(0, len(v_sk) - span_l + 1))):
-                    if best_v is None or span_l > best_v[0]:
+                    if (
+                        best_v is None
+                        or span_l > best_v[0]
+                        or (span_l == best_v[0] and best_v[3] == "tanach_paraphrase")
+                    ):
                         best_v = (span_l, sr, surl, "tanach", htxt, href)
                     break
+                if span_l >= 4:
+                    matched_1edit = False
+                    for pos in range(max(0, len(v_sk) - span_l + 1)):
+                        win_v = v_sk[pos : pos + span_l]
+                        exact_cnt = sum(1 for qa, vb in zip(sub_q, win_v, strict=True) if qa == vb)
+                        if exact_cnt == span_l - 1 and all(
+                            _is_1edit_or_phon_tok(qa, vb) for qa, vb in zip(sub_q, win_v, strict=True)
+                        ):
+                            matched_1edit = True
+                            break
+                    if matched_1edit:
+                        if best_v is None or span_l > best_v[0]:
+                            best_v = (span_l, sr, surl, "tanach_paraphrase", htxt, href)
+                        break
         return best_v
 
     # Multi-stratum / prefix-scoped FTS5 verbatim n-gram path (`rabbinic`, `liturgy_targum`, or named authority)
@@ -8355,6 +8708,10 @@ def harvest_uncovered_cue_obligations(
                 if hit_q is None:
                     continue
                 span_l, vref, vurl, vcat, vhe, vhref = hit_q
+                if vcat == "tanach_paraphrase":
+                    vcat = "tanach"
+                    qc_mode = "paraphrase"
+                    qc_status = "verified_paraphrase"
                 cs_f = _active_q_tokens[0][0]
                 ce_f = _active_q_tokens[span_l - 1][1]
                 while cs_f < ce_f and raw[cs_f] in '(["״“”‘’':

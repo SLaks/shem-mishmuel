@@ -252,14 +252,18 @@ def refresh_shard_in_place(
             old_r, anc_ex_h = pre_refs_by_cid.get(cid_now, ("", ""))
             new_r = str(c_now.get("sefaria_ref") or "")
             new_ex_h = str(c_now.get("canonical_excerpt_he") or "")
-            if (
-                old_r
-                and new_r
-                and old_r != new_r
-                and not new_r.startswith("External:")
-                and _czm_fb.asymmetric_word_overlap(anc_ex_h, new_ex_h) >= 0.72
-            ):
-                feedback_events.append(("witness_upgrade", mid_doc, f"{old_r}=>{new_r}", anc_ex_h))
+            if old_r and new_r and old_r != new_r and not new_r.startswith("External:"):
+                if old_r.startswith("External:"):
+                    feedback_events.append(
+                        (
+                            "external_resolution",
+                            mid_doc,
+                            f"{old_r.removeprefix('External:')}=>{new_r}||{c_now.get('category') or 'rishonim'}",
+                            anc_ex_h,
+                        )
+                    )
+                elif _czm_fb.asymmetric_word_overlap(anc_ex_h, new_ex_h) >= 0.72 or str(c_now.get("citation_mode") or "") == "paraphrase":
+                    feedback_events.append(("witness_upgrade", mid_doc, f"{old_r}=>{new_r}", anc_ex_h))
         if ccb.unify_intra_maamar_unresolved(doc, lic_resolver):
             stats["intra_maamar_unresolved_unified_shards"] += 1
         sync_shard_editorial(doc, create_if_missing=False)
@@ -270,7 +274,7 @@ def refresh_shard_in_place(
         changed = True
         stats["zohar_anaphora_stitched_shards"] += 1
 
-    if ccb.sync_shard_citation_invariants(doc, audits_by_id):
+    if ccb.sync_shard_citation_invariants(doc, audits_by_id, feedback_events=feedback_events):
         changed = True
         stats["citation_invariants_synced_shards"] += 1
 
@@ -578,6 +582,61 @@ def _run_refresh(
                                 source_id=mid_fb,
                                 run_id="refresh_primary_honesty_v1",
                             )
+                        rec_cnt += 1
+                    elif kind_fb == "external_resolution" and "=>" in payload_fb:
+                        from smlib.schemas import ExternalResolutionFeedback
+
+                        disp_fb, rhs_fb = payload_fb.split("=>", 1)
+                        sref_fb, _, cat_fb = rhs_fb.partition("||")
+                        if disp_fb and sref_fb and any(ch_d.isdigit() for ch_d in disp_fb):
+                            store_fb.record_external_resolution_feedback(
+                                f"refresh_ext_res:{mid_fb}:{sref_fb}",
+                                [
+                                    ExternalResolutionFeedback(
+                                        maamar_id=mid_fb,
+                                        display_ref_he=disp_fb,
+                                        sefaria_ref=sref_fb,
+                                        source_provider="sefaria",
+                                        category=cat_fb or "rishonim",
+                                        accepted=True,
+                                        anchor_text=ex_fb,
+                                    )
+                                ],
+                            )
+                            rec_cnt += 1
+                    elif kind_fb == "non_citational_prune" and "||" in payload_fb:
+                        from smlib.schemas import HardNegativeCanaryRecord
+                        from smlib.works_registry import get_works_registry as _gwr_fb
+
+                        bad_ref_fb, reason_fb = payload_fb.split("||", 1)
+                        if ex_fb and reason_fb in ("entity_or_quantifier_only_allusion", "adaptive_non_citational_phrase"):
+                            store_fb.revoke_non_citational_phrase(
+                                ex_fb,
+                                source_id=mid_fb,
+                                run_id="refresh_quote_worthiness_v1",
+                                example=f"{bad_ref_fb} ({reason_fb})",
+                            )
+                        if bad_ref_fb:
+                            w_ent_fb = _gwr_fb().lookup_sefaria(bad_ref_fb)
+                            w_key_fb = w_ent_fb.work_id if w_ent_fb is not None else bad_ref_fb.split(",", 1)[0].strip()
+                            store_fb.record_work_unattributed_outcome(
+                                w_key_fb,
+                                accepted=False,
+                                source_id=mid_fb,
+                                run_id="refresh_quote_worthiness_v1",
+                                example=ex_fb[:80],
+                            )
+                            if ex_fb:
+                                store_fb.record_hard_negative_canary(
+                                    HardNegativeCanaryRecord(
+                                        anchor_text=ex_fb[:120],
+                                        bad_sefaria_ref=bad_ref_fb,
+                                        maamar_id=mid_fb,
+                                        defect_class=reason_fb,
+                                        example_context_he=ex_fb[:120],
+                                    ),
+                                    run_id="refresh_quote_worthiness_v1",
+                                )
                         rec_cnt += 1
                     elif kind_fb == "parallel_reject" and payload_fb:
                         store_fb.record_observation(

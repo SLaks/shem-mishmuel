@@ -696,14 +696,18 @@ def finalize_shard(
             old_r_sf, anc_sf = pre_refs_by_cid.get(cid_sf, ("", ""))
             new_r_sf = str(c_now_sf.get("sefaria_ref") or "")
             new_ex_sf = str(c_now_sf.get("canonical_excerpt_he") or "")
-            if (
-                old_r_sf
-                and new_r_sf
-                and old_r_sf != new_r_sf
-                and not new_r_sf.startswith("External:")
-                and _czm_sf.asymmetric_word_overlap(anc_sf, new_ex_sf) >= 0.72
-            ):
-                feedback_events.append(("witness_upgrade", mid_sf, f"{old_r_sf}=>{new_r_sf}", anc_sf))
+            if old_r_sf and new_r_sf and old_r_sf != new_r_sf and not new_r_sf.startswith("External:"):
+                if old_r_sf.startswith("External:"):
+                    feedback_events.append(
+                        (
+                            "external_resolution",
+                            mid_sf,
+                            f"{old_r_sf.removeprefix('External:')}=>{new_r_sf}||{c_now_sf.get('category') or 'rishonim'}",
+                            anc_sf,
+                        )
+                    )
+                elif _czm_sf.asymmetric_word_overlap(anc_sf, new_ex_sf) >= 0.72 or str(c_now_sf.get("citation_mode") or "") == "paraphrase":
+                    feedback_events.append(("witness_upgrade", mid_sf, f"{old_r_sf}=>{new_r_sf}", anc_sf))
 
     # 2. Ensure `rashei_tevos` is populated before `(דפוס: ...)` -> `typos[]` bridge runs on new shard imports
     rt_ov_sf: dict[str, str] | None = None
@@ -960,6 +964,118 @@ def mine_corpus_adaptive_angle_and_honorific_patterns(
     return n_ubiq, n_hon
 
 
+
+def mine_corpus_quote_worthiness_and_morph_feedback(
+    shard_docs: Sequence[Mapping[str, Any]],
+    store: Any,
+    *,
+    run_id: str,
+    learning_path: Path | None = None,
+) -> tuple[int, int]:
+    """Closed-loop miner for `work_unattributed_precision`, non-citational entity stems, and morphological nikud repairs."""
+    from collections import defaultdict as _dd_qw
+    from smlib.adaptive_patterns import load_effective_pattern_set_from_disk, record_pattern_feedback
+    from smlib.corpus_quote_memory import count_predicative_quote_memory_stems
+    from smlib.hebrew_norm import core_hebrew_stem, norm_search_text, STOPWORDS_HE
+    from smlib.hebrew_text import strip_diacritics
+    from smlib.quote_worthiness import has_local_explicit_cue
+    from smlib.works_registry import get_works_registry
+
+    reg = get_works_registry()
+    unattr_recorded = 0
+    verified_2w_stems: set[str] = set()
+
+    for doc in shard_docs:
+        mid = str(doc.get("maamar_id") or "")
+        if not mid:
+            continue
+        segs_raw = {
+            int(s.get("seg_index") or 0): str(s.get("source_raw") or "")
+            for s in (doc.get("segments") or ())
+            if isinstance(s, Mapping)
+        }
+        for cit in doc.get("citations") or ():
+            if not isinstance(cit, Mapping):
+                continue
+            sref = str(cit.get("sefaria_ref") or "").strip()
+            cat = str(cit.get("category") or "")
+            if not sref or sref.startswith("External:") or cat == "tanach":
+                continue
+            raw_anc = cit.get("source_anchor")
+            anc: Mapping[str, Any] = raw_anc if isinstance(raw_anc, Mapping) else {}
+            cs, ce = int(anc.get("char_start") or 0), int(anc.get("char_end") or 0)
+            exact = str(anc.get("exact_text") or "").strip()
+            seg_raw = segs_raw.get(int(cit.get("seg_index") or 0), "")
+            raw_ver = cit.get("verification")
+            ver: Mapping[str, Any] = raw_ver if isinstance(raw_ver, Mapping) else {}
+            raw_acc = ver.get("accuracy_scores")
+            acc: Mapping[str, Any] = raw_acc if isinstance(raw_acc, Mapping) else {}
+            mode = str(cit.get("citation_mode") or "")
+
+            if mode == "direct_quote" and ver.get("status") == "verified_exact" and len(exact.split()) <= 3:
+                for w_v in norm_search_text(strip_diacritics(exact)).split():
+                    if len(w_v) >= 3 and w_v not in STOPWORDS_HE:
+                        verified_2w_stems.add(core_hebrew_stem(w_v, fold_finals=True))
+
+            if seg_raw and 0 <= cs < ce <= len(seg_raw) and not has_local_explicit_cue(cit, seg_raw):
+                w_ent = reg.lookup_sefaria(sref)
+                w_key = w_ent.work_id if w_ent is not None else sref.split(",", 1)[0].strip()
+                flags = {str(f) for f in (acc.get("action_flags") or ())}
+                triage = str(acc.get("triage_tier") or "")
+                comp = float(acc.get("composite_score") or 0.0)
+                if triage == "high" and comp >= 0.80 and not flags:
+                    store.record_work_unattributed_outcome(
+                        w_key,
+                        accepted=True,
+                        source_id=mid,
+                        run_id=f"{run_id}:unattr",
+                        example=exact[:80],
+                    )
+                    unattr_recorded += 1
+                elif "VERSE_ONLY_CONTEXT_MISMATCH" in flags or (triage == "escalate" and comp < 0.65):
+                    store.record_work_unattributed_outcome(
+                        w_key,
+                        accepted=False,
+                        source_id=mid,
+                        run_id=f"{run_id}:unattr",
+                        example=exact[:80],
+                    )
+                    unattr_recorded += 1
+
+    # Mine recurring non-predicative stems from hard_negative_canaries across >= 2 distinct maamarim
+    existing_non_cit = load_effective_pattern_set_from_disk(
+        "quote_memory_non_citational_stems_he",
+        learning_path=learning_path,
+    )
+    cand_stem_mids: dict[str, set[str]] = _dd_qw(set)
+    for can in store.get_hard_negative_canaries(limit=300):
+        if len(can.anchor_text.split()) <= 3 and (
+            can.defect_class == "entity_or_quantifier_only_allusion"
+            or count_predicative_quote_memory_stems(can.anchor_text, learning_path=learning_path) <= 1
+        ):
+            for w_c in norm_search_text(strip_diacritics(can.anchor_text)).split():
+                if len(w_c) >= 3 and w_c not in STOPWORDS_HE:
+                    cs_c = core_hebrew_stem(w_c, fold_finals=True)
+                    if len(cs_c) >= 3 and cs_c not in existing_non_cit and cs_c not in verified_2w_stems:
+                        cand_stem_mids[cs_c].add(can.maamar_id or "canary")
+
+    stems_promoted = 0
+    for st_cand, mids_set in sorted(cand_stem_mids.items()):
+        if len(mids_set) >= 2:
+            for m_src in sorted(mids_set)[:4]:
+                record_pattern_feedback(
+                    store,
+                    pattern_id="quote_memory_non_citational_stems_he",
+                    tokens=(st_cand,),
+                    action="add",
+                    source_id=m_src,
+                    run_id=f"{run_id}:non_cit_stems",
+                    example=f"hard_neg_df={len(mids_set)}",
+                )
+            stems_promoted += 1
+    return unattr_recorded, stems_promoted
+
+
 def mine_all_corpus_learning(
     shard_docs: Sequence[Mapping[str, Any]],
     store: Any,
@@ -986,6 +1102,12 @@ def mine_all_corpus_learning(
         run_id=f"{run_id}:ang_hon",
         learning_path=learning_path,
     )
+    n_unattr, n_nc_stems = mine_corpus_quote_worthiness_and_morph_feedback(
+        docs_list,
+        store,
+        run_id=f"{run_id}:qw_morph",
+        learning_path=learning_path,
+    )
     comp = store.compact_store()
     return {
         "edge_particles": n_edge,
@@ -995,5 +1117,7 @@ def mine_all_corpus_learning(
         "geresh_ocr_swaps": n_ger,
         "ubiquitous_angles": n_ang,
         "honorific_abbrs": n_hon,
+        "work_unattributed_outcomes": n_unattr,
+        "non_citational_stems_mined": n_nc_stems,
         "compacted_pruned": int(comp.get("pruned_entries", 0)),
     }

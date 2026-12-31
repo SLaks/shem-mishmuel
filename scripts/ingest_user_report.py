@@ -47,7 +47,11 @@ from smlib.hebrew_norm import (
     skeleton_vav_yod,
 )
 from smlib.hebrew_text import canonicalize_pointed_hebrew_key
-from smlib.nikud_audit import SYNTACTIC_NIKUD_TRAP_RE, load_learned_malformed_bad_keys
+from smlib.nikud_audit import (
+    SYNTACTIC_NIKUD_TRAP_RE,
+    detect_contextual_morph_nikud_trap,
+    load_learned_malformed_bad_keys,
+)
 from smlib.io import atomic_write_json, fast_loads, open_readonly_or_empty_sqlite
 from smlib.logging_utils import record_pipeline_issue
 from smlib.obligation_ledger import audit_maamar_obligations, is_postpositive_authority_span, load_authority_index
@@ -147,6 +151,8 @@ def classify_item_signature(item: dict[str, Any]) -> str:
             return "nikud_tense_or_pos_clash"
         return "uncited_verse_nikud"
     if cat == "punctuation":
+        if "separate מאמר" in ctx or "separate maamar" in ctx:
+            return "unsplit_separate_maamar"
         if "should not be in quotes" in ctx or "shouldn't have quotes" in ctx:
             return "unworthy_or_unattributed_quote_marks"
         if "\n" in sel or "שאמרו" in sel:
@@ -158,7 +164,9 @@ def classify_item_signature(item: dict[str, Any]) -> str:
         return "garbled_angle_label"
     if "doesn't seem to be relevant" in ctx or "does not seem to be relevant" in ctx:
         return "anaphoric_excerpt_missing_referent"
-    if any(k in ctx for k in ("irrelevant", "entirely irrelevant", "glue")) or sel.strip() in (
+    if any(
+        k in ctx for k in ("irrelevant", "entirely irrelevant", "not actually relevant", "not relevant", "glue")
+    ) or sel.strip() in (
         'והנה ידוע מה שאמרו ז"ל',
         'מה שאמרו ז"ל',
     ):
@@ -184,6 +192,8 @@ def classify_item_signature(item: dict[str, Any]) -> str:
         return "false_cited_via_link"
     if "actual quote is before" in ctx or "quote is before this" in ctx or "before this phrase" in ctx:
         return "postpositive_misattached_anchor"
+    if "extra word" in ctx or "one extra word" in ctx:
+        return "quote_span_highlight_overshoot"
     if any(
         k in ctx
         for k in (
@@ -209,6 +219,20 @@ def classify_item_signature(item: dict[str, Any]) -> str:
         return "span_hole"
     if tid.startswith("s") and "-g" in tid:
         return "missing_gloss_source"
+    if ttype == "citation":
+        ref_he = str(item.get("ref_he") or "")
+        if ". " in sel:
+            return "span_boundary_error"
+        sel_w = sel.split()
+        if len(sel_w) >= 3 and sel_w[0].lstrip("והבכלמש") == sel_w[1].lstrip("והבכלמש"):
+            return "span_boundary_error"
+        if any(
+            ref_he.startswith(p) and ":" not in ref_he
+            for p in ('רש"י על ', "רש״י על ", "ספורנו על ", 'רמב"ן על ', "רמב״ן על ", "אור החיים על ", "כלי יקר על ")
+        ):
+            return "unresolved_digitized_commentator"
+        if not ctx and not tid.startswith("cit-cue-"):
+            return "secondary_work_hijack"
     if ttype == "selection":
         return "missing_explicit_or_anaphoric_citation"
     return "missing_authority_or_quote_citation"
@@ -245,15 +269,79 @@ def check_item_detected(
             return True, "editorial_sync.verify_segment_editorial_parity"
         return False, ""
 
+    if sig == "unsplit_separate_maamar":
+        import maamar_splitter as _ms_det
+
+        splits = _ms_det.detect_bundled_shard_splits(doc, learning_path=store.path)
+        if splits and (si in splits or any(s_idx >= 2 for s_idx in splits)):
+            return True, "maamar_splitter.detect_bundled_shard_splits"
+        return False, ""
+
+    if sig == "quote_span_highlight_overshoot":
+        import citation_highlighter as _ch_det
+
+        tid = str(item.get("target_id") or "")
+        for c in seg_cits:
+            if tid and c.get("citation_id") != tid:
+                continue
+            ex_he = str(c.get("canonical_excerpt_he") or "")
+            anc_he = str((c.get("source_anchor") or {}).get("exact_text") or "")
+            cur_qs = c.get("quote_spans") or []
+            if ex_he and anc_he and cur_qs:
+                recomputed = [list(sp) for sp in _ch_det.find_quoted_spans(ex_he, anc_he)]
+                if recomputed != cur_qs:
+                    return True, "citation_highlighter.find_quoted_spans"
+        return False, ""
+
+    if sig == "unresolved_digitized_commentator":
+        tid = str(item.get("target_id") or "")
+        for c in seg_cits:
+            if tid and c.get("citation_id") != tid:
+                continue
+            sref_c = str(c.get("sefaria_ref") or "")
+            if sref_c.startswith("External:") or c.get("source_text_available") is False:
+                return True, "citation_chain_builder.unresolved_digitized_commentator"
+        return False, ""
+
     if sig in ("unworthy_or_glue_citation", "secondary_work_hijack"):
         reg = get_works_registry()
         raw_seg = str(seg.get("source_raw") or "")
+        tid = str(item.get("target_id") or "")
         for c in seg_cits:
+            if tid and c.get("citation_id") != tid:
+                continue
             dec = evaluate_citation_worthiness(
                 c, raw_seg, seg_citations=seg_cits, sqlite_cur=sqlite_cur, store=store, reg=reg
             )
             if not dec.keep:
                 return True, f"quote_worthiness.{dec.reason}"
+        if sig == "secondary_work_hijack":
+            import copy as _copy_h
+            import citation_chain_builder as _ccb_h
+            import source_license_resolver as _slr_h
+
+            probe_doc_h = _copy_h.deepcopy(
+                {
+                    "maamar_id": doc.get("maamar_id"),
+                    "section_id": doc.get("section_id"),
+                    "segments": [seg],
+                    "citations": seg_cits,
+                    "parallels": [p for p in (doc.get("parallels") or []) if int(p.get("seg_index") or 0) == si],
+                }
+            )
+            pre_map_h = {str(c.get("citation_id") or ""): str(c.get("sefaria_ref") or "") for c in seg_cits}
+            _ccb_h.enforce_primary_source_honesty(
+                probe_doc_h, sqlite_cur, dict(audits_by_id), _slr_h.SourceLicenseResolver()
+            )
+            post_map_h = {
+                str(c.get("citation_id") or ""): str(c.get("sefaria_ref") or "")
+                for c in (probe_doc_h.get("citations") or [])
+            }
+            if tid:
+                if post_map_h.get(tid) != pre_map_h.get(tid):
+                    return True, "citation_chain_builder.enforce_primary_source_honesty"
+            elif post_map_h != pre_map_h:
+                return True, "citation_chain_builder.enforce_primary_source_honesty"
         return False, ""
 
     if sig == "garbled_angle_label":
@@ -458,6 +546,60 @@ def run_sibling_sweep(
                             counts["span_hole"] += 1
                         if "span_boundary_error" in counts:
                             counts["span_boundary_error"] += 1
+                if "quote_span_highlight_overshoot" in counts:
+                    import citation_highlighter as _ch_sw
+
+                    for c_sw in scits:
+                        ex_sw = str(c_sw.get("canonical_excerpt_he") or "")
+                        anc_sw = str((c_sw.get("source_anchor") or {}).get("exact_text") or "")
+                        qs_sw = c_sw.get("quote_spans") or []
+                        if (
+                            ex_sw
+                            and anc_sw
+                            and qs_sw
+                            and [list(x) for x in _ch_sw.find_quoted_spans(ex_sw, anc_sw)] != qs_sw
+                        ):
+                            counts["quote_span_highlight_overshoot"] += 1
+                if "unresolved_digitized_commentator" in counts:
+                    for c_sw in scits:
+                        rf_sw = str(c_sw.get("display_ref_he") or "")
+                        if (
+                            str(c_sw.get("sefaria_ref") or "").startswith("External:")
+                            or c_sw.get("source_text_available") is False
+                        ) and any(
+                            rf_sw.startswith(p) and ":" not in rf_sw
+                            for p in (
+                                'רש"י על ',
+                                "רש״י על ",
+                                "ספורנו על ",
+                                'רמב"ן על ',
+                                "רמב״ן על ",
+                                "אור החיים על ",
+                                "כלי יקר על ",
+                            )
+                        ):
+                            counts["unresolved_digitized_commentator"] += 1
+                if "unworthy_or_glue_citation" in counts or "secondary_work_hijack" in counts:
+                    reg_sw = get_works_registry()
+                    raw_sw = str(seg.get("source_raw") or "")
+                    for c_sw in scits:
+                        dec_sw = evaluate_citation_worthiness(
+                            c_sw, raw_sw, seg_citations=scits, sqlite_cur=cur, store=store, reg=reg_sw
+                        )
+                        if not dec_sw.keep:
+                            if (
+                                dec_sw.reason == "unattributed_secondary_anthology_allusion"
+                                and "secondary_work_hijack" in counts
+                            ):
+                                counts["secondary_work_hijack"] += 1
+                            elif "unworthy_or_glue_citation" in counts:
+                                counts["unworthy_or_glue_citation"] += 1
+            if "unsplit_separate_maamar" in counts:
+                import maamar_splitter as _ms_sw
+
+                counts["unsplit_separate_maamar"] += len(
+                    _ms_sw.detect_bundled_shard_splits(doc, learning_path=eff_learning_path)
+                )
     return counts
 
 
@@ -768,6 +910,7 @@ def audit_corpus_process(
         "syntactic_nikud_traps": 0,
         "garbled_angle_labels": 0,
         "right_edge_swallowed_dangling_anchors": 0,
+        "unsplit_separate_maamar_candidates": 0,
     }
     nikud_trap_re = SYNTACTIC_NIKUD_TRAP_RE
     eff_lp = DEFAULT_LEARNING_PATH if learning_path is None else learning_path
@@ -787,6 +930,11 @@ def audit_corpus_process(
 
     for sp in shard_paths:
         doc = fast_loads(sp.read_text(encoding="utf-8"))
+        import maamar_splitter as _ms_aud
+
+        metrics["unsplit_separate_maamar_candidates"] += len(
+            _ms_aud.detect_bundled_shard_splits(doc, learning_path=eff_lp)
+        )
         cits = list(doc.get("citations") or [])
         by_seg: dict[int, list[dict[str, Any]]] = {}
         resolved_works: set[str] = set()
@@ -862,6 +1010,16 @@ def audit_corpus_process(
                 if not t:
                     continue
                 if t in learned_malformed_bad:
+                    has_phon_or_mal = True
+                    break
+                nk_raw_list = nk.split()
+                morph_t = detect_contextual_morph_nikud_trap(
+                    t,
+                    nk_raw_list[ti] if ti < len(nk_raw_list) else t,
+                    nk_raw_list[ti - 1] if ti >= 1 and ti - 1 < len(nk_raw_list) else "",
+                    nk_raw_list[ti + 1] if ti + 1 < len(nk_raw_list) else "",
+                )
+                if morph_t:
                     has_phon_or_mal = True
                     break
                 defect = is_phonologically_impossible_nikud(t, nk_toks[ti + 1] if ti + 1 < len(nk_toks) else "")
