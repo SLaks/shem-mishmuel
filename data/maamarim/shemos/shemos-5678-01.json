@@ -791,6 +791,16 @@
             "text": "“"
           },
           {
+            "raw_pos": 925,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 942,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 1029,
             "replace_len": 0,
             "text": "”"
@@ -4513,41 +4523,39 @@
         "char_end": 942,
         "exact_text": "כי בי חשק ואפלטהו"
       },
-      "category": "rishonim",
+      "category": "tanach",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "צרור המור על בראשית (פרשת וישלח)",
-      "sefaria_ref": "External:צרור המור על בראשית (פרשת וישלח)",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
+      "display_ref_he": "תהלים צ״א:י״ד",
+      "sefaria_ref": "Psalms 91:14",
+      "canonical_excerpt_he": "כִּ֤י בִ֣י חָ֭שַׁק וַאֲפַלְּטֵ֑הוּ אֲ֝שַׂגְּבֵ֗הוּ כִּֽי־יָדַ֥ע שְׁמִֽי׃",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.98,
         "audit_id": "aud-cit-vc-shemos-5678-01-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.45,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "composite_score": 0.9304,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.45,
-            "relevance": 0.45,
-            "topic_alignment": 0.74,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
+            "span_boundary_integrity": 0.88,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
+            "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "UNVERIFIED_EXTERNAL_TEXT"
-          ],
-          "recommended_action": "resolve_external_source_text"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
-      "sefaria_url": "",
+      "sefaria_url": "https://www.sefaria.org/Psalms_91.14",
       "apparatus_tier": "makor",
       "angle_id": "ang-b57b2cfe",
       "angle_label_he": "שלש טענות ישראל במדרש ותשובת משה בכח החפץ",
@@ -4560,7 +4568,10 @@
           "source_provider": "sefaria"
         }
       ],
-      "unresolved_source_id": "unres-004c3dc78e"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_91.14",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_91.14"
     },
     {
       "citation_id": "cit-cue-shemos-5678-01-s04-068",
@@ -4610,11 +4621,10 @@
       "chain_children": [
         {
           "citation_id": "cit-vc-shemos-5678-01-s04-01",
-          "sefaria_ref": "External:צרור המור על בראשית (פרשת וישלח)",
-          "display_he": "צרור המור על בראשית (פרשת וישלח)",
-          "source_text_available": false,
-          "source_provider": "unavailable",
-          "unresolved_source_id": "unres-004c3dc78e"
+          "sefaria_ref": "Psalms 91:14",
+          "display_he": "תהלים צ״א:י״ד",
+          "source_text_available": true,
+          "source_provider": "sefaria"
         }
       ],
       "quote_spans": [
@@ -5855,7 +5865,7 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_12.1",
       "angle_id": "ang-0a78d3b0",
-      "angle_label_he": "שיוך שלש המתנות לכח אברהם יעקב ויצחק האבות הקדושים"
+      "angle_label_he": "ביאור לשון עשאום בהעלאת השכל וההלל לבחינת נעשה וקבלת עול שמים"
     },
     {
       "citation_id": "cit-mem-shemos-5678-01-s17-01",

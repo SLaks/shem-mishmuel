@@ -3606,58 +3606,51 @@
         "char_end": 515,
         "exact_text": "מה' מלכים הל' י\"ד"
       },
-      "category": "midrash_aggadah",
+      "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
       "usage_role": "kushya_target",
       "display_ref_he": "חידושי הרד״ל על בראשית רבה ו׳:ט׳:ד׳",
-      "sefaria_ref": "Chidushei HaRadal on Bereshit Rabbah 6:9:4",
-      "sefaria_url": "https://www.sefaria.org/Chidushei_HaRadal_on_Bereshit_Rabbah_6.9.4",
-      "canonical_excerpt_he": "(יב) ספר משנה תורה היה סיגנון כו'. לפי מה שנראה מפשט לשון הירושלמי ספ\"ב דסנהדרין. דסבר דוכתב לו משנה התורה הכתוב במלך שהיא ס' משנה תורה לבדו י\"ל שהב\"ר שהוא אגדת ירושלמי סבר ג\"כ. ויהושע שהיה לו דין מלך כמ\"ש הרמב\"ם בפ\"ג מהל' מלכים כתב לו ספר משנה תורה לקרות בה תמיד ועליי נאמר לו לא ימוש סה\"ת הזה וז\"ש כשם שלא דממתי מזה כו':",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "ציון מקור מקוצר בהלכות מלכים עם שוני במספר ההלכה"
-      },
+      "sefaria_ref": "External:חידושי הרד״ל על בראשית רבה ו׳:ט׳:ד׳",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vaeschanan-5680-01-s04-093",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4848,
-          "weakest_dimension": "chronological_plausibility",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.57,
-            "relevance": 0.9,
-            "topic_alignment": 0.6846,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.22,
+            "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.95
           },
           "action_flags": [
-            "EXPLICIT_WORK_MISMATCH",
-            "UNATTRIBUTED_LATE_CONCURRENCY"
+            "UNVERIFIED_EXTERNAL_TEXT"
           ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "recommended_action": "resolve_external_source_text"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Chidushei_HaRadal_on_Bereshit_Rabbah_6.9.4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Chidushei_HaRadal_on_Bereshit_Rabbah_6.9.4",
       "apparatus_tier": "makor",
-      "quote_spans": [
-        [
-          218,
-          228
-        ]
-      ]
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Chidushei HaRadal on Bereshit Rabbah 6:9:4",
+          "display_he": "חידושי הרד״ל על בראשית רבה ו׳:ט׳:ד׳",
+          "relationship_note_he": "מובא בעדות מאוחרת — המקור הראשי חסר בספריא",
+          "source_text_available": true
+        }
+      ],
+      "unresolved_source_id": "unres-5956eef5a8"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-29",
@@ -3947,56 +3940,43 @@
         "char_end": 199,
         "exact_text": "מה שעשאה חכמה עטרה לראשה עשאה ענוה עקב לסולייתה"
       },
-      "category": "midrash_aggadah",
+      "category": "liturgy",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "מדרש בחדוש על הגדה של פסח ד׳:ב׳",
-      "sefaria_ref": "Midrash BeChiddush on Pesach Haggadah, Magid, First Half of Hallel 4:2",
-      "canonical_excerpt_he": "ישראל ממשלותיו. אמרו חכמי האמת כי ישראל ויעקב הם קומה אחת. מחציו ולמעלה נקרא ישראל מחציו ולמטה יעקב. וכן רחל ולאה הנקראות ענוה ויראה לאה היא למעלה ורחל למטה ממנה ועל זה אמרו מה שעשתה חכמה היא חכמת שלמה עטרה לראשה. עשתה ענוה עקב לסוליתה שנאמר עקב ענוה יראת ה'. וכתיב ראשית חכמה יראת ה'. נמצאת למטה כנגד יעקב. ולא למעלה כנגד ישראל והנה בעת רצון עולה רחל כנגד ישראל. ולזה אמר כאן שכשהיתה יהודה לקדשו שהוא שרחל היתה להתקדש. עלתה עד שישראל היה ממשלותיו ולא יעקב.",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
+      "display_ref_he": "הגדה של פסח",
+      "sefaria_ref": "External:הגדה של פסח",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
         "confidence": 0.9,
         "audit_id": "aud-cit-qc-vaeschanan-5680-01-s09-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6106,
-          "weakest_dimension": "work_authority_match",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.7538,
-            "relevance": 0.9,
-            "topic_alignment": 0.828,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.22,
+            "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.92
+            "chronological_plausibility": 0.95
           },
           "action_flags": [
-            "CHAZAL_CUE_NON_CHAZAL_WITNESS"
+            "UNVERIFIED_EXTERNAL_TEXT"
           ],
-          "recommended_action": "blind_review_work_authority_match"
+          "recommended_action": "resolve_external_source_text"
         }
       },
-      "sefaria_url": "https://www.sefaria.org/Midrash_BeChiddush_on_Pesach_Haggadah,_Magid,_First_Half_of_Hallel_4.2",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Midrash_BeChiddush_on_Pesach_Haggadah,_Magid,_First_Half_of_Hallel_4.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_BeChiddush_on_Pesach_Haggadah,_Magid,_First_Half_of_Hallel_4.2",
-      "quote_spans": [
-        [
-          174,
-          235
-        ]
-      ],
-      "apparatus_tier": "makor"
+      "sefaria_url": "",
+      "apparatus_tier": "makor",
+      "unresolved_source_id": "unres-fabfa55e65"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5680-01-s11-094",
@@ -4224,7 +4204,9 @@
           201
         ]
       ],
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "angle_id": "ang-69e93b77",
+      "angle_label_he": "טובת החוטא בקביעת החכמה ומהפך העוונות לזכויות מכוח התשובה והביטול"
     },
     {
       "citation_id": "cit-vaeschanan-5680-01-14",

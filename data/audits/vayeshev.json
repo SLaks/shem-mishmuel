@@ -213,7 +213,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:12-14:2",
-        "candidate_sefaria_ref": "Wikisource:גבורות ה' (קטע א׳)",
+        "candidate_sefaria_ref": "External:גבורות ה'",
         "input_payload_sha256": "615601d5dceb65aec6424943b36acbe389fcd2a584ddaa4809e7705784001629"
       },
       "deterministic_checks": {
@@ -221,7 +221,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 1.0
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-cue-vayeshev-5673-01-s02-102",
@@ -4777,7 +4777,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 11:11",
-        "candidate_sefaria_ref": "Sefat Emet, Genesis, For Chanuka 28:9",
+        "candidate_sefaria_ref": "External:שפת אמת, בראשית, לחנוכה תר\"ס",
         "input_payload_sha256": "b77f47636d85576b29ed6462fbc87662359589f156c064422dde1c4904864134"
       },
       "deterministic_checks": {
@@ -4791,7 +4791,7 @@
         "independent_target_claim_he": "השפת אמת מביא בשם זקנו והקדושים על הגמרא 'פתילות ושמנים שאין מדליקין בהם בשבת מדליקין בחנוכה' שהוא רמז לנפשות שאין יכולות לעלות בשבת קודש ומכל מקום יש להן עלייה בחנוכה.",
         "notes": "השפת אמת מוסר רמז זה בשם זקנו ובשם הקדושים, ובנוסחו נאמר שהנפשות שאין יכולות לעלות בש\"ק יש להן עלייה בחנוכה, חלף 'נשמות שאין להם תיקון'."
       },
-      "verdict": "accepted_with_girsa_note"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-vag-vayeshev-5679-01-11-082",
@@ -25025,7 +25025,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 10:22",
-        "candidate_sefaria_ref": "External:רש\"י על בראשית ל״ז:ג׳:ב׳",
+        "candidate_sefaria_ref": "Rashi on Genesis 37:3:2",
         "input_payload_sha256": "6a8f82d4906726020c25a83e9dfa97d8d21a77c783b34362a9aec50660d1bab3"
       },
       "deterministic_checks": {
@@ -25039,7 +25039,7 @@
         "independent_target_claim_he": "רש\"י מפרש פסים נוטריקון של צרות יוסף שנמכר לפוטיפר ולסוחרים ולישמעאלים ולמדינים",
         "notes": "Accepted by stateless context-free verifier."
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-vayeshev-5678-01-s22-07",
@@ -28091,7 +28091,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 12:5",
-        "candidate_sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 84:7:4",
+        "candidate_sefaria_ref": "External:בראשית רבה פ״ד:ז׳:ד׳",
         "input_payload_sha256": "249e16978471ccf725a774775be526feb9848f2c37f9e19f6113e46839ee11f5"
       },
       "deterministic_checks": {
@@ -28105,7 +28105,7 @@
         "independent_target_claim_he": "המתנות כהונה על בראשית רבה מציין שבירושלמי פרק א דפאה הגרסה היא ונוהגים בהם כעבדים.",
         "notes": "Accepted by stateless context-free verifier."
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-vayeshev-5680-01-s05-10",

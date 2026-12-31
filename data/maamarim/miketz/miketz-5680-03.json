@@ -1024,7 +1024,7 @@
         ]
       ],
       "angle_id": "ang-dcb30f27",
-      "angle_label_he": "הבחנה בין מלכות יהודה שבגלוי לכהונה שבחשאי ובחלוקת המידות",
+      "angle_label_he": "יישוב קושיית הרמב\"ן על מלכות החשמונאים בהיותם מרכבה למלכות שמים",
       "apparatus_tier": "makor"
     },
     {
@@ -1297,56 +1297,57 @@
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "פירוש מהרז״ו על ויקרא רבה ב׳:א׳:ב׳",
-      "sefaria_ref": "Perush Maharzu on Vayikra Rabbah 2:1:2",
-      "sefaria_url": "https://www.sefaria.org/Perush_Maharzu_on_Vayikra_Rabbah_2.1.2",
-      "canonical_excerpt_he": "יקר וכו' סכלות מעט. כפשוטו לעת הצורך אל הסכלות הוא דבר יקר וכמ\"ש לדוד בשנותו את טעמו וכמ\"ש חז\"ל במעלת החכמים ערומים הם בדעת ומשימים עצמם כבהמה וכמ\"ש בזוהר הקדוש תזריע פסוק ואם מפאת פניו ימרט ראשו. ע\"ש באריכות יוקר הסכלות מעט פרקא דשטו דשטותא ועי' מדרש קהלת פסוק תרתי בלבי וגו' ולאחוז בסכלות בסכלנותא אך הראשון עיקר כי דרשת הזוהר הוא על הפסוק זה יקר מחכמה הנ\"ל:",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "source_url": "https://www.sefaria.org/Perush_Maharzu_on_Vayikra_Rabbah_2.1.2",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
+      "display_ref_he": "ויקרא רבה ב׳:א׳:ב׳",
+      "sefaria_ref": "External:ויקרא רבה ב׳:א׳:ב׳",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-miketz-5680-03-s02-268",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.418,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.45,
-            "relevance": 0.7619,
-            "topic_alignment": 0.1105,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.22,
+            "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.95
           },
           "action_flags": [
-            "GENERIC_CUE_OR_GLUE_ANCHOR",
-            "EXPLICIT_WORK_MISMATCH",
-            "UNATTRIBUTED_LATE_CONCURRENCY"
+            "UNVERIFIED_EXTERNAL_TEXT"
           ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "recommended_action": "resolve_external_source_text"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Perush_Maharzu_on_Vayikra_Rabbah_2.1.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Perush_Maharzu_on_Vayikra_Rabbah_2.1.2",
-      "quote_spans": [
-        [
-          149,
-          160
-        ]
+      "apparatus_tier": "makor",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Perush Maharzu on Vayikra Rabbah 2:1:2",
+          "display_he": "פירוש מהרז״ו על ויקרא רבה ב׳:א׳:ב׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור הראשי",
+          "source_text_available": true
+        }
       ],
-      "apparatus_tier": "makor"
+      "unresolved_source_id": "unres-230cff1e87",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-miketz-5680-03-s02-270",
+          "sefaria_ref": "Jerusalem Talmud Horayot 3:2:24",
+          "display_he": "ירושלמי הוריות ג׳:ב׳:כ״ד",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-cue-miketz-5680-03-s02-270",
@@ -1404,6 +1405,14 @@
         }
       ],
       "chain_children": [
+        {
+          "citation_id": "cit-cue-miketz-5680-03-s02-268",
+          "sefaria_ref": "External:ויקרא רבה ב׳:א׳:ב׳",
+          "display_he": "ויקרא רבה ב׳:א׳:ב׳",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-230cff1e87"
+        },
         {
           "citation_id": "cit-miketz-5680-03-09",
           "sefaria_ref": "Genesis 49:10",
@@ -1498,7 +1507,7 @@
         ]
       ],
       "angle_id": "ang-dcb30f27",
-      "angle_label_he": "הבחנה בין מלכות יהודה שבגלוי לכהונה שבחשאי ובחלוקת המידות",
+      "angle_label_he": "יישוב קושיית הרמב\"ן על מלכות החשמונאים בהיותם מרכבה למלכות שמים",
       "apparatus_tier": "makor"
     },
     {

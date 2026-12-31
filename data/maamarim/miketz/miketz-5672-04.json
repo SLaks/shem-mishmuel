@@ -854,53 +854,38 @@
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "פירוש מהרז״ו על איכה רבה ב׳:ה׳:ה׳",
-      "sefaria_ref": "Perush Maharzu on Eichah Rabbah 2:5:5",
-      "sefaria_url": "https://www.sefaria.org/Perush_Maharzu_on_Eichah_Rabbah_2.5.5",
-      "canonical_excerpt_he": "קרנים מידו לו. וס\"ד ושם חביון עוזו ואין עוז אלא תורה כמ\"ש ה' עוז לעמו יתן:",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ניסוח מחודש של המימרא להתאמה להקשר המאמר ושמירת הפסוק"
-      },
+      "display_ref_he": "איכה רבה ב׳:ה׳:ה׳",
+      "sefaria_ref": "External:איכה רבה ב׳:ה׳:ה׳",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
         "confidence": 0.99,
         "audit_id": "aud-cit-miketz-5672-04-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4981,
-          "weakest_dimension": "chronological_plausibility",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.5733,
-            "relevance": 0.536,
-            "topic_alignment": 0.6872,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.95
           },
           "action_flags": [
-            "UNATTRIBUTED_LATE_CONCURRENCY"
+            "UNVERIFIED_EXTERNAL_TEXT"
           ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "recommended_action": "resolve_external_source_text"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Perush_Maharzu_on_Eichah_Rabbah_2.5.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Perush_Maharzu_on_Eichah_Rabbah_2.5.5",
-      "quote_spans": [
-        [
-          58,
-          73
-        ]
-      ],
       "apparatus_tier": "makor",
       "chain_children": [
         {
@@ -910,7 +895,16 @@
           "source_text_available": true,
           "source_provider": "sefaria"
         }
-      ]
+      ],
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Perush Maharzu on Eichah Rabbah 2:5:5",
+          "display_he": "פירוש מהרז״ו על איכה רבה ב׳:ה׳:ה׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור הראשי",
+          "source_text_available": true
+        }
+      ],
+      "unresolved_source_id": "unres-e511191531"
     },
     {
       "citation_id": "cit-vc-miketz-5672-04-s01-01",
@@ -964,10 +958,11 @@
       "cited_via": [
         {
           "citation_id": "cit-miketz-5672-04-08",
-          "sefaria_ref": "Perush Maharzu on Eichah Rabbah 2:5:5",
-          "display_he": "פירוש מהרז״ו על איכה רבה ב׳:ה׳:ה׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
+          "sefaria_ref": "External:איכה רבה ב׳:ה׳:ה׳",
+          "display_he": "איכה רבה ב׳:ה׳:ה׳",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-e511191531"
         }
       ],
       "apparatus_tier": "makor"

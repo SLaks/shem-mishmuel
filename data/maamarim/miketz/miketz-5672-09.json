@@ -735,48 +735,57 @@
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "כתם פז על ספר הזהר רמ״ו ע״א:ג׳",
-      "sefaria_ref": "Ketem Paz on Zohar 246a:3",
-      "sefaria_url": "https://www.sefaria.org/Ketem_Paz_on_Zohar_246a.3",
-      "canonical_excerpt_he": "...מספר וכו' וביאר למה נמשל בנימן לזאב לפי שראה יעקב ע\"ה שהמזבח יהיה בחלקו שהיה אוכל הקרבנות כזאב האוכל בשר ולפי שיראה מן הכתוב שקראו אביו זאב ממש ולא כתב בכף הדמיון לזה אמר ואי תימא בנימן זאב הוא וכו' לאו הכי אלא מזבח בחולקיה הוא זאב דאכל ובנימן הוה זן ליה ושיעור הכתוב בנימן לזאב שהוא המזבח יטרף כלומר יתן טרף והם הקרבנות שהיה אוכל המזבח. ולפי שלא מצינו שנתיחס המזבח לזאב כי אם אל אריה כמו שאז\"ל בהוי אריאל אריאל שהיתה האש שבמזבח נראית כצורת אריה לזה חזר ואמר תו זאב יטרף יזון ומאן איהו אינון מארי דבבו דאינון קיימין לעילא לקטרגא לאלה המקטרגים קרא בלשון זאב...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "source_url": "https://www.sefaria.org/Ketem_Paz_on_Zohar_246a.3",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
+      "display_ref_he": "זוהר הקדוש",
+      "sefaria_ref": "External:זוהר הקדוש",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-miketz-5672-09-s02-075",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5832,
-          "weakest_dimension": "work_authority_match",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.57,
-            "relevance": 0.7831,
-            "topic_alignment": 0.6846,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.25,
+            "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.92
+            "chronological_plausibility": 0.95
           },
           "action_flags": [
-            "SUPERCOMMENTARY_OVER_BASE"
+            "UNVERIFIED_EXTERNAL_TEXT"
           ],
-          "recommended_action": "prefer_base_work"
+          "recommended_action": "resolve_external_source_text"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ketem_Paz_on_Zohar_246a.3",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ketem_Paz_on_Zohar_246a.3",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "makor",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Ketem Paz on Zohar 246a:3",
+          "display_he": "כתם פז על ספר הזהר רמ״ו ע״א:ג׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור הראשי",
+          "source_text_available": true
+        }
+      ],
+      "unresolved_source_id": "unres-b568bfa6b4",
+      "chain_children": [
+        {
+          "citation_id": "cit-mem-miketz-5672-09-s02-01",
+          "sefaria_ref": "Genesis 38:1",
+          "display_he": "בראשית ל״ח:א׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-mem-miketz-5672-09-s02-01",
@@ -833,7 +842,17 @@
           60
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "cited_via": [
+        {
+          "citation_id": "cit-cue-miketz-5672-09-s02-075",
+          "sefaria_ref": "External:זוהר הקדוש",
+          "display_he": "זוהר הקדוש",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-b568bfa6b4"
+        }
+      ]
     },
     {
       "citation_id": "cit-miketz-5672-09-06",

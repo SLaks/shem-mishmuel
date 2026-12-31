@@ -1197,7 +1197,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 4:1-7:2",
-        "candidate_sefaria_ref": "Chidushei HaRadal on Shemot Rabbah 32:3:2",
+        "candidate_sefaria_ref": "External:חידושי הרד״ל על שמות רבה ל״ב:ג׳:ב׳",
         "input_payload_sha256": "5c31e414cb52d9c03789fa8458cca6ab78445d96c3ca9ff9e8e14b27c47f2b14"
       },
       "deterministic_checks": {
@@ -1205,7 +1205,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-cue-vayigash-5674-01-s02-406",
@@ -1525,7 +1525,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 4:8-9:1",
-        "candidate_sefaria_ref": "Chidushei HaRadal on Shemot Rabbah 32:3:2",
+        "candidate_sefaria_ref": "External:חידושי הרד״ל על שמות רבה ל״ב:ג׳:ב׳",
         "input_payload_sha256": "8021e4fa50ef1f173b753c9b005fd7df63d89b348862c84b860c00eafb10036d"
       },
       "deterministic_checks": {
@@ -1533,7 +1533,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-cue-vayigash-5674-02-s01-421",
@@ -3077,7 +3077,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 8:1-17:9",
-        "candidate_sefaria_ref": "Ohr HaChammah on Zohar 3:412:19",
+        "candidate_sefaria_ref": "Zohar, Korach 6:2",
         "input_payload_sha256": "9be9136b3729c330302e2bd28d3dedd929212f6f0c7c07c552f210cc4c3a36a4"
       },
       "deterministic_checks": {
@@ -3590,28 +3590,6 @@
         "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-cue-vayigash-5679-02-s03-523",
-      "connection_class": "citation",
-      "target_object_id": "cit-cue-vayigash-5679-02-s03-523",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 9:14-19:3",
-        "candidate_sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 84:14:1",
-        "input_payload_sha256": "d5bfc829c3e8285e0cc196ba5401ea91a9e7e118dcc50e957018b0a8a11540fc"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.818
       },
       "verdict": "accepted"
     },
@@ -11640,7 +11618,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 3:1-11:11",
-        "candidate_sefaria_ref": "Peri Tzadik, Bamidbar 10:1",
+        "candidate_sefaria_ref": "External:פרי צדיק, במדבר י׳:א׳",
         "input_payload_sha256": "eb4504e708a614f400b40006864d1c75b50e95aeaf9d57c3449810206533930f"
       },
       "deterministic_checks": {
@@ -11648,7 +11626,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 1.0
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-vayigash-5673-01-44",
@@ -16997,7 +16975,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 11:1-10:4",
-        "candidate_sefaria_ref": "Otzar Midrashim, Midrashim on Missing and Extra Letters 1:26",
+        "candidate_sefaria_ref": "External:מדרש חז\"ל",
         "input_payload_sha256": "f786ec1a46385a6ef28fa5db47cce2097e9bb26cad84007be67565758f7b06c3"
       },
       "deterministic_checks": {
@@ -17012,7 +16990,7 @@
         "scores": {},
         "notes": "אומת עיוורת מול לשון ספריא."
       },
-      "verdict": "accepted_with_girsa_note"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-vayigash-5681-01-14",
@@ -17649,7 +17627,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 4:1-7:3",
-        "candidate_sefaria_ref": "External:תלמוד בבלי, בבא קמא",
+        "candidate_sefaria_ref": "Exodus 22:5",
         "input_payload_sha256": "0bb7281a885a2e41390b0f8a6d281cd2e9b3aec43b86582f6d0a58cf3d8ee015"
       },
       "deterministic_checks": {
@@ -17657,7 +17635,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.98
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-vc-vayigash-5674-01-s03-02",

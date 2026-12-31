@@ -445,50 +445,49 @@
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "פרי צדיק, חיי שרה ד׳:א׳",
-      "sefaria_ref": "Peri Tzadik, Chayei Sara 4:1",
-      "sefaria_url": "https://www.sefaria.org/Peri_Tzadik,_Chayei_Sara_4.1",
-      "canonical_excerpt_he": "...משמרת את הגוף כו' חשב כאן ב' דברים. ובגמ' (ברכות י.) חשב ה' ברכי נפשי כנגד הנשמה. וחשב שם ה' דברים ע\"ש. והם כנגד ה' מדרגות שבנפש (שחשב בב\"ר פ' יד) נפש רוח נשמה חיה יחידה. והם כנגד ד' אותיות הוי\"ה וקוצו של יוד שמרמז לכ\"ע. נפש ממ' מלכות ה' תתאה. רוח מת\"ת ו' שבשם הק'. נשמה מה' עלאה. ונשמה לנשמה בה ב' מדרגות חיה מיוד חכמה ויחידה מקוצא דיוד לדעילא שמרמז לכ\"עץ ובפסוק כ' ברכי נפשי וכן הלשון במד\"ת שהנפש כו' ובגמ' הלשון וכנגד נשמה כו' אף נשמה כו' והיינו כמו בע\"ס שכל מדה ומדה כלולה בע\"ס כן בנפש בכל המדרגות. נמצא בכל א' מהם ה' מדרגות נר\"נ ח\"י. וחשב בגמרא אף נשמה מלאה את כל הגוף ובמדרש הנפש משמרת את הגוף והכל א'. וכמו דחשב בהשי\"ת בגמ' שהוא מלא כל העולם...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
+      "sefaria_ref": "External:פרי צדיק, חיי שרה ד׳:א׳",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
       "attribution_note_he": "עץ חיים מ\"ד:א׳:ב׳ מבאר את התלבשות הנר\"ן במוח לב וכבד, שבו הנשמה שייכת למוח ולשכל.",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "unconfirmed_marked_circle",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
         "audit_id": "aud-cit-vag-vayechi-5674-07-01-020-w2",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4899,
-          "weakest_dimension": "work_authority_match",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.4725,
-            "relevance": 0.6857,
-            "topic_alignment": 0.4504,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.22,
+            "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.35
+            "chronological_plausibility": 0.95
           },
           "action_flags": [
-            "EXPLICIT_WORK_MISMATCH",
-            "UNATTRIBUTED_LATE_CONCURRENCY"
+            "UNVERIFIED_EXTERNAL_TEXT"
           ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "recommended_action": "resolve_external_source_text"
         }
       },
-      "source_url": "https://www.sefaria.org/Peri_Tzadik,_Chayei_Sara_4.1",
       "motif_id": "motif-genesis-49-3-nshmh-vnh-08a7c0",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Chayei_Sara_4.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Peri_Tzadik,_Chayei_Sara_4.1",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "makor",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Peri Tzadik, Chayei Sara 4:1",
+          "display_he": "פרי צדיק, חיי שרה ד׳:א׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור הראשי",
+          "source_text_available": true
+        }
+      ],
+      "unresolved_source_id": "unres-afa1b6d35b"
     },
     {
       "citation_id": "cit-cue-vayechi-5674-07-s01-135",

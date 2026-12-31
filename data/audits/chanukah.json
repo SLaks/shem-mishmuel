@@ -17670,7 +17670,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 50:5",
-        "candidate_sefaria_ref": "Perush Maharzu on Devarim Rabbah 2:26:3",
+        "candidate_sefaria_ref": "External:דברים רבה ב׳:כ״ו:ג׳",
         "input_payload_sha256": "d3289d1074bd02609c5e6d059610c56743fae9ed6e12fbf9c5f43953c5a50586"
       },
       "deterministic_checks": {
@@ -17684,7 +17684,7 @@
         "independent_target_claim_he": "ויקרא רבה י\"ג ג' עוסק בשחיטת בהמות ולויתן בסנפיריו וקרניו וקובע שזו שחיטה כשרה אף שנאסרה עתה, משום 'תורה חדשה מאתי תצא'.",
         "notes": "Accepted by stateless context-free verifier."
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-chanukah-5679-03-s06-01",
@@ -33677,7 +33677,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 50:9",
-        "candidate_sefaria_ref": "External:זוהר הקדוש, פנחס קכ״ט:ג׳–ד׳",
+        "candidate_sefaria_ref": "Zohar, Pinchas 129:3-4",
         "input_payload_sha256": "2333de6285ac5bd82700482f768ba95a5e327c866edb0c57f6da0feb11fa2e70"
       },
       "deterministic_checks": {
@@ -33685,7 +33685,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-chanukah-5679-05-s03-055",
@@ -37702,7 +37702,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 1:4",
-        "candidate_sefaria_ref": "Sefat Emet, Genesis, For Chanuka 6:6",
+        "candidate_sefaria_ref": "External:שפת אמת, בראשית, לחנוכה תרל\"ו",
         "input_payload_sha256": "6a8e953c5a584992a326a4a260be15757f4963d999ddb663a723a6e7e75e65b3"
       },
       "deterministic_checks": {
@@ -37716,7 +37716,7 @@
         "independent_target_claim_he": "בשפת אמת מפורש שמאמר זה מוסב על נפשות בני ישראל שאינן טהורות, שאין להן עלייה בשבת מפני שהאור מסכסך בהן, ומכל מקום יש להן עלייה בחנוכה, ומסתיים בעכ\"ד ז\"ל.",
         "notes": "Accepted by stateless context-free verifier."
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-vag-chanukah-5672-02-02-005",
@@ -38066,7 +38066,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 38:4",
-        "candidate_sefaria_ref": "Ohr HaChammah on Zohar 1:179b:8",
+        "candidate_sefaria_ref": "External:זוהר הקדוש",
         "input_payload_sha256": "82d92c97fb6a6f42391febff3ae531efc6c1c17090ae99ef80ff77c7e48ad3db"
       },
       "deterministic_checks": {
@@ -38080,7 +38080,7 @@
         "independent_target_claim_he": "המקור מבאר מדוע דייק הזוהר צדיק ולא לצדיק שהצדיק סובל רעות ורצוי לפני השם",
         "notes": "Accepted by stateless context-free verifier."
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-vag-chanukah-5679-03-04-024",
@@ -38229,7 +38229,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 72:5",
-        "candidate_sefaria_ref": "Peri Tzadik, Chanukah 16:1",
+        "candidate_sefaria_ref": "External:פרי צדיק, חנוכה ט״ז:א׳",
         "input_payload_sha256": "591bc9b82668e3876a5974105d5ec7c43fc236081eefb0928b06cf522d8c87b7"
       },
       "deterministic_checks": {
@@ -38243,7 +38243,7 @@
         "independent_target_claim_he": "בפרי צדיק מבואר שחודש טבת הוא בחינת עין ימין על דרך הכתוב הנה עין ה' אל יראיו למיחלים לחסדו, המרמז על אור תורה שבעל פה המתנוצץ בחנוכה.",
         "notes": "בפרי צדיק מובאת במפורש ההקבלה שטבת הוא בחינת עין ימין, אולם היא מופיעה בחיבור מקביל מאוחר יותר ולא בספרי המקובלים הקדומים, ובמסגרת שונה ללא אזכור חודש שבט כעין שמאל, מידת טובת עין או הרמז מספר יצירה על הרוגז."
       },
-      "verdict": "accepted_with_girsa_note"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-vc-chanukah-5679-01-s04-01",
@@ -52000,6 +52000,50 @@
           "total": 6.0
         },
         "notes": "Cross-parsha intra-corpus conceptual parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vc-chanukah-5680-08-s08-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-vc-chanukah-5680-08-s08-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 61:1-9:8",
+        "candidate_sefaria_ref": "Job 29:3",
+        "input_payload_sha256": "dc4b6d5d7bc4ebf27907b0e1ae5ad7d9fbc4c2cbba9bbe4a34cda9c64e0eed8b"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.98
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vc-chanukah-5681-01-s02-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-vc-chanukah-5681-01-s02-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 63:2",
+        "candidate_sefaria_ref": "Isaiah 32:20",
+        "input_payload_sha256": "9127e6b0be1b05de9e6f88ce16467d0646c0df302c67af0b3a036924ef313832"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.98
       },
       "verdict": "accepted"
     }

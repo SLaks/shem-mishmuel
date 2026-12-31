@@ -1933,7 +1933,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 4:9:1",
-        "candidate_sefaria_ref": "External:רש\"י על שמות (פרשת תצוה)",
+        "candidate_sefaria_ref": "Hosea 11:3",
         "input_payload_sha256": "f8c8e8e80ea50a7d21ce11574de7f42a6e9160cbd4f795581730cc3418b41738"
       },
       "deterministic_checks": {
@@ -1947,7 +1947,7 @@
         "independent_target_claim_he": "רש״י על בראשית מ״ח ט׳ מביא אותו פסוק מהושע ומפרש תרגלתי רוחי ביעקב בשביל אפרים",
         "notes": "Accepted by stateless context-free verifier."
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-vayechi-5674-03-s01-119",
@@ -12405,7 +12405,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 4:6",
-        "candidate_sefaria_ref": "Sefat Emet, Exodus, Beshalach 17:4",
+        "candidate_sefaria_ref": "External:שפת אמת, שמות, בשלח תרמ\"ז",
         "input_payload_sha256": "95d6e0d70947a5926fd156fcf61a0b42f7418397db76b65b4c0765486a00b228"
       },
       "deterministic_checks": {
@@ -12419,7 +12419,7 @@
         "independent_target_claim_he": "שפת אמת מבאר שמזון רוחני קרוב למוצא פי השם קודם שיתלבש בלבוש גשמי.",
         "notes": "Accepted by stateless context-free verifier."
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-vag-vayechi-5674-05-01-019",
@@ -12461,7 +12461,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 4:17",
-        "candidate_sefaria_ref": "Peri Tzadik, Chayei Sara 4:1",
+        "candidate_sefaria_ref": "External:פרי צדיק, חיי שרה ד׳:א׳",
         "input_payload_sha256": "2c68698884cc256a3b5bc08983d77dc42b62ad651242734815fb9b3756a60aab"
       },
       "deterministic_checks": {
@@ -12475,7 +12475,7 @@
         "independent_target_claim_he": "פרי צדיק מבאר מדרגות נפש רוח נשמה ומקביל נפש למלכות ושמירת הגוף.",
         "notes": "Accepted by stateless context-free verifier."
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-vag-vayechi-5675-01-03-027",
@@ -13274,7 +13274,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayechi 2:1-11:6",
-        "candidate_sefaria_ref": "Perush Maharzu on Bereshit Rabbah 2:3:8",
+        "candidate_sefaria_ref": "External:בראשית רבה ב׳:ג׳:ח׳",
         "input_payload_sha256": "1637de3d806e49abb952d43b7a7a3f31c59487ca5e6a98da7dd57e064cc092a4"
       },
       "deterministic_checks": {
@@ -13282,7 +13282,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.99
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-vayechi-5672-01-16",

@@ -3256,54 +3256,64 @@
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "פירוש מהרז״ו על בראשית רבה ב׳:ג׳:ח׳",
-      "sefaria_ref": "Perush Maharzu on Bereshit Rabbah 2:3:8",
-      "sefaria_url": "https://www.sefaria.org/Perush_Maharzu_on_Bereshit_Rabbah_2.3.8",
-      "canonical_excerpt_he": "לאור יום זה יעקב. כמ\"ש לקמן פר' ס\"ח סימן יו\"ד וש\"נ. שיעקב נקרא שמש. והיום ע\"י השמש:",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
+      "display_ref_he": "בראשית רבה ב׳:ג׳:ח׳",
+      "sefaria_ref": "External:בראשית רבה ב׳:ג׳:ח׳",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
         "confidence": 0.99,
         "audit_id": "aud-cit-vayechi-5672-01-15",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5527,
-          "weakest_dimension": "chronological_plausibility",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.25,
+            "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.95
           },
           "action_flags": [
-            "SUPERCOMMENTARY_OVER_BASE",
-            "UNATTRIBUTED_LATE_CONCURRENCY"
+            "UNVERIFIED_EXTERNAL_TEXT"
           ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "recommended_action": "resolve_external_source_text"
         }
       },
-      "quote_spans": [
-        [
-          52,
-          66
-        ]
+      "apparatus_tier": "makor",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Perush Maharzu on Bereshit Rabbah 2:3:8",
+          "display_he": "פירוש מהרז״ו על בראשית רבה ב׳:ג׳:ח׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור הראשי",
+          "source_text_available": true
+        }
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Perush_Maharzu_on_Bereshit_Rabbah_2.3.8",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Perush_Maharzu_on_Bereshit_Rabbah_2.3.8",
-      "apparatus_tier": "makor"
+      "unresolved_source_id": "unres-b24fd2d68b",
+      "chain_children": [
+        {
+          "citation_id": "cit-vayechi-5672-01-16",
+          "sefaria_ref": "Genesis 37:9",
+          "display_he": "בראשית ל״ז:ט׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        },
+        {
+          "citation_id": "cit-vayechi-5672-01-17",
+          "sefaria_ref": "Bereshit Rabbah 68:10-11",
+          "display_he": "בראשית רבה ס״ח:י׳–י״א",
+          "source_text_available": true,
+          "source_provider": "sefaria"
+        }
+      ]
     },
     {
       "citation_id": "cit-vayechi-5672-01-16",
@@ -3361,7 +3371,17 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_37.9",
       "apparatus_tier": "makor",
-      "ellipsis_tail_he": "וְאַחַ֤ד עָשָׂר֙ כּֽוֹכָבִ֔ים מִֽשְׁתַּחֲוִ֖ים לִֽי׃"
+      "ellipsis_tail_he": "וְאַחַ֤ד עָשָׂר֙ כּֽוֹכָבִ֔ים מִֽשְׁתַּחֲוִ֖ים לִֽי׃",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayechi-5672-01-15",
+          "sefaria_ref": "External:בראשית רבה ב׳:ג׳:ח׳",
+          "display_he": "בראשית רבה ב׳:ג׳:ח׳",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-b24fd2d68b"
+        }
+      ]
     },
     {
       "citation_id": "cit-iv-vayechi-5672-01-s06-01",
@@ -3428,7 +3448,6 @@
         ]
       ],
       "angle_id": "ang-8401d1e8",
-      "angle_label_he": "הקשר בין יעקב לשמש ולשבת כנחלה בלי מצרים",
       "apparatus_tier": "makor"
     },
     {
@@ -3495,7 +3514,17 @@
       "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_68.10-11",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_68.10-11",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "cited_via": [
+        {
+          "citation_id": "cit-vayechi-5672-01-15",
+          "sefaria_ref": "External:בראשית רבה ב׳:ג׳:ח׳",
+          "display_he": "בראשית רבה ב׳:ג׳:ח׳",
+          "source_text_available": false,
+          "source_provider": "unavailable",
+          "unresolved_source_id": "unres-b24fd2d68b"
+        }
+      ]
     },
     {
       "citation_id": "cit-mem-vayechi-5672-01-s06-01",

@@ -1599,7 +1599,7 @@
         ]
       ],
       "apparatus_tier": "remez",
-      "angle_label_he": "סברת האחים שבנימין כצדיק הדור ישלם שטר הגלות בעד כולם"
+      "angle_label_he": "יישוב דברי רש״י והתעוררות האחים לתיקון דרך מסירות נפש של יהודה"
     },
     {
       "citation_id": "cit-vag-vayigash-5681-01-03-032",
@@ -1958,7 +1958,7 @@
         }
       ],
       "apparatus_tier": "makor",
-      "angle_label_he": "סברת האחים שבנימין כצדיק הדור ישלם שטר הגלות בעד כולם"
+      "angle_label_he": "יישוב דברי רש״י והתעוררות האחים לתיקון דרך מסירות נפש של יהודה"
     },
     {
       "citation_id": "cit-cue-vayigash-5681-01-s04-546",
@@ -2128,7 +2128,6 @@
         ]
       ],
       "angle_id": "ang-6ec2bed2",
-      "angle_label_he": "סברת האחים שבנימין כצדיק הדור ישלם שטר הגלות בעד כולם",
       "apparatus_tier": "makor"
     },
     {
@@ -2142,52 +2141,48 @@
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "אוצר מדרשים א׳:כ״ו",
-      "sefaria_ref": "Otzar Midrashim, Midrashim on Missing and Extra Letters 1:26",
-      "sefaria_url": "https://www.sefaria.org/Otzar_Midrashim,_Midrashim_on_Missing_and_Extra_Letters_1.26",
-      "canonical_excerpt_he": "רגלי חסידיו ישמור (ש״א ב' ט') חסידו כתיב, בשביל צדיק אחד העולם מתקיים. ותאכל היא והוא (מ״א י״ז ט״ו), הוא כתיב לאמר משל אליהו אכלו שניהם (עי' פדר״א פל״ג). והשיגוך דקללות (דברים כ״ח מ״ד) מלא, אמר הקב״ה אם אין אני מערב שמי עמהם הן כלין, לקיים מה שנאמר עמו אנכי בצרה (תהילים צ״א:ט״ו), ושל ברכות (דברים כ״ח ב') למה חסר? שאם י",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט מהזיכרון המחליף את המילה מתקיים במילה נרדפת עומד"
-      },
+      "display_ref_he": "מדרש חז\"ל",
+      "sefaria_ref": "External:מדרש חז\"ל",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "unconfirmed_marked_circle",
         "method": "context_free_verifier_agent",
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5681-01-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9397,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
+            "chronological_plausibility": 0.95
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Otzar_Midrashim,_Midrashim_on_Missing_and_Extra_Letters_1.26",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Otzar_Midrashim,_Midrashim_on_Missing_and_Extra_Letters_1.26",
-      "quote_spans": [
-        [
-          42,
-          62
-        ]
+      "apparatus_tier": "makor",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Otzar Midrashim, Midrashim on Missing and Extra Letters 1:26",
+          "display_he": "אוצר מדרשים א׳:כ״ו",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור הראשי",
+          "source_text_available": true
+        }
       ],
-      "apparatus_tier": "makor"
+      "unresolved_source_id": "unres-227e00f484"
     },
     {
       "citation_id": "cit-cue-vayigash-5681-01-s04-548",
@@ -2505,7 +2500,7 @@
         ]
       ],
       "angle_id": "ang-395d0d39",
-      "angle_label_he": "ביאור חשש יעקב שמא ייתפס בנימין לגלות בהיותו ממלא מקום",
+      "angle_label_he": "ביאור חשש יעקב שמא ייתפס בנימין לגלות בהיותו ממלא מקום יוסף",
       "expounding_sources": [
         {
           "sefaria_ref": "Hadar Zekenim on Torah, Genesis 42:38:1",
@@ -3292,7 +3287,7 @@
         ]
       ],
       "angle_id": "ang-2650ece2",
-      "angle_label_he": "חזרת יהודה למלכותו על ידי מסירות נפשו וכפרת מכירת יוסף"
+      "angle_label_he": "המדרש על כעס יהודה ויוסף והתמיהה על כעס יוסף מול פיוס יהודה"
     }
   ],
   "parallels": [

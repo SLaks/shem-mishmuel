@@ -649,7 +649,7 @@
         ]
       ],
       "angle_id": "ang-8fcf0f33",
-      "angle_label_he": "קושיות על רש״י ועל דברי הרבי מקאצק בענין תליית צדיקים",
+      "angle_label_he": "קושיות על רש״י ועל דברי הרבי מקאצק בענין תליית צדיקים במעשיהם",
       "expounding_sources": [
         {
           "sefaria_ref": "Mizrachi, Deuteronomy 3:23:1",
@@ -730,50 +730,51 @@
         "char_end": 532,
         "exact_text": "זקיני האדמו\"ר הגדול זצללה\"ה מקאצק הגיד שהפי' במעשים טובים שעתידין לעשות"
       },
-      "sefaria_ref": "Sefat Emet, Deuteronomy, Vaetchanan 1:3",
+      "sefaria_ref": "External:שפת אמת, דברים, ואתחנן תרל\"א",
       "display_ref_he": "שפת אמת, דברים, ואתחנן תרל\"א",
-      "sefaria_url": "https://www.sefaria.org/Sefat_Emet%2C_Deuteronomy%2C_Vaetchanan_1.3",
-      "source_url": "https://www.sefaria.org/Sefat_Emet%2C_Deuteronomy%2C_Vaetchanan_1.3",
+      "sefaria_url": "",
       "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
       "usage_role": "kushya_target",
-      "canonical_excerpt_he": "...רש\"י ובמד' כי אע\"פ שיש לצדיקים לתלות במעש\"ט כו'. ושמעתי בשם הרב מקאצק ז\"ל שהקשה ומי הקדימני ואשלם. ובאמת תמוה מאחר שצריך לבקש בוודאי אין מגיע לו ע\"פ הדין. [והוא ז\"ל תי' לתלות במעש\"ט שיעשה אח\"כ ודפח\"ח] ולהנ\"ל א\"ש כי עכ\"פ לבוא למקום תפלה וודאי הם דבקין שם. וז\"ש לתלות כו' אעפ\"כ מבקשין בתורת תחנונים לומר שאינן ראוין לגשת מצד מעש\"ט רק ע\"י תחנונים כנ\"ל. וז\"ש ואתחנן כו' לאמור שהוא ההכנה לתפלה כנ\"ל. לאדם מערכי לב כו'. ובאמת מי שזוכה לבא לבחי' התפלה לשפוך שיח נוכח פני ה'. אין תפלתו בוודאי רק לש\"ש ואף הבקשה שצריך לו אינו זוכר כלל. רק הש\"י מזמין בפיו לבקש הצריך לו וז\"ש ומה' מענה לשון. וזהו ואתחנן אל ה'. פי' ואתחנן לשון...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "unconfirmed_marked_circle",
         "audit_id": "aud-cit-vaeschanan-5673-01-s02-dw01",
         "method": "sefaria_link_plus_ngram",
         "confidence": 0.95,
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5988,
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.315,
-            "relevance": 0.5459,
-            "topic_alignment": 0.541,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 0.95
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "UNVERIFIED_EXTERNAL_TEXT"
+          ],
+          "recommended_action": "resolve_external_source_text"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Deuteronomy,_Vaetchanan_1.3",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Deuteronomy,_Vaetchanan_1.3",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false,
-        "girsa_variant_note_he": "הבאת שמועה בעל פה בניסוח חופשי השונה מן הלשון הכתובה במקור"
-      },
-      "apparatus_tier": "remez"
+      "apparatus_tier": "makor",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Sefat Emet, Deuteronomy, Vaetchanan 1:3",
+          "display_he": "שפת אמת, דברים, ואתחנן תרל\"א",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור הראשי",
+          "source_text_available": true
+        }
+      ],
+      "unresolved_source_id": "unres-c77750a0ab"
     },
     {
       "citation_id": "cit-vaeschanan-5673-01-02",
@@ -827,7 +828,7 @@
       "source_version_url": "https://www.sefaria.org/Proverbs_27.1",
       "apparatus_tier": "makor",
       "angle_id": "ang-00d85f67",
-      "angle_label_he": "קושיות על רש״י ועל דברי הרבי מקאצק בענין תליית צדיקים"
+      "angle_label_he": "קושיות על רש״י ועל דברי הרבי מקאצק בענין תליית צדיקים במעשיהם"
     },
     {
       "citation_id": "cit-iv-vaeschanan-5673-01-s02-01",
@@ -1125,7 +1126,8 @@
       "source_version_url": "https://www.sefaria.org/Duties_of_the_Heart,_Introduction_of_the_Author_9",
       "apparatus_tier": "makor",
       "angle_id": "ang-e98248ad",
-      "angle_label_he": "יישוב שתליית הצדיקים היא בכוונתם הזכה לזכות לסיוע שמים"
+      "angle_label_he": "יישוב שתליית הצדיקים היא בכוונתם הזכה לזכות לסיוע שמים בקיום המצוות",
+      "source_text_available": true
     },
     {
       "citation_id": "cit-cue-vaeschanan-5673-01-s03-018",
@@ -1183,7 +1185,7 @@
         ]
       ],
       "angle_id": "ang-8fcf0f33",
-      "angle_label_he": "קושיות על רש״י ועל דברי הרבי מקאצק בענין תליית צדיקים",
+      "angle_label_he": "קושיות על רש״י ועל דברי הרבי מקאצק בענין תליית צדיקים במעשיהם",
       "apparatus_tier": "makor"
     }
   ],
@@ -1397,7 +1399,7 @@
       "blueprint_step_id": "p2-m1",
       "dibur_hamatchil_he": "ברש\"י אעפ\"י שיש להם לצדיקים",
       "title_he": "קושיות על רש״י ועל דברי הרבי מקאצק בענין תליית צדיקים במעשיהם",
-      "synthesis_he": "רש\"י על דברים ג׳:כ״ג:א׳: קושיות על רש״י ועל דברי הרבי מקאצק בענין תליית צדיקים · מזרחי: משווה בין הספרי לדברים רבה ומדגיש שמשה בחר בלשון תחנונים להורות שאין לבריה כלום אצל בוראה · גור אריה על דברים ג׳:כ״ג:ב׳: המהר״ל בגור אריה מבאר שבתפילת הצדיק על עצמו אין לו להתגאות ולתלות בזכותו אלא לבקש מתנת חנם, כפי שלימד הכתוב מאדון הנביאים. · ערבי נחל, שופטים א׳:ל״ב: תמיהת הערבי נחל בדומה לקושיית המאמר מדוע יעדיף בעל זכויות לבקש מתנת חנם",
+      "synthesis_he": "רש\"י על דברים ג׳:כ״ג:א׳: קושיות על רש״י ועל דברי הרבי מקאצק בענין תליית צדיקים במעשיהם · מזרחי: משווה בין הספרי לדברים רבה ומדגיש שמשה בחר בלשון תחנונים להורות שאין לבריה כלום אצל בוראה · גור אריה על דברים ג׳:כ״ג:ב׳: המהר״ל בגור אריה מבאר שבתפילת הצדיק על עצמו אין לו להתגאות ולתלות בזכותו אלא לבקש מתנת חנם, כפי שלימד הכתוב מאדון הנביאים. · ערבי נחל, שופטים א׳:ל״ב: תמיהת הערבי נחל בדומה לקושיית המאמר מדוע יעדיף בעל זכויות לבקש מתנת חנם",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",
@@ -1406,7 +1408,7 @@
           "sefaria_ref": "Rashi on Deuteronomy 3:23:1",
           "source_url": "https://www.sefaria.org/Rashi_on_Deuteronomy_3.23.1",
           "excerpt_he": "ואתחנן. אֵין חִנּוּן בְּכָל מָקוֹם אֶלָּא לְשׁוֹן מַתְּנַת חִנָּם – אַעַ\"פִּ שֶׁיֵּשׁ לָהֶם לַצַּדִּיקִים לִתְלוֹת בְּמַעֲשֵׂיהֶם הַטּוֹבִים אֵין",
-          "note_he": "קושיות על רש״י ועל דברי הרבי מקאצק בענין תליית צדיקים"
+          "note_he": "קושיות על רש״י ועל דברי הרבי מקאצק בענין תליית צדיקים במעשיהם"
         },
         {
           "stratum": "rishonim_supercommentaries",

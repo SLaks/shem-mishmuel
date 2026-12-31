@@ -5588,13 +5588,12 @@
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "אור החמה על הזוהר ג׳:תי״ב:י״ט",
-      "sefaria_ref": "Ohr HaChammah on Zohar 3:412:19",
-      "sefaria_url": "https://www.sefaria.org/Ohr_HaChammah_on_Zohar_3.412.19",
-      "canonical_excerpt_he": "...הנמצאות בחטא אדם הראשון ומי שידע להפשיט הנמצאות מהלבוש הזה ידע מה היה העולם קודם חטא אדה\"ר ומהו הגן הנרמז בתור' ואדם היה בו שלא היה לבושו כתנות עור ובשר ועצמות מתוהו ובוהו וחושך אלא היה לבושו האור הידוע העליון הרוחני והוא נתלבש בתוהו בוהו חושך והלביש העולם אם כן האדם והעולם הכל דרך אחד למציאות המתלבשים בשלשה אלה ועתה כמו שיש לעולם תחלת כניסתו מן האין הרוחני שהוא חוץ וגבול נשמתו ויש לו קו ירוק תחלת כניסתו לגבול ישותו בגשמית ההויה הזאת גם האדם יש לו קו ירוק דאסחר עלמא עולם קטן והיינו עור ובשר סוף קצה גבולו ודאי שהעור קו הסובב עצם הוית והגשמית שהרוחנית...",
+      "display_ref_he": "זוהר הקדוש, קרח ו׳:ב׳",
+      "sefaria_ref": "Zohar, Korach 6:2",
+      "sefaria_url": "https://www.sefaria.org/Zohar%2C_Korach_6.2",
+      "canonical_excerpt_he": "...בַּחֲשָׁאי וּבְרָזָא, וְעַל דָּא אָסִיר לוֹן חַמְרָא, דְּחַמְרָא לְאָרָמָא קָלָא, וּלְגַלָּאָה רָזִין אִיהוּ. בְּגִין כָּךְ לֵיוָאֵי אִתְמְסָרוּ לְאָרָמָא קָלָא, דְּהָא בְּדִינָא אִתְאֲחָד, דִּינָא בְּאִתְגַּלְיָיא אִיהוּ, וּלְפַרְסְמָא מִלָּה קַמֵּי כֹּלָּא. אֲבָל כַּהֲנָא, כָּל מִלּוֹי בְּרָזָא וּבַחֲשָאי, וְלָאו בְּאִתְגַּלְיָיא (סימנא דכלא שמאל תהא דוחה, וימין מקרבת). בְּגִין דְּאִיהוּ יְמִינָא (מקרב), כַּד דִּינִין שַׁרְיָין בְּעָלְמָא מִסִּטְרָא דִּשְׂמָאלָא, יְמִינָא יְהֵא מִקְּרָבָא, וּבְמָה. בִּקְּטֹרֶת, דְּאִיהוּ בַּחֲשָׁאי, בְּרָזָא דָּקִיק, וּפְנִימָאָה...",
       "source_text_available": true,
       "source_provider": "sefaria",
-      "source_url": "https://www.sefaria.org/Ohr_HaChammah_on_Zohar_3.412.19",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": true
@@ -5606,30 +5605,40 @@
         "audit_id": "aud-cit-cue-vayigash-5678-01-s09-494",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5348,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.3916,
+          "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.4783,
-            "relevance": 0.8389,
-            "topic_alignment": 0.2064,
+            "lexical_fidelity": 0.2543,
+            "relevance": 0.0,
+            "topic_alignment": 0.0,
             "surrounding_context": 0.9,
-            "work_authority_match": 0.25,
+            "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.92
+            "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "SUPERCOMMENTARY_OVER_BASE"
+            "MISSING_RARE_IDF"
           ],
-          "recommended_action": "prefer_base_work"
+          "recommended_action": "blind_review_relevance"
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ohr_HaChammah_on_Zohar_3.412.19",
+      "source_license_url": "https://www.sefaria.org/Zohar,_Korach_6.2",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ohr_HaChammah_on_Zohar_3.412.19",
-      "apparatus_tier": "remez"
+      "source_version_url": "https://www.sefaria.org/Zohar,_Korach_6.2",
+      "apparatus_tier": "remez",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Ohr HaChammah on Zohar 3:412:19",
+          "display_he": "אור החמה על הזוהר ג׳:תי״ב:י״ט",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור הראשי",
+          "source_text_available": true
+        }
+      ],
+      "angle_id": "ang-07d23102",
+      "angle_label_he": "יישוב חליפות השמלות ובגדי מרדכי כהגנה נסתרת בעת גלות"
     },
     {
       "citation_id": "cit-iv-vayigash-5678-01-s09-01",
@@ -6179,7 +6188,9 @@
           83
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "angle_id": "ang-07d23102",
+      "angle_label_he": "יישוב חליפות השמלות ובגדי מרדכי כהגנה נסתרת בעת גלות"
     },
     {
       "citation_id": "cit-idiom-vayigash-5678-01-s11-488",
@@ -6678,8 +6689,7 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "angle_id": "ang-3c01c217",
-      "angle_label_he": "יישוב חליפות השמלות ובגדי מרדכי כהגנה נסתרת בעת גלות"
+      "angle_id": "ang-3c01c217"
     },
     {
       "citation_id": "cit-cue-vayigash-5678-01-s11-499",
@@ -7261,7 +7271,7 @@
         ]
       ],
       "angle_id": "ang-fa554e19",
-      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה",
+      "angle_label_he": "יישוב עניין יעקב והמדרש",
       "apparatus_tier": "remez"
     },
     {
@@ -7377,7 +7387,6 @@
         ]
       ],
       "angle_id": "ang-3f785f58",
-      "angle_label_he": "ביאור סירוב מרדכי ללבוש בגדי אסתר קודם התעוררות התשובה",
       "apparatus_tier": "makor"
     },
     {
@@ -8636,7 +8645,7 @@
         ]
       ],
       "angle_id": "ang-1f8a60f4",
-      "angle_label_he": "יישוב הסתירה בין המדרש לזוהר בהשלמת יהודה ויוסף זה לזה",
+      "angle_label_he": "יישוב דברי הזוהר בעניין עצת יוסף לגלות את ההכנעה הטמונה ביהודה",
       "apparatus_tier": "makor",
       "chain_children": [
         {

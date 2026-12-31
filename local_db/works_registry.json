@@ -10864,7 +10864,8 @@
       "display_ref_en_base": "Yalkut Shimoni on Torah",
       "oral_tradition_author_he": "חז\"ל",
       "in_web_sefer_aliases": false,
-      "web_sefer_order": null
+      "web_sefer_order": null,
+      "is_secondary_anthology": true
     },
     {
       "work_id": "yalkut_shimoni_nach",
@@ -10908,7 +10909,8 @@
       "display_ref_en_base": "Yalkut Shimoni on Nach",
       "oral_tradition_author_he": "חז\"ל",
       "in_web_sefer_aliases": false,
-      "web_sefer_order": null
+      "web_sefer_order": null,
+      "is_secondary_anthology": true
     },
     {
       "work_id": "megillat_antiochus",
@@ -10996,7 +10998,8 @@
       "display_ref_en_base": "Otzar Midrashim",
       "oral_tradition_author_he": "אוצר מדרשים",
       "in_web_sefer_aliases": false,
-      "web_sefer_order": null
+      "web_sefer_order": null,
+      "is_secondary_anthology": true
     },
     {
       "work_id": "seder_olam_rabbah",
@@ -11135,7 +11138,8 @@
       "display_ref_en_base": "Midrash Lekach Tov",
       "oral_tradition_author_he": "רבי טוביה בן אליעזר",
       "in_web_sefer_aliases": false,
-      "web_sefer_order": null
+      "web_sefer_order": null,
+      "is_secondary_anthology": true
     },
     {
       "work_id": "beur_hareem_lekach_tov",
@@ -15710,7 +15714,9 @@
       "is_umbrella": false,
       "include_in_chassidic_catalog": false,
       "sefaria_prefixes": [
-        "Maharzu"
+        "Maharzu",
+        "Perush Maharzu on ",
+        "Maharzu on "
       ],
       "provider_bindings": [],
       "external_work_he_aliases": [
@@ -19762,6 +19768,40 @@
       "oral_tradition_author_he": "הבן איש חי",
       "in_web_sefer_aliases": false,
       "web_sefer_order": null
+    },
+    {
+      "work_id": "radal_midrash_rabbah",
+      "sefer_he": "חידושי הרד\"ל על מדרש רבה",
+      "sefer_en": "Chiddushei HaRadal on Midrash Rabbah",
+      "author_he": "רבי דוד לוריא (הרד\"ל)",
+      "author_en": "Rabbi David Luria (Radal)",
+      "intellectual_stream": "parshanut_aggadah",
+      "court_id": null,
+      "category": "acharonim_chassidus",
+      "corpus_id": "chassidus_acharonim",
+      "author_death_year": 1855,
+      "published_year": 1860,
+      "chronology_tier": 6,
+      "is_supercommentary_of": "midrash_rabbah",
+      "license_class": "public_domain",
+      "reliability": "primary",
+      "register": "aggadic_commentary",
+      "sefaria_prefixes": [
+        "Chiddushei HaRadal on ",
+        "Chidushei HaRadal on ",
+        "Beur HaRadal on "
+      ],
+      "provider_bindings": [],
+      "external_work_he_aliases": [
+        "חידושי הרד\"ל",
+        "ביאור הרד\"ל"
+      ],
+      "aliases_he": [
+        "חידושי הרד\"ל",
+        "חדושי הרד\"ל",
+        "הרד\"ל"
+      ],
+      "min_words_embed": 12
     }
   ]
 }

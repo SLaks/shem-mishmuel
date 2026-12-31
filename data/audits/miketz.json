@@ -57,7 +57,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 2:8",
-        "candidate_sefaria_ref": "Sefat Emet, Numbers, Sh'lach 23:3",
+        "candidate_sefaria_ref": "External:מדרש רבה",
         "input_payload_sha256": "00e24c63603828fe1d5f3562d0b979a36a150e200ecb42963b94606cac8d51c2"
       },
       "deterministic_checks": {
@@ -65,7 +65,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 1.0
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-cue-miketz-5671-01-s03-048",
@@ -609,7 +609,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 3:5-6:2",
-        "candidate_sefaria_ref": "Ketem Paz on Zohar 246a:3",
+        "candidate_sefaria_ref": "External:זוהר הקדוש",
         "input_payload_sha256": "75decc03c5558e46197b9e58bc20f4fd47365ffed6aa948db8c6ac854d07e8d5"
       },
       "deterministic_checks": {
@@ -617,7 +617,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 1.0
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-cue-miketz-5672-09-s02-076",
@@ -2339,7 +2339,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 7:12-14:3",
-        "candidate_sefaria_ref": "Otzaria:תלמוד בבלי - קידושין - תוספות (קטע א׳)",
+        "candidate_sefaria_ref": "External:תוספות על קידושין",
         "input_payload_sha256": "af42cfa3465e6fe6f4e43f341334c8b0f4ea533ddcd2b7ea2525abca2f72d092"
       },
       "deterministic_checks": {
@@ -2347,7 +2347,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 1.0
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-cue-miketz-5676-03-s01-164",
@@ -3923,7 +3923,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 10:15",
-        "candidate_sefaria_ref": "Ketem Paz on Zohar 346:10",
+        "candidate_sefaria_ref": "External:זוהר הקדוש",
         "input_payload_sha256": "69bfb1c29dea4a230676b9e992e6fdbdf87db43cd559f6b917d8dafebaf9c592"
       },
       "deterministic_checks": {
@@ -3931,7 +3931,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.8
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-cue-miketz-5679-01-s16-245",
@@ -4051,7 +4051,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 11:1-13:4",
-        "candidate_sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 89:6:8",
+        "candidate_sefaria_ref": "External:בראשית רבה פ״ט:ו׳:ח׳",
         "input_payload_sha256": "498e46dcd77d264688e22e2128e9e1b6f5b3b4ffbff3258777130a59faa28f49"
       },
       "deterministic_checks": {
@@ -4065,7 +4065,7 @@
         "independent_target_claim_he": "מתנות כהונה מפרש וכל כך למה שהניחו הקדוש ברוך הוא שישאל החכמים והחרטומים ואחר כך הזכיר שר המשקים יוסף",
         "notes": "Accepted by stateless context-free verifier."
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-cue-miketz-5680-01-s05-252",
@@ -4329,7 +4329,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 11:15-18:2",
-        "candidate_sefaria_ref": "Perush Maharzu on Vayikra Rabbah 2:1:2",
+        "candidate_sefaria_ref": "External:ויקרא רבה ב׳:א׳:ב׳",
         "input_payload_sha256": "cbe86a36876c3da3127a4c67e49fc9140c1204f303c03e2850fb4711279316e1"
       },
       "deterministic_checks": {
@@ -4337,7 +4337,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 1.0
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-cue-miketz-5680-03-s02-270",
@@ -11532,7 +11532,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 2:10-11:1",
-        "candidate_sefaria_ref": "Perush Maharzu on Eichah Rabbah 2:5:5",
+        "candidate_sefaria_ref": "External:איכה רבה ב׳:ה׳:ה׳",
         "input_payload_sha256": "2e3a8e516941cec86fc519a2a80691273cf0d53cd166ae13ad5ef9c8a3265754"
       },
       "deterministic_checks": {
@@ -11540,7 +11540,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.99
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-miketz-5672-04-10",
@@ -15531,7 +15531,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 10:16",
-        "candidate_sefaria_ref": "Chiddushei HaRadal on Vayikra Rabbah 6:5:5",
+        "candidate_sefaria_ref": "External:ויקרא רבה ו׳:ה׳:ה׳",
         "input_payload_sha256": "0121bd6a9f0a2525d98c1cdbbb903a78f1cd5c7e5f60dcd37e60f3a7d14eb2ef"
       },
       "deterministic_checks": {
@@ -15539,7 +15539,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.99
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-miketz-5679-01-46",
@@ -16720,7 +16720,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 4:7",
-        "candidate_sefaria_ref": "Sefat Emet, Genesis, For Chanuka 28:9",
+        "candidate_sefaria_ref": "External:שפת אמת, בראשית, לחנוכה תר\"ס",
         "input_payload_sha256": "8a921fc5d6e22f8b194b00281314e76cb35d0b66d718090ceb65e7f5d571a086"
       },
       "deterministic_checks": {
@@ -16734,7 +16734,7 @@
         "independent_target_claim_he": "בשפת אמת מובא שפתילות ושמנים רומזים לנפשות שאין להן עלייה בשבת ויש להן עלייה בחנוכה.",
         "notes": "Accepted by stateless context-free verifier."
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-vag-miketz-5673-03-06-015",
@@ -16832,7 +16832,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 8:3",
-        "candidate_sefaria_ref": "Sefat Emet, Genesis, Miketz 6:3",
+        "candidate_sefaria_ref": "External:שפת אמת, בראשית, מקץ תרל\"ו",
         "input_payload_sha256": "5bc4252324a3c191b698dba43e89032b18dc6e9e039f320239049aaf7c05e3de"
       },
       "deterministic_checks": {
@@ -16846,7 +16846,7 @@
         "independent_target_claim_he": "בשפת אמת מבואר שבחינת יוסף עם השבטים היא שיוסף הוא בחינת השבת והם ימי העבודה.",
         "notes": "Accepted by stateless context-free verifier."
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-vag-miketz-5677-01-08-021",
@@ -16860,7 +16860,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 8:8",
-        "candidate_sefaria_ref": "Sefat Emet, Genesis, Vayeshev 19:3",
+        "candidate_sefaria_ref": "External:שפת אמת, בראשית, וישב תרמ\"ט",
         "input_payload_sha256": "5c5a4141e315264066e36a20c9ea9f6c99689a8a34acd20d6b7d14d5bbc745a3"
       },
       "deterministic_checks": {
@@ -16874,7 +16874,7 @@
         "independent_target_claim_he": "בשפת אמת מבואר שהשבטים מתקנים את ימי המעשה כהכנה לשבת שהוא בחינת יוסף המאסף והמעלה.",
         "notes": "Accepted by stateless context-free verifier."
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-vag-miketz-5677-01-09-022",
@@ -16888,7 +16888,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 8:9",
-        "candidate_sefaria_ref": "Sefat Emet, Genesis, Miketz 12:3",
+        "candidate_sefaria_ref": "External:שפת אמת, בראשית, מקץ תרמ\"ב",
         "input_payload_sha256": "be636863e651223e6aa67663a87cfac8a736188bb57c45b1195e52843565acc7"
       },
       "deterministic_checks": {
@@ -16902,7 +16902,7 @@
         "independent_target_claim_he": "המקור מביא מן המפרשים רמז על חנוכה בפסוק טבח והכן ומבארו בהכנת ימות החול",
         "notes": "Accepted by stateless context-free verifier."
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-vag-miketz-5678-01-02-055",
@@ -23467,6 +23467,28 @@
           "total": 6.0
         },
         "notes": "Cross-parsha intra-corpus conceptual parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vc-miketz-5672-02-s01-02",
+      "connection_class": "citation",
+      "target_object_id": "cit-vc-miketz-5672-02-s01-02",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 2:7:1",
+        "candidate_sefaria_ref": "Psalms 147:11",
+        "input_payload_sha256": "a8e1de2285122340ab0083c4d0f331b520e81353d1b290856a3d8c7d0f0ae1c8"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.98
       },
       "verdict": "accepted"
     }

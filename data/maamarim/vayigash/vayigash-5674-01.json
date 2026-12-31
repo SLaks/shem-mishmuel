@@ -818,6 +818,16 @@
             "text": "."
           },
           {
+            "raw_pos": 1213,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1234,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 2070,
             "replace_len": 1,
             "text": "."
@@ -2001,7 +2011,6 @@
         ]
       ],
       "angle_id": "ang-0e2ef430",
-      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
       "expounding_sources": [
         {
           "sefaria_ref": "Alshekh on Torah, Genesis 44:18:2",
@@ -2116,7 +2125,7 @@
         ]
       ],
       "apparatus_tier": "makor",
-      "angle_label_he": "סברת האחים שבנימין כצדיק הדור ישלם שטר הגלות בעד כולם"
+      "angle_label_he": "יישוב דברי רש״י והתעוררות האחים לתיקון דרך מסירות נפש של יהודה"
     },
     {
       "citation_id": "cit-cue-vayigash-5674-01-s02-405",
@@ -2126,53 +2135,53 @@
         "char_end": 317,
         "exact_text": "כמ\"ש הרמב\"ן"
       },
-      "category": "midrash_aggadah",
+      "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
       "usage_role": "kushya_target",
       "display_ref_he": "חידושי הרד״ל על שמות רבה ל״ב:ג׳:ב׳",
-      "sefaria_ref": "Chidushei HaRadal on Shemot Rabbah 32:3:2",
-      "sefaria_url": "https://www.sefaria.org/Chidushei_HaRadal_on_Shemot_Rabbah_32.3.2",
-      "canonical_excerpt_he": "(יב) חזר אותו השר כו'. לשון זה משמע שהוא זה השר בעצמו ושלא כמ\"ש הרמב\"ן שבימי יהושע היה גבריאל (ובב\"ר פצ\"ז משמע שהוא המלאך שנראה עם השכינה תמיד שנראה לעיל פ\"ב שהוא מיכאל ע\"ש בשני המקומות):",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": false
-      },
+      "sefaria_ref": "External:חידושי הרד״ל על שמות רבה ל״ב:ג׳:ב׳",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5674-01-s02-405",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5076,
-          "weakest_dimension": "chronological_plausibility",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.45,
-            "relevance": 1.0,
-            "topic_alignment": 0.2156,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.95
           },
           "action_flags": [
-            "GENERIC_CUE_OR_GLUE_ANCHOR",
-            "UNATTRIBUTED_LATE_CONCURRENCY"
+            "UNVERIFIED_EXTERNAL_TEXT"
           ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "recommended_action": "resolve_external_source_text"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Chidushei_HaRadal_on_Shemot_Rabbah_32.3.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Chidushei_HaRadal_on_Shemot_Rabbah_32.3.2",
       "angle_id": "ang-8dae11b6",
       "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "makor",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Chidushei HaRadal on Shemot Rabbah 32:3:2",
+          "display_he": "חידושי הרד״ל על שמות רבה ל״ב:ג׳:ב׳",
+          "relationship_note_he": "מובא בעדות מאוחרת — המקור הראשי חסר בספריא",
+          "source_text_available": true
+        }
+      ],
+      "unresolved_source_id": "unres-c1813a6e2d"
     },
     {
       "citation_id": "cit-vayigash-5674-01-09",
@@ -2755,7 +2764,7 @@
         ]
       ],
       "angle_id": "ang-ba3815ba",
-      "angle_label_he": "קושיות בהגשת יהודה ועיכוב הכרת החטא מחמת טמטום מלאך המשחית",
+      "angle_label_he": "הקושי בסמיכות וירד יהודה ועונש החטא הנגרר אחר הקנאה הראשונה",
       "expounding_sources": [
         {
           "sefaria_ref": "Mizrachi, Genesis 38:1:1",
@@ -2836,8 +2845,9 @@
           146
         ]
       ],
-      "angle_id": "ang-72d85a7c",
-      "apparatus_tier": "makor"
+      "angle_id": "ang-ba9f0d23",
+      "apparatus_tier": "makor",
+      "angle_label_he": "טעם עיכוב התוודעות יוסף לאחיו וסוד השלמת המירוק באריכות הגלות"
     },
     {
       "citation_id": "cit-vayigash-5674-01-12",
@@ -2896,7 +2906,7 @@
         ]
       ],
       "angle_id": "ang-d9802fcc",
-      "angle_label_he": "סברת האחים שבנימין כצדיק הדור ישלם שטר הגלות בעד כולם"
+      "angle_label_he": "יישוב דברי רש״י והתעוררות האחים לתיקון דרך מסירות נפש של יהודה"
     },
     {
       "citation_id": "cit-vc-vayigash-5674-01-s03-01",
@@ -2906,41 +2916,39 @@
         "char_end": 1234,
         "exact_text": "כי תצא אש ומצאה קוצים"
       },
-      "category": "bavli",
+      "category": "tanach",
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
-      "display_ref_he": "תלמוד בבלי, בבא קמא",
-      "sefaria_ref": "External:תלמוד בבלי, בבא קמא",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
+      "display_ref_he": "שמות כ״ב:ה׳",
+      "sefaria_ref": "Exodus 22:5",
+      "canonical_excerpt_he": "כִּֽי־תֵצֵ֨א אֵ֜שׁ וּמָצְאָ֤ה קֹצִים֙ וְנֶאֱכַ֣ל גָּדִ֔ישׁ א֥וֹ הַקָּמָ֖ה א֣וֹ הַשָּׂדֶ֑ה שַׁלֵּ֣ם יְשַׁלֵּ֔ם הַמַּבְעִ֖ר אֶת־הַבְּעֵרָֽה׃ {ס}",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.98,
         "audit_id": "aud-cit-vc-vayigash-5674-01-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.45,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.45,
-            "relevance": 0.45,
-            "topic_alignment": 0.74,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
+            "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "UNVERIFIED_EXTERNAL_TEXT"
-          ],
-          "recommended_action": "resolve_external_source_text"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
-      "sefaria_url": "",
+      "sefaria_url": "https://www.sefaria.org/Exodus_22.5",
       "cited_via": [
         {
           "citation_id": "cit-cue-vayigash-5674-01-s03-410",
@@ -2951,7 +2959,16 @@
         }
       ],
       "apparatus_tier": "makor",
-      "unresolved_source_id": "unres-059737c6d5"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_22.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_22.5",
+      "quote_spans": [
+        [
+          0,
+          37
+        ]
+      ]
     },
     {
       "citation_id": "cit-cue-vayigash-5674-01-s03-410",
@@ -3015,11 +3032,10 @@
       "chain_children": [
         {
           "citation_id": "cit-vc-vayigash-5674-01-s03-01",
-          "sefaria_ref": "External:תלמוד בבלי, בבא קמא",
-          "display_he": "תלמוד בבלי, בבא קמא",
-          "source_text_available": false,
-          "source_provider": "unavailable",
-          "unresolved_source_id": "unres-059737c6d5"
+          "sefaria_ref": "Exodus 22:5",
+          "display_he": "שמות כ״ב:ה׳",
+          "source_text_available": true,
+          "source_provider": "sefaria"
         }
       ]
     },
@@ -3135,7 +3151,9 @@
           145
         ]
       ],
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "angle_id": "ang-f3c8fbff",
+      "angle_label_he": "יישוב דברי הזוהר בעניין עצת יוסף לגלות את ההכנעה הטמונה ביהודה"
     },
     {
       "citation_id": "cit-vayigash-5674-01-13",
@@ -3194,7 +3212,7 @@
         ]
       ],
       "angle_id": "ang-3a58e4ed",
-      "angle_label_he": "רצון יוסף להאריך במירוק עד התכלית וטעם גלגול הרוגי מלכות",
+      "angle_label_he": "יישוב דברי רש״י והתעוררות האחים לתיקון דרך מסירות נפש של יהודה",
       "apparatus_tier": "remez"
     },
     {
@@ -3975,7 +3993,7 @@
         ]
       ],
       "angle_id": "ang-3a58e4ed",
-      "angle_label_he": "רצון יוסף להאריך במירוק עד התכלית וטעם גלגול הרוגי מלכות",
+      "angle_label_he": "יישוב דברי רש״י והתעוררות האחים לתיקון דרך מסירות נפש של יהודה",
       "apparatus_tier": "remez"
     },
     {
@@ -4263,7 +4281,7 @@
       ],
       "apparatus_tier": "makor",
       "angle_id": "ang-2650ece2",
-      "angle_label_he": "חזרת יהודה למלכותו על ידי מסירות נפשו וכפרת מכירת יוסף"
+      "angle_label_he": "המדרש על כעס יהודה ויוסף והתמיהה על כעס יוסף מול פיוס יהודה"
     },
     {
       "citation_id": "cit-mem-vayigash-5674-01-s07-03",

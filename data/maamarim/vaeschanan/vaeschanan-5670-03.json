@@ -562,7 +562,7 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Deuteronomy_5.21-22",
       "angle_id": "ang-77e21e42",
-      "angle_label_he": "הצגת הסתירה בדברי ישראל בין ראיית החיות בדיבור לבין חשש",
+      "angle_label_he": "הצגת הסתירה בדברי ישראל בין ראיית החיות בדיבור לבין חשש המיתה",
       "expounding_sources": [
         {
           "sefaria_ref": "Aderet Eliyahu, Deuteronomy 5:21:1",
@@ -818,7 +818,8 @@
           148,
           189
         ]
-      ]
+      ],
+      "angle_label_he": "תירוץ ראשון שהתחיה תלויה בתשוקה הראשונית העלולה להיחלש מחמת הרגל"
     },
     {
       "citation_id": "cit-mem-vaeschanan-5670-03-s02-01",
@@ -896,7 +897,7 @@
         }
       ],
       "angle_id": "ang-8987278e",
-      "angle_label_he": "תירוץ ראשון שהתחיה תלויה בתשוקה הראשונית העלולה להיחלש",
+      "angle_label_he": "תירוץ ראשון שהתחיה תלויה בתשוקה הראשונית העלולה להיחלש מחמת הרגל",
       "apparatus_tier": "makor",
       "chain_children": [
         {
@@ -926,53 +927,48 @@
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "חידושי הרד״ל על שמות רבה ט׳:א׳:ד׳",
-      "sefaria_ref": "Chidushei HaRadal on Shemot Rabbah 9:1:4",
-      "sefaria_url": "https://www.sefaria.org/Chidushei_HaRadal_on_Shemot_Rabbah_9.1.4",
-      "canonical_excerpt_he": "...ששגרו כו' נטלו אותו סימן כו'. אפשר סימן זה היה שפסוקים אלו נשגרו בפיהם ברוה\"ק נפלו לתוך פיהן (ואפשר היה זה דאקריינהו פסוקי אלו בחלמייהו או השכימו ונפלו לתוך פיהם דאמרינן בברכות ה\"ז נבואה קטנה) או מה ששמעו גבריאל עונה אחריהן נטלו לסימן (וע' יד\"מ שכתב שהיה ליל פסח וכ\"ה לקמן ס\"פ י\"ח. אבל בשה\"ר פ\"ז אמרו שהיה ביוהכ\"פ) וכאן משמע שירדו בסימן הבטחה שינצלו. אבל בשה\"ר שם אמרו שהקב\"ה השיב להן ע\"י יחזקאל שלא יתקיים עליהם ואמרו המוסר עצמו ע\"מ לעשות לו נס אין עושין לו נס (ועי' בב\"ר פנ\"ו ובספרי האזינו ס\"פ ש\"ו) ובפסחים (קי\"ח.) איתא ג\"כ שחמ\"ו אמרו פסוקים אלו בירידתן ע\"ש:",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
+      "display_ref_he": "שמות רבה ט׳:א׳:ד׳",
+      "sefaria_ref": "External:שמות רבה ט׳:א׳:ד׳",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
         "confidence": 0.99,
         "audit_id": "aud-cit-vaeschanan-5670-03-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6037,
-          "weakest_dimension": "chronological_plausibility",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.12
+            "chronological_plausibility": 0.95
           },
           "action_flags": [
-            "UNATTRIBUTED_LATE_CONCURRENCY"
+            "UNVERIFIED_EXTERNAL_TEXT"
           ],
-          "recommended_action": "re_retrieve_classical_or_prune"
+          "recommended_action": "resolve_external_source_text"
         }
       },
-      "quote_spans": [
-        [
-          437,
-          464
-        ]
+      "apparatus_tier": "makor",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Chidushei HaRadal on Shemot Rabbah 9:1:4",
+          "display_he": "חידושי הרד״ל על שמות רבה ט׳:א׳:ד׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור הראשי",
+          "source_text_available": true
+        }
       ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Chidushei_HaRadal_on_Shemot_Rabbah_9.1.4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Chidushei_HaRadal_on_Shemot_Rabbah_9.1.4",
-      "apparatus_tier": "makor"
+      "unresolved_source_id": "unres-7e9cf4303a"
     },
     {
       "citation_id": "cit-vaeschanan-5670-03-10",
@@ -1375,7 +1371,7 @@
       "blueprint_step_id": "p1-m1",
       "dibur_hamatchil_he": "היום הזה ראינו כי ידבר",
       "title_he": "הצגת הסתירה בדברי ישראל בין ראיית החיות בדיבור לבין חשש המיתה",
-      "synthesis_he": "דברים ה׳:כ״א–כ״ב: הצגת הסתירה בדברי ישראל בין ראיית החיות בדיבור לבין חשש · אדרת אליהו, דברים ה׳:כ״א:א׳: הגר״א מתרץ את הסתירה בין וחי ללמה נמות באמצעות חמש מדרגות בשמות האדם · קדושת לוי, דברים, ואתחנן כ״ה: יישוב הסתירה בקדושת לוי מצד התעוררות האש הפנימית שבישראל בשמיעת דבר קדושה · נועם אלימלך, ספר דברים, ואתחנן ד׳:א׳: יישוב סתירת הכתובים בנועם אלימלך באמצעות בחינת הצדיק הממתיק את הדינים",
+      "synthesis_he": "דברים ה׳:כ״א–כ״ב: הצגת הסתירה בדברי ישראל בין ראיית החיות בדיבור לבין חשש המיתה · אדרת אליהו, דברים ה׳:כ״א:א׳: הגר״א מתרץ את הסתירה בין וחי ללמה נמות באמצעות חמש מדרגות בשמות האדם · קדושת לוי, דברים, ואתחנן כ״ה: יישוב הסתירה בקדושת לוי מצד התעוררות האש הפנימית שבישראל בשמיעת דבר קדושה · נועם אלימלך, ספר דברים, ואתחנן ד׳:א׳: יישוב סתירת הכתובים בנועם אלימלך באמצעות בחינת הצדיק הממתיק את הדינים",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",
@@ -1384,7 +1380,7 @@
           "sefaria_ref": "Deuteronomy 5:21-22",
           "source_url": "https://www.sefaria.org/Deuteronomy_5.21-22",
           "excerpt_he": "וַתֹּאמְר֗וּ הֵ֣ן הֶרְאָ֜נוּ יְהֹוָ֤ה אֱלֹהֵ֙ינוּ֙ אֶת־כְּבֹד֣וֹ וְאֶת־גׇּדְל֔וֹ וְאֶת־קֹל֥וֹ שָׁמַ֖עְנוּ מִתּ֣וֹךְ הָאֵ֑שׁ הַיּ֤וֹם הַזֶּה֙ רָאִ֔ינוּ",
-          "note_he": "הצגת הסתירה בדברי ישראל בין ראיית החיות בדיבור לבין חשש"
+          "note_he": "הצגת הסתירה בדברי ישראל בין ראיית החיות בדיבור לבין חשש המיתה"
         },
         {
           "stratum": "rishonim_supercommentaries",
@@ -1421,7 +1417,7 @@
       "blueprint_step_id": "p2-m1",
       "dibur_hamatchil_he": "ויובן במאמר הש\"ס שבת (פ\"ח:)",
       "title_he": "תירוץ ראשון שהתחיה תלויה בתשוקה הראשונית העלולה להיחלש מחמת הרגל",
-      "synthesis_he": "בראשית ב׳:ה׳: המקור המרכזי בסוגיא: בראשית ב׳:ה׳. · אלשיך על התורה, בראשית ב׳:ה׳:ב׳: האלשיך מבאר בבריאת המטר שהשפע העליון יורד רק בחיבור עם התעוררות המים התחתונים · תפארת ישראל ל״א:י׳: בתפארת ישראל מבאר המהר״ל את הגמרא בשבת מצד ביטול מציאות הנבראים מול הסיבה הראשונה, ולא רק מצד התשוקה · רסיסי לילה נ״ו:ג׳: ברסיסי לילה מבאר רבי צדוק הכהן מלובלין כי בהרגשת אמיתתו יתברך מתכללת הנפש במקורה ואינה מתקיימת בלבוש חיות גופנית רגילה.",
+      "synthesis_he": "בראשית ב׳:ה׳: תירוץ ראשון שהתחיה תלויה בתשוקה הראשונית העלולה להיחלש מחמת הרגל · אלשיך על התורה, בראשית ב׳:ה׳:ב׳: האלשיך מבאר בבריאת המטר שהשפע העליון יורד רק בחיבור עם התעוררות המים התחתונים · תפארת ישראל ל״א:י׳: בתפארת ישראל מבאר המהר״ל את הגמרא בשבת מצד ביטול מציאות הנבראים מול הסיבה הראשונה, ולא רק מצד התשוקה · רסיסי לילה נ״ו:ג׳: ברסיסי לילה מבאר רבי צדוק הכהן מלובלין כי בהרגשת אמיתתו יתברך מתכללת הנפש במקורה ואינה מתקיימת בלבוש חיות גופנית רגילה.",
       "steps": [
         {
           "stratum": "chazal_piyyut_midrash",
@@ -1430,7 +1426,7 @@
           "sefaria_ref": "Genesis 2:5",
           "source_url": "https://www.sefaria.org/Genesis_2.5",
           "excerpt_he": "וְכֹ֣ל ׀ שִׂ֣יחַ הַשָּׂדֶ֗ה טֶ֚רֶם יִֽהְיֶ֣ה בָאָ֔רֶץ וְכׇל־עֵ֥שֶׂב הַשָּׂדֶ֖ה טֶ֣רֶם יִצְמָ֑ח כִּי֩ לֹ֨א הִמְטִ֜יר יְהֹוָ֤ה אֱלֹהִים֙ עַל־הָאָ֔רֶץ",
-          "note_he": "המקור המרכזי בסוגיא: בראשית ב׳:ה׳."
+          "note_he": "תירוץ ראשון שהתחיה תלויה בתשוקה הראשונית העלולה להיחלש מחמת הרגל"
         },
         {
           "stratum": "rishonim_supercommentaries",

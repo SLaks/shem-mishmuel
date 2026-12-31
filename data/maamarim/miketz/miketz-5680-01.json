@@ -2490,7 +2490,6 @@
         ]
       ],
       "angle_id": "ang-7cf7dddf",
-      "angle_label_he": "המדרש על מתנות האומות וחיזוק התמיהה על טעותם",
       "apparatus_tier": "makor"
     },
     {
@@ -2715,51 +2714,51 @@
         "char_end": 562,
         "exact_text": "בהא דוכל כך למה לא על נטילת חכמה מהם אמר אלא זה שהניחו הקב\"ה שישאל להחכמים והחרטומים ואח\"כ הזכיר שר המשקים את יוסף"
       },
-      "category": "acharonim_chassidus",
+      "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
       "usage_role": "kushya_target",
-      "display_ref_he": "מתנות כהונה על בראשית רבה פ״ט:ו׳:ח׳",
-      "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 89:6:8",
-      "sefaria_url": "https://www.sefaria.org/Matnot_Kehunah_on_Bereshit_Rabbah_89.6.8",
-      "canonical_excerpt_he": "וכל כך למה. הניחו הקב\"ה שישאל החכמים והחרטומים ואחר כך הזכיר שר המשקים את יוסף כדמפרש ואזיל:",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט משולב בביאור המאמר תוך שמירה על עיקר לשון המקור"
-      },
+      "display_ref_he": "בראשית רבה פ״ט:ו׳:ח׳",
+      "sefaria_ref": "External:בראשית רבה פ״ט:ו׳:ח׳",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "unconfirmed_marked_circle",
         "method": "context_free_verifier_agent",
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5680-01-s04-250",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7138,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
+          "composite_score": 0.45,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.7605,
-            "relevance": 0.9,
-            "topic_alignment": 0.8332,
-            "surrounding_context": 0.45,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.92
+            "chronological_plausibility": 0.95
           },
           "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
+            "UNVERIFIED_EXTERNAL_TEXT"
           ],
-          "recommended_action": "blind_review_surrounding_context"
+          "recommended_action": "resolve_external_source_text"
         }
       },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Matnot_Kehunah_on_Bereshit_Rabbah_89.6.8",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Matnot_Kehunah_on_Bereshit_Rabbah_89.6.8",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "makor",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 89:6:8",
+          "display_he": "מתנות כהונה על בראשית רבה פ״ט:ו׳:ח׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור הראשי",
+          "source_text_available": true
+        }
+      ],
+      "unresolved_source_id": "unres-1532acb434"
     },
     {
       "citation_id": "cit-mem-miketz-5680-01-s05-01",
@@ -3107,7 +3106,7 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_3.20",
       "angle_id": "ang-a32a94de",
-      "angle_label_he": "יסוד הדעת בהתחברות המוח והלב ובסוד שמירת הברית",
+      "angle_label_he": "יסוד ההבדל בין חכמת האומות לדעת ישראל המבחינה בין קודש לחול",
       "apparatus_tier": "makor"
     },
     {
@@ -3160,7 +3159,7 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Haggai_2.11",
       "angle_id": "ang-d7c43d7d",
-      "angle_label_he": "יסוד הדעת בהתחברות המוח והלב ובסוד שמירת הברית",
+      "angle_label_he": "טומאת השמנים במזיד על ידי היוונים כמאבק בבחינת הדעת שבטהרות",
       "apparatus_tier": "remez"
     },
     {
@@ -3561,8 +3560,7 @@
         ]
       ],
       "apparatus_tier": "remez",
-      "angle_id": "ang-eba6f7a3",
-      "angle_label_he": "תירוץ טעות החרטומים בהיעדר הדעת המבדילה משורשי הקדושה"
+      "angle_id": "ang-eba6f7a3"
     },
     {
       "citation_id": "cit-cue-miketz-5680-01-s08-258",
@@ -3678,7 +3676,6 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Proverbs_14.6",
       "angle_id": "ang-11001a73",
-      "angle_label_he": "תירוץ טעות החרטומים בהיעדר הדעת המבדילה משורשי הקדושה",
       "apparatus_tier": "remez",
       "extra_anchors": [
         {
@@ -3857,7 +3854,7 @@
         ]
       ],
       "angle_id": "ang-6944d8ce",
-      "angle_label_he": "שאלת נס השמן ושליטת היוונים מחמת פגם הברית",
+      "angle_label_he": "השגת החכמה העליונה בשמן והקבלת חודש מילה ושבת לשלשת חלקי האדם",
       "apparatus_tier": "makor"
     },
     {
@@ -4091,7 +4088,6 @@
         ]
       ],
       "angle_id": "ang-49f9f744",
-      "angle_label_he": "תירוץ הצורך בנס השמן שגילה דחיית הטומאה לגמרי",
       "apparatus_tier": "makor"
     },
     {
@@ -4311,7 +4307,6 @@
         ]
       ],
       "angle_id": "ang-33d41f89",
-      "angle_label_he": "בניין קדושת השבת על יסוד התורה שבאדם",
       "apparatus_tier": "remez"
     },
     {
@@ -4364,7 +4359,8 @@
       "source_license_url": "https://www.sefaria.org/The_Gate_of_Unity_21.25",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/The_Gate_of_Unity_21.25",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "source_text_available": true
     },
     {
       "citation_id": "cit-mem-miketz-5680-01-s13-01",
