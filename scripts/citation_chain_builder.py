@@ -4766,7 +4766,6 @@ def unify_intra_maamar_unresolved(doc: JsonObject, lic_resolver: Any) -> bool:
     return changed
 
 
-
 from functools import lru_cache as _ccb_lru_cache
 
 
@@ -4869,8 +4868,7 @@ def _match_commentator_en_prefixes(ext_title_nq: str) -> tuple[str, ...]:
     out: list[str] = []
     for he_keys, en_prefs in _get_registry_commentator_prefix_map():
         if any(
-            probe == hk or probe.startswith((f"{hk} על ", f"פירוש {hk}", f"ב{hk} ", f"ה{hk} על "))
-            for hk in he_keys
+            probe == hk or probe.startswith((f"{hk} על ", f"פירוש {hk}", f"ב{hk} ", f"ה{hk} על ")) for hk in he_keys
         ):
             for ep in en_prefs:
                 if ep not in out:
@@ -6301,7 +6299,8 @@ def enforce_primary_source_honesty(
                                     _req_ov = 0.60 if _b_scope != "%" else 0.72
                                     if all(st_w in _pv_txt for st_w in _par_stems) and (
                                         _has_syn_swap
-                                        or czm.asymmetric_word_overlap(" ".join(_t_words), str(_pvr[3] or "")) >= _req_ov
+                                        or czm.asymmetric_word_overlap(" ".join(_t_words), str(_pvr[3] or ""))
+                                        >= _req_ov
                                     ):
                                         best_row_h = _pvr
                                         cit["citation_mode"] = "paraphrase"

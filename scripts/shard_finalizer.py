@@ -706,7 +706,10 @@ def finalize_shard(
                             anc_sf,
                         )
                     )
-                elif _czm_sf.asymmetric_word_overlap(anc_sf, new_ex_sf) >= 0.72 or str(c_now_sf.get("citation_mode") or "") == "paraphrase":
+                elif (
+                    _czm_sf.asymmetric_word_overlap(anc_sf, new_ex_sf) >= 0.72
+                    or str(c_now_sf.get("citation_mode") or "") == "paraphrase"
+                ):
                     feedback_events.append(("witness_upgrade", mid_sf, f"{old_r_sf}=>{new_r_sf}", anc_sf))
 
     # 2. Ensure `rashei_tevos` is populated before `(דפוס: ...)` -> `typos[]` bridge runs on new shard imports
@@ -962,7 +965,6 @@ def mine_corpus_adaptive_angle_and_honorific_patterns(
                 )
             n_hon += 1
     return n_ubiq, n_hon
-
 
 
 def mine_corpus_quote_worthiness_and_morph_feedback(

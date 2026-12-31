@@ -624,10 +624,10 @@ def _match_chillul_hashem_shechinah_constellation(thesis_blob: str, segs_raw: st
     has_chillul_motif = any(k in segs_raw for k in ("חילול שם שמים", "חילול השם", "חילול ה'")) and any(
         k in thesis_blob or k in segs_raw for k in ("צער השכינה", "כבוד שמים", "שיתוף השכינה", "קידוש שם שמים")
     )
-    has_shechinah_kitrug = has_sanh46 and any(
-        k in thesis_blob for k in ("מקטרגים", "המקטרגים", "צער השכינה", "שיתוף")
+    has_shechinah_kitrug = has_sanh46 and any(k in thesis_blob for k in ("מקטרגים", "המקטרגים", "צער השכינה", "שיתוף"))
+    return bool(
+        has_shechinah_kitrug or has_ezek36 or (has_chillul_motif and ("גלות" in segs_raw or "מדין" in segs_raw))
     )
-    return bool(has_shechinah_kitrug or has_ezek36 or (has_chillul_motif and ("גלות" in segs_raw or "מדין" in segs_raw)))
 
 
 _CURATED_CONSTELLATION_SPECS: tuple[ConstellationSpec, ...] = (
@@ -662,9 +662,7 @@ def _extract_shard_thesis_profile(doc: Mapping[str, object]) -> tuple[str, str, 
     raw_cy = mavo_obj.get("core_yesod")
     cy_obj: Mapping[str, object] = raw_cy if isinstance(raw_cy, Mapping) else {}
     yesod = str(cy_obj.get("statement_he") or "").strip()
-    segs_raw = " ".join(
-        str(s.get("source_raw") or "") for s in _as_list(doc.get("segments")) if isinstance(s, Mapping)
-    )
+    segs_raw = " ".join(str(s.get("source_raw") or "") for s in _as_list(doc.get("segments")) if isinstance(s, Mapping))
     disp_by_ref: dict[str, str] = {}
     refs: set[str] = set()
     for c in _as_list(doc.get("citations")):
@@ -745,9 +743,7 @@ def _enroll_and_emit_constellation_theme(
         raw_tm = doc_c.get("theme_memberships")
         tm_list = [dict(x) for x in raw_tm if isinstance(x, Mapping)] if isinstance(raw_tm, list) else []
         centrality_val = (
-            "flagship"
-            if idx_c in (1, n_cands)
-            else ("core" if bool(c_refs_set & anchor_ref_set) else "supporting")
+            "flagship" if idx_c in (1, n_cands) else ("core" if bool(c_refs_set & anchor_ref_set) else "supporting")
         )
         desired_tm: dict[str, object] = {
             "theme_id": theme_id,
@@ -787,9 +783,7 @@ def _enroll_and_emit_constellation_theme(
         "executive_synthesis_he": executive_synthesis_he,
         "chronological_evolution_note_he": chronological_evolution_note_he,
         "related_topic_ids": [],
-        "shared_canonical_anchors": [
-            {"sefaria_ref": sr, "display_ref_he": disp or sr} for sr, disp in anchors
-        ],
+        "shared_canonical_anchors": [{"sefaria_ref": sr, "display_ref_he": disp or sr} for sr, disp in anchors],
         "study_pathway": pathway,
         "verification": {
             "status": "verified",
@@ -999,10 +993,7 @@ def discover_and_promote_cross_section_themes(
                 mids_by_ref[sr].append(mid)
 
     ubiq_cap = max(3, int(n_total * 0.35))
-    corpus_idf = {
-        st: round(math.log(1.0 + n_total / max(1, df)), 4)
-        for st, df in stem_doc_freq.items()
-    }
+    corpus_idf = {st: round(math.log(1.0 + n_total / max(1, df)), 4) for st, df in stem_doc_freq.items()}
     eligible_refs = sorted(sr for sr, ml in mids_by_ref.items() if 3 <= len(ml) <= max(10, int(n_total * 0.08)))
 
     def _base_work_and_locus(sref: str) -> tuple[str, str]:
@@ -1051,7 +1042,8 @@ def discover_and_promote_cross_section_themes(
                 for ph_hit in matched_in_m:
                     concept_votes[ph_hit] += 1
             shared_concepts = [
-                ph for ph, cnt in sorted(concept_votes.items(), key=lambda kv: (-kv[1], -len(kv[0]), kv[0]))
+                ph
+                for ph, cnt in sorted(concept_votes.items(), key=lambda kv: (-kv[1], -len(kv[0]), kv[0]))
                 if cnt >= min_stem_support
             ]
             stem_votes: Counter[str] = Counter()
@@ -1098,7 +1090,9 @@ def discover_and_promote_cross_section_themes(
         disp_b = disp_global.get(ref_b, ref_b)
         concept_head = " ו".join(dict.fromkeys(t for t in surface_terms if len(t) >= 3))
         synth_title = trim_word_boundary(
-            f"{concept_head}: הזיקה בין {disp_a} לבין {disp_b}" if concept_head else f"הזיקה הפנימית בין {disp_a} לבין {disp_b}",
+            f"{concept_head}: הזיקה בין {disp_a} לבין {disp_b}"
+            if concept_head
+            else f"הזיקה הפנימית בין {disp_a} לבין {disp_b}",
             110,
         )
         synth_exec = trim_word_boundary(
@@ -1116,7 +1110,7 @@ def discover_and_promote_cross_section_themes(
         yr_f_raw = shard_docs[shared_mids[0]].get("year")
         yr_l_raw = shard_docs[shared_mids[-1]].get("year")
         yr_first = str(yr_f_raw.get("hebrew") or "") if isinstance(yr_f_raw, Mapping) else ""
-        yr_last = str(yr_l_raw.get("hebrew") or "") if isinstance(yr_l_raw, Mapping) else "" 
+        yr_last = str(yr_l_raw.get("hebrew") or "") if isinstance(yr_l_raw, Mapping) else ""
         synth_q = f"מהו היסוד המשותף הקושר את {disp_a} ואת {disp_b} במהלכי השם משמואל לאורך השנים והפרשיות?"
         synth_evol = (
             f"המהלך נפתח ב{yr_first} ({sec_title_by_id.get(str(shard_docs[shared_mids[0]].get('section_id') or ''), '')}) "
@@ -1324,15 +1318,14 @@ def generalize_and_reslug_themes_corpus(
         pathway = [p for p in raw_pw if isinstance(p, Mapping)] if isinstance(raw_pw, list) else []
 
         dom_sec, ex_share, non_home_secs, mids_by_sec = compute_theme_ex_scope_share(pathway, maamar_sec_by_id)
-        was_generalized = bool(th.get("scope_generalized")) or (f"scope_generalized::{old_tid}" in promoted_hysteresis_keys)
+        was_generalized = bool(th.get("scope_generalized")) or (
+            f"scope_generalized::{old_tid}" in promoted_hysteresis_keys
+        )
         moed_secs_in_theme = [sec_k for sec_k in mids_by_sec if is_moed_section(sec_k)]
         has_holiday_cross_scope = bool(moed_secs_in_theme) and non_home_secs >= 1
-        should_generalize = (
-            not _is_hysteresis_revoked(eff_store, f"scope_generalized::{old_tid}")
-            and (
-                (ex_share >= promote_ex_scope_min and (non_home_secs >= 2 or has_holiday_cross_scope))
-                or (was_generalized and ex_share >= demote_ex_scope_floor)
-            )
+        should_generalize = not _is_hysteresis_revoked(eff_store, f"scope_generalized::{old_tid}") and (
+            (ex_share >= promote_ex_scope_min and (non_home_secs >= 2 or has_holiday_cross_scope))
+            or (was_generalized and ex_share >= demote_ex_scope_floor)
         )
 
         if AUTO_THEME_SLUG_RE.match(old_tid):

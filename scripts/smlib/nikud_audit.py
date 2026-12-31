@@ -99,9 +99,7 @@ _HITPAEL_INF_U_RE = re.compile(
     )
 )
 _NIPHAL_PL_FUTURE_RE = re.compile(
-    canonicalize_pointed_hebrew_key(
-        r"^(?P<pf>[וְוּשֶׁ]*)?(?P<pers>יִ|תִּ|תִ)(?P<c1>[א-ת])ָּ(?P<c2>[א-ת])ְ(?P<c3>[א-ת])וּ$"
-    )
+    canonicalize_pointed_hebrew_key(r"^(?P<pf>[וְוּשֶׁ]*)?(?P<pers>יִ|תִּ|תִ)(?P<c1>[א-ת])ָּ(?P<c2>[א-ת])ְ(?P<c3>[א-ת])וּ$")
 )
 _TSERE_YOD_SUFFIX = canonicalize_pointed_hebrew_key("ֵי")
 _SHURUK_SUFFIX = canonicalize_pointed_hebrew_key("וּ")

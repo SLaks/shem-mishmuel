@@ -197,9 +197,7 @@ class TestUserReport24SystemicFixes(unittest.TestCase):
         self.assertIsNotNone(detect_contextual_morph_nikud_trap(hit_key, "הִתְרַחֲקוּ", "עַל", "מֵאֵת"))
         # 1pl -נוּ excluded
         self.assertIsNone(
-            detect_contextual_morph_nikud_trap(
-                canonicalize_pointed_hebrew_key("בְּהִתְעוֹרְרָנוּ"), "בְּהִתְעוֹרְרָנוּ", "", ""
-            )
+            detect_contextual_morph_nikud_trap(canonicalize_pointed_hebrew_key("בְּהִתְעוֹרְרָנוּ"), "בְּהִתְעוֹרְרָנוּ", "", "")
         )
         # Law N2: Passive Niphal 3mp & 2mp before transitive את -> Qal active
         nip_key = canonicalize_pointed_hebrew_key("יִסָּתְמוּ")
@@ -250,9 +248,7 @@ class TestUserReport24SystemicFixes(unittest.TestCase):
             )
             store.save()
             clear_learning_store_cache()
-            learned_ns = repair_contextual_morph_nikud_token(
-                "מְלָאכוּתֵי", "מלאכותי", "דָּבָר", "מְאֹד", learning_path=lp
-            )
+            learned_ns = repair_contextual_morph_nikud_token("מְלָאכוּתֵי", "מלאכותי", "דָּבָר", "מְאֹד", learning_path=lp)
             if learned_ns is None:
                 self.fail("Expected adaptive nisba repair on מלאכותי")
             self.assertTrue(learned_ns[0].endswith("ִי"))
@@ -261,9 +257,7 @@ class TestUserReport24SystemicFixes(unittest.TestCase):
             store.pin("nikud", "suppressed_morph_rules", "colloc_singular_nisba_chirik:מלאכותי")
             store.save()
             clear_learning_store_cache()
-            self.assertIsNone(
-                repair_contextual_morph_nikud_token("מְלָאכוּתֵי", "מלאכותי", "דָּבָר", "מְאֹד", learning_path=lp)
-            )
+            self.assertIsNone(repair_contextual_morph_nikud_token("מְלָאכוּתֵי", "מלאכותי", "דָּבָר", "מְאֹד", learning_path=lp))
 
         # Verify repair_nikud_and_homographs delegates cleanly to SSOT
         doc = {
@@ -271,8 +265,8 @@ class TestUserReport24SystemicFixes(unittest.TestCase):
             "segments": [
                 {
                     "seg_index": 1,
-                    "source_raw": 'על התרחקו מאת ה\' בע"כ יסתמו את פיהם בלבוש חומרי מאד',
-                    "source_nikud": 'עַל הִתְרַחֲקוּ מֵאֵת ה\' בע"כ יִסָּתְמוּ אֶת פִּיהֶם בִּלְבוּשׁ חוּמְרֵי מְאֹד',
+                    "source_raw": "על התרחקו מאת ה' בע\"כ יסתמו את פיהם בלבוש חומרי מאד",
+                    "source_nikud": "עַל הִתְרַחֲקוּ מֵאֵת ה' בע\"כ יִסָּתְמוּ אֶת פִּיהֶם בִּלְבוּשׁ חוּמְרֵי מְאֹד",
                 }
             ],
             "citations": [],
@@ -379,7 +373,7 @@ class TestUserReport24SystemicFixes(unittest.TestCase):
             lp = Path(td) / "learning.json"
             store = AdaptiveLearningStore.load(lp)
             reg = get_works_registry()
-            raw = 'מגדפין את תורת ישראל והאבות ומשה רבינו ע"ה שיהי\' חילול שם שמים בדבר'
+            raw = "מגדפין את תורת ישראל והאבות ומשה רבינו ע\"ה שיהי' חילול שם שמים בדבר"
             c_ent = {
                 "citation_id": "cit-mem-s05-03",
                 "seg_index": 5,

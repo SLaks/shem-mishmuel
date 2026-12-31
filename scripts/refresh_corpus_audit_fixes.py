@@ -262,7 +262,10 @@ def refresh_shard_in_place(
                             anc_ex_h,
                         )
                     )
-                elif _czm_fb.asymmetric_word_overlap(anc_ex_h, new_ex_h) >= 0.72 or str(c_now.get("citation_mode") or "") == "paraphrase":
+                elif (
+                    _czm_fb.asymmetric_word_overlap(anc_ex_h, new_ex_h) >= 0.72
+                    or str(c_now.get("citation_mode") or "") == "paraphrase"
+                ):
                     feedback_events.append(("witness_upgrade", mid_doc, f"{old_r}=>{new_r}", anc_ex_h))
         if ccb.unify_intra_maamar_unresolved(doc, lic_resolver):
             stats["intra_maamar_unresolved_unified_shards"] += 1
@@ -609,7 +612,10 @@ def _run_refresh(
                         from smlib.works_registry import get_works_registry as _gwr_fb
 
                         bad_ref_fb, reason_fb = payload_fb.split("||", 1)
-                        if ex_fb and reason_fb in ("entity_or_quantifier_only_allusion", "adaptive_non_citational_phrase"):
+                        if ex_fb and reason_fb in (
+                            "entity_or_quantifier_only_allusion",
+                            "adaptive_non_citational_phrase",
+                        ):
                             store_fb.revoke_non_citational_phrase(
                                 ex_fb,
                                 source_id=mid_fb,
