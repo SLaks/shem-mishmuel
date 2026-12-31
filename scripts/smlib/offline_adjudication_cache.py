@@ -13,7 +13,6 @@ normal CI or `PIPELINE_STAGES`:
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
-from datetime import datetime, timezone
 import hashlib
 import os
 from pathlib import Path
@@ -73,7 +72,9 @@ def compute_adjudication_key(
 
 
 def _utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+    from .io import utc_now_iso
+
+    return utc_now_iso()
 
 
 def _load_cache_doc(path: Path) -> OfflineAdjudicationCacheDoc:

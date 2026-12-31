@@ -381,7 +381,7 @@ export const TocSidebar = memo(function TocSidebar(): ReactNode {
 
   const occasionGroups = useMemo(() => {
     if (toc === null || tocAxis !== "occasions") return [];
-    const occSources = toc.special_occasions_index ?? toc.occasion_buckets ?? [];
+    const occSources = toc.special_occasions_index ?? [];
     const out: {
       readonly secKey: string;
       readonly bucketId: string;
@@ -435,10 +435,6 @@ export const TocSidebar = memo(function TocSidebar(): ReactNode {
           </p>
         );
       }
-
-      const futureTitles = (toc.future_sections ?? [])
-        .map((s) => s.title_he)
-        .join(" · ");
 
       return (
         <>
@@ -517,19 +513,6 @@ export const TocSidebar = memo(function TocSidebar(): ReactNode {
               </section>
             );
           })}
-          {!isSearchActive && futureTitles !== "" && (
-            <div
-              dir={dir}
-              style={{
-                padding: "0.85rem",
-                textAlign: "center",
-                fontSize: "0.74rem",
-                color: "var(--ink-faint)",
-              }}
-            >
-              {dict.tocFutureParshiyos} {futureTitles}
-            </div>
-          )}
         </>
       );
     }

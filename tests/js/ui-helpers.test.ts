@@ -10,6 +10,7 @@ import {
   getNumberedCitations,
   inferAuditSectionFromId,
   intToGematria,
+  isExternalRef,
   isSourceTextUnavailable,
   resolveCitationParam,
   safeHttpUrl,
@@ -92,6 +93,17 @@ describe("stripExtPrefix / formatRefUi", () => {
     assert.equal(stripExtPrefix("wikisource:lowercase"), null);
     assert.equal(stripExtPrefix(""), "");
     assert.equal(stripExtPrefix(null), "");
+  });
+
+  it("recognizes every EXTERNAL_REF_PREFIXES entry via isExternalRef while excluding Sefaria and empty refs", () => {
+    for (const pref of EXTERNAL_REF_PREFIXES) {
+      assert.equal(isExternalRef(`${pref}אבני נזר`), true, `expected isExternalRef true for ${pref}`);
+    }
+    assert.equal(isExternalRef("Genesis 1:1"), false);
+    assert.equal(isExternalRef("Shabbat 21b:2"), false);
+    assert.equal(isExternalRef(""), false);
+    assert.equal(isExternalRef(null), false);
+    assert.equal(isExternalRef(undefined), false);
   });
 
   it("prefers the Hebrew display ref, then the stripped external key, then the raw ref", () => {

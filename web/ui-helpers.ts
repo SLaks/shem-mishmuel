@@ -147,6 +147,15 @@ export function stripExtPrefix(sref: string | null | undefined): string | null {
   return null;
 }
 
+/**
+ * Return `true` when `sref` begins with any non-Sefaria external provider prefix
+ * (`External:`, `Otzaria:`, `Wikisource:`, `Dicta:`, `Curated:`, etc. from `EXTERNAL_REF_PREFIXES`).
+ */
+export function isExternalRef(sref: string | null | undefined): boolean {
+  if (!sref) return false;
+  return stripExtPrefix(sref) !== null;
+}
+
 /** Prefer the Hebrew display ref (with canonical Hebrew year display); otherwise show the Sefaria ref minus any external prefix. */
 export function formatRefUi(
   sefariaRef: string | null | undefined,

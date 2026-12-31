@@ -395,12 +395,52 @@ def is_moed_section(section_id: str) -> bool:
     return norm in MOED_SECTION_IDS
 
 
+_SECTION_ALIAS_TO_ID: dict[str, str] = {}
+for _sef_k, (_sec_id, _vol_id, _stype, _ord_v, _title_he, _aliases) in NODE_CATALOG.items():
+    _SECTION_ALIAS_TO_ID[_sec_id.lower()] = _sec_id
+    _SECTION_ALIAS_TO_ID[_sec_id.lower().replace("-", "_")] = _sec_id
+    _SECTION_ALIAS_TO_ID[_sef_k.lower()] = _sec_id
+    _SECTION_ALIAS_TO_ID[f"shem mishmuel, {_sef_k.lower()}"] = _sec_id
+    _SECTION_ALIAS_TO_ID[_title_he.strip()] = _sec_id
+    for _al in _aliases:
+        _al_norm = _al.strip().lower()
+        if _al_norm:
+            _SECTION_ALIAS_TO_ID[_al_norm] = _sec_id
+            _SECTION_ALIAS_TO_ID[_al_norm.replace(" ", "-")] = _sec_id
+            _SECTION_ALIAS_TO_ID[_al_norm.replace(" ", "_")] = _sec_id
+
+
+def resolve_section_id(raw_value: str) -> str | None:
+    """Resolve a section slug, Sefaria node name, Hebrew title, or alias to its canonical `SECTION_META_BY_ID` key."""
+    s = (raw_value or "").strip()
+    if not s:
+        return None
+    low = s.lower()
+    direct = _SECTION_ALIAS_TO_ID.get(low) or _SECTION_ALIAS_TO_ID.get(low.replace("_", "-"))
+    if direct is not None:
+        return direct
+    if low.startswith("shem mishmuel,"):
+        rest = low.split(",", 1)[1].strip()
+        for sep in (" ", ":", "."):
+            head = rest.split(sep, 1)[0].strip()
+            if head in _SECTION_ALIAS_TO_ID:
+                return _SECTION_ALIAS_TO_ID[head]
+        for sef_k, (sec_id, *_rest) in NODE_CATALOG.items():
+            if rest.startswith(sef_k.lower()):
+                return sec_id
+    return None
+
+
 # 68-section home typological entity priors so `mask_typological_entities_and_blend` treats in-parashah
 # protagonists as narrative-anchored across all 6 volumes rather than only 4 Bereishis parshiyos.
 SECTION_HOME_ENTITIES: dict[str, frozenset[str]] = {
-    "lech-lecha": frozenset({"ציון"}),
-    "vayera": frozenset({"ציון"}),
-    "toldos": frozenset({"יעקב", "עשו"}),
+    "introduction": frozenset(),
+    "bereishis": frozenset({"אדם"}),
+    "noach": frozenset({"נח"}),
+    "lech-lecha": frozenset({"אברהם", "ציון"}),
+    "vayera": frozenset({"אברהם", "יצחק", "ציון"}),
+    "chayei-sara": frozenset({"אברהם", "יצחק"}),
+    "toldos": frozenset({"יצחק", "יעקב", "עשו"}),
     "vayetzei": frozenset({"יעקב"}),
     "vayishlach": frozenset({"יעקב", "עשו", "שכם"}),
     "vayeshev": frozenset({"יוסף", "יהודה", "יעקב", "שכם"}),
@@ -412,6 +452,7 @@ SECTION_HOME_ENTITIES: dict[str, frozenset[str]] = {
     "bo": frozenset({"משה", "אהרן", "פרעה", "מצרים"}),
     "beshalach": frozenset({"משה", "פרעה", "מצרים"}),
     "yisro": frozenset({"משה", "אהרן", "מצרים"}),
+    "mishpatim": frozenset({"משה", "אהרן"}),
     "terumah": frozenset({"משה", "אהרן"}),
     "tetzaveh": frozenset({"משה", "אהרן"}),
     "ki-sisa": frozenset({"משה", "אהרן"}),
@@ -420,23 +461,106 @@ SECTION_HOME_ENTITIES: dict[str, frozenset[str]] = {
     "vayikra": frozenset({"משה", "אהרן"}),
     "tzav": frozenset({"משה", "אהרן"}),
     "shemini": frozenset({"משה", "אהרן"}),
+    "tazria": frozenset({"משה", "אהרן"}),
+    "metzora": frozenset({"משה", "אהרן"}),
     "acharei-mos": frozenset({"משה", "אהרן"}),
+    "kedoshim": frozenset({"משה", "אהרן"}),
     "emor": frozenset({"משה", "אהרן"}),
+    "behar": frozenset({"משה", "אהרן"}),
+    "bechukosai": frozenset({"משה"}),
     "bamidbar": frozenset({"משה", "אהרן"}),
+    "nasso": frozenset({"משה", "אהרן"}),
     "behaalotecha": frozenset({"משה", "אהרן"}),
-    "shelach": frozenset({"משה", "אהרן"}),
+    "shelach": frozenset({"משה", "אהרן", "יהושע"}),
     "korach": frozenset({"משה", "אהרן"}),
     "chukas": frozenset({"משה", "אהרן"}),
     "balak": frozenset({"משה"}),
     "pinchas": frozenset({"משה", "אהרן"}),
+    "matos": frozenset({"משה"}),
+    "masei": frozenset({"משה", "אהרן"}),
     "devarim": frozenset({"משה", "ציון"}),
     "vaeschanan": frozenset({"משה", "ציון"}),
-    "pesach": frozenset({"משה", "אהרן", "פרעה", "מצרים"}),
+    "eikev": frozenset({"משה"}),
+    "reeh": frozenset({"משה"}),
+    "shoftim": frozenset({"משה"}),
+    "ki-seitzei": frozenset({"משה"}),
+    "ki-savo": frozenset({"משה"}),
+    "nitzavim": frozenset({"משה"}),
+    "vayeilech": frozenset({"משה", "יהושע"}),
+    "haazinu": frozenset({"משה"}),
+    "vezos-haberachah": frozenset({"משה"}),
+    "likutim": frozenset(),
+    "erev-rosh-hashanah": frozenset(),
+    "rosh-hashanah": frozenset({"יצחק"}),
+    "shabbat-shuvah": frozenset(),
     "yom-kippur": frozenset({"אהרן"}),
+    "sukkot": frozenset(),
+    "shabbat-chol-hamoed-sukkot": frozenset(),
+    "hoshana-rabbah": frozenset(),
+    "shemini-atzeret": frozenset(),
     "chanukah": frozenset({"אהרן", "ציון"}),
+    "purim": frozenset(),
+    "pesach": frozenset({"משה", "אהרן", "פרעה", "מצרים"}),
+    "shavuot": frozenset({"משה"}),
 }
 
 _EXTRA_SECTION_BOUND_TOKENS: dict[str, tuple[str, ...]] = {
+    "introduction": ("הקדמה",),
+    "bereishis": ("מעשה בראשית", "אדם הראשון"),
+    "noach": ("דור המבול", "תיבת נח", "דור הפלגה"),
+    "lech-lecha": ("לך לך", "ברית בין הבתרים"),
+    "vayera": ("עקידת יצחק", "סדום"),
+    "chayei-sara": ("מערת המכפלה", "חיי שרה"),
+    "toldos": ("יעקב ועשו", "בכורה"),
+    "vayetzei": ("סולם יעקב", "לבן הארמי"),
+    "vayishlach": ("שרו של עשו", "מעבר יבוק"),
+    "vayeshev": ("מכירת יוסף", "ראובן", "תמר"),
+    "miketz": ("חלומות פרעה", "שנות הרעב"),
+    "vayigash": ("ויגש אליו יהודה",),
+    "vayechi": ("ברכת יעקב",),
+    "shemos": ("שעבוד מצרים", "הסנה"),
+    "vaera": ("עשר מכות", "ארבע לשונות של גאולה"),
+    "bo": ("קידוש החודש", "קרבן פסח"),
+    "beshalach": ("קריעת ים סוף", "שירת הים", "מן"),
+    "yisro": ("מתן תורה", "עשרת הדברות"),
+    "mishpatim": ("ואלה המשפטים", "נעשה ונשמע"),
+    "terumah": ("משכן", "ארון הברית"),
+    "tetzaveh": ("בגדי כהונה", "שמן זית זך"),
+    "ki-sisa": ("חטא העגל", "י״ג מדות"),
+    "vayakhel": ("הקהל", "מלאכת המשכן"),
+    "pekudei": ("פקודי המשכן", "הקמת המשכן"),
+    "vayikra": ("קרבנות", "ויקרא אל משה"),
+    "tzav": ("אש תמיד", "קרבן תודה"),
+    "shemini": ("יום השמיני", "נדב ואביהוא"),
+    "tazria": ("תזריע", "נגע צרעת"),
+    "metzora": ("מצורע", "טהרת מצורע"),
+    "acharei-mos": ("אחרי מות", "שעיר המשתלח"),
+    "kedoshim": ("קדושים תהיו", "ואהבת לרעך כמוך"),
+    "emor": ("אמור אל הכהנים", "מועדי ה'"),
+    "behar": ("שמיטה", "יובל", "הר סיני"),
+    "bechukosai": ("אם בחוקותי", "תוכחה"),
+    "bamidbar": ("מפקד בני ישראל", "דגלים"),
+    "nasso": ("ברכת כהנים", "נזיר", "חנוכת המזבח"),
+    "behaalotecha": ("בהעלותך את הנרות", "מנורה"),
+    "shelach": ("מרגלים", "ציצית"),
+    "korach": ("מחלוקת קרח", "מטה אהרן"),
+    "chukas": ("פרה אדומה", "מי מריבה"),
+    "balak": ("בלק ובלעם", "מה טובו"),
+    "pinchas": ("פנחס בן אלעזר", "ברית שלום"),
+    "matos": ("נדרים", "מלחמת מדין"),
+    "masei": ("מסעי בני ישראל", "ערי מקלט"),
+    "devarim": ("אלה הדברים", "איכה אשא"),
+    "vaeschanan": ("ואתחנן אל ה'", "שמע ישראל"),
+    "eikev": ("והיה עקב", "יראת ה'"),
+    "reeh": ("ראה אנכי", "ברכה וקללה"),
+    "shoftim": ("שופטים ושוטרים", "מלך"),
+    "ki-seitzei": ("כי תצא למלחמה", "השבת אבידה"),
+    "ki-savo": ("ביכורים", "כי תבוא"),
+    "nitzavim": ("אתם נצבים", "תשובה"),
+    "vayeilech": ("וילך משה", "הקהל"),
+    "haazinu": ("שירת האזינו",),
+    "vezos-haberachah": ("וזאת הברכה",),
+    "likutim": ("ליקוטים",),
     "erev-rosh-hashanah": ("ערב ראש השנה", "זכור ברית"),
     "rosh-hashanah": ("ראש השנה", "תקיעת שופר", "מלכויות"),
     "shabbat-shuvah": ("שבת שובה", "שבת תשובה"),
@@ -449,11 +573,88 @@ _EXTRA_SECTION_BOUND_TOKENS: dict[str, tuple[str, ...]] = {
     "purim": ("פורים", "מגילת אסתר", "המן", "מרדכי ואסתר"),
     "pesach": ("פסח", "ליל הסדר", "יציאת מצרים", "מצה ומרור"),
     "shavuot": ("חג השבועות", "שבועות", "מתן תורה"),
-    "vayeshev": ("מכירת יוסף", "ראובן", "תמר"),
-    "miketz": ("חלומות פרעה", "שנות הרעב"),
-    "vayigash": ("ויגש אליו יהודה",),
-    "vayechi": ("ברכת יעקב",),
-    "vaeschanan": ("ואתחנן אל ה'",),
+}
+
+# Canonical Yom Tov cross-parsha keyword guards keyed strictly by `SECTION_META_BY_ID` canonical slugs (R2-02).
+HOLIDAY_XPARSHA_KEYWORDS_HE: dict[str, tuple[str, tuple[str, ...]]] = {
+    "chanukah": ("Chanukah", ("חנוכה", "יון", "יוונים", "חשמונאי")),
+    "purim": ("Purim", ("פורים", "מגילה", "עמלק", "אסתר", "מרדכי", "המן")),
+    "pesach": ("Pesach", ("פסח", "מצרים", "מצה", "יציאת מצרים")),
+    "shavuot": ("Shavuot", ("שבועות", "מתן תורה", "סיני")),
+    "rosh-hashanah": ("Rosh Hashanah", ("ראש השנה", "שופר", "תקיעה", "מלכיות", "מלכויות")),
+    "yom-kippur": ("Yom Kippur", ("יום הכיפורים", 'יוה"כ', "כיפור", "כפרה", "תשובה")),
+    "sukkot": ("Sukkot", ("סוכות", "סוכה", "לולב", "אתרוג", "אושפיזין", "שמחת תורה")),
+}
+
+# Canonical 54-Parsha Midrash Rabbah chapter bounds (`(rabbah_book_en, min_ch, max_ch)`) across all 5 Chumashim.
+# Includes both canonical `SECTION_META_BY_ID` hyphenated slugs and underscore aliases for direct lookup.
+MIDRASH_RABBAH_PARSHA_RANGES: dict[str, tuple[str, int, int]] = {
+    "bereishis": ("Bereshit Rabbah", 1, 29),
+    "noach": ("Bereshit Rabbah", 30, 38),
+    "lech-lecha": ("Bereshit Rabbah", 39, 47),
+    "lech_lecha": ("Bereshit Rabbah", 39, 47),
+    "vayera": ("Bereshit Rabbah", 48, 57),
+    "vayeira": ("Bereshit Rabbah", 48, 57),
+    "chayei-sara": ("Bereshit Rabbah", 58, 62),
+    "chayei_sarah": ("Bereshit Rabbah", 58, 62),
+    "toldos": ("Bereshit Rabbah", 63, 67),
+    "vayetzei": ("Bereshit Rabbah", 68, 74),
+    "vayeitzei": ("Bereshit Rabbah", 68, 74),
+    "vayishlach": ("Bereshit Rabbah", 75, 83),
+    "vayeshev": ("Bereshit Rabbah", 84, 88),
+    "miketz": ("Bereshit Rabbah", 89, 92),
+    "vayigash": ("Bereshit Rabbah", 93, 95),
+    "vayechi": ("Bereshit Rabbah", 96, 100),
+    "shemos": ("Shemot Rabbah", 1, 5),
+    "vaera": ("Shemot Rabbah", 6, 12),
+    "vaeira": ("Shemot Rabbah", 6, 12),
+    "bo": ("Shemot Rabbah", 13, 19),
+    "beshalach": ("Shemot Rabbah", 20, 26),
+    "yisro": ("Shemot Rabbah", 27, 29),
+    "mishpatim": ("Shemot Rabbah", 30, 32),
+    "terumah": ("Shemot Rabbah", 33, 35),
+    "tetzaveh": ("Shemot Rabbah", 36, 37),
+    "ki-sisa": ("Shemot Rabbah", 38, 47),
+    "ki_sisa": ("Shemot Rabbah", 38, 47),
+    "vayakhel": ("Shemot Rabbah", 48, 50),
+    "pekudei": ("Shemot Rabbah", 51, 52),
+    "vayikra": ("Vayikra Rabbah", 1, 6),
+    "tzav": ("Vayikra Rabbah", 7, 10),
+    "shemini": ("Vayikra Rabbah", 11, 13),
+    "tazria": ("Vayikra Rabbah", 14, 15),
+    "metzora": ("Vayikra Rabbah", 16, 19),
+    "acharei-mos": ("Vayikra Rabbah", 20, 23),
+    "acharei_mos": ("Vayikra Rabbah", 20, 23),
+    "kedoshim": ("Vayikra Rabbah", 24, 25),
+    "emor": ("Vayikra Rabbah", 26, 32),
+    "behar": ("Vayikra Rabbah", 33, 34),
+    "bechukosai": ("Vayikra Rabbah", 35, 37),
+    "bamidbar": ("Bamidbar Rabbah", 1, 5),
+    "nasso": ("Bamidbar Rabbah", 6, 14),
+    "naso": ("Bamidbar Rabbah", 6, 14),
+    "behaalotecha": ("Bamidbar Rabbah", 15, 15),
+    "behaaloscha": ("Bamidbar Rabbah", 15, 15),
+    "shelach": ("Bamidbar Rabbah", 16, 17),
+    "korach": ("Bamidbar Rabbah", 18, 18),
+    "chukas": ("Bamidbar Rabbah", 19, 19),
+    "balak": ("Bamidbar Rabbah", 20, 20),
+    "pinchas": ("Bamidbar Rabbah", 21, 21),
+    "matos": ("Bamidbar Rabbah", 22, 22),
+    "masei": ("Bamidbar Rabbah", 23, 23),
+    "devarim": ("Devarim Rabbah", 1, 1),
+    "vaeschanan": ("Devarim Rabbah", 2, 2),
+    "eikev": ("Devarim Rabbah", 3, 3),
+    "reeh": ("Devarim Rabbah", 4, 4),
+    "shoftim": ("Devarim Rabbah", 5, 5),
+    "ki-seitzei": ("Devarim Rabbah", 6, 6),
+    "ki_seitzei": ("Devarim Rabbah", 6, 6),
+    "ki-savo": ("Devarim Rabbah", 7, 7),
+    "ki_savo": ("Devarim Rabbah", 7, 7),
+    "nitzavim": ("Devarim Rabbah", 8, 8),
+    "vayeilech": ("Devarim Rabbah", 9, 9),
+    "haazinu": ("Devarim Rabbah", 10, 10),
+    "vezos-haberachah": ("Devarim Rabbah", 11, 11),
+    "vezos_haberachah": ("Devarim Rabbah", 11, 11),
 }
 
 SECTION_BOUND_TOKENS: dict[str, tuple[str, ...]] = {

@@ -817,7 +817,7 @@ def audit_corpus_process(
                     metrics["tier5plus_cited_via"] += 1
                 if v_ref.startswith(("Siddur ", "Machzor ", "Pesach Haggadah")):
                     metrics["liturgy_cited_via"] += 1
-            if "Lekach Tov" in sref:
+            if get_works_registry().is_secondary_anthology_ref(sref) and sref.startswith("Midrash Lekach Tov"):
                 metrics["lekach_tov_citations"] += 1
             s_url_c = str(c.get("source_url") or "")
             sef_url_c = str(c.get("sefaria_url") or "")

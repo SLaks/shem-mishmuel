@@ -982,6 +982,48 @@ def _try_resolve_zohar_daf(sefaria_ref: str) -> str | None:
     return f"זוהר הקדוש ח״{vol_he}, דף {daf_he} {amud}{tail}"
 
 
+_SIFRA_DIBBURA_HE: dict[str, str] = {
+    "Vayikra Dibbura DeNedavah": "ויקרא דבורא דנדבה",
+    "Vayikra Dibbura d'Nedavah": "ויקרא דבורא דנדבה",
+    "Vayikra Dibbura DeChovah": "ויקרא דבורא דחובה",
+    "Vayikra Dibbura d'Chovah": "ויקרא דבורא דחובה",
+    "Tazria Parashat Yoledet": "תזריע פרשת יולדת",
+    "Tazria Parashat Nega'im": "תזריע פרשת נגעים",
+    "Metzora Parashat Zavim": "מצורע פרשת זבים",
+}
+
+
+def _try_resolve_sifra(sefaria_ref: str) -> str | None:
+    """Format hierarchical Sifra refs (`Sifra, Bechukotai, Chapter 8:10` -> `ספרא, בחוקותי, פרק ח׳:י׳`) preserving parsha + chapter/parasha."""
+    s = (sefaria_ref or "").strip()
+    if not s.startswith("Sifra, "):
+        return None
+    m_s = re.match(
+        r"^Sifra,\s+([^,]+?),\s+(Chapter|Section|Parasha)\s+(\d+)(?:[:\s]+(\d+(?::\d+)*))?$",
+        s,
+    )
+    if not m_s:
+        return None
+    sub_en = m_s.group(1).strip()
+    kind_en = m_s.group(2)
+    ch_num = int(m_s.group(3))
+    tail_nums = m_s.group(4) or ""
+    from smlib.catalog import resolve_section_id, SECTION_META_BY_ID
+
+    sec_id = resolve_section_id(sub_en)
+    sub_he = (
+        _SIFRA_DIBBURA_HE.get(sub_en)
+        or (SECTION_META_BY_ID[sec_id]["title_he"] if sec_id and sec_id in SECTION_META_BY_ID else "")
+        or SHARED_TITLES_HE.get(sub_en, "")
+    )
+    if not sub_he or ASCII_ALPHA_RE.search(sub_he):
+        return None
+    unit_he = "פרק" if kind_en == "Chapter" else "פרשה"
+    ch_he = int_to_hebrew_gematria(ch_num)
+    locus_he = f"{ch_he}:{format_sec_nums_he(tail_nums)}" if tail_nums else ch_he
+    return f"ספרא, {sub_he}, {unit_he} {locus_he}"
+
+
 def _try_resolve_tanach_or_avot(sefaria_ref: str) -> str | None:
     """Format direct Tanakh books and Pirkei Avot with canonical titles."""
     for bk_en, (bk_he, _) in SORTED_TANACH_BOOKS:
@@ -1049,6 +1091,8 @@ def validate_display_ref_completeness(sefaria_ref: str, display_ref_he: str) -> 
         return f"Commentary ref '{sref}' missing base-work 'על' or comma hierarchy in display_ref_he '{disp}'"
     if re.match(r"^[^,]+?\s+on\s+(?:the\s+)?Torah,\s+", sref) and ", " not in disp:
         return f"Torah commentary ref '{sref}' missing book/parsha after comma in display_ref_he '{disp}'"
+    if sref.startswith("Sifra, ") and "," in sref[len("Sifra, ") :] and "," not in disp:
+        return f"Hierarchical Sifra ref '{sref}' missing parsha/chapter in display_ref_he '{disp}'"
     if is_year_indexed_ref(sref) and not has_hebrew_year(disp):
         return f"Year-indexed ref '{sref}' must use Hebrew year (not Sefaria index) in display_ref_he '{disp}'"
     return None
@@ -1153,6 +1197,11 @@ def resolve_hebrew_ref(sefaria_ref: str, fallback_he: str = "", allow_book_fallb
     bavli_he = _try_resolve_bavli(sref)
     if bavli_he:
         return _normalize_hebrew_ref(bavli_he, sref)
+
+    # Canonical Sifra parsha + chapter/parasha refs (before SQLite cache so truncated `ספרא י׳` never wins)
+    sifra_he = _try_resolve_sifra(sref)
+    if sifra_he:
+        return _normalize_hebrew_ref(sifra_he, sref)
 
     # Canonical Tanakh & Pirkei Avot refs
     tanach_he = _try_resolve_tanach_or_avot(sref)

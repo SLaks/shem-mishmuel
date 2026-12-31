@@ -28,7 +28,7 @@ import {
   openEntitySnippetPopup,
 } from "../../state/entityPopupStore.ts";
 import type { UiLang } from "../../types/corpus.ts";
-import { intToGematria, normalizeExternalUrl } from "../../utils/format.ts";
+import { intToGematria, isExternalRef, normalizeExternalUrl } from "../../utils/format.ts";
 import { handleMaamarChipClick } from "../common/chipPopupHandlers.ts";
 import { ChevronStartIcon, ExternalLinkIcon } from "../common/Icons.tsx";
 import { RelatedConceptsGraph } from "./RelatedConceptsGraph.tsx";
@@ -362,7 +362,7 @@ export const GraphNodeView = memo(function GraphNodeView({
                   const isExternalGhost =
                     src.sefariaRef === undefined ||
                     src.sefariaRef === "" ||
-                    src.sefariaRef.startsWith("External:");
+                    isExternalRef(src.sefariaRef);
                   const dynastyMasterId = isExternalGhost
                     ? resolveMasterIdForText(src.labelHe)
                     : null;

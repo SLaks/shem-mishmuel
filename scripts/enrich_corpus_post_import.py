@@ -41,7 +41,6 @@ from smlib.adaptive_learning import (
     AdaptiveLearningStore,
     load_nikud_rule_excluded_stems,
     mine_corpus_nikud_consensus,
-    mine_corpus_span_edge_particles,
     sync_contextual_overrides_to_learning,
     sync_rt_overrides_to_learning,
 )
@@ -260,11 +259,6 @@ def enrich_all_existing_works(
                     excluded_stems=excluded_stems,
                     run_id=f"{sync_run_id}:nikud_consensus",
                 )
-                sync_stats["span_edge_particles"] = mine_corpus_span_edge_particles(
-                    list(shard_docs.values()),
-                    store,
-                    run_id=f"{sync_run_id}:span_particles",
-                )
                 sync_stats["rt_overrides"] = sync_rt_overrides_to_learning(
                     RT_OVERRIDES_PATH,
                     eff_shards,
@@ -287,6 +281,14 @@ def enrich_all_existing_works(
 
             AdaptiveLearningStore.locked_update(eff_learning, _apply_learning_sync)
             summary["learning_sync"] = sync_stats
+        if eff_data.resolve() == (ROOT / "data").resolve():
+            import validate_data as _vd_ratchet
+
+            _vd_ratchet.ratchet_citation_audit_baseline(
+                list(shard_docs.values()),
+                baseline_path=ROOT / "local_db" / "citation_audit_baseline.json",
+                dry_run=False,
+            )
     log.info("Post-import cross-corpus enrichment complete: %s", summary)
     return summary
 

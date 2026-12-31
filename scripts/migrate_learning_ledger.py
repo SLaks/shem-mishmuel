@@ -27,7 +27,6 @@ import argparse
 from collections import Counter, defaultdict
 from collections.abc import Mapping
 from typing import Literal
-from datetime import datetime, timezone
 import hashlib
 from pathlib import Path
 import re
@@ -120,7 +119,9 @@ _HOLIDAY_ANCHOR_TOKENS: tuple[str, ...] = ("חנוכה", "פורים", "פסח",
 
 
 def _utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+    from smlib.io import utc_now_iso
+
+    return utc_now_iso()
 
 
 GoldCategoryLiteral = Literal[

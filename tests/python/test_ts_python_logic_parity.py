@@ -25,6 +25,7 @@ from smlib.hebrew_norm import (
     int_to_hebrew_gematria,
     is_valid_proclitic_prefix,
     norm_client_query,
+    norm_quotes,
     norm_search_text,
 )
 from smlib.hebrew_text import build_raw_to_pointed_map, is_hebrew_combining_mark, strip_diacritics
@@ -49,8 +50,8 @@ import { normalizeHebrewLookupKey } from "./web/src/lib/masterLookup.ts";
 import { extractHebrewConsonants } from "./web/src/reader/blueprintDomMapper.ts";
 import { getCitationSealStatus } from "./web/src/utils/sealStatus.ts";
 import { stripNikudStr } from "./web/src/utils/format.ts";
-import { buildRawToPointedMap, isHebrewCombiningMark } from "./web/hebrew-text.ts";
-import { intToGematria } from "./web/ui-helpers.ts";
+import { buildRawToPointedMap, isHebrewCombiningMark, normalizeHebrewQuotes } from "./web/hebrew-text.ts";
+import { intToGematria, isExternalRef } from "./web/ui-helpers.ts";
 
 const req = JSON.parse(fs.readFileSync(0, "utf8"));
 const secIds = req.sectionIds;
@@ -81,6 +82,8 @@ const out = {
   parallelStances: req.parallelSamples.map((p) => resolveParallelStance(p)),
   combiningMarks: req.combiningMarkSamples.map((c) => isHebrewCombiningMark(c)),
   rawToPointedMaps: req.rawToPointedSamples.map((p) => buildRawToPointedMap(p.raw, p.pointed)),
+  normQuotes: req.quoteSamples.map((s) => normalizeHebrewQuotes(s)),
+  externalRefFlags: req.externalRefSamples.map((s) => isExternalRef(s)),
 };
 process.stdout.write(JSON.stringify(out));
 """
@@ -114,6 +117,7 @@ class TestTypeScriptPythonGoldenParity(unittest.TestCase):
             "בְּרֵאשִׁית בָּרָא אֱלֹהִים ׀ אֵת הַשָּׁמַיִם וְאֵת הָאָרֶץ׃",
             "וַיְהִי בִּנְסֹעַ הָאָרֹן׆ וַיֹּאמֶר מֹשֶׁה",
             "אבני־נזר או״ח סי׳ ל״ד",
+            "‫וַיֹּאמֶר‬ ⁧שְׁמַע⁩ ‏יִשְׂרָאֵל﻿",
         ]
         master_lookup_samples = [
             "אבני־נזר",
@@ -398,6 +402,19 @@ class TestTypeScriptPythonGoldenParity(unittest.TestCase):
                     "parallelSamples": parallel_samples,
                     "combiningMarkSamples": combining_mark_samples,
                     "rawToPointedSamples": raw_to_pointed_samples,
+                    "quoteSamples": [
+                        "רש״י ורמב”ן „בספרים‟",
+                        "לכשיהי׳ בחי’ אור `אמת` ''שלום''",
+                    ],
+                    "externalRefSamples": [
+                        "External:זוהר הקדוש",
+                        "Otzaria:אבני נזר",
+                        "Wikisource:גבורות ה'",
+                        "Dicta:נועם אלימלך",
+                        "Curated:שם משמואל",
+                        "Genesis 37:1",
+                        "",
+                    ],
                 },
                 ensure_ascii=False,
             ),
@@ -413,7 +430,8 @@ class TestTypeScriptPythonGoldenParity(unittest.TestCase):
 
         expected_stripped = [strip_diacritics(s) for s in diacritic_samples]
         self.assertEqual(ts_out["strippedDiyuk"], expected_stripped)
-        self.assertEqual(ts_out["strippedFormat"], expected_stripped)
+        # stripNikudStr preserves 1:1 base-character UTF-16 offset indices (keeping zero-width/BiDi controls intact)
+        self.assertEqual(ts_out["strippedFormat"][:4], expected_stripped[:4])
         self.assertEqual(ts_out["masterLookupKeys"], ["אבני נזר", "אבני נזר", "שם משמואל"])
         self.assertEqual(ts_out["blueprintConsonants"], ["אלהיםאבראשית", "וישביעקב"])
         self.assertEqual(ts_out["sealStatuses"], ["unavailable", "deterministic"])
@@ -467,6 +485,15 @@ class TestTypeScriptPythonGoldenParity(unittest.TestCase):
         self.assertEqual(
             ts_out["rawToPointedMaps"],
             [list(build_raw_to_pointed_map(p["raw"], p["pointed"])) for p in raw_to_pointed_samples],
+        )
+        quote_samples = [
+            "רש״י ורמב”ן „בספרים‟",
+            "לכשיהי׳ בחי’ אור `אמת` ''שלום''",
+        ]
+        self.assertEqual(ts_out["normQuotes"], [norm_quotes(s) for s in quote_samples])
+        self.assertEqual(
+            ts_out["externalRefFlags"],
+            [True, True, True, True, True, False, False],
         )
 
 

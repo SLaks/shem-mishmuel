@@ -19,7 +19,6 @@ Only out-of-band `MANUAL_UTILITIES` (`scripts/migrate_learning_ledger.py`,
 from __future__ import annotations
 
 from collections.abc import Mapping
-from datetime import datetime, timezone
 import os
 from pathlib import Path
 
@@ -32,7 +31,9 @@ DEFAULT_GOLD_OVERRIDES_PATH: Path = GOLD_OVERRIDES_PATH
 
 
 def _utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+    from .io import utc_now_iso
+
+    return utc_now_iso()
 
 
 def resolve_gold_overrides_path(gold_path: Path | None = None, *, learning_path: Path | None = None) -> Path | None:

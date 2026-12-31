@@ -1474,9 +1474,10 @@ def _find_contextual_print_typos_in_segment(
         if len(parts) < 6:
             continue
         rx_pat, sugg_he, sugg_nk, tp_kind, note_he, guard_sub = parts[:6]
-        if guard_sub and guard_sub not in maamar_full_raw:
+        rx_pat_flex = rx_pat.replace('["]', "['׳’]").replace("['']", "['׳’]").replace('[""]', '["״”“]')
+        if guard_sub and norm_quotes(guard_sub) not in norm_quotes(maamar_full_raw):
             continue
-        for m_ctx in re.finditer(rx_pat, raw):
+        for m_ctx in re.finditer(rx_pat_flex, raw):
             item: TextTypoNoteDict = {
                 "char_start": m_ctx.start("bad"),
                 "char_end": m_ctx.end("bad"),
@@ -1673,7 +1674,9 @@ def cmd_fetch_sefaria_live(
         if sec:
             sec_ids.add(sec)
     if not sec_ids and t_mids is None:
-        sec_ids.update(("vayeshev", "chanukah"))
+        maam_root = ROOT / "data" / "maamarim"
+        if maam_root.is_dir():
+            sec_ids.update(p.name for p in sorted(maam_root.iterdir()) if p.is_dir())
 
     limiter = HostRateLimiter(rate_per_sec=2.0, burst=2)
     for sec in sorted(sec_ids):

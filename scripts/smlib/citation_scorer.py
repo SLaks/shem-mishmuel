@@ -1767,6 +1767,15 @@ def score_citation(
         if f not in all_flags:
             all_flags.append(f)
 
+    if target_text and get_works_registry().is_external_ref(sref) and hn.is_external_header_or_blurb(target_text, sref):
+        if "NON_QUOTE_EXTERNAL_STUB" not in all_flags:
+            all_flags.append("NON_QUOTE_EXTERNAL_STUB")
+        dims["lexical_fidelity"] = min(dims["lexical_fidelity"], 0.15)
+        dims["relevance"] = min(dims["relevance"], 0.15)
+        weakest_dim = min(DIMENSIONS, key=lambda d: (dims[d], d))
+        min_dim = dims[weakest_dim]
+        composite = min(composite, 0.25)
+
     # Detect crossing partial-overlap spans within the same segment (`a_cs < b_cs < a_ce < b_ce`)
     if ce > cs and seg_cits:
         cur_cid = str(cit.get("citation_id") or "")
@@ -1809,6 +1818,7 @@ def score_citation(
         "AMBIGUOUS_TITLE_MISMATCH",
         "GENERIC_CUE_OR_GLUE_ANCHOR",
         "HIGH_DISPERSION_STOCK_IDIOM",
+        "NON_QUOTE_EXTERNAL_STUB",
     }
     if (
         min_dim < thresholds.escalate_min_dim
@@ -1921,6 +1931,7 @@ SEVERE_ACTION_FLAGS: frozenset[str] = frozenset(
         "AMBIGUOUS_TITLE_MISMATCH",
         "GENERIC_CUE_OR_GLUE_ANCHOR",
         "HIGH_DISPERSION_STOCK_IDIOM",
+        "NON_QUOTE_EXTERNAL_STUB",
     }
 )
 

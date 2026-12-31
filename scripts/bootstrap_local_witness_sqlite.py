@@ -22,7 +22,6 @@ Implements Step 0.4 Track B disk-guarded witness database preflight and preparat
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, timezone
 import os
 from pathlib import Path
 import shutil
@@ -61,7 +60,9 @@ log = get_logger("bootstrap_local_witness_sqlite")
 
 
 def _utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+    from smlib.io import utc_now_iso
+
+    return utc_now_iso()
 
 
 def resolve_preflight_report_path(report_path: Path | None = None) -> Path:

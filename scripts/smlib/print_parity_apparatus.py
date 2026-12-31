@@ -181,6 +181,7 @@ class CuratedParallelSeed:
     divergent_terutz_he: str = ""
     disputed_phrase_he: str = ""
     also_in_anthology: tuple[str, ...] = ()
+    required_any_tokens: tuple[str, ...] = ()
 
 
 CURATED_CLASSICAL_IDIOM_WITNESSES: tuple[CuratedIdiomWitness, ...] = (
@@ -387,6 +388,7 @@ CURATED_BEIT_MIDRASH_PARALLELS: tuple[CuratedParallelSeed, ...] = (
         trigger_stems_he=("יוסף", "להסתיר", "עצמו", "צדקתו", "הכירו"),
         min_stem_matches=3,
         preferred_sections=("vayigash", "miketz"),
+        required_any_tokens=("צפנת", "פענח", "ויתנכר"),
     ),
     # Photo 2 [מח] Bracketed Biographical Vignette (Pshischa elders testing young Sefat Emet)
     CuratedParallelSeed(
@@ -523,6 +525,7 @@ CURATED_BEIT_MIDRASH_PARALLELS: tuple[CuratedParallelSeed, ...] = (
         trigger_stems_he=("שבת", "ימי", "מעשה", "בירור", "ניצוצות", "עליה"),
         min_stem_matches=3,
         preferred_sections=("vayeshev", "chanukah", "miketz", "vaeschanan"),
+        required_any_tokens=("קנין", "קניין", "רשות היחיד", "רשות הרבים", "הוצאה", "בירור"),
     ),
     # Photo 4 Multi-Disciple Beshtian Oral Ur-Source Triangulation (Karvah el nafshi ge'alah)
     CuratedParallelSeed(
@@ -659,6 +662,7 @@ CURATED_BEIT_MIDRASH_PARALLELS: tuple[CuratedParallelSeed, ...] = (
         shared_kushya_he="מהו שורש המחלוקת והחיבור שבין מדת יהודה למדת יוסף בהתגלות הגאולה?",
         divergent_terutz_he="מי השילוח מעמיד את יהודה מעבר לגדר ההלכה הגלוי, ואילו השם משמואל מחבר את התעוררות הלב של יהודה לתוך המסגרת ההלכתית של יוסף.",
         disputed_phrase_he="ויגש אליו יהודה",
+        required_any_tokens=("יהודה",),
     ),
     # Kotzk radical Emet counter-thesis / lineage
     CuratedParallelSeed(
@@ -2592,28 +2596,13 @@ def _is_off_topic_curated_seed(
     """Single source of truth for whether a curated `par-pp-*` parallel seed fails section or topic-entity gating."""
     if seed.preferred_sections and section_id not in seed.preferred_sections:
         return True
-    if seed.seed_id == "imrei-emet-tzafnat-paneach-reception" and not any(
-        k in clean_seg for k in ("צפנת", "פענח", "ויתנכר")
-    ):
-        return True
-    if seed.seed_id == "mei-hashiloach-vayigash-yehudah-yosef-plugta" and "יהודה" not in clean_seg:
-        return True
-    if seed.sefaria_ref == "Torah Or, Terumah 80a" and not any(
-        k in clean_seg for k in ("קנין", "קניין", "רשות היחיד", "רשות הרבים", "הוצאה", "בירור")
-    ):
+    if seed.required_any_tokens and not any(k in clean_seg for k in seed.required_any_tokens):
         return True
     return matched_triggers < seed.min_stem_matches
 
 
-_HOLIDAY_XPARSHA_KEYWORDS_HE: dict[str, tuple[str, tuple[str, ...]]] = {
-    "chanukah": ("Chanukah", ("חנוכה", "יון", "יוונים", "חשמונאי")),
-    "purim": ("Purim", ("פורים", "מגילה", "עמלק", "אסתר", "מרדכי", "המן")),
-    "pesach": ("Pesach", ("פסח", "מצרים", "מצה", "יציאת מצרים")),
-    "shavuos": ("Shavuot", ("שבועות", "מתן תורה", "סיני")),
-    "rosh_hashanah": ("Rosh Hashanah", ("ראש השנה", "שופר", "תקיעה", "מלכיות")),
-    "yom_kippur": ("Yom Kippur", ("יום הכיפורים", 'יוה"כ', "כיפור", "כפרה", "תשובה")),
-    "sukkos": ("Sukkot", ("סוכות", "סוכה", "לולב", "אתרוג", "אושפיזין", "שמחת תורה")),
-}
+from .catalog import HOLIDAY_XPARSHA_KEYWORDS_HE as _HOLIDAY_XPARSHA_KEYWORDS_HE
+from .catalog import resolve_section_id as _resolve_catalog_sec_id
 
 
 def _is_off_holiday_xparsha_target(
@@ -2623,10 +2612,12 @@ def _is_off_holiday_xparsha_target(
 ) -> bool:
     """Return True if a cross-parsha `par-xparsha-*` parallel points to a Yom Tov section unmentioned in `segs_raw`."""
     norm_corpus = " ".join(norm_quotes(strip_diacritics(s)) for s in segs_raw)
+    canon_src = _resolve_catalog_sec_id(source_sec_id) or source_sec_id
+    canon_tgt = _resolve_catalog_sec_id(target_ref_or_sec) or target_ref_or_sec
     for hol_sec, (hol_en, hol_kws) in _HOLIDAY_XPARSHA_KEYWORDS_HE.items():
-        if source_sec_id == hol_sec:
+        if canon_src == hol_sec:
             continue
-        if target_ref_or_sec == hol_sec or hol_en.lower() in target_ref_or_sec.lower():
+        if canon_tgt == hol_sec or hol_en.lower() in target_ref_or_sec.lower():
             if not any(kw in norm_corpus for kw in hol_kws):
                 return True
     return False

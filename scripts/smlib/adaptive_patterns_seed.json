@@ -1173,7 +1173,10 @@
         "הרי",
         "נראה",
         "דהנה",
-        "והנה"
+        "והנה",
+        "כך",
+        "וכך",
+        "וכן"
       ]
     },
     "bmak_locus_cues_he": {
@@ -2040,6 +2043,18 @@
         "בספר העיקרים=>Sefer HaIkkarim||ספר העיקרים||rishonim",
         "בשערי תשובה=>Shaarei Teshuvah||רבינו יונה, שערי תשובה||rishonim",
         "הכוזרי=>Kuzari||ספר הכוזרי||rishonim"
+      ]
+    },
+    "known_external_locus_overrides_he": {
+      "kind": "token_set",
+      "description": "Declarative <ext_ref>||<anchor_substring>=><sefaria_ref>||<fallback_category> promotions for External: placeholders matching an exact known Sefaria locus.",
+      "proclitic_aware": false,
+      "min_count": 2,
+      "min_distinct_sources": 2,
+      "min_rate": 0.95,
+      "seeds": [
+        "External:זוהר פרשת בהר||ריש פ' בהר=>Zohar, Behar 3:1||zohar_kabbalah",
+        "External:רש\"י על שמות||יתרו י\"ח יוד=>Rashi on Exodus 18:10:1||rishonim"
       ]
     }
   }

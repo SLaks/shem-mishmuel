@@ -59,7 +59,7 @@ self.addEventListener("fetch", (event: FetchEvent) => {
   // SPA navigation: network-first (bypassing stale HTTP cache on reload) with offline cached index.html fallback
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: "no-cache" })
         .then((res) => {
           if (res.ok) {
             const clone = res.clone();

@@ -12,7 +12,6 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 from collections.abc import Generator, Mapping
 from contextlib import contextmanager
-from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
@@ -87,7 +86,9 @@ VALID_EDGE_KINDS: frozenset[str] = frozenset(
 
 
 def _utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+    from .io import utc_now_iso
+
+    return utc_now_iso()
 
 
 def ensure_citation_graph_schema(conn: sqlite3.Connection) -> None:
@@ -581,6 +582,18 @@ _BASE_DANGLING_ANGLE_TAIL_STEMS: frozenset[str] = frozenset(
         "כתיב",
         "כתב",
         "אמר",
+        "קריאת",
+        "בייחוד",
+        "ביחוד",
+        "מצד",
+        "בבחינת",
+        "מבחינת",
+        "לעניין",
+        "לענין",
+        "בעניין",
+        "בענין",
+        "כעניין",
+        "כענין",
     }
 )
 _DANGLING_TAIL_CACHE: dict[Path, tuple[int, int, frozenset[str]]] = {}
@@ -675,7 +688,7 @@ def is_clean_angle_label_he(label: str, *, learning_path: Path | None = None) ->
 
 def clean_complete_angle_phrase(
     text: str,
-    max_chars: int = 58,
+    max_chars: int = 92,
     *,
     learning_path: Path | None = None,
 ) -> str:
@@ -820,11 +833,11 @@ def _build_natural_angle_label(
         def _phrase_rank(p: str) -> tuple[int, int, int, str]:
             p_stems = set(content_stems(p))
             overlap = len(p_stems & top_set)
-            within_cap = 1 if len(p) <= 58 else 0
+            within_cap = 1 if len(p) <= 92 else 0
             return (-within_cap, -overlap, len(p), p)
 
         for cand_p in sorted(sm_phrases, key=_phrase_rank):
-            clean_lbl = clean_complete_angle_phrase(cand_p, max_chars=58, learning_path=learning_path)
+            clean_lbl = clean_complete_angle_phrase(cand_p, max_chars=92, learning_path=learning_path)
             if clean_lbl:
                 return clean_lbl
 

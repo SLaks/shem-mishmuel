@@ -338,8 +338,24 @@ def audit_shard_deterministic(doc: Mapping[str, Any]) -> list[ReviewDeterministi
                 f"Unattributed Tier {c_tier} Acharon citation without explicit cue: {disp} ({sref})",
             )
 
+        from smlib.hebrew_norm import is_external_header_or_blurb as _is_ext_stub_pcrp
+        from smlib.works_registry import get_works_registry as _get_wr_pcrp
+
+        _wr_pcrp = _get_wr_pcrp()
+        if ex and _wr_pcrp.is_external_ref(sref) and _is_ext_stub_pcrp(ex, sref):
+            add(
+                si,
+                cid,
+                "P0",
+                "non_quote_external_stub",
+                f"External citation excerpt is a non-quote TOC header or encyclopedia blurb: {sref} ({ex[:80]!r})",
+            )
+
         if "SUPERCOMMENTARY_OVER_BASE" in flags or (
-            "Lekach Tov" in sref and raw and not has_local_explicit_cue(c, raw)
+            _wr_pcrp.is_secondary_anthology_ref(sref)
+            and sref.startswith("Midrash Lekach Tov")
+            and raw
+            and not has_local_explicit_cue(c, raw)
         ):
             add(
                 si,

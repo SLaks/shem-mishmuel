@@ -62,7 +62,7 @@ _WS_RE = re.compile(r"\s+")
 _BR_RE = re.compile(r"<br\s*/?>", re.IGNORECASE)
 _TAG_RE = re.compile(r"<[^>]+>")
 HTML_TAG_RE = _TAG_RE
-_ZERO_WIDTH_RE = re.compile(r"[\u200b\u200c\u200d\u200e\u200f\u2060\ufeff]")
+_ZERO_WIDTH_RE = re.compile(r"[\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]")
 _HEB_PRES_FORM_RE = re.compile(r"[\uFB1D-\uFB4F]")
 _ASCII_ALPHA_RE = re.compile(r"[A-Za-z]")
 _OUTER_PUNCT_RE = re.compile(r"^([^א-ת\u05B0-\u05C7]*)(.+?)([^א-ת'\u05F3\u05B0-\u05C7]*)$")
@@ -114,8 +114,8 @@ def _normalize_presentation_forms(s: str) -> str:
 
 
 def strip_diacritics(s: str | None, *, strip_nun_hafukha: bool = False) -> str:
-    """Remove nikud and cantillation; keep letters, maqaf, paseq, sof pasuq (and nun hafukha unless requested)."""
-    normed = _normalize_presentation_forms(s or "")
+    """Remove nikud, cantillation, and zero-width/BiDi controls; keep letters, maqaf, paseq, sof pasuq."""
+    normed = _ZERO_WIDTH_RE.sub("", _normalize_presentation_forms(s or ""))
     out = DIACRITICS_RE.sub("", normed)
     return out.replace("\u05c6", "") if strip_nun_hafukha else out
 

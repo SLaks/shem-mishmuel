@@ -736,7 +736,9 @@ def is_plausible_rt_expansion(
 
 
 def _utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+    from .io import utc_now_iso
+
+    return utc_now_iso()
 
 
 def _empty_doc() -> dict[str, Any]:

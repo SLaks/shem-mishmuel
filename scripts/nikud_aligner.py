@@ -631,7 +631,11 @@ def load_overrides(path: Path) -> dict[str, str]:
     if not path.exists():
         return {}
     data = json.loads(path.read_text(encoding="utf-8"))
-    return dict(data.get("word_overrides", {})) if isinstance(data, dict) else {}
+    raw_ov = dict(data.get("word_overrides", {})) if isinstance(data, dict) else {}
+    for k, v in raw_ov.items():
+        if ht.strip_diacritics(str(k)) != ht.strip_diacritics(str(v)):
+            raise ValueError(f"Consonant-lock violation in {path}: strip_diacritics({k!r}) != strip_diacritics({v!r})")
+    return raw_ov
 
 
 def prepare_dicta_hint(raw_text: str) -> tuple[str, list[tuple[int, int, str, str, bool]]]:

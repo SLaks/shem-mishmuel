@@ -14,7 +14,7 @@ import type {
   TopicsDocument,
   TopicSubtab,
 } from "../types/corpus.ts";
-import { formatHebrewYearDisplay, formatNumericHebrewYear, toSefariaUrl } from "../utils/format.ts";
+import { formatHebrewYearDisplay, formatNumericHebrewYear, isExternalRef, toSefariaUrl } from "../utils/format.ts";
 import type {
   CompiledGraphIndex,
   GraphEdgeKind,
@@ -94,7 +94,7 @@ export function toGraphSourceLinkBase(
   const allowUrl =
     ref !== undefined &&
     ref !== "" &&
-    !(options?.excludeExternalPrefix === true && ref.startsWith("External:"));
+    !(options?.excludeExternalPrefix === true && isExternalRef(ref));
   const ext = allowUrl ? toSefariaUrl(ref) : "";
   return {
     nodeId: node.id,

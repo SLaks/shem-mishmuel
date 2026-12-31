@@ -1903,7 +1903,9 @@ def merge_cue_rescan(
                     "SELECT provider, source_url, work_he, he_text, category, he_ref FROM external_segments WHERE ext_ref=?",
                     (sref,),
                 ).fetchone()
-                if erow and erow[3]:
+                from smlib.hebrew_norm import is_external_header_or_blurb as _is_ext_stub_acs
+
+                if erow and erow[3] and not _is_ext_stub_acs(str(erow[3]), sref):
                     prov_name, s_url, work_he, he_text, sqlite_cat, e_href = erow
                     disp_he = (e_href or work_he or sref).strip()
                 else:

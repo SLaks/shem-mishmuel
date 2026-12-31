@@ -200,11 +200,26 @@ def load_matching_lexicon(path: Path | None = None) -> dict[str, Any]:
     return _load_lexicon_cached(str(p.resolve()), int(st.st_mtime_ns), int(st.st_size))
 
 
+_NORM_DOUBLE_QUOTE_TRANS = str.maketrans(
+    {
+        "\u05f4": '"',
+        "\u201c": '"',
+        "\u201d": '"',
+        "\u201e": '"',
+        "\u201f": '"',
+        "\u05f3": "'",
+        "\u2018": "'",
+        "\u2019": "'",
+        "`": "'",
+    }
+)
+
+
 def norm_quotes(text: str | None) -> str:
-    """Normalize Hebrew gershayim/geresh and doubled ASCII apostrophes to ASCII quotes."""
+    """Normalize Hebrew gershayim/geresh, typographic curly quotes, and doubled apostrophes to ASCII quotes."""
     if not text:
         return ""
-    return text.replace("״", '"').replace("''", '"').replace("׳", "'")
+    return text.translate(_NORM_DOUBLE_QUOTE_TRANS).replace("''", '"')
 
 
 def fold_final_letters(text: str | None) -> str:
@@ -2360,3 +2375,32 @@ PLENE_TITLE_PAIRS: tuple[tuple[str, str], ...] = (
     ("פירוש", "פרוש"),
     ("ביאור", "באור"),
 )
+
+
+_OTZARIA_TOC_HEADER_RE = re.compile(
+    r"^\s*(?:תלמוד\s+(?:בבלי|ירושלמי)|משנה|תוספתא)\s*-\s*.+?-\s*פרק\s+\S+.*?דף\s+[א-ת]{1,3}\s*-\s*[אב]\s*$"
+)
+_SHORT_TRACTATE_TOC_RE = re.compile(
+    r"פרק\s+(?:ראשון|שני|שלישי|רביעי|[א-ת]{1,2})\s*-\s*[^.]{2,40}\s+דף\s+[א-ת]{1,3}\s*-\s*[אב]"
+)
+_WIKI_ENCYCLOPEDIA_BLURB_RE = re.compile(
+    r"^\s*[^.\n]{2,55}\s+הוא\s+(?:ספר|חיבור|פירוש|מדרש|קובץ|מאמר)\s+ש(?:כתב|חיבר|ליקט|הדפיס|נכתב|נדפס)\b"
+)
+
+
+def is_external_header_or_blurb(text: str | None, sefaria_ref: str = "") -> bool:
+    """Return True when an external chunk excerpt is a non-quote TOC/chapter header or encyclopedia intro blurb."""
+    del sefaria_ref
+    raw = strip_diacritics(norm_quotes(text or "")).strip()
+    if not raw:
+        return False
+    collapsed = re.sub(r"\s+", " ", raw)
+    if _OTZARIA_TOC_HEADER_RE.match(collapsed):
+        return True
+    if len(collapsed) <= 95 and " - " in collapsed and _SHORT_TRACTATE_TOC_RE.search(collapsed):
+        return True
+    if _WIKI_ENCYCLOPEDIA_BLURB_RE.match(collapsed):
+        return True
+    if "שהודפס לראשונה" in collapsed and ("תוכן הספר" in collapsed or "הוא ספר" in collapsed):
+        return True
+    return False

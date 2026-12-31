@@ -2678,9 +2678,13 @@ class LocalMultiProviderMatcher:
         self.ext_cons_by_ref: dict[str, str] = {}
         self.ext_by_work_name: dict[str, list[str]] = {}
         ext_work_buckets: dict[tuple[int, str, str], list[str]] = {}
+        from smlib.hebrew_norm import is_external_header_or_blurb as _is_ext_stub
+
         for er, prov, url, work_he, cat_ext, he_txt, he_cons, he_ref in self.conn.execute(
             "SELECT ext_ref, provider, source_url, work_he, category, he_text, he_consonants, he_ref FROM external_segments"
         ):
+            if _is_ext_stub(he_txt, str(er or "")):
+                continue
             self.ext_by_ref[er] = (prov, url, work_he, he_txt, he_ref)
             self.ext_cat_by_ref[er] = cat_ext or "rishonim"
             self.ext_cons_by_ref[er] = he_cons or ""

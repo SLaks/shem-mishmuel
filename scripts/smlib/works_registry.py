@@ -18,6 +18,7 @@ import argparse
 import json
 import os
 import re
+import sqlite3
 import urllib.parse
 from collections.abc import Mapping
 from dataclasses import dataclass, field
@@ -160,6 +161,7 @@ class WorkEntry:
     canonical_order: int = 20
     chronology_tier: int | None = None
     is_supercommentary_of: str | None = None
+    is_secondary_anthology: bool = False
     is_halachic: bool = False
     is_multi_volume: bool = False
     is_umbrella: bool = False
@@ -516,6 +518,7 @@ class WorksRegistry:
                     canonical_order=int(w["canonical_order"]) if w.get("canonical_order") is not None else 20,
                     chronology_tier=chron_tier,
                     is_supercommentary_of=(str(w["is_supercommentary_of"]) if w.get("is_supercommentary_of") else None),
+                    is_secondary_anthology=bool(w.get("is_secondary_anthology", False)),
                     is_halachic=bool(w.get("is_halachic", False)),
                     is_multi_volume=bool(w.get("is_multi_volume", False)),
                     is_umbrella=bool(w.get("is_umbrella", False)),
@@ -728,6 +731,22 @@ class WorksRegistry:
             for pid, pm in sorted(self.providers.items(), key=lambda kv: kv[1].precedence)
             if pid != "unavailable"
         }
+
+    def is_secondary_anthology_ref(self, ref: str) -> bool:
+        """Return True when `ref` belongs to a medieval/modern midrashic anthology (e.g. Midrash Lekach Tov, Yalkut Shimoni, Otzar Midrashim)."""
+        s = (ref or "").strip()
+        if not s or self.is_external_ref(s):
+            return False
+        ent = self.lookup_sefaria(s)
+        return bool(ent is not None and ent.is_secondary_anthology)
+
+    def is_supercommentary_ref(self, ref: str) -> str | None:
+        """Return `is_supercommentary_of` target corpus/work when `ref` is a registered supercommentary, else None."""
+        s = (ref or "").strip()
+        if not s or self.is_external_ref(s):
+            return None
+        ent = self.lookup_sefaria(s)
+        return ent.is_supercommentary_of if ent is not None else None
 
     def is_external_ref(self, ref: str) -> bool:
         s = (ref or "").strip()
@@ -1378,6 +1397,7 @@ class WorksRegistry:
                 base = re.sub(r"\s*\([^)]*\)\s*", " ", str(title or "")).strip()
                 _reg_cand(base, w.work_id, w.sefer_he, yr, w.category, w.intellectual_stream)
 
+        sqlite_ok = True
         if sqlite_cur is not None:
             try:
                 rows = sqlite_cur.execute(
@@ -1397,11 +1417,15 @@ class WorksRegistry:
                     )
                     if not same_era:
                         _reg_cand(base, ident, str(bk_he), min_yr, str(cat or ""), "")
-            except Exception as exc:
-                log.debug("SQLite ambiguous-title scan skipped: %s", exc)
+            except sqlite3.Error as exc:
+                sqlite_ok = False
+                if "no such table" in str(exc).lower():
+                    log.debug("SQLite ambiguous-title scan skipped: %s", exc)
+                else:
+                    log.warning("SQLite ambiguous-title scan failed (skipping cache write): %s", exc)
 
         res = {k: list(v.values()) for k, v in sorted(by_norm.items()) if len(v) >= 2}
-        if cache_key is not None:
+        if cache_key is not None and sqlite_ok:
             if len(_AMBIGUOUS_TITLE_CACHE) > 64:
                 _AMBIGUOUS_TITLE_CACHE.clear()
             _AMBIGUOUS_TITLE_CACHE[cache_key] = res

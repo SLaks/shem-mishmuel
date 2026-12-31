@@ -36,14 +36,19 @@ def _extract_ts_interface_fields(ts_text: str, interface_name: str) -> set[str]:
     start = m.end()
     depth = 1
     pos = start
+    depth1_chars: list[str] = []
     while pos < len(ts_text) and depth > 0:
         ch = ts_text[pos]
         if ch == "{":
+            if depth == 1:
+                depth1_chars.append(";")
             depth += 1
         elif ch == "}":
             depth -= 1
+        elif depth == 1:
+            depth1_chars.append(ch)
         pos += 1
-    body = ts_text[start : pos - 1]
+    body = "".join(depth1_chars)
     return set(re.findall(r"^\s*(?:readonly\s+)?([A-Za-z_][A-Za-z0-9_]*)\??:", body, re.MULTILINE))
 
 
@@ -95,6 +100,12 @@ class TestSchemaTypeScriptParity(unittest.TestCase):
                 missing_root,
                 [],
                 f"schema/{schema_path.name} root properties missing from TS {iface_name}: {missing_root}",
+            )
+            extra_root = sorted(ts_fields - root_props)
+            self.assertEqual(
+                extra_root,
+                [],
+                f"TS {iface_name} declares unschema'd root fields absent from schema/{schema_path.name}: {extra_root}",
             )
 
         schema = json.loads(MAAMAR_SCHEMA_PATH.read_text(encoding="utf-8"))

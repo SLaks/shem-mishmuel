@@ -1456,6 +1456,17 @@ def load_rabbinic_nikud_rules(path: Path | None = None) -> list[JsonObject]:
             raise ValueError(
                 f"Rabbinic nikud rule {rid!r} violates consonant lock: strip_diacritics({pointed!r}) != {stem!r}"
             )
+    target_keys = {canonicalize_pointed_hebrew_key(str(r.get("target_pointed") or "")) for r in rules}
+    for r in rules:
+        rid_f = str(r.get("rule_id") or "")
+        for fp in r.get("forbidden_pointed") or ():
+            fp_s = str(fp).strip()
+            if not fp_s:
+                raise ValueError(f"Rabbinic nikud rule {rid_f!r} has empty forbidden_pointed entry")
+            if canonicalize_pointed_hebrew_key(fp_s) in target_keys:
+                raise ValueError(
+                    f"Rabbinic nikud rule {rid_f!r} forbidden_pointed {fp_s!r} collides with an active target_pointed"
+                )
     return rules
 
 

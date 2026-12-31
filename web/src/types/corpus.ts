@@ -199,23 +199,11 @@ export interface TocSpecialOccasionEntry {
   readonly maamar_ids: readonly string[];
 }
 
-export interface TocOccasionBucket {
-  readonly bucket_id: string;
-  readonly label_he: string;
-  readonly description_he?: string;
-  readonly maamar_ids: readonly string[];
-}
-
 export interface TocDocument {
   readonly schema_version: string;
   readonly volumes: readonly TocVolume[];
   readonly chronological_years?: readonly TocChronologicalYear[];
   readonly special_occasions_index?: readonly TocSpecialOccasionEntry[];
-  readonly occasion_buckets?: readonly TocOccasionBucket[];
-  readonly future_sections?: readonly {
-    readonly section_id: string;
-    readonly title_he: string;
-  }[];
 }
 
 export interface SourceAnchor {

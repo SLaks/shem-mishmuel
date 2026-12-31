@@ -28,6 +28,7 @@ import {
   openEntitySnippetPopup,
 } from "../../state/entityPopupStore.ts";
 import type { TocEntry, UiLang } from "../../types/corpus.ts";
+import { isExternalRef } from "../../utils/format.ts";
 import { AuthorNameButton } from "../common/AuthorNameButton.tsx";
 import {
   handleMaamarChipClick,
@@ -430,7 +431,7 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
     const hasRealRef =
       node.sefariaRef !== undefined &&
       node.sefariaRef !== "" &&
-      !node.sefariaRef.startsWith("External:");
+      !isExternalRef(node.sefariaRef);
     const isAuthorDuplicate =
       node.authorHe !== undefined &&
       node.authorHe.trim() !== "" &&
@@ -1014,7 +1015,7 @@ export const GraphExplorerPanel = memo(function GraphExplorerPanel({
                           hop.nodeKind === "CanonicalSource" &&
                           (hop.sefariaRef === undefined ||
                             hop.sefariaRef === "" ||
-                            hop.sefariaRef.startsWith("External:"))
+                            isExternalRef(hop.sefariaRef))
                             ? resolveMasterIdForText(hop.labelHe)
                             : null;
                         const hopTopicHref = isTopicPageNodeId(hop.nodeId, hop.nodeKind)

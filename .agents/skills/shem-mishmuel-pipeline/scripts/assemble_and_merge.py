@@ -2005,7 +2005,7 @@ def upgrade_and_rebuild_global_indexes(
     tier1_iyun_pars = 0
     tier2_ayen_pars = 0
     lic_resolver = slr.SourceLicenseResolver()
-    changed_shard_writes: list[tuple[Path, JsonObject]] = []
+    changed_by_path: dict[Path, JsonObject] = {}
 
     tsr.backfill_assembled_selfref_targets({m: d for m, (_p, d) in all_shards.items()})
 
@@ -2032,7 +2032,7 @@ def upgrade_and_rebuild_global_indexes(
                 for sr_h_mid in sr_harv_mids:
                     _sync_ed_harv(all_shard_docs_pre[sr_h_mid], create_if_missing=False)
                     sp_h, _ = all_shards[sr_h_mid]
-                    changed_shard_writes.append((sp_h, all_shard_docs_pre[sr_h_mid]))
+                    changed_by_path[sp_h] = all_shard_docs_pre[sr_h_mid]
         if eff_lp_upg is not None and len(all_shard_docs_pre) >= 6:
             AdaptiveLearningStore.locked_update(
                 eff_lp_upg,
@@ -2085,6 +2085,14 @@ def upgrade_and_rebuild_global_indexes(
             if c_aid:
                 existing_audits[c_aid] = c_aud
 
+        from smlib.print_parity_apparatus import ensure_cross_parsha_fallback_parallels as _ensure_xpar_am
+
+        xpar_changed_mids = _ensure_xpar_am(all_shard_docs_pre, existing_audits)
+        for x_mid in xpar_changed_mids:
+            if x_mid in all_shards:
+                changed_by_path[all_shards[x_mid][0]] = all_shards[x_mid][1]
+        am_feedback_events: list[tuple[str, str, str, str]] = []
+
         for mid, (sp, doc) in sorted(all_shards.items()):
             doc["theme_memberships"] = maamar_theme_map.get(mid, [])
             if any(is_coarse_tanach_ref(str(c.get("sefaria_ref") or "")) for c in (doc.get("citations") or [])):
@@ -2109,7 +2117,7 @@ def upgrade_and_rebuild_global_indexes(
             if is_run_shard:
                 from smlib.print_parity_apparatus import prune_off_section_curated_parallels as _prune_pp_am
 
-                _prune_pp_am(doc, audits_by_id=existing_audits)
+                _prune_pp_am(doc, audits_by_id=existing_audits, feedback_events=am_feedback_events)
                 sf.finalize_shard(
                     doc,
                     sqlite_cur=cur_score,
@@ -2120,6 +2128,8 @@ def upgrade_and_rebuild_global_indexes(
                     close_spans=True,
                     create_editorial_if_missing=True,
                     re_score=(mid in shards_needing_score),
+                    learning_path=eff_lp_upg,
+                    feedback_events=am_feedback_events,
                 )
             else:
                 # Automatically backfill existing corpus shards when new discoveries/memory entries land,
@@ -2145,7 +2155,7 @@ def upgrade_and_rebuild_global_indexes(
                 except OSError:
                     prior_bytes = None
             if prior_bytes != candidate_bytes:
-                changed_shard_writes.append((sp, doc))
+                changed_by_path[sp] = doc
 
             sec_id = doc["section_id"]
             vol_id = doc["volume_id"]
@@ -2194,6 +2204,52 @@ def upgrade_and_rebuild_global_indexes(
             year_maamarim[yr_num].append(mid)
             for otag in doc["occasion"]["tags"]:
                 occasion_buckets[otag].append(mid)
+
+        if eff_lp_upg is not None and am_feedback_events:
+            from smlib.adaptive_learning import make_parallel_pair_key as _mk_pp_key
+
+            def _record_am_fb(st_fb: AdaptiveLearningStore) -> int:
+                cnt_fb = 0
+                for kind_f, mid_f, pay_f, ex_f in am_feedback_events:
+                    if kind_f == "witness_upgrade" and "=>" in pay_f:
+                        o_r, n_r = pay_f.split("=>", 1)
+                        st_fb.record_witness_upgrade(
+                            o_r, n_r, anchor_text=ex_f, source_id=mid_f, run_id="assemble_and_merge_v1"
+                        )
+                        if ex_f:
+                            st_fb.record_paraphrase_redirect(ex_f, n_r, source_id=mid_f, run_id="assemble_and_merge_v1")
+                        cnt_fb += 1
+                    elif kind_f == "parallel_reject" and pay_f:
+                        st_fb.record_observation(
+                            "parallel",
+                            "rejected_pairs",
+                            _mk_pp_key(mid_f, pay_f),
+                            outcome="reject",
+                            source_id=mid_f,
+                            run_id="assemble_and_merge_v1",
+                            example=ex_f,
+                        )
+                        cnt_fb += 1
+                return cnt_fb
+
+            AdaptiveLearningStore.locked_update(eff_lp_upg, _record_am_fb)
+        if graph_db_path.is_file() and DB_PATH.is_file() and len(all_shards) >= 2:
+            import citation_expounder_pipeline as _cep_am
+
+            cg.ensure_citation_graph_schema(gconn_score)
+            all_paths_am = [sp_a for _m_a, (sp_a, _d_a) in sorted(all_shards.items())]
+            docs_by_path_am = {sp_a: d_a for _m_a, (sp_a, d_a) in all_shards.items()}
+            st0_am = _cep_am.run_stage0(
+                all_paths_am,
+                sqlite_cur=cur_score,
+                graph_conn=gconn_score,
+                write_shards=False,
+                learning_path=eff_lp_upg,
+                shard_docs_by_path=docs_by_path_am,
+            )
+            for cp_am in st0_am.get("changed_paths") or ():
+                if cp_am in docs_by_path_am:
+                    changed_by_path[cp_am] = docs_by_path_am[cp_am]
 
     # Build multi-volume `toc.json`
     built_volumes = []
@@ -2338,12 +2394,11 @@ def upgrade_and_rebuild_global_indexes(
     )
     themes_list = list(themes_doc.get("themes") or [])
     all_final_audits = list(audits_doc_mut.get("audits") or [])
-    queued_mids_tm = {p.stem for p, _ in changed_shard_writes}
     for mid_tm, (sp_tm, doc_tm) in sorted(all_shards.items()):
-        if mid_tm not in queued_mids_tm:
+        if sp_tm not in changed_by_path:
             if json.dumps(doc_tm.get("theme_memberships") or [], ensure_ascii=False) != prev_tm_by_mid[mid_tm]:
-                changed_shard_writes.append((sp_tm, doc_tm))
-                queued_mids_tm.add(mid_tm)
+                changed_by_path[sp_tm] = doc_tm
+    changed_shard_writes: list[tuple[Path, JsonObject]] = list(changed_by_path.items())
 
     if DB_PATH.is_file():
         with open_sqlite(DB_PATH, readonly=True) as conn:
@@ -2361,7 +2416,7 @@ def upgrade_and_rebuild_global_indexes(
 
     manifest_overrides = {
         "schema_version": "1.0.0",
-        "dataset_stage": "pilot_sections",
+        "dataset_stage": "full_corpus" if len(distinct_sections) >= len(SECTION_META_BY_ID) else "pilot_sections",
         "work": {
             "title_he": "שם משמואל",
             "author_he": "רבי שמואל בורנשטיין מסוכטשוב (בעל ה'שם משמואל')",

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from collections.abc import Generator, Sequence
 from contextlib import contextmanager
+from datetime import datetime, timezone
 import hashlib
 import io
 import json
@@ -24,7 +25,7 @@ import weakref
 import time
 import re
 from pathlib import Path
-from typing import Any, Callable, Generic, TypeVar
+from typing import Any, Literal, Callable, Generic, TypeVar
 import uuid
 
 from .hebrew_text import norm_search_consonants
@@ -69,7 +70,21 @@ __all__ = [
     "get_sqlite_corpus_epoch",
     "get_process_corpus_epoch_seq",
     "bump_sqlite_corpus_epoch",
+    "utc_now_dt",
+    "utc_now_iso",
 ]
+
+
+def utc_now_dt() -> datetime:
+    """Return the current timezone-aware UTC `datetime`."""
+    return datetime.now(timezone.utc)
+
+
+def utc_now_iso(
+    *, timespec: Literal["auto", "hours", "minutes", "seconds", "milliseconds", "microseconds"] = "seconds"
+) -> str:
+    """Return the current UTC timestamp formatted as an ISO-8601 string."""
+    return datetime.now(timezone.utc).isoformat(timespec=timespec)
 
 
 def safe_slug(text: str, max_len: int = 80) -> str:

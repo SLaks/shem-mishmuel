@@ -20,7 +20,7 @@ direction inside `smlib`.
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Mapping, MutableMapping, Sequence
 from pathlib import Path
 import sqlite3
 import sys
@@ -391,8 +391,161 @@ def heal_parallel_one_line_notes(doc: dict[str, Any]) -> int:
     return healed
 
 
-def sanitize_shard_angle_labels(doc: dict[str, Any], *, learning_path: Path | None = None) -> int:
+def _fetch_full_parallel_text_sf(sqlite_cur: sqlite3.Cursor, par: Mapping[str, Any]) -> tuple[str, str, str]:
+    """Return `(full_he_text, work_he, he_ref)` from `sefaria.sqlite` for one parallel entry."""
+    sref = str(par.get("sefaria_ref") or "").strip()
+    if not sref:
+        return ("", "", "")
+    if sref.startswith("Otzaria:") or str(par.get("source_provider") or "") == "otzaria":
+        try:
+            row = sqlite_cur.execute(
+                "SELECT he_text, work_he, he_ref FROM external_segments WHERE ext_ref=? LIMIT 1",
+                (sref,),
+            ).fetchone()
+            if row:
+                return (str(row[0] or ""), str(row[1] or ""), str(row[2] or ""))
+        except sqlite3.OperationalError:
+            pass
+    try:
+        row_seg = sqlite_cur.execute(
+            "SELECT he_text, '', he_ref FROM segments WHERE sefaria_ref=? LIMIT 1",
+            (sref,),
+        ).fetchone()
+        if row_seg:
+            return (str(row_seg[0] or ""), "", str(row_seg[2] or ""))
+    except sqlite3.OperationalError:
+        pass
+    for sql_q in (
+        "SELECT he_text, section_title_he, he_ref FROM shem_mishmuel_corpus WHERE unit_ref=? LIMIT 1",
+        "SELECT he_text, work_he, he_ref FROM external_segments WHERE ext_ref=? LIMIT 1",
+    ):
+        try:
+            row_opt = sqlite_cur.execute(sql_q, (sref,)).fetchone()
+            if row_opt:
+                return (str(row_opt[0] or ""), str(row_opt[1] or ""), str(row_opt[2] or ""))
+        except sqlite3.OperationalError:
+            continue
+    return ("", "", "")
+
+
+def refresh_shard_parallels_hygiene(
+    doc: dict[str, Any],
+    sqlite_cur: sqlite3.Cursor,
+    *,
+    stats: MutableMapping[str, int] | None = None,
+) -> bool:
+    """SSOT parallel hygiene pass: Otzaria display_ref_he resolution, chiddush excerpt recentering, DH repair, & one-line note healing."""
+    from collections import Counter as _Counter_ph
+    import parallel_retriever as pr
+    from smlib.citation_matcher import is_quote_only_parallel
+    from smlib.hebrew_norm import center_chiddush_excerpt, check_excerpt_footnote_entailment
+    from smlib.hebrew_text import RAW_CHUNK_MARKER_RE, strip_raw_chunk_suffix
+
+    pars = doc.get("parallels") or []
+    if not pars:
+        return False
+    changed = False
+    segs_by_idx = {
+        int(s["seg_index"]): str(s.get("source_raw") or "")
+        for s in (doc.get("segments") or ())
+        if isinstance(s, Mapping) and s.get("seg_index") is not None
+    }
+    cited_excerpts = [
+        str(c.get("canonical_excerpt_he") or "")
+        for c in (doc.get("citations") or ())
+        if isinstance(c, Mapping) and c.get("canonical_excerpt_he")
+    ]
+    used_dhs: set[str] = set()
+    dh_counts = _Counter_ph(str(p.get("dibur_hamatchil_he") or "").strip() for p in pars if isinstance(p, Mapping))
+
+    for par in pars:
+        if not isinstance(par, dict):
+            continue
+        sref = str(par.get("sefaria_ref") or "").strip()
+        old_disp = str(par.get("display_ref_he") or "").strip()
+        old_ex = str(par.get("target_excerpt_he") or "")
+        is_otz = sref.startswith("Otzaria:") or str(par.get("source_provider") or "") == "otzaria"
+        needs_cutoff_fix = bool(old_ex and (old_ex.startswith("...") or old_ex.endswith("...") or len(old_ex) >= 500))
+        full_txt = ""
+        work_he = ""
+        he_ref = ""
+        if is_otz or needs_cutoff_fix or RAW_CHUNK_MARKER_RE.search(old_disp):
+            full_txt, work_he, he_ref = _fetch_full_parallel_text_sf(sqlite_cur, par)
+
+        if is_otz and (full_txt or RAW_CHUNK_MARKER_RE.search(old_disp) or not old_disp or old_disp == work_he):
+            t_work = work_he or str((par.get("target_work") or {}).get("sefer_he") or "")
+            new_disp = pr.resolve_otzaria_display_ref_he(sref, t_work, he_ref or old_disp, full_txt)
+            if new_disp and new_disp != old_disp:
+                par["display_ref_he"] = new_disp
+                changed = True
+                if stats is not None:
+                    stats["otzaria_disp_updated"] = stats.get("otzaria_disp_updated", 0) + 1
+        elif RAW_CHUNK_MARKER_RE.search(old_disp):
+            cleaned_d = strip_raw_chunk_suffix(old_disp)
+            if cleaned_d and cleaned_d != old_disp:
+                par["display_ref_he"] = cleaned_d
+                changed = True
+                if stats is not None:
+                    stats["otzaria_disp_updated"] = stats.get("otzaria_disp_updated", 0) + 1
+
+        if needs_cutoff_fix and full_txt and len(full_txt) > len(old_ex):
+            si = int(par.get("seg_index") or 1)
+            seg_raw = segs_by_idx.get(si, "")
+            fn_he = str(par.get("footnote_he") or par.get("one_line_note_he") or "")
+            new_ex = center_chiddush_excerpt(
+                full_txt,
+                seg_raw,
+                cited_excerpts=cited_excerpts,
+                footnote_he=fn_he,
+                max_len=780,
+            )
+            if new_ex and new_ex != old_ex:
+                seg_cits_ex = [
+                    str(c.get("canonical_excerpt_he") or "")
+                    for c in (doc.get("citations") or ())
+                    if isinstance(c, Mapping) and int(c.get("seg_index") or 0) == si and c.get("canonical_excerpt_he")
+                ]
+                old_rec, _, _ = check_excerpt_footnote_entailment(old_ex, fn_he)
+                new_rec, _, _ = check_excerpt_footnote_entailment(new_ex, fn_he)
+                if (
+                    new_rec >= old_rec
+                    and "... ... ..." not in new_ex
+                    and (is_quote_only_parallel(old_ex, seg_cits_ex) or not is_quote_only_parallel(new_ex, seg_cits_ex))
+                ):
+                    par["target_excerpt_he"] = new_ex
+                    changed = True
+                    if stats is not None:
+                        stats["parallel_excerpts_recentered"] = stats.get("parallel_excerpts_recentered", 0) + 1
+
+        si_dh = int(par.get("seg_index") or 1)
+        seg_raw_dh = segs_by_idx.get(si_dh, "")
+        old_dh = str(par.get("dibur_hamatchil_he") or "").strip()
+        if seg_raw_dh and (not old_dh or dh_counts.get(old_dh, 0) >= 3 or old_dh in used_dhs):
+            new_dh = pr.derive_segment_anchored_dh(seg_raw_dh, old_dh, used_dhs)
+            if new_dh and new_dh != old_dh:
+                par["dibur_hamatchil_he"] = new_dh
+                changed = True
+                if stats is not None:
+                    stats["parallel_dh_repaired"] = stats.get("parallel_dh_repaired", 0) + 1
+        elif old_dh:
+            used_dhs.add(old_dh)
+
+    n_oln = heal_parallel_one_line_notes(doc)
+    if n_oln:
+        changed = True
+        if stats is not None:
+            stats["parallel_one_line_notes_healed"] = stats.get("parallel_one_line_notes_healed", 0) + n_oln
+    return changed
+
+
+def sanitize_shard_angle_labels(
+    doc: dict[str, Any],
+    *,
+    learning_path: Path | None = None,
+    preloaded_ubiquitous_stems: frozenset[str] | None = None,
+) -> int:
     """Heal Divine-Name truncations and drop ungrounded or mid-clause truncated `angle_label_he` strings."""
+    from smlib.adaptive_patterns import load_effective_pattern_set_from_disk
     from smlib.citation_graph import (
         clean_complete_angle_phrase,
         heal_truncated_divine_name_angle,
@@ -400,10 +553,10 @@ def sanitize_shard_angle_labels(doc: dict[str, Any], *, learning_path: Path | No
         is_clean_angle_label_he,
     )
 
+    mavo_hdr = f"{(doc.get('title') or {}).get('header_he') or ''} {(doc.get('mavo') or {}).get('summary_he') or ''}"
     maamar_text = " ".join(
         [
-            str((doc.get("title") or {}).get("header_he") or ""),
-            str((doc.get("mavo") or {}).get("summary_he") or ""),
+            mavo_hdr,
             *(
                 f"{s.get('source_raw') or ''} {s.get('step_he') or ''}"
                 for s in (doc.get("segments") or ())
@@ -416,27 +569,57 @@ def sanitize_shard_angle_labels(doc: dict[str, Any], *, learning_path: Path | No
         for s in (doc.get("segments") or ())
         if isinstance(s, dict)
     }
+    seg_ctx_by_idx = {
+        int(s.get("seg_index") or 0): f"{mavo_hdr} {s.get('source_raw') or ''} {s.get('step_he') or ''}"
+        for s in (doc.get("segments") or ())
+        if isinstance(s, dict)
+    }
+    group_ctx_by_key: dict[str, list[str]] = {}
+    for c_grp in doc.get("citations") or ():
+        if not isinstance(c_grp, Mapping):
+            continue
+        g_key = str(c_grp.get("angle_id") or c_grp.get("angle_label_he") or "").strip()
+        if g_key:
+            group_ctx_by_key.setdefault(g_key, []).append(
+                f"{seg_ctx_by_idx.get(int(c_grp.get('seg_index') or 0), '')} "
+                f"{c_grp.get('canonical_excerpt_he') or ''} {c_grp.get('display_ref_he') or ''}"
+            )
+    ubiq_stems = (
+        preloaded_ubiquitous_stems
+        if preloaded_ubiquitous_stems is not None
+        else load_effective_pattern_set_from_disk("ubiquitous_angle_stems_he", learning_path=learning_path)
+    )
     cleaned_n = 0
     for cit in doc.get("citations") or ():
         if not isinstance(cit, dict) or not cit.get("angle_label_he"):
             continue
-        old_lbl = str(cit.get("angle_label_he") or "")
+        old_lbl = str(cit.get("angle_label_he") or "").strip()
+        if not old_lbl:
+            continue
         seg_txt = segs_by_idx.get(int(cit.get("seg_index") or 0), "")
         healed_lbl = heal_truncated_divine_name_angle(old_lbl, seg_txt or maamar_text)
         cleaned_lbl = clean_complete_angle_phrase(healed_lbl, max_chars=92, learning_path=learning_path)
         has_exps = bool(cit.get("expounding_sources"))
+        g_key_c = str(cit.get("angle_id") or old_lbl).strip()
+        cit_ctx = " ".join(group_ctx_by_key.get(g_key_c, [seg_ctx_by_idx.get(int(cit.get("seg_index") or 0), "")]))
         is_grounded = bool(
-            cleaned_lbl and is_angle_label_grounded_in_maamar(cleaned_lbl, maamar_text, learning_path=learning_path)
+            cleaned_lbl
+            and is_angle_label_grounded_in_maamar(
+                cleaned_lbl,
+                maamar_text,
+                citation_context_he=cit_ctx,
+                learning_path=learning_path,
+                preloaded_ubiquitous_stems=ubiq_stems,
+            )
         )
-        if (
-            old_lbl.startswith("כיוון:")
-            or not cleaned_lbl
-            or not is_clean_angle_label_he(cleaned_lbl, learning_path=learning_path)
-            or not is_grounded
-        ):
-            cit.pop("angle_label_he", None)
-            if not has_exps:
-                cit.pop("angle_id", None)
+        is_clean = bool(cleaned_lbl and is_clean_angle_label_he(cleaned_lbl, learning_path=learning_path))
+        if old_lbl.startswith("כיוון:") or not cleaned_lbl or not is_clean or not is_grounded:
+            if has_exps and cleaned_lbl and is_clean and is_grounded:
+                cit["angle_label_he"] = cleaned_lbl
+            else:
+                cit.pop("angle_label_he", None)
+                if not has_exps:
+                    cit.pop("angle_id", None)
             cleaned_n += 1
         elif cleaned_lbl != old_lbl:
             cit["angle_label_he"] = cleaned_lbl
@@ -456,42 +639,134 @@ def finalize_shard(
     create_editorial_if_missing: bool = False,
     re_score: bool = False,
     learning_path: Path | None = None,
+    refresh_rashei_tevos: bool = False,
+    apply_nikud_overlay: bool = False,
+    nikud_ctx_overrides: dict[str, str] | None = None,
+    nikud_shingle_index: dict[tuple[str, ...], list[tuple[str, list[str]]]] | None = None,
+    feedback_events: list[tuple[str, str, str, str]] | None = None,
 ) -> FinalizeShardResult:
     """Run deterministic chain/editorial/highlight/score/apparatus/CRF/license finalization idempotently."""
+    import citation_zone_matcher as _czm_sf
+    import detect_typos as dt
+    import rashei_tevos_resolver as rtr
+    import temporal_selfref_resolver as tsr
+    from smlib.editorial_sync import verify_segment_editorial_parity
+    from smlib.print_parity_apparatus import apply_cross_granularity_subsumption
+
+    mid_sf = str(doc.get("maamar_id") or "")
+    ch_ov_nk = False
+    if apply_nikud_overlay:
+        import repair_nikud_and_homographs as rnh
+
+        eff_shingle = (
+            nikud_shingle_index if nikud_shingle_index is not None else rnh.build_tanach_shingle_index(sqlite_cur)
+        )
+        if rnh.apply_post_merge_overlay_to_doc(
+            doc,
+            sqlite_cur,
+            nikud_ctx_overrides or {},
+            shingle_index=eff_shingle,
+        ):
+            ch_ov_nk = True
+
+    # 1. Complete short canonical excerpts BEFORE chain processing / primary-source honesty so word-overlap sees full witness text
+    n_short_ex_pre = complete_short_canonical_excerpts(doc, sqlite_cur)
+    pre_refs_by_cid = {
+        str(c.get("citation_id") or ""): (
+            str(c.get("sefaria_ref") or ""),
+            str((c.get("source_anchor") or {}).get("exact_text") or ""),
+        )
+        for c in (doc.get("citations") or ())
+        if isinstance(c, Mapping)
+    }
+
     ch_chain = ccb.process_shard_chains_and_diyuk(
         doc,
         sqlite_cur=sqlite_cur,
         audits_by_id=audits_by_id,
         lic_resolver=lic_resolver,
         close_spans=close_spans,
+        learning_path=learning_path,
     )
-    import detect_typos as dt
-    import rashei_tevos_resolver as rtr
-    import temporal_selfref_resolver as tsr
+    if feedback_events is not None and ch_chain:
+        for c_now_sf in doc.get("citations") or ():
+            if not isinstance(c_now_sf, Mapping):
+                continue
+            cid_sf = str(c_now_sf.get("citation_id") or "")
+            old_r_sf, anc_sf = pre_refs_by_cid.get(cid_sf, ("", ""))
+            new_r_sf = str(c_now_sf.get("sefaria_ref") or "")
+            new_ex_sf = str(c_now_sf.get("canonical_excerpt_he") or "")
+            if (
+                old_r_sf
+                and new_r_sf
+                and old_r_sf != new_r_sf
+                and not new_r_sf.startswith("External:")
+                and _czm_sf.asymmetric_word_overlap(anc_sf, new_ex_sf) >= 0.72
+            ):
+                feedback_events.append(("witness_upgrade", mid_sf, f"{old_r_sf}=>{new_r_sf}", anc_sf))
 
-    # Ensure `rashei_tevos` is populated before `(דפוס: ...)` -> `typos[]` bridge runs on new shard imports (Sanity #3 M8)
-    mid_sf = str(doc.get("maamar_id") or "")
+    # 2. Ensure `rashei_tevos` is populated before `(דפוס: ...)` -> `typos[]` bridge runs on new shard imports
     rt_ov_sf: dict[str, str] | None = None
+    ch_rt_sf = False
     for seg_sf in doc.get("segments") or ():
-        if isinstance(seg_sf, dict) and not seg_sf.get("rashei_tevos") and str(seg_sf.get("source_raw") or "").strip():
+        if (
+            isinstance(seg_sf, dict)
+            and (refresh_rashei_tevos or not seg_sf.get("rashei_tevos"))
+            and str(seg_sf.get("source_raw") or "").strip()
+        ):
             if rt_ov_sf is None:
                 rt_ov_sf = rtr.load_contextual_overrides()
-            seg_sf["rashei_tevos"] = rtr.extract_rashei_tevos(
+            new_rts_sf = rtr.extract_rashei_tevos(
                 str(seg_sf.get("source_raw") or ""),
                 maamar_id=mid_sf,
                 seg_index=int(seg_sf.get("seg_index") or 0),
                 contextual_overrides=rt_ov_sf,
                 learning_path=learning_path,
             )
+            if new_rts_sf != (seg_sf.get("rashei_tevos") or []):
+                seg_sf["rashei_tevos"] = new_rts_sf
+                ch_rt_sf = True
 
-    n_pruned_tp = dt.prune_false_positive_typos_in_shard(doc, learning_path=learning_path)
+    # 3. Canonical typo order: add known geresh OCR swaps -> prune false positives -> suppress RT overlaps
     n_geresh_tp = dt.apply_known_geresh_ocr_typos_to_shard(doc, learning_path=learning_path)
+    n_pruned_tp = dt.prune_false_positive_typos_in_shard(doc, learning_path=learning_path)
     n_rt_suppressed = rtr.suppress_rt_overlapping_non_acronym_typos(doc)
     ch_occ = heal_occasion_year_label(doc)
-    n_short_ex = complete_short_canonical_excerpts(doc, sqlite_cur)
-    n_par_oln = heal_parallel_one_line_notes(doc)
+    n_short_ex_post = complete_short_canonical_excerpts(doc, sqlite_cur)
+    ch_par_hyg = refresh_shard_parallels_hygiene(doc, sqlite_cur)
+    old_pars_sf: list[dict[str, object]] = [p for p in (doc.get("parallels") or ()) if isinstance(p, dict)]
+    if old_pars_sf:
+        sub_pars_sf = apply_cross_granularity_subsumption(
+            old_pars_sf,
+            doc.get("citations") or [],
+            doc.get("self_refs") or [],
+        )
+        if sub_pars_sf != old_pars_sf:
+            if feedback_events is not None:
+                kept_pids_sf = {str(p.get("parallel_id") or "") for p in sub_pars_sf if isinstance(p, Mapping)}
+                for p_old_sf in old_pars_sf:
+                    if isinstance(p_old_sf, Mapping) and str(p_old_sf.get("parallel_id") or "") not in kept_pids_sf:
+                        p_sref_sf = str(p_old_sf.get("sefaria_ref") or "").strip()
+                        if p_sref_sf:
+                            feedback_events.append(
+                                (
+                                    "parallel_reject",
+                                    mid_sf,
+                                    f"{int(str(p_old_sf.get('seg_index') or 0))}||{p_sref_sf}",
+                                    str(p_old_sf.get("sm_anchor_he") or ""),
+                                )
+                            )
+            doc["parallels"] = sub_pars_sf
+            ch_par_hyg = True
     n_ang_san = sanitize_shard_angle_labels(doc, learning_path=learning_path)
-    ch_sr_san = tsr.sanitize_shard_self_refs(doc) or ch_occ or bool(n_short_ex or n_par_oln or n_ang_san)
+    ch_sr_san = (
+        tsr.sanitize_shard_self_refs(doc)
+        or ch_occ
+        or ch_rt_sf
+        or ch_ov_nk
+        or ch_par_hyg
+        or bool(n_short_ex_pre or n_short_ex_post or n_ang_san)
+    )
     ch_cw = scrub_collective_witness_chunks(doc)
     ch_exp = cep.deduplicate_maamar_expounders(doc, learning_path=learning_path)
     ch_ed = sync_shard_editorial(doc, create_if_missing=create_editorial_if_missing)
@@ -509,6 +784,8 @@ def finalize_shard(
         score_maamar_citations(doc, ctx, sqlite_conn=sqlite_conn, write_into_doc=True)
         did_score = True
     if has_cits and enforce_severe_escalate_downgrades(doc, audits_by_id=audits_by_id):
+        ch_down = True
+    if has_cits and ccb.sanitize_paraphrase_girsa_status(doc):
         ch_down = True
     if did_score or ch_down:
         if sync_shard_editorial(doc, create_if_missing=create_editorial_if_missing):
@@ -539,6 +816,8 @@ def finalize_shard(
 
     ch_tier, ch_split = assign_two_tier_makor_remez(doc)
     if ch_split or ch_pp_cit or ch_pp_sref:
+        # Re-highlight BEFORE rescoring so `quote_spans` on newly split/added citations are present during scoring
+        ch.annotate_shard_citations(doc, learning_path=learning_path)
         if (ch_split or ch_pp_cit) and doc.get("citations"):
             if score_and_enforce_status_lattice(doc, ctx, sqlite_conn=sqlite_conn, audits_by_id=audits_by_id):
                 ch_down = True
@@ -549,6 +828,29 @@ def finalize_shard(
         if annotate_shard_blueprint_moves(doc, is_moed=is_moed_sec):
             ch_bp = True
         bind_apparatus_to_blueprint_moves(doc)
+
+    # Final segment editorial parity guard (zero stale/orphaned curly quotes or sub-segment split parity issues)
+    cits_by_seg_sf: dict[int, list[dict[str, Any]]] = {}
+    for c_ed_sf in doc.get("citations") or ():
+        if isinstance(c_ed_sf, dict):
+            cits_by_seg_sf.setdefault(int(c_ed_sf.get("seg_index") or 0), []).append(c_ed_sf)
+    srefs_by_seg_sf: dict[int, list[dict[str, Any]]] = {}
+    for sr_ed_sf in doc.get("self_refs") or ():
+        if isinstance(sr_ed_sf, dict):
+            srefs_by_seg_sf.setdefault(int(sr_ed_sf.get("seg_index") or 0), []).append(sr_ed_sf)
+    has_ed_parity_issue = any(
+        bool(
+            verify_segment_editorial_parity(
+                seg_ed_sf,
+                cits_by_seg_sf.get(int(seg_ed_sf.get("seg_index") or 0), []),
+                srefs_by_seg_sf.get(int(seg_ed_sf.get("seg_index") or 0), []),
+            )
+        )
+        for seg_ed_sf in (doc.get("segments") or ())
+        if isinstance(seg_ed_sf, dict)
+    )
+    if has_ed_parity_issue and sync_shard_editorial(doc, create_if_missing=create_editorial_if_missing):
+        ch_ed = True
 
     ch_lic = slr.enrich_shard_licenses(doc, lic_resolver)
     return {

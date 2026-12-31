@@ -38,7 +38,7 @@ import unresolved_sources_store as uss
 from smlib.audits_store import INDEX_FILENAME as AUDITS_INDEX_FILENAME, load_audits_doc
 from smlib.citation_scorer import check_status_lattice
 from smlib.editorial_sync import verify_segment_editorial_parity
-from smlib.hebrew_norm import STOPWORDS_HE
+from smlib.hebrew_norm import STOPWORDS_HE, is_external_header_or_blurb
 from smlib.hebrew_text import DIACRITICS_RE, strip_diacritics
 from smlib.nikud_audit import (
     HOMOGRAPH_TRAP_PATTERNS as _SSOT_HOMOGRAPH_TRAP_PATTERNS,
@@ -46,7 +46,7 @@ from smlib.nikud_audit import (
 )
 from smlib.adaptive_learning import is_plausible_rt_expansion
 from smlib.adaptive_patterns import load_effective_pattern_tuple_from_disk
-from smlib.io import ensure_utf8_stdio, fast_loads
+from smlib.io import atomic_write_json, ensure_utf8_stdio, fast_loads
 from smlib.parallel import run_process_map
 from smlib.schemas import (
     BiureiMusagimDocument,
@@ -1404,6 +1404,18 @@ def _validate_single_shard(
                 f"maamar({mid}).cit({cid})",
                 f"Forbidden POST_1926_ANACHRONISM citation '{cit['sefaria_ref']}'",
             )
+        if "NON_QUOTE_EXTERNAL_STUB" in ((acc_scores or {}).get("action_flags") or []) or is_external_header_or_blurb(
+            str(cit.get("canonical_excerpt_he") or ""),
+            str(cit.get("sefaria_ref") or ""),
+        ):
+            msg_stub = (
+                f"NON_QUOTE_EXTERNAL_STUB in canonical_excerpt_he for '{cit.get('sefaria_ref')}' "
+                "(TOC header or encyclopedia blurb rather than primary source text)"
+            )
+            if strict_editorial:
+                errs.add(f"maamar({mid}).cit({cid}).non_quote_external_stub", msg_stub)
+            else:
+                editorial_warnings.append(f"maamar({mid}).cit({cid}): {msg_stub}")
 
         is_unavail = (
             cit.get("source_text_available") is False
@@ -1859,6 +1871,93 @@ def _validate_single_shard_worker(
     )
 
 
+CITATION_AUDIT_BASELINE_PATH = ROOT / "local_db" / "citation_audit_baseline.json"
+
+
+def check_nikud_overrides_consonant_lock(overrides_path: Path | None = None) -> list[str]:
+    """Verify every key->value pair in `rabbinic_nikud_overrides.json` preserves exact base consonants."""
+    eff_path = overrides_path if overrides_path is not None else (ROOT / "local_db" / "rabbinic_nikud_overrides.json")
+    if not eff_path.is_file():
+        return []
+    raw_doc = load_json(eff_path)
+    if not isinstance(raw_doc, dict):
+        return [f"{eff_path.name} root must be a JSON object"]
+    word_map = raw_doc.get("word_overrides") if isinstance(raw_doc.get("word_overrides"), dict) else raw_doc
+    violations: list[str] = []
+    for k, v in word_map.items():
+        if str(k) in ("schema_version", "description") or str(k).startswith("_") or not isinstance(v, str):
+            continue
+        k_cons = strip_diacritics(str(k))
+        v_cons = strip_diacritics(v)
+        if k_cons != v_cons:
+            violations.append(
+                f"rabbinic_nikud_overrides[{k!r}] consonant drift: strip({k!r})={k_cons!r} != strip({v!r})={v_cons!r}"
+            )
+    return violations
+
+
+def ratchet_citation_audit_baseline(
+    shard_docs: list[JsonObject] | None = None,
+    *,
+    baseline_path: Path | None = None,
+    dry_run: bool = False,
+) -> JsonObject:
+    """Compute deterministic P0/P1 citation audit counts and monotonically ratchet `citation_audit_baseline.json`."""
+    import prepare_citation_review_packets as pcrp
+
+    eff_path = baseline_path if baseline_path is not None else CITATION_AUDIT_BASELINE_PATH
+    if shard_docs is None:
+        maamarim_dir = DATA_DIR / "maamarim"
+        docs_iter = [load_json(sp) for sp in sorted(maamarim_dir.glob("*/*.json"))] if maamarim_dir.is_dir() else []
+    else:
+        docs_iter = shard_docs
+
+    issues = []
+    for d in docs_iter:
+        if isinstance(d, dict):
+            issues.extend(pcrp.audit_shard_deterministic(d))
+    summary = pcrp.summarize_audit_issues(issues, len(docs_iter))
+    p1_by_class: dict[str, int] = {}
+    for iss in issues:
+        if iss.severity == "P1":
+            p1_by_class[iss.defect_class] = p1_by_class.get(iss.defect_class, 0) + 1
+
+    prev_max_p1: int | None = None
+    prev_by_class: dict[str, int] = {}
+    if eff_path.is_file():
+        prev_doc = load_json(eff_path)
+        if isinstance(prev_doc, dict):
+            if isinstance(prev_doc.get("max_p1_total"), int):
+                prev_max_p1 = int(prev_doc["max_p1_total"])
+            raw_cls = prev_doc.get("max_p1_by_class")
+            if isinstance(raw_cls, dict):
+                prev_by_class = {str(k): int(v) for k, v in raw_cls.items() if isinstance(v, int)}
+
+    ratcheted_total = summary.p1_count if prev_max_p1 is None else min(prev_max_p1, summary.p1_count)
+    all_classes = sorted(set(p1_by_class) | set(prev_by_class))
+    ratcheted_by_class: dict[str, int] = {}
+    for cls_k in all_classes:
+        cur_v = p1_by_class.get(cls_k, 0)
+        ratcheted_by_class[cls_k] = cur_v if cls_k not in prev_by_class else min(prev_by_class[cls_k], cur_v)
+    ratcheted_by_class = {k: v for k, v in ratcheted_by_class.items() if v > 0}
+
+    payload: JsonObject = {
+        "schema_version": "1.0.0",
+        "description": (
+            "Monotonic P0/P1 deterministic citation-audit ratchet baseline enforced by "
+            "`validate_data.py --strict-editorial`. P0 is locked at 0; P1 total and per-class ceilings may only decrease."
+        ),
+        "shards_checked": summary.shards_checked,
+        "max_p0_total": 0,
+        "max_p1_total": ratcheted_total,
+        "max_p1_by_class": ratcheted_by_class,
+    }
+    if not dry_run:
+        eff_path.parent.mkdir(parents=True, exist_ok=True)
+        atomic_write_json(eff_path, payload)
+    return payload
+
+
 def main(argv: list[str] | None = None) -> int:
     ensure_utf8_stdio()
     ap = argparse.ArgumentParser(description="Validate Shem MiShmuel data schemas, invariants & referential integrity")
@@ -1890,6 +1989,10 @@ def main(argv: list[str] | None = None) -> int:
                 str(k): {str(x) for x in v} for k, v in lat_doc["entries"].items() if isinstance(v, list)
             }
     errs = ValidationErrorList()
+
+    if DATA_DIR.resolve() == (ROOT / "data").resolve():
+        for ov_msg in check_nikud_overrides_consonant_lock():
+            errs.add("rabbinic_nikud_overrides.json", ov_msg)
 
     schemas = {
         "manifest": load_json(SCHEMA_DIR / "manifest.schema.json"),
@@ -2435,6 +2538,45 @@ def main(argv: list[str] | None = None) -> int:
             if not is_declared:
                 continue
         errs.add(f"scale_budget({ex_res.budget_id})", format_exceeded_budget_error(ex_res))
+
+    if args.strict_editorial and DATA_DIR.resolve() == (ROOT / "data").resolve():
+        import prepare_citation_review_packets as pcrp
+
+        audit_issues = []
+        for _, sp_str, _ in shard_tasks:
+            audit_issues.extend(pcrp.audit_shard_deterministic(load_json(Path(sp_str))))
+        audit_sum = pcrp.summarize_audit_issues(audit_issues, len(shard_tasks))
+        if audit_sum.p0_count > 0:
+            p0_samples = [
+                f"{iss.maamar_id} seg={iss.seg_index}: {iss.defect_class}"
+                for iss in audit_issues
+                if iss.severity == "P0"
+            ][:10]
+            errs.add(
+                "citation_audit_p0",
+                f"Deterministic citation audit found {audit_sum.p0_count} P0 defect(s): {p0_samples}",
+            )
+        if CITATION_AUDIT_BASELINE_PATH.is_file():
+            base_doc = load_json(CITATION_AUDIT_BASELINE_PATH)
+            max_p1_total = int(base_doc.get("max_p1_total", 0)) if isinstance(base_doc, dict) else 0
+            if audit_sum.p1_count > max_p1_total:
+                errs.add(
+                    "citation_audit_baseline(max_p1_total)",
+                    f"P1 deterministic defect count regressed: actual={audit_sum.p1_count} > baseline={max_p1_total}",
+                )
+            max_by_cls = base_doc.get("max_p1_by_class") if isinstance(base_doc, dict) else None
+            if isinstance(max_by_cls, dict):
+                cur_p1_cls: dict[str, int] = {}
+                for iss in audit_issues:
+                    if iss.severity == "P1":
+                        cur_p1_cls[iss.defect_class] = cur_p1_cls.get(iss.defect_class, 0) + 1
+                for cls_k, cur_v in sorted(cur_p1_cls.items()):
+                    allowed_v = int(max_by_cls.get(cls_k, 0))
+                    if cur_v > allowed_v:
+                        errs.add(
+                            f"citation_audit_baseline({cls_k})",
+                            f"P1 class {cls_k!r} regressed: actual={cur_v} > baseline={allowed_v}",
+                        )
 
     if errs.errors:
         print(f"VALIDATION FAILED ({len(errs.errors)} error(s)):")
