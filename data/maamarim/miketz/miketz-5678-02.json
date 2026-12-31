@@ -362,16 +362,6 @@
             "raw_pos": 1028,
             "replace_len": 1,
             "text": "."
-          },
-          {
-            "raw_pos": 1338,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 1361,
-            "replace_len": 0,
-            "text": "“"
           }
         ]
       },
@@ -1310,7 +1300,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2775,
-            "relevance": 0.4009,
+            "relevance": 0.401,
             "topic_alignment": 0.1782,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1393,12 +1383,12 @@
       "citation_id": "cit-mem-miketz-5678-02-s02-04",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 1338,
+        "char_start": 1344,
         "char_end": 1361,
-        "exact_text": "השובע חלום אחד הוא שהוא"
+        "exact_text": "חלום אחד הוא שהוא"
       },
       "category": "tanach",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "בראשית מ״א:כ״ו",
       "sefaria_ref": "Genesis 41:26",
@@ -1411,42 +1401,45 @@
         "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.95,
         "audit_id": "aud-cit-mem-miketz-5678-02-s02-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7911,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.6653,
+          "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.6042,
-            "relevance": 0.8685,
+            "lexical_fidelity": 0.6083,
+            "relevance": 0.4535,
             "topic_alignment": 0.9005,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
+            "span_boundary_integrity": 0.65,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "action_flags": [
+            "MISSING_RARE_IDF",
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
         }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Genesis_41.26",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_41.26",
+      "apparatus_tier": "makor",
+      "angle_id": "ang-c45bd394",
+      "angle_label_he": "קושיית חסרון לשון השובע בפתרון החלום הטוב ודחיית תירוץ הרמב״ן",
       "quote_spans": [
         [
           112,
           132
         ]
-      ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-c45bd394",
-      "angle_label_he": "קושיית חסרון לשון השובע בפתרון החלום הטוב ודחיית תירוץ הרמב״ן"
+      ]
     }
   ],
   "parallels": [

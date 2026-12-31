@@ -238,6 +238,16 @@
             "text": "."
           },
           {
+            "raw_pos": 449,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 463,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 749,
             "replace_len": 0,
             "text": "”"
@@ -606,9 +616,9 @@
       "citation_id": "cit-vayigash-5673-02-04",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 251,
+        "char_start": 256,
         "char_end": 289,
-        "exact_text": "אומר אל יתהלל חכם בחכמתו וגבור בגבורתו"
+        "exact_text": "אל יתהלל חכם בחכמתו וגבור בגבורתו"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -652,12 +662,6 @@
       "source_license_url": "https://www.sefaria.org/Jeremiah_9.22",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Jeremiah_9.22",
-      "quote_spans": [
-        [
-          24,
-          105
-        ]
-      ],
       "angle_id": "ang-02fb456d",
       "angle_label_he": "פתיחת יהודה מנימוסי התורה ובטחונו בהשם הנשען על הדין",
       "expounding_sources": [
@@ -683,7 +687,13 @@
         }
       ],
       "apparatus_tier": "makor",
-      "ellipsis_tail_he": "אַל־יִתְהַלֵּ֥ל עָשִׁ֖יר בְּעׇשְׁרֽוֹ׃"
+      "ellipsis_tail_he": "אַל־יִתְהַלֵּ֥ל עָשִׁ֖יר בְּעׇשְׁרֽוֹ׃",
+      "quote_spans": [
+        [
+          24,
+          105
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayigash-5673-02-06",
@@ -747,9 +757,9 @@
       "citation_id": "cit-vayigash-5673-02-07",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 445,
+        "char_start": 449,
         "char_end": 463,
-        "exact_text": "להם ואתם עלו לשלום"
+        "exact_text": "ואתם עלו לשלום"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -772,13 +782,13 @@
         "audit_id": "aud-cit-vayigash-5673-02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8349,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7208,
-            "relevance": 0.8491,
-            "topic_alignment": 0.8022,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

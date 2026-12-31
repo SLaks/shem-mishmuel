@@ -129,7 +129,7 @@
       "editorial": {
         "punct_edits": [
           {
-            "raw_pos": 0,
+            "raw_pos": 5,
             "replace_len": 0,
             "text": "”"
           },
@@ -202,9 +202,9 @@
       "citation_id": "cit-vayechi-5671-04-02",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 0,
+        "char_start": 5,
         "char_end": 33,
-        "exact_text": "ויהי יעקב בארץ מצרים שבע עשרה שנה"
+        "exact_text": "יעקב בארץ מצרים שבע עשרה שנה"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -227,11 +227,11 @@
         "audit_id": "aud-cit-vayechi-5671-04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.934,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9417,
+            "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -261,13 +261,13 @@
           ]
         }
       ],
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
           9,
           64
         ]
-      ],
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-cue-vayechi-5671-04-s01-013",

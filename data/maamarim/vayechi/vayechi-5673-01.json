@@ -118,16 +118,6 @@
       "editorial": {
         "punct_edits": [
           {
-            "raw_pos": 0,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 20,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 32,
             "replace_len": 0,
             "text": "”"
@@ -1607,12 +1597,12 @@
       "citation_id": "cit-vayechi-5673-01-02",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 0,
+        "char_start": 5,
         "char_end": 20,
-        "exact_text": "ויהי יעקב בארץ מצרים"
+        "exact_text": "יעקב בארץ מצרים"
       },
       "category": "tanach",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "opening_catalyst",
       "display_ref_he": "בראשית מ״ז:כ״ח",
       "sefaria_ref": "Genesis 47:28",
@@ -1622,22 +1612,21 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_kind": "alternative_girsa"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 1.0,
         "audit_id": "aud-cit-vayechi-5673-01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9283,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
+          "composite_score": 0.7742,
+          "weakest_dimension": "relevance",
+          "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.8833,
-            "relevance": 1.0,
+            "lexical_fidelity": 1.0,
+            "relevance": 0.55,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1645,22 +1634,24 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "HIGH_DISPERSION_STOCK_IDIOM"
+          ],
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "quote_spans": [
-        [
-          9,
-          38
-        ]
-      ],
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Genesis_47.28",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_47.28",
       "apparatus_tier": "makor",
-      "ellipsis_tail_he": "שְׁבַ֥ע עֶשְׂרֵ֖ה שָׁנָ֑ה וַיְהִ֤י יְמֵֽי־יַעֲקֹב֙ שְׁנֵ֣י חַיָּ֔יו שֶׁ֣בַע שָׁנִ֔ים וְאַרְבָּעִ֥ים וּמְאַ֖ת"
+      "ellipsis_tail_he": "שְׁבַ֥ע עֶשְׂרֵ֖ה שָׁנָ֑ה וַיְהִ֤י יְמֵֽי־יַעֲקֹב֙ שְׁנֵ֣י חַיָּ֔יו שֶׁ֣בַע שָׁנִ֔ים וְאַרְבָּעִ֥ים וּמְאַ֖ת",
+      "quote_spans": [
+        [
+          9,
+          38
+        ]
+      ]
     },
     {
       "citation_id": "cit-vayechi-5673-01-03",
@@ -1898,7 +1889,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6625,
-            "relevance": 0.8057,
+            "relevance": 0.8056,
             "topic_alignment": 0.7568,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2551,13 +2542,13 @@
         "audit_id": "aud-cit-cue-vayechi-5673-01-s06-075",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5259,
+          "composite_score": 0.526,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4067,
             "relevance": 0.5464,
-            "topic_alignment": 0.2361,
+            "topic_alignment": 0.2362,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.5,
@@ -2681,12 +2672,12 @@
         "audit_id": "aud-cit-vayechi-5673-01-17",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8624,
+          "composite_score": 0.8625,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7787,
-            "relevance": 0.8375,
+            "relevance": 0.8376,
             "topic_alignment": 0.8474,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2709,63 +2700,6 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Vayechi_16.112",
       "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-mem-vayechi-5673-01-s07-02",
-      "seg_index": 7,
-      "source_anchor": {
-        "char_start": 548,
-        "char_end": 563,
-        "exact_text": "להם מיעקב אבינו"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה צ״ז:א׳",
-      "sefaria_ref": "Bereshit Rabbah 97:1",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_97.1",
-      "canonical_excerpt_he": "יְראוּ אֶת ה' קְדשָׁיו (תהלים לד, י), אָמַר רַבִּי עֲזַרְיָה בְּשָׁעָה שֶׁבֵּרַךְ יַעֲקֹב אָבִינוּ אֶת יוֹסֵף יָצָא וּפָנָיו מַצְהִילוֹת, וְהַשְּׁבָטִים אוֹמְרִין דִּין כָּל עַמָּא עִם קַיָּמָא בִּשְׁבִיל שֶׁהוּא מֶלֶךְ, עִם מִן דְּקַיָּמִין קַיָּמִין. אָמַר לָהֶם יַעֲקֹב אָבִינוּ יְראוּ אֶת ה' קְדשָׁיו, אֲנָא מְסַפְּקָא לְכוּלֵּיהּ.",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayechi-5673-01-s07-02",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.519,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.4333,
-            "relevance": 0.499,
-            "topic_alignment": 0.1315,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_97.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_97.1",
-      "quote_spans": [
-        [
-          259,
-          281
-        ]
-      ],
-      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-mem-vayechi-5673-01-s07-01",
@@ -2823,7 +2757,6 @@
         ]
       ],
       "angle_id": "ang-7d1701b9",
-      "angle_label_he": "הקבלת שמים וארץ למוח ולב כנגד שתי טומאות מצרים",
       "apparatus_tier": "makor"
     },
     {
@@ -2979,7 +2912,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.9013,
+            "relevance": 0.9012,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2996,7 +2929,6 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Numbers_15.39",
       "angle_id": "ang-7d1701b9",
-      "angle_label_he": "הקבלת שמים וארץ למוח ולב כנגד שתי טומאות מצרים",
       "apparatus_tier": "makor",
       "quote_spans": [
         [

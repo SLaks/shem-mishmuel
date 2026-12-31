@@ -739,6 +739,26 @@
             "raw_pos": 251,
             "replace_len": 1,
             "text": "."
+          },
+          {
+            "raw_pos": 784,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 802,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
+            "raw_pos": 883,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 915,
+            "replace_len": 0,
+            "text": "“"
           }
         ]
       },
@@ -1045,7 +1065,7 @@
       "quote_spans": [
         [
           76,
-          112
+          104
         ]
       ],
       "apparatus_tier": "makor"
@@ -1334,9 +1354,9 @@
       "citation_id": "cit-iv-vayigash-5680-01-s02-01",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 1314,
+        "char_start": 1318,
         "char_end": 1330,
-        "exact_text": "אור פני מלך חיים"
+        "exact_text": "פני מלך חיים"
       },
       "category": "tanach",
       "citation_mode": "paraphrase",
@@ -1359,12 +1379,12 @@
         "audit_id": "aud-cit-iv-vayigash-5680-01-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9256,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9691,
-            "relevance": 0.9,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1967,12 +1987,12 @@
         "audit_id": "aud-cit-cue-vayigash-5680-01-s04-535",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4464,
+          "composite_score": 0.4775,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3263,
-            "relevance": 0.2949,
+            "relevance": 0.575,
             "topic_alignment": 0.0361,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1980,9 +2000,7 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
+          "action_flags": [],
           "recommended_action": "blind_review_topic_alignment"
         }
       },
@@ -2330,9 +2348,9 @@
       "citation_id": "cit-vayigash-5680-01-10",
       "seg_index": 4,
       "source_anchor": {
-        "char_start": 780,
+        "char_start": 784,
         "char_end": 802,
-        "exact_text": "להם עלו לשלום אל אביכם"
+        "exact_text": "עלו לשלום אל אביכם"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -2355,13 +2373,13 @@
         "audit_id": "aud-cit-vayigash-5680-01-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8353,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7208,
-            "relevance": 0.8528,
-            "topic_alignment": 0.8022,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2377,23 +2395,23 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_44.17",
       "source_url": "https://www.sefaria.org/Genesis_44.17",
+      "apparatus_tier": "makor",
+      "angle_id": "ang-d9802fcc",
+      "angle_label_he": "יישוב דברי רש״י והתעוררות האחים לתיקון דרך מסירות נפש של יהודה",
       "quote_spans": [
         [
           129,
           160
         ]
-      ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-d9802fcc",
-      "angle_label_he": "יישוב דברי רש״י והתעוררות האחים לתיקון דרך מסירות נפש של יהודה"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5680-01-11",
       "seg_index": 4,
       "source_anchor": {
-        "char_start": 877,
+        "char_start": 883,
         "char_end": 915,
-        "exact_text": "יהודה ישב נא עבדך תחת הנער עבד לאדוניו"
+        "exact_text": "ישב נא עבדך תחת הנער עבד לאדוניו"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -2416,13 +2434,13 @@
         "audit_id": "aud-cit-vayigash-5680-01-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7912,
+          "composite_score": 0.8389,
           "weakest_dimension": "relevance",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6976,
-            "relevance": 0.6643,
-            "topic_alignment": 0.7841,
+            "lexical_fidelity": 0.8217,
+            "relevance": 0.7281,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2430,7 +2448,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_relevance"
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -2438,14 +2456,14 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_44.33",
       "source_url": "https://www.sefaria.org/Genesis_44.33",
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וְהַנַּ֖עַר יַ֥עַל עִם־אֶחָֽיו׃",
       "quote_spans": [
         [
           10,
           69
         ]
-      ],
-      "apparatus_tier": "makor",
-      "ellipsis_tail_he": "וְהַנַּ֖עַר יַ֥עַל עִם־אֶחָֽיו׃"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5680-01-12",
@@ -2461,7 +2479,7 @@
       "display_ref_he": "מדרש ילמדנו מתוך ילקוט תלמוד תורה קע״ו:א׳",
       "sefaria_ref": "Midrash Yelamdenu, Selections from Yalkut Talmud Torah 176:1",
       "sefaria_url": "https://www.sefaria.org/Midrash_Yelamdenu,_Selections_from_Yalkut_Talmud_Torah_176.1",
-      "canonical_excerpt_he": "...פי, אני אבלע אותך. א\"ל: אם תפתח פיך, אני סותמו באבן. א\"ל יהודה ליוסף: מה נאמר לאבא, א\"ל: הלך החבל אחר הדלי. א\"ל יהודה: דין שקר את דן אותנו, א\"ל יוסף: אדון לך דין אמת כמכירת יוסף אחיכם. א\"ל יהודה: נורא דשכם דליק בלבי, א\"ל יוסף: נורא דתמר כלתך אני מטפי. א\"ל יהודה: אני צובע כל שוקים שבמצרים בדם, א\"ל יוסף: צבעים הייתם מימיכם, שצבעתם כתונת יוסף אחיכם בדם ואמרתם טרוף טורף יוסף (שם, ל\"ז, ל\"ג). כיון שראה יוסף שהסכימה דעתם להחריב את מצרים, באותה שעה אמר: מוטב שאתודע להם ואל יחריבו מצרים. א\"ר שמעון לסכנה גדולה ירד יוסף, שאם הרגוהו אחיו אין בריה בעולם שתצילהו....",
+      "canonical_excerpt_he": ".....פי, אני אבלע אותך. א\"ל: אם תפתח פיך, אני סותמו באבן. א\"ל יהודה ליוסף: מה נאמר לאבא, א\"ל: הלך החבל אחר הדלי. א\"ל יהודה: דין שקר את דן אותנו, א\"ל יוסף: אדון לך דין אמת כמכירת יוסף אחיכם. א\"ל יהודה: נורא דשכם דליק בלבי, א\"ל יוסף: נורא דתמר כלתך אני מטפי. א\"ל יהודה: אני צובע כל שוקים שבמצרים בדם, א\"ל יוסף: צבעים הייתם מימיכם, שצבעתם כתונת יוסף אחיכם בדם ואמרתם טרוף טורף יוסף (שם, ל\"ז, ל\"ג). כיון שראה יוסף שהסכימה דעתם להחריב את מצרים, באותה שעה אמר: מוטב שאתודע להם ואל יחריבו מצרים. א\"ר שמעון לסכנה גדולה ירד יוסף, שאם הרגוהו אחיו אין בריה בעולם שתצילהו....",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -2497,13 +2515,21 @@
       "source_license_url": "https://www.sefaria.org/Midrash_Yelamdenu,_Selections_from_Yalkut_Talmud_Torah_176.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Midrash_Yelamdenu,_Selections_from_Yalkut_Talmud_Torah_176.1",
+      "apparatus_tier": "makor",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Bereshit Rabbah 93:8",
+          "display_he": "בראשית רבה צ״ג:ח׳",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        }
+      ],
       "quote_spans": [
         [
-          393,
-          436
+          395,
+          438
         ]
-      ],
-      "apparatus_tier": "makor"
+      ]
     }
   ],
   "parallels": [],

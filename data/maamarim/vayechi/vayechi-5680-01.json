@@ -1328,7 +1328,7 @@
       "editorial": {
         "punct_edits": [
           {
-            "raw_pos": 228,
+            "raw_pos": 233,
             "replace_len": 0,
             "text": "”"
           },
@@ -1338,7 +1338,7 @@
             "text": "“"
           },
           {
-            "raw_pos": 405,
+            "raw_pos": 408,
             "replace_len": 0,
             "text": "”"
           },
@@ -1842,7 +1842,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.52,
-            "relevance": 0.8017,
+            "relevance": 0.8016,
             "topic_alignment": 0.6456,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1977,7 +1977,7 @@
         ]
       ],
       "angle_id": "ang-cb7bf2c7",
-      "angle_label_he": "קושי הפרנסה לעומת לידה כחיבור מוצא פי השם בגשמיות",
+      "angle_label_he": "ביאור כפלות הגאולה מבית ומחוץ וכפלות הפרנסה לנפש ולגוף",
       "apparatus_tier": "makor",
       "extra_anchors": [
         {
@@ -2064,63 +2064,6 @@
       "apparatus_tier": "remez"
     },
     {
-      "citation_id": "cit-mem-vayechi-5680-01-s03-03",
-      "seg_index": 3,
-      "source_anchor": {
-        "char_start": 404,
-        "char_end": 417,
-        "exact_text": "הקב\"ה גואל את"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה צ״ג:י״ב",
-      "sefaria_ref": "Bereshit Rabbah 93:12",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.12",
-      "canonical_excerpt_he": "...כְּשֵׁם שֶׁלֹא פִּיֵּס יוֹסֵף אֶת אֶחָיו אֶלָּא בִּבְכִיָּה, כָּךְ הַקָּדוֹשׁ בָּרוּךְ הוּא אֵינוֹ גּוֹאֵל אֶת יִשְׂרָאֵל אֶלָּא מִתּוֹךְ בְּכִיָּה, שֶׁנֶּאֱמַר (ירמיה לא, ח): בִּבְכִי יָבֹאוּ וּבְתַחֲנוּנִים אוֹבִילֵם. ... ...לְבִנְיָמִין, אֶלָּא אָמַר רַבִּי אֶלְעָזָר בֶּן פְּדָת יוֹסֵף רָאָה בְּרוּחַ הַקֹּדֶשׁ שֶׁשְּׁנֵי בֵּית הַמִּקְדָּשׁוֹת עֲתִידִין לִבָּנוֹת בְּחֶלְקוֹ שֶׁל בִּנְיָמִין וַעֲתִידִין לֵחָרֵב, (בראשית מה, יד): וּבִנְיָמִן בָּכָה עַל צַוָּארָיו, רָאָה שֶׁמִּשְׁכַּן שִׁלֹה עָתִיד לְהֵעָשׂוֹת בְּחֶלְקוֹ שֶׁל יוֹסֵף וְעָתִיד לֵחָרֵב....",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayechi-5680-01-s03-03",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9033,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.825,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_93.12",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.12",
-      "quote_spans": [
-        [
-          70,
-          109
-        ]
-      ],
-      "apparatus_tier": "remez"
-    },
-    {
       "citation_id": "cit-vayechi-5680-01-03",
       "seg_index": 3,
       "source_anchor": {
@@ -2153,7 +2096,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.775,
-            "relevance": 0.9204,
+            "relevance": 0.9203,
             "topic_alignment": 0.8445,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2345,7 +2288,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7208,
-            "relevance": 0.621,
+            "relevance": 0.6209,
             "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2369,7 +2312,7 @@
       ],
       "apparatus_tier": "makor",
       "angle_id": "ang-cb7bf2c7",
-      "angle_label_he": "קושי הפרנסה לעומת לידה כחיבור מוצא פי השם בגשמיות"
+      "angle_label_he": "ביאור כפלות הגאולה מבית ומחוץ וכפלות הפרנסה לנפש ולגוף"
     },
     {
       "citation_id": "cit-cue-vayechi-5680-01-s03-268",
@@ -3173,7 +3116,7 @@
       ],
       "apparatus_tier": "makor",
       "angle_id": "ang-cb7bf2c7",
-      "angle_label_he": "קושי הפרנסה לעומת לידה כחיבור מוצא פי השם בגשמיות"
+      "angle_label_he": "ביאור כפלות הגאולה מבית ומחוץ וכפלות הפרנסה לנפש ולגוף"
     },
     {
       "citation_id": "cit-vayechi-5680-01-14",
@@ -3752,79 +3695,12 @@
       "apparatus_tier": "remez"
     },
     {
-      "citation_id": "cit-mem-vayechi-5680-01-s10-02",
-      "seg_index": 10,
-      "source_anchor": {
-        "char_start": 13,
-        "char_end": 27,
-        "exact_text": "גאולה ע\"י מלאך"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "מדרש תהלים פ׳:ב׳",
-      "sefaria_ref": "Midrash Tehillim 80:2",
-      "sefaria_url": "https://www.sefaria.org/Midrash_Tehillim_80.2",
-      "canonical_excerpt_he": "...האזינה. מה שנת הגאולה פרנסה אף שנת הפרנסה גאולה. ומה הפרנסה בכל יום אף הגאולה בכל יום. ומה הגאולה פלאים אף הפרנסה פלאים. א\"ר שמואל בר נחמני ואף הפרנסה גדולה מן הגאולה. שהגאולה על ידי מלאך שנאמר (בראשית מח טז) המלאך הגואל אותי מכל רע. והפרנסה על ידי עצמו שנאמר (שם טו) האלקים הרועה אותי. הוי רועה ישראל האזינה נוהג כצאן יוסף. מה יוסף כינס משנת השובע לשנת הרעב אף אתה כונס אותנו מחיי העולם הזה לחיי העולם הבא. מה יוסף כלכל את אחיו לפי מעשיהם שנאמר (שם מז יב) לחם לפי הטף. אף אתה כלכל אותנו לפי מעשינו.... ... רועה ישראל האזינה....",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayechi-5680-01-s10-02",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7405,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.825,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Midrash_Tehillim_80.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_Tehillim_80.2",
-      "apparatus_tier": "remez",
-      "quoted_in_witnesses": [
-        {
-          "sefaria_ref": "Midrash Sekhel Tov, Bereshit 48:22:10",
-          "display_he": "מדרש שכל טוב, בראשית מ״ח:כ״ב:י׳",
-          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
-          "source_text_available": true
-        }
-      ],
-      "quote_spans": [
-        [
-          171,
-          190
-        ]
-      ]
-    },
-    {
       "citation_id": "cit-vayechi-5680-01-18",
       "seg_index": 10,
       "source_anchor": {
-        "char_start": 228,
+        "char_start": 233,
         "char_end": 268,
-        "exact_text": "מקרא פותח את ידיך ומשביע לכל חי רצון, כן"
+        "exact_text": "פותח את ידיך ומשביע לכל חי רצון, כן"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -3846,12 +3722,12 @@
         "audit_id": "aud-cit-vayechi-5680-01-18",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8844,
-          "weakest_dimension": "relevance",
+          "composite_score": 0.9304,
+          "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8488,
-            "relevance": 0.8413,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3870,9 +3746,9 @@
       "source_url": "https://www.sefaria.org/Psalms_145.16",
       "extra_anchors": [
         {
-          "char_start": 405,
+          "char_start": 408,
           "char_end": 426,
-          "exact_text": "בו ומשביע לכל חי רצון"
+          "exact_text": "ומשביע לכל חי רצון"
         }
       ],
       "angle_id": "ang-e7270727",

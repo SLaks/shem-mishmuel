@@ -408,6 +408,16 @@
             "raw_pos": 1236,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 1876,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1891,
+            "replace_len": 0,
+            "text": "“"
           }
         ]
       },
@@ -624,7 +634,7 @@
           "dimensions": {
             "lexical_fidelity": 0.3458,
             "relevance": 0.5384,
-            "topic_alignment": 0.5168,
+            "topic_alignment": 0.5167,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1158,9 +1168,9 @@
       "citation_id": "cit-miketz-5672-09-08",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 1873,
+        "char_start": 1876,
         "char_end": 1891,
-        "exact_text": "את גביעי גביע הכסף"
+        "exact_text": "גביעי גביע הכסף"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",

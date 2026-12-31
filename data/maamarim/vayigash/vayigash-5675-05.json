@@ -355,7 +355,7 @@
         "k1"
       ],
       "source_raw": "והנה במדרש שכל הגליות נקראים ע\"ש מצרים וכבר אמרנו במק\"א שמצרים הוא כולל כל הארבע מלכיות, ע\"כ הי' עצת יעקב שתחילת ביאתו לגלות מצרים קרא ק\"ש ובזה התגבר על כח הגלות להחלישו, כי אחר הראשית נגרר הכל, אבל יוסף שכבר הי' במצרים ואין עתה אצלו התחלת הגלות לא הי' ענין לו אז לק\"ש:",
-      "source_nikud": "וְהִנֵּה בַּמִּדְרָשׁ שֶׁכׇּל הַגְלָיוֹת נִקְרָאִים ע\"ש מִצְרַיִם וּכְבָר אָמַרְנוּ במק\"א שֶׁמִּצְרַיִם הוּא כּוֹלֵל כָּל הָאַרְבַּע מַלְכֻיוֹת, ע\"כ הָיָ' עֲצַת יַעֲקֹב שֶׁתְּחִילַּת בִּיאָתוֹ לְגָלוּת מִצְרַיִם קָרָא ק\"ש וּבָזֶה הִתְגַּבֵּר עַל כֹּחַ הַגָּלוּת לְהֶחְלִישׁוּ, כִּי אַחַר הָרָאשִׁית נִגְרָר הַכֹּל, אֲבָל יוֹסֵף שֶׁכְּבָר הָיָ' בְּמִצְרַיִם וְאֵין עַתָּה אֶצְלוֹ הַתְחָלַת הַגָּלוּת לֹא הָיָ' עִנְיָן לוֹ אָז לק\"ש:",
+      "source_nikud": "וְהִנֵּה בַּמִּדְרָשׁ שֶׁכׇּל הַגָּלֻיּוֹת נִקְרָאִים ע\"ש מִצְרַיִם וּכְבָר אָמַרְנוּ במק\"א שֶׁמִּצְרַיִם הוּא כּוֹלֵל כָּל הָאַרְבַּע מַלְכֻיוֹת, ע\"כ הָיָ' עֲצַת יַעֲקֹב שֶׁתְּחִילַּת בִּיאָתוֹ לְגָלוּת מִצְרַיִם קָרָא ק\"ש וּבָזֶה הִתְגַּבֵּר עַל כֹּחַ הַגָּלוּת לְהֶחְלִישׁוּ, כִּי אַחַר הָרָאשִׁית נִגְרָר הַכֹּל, אֲבָל יוֹסֵף שֶׁכְּבָר הָיָ' בְּמִצְרַיִם וְאֵין עַתָּה אֶצְלוֹ הַתְחָלַת הַגָּלוּת לֹא הָיָ' עִנְיָן לוֹ אָז לק\"ש:",
       "rashei_tevos": [
         {
           "char_start": 29,
@@ -1101,13 +1101,13 @@
         "audit_id": "aud-cit-cue-vayigash-5675-05-s02-453",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6681,
+          "composite_score": 0.668,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4725,
-            "relevance": 0.7524,
-            "topic_alignment": 0.4243,
+            "relevance": 0.7522,
+            "topic_alignment": 0.4242,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1123,59 +1123,6 @@
       "source_version_title": "Otzaria Open Jewish Library",
       "source_version_url": "https://github.com/Otzaria/otzaria-library/blob/main/pninimToOtzaria/%D7%A1%D7%A4%D7%A8%D7%99%D7%9D/%D7%90%D7%95%D7%A6%D7%A8%D7%99%D7%90/%D7%A1%D7%A4%D7%A8%D7%95%D7%AA%20%D7%A2%D7%96%D7%A8/%D7%90%D7%A0%D7%A6%D7%99%D7%A7%D7%9C%D7%95%D7%A4%D7%93%D7%99%D7%95%D7%AA/%D7%9E%D7%93%D7%A8%D7%A9%20%D7%AA%D7%9C%D7%A4%D7%99%D7%95%D7%AA%20%D7%97%D7%9C%D7%A7%20%D7%90.txt",
       "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-mem-vayigash-5675-05-s02-01",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 131,
-        "char_end": 138,
-        "exact_text": "קרא ק\"ש"
-      },
-      "category": "bavli",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "ברכות ס״ג ע״ב",
-      "sefaria_ref": "Berakhot 63b:11",
-      "sefaria_url": "https://www.sefaria.org/Berakhot_63b.11",
-      "canonical_excerpt_he": "אָמַר רַבִּי תַּנְחוּם בְּרֵיהּ דְּרַבִּי חִיָּיא אִישׁ כְּפַר עַכּוֹ: תֵּדַע — שֶׁהֲרֵי אָדָם קוֹרֵא קְרִיאַת שְׁמַע שַׁחֲרִית וְעַרְבִית, וְעֶרֶב אֶחָד אֵינוֹ קוֹרֵא — דּוֹמֶה כְּמִי שֶׁלֹּא קָרָא קְרִיאַת שְׁמַע מֵעוֹלָם.",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayigash-5675-05-s02-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7577,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Berakhot_63b.11",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Berakhot_63b.11",
-      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5675-05-08",

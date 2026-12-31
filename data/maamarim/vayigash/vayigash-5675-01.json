@@ -786,16 +786,6 @@
             "text": "“"
           },
           {
-            "raw_pos": 590,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 622,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
             "raw_pos": 628,
             "replace_len": 0,
             "text": "”"
@@ -1489,6 +1479,16 @@
             "raw_pos": 335,
             "replace_len": 1,
             "text": "."
+          },
+          {
+            "raw_pos": 1122,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 1137,
+            "replace_len": 0,
+            "text": "“"
           }
         ]
       },
@@ -2169,7 +2169,7 @@
       "quote_spans": [
         [
           36,
-          93
+          100
         ]
       ],
       "angle_id": "ang-acc01cdc",
@@ -2648,7 +2648,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.8917,
-            "relevance": 0.9508,
+            "relevance": 0.9507,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.4,
@@ -2886,12 +2886,12 @@
       "citation_id": "cit-vayigash-5675-01-21",
       "seg_index": 7,
       "source_anchor": {
-        "char_start": 590,
+        "char_start": 598,
         "char_end": 622,
-        "exact_text": "ועשיתים לעץ אחד והיו לאחדים בידי"
+        "exact_text": "לעץ אחד והיו לאחדים בידי"
       },
       "category": "tanach",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "יחזקאל ל״ז:ט״ז–י״ט",
       "sefaria_ref": "Ezekiel 37:16-19",
@@ -2901,32 +2901,32 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "מיזוג שתי לשונות סמוכות בפסוקים מן הזיכרון תוך שמירת הענין",
-        "girsa_variant_kind": "alternative_girsa"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.85,
         "audit_id": "aud-cit-vayigash-5675-01-21",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9067,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
+          "composite_score": 0.8234,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.8325,
+            "lexical_fidelity": 0.9125,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
+            "span_boundary_integrity": 0.65,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [],
-          "recommended_action": "none"
+          "action_flags": [
+            "TRUNCATED_QUOTE_EDGE"
+          ],
+          "recommended_action": "snap_or_trim_anchor_span"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -2947,14 +2947,14 @@
           "stance": "parallel_reading"
         }
       ],
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "בְּיָדֶֽךָ׃ וְכַֽאֲשֶׁר֙ יֹאמְר֣וּ אֵלֶ֔יךָ בְּנֵ֥י עַמְּךָ֖ לֵאמֹ֑ר הֲלֽוֹא־תַגִּ֥יד לָ֖נוּ מָה־אֵ֥לֶּה לָּֽךְ׃",
       "quote_spans": [
         [
           175,
           209
         ]
-      ],
-      "apparatus_tier": "makor",
-      "ellipsis_tail_he": "בְּיָדֶֽךָ׃ וְכַֽאֲשֶׁר֙ יֹאמְר֣וּ אֵלֶ֔יךָ בְּנֵ֥י עַמְּךָ֖ לֵאמֹ֑ר הֲלֽוֹא־תַגִּ֥יד לָ֖נוּ מָה־אֵ֥לֶּה לָּֽךְ׃"
+      ]
     },
     {
       "citation_id": "cit-mem-vayigash-5675-01-s07-01",
@@ -3122,66 +3122,6 @@
         ]
       ],
       "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-vayigash-5675-01-25",
-      "seg_index": 7,
-      "source_anchor": {
-        "char_start": 1496,
-        "char_end": 1514,
-        "exact_text": "אלא שזכה דוד ונטלו"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "מדרש אגדה, שמות ל׳:ג׳:א׳",
-      "sefaria_ref": "Midrash Aggadah, Exodus 30:3:1",
-      "sefaria_url": "https://www.sefaria.org/Midrash_Aggadah,_Exodus_30.3.1",
-      "canonical_excerpt_he": "ועשית לו זר זהב. זה זר שלישי, שזכה בו דוד ונטלו, שנאמר מי אנכי [וגו'] כי הביאתני עד הלום (ש\"ב ז' י\"ח), לפי שאין ישיבה בעזרה אלא למלכי בית דוד, והשם ברחמיו יזכינו לאותה העת:",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט מקוצר מהזיכרון בתוספת מילת אלא והשמטת תיבת בו"
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.99,
-        "audit_id": "aud-cit-vayigash-5675-01-25",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7577,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Midrash_Aggadah,_Exodus_30.3.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_Aggadah,_Exodus_30.3.1",
-      "quote_spans": [
-        [
-          30,
-          47
-        ]
-      ],
-      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayigash-5675-01-27",
@@ -3477,7 +3417,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.1625,
-            "relevance": 0.1625,
+            "relevance": 0.1626,
             "topic_alignment": 0.2228,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3610,12 +3550,12 @@
         "audit_id": "aud-cit-mem-vayigash-5675-01-s10-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5913,
+          "composite_score": 0.5914,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.2594,
+            "relevance": 0.2595,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3925,7 +3865,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5973,
-            "relevance": 0.8941,
+            "relevance": 0.8942,
             "topic_alignment": 0.7059,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4054,9 +3994,9 @@
       "citation_id": "cit-vayigash-5675-01-35",
       "seg_index": 11,
       "source_anchor": {
-        "char_start": 1119,
+        "char_start": 1122,
         "char_end": 1137,
-        "exact_text": "זה וסרה קנאת אפרים"
+        "exact_text": "וסרה קנאת אפרים"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -4096,17 +4036,17 @@
           "recommended_action": "none"
         }
       },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Isaiah_11.13",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Isaiah_11.13",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
           0,
           29
         ]
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Isaiah_11.13",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Isaiah_11.13",
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-vayigash-5675-01-36",

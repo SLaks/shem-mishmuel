@@ -317,7 +317,7 @@
             "text": "“"
           },
           {
-            "raw_pos": 505,
+            "raw_pos": 514,
             "replace_len": 0,
             "text": "”"
           },
@@ -811,7 +811,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4916,
-            "relevance": 0.6392,
+            "relevance": 0.6391,
             "topic_alignment": 0.6234,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1090,9 +1090,9 @@
       "citation_id": "cit-miketz-5674-07-06",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 505,
+        "char_start": 514,
         "char_end": 536,
-        "exact_text": "כאשר ראה יוסף אתם את בנימין הנה"
+        "exact_text": "יוסף אתם את בנימין הנה"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -1115,36 +1115,34 @@
         "audit_id": "aud-cit-miketz-5674-07-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6968,
-          "weakest_dimension": "relevance",
-          "triage_tier": "review",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.695,
-            "relevance": 0.4604,
-            "topic_alignment": 0.7821,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Genesis_43.16",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_43.16",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
           10,
           42
         ]
-      ],
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-miketz-5674-07-07",

@@ -1109,6 +1109,16 @@
       "editorial": {
         "punct_edits": [
           {
+            "raw_pos": 24,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 49,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 87,
             "replace_len": 0,
             "text": "”"
@@ -1505,7 +1515,7 @@
           "dimensions": {
             "lexical_fidelity": 0.9833,
             "relevance": 1.0,
-            "topic_alignment": 0.9274,
+            "topic_alignment": 0.9275,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2296,7 +2306,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7165,
-            "relevance": 0.8847,
+            "relevance": 0.8846,
             "topic_alignment": 0.7989,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2337,9 +2347,9 @@
       "citation_id": "cit-vaeschanan-5675-01-08",
       "seg_index": 8,
       "source_anchor": {
-        "char_start": 19,
+        "char_start": 24,
         "char_end": 49,
-        "exact_text": "לעלי לא אדוני אשה קשת רוח אנכי"
+        "exact_text": "לא אדוני אשה קשת רוח אנכי"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -2362,12 +2372,12 @@
         "audit_id": "aud-cit-vaeschanan-5675-01-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8375,
-          "weakest_dimension": "relevance",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8217,
-            "relevance": 0.7251,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2379,12 +2389,6 @@
           "recommended_action": "none"
         }
       },
-      "quote_spans": [
-        [
-          30,
-          76
-        ]
-      ],
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/I_Samuel_1.15",
       "source_version_title": "Sefaria Digital Library",
@@ -2423,7 +2427,13 @@
           "stance": "expands"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "quote_spans": [
+        [
+          30,
+          76
+        ]
+      ]
     },
     {
       "citation_id": "cit-mem-vaeschanan-5675-01-s08-01",
@@ -2858,65 +2868,6 @@
         }
       ],
       "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-mem-vaeschanan-5675-01-s10-02",
-      "seg_index": 10,
-      "source_anchor": {
-        "char_start": 514,
-        "char_end": 531,
-        "exact_text": "דבדיבור אחד נאמרו"
-      },
-      "category": "bavli",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "ראש השנה כ״ז ע״א",
-      "sefaria_ref": "Rosh Hashanah 27a:2",
-      "sefaria_url": "https://www.sefaria.org/Rosh_Hashanah_27a.2",
-      "canonical_excerpt_he": "וּשְׁתֵּי חֲצוֹצְרוֹת מִן הַצְּדָדִים. וּתְרֵי קָלֵי מִי מִשְׁתַּמְעִי? וְהָתַנְיָא: ״זָכוֹר״ וְ״שָׁמוֹר״, בְּדִיבּוּר אֶחָד נֶאֶמְרוּ, מַה שֶּׁאֵין הַפֶּה יְכוֹלָה לְדַבֵּר וְאֵין הָאוֹזֶן יְכוֹלָה לִשְׁמוֹעַ! לְכָךְ מַאֲרִיךְ בְּשׁוֹפָר.",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vaeschanan-5675-01-s10-02",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9033,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.825,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rosh_Hashanah_27a.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rosh_Hashanah_27a.2",
-      "quote_spans": [
-        [
-          107,
-          134
-        ]
-      ],
-      "apparatus_tier": "remez",
-      "angle_id": "ang-2ba9c228",
-      "angle_label_he": "האחדות השווה של זכור ושמור בדיבור אחד בשבת קודש"
     },
     {
       "citation_id": "cit-cue-vaeschanan-5675-01-s11-027",

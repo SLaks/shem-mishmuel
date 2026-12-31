@@ -1792,6 +1792,16 @@
         ],
         "punct_edits": [
           {
+            "raw_pos": 261,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 334,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 374,
             "replace_len": 1,
             "text": "."
@@ -2908,7 +2918,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.7262,
+            "relevance": 0.7261,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3827,7 +3837,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4928,
-            "relevance": 0.7882,
+            "relevance": 0.7883,
             "topic_alignment": 0.6244,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4051,9 +4061,9 @@
       "citation_id": "cit-vayigash-5677-01-11",
       "seg_index": 13,
       "source_anchor": {
-        "char_start": 249,
+        "char_start": 261,
         "char_end": 334,
-        "exact_text": "שבחלום יוסף והנה אנחנו מאלמים אלומים בתוך השדה והנה תסיבנה אלומותיכם ותשתחונה לאלומתי"
+        "exact_text": "והנה אנחנו מאלמים אלומים בתוך השדה והנה תסיבנה אלומותיכם ותשתחונה לאלומתי"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -4076,13 +4086,13 @@
         "audit_id": "aud-cit-vayigash-5677-01-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.799,
+          "composite_score": 0.8892,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6955,
-            "relevance": 0.7235,
-            "topic_alignment": 0.7825,
+            "lexical_fidelity": 0.85,
+            "relevance": 0.8559,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -4290,8 +4300,7 @@
         }
       ],
       "apparatus_tier": "remez",
-      "angle_id": "ang-26cec131",
-      "angle_label_he": "מידת בנימין האמצעית כצוואר המקשר בין ראש יוסף לגוף של אחיו"
+      "angle_id": "ang-26cec131"
     },
     {
       "citation_id": "cit-vayigash-5677-01-15",
@@ -4322,12 +4331,12 @@
         "audit_id": "aud-cit-vayigash-5677-01-15",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8927,
+          "composite_score": 0.8928,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.865,
-            "relevance": 0.856,
+            "relevance": 0.8561,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4919,12 +4928,12 @@
         "audit_id": "aud-cit-mem-vayigash-5677-01-s17-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5791,
+          "composite_score": 0.5792,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.233,
+            "relevance": 0.2331,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

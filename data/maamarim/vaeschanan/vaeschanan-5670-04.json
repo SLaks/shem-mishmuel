@@ -374,7 +374,7 @@
             "text": "“"
           },
           {
-            "raw_pos": 176,
+            "raw_pos": 187,
             "replace_len": 0,
             "text": "”"
           },
@@ -830,9 +830,9 @@
       "citation_id": "cit-vaeschanan-5670-04-06",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 176,
+        "char_start": 187,
         "char_end": 230,
-        "exact_text": "יונה דכתיב ויהי אפרים כיונה פותה אין לב, אצלי הם כיונה"
+        "exact_text": "ויהי אפרים כיונה פותה אין לב, אצלי הם כיונה"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -855,13 +855,13 @@
         "audit_id": "aud-cit-vaeschanan-5670-04-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7814,
+          "composite_score": 0.8498,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6643,
-            "relevance": 0.7042,
-            "topic_alignment": 0.7582,
+            "lexical_fidelity": 0.775,
+            "relevance": 0.8248,
+            "topic_alignment": 0.8445,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -869,7 +869,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "extra_anchors": [

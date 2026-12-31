@@ -906,7 +906,7 @@
             "text": "."
           },
           {
-            "raw_pos": 1084,
+            "raw_pos": 1094,
             "replace_len": 0,
             "text": "”"
           },
@@ -2065,7 +2065,6 @@
       ],
       "apparatus_tier": "makor",
       "angle_id": "ang-fa3eeeae",
-      "angle_label_he": "תמיהה על דברי המדרש מה תפיסה יש בבקשת יעקב לישב בשלווה",
       "source_text_available": true
     },
     {
@@ -2153,7 +2152,7 @@
           "dimensions": {
             "lexical_fidelity": 0.18,
             "relevance": 0.0,
-            "topic_alignment": 0.0853,
+            "topic_alignment": 0.0854,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2481,12 +2480,12 @@
         "audit_id": "aud-cit-cue-vayeshev-5683-01-s04-329",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4617,
+          "composite_score": 0.4616,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2794,
-            "relevance": 0.1209,
+            "relevance": 0.1208,
             "topic_alignment": 0.1865,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2538,7 +2537,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.7128,
+            "relevance": 0.7127,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2597,7 +2596,7 @@
           "dimensions": {
             "lexical_fidelity": 0.4015,
             "relevance": 0.6051,
-            "topic_alignment": 0.3202,
+            "topic_alignment": 0.3203,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2656,7 +2655,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5529,
-            "relevance": 0.8794,
+            "relevance": 0.8795,
             "topic_alignment": 0.6713,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2754,7 +2753,7 @@
           66
         ]
       ],
-      "angle_id": "ang-63861c63",
+      "angle_id": "ang-b726943b",
       "angle_label_he": "הבדל עבודת יוסף כשבת הדוחה רע מול האחים המבררים",
       "apparatus_tier": "makor",
       "source_text_available": true
@@ -2879,9 +2878,9 @@
       "citation_id": "cit-vayeshev-5683-01-s05-06",
       "seg_index": 5,
       "source_anchor": {
-        "char_start": 1084,
+        "char_start": 1094,
         "char_end": 1116,
-        "exact_text": "בעשו כתיב ולא יהי' שריד לבית עשו"
+        "exact_text": "ולא יהי' שריד לבית עשו"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -2902,11 +2901,11 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s05-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9329,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.93,
+            "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -2924,14 +2923,14 @@
       "source_license_url": "https://www.sefaria.org/Obadiah_1.18",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Obadiah_1.18",
+      "apparatus_tier": "makor",
+      "source_text_available": true,
       "quote_spans": [
         [
           108,
           149
         ]
-      ],
-      "apparatus_tier": "makor",
-      "source_text_available": true
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5683-01-s06-01",
@@ -3168,7 +3167,7 @@
           "dimensions": {
             "lexical_fidelity": 0.18,
             "relevance": 0.0,
-            "topic_alignment": 0.2656,
+            "topic_alignment": 0.2657,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3524,7 +3523,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4286,
-            "relevance": 0.7957,
+            "relevance": 0.7956,
             "topic_alignment": 0.5616,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3546,9 +3545,9 @@
       "citation_id": "cit-vayeshev-5683-01-s07-01",
       "seg_index": 7,
       "source_anchor": {
-        "char_start": 401,
+        "char_start": 405,
         "char_end": 423,
-        "exact_text": "שלא יהי' שריד לבית עשו"
+        "exact_text": "יהי' שריד לבית עשו"
       },
       "category": "tanach",
       "citation_mode": "paraphrase",
@@ -3569,12 +3568,12 @@
         "audit_id": "aud-cit-vayeshev-5683-01-s07-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9173,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8842,
-            "relevance": 0.9,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3591,14 +3590,14 @@
       "source_license_url": "https://www.sefaria.org/Obadiah_1.18",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Obadiah_1.18",
+      "apparatus_tier": "makor",
+      "source_text_available": true,
       "quote_spans": [
         [
           108,
           149
         ]
-      ],
-      "apparatus_tier": "makor",
-      "source_text_available": true
+      ]
     }
   ],
   "parallels": [
@@ -3749,6 +3748,11 @@
       "theme_id": "shabbat-shsht-ymy",
       "centrality": "core",
       "distinctive_contribution_he": "עבודת הבירור של השבטים מול מדרגת השבת של יוסף"
+    },
+    {
+      "theme_id": "chillul-hashem-vetzaar-hashechinah",
+      "centrality": "flagship",
+      "distinctive_contribution_he": "קיימות שתי מדרגות בעבודת הבורא בעולם: בירור הדרגתי של ניצוצות הטוב מתוך הרע כעבודת ששת ימי המעשה, ודחייה מוחלטת של הרע כעוצם קדושת השבת שלעת עתה תלויה ומקבלת כוח מן הבירורים שקדמו"
     }
   ],
   "self_refs": [

@@ -242,7 +242,7 @@
             "text": "“"
           },
           {
-            "raw_pos": 448,
+            "raw_pos": 453,
             "replace_len": 0,
             "text": "”"
           },
@@ -674,7 +674,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8687,
-            "relevance": 0.8221,
+            "relevance": 0.822,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -788,9 +788,9 @@
       "citation_id": "cit-mem-vayigash-5674-03-s01-03",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 448,
+        "char_start": 453,
         "char_end": 466,
-        "exact_text": "בקין ויחר לקין מאד"
+        "exact_text": "ויחר לקין מאד"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -812,13 +812,13 @@
         "audit_id": "aud-cit-mem-vayigash-5674-03-s01-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7465,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.9304,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6083,
-            "relevance": 0.6414,
-            "topic_alignment": 0.7145,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -826,7 +826,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
@@ -999,7 +999,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5502,
-            "relevance": 0.5641,
+            "relevance": 0.564,
             "topic_alignment": 0.6692,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1239,66 +1239,6 @@
         ]
       ],
       "apparatus_tier": "remez"
-    },
-    {
-      "citation_id": "cit-mem-vayigash-5674-03-s03-04",
-      "seg_index": 3,
-      "source_anchor": {
-        "char_start": 331,
-        "char_end": 358,
-        "exact_text": "זכוור ושמור בדבור אחד נאמרו"
-      },
-      "category": "bavli",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "ראש השנה כ״ז ע״א",
-      "sefaria_ref": "Rosh Hashanah 27a:2",
-      "sefaria_url": "https://www.sefaria.org/Rosh_Hashanah_27a.2",
-      "canonical_excerpt_he": "וּשְׁתֵּי חֲצוֹצְרוֹת מִן הַצְּדָדִים. וּתְרֵי קָלֵי מִי מִשְׁתַּמְעִי? וְהָתַנְיָא: ״זָכוֹר״ וְ״שָׁמוֹר״, בְּדִיבּוּר אֶחָד נֶאֶמְרוּ, מַה שֶּׁאֵין הַפֶּה יְכוֹלָה לְדַבֵּר וְאֵין הָאוֹזֶן יְכוֹלָה לִשְׁמוֹעַ! לְכָךְ מַאֲרִיךְ בְּשׁוֹפָר.",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayigash-5674-03-s03-04",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7405,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.825,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rosh_Hashanah_27a.2",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rosh_Hashanah_27a.2",
-      "apparatus_tier": "remez",
-      "source_url": "https://www.sefaria.org/Rosh_Hashanah_27a.2",
-      "quote_spans": [
-        [
-          85,
-          134
-        ]
-      ]
     }
   ],
   "parallels": [

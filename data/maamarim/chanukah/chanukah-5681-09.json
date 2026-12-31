@@ -684,7 +684,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.617,
-            "relevance": 0.8,
+            "relevance": 0.7999,
             "topic_alignment": 0.7213,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -815,13 +815,13 @@
         "audit_id": "aud-cit-chanukah-5681-08-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5979,
+          "composite_score": 0.5978,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4417,
-            "relevance": 0.3424,
-            "topic_alignment": 0.4725,
+            "relevance": 0.3423,
+            "topic_alignment": 0.4724,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1055,12 +1055,12 @@
         "audit_id": "aud-cit-mem-chanukah-5681-09-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8175,
+          "composite_score": 0.8176,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7825,
-            "relevance": 0.6942,
+            "relevance": 0.6943,
             "topic_alignment": 0.8503,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

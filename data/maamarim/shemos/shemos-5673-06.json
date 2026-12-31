@@ -718,66 +718,6 @@
       "source_version_url": "https://www.sefaria.org/Exodus_6.1"
     },
     {
-      "citation_id": "cit-mem-shemos-5673-06-s01-03",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 74,
-        "char_end": 97,
-        "exact_text": "למה זה שלחתני קודם הגיע"
-      },
-      "category": "rishonim",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "רבנו בחיי, שמות ה׳:כ״ב:א׳",
-      "sefaria_ref": "Rabbeinu Bahya, Shemot 5:22:1",
-      "sefaria_url": "https://www.sefaria.org/Rabbeinu_Bahya%2C_Shemot_5.22.1",
-      "canonical_excerpt_he": "אדני למה הרעותה לעם הזה. השם הזה אל\"ף דל\"ת כי ממדת רחמים לא היה משה מפחד שיריע לעם אבל היה מפחד ממדת הדין הוא ה\"א נוספת במלת הרעותה ויאמר למה זה הנחת להרע במדת הדין לעם הזה למה זה שלחתני קודם שהגיע הקץ כי אין ראוי לך לשלוח שלוחך עד שתרצה להצילם כן כתב הרמב\"ן.",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-shemos-5673-06-s01-03",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7463,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.8833,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH",
-            "AMBIGUOUS_TITLE_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rabbeinu_Bahya,_Shemot_5.22.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rabbeinu_Bahya,_Shemot_5.22.1",
-      "quote_spans": [
-        [
-          173,
-          197
-        ]
-      ],
-      "apparatus_tier": "remez"
-    },
-    {
       "citation_id": "cit-iv-shemos-5673-06-s01-01",
       "seg_index": 1,
       "source_anchor": {
@@ -872,7 +812,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7928,
-            "relevance": 0.9601,
+            "relevance": 0.9602,
             "topic_alignment": 0.8584,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1044,7 +984,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2794,
-            "relevance": 0.3933,
+            "relevance": 0.3934,
             "topic_alignment": 0.123,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1345,7 +1285,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7243,
-            "relevance": 0.7217,
+            "relevance": 0.7216,
             "topic_alignment": 0.805,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

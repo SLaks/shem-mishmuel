@@ -455,6 +455,16 @@
             "text": "“"
           },
           {
+            "raw_pos": 341,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 393,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 398,
             "replace_len": 1,
             "text": "."
@@ -1699,9 +1709,9 @@
       "citation_id": "cit-miketz-5673-04-14",
       "seg_index": 3,
       "source_anchor": {
-        "char_start": 333,
+        "char_start": 341,
         "char_end": 393,
-        "exact_text": "כבוד ה' וידע כל פעול כי אתה פעלתו ויבין כל יציר כי אתה יצרתו"
+        "exact_text": "וידע כל פעול כי אתה פעלתו ויבין כל יציר כי אתה יצרתו"
       },
       "category": "liturgy",
       "citation_mode": "direct_quote",
@@ -1724,13 +1734,13 @@
         "audit_id": "aud-cit-miketz-5673-04-14",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.888,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8137,
-            "relevance": 0.9104,
-            "topic_alignment": 0.8747,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1745,14 +1755,14 @@
       "source_license_url": "https://www.sefaria.org/Siddur_Sefard,_Chanukah,_Menorah_Lighting",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Siddur_Sefard,_Chanukah,_Menorah_Lighting",
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "וְיֹאמַר כֹּל אֲשֶׁר נְשָׁמָה בְאַפּ\"וֹ (בגי' חנוכ\"ה) יְהֹוָ\"ה אֱלֹהֵ\"י יִשְׂרָאֵ\"ל מֶלֶ\"ךְ וּמַלְכוּת\"וֹ בַּכֹּ\"ל",
       "quote_spans": [
         [
           63,
           150
         ]
-      ],
-      "apparatus_tier": "makor",
-      "ellipsis_tail_he": "וְיֹאמַר כֹּל אֲשֶׁר נְשָׁמָה בְאַפּ\"וֹ (בגי' חנוכ\"ה) יְהֹוָ\"ה אֱלֹהֵ\"י יִשְׂרָאֵ\"ל מֶלֶ\"ךְ וּמַלְכוּת\"וֹ בַּכֹּ\"ל"
+      ]
     },
     {
       "citation_id": "cit-mem-miketz-5673-04-s03-02",

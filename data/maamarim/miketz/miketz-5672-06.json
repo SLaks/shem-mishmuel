@@ -197,7 +197,7 @@
       "editorial": {
         "punct_edits": [
           {
-            "raw_pos": 285,
+            "raw_pos": 290,
             "replace_len": 0,
             "text": "”"
           },
@@ -357,9 +357,9 @@
       "citation_id": "cit-miketz-5672-06-02",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 285,
+        "char_start": 290,
         "char_end": 323,
-        "exact_text": "בשבת ויכל אלקים ביום השביעי וגו' ויברך"
+        "exact_text": "ויכל אלקים ביום השביעי וגו' ויברך"
       },
       "category": "liturgy",
       "citation_mode": "direct_quote",
@@ -382,11 +382,11 @@
         "audit_id": "aud-cit-miketz-5672-06-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9033,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9283,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.825,
+            "lexical_fidelity": 0.8833,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -404,22 +404,22 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Siddur_Sefard,_Shabbat_Eve_Maariv,_Vayechulu_2",
       "source_url": "https://www.sefaria.org/Siddur_Sefard%2C_Shabbat_Eve_Maariv%2C_Vayechulu_2",
+      "apparatus_tier": "makor",
+      "ellipsis_tail_he": "מְלַאכְתּוֹ אֲשֶׁר עָשָׂה וַיִּשְׁבֹּת בַּיּוֹם הַשְּׁבִיעִי מִכָּל מְלַאכְתּוֹ אֲשֶׁר עָשָׂה: וַיְבָרֶךְ אֱלֹהִים",
       "quote_spans": [
         [
           48,
           86
         ]
-      ],
-      "apparatus_tier": "makor",
-      "ellipsis_tail_he": "מְלַאכְתּוֹ אֲשֶׁר עָשָׂה וַיִּשְׁבֹּת בַּיּוֹם הַשְּׁבִיעִי מִכָּל מְלַאכְתּוֹ אֲשֶׁר עָשָׂה: וַיְבָרֶךְ אֱלֹהִים"
+      ]
     },
     {
       "citation_id": "cit-mem-miketz-5672-06-s01-01",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 741,
+        "char_start": 769,
         "char_end": 784,
-        "exact_text": "שאנו אומרים בהנרות הללו וכל שמונת ימי חנוכה"
+        "exact_text": "שמונת ימי חנוכה"
       },
       "category": "liturgy",
       "citation_mode": "direct_quote",
@@ -442,13 +442,13 @@
         "audit_id": "aud-cit-mem-miketz-5672-06-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.777,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6004,
-            "relevance": 0.8671,
-            "topic_alignment": 0.7083,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -456,20 +456,20 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Siddur_Sefard,_Chanukah,_Hanerot_Halalu",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Siddur_Sefard,_Chanukah,_Hanerot_Halalu",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
           274,
           298
         ]
-      ],
-      "apparatus_tier": "makor"
+      ]
     }
   ],
   "parallels": [

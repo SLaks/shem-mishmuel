@@ -5665,6 +5665,120 @@
       "forbidden_pointed": [
         "שֶׁבְּקָרְבָה"
       ]
+    },
+    {
+      "rule_id": "colloc_vehera_hiphil_past",
+      "stem": "הרע",
+      "target_pointed": "הֵרַע",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ש"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "לעשות",
+        "לישראל",
+        "להם",
+        "לו",
+        "אליהם"
+      ]
+    },
+    {
+      "rule_id": "colloc_kemashal_indefinite_mashal",
+      "stem": "כמשל",
+      "target_pointed": "כְּמָשָׁל",
+      "allowed_prefixes": [
+        "",
+        "ו"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "מלך",
+        "עבד",
+        "יתד",
+        "שתי",
+        "נשיקין",
+        "אדם",
+        "איש",
+        "בן",
+        "אב"
+      ]
+    },
+    {
+      "rule_id": "colloc_kamashal_definite_anaphoric",
+      "stem": "כמשל",
+      "target_pointed": "כַּמָּשָׁל",
+      "allowed_prefixes": [
+        "",
+        "ו"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "הזה",
+        "הנ\"ל",
+        "הנאמר",
+        "הזאת"
+      ]
+    },
+    {
+      "rule_id": "colloc_achei_plural_construct_coord",
+      "stem": "אחי",
+      "target_pointed": "אֲחֵי",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ל",
+        "ב",
+        "מ"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "ומשפחת",
+        "ובית",
+        "ובני",
+        "יוסף"
+      ]
+    },
+    {
+      "rule_id": "colloc_beraah_in_trouble",
+      "stem": "ברעה",
+      "target_pointed": "בְּרָעָה",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ש"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "הוא",
+        "הם",
+        "היא",
+        "גדולה"
+      ]
+    },
+    {
+      "rule_id": "colloc_bedakut_abstract_noun",
+      "stem": "בדקות",
+      "target_pointed": "בְּדַקּוּת",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ש"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_window": {
+        "radius": 5,
+        "match_proclitics": true,
+        "stems": [
+          "חומרי",
+          "גשמי",
+          "לבוש",
+          "רוחני",
+          "גדול",
+          "יתר"
+        ]
+      }
     }
   ],
   "homograph_traps": [

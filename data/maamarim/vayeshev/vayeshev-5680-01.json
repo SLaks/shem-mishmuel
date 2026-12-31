@@ -2239,6 +2239,16 @@
             "text": "."
           },
           {
+            "raw_pos": 442,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 461,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 461,
             "replace_len": 1,
             "text": "."
@@ -2254,9 +2264,19 @@
             "text": "."
           },
           {
+            "raw_pos": 710,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
             "raw_pos": 721,
             "replace_len": 0,
             "text": ":"
+          },
+          {
+            "raw_pos": 763,
+            "replace_len": 0,
+            "text": "“"
           },
           {
             "raw_pos": 763,
@@ -2939,7 +2959,7 @@
             "text": "“"
           },
           {
-            "raw_pos": 110,
+            "raw_pos": 120,
             "replace_len": 0,
             "text": "”"
           },
@@ -3230,65 +3250,6 @@
       ],
       "apparatus_tier": "makor",
       "source_text_available": true
-    },
-    {
-      "citation_id": "cit-mem-vayeshev-5680-01-s02-01",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 288,
-        "char_end": 310,
-        "exact_text": "עשרה הרוגי מלכות כידוע"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "kushya_target",
-      "display_ref_he": "מדרש משלי א׳:ט׳",
-      "sefaria_ref": "Midrash Mishlei 1:9",
-      "sefaria_url": "https://www.sefaria.org/Midrash_Mishlei_1.9",
-      "canonical_excerpt_he": "...בתיהם כסף וזהב מאוצרותיו של יוסף. אמר רבי יהושע בן לוי: לא נמשכו עשרה הרוגי מלכות אלא בחטא מכירתו של יוסף. אמר רבי אבין: הוי אומר: נפרעו עשרה מכל דור ודור, ועדיין אותו החטא קיים. (משלי א יד): \"גורלך תפיל בתוכנו\" - בשעה שישב יוסף, נוטל הכליד והיה מקיש בו: ראובן שמעון לוי יהודה יששכר זבולון - בני אם אחת הם, יבואו וישבו; דן ונפתלי - בני אם אחת הם, יבואו וישבו; גד ואשר - בני אם אחת הם, יבואו וישבו; וחוזר והקיש בכליד, ואמר: בנימין יתום ואני יתום, נאה ליתום לישב אצל יתום \"כיס אחד יהיה לכולנו\" - שהיו כולם אוכלים על שולחן אחד במסיבה, כיצד היה עושה?...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayeshev-5680-01-s02-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.6039,
-          "weakest_dimension": "work_authority_match",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.7208,
-            "relevance": 0.7119,
-            "topic_alignment": 0.8022,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.25,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "EXPLICIT_WORK_MISMATCH"
-          ],
-          "recommended_action": "re_retrieve_with_context_constraint"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Midrash_Mishlei_1.9",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_Mishlei_1.9",
-      "quote_spans": [
-        [
-          68,
-          84
-        ]
-      ],
-      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s02-04",
@@ -3996,9 +3957,9 @@
       "citation_id": "cit-vayeshev-5680-01-s04-02",
       "seg_index": 4,
       "source_anchor": {
-        "char_start": 174,
+        "char_start": 181,
         "char_end": 208,
-        "exact_text": "עד שמת יוסף וכל אחיו וכל הדור ההוא"
+        "exact_text": "יוסף וכל אחיו וכל הדור ההוא"
       },
       "category": "tanach",
       "citation_mode": "paraphrase",
@@ -4020,12 +3981,12 @@
         "audit_id": "aud-cit-vayeshev-5680-01-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9173,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8842,
-            "relevance": 0.9,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4074,13 +4035,13 @@
         "audit_id": "aud-cit-vayeshev-5680-01-s04-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.4887,
+          "composite_score": 0.4886,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2167,
-            "relevance": 0.2449,
-            "topic_alignment": 0.1778,
+            "relevance": 0.245,
+            "topic_alignment": 0.1777,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -4278,47 +4239,52 @@
       "citation_id": "cit-cue-vayeshev-5680-01-s04-321",
       "seg_index": 4,
       "source_anchor": {
-        "char_start": 402,
+        "char_start": 409,
         "char_end": 444,
-        "exact_text": "כברש\"י שם, ובאמצעות חטא זה שלט עליהם הגלות"
+        "exact_text": "שם, ובאמצעות חטא זה שלט עליהם הגלות"
       },
       "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "רש״י על התורה",
-      "sefaria_ref": "External:רש״י על התורה",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-vayeshev-5680-01-s04-321",
+      "display_ref_he": "רש\"י על בראשית מ״ט:כ״ד:א׳",
+      "sefaria_ref": "Rashi on Genesis 49:24:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_49.24.1",
+      "canonical_excerpt_he": "ותשב באיתן קשתו. נִתְיַשְּׁבָה בְּחֹזֶק:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayeshev-5680-01-s04-321",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.45,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.3843,
+          "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.45,
-            "relevance": 0.45,
-            "topic_alignment": 0.74,
+            "lexical_fidelity": 0.18,
+            "relevance": 0.0,
+            "topic_alignment": 0.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
+            "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "UNVERIFIED_EXTERNAL_TEXT"
+            "MISSING_RARE_IDF"
           ],
-          "recommended_action": "resolve_external_source_text"
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_49.24.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_49.24.1",
+      "angle_id": "ang-001fae21",
+      "angle_label_he": "תיקון פגם מכירת יוסף על ידי כיבוד אב במעשה ובכלל"
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s05-01",
@@ -4432,9 +4398,9 @@
       "citation_id": "cit-vayeshev-5680-01-s05-02",
       "seg_index": 5,
       "source_anchor": {
-        "char_start": 134,
+        "char_start": 268,
         "char_end": 284,
-        "exact_text": "ויבא יוסף את דבתם רעה מה אמר ר\"מ אמר חשודים הם בניך על אבמה\"ח ר\"ש אמר תולין הם עיניהם בבנות הארץ ר' יהודה אומר מזלזלים הם בבני השפחות וקורין להם עבדים"
+        "exact_text": "וקורין להם עבדים"
       },
       "category": "tanach",
       "citation_mode": "paraphrase",
@@ -4454,23 +4420,21 @@
         "audit_id": "aud-cit-vayeshev-5680-01-s05-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5506,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.755,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.2775,
-            "relevance": 0.3957,
-            "topic_alignment": 0.2726,
+            "lexical_fidelity": 0.57,
+            "relevance": 0.8053,
+            "topic_alignment": 0.6846,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_topic_alignment"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
@@ -4490,9 +4454,9 @@
           "exact_text": "תולין הם עיניהם בבנות הארץ"
         },
         {
-          "char_start": 696,
+          "char_start": 717,
           "char_end": 733,
-          "exact_text": "דמזלזלין בבני השפחות וקורין להם עבדים"
+          "exact_text": "וקורין להם עבדים"
         }
       ],
       "angle_id": "ang-72d85a7c",
@@ -4748,7 +4712,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2167,
-            "relevance": 0.2449,
+            "relevance": 0.245,
             "topic_alignment": 0.1221,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4803,7 +4767,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3263,
-            "relevance": 0.4896,
+            "relevance": 0.4897,
             "topic_alignment": 0.279,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -5355,12 +5319,12 @@
         "audit_id": "aud-cit-vayeshev-5680-01-s08-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8281,
+          "composite_score": 0.828,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7208,
-            "relevance": 0.7874,
+            "relevance": 0.7871,
             "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -5379,9 +5343,9 @@
       "source_version_url": "https://www.sefaria.org/Genesis_37.2",
       "extra_anchors": [
         {
-          "char_start": 195,
+          "char_start": 201,
           "char_end": 212,
-          "exact_text": "שהביא את דבתם רעה",
+          "exact_text": "את דבתם רעה",
           "quote_spans": [
             [
               199,
@@ -5390,9 +5354,9 @@
           ]
         },
         {
-          "char_start": 290,
+          "char_start": 295,
           "char_end": 315,
-          "exact_text": "הביא את דבתם רעה אל אביהם",
+          "exact_text": "את דבתם רעה אל אביהם",
           "quote_spans": [
             [
               199,
@@ -5645,12 +5609,12 @@
         "audit_id": "aud-cit-vayeshev-5680-01-s09-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5391,
+          "composite_score": 0.5393,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.442,
-            "relevance": 0.8069,
+            "relevance": 0.8083,
             "topic_alignment": 0.0954,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -5830,9 +5794,9 @@
       "citation_id": "cit-vayeshev-5680-01-s10-03",
       "seg_index": 10,
       "source_anchor": {
-        "char_start": 436,
+        "char_start": 442,
         "char_end": 461,
-        "exact_text": "כמצות הוכח תוכיח את עמיתך"
+        "exact_text": "הוכח תוכיח את עמיתך"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -5853,13 +5817,13 @@
         "audit_id": "aud-cit-vayeshev-5680-01-s10-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8197,
-          "weakest_dimension": "relevance",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7208,
-            "relevance": 0.7187,
-            "topic_alignment": 0.8022,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -5875,14 +5839,14 @@
       "source_license_url": "https://www.sefaria.org/Leviticus_19.17",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Leviticus_19.17",
+      "apparatus_tier": "makor",
+      "source_text_available": true,
       "quote_spans": [
         [
           41,
           76
         ]
-      ],
-      "apparatus_tier": "makor",
-      "source_text_available": true
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s10-04",
@@ -5946,9 +5910,9 @@
       "citation_id": "cit-vayeshev-5680-01-s10-05",
       "seg_index": 10,
       "source_anchor": {
-        "char_start": 703,
+        "char_start": 710,
         "char_end": 763,
-        "exact_text": "בתוכחת שמואל לשאול הלוא אם קטן אתה בעיניך ראש שבטי ישראל אתה"
+        "exact_text": "שמואל לשאול הלוא אם קטן אתה בעיניך ראש שבטי ישראל אתה"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -5970,13 +5934,13 @@
         "audit_id": "aud-cit-vayeshev-5680-01-s10-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8294,
-          "weakest_dimension": "relevance",
+          "composite_score": 0.9,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.765,
-            "relevance": 0.7256,
-            "topic_alignment": 0.8367,
+            "lexical_fidelity": 0.85,
+            "relevance": 0.8693,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -5992,16 +5956,16 @@
       "source_license_url": "https://www.sefaria.org/I_Samuel_15.17",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/I_Samuel_15.17",
+      "angle_id": "ang-32c4a166",
+      "angle_label_he": "גם ביוסף הושלם פגם בשכל ובדיבור הכולל גוף ונפש לאחיזת הגלות",
+      "apparatus_tier": "makor",
+      "source_text_available": true,
       "quote_spans": [
         [
           11,
           98
         ]
-      ],
-      "angle_id": "ang-32c4a166",
-      "angle_label_he": "גם ביוסף הושלם פגם בשכל ובדיבור הכולל גוף ונפש לאחיזת הגלות",
-      "apparatus_tier": "makor",
-      "source_text_available": true
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s10-06",
@@ -6116,9 +6080,9 @@
       "citation_id": "cit-mem-vayeshev-5680-01-s10-02",
       "seg_index": 10,
       "source_anchor": {
-        "char_start": 975,
+        "char_start": 981,
         "char_end": 1001,
-        "exact_text": "שהביא את דבתם רעה אל אביהם"
+        "exact_text": "את דבתם רעה אל אביהם"
       },
       "category": "tanach",
       "citation_mode": "paraphrase",
@@ -6161,13 +6125,13 @@
       "source_license_url": "https://www.sefaria.org/Genesis_37.2",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_37.2",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
           199,
           234
         ]
-      ],
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s10-09",
@@ -6398,7 +6362,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7595,
-            "relevance": 0.7893,
+            "relevance": 0.7892,
             "topic_alignment": 0.8324,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -6748,12 +6712,12 @@
         "audit_id": "aud-cit-sham-vayeshev-5680-01-s12-400",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6152,
+          "composite_score": 0.6153,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3665,
-            "relevance": 0.5197,
+            "relevance": 0.5198,
             "topic_alignment": 0.4191,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -7004,7 +6968,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6098,
-            "relevance": 0.7774,
+            "relevance": 0.7775,
             "topic_alignment": 0.7156,
             "surrounding_context": 0.45,
             "work_authority_match": 0.22,
@@ -7035,9 +6999,9 @@
       "citation_id": "cit-vayeshev-5680-01-s13-02",
       "seg_index": 13,
       "source_anchor": {
-        "char_start": 177,
+        "char_start": 183,
         "char_end": 197,
-        "exact_text": "ביוסף וטבוח טבח והכן"
+        "exact_text": "וטבוח טבח והכן"
       },
       "category": "tanach",
       "citation_mode": "paraphrase",
@@ -7058,12 +7022,12 @@
         "audit_id": "aud-cit-vayeshev-5680-01-s13-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8939,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8288,
-            "relevance": 0.9,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -7081,13 +7045,13 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_43.16",
       "apparatus_tier": "makor",
+      "source_text_available": true,
       "quote_spans": [
         [
           115,
           141
         ]
-      ],
-      "source_text_available": true
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s14-01",
@@ -7138,22 +7102,30 @@
       "source_license_url": "https://www.sefaria.org/Shabbat_113a.14",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_113a.14",
+      "apparatus_tier": "makor",
+      "source_text_available": true,
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Shabbat 113b:1",
+          "display_he": "שבת קי״ג ע״ב",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        }
+      ],
       "quote_spans": [
         [
           213,
           276
         ]
-      ],
-      "apparatus_tier": "makor",
-      "source_text_available": true
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5680-01-s14-02",
       "seg_index": 14,
       "source_anchor": {
-        "char_start": 110,
+        "char_start": 120,
         "char_end": 135,
-        "exact_text": "וכבזמירות הילוכך תהא בנחת"
+        "exact_text": "הילוכך תהא בנחת"
       },
       "category": "liturgy",
       "citation_mode": "direct_quote",
@@ -7174,13 +7146,13 @@
         "audit_id": "aud-cit-vayeshev-5680-01-s14-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8066,
-          "weakest_dimension": "relevance",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7208,
-            "relevance": 0.6904,
-            "topic_alignment": 0.8022,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -7194,17 +7166,17 @@
       "source_text_available": true,
       "source_provider": "sefaria",
       "source_url": "https://www.sefaria.org/Siddur_Sefard,_Shabbat_Evening_Meal,_Zemirot_11",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Siddur_Sefard,_Shabbat_Evening_Meal,_Zemirot_11",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Siddur_Sefard,_Shabbat_Evening_Meal,_Zemirot_11",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
           0,
           25
         ]
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Siddur_Sefard,_Shabbat_Evening_Meal,_Zemirot_11",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Siddur_Sefard,_Shabbat_Evening_Meal,_Zemirot_11",
-      "apparatus_tier": "makor"
+      ]
     }
   ],
   "parallels": [

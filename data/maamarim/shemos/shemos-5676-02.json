@@ -507,7 +507,7 @@
       "editorial": {
         "punct_edits": [
           {
-            "raw_pos": 135,
+            "raw_pos": 153,
             "replace_len": 0,
             "text": "”"
           },
@@ -706,13 +706,13 @@
         "audit_id": "aud-cit-shemos-5676-02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7992,
+          "composite_score": 0.7991,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6453,
-            "relevance": 0.8219,
-            "topic_alignment": 0.8196,
+            "relevance": 0.8217,
+            "topic_alignment": 0.8194,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -770,7 +770,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7,
-            "relevance": 0.7697,
+            "relevance": 0.7696,
             "topic_alignment": 0.786,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1144,12 +1144,12 @@
         "audit_id": "aud-cit-mem-shemos-5676-02-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7437,
+          "composite_score": 0.7436,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5733,
-            "relevance": 0.6887,
+            "relevance": 0.6881,
             "topic_alignment": 0.6872,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1177,9 +1177,9 @@
       "citation_id": "cit-mem-shemos-5676-02-s03-01",
       "seg_index": 3,
       "source_anchor": {
-        "char_start": 135,
+        "char_start": 153,
         "char_end": 171,
-        "exact_text": "האדם, כענין שכתוב חכמת אדם תאיר פניו"
+        "exact_text": "חכמת אדם תאיר פניו"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -1201,13 +1201,13 @@
         "audit_id": "aud-cit-mem-shemos-5676-02-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8457,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7517,
-            "relevance": 0.8079,
-            "topic_alignment": 0.8263,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1222,14 +1222,14 @@
       "source_license_url": "https://www.sefaria.org/Ecclesiastes_8.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ecclesiastes_8.1",
+      "apparatus_tier": "makor",
+      "angle_id": "ang-fd1a7149",
       "quote_spans": [
         [
           51,
           84
         ]
-      ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-fd1a7149"
+      ]
     }
   ],
   "parallels": [

@@ -1332,9 +1332,9 @@
       "source_version_url": "https://www.sefaria.org/Genesis_37.2",
       "extra_anchors": [
         {
-          "char_start": 847,
+          "char_start": 853,
           "char_end": 864,
-          "exact_text": "שהביא את דבתם רעה",
+          "exact_text": "את דבתם רעה",
           "quote_spans": [
             [
               199,
@@ -2750,9 +2750,9 @@
       "citation_id": "cit-vayeshev-5675-01-s05-05",
       "seg_index": 5,
       "source_anchor": {
-        "char_start": 286,
+        "char_start": 293,
         "char_end": 305,
-        "exact_text": "להוציא את בלעו מפיו"
+        "exact_text": "את בלעו מפיו"
       },
       "category": "tanach",
       "citation_mode": "implicit_allusion",
@@ -2773,13 +2773,13 @@
         "audit_id": "aud-cit-vayeshev-5675-01-s05-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7629,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6083,
-            "relevance": 0.7047,
-            "topic_alignment": 0.7145,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2787,7 +2787,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -2795,14 +2795,14 @@
       "source_license_url": "https://www.sefaria.org/Jeremiah_51.44",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Jeremiah_51.44",
+      "apparatus_tier": "remez",
+      "source_text_available": true,
       "quote_spans": [
         [
           46,
           68
         ]
-      ],
-      "apparatus_tier": "remez",
-      "source_text_available": true
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5675-01-s05-06",

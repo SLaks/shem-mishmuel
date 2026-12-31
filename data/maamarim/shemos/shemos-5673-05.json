@@ -192,7 +192,7 @@
         ],
         "punct_edits": [
           {
-            "raw_pos": 0,
+            "raw_pos": 12,
             "replace_len": 0,
             "text": "”"
           },
@@ -624,9 +624,9 @@
       "citation_id": "cit-shemos-5673-05-01",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 0,
+        "char_start": 12,
         "char_end": 61,
-        "exact_text": "ויאמר אליהן מלך מצרים מדוע עשיתן את הדבר הזה ותחיין את הילדים"
+        "exact_text": "מלך מצרים מדוע עשיתן את הדבר הזה ותחיין את הילדים"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -654,12 +654,12 @@
         "audit_id": "aud-cit-shemos-5673-05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8804,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9331,
+          "weakest_dimension": "span_boundary_integrity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8183,
-            "relevance": 0.8366,
+            "lexical_fidelity": 0.95,
+            "relevance": 1.0,
             "topic_alignment": 1.0,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

@@ -289,7 +289,7 @@
             "text": "."
           },
           {
-            "raw_pos": 84,
+            "raw_pos": 95,
             "replace_len": 0,
             "text": "”"
           },
@@ -512,13 +512,13 @@
         "audit_id": "aud-cit-chanukah-5675-02-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6738,
+          "composite_score": 0.6737,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5033,
             "relevance": 0.7839,
-            "topic_alignment": 0.7035,
+            "topic_alignment": 0.7034,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -537,7 +537,8 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Shabbat_21b.11",
       "angle_id": "ang-a25ea80c",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "source_text_available": true
     },
     {
       "citation_id": "cit-cue-chanukah-5675-02-s02-020",
@@ -658,7 +659,8 @@
           80
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "source_text_available": true
     },
     {
       "citation_id": "cit-chanukah-5675-02-s03-01",
@@ -734,15 +736,16 @@
       ],
       "angle_id": "ang-6a49b72a",
       "angle_label_he": "הכנעת תרמוד שיא החיצוניות בכוח אור החכמה של נר חנוכה",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "source_text_available": true
     },
     {
       "citation_id": "cit-chanukah-5675-02-s03-02",
       "seg_index": 3,
       "source_anchor": {
-        "char_start": 84,
+        "char_start": 95,
         "char_end": 114,
-        "exact_text": "בשלמה המלך ויבן את תדמור במדבר"
+        "exact_text": "ויבן את תדמור במדבר"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -763,13 +766,13 @@
         "audit_id": "aud-cit-chanukah-5675-02-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7218,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.9304,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.565,
-            "relevance": 0.6133,
-            "topic_alignment": 0.6807,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -777,7 +780,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -785,7 +788,10 @@
       "source_license_url": "https://www.sefaria.org/II_Chronicles_8.4",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/II_Chronicles_8.4",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "source_text_available": true,
+      "angle_id": "ang-327e2565",
+      "angle_label_he": "הכנעת תרמוד שיא החיצוניות בכוח אור החכמה של נר חנוכה"
     },
     {
       "citation_id": "cit-chanukah-5675-02-s03-03",
@@ -842,7 +848,8 @@
           396
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "source_text_available": true
     },
     {
       "citation_id": "cit-chanukah-5675-02-s03-04",
@@ -901,7 +908,8 @@
           96
         ]
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "source_text_available": true
     },
     {
       "citation_id": "cit-iv-chanukah-5675-02-s03-01",
@@ -1040,7 +1048,8 @@
       "angle_id": "ang-b1071d6f",
       "angle_label_he": "הכנעת תרמוד שיא החיצוניות בכוח אור החכמה של נר חנוכה",
       "apparatus_tier": "makor",
-      "ellipsis_tail_he": "רַבִּי יוּדָן וְרַבִּי חֲנִינָא, חַד מִנְּהוֹן אָמַר בְּחֻרְבַּן בַּיִת רִאשׁוֹן הֶעֱמִידָה שְׁמוֹנִים אֶלֶף"
+      "ellipsis_tail_he": "רַבִּי יוּדָן וְרַבִּי חֲנִינָא, חַד מִנְּהוֹן אָמַר בְּחֻרְבַּן בַּיִת רִאשׁוֹן הֶעֱמִידָה שְׁמוֹנִים אֶלֶף",
+      "source_text_available": true
     },
     {
       "citation_id": "cit-cue-chanukah-5675-02-s03-033",

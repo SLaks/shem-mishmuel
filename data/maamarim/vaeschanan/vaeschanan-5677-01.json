@@ -560,16 +560,6 @@
             "raw_pos": 42,
             "replace_len": 0,
             "text": "“"
-          },
-          {
-            "raw_pos": 49,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 93,
-            "replace_len": 0,
-            "text": "“"
           }
         ]
       },
@@ -1303,7 +1293,7 @@
       "editorial": {
         "punct_edits": [
           {
-            "raw_pos": 317,
+            "raw_pos": 320,
             "replace_len": 0,
             "text": "”"
           },
@@ -1553,7 +1543,7 @@
       "editorial": {
         "punct_edits": [
           {
-            "raw_pos": 174,
+            "raw_pos": 178,
             "replace_len": 0,
             "text": "”"
           },
@@ -2261,9 +2251,9 @@
       "citation_id": "cit-mem-vaeschanan-5677-01-s03-01",
       "seg_index": 3,
       "source_anchor": {
-        "char_start": 213,
+        "char_start": 217,
         "char_end": 239,
-        "exact_text": "כה' אלקינו בכל קראינו אליו"
+        "exact_text": "אלקינו בכל קראינו אליו"
       },
       "category": "tanach",
       "citation_mode": "paraphrase",
@@ -2487,12 +2477,12 @@
       "citation_id": "cit-vaeschanan-5677-01-13",
       "seg_index": 4,
       "source_anchor": {
-        "char_start": 49,
+        "char_start": 53,
         "char_end": 93,
-        "exact_text": "כה' אלקינו בכל קראינו אליו, ובוודאי אלו ואלו"
+        "exact_text": "אלקינו בכל קראינו אליו, ובוודאי אלו ואלו"
       },
       "category": "tanach",
-      "citation_mode": "direct_quote",
+      "citation_mode": "paraphrase",
       "usage_role": "proof_text",
       "display_ref_he": "דברים ד׳:ז׳",
       "sefaria_ref": "Deuteronomy 4:7",
@@ -2502,23 +2492,22 @@
       "source_provider": "sefaria",
       "diyuk_check": {
         "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "התאמה מדויקת לסיום הפסוק מלבד כתיב מלא והמשך דברי המחבר"
+        "diyuk_phrase_in_sefaria": true
       },
       "verification": {
-        "status": "verified_exact",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.95,
         "audit_id": "aud-cit-vaeschanan-5677-01-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.777,
+          "composite_score": 0.8197,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6433,
-            "relevance": 0.6753,
-            "topic_alignment": 0.7418,
+            "lexical_fidelity": 0.6885,
+            "relevance": 0.8564,
+            "topic_alignment": 0.777,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2526,15 +2515,9 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
-      "quote_spans": [
-        [
-          76,
-          113
-        ]
-      ],
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Deuteronomy_4.7",
       "source_version_title": "Sefaria Digital Library",
@@ -2553,7 +2536,13 @@
           "stance": "expands"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "quote_spans": [
+        [
+          76,
+          113
+        ]
+      ]
     },
     {
       "citation_id": "cit-vaeschanan-5677-01-24",
@@ -2908,63 +2897,6 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-mem-vaeschanan-5677-01-s10-01",
-      "seg_index": 10,
-      "source_anchor": {
-        "char_start": 29,
-        "char_end": 44,
-        "exact_text": "מרע\"ה את כל אלה"
-      },
-      "category": "rishonim",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "השגות הרמב\"ן על ספר המצוות ג׳:ג׳",
-      "sefaria_ref": "Hasagot HaRamban on Sefer HaMitzvot, Shorashim 3:3",
-      "sefaria_url": "https://www.sefaria.org/Hasagot_HaRamban_on_Sefer_HaMitzvot,_Shorashim_3.3",
-      "canonical_excerpt_he": "...נתן כי עבודת הקדש עליהם בכתף ישאו ולא חדשו הלוים כלום אלא מפי משה ומשה מפי הקודש, על הפסוק הראשון אמרו כן שנאמר (דברי הימים א ט״ו:י״ד) ויתקדשו הכהנים והלוים להעלות את ארון ה' אלהי ישראל כאשר צוה משה בדבר ה' בכתפם במוטות עליהם והיכן צוה משה ולבני קהת לא נתן ומשה מפי הקדש שהעיד עליו הכתוב בדבר ה' ולא אמרו והיכן צוהו ה' אלהי ישראל לאהרן אבל צירף שם גם הפסוק הנאמר אחר תיקון המשמרות כולן כי אחר חלוקת הלוים הזכיר חלוקת הכהנים ואמר (שם כ\"ד) אלה פקודתם לעבודתם לבוא לבית ה' כמשפטם ביד אהרן אביהם כאשר צוהו ה' אלהי ישראל, ע\"י משה רבינו עליו השלום, וכל זה לומר שלא...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vaeschanan-5677-01-s10-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.8986,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.815,
-            "relevance": 1.0,
-            "topic_alignment": 0.8757,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Hasagot_HaRamban_on_Sefer_HaMitzvot,_Shorashim_3.3",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Hasagot_HaRamban_on_Sefer_HaMitzvot,_Shorashim_3.3",
-      "quote_spans": [
-        [
-          524,
-          544
-        ]
-      ],
-      "apparatus_tier": "remez"
-    },
-    {
       "citation_id": "cit-vaeschanan-5677-01-15",
       "seg_index": 10,
       "source_anchor": {
@@ -3260,9 +3192,9 @@
       "citation_id": "cit-vaeschanan-5677-01-19",
       "seg_index": 12,
       "source_anchor": {
-        "char_start": 317,
+        "char_start": 320,
         "char_end": 348,
-        "exact_text": "בו ויהי ערב ויהי בקר יום השביעי"
+        "exact_text": "ויהי ערב ויהי בקר יום השביעי"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -3304,17 +3236,17 @@
           "recommended_action": "prefer_liturgical_witness"
         }
       },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_1.5",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_1.5",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
           67,
           104
         ]
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_1.5",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_1.5",
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-vaeschanan-5677-01-25",
@@ -3422,71 +3354,12 @@
       "angle_label_he": "דיוק האבני נזר ברש״י מדוע שבת נקראת מנוחת מרגוע"
     },
     {
-      "citation_id": "cit-mem-vaeschanan-5677-01-s14-02",
-      "seg_index": 14,
-      "source_anchor": {
-        "char_start": 16,
-        "char_end": 35,
-        "exact_text": "שלא תהרהר אחר מלאכה"
-      },
-      "category": "rishonim",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "רש\"י על שמות כ׳:ט׳:א׳",
-      "sefaria_ref": "Rashi on Exodus 20:9:1",
-      "sefaria_url": "https://www.sefaria.org/Rashi_on_Exodus_20.9.1",
-      "canonical_excerpt_he": "ועשית כל מלאכתך. כְּשֶׁתָּבֹא שַׁבָּת יְהֵא בְעֵינֶיךָ כְּאִלּוּ כָּל מְלַאכְתְּךָ עֲשׂוּיָה, שֶׁלֹּא תְהַרְהֵר אַחַר מְלָאכָה (שם):",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vaeschanan-5677-01-s14-02",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7577,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Exodus_20.9.1",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_20.9.1",
-      "quote_spans": [
-        [
-          94,
-          126
-        ]
-      ],
-      "apparatus_tier": "remez",
-      "source_version_title": "Sefaria Digital Library"
-    },
-    {
       "citation_id": "cit-vaeschanan-5677-01-21",
       "seg_index": 14,
       "source_anchor": {
-        "char_start": 174,
+        "char_start": 178,
         "char_end": 231,
-        "exact_text": "שבת לקראת שבת לכו ונלכה כי היא מקור הברכה מראש מקדם נסוכה"
+        "exact_text": "לקראת שבת לכו ונלכה כי היא מקור הברכה מראש מקדם נסוכה"
       },
       "category": "liturgy",
       "citation_mode": "direct_quote",
@@ -3509,11 +3382,11 @@
         "audit_id": "aud-cit-vaeschanan-5677-01-21",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7445,
+          "composite_score": 0.7484,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.9611,
+            "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
@@ -3689,9 +3562,9 @@
       "citation_id": "cit-vaeschanan-5677-01-23",
       "seg_index": 16,
       "source_anchor": {
-        "char_start": 217,
+        "char_start": 231,
         "char_end": 255,
-        "exact_text": "אומרים אז קרא ואני תפלתי לך ה' עת רצון"
+        "exact_text": "ואני תפלתי לך ה' עת רצון"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -3714,13 +3587,13 @@
         "audit_id": "aud-cit-vaeschanan-5677-01-23",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7811,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6521,
-            "relevance": 0.672,
-            "topic_alignment": 0.7486,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3728,20 +3601,20 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Psalms_69.14",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Psalms_69.14",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
           0,
           50
         ]
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Psalms_69.14",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Psalms_69.14",
-      "apparatus_tier": "makor"
+      ]
     }
   ],
   "parallels": [

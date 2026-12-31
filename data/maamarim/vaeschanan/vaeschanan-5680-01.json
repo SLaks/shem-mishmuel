@@ -2563,7 +2563,7 @@
             "text": "."
           },
           {
-            "raw_pos": 930,
+            "raw_pos": 933,
             "replace_len": 0,
             "text": "”"
           },
@@ -3196,7 +3196,7 @@
       "quote_spans": [
         [
           0,
-          36
+          26
         ]
       ],
       "angle_id": "ang-f7fdb764",
@@ -4148,67 +4148,6 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-mem-vaeschanan-5680-01-s13-01",
-      "seg_index": 13,
-      "source_anchor": {
-        "char_start": 399,
-        "char_end": 418,
-        "exact_text": "אפי' לצדיקים גמורים"
-      },
-      "category": "zohar_kabbalah",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "זוהר הקדוש, חיי שרה ט״ז:ד׳",
-      "sefaria_ref": "Zohar, Chayei Sara 16:4",
-      "sefaria_url": "https://www.sefaria.org/Zohar%2C_Chayei_Sara_16.4",
-      "canonical_excerpt_he": "זַכָּאִין אִינוּן מָארֵיהוֹן דִּתְשׁוּבָה דְּהָא בְּשַׁעְתָּא חָדָא בְּיוֹמָא חָדָא בְּרִגְעָא חָדָא קְרֵיבִין לְגַבֵּי קוּדְשָׁא בְּרִיךְ הוּא, מַה דְּלָא הֲוָה הָכִי אֲפִילּוּ לְצַדִּיקִים גְּמוּרִים דְּאִתְקְרִיבוּ גַּבֵּי קוּדְשָׁא בְּרִיךְ הוּא בְּכַמָּה שְׁנִין. אַבְרָהָם לָא עָאל בְּאִינוּן יוֹמִין עִלָּאִין עַד דְּהֲוָה סִיב כְּמָה דְאִתְּמָר. וְכֵן דָּוִד דִּכְתִיב (מלכים א א׳:א׳) וְהַמֶּלֶךְ דָּוִד זָקֵן בָּא בַּיָּמִים. אֲבָל מָארִיהּ דִּתְשׁוּבָה מִיָּד עָאל וְאִתְדָּבַּק בֵּיהּ בְּקוּדְשָׁא בְּרִיךְ הוּא.",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vaeschanan-5680-01-s13-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7577,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Zohar,_Chayei_Sara_16.4",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Chayei_Sara_16.4",
-      "quote_spans": [
-        [
-          168,
-          201
-        ]
-      ],
-      "apparatus_tier": "remez",
-      "angle_id": "ang-69e93b77",
-      "angle_label_he": "טובת החוטא בקביעת החכמה ומהפך העוונות לזכויות מכוח התשובה והביטול"
-    },
-    {
       "citation_id": "cit-vaeschanan-5680-01-14",
       "seg_index": 13,
       "source_anchor": {
@@ -5005,7 +4944,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.695,
-            "relevance": 0.8235,
+            "relevance": 0.8237,
             "topic_alignment": 0.7821,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -5080,9 +5019,9 @@
       "citation_id": "cit-vaeschanan-5680-01-25",
       "seg_index": 20,
       "source_anchor": {
-        "char_start": 930,
+        "char_start": 933,
         "char_end": 959,
-        "exact_text": "לו ושמתי לך מקום אשר ינוס שמה"
+        "exact_text": "ושמתי לך מקום אשר ינוס שמה"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -5122,17 +5061,17 @@
           "recommended_action": "none"
         }
       },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Exodus_21.13",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Exodus_21.13",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
           53,
           104
         ]
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Exodus_21.13",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Exodus_21.13",
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-vag-vaeschanan-5680-01-20-019",

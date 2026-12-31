@@ -3912,7 +3912,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6098,
-            "relevance": 0.7259,
+            "relevance": 0.726,
             "topic_alignment": 0.7156,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3964,13 +3964,13 @@
         "audit_id": "aud-cit-vayeshev-5673-01-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7139,
+          "composite_score": 0.7138,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4725,
-            "relevance": 0.8329,
-            "topic_alignment": 0.6767,
+            "relevance": 0.8327,
+            "topic_alignment": 0.6766,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -5251,7 +5251,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2167,
-            "relevance": 0.2449,
+            "relevance": 0.245,
             "topic_alignment": 0.0783,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -5806,7 +5806,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4333,
-            "relevance": 0.5934,
+            "relevance": 0.5935,
             "topic_alignment": 0.2058,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -5924,7 +5924,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.297,
-            "relevance": 0.5833,
+            "relevance": 0.5832,
             "topic_alignment": 0.6292,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -6135,7 +6135,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6625,
-            "relevance": 0.8263,
+            "relevance": 0.8264,
             "topic_alignment": 0.7568,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -6895,7 +6895,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4333,
-            "relevance": 0.5934,
+            "relevance": 0.5935,
             "topic_alignment": 0.2058,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -7349,7 +7349,6 @@
         ]
       ],
       "angle_id": "ang-7d1701b9",
-      "angle_label_he": "הקבלת שמים וארץ למוח ולב כנגד שתי טומאות מצרים",
       "apparatus_tier": "makor",
       "source_text_available": true
     },
@@ -7995,13 +7994,13 @@
         "audit_id": "aud-cit-vayeshev-5673-01-s10-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6136,
+          "composite_score": 0.6135,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.375,
-            "relevance": 0.6581,
-            "topic_alignment": 0.3313,
+            "relevance": 0.658,
+            "topic_alignment": 0.3312,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -8436,9 +8435,9 @@
       "citation_id": "cit-vayeshev-5673-01-s10-14",
       "seg_index": 10,
       "source_anchor": {
-        "char_start": 1667,
+        "char_start": 1674,
         "char_end": 1687,
-        "exact_text": "להגביה לבו בדרכי השם"
+        "exact_text": "לבו בדרכי השם"
       },
       "category": "tanach",
       "citation_mode": "implicit_allusion",
@@ -8459,11 +8458,11 @@
         "audit_id": "aud-cit-vayeshev-5673-01-s10-14",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9033,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.825,
+            "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -8481,14 +8480,14 @@
       "source_license_url": "https://www.sefaria.org/II_Chronicles_17.6",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/II_Chronicles_17.6",
+      "apparatus_tier": "remez",
+      "source_text_available": true,
       "quote_spans": [
         [
           14,
           33
         ]
-      ],
-      "apparatus_tier": "remez",
-      "source_text_available": true
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s10-15",
@@ -8696,7 +8695,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7098,
-            "relevance": 0.8973,
+            "relevance": 0.8972,
             "topic_alignment": 0.7936,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -9006,13 +9005,13 @@
         "audit_id": "aud-cit-vayeshev-5673-01-s11-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5275,
+          "composite_score": 0.5276,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.375,
             "relevance": 0.5874,
-            "topic_alignment": 0.1422,
+            "topic_alignment": 0.1423,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -9091,7 +9090,7 @@
       "quote_spans": [
         [
           336,
-          351
+          354
         ]
       ],
       "apparatus_tier": "makor",
@@ -9183,13 +9182,13 @@
         "audit_id": "aud-cit-vayeshev-5673-01-s11-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5469,
+          "composite_score": 0.5468,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4333,
-            "relevance": 0.6585,
-            "topic_alignment": 0.1561,
+            "relevance": 0.6583,
+            "topic_alignment": 0.156,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -9505,7 +9504,13 @@
       ]
     }
   ],
-  "theme_memberships": [],
+  "theme_memberships": [
+    {
+      "theme_id": "chillul-hashem-vetzaar-hashechinah",
+      "centrality": "flagship",
+      "distinctive_contribution_he": "שעבוד גלות מצרים כלל את ארבע המלכויות ואת ארבעת הכוחות הרעים, ולא יכול היה לשלוט בישראל אלמלא זימן הקב״ה בהשגחה שמץ דק מאותם פגמים בשבטים וביוסף כדי לצרפם. יוסף תיקן במצרים את כל"
+    }
+  ],
   "self_refs": [
     {
       "self_ref_id": "sref-vayeshev-5673-01-s03-375",

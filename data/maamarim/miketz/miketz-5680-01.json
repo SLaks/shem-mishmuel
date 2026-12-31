@@ -1819,7 +1819,7 @@
             "text": "“"
           },
           {
-            "raw_pos": 436,
+            "raw_pos": 440,
             "replace_len": 0,
             "text": "”"
           },
@@ -2030,7 +2030,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.57,
-            "relevance": 0.829,
+            "relevance": 0.8291,
             "topic_alignment": 0.35,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2337,7 +2337,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6797,
-            "relevance": 0.747,
+            "relevance": 0.7471,
             "topic_alignment": 0.7702,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2710,55 +2710,62 @@
       "citation_id": "cit-cue-miketz-5680-01-s04-250",
       "seg_index": 4,
       "source_anchor": {
-        "char_start": 448,
+        "char_start": 545,
         "char_end": 562,
-        "exact_text": "בהא דוכל כך למה לא על נטילת חכמה מהם אמר אלא זה שהניחו הקב\"ה שישאל להחכמים והחרטומים ואח\"כ הזכיר שר המשקים את יוסף"
+        "exact_text": "שר המשקים את יוסף"
       },
-      "category": "midrash_aggadah",
+      "category": "tanach",
       "citation_mode": "paraphrase",
       "usage_role": "kushya_target",
-      "display_ref_he": "בראשית רבה פ״ט:ו׳:ח׳",
-      "sefaria_ref": "External:בראשית רבה פ״ט:ו׳:ח׳",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
+      "display_ref_he": "בראשית מ׳:כ״ג",
+      "sefaria_ref": "Genesis 40:23",
+      "sefaria_url": "https://www.sefaria.org/Genesis_40.23",
+      "canonical_excerpt_he": "וְלֹֽא־זָכַ֧ר שַֽׂר־הַמַּשְׁקִ֛ים אֶת־יוֹסֵ֖ף וַיִּשְׁכָּחֵֽהוּ׃ {פ}",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.9,
         "audit_id": "aud-cit-cue-miketz-5680-01-s04-250",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.45,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "escalate",
+          "composite_score": 0.9397,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.45,
-            "relevance": 0.45,
-            "topic_alignment": 0.74,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
+            "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "UNVERIFIED_EXTERNAL_TEXT"
-          ],
-          "recommended_action": "resolve_external_source_text"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "apparatus_tier": "makor",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_40.23",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_40.23",
       "quoted_in_witnesses": [
         {
           "sefaria_ref": "Matnot Kehunah on Bereshit Rabbah 89:6:8",
           "display_he": "מתנות כהונה על בראשית רבה פ״ט:ו׳:ח׳",
-          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור הראשי",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        },
+        {
+          "sefaria_ref": "Genesis 37:1-40:23",
+          "display_he": "בראשית ל״ז:א׳–מ׳:כ״ג",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
           "source_text_available": true
         }
-      ],
-      "unresolved_source_id": "unres-1532acb434"
+      ]
     },
     {
       "citation_id": "cit-mem-miketz-5680-01-s05-01",
@@ -2795,7 +2802,7 @@
           "dimensions": {
             "lexical_fidelity": 0.5525,
             "relevance": 1.0,
-            "topic_alignment": 0.8413,
+            "topic_alignment": 0.8412,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3030,7 +3037,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7531,
-            "relevance": 0.9236,
+            "relevance": 0.9235,
             "topic_alignment": 0.8274,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3362,7 +3369,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7681,
-            "relevance": 0.8405,
+            "relevance": 0.8406,
             "topic_alignment": 0.8391,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -3807,9 +3814,9 @@
       "citation_mode": "direct_quote",
       "usage_role": "proof_text",
       "display_ref_he": "ראש השנה כ״ה ע״א",
-      "sefaria_ref": "Rosh Hashanah 25a:9",
-      "sefaria_url": "https://www.sefaria.org/Rosh_Hashanah_25a.9",
-      "canonical_excerpt_he": "רַבִּי חִיָּיא חַזְיֵיא לְסֵיהֲרָא דַּהֲוָה קָאֵי בְּצַפְרָא דְּעֶשְׂרִים וְתִשְׁעָה. שְׁקַל קָלָא פְּתַק בֵּיהּ, אֲמַר: לְאוּרְתָּא בָּעֵינַן לְקַדּוֹשֵׁי בָּךְ, וְאַתְּ קָיְימַתְּ הָכָא?! זִיל אִיכַּסִּי. אֲמַר לֵיהּ רַבִּי לְרַבִּי חִיָּיא: זִיל לְעֵין טָב וְקַדְּשֵׁיהּ לְיַרְחָא, וּשְׁלַח לִי סִימָנָא: ״דָּוִד מֶלֶךְ יִשְׂרָאֵל חַי וְקַיָּם״.",
+      "sefaria_ref": "Rosh Hashanah 25a",
+      "sefaria_url": "https://www.sefaria.org/Rosh_Hashanah_25a",
+      "canonical_excerpt_he": "....לְרַבִּי חִיָּיא: זִיל לְעֵין טָב וְקַדְּשֵׁיהּ לְיַרְחָא, וּשְׁלַח לִי סִימָנָא: ״דָּוִד מֶלֶךְ יִשְׂרָאֵל חַי וְקַיָּם״. תָּנוּ רַבָּנַן: פַּעַם אַחַת נִתְקַשְּׁרוּ שָׁמַיִם בְּעָבִים, וְנִרְאֵית דְּמוּת לְבָנָה בְּעֶשְׂרִים וְתִשְׁעָה לַחֹדֶשׁ. כִּסְבוּרִים הָעָם לוֹמַר רֹאשׁ חֹדֶשׁ, וּבִקְּשׁוּ בֵּית דִּין לְקַדְּשׁוֹ. אָמַר לָהֶם רַבָּן גַּמְלִיאֵל: כָּךְ מְקוּבְּלַנִי מִבֵּית אֲבִי אַבָּא — אֵין חִדּוּשָׁהּ שֶׁל לְבָנָה פְּחוּתָה מֵעֶשְׂרִים וְתִשְׁעָה יוֹם וּמֶחֱצָה וּשְׁנֵי שְׁלִישֵׁי שָׁעָה וְשִׁבְעִים וּשְׁלֹשָׁה חֲלָקִים. וְאוֹתוֹ הַיּוֹם......",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -3824,38 +3831,44 @@
         "audit_id": "aud-cit-mem-miketz-5680-01-s09-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7496,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
+          "composite_score": 0.9348,
+          "weakest_dimension": "topic_alignment",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9175,
+            "lexical_fidelity": 0.95,
             "relevance": 1.0,
             "topic_alignment": 0.88,
-            "surrounding_context": 0.45,
+            "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
+          "action_flags": [],
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rosh_Hashanah_25a.9",
+      "source_license_url": "https://www.sefaria.org/Rosh_Hashanah_25a",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rosh_Hashanah_25a.9",
-      "quote_spans": [
-        [
-          285,
-          347
-        ]
-      ],
+      "source_version_url": "https://www.sefaria.org/Rosh_Hashanah_25a",
       "angle_id": "ang-6944d8ce",
       "angle_label_he": "השגת החכמה העליונה בשמן והקבלת חודש מילה ושבת לשלשת חלקי האדם",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "quoted_in_witnesses": [
+        {
+          "sefaria_ref": "Rosh Hashanah 25a:9",
+          "display_he": "ראש השנה כ״ה ע״א",
+          "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
+          "source_text_available": true
+        }
+      ],
+      "quote_spans": [
+        [
+          63,
+          125
+        ]
+      ]
     },
     {
       "citation_id": "cit-mem-miketz-5680-01-s09-02",
@@ -3911,65 +3924,6 @@
         [
           188,
           227
-        ]
-      ],
-      "apparatus_tier": "remez"
-    },
-    {
-      "citation_id": "cit-mem-miketz-5680-01-s10-01",
-      "seg_index": 10,
-      "source_anchor": {
-        "char_start": 50,
-        "char_end": 66,
-        "exact_text": "קטרוגא דהאי ערלה"
-      },
-      "category": "zohar_kabbalah",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "זוהר הקדוש, פקודי נ״א:תשל״ו",
-      "sefaria_ref": "Zohar, Pekudei 51:736",
-      "sefaria_url": "https://www.sefaria.org/Zohar,_Pekudei_51.736",
-      "canonical_excerpt_he": "וּלְבָתַר כַּד גָּרְמוּ חוֹבִין, אִתְעָדֵי שׁוּלְטָנוּתָא דְּהַאי בַּיִת שֵׁנִי, (ואף על גב) דְּשׁוּלְטָנָא דִּילֵיהּ לָא הֲוָה כְּבַיִת רִאשׁוֹן, דְּהֲוָה בֵּיהּ שְׁלָמָא תָּדִיר, בְּגִין דְּמַלְכָּא דִּשְׁלָמָא דִּילֵיהּ תָּדִיר הֲוָה בְּגַוֵּויהּ, וְעַל דָּא הֲוָה בִּשְׁלָם. בַּיִת שֵׁנִי לָא הֲוָה בֵּיהּ שְׁלָם הָכִי, בְּגִין דְּעָרְלָה קִטְרוּגָא בֵּיהּ תָּדִיר, וְעַל דָּא הֲווֹ כַּהֲנֵי זְמִינִין בְּגַוֵּיהּ, לְקַטְרְגָא בְּהַאי עָרְלָה, וּלְהוּ אִצְטְרִיךְ מִלָּה, לְקַטְרְגָא בַּהֲדָהּ, וּלְאַגָּנָא עַל בַּיִת שֵׁנִי. וְכֹלָּא בְּרָזָא כַּדְקָא...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-miketz-5680-01-s10-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7149,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.65,
-            "relevance": 1.0,
-            "topic_alignment": 0.747,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Zohar,_Pekudei_51.736",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar,_Pekudei_51.736",
-      "quote_spans": [
-        [
-          419,
-          446
         ]
       ],
       "apparatus_tier": "remez"
@@ -4179,7 +4133,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.8736,
+            "relevance": 0.8735,
             "topic_alignment": 0.7375,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4201,9 +4155,9 @@
       "citation_id": "cit-miketz-5680-01-34",
       "seg_index": 12,
       "source_anchor": {
-        "char_start": 436,
+        "char_start": 440,
         "char_end": 465,
-        "exact_text": "אלא איש על מחנהו ואיש על דגלו"
+        "exact_text": "איש על מחנהו ואיש על דגלו"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -4248,66 +4202,6 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Numbers_1.52",
       "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-mem-miketz-5680-01-s12-02",
-      "seg_index": 12,
-      "source_anchor": {
-        "char_start": 466,
-        "char_end": 489,
-        "exact_text": "ומי שטרח בע\"ש יאכל בשבת"
-      },
-      "category": "rishonim",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "מאירי על תהלים מ״ט:ט׳:א׳",
-      "sefaria_ref": "Meiri on Psalms 49:9:1",
-      "sefaria_url": "https://www.sefaria.org/Meiri_on_Psalms_49.9.1",
-      "canonical_excerpt_he": "ואח״כ דיבר על מיתת הנפש ואמ׳ ויקר פדיון נפשם כלומ׳ שלא ימצא כמו ודבר ה׳ היה יקר (ש״א ג א) וכדי שלא לטעות בזה פירש אח״כ וחדל לעולם כי אחר שלא טרח בעולם הזה אין מעשה וחשבון לעולם הבא ומי שטרח בע״ש יאכל בשבת.",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-miketz-5680-01-s12-02",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7577,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Meiri_on_Psalms_49.9.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Meiri_on_Psalms_49.9.1",
-      "quote_spans": [
-        [
-          181,
-          204
-        ]
-      ],
-      "angle_id": "ang-33d41f89",
-      "apparatus_tier": "remez"
     },
     {
       "citation_id": "cit-vag-miketz-5680-01-12-035",

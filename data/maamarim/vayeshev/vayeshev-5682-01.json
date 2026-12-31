@@ -179,7 +179,7 @@
             "text": "."
           },
           {
-            "raw_pos": 192,
+            "raw_pos": 196,
             "replace_len": 0,
             "text": "”"
           },
@@ -232,6 +232,16 @@
             "raw_pos": 638,
             "replace_len": 1,
             "text": "."
+          },
+          {
+            "raw_pos": 696,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 712,
+            "replace_len": 0,
+            "text": "“"
           },
           {
             "raw_pos": 717,
@@ -381,9 +391,9 @@
       "citation_id": "cit-vayeshev-5682-01-s02-02",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 192,
+        "char_start": 196,
         "char_end": 220,
-        "exact_text": "עשו פן יבוא והכני אם על בנים"
+        "exact_text": "פן יבוא והכני אם על בנים"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -404,11 +414,11 @@
         "audit_id": "aud-cit-vayeshev-5682-01-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9311,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9125,
+            "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -426,13 +436,14 @@
       "source_license_url": "https://www.sefaria.org/Genesis_32.12",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_32.12",
+      "apparatus_tier": "makor",
+      "source_text_available": true,
       "quote_spans": [
         [
           78,
           120
         ]
-      ],
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5682-01-s02-03",
@@ -503,7 +514,8 @@
       ],
       "angle_id": "ang-eefb25d9",
       "angle_label_he": "הקבלת ארבעת יסורי יעקב אבינו לארבע המלכיות והגלויות",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "source_text_available": true
     },
     {
       "citation_id": "cit-mem-vayeshev-5682-01-s02-01",
@@ -617,15 +629,16 @@
         ]
       ],
       "angle_id": "ang-c6284bb4",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "source_text_available": true
     },
     {
       "citation_id": "cit-vayeshev-5682-01-s02-07",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 691,
+        "char_start": 696,
         "char_end": 712,
-        "exact_text": "ויבן שם מזבח ויקרא לו"
+        "exact_text": "שם מזבח ויקרא לו"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -647,13 +660,13 @@
         "audit_id": "aud-cit-vayeshev-5682-01-s02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.753,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "composite_score": 0.9304,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.6083,
-            "relevance": 0.7002,
-            "topic_alignment": 0.7145,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -661,7 +674,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -669,7 +682,8 @@
       "source_license_url": "https://www.sefaria.org/Genesis_33.20",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_33.20",
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "source_text_available": true
     },
     {
       "citation_id": "cit-vayeshev-5682-01-s02-09",
@@ -720,7 +734,8 @@
       "source_license_url": "https://www.sefaria.org/Genesis_37.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_37.1",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "source_text_available": true
     },
     {
       "citation_id": "cit-vayeshev-5682-01-s02-10",
@@ -777,7 +792,8 @@
           86
         ]
       ],
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "source_text_available": true
     }
   ],
   "parallels": [

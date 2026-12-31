@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "dataset_stage": "pilot_sections",
-  "generated_at": "2026-12-31T00:30:07.106331+00:00",
+  "generated_at": "2026-12-31T15:23:12.059579+00:00",
   "work": {
     "title_he": "שם משמואל",
     "author_he": "רבי שמואל בורנשטיין מסוכטשוב (בעל ה'שם משמואל')",
@@ -24,9 +24,9 @@
         "license_summary_en": "Base corpus (Shem MiShmuel first Piotrkow print, Public Domain) and cited texts retain each Sefaria source edition's open license (Public Domain, CC0, CC-BY, CC-BY-SA, CC-BY-NC).",
         "license_url": "https://www.sefaria.org/terms",
         "attribution_url": "https://www.sefaria.org/",
-        "item_count": 6652,
+        "item_count": 6552,
         "license_breakdown": {
-          "See Sefaria Source Edition": 6652
+          "See Sefaria Source Edition": 6552
         }
       },
       {
@@ -90,17 +90,17 @@
   },
   "verification_summary": {
     "total_sections": 7,
-    "total_maamarim": 381,
+    "total_maamarim": 384,
     "total_segments": 1643,
-    "local_db_indexed_segments": 1161280,
-    "citations_verified_deterministic": 3074,
-    "citations_verified_blind_agent": 2558,
-    "citations_unconfirmed_marked": 553,
+    "local_db_indexed_segments": 4046,
+    "citations_verified_deterministic": 2978,
+    "citations_verified_blind_agent": 2554,
+    "citations_unconfirmed_marked": 538,
     "parallels_verified_blind_agent": 1140,
     "parallels_tier1_iyun": 693,
     "parallels_tier2_ayen_od": 447,
     "parallels_rejected_by_verifier": 0,
-    "themes_verified_blind_agent": 23
+    "themes_verified_blind_agent": 25
   },
   "entrypoints": {
     "toc": "data/toc.json",

@@ -1135,8 +1135,8 @@
           "note_id": "bn-vayeshev-5673-04-s03-knal",
           "kind": "knal_premise",
           "anchor_he": "כנ\"ל",
-          "explanation_he": "נסמך על המבואר לעיל באות א׳: שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון",
-          "target_seg_index": 1
+          "explanation_he": "נסמך על המבואר לעיל באות ב׳: שעבוד מלכיות כהגעלה מכשיר הלב לקבלת ליבון אש התורה",
+          "target_seg_index": 2
         }
       ]
     }
@@ -2073,7 +2073,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5186,
-            "relevance": 0.8332,
+            "relevance": 0.8333,
             "topic_alignment": 0.6445,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2235,9 +2235,9 @@
       "citation_id": "cit-vayeshev-5673-01-s18-04",
       "seg_index": 3,
       "source_anchor": {
-        "char_start": 259,
+        "char_start": 264,
         "char_end": 285,
-        "exact_text": "ואיש שקוצי עיניו לא השליכו"
+        "exact_text": "שקוצי עיניו לא השליכו"
       },
       "category": "tanach",
       "citation_mode": "paraphrase",
@@ -2259,13 +2259,13 @@
         "audit_id": "aud-cit-vayeshev-5673-01-s18-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6476,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
+          "composite_score": 0.7655,
+          "weakest_dimension": "lexical_fidelity",
+          "triage_tier": "review",
           "dimensions": {
-            "lexical_fidelity": 0.4725,
+            "lexical_fidelity": 0.57,
             "relevance": 0.9,
-            "topic_alignment": 0.3256,
+            "topic_alignment": 0.6846,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2273,7 +2273,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_topic_alignment"
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_provider": "sefaria",
@@ -2281,14 +2281,14 @@
       "source_license_url": "https://www.sefaria.org/Ezekiel_20.8",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ezekiel_20.8",
+      "apparatus_tier": "makor",
+      "source_text_available": true,
       "quote_spans": [
         [
           59,
           100
         ]
-      ],
-      "apparatus_tier": "makor",
-      "source_text_available": true
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5673-01-s18-05",
@@ -2584,17 +2584,17 @@
         "exact_text": "כנ\"ל"
       },
       "cue_kind": "same_maamar",
-      "target_unit_ref": "Shem MiShmuel, Vayeshev 3:16",
+      "target_unit_ref": "Shem MiShmuel, Vayeshev 3:17",
       "target_maamar_id": "vayeshev-5673-04",
-      "target_seg_index": 1,
+      "target_seg_index": 2,
       "target_same_maamar": true,
-      "display_ref_he": "לעיל במאמר זה (אות א׳)",
+      "display_ref_he": "לעיל במאמר זה (אות ב׳)",
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayeshev.3.16-18",
-      "target_excerpt_he": "וישלחהו מעמק חברון פירש\"י מעצה עמוקה של אותו צדיק הקבור בחברון לקיים מה שנאמר לאברהם בין הבתרים כי גר יהי' זרעך, ויש להבין לשון עצה העמוקה שבפשטות הי' זה עונש על מה שאמר במה אדע, ולשון",
+      "target_excerpt_he": "והנה לעומת שתי אלה תורה ובהמ\"ק הוא גיהנם ושעבוד מלכיות, גיהנם הוא אש שורף את חלקי הרע שבנפש, ושיעבוד מלכיות היינו כי כחות הרעות שבשיעבוד מלכיות מושכות לכל רע ובלבול וטירוף הדעת, ואויר",
       "resolution_method": "same_maamar_scan",
       "confidence": 0.8,
-      "target_step_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון",
-      "target_summary_he": "שאלת העצה העמוקה והצורך בשני הכשרי הנפש כהגעלה וכליבון"
+      "target_step_he": "שעבוד מלכיות כהגעלה מכשיר הלב לקבלת ליבון אש התורה",
+      "target_summary_he": "שעבוד מלכיות כהגעלה מכשיר הלב לקבלת ליבון אש התורה"
     }
   ]
 }

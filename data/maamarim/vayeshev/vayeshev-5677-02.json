@@ -763,7 +763,7 @@
             "text": ":"
           },
           {
-            "raw_pos": 271,
+            "raw_pos": 282,
             "replace_len": 0,
             "text": "”"
           },
@@ -793,7 +793,7 @@
             "text": "."
           },
           {
-            "raw_pos": 458,
+            "raw_pos": 467,
             "replace_len": 0,
             "text": "”"
           },
@@ -1998,13 +1998,13 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s15-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9498,
+          "composite_score": 0.9499,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.9289,
+            "topic_alignment": 0.9292,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2074,7 +2074,7 @@
           "dimensions": {
             "lexical_fidelity": 0.8438,
             "relevance": 1.0,
-            "topic_alignment": 0.8964,
+            "topic_alignment": 0.8965,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -2678,9 +2678,9 @@
       "citation_id": "cit-vayeshev-5677-01-s16-02",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 271,
+        "char_start": 282,
         "char_end": 305,
-        "exact_text": "קהלת ח' ה' שומר מצוה לא ידע דבר רע"
+        "exact_text": "שומר מצוה לא ידע דבר רע"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -2701,13 +2701,13 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s16-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7159,
-          "weakest_dimension": "relevance",
-          "triage_tier": "review",
+          "composite_score": 0.9304,
+          "weakest_dimension": "span_boundary_integrity",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.565,
-            "relevance": 0.5637,
-            "topic_alignment": 0.6807,
+            "lexical_fidelity": 1.0,
+            "relevance": 1.0,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -2715,7 +2715,7 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_relevance"
+          "recommended_action": "none"
         }
       },
       "source_provider": "sefaria",
@@ -2797,9 +2797,9 @@
       "citation_id": "cit-vayeshev-5677-01-s16-04",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 458,
+        "char_start": 467,
         "char_end": 546,
-        "exact_text": "בקהלת ט' אשר הצדיקים והחכמים ועבדיהם ביד האלקים גם אהבה גם שנאה אין יודע האדם הכל לפניהם"
+        "exact_text": "אשר הצדיקים והחכמים ועבדיהם ביד האלקים גם אהבה גם שנאה אין יודע האדם הכל לפניהם"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -2820,12 +2820,12 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s16-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8977,
-          "weakest_dimension": "relevance",
+          "composite_score": 0.9354,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8572,
-            "relevance": 0.8481,
+            "lexical_fidelity": 0.9563,
+            "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2842,16 +2842,16 @@
       "source_license_url": "https://www.sefaria.org/Ecclesiastes_9.1",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ecclesiastes_9.1",
+      "angle_id": "ang-277a67d3",
+      "angle_label_he": "פירוש שני שיוסף הבין מיד וסמך על זכות המצוה והשגחת ה׳",
+      "apparatus_tier": "makor",
+      "source_text_available": true,
       "quote_spans": [
         [
           66,
           211
         ]
-      ],
-      "angle_id": "ang-277a67d3",
-      "angle_label_he": "פירוש שני שיוסף הבין מיד וסמך על זכות המצוה והשגחת ה׳",
-      "apparatus_tier": "makor",
-      "source_text_available": true
+      ]
     },
     {
       "citation_id": "cit-vayeshev-5677-01-s16-05",
@@ -3850,13 +3850,13 @@
         "audit_id": "aud-cit-vayeshev-5677-01-s19-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5463,
+          "composite_score": 0.5464,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4725,
             "relevance": 0.6696,
-            "topic_alignment": 0.1425,
+            "topic_alignment": 0.1426,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -4180,7 +4180,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.6042,
-            "relevance": 0.8372,
+            "relevance": 0.8371,
             "topic_alignment": 0.7113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.22,
@@ -4255,7 +4255,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6083,
-            "relevance": 0.6211,
+            "relevance": 0.6212,
             "topic_alignment": 0.7145,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

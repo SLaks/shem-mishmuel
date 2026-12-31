@@ -220,65 +220,6 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-mem-vayechi-5671-02-s01-01",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 345,
-        "char_end": 370,
-        "exact_text": "עשוי' שלא יהרהר אחר מלאכה"
-      },
-      "category": "rishonim",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "opening_catalyst",
-      "display_ref_he": "רש\"י על שמות כ׳:ט׳:א׳",
-      "sefaria_ref": "Rashi on Exodus 20:9:1",
-      "sefaria_url": "https://www.sefaria.org/Rashi_on_Exodus_20.9.1",
-      "canonical_excerpt_he": "ועשית כל מלאכתך. כְּשֶׁתָּבֹא שַׁבָּת יְהֵא בְעֵינֶיךָ כְּאִלּוּ כָּל מְלַאכְתְּךָ עֲשׂוּיָה, שֶׁלֹּא תְהַרְהֵר אַחַר מְלָאכָה (שם):",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayechi-5671-02-s01-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.5591,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.325,
-            "relevance": 0.3572,
-            "topic_alignment": 0.2922,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_topic_alignment"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Exodus_20.9.1",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Exodus_20.9.1",
-      "quote_spans": [
-        [
-          83,
-          126
-        ]
-      ],
-      "apparatus_tier": "remez",
-      "source_version_title": "Sefaria Digital Library"
-    },
-    {
       "citation_id": "cit-vayechi-5671-02-01",
       "seg_index": 1,
       "source_anchor": {
@@ -288,7 +229,7 @@
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "בראשית מ״א:נ״א",
       "sefaria_ref": "Genesis 41:51",
       "sefaria_url": "https://www.sefaria.org/Genesis_41.51",
@@ -334,7 +275,6 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_41.51",
       "angle_id": "ang-8bed0b5c",
-      "angle_label_he": "הקבלת מנשה ואפרים לשמור וזכור וטעם הקדמת אפרים בקידוש",
       "apparatus_tier": "makor",
       "ellipsis_tail_he": "וְאֵ֖ת כׇּל־בֵּ֥ית אָבִֽי׃"
     },
@@ -462,7 +402,7 @@
       "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayechi_5.11",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "target_excerpt_he": "וְנִרְאֶה דִּלְעוּמַּת שְׁתֵּי אֵלֶּה הֵם מְנַשֶּׁה וְאֶפְרַיִם, מְנַשֶּׁה ע\"ש כִּי נַשַּׁנִי אֶת כׇּל עֲמָלִי, וְהַיְינוּ שֶׁמֵּחֲמַת בְּרִיחָתוֹ מִן הֶעָמָל שֶׁהוּא עֲבֵירָה כנ\"ל בְּמַאֲמַר הַקָּדוּם זָכָה לְמַעֲלָתוֹ כְּעֵין שַׁבָּת דְּלֵילְיָא וּכְמִדָּתוֹ שֶׁל יוֹסֵף, אֲבָל אֶפְרָיִם ע\"ש הִפְרַנִי ה' בְּאֶרֶץ עׇנְיִי הוּא הִתְפַּשְּׁטוּת גְּבוּל הַקְּדוּשָּׁה בְּעֶצֶם כְּעֵין שַׁבָּת דִּימָמָא כְּמִדָּתוֹ שֶׁל יַעֲקֹב, וְכׇל דֶּרֶךְ אִישׁ שֶׁהִגִּיעַ בּוֹ לְהַצְלָחָה יָשָׁר בְּעֵינָיו, ע\"כ לְיוֹסֵף נִרְאֶה יוֹתֵר מִדָּתוֹ וע\"כ רָצָה לְהַקְדִּים אֶת מְנַשֶּׁה, וּלְיַעֲקֹב נִרְאֶה יוֹתֵר מִדָּתוֹ שֶׁל אֶפְרָיִם שֶׁהוּא כְּמִדָּתוֹ, וְזֶה שֶׁאָמַר יַעֲקֹב גַּם הוּא יִגְדָּל וְאוּלָם אָחִיו הַקָּטֹן יִגְדַּל מִמֶּנּוּ וְזַרְעוֹ יִהְיֶ' מְלֹא הַגּוֹיִם שֶׁעָתִיד...",
+      "target_excerpt_he": "וְנִרְאֶה דִּלְעוּמַּת שְׁתֵּי אֵלֶּה הֵם מְנַשֶּׁה וְאֶפְרַיִם, מְנַשֶּׁה ע\"ש כִּי נַשַּׁנִי אֶת כׇּל עֲמָלִי, וְהַיְינוּ שֶׁמֵּחֲמַת בְּרִיחָתוֹ מִן הֶעָמָל שֶׁהוּא עֲבֵירָה כנ\"ל בְּמַאֲמַר הַקָּדוּם זָכָה לְמַעֲלָתוֹ כְּעֵין שַׁבָּת דְּלֵילְיָא וּכְמִדָּתוֹ שֶׁל יוֹסֵף, אֲבָל אֶפְרָיִם ע\"ש הִפְרַנִי ה' בְּאֶרֶץ עׇנְיִי הוּא הִתְפַּשְּׁטוּת גְּבוּל הַקְּדוּשָּׁה בְּעֶצֶם כְּעֵין שַׁבָּת דִּימָמָא כְּמִדָּתוֹ שֶׁל יַעֲקֹב, וְכׇל דֶּרֶךְ אִישׁ שֶׁהִגִּיעַ בּוֹ לְהַצְלָחָה יָשָׁר בְּעֵינָיו, ע\"כ לְיוֹסֵף נִרְאֶה יוֹתֵר מִדָּתוֹ וע\"כ רָצָה לְהַקְדִּים אֶת מְנַשֶּׁה, וּלְיַעֲקֹב נִרְאֶה יוֹתֵר מִדָּתוֹ שֶׁל אֶפְרָיִם שֶׁהוּא כְּמִדָּתוֹ, וְזֶה שֶׁאָמַר יַעֲקֹב גַּם הוּא יִגְדָּל וְאוּלָם אָחִיו הַקָּטֹן יִגְדַּל מִמֶּנּוּ וְזַרְעוֹ יִהְיֶ' מְלֹא הַגּוֹיִם שֶׁעָתִיד...",
       "relationship_type": "self_cross_reference",
       "footnote_he": "בשם משמואל ויחי תרע\"ה חוזר הרב ומבאר שמנשה הוא בחינת בריחה מעבירה כשבת דליליא ואילו אפרים הוא התפשטות הקדושה בעצם כשבת דיממא.",
       "verification": {
@@ -483,7 +423,7 @@
         "Genesis 41:51"
       ],
       "guiding_question_he": "מה מוסיף שם משמואל ויחי תרע\"ה בהשוואת מנשה ואפרים לשבת דליליא ושבת דיממא?",
-      "target_maamar_id": "vayechi-5675-01",
+      "target_maamar_id": "vayechi-5675-02",
       "scope": "maamar",
       "rhetorical_stance": "longitudinal_evolution",
       "stratum": "internal_same_parsha_cross_year",
@@ -631,7 +571,7 @@
           "display_ref_he": "שם משמואל, ויחי תרע\"ה",
           "sefaria_ref": "Shem MiShmuel, Vayechi 5:11",
           "source_url": "https://www.sefaria.org/Shem_MiShmuel%2C_Vayechi_5.11",
-          "excerpt_he": "וְנִרְאֶה דִּלְעוּמַּת שְׁתֵּי אֵלֶּה הֵם מְנַשֶּׁה וְאֶפְרַיִם, מְנַשֶּׁה ע\"ש כִּי נַשַּׁנִי אֶת כׇּל עֲמָלִי, וְהַיְינוּ שֶׁמֵּחֲמַת בְּרִיחָתוֹ מִן",
+          "excerpt_he": "וְנִרְאֶה דִּלְעוּמַּת שְׁתֵּי אֵלֶּה הֵם מְנַשֶּׁה וְאֶפְרַיִם, מְנַשֶּׁה ע\"ש כִּי נַשַּׁנִי אֶת כׇּל עֲמָלִי, וְהַיְינוּ שֶׁמֵּחֲמַת בְּרִיחָתוֹ מִן",
           "note_he": "בשם משמואל ויחי תרע\"ה חוזר הרב ומבאר שמנשה הוא בחינת בריחה מעבירה כשבת דליליא ואילו אפרים הוא התפשטות הקדושה בעצם כשבת דיממא."
         }
       ]

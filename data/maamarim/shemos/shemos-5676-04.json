@@ -215,6 +215,9 @@
             "cit-shemos-5676-04-03",
             "cit-shemos-5676-04-01",
             "cit-cue-shemos-5676-04-s01-132"
+          ],
+          "linked_parallel_ids": [
+            "par-xparsha-shemos-5676-04-s01"
           ]
         },
         {
@@ -380,6 +383,16 @@
             "raw_pos": 894,
             "replace_len": 0,
             "text": "“"
+          },
+          {
+            "raw_pos": 920,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 956,
+            "replace_len": 0,
+            "text": "“"
           }
         ]
       },
@@ -422,10 +435,6 @@
             "checksum_3cons": "ויש"
           },
           "resolves_step_id": "p1-m2",
-          "linked_parallel_ids": [
-            "par-pp-shemos-5676-04-s02-torah-or-terumah-80a-s",
-            "par-pp-shemos-5676-04-s02-besht-ur-source-karvah"
-          ],
           "linked_citation_ids": [
             "cit-cue-shemos-5676-04-s02-135",
             "cit-shemos-5676-04-05",
@@ -810,13 +819,13 @@
         "audit_id": "aud-cit-cue-shemos-5676-04-s02-135",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7133,
+          "composite_score": 0.713,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4725,
             "relevance": 0.9,
-            "topic_alignment": 0.5499,
+            "topic_alignment": 0.5456,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1198,9 +1207,9 @@
       "citation_id": "cit-mem-shemos-5676-04-s02-03",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 910,
+        "char_start": 920,
         "char_end": 956,
-        "exact_text": "יום מנוחה מעצבך ומרגזך ומעבודה קשה אשר עובד בך"
+        "exact_text": "מעצבך ומרגזך ומעבודה קשה אשר עובד בך"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -1222,13 +1231,13 @@
         "audit_id": "aud-cit-mem-shemos-5676-04-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7634,
+          "composite_score": 0.8861,
           "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
+          "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.5875,
-            "relevance": 0.8025,
-            "topic_alignment": 0.6983,
+            "lexical_fidelity": 0.79,
+            "relevance": 1.0,
+            "topic_alignment": 0.8562,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1236,21 +1245,21 @@
             "chronological_plausibility": 1.0
           },
           "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "none"
         }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Isaiah_14.3",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Isaiah_14.3",
+      "apparatus_tier": "makor",
+      "angle_id": "ang-160d6745",
       "quote_spans": [
         [
           42,
           120
         ]
-      ],
-      "apparatus_tier": "makor",
-      "angle_id": "ang-160d6745"
+      ]
     }
   ],
   "parallels": [
@@ -1269,11 +1278,11 @@
       },
       "display_ref_he": "שם משמואל, פרשת ויחי תרע\"ד אות ג׳",
       "sefaria_ref": "Shem MiShmuel, Vayechi 4:3",
-      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.4.1-8",
+      "sefaria_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.4.1-7",
       "target_maamar_id": "vayechi-5674-01",
       "source_provider": "sefaria",
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.4.1-8",
+      "source_license_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.4.1-7",
       "target_excerpt_he": "ונראה דרבי יהודה אינו חולק על רבי יעקב אלא בא לפרש דבריו, והיינו דהנה סתימת עיניהם ולבם של ישראל בגלות שזה עיקר הגלות כמובן יש להבין מדוע לא נאמר זה מפורש לא\"א ע\"ה בברית בין הבתרים, מזה נראה שהוא לתועלת עצום",
       "relationship_type": "self_cross_reference",
       "rhetorical_stance": "longitudinal_evolution",
@@ -1293,7 +1302,10 @@
         "blind_target_thesis_he": "תועלת סתימת הלב והעיניים בגלות להגן מכוחות חיצוניים"
       },
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.4.1-8"
+      "source_version_url": "https://www.sefaria.org/Shem_MiShmuel,_Vayechi.4.1-7",
+      "blueprint_step_ids": [
+        "p1-m1"
+      ]
     }
   ],
   "theme_memberships": [],

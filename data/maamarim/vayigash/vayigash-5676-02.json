@@ -622,10 +622,7 @@
             "yesod": 0.2473,
             "tirutz": 0.2157,
             "avodah": 0.0072
-          },
-          "linked_citation_ids": [
-            "cit-mem-vayigash-5676-02-s02-01"
-          ]
+          }
         },
         {
           "step_id": "p2-m3",
@@ -980,9 +977,9 @@
           ]
         },
         {
-          "char_start": 313,
+          "char_start": 320,
           "char_end": 356,
-          "exact_text": "הראשון אני יוסף אחיכם אשר מכרתם אותי מצרימה",
+          "exact_text": "אני יוסף אחיכם אשר מכרתם אותי מצרימה",
           "quote_spans": [
             [
               76,
@@ -991,9 +988,9 @@
           ]
         },
         {
-          "char_start": 676,
+          "char_start": 684,
           "char_end": 698,
-          "exact_text": "בראשונה אני יוסף אחיכם",
+          "exact_text": "אני יוסף אחיכם",
           "quote_spans": [
             [
               76,
@@ -1268,65 +1265,6 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-mem-vayigash-5676-02-s02-01",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 411,
-        "char_end": 421,
-        "exact_text": "הקב\"ה אינו"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "בראשית רבה צ״ג:י״ב",
-      "sefaria_ref": "Bereshit Rabbah 93:12",
-      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.12",
-      "canonical_excerpt_he": "...כְּשֵׁם שֶׁלֹא פִּיֵּס יוֹסֵף אֶת אֶחָיו אֶלָּא בִּבְכִיָּה, כָּךְ הַקָּדוֹשׁ בָּרוּךְ הוּא אֵינוֹ גּוֹאֵל אֶת יִשְׂרָאֵל אֶלָּא מִתּוֹךְ בְּכִיָּה, שֶׁנֶּאֱמַר (ירמיה לא, ח): בִּבְכִי יָבֹאוּ וּבְתַחֲנוּנִים אוֹבִילֵם. ... ...לְבִנְיָמִין, אֶלָּא אָמַר רַבִּי אֶלְעָזָר בֶּן פְּדָת יוֹסֵף רָאָה בְּרוּחַ הַקֹּדֶשׁ שֶׁשְּׁנֵי בֵּית הַמִּקְדָּשׁוֹת עֲתִידִין לִבָּנוֹת בְּחֶלְקוֹ שֶׁל בִּנְיָמִין וַעֲתִידִין לֵחָרֵב, (בראשית מה, יד): וּבִנְיָמִן בָּכָה עַל צַוָּארָיו, רָאָה שֶׁמִּשְׁכַּן שִׁלֹה עָתִיד לְהֵעָשׂוֹת בְּחֶלְקוֹ שֶׁל יוֹסֵף וְעָתִיד לֵחָרֵב....",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayigash-5676-02-s02-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7577,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_93.12",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.12",
-      "quote_spans": [
-        [
-          70,
-          101
-        ]
-      ],
-      "apparatus_tier": "remez"
-    },
-    {
       "citation_id": "cit-vayigash-5676-02-13",
       "seg_index": 2,
       "source_anchor": {
@@ -1588,48 +1526,50 @@
       "citation_id": "cit-cue-vayigash-5676-02-s02-461",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 1903,
+        "char_start": 1912,
         "char_end": 1962,
-        "exact_text": "כפירש\"י, וזהו ששאל להם העוד אבי חי היינו אם רוה\"ק שורה עליו"
+        "exact_text": "וזהו ששאל להם העוד אבי חי היינו אם רוה\"ק שורה עליו"
       },
       "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "רש\"י על התורה",
-      "sefaria_ref": "External:רש\"י על התורה",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-vayigash-5676-02-s02-461",
+      "display_ref_he": "רש״י על בראשית מ״ה:כ״ז:ב׳",
+      "sefaria_ref": "Rashi on Genesis 45:27:2",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis.45.27.2",
+      "canonical_excerpt_he": "ותחי רוח יעקב אביהם – שרתה עליו שכינה, שפירשה ממנו.",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5676-02-s02-461",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.45,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.5032,
+          "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.45,
-            "relevance": 0.45,
-            "topic_alignment": 0.74,
+            "lexical_fidelity": 0.2864,
+            "relevance": 0.1518,
+            "topic_alignment": 0.605,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
-            "span_boundary_integrity": 0.6,
+            "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
+            "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "UNVERIFIED_EXTERNAL_TEXT",
-            "CLAUSE_CROSSING_SPAN"
+            "MISSING_RARE_IDF"
           ],
-          "recommended_action": "resolve_external_source_text"
+          "recommended_action": "blind_review_relevance"
         }
       },
-      "apparatus_tier": "makor"
+      "apparatus_tier": "remez",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis.45.27.2",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis.45.27.2"
     },
     {
       "citation_id": "cit-cue-vayigash-5676-02-s02-462",

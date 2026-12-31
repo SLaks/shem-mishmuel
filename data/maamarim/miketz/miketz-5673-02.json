@@ -452,7 +452,6 @@
             "cit-miketz-5673-02-02",
             "cit-cue-miketz-5673-02-s01-085",
             "cit-miketz-5673-02-03",
-            "cit-cue-miketz-5673-02-s01-086",
             "cit-cue-miketz-5673-02-s01-087"
           ]
         },
@@ -493,8 +492,10 @@
             "par-miketz-5673-02-03"
           ],
           "linked_citation_ids": [
-            "cit-mem-miketz-5673-02-s01-01",
             "cit-miketz-5673-02-05"
+          ],
+          "sugya_dossier_ids": [
+            "dos-bd46d54053"
           ]
         },
         {
@@ -527,10 +528,7 @@
             "tirutz": 0.8051,
             "avodah": 0.081
           },
-          "resolves_step_id": "p1-m1",
-          "linked_citation_ids": [
-            "cit-mem-miketz-5673-02-s01-02"
-          ]
+          "resolves_step_id": "p1-m1"
         }
       ]
     }
@@ -1050,7 +1048,8 @@
       "canonical_source_ref": "Shabbat 21a 12",
       "blueprint_step_ids": [
         "p1-m2"
-      ]
+      ],
+      "sugya_dossier_id": "dos-bd46d54053"
     },
     {
       "parallel_id": "par-miketz-5673-02-03",
@@ -1097,7 +1096,8 @@
       "canonical_source_ref": "Shabbat 21a 12",
       "blueprint_step_ids": [
         "p1-m2"
-      ]
+      ],
+      "sugya_dossier_id": "dos-bd46d54053"
     }
   ],
   "theme_memberships": [],

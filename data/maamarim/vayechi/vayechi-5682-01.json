@@ -238,7 +238,7 @@
       "editorial": {
         "punct_edits": [
           {
-            "raw_pos": 0,
+            "raw_pos": 5,
             "replace_len": 0,
             "text": "”"
           },
@@ -264,16 +264,6 @@
           },
           {
             "raw_pos": 239,
-            "replace_len": 0,
-            "text": "“"
-          },
-          {
-            "raw_pos": 759,
-            "replace_len": 0,
-            "text": "”"
-          },
-          {
-            "raw_pos": 777,
             "replace_len": 0,
             "text": "“"
           },
@@ -619,9 +609,9 @@
       "citation_id": "cit-vayechi-5682-01-01",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 0,
+        "char_start": 5,
         "char_end": 33,
-        "exact_text": "ויהי יעקב בארץ מצרים שבע עשרה שנה"
+        "exact_text": "יעקב בארץ מצרים שבע עשרה שנה"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -644,11 +634,11 @@
         "audit_id": "aud-cit-vayechi-5682-01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.934,
+          "composite_score": 0.9397,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.9417,
+            "lexical_fidelity": 1.0,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -661,17 +651,17 @@
           "recommended_action": "none"
         }
       },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_47.28",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_47.28",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
           9,
           64
         ]
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_47.28",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_47.28",
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-mem-vayechi-5682-01-s02-01",
@@ -734,9 +724,9 @@
       "citation_id": "cit-vayechi-5682-01-02",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 160,
+        "char_start": 166,
         "char_end": 196,
-        "exact_text": "לפרעה מעט ורעים היו ימי שני חיי ואמר"
+        "exact_text": "מעט ורעים היו ימי שני חיי ואמר"
       },
       "category": "tanach",
       "citation_mode": "paraphrase",
@@ -758,11 +748,11 @@
         "audit_id": "aud-cit-vayechi-5682-01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9388,
+          "composite_score": 0.9342,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.99,
+            "lexical_fidelity": 0.9439,
             "relevance": 1.0,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
@@ -775,17 +765,17 @@
           "recommended_action": "none"
         }
       },
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Genesis_47.9",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Genesis_47.9",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
           88,
           134
         ]
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Genesis_47.9",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Genesis_47.9",
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-vayechi-5682-01-03",
@@ -959,9 +949,9 @@
       "citation_id": "cit-mem-vayechi-5682-01-s02-05",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 759,
+        "char_start": 771,
         "char_end": 777,
-        "exact_text": "אש, לכן הי' עצת ה'"
+        "exact_text": "עצת ה'"
       },
       "category": "tanach",
       "citation_mode": "direct_quote",
@@ -983,12 +973,12 @@
         "audit_id": "aud-cit-mem-vayechi-5682-01-s02-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7359,
-          "weakest_dimension": "relevance",
+          "composite_score": 0.8071,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.65,
-            "relevance": 0.58,
+            "relevance": 1.0,
             "topic_alignment": 0.747,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -996,10 +986,8 @@
             "chain_coherence": 1.0,
             "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "MISSING_RARE_IDF"
-          ],
-          "recommended_action": "blind_review_relevance"
+          "action_flags": [],
+          "recommended_action": "blind_review_lexical_fidelity"
         }
       },
       "source_license": "See Sefaria Source Edition",

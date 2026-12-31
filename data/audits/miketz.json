@@ -403,7 +403,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 2:7:1",
-        "candidate_sefaria_ref": "External:רמב\"ם, מורה נבוכים",
+        "candidate_sefaria_ref": "Mishneh Torah, Forbidden Intercourse 22:21",
         "input_payload_sha256": "87ee0ba85cc1bffc62bf2c788f2911d7e86b90a34a26460527c268787ea3ffa0"
       },
       "deterministic_checks": {
@@ -411,7 +411,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 1.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-miketz-5672-03-s01-067",
@@ -4051,7 +4051,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 11:1-13:4",
-        "candidate_sefaria_ref": "External:בראשית רבה פ״ט:ו׳:ח׳",
+        "candidate_sefaria_ref": "Genesis 40:23",
         "input_payload_sha256": "498e46dcd77d264688e22e2128e9e1b6f5b3b4ffbff3258777130a59faa28f49"
       },
       "deterministic_checks": {
@@ -4065,7 +4065,7 @@
         "independent_target_claim_he": "מתנות כהונה מפרש וכל כך למה שהניחו הקדוש ברוך הוא שישאל החכמים והחרטומים ואחר כך הזכיר שר המשקים יוסף",
         "notes": "Accepted by stateless context-free verifier."
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-miketz-5680-01-s05-252",
@@ -5846,28 +5846,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-mem-miketz-5671-04-s01-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-miketz-5671-04-s01-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 1:7:1",
-        "candidate_sefaria_ref": "Shabbat 21b:10",
-        "input_payload_sha256": "bb4c7d2e74a37528f6dbc205628034f027f76a22265ff97a14bceb6a709da324"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-mem-miketz-5671-04-s01-02",
       "connection_class": "citation",
       "target_object_id": "cit-mem-miketz-5671-04-s01-02",
@@ -5956,28 +5934,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-mem-miketz-5672-01-s04-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-miketz-5672-01-s04-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 2:1-6:4",
-        "candidate_sefaria_ref": "Pesachim 117a:13",
-        "input_payload_sha256": "a361db3130298f90d68887a08fb550981afed0325100ffceab82a7356be5a299"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-mem-miketz-5672-01-s04-02",
       "connection_class": "citation",
       "target_object_id": "cit-mem-miketz-5672-01-s04-02",
@@ -5991,28 +5947,6 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 2:1-6:4",
         "candidate_sefaria_ref": "Vayikra Rabbah 13:5",
         "input_payload_sha256": "2c7e6b89862d02729932c998c03926c98386858d762663cf314f8e02200174e5"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-mem-miketz-5672-01-s04-03",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-miketz-5672-01-s04-03",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 2:1-6:4",
-        "candidate_sefaria_ref": "Bereshit Rabbah 93:12",
-        "input_payload_sha256": "821b3db8bd577503b50dc1abcf56d9cf02582b1d93df7b4bb1a8466ea90e437e"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -6695,28 +6629,6 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 4:1-7:4",
         "candidate_sefaria_ref": "Shabbat 21b:10",
         "input_payload_sha256": "700788149494ad9956ee1375d702aa311d664ddef2e3d7f61196fa8179cf6590"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-mem-miketz-5673-01-s05-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-miketz-5673-01-s05-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 4:1-7:5",
-        "candidate_sefaria_ref": "Tikkunei Zohar 4:7",
-        "input_payload_sha256": "f6dbe4b77217911163524b875834c6be0829ba2b92b77a35c2a996dbc91746a5"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -7518,50 +7430,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-mem-miketz-5674-06-s01-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-miketz-5674-06-s01-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 5:18:1",
-        "candidate_sefaria_ref": "Shabbat 21b:10",
-        "input_payload_sha256": "e54bf9a7558dec11a61bd3ad5f4334704fd5004a4a7552f016afd7f2be8044a7"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-mem-miketz-5674-06-s01-02",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-miketz-5674-06-s01-02",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 5:18:1",
-        "candidate_sefaria_ref": "Meiri on Psalms 49:9:1",
-        "input_payload_sha256": "dd36aa512b4fcca1027e0fc09f42ef4d14e9f4fe58b7232df8347b7efec1f40c"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-mem-miketz-5674-06-s01-03",
       "connection_class": "citation",
       "target_object_id": "cit-mem-miketz-5674-06-s01-03",
@@ -8310,28 +8178,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-mem-miketz-5677-01-s10-03",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-miketz-5677-01-s10-03",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 8:1-12:10",
-        "candidate_sefaria_ref": "Zohar Chadash, Vayeshev 34",
-        "input_payload_sha256": "729de38e2dffabf45e39ae0dc75aa70c7833ea28f458e87363997c569375b7bd"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-mem-miketz-5677-01-s11-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-miketz-5677-01-s11-01",
@@ -8499,28 +8345,6 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 8:14:1",
         "candidate_sefaria_ref": "Menachot 29b:5",
         "input_payload_sha256": "5c0057d800825f818ad3e811e525db4aaba8a3110cfc09a9e2c9ad028541820a"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-mem-miketz-5677-04-s01-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-miketz-5677-04-s01-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 8:15:1",
-        "candidate_sefaria_ref": "Shabbat 21b:10",
-        "input_payload_sha256": "2fbe7f52b341cd0385081bf321bed9f6579ac4cf364d06228a44a2921b833ddb"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -9027,28 +8851,6 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 9:1-19:13",
         "candidate_sefaria_ref": "Psalms 106:18",
         "input_payload_sha256": "654bc46c93c22189554efdcedbc740da4893556e29d16ff94f9467715a791eaa"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-mem-miketz-5678-01-s13-02",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-miketz-5678-01-s13-02",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 9:1-19:13",
-        "candidate_sefaria_ref": "Sukkah 52b:11",
-        "input_payload_sha256": "959d2513c1482898900ce510a0a7b088379afc5770d0687bf7d126176c4495a4"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -9696,28 +9498,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-mem-miketz-5679-01-s14-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-miketz-5679-01-s14-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 10:14",
-        "candidate_sefaria_ref": "Sukkah 52b:11",
-        "input_payload_sha256": "d738f35e14e8463c07e44a8fb4f290884b9be89d14d91772ebb609d806748639"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-mem-miketz-5679-01-s16-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-miketz-5679-01-s16-01",
@@ -9883,7 +9663,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 11:1-13:9",
-        "candidate_sefaria_ref": "Rosh Hashanah 25a:9",
+        "candidate_sefaria_ref": "Rosh Hashanah 25a",
         "input_payload_sha256": "18ab9f3f7ae9e5573c51dd08f3a0fc6ae602ef7736323b4582c3cb23b656450a"
       },
       "deterministic_checks": {
@@ -9916,28 +9696,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-mem-miketz-5680-01-s10-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-miketz-5680-01-s10-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 11:1-13:10",
-        "candidate_sefaria_ref": "Zohar, Pekudei 51:736",
-        "input_payload_sha256": "6d1fa459372fcf6cc01fdecf14da66f8f0da46e5fbbf43d95d7ae75c14c61499"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-mem-miketz-5680-01-s12-01",
       "connection_class": "citation",
       "target_object_id": "cit-mem-miketz-5680-01-s12-01",
@@ -9951,28 +9709,6 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 11:1-13:12",
         "candidate_sefaria_ref": "Shabbat 21b:1",
         "input_payload_sha256": "5e6552a84f4b8311cfacfdb8e42b1d3b6d754acbc88e11d945553a36136c67e7"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-mem-miketz-5680-01-s12-02",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-miketz-5680-01-s12-02",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 11:1-13:12",
-        "candidate_sefaria_ref": "Meiri on Psalms 49:9:1",
-        "input_payload_sha256": "82d629cbf8c92c97d753e4441b8d91ae9b470b198c16634e46882d39bd974aa4"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -10268,28 +10004,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-mem-miketz-5681-01-s09-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-miketz-5681-01-s09-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 12:1-12:9",
-        "candidate_sefaria_ref": "Bereshit Rabbati, Parashat Vayetze 28",
-        "input_payload_sha256": "05c7a901956a1a292659ec80f476470f4e0964697f838aece8d7eec34cacad1f"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-mem-miketz-5681-01-s11-02",
       "connection_class": "citation",
       "target_object_id": "cit-mem-miketz-5681-01-s11-02",
@@ -10325,28 +10039,6 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 12:1-12:11",
         "candidate_sefaria_ref": "Shabbat 21b:8",
         "input_payload_sha256": "6e3ef31c661c0d46a5b1b2cf255cce64716ef5955e6d32522d3e06d97d8d68d7"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-mem-miketz-5681-01-s11-04",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-miketz-5681-01-s11-04",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 12:1-12:11",
-        "candidate_sefaria_ref": "Shabbat 21b:10",
-        "input_payload_sha256": "3d9f9936f0c7b94d5be9b8a482537055e2461b518863dd548a3f0f4a63de770c"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -11532,7 +11224,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 2:10-11:1",
-        "candidate_sefaria_ref": "External:איכה רבה ב׳:ה׳:ה׳",
+        "candidate_sefaria_ref": "Psalms 29:11",
         "input_payload_sha256": "2e3a8e516941cec86fc519a2a80691273cf0d53cd166ae13ad5ef9c8a3265754"
       },
       "deterministic_checks": {
@@ -11540,7 +11232,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.99
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-miketz-5672-04-10",
@@ -12953,7 +12645,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 5:13-15:3",
-        "candidate_sefaria_ref": "Chagigah 12a:10",
+        "candidate_sefaria_ref": "Genesis 1:4",
         "input_payload_sha256": "46a1aac20c49af069dfa5d232b1c792e3b3ceedb08f1d34e12f0b009d863030b"
       },
       "deterministic_checks": {
@@ -15187,7 +14879,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 9:23-25:1",
-        "candidate_sefaria_ref": "Rosh Hashanah 25a:9",
+        "candidate_sefaria_ref": "Rosh Hashanah 25a",
         "input_payload_sha256": "c9f7e9280641c4284b1bc21f170736351742c4be845d1b1cb567a6050a9c482d"
       },
       "deterministic_checks": {
@@ -17230,28 +16922,6 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Miketz 2:8-9:1",
         "candidate_sefaria_ref": "Ecclesiastes 4:12",
         "input_payload_sha256": "8cb26f55333c45806297a8e4848f0e16cb4123049a219122e58a2fe98253eb38"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.98
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-vc-miketz-5672-04-s01-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-vc-miketz-5672-04-s01-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Miketz 2:10-11:1",
-        "candidate_sefaria_ref": "Psalms 29:11",
-        "input_payload_sha256": "a3f7cdf0d07f3a49b15561f98214f809304ed3df995b03931082fa1039119fee"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,

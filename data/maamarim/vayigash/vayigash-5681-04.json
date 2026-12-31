@@ -750,7 +750,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3054,
-            "relevance": 0.4641,
+            "relevance": 0.4642,
             "topic_alignment": 0.0923,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -838,9 +838,9 @@
       "citation_id": "cit-mem-vayigash-5681-04-s02-01",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 131,
+        "char_start": 137,
         "char_end": 149,
-        "exact_text": "ישראל גוי אחד בארץ"
+        "exact_text": "גוי אחד בארץ"
       },
       "category": "tanach",
       "citation_mode": "paraphrase",
@@ -863,13 +863,13 @@
         "audit_id": "aud-cit-mem-vayigash-5681-04-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8411,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.8912,
+          "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.7238,
-            "relevance": 0.8916,
-            "topic_alignment": 0.8046,
+            "lexical_fidelity": 0.9166,
+            "relevance": 0.8214,
+            "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -884,12 +884,6 @@
       "source_license_url": "https://www.sefaria.org/Ezekiel_37.22",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ezekiel_37.22",
-      "quote_spans": [
-        [
-          29,
-          46
-        ]
-      ],
       "angle_id": "ang-4b56b936",
       "angle_label_he": "מעמדו של יוסף כאמצעי המחבר את יעקב והשבטים כשמים וארץ",
       "expounding_sources": [
@@ -924,7 +918,13 @@
           "stance": "expands"
         }
       ],
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "quote_spans": [
+        [
+          29,
+          46
+        ]
+      ]
     },
     {
       "citation_id": "cit-mem-vayigash-5681-04-s02-02",
@@ -1019,12 +1019,12 @@
         "audit_id": "aud-cit-vayigash-5681-04-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8358,
+          "composite_score": 0.8356,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7321,
-            "relevance": 0.8063,
+            "relevance": 0.8048,
             "topic_alignment": 0.811,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1225,7 +1225,7 @@
           285
         ]
       ],
-      "angle_id": "ang-0e0e9bcc",
+      "angle_id": "ang-4f42fcf7",
       "angle_label_he": "כוחו של יוסף להתגבר על הטבע מתוך זכות האבות",
       "expounding_sources": [
         {
@@ -1346,7 +1346,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3463,
-            "relevance": 0.5469,
+            "relevance": 0.5468,
             "topic_alignment": 0.3362,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1503,13 +1503,13 @@
         "audit_id": "aud-cit-cue-vayigash-5681-04-s06-562",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5227,
+          "composite_score": 0.5228,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3471,
             "relevance": 0.2565,
-            "topic_alignment": 0.2261,
+            "topic_alignment": 0.2262,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
