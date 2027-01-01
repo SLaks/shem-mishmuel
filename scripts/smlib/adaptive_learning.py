@@ -716,11 +716,13 @@ def is_plausible_rt_expansion(
         g_full = parse_canonical_hebrew_gematria(a_raw) or parse_hebrew_gematria(a_raw)
         if g_full is not None and g_full > 0:
             a_gem_cands.add(g_full)
-        if len(a_cons) >= 3 and is_valid_proclitic_prefix(a_cons[0]):
+        if (
+            len(a_cons) >= 3 or (len(a_cons) == 2 and e_words and e_words[0].startswith(a_cons[0]))
+        ) and is_valid_proclitic_prefix(a_cons[0]):
             g_strip_canon = parse_canonical_hebrew_gematria(a_cons[1:])
             if g_strip_canon is not None and g_strip_canon > 0:
                 a_gem_cands.add(g_strip_canon)
-        if len(a_cons) >= 4 and is_valid_proclitic_prefix(a_cons[:2]) and e_words and e_words[0].startswith(a_cons[:2]):
+        if len(a_cons) >= 3 and is_valid_proclitic_prefix(a_cons[:2]) and e_words and e_words[0].startswith(a_cons[:2]):
             g_strip2_canon = parse_canonical_hebrew_gematria(a_cons[2:])
             if g_strip2_canon is not None and g_strip2_canon > 0:
                 a_gem_cands.add(g_strip2_canon)
@@ -1190,11 +1192,18 @@ class AdaptiveLearningStore:
         for b_nm in ("learned_unigram_canonicals", "learned_bigram_overrides"):
             b_map = nk_pipe.get(b_nm)
             if isinstance(b_map, dict):
-                for ent in b_map.values():
+                stale_trunc_keys: list[str] = []
+                for bk_k, ent in b_map.items():
                     if isinstance(ent, dict):
                         pay = ent.get("payload")
                         if isinstance(pay, dict) and isinstance(pay.get("target_pointed"), str):
-                            pay["target_pointed"] = normalize_pointed_hebrew_surface(pay["target_pointed"])
+                            norm_tp = normalize_pointed_hebrew_surface(pay["target_pointed"])
+                            if _has_dangling_truncation_vowel(norm_tp):
+                                stale_trunc_keys.append(bk_k)
+                            else:
+                                pay["target_pointed"] = norm_tp
+                for bk_k in stale_trunc_keys:
+                    del b_map[bk_k]
 
     def record_empirical_learner_observation(
         self,
@@ -3214,6 +3223,17 @@ def _extract_left_edge_preceding_token(text: str, pos: int) -> str:
     return text[i + 1 : end]
 
 
+_DANGLING_FINAL_YOD_VOWEL_RE = re.compile(r"י[\u05bc]*[\u05b1-\u05b3\u05b5-\u05b8\u05bb]$")
+_DANGLING_FINAL_CHATAF_RE = re.compile(r"[\u05b1-\u05b3]$")
+
+
+def _has_dangling_truncation_vowel(pointed: str) -> bool:
+    """Return True when `pointed` ends with a truncated geresh-stem vowel (`יִחְיֶ`, `עֲלִיָּ`, `אַרְיֵ`, `עֲשׂוּיָ`)."""
+    if not pointed:
+        return False
+    return bool(_DANGLING_FINAL_YOD_VOWEL_RE.search(pointed) or _DANGLING_FINAL_CHATAF_RE.search(pointed))
+
+
 def mine_corpus_nikud_and_rt_consensus(
     shard_docs: Sequence[Mapping[str, object]],
     store: AdaptiveLearningStore,
@@ -3233,7 +3253,7 @@ def mine_corpus_nikud_and_rt_consensus(
     surface_by_ck_cons: dict[str, str] = {}
     occ_by_cons_pointed: dict[tuple[str, str], int] = defaultdict(int)
     rt_outcomes: list[RTContextFeedback] = []
-    poly_tracked_bases = ('ג"ע', 'יו"ט', 'ע"כ', 'ע"ה', 'כמ"ש', 'ס"ה', 'ר"ח', 'ר"ב')
+    poly_tracked_bases = ('ג"ע', 'יו"ט', 'ע"כ', 'ע"ה', 'כמ"ש', 'ס"ה', 'ר"ח', 'ר"ב', 'ת"ת', "ס'")
 
     for doc in shard_docs:
         mid = str(doc.get("maamar_id") or "").strip()
@@ -3245,7 +3265,7 @@ def mine_corpus_nikud_and_rt_consensus(
                 continue
             nk_text = str(seg.get("source_nikud") or "")
             for raw_tok in nk_text.split():
-                core_p = raw_tok.strip(".,;:?!()[]{}\"'״׳–—-")
+                core_p = raw_tok.lstrip(".,;:?!()[]{}\"'״׳”’“‘–—-").rstrip('.,;:?!()[]{}"״”–—-')
                 if not core_p or '"' in core_p or "'" in core_p or "״" in core_p or "׳" in core_p:
                     continue
                 cons = strip_diacritics(core_p)
@@ -3446,9 +3466,16 @@ def mine_authority_grounded_nikud_collocations(
     raw_proclitic_obs: list[tuple[str, str, str, str, str]] = []
     ctx_obs: dict[tuple[str, str, str], dict[str, dict[str, str]]] = defaultdict(lambda: defaultdict(dict))
     malformed_pairs: dict[tuple[str, str], dict[str, str]] = defaultdict(dict)
-    punct_strip = ".,;:?!()[]{}\"'״׳”’“‘–—-־׀׃ "
+    from .adaptive_patterns import load_effective_pattern_set_from_disk
+
+    short_fn_bases = load_effective_pattern_set_from_disk("short_function_proclitic_bases_he", learning_path=store.path)
+    punct_lead = ".,;:?!()[]{}\"'״׳”’“‘–—-־׀׃ "
+    punct_trail_keep_geresh = '.,;:?!()[]{}"״”–—-־׀׃ '
     pausal_cant_re = re.compile(r"[֑-ֽֿ֯׀׃׆]")
-    valid_proc_lead_re = re.compile(canonicalize_pointed_hebrew_key(r"^(?:בְּ|בְ|בִּ|וְ|וּ|וַ|וֶ|וָ|כְּ|כִּ|לְ|לִ|מִ|מֵ|שֶׁ|דְּ|דִּ)"))
+    valid_proc_lead_re = re.compile(
+        canonicalize_pointed_hebrew_key(r"^(?:בְּ|בְ|בִּ|בַּ|בָּ|בֶּ|וְ|וּ|וַ|וֶ|וָ|כְּ|כְ|כִּ|כַּ|כָּ|כֶּ|לְ|לִ|לַ|לָ|לֶ|מִ|מֵ|שֶׁ|דְּ|דִּ)")
+    )
+    def_art_lead_re = re.compile(canonicalize_pointed_hebrew_key(r"^ה[ֶַָ]"))
 
     def _is_content_nbr(w_c: str) -> bool:
         return (
@@ -3457,42 +3484,36 @@ def mine_authority_grounded_nikud_collocations(
             and not matches_with_proclitics(w_c, STOPWORDS_HE)
             and strip_proclitic_prefix(
                 w_c,
-                (
-                    "זה",
-                    "זאת",
-                    "זו",
-                    "כן",
-                    "כך",
-                    "שם",
-                    "כל",
-                    "עד",
-                    "על",
-                    "אל",
-                    "מן",
-                    "כי",
-                    "אם",
-                    "או",
-                    "גם",
-                    "רק",
-                    "אך",
-                    "את",
-                    "הוא",
-                    "היא",
-                    "הם",
-                    "הן",
-                    "אלה",
-                    "אלו",
-                ),
+                short_fn_bases,
                 allow_leading_he_drop=False,
             )
             is None
         )
 
+    def _canonicalize_initial_bgdkft_dagesh(surf_in: str, cons_in: str, ck_in: str) -> str:
+        if len(cons_in) < 3 or cons_in[0] not in "בגדכפת" or valid_proc_lead_re.match(ck_in):
+            return surf_in
+        idx_m = 1
+        while idx_m < len(surf_in) and DIACRITICS_RE.match(surf_in[idx_m]):
+            idx_m += 1
+        m0 = surf_in[1:idx_m]
+        if not m0 or "\u05bc" in m0 or "\u05bf" in m0:
+            return surf_in
+        return normalize_pointed_hebrew_surface(cons_in[0] + "\u05bc" + m0 + surf_in[idx_m:])
+
     def _ingest_pointed_tokens(tokens: Sequence[str], src_id: str) -> None:
         cleaned: list[tuple[str, str]] = []
         for raw_t in tokens:
-            t_core = pausal_cant_re.sub("", raw_t.strip(punct_strip))
-            if not t_core or '"' in t_core or "'" in t_core or "״" in t_core or "׳" in t_core:
+            t_core = pausal_cant_re.sub("", raw_t.lstrip(punct_lead).rstrip(punct_trail_keep_geresh))
+            if (
+                not t_core
+                or '"' in t_core
+                or "'" in t_core
+                or "״" in t_core
+                or "׳" in t_core
+                or "’" in t_core
+                or "‘" in t_core
+            ):
                 cleaned.append(("", ""))
                 continue
             cons = strip_diacritics(t_core)
@@ -3500,6 +3521,11 @@ def mine_authority_grounded_nikud_collocations(
                 cleaned.append((cons if re.fullmatch(r"[א-ת]+", cons) else "", ""))
                 continue
             surf = normalize_pointed_hebrew_surface(t_core)
+            if _has_dangling_truncation_vowel(surf):
+                cleaned.append(("", ""))
+                continue
+            ck0 = canonicalize_pointed_hebrew_key(surf)
+            surf = _canonicalize_initial_bgdkft_dagesh(surf, cons, ck0)
             ck = canonicalize_pointed_hebrew_key(surf)
             if strip_diacritics(surf) != cons:
                 cleaned.append(("", ""))
@@ -3643,11 +3669,22 @@ def mine_authority_grounded_nikud_collocations(
         best_surf = surface_by_ck.get(best_p, normalize_pointed_hebrew_surface(best_p))
         p_hash = hashlib.sha1(best_p.encode("utf-8")).hexdigest()[:6]
         rule_id = f"learned_colloc_{direction}_{cons}_{p_hash}"
-        rule_payload: dict[str, Any] = {
+        if _has_dangling_truncation_vowel(best_surf):
+            continue
+        has_leading_proc = bool(
+            valid_proc_lead_re.match(best_p)
+            or (
+                cons.startswith("ה")
+                and len(cons) >= 4
+                and cons[1:] in form_counts_by_cons
+                and def_art_lead_re.match(best_p)
+            )
+        )
+        rule_payload: dict[str, object] = {
             "rule_id": rule_id,
             "stem": cons,
             "target_pointed": best_surf,
-            "allow_proclitics": True,
+            "allow_proclitics": not has_leading_proc,
             "skip_if_sefaria_overlay": True,
             ("require_prev" if direction == "prev" else "require_next"): nbr_list,
         }

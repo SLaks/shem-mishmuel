@@ -120,3 +120,8 @@ Route each confirmed pattern to the lowest-maintenance, highest-leverage fix lay
 | `וּכְעִנְיָן` (before complement) | `וּכְעִנְיַן` | Construct vs. absolute state | `colloc_keinyan_construct` in `rabbinic_nikud_rules.json` |
 | `שְׁמָהּ` ("there", e.g., `הרמב"ן שמה`) | `שָׁמָּה` | Feminine suffix vs. locative adverb | `colloc_shammah_there` in `rabbinic_nikud_rules.json` |
 | `סוּר מְרַע`, `עָשָׂה טוֹב` | `סוּר מֵרָע`, `עֲשֵׂה טוֹב` | Short uncited 2-word *Psalms* 34:15 idiom | `build_shadow_idiom_index` + `overlay_shadow_idioms` |
+| `בְּהִתְחַזְּקוּ בִּקְדוּשָּׁה` | `בְּהִתְחַזְּקוֹ` | Hitpael infinitive construct + 3ms `-וֹ` vs. 3pl `-וּ` | `nikud_audit` Law N1 (`_HITPAEL_INF_U_RE`) |
+| `שֶׁהַנֶּפֶשׁ נִתְפַּעַלְתְּ וּמְהַלֶּלֶת` | `נִתְפַּעֶלֶת` | 3fs participle coordinated in feminine clause vs. 2fs past `-ְתְּ` | `nikud_audit` Law N10 |
+| `דִּכְשֶׁהֻאֲדַם מְקַבֵּל` | `דִּכְשֶׁהָאָדָם` | 3-letter proclitic (`דכש-`/`שכש-`) + definite `הָאָדָם` | `_TRIPLE_PROCLITICS` + Structural 3 |
+| `חָשְׁבוּ שְׁמָהּ' הָיְתָה זֹאת` | `שֶׁמֵּה'` | Proclitic `שֶׁמֵּ-` + Tetragrammaton `ה'` vs. `*שְׁמָהּ'` | Structural 3b Divine-Name geresh |
+| `יָבוֹא אֵלֶי' הַנָּבִיא` | `אֵלִיָּ' הַנָּבִיא` | Geresh-truncated `אֵלִיָּהוּ` before `הנביא`/`ומשיח` vs. `אֵלֶיהָ` | Structural 3b Elijah geresh |

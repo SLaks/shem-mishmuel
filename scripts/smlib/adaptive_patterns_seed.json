@@ -2129,6 +2129,7 @@
         "משה",
         "נגד",
         "נראה",
+        "סוף",
         "עבודת",
         "עד",
         "עולם",
@@ -2642,6 +2643,63 @@
         "מסודר בדפוסו של",
         "פאלמאן",
         "פיעטרקוב"
+      ]
+    },
+    "short_function_proclitic_bases_he": {
+      "kind": "token_set",
+      "description": "Short 2-3 letter Hebrew demonstrative, pronominal, and conjunction bases excluded from proclitic content-neighbor mining and predicative stem counting.",
+      "proclitic_aware": false,
+      "min_count": 2,
+      "min_distinct_sources": 2,
+      "min_rate": 0.95,
+      "seeds": [
+        "או",
+        "אך",
+        "אל",
+        "אלה",
+        "אלו",
+        "אם",
+        "את",
+        "גם",
+        "הוא",
+        "היא",
+        "הם",
+        "הן",
+        "זאת",
+        "זה",
+        "זו",
+        "כי",
+        "כך",
+        "כל",
+        "כן",
+        "מן",
+        "עד",
+        "על",
+        "רק",
+        "שם"
+      ]
+    },
+    "rt_sixty_quantity_followers_he": {
+      "kind": "token_set",
+      "description": "Count and measure nouns immediately following [הובכמלשד]?ס' that disambiguate ס' as gematria ששים (60) rather than ספר/סימן.",
+      "proclitic_aware": false,
+      "min_count": 2,
+      "min_distinct_sources": 2,
+      "min_rate": 0.92,
+      "seeds": [
+        "אותיות",
+        "אלף",
+        "אלפים",
+        "גבורים",
+        "המה",
+        "יום",
+        "ימים",
+        "מסכתות",
+        "נפש",
+        "רבוא",
+        "ריבוא",
+        "שנה",
+        "שנים"
       ]
     }
   }

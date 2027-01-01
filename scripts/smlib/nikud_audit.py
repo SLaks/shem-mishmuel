@@ -31,6 +31,7 @@ from .hebrew_text import (
     HEBREW_LETTER_RE,
     canonicalize_pointed_hebrew_key,
     has_diacritics,
+    normalize_pointed_hebrew_surface,
     strip_diacritics,
 )
 from .io import fast_loads
@@ -65,7 +66,7 @@ _SYNTACTIC_NIKUD_TRAP_SRC = canonicalize_pointed_hebrew_key(
     r"ש[\u05c1\u05b6]+ל\s+ב[\u05bc\u05b0]+טָל[ֶָ]ה|מִש[\u05c1\u05bc]+ֵם\s+לְכָאן|הַב[\u05bc]?ֶין|"
     r"הִמ[\u05bc]?ָצְאוּ|ב[\u05bc\u05b0]+אֵד'|כ[\u05bc\u05b0]+אֵלָו|לְש[\u05c1]?וֹן\s+הָעַלְמָה|"
     r"הִתְעוֹרַרְתְּ|לְהִתְעוֹרְרַת|מִתַּרְדַּמְתּ|וּמָמָה|(?:^|\s)מָמָה(?:\s|$)|"
-    r"וּדְחֵיק|וְהֻצְּרוּ\s+לָהֶם|מִיֹּצֵר)"
+    r"וּדְחֵיק|וְהֻצְּרוּ\s+לָהֶם|מִיֹּצֵר|שְׁמָהּ['׳]|אֵלֶי['׳]\s+הַנָּבִיא)"
 )
 SYNTACTIC_NIKUD_TRAP_RE = re.compile(_SYNTACTIC_NIKUD_TRAP_SRC)
 
@@ -94,8 +95,15 @@ class NikudAuditDefect:
 
 _HITPAEL_INF_U_RE = re.compile(
     canonicalize_pointed_hebrew_key(
-        r"^(?:[וּוְשֶׁהַ]*)?(?:(?P<proc>[בְּבְכְּכְמֵמִ])?(?:הִתְ|הִשְׁתַּ|הִסְתַּ|הִזְדַּ|הִצְטַ|הִטַּ|הִדַּ))"
+        r"^(?:וּ|וְ|שֶׁ|הַ)*(?:(?P<proc>בְּ|בְ|כְּ|כְ|מֵ|מִ)?(?:הִתְ|הִשְׁתַּ|הִסְתַּ|הִזְדַּ|הִצְטַ|הִטַּ|הִדַּ))"
         r"[\u05D0-\u05EA\u05B0-\u05C7]{2,}וּ$"
+    )
+)
+_COORD_FS_2FS_PAST_RE = re.compile(
+    canonicalize_pointed_hebrew_key(
+        r"^(?P<pf>(?:וְ|וּ|הַ|שֶׁ)*)"
+        r"(?P<stem>(?:(?:נִתְ|הִתְ|מִתְ)[א-ת][\u05B0-\u05C7]+|(?:נִשְׁתַּ|הִשְׁתַּ|מִשְׁתַּ|נִסְתַּ|הִסְתַּ|מִסְתַּ))[א-ת][\u05BC\u05C1\u05C2]?)"
+        r"ַ(?P<c3>[לרנמכגדבפצקשזחטסע])ְתְּ$"
     )
 )
 _NIPHAL_PL_FUTURE_RE = re.compile(
@@ -106,7 +114,7 @@ _NIPHAL_SG_FUTURE_RE = re.compile(
 )
 _QUAD_PIEL_PARTICIPLE_PATACH_RE = re.compile(
     canonicalize_pointed_hebrew_key(
-        r"^(?P<pf>(?:וְ|וּ|הַ|שֶׁ|בְּ|כְּ|לְ|מִ|מֵ)*)מַ(?P<c1>[א-ת][ּ]?)ְ(?P<rest>[א-ת][ּ]?ְ[א-ת][ּ]?[ְ-ׇ]*[א-ת].*)$"
+        r"^(?P<pf>(?:וְ|וּ|הַ|שֶׁ|בְּ|כְּ|לְ|מִ|מֵ)*)מַ(?P<c1>[א-ת][ּ]?)ְ(?P<rest>[א-ת][ּ]?ְ[א-ת][ּ]?[\u05B0-\u05C7]*[א-ת].*)$"
     )
 )
 _HUFAL_STRONG_CHOLEM_RE = re.compile(
@@ -280,7 +288,7 @@ def repair_contextual_morph_nikud_token(
                     fixed_hit = f"{lead}{cur_clean_key[:-2]}וֹ{trail}"
                     if strip_diacritics(fixed_hit) == raw_cons_full:
                         return (
-                            fixed_hit,
+                            normalize_pointed_hebrew_surface(fixed_hit),
                             tag_n1,
                             f"Hitpael infinitive 3ms suffix pointed -וּ instead of -וֹ: {raw_tok}",
                         )
@@ -306,7 +314,7 @@ def repair_contextual_morph_nikud_token(
                     fixed_qal = f"{lead}{pf_s}{pers_s}{c1}ְ{c2}{c2_dag}{c2_vow}{c3}וּ{trail}"
                     if strip_diacritics(fixed_qal) == raw_cons_full:
                         return (
-                            fixed_qal,
+                            normalize_pointed_hebrew_surface(fixed_qal),
                             tag_n2,
                             f"Passive Niphal plural verb governing transitive את (expected Qal active): {raw_tok}",
                         )
@@ -331,7 +339,7 @@ def repair_contextual_morph_nikud_token(
                     fixed_qal_sg = f"{lead}{pf_s}{pers_s}{c1}ְ{c2}{c2_dag}ֹ{c3}{trail}"
                     if strip_diacritics(fixed_qal_sg) == raw_cons_full:
                         return (
-                            fixed_qal_sg,
+                            normalize_pointed_hebrew_surface(fixed_qal_sg),
                             tag_n2,
                             f"Passive Niphal singular verb governing transitive את (expected Qal active): {raw_tok}",
                         )
@@ -390,7 +398,7 @@ def repair_contextual_morph_nikud_token(
                     fixed_ns = f"{lead}{repaired_body}{trail}"
                     if strip_diacritics(fixed_ns) == raw_cons_full:
                         return (
-                            fixed_ns,
+                            normalize_pointed_hebrew_surface(fixed_ns),
                             tag_n3,
                             f"Singular nisba adjective pointed as construct plural -ֵי: {raw_tok}",
                         )
@@ -419,7 +427,7 @@ def repair_contextual_morph_nikud_token(
                 fixed_quad = f"{lead}{pf_q}מְ{c1_q}ַ{rest_q}{trail}"
                 if strip_diacritics(fixed_quad) == raw_cons_full:
                     return (
-                        fixed_quad,
+                        normalize_pointed_hebrew_surface(fixed_quad),
                         tag_n4,
                         f"Quadriliteral Pi'el participle pointed with Hif'il patach מַ- instead of מְ-: {raw_tok}",
                     )
@@ -447,7 +455,7 @@ def repair_contextual_morph_nikud_token(
             fixed_el = f"{lead}{cur_clean_key[:-2]}ֵי{trail}"
             if strip_diacritics(fixed_el) == raw_cons_full:
                 return (
-                    fixed_el,
+                    normalize_pointed_hebrew_surface(fixed_el),
                     tag_n3b,
                     f"Construct divine title pointed with chirik -ִי instead of tsere -ֵי before {next_cons}: {raw_tok}",
                 )
@@ -485,7 +493,7 @@ def repair_contextual_morph_nikud_token(
             fixed_cpl = f"{lead}{body_cpl}{trail}"
             if strip_diacritics(fixed_cpl) == raw_cons_full:
                 return (
-                    fixed_cpl,
+                    normalize_pointed_hebrew_surface(fixed_cpl),
                     tag_n3c,
                     f"Construct plural pointed with singular chirik -ִי instead of tsere -ֵי before {next_cons}: {raw_tok}",
                 )
@@ -499,7 +507,7 @@ def repair_contextual_morph_nikud_token(
             fixed_huf = f"{lead}{pf_h}מוּ{m_huf.group('c1')}ְ{m_huf.group('rest')}{trail}"
             if strip_diacritics(fixed_huf) == raw_cons_full:
                 return (
-                    fixed_huf,
+                    normalize_pointed_hebrew_surface(fixed_huf),
                     tag_n5,
                     f"Strong-root Huf'al participle pointed with cholem מוֹ- instead of shuruk מוּ-: {raw_tok}",
                 )
@@ -513,7 +521,7 @@ def repair_contextual_morph_nikud_token(
             fixed_hp = f"{lead}{pref_part}הַשְׁפָּעַת{trail}"
             if strip_diacritics(fixed_hp) == raw_cons_full:
                 return (
-                    fixed_hp,
+                    normalize_pointed_hebrew_surface(fixed_hp),
                     tag_n6,
                     f"Construct action noun הַשְׁפָּעַת mispointed as 2ms verb הִשְׁפַּעְתָּ before {next_cons}: {raw_tok}",
                 )
@@ -546,7 +554,7 @@ def repair_contextual_morph_nikud_token(
             fixed_ach = f"{lead}{pref_ach}אַחַר{trail}"
             if strip_diacritics(fixed_ach) == raw_cons_full:
                 return (
-                    fixed_ach,
+                    normalize_pointed_hebrew_surface(fixed_ach),
                     tag_n7,
                     f"Preposition אַחַר ('after') mispointed as adjective אַחֵר before {next_cons}: {raw_tok}",
                 )
@@ -561,7 +569,7 @@ def repair_contextual_morph_nikud_token(
         fixed_ked = f"{lead}קְדוּשָּׁה{trail}"
         if strip_diacritics(fixed_ked) == raw_cons_full:
             return (
-                fixed_ked,
+                normalize_pointed_hebrew_surface(fixed_ked),
                 "colloc_kedushah_noun_after_prep",
                 f"Abstract noun קְדוּשָּׁה mispointed as adjective קְדוֹשָׁה after {prev_cons}: {raw_tok}",
             )
@@ -574,7 +582,7 @@ def repair_contextual_morph_nikud_token(
             fixed_chf = f"{lead}{body[:-2]}ִי{trail}"
             if strip_diacritics(fixed_chf) == raw_cons_full:
                 return (
-                    fixed_chf,
+                    normalize_pointed_hebrew_surface(fixed_chf),
                     tag_n8b,
                     f"1cs possessive noun pointed with construct plural -ֵי instead of -ִי before singular {next_cons}: {raw_tok}",
                 )
@@ -605,7 +613,7 @@ def repair_contextual_morph_nikud_token(
         fixed_mtz = f"{lead}{re.sub(r'מ[֑-ׇ]*צ[֑-ׇ]*ו[֑-ׇ]*ת$', 'מִצְוֹת', body)}{trail}"
         if strip_diacritics(fixed_mtz) == raw_cons_full and fixed_mtz != pointed_tok:
             return (
-                fixed_mtz,
+                normalize_pointed_hebrew_surface(fixed_mtz),
                 "colloc_mitzvot_plural_before_plural_mod",
                 f"Plural מִצְוֹת mispointed as singular construct מִצְוַת before plural modifier {next_cons}: {raw_tok}",
             )
@@ -622,10 +630,38 @@ def repair_contextual_morph_nikud_token(
             fixed_al = f"{lead}{_EL_SEGOL_KEYS[cur_clean_key]}{trail}"
             if strip_diacritics(fixed_al) == raw_cons_full:
                 return (
-                    fixed_al,
+                    normalize_pointed_hebrew_surface(fixed_al),
                     tag_n9,
                     f"Negative jussive particle {_EL_SEGOL_KEYS[cur_clean_key]} mispointed as preposition before {next_cons}: {raw_tok}",
                 )
+
+    # Law N10: 3fs participle mispointed as 2fs past `-ַCְתְּ` (`נִתְפַּעַלְתְּ וּמְהַלֶּלֶת -> נִתְפַּעֶלֶת וּמְהַלֶּלֶת`)
+    m_fs_coord = _COORD_FS_2FS_PAST_RE.match(cur_clean_key)
+    if m_fs_coord is not None:
+        tag_n10 = "colloc_coordinated_fs_participle_over_2fs"
+        if f"{tag_n10}:{cur_cons}" not in suppressed:
+            has_3fs_subj = bool(
+                not prev_ended_clause
+                and prev_cons
+                and matches_with_proclitics(
+                    prev_cons,
+                    ("נפש", "נפשו", "נפשם", "נשמה", "נשמתו", "מדה", "תורה", "שכינה", "היא"),
+                )
+            )
+            has_coord_fs_next = bool(
+                not cur_ended_clause and len(next_cons) >= 5 and next_cons.startswith("ו") and next_cons.endswith("ת")
+            )
+            if has_3fs_subj or has_coord_fs_next:
+                pf_fs = m_fs_coord.group("pf") or ""
+                st_fs = m_fs_coord.group("stem")
+                c3_fs = m_fs_coord.group("c3")
+                fixed_fs = normalize_pointed_hebrew_surface(f"{lead}{pf_fs}{st_fs}ֶ{c3_fs}ֶת{trail}")
+                if strip_diacritics(fixed_fs) == raw_cons_full:
+                    return (
+                        fixed_fs,
+                        tag_n10,
+                        f"3fs participle mispointed as 2fs past -ְתְּ in feminine clause: {raw_tok}",
+                    )
 
     return None
 

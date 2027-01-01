@@ -41,6 +41,7 @@ from smlib.hebrew_norm import (
     parse_canonical_hebrew_gematria,
     strip_proclitic_prefix,
 )
+from smlib.hebrew_text import strip_diacritics
 from smlib.io import fast_loads
 from smlib.logging_utils import get_logger
 from smlib.catalog import YEAR_MAP
@@ -1649,6 +1650,25 @@ def resolve_gershayim_token(
         if has_prayer_ctx and not has_chag_ctx:
             return f"{pf_he_shm}שמונה עשרה", None, "deterministic_context"
 
+    tat_hit = strip_proclitic_prefix(norm_tok, ('ת"ת',), allow_leading_he_drop=False)
+    if tat_hit is not None and not norm_tok.endswith('כת"ת'):
+        pf_tat = tat_hit[0]
+        left_tat = norm_quotes(raw[max(0, start - 28) : start])
+        lrn_tat = _get_rt_learning_store(learning_path)
+        if lrn_tat is not None:
+            l_toks_t = re.findall(r"\S+", raw[:start])
+            r_toks_t = re.findall(r"\S+", raw[end:])
+            learned_tat = lrn_tat.lookup_rt_context_prior(
+                norm_tok,
+                prev_tok=l_toks_t[-1] if l_toks_t else "",
+                next_tok=r_toks_t[0] if r_toks_t else "",
+                allowed_options=[f"{pf_tat}תלמוד תורה", f"{pf_tat}תרומה תצוה"],
+            )
+            if learned_tat is not None:
+                return learned_tat, None, "adaptive_rt_context_prior"
+        if re.search(r'(?:שובבים|שובבי"ם)\s+$', left_tat):
+            return f"{pf_tat}תרומה תצוה", None, "deterministic_context"
+
     yd_hit = strip_proclitic_prefix(norm_tok, ('י"ד',), allow_leading_he_drop=False)
     if yd_hit is not None:
         pf_yd = yd_hit[0]
@@ -1922,6 +1942,29 @@ def resolve_geresh_token(
         if pf_pi in ("", "ו", "ש"):
             return None, [f"{pf_pi}{opt}" for opt in POLYSEMOUS_GERESH["פי'"]], "polysemous_geresh"
         return f"{pf_pi}פירוש", None, "deterministic_geresh"
+
+    samekh_hit = strip_proclitic_prefix(norm_tok, ("ס'",), allow_leading_he_drop=False)
+    if samekh_hit is not None:
+        from smlib.adaptive_patterns import load_effective_pattern_set_from_disk as _load_samekh_ap
+
+        pf_smk = samekh_hit[0]
+        lrn_smk = _get_rt_learning_store(learning_path)
+        if lrn_smk is not None:
+            l_toks_sm = re.findall(r"\S+", raw[:start])
+            r_toks_sm = re.findall(r"\S+", raw[end:])
+            learned_smk = lrn_smk.lookup_rt_context_prior(
+                norm_tok,
+                prev_tok=l_toks_sm[-1] if l_toks_sm else "",
+                next_tok=r_toks_sm[0] if r_toks_sm else "",
+                allowed_options=[f"{pf_smk}ששים", f"{pf_smk}ספר", f"{pf_smk}סימן"],
+            )
+            if learned_smk is not None:
+                return learned_smk, None, "adaptive_rt_context_prior"
+        nxt_tok_smk = re.findall(r"\S+", raw[end : min(len(raw), end + 24)])
+        nxt_clean_smk = norm_quotes(strip_diacritics(nxt_tok_smk[0])).strip('.,;:?!()[]"') if nxt_tok_smk else ""
+        qty_followers = _load_samekh_ap("rt_sixty_quantity_followers_he", learning_path=learning_path)
+        if nxt_clean_smk and nxt_clean_smk in qty_followers:
+            return f"{pf_smk}ששים", None, "deterministic_context"
 
     g_exp = expand_proclitic_stem_map(norm_tok, GERESH_UNAMBIGUOUS, exceptions=_GERESH_UNAMBIGUOUS_EXCEPTIONS)
     if g_exp is not None:

@@ -1853,9 +1853,10 @@ def apply_collocation_guardrails(
                         layer_tags[i] = "colloc_haadam_not_edom"
                         continue
 
-        # Structural 3b: Piotrkow trailing-geresh future `יהי'`/`תהי'` -> `יִהְיֶ'`/`תִּהְיֶ'` (jussive `יְהִי` never carries trailing geresh)
+        # Structural 3b: Piotrkow trailing-geresh disambiguation (`יהי'`/`תהי'`, `שמה'` = `שֶׁמֵּה'`, `אלי'` = `אֵלִיָּ'`)
         if layer_tags[i] != "sefaria_overlay" and _core.endswith(("'", "׳")):
-            yh_hit = strip_proclitic_prefix(w.rstrip("'׳"), ("יהי", "תהי"), allow_leading_he_drop=False)
+            _w_nog = w.rstrip("'׳")
+            yh_hit = strip_proclitic_prefix(_w_nog, ("יהי", "תהי"), allow_leading_he_drop=False)
             if yh_hit is not None:
                 pf_yh, st_yh = yh_hit
                 base_yh = "יִהְיֶ" if st_yh == "יהי" else "תִּהְיֶ"
@@ -1869,6 +1870,31 @@ def apply_collocation_guardrails(
                     choices[i] = cand_yh
                     layer_tags[i] = "colloc_piotrkow_yihyeh_geresh"
                     continue
+            if _w_nog in ("שמה", "ומה", "דמה") and ("מָהּ" in choices[i] or "שְׁמָ" in choices[i] or "שָׁמָּ" in choices[i]):
+                _mh_map = {"שמה": "שֶׁמֵּה", "ומה": "וּמֵה", "דמה": "דְּמֵה"}
+                cand_mh = f"{lead}{_mh_map[_w_nog]}{_core[-1]}{trail}"
+                if na.strip_nikud(cand_mh) == na.strip_nikud(rtok) and na.matches_printer_vowels(rtok, cand_mh):
+                    choices[i] = cand_mh
+                    layer_tags[i] = "colloc_divine_name_mehashem"
+                    continue
+            eli_hit = strip_proclitic_prefix(_w_nog, ("אלי",), allow_leading_he_drop=False)
+            if eli_hit is not None and eli_hit[0] in ("", "ו", "ש", "ד", "ל", "ב", "כ"):
+                nxt_cons_eli = stripped[i + 1] if i + 1 < n else ""
+                prv_cons_eli = stripped[i - 1] if i >= 1 else ""
+                if nxt_cons_eli in ("הנביא", "התשבי", "ומשיח", "זכור") or (
+                    prv_cons_eli in ("משיח", "יוסף") and nxt_cons_eli.startswith("ומשיח")
+                ):
+                    pf_el = eli_hit[0]
+                    pointed_el = point_proclitic_prefix(pf_el, "אֵלִיָּ") if pf_el else "אֵלִיָּ"
+                    cand_el = f"{lead}{pointed_el}{_core[-1]}{trail}"
+                    if (
+                        cand_el != choices[i]
+                        and na.strip_nikud(cand_el) == na.strip_nikud(rtok)
+                        and na.matches_printer_vowels(rtok, cand_el)
+                    ):
+                        choices[i] = cand_el
+                        layer_tags[i] = "colloc_eliyahu_geresh"
+                        continue
 
         # Structural 4a-4c (SSOT via smlib.nikud_audit + adaptive_patterns + suppressed_morph_rules):
         #   - Law N1: Hitpael infinitive construct + 3ms suffix (`עַל הִתְרַחֲקוֹ`, `בְּהִתְחַזְּקוֹ`) `-וּ` -> `-וֹ`
@@ -4193,12 +4219,17 @@ def cmd_overlay_only(*, max_workers: int | None = None) -> int:
         if SQLITE_PATH.is_file():
             with open_sqlite(SQLITE_PATH, readonly=True) as _c_ep:
                 epoch_ov = get_sqlite_corpus_epoch(_c_ep)
-        run_tag_ov = f"overlay_nikud_learning_v2_ep{epoch_ov}_u{updated}"
+        import hashlib as _hl_rnh
 
-        def _upd_nk_store(st_nk: AdaptiveLearningStore) -> dict[str, Any]:
-            if not st_nk.has_applied_run("nikud", "purge_v1_colloc_surface_norm"):
+        rules_sha8 = (
+            _hl_rnh.sha1(RABBINIC_RULES_PATH.read_bytes()).hexdigest()[:8] if RABBINIC_RULES_PATH.is_file() else "none"
+        )
+        run_tag_ov = f"overlay_nikud_learning_v3_ep{epoch_ov}_r{rules_sha8}_u{updated}"
+
+        def _upd_nk_store(st_nk: AdaptiveLearningStore) -> dict[str, object]:
+            if not st_nk.has_applied_run("nikud", "purge_v2_colloc_geresh_bgdkft"):
                 st_nk.reset_nikud_collocations_and_normalize_surfaces()
-                st_nk.mark_run_applied("nikud", "purge_v1_colloc_surface_norm")
+                st_nk.mark_run_applied("nikud", "purge_v2_colloc_geresh_bgdkft")
             s_res = sync_contextual_overrides_to_learning(
                 CONTEXTUAL_OVERRIDES_PATH, SHARDS_DIR, st_nk, run_id=f"{run_tag_ov}:ctx_sync"
             )

@@ -113,8 +113,8 @@ def _load_non_citational_quote_memory_stems(learning_path: Path | None = None) -
 
 
 @lru_cache(maxsize=8)
-def _cached_raw_non_citational_stems(resolved_lp: str, mtime_ns: int) -> frozenset[str]:
-    del mtime_ns
+def _cached_raw_non_citational_stems(resolved_lp: str, mtime_ns: int, size_bytes: int) -> frozenset[str]:
+    del mtime_ns, size_bytes
     if __package__ in (None, ""):
         from smlib.adaptive_patterns import load_effective_pattern_set_from_disk as _lep_cqm
     else:
@@ -123,10 +123,35 @@ def _cached_raw_non_citational_stems(resolved_lp: str, mtime_ns: int) -> frozens
     return frozenset(_lep_cqm("quote_memory_non_citational_stems_he", learning_path=lp_arg))
 
 
+@lru_cache(maxsize=8)
+def _cached_short_function_bases(resolved_lp: str, mtime_ns: int, size_bytes: int) -> frozenset[str]:
+    del mtime_ns, size_bytes
+    if __package__ in (None, ""):
+        from smlib.adaptive_patterns import load_effective_pattern_set_from_disk as _lep_sfb
+    else:
+        from .adaptive_patterns import load_effective_pattern_set_from_disk as _lep_sfb
+    lp_arg = Path(resolved_lp) if resolved_lp else None
+    return frozenset(_lep_sfb("short_function_proclitic_bases_he", learning_path=lp_arg))
+
+
 def _load_raw_non_citational_quote_memory_stems(learning_path: Path | None = None) -> frozenset[str]:
     eff_lp = DEFAULT_LEARNING_PATH if learning_path is None else Path(learning_path)
-    mtime_ns = int(eff_lp.stat().st_mtime_ns) if eff_lp.exists() else 0
-    return _cached_raw_non_citational_stems(str(eff_lp) if learning_path is not None else "", mtime_ns)
+    st_lp = eff_lp.stat() if eff_lp.exists() else None
+    return _cached_raw_non_citational_stems(
+        str(eff_lp.resolve()),
+        int(st_lp.st_mtime_ns) if st_lp is not None else 0,
+        int(st_lp.st_size) if st_lp is not None else 0,
+    )
+
+
+def _load_short_function_proclitic_bases(learning_path: Path | None = None) -> frozenset[str]:
+    eff_lp = DEFAULT_LEARNING_PATH if learning_path is None else Path(learning_path)
+    st_lp = eff_lp.stat() if eff_lp.exists() else None
+    return _cached_short_function_bases(
+        str(eff_lp.resolve()),
+        int(st_lp.st_mtime_ns) if st_lp is not None else 0,
+        int(st_lp.st_size) if st_lp is not None else 0,
+    )
 
 
 def count_predicative_quote_memory_stems(
@@ -151,6 +176,7 @@ def count_predicative_quote_memory_stems(
         else preloaded_non_cit_stems
     )
     raw_non_cit = _load_raw_non_citational_quote_memory_stems(learning_path)
+    short_fn_bases = _load_short_function_proclitic_bases(learning_path)
     pred_stems: set[str] = set()
     for _cs, _ce, raw_w, st in _tokenize_with_spans(text, honorific_set=hon):
         if not st or st in non_cit:
@@ -163,7 +189,7 @@ def count_predicative_quote_memory_stems(
             or matches_with_proclitics(w_norm_cqm, STOPWORDS_HE)
             or strip_proclitic_prefix(
                 w_norm_cqm,
-                ("זה", "זאת", "זו", "כן", "כך", "שם", "כל", "עד", "על", "אל", "מן", "כי", "אם", "או", "גם", "רק", "אך"),
+                short_fn_bases,
                 allow_leading_he_drop=False,
             )
             is not None
@@ -786,6 +812,25 @@ def find_memory_quote_matches(raw_text: str, memory_doc: dict[str, Any]) -> list
                         ce_sp -= 1
                     if ce_sp > cs_sp:
                         hits.append((cs_sp, ce_sp, cand_refs[0], "proof_text"))
+
+    # Filter idiom collisions ('שלח יד ב-' != 'שלח לפניו') and <=3-word non-predicative entity/place spans
+    sample_by_ref_cqm = {
+        str(e.get("sefaria_ref") or ""): str(e.get("sample_he") or "") for e in entries if e.get("sefaria_ref")
+    }
+    filtered_hits: list[tuple[int, int, str, str]] = []
+    for cs_f, ce_f, ref_f, role_f in hits:
+        span_f = raw_text[cs_f:ce_f]
+        span_norm_f = norm_search_text(span_f)
+        if re.search(r"\b[ובלכמשד]*שלחו?\s+יד\b", span_norm_f):
+            wit_sample_f = norm_search_text(sample_by_ref_cqm.get(ref_f, ""))
+            if "יד" not in wit_sample_f.split() and ref_f == "Genesis 46:28":
+                continue
+            if wit_sample_f and "יד" not in wit_sample_f.split():
+                continue
+        if len(span_norm_f.split()) <= 3 and count_predicative_quote_memory_stems(span_f) < 2:
+            continue
+        filtered_hits.append((cs_f, ce_f, ref_f, role_f))
+    hits = filtered_hits
 
     # Deduplicate overlapping hits preferring longer spans
     hits.sort(key=lambda h: (-(h[1] - h[0]), h[0]))

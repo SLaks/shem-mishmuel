@@ -22,6 +22,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, MutableMapping, Sequence
 from pathlib import Path
+import re
 import sqlite3
 import sys
 from typing import Any, TypedDict
@@ -757,6 +758,149 @@ def sanitize_shard_angle_labels(
     return cleaned_n
 
 
+_STALE_CIT_MID_RE = re.compile(
+    r"^cit-(?P<kind>(?:cue-|mem-|iv-|vc-|vag-|ob-|sham-)?)?(?P<mid>[a-z0-9-]+-\d{4}-\d{2})-(?P<tail>.+)$"
+)
+_LEAD_ORPHAN_LOCATOR_RE = re.compile(r"^([א-ט]['׳]\s+)")
+_PRE_LOCATOR_CUE_RE = re.compile(r"(?:סי['׳]|סימן|פרק|פ['׳]|אות)\s+$")
+_TRAIL_TANACH_COMM_RE = re.compile(r'(\s+(?:ו?ש?פירש"י|ו?ש?פרש"י|ו?ש?פורש"י|ובתרגום|ותרגם|ופירש))$')
+
+
+def _remap_strings_in_tree(node: object, str_map: Mapping[str, str]) -> object:
+    if isinstance(node, str):
+        return str_map.get(node, node)
+    if isinstance(node, list):
+        for i_n, item_n in enumerate(node):
+            node[i_n] = _remap_strings_in_tree(item_n, str_map)
+        return node
+    if isinstance(node, dict):
+        for k_n, val_n in list(node.items()):
+            node[k_n] = _remap_strings_in_tree(val_n, str_map)
+        return node
+    return node
+
+
+def normalize_shard_citation_ids_and_anchor_edges(
+    doc: dict[str, object],
+    audits_by_id: MutableMapping[str, dict[str, object]],
+    *,
+    orig_audits_by_id: Mapping[str, Mapping[str, object]] | None = None,
+    consumed_old_aids: set[str] | None = None,
+    emitted_new_audits: MutableMapping[str, dict[str, object]] | None = None,
+) -> bool:
+    """Normalize stale cross-maamar citation_id prefixes and trim orphaned locator/commentator edge tokens."""
+    from smlib.hebrew_norm import norm_quotes, norm_search_text
+    from smlib.hebrew_text import strip_diacritics
+
+    mid_cur = str(doc.get("maamar_id") or "").strip()
+    cits_raw = doc.get("citations")
+    if not mid_cur or not isinstance(cits_raw, list) or not cits_raw:
+        return False
+
+    segs_raw = doc.get("segments")
+    segs_map = {
+        int(s.get("seg_index") or 0): str(s.get("source_raw") or "")
+        for s in (segs_raw if isinstance(segs_raw, list) else ())
+        if isinstance(s, Mapping)
+    }
+    used_cids = {str(c.get("citation_id") or "") for c in cits_raw if isinstance(c, Mapping)}
+    str_remap: dict[str, str] = {}
+    changed = False
+
+    for cit in cits_raw:
+        if not isinstance(cit, dict):
+            continue
+        cid = str(cit.get("citation_id") or "").strip()
+        m_cid = _STALE_CIT_MID_RE.match(cid)
+        if m_cid is not None and m_cid.group("mid") != mid_cur:
+            kind_p = m_cid.group("kind") or ""
+            tail_p = m_cid.group("tail")
+            base_new = f"cit-{kind_p}{mid_cur}-{tail_p}"
+            cand_new = base_new
+            seq_s = 2
+            while (
+                cand_new in used_cids
+                or (emitted_new_audits is not None and f"aud-{cand_new}" in emitted_new_audits)
+                or (
+                    emitted_new_audits is None
+                    and f"aud-{cand_new}" in audits_by_id
+                    and str(audits_by_id[f"aud-{cand_new}"].get("maamar_id") or "") not in ("", mid_cur)
+                )
+            ):
+                cand_new = f"{base_new}-{seq_s}"
+                seq_s += 1
+            used_cids.discard(cid)
+            used_cids.add(cand_new)
+            str_remap[cid] = cand_new
+            old_aid = str((cit.get("verification") or {}).get("audit_id") or f"aud-{cid}")
+            new_aid = f"aud-{cand_new}"
+            str_remap[old_aid] = new_aid
+            str_remap[f"unres-{cid}"] = f"unres-{cand_new}"
+            src_audits = orig_audits_by_id if orig_audits_by_id is not None else audits_by_id
+            if old_aid in src_audits:
+                rec_old = dict(src_audits[old_aid])
+                rec_old["audit_id"] = new_aid
+                if "maamar_id" in rec_old:
+                    rec_old["maamar_id"] = mid_cur
+                for id_fld in ("citation_id", "target_id", "item_id", "target_object_id"):
+                    if rec_old.get(id_fld) == cid:
+                        rec_old[id_fld] = cand_new
+                if orig_audits_by_id is not None and consumed_old_aids is not None and emitted_new_audits is not None:
+                    consumed_old_aids.add(old_aid)
+                    emitted_new_audits[new_aid] = rec_old
+                else:
+                    audits_by_id.pop(old_aid, None)
+                    audits_by_id[new_aid] = rec_old
+            changed = True
+
+        sa = cit.get("source_anchor")
+        if not isinstance(sa, dict):
+            continue
+        si = int(cit.get("seg_index") or 0)
+        seg_raw = segs_map.get(si, "")
+        cs = int(sa.get("char_start") or 0)
+        ce = int(sa.get("char_end") or 0)
+        if not seg_raw or not (0 <= cs < ce <= len(seg_raw)):
+            continue
+        exact_now = seg_raw[cs:ce]
+
+        # (a) Trim leading orphaned siman/perek numeral (`סי' [ד' ומה בין...]`)
+        m_lead_loc = _LEAD_ORPHAN_LOCATOR_RE.match(norm_quotes(strip_diacritics(exact_now)))
+        if m_lead_loc is not None:
+            pre_loc = norm_quotes(strip_diacritics(seg_raw[max(0, cs - 14) : cs]))
+            if _PRE_LOCATOR_CUE_RE.search(pre_loc):
+                # Advance cs past first whitespace-delimited token
+                m_first_ws = re.match(r"^\S+\s+", exact_now)
+                if m_first_ws is not None and cs + m_first_ws.end() < ce:
+                    cs += m_first_ws.end()
+                    exact_now = seg_raw[cs:ce]
+                    sa["char_start"] = cs
+                    sa["exact_text"] = exact_now
+                    cit.pop("quote_spans", None)
+                    changed = True
+
+        # (b) Trim trailing commentary-introducer token on Tanach verse anchors (`... שפרש"י`, `... ובתרגום`)
+        if cit.get("category") == "tanach":
+            m_tr_comm = _TRAIL_TANACH_COMM_RE.search(norm_quotes(strip_diacritics(exact_now)))
+            if m_tr_comm is not None:
+                tr_word = norm_search_text(m_tr_comm.group(1))
+                ex_words = set(norm_search_text(str(cit.get("canonical_excerpt_he") or "")).split())
+                if tr_word and tr_word not in ex_words:
+                    m_last_tok = re.search(r"\s+\S+$", exact_now)
+                    if m_last_tok is not None and cs < cs + m_last_tok.start():
+                        ce = cs + m_last_tok.start()
+                        while ce > cs and seg_raw[ce - 1] in " ,.;:":
+                            ce -= 1
+                        sa["char_end"] = ce
+                        sa["exact_text"] = seg_raw[cs:ce]
+                        cit.pop("quote_spans", None)
+                        changed = True
+
+    if str_remap:
+        _remap_strings_in_tree(doc, str_remap)
+    return changed
+
+
 def finalize_shard(
     doc: dict[str, Any],
     *,
@@ -800,6 +944,7 @@ def finalize_shard(
             ch_ov_nk = True
 
     ch_colophon = strip_printer_colophon_segments(doc)
+    ch_cid_hyg = normalize_shard_citation_ids_and_anchor_edges(doc, audits_by_id)
     n_short_ex_pre = 0
     pre_refs_by_cid = {
         str(c.get("citation_id") or ""): (
@@ -810,7 +955,7 @@ def finalize_shard(
         if isinstance(c, Mapping)
     }
 
-    ch_chain = ccb.process_shard_chains_and_diyuk(
+    ch_chain = ch_cid_hyg or ccb.process_shard_chains_and_diyuk(
         doc,
         sqlite_cur=sqlite_cur,
         audits_by_id=audits_by_id,
@@ -1108,6 +1253,40 @@ def mine_corpus_adaptive_angle_and_honorific_patterns(
                     example=f"honorific_rt_df={len(uniq_mids)}/{n_docs}",
                 )
             n_hon += 1
+    sixty_mids: dict[str, list[str]] = {}
+    for doc_sx in shard_docs:
+        mid_sx = str(doc_sx.get("maamar_id") or "")
+        if not mid_sx:
+            continue
+        for seg_sx in doc_sx.get("segments") or ():
+            if not isinstance(seg_sx, Mapping):
+                continue
+            raw_sx = str(seg_sx.get("source_raw") or "")
+            for rt_sx in seg_sx.get("rashei_tevos") or ():
+                if not isinstance(rt_sx, Mapping):
+                    continue
+                if str(rt_sx.get("expanded_he") or "").endswith("ששים") and norm_quotes(
+                    str(rt_sx.get("abbr") or "")
+                ).endswith("ס'"):
+                    ce_sx = int(rt_sx.get("char_end") or 0)
+                    nxt_sx = re.findall(r"\S+", raw_sx[ce_sx : min(len(raw_sx), ce_sx + 24)])
+                    if nxt_sx:
+                        nw_sx = norm_quotes(strip_diacritics(nxt_sx[0])).strip('.,;:?!()[]"')
+                        if len(nw_sx) >= 3 and re.fullmatch(r"[א-ת]+", nw_sx):
+                            sixty_mids.setdefault(nw_sx, []).append(mid_sx)
+    for qw_sx, mids_sx in sorted(sixty_mids.items()):
+        uniq_sx = list(dict.fromkeys(mids_sx))
+        if len(uniq_sx) >= 2:
+            for m_s in uniq_sx[:3]:
+                record_pattern_feedback(
+                    store,
+                    pattern_id="rt_sixty_quantity_followers_he",
+                    tokens=(qw_sx,),
+                    action="add",
+                    source_id=m_s,
+                    run_id=f"{run_id}:rt_sixty",
+                    example=f"ס' {qw_sx}",
+                )
     return n_ubiq, n_hon
 
 
@@ -1255,6 +1434,9 @@ def mine_all_corpus_learning(
         run_id=f"{run_id}:qw_morph",
         learning_path=learning_path,
     )
+    if not store.has_applied_run("nikud", "purge_v2_colloc_geresh_bgdkft"):
+        store.reset_nikud_collocations_and_normalize_surfaces()
+        store.mark_run_applied("nikud", "purge_v2_colloc_geresh_bgdkft")
     nk_col_stats = mine_authority_grounded_nikud_collocations(
         docs_list,
         store,
@@ -1350,6 +1532,20 @@ def persist_shard_feedback_events(
                     run_id=f"{run_id_prefix}_quote_worthiness_v1",
                     example=f"{bad_ref_fb} ({reason_fb})",
                 )
+                from smlib.adaptive_patterns import record_pattern_feedback as _rpf_sf
+                from smlib.hebrew_norm import norm_search_text as _nst_fb
+
+                _fb_words = _nst_fb(ex_fb).split()
+                if len(_fb_words) == 1 and 2 <= len(_fb_words[0]) <= 3:
+                    _rpf_sf(
+                        store,
+                        pattern_id="short_function_proclitic_bases_he",
+                        tokens=(_fb_words[0],),
+                        action="add",
+                        source_id=mid_fb,
+                        run_id=f"{run_id_prefix}_short_fn_v1",
+                        example=ex_fb[:60],
+                    )
             if bad_ref_fb:
                 w_ent_fb = _gwr_pfb().lookup_sefaria(bad_ref_fb)
                 w_key_fb = w_ent_fb.work_id if w_ent_fb is not None else bad_ref_fb.split(",", 1)[0].strip()

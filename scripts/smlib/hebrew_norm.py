@@ -511,7 +511,7 @@ _DOUBLE_PROCLITICS = frozenset(
 _TRIPLE_PROCLITICS = frozenset(
     {f"ו{p}" for p in _DOUBLE_PROCLITICS if not p.startswith("ו")}
     | {f"{a}{b}ה" for a in ("ש", "ד") for b in ("ב", "כ", "ל", "מ")}
-    | {"כשב", "כשה", "כשל", "כשמ", "לכש"}
+    | {"דכש", "כשב", "כשה", "כשל", "כשמ", "לכש", "שכש"}
 )
 _GUTTURALS = frozenset({"א", "ה", "ח", "ע", "ר"})
 _BUMAP = frozenset({"ב", "ו", "מ", "פ"})
@@ -764,6 +764,8 @@ def point_proclitic_prefix(prefix: str, pointed_stem: str) -> str:
                 p_pointed = "ו\u05b8"
             else:
                 p_pointed = "ו\u05b0"
+                if "\u05bc" in m0 and c0 in ("ב", "ג", "ד", "כ", "פ", "ת"):
+                    cur = c0 + m0.replace("\u05bc", "") + rest
         elif p_ch == "ה":
             if c0 in ("א", "ר"):
                 p_pointed = "ה\u05b8"
@@ -809,6 +811,8 @@ def point_proclitic_prefix(prefix: str, pointed_stem: str) -> str:
                 vowel = "\u05b8"
             else:
                 vowel = "\u05b0"
+                if "\u05bc" in m0 and c0 in ("ב", "ג", "ד", "כ", "פ", "ת"):
+                    cur = c0 + m0.replace("\u05bc", "") + rest
             p_pointed = f"{p_ch}{dagesh}{vowel}"
         else:
             raise ValueError(f"Unsupported proclitic char: {p_ch!r}")

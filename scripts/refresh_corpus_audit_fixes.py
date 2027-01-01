@@ -47,6 +47,7 @@ import prepare_citation_review_packets as pcrp
 from shard_finalizer import (
     enforce_severe_escalate_downgrades,
     mine_corpus_adaptive_angle_and_honorific_patterns,
+    normalize_shard_citation_ids_and_anchor_edges,
     scrub_collective_witness_chunks,
 )
 from smlib.adaptive_learning import (
@@ -501,8 +502,25 @@ def _run_refresh(
         import temporal_selfref_resolver as tsr
         from smlib.editorial_sync import sync_shard_editorial as _sync_sr_ed
 
+        norm_cid_mids: set[str] = set()
+        _orig_aud_snap = dict(audits_by_id_pre)
+        _consumed_aids: set[str] = set()
+        _emitted_auds: dict[str, dict[str, object]] = {}
         for _sp_s, _doc_s in loaded:
             _mid_s = str(_doc_s.get("maamar_id") or _sp_s.stem)
+            if normalize_shard_citation_ids_and_anchor_edges(
+                _doc_s,
+                audits_by_id_pre,
+                orig_audits_by_id=_orig_aud_snap,
+                consumed_old_aids=_consumed_aids,
+                emitted_new_audits=_emitted_auds,
+            ):
+                _sync_sr_ed(_doc_s, create_if_missing=False)
+                norm_cid_mids.add(_mid_s)
+        if _consumed_aids or _emitted_auds:
+            for _caid in _consumed_aids:
+                audits_by_id_pre.pop(_caid, None)
+            audits_by_id_pre.update(_emitted_auds)
             snapshots[_mid_s] = (
                 [
                     (int(s.get("seg_index") or 0), str(s.get("source_raw") or ""), str(s.get("source_nikud") or ""))
@@ -537,7 +555,7 @@ def _run_refresh(
         # Pre-rescue any shard whose only parallels were off-section `par-pp-*` seeds via SSOT `ensure_cross_parsha_fallback_parallels`
         from smlib.print_parity_apparatus import ensure_cross_parsha_fallback_parallels
 
-        sr_changed_mids |= ensure_cross_parsha_fallback_parallels(loaded_by_mid, audits_by_id_pre)
+        sr_changed_mids |= norm_cid_mids | ensure_cross_parsha_fallback_parallels(loaded_by_mid, audits_by_id_pre)
 
         for sp, doc in loaded:
             mid_k = str(doc.get("maamar_id") or sp.stem)

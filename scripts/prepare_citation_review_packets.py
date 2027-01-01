@@ -440,10 +440,20 @@ def audit_shard_deterministic(doc: Mapping[str, Any]) -> list[ReviewDeterministi
                 f"Non-predicative entity/quantifier quote-memory match (<2 predicative stems): {exact!r} -> {sref}",
             )
 
+        _m_stale_cid = re.match(r"^cit-(?:cue-|mem-|iv-|vc-|vag-|ob-|sham-)?([a-z0-9-]+-\d{4}-\d{2})-.+$", cid)
+        if _m_stale_cid is not None and _m_stale_cid.group(1) != mid:
+            add(
+                si,
+                cid,
+                "P1",
+                "stale_cross_maamar_citation_id",
+                f"Citation ID {cid!r} embeds sibling maamar prefix {_m_stale_cid.group(1)!r} inside {mid!r}",
+            )
+
         if (sref.startswith("External:") or not avail) and ":" not in disp and " על " in disp:
             import citation_chain_builder as _ccb_pcrp
 
-            if _ccb_pcrp.match_commentator_en_prefixes(disp):
+            if any(not p.startswith("Matnot Kehunah") for p in _ccb_pcrp.match_commentator_en_prefixes(disp)):
                 add(
                     si,
                     cid,
