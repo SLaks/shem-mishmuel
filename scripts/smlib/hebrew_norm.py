@@ -46,6 +46,7 @@ __all__ = [
     "expand_proclitic_stem_map",
     "expand_proclitic_options_map",
     "point_proclitic_prefix",
+    "preserves_proclitic_grammatical_feature",
     "deduplicate_proclitic_aliases",
     "core_hebrew_stem",
     "aramaic_stem_norm",
@@ -747,14 +748,20 @@ def point_proclitic_prefix(prefix: str, pointed_stem: str) -> str:
         has_chataf_qamats = "\u05b3" in m0
 
         if p_ch == "ו":
-            if c0 in _BUMAP or has_shva:
+            if c0 == "י" and has_shva:
+                p_pointed = "ו\u05b4"
+                cur = c0 + m0.replace("\u05b0", "") + rest
+            elif c0 in _BUMAP or (has_shva and c0 not in _GUTTURALS):
                 p_pointed = "ו\u05bc"
                 # Word-medial BUMAP stops lose initial dagesh kal after shuruk unless doubled.
                 if "\u05bc" in m0 and c0 in ("ב", "כ", "פ", "ת", "ג", "ד"):
                     cur = c0 + m0.replace("\u05bc", "") + rest
-            elif c0 == "י" and has_shva:
-                p_pointed = "ו\u05b4"
-                cur = c0 + m0.replace("\u05b0", "") + rest
+            elif has_chataf_segol:
+                p_pointed = "ו\u05b6"
+            elif has_chataf_patach:
+                p_pointed = "ו\u05b7"
+            elif has_chataf_qamats:
+                p_pointed = "ו\u05b8"
             else:
                 p_pointed = "ו\u05b0"
         elif p_ch == "ה":
@@ -813,6 +820,36 @@ def point_proclitic_prefix(prefix: str, pointed_stem: str) -> str:
             f"point_proclitic_prefix consonant lock failed: {strip_diacritics(cur)!r} != {expected_cons!r}"
         )
     return cur
+
+
+def preserves_proclitic_grammatical_feature(cur_pointed: str, prefix: str, new_pointed: str) -> bool:
+    """Return False when projecting `prefix` onto an indefinite/conjunctive stem erases vav-consecutive or a contracted definite article."""
+    if not prefix or not cur_pointed or not new_pointed:
+        return True
+    from .hebrew_text import canonicalize_pointed_hebrew_key
+
+    cur_ck = canonicalize_pointed_hebrew_key(cur_pointed.strip(".,;:?!()[]\"'״׳–—- "))
+    new_ck = canonicalize_pointed_hebrew_key(new_pointed.strip(".,;:?!()[]\"'״׳–—- "))
+    cur_cls = [(b, mk) for b, mk in _split_pointed_clusters(cur_ck) if "\u05d0" <= b <= "\u05ea"]
+    new_cls = [(b, mk) for b, mk in _split_pointed_clusters(new_ck) if "\u05d0" <= b <= "\u05ea"]
+    if len(cur_cls) <= len(prefix) or len(cur_cls) != len(new_cls):
+        return True
+    _stem_c0, stem_m0 = cur_cls[len(prefix)]
+    stem_has_chataf = any(ch in stem_m0 for ch in ("\u05b1", "\u05b2", "\u05b3"))
+    for idx_p, p_ch in enumerate(prefix):
+        _cb, cm = cur_cls[idx_p]
+        _nb, nm = new_cls[idx_p]
+        if p_ch == "ו" and "\u05b7" in cm and not stem_has_chataf and "\u05b7" not in nm:
+            return False
+        if (
+            idx_p == len(prefix) - 1
+            and p_ch in ("ב", "כ", "ל")
+            and not stem_has_chataf
+            and any(v in cm for v in ("\u05b7", "\u05b8", "\u05b6"))
+            and any(v in nm for v in ("\u05b0", "\u05b4"))
+        ):
+            return False
+    return True
 
 
 def deduplicate_proclitic_aliases(
@@ -1526,6 +1563,23 @@ def repair_impossible_phonological_nikud(pointed: str, next_cons: str = "") -> s
         r"\1\3",
         rebuilt,
     )
+    # Repair proclitic shva before chataf vowel (`וְהֲיִתָּכֵן -> וַהֲיִתָּכֵן`, `בְּאֲשֶׁר -> בַּאֲשֶׁר`)
+    rebuilt = re.sub(
+        r"^([^א-ת]*[ובכל]\u05bc?)\u05b0([אהחע])([\u05b1\u05b2\u05b3])",
+        lambda m: (
+            m.group(1)
+            + ("\u05b6" if m.group(3) == "\u05b1" else "\u05b7" if m.group(3) == "\u05b2" else "\u05b8")
+            + m.group(2)
+            + m.group(3)
+        ),
+        rebuilt,
+    )
+    # Repair proclitic shva before quiescent unpointed yod (`בְּימֵי -> בִּימֵי`, `לְיתֵּן -> לִיתֵּן`)
+    rebuilt = re.sub(
+        r"^([^א-ת]*[ובכלמ]\u05bc?)\u05b0(י(?![\u05b0-\u05bc\u05c7])(?!ו[\u05b9\u05bc])[א-ת])",
+        lambda m: f"{m.group(1)}\u05b4{m.group(2)}",
+        rebuilt,
+    )
     repaired = strip_spurious_leading_dagesh(rebuilt)
     return repaired if strip_diacritics(repaired) == strip_diacritics(pointed) else pointed
 
@@ -1554,6 +1608,16 @@ def is_phonologically_impossible_nikud(pointed: str, next_cons: str = "") -> str
             return "duplicate_combining_mark"
     if _INITIAL_GUTTURAL_SHVA_RE.search(core):
         return "initial_guttural_shva"
+    if (
+        core != strip_diacritics(core)
+        and not any(q in core for q in ('"', "'", "״", "׳"))
+        and re.match(r"^י(?![\u05b0-\u05bc\u05c7])(?!ו[\u05b9\u05bc])[א-ת]", core)
+    ):
+        return "word_initial_unpointed_yod"
+    if re.match(r"^[ובכל]\u05bc?\u05b0[אהחע][\u05b1\u05b2\u05b3]", core):
+        return "proclitic_shva_before_chataf"
+    if re.match(r"^[ובכלמ]\u05bc?\u05b0י(?![\u05b0-\u05bc\u05c7])(?!ו[\u05b9\u05bc])[א-ת]", core):
+        return "proclitic_shva_before_quiescent_yod"
     if _POST_SHE_HEH_SHVA_RE.search(core):
         return "post_she_heh_shva"
     if core == canonicalize_pointed_hebrew_key("מֶה") and next_cons:

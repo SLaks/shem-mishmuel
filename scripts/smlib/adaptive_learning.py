@@ -1161,6 +1161,41 @@ class AdaptiveLearningStore:
                         emp[k] = dict(pay)
         return overlay_gold_active_payloads(pipeline, list_name, emp, gold_doc=self.resolve_gold_doc())
 
+    def reset_nikud_collocations_and_normalize_surfaces(self) -> None:
+        """Clear `nikud.learned_collocation_rules` and normalize SI-1452 surface combining marks on nikud payloads."""
+        from .hebrew_text import normalize_pointed_hebrew_surface
+
+        pipelines = self.doc.get("pipelines")
+        if not isinstance(pipelines, dict):
+            return
+        nk_pipe = pipelines.get("nikud")
+        if not isinstance(nk_pipe, dict):
+            return
+        from .hebrew_norm import is_phonologically_impossible_nikud
+
+        colloc_b = nk_pipe.get("learned_collocation_rules")
+        if isinstance(colloc_b, dict):
+            colloc_b.clear()
+        mal_b = nk_pipe.get("learned_malformed_repairs")
+        if isinstance(mal_b, dict):
+            stale_mal = [
+                mk
+                for mk, ment in mal_b.items()
+                if isinstance(ment, dict)
+                and isinstance(ment.get("payload"), dict)
+                and not is_phonologically_impossible_nikud(str(ment["payload"].get("bad_pointed") or ""))
+            ]
+            for mk in stale_mal:
+                del mal_b[mk]
+        for b_nm in ("learned_unigram_canonicals", "learned_bigram_overrides"):
+            b_map = nk_pipe.get(b_nm)
+            if isinstance(b_map, dict):
+                for ent in b_map.values():
+                    if isinstance(ent, dict):
+                        pay = ent.get("payload")
+                        if isinstance(pay, dict) and isinstance(pay.get("target_pointed"), str):
+                            pay["target_pointed"] = normalize_pointed_hebrew_surface(pay["target_pointed"])
+
     def record_empirical_learner_observation(
         self,
         list_name: str,
@@ -3192,9 +3227,10 @@ def mine_corpus_nikud_and_rt_consensus(
     2. Contextual Rashei Tevos priors: mines polysemous acronym disambiguations (`ג"ע`, `יו"ט`, `ע"כ`, `ע"ה`, `כמ"ש`)
        with their left/right content neighbors across `>= 2` distinct maamarim into `rashei_tevos.learned_rt_context_priors`.
     """
-    from .hebrew_text import canonicalize_pointed_hebrew_key
+    from .hebrew_text import canonicalize_pointed_hebrew_key, normalize_pointed_hebrew_surface
 
     pointed_by_cons: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
+    surface_by_ck_cons: dict[str, str] = {}
     occ_by_cons_pointed: dict[tuple[str, str], int] = defaultdict(int)
     rt_outcomes: list[RTContextFeedback] = []
     poly_tracked_bases = ('ג"ע', 'יו"ט', 'ע"כ', 'ע"ה', 'כמ"ש', 'ס"ה', 'ר"ח', 'ר"ב')
@@ -3215,8 +3251,10 @@ def mine_corpus_nikud_and_rt_consensus(
                 cons = strip_diacritics(core_p)
                 if len(cons) < 5 or not re.fullmatch(r"[א-ת]+", cons) or cons == core_p:
                     continue
-                canon_p = canonicalize_pointed_hebrew_key(core_p)
-                if strip_diacritics(canon_p) == cons:
+                surf_p = normalize_pointed_hebrew_surface(core_p)
+                canon_p = canonicalize_pointed_hebrew_key(surf_p)
+                if strip_diacritics(surf_p) == cons:
+                    surface_by_ck_cons.setdefault(canon_p, surf_p)
                     pointed_by_cons[cons][canon_p].add(mid)
                     occ_by_cons_pointed[(cons, canon_p)] += 1
 
@@ -3250,19 +3288,20 @@ def mine_corpus_nikud_and_rt_consensus(
         for cons, variants in sorted(pointed_by_cons.items()):
             if len(variants) != 1:
                 continue
-            only_pointed, mids = next(iter(variants.items()))
-            if len(mids) < 2 or occ_by_cons_pointed[(cons, only_pointed)] < 3:
+            only_ck, mids = next(iter(variants.items()))
+            if len(mids) < 2 or occ_by_cons_pointed[(cons, only_ck)] < 3:
                 continue
+            only_surf = surface_by_ck_cons.get(only_ck, normalize_pointed_hebrew_surface(only_ck))
             for src_mid in sorted(mids)[:3]:
                 store.record_observation(
                     "nikud",
                     "learned_unigram_canonicals",
-                    f"{cons}=>{only_pointed}",
+                    f"{cons}=>{only_surf}",
                     outcome="accept",
                     source_id=src_mid,
                     run_id=f"{run_id}:consensus",
-                    example=only_pointed,
-                    payload={"core_cons": cons, "target_pointed": only_pointed},
+                    example=only_surf,
+                    payload={"core_cons": cons, "target_pointed": only_surf},
                 )
                 nikud_recorded += 1
         if run_id:
@@ -3379,7 +3418,12 @@ def mine_authority_grounded_nikud_collocations(
     dominance with zero phonological defects.
     """
     import hashlib
-    from .hebrew_norm import repair_impossible_phonological_nikud, strip_spurious_leading_dagesh
+    from .hebrew_norm import (
+        point_proclitic_prefix,
+        repair_impossible_phonological_nikud,
+        strip_spurious_leading_dagesh,
+    )
+    from .hebrew_text import normalize_pointed_hebrew_surface
     from .io import open_readonly_or_empty_sqlite
 
     if run_id and store.has_applied_run("nikud", run_id):
@@ -3398,12 +3442,13 @@ def mine_authority_grounded_nikud_collocations(
             pass
 
     form_counts_by_cons: dict[str, Counter[str]] = defaultdict(Counter)
+    surface_by_ck: dict[str, str] = {}
     raw_proclitic_obs: list[tuple[str, str, str, str, str]] = []
     ctx_obs: dict[tuple[str, str, str], dict[str, dict[str, str]]] = defaultdict(lambda: defaultdict(dict))
     malformed_pairs: dict[tuple[str, str], dict[str, str]] = defaultdict(dict)
     punct_strip = ".,;:?!()[]{}\"'״׳”’“‘–—-־׀׃ "
     pausal_cant_re = re.compile(r"[֑-ֽֿ֯׀׃׆]")
-    valid_proc_lead_re = re.compile(canonicalize_pointed_hebrew_key(r"^(?:בְּ|בְ|בַּ|בָּ|בִּ|וְ|וּ|וַ|כְּ|כַּ|לְ|לַ|לָ|לִ|מִ|מֵ|שֶׁ|דְּ|דִּ)"))
+    valid_proc_lead_re = re.compile(canonicalize_pointed_hebrew_key(r"^(?:בְּ|בְ|בִּ|וְ|וּ|וַ|וֶ|וָ|כְּ|כִּ|לְ|לִ|מִ|מֵ|שֶׁ|דְּ|דִּ)"))
 
     def _is_content_nbr(w_c: str) -> bool:
         return (
@@ -3454,48 +3499,61 @@ def mine_authority_grounded_nikud_collocations(
             if not (2 <= len(cons) <= 10) or cons == t_core or not re.fullmatch(r"[א-ת]+", cons):
                 cleaned.append((cons if re.fullmatch(r"[א-ת]+", cons) else "", ""))
                 continue
-            ck = canonicalize_pointed_hebrew_key(t_core)
-            if strip_diacritics(ck) != cons:
+            surf = normalize_pointed_hebrew_surface(t_core)
+            ck = canonicalize_pointed_hebrew_key(surf)
+            if strip_diacritics(surf) != cons:
                 cleaned.append(("", ""))
                 continue
-            cleaned.append((cons, ck))
+            surface_by_ck.setdefault(ck, surf)
+            cleaned.append((cons, surf))
 
         n_t = len(cleaned)
-        for idx_t, (cons, ck) in enumerate(cleaned):
-            if not cons or not ck:
+        for idx_t, (cons, surf) in enumerate(cleaned):
+            if not cons or not surf:
                 continue
+            ck = canonicalize_pointed_hebrew_key(surf)
             nxt_cons = cleaned[idx_t + 1][0] if idx_t + 1 < n_t else ""
-            phon_err = is_phonologically_impossible_nikud(ck, nxt_cons)
+            phon_err = is_phonologically_impossible_nikud(surf, nxt_cons)
             if phon_err:
                 if not src_id.startswith("sqlite:"):
-                    rep_ck = canonicalize_pointed_hebrew_key(repair_impossible_phonological_nikud(ck, nxt_cons))
+                    rep_surf = normalize_pointed_hebrew_surface(repair_impossible_phonological_nikud(surf, nxt_cons))
+                    rep_ck = canonicalize_pointed_hebrew_key(rep_surf)
                     if (
                         rep_ck != ck
-                        and strip_diacritics(rep_ck) == cons
-                        and not is_phonologically_impossible_nikud(rep_ck, nxt_cons)
+                        and strip_diacritics(rep_surf) == cons
+                        and not is_phonologically_impossible_nikud(rep_surf, nxt_cons)
                     ):
-                        malformed_pairs[(ck, rep_ck)].setdefault(src_id, f"{ck} -> {rep_ck} ({phon_err})")
+                        surface_by_ck.setdefault(rep_ck, rep_surf)
+                        malformed_pairs[(surf, rep_surf)].setdefault(src_id, f"{surf} -> {rep_surf} ({phon_err})")
                 continue
             prv_c = cleaned[idx_t - 1][0] if idx_t >= 1 else ""
             nx_c = nxt_cons
             if 3 <= len(cons) <= 8 and _is_content_nbr(cons):
                 form_counts_by_cons[cons][ck] += 1
                 if _is_content_nbr(prv_c):
-                    ctx_obs[("prev", cons, prv_c)][ck].setdefault(src_id, f"{prv_c} {ck}")
+                    ctx_obs[("prev", cons, prv_c)][ck].setdefault(src_id, f"{prv_c} {surf}")
                 if _is_content_nbr(nx_c):
-                    ctx_obs[("next", cons, nx_c)][ck].setdefault(src_id, f"{ck} {nx_c}")
-            if len(cons) >= 4 and cons[:1] != "ה" and valid_proc_lead_re.match(ck):
+                    ctx_obs[("next", cons, nx_c)][ck].setdefault(src_id, f"{surf} {nx_c}")
+            if (
+                len(cons) >= 4
+                and cons[:1] != "ה"
+                and is_valid_proclitic_prefix(cons[:1])
+                and valid_proc_lead_re.match(ck)
+            ):
                 st_c1 = cons[1:]
                 if 3 <= len(st_c1) <= 8 and _is_content_nbr(st_c1):
                     p_pos = 1
-                    while p_pos < len(ck) and DIACRITICS_RE.match(ck[p_pos]):
+                    while p_pos < len(surf) and DIACRITICS_RE.match(surf[p_pos]):
                         p_pos += 1
-                    st_ck1 = canonicalize_pointed_hebrew_key(strip_spurious_leading_dagesh(ck[p_pos:]))
+                    st_surf1 = normalize_pointed_hebrew_surface(strip_spurious_leading_dagesh(surf[p_pos:]))
+                    st_ck1 = canonicalize_pointed_hebrew_key(st_surf1)
                     if (
-                        strip_diacritics(st_ck1) == st_c1
-                        and st_ck1 != st_c1
-                        and not is_phonologically_impossible_nikud(st_ck1, nx_c)
+                        strip_diacritics(st_surf1) == st_c1
+                        and st_surf1 != st_c1
+                        and not is_phonologically_impossible_nikud(st_surf1, nx_c)
+                        and canonicalize_pointed_hebrew_key(point_proclitic_prefix(cons[:1], st_surf1)) == ck
                     ):
+                        surface_by_ck.setdefault(st_ck1, st_surf1)
                         raw_proclitic_obs.append((st_c1, st_ck1, prv_c, nx_c, src_id))
 
     for doc in shard_docs:
@@ -3527,10 +3585,10 @@ def mine_authority_grounded_nikud_collocations(
         except Exception as exc:
             log.debug("SQLite pointed witness scan skipped during nikud collocation mining: %s", exc)
 
-    # Pool proclitic-stripped observations ONLY onto stems attested standalone in form_counts_by_cons or seed_stems
-    attested_standalone = set(form_counts_by_cons.keys()) | seed_stems
+    # Pool proclitic-stripped observations ONLY when the exact stem vocalization is attested standalone (or stem in seed_stems)
+    standalone_forms_by_cons = {c_k: set(cnt_m.keys()) for c_k, cnt_m in form_counts_by_cons.items()}
     for st_c1, st_ck1, prv_c, nx_c, src_id in raw_proclitic_obs:
-        if st_c1 not in attested_standalone:
+        if st_ck1 not in standalone_forms_by_cons.get(st_c1, set()):
             continue
         form_counts_by_cons[st_c1][st_ck1] += 1
         if _is_content_nbr(prv_c):
@@ -3582,12 +3640,13 @@ def mine_authority_grounded_nikud_collocations(
         nbr_list = sorted(nbr_dict.keys())[:24]
         if not nbr_list:
             continue
+        best_surf = surface_by_ck.get(best_p, normalize_pointed_hebrew_surface(best_p))
         p_hash = hashlib.sha1(best_p.encode("utf-8")).hexdigest()[:6]
         rule_id = f"learned_colloc_{direction}_{cons}_{p_hash}"
         rule_payload: dict[str, Any] = {
             "rule_id": rule_id,
             "stem": cons,
-            "target_pointed": best_p,
+            "target_pointed": best_surf,
             "allow_proclitics": True,
             "skip_if_sefaria_overlay": True,
             ("require_prev" if direction == "prev" else "require_next"): nbr_list,

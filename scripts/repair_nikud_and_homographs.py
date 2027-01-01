@@ -36,6 +36,7 @@ from smlib.hebrew_norm import (
     norm_search_text,
     matches_with_proclitics,
     point_proclitic_prefix,
+    preserves_proclitic_grammatical_feature,
     repair_impossible_phonological_nikud,
     skeleton_vav_yod,
     strip_proclitic_prefix,
@@ -45,6 +46,7 @@ from smlib.hebrew_norm import (
 from smlib.hebrew_text import (
     DIACRITICS_RE,
     canonicalize_pointed_hebrew_key,
+    normalize_pointed_hebrew_surface,
     strip_diacritics,
     strip_outer_punct,
 )
@@ -1507,7 +1509,7 @@ def _load_learned_nikud_full(
                 bigrams.append(pay)
     for pay in store.get_active_payloads("empirical_learners", "homograph_collocations").values():
         ctx_k = str(pay.get("context_key") or "")
-        tgt_p = canonicalize_pointed_hebrew_key(str(pay.get("pointed") or "").strip())
+        tgt_p = normalize_pointed_hebrew_surface(str(pay.get("pointed") or "").strip())
         parts = ctx_k.split(":", 2)
         if len(parts) == 3 and tgt_p:
             dir_s, c_cons, nbr_cons = parts
@@ -1524,21 +1526,21 @@ def _load_learned_nikud_full(
     malformed: dict[str, JsonObject] = {}
     for pay in store.get_active_payloads("nikud", "learned_malformed_repairs").values():
         bad_p = canonicalize_pointed_hebrew_key(str(pay.get("bad_pointed") or "").strip())
-        good_p = canonicalize_pointed_hebrew_key(str(pay.get("good_pointed") or "").strip())
+        good_p = normalize_pointed_hebrew_surface(str(pay.get("good_pointed") or "").strip())
         if bad_p and good_p and strip_diacritics(bad_p) == strip_diacritics(good_p):
-            malformed[bad_p] = pay
+            malformed[bad_p] = {**pay, "good_pointed": good_p}
     canonicals: dict[str, str] = {}
     for pay in store.get_active_payloads("nikud", "learned_unigram_canonicals").values():
         cons = str(pay.get("core_cons") or "").strip()
-        tgt = canonicalize_pointed_hebrew_key(str(pay.get("target_pointed") or "").strip())
-        if cons and tgt and strip_diacritics(tgt) == cons:
+        tgt = normalize_pointed_hebrew_surface(str(pay.get("target_pointed") or "").strip())
+        if cons and tgt and strip_diacritics(tgt) == cons and not is_phonologically_impossible_nikud(tgt):
             canonicals[cons] = tgt
     suppressed = store.get_active_set("nikud", "suppressed_morph_rules")
     colloc_rules: list[JsonObject] = []
     for pay in store.get_active_payloads("nikud", "learned_collocation_rules").values():
         rid_l = str(pay.get("rule_id") or "").strip()
         st_l = str(pay.get("stem") or "").strip()
-        tp_l = canonicalize_pointed_hebrew_key(str(pay.get("target_pointed") or "").strip())
+        tp_l = normalize_pointed_hebrew_surface(str(pay.get("target_pointed") or "").strip())
         if (
             rid_l
             and st_l
@@ -1947,7 +1949,10 @@ def apply_collocation_guardrails(
                 if applied_rule:
                     break
                 for rule in rules_by_stem.get(matched_stem, ()):
-                    if rule.get("skip_if_sefaria_overlay") and layer_tags[i] == "sefaria_overlay":
+                    _is_learned_rule = str(rule.get("rule_id") or "").startswith("learned_colloc_")
+                    if rule.get("skip_if_sefaria_overlay") and (
+                        layer_tags[i] == "sefaria_overlay" or (_is_learned_rule and layer_tags[i] == "shingle_overlay")
+                    ):
                         continue
                     forb_win = rule.get("forbid_window")
                     if isinstance(forb_win, dict):
@@ -2005,8 +2010,18 @@ def apply_collocation_guardrails(
                             else ""
                         )
                         new_pointed = f"{lead}{pointed_body}{geresh_suf}{trail}"
+                    new_pointed = normalize_pointed_hebrew_surface(new_pointed)
                     if na.strip_nikud(new_pointed) != na.strip_nikud(rtok):
                         continue
+                    if _is_learned_rule:
+                        if canonicalize_pointed_hebrew_key(new_pointed) == canonicalize_pointed_hebrew_key(choices[i]):
+                            continue
+                        if pref and not preserves_proclitic_grammatical_feature(choices[i], pref, new_pointed):
+                            continue
+                        if is_phonologically_impossible_nikud(
+                            strip_outer_punct(new_pointed)[1], stripped[i + 1] if i + 1 < n else ""
+                        ):
+                            continue
                     choices[i] = new_pointed
                     layer_tags[i] = str(rule["rule_id"])
 
@@ -2593,7 +2608,7 @@ def apply_collocation_guardrails(
                         continue
 
         # Adaptive learned bigram overrides (exact + proclitic-projected from AdaptiveLearningStore)
-        if layer_tags[i] != "sefaria_overlay" and bigrams_by_cons:
+        if layer_tags[i] not in _PROTECTED_OVERLAY_TAGS and bigrams_by_cons:
             bg_cands: list[tuple[str, JsonObject]] = []
             if w in bigrams_by_cons:
                 bg_cands.extend(("", bg_it) for bg_it in bigrams_by_cons[w])
@@ -2622,10 +2637,14 @@ def apply_collocation_guardrails(
                 else:
                     hit_nbr = False
                 if hit_nbr:
-                    eff_tgt_p = point_proclitic_prefix(pf_bg, tgt_p) if pf_bg else tgt_p
+                    eff_tgt_p = normalize_pointed_hebrew_surface(
+                        point_proclitic_prefix(pf_bg, tgt_p) if pf_bg else tgt_p
+                    )
                     proj = na.project_nikud_onto_raw(rtok, eff_tgt_p)
                     if (
                         proj
+                        and canonicalize_pointed_hebrew_key(proj) != canonicalize_pointed_hebrew_key(choices[i])
+                        and (not pf_bg or preserves_proclitic_grammatical_feature(choices[i], pf_bg, proj))
                         and na.has_vowel(proj)
                         and na.strip_nikud(proj) == na.strip_nikud(rtok)
                         and na.matches_printer_vowels(rtok, proj)
@@ -2640,30 +2659,22 @@ def apply_collocation_guardrails(
             if applied_bg:
                 continue
 
-        # Adaptive learned non-homograph unigram canonicals (100% / >=94% corpus consensus on >=5-letter non-homographs)
+        # Adaptive learned non-homograph unigram canonicals (OOV / optionless fallback on >=5-letter non-homographs)
         if (
             learned_canonicals
             and len(w) >= 5
+            and (not na.has_vowel(choices[i]) or not opts)
             and layer_tags[i] not in _PROTECTED_OVERLAY_TAGS
             and not layer_tags[i].startswith(("colloc_", "valency_"))
             and w not in rule_stems
             and w not in bigrams_by_cons
         ):
             can_tgt = learned_canonicals.get(w)
-            if can_tgt is None:
-                can_hit = strip_proclitic_prefix(w, learned_canonicals, allow_leading_he_drop=False)
-                if (
-                    can_hit is not None
-                    and len(can_hit[1]) >= 5
-                    and can_hit[1] not in rule_stems
-                    and can_hit[1] not in bigrams_by_cons
-                ):
-                    can_tgt = point_proclitic_prefix(can_hit[0], learned_canonicals[can_hit[1]])
             if can_tgt:
-                proj_can = na.project_nikud_onto_raw(rtok, can_tgt)
+                proj_can = normalize_pointed_hebrew_surface(na.project_nikud_onto_raw(rtok, can_tgt) or "")
                 if (
                     proj_can
-                    and proj_can != choices[i]
+                    and canonicalize_pointed_hebrew_key(proj_can) != canonicalize_pointed_hebrew_key(choices[i])
                     and na.has_vowel(proj_can)
                     and na.strip_nikud(proj_can) == na.strip_nikud(rtok)
                     and na.matches_printer_vowels(rtok, proj_can)
@@ -4182,9 +4193,12 @@ def cmd_overlay_only(*, max_workers: int | None = None) -> int:
         if SQLITE_PATH.is_file():
             with open_sqlite(SQLITE_PATH, readonly=True) as _c_ep:
                 epoch_ov = get_sqlite_corpus_epoch(_c_ep)
-        run_tag_ov = f"overlay_nikud_learning_ep{epoch_ov}_u{updated}"
+        run_tag_ov = f"overlay_nikud_learning_v2_ep{epoch_ov}_u{updated}"
 
         def _upd_nk_store(st_nk: AdaptiveLearningStore) -> dict[str, Any]:
+            if not st_nk.has_applied_run("nikud", "purge_v1_colloc_surface_norm"):
+                st_nk.reset_nikud_collocations_and_normalize_surfaces()
+                st_nk.mark_run_applied("nikud", "purge_v1_colloc_surface_norm")
             s_res = sync_contextual_overrides_to_learning(
                 CONTEXTUAL_OVERRIDES_PATH, SHARDS_DIR, st_nk, run_id=f"{run_tag_ov}:ctx_sync"
             )

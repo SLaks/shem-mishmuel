@@ -37,6 +37,7 @@ __all__ = [
     "enforce_exact_consonants",
     "norm_search_consonants",
     "canonicalize_pointed_hebrew_key",
+    "normalize_pointed_hebrew_surface",
     "has_diacritics",
     "has_raw_chunk_marker",
     "clean_html",
@@ -134,6 +135,61 @@ def canonicalize_pointed_hebrew_key(s: str | None) -> str:
     is collapsed while genuine vocalization differences remain distinct.
     """
     return unicodedata.normalize("NFC", s or "").replace("\u05c7", "\u05b8")
+
+
+def _is_modifier_mark(code: int) -> bool:
+    return code in (0x05BC, 0x05BF, 0x05C1, 0x05C2)
+
+
+def _is_vowel_mark(code: int) -> bool:
+    return (0x05B0 <= code <= 0x05BB) or code == 0x05C7
+
+
+def _surface_mark_rank(ch: str) -> tuple[int, int]:
+    code = ord(ch)
+    if code in (0x05BC, 0x05BF):
+        return (0, code)
+    if code in (0x05C1, 0x05C2):
+        return (1, code)
+    if _is_vowel_mark(code):
+        return (2, code)
+    return (3, code)
+
+
+def normalize_pointed_hebrew_surface(s: str | None) -> str:
+    """Convert Unicode NFC vowel-before-modifier clusters (`vowel -> dagesh/shin-dot`) to surface order (`dagesh/shin-dot -> vowel`).
+
+    Leaves clusters where dagesh/rafe/shin-sin already precede vowels untouched (preserving both
+    `מִשָּׁם` and `הַשָּׁמַיִם` verbatim) while eliminating NFC `נִמְתָּחִין -> נִמְתָּחִין` mark-order drift.
+    """
+    text = _normalize_presentation_forms(s or "")
+    if not text or not DIACRITICS_RE.search(text):
+        return text
+    out: list[str] = []
+    n = len(text)
+    i = 0
+    while i < n:
+        base = text[i]
+        out.append(base)
+        i += 1
+        if i < n and is_hebrew_combining_mark(text[i]):
+            marks: list[str] = []
+            seen_vowel = False
+            has_nfc_inversion = False
+            while i < n and is_hebrew_combining_mark(text[i]):
+                m_ch = text[i]
+                if m_ch not in marks:
+                    code = ord(m_ch)
+                    if _is_vowel_mark(code):
+                        seen_vowel = True
+                    elif seen_vowel and _is_modifier_mark(code):
+                        has_nfc_inversion = True
+                    marks.append(m_ch)
+                i += 1
+            if has_nfc_inversion:
+                marks.sort(key=_surface_mark_rank)
+            out.extend(marks)
+    return "".join(out)
 
 
 def has_diacritics(s: str | None) -> bool:

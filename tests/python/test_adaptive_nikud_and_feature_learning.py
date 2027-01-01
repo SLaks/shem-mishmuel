@@ -26,7 +26,8 @@ from smlib.adaptive_learning import (
     mine_authority_grounded_nikud_collocations,
 )
 from smlib.adaptive_patterns import record_pattern_feedback
-from smlib.hebrew_text import canonicalize_pointed_hebrew_key
+from smlib.hebrew_norm import point_proclitic_prefix
+from smlib.hebrew_text import canonicalize_pointed_hebrew_key, normalize_pointed_hebrew_surface
 from smlib.nikud_audit import repair_contextual_morph_nikud_token
 import source_license_resolver as slr
 import temporal_selfref_resolver as tsr
@@ -89,6 +90,9 @@ class TestAdaptiveNikudAndFeatureLearning(unittest.TestCase):
             self.assertEqual(canonicalize_pointed_hebrew_key(choices[1]), canonicalize_pointed_hebrew_key("בְּאִבְן"))
             self.assertEqual(canonicalize_pointed_hebrew_key(choices[3]), canonicalize_pointed_hebrew_key("בַּהַפְטָרָה"))
             self.assertEqual(tags[3], "colloc_learned_unigram_canonical")
+            self.assertEqual(normalize_pointed_hebrew_surface("נִמְתָּחִין"), "נִמְתָּחִין")
+            self.assertEqual(point_proclitic_prefix("ו", "הֲיִתָּכֵן"), "וַהֲיִתָּכֵן")
+            self.assertEqual(point_proclitic_prefix("ו", "יְרוּשָׁלַיִם"), "וִירוּשָׁלַיִם")
             # Finite שֶׁ- complementizer after בשביל must preserve 3cp -וּ (`בשביל שהתגברו עליהם`), while bare `בשביל התגברו` repairs to -וֹ
             self.assertIsNone(
                 repair_contextual_morph_nikud_token("שֶׁהִתְגַּבְּרוּ", "שהתגברו", "בשביל", "עליהם", learning_path=lp)
