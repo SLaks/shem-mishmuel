@@ -289,9 +289,9 @@
             "par-xparsha-vayechi-5676-03-s01"
           ],
           "linked_citation_ids": [
-            "cit-vayechi-5676-03-01",
-            "cit-cue-vayechi-5676-03-s01-194",
-            "cit-vayechi-5676-03-04",
+            "cit-vayechi-5676-04-01",
+            "cit-cue-vayechi-5676-04-s01-194",
+            "cit-vayechi-5676-04-04",
             "cit-vc-vayechi-5676-04-s01-01"
           ]
         },
@@ -326,7 +326,7 @@
             "avodah": 0.0099
           },
           "linked_citation_ids": [
-            "cit-mem-vayechi-5676-03-s01-01"
+            "cit-mem-vayechi-5676-04-s01-01"
           ]
         },
         {
@@ -569,8 +569,8 @@
           },
           "resolves_step_id": "p1-m3",
           "linked_citation_ids": [
-            "cit-vayechi-5676-03-06",
-            "cit-vayechi-5676-03-05"
+            "cit-vayechi-5676-04-06",
+            "cit-vayechi-5676-04-05"
           ]
         },
         {
@@ -605,9 +605,9 @@
           },
           "resolves_step_id": "p1-m3",
           "linked_citation_ids": [
-            "cit-vayechi-5676-03-08",
-            "cit-mem-vayechi-5676-03-s02-01",
-            "cit-cue-vayechi-5676-03-s02-197"
+            "cit-vayechi-5676-04-08",
+            "cit-mem-vayechi-5676-04-s02-01",
+            "cit-cue-vayechi-5676-04-s02-197"
           ],
           "linked_self_ref_ids": [
             "sref-vayechi-5676-03-s02-det01"
@@ -795,11 +795,11 @@
           },
           "resolves_step_id": "p1-m3",
           "linked_citation_ids": [
-            "cit-vayechi-5676-03-03",
-            "cit-vayechi-5676-03-09",
-            "cit-vayechi-5676-03-10",
-            "cit-sham-vayechi-5676-03-s03-432",
-            "cit-vayechi-5676-03-11"
+            "cit-vayechi-5676-04-03",
+            "cit-vayechi-5676-04-09",
+            "cit-vayechi-5676-04-10",
+            "cit-sham-vayechi-5676-04-s03-432",
+            "cit-vayechi-5676-04-11"
           ]
         }
       ]
@@ -902,7 +902,7 @@
           },
           "resolves_step_id": "p1-m3",
           "linked_citation_ids": [
-            "cit-vayechi-5676-03-12"
+            "cit-vayechi-5676-04-12"
           ]
         },
         {
@@ -1025,7 +1025,7 @@
             "avodah": 0.6385
           },
           "linked_citation_ids": [
-            "cit-vayechi-5676-03-13"
+            "cit-vayechi-5676-04-13"
           ]
         }
       ]
@@ -1033,7 +1033,7 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-vayechi-5676-03-01",
+      "citation_id": "cit-vayechi-5676-04-01",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 0,
@@ -1057,7 +1057,7 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 1.0,
-        "audit_id": "aud-cit-vayechi-5676-03-01",
+        "audit_id": "aud-cit-vayechi-5676-04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.8724,
@@ -1092,7 +1092,7 @@
       "angle_label_he": "יישוב שלוש דעות המדרש ביחס לנשמה נפש וגוף"
     },
     {
-      "citation_id": "cit-cue-vayechi-5676-03-s01-194",
+      "citation_id": "cit-cue-vayechi-5676-04-s01-194",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 57,
@@ -1116,7 +1116,7 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.9,
-        "audit_id": "aud-cit-cue-vayechi-5676-03-s01-194",
+        "audit_id": "aud-cit-cue-vayechi-5676-04-s01-194",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9543,
@@ -1185,7 +1185,7 @@
       "angle_label_he": "הסבר דברי רבי סימון על מפלת גוג לפי שכר שם ויפת"
     },
     {
-      "citation_id": "cit-vayechi-5676-03-04",
+      "citation_id": "cit-vayechi-5676-04-04",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 149,
@@ -1210,7 +1210,7 @@
         "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.99,
-        "audit_id": "aud-cit-vayechi-5676-03-04",
+        "audit_id": "aud-cit-vayechi-5676-04-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9194,
@@ -1246,7 +1246,7 @@
       "ellipsis_tail_he": "בְּרֹ֣אשׁ הֶהָרִ֔ים וְנִשָּׂ֖א מִגְּבָע֑וֹת וְנָהֲר֥וּ אֵלָ֖יו כׇּל־הַגּוֹיִֽם׃"
     },
     {
-      "citation_id": "cit-mem-vayechi-5676-03-s01-01",
+      "citation_id": "cit-mem-vayechi-5676-04-s01-01",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 530,
@@ -1270,7 +1270,7 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayechi-5676-03-s01-01",
+        "audit_id": "aud-cit-mem-vayechi-5676-04-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9397,
@@ -1305,7 +1305,7 @@
       "angle_label_he": "פתיחת אסיפת יעקב וביאור ההבדל בין אסיפת הנפש לקיבוץ הגופים"
     },
     {
-      "citation_id": "cit-vayechi-5676-03-06",
+      "citation_id": "cit-vayechi-5676-04-06",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 328,
@@ -1329,7 +1329,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.85,
-        "audit_id": "aud-cit-vayechi-5676-03-06",
+        "audit_id": "aud-cit-vayechi-5676-04-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9157,
@@ -1351,7 +1351,7 @@
       },
       "chain_children": [
         {
-          "citation_id": "cit-vayechi-5676-03-05",
+          "citation_id": "cit-vayechi-5676-04-05",
           "sefaria_ref": "Ecclesiastes 9:10",
           "display_he": "קהלת ט׳:י׳",
           "source_text_available": true,
@@ -1373,7 +1373,7 @@
       "angle_label_he": "איחוד הגופים דרך הנשמה המתעוררת בעוצמת רגש הנפש"
     },
     {
-      "citation_id": "cit-vayechi-5676-03-05",
+      "citation_id": "cit-vayechi-5676-04-05",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 328,
@@ -1397,7 +1397,7 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.95,
-        "audit_id": "aud-cit-vayechi-5676-03-05",
+        "audit_id": "aud-cit-vayechi-5676-04-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9397,
@@ -1419,7 +1419,7 @@
       },
       "cited_via": [
         {
-          "citation_id": "cit-vayechi-5676-03-06",
+          "citation_id": "cit-vayechi-5676-04-06",
           "sefaria_ref": "Zohar, Miketz 5:74",
           "display_he": "זוהר הקדוש, מקץ ה׳:ע״ד",
           "source_text_available": true,
@@ -1441,7 +1441,7 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-vayechi-5676-03-08",
+      "citation_id": "cit-vayechi-5676-04-08",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 394,
@@ -1465,7 +1465,7 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.85,
-        "audit_id": "aud-cit-vayechi-5676-03-08",
+        "audit_id": "aud-cit-vayechi-5676-04-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9283,
@@ -1500,7 +1500,7 @@
       "angle_label_he": "איחוד הגופים דרך הנשמה המתעוררת בעוצמת רגש הנפש"
     },
     {
-      "citation_id": "cit-mem-vayechi-5676-03-s02-01",
+      "citation_id": "cit-mem-vayechi-5676-04-s02-01",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 431,
@@ -1524,7 +1524,7 @@
         "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayechi-5676-03-s02-01",
+        "audit_id": "aud-cit-mem-vayechi-5676-04-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.7344,
@@ -1553,7 +1553,7 @@
       "angle_label_he": "איחוד הגופים דרך הנשמה המתעוררת בעוצמת רגש הנפש"
     },
     {
-      "citation_id": "cit-cue-vayechi-5676-03-s02-197",
+      "citation_id": "cit-cue-vayechi-5676-04-s02-197",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 609,
@@ -1577,7 +1577,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.9,
-        "audit_id": "aud-cit-cue-vayechi-5676-03-s02-197",
+        "audit_id": "aud-cit-cue-vayechi-5676-04-s02-197",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.8737,
@@ -1606,7 +1606,7 @@
       "angle_label_he": "איחוד הגופים דרך הנשמה המתעוררת בעוצמת רגש הנפש"
     },
     {
-      "citation_id": "cit-vayechi-5676-03-03",
+      "citation_id": "cit-vayechi-5676-04-03",
       "seg_index": 3,
       "source_anchor": {
         "char_start": 14,
@@ -1630,7 +1630,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 1.0,
-        "audit_id": "aud-cit-vayechi-5676-03-03",
+        "audit_id": "aud-cit-vayechi-5676-04-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9397,
@@ -1678,7 +1678,7 @@
       "angle_label_he": "יישוב שלוש דעות המדרש ביחס לנשמה נפש וגוף"
     },
     {
-      "citation_id": "cit-vayechi-5676-03-09",
+      "citation_id": "cit-vayechi-5676-04-09",
       "seg_index": 3,
       "source_anchor": {
         "char_start": 236,
@@ -1703,7 +1703,7 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.85,
-        "audit_id": "aud-cit-vayechi-5676-03-09",
+        "audit_id": "aud-cit-vayechi-5676-04-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.7949,
@@ -1751,7 +1751,7 @@
       "angle_label_he": "הסבר דברי רבי סימון על מפלת גוג לפי שכר שם ויפת"
     },
     {
-      "citation_id": "cit-vayechi-5676-03-10",
+      "citation_id": "cit-vayechi-5676-04-10",
       "seg_index": 3,
       "source_anchor": {
         "char_start": 360,
@@ -1775,7 +1775,7 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.99,
-        "audit_id": "aud-cit-vayechi-5676-03-10",
+        "audit_id": "aud-cit-vayechi-5676-04-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9354,
@@ -1811,7 +1811,7 @@
       "angle_label_he": "הסבר דברי רבי סימון על מפלת גוג לפי שכר שם ויפת"
     },
     {
-      "citation_id": "cit-sham-vayechi-5676-03-s03-432",
+      "citation_id": "cit-sham-vayechi-5676-04-s03-432",
       "seg_index": 3,
       "source_anchor": {
         "char_start": 438,
@@ -1835,7 +1835,7 @@
         "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.74,
-        "audit_id": "aud-cit-sham-vayechi-5676-03-s03-432",
+        "audit_id": "aud-cit-sham-vayechi-5676-04-s03-432",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9224,
@@ -1870,7 +1870,7 @@
       "angle_label_he": "הסבר דברי רבי סימון על מפלת גוג לפי שכר שם ויפת"
     },
     {
-      "citation_id": "cit-vayechi-5676-03-11",
+      "citation_id": "cit-vayechi-5676-04-11",
       "seg_index": 3,
       "source_anchor": {
         "char_start": 884,
@@ -1894,7 +1894,7 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.99,
-        "audit_id": "aud-cit-vayechi-5676-03-11",
+        "audit_id": "aud-cit-vayechi-5676-04-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9283,
@@ -1930,7 +1930,7 @@
       "angle_label_he": "הסבר דברי רבי סימון על מפלת גוג לפי שכר שם ויפת"
     },
     {
-      "citation_id": "cit-vayechi-5676-03-12",
+      "citation_id": "cit-vayechi-5676-04-12",
       "seg_index": 4,
       "source_anchor": {
         "char_start": 98,
@@ -1955,7 +1955,7 @@
         "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.99,
-        "audit_id": "aud-cit-vayechi-5676-03-12",
+        "audit_id": "aud-cit-vayechi-5676-04-12",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9194,
@@ -1991,7 +1991,7 @@
       "ellipsis_tail_he": "בְּרֹ֣אשׁ הֶהָרִ֔ים וְנִשָּׂ֖א מִגְּבָע֑וֹת וְנָהֲר֥וּ אֵלָ֖יו כׇּל־הַגּוֹיִֽם׃"
     },
     {
-      "citation_id": "cit-vayechi-5676-03-13",
+      "citation_id": "cit-vayechi-5676-04-13",
       "seg_index": 5,
       "source_anchor": {
         "char_start": 78,
@@ -2015,7 +2015,7 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.85,
-        "audit_id": "aud-cit-vayechi-5676-03-13",
+        "audit_id": "aud-cit-vayechi-5676-04-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.7577,

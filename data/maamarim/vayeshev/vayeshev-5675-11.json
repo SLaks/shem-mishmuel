@@ -223,9 +223,9 @@
             "par-vayeshev-5675-11-03"
           ],
           "linked_citation_ids": [
-            "cit-vag-vayeshev-5675-03-11-070",
-            "cit-vayeshev-5675-03-s11-01",
-            "cit-vayeshev-5675-03-s11-03"
+            "cit-vag-vayeshev-5675-11-11-070",
+            "cit-vayeshev-5675-11-s11-01",
+            "cit-vayeshev-5675-11-s11-03"
           ]
         }
       ]
@@ -233,125 +233,7 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-vag-vayeshev-5675-03-11-070",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 100,
-        "char_end": 195,
-        "exact_text": "שכתבו הראשונים ז\"ל בפסוק ויעש אברהם משתה ביום הגמל את יצחק הג-מל היינו שנימול לשמונה גמטריא ה\"ג"
-      },
-      "category": "rishonim",
-      "citation_mode": "paraphrase",
-      "usage_role": "opening_catalyst",
-      "display_ref_he": "תוספות על שבת ק״ל ע״א:י״ג:א׳",
-      "sefaria_ref": "Tosafot on Shabbat 130a:13:1",
-      "sefaria_url": "https://www.sefaria.org/Tosafot_on_Shabbat_130a.13.1",
-      "canonical_excerpt_he": "שש אנכי - במדרש (שוחר טוב) למנצח על השמינית כתיב הנדרש על המילה שהיא בשמיני וכן אמרי' (פר\"א פ' כ\"ט) ויעש אברהם משתה גדול ביום הגמל את יצחק ביום ה\"ג מל את יצחק דהיינו ביום השמיני דמילה כמנין ה\"ג. ר\"ת:",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "attribution_note_he": "דברי הראשונים המפרשים ביום הגמל את יצחק כגמטריא של שמונה מופיעים בתוספות ובשאר ראשונים על התורה",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ציטוט והבאת עניין מהזיכרון בניסוח שונה מעט והשמטת תיבות"
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.92,
-        "audit_id": "aud-cit-vag-vayeshev-5675-03-11-070",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7701,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.6112,
-            "relevance": 0.757,
-            "topic_alignment": 0.7167,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
-      },
-      "source_url": "https://www.sefaria.org/Tosafot_on_Shabbat_130a.13.1",
-      "motif_id": "motif-genesis-21-8-yash-abrhm-002f99",
-      "collective_witnesses": [
-        {
-          "sefaria_ref": "Rabbeinu Bahya, Bereshit 21:8:2-4",
-          "display_ref_he": "רבנו בחיי, בראשית כ״א:ח׳:ב׳–ד׳",
-          "relation_to_primary": "echoes_earlier",
-          "source_provider": "sefaria",
-          "era_year": 1340,
-          "stream": "parshanut_aggadah",
-          "source_url": "https://www.sefaria.org/Rabbeinu_Bahya%2C_Bereshit_21.8.2-4",
-          "sefaria_url": "https://www.sefaria.org/Rabbeinu_Bahya%2C_Bereshit_21.8.2-4",
-          "note_he": "מביא מדרש זה שביום הג מל היינו יום שמיני למילה"
-        },
-        {
-          "sefaria_ref": "Da'at Zekenim on Genesis 21:8:1",
-          "display_ref_he": "דעת זקנים כ״א:ח׳:א׳",
-          "relation_to_primary": "same_lineage",
-          "source_provider": "sefaria",
-          "era_year": 1700,
-          "stream": "lomdus_halacha",
-          "source_url": "https://www.sefaria.org/Da%27at_Zekenim_on_Genesis_21.8.1",
-          "sefaria_url": "https://www.sefaria.org/Da%27at_Zekenim_on_Genesis_21.8.1",
-          "note_he": "מפרש מבעלי התוספות שביום הג מל היינו לשמונה ימים"
-        },
-        {
-          "sefaria_ref": "Tzror HaMor on Torah, Genesis 21:8:1",
-          "display_ref_he": "צרור המור על התורה, בראשית כ״א:ח׳:א׳",
-          "relation_to_primary": "echoes_earlier",
-          "source_provider": "sefaria",
-          "era_year": 1508,
-          "stream": "parshanut_aggadah",
-          "source_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah%2C_Genesis_21.8.1",
-          "sefaria_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah%2C_Genesis_21.8.1",
-          "note_he": "מביא פירוש זה שביום הג מל הוא יום שמיני למילתו"
-        },
-        {
-          "sefaria_ref": "Kad HaKemach, Circumcision 1:2",
-          "display_ref_he": "כד הקמח א׳:ב׳",
-          "relation_to_primary": "echoes_earlier",
-          "source_provider": "sefaria",
-          "era_year": 1821,
-          "stream": "mussar_machshavah",
-          "source_url": "https://www.sefaria.org/Kad_HaKemach%2C_Circumcision_1.2",
-          "sefaria_url": "https://www.sefaria.org/Kad_HaKemach%2C_Circumcision_1.2",
-          "note_he": "מביא שדרשו ביום הג מל שהוא יום שמיני למילה"
-        },
-        {
-          "sefaria_ref": "Tiferet Yehonatan on Torah, Genesis 21:8:1",
-          "display_ref_he": "תפארת יהונתן על תורה כ״א:ח׳:א׳",
-          "relation_to_primary": "echoes_earlier",
-          "source_provider": "sefaria",
-          "era_year": 1800,
-          "stream": "kabbalah_rishonim",
-          "source_url": "https://www.sefaria.org/Tiferet_Yehonatan_on_Torah%2C_Genesis_21.8.1",
-          "sefaria_url": "https://www.sefaria.org/Tiferet_Yehonatan_on_Torah%2C_Genesis_21.8.1",
-          "note_he": "מפרש הג מל דהיינו מנין שמונה ביום המילה"
-        }
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Tosafot_on_Shabbat_130a.13.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Tosafot_on_Shabbat_130a.13.1",
-      "quote_spans": [
-        [
-          100,
-          150
-        ]
-      ],
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-vayeshev-5675-03-s11-01",
+      "citation_id": "cit-vayeshev-5675-11-s11-01",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 125,
@@ -360,7 +242,7 @@
       },
       "category": "tanach",
       "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
+      "usage_role": "opening_catalyst",
       "display_ref_he": "בראשית כ״א:ח׳",
       "sefaria_ref": "Genesis 21:8",
       "sefaria_url": "https://www.sefaria.org/Genesis_21.8",
@@ -374,7 +256,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5675-03-s11-01",
+        "audit_id": "aud-cit-vayeshev-5675-11-s11-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9397,
@@ -400,10 +282,11 @@
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Genesis_21.8",
       "apparatus_tier": "remez",
-      "source_text_available": true
+      "source_text_available": true,
+      "attribution_note_he": "דברי הראשונים המפרשים ביום הגמל את יצחק כגמטריא של שמונה מופיעים בתוספות ובשאר ראשונים על התורה"
     },
     {
-      "citation_id": "cit-vayeshev-5675-03-s11-03",
+      "citation_id": "cit-vayeshev-5675-11-s11-03",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 378,
@@ -426,7 +309,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5675-03-s11-03",
+        "audit_id": "aud-cit-vayeshev-5675-11-s11-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.5963,
@@ -435,7 +318,7 @@
           "dimensions": {
             "lexical_fidelity": 0.325,
             "relevance": 0.4875,
-            "topic_alignment": 0.47,
+            "topic_alignment": 0.4702,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

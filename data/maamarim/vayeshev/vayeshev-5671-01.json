@@ -841,13 +841,13 @@
         "audit_id": "aud-cit-vayeshev-5671-01-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6318,
+          "composite_score": 0.6317,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3683,
-            "relevance": 0.8827,
-            "topic_alignment": 0.3166,
+            "relevance": 0.8828,
+            "topic_alignment": 0.3164,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1429,8 +1429,8 @@
       "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "אבני נזר",
-      "sefaria_ref": "External:אבני נזר",
+      "display_ref_he": "אבני נזר (מסורת בית אבא)",
+      "sefaria_ref": "External:אבני נזר (מסורת בית אבא)",
       "sefaria_url": "",
       "canonical_excerpt_he": "",
       "verification": {
@@ -1461,7 +1461,7 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-vayeshev-5671-01-s03-07",
+      "unresolved_source_id": "unres-3e58f89780",
       "chain_children": [
         {
           "citation_id": "cit-vayeshev-5671-01-s03-08",
@@ -1532,11 +1532,11 @@
       "cited_via": [
         {
           "citation_id": "cit-vayeshev-5671-01-s03-07",
-          "sefaria_ref": "External:אבני נזר",
-          "display_he": "אבני נזר",
+          "sefaria_ref": "External:אבני נזר (מסורת בית אבא)",
+          "display_he": "אבני נזר (מסורת בית אבא)",
           "source_text_available": false,
           "source_provider": "unavailable",
-          "unresolved_source_id": "unres-cit-vayeshev-5671-01-s03-07"
+          "unresolved_source_id": "unres-3e58f89780"
         }
       ],
       "quote_spans": [

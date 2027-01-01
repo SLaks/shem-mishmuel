@@ -175,9 +175,9 @@
             "avodah": 0.0102
           },
           "linked_citation_ids": [
-            "cit-vayeshev-5678-01-s25-01",
-            "cit-vayeshev-5678-01-s25-02",
-            "cit-vayeshev-5678-01-s25-03"
+            "cit-vayeshev-5678-03-s25-01",
+            "cit-vayeshev-5678-03-s25-02",
+            "cit-vayeshev-5678-03-s25-03"
           ]
         }
       ]
@@ -460,8 +460,8 @@
           },
           "resolves_step_id": "p2-m1",
           "linked_citation_ids": [
-            "cit-vag-vayeshev-5678-01-26-077",
-            "cit-vayeshev-5678-01-s26-02"
+            "cit-vag-vayeshev-5678-03-26-077",
+            "cit-vayeshev-5678-03-s26-02"
           ]
         },
         {
@@ -532,10 +532,10 @@
             "par-vayeshev-5678-03-02"
           ],
           "linked_citation_ids": [
-            "cit-vayeshev-5678-01-s26-03",
+            "cit-vayeshev-5678-03-s26-03",
             "cit-mem-vayeshev-5678-03-s02-02",
             "cit-mem-vayeshev-5678-03-s02-03",
-            "cit-vayeshev-5678-01-s26-04"
+            "cit-vayeshev-5678-03-s26-04"
           ],
           "sugya_dossier_ids": [
             "dos-18c98cf05c"
@@ -573,7 +573,7 @@
           },
           "resolves_step_id": "p2-m1",
           "linked_citation_ids": [
-            "cit-vayeshev-5678-01-s26-05"
+            "cit-vayeshev-5678-03-s26-05"
           ]
         }
       ]
@@ -799,7 +799,7 @@
           },
           "resolves_step_id": "p2-m1",
           "linked_citation_ids": [
-            "cit-vag-vayeshev-5678-01-27-079"
+            "cit-vag-vayeshev-5678-03-27-079"
           ]
         },
         {
@@ -835,7 +835,7 @@
           "resolves_step_id": "p2-m1",
           "linked_citation_ids": [
             "cit-mem-vayeshev-5678-03-s03-01",
-            "cit-vayeshev-5678-01-s27-01",
+            "cit-vayeshev-5678-03-s27-01",
             "cit-vc-vayeshev-5678-03-s03-01"
           ]
         },
@@ -871,7 +871,7 @@
           },
           "resolves_step_id": "p2-m1",
           "linked_citation_ids": [
-            "cit-vayeshev-5678-01-s27-02"
+            "cit-vayeshev-5678-03-s27-02"
           ]
         },
         {
@@ -906,7 +906,7 @@
           },
           "resolves_step_id": "p2-m1",
           "linked_citation_ids": [
-            "cit-vayeshev-5678-01-s27-03"
+            "cit-vayeshev-5678-03-s27-03"
           ]
         }
       ]
@@ -914,7 +914,7 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-vayeshev-5678-01-s25-01",
+      "citation_id": "cit-vayeshev-5678-03-s25-01",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 0,
@@ -936,7 +936,7 @@
         "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5678-01-s25-01",
+        "audit_id": "aud-cit-vayeshev-5678-03-s25-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9516,
@@ -965,7 +965,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-vayeshev-5678-01-s25-02",
+      "citation_id": "cit-vayeshev-5678-03-s25-02",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 31,
@@ -987,7 +987,7 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5678-01-s25-02",
+        "audit_id": "aud-cit-vayeshev-5678-03-s25-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9397,
@@ -1022,7 +1022,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-vayeshev-5678-01-s25-03",
+      "citation_id": "cit-vayeshev-5678-03-s25-03",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 246,
@@ -1044,7 +1044,7 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5678-01-s25-03",
+        "audit_id": "aud-cit-vayeshev-5678-03-s25-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9304,
@@ -1134,7 +1134,7 @@
       "apparatus_tier": "remez"
     },
     {
-      "citation_id": "cit-vag-vayeshev-5678-01-26-077",
+      "citation_id": "cit-vag-vayeshev-5678-03-26-077",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 295,
@@ -1160,15 +1160,15 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vag-vayeshev-5678-01-26-077-w1",
+        "audit_id": "aud-cit-vag-vayeshev-5678-03-26-077",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5838,
+          "composite_score": 0.5837,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4928,
-            "relevance": 0.525,
+            "relevance": 0.5249,
             "topic_alignment": 0.6244,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1197,7 +1197,7 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-vayeshev-5678-01-s26-02",
+      "citation_id": "cit-vayeshev-5678-03-s26-02",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 363,
@@ -1219,7 +1219,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5678-01-s26-02",
+        "audit_id": "aud-cit-vayeshev-5678-03-s26-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9397,
@@ -1254,7 +1254,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-vayeshev-5678-01-s26-03",
+      "citation_id": "cit-vayeshev-5678-03-s26-03",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 647,
@@ -1277,15 +1277,15 @@
         "status": "verified_girsa_variant",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
-        "audit_id": "aud-cit-vayeshev-5678-01-s26-03",
+        "audit_id": "aud-cit-vayeshev-5678-03-s26-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5699,
+          "composite_score": 0.57,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.325,
-            "relevance": 0.5836,
+            "relevance": 0.5837,
             "topic_alignment": 0.2577,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1431,7 +1431,7 @@
       "apparatus_tier": "remez"
     },
     {
-      "citation_id": "cit-vayeshev-5678-01-s26-04",
+      "citation_id": "cit-vayeshev-5678-03-s26-04",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 1042,
@@ -1454,7 +1454,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5678-01-s26-04",
+        "audit_id": "aud-cit-vayeshev-5678-03-s26-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9397,
@@ -1491,7 +1491,7 @@
       ]
     },
     {
-      "citation_id": "cit-vayeshev-5678-01-s26-05",
+      "citation_id": "cit-vayeshev-5678-03-s26-05",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 1162,
@@ -1513,7 +1513,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5678-01-s26-05",
+        "audit_id": "aud-cit-vayeshev-5678-03-s26-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9397,
@@ -1549,7 +1549,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-vag-vayeshev-5678-01-27-079",
+      "citation_id": "cit-vag-vayeshev-5678-03-27-079",
       "seg_index": 3,
       "source_anchor": {
         "char_start": 5,
@@ -1568,7 +1568,7 @@
         "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
         "confidence": 0.5,
-        "audit_id": "aud-cit-vag-vayeshev-5678-01-27-079",
+        "audit_id": "aud-cit-vag-vayeshev-5678-03-27-079",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.45,
@@ -1592,7 +1592,7 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-vag-vayeshev-5678-01-27-079",
+      "unresolved_source_id": "unres-cit-vag-vayeshev-5678-03-27-079",
       "apparatus_tier": "makor"
     },
     {
@@ -1655,7 +1655,7 @@
       "apparatus_tier": "remez"
     },
     {
-      "citation_id": "cit-vayeshev-5678-01-s27-01",
+      "citation_id": "cit-vayeshev-5678-03-s27-01",
       "seg_index": 3,
       "source_anchor": {
         "char_start": 288,
@@ -1678,7 +1678,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5678-01-s27-01",
+        "audit_id": "aud-cit-vayeshev-5678-03-s27-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.7832,
@@ -1686,7 +1686,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6392,
-            "relevance": 0.7489,
+            "relevance": 0.749,
             "topic_alignment": 0.7386,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1773,7 +1773,7 @@
       "source_version_url": "https://www.sefaria.org/Deuteronomy_29.17",
       "cited_via": [
         {
-          "citation_id": "cit-vayeshev-5678-01-s27-01",
+          "citation_id": "cit-vayeshev-5678-03-s27-01",
           "sefaria_ref": "Ramban on Deuteronomy 29:17:1",
           "display_he": "רמב\"ן על דברים כ״ט:י״ז:א׳",
           "source_text_available": true,
@@ -1789,7 +1789,7 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-vayeshev-5678-01-s27-02",
+      "citation_id": "cit-vayeshev-5678-03-s27-02",
       "seg_index": 3,
       "source_anchor": {
         "char_start": 510,
@@ -1811,7 +1811,7 @@
         "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5678-01-s27-02",
+        "audit_id": "aud-cit-vayeshev-5678-03-s27-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9397,
@@ -1848,7 +1848,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-vayeshev-5678-01-s27-03",
+      "citation_id": "cit-vayeshev-5678-03-s27-03",
       "seg_index": 3,
       "source_anchor": {
         "char_start": 620,
@@ -1871,7 +1871,7 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5678-01-s27-03",
+        "audit_id": "aud-cit-vayeshev-5678-03-s27-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.8259,

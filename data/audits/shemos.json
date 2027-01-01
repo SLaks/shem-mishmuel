@@ -1627,7 +1627,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 5:14:1",
-        "candidate_sefaria_ref": "Zohar, Behar 3:1",
+        "candidate_sefaria_ref": "External:זוהר הקדוש",
         "input_payload_sha256": "1fdf8126e7136c6a0906ba1255b74c456900685c29e3353b3a55ce0abee917c6"
       },
       "deterministic_checks": {
@@ -3784,28 +3784,6 @@
       "verdict": "marked_unconfirmed"
     },
     {
-      "audit_id": "aud-cit-cue-shemos-5683-03-s01-200",
-      "connection_class": "citation",
-      "target_object_id": "cit-cue-shemos-5683-03-s01-200",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 14:9:1",
-        "candidate_sefaria_ref": "External:שמות רבה",
-        "input_payload_sha256": "aacb271462358f563b5f00f46094c26d49818e2b2d945f492a1f5705eda56076"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.0
-      },
-      "verdict": "marked_unconfirmed"
-    },
-    {
       "audit_id": "aud-cit-cue-shemos-5683-03-s01-201",
       "connection_class": "citation",
       "target_object_id": "cit-cue-shemos-5683-03-s01-201",
@@ -3885,15 +3863,15 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 15:2",
-        "candidate_sefaria_ref": "External:התוס'",
+        "candidate_sefaria_ref": "Tosafot on Yoma 82a:13:1",
         "input_payload_sha256": "41f84cb2e9c7a6fb17107926a0f12c6562d02fe7c971ff0818d712e32b7d97d0"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
@@ -3903,7 +3881,7 @@
         "independent_target_claim_he": "תוספות מסבירים פסוקים שבהם נכרים נקראים אדם כדבר חלש או כאדום או כאדם הראשון.",
         "notes": "Accepted by stateless context-free verifier."
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-iv-shemos-5671-01-s02-01",
@@ -5545,7 +5523,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 4:16:1",
-        "candidate_sefaria_ref": "Mishnah Sanhedrin 6:5",
+        "candidate_sefaria_ref": "Sanhedrin 46a:15",
         "input_payload_sha256": "93e78aa50ebf39b5647be8665fd4b812a57450d13a8ed872354b3abdbcc12305"
       },
       "deterministic_checks": {
@@ -6150,28 +6128,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-mem-shemos-5675-06-s02-02",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-shemos-5675-06-s02-02",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 6:22-26:2",
-        "candidate_sefaria_ref": "Pesachim 118a:10",
-        "input_payload_sha256": "29f2034201f90de152641674c50dbe529ba4c14333c81ade740552b5e7674bff"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-mem-shemos-5675-06-s02-03",
       "connection_class": "citation",
       "target_object_id": "cit-mem-shemos-5675-06-s02-03",
@@ -6183,30 +6139,8 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 6:22-26:2",
-        "candidate_sefaria_ref": "Toledot Yitzchak on Torah, Exodus 32:1:1",
+        "candidate_sefaria_ref": "Pesach Haggadah, Magid, The Ten Plagues 17",
         "input_payload_sha256": "af1e8a8e25eeef1c8d00faf394984b1f74843af302598fcce590d726eb77e646"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-mem-shemos-5675-06-s04-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-shemos-5675-06-s04-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 6:22-26:4",
-        "candidate_sefaria_ref": "Pesachim 118a:10",
-        "input_payload_sha256": "cc608a5243186f756fbf31e5e7ea9f5023b14d55f140bf4045a868efff9ccf5a"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -8192,72 +8126,6 @@
         "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.96
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-qc-shemos-5677-01-s17-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-qc-shemos-5677-01-s17-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 8:1-17:17",
-        "candidate_sefaria_ref": "Shabbat 10b:5",
-        "input_payload_sha256": "cb245397ed42aba0b5ba1ce54809069106d6ec1ed45ebbcb723682b76a0813fe"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-qc-shemos-5679-01-s02-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-qc-shemos-5679-01-s02-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 10:2",
-        "candidate_sefaria_ref": "Bereshit Rabbah 76:4",
-        "input_payload_sha256": "3446fe1919a34a46aae93a13206e1fefb11d6c614f71705f909451eed19eef72"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-qc-shemos-5683-01-s06-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-qc-shemos-5683-01-s06-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 14:1-6:6",
-        "candidate_sefaria_ref": "Eruvin 40b:18",
-        "input_payload_sha256": "cd06e55955e852edd1fb000f09ee516b445d415e6ea4788705c5de0a33c8aa63"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.9
       },
       "verdict": "accepted"
     },
@@ -14613,7 +14481,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 11:4",
-        "candidate_sefaria_ref": "Mishnah Sanhedrin 6:5",
+        "candidate_sefaria_ref": "Sanhedrin 46a:15",
         "input_payload_sha256": "1cef44b319666aa62eff8a3122c0ead7f36682520d1d42103f2ce33a491b38cb"
       },
       "deterministic_checks": {
@@ -19747,6 +19615,72 @@
           "total": 6.0
         },
         "notes": "Cross-parsha intra-corpus conceptual parallel."
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-shemos-5677-01-s17-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-shemos-5677-01-s17-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 8:1-17:17",
+        "candidate_sefaria_ref": "Shabbat 10b:5",
+        "input_payload_sha256": "cb245397ed42aba0b5ba1ce54809069106d6ec1ed45ebbcb723682b76a0813fe"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-shemos-5679-01-s02-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-shemos-5679-01-s02-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 10:2",
+        "candidate_sefaria_ref": "Bereshit Rabbah 76:4",
+        "input_payload_sha256": "3446fe1919a34a46aae93a13206e1fefb11d6c614f71705f909451eed19eef72"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-shemos-5683-01-s06-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-shemos-5683-01-s06-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 14:1-6:6",
+        "candidate_sefaria_ref": "Eruvin 40b:18",
+        "input_payload_sha256": "cd06e55955e852edd1fb000f09ee516b445d415e6ea4788705c5de0a33c8aa63"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.9
       },
       "verdict": "accepted"
     }

@@ -191,10 +191,10 @@
             "par-vayeshev-5679-02-03"
           ],
           "linked_citation_ids": [
-            "cit-vayeshev-5679-01-s14-02",
-            "cit-vayeshev-5679-01-s14-03",
+            "cit-vayeshev-5679-02-s14-02",
+            "cit-vayeshev-5679-02-s14-03",
             "cit-iv-vayeshev-5679-02-s01-01",
-            "cit-vayeshev-5679-01-s14-01"
+            "cit-vayeshev-5679-02-s14-01"
           ]
         },
         {
@@ -548,7 +548,7 @@
           },
           "resolves_step_id": "p1-m2",
           "linked_citation_ids": [
-            "cit-vag-vayeshev-5679-01-15-083"
+            "cit-vag-vayeshev-5679-02-15-083"
           ]
         },
         {
@@ -583,7 +583,7 @@
           },
           "resolves_step_id": "p1-m2",
           "linked_citation_ids": [
-            "cit-vayeshev-5679-01-s15-03"
+            "cit-vayeshev-5679-02-s15-03"
           ]
         },
         {
@@ -618,8 +618,8 @@
           },
           "resolves_step_id": "p1-m2",
           "linked_citation_ids": [
-            "cit-vayeshev-5679-01-s15-04",
-            "cit-vayeshev-5679-01-s15-05"
+            "cit-vayeshev-5679-02-s15-04",
+            "cit-vayeshev-5679-02-s15-05"
           ]
         }
       ]
@@ -627,7 +627,7 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-vayeshev-5679-01-s14-02",
+      "citation_id": "cit-vayeshev-5679-02-s14-02",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 6,
@@ -649,7 +649,7 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5679-01-s14-02",
+        "audit_id": "aud-cit-vayeshev-5679-02-s14-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9304,
@@ -683,7 +683,7 @@
       ],
       "cited_via": [
         {
-          "citation_id": "cit-vayeshev-5679-01-s14-01",
+          "citation_id": "cit-vayeshev-5679-02-s14-01",
           "sefaria_ref": "Bereshit Rabbah 84:7",
           "display_he": "בראשית רבה פ״ד:ז׳",
           "source_text_available": true,
@@ -696,7 +696,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-vayeshev-5679-01-s14-03",
+      "citation_id": "cit-vayeshev-5679-02-s14-03",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 115,
@@ -723,7 +723,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5679-01-s14-03",
+        "audit_id": "aud-cit-vayeshev-5679-02-s14-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.8662,
@@ -757,7 +757,7 @@
       ],
       "cited_via": [
         {
-          "citation_id": "cit-vayeshev-5679-01-s14-01",
+          "citation_id": "cit-vayeshev-5679-02-s14-01",
           "sefaria_ref": "Bereshit Rabbah 84:7",
           "display_he": "בראשית רבה פ״ד:ז׳",
           "source_text_available": true,
@@ -820,7 +820,7 @@
       "source_version_url": "https://www.sefaria.org/Psalms_105.17",
       "cited_via": [
         {
-          "citation_id": "cit-vayeshev-5679-01-s14-01",
+          "citation_id": "cit-vayeshev-5679-02-s14-01",
           "sefaria_ref": "Bereshit Rabbah 84:7",
           "display_he": "בראשית רבה פ״ד:ז׳",
           "source_text_available": true,
@@ -832,7 +832,7 @@
       "apparatus_tier": "remez"
     },
     {
-      "citation_id": "cit-vayeshev-5679-01-s14-01",
+      "citation_id": "cit-vayeshev-5679-02-s14-01",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 6,
@@ -855,7 +855,7 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5679-01-s14-01",
+        "audit_id": "aud-cit-vayeshev-5679-02-s14-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9468,
@@ -882,14 +882,14 @@
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_84.7",
       "chain_children": [
         {
-          "citation_id": "cit-vayeshev-5679-01-s14-02",
+          "citation_id": "cit-vayeshev-5679-02-s14-02",
           "sefaria_ref": "Proverbs 16:11",
           "display_he": "משלי ט״ז:י״א",
           "source_text_available": true,
           "source_provider": "sefaria"
         },
         {
-          "citation_id": "cit-vayeshev-5679-01-s14-03",
+          "citation_id": "cit-vayeshev-5679-02-s14-03",
           "sefaria_ref": "Genesis 37:31",
           "display_he": "בראשית ל״ז:ל״א",
           "source_text_available": true,
@@ -913,7 +913,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-vag-vayeshev-5679-01-15-083",
+      "citation_id": "cit-vag-vayeshev-5679-02-15-083",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 268,
@@ -939,16 +939,16 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vag-vayeshev-5679-01-15-083",
+        "audit_id": "aud-cit-vag-vayeshev-5679-02-15-083",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6075,
+          "composite_score": 0.6073,
           "weakest_dimension": "chronological_plausibility",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4636,
-            "relevance": 0.7305,
-            "topic_alignment": 0.6836,
+            "relevance": 0.7289,
+            "topic_alignment": 0.683,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1004,7 +1004,7 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-vayeshev-5679-01-s15-03",
+      "citation_id": "cit-vayeshev-5679-02-s15-03",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 546,
@@ -1027,15 +1027,15 @@
         "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.75,
-        "audit_id": "aud-cit-vayeshev-5679-01-s15-03",
+        "audit_id": "aud-cit-vayeshev-5679-02-s15-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5286,
+          "composite_score": 0.5287,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.2905,
-            "relevance": 0.5292,
+            "relevance": 0.5293,
             "topic_alignment": 0.1806,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1057,7 +1057,7 @@
       "apparatus_tier": "remez"
     },
     {
-      "citation_id": "cit-vayeshev-5679-01-s15-04",
+      "citation_id": "cit-vayeshev-5679-02-s15-04",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 848,
@@ -1079,7 +1079,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5679-01-s15-04",
+        "audit_id": "aud-cit-vayeshev-5679-02-s15-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.7742,
@@ -1110,7 +1110,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-vayeshev-5679-01-s15-05",
+      "citation_id": "cit-vayeshev-5679-02-s15-05",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 946,
@@ -1133,7 +1133,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
-        "audit_id": "aud-cit-vayeshev-5679-01-s15-05",
+        "audit_id": "aud-cit-vayeshev-5679-02-s15-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.7668,

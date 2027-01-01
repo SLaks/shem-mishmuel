@@ -226,9 +226,9 @@
             "par-chanukah-5681-10-02"
           ],
           "linked_citation_ids": [
-            "cit-chanukah-5681-09-s02-01",
-            "cit-qc-chanukah-5681-10-s02-01",
-            "cit-chanukah-5681-09-s02-02"
+            "cit-chanukah-5681-10-s02-01",
+            "cit-chanukah-5681-10-s02-01-2",
+            "cit-chanukah-5681-10-s02-02"
           ],
           "linked_self_ref_ids": [
             "sref-chanukah-5681-10-s02-189"
@@ -351,7 +351,7 @@
           "linked_citation_ids": [
             "cit-mem-chanukah-5681-10-s03-01",
             "cit-chanukah-5681-09-s03-01",
-            "cit-chanukah-5681-09-s03-02"
+            "cit-chanukah-5681-10-s03-02"
           ]
         }
       ],
@@ -660,8 +660,8 @@
           },
           "resolves_step_id": "p2-m1",
           "linked_citation_ids": [
-            "cit-chanukah-5681-09-s04-02",
-            "cit-chanukah-5681-09-s04-03"
+            "cit-chanukah-5681-10-s04-02",
+            "cit-chanukah-5681-10-s04-03"
           ]
         }
       ]
@@ -669,7 +669,7 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-chanukah-5681-09-s02-01",
+      "citation_id": "cit-chanukah-5681-10-s02-01",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 133,
@@ -692,7 +692,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5681-09-s02-01",
+        "audit_id": "aud-cit-chanukah-5681-10-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.8737,
@@ -717,17 +717,11 @@
       "source_license_url": "https://www.sefaria.org/Zohar,_Pekudei_51.90",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Pekudei_51.90",
-      "quote_spans": [
-        [
-          323,
-          367
-        ]
-      ],
       "apparatus_tier": "makor",
       "source_text_available": true
     },
     {
-      "citation_id": "cit-qc-chanukah-5681-10-s02-01",
+      "citation_id": "cit-chanukah-5681-10-s02-01-2",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 277,
@@ -750,7 +744,7 @@
         "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.9,
-        "audit_id": "aud-cit-qc-chanukah-5681-10-s02-01",
+        "audit_id": "aud-cit-chanukah-5681-10-s02-01-2",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.5703,
@@ -780,7 +774,7 @@
       "apparatus_tier": "remez"
     },
     {
-      "citation_id": "cit-chanukah-5681-09-s02-02",
+      "citation_id": "cit-chanukah-5681-10-s02-02",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 394,
@@ -803,7 +797,7 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5681-09-s02-02",
+        "audit_id": "aud-cit-chanukah-5681-10-s02-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9383,
@@ -839,7 +833,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-chanukah-5681-09-s03-02",
+      "citation_id": "cit-chanukah-5681-10-s03-02",
       "seg_index": 3,
       "source_anchor": {
         "char_start": 272,
@@ -861,7 +855,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
-        "audit_id": "aud-cit-chanukah-5681-09-s03-02",
+        "audit_id": "aud-cit-chanukah-5681-10-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.5227,
@@ -890,7 +884,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-chanukah-5681-09-s04-02",
+      "citation_id": "cit-chanukah-5681-10-s04-02",
       "seg_index": 4,
       "source_anchor": {
         "char_start": 926,
@@ -913,7 +907,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
-        "audit_id": "aud-cit-chanukah-5681-09-s04-02",
+        "audit_id": "aud-cit-chanukah-5681-10-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.347,
@@ -941,17 +935,11 @@
       "source_license_url": "https://www.sefaria.org/Onkelos_Genesis_9.12",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Onkelos_Genesis_9.12",
-      "quote_spans": [
-        [
-          18,
-          27
-        ]
-      ],
       "apparatus_tier": "makor",
       "source_text_available": true
     },
     {
-      "citation_id": "cit-chanukah-5681-09-s04-03",
+      "citation_id": "cit-chanukah-5681-10-s04-03",
       "seg_index": 4,
       "source_anchor": {
         "char_start": 966,
@@ -974,16 +962,16 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5681-09-s04-03",
+        "audit_id": "aud-cit-chanukah-5681-10-s04-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5845,
+          "composite_score": 0.5846,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4725,
             "relevance": 0.7641,
-            "topic_alignment": 0.2095,
+            "topic_alignment": 0.2096,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -999,12 +987,6 @@
       "source_license_url": "https://www.sefaria.org/Yevamot_72a.10",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Yevamot_72a.10",
-      "quote_spans": [
-        [
-          80,
-          142
-        ]
-      ],
       "apparatus_tier": "makor",
       "source_text_available": true
     }

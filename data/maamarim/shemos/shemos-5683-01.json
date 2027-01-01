@@ -600,7 +600,7 @@
           },
           "resolves_step_id": "p3-m1",
           "linked_citation_ids": [
-            "cit-qc-shemos-5683-01-s06-01",
+            "cit-shemos-5683-01-s06-01",
             "cit-shemos-5683-01-10"
           ]
         }
@@ -642,7 +642,7 @@
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.984,
+            "topic_alignment": 0.9841,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -695,7 +695,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.57,
-            "relevance": 0.664,
+            "relevance": 0.6641,
             "topic_alignment": 0.6846,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1216,7 +1216,7 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-qc-shemos-5683-01-s06-01",
+      "citation_id": "cit-shemos-5683-01-s06-01",
       "seg_index": 6,
       "source_anchor": {
         "char_start": 83,
@@ -1239,7 +1239,7 @@
         "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.9,
-        "audit_id": "aud-cit-qc-shemos-5683-01-s06-01",
+        "audit_id": "aud-cit-shemos-5683-01-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9207,

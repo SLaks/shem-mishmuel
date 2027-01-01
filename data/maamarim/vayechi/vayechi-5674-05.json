@@ -304,12 +304,12 @@
             "par-vayechi-5674-04-01"
           ],
           "linked_citation_ids": [
-            "cit-vayechi-5674-04-01",
-            "cit-vayechi-5674-04-02",
-            "cit-vc-vayechi-5674-04-s01-02",
-            "cit-vc-vayechi-5674-04-s01-01",
-            "cit-mem-vayechi-5674-04-s01-01",
-            "cit-mem-vayechi-5674-04-s01-02"
+            "cit-vayechi-5674-05-01",
+            "cit-vayechi-5674-05-02",
+            "cit-vc-vayechi-5674-05-s01-02",
+            "cit-vc-vayechi-5674-05-s01-01",
+            "cit-mem-vayechi-5674-05-s01-01",
+            "cit-mem-vayechi-5674-05-s01-02"
           ]
         }
       ]
@@ -412,9 +412,9 @@
           },
           "resolves_step_id": "p1-m1",
           "linked_citation_ids": [
-            "cit-vayechi-5674-04-06",
-            "cit-iv-vayechi-5674-04-s02-01",
-            "cit-mem-vayechi-5674-04-s02-01"
+            "cit-vayechi-5674-05-06",
+            "cit-iv-vayechi-5674-05-s02-01",
+            "cit-mem-vayechi-5674-05-s02-01"
           ]
         }
       ],
@@ -444,7 +444,7 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-vayechi-5674-04-01",
+      "citation_id": "cit-vayechi-5674-05-01",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 0,
@@ -468,7 +468,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 1.0,
-        "audit_id": "aud-cit-vayechi-5674-04-01",
+        "audit_id": "aud-cit-vayechi-5674-05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9397,
@@ -516,7 +516,7 @@
       "angle_label_he": "יישוב שלוש דעות המדרש ביחס לנשמה נפש וגוף"
     },
     {
-      "citation_id": "cit-vayechi-5674-04-02",
+      "citation_id": "cit-vayechi-5674-05-02",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 46,
@@ -540,7 +540,7 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 1.0,
-        "audit_id": "aud-cit-vayechi-5674-04-02",
+        "audit_id": "aud-cit-vayechi-5674-05-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9543,
@@ -575,7 +575,7 @@
       "angle_label_he": "יישוב שלוש דעות המדרש ביחס לנשמה נפש וגוף"
     },
     {
-      "citation_id": "cit-vc-vayechi-5674-04-s01-02",
+      "citation_id": "cit-vc-vayechi-5674-05-s01-02",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 211,
@@ -599,7 +599,7 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.98,
-        "audit_id": "aud-cit-vc-vayechi-5674-04-s01-02",
+        "audit_id": "aud-cit-vc-vayechi-5674-05-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.7881,
@@ -637,7 +637,7 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-vc-vayechi-5674-04-s01-01",
+      "citation_id": "cit-vc-vayechi-5674-05-s01-01",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 819,
@@ -661,7 +661,7 @@
         "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.98,
-        "audit_id": "aud-cit-vc-vayechi-5674-04-s01-01",
+        "audit_id": "aud-cit-vc-vayechi-5674-05-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9321,
@@ -696,7 +696,7 @@
       "angle_label_he": "יישוב שלוש דעות המדרש ביחס לנשמה נפש וגוף"
     },
     {
-      "citation_id": "cit-mem-vayechi-5674-04-s01-01",
+      "citation_id": "cit-mem-vayechi-5674-05-s01-01",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 862,
@@ -720,7 +720,7 @@
         "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayechi-5674-04-s01-01",
+        "audit_id": "aud-cit-mem-vayechi-5674-05-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.8939,
@@ -755,7 +755,7 @@
       "angle_label_he": "יישוב שלוש דעות המדרש ביחס לנשמה נפש וגוף"
     },
     {
-      "citation_id": "cit-mem-vayechi-5674-04-s01-02",
+      "citation_id": "cit-mem-vayechi-5674-05-s01-02",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 1341,
@@ -779,7 +779,7 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayechi-5674-04-s01-02",
+        "audit_id": "aud-cit-mem-vayechi-5674-05-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9397,
@@ -815,7 +815,7 @@
       "angle_label_he": "יישוב שלוש דעות המדרש ביחס לנשמה נפש וגוף"
     },
     {
-      "citation_id": "cit-vayechi-5674-04-06",
+      "citation_id": "cit-vayechi-5674-05-06",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 193,
@@ -839,7 +839,7 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.99,
-        "audit_id": "aud-cit-vayechi-5674-04-06",
+        "audit_id": "aud-cit-vayechi-5674-05-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.8348,
@@ -861,7 +861,7 @@
       },
       "chain_children": [
         {
-          "citation_id": "cit-iv-vayechi-5674-04-s02-01",
+          "citation_id": "cit-iv-vayechi-5674-05-s02-01",
           "sefaria_ref": "Isaiah 40:11",
           "display_he": "ישעיהו מ׳:י״א",
           "source_text_available": true,
@@ -883,7 +883,7 @@
       "angle_label_he": "הקבלת שלוש הבחינות לשבת יום טוב וראש חודש"
     },
     {
-      "citation_id": "cit-iv-vayechi-5674-04-s02-01",
+      "citation_id": "cit-iv-vayechi-5674-05-s02-01",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 198,
@@ -907,7 +907,7 @@
         "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.94,
-        "audit_id": "aud-cit-iv-vayechi-5674-04-s02-01",
+        "audit_id": "aud-cit-iv-vayechi-5674-05-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9397,
@@ -933,7 +933,7 @@
       "source_version_url": "https://www.sefaria.org/Isaiah_40.11",
       "cited_via": [
         {
-          "citation_id": "cit-vayechi-5674-04-06",
+          "citation_id": "cit-vayechi-5674-05-06",
           "sefaria_ref": "Tanna DeBei Eliyahu Zuta 13:1",
           "display_he": "תנא דבי אליהו זוטא י״ג:א׳",
           "source_text_available": true,
@@ -945,7 +945,7 @@
       "angle_label_he": "הקבלת שלוש הבחינות לשבת יום טוב וראש חודש"
     },
     {
-      "citation_id": "cit-mem-vayechi-5674-04-s02-01",
+      "citation_id": "cit-mem-vayechi-5674-05-s02-01",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 220,
@@ -969,7 +969,7 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayechi-5674-04-s02-01",
+        "audit_id": "aud-cit-mem-vayechi-5674-05-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9397,

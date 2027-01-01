@@ -1333,8 +1333,8 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.333,
-            "relevance": 0.477,
-            "topic_alignment": 0.2114,
+            "relevance": 0.4769,
+            "topic_alignment": 0.2113,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1484,12 +1484,12 @@
         "audit_id": "aud-cit-vayigash-5680-01-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7311,
+          "composite_score": 0.731,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5115,
-            "relevance": 0.8517,
+            "relevance": 0.8516,
             "topic_alignment": 0.639,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2091,42 +2091,45 @@
       "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "רש\"י על בראשית מ״ט:כ״ד",
-      "sefaria_ref": "External:רש\"י על בראשית מ״ט:כ״ד",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
+      "display_ref_he": "רש\"י על בראשית מ״ט:כ״ד:א׳",
+      "sefaria_ref": "Rashi on Genesis 49:24:1",
+      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_49.24.1",
+      "canonical_excerpt_he": "ותשב באיתן קשתו. נִתְיַשְּׁבָה בְּחֹזֶק:",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-vayigash-5680-01-s04-536",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.45,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.5699,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.45,
             "relevance": 0.45,
-            "topic_alignment": 0.74,
+            "topic_alignment": 0.2639,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
+            "chronological_plausibility": 1.0
           },
           "action_flags": [
-            "UNVERIFIED_EXTERNAL_TEXT"
+            "GENERIC_CUE_OR_GLUE_ANCHOR"
           ],
-          "recommended_action": "resolve_external_source_text"
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
       "apparatus_tier": "makor",
       "angle_id": "ang-001fae21",
       "angle_label_he": "תיקון פגם מכירת יוסף על ידי כיבוד אב במעשה ובכלל",
-      "unresolved_source_id": "unres-ed33604e66"
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_49.24.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_49.24.1"
     },
     {
       "citation_id": "cit-cue-vayigash-5680-01-s04-537",
@@ -2438,7 +2441,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8217,
-            "relevance": 0.7283,
+            "relevance": 0.7284,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2475,10 +2478,10 @@
       "category": "midrash_aggadah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "מדרש ילמדנו מתוך ילקוט תלמוד תורה קע״ו:א׳",
-      "sefaria_ref": "Midrash Yelamdenu, Selections from Yalkut Talmud Torah 176:1",
-      "sefaria_url": "https://www.sefaria.org/Midrash_Yelamdenu,_Selections_from_Yalkut_Talmud_Torah_176.1",
-      "canonical_excerpt_he": ".....פי, אני אבלע אותך. א\"ל: אם תפתח פיך, אני סותמו באבן. א\"ל יהודה ליוסף: מה נאמר לאבא, א\"ל: הלך החבל אחר הדלי. א\"ל יהודה: דין שקר את דן אותנו, א\"ל יוסף: אדון לך דין אמת כמכירת יוסף אחיכם. א\"ל יהודה: נורא דשכם דליק בלבי, א\"ל יוסף: נורא דתמר כלתך אני מטפי. א\"ל יהודה: אני צובע כל שוקים שבמצרים בדם, א\"ל יוסף: צבעים הייתם מימיכם, שצבעתם כתונת יוסף אחיכם בדם ואמרתם טרוף טורף יוסף (שם, ל\"ז, ל\"ג). כיון שראה יוסף שהסכימה דעתם להחריב את מצרים, באותה שעה אמר: מוטב שאתודע להם ואל יחריבו מצרים. א\"ר שמעון לסכנה גדולה ירד יוסף, שאם הרגוהו אחיו אין בריה בעולם שתצילהו....",
+      "display_ref_he": "בראשית רבה צ״ג:ח׳",
+      "sefaria_ref": "Bereshit Rabbah 93:8",
+      "sefaria_url": "https://www.sefaria.org/Bereshit_Rabbah_93.8",
+      "canonical_excerpt_he": "...א): וְלֹא יָכֹל יוֹסֵף לְהִתְאַפֵּק, כֵּיוָן שֶׁרָאָה יוֹסֵף שֶׁהִסְכִּימָה דַּעְתָּם לְהַחֲרִיב אֶת מִצְרַיִם אָמַר יוֹסֵף בְּלִבּוֹ מוּטָב שֶׁאֶתְוַדַּע לָהֶם וְאַל יַחֲרִיבוּ אֶת מִצְרַיִם, אָמַר לָהֶם יוֹסֵף לֹא כָךְ אֲמַרְתֶּם שֶׁאָחִיו שֶׁל זֶה מֵת, אֲנִי אֶקְרָאֶנּוּ וְיָבוֹא אֶצְלְכֶם, וְהָיָה קוֹרֵא יוֹסֵף בֶּן יַעֲקֹב בּוֹא אֶצְלִי, יוֹסֵף בֶּן יַעֲקֹב בּוֹא אֶצְלִי, וְהָיוּ מִסְתַּכְּלִין בְּאַרְבַּע פִּנּוֹת הַבַּיִת, אָמַר לָהֶם מָה אַתֶּם רוֹאִים (בראשית מה, ד):... ... ...מִמָּךְ....",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -2510,22 +2513,22 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Midrash_Yelamdenu,_Selections_from_Yalkut_Talmud_Torah_176.1",
+      "source_license_url": "https://www.sefaria.org/Bereshit_Rabbah_93.8",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_Yelamdenu,_Selections_from_Yalkut_Talmud_Torah_176.1",
+      "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_93.8",
       "apparatus_tier": "makor",
       "quoted_in_witnesses": [
         {
-          "sefaria_ref": "Bereshit Rabbah 93:8",
-          "display_he": "בראשית רבה צ״ג:ח׳",
+          "sefaria_ref": "Midrash Yelamdenu, Selections from Yalkut Talmud Torah 176:1",
+          "display_he": "מדרש ילמדנו מתוך ילקוט תלמוד תורה קע״ו:א׳",
           "relationship_note_he": "עדות משנית / מפרש המביא את לשון המקור",
           "source_text_available": true
         }
       ],
       "quote_spans": [
         [
-          395,
-          438
+          40,
+          113
         ]
       ]
     }

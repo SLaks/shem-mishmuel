@@ -239,12 +239,12 @@
             "avodah": 0.0313
           },
           "linked_citation_ids": [
-            "cit-vayeshev-5679-01-s19-01",
+            "cit-vayeshev-5679-05-s19-01",
             "cit-iv-vayeshev-5679-05-s01-01",
             "cit-iv-vayeshev-5679-05-s01-02",
             "cit-cue-vayeshev-5679-05-s01-320",
-            "cit-vayeshev-5679-01-s19-03",
-            "cit-vayeshev-5679-01-s19-04"
+            "cit-vayeshev-5679-05-s19-03",
+            "cit-vayeshev-5679-05-s19-04"
           ]
         }
       ]
@@ -336,7 +336,7 @@
             "par-vayeshev-5679-05-02"
           ],
           "linked_citation_ids": [
-            "cit-vayeshev-5679-01-s20-01"
+            "cit-vayeshev-5679-05-s20-01"
           ]
         }
       ]
@@ -344,7 +344,7 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-vayeshev-5679-01-s19-01",
+      "citation_id": "cit-vayeshev-5679-05-s19-01",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 9,
@@ -367,7 +367,7 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5679-01-s19-01",
+        "audit_id": "aud-cit-vayeshev-5679-05-s19-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.719,
@@ -471,7 +471,7 @@
       "source_version_url": "https://www.sefaria.org/Genesis_37.21",
       "cited_via": [
         {
-          "citation_id": "cit-vayeshev-5679-01-s19-01",
+          "citation_id": "cit-vayeshev-5679-05-s19-01",
           "sefaria_ref": "Bereshit Rabbah 84:15",
           "display_he": "בראשית רבה פ״ד:ט״ו",
           "source_text_available": true,
@@ -532,7 +532,7 @@
       "source_version_url": "https://www.sefaria.org/Deuteronomy_4.43",
       "cited_via": [
         {
-          "citation_id": "cit-vayeshev-5679-01-s19-01",
+          "citation_id": "cit-vayeshev-5679-05-s19-01",
           "sefaria_ref": "Bereshit Rabbah 84:15",
           "display_he": "בראשית רבה פ״ד:ט״ו",
           "source_text_available": true,
@@ -582,7 +582,7 @@
           "dimensions": {
             "lexical_fidelity": 0.18,
             "relevance": 0.0,
-            "topic_alignment": 0.2858,
+            "topic_alignment": 0.2857,
             "surrounding_context": 0.9,
             "work_authority_match": 0.2,
             "span_boundary_integrity": 1.0,
@@ -603,7 +603,7 @@
       "apparatus_tier": "remez"
     },
     {
-      "citation_id": "cit-vayeshev-5679-01-s19-03",
+      "citation_id": "cit-vayeshev-5679-05-s19-03",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 358,
@@ -626,7 +626,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5679-01-s19-03",
+        "audit_id": "aud-cit-vayeshev-5679-05-s19-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.5917,
@@ -661,7 +661,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-vayeshev-5679-01-s19-04",
+      "citation_id": "cit-vayeshev-5679-05-s19-04",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 459,
@@ -685,7 +685,7 @@
         "status": "verified_girsa_variant",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
-        "audit_id": "aud-cit-vayeshev-5679-01-s19-04",
+        "audit_id": "aud-cit-vayeshev-5679-05-s19-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.912,
@@ -720,7 +720,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-vayeshev-5679-01-s20-01",
+      "citation_id": "cit-vayeshev-5679-05-s20-01",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 20,
@@ -738,7 +738,7 @@
         "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
         "confidence": 0.5,
-        "audit_id": "aud-cit-vayeshev-5679-01-s20-01",
+        "audit_id": "aud-cit-vayeshev-5679-05-s20-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.45,
@@ -763,7 +763,7 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-vayeshev-5679-01-s20-01",
+      "unresolved_source_id": "unres-cit-vayeshev-5679-05-s20-01",
       "apparatus_tier": "makor"
     }
   ],

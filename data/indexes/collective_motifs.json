@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2027-01-01T14:20:48+00:00",
+  "generated_at": "2027-01-01T20:03:55+00:00",
   "summary": {
-    "total_motifs": 43,
+    "total_motifs": 42,
     "multi_occurrence_motifs": 6,
-    "total_occurrences": 51,
-    "total_witnesses": 89
+    "total_occurrences": 50,
+    "total_witnesses": 83
   },
   "motifs": [
     {
@@ -220,7 +220,7 @@
           "year_numeric": 5680,
           "maamar_header_he": "נס פך השמן הטהור: טומאה דחויה ומידת יעקב בטהרת הגשמיות",
           "seg_index": 1,
-          "citation_id": "cit-vag-chanukah-5680-02-04-037",
+          "citation_id": "cit-vag-chanukah-5680-03-04-037",
           "cue_he": "דמקשו המפרשים זצללה\"ה",
           "anchor_exact_he": "דמקשו המפרשים זצללה\"ה דטומאה דחוי' בציבור ומה צורך הי' בהנס"
         }
@@ -310,7 +310,7 @@
           "year_numeric": 5679,
           "maamar_header_he": "השחיטה הרוחנית של השעיר כעונש מידה כנגד מידה ליוסף",
           "seg_index": 2,
-          "citation_id": "cit-vag-vayeshev-5679-01-15-083",
+          "citation_id": "cit-vag-vayeshev-5679-02-15-083",
           "cue_he": "דאיתא במפרשים",
           "anchor_exact_he": "לפרש הא דאיתא במפרשים שיוסף סבר שאכלו אמה\"ח משום שאכלו מבשר בהמה שחוטה קודם שתצא נפשה וישראל בטהורה לכ\"ע כמתה חשיבא"
         }
@@ -536,153 +536,13 @@
           "year_numeric": 5675,
           "maamar_header_he": "כתונת הפסים ומדרגת יוסף כממוצע הקורע את הים",
           "seg_index": 4,
-          "citation_id": "cit-vag-vayeshev-5675-01-14-067",
+          "citation_id": "cit-vag-vayeshev-5675-03-14-067",
           "cue_he": "שכתבו המפרשים",
           "anchor_exact_he": "שכתבו המפרשים בפסוק אסורה נא ואראה היינו בשביל שאתרחק אראה"
         }
       ],
       "base_locus_ref": "Exodus 3:3",
       "base_locus_he": "שמות ג׳:ג׳"
-    },
-    {
-      "motif_id": "motif-genesis-21-8-yash-abrhm-002f99",
-      "title_he": "שכתבו הראשונים ז\"ל בפסוק ויעש אברהם משתה ביום הגמל את יצחק הג-מל היינו שנימול לשמונה גמטריא ה\"ג",
-      "cue_family": "rishonim_acharonim",
-      "witnesses": [
-        {
-          "sefaria_ref": "Tosafot on Shabbat 130a:13:1",
-          "display_ref_he": "תוספות על שבת ק״ל ע״א:י״ג:א׳",
-          "work_he": "תוספות",
-          "relation_to_primary": "originator",
-          "is_primary": true,
-          "note_he": "דברי הראשונים המפרשים ביום הגמל את יצחק כגמטריא של שמונה מופיעים בתוספות ובשאר ראשונים על התורה",
-          "source_provider": "sefaria",
-          "canonical_excerpt_he": "שש אנכי - במדרש (שוחר טוב) למנצח על השמינית כתיב הנדרש על המילה שהיא בשמיני וכן אמרי' (פר\"א פ' כ\"ט) ויעש אברהם משתה גדול ביום הגמל את יצחק ביום ה\"ג מל את יצחק דהיינו ביום השמיני דמילה כמנין ה\"ג. ר\"ת:",
-          "era_year": 1300,
-          "stream": "lomdus_halacha",
-          "source_url": "https://www.sefaria.org/Tosafot_on_Shabbat_130a.13.1",
-          "sefaria_url": "https://www.sefaria.org/Tosafot_on_Shabbat_130a.13.1",
-          "source_license": "See Sefaria Source Edition",
-          "source_license_url": "https://www.sefaria.org/Tosafot_on_Shabbat_130a.13.1",
-          "source_version_title": "Sefaria Digital Library",
-          "quote_spans": [
-            [
-              100,
-              150
-            ]
-          ]
-        },
-        {
-          "sefaria_ref": "Rabbeinu Bahya, Bereshit 21:8:2-4",
-          "display_ref_he": "רבנו בחיי, בראשית כ״א:ח׳:ב׳–ד׳",
-          "work_he": "רבנו בחיי",
-          "relation_to_primary": "echoes_earlier",
-          "is_primary": false,
-          "note_he": "מביא מדרש זה שביום הג מל היינו יום שמיני למילה",
-          "source_provider": "sefaria",
-          "canonical_excerpt_he": "...ביום המילה אלא ביום שנגמל, ואז תתחזק אהבתו יותר ויותר. ובמדרש ״ביום הגמל את יצחק״, ביום ה״ג מל את יצחק. ומכאן יש סמך למנהגנו שאנו עושים סעודה ביום המילה, שהרי לפי המדרש הזה עשה אברהם משתה גדול ביום שמיני, למילת יצחק, ומנהג כשר הוא, ועליו אמר דוד (תהילים נ׳:ה׳): ״אספו לי חסידי כרתי בריתי עלי זבח״.",
-          "era_year": 1340,
-          "stream": "parshanut_aggadah",
-          "source_url": "https://www.sefaria.org/Rabbeinu_Bahya%2C_Bereshit_21.8.2-4",
-          "sefaria_url": "https://www.sefaria.org/Rabbeinu_Bahya%2C_Bereshit_21.8.2-4",
-          "quote_spans": [
-            [
-              41,
-              64
-            ]
-          ]
-        },
-        {
-          "sefaria_ref": "Tzror HaMor on Torah, Genesis 21:8:1",
-          "display_ref_he": "צרור המור על התורה, בראשית כ״א:ח׳:א׳",
-          "work_he": "צרור המור",
-          "relation_to_primary": "echoes_earlier",
-          "is_primary": false,
-          "note_he": "מביא פירוש זה שביום הג מל הוא יום שמיני למילתו",
-          "source_provider": "sefaria",
-          "canonical_excerpt_he": "ויגדל הילד ויגמל ויעש אברהם משתה גדול. לפי שהיו שם גדולי הדור שם ועבר ואבימלך. כמאמרם ז\"ל. ולא נתפרשו שמותם כמו שנתפרשו רעי איוב לפי שבאו לנחמו. ואם הוא כפשוטו של מקרא היו נוהגים לעשות המשתה ביום הגמל הנער. ודרך המדרש צלולה שאמרו ביום הגמל את יצחק ביום שמיני למילתו. וזהו ביום ה\"ג מל:",
-          "era_year": 1508,
-          "stream": "parshanut_aggadah",
-          "source_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah%2C_Genesis_21.8.1",
-          "sefaria_url": "https://www.sefaria.org/Tzror_HaMor_on_Torah%2C_Genesis_21.8.1",
-          "quote_spans": [
-            [
-              25,
-              64
-            ]
-          ]
-        },
-        {
-          "sefaria_ref": "Da'at Zekenim on Genesis 21:8:1",
-          "display_ref_he": "דעת זקנים כ״א:ח׳:א׳",
-          "work_he": "דעת זקנים",
-          "relation_to_primary": "same_lineage",
-          "is_primary": false,
-          "note_he": "מפרש מבעלי התוספות שביום הג מל היינו לשמונה ימים",
-          "source_provider": "sefaria",
-          "canonical_excerpt_he": "ביום הגמל את יצחק. ביום הג' מל את יצחק והיינו לשמונה ימים:",
-          "era_year": 1700,
-          "stream": "lomdus_halacha",
-          "source_url": "https://www.sefaria.org/Da%27at_Zekenim_on_Genesis_21.8.1",
-          "sefaria_url": "https://www.sefaria.org/Da%27at_Zekenim_on_Genesis_21.8.1"
-        },
-        {
-          "sefaria_ref": "Tiferet Yehonatan on Torah, Genesis 21:8:1",
-          "display_ref_he": "תפארת יהונתן על תורה כ״א:ח׳:א׳",
-          "work_he": "תפארת יהונתן על תורה",
-          "relation_to_primary": "echoes_earlier",
-          "is_primary": false,
-          "note_he": "מפרש הג מל דהיינו מנין שמונה ביום המילה",
-          "source_provider": "sefaria",
-          "canonical_excerpt_he": "ויגדל הילד ויגמל ויעש אברהם משתה גדול ביום הגמל את יצחק. אמרו דביום מילה עשה משתה היינו ה\"ג מל דה\"ג הוא מנין שמונה ובמדרש אמרו משנגמל מחלבו ונראה לפי מש\"כ שילדה בן ובת תרתי איתא לזה ביום המילה ולזה ביום הגמל ועיקר תשוקת אברהם היה ללמדו דעת שכבר אמרו חכמי הטבעיים שכל זמן שהתינוק יונק יכבד עליו הדיבור והמדע וכאשר יגמל יתחיל לדבר ולהשכיל ולכך נאמר את מי יורה דעה ואת מי יבין שמועה לגמולי מחלב והבן:",
-          "era_year": 1800,
-          "stream": "kabbalah_rishonim",
-          "source_url": "https://www.sefaria.org/Tiferet_Yehonatan_on_Torah%2C_Genesis_21.8.1",
-          "sefaria_url": "https://www.sefaria.org/Tiferet_Yehonatan_on_Torah%2C_Genesis_21.8.1",
-          "quote_spans": [
-            [
-              25,
-              64
-            ]
-          ]
-        },
-        {
-          "sefaria_ref": "Kad HaKemach, Circumcision 1:2",
-          "display_ref_he": "כד הקמח א׳:ב׳",
-          "work_he": "כד הקמח",
-          "relation_to_primary": "echoes_earlier",
-          "is_primary": false,
-          "note_he": "מביא שדרשו ביום הג מל שהוא יום שמיני למילה",
-          "source_provider": "sefaria",
-          "canonical_excerpt_he": "...ה' וזרע של אברהם המקודשין לשמו. מצינו כי כשנולד יצחק נימול ח' ימים ועשה אברהם סעודה גדולה ביום ח' למילה שכן דרשו רז\"ל (בראשית כ״א:ח׳) ויעש אברהם משתה גדול ביום הגמל את יצחק ביום ה\"ג מל את יצחק, ומכאן סמך למנהגנו שאנו עושין סעודה ביום המילה שהרי לפי המדרש הזה עשה אברהם משתה גדול ביום שמיני במילת יצחק:",
-          "era_year": 1821,
-          "stream": "mussar_machshavah",
-          "source_url": "https://www.sefaria.org/Kad_HaKemach%2C_Circumcision_1.2",
-          "sefaria_url": "https://www.sefaria.org/Kad_HaKemach%2C_Circumcision_1.2",
-          "quote_spans": [
-            [
-              25,
-              64
-            ]
-          ]
-        }
-      ],
-      "occurrences": [
-        {
-          "maamar_id": "vayeshev-5675-11",
-          "section_id": "vayeshev",
-          "section_title_he": "פרשת וישב",
-          "year_he": "תרע\"ה",
-          "year_numeric": 5675,
-          "maamar_header_he": "התגלות הקדושה והסעודה ביום השלישי למילה",
-          "seg_index": 1,
-          "citation_id": "cit-vag-vayeshev-5675-03-11-070",
-          "cue_he": "שכתבו הראשונים ז\"ל",
-          "anchor_exact_he": "שכתבו הראשונים ז\"ל בפסוק ויעש אברהם משתה ביום הגמל את יצחק הג-מל היינו שנימול לשמונה גמטריא ה\"ג"
-        }
-      ],
-      "base_locus_ref": "Genesis 21:8",
-      "base_locus_he": "בראשית כ״א:ח׳"
     },
     {
       "motif_id": "motif-bereshit-rabbah-93-bt-mkdsh-7e1f20",
@@ -1509,7 +1369,7 @@
           "year_numeric": 5675,
           "maamar_header_he": "מעלת יהושע לעומת גדעון וסוד הוראת שעה בקידוש השם",
           "seg_index": 3,
-          "citation_id": "cit-vag-vayechi-5675-02-03-033",
+          "citation_id": "cit-vag-vayechi-5675-03-03-033",
           "cue_he": "מפורשים",
           "anchor_exact_he": "מפורשים בתורה כי במצרים לקו ארבעים או חמשים מכות ועל הים לקו מאתים או חמשים ומאתים מכות"
         }
@@ -1575,7 +1435,7 @@
           "year_numeric": 5675,
           "maamar_header_he": "השוואת הפרנסה לגאולה ולקריעת ים סוף ושורש צערה",
           "seg_index": 2,
-          "citation_id": "cit-vag-vayechi-5675-03-02-037",
+          "citation_id": "cit-vag-vayechi-5675-04-02-037",
           "cue_he": "שידוע בספה\"ק",
           "anchor_exact_he": "שידוע בספה\"ק שעונש העבירה איננו דבר סגוליי אלא העבירה עצמה היא העונש בסוד תיסרך רעתך"
         }
@@ -1769,7 +1629,10 @@
           "is_primary": true,
           "note_he": "שפת אמת פרשת בשלח תרמ\"ז מבאר שהמזון יורד בהארה ממוצא פי ה' ומתלבש בלבוש גשמי.",
           "source_provider": "unavailable",
-          "canonical_excerpt_he": ""
+          "canonical_excerpt_he": "",
+          "source_license": "See Sefaria Source Edition",
+          "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Exodus,_Beshalach_17.4",
+          "source_version_title": "Sefaria Digital Library"
         },
         {
           "sefaria_ref": "Keter Shem Tov 1:159:1",
@@ -1987,7 +1850,7 @@
           "year_numeric": 5678,
           "maamar_header_he": "חשד האחים בגאוות יוסף כעשו והצעת ראובן בגרם מיתה",
           "seg_index": 2,
-          "citation_id": "cit-vag-vayeshev-5678-01-26-077",
+          "citation_id": "cit-vag-vayeshev-5678-03-26-077",
           "cue_he": "שחשדוהו למתגאה ומתנשא למלוך עליהם",
           "anchor_exact_he": "שחשדוהו למתגאה ומתנשא למלוך עליהם"
         }
@@ -2269,7 +2132,10 @@
           "is_primary": true,
           "note_he": "עץ חיים מ\"ד:א׳:ב׳ מבאר את התלבשות הנר\"ן במוח לב וכבד, שבו הנשמה שייכת למוח ולשכל.",
           "source_provider": "unavailable",
-          "canonical_excerpt_he": ""
+          "canonical_excerpt_he": "",
+          "source_license": "See Sefaria Source Edition",
+          "source_license_url": "https://www.sefaria.org/Peri_Tzadik,_Chayei_Sara_4.1",
+          "source_version_title": "Sefaria Digital Library"
         }
       ],
       "occurrences": [
@@ -2281,7 +2147,7 @@
           "year_numeric": 5674,
           "maamar_header_he": "שלוש המעלות של ראובן ושלושת הפגמים שהפסידו אותן",
           "seg_index": 1,
-          "citation_id": "cit-vag-vayechi-5674-07-01-020",
+          "citation_id": "cit-vag-vayechi-5674-08-01-020",
           "cue_he": "המקובלים",
           "anchor_exact_he": "המקובלים הוא נשמה"
         }
@@ -2524,7 +2390,10 @@
           "is_primary": true,
           "note_he": "בשפת אמת מביא בשם המפרשים שיש בפסוק וטבוח טבח והכן רמז על חנוכה ומבאר ענין ההכנה לשבת",
           "source_provider": "unavailable",
-          "canonical_excerpt_he": ""
+          "canonical_excerpt_he": "",
+          "source_license": "See Sefaria Source Edition",
+          "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Miketz_12.3",
+          "source_version_title": "Sefaria Digital Library"
         }
       ],
       "occurrences": [
@@ -2582,7 +2451,7 @@
           "year_numeric": 5676,
           "maamar_header_he": "שני דרכי עליית הצדיקים בדילוג ובהדרגה במנשה ואפרים",
           "seg_index": 1,
-          "citation_id": "cit-vag-vayechi-5676-02-09-044",
+          "citation_id": "cit-vag-vayechi-5676-03-09-044",
           "cue_he": "יכול להיות גם בלי חטא כי ענין תשובה היא",
           "anchor_exact_he": "יכול להיות גם בלי חטא כי ענין תשובה היא להשיב את הנשמה למקורה ושורשה שהיתה כלולה במאצילה וכמ\"ש בספר תורה אור להרב בעל התניא זצל\"ה וכן איתא בזוה\"ק על משיח לאתבא"
         }
@@ -2622,7 +2491,7 @@
           "year_numeric": 5675,
           "maamar_header_he": "השוואת הפרנסה לגאולה ולקריעת ים סוף ושורש צערה",
           "seg_index": 5,
-          "citation_id": "cit-vag-vayechi-5675-03-05-039",
+          "citation_id": "cit-vag-vayechi-5675-04-05-039",
           "cue_he": "חכמי האמת",
           "anchor_exact_he": "חכמי האמת שהבריאה באה דווקא ע\"י צמצום והסתר אורו ית\"ש דאל\"ה הי' מתבטל במציאות ולא הי' אפשר להבראות"
         }

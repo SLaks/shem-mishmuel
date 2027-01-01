@@ -341,8 +341,8 @@
             "par-vayeshev-5671-06-03"
           ],
           "linked_citation_ids": [
-            "cit-vayeshev-5671-01-s09-01",
-            "cit-vayeshev-5671-01-s09-02",
+            "cit-vayeshev-5671-06-s09-01",
+            "cit-vayeshev-5671-06-s09-02",
             "cit-iv-vayeshev-5671-06-s01-01"
           ]
         },
@@ -378,7 +378,7 @@
           },
           "linked_citation_ids": [
             "cit-cue-vayeshev-5671-06-s01-096",
-            "cit-vayeshev-5671-01-s09-04"
+            "cit-vayeshev-5671-06-s09-04"
           ]
         },
         {
@@ -412,8 +412,8 @@
             "avodah": 0.2258
           },
           "linked_citation_ids": [
-            "cit-vayeshev-5671-01-s09-05",
-            "cit-vayeshev-5671-01-s09-06"
+            "cit-vayeshev-5671-06-s09-05",
+            "cit-vayeshev-5671-06-s09-06"
           ]
         }
       ]
@@ -421,7 +421,7 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-vayeshev-5671-01-s09-01",
+      "citation_id": "cit-vayeshev-5671-06-s09-01",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 5,
@@ -449,7 +449,7 @@
         "status": "verified_girsa_variant",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
-        "audit_id": "aud-cit-vayeshev-5671-01-s09-01",
+        "audit_id": "aud-cit-vayeshev-5671-06-s09-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.7284,
@@ -478,7 +478,7 @@
       "source_version_url": "https://www.sefaria.org/Bereshit_Rabbah_87.5",
       "chain_children": [
         {
-          "citation_id": "cit-vayeshev-5671-01-s09-02",
+          "citation_id": "cit-vayeshev-5671-06-s09-02",
           "sefaria_ref": "Genesis 39:8",
           "display_he": "בראשית ל״ט:ח׳",
           "source_text_available": true,
@@ -517,7 +517,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-vayeshev-5671-01-s09-02",
+      "citation_id": "cit-vayeshev-5671-06-s09-02",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 5,
@@ -535,17 +535,13 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": false,
         "diyuk_phrase_he": "מוטעם בשלשלת ופסיק להפרידו",
-        "girsa_variant_note_he": "קיצור הפסוק בדילוג מילות ביניים ובכתיב מלא בתיבת אדוני",
-        "diyuk_span": [
-          0,
-          12
-        ]
+        "girsa_variant_note_he": "קיצור הפסוק בדילוג מילות ביניים ובכתיב מלא בתיבת אדוני"
       },
       "verification": {
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5671-01-s09-02",
+        "audit_id": "aud-cit-vayeshev-5671-06-s09-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.7791,
@@ -574,18 +570,12 @@
         {
           "char_start": 281,
           "char_end": 286,
-          "exact_text": "וימאן",
-          "quote_spans": [
-            [
-              0,
-              10
-            ]
-          ]
+          "exact_text": "וימאן"
         }
       ],
       "cited_via": [
         {
-          "citation_id": "cit-vayeshev-5671-01-s09-01",
+          "citation_id": "cit-vayeshev-5671-06-s09-01",
           "sefaria_ref": "Bereshit Rabbah 87:5",
           "display_he": "בראשית רבה פ״ז:ה׳",
           "source_text_available": true,
@@ -655,7 +645,7 @@
       "source_version_url": "https://www.sefaria.org/Genesis_22.2",
       "cited_via": [
         {
-          "citation_id": "cit-vayeshev-5671-01-s09-01",
+          "citation_id": "cit-vayeshev-5671-06-s09-01",
           "sefaria_ref": "Bereshit Rabbah 87:5",
           "display_he": "בראשית רבה פ״ז:ה׳",
           "source_text_available": true,
@@ -718,7 +708,7 @@
       },
       "chain_children": [
         {
-          "citation_id": "cit-vayeshev-5671-01-s09-04",
+          "citation_id": "cit-vayeshev-5671-06-s09-04",
           "sefaria_ref": "Deuteronomy 18:14",
           "display_he": "דברים י״ח:י״ד",
           "source_text_available": true,
@@ -728,7 +718,7 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-vayeshev-5671-01-s09-04",
+      "citation_id": "cit-vayeshev-5671-06-s09-04",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 419,
@@ -756,7 +746,7 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5671-01-s09-04",
+        "audit_id": "aud-cit-vayeshev-5671-06-s09-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.8662,
@@ -803,7 +793,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-vayeshev-5671-01-s09-05",
+      "citation_id": "cit-vayeshev-5671-06-s09-05",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 714,
@@ -821,17 +811,13 @@
         "has_verbal_diyuk": true,
         "diyuk_phrase_in_sefaria": false,
         "diyuk_phrase_he": "עיקר הסגולה באהבה שבתורה",
-        "girsa_variant_note_he": "ציטוט מדויק ברובו מהזיכרון בשינויי ייחוס וריבוי קלים והשמטת מראה מקום",
-        "diyuk_span": [
-          505,
-          536
-        ]
+        "girsa_variant_note_he": "ציטוט מדויק ברובו מהזיכרון בשינויי ייחוס וריבוי קלים והשמטת מראה מקום"
       },
       "verification": {
         "status": "verified_girsa_variant",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
-        "audit_id": "aud-cit-vayeshev-5671-01-s09-05",
+        "audit_id": "aud-cit-vayeshev-5671-06-s09-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.5711,
@@ -861,7 +847,7 @@
       "source_version_url": "https://www.sefaria.org/Mishneh_Torah,_Forbidden_Intercourse_22.21",
       "chain_children": [
         {
-          "citation_id": "cit-vayeshev-5671-01-s09-06",
+          "citation_id": "cit-vayeshev-5671-06-s09-06",
           "sefaria_ref": "Proverbs 5:19",
           "display_he": "משלי ה׳:י״ט",
           "source_text_available": true,
@@ -878,7 +864,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-vayeshev-5671-01-s09-06",
+      "citation_id": "cit-vayeshev-5671-06-s09-06",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 837,
@@ -900,7 +886,7 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5671-01-s09-06",
+        "audit_id": "aud-cit-vayeshev-5671-06-s09-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9304,
@@ -927,7 +913,7 @@
       "source_version_url": "https://www.sefaria.org/Proverbs_5.19",
       "cited_via": [
         {
-          "citation_id": "cit-vayeshev-5671-01-s09-05",
+          "citation_id": "cit-vayeshev-5671-06-s09-05",
           "sefaria_ref": "Mishneh Torah, Forbidden Intercourse 22:21",
           "display_he": "רמב\"ם, הלכות איסורי ביאה כ״ב:כ״א",
           "source_text_available": true,

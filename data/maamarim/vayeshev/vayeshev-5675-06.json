@@ -210,6 +210,16 @@
             "text": "?"
           },
           {
+            "raw_pos": 119,
+            "replace_len": 0,
+            "text": "”"
+          },
+          {
+            "raw_pos": 132,
+            "replace_len": 0,
+            "text": "“"
+          },
+          {
             "raw_pos": 182,
             "replace_len": 1,
             "text": "."
@@ -338,11 +348,11 @@
             "avodah": 0.0161
           },
           "linked_citation_ids": [
-            "cit-vayeshev-5675-02-s03-01",
+            "cit-vayeshev-5675-06-s03-01",
             "cit-mem-vayeshev-5675-06-s01-01",
             "cit-iv-vayeshev-5675-06-s01-01",
             "cit-ob-vayeshev-5675-06-s01-01",
-            "cit-vayeshev-5675-02-s03-03"
+            "cit-vayeshev-5675-06-s03-03"
           ]
         },
         {
@@ -409,9 +419,9 @@
           "resolves_step_id": "p1-m2",
           "linked_citation_ids": [
             "cit-cue-vayeshev-5675-06-s01-118",
-            "cit-vayeshev-5675-02-s03-06",
-            "cit-vayeshev-5675-02-s03-07",
-            "cit-vayeshev-5675-02-s03-08"
+            "cit-vayeshev-5675-06-s03-06",
+            "cit-vayeshev-5675-06-s03-07",
+            "cit-vayeshev-5675-06-s03-08"
           ],
           "linked_self_ref_ids": [
             "sref-vayeshev-5675-06-s01-423"
@@ -549,10 +559,10 @@
             "par-vayeshev-5675-06-01"
           ],
           "linked_citation_ids": [
-            "cit-vayeshev-5675-02-s04-01",
-            "cit-vayeshev-5675-02-s04-03",
-            "cit-vayeshev-5675-02-s04-04",
-            "cit-vayeshev-5675-02-s04-06"
+            "cit-vayeshev-5675-06-s04-01",
+            "cit-vayeshev-5675-06-s04-03",
+            "cit-vayeshev-5675-06-s04-04",
+            "cit-vayeshev-5675-06-s04-06"
           ]
         }
       ]
@@ -735,7 +745,7 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-vayeshev-5675-02-s03-01",
+      "citation_id": "cit-vayeshev-5675-06-s03-01",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 6,
@@ -758,7 +768,7 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.85,
-        "audit_id": "aud-cit-vayeshev-5675-02-s03-01",
+        "audit_id": "aud-cit-vayeshev-5675-06-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.7131,
@@ -916,7 +926,7 @@
       "source_version_url": "https://www.sefaria.org/Psalms_114.3",
       "cited_via": [
         {
-          "citation_id": "cit-vayeshev-5675-02-s03-03",
+          "citation_id": "cit-vayeshev-5675-06-s03-03",
           "sefaria_ref": "Midrash Tanchuma Buber, Nasso 34:1",
           "display_he": "מדרש תנחומא (בובר), נשא ל״ד:א׳",
           "source_text_available": true,
@@ -978,7 +988,7 @@
       "source_version_url": "https://www.sefaria.org/Midrash_Tanchuma,_Beshalach_2.2",
       "cited_via": [
         {
-          "citation_id": "cit-vayeshev-5675-02-s03-03",
+          "citation_id": "cit-vayeshev-5675-06-s03-03",
           "sefaria_ref": "Midrash Tanchuma Buber, Nasso 34:1",
           "display_he": "מדרש תנחומא (בובר), נשא ל״ד:א׳",
           "source_text_available": true,
@@ -994,7 +1004,7 @@
       ]
     },
     {
-      "citation_id": "cit-vayeshev-5675-02-s03-03",
+      "citation_id": "cit-vayeshev-5675-06-s03-03",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 99,
@@ -1016,7 +1026,7 @@
         "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5675-02-s03-03",
+        "audit_id": "aud-cit-vayeshev-5675-06-s03-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9218,
@@ -1126,7 +1136,7 @@
       },
       "chain_children": [
         {
-          "citation_id": "cit-vayeshev-5675-02-s03-06",
+          "citation_id": "cit-vayeshev-5675-06-s03-06",
           "sefaria_ref": "Exodus 24:7",
           "display_he": "שמות כ״ד:ז׳",
           "source_text_available": true,
@@ -1136,7 +1146,7 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-vayeshev-5675-02-s03-06",
+      "citation_id": "cit-vayeshev-5675-06-s03-06",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 682,
@@ -1158,7 +1168,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5675-02-s03-06",
+        "audit_id": "aud-cit-vayeshev-5675-06-s03-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9397,
@@ -1204,7 +1214,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-vayeshev-5675-02-s03-07",
+      "citation_id": "cit-vayeshev-5675-06-s03-07",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 705,
@@ -1227,7 +1237,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
-        "audit_id": "aud-cit-vayeshev-5675-02-s03-07",
+        "audit_id": "aud-cit-vayeshev-5675-06-s03-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.8448,
@@ -1254,7 +1264,7 @@
       "source_version_url": "https://www.sefaria.org/Sanhedrin_37a.6",
       "chain_children": [
         {
-          "citation_id": "cit-vayeshev-5675-02-s03-08",
+          "citation_id": "cit-vayeshev-5675-06-s03-08",
           "sefaria_ref": "Song of Songs 7:3",
           "display_he": "שיר השירים ז׳:ג׳",
           "source_text_available": true,
@@ -1273,7 +1283,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-vayeshev-5675-02-s03-08",
+      "citation_id": "cit-vayeshev-5675-06-s03-08",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 800,
@@ -1295,7 +1305,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5675-02-s03-08",
+        "audit_id": "aud-cit-vayeshev-5675-06-s03-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9397,
@@ -1322,7 +1332,7 @@
       "source_version_url": "https://www.sefaria.org/Song_of_Songs_7.3",
       "cited_via": [
         {
-          "citation_id": "cit-vayeshev-5675-02-s03-07",
+          "citation_id": "cit-vayeshev-5675-06-s03-07",
           "sefaria_ref": "Sanhedrin 37a:6",
           "display_he": "סנהדרין ל״ז ע״א",
           "source_text_available": true,
@@ -1333,7 +1343,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-vayeshev-5675-02-s04-01",
+      "citation_id": "cit-vayeshev-5675-06-s04-01",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 15,
@@ -1355,7 +1365,7 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.97,
-        "audit_id": "aud-cit-vayeshev-5675-02-s04-01",
+        "audit_id": "aud-cit-vayeshev-5675-06-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9304,
@@ -1393,7 +1403,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-vayeshev-5675-02-s04-03",
+      "citation_id": "cit-vayeshev-5675-06-s04-03",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 66,
@@ -1416,7 +1426,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
-        "audit_id": "aud-cit-vayeshev-5675-02-s04-03",
+        "audit_id": "aud-cit-vayeshev-5675-06-s04-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.919,
@@ -1451,7 +1461,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-vayeshev-5675-02-s04-04",
+      "citation_id": "cit-vayeshev-5675-06-s04-04",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 177,
@@ -1474,7 +1484,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
-        "audit_id": "aud-cit-vayeshev-5675-02-s04-04",
+        "audit_id": "aud-cit-vayeshev-5675-06-s04-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9397,
@@ -1511,7 +1521,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-vayeshev-5675-02-s04-06",
+      "citation_id": "cit-vayeshev-5675-06-s04-06",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 520,
@@ -1534,7 +1544,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5675-02-s04-06",
+        "audit_id": "aud-cit-vayeshev-5675-06-s04-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.747,
@@ -1559,12 +1569,6 @@
       "source_license_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_12",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Ner_Mitzvah,_Volume_II_12",
-      "quote_spans": [
-        [
-          165,
-          305
-        ]
-      ],
       "apparatus_tier": "makor",
       "source_text_available": true
     },
@@ -1603,7 +1607,7 @@
           "dimensions": {
             "lexical_fidelity": 0.3285,
             "relevance": 0.4229,
-            "topic_alignment": 0.5577,
+            "topic_alignment": 0.5578,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

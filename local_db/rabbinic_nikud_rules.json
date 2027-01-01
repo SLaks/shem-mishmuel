@@ -7377,6 +7377,312 @@
         "ה'",
         "יהוה"
       ]
+    },
+    {
+      "rule_id": "colloc_matzpun_halev",
+      "stem": "מצפון",
+      "target_pointed": "מַצְפּוּן",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ב",
+        "מ",
+        "כ",
+        "ל"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "הלב",
+        "לבו",
+        "לבם"
+      ]
+    },
+    {
+      "rule_id": "colloc_hachayos_animals",
+      "stem": "החיות",
+      "target_pointed": "הַחַיּוֹת",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "כ",
+        "מ",
+        "ש"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_any_window": {
+        "radius": 5,
+        "tokens": [
+          "נמר",
+          "עז",
+          "ארי",
+          "אריה",
+          "בהמות",
+          "הבהמות",
+          "חיות"
+        ],
+        "match_proclitics": true
+      }
+    },
+    {
+      "rule_id": "colloc_avonos_sins_context",
+      "stem": "עונות",
+      "target_pointed": "עֲוֹנוֹת",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ב",
+        "מ",
+        "ה",
+        "ל",
+        "ש"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_any_window": {
+        "radius": 4,
+        "tokens": [
+          "שבאדם",
+          "מפריעים",
+          "חטאתי",
+          "חטאים",
+          "פשעים",
+          "עבירות",
+          "העונות"
+        ],
+        "match_proclitics": true
+      }
+    },
+    {
+      "rule_id": "colloc_nitzachon_vedin",
+      "stem": "נצחון",
+      "target_pointed": "נִצָּחוֹן",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ב",
+        "ל",
+        "ה"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "ודין",
+        "הדין"
+      ]
+    },
+    {
+      "rule_id": "colloc_nes_leyisrael",
+      "stem": "נס",
+      "target_pointed": "נֵס",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ה",
+        "ב",
+        "ל",
+        "כ",
+        "ש"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "לישראל",
+        "גדול",
+        "חנוכה",
+        "גלוי"
+      ]
+    },
+    {
+      "rule_id": "colloc_nagof_verafof",
+      "stem": "נגוף",
+      "target_pointed": "נָגוּף",
+      "allowed_prefixes": [
+        "",
+        "ו"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "ורפוא"
+      ]
+    },
+    {
+      "rule_id": "colloc_nitnah_hatorah",
+      "stem": "נתנה",
+      "target_pointed": "נִתְּנָה",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ש",
+        "כש",
+        "שלא"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "התורה",
+        "תורה",
+        "להם"
+      ]
+    },
+    {
+      "rule_id": "colloc_razin_deoraysa",
+      "stem": "רזין",
+      "target_pointed": "רָזִין",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ד",
+        "ב"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "דאורייתא",
+        "טמירין",
+        "דרזין"
+      ]
+    },
+    {
+      "rule_id": "colloc_bekhur_habarzel",
+      "stem": "בכור",
+      "target_pointed": "בְּכוּר",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ש"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "הברזל"
+      ]
+    },
+    {
+      "rule_id": "colloc_taavah_lalev",
+      "stem": "תאוה",
+      "target_pointed": "תַּאֲוָה",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ה",
+        "ב",
+        "ל",
+        "ש",
+        "מה",
+        "שה",
+        "וה"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_any_window": {
+        "radius": 4,
+        "tokens": [
+          "מתיחסת",
+          "ללב",
+          "חמדה",
+          "גופנית",
+          "התאוה"
+        ],
+        "match_proclitics": true
+      }
+    },
+    {
+      "rule_id": "colloc_misavos_yearning",
+      "stem": "מתאוות",
+      "target_pointed": "מִתַּאֲווֹת",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ש"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_any_window": {
+        "radius": 4,
+        "tokens": [
+          "להתקדש",
+          "לפרוש",
+          "לדבקה",
+          "אליו"
+        ],
+        "match_proclitics": true
+      }
+    },
+    {
+      "rule_id": "colloc_mekarvan_piel",
+      "stem": "מקרבן",
+      "target_pointed": "מְקָרְבָן",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ש"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_prev": [
+        "הוא",
+        "שהוא",
+        "איננו",
+        "אינו",
+        "הי'"
+      ]
+    },
+    {
+      "rule_id": "colloc_merachakam_piel",
+      "stem": "מרחקם",
+      "target_pointed": "מְרַחֲקָם",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ש"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_prev": [
+        "הוא",
+        "שהוא",
+        "שיוסף",
+        "יוסף",
+        "איננו"
+      ]
+    },
+    {
+      "rule_id": "colloc_veheglinu_meartzenu",
+      "stem": "והגלינו",
+      "target_pointed": "וְהֶגְלִינוּ",
+      "allowed_prefixes": [
+        ""
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "מארצנו"
+      ]
+    },
+    {
+      "rule_id": "colloc_shammah_thither",
+      "stem": "שמה",
+      "target_pointed": "שָׁמָּה",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ל"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_prev": [
+        "ביאתו",
+        "בפועל",
+        "לכתו",
+        "ירדו",
+        "בואו"
+      ]
+    },
+    {
+      "rule_id": "colloc_legalus_into_exile",
+      "stem": "לגלות",
+      "target_pointed": "לְגָלוּת",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ש"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_prev": [
+        "שיתפום",
+        "שיתפסום",
+        "ירדו",
+        "שיצאו",
+        "הלכו"
+      ]
     }
   ],
   "homograph_traps": [

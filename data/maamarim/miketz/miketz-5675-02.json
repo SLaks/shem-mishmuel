@@ -517,48 +517,44 @@
       "category": "zohar_kabbalah",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "זוהר הקדוש, כי תצא י״ב:ס״ב",
-      "sefaria_ref": "Zohar, Ki Teitzei 12:62",
-      "sefaria_url": "https://www.sefaria.org/Zohar,_Ki_Teitzei_12.62",
-      "canonical_excerpt_he": "...עָנִי וְרוֹכֵב עַל חֲמוֹר. וְחַד אִיהוּ, (דברים ל״ג:י״ז) בְּכוֹר שׁוֹרוֹ, דָּא מָשִׁיחַ בֶּן יוֹסֵף. וְהַאי אִיהוּ (שמות כ״א:ל״ג) כִּי יִכְרֶה אִישׁ בּוֹר וְלֹא יְכַסֶּנּוּ וְנָפַל שָׁמָּה שׁוֹר אוֹ חֲמוֹר. וּבְגִין דָּא אִקְרֵי מָשִׁיחַ, בַּר נַפְלֵי. וְאִיהִי נַפְלַת בַּתְרַיְיהוּ, וְאִתְּמַר עָלָהּ, (עמוס ה׳:ב׳) נָפְלָה לֹא תוֹסִיף קוּם בְּתוּלַת יִשְׂרָאֵל. וְאַנְתְּ הוּא (שמות כ״א:ל״ד) בַּעַל הַבּוֹר יְשַׁלֵּם כֶּסֶף יָשִׁיב לִבְעָלָיו. וְהַמֵּת יִהְיֶה לּוֹ, דָּא מָשִׁיחַ בֶּן יוֹסֵף, דְּעָתִיד לְאִתְקָטְלָא. (מצאתי כאן חלק כמו ד' שורות ונראה שחסר)",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "source_url": "https://www.sefaria.org/Zohar,_Ki_Teitzei_12.62",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
+      "display_ref_he": "זוהר הקדוש",
+      "sefaria_ref": "External:זוהר הקדוש",
+      "sefaria_url": "",
+      "canonical_excerpt_he": "",
+      "source_text_available": false,
+      "source_provider": "unavailable",
       "verification": {
-        "status": "verified_paraphrase",
+        "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
         "confidence": 0.86,
         "audit_id": "aud-cit-cue-miketz-5675-02-s02-144",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5158,
+          "composite_score": 0.45,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.2092,
-            "relevance": 0.3458,
-            "topic_alignment": 0.2666,
+            "lexical_fidelity": 0.45,
+            "relevance": 0.45,
+            "topic_alignment": 0.74,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
+            "chronological_plausibility": 0.95
           },
           "action_flags": [
-            "MISSING_RARE_IDF"
+            "UNVERIFIED_EXTERNAL_TEXT"
           ],
-          "recommended_action": "blind_review_lexical_fidelity"
+          "recommended_action": "resolve_external_source_text"
         }
       },
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Zohar,_Ki_Teitzei_12.62",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Zohar,_Ki_Teitzei_12.62",
-      "apparatus_tier": "remez"
+      "apparatus_tier": "remez",
+      "unresolved_source_id": "unres-4b5e522ede"
     }
   ],
   "parallels": [

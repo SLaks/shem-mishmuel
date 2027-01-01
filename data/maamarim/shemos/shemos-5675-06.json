@@ -361,8 +361,7 @@
             "cit-shemos-5675-06-02",
             "cit-shemos-5675-06-06",
             "cit-vc-shemos-5675-06-s02-01",
-            "cit-mem-shemos-5675-06-s02-01",
-            "cit-mem-shemos-5675-06-s02-02"
+            "cit-mem-shemos-5675-06-s02-01"
           ],
           "linked_parallel_ids": [
             "par-shemos-5675-06-03",
@@ -659,9 +658,6 @@
             "avodah": 0.2048
           },
           "resolves_step_id": "p2-m1",
-          "linked_citation_ids": [
-            "cit-mem-shemos-5675-06-s04-01"
-          ],
           "linked_self_ref_ids": [
             "sref-knal-shemos-5675-06-s04-0"
           ]
@@ -685,7 +681,7 @@
         "k1"
       ],
       "source_raw": "ולפי\"ז מיושב נמי הא דנעשה להם נס ונתרפא מצרעתו דאז עדיין לא נתעורר ענין יציאת מצרים עד פרשה שלאחרי', וא\"כ לעשות נס לישראל הי' דומה לרוצה להזין את העובר שבמעי' שאין שום דרך אלא באמצעות האם, וע\"כ בהכרח שנס לישראל הלך דרך עליו ע\"כ נתרפא מצרעתו:",
-      "source_nikud": "ולפי\"ז מְיוּשָּׁב נַמִּי הָא דְּנַעֲשָׂה לָהֶם נֵס וְנִתְרַפֵּא מִצָּרַעְתּוֹ דְּאָז עֲדַיִין לֹא נִתְעוֹרֵר עִנְיַן יְצִיאַת מִצְרַיִם עַד פָּרָשָׁה שֶׁלְּאַחֲרֶי', וא\"כ לַעֲשׂוֹת נֵס לְיִשְׂרָאֵל הָיָ' דּוֹמֶה לְרוֹצֶה לְהָזִין אֶת הָעוּבָּר שֶׁבְּמֵעֶי' שֶׁאֵין שׁוּם דֶּרֶךְ אֶלָּא בְּאֶמְצָעוּת הָאֵם, וע\"כ בְּהֶכְרֵחַ שֶׁנָּס לְיִשְׂרָאֵל הָלַךְ דֶּרֶךְ עָלָיו ע\"כ נִתְרַפֵּא מִצָּרַעְתּוֹ:",
+      "source_nikud": "ולפי\"ז מְיוּשָּׁב נַמִּי הָא דְּנַעֲשָׂה לָהֶם נֵס וְנִתְרַפֵּא מִצָּרַעְתּוֹ דְּאָז עֲדַיִין לֹא נִתְעוֹרֵר עִנְיַן יְצִיאַת מִצְרַיִם עַד פָּרָשָׁה שֶׁלְּאַחֲרֶי', וא\"כ לַעֲשׂוֹת נֵס לְיִשְׂרָאֵל הָיָ' דּוֹמֶה לְרוֹצֶה לְהָזִין אֶת הָעוּבָּר שֶׁבְּמֵעֶי' שֶׁאֵין שׁוּם דֶּרֶךְ אֶלָּא בְּאֶמְצָעוּת הָאֵם, וע\"כ בְּהֶכְרֵחַ שֶׁנֵּס לְיִשְׂרָאֵל הָלַךְ דֶּרֶךְ עָלָיו ע\"כ נִתְרַפֵּא מִצָּרַעְתּוֹ:",
       "rashei_tevos": [
         {
           "char_start": 0,
@@ -913,7 +909,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.9182,
-            "relevance": 0.9679,
+            "relevance": 0.9678,
             "topic_alignment": 0.88,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -943,9 +939,9 @@
       "citation_id": "cit-shemos-5675-06-06",
       "seg_index": 2,
       "source_anchor": {
-        "char_start": 280,
+        "char_start": 283,
         "char_end": 337,
-        "exact_text": "ד' ומה בין יציאת מצרים לקריעת ים סוף אלא שיציאת מצרים קשה"
+        "exact_text": "ומה בין יציאת מצרים לקריעת ים סוף אלא שיציאת מצרים קשה"
       },
       "category": "midrash_aggadah",
       "citation_mode": "direct_quote",
@@ -984,12 +980,6 @@
           "recommended_action": "none"
         }
       },
-      "quote_spans": [
-        [
-          57,
-          144
-        ]
-      ],
       "apparatus_tier": "makor",
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Shemot_Rabbah_22.3",
@@ -1007,6 +997,12 @@
             ]
           ]
         }
+      ],
+      "quote_spans": [
+        [
+          57,
+          144
+        ]
       ]
     },
     {
@@ -1120,77 +1116,20 @@
       "angle_id": "ang-86763033"
     },
     {
-      "citation_id": "cit-mem-shemos-5675-06-s02-02",
-      "seg_index": 2,
-      "source_anchor": {
-        "char_start": 434,
-        "char_end": 447,
-        "exact_text": "בקריעת ים סוף"
-      },
-      "category": "bavli",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "פסחים קי״ח ע״א",
-      "sefaria_ref": "Pesachim 118a:10",
-      "sefaria_url": "https://www.sefaria.org/Pesachim_118a.10",
-      "canonical_excerpt_he": "אָמַר רַב שֵׁיזְבִי מִשְּׁמֵיהּ דְּרַבִּי אֶלְעָזָר בֶּן עֲזַרְיָה: קָשִׁין מְזוֹנוֹתָיו שֶׁל אָדָם כִּקְרִיעַת יַם סוּף, דִּכְתִיב: ״נוֹתֵן לֶחֶם לְכׇל בָּשָׂר״, וּסְמִיךְ לֵיהּ: ״לְגוֹזֵר יַם סוּף לִגְזָרִים״. ... אָמַר רַב שֵׁיזְבִי מִשְּׁמֵיהּ דְּרַבִּי אֶלְעָזָר בֶּן עֲזַרְיָה: קָשִׁין מְזוֹנוֹתָיו שֶׁל אָדָם כִּקְרִיעַת יַם סוּף, דִּכְתִיב: נֹתֵן לֶחֶם לְכׇל בָּשָׂר, וְסָמִיךְ לֵיהּ: לְגֹזֵר יַם סוּף לִגְזָרִים.",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-shemos-5675-06-s02-02",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9033,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.825,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Pesachim_118a.10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pesachim_118a.10",
-      "apparatus_tier": "remez",
-      "quote_spans": [
-        [
-          100,
-          120
-        ]
-      ]
-    },
-    {
       "citation_id": "cit-mem-shemos-5675-06-s02-03",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 603,
-        "char_end": 651,
-        "exact_text": "לקו חמשים מכות, וא\"כ קריעת ים סוף הי' רבותא יותר"
+        "char_end": 617,
+        "exact_text": "לקו חמשים מכות"
       },
-      "category": "rishonim",
+      "category": "liturgy",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "תולדות יצחק על התורה, שמות ל״ב:א׳:א׳",
-      "sefaria_ref": "Toledot Yitzchak on Torah, Exodus 32:1:1",
-      "sefaria_url": "https://www.sefaria.org/Toledot_Yitzchak_on_Torah%2C_Exodus_32.1.1",
-      "canonical_excerpt_he": "...ושכחו כל הטובות שעשה הש\"י עמהם וכמה מעלות טובות למקום עלינו העשר מכות וקריעת ים סוף ומן ובאר ולמה היו כל כך כפויי טובה ומתן תורה היה קרוב מאד ועדיין לא נסעו מהר סיני שבו קבלו התורה וכמו שאמר דוד ע\"ה יעשו עגל בחורב לומר שאם היו עושים במקום אחר לא היה כל כך מן התימה: הספק הב' גם כן לישראל מה היתה כוונתם באמרם עשה לנו אלהים אם כוונתם ע\"ז איך אמרו כי זה משה האיש שמשה אינו אלוה ואם כוונתם מנהיג במקום משה איך אמר עשו להם עגל מסכה וישתחוו לו ויזבחו לו ויאמרו אלה אלהיך ישראל:...",
+      "display_ref_he": "הגדה של פסח, מגיד, עשר מכות י״ז",
+      "sefaria_ref": "Pesach Haggadah, Magid, The Ten Plagues 17",
+      "sefaria_url": "https://www.sefaria.org/Pesach_Haggadah,_Magid,_The_Ten_Plagues.17",
+      "canonical_excerpt_he": "רבי יוסי הגלילי אומר מניין אתה אומר שלקו המצרים במצרים עשר מכות ועל הים לקו חמשים מכות במצרים מה הוא אומר ויאמרו החרטומים אל פרעה אצבע אלהים היא ועל הים מה הוא אומר וירא ישראל את היד הגדולה אשר עשה ה' במצרים ויראו העם את ה' ויאמינו בה' ובמשה עבדו כמה לקו באצבע עשר מכות אמור מעתה במצרים לקו עשר מכות ועל הים לקו חמשים מכות",
       "source_text_available": true,
       "source_provider": "sefaria",
       "diyuk_check": {
@@ -1204,13 +1143,13 @@
         "audit_id": "aud-cit-mem-shemos-5675-06-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6962,
-          "weakest_dimension": "span_boundary_integrity",
+          "composite_score": 0.666,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.5358,
-            "relevance": 0.8931,
-            "topic_alignment": 0.6579,
+            "lexical_fidelity": 0.4894,
+            "relevance": 0.7159,
+            "topic_alignment": 0.6217,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.5,
@@ -1224,16 +1163,16 @@
         }
       },
       "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Toledot_Yitzchak_on_Torah,_Exodus_32.1.1",
+      "source_license_url": "https://www.sefaria.org/Pesach_Haggadah,_Magid,_The_Ten_Plagues.17",
       "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Toledot_Yitzchak_on_Torah,_Exodus_32.1.1",
+      "source_version_url": "https://www.sefaria.org/Pesach_Haggadah,_Magid,_The_Ten_Plagues.17",
+      "apparatus_tier": "makor",
       "quote_spans": [
         [
-          73,
+          72,
           86
         ]
-      ],
-      "apparatus_tier": "makor"
+      ]
     },
     {
       "citation_id": "cit-shemos-5675-06-04",
@@ -1384,7 +1323,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6127,
-            "relevance": 0.709,
+            "relevance": 0.7091,
             "topic_alignment": 0.7179,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1413,63 +1352,6 @@
       "source_version_url": "https://www.sefaria.org/Jerusalem_Talmud_Berakhot_8.5.8",
       "angle_id": "ang-72a26975",
       "angle_label_he": "משל העובר במעי האם והיפוך המכות לטובת ישראל"
-    },
-    {
-      "citation_id": "cit-mem-shemos-5675-06-s04-01",
-      "seg_index": 4,
-      "source_anchor": {
-        "char_start": 174,
-        "char_end": 187,
-        "exact_text": "בקריעת ים סוף"
-      },
-      "category": "bavli",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "פסחים קי״ח ע״א",
-      "sefaria_ref": "Pesachim 118a:10",
-      "sefaria_url": "https://www.sefaria.org/Pesachim_118a.10",
-      "canonical_excerpt_he": "אָמַר רַב שֵׁיזְבִי מִשְּׁמֵיהּ דְּרַבִּי אֶלְעָזָר בֶּן עֲזַרְיָה: קָשִׁין מְזוֹנוֹתָיו שֶׁל אָדָם כִּקְרִיעַת יַם סוּף, דִּכְתִיב: ״נוֹתֵן לֶחֶם לְכׇל בָּשָׂר״, וּסְמִיךְ לֵיהּ: ״לְגוֹזֵר יַם סוּף לִגְזָרִים״. ... אָמַר רַב שֵׁיזְבִי מִשְּׁמֵיהּ דְּרַבִּי אֶלְעָזָר בֶּן עֲזַרְיָה: קָשִׁין מְזוֹנוֹתָיו שֶׁל אָדָם כִּקְרִיעַת יַם סוּף, דִּכְתִיב: נֹתֵן לֶחֶם לְכׇל בָּשָׂר, וְסָמִיךְ לֵיהּ: לְגֹזֵר יַם סוּף לִגְזָרִים.",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-shemos-5675-06-s04-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9033,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 0.825,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Pesachim_118a.10",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Pesachim_118a.10",
-      "apparatus_tier": "remez",
-      "quote_spans": [
-        [
-          100,
-          120
-        ]
-      ]
     }
   ],
   "parallels": [

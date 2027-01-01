@@ -701,7 +701,7 @@
           },
           "resolves_step_id": "p2-m1",
           "linked_citation_ids": [
-            "cit-qc-chanukah-5677-02-s02-01",
+            "cit-chanukah-5677-02-s02-01-2",
             "cit-chanukah-5677-02-s02-21",
             "cit-chanukah-5677-02-s02-22",
             "cit-chanukah-5677-02-s02-23"
@@ -755,7 +755,7 @@
           "dimensions": {
             "lexical_fidelity": 1.0,
             "relevance": 1.0,
-            "topic_alignment": 0.9143,
+            "topic_alignment": 0.9141,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -911,12 +911,12 @@
         "audit_id": "aud-cit-ob-chanukah-5677-02-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.784,
+          "composite_score": 0.7839,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.74,
-            "relevance": 0.6352,
+            "relevance": 0.635,
             "topic_alignment": 0.8172,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1472,11 +1472,11 @@
       "cited_via": [
         {
           "citation_id": "cit-chanukah-5677-02-s02-15",
-          "sefaria_ref": "External:אבני נזר",
-          "display_he": "אבני נזר",
+          "sefaria_ref": "External:אבני נזר (מסורת בית אבא)",
+          "display_he": "אבני נזר (מסורת בית אבא)",
           "source_text_available": false,
           "source_provider": "unavailable",
-          "unresolved_source_id": "unres-cit-chanukah-5677-02-s02-15"
+          "unresolved_source_id": "unres-60f119e435"
         }
       ],
       "quote_spans": [
@@ -1501,8 +1501,8 @@
       "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "אבני נזר",
-      "sefaria_ref": "External:אבני נזר",
+      "display_ref_he": "אבני נזר (מסורת בית אבא)",
+      "sefaria_ref": "External:אבני נזר (מסורת בית אבא)",
       "sefaria_url": "",
       "canonical_excerpt_he": "",
       "verification": {
@@ -1533,7 +1533,7 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5677-02-s02-15",
+      "unresolved_source_id": "unres-60f119e435",
       "chain_children": [
         {
           "citation_id": "cit-chanukah-5677-02-s02-16",
@@ -1661,7 +1661,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-qc-chanukah-5677-02-s02-01",
+      "citation_id": "cit-chanukah-5677-02-s02-01-2",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 2295,
@@ -1684,7 +1684,7 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.95,
-        "audit_id": "aud-cit-qc-chanukah-5677-02-s02-01",
+        "audit_id": "aud-cit-chanukah-5677-02-s02-01-2",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9397,

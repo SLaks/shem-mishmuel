@@ -224,15 +224,15 @@
             "avodah": 0.0848
           },
           "linked_citation_ids": [
-            "cit-chanukah-5680-06-s10-01",
-            "cit-chanukah-5680-06-s10-02",
-            "cit-chanukah-5680-06-s10-03",
-            "cit-chanukah-5680-06-s10-04",
-            "cit-chanukah-5680-06-s10-05",
-            "cit-chanukah-5680-06-s10-07",
-            "cit-chanukah-5680-06-s10-08",
-            "cit-chanukah-5680-06-s10-09",
-            "cit-chanukah-5680-06-s10-10"
+            "cit-chanukah-5680-09-s10-01",
+            "cit-chanukah-5680-09-s10-02",
+            "cit-chanukah-5680-09-s10-03",
+            "cit-chanukah-5680-09-s10-04",
+            "cit-chanukah-5680-09-s10-05",
+            "cit-chanukah-5680-09-s10-07",
+            "cit-chanukah-5680-09-s10-08",
+            "cit-chanukah-5680-09-s10-09",
+            "cit-chanukah-5680-09-s10-10"
           ]
         }
       ]
@@ -359,10 +359,10 @@
             "par-chanukah-5680-09-02"
           ],
           "linked_citation_ids": [
-            "cit-chanukah-5680-06-s11-01",
-            "cit-chanukah-5680-06-s11-02",
-            "cit-chanukah-5680-06-s11-03",
-            "cit-chanukah-5680-06-s11-05"
+            "cit-chanukah-5680-09-s11-01",
+            "cit-chanukah-5680-09-s11-02",
+            "cit-chanukah-5680-09-s11-03",
+            "cit-chanukah-5680-09-s11-05"
           ]
         }
       ]
@@ -370,7 +370,7 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-chanukah-5680-06-s10-01",
+      "citation_id": "cit-chanukah-5680-09-s10-01",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 0,
@@ -392,7 +392,7 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.97,
-        "audit_id": "aud-cit-chanukah-5680-06-s10-01",
+        "audit_id": "aud-cit-chanukah-5680-09-s10-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.7577,
@@ -429,7 +429,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-chanukah-5680-06-s10-02",
+      "citation_id": "cit-chanukah-5680-09-s10-02",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 61,
@@ -452,16 +452,16 @@
         "status": "verified_girsa_variant",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
-        "audit_id": "aud-cit-chanukah-5680-06-s10-02",
+        "audit_id": "aud-cit-chanukah-5680-09-s10-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5915,
+          "composite_score": 0.5914,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.325,
-            "relevance": 0.6032,
-            "topic_alignment": 0.3397,
+            "relevance": 0.6024,
+            "topic_alignment": 0.3394,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 0.88,
@@ -490,7 +490,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-chanukah-5680-06-s10-03",
+      "citation_id": "cit-chanukah-5680-09-s10-03",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 86,
@@ -512,7 +512,7 @@
         "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5680-06-s10-03",
+        "audit_id": "aud-cit-chanukah-5680-09-s10-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9397,
@@ -548,7 +548,7 @@
       "apparatus_tier": "remez"
     },
     {
-      "citation_id": "cit-chanukah-5680-06-s10-04",
+      "citation_id": "cit-chanukah-5680-09-s10-04",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 130,
@@ -571,7 +571,7 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 1.0,
-        "audit_id": "aud-cit-chanukah-5680-06-s10-04",
+        "audit_id": "aud-cit-chanukah-5680-09-s10-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9397,
@@ -607,7 +607,7 @@
       ]
     },
     {
-      "citation_id": "cit-chanukah-5680-06-s10-05",
+      "citation_id": "cit-chanukah-5680-09-s10-05",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 348,
@@ -630,16 +630,16 @@
         "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.75,
-        "audit_id": "aud-cit-chanukah-5680-06-s10-05",
+        "audit_id": "aud-cit-chanukah-5680-09-s10-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5151,
+          "composite_score": 0.5152,
           "weakest_dimension": "relevance",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.375,
-            "relevance": 0.2124,
-            "topic_alignment": 0.2163,
+            "relevance": 0.2125,
+            "topic_alignment": 0.2164,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -655,12 +655,6 @@
       "source_text_available": true,
       "source_provider": "sefaria",
       "source_url": "https://www.sefaria.org/Mishneh_Torah,_Substituted_Offerings_4.13",
-      "quote_spans": [
-        [
-          91,
-          179
-        ]
-      ],
       "source_license": "See Sefaria Source Edition",
       "source_license_url": "https://www.sefaria.org/Mishneh_Torah,_Substituted_Offerings_4.13",
       "source_version_title": "Sefaria Digital Library",
@@ -668,7 +662,7 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-chanukah-5680-06-s10-07",
+      "citation_id": "cit-chanukah-5680-09-s10-07",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 390,
@@ -690,7 +684,7 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5680-06-s10-07",
+        "audit_id": "aud-cit-chanukah-5680-09-s10-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9397,
@@ -725,20 +719,20 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-chanukah-5680-06-s10-08",
+      "citation_id": "cit-chanukah-5680-09-s10-08",
       "seg_index": 1,
       "source_anchor": {
-        "char_start": 407,
+        "char_start": 413,
         "char_end": 429,
-        "exact_text": "במצות ועשית הישר והטוב"
+        "exact_text": "ועשית הישר והטוב"
       },
-      "category": "rishonim",
+      "category": "tanach",
       "citation_mode": "implicit_allusion",
       "usage_role": "proof_text",
-      "display_ref_he": "רמב\"ן על דברים ו׳:י״ח:א׳",
-      "sefaria_ref": "Ramban on Deuteronomy 6:18:1",
-      "sefaria_url": "https://www.sefaria.org/Ramban_on_Deuteronomy_6.18.1",
-      "canonical_excerpt_he": "וְעָשִׂיתָ הַיָּשָׁר וְהַטּוֹב בְּעֵינֵי ה', עַל דֶּרֶךְ הַפְּשָׁט יֹאמַר תִּשְׁמְרוּ מִצְוֹת הַשֵּׁם וְעֵדֹתָיו וְחֻקּוֹתָיו, וּתְכַוֵּן בַּעֲשִׂיָּתָן לַעֲשׂוֹת הַטּוֹב וְהַיָּשָׁר בְּעֵינָיו בִּלְבַד. וּלְמַעַן יִיטַב לָךְ, הַבְטָחָה, יֹאמַר כִּי בַּעֲשׂוֹתְךָ הַטּוֹב בְּעֵינָיו יִיטַב לָךְ, כִּי הַשֵּׁם מֵטִיב לַטּוֹבִים וְלִישָׁרִים בְּלִבּוֹתָם. וּלְרַבּוֹתֵינוּ בָּזֶה מִדְרָשׁ יָפֶה, אָמְרוּ זוֹ פְּשָׁרָה וְלִפְנִים מִשּׁוּרַת הַדִּין. וְהַכַּוָּנָה בָּזֶה כִּי מִתְּחִלָּה אָמַר שֶׁתִּשְׁמֹר חֻקּוֹתָיו וְעֵדֹתָיו אֲשֶׁר צִוְּךָ, וְעַתָּה יֹאמַר...",
+      "display_ref_he": "דברים ו׳:י״ח",
+      "sefaria_ref": "Deuteronomy 6:18",
+      "sefaria_url": "https://www.sefaria.org/Deuteronomy_6.18",
+      "canonical_excerpt_he": "וְעָשִׂ֛יתָ הַיָּשָׁ֥ר וְהַטּ֖וֹב בְּעֵינֵ֣י יְהֹוָ֑ה לְמַ֙עַן֙ יִ֣יטַב לָ֔ךְ וּבָ֗אתָ וְיָֽרַשְׁתָּ֙ אֶת־הָאָ֣רֶץ הַטֹּבָ֔ה אֲשֶׁר־נִשְׁבַּ֥ע יְהֹוָ֖ה לַאֲבֹתֶֽיךָ׃",
       "diyuk_check": {
         "has_verbal_diyuk": false,
         "diyuk_phrase_in_sefaria": false,
@@ -748,73 +742,16 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5680-06-s10-08",
+        "audit_id": "aud-cit-chanukah-5680-09-s10-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.9283,
-          "weakest_dimension": "topic_alignment",
+          "composite_score": 0.826,
+          "weakest_dimension": "lexical_fidelity",
           "triage_tier": "high",
           "dimensions": {
-            "lexical_fidelity": 0.8833,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "none"
-        }
-      },
-      "source_provider": "sefaria",
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Ramban_on_Deuteronomy_6.18.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Ramban_on_Deuteronomy_6.18.1",
-      "quote_spans": [
-        [
-          0,
-          30
-        ]
-      ],
-      "apparatus_tier": "remez",
-      "source_text_available": true
-    },
-    {
-      "citation_id": "cit-chanukah-5680-06-s10-09",
-      "seg_index": 1,
-      "source_anchor": {
-        "char_start": 413,
-        "char_end": 429,
-        "exact_text": "ועשית הישר והטוב"
-      },
-      "category": "tanach",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "דברים ו׳:י״ח",
-      "sefaria_ref": "Deuteronomy 6:18",
-      "sefaria_url": "https://www.sefaria.org/Deuteronomy_6.18",
-      "canonical_excerpt_he": "וְעָשִׂ֛יתָ הַיָּשָׁ֥ר וְהַטּ֖וֹב בְּעֵינֵ֣י יְהֹוָ֑ה לְמַ֙עַן֙ יִ֣יטַב לָ֔ךְ וּבָ֗אתָ וְיָֽרַשְׁתָּ֙ אֶת־הָאָ֣רֶץ הַטֹּבָ֔ה אֲשֶׁר־נִשְׁבַּ֥ע יְהֹוָ֖ה לַאֲבֹתֶֽיךָ׃",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.97,
-        "audit_id": "aud-cit-chanukah-5680-06-s10-09",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.9397,
-          "weakest_dimension": "topic_alignment",
-          "triage_tier": "high",
-          "dimensions": {
-            "lexical_fidelity": 1.0,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
+            "lexical_fidelity": 0.7208,
+            "relevance": 0.7689,
+            "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -830,17 +767,17 @@
       "source_license_url": "https://www.sefaria.org/Deuteronomy_6.18",
       "source_version_title": "Sefaria Digital Library",
       "source_version_url": "https://www.sefaria.org/Deuteronomy_6.18",
+      "apparatus_tier": "remez",
+      "source_text_available": true,
       "quote_spans": [
         [
           0,
           33
         ]
-      ],
-      "apparatus_tier": "makor",
-      "source_text_available": true
+      ]
     },
     {
-      "citation_id": "cit-chanukah-5680-06-s10-10",
+      "citation_id": "cit-chanukah-5680-09-s10-10",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 469,
@@ -863,7 +800,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
-        "audit_id": "aud-cit-chanukah-5680-06-s10-10",
+        "audit_id": "aud-cit-chanukah-5680-09-s10-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.6579,
@@ -872,7 +809,7 @@
           "dimensions": {
             "lexical_fidelity": 0.4262,
             "relevance": 0.6417,
-            "topic_alignment": 0.4569,
+            "topic_alignment": 0.4568,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -928,7 +865,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-chanukah-5680-06-s11-01",
+      "citation_id": "cit-chanukah-5680-09-s11-01",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 93,
@@ -950,7 +887,7 @@
         "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.97,
-        "audit_id": "aud-cit-chanukah-5680-06-s11-01",
+        "audit_id": "aud-cit-chanukah-5680-09-s11-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9397,
@@ -985,7 +922,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-chanukah-5680-06-s11-02",
+      "citation_id": "cit-chanukah-5680-09-s11-02",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 116,
@@ -995,15 +932,15 @@
       "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "אבני נזר",
-      "sefaria_ref": "External:אבני נזר",
+      "display_ref_he": "אבני נזר (מסורת בית אבא)",
+      "sefaria_ref": "External:אבני נזר (מסורת בית אבא)",
       "sefaria_url": "",
       "canonical_excerpt_he": "",
       "verification": {
         "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
         "confidence": 0.5,
-        "audit_id": "aud-cit-chanukah-5680-06-s11-02",
+        "audit_id": "aud-cit-chanukah-5680-09-s11-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.45,
@@ -1027,11 +964,11 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5680-06-s11-02",
+      "unresolved_source_id": "unres-36863d2893",
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-chanukah-5680-06-s11-03",
+      "citation_id": "cit-chanukah-5680-09-s11-03",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 204,
@@ -1053,7 +990,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5680-06-s11-03",
+        "audit_id": "aud-cit-chanukah-5680-09-s11-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9397,
@@ -1088,7 +1025,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-chanukah-5680-06-s11-05",
+      "citation_id": "cit-chanukah-5680-09-s11-05",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 348,
@@ -1111,7 +1048,7 @@
         "status": "verified_girsa_variant",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
-        "audit_id": "aud-cit-chanukah-5680-06-s11-05",
+        "audit_id": "aud-cit-chanukah-5680-09-s11-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9311,

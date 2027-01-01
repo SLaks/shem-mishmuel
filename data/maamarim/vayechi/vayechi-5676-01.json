@@ -340,7 +340,7 @@
             "cit-vayechi-5676-01-02",
             "cit-vayechi-5676-01-06",
             "cit-mem-vayechi-5676-01-s02-01",
-            "cit-ari-vayechi-5676-01-s02-01"
+            "cit-vayechi-5676-01-s02-01"
           ]
         },
         {
@@ -848,7 +848,7 @@
           },
           "resolves_step_id": "p2-m2",
           "linked_citation_ids": [
-            "cit-qc-vayechi-5676-01-s05-01",
+            "cit-vayechi-5676-01-s05-01",
             "cit-mem-vayechi-5676-01-s05-02",
             "cit-mem-vayechi-5676-01-s05-01"
           ]
@@ -1057,7 +1057,7 @@
       ]
     },
     {
-      "citation_id": "cit-ari-vayechi-5676-01-s02-01",
+      "citation_id": "cit-vayechi-5676-01-s02-01",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 447,
@@ -1082,7 +1082,7 @@
         "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.77,
-        "audit_id": "aud-cit-ari-vayechi-5676-01-s02-01",
+        "audit_id": "aud-cit-vayechi-5676-01-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.7085,
@@ -1090,7 +1090,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5109,
-            "relevance": 0.7087,
+            "relevance": 0.7088,
             "topic_alignment": 0.6385,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1627,7 +1627,7 @@
       "ellipsis_tail_he": "חָמָא לְכָל בְּנוֹי זַכָּאִין צַדִּיקִין, וְכֻלְּהוּ בְּתַעֲנוּגֵי וְתַפְנוּקֵי עַלְמָא, וְהוּא יָתִיב בֵּינִיהוֹן"
     },
     {
-      "citation_id": "cit-qc-vayechi-5676-01-s05-01",
+      "citation_id": "cit-vayechi-5676-01-s05-01",
       "seg_index": 5,
       "source_anchor": {
         "char_start": 89,
@@ -1650,7 +1650,7 @@
         "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.9,
-        "audit_id": "aud-cit-qc-vayechi-5676-01-s05-01",
+        "audit_id": "aud-cit-vayechi-5676-01-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.5703,
@@ -1710,7 +1710,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6075,
-            "relevance": 0.8694,
+            "relevance": 0.8693,
             "topic_alignment": 0.7139,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

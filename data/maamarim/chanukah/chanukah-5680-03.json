@@ -457,11 +457,11 @@
             "par-chanukah-5680-03-03"
           ],
           "linked_citation_ids": [
-            "cit-vag-chanukah-5680-02-04-037",
-            "cit-chanukah-5680-02-s04-01",
-            "cit-chanukah-5680-02-s04-02",
+            "cit-vag-chanukah-5680-03-04-037",
+            "cit-chanukah-5680-03-s04-01",
+            "cit-chanukah-5680-03-s04-02",
             "cit-iv-chanukah-5680-03-s01-01",
-            "cit-chanukah-5680-02-s04-03"
+            "cit-chanukah-5680-03-s04-03"
           ]
         },
         {
@@ -496,12 +496,12 @@
           },
           "resolves_step_id": "p1-m1",
           "linked_citation_ids": [
-            "cit-chanukah-5680-02-s04-04",
-            "cit-chanukah-5680-02-s04-06",
-            "cit-chanukah-5680-02-s04-09",
+            "cit-chanukah-5680-03-s04-04",
+            "cit-chanukah-5680-03-s04-06",
+            "cit-chanukah-5680-03-s04-09",
             "cit-mem-chanukah-5680-03-s01-01",
-            "cit-chanukah-5680-02-s04-10",
-            "cit-chanukah-5680-02-s04-11"
+            "cit-chanukah-5680-03-s04-10",
+            "cit-chanukah-5680-03-s04-11"
           ]
         },
         {
@@ -572,8 +572,8 @@
           },
           "resolves_step_id": "p1-m1",
           "linked_citation_ids": [
-            "cit-chanukah-5680-02-s04-13",
-            "cit-chanukah-5680-02-s04-14"
+            "cit-chanukah-5680-03-s04-13",
+            "cit-chanukah-5680-03-s04-14"
           ]
         }
       ]
@@ -633,7 +633,7 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-vag-chanukah-5680-02-04-037",
+      "citation_id": "cit-vag-chanukah-5680-03-04-037",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 4,
@@ -659,16 +659,16 @@
         "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.75,
-        "audit_id": "aud-cit-vag-chanukah-5680-02-04-037",
+        "audit_id": "aud-cit-vag-chanukah-5680-03-04-037",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6608,
+          "composite_score": 0.6603,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.401,
-            "relevance": 0.7384,
-            "topic_alignment": 0.5737,
+            "relevance": 0.7347,
+            "topic_alignment": 0.5717,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -707,7 +707,7 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-chanukah-5680-02-s04-01",
+      "citation_id": "cit-chanukah-5680-03-s04-01",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 83,
@@ -717,15 +717,15 @@
       "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "אבני נזר",
-      "sefaria_ref": "External:אבני נזר",
+      "display_ref_he": "אבני נזר (מסורת בית אבא)",
+      "sefaria_ref": "External:אבני נזר (מסורת בית אבא)",
       "sefaria_url": "",
       "canonical_excerpt_he": "",
       "verification": {
         "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
         "confidence": 0.5,
-        "audit_id": "aud-cit-chanukah-5680-02-s04-01",
+        "audit_id": "aud-cit-chanukah-5680-03-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.45,
@@ -749,11 +749,11 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5680-02-s04-01",
+      "unresolved_source_id": "unres-84652e15eb",
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-chanukah-5680-02-s04-02",
+      "citation_id": "cit-chanukah-5680-03-s04-02",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 229,
@@ -781,7 +781,7 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5680-02-s04-02",
+        "audit_id": "aud-cit-chanukah-5680-03-s04-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9304,
@@ -845,7 +845,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.57,
-            "relevance": 0.6567,
+            "relevance": 0.6566,
             "topic_alignment": 0.6846,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -866,7 +866,7 @@
       "angle_label_he": "תירוץ קושיית טומאה דחויה בציבור מכוח מידת יעקב וטהרת הגשמיות",
       "chain_children": [
         {
-          "citation_id": "cit-chanukah-5680-02-s04-03",
+          "citation_id": "cit-chanukah-5680-03-s04-03",
           "sefaria_ref": "Exodus 10:23",
           "display_he": "שמות י׳:כ״ג",
           "source_text_available": true,
@@ -875,7 +875,7 @@
       ]
     },
     {
-      "citation_id": "cit-chanukah-5680-02-s04-03",
+      "citation_id": "cit-chanukah-5680-03-s04-03",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 283,
@@ -899,7 +899,7 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
-        "audit_id": "aud-cit-chanukah-5680-02-s04-03",
+        "audit_id": "aud-cit-chanukah-5680-03-s04-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.7223,
@@ -947,7 +947,7 @@
       ]
     },
     {
-      "citation_id": "cit-chanukah-5680-02-s04-04",
+      "citation_id": "cit-chanukah-5680-03-s04-04",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 366,
@@ -970,7 +970,7 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5680-02-s04-04",
+        "audit_id": "aud-cit-chanukah-5680-03-s04-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9033,
@@ -1005,7 +1005,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-chanukah-5680-02-s04-06",
+      "citation_id": "cit-chanukah-5680-03-s04-06",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 428,
@@ -1028,7 +1028,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
-        "audit_id": "aud-cit-chanukah-5680-02-s04-06",
+        "audit_id": "aud-cit-chanukah-5680-03-s04-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9397,
@@ -1063,7 +1063,7 @@
       ]
     },
     {
-      "citation_id": "cit-chanukah-5680-02-s04-09",
+      "citation_id": "cit-chanukah-5680-03-s04-09",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 675,
@@ -1085,7 +1085,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5680-02-s04-09",
+        "audit_id": "aud-cit-chanukah-5680-03-s04-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9397,
@@ -1116,7 +1116,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-chanukah-5680-02-s04-10",
+      "citation_id": "cit-chanukah-5680-03-s04-10",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 757,
@@ -1138,7 +1138,7 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5680-02-s04-10",
+        "audit_id": "aud-cit-chanukah-5680-03-s04-10",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9397,
@@ -1175,7 +1175,7 @@
       "angle_label_he": "תירוץ קושיית טומאה דחויה בציבור מכוח מידת יעקב וטהרת הגשמיות"
     },
     {
-      "citation_id": "cit-chanukah-5680-02-s04-11",
+      "citation_id": "cit-chanukah-5680-03-s04-11",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 858,
@@ -1198,7 +1198,7 @@
         "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.75,
-        "audit_id": "aud-cit-chanukah-5680-02-s04-11",
+        "audit_id": "aud-cit-chanukah-5680-03-s04-11",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.6693,
@@ -1236,7 +1236,7 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-chanukah-5680-02-s04-13",
+      "citation_id": "cit-chanukah-5680-03-s04-13",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 1193,
@@ -1259,16 +1259,16 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5680-02-s04-13",
+        "audit_id": "aud-cit-chanukah-5680-03-s04-13",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6195,
+          "composite_score": 0.6182,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.325,
-            "relevance": 0.5229,
-            "topic_alignment": 0.7734,
+            "relevance": 0.5152,
+            "topic_alignment": 0.7663,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1288,7 +1288,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-chanukah-5680-02-s04-14",
+      "citation_id": "cit-chanukah-5680-03-s04-14",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 1256,
@@ -1311,7 +1311,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5680-02-s04-14",
+        "audit_id": "aud-cit-chanukah-5680-03-s04-14",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.5377,

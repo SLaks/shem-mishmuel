@@ -422,17 +422,17 @@
             "par-pp-vayechi-5674-05-s01-kotzk-emet-veemunah-ne"
           ],
           "linked_citation_ids": [
-            "cit-vayechi-5674-05-01",
-            "cit-cue-vayechi-5674-05-s01-125",
-            "cit-vayechi-5674-05-03",
+            "cit-vayechi-5674-06-01",
+            "cit-cue-vayechi-5674-06-s01-125",
+            "cit-vayechi-5674-06-03",
             "cit-mem-vayechi-5674-05-s01-03",
-            "cit-vayechi-5674-05-04",
-            "cit-mem-vayechi-5674-05-s01-02",
-            "cit-cue-vayechi-5674-05-s01-126",
-            "cit-cue-vayechi-5674-05-s01-127",
-            "cit-mem-vayechi-5674-05-s01-01",
-            "cit-cue-vayechi-5674-05-s01-128",
-            "cit-iv-vayechi-5674-05-s01-01"
+            "cit-vayechi-5674-06-04",
+            "cit-mem-vayechi-5674-06-s01-02",
+            "cit-cue-vayechi-5674-06-s01-126",
+            "cit-cue-vayechi-5674-06-s01-127",
+            "cit-mem-vayechi-5674-06-s01-01",
+            "cit-cue-vayechi-5674-06-s01-128",
+            "cit-iv-vayechi-5674-06-s01-01"
           ],
           "sugya_dossier_ids": [
             "dos-c7f13c32c9"
@@ -508,7 +508,7 @@
           },
           "resolves_step_id": "p1-m1",
           "linked_citation_ids": [
-            "cit-vag-vayechi-5674-05-01-019",
+            "cit-vag-vayechi-5674-06-01-019",
             "cit-mem-vayechi-5674-05-s01-04"
           ],
           "linked_self_ref_ids": [
@@ -520,7 +520,7 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-vayechi-5674-05-01",
+      "citation_id": "cit-vayechi-5674-06-01",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 0,
@@ -544,7 +544,7 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 1.0,
-        "audit_id": "aud-cit-vayechi-5674-05-01",
+        "audit_id": "aud-cit-vayechi-5674-06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.8724,
@@ -578,7 +578,7 @@
       "angle_id": "ang-ae1b3d16"
     },
     {
-      "citation_id": "cit-cue-vayechi-5674-05-s01-125",
+      "citation_id": "cit-cue-vayechi-5674-06-s01-125",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 56,
@@ -602,7 +602,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.9,
-        "audit_id": "aud-cit-cue-vayechi-5674-05-s01-125",
+        "audit_id": "aud-cit-cue-vayechi-5674-06-s01-125",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9543,
@@ -673,7 +673,7 @@
       "angle_label_he": "הסבר דברי רבי סימון על מפלת גוג לפי שכר שם ויפת"
     },
     {
-      "citation_id": "cit-vayechi-5674-05-03",
+      "citation_id": "cit-vayechi-5674-06-03",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 149,
@@ -698,7 +698,7 @@
         "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.99,
-        "audit_id": "aud-cit-vayechi-5674-05-03",
+        "audit_id": "aud-cit-vayechi-5674-06-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9194,
@@ -734,7 +734,7 @@
       "ellipsis_tail_he": "בְּרֹ֣אשׁ הֶהָרִ֔ים וְנִשָּׂ֖א מִגְּבָע֑וֹת וְנָהֲר֥וּ אֵלָ֖יו כׇּל־הַגּוֹיִֽם׃"
     },
     {
-      "citation_id": "cit-vayechi-5674-05-04",
+      "citation_id": "cit-vayechi-5674-06-04",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 629,
@@ -754,7 +754,7 @@
         "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
         "confidence": 0.5,
-        "audit_id": "aud-cit-vayechi-5674-05-04",
+        "audit_id": "aud-cit-vayechi-5674-06-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.45,
@@ -776,11 +776,11 @@
           "recommended_action": "resolve_external_source_text"
         }
       },
-      "unresolved_source_id": "unres-cit-vayechi-5674-05-04",
+      "unresolved_source_id": "unres-cit-vayechi-5674-06-04",
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-mem-vayechi-5674-05-s01-02",
+      "citation_id": "cit-mem-vayechi-5674-06-s01-02",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 701,
@@ -804,7 +804,7 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayechi-5674-05-s01-02",
+        "audit_id": "aud-cit-mem-vayechi-5674-06-s01-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9283,
@@ -839,7 +839,7 @@
       "angle_label_he": "הסבר דברי רבי סימון על מפלת גוג לפי שכר שם ויפת"
     },
     {
-      "citation_id": "cit-cue-vayechi-5674-05-s01-126",
+      "citation_id": "cit-cue-vayechi-5674-06-s01-126",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 780,
@@ -863,7 +863,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.9,
-        "audit_id": "aud-cit-cue-vayechi-5674-05-s01-126",
+        "audit_id": "aud-cit-cue-vayechi-5674-06-s01-126",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.5849,
@@ -892,7 +892,7 @@
       "angle_label_he": "אחיזת יפת בחיצוניות מפלת גוג ומדרגת הפנימיות של שבת"
     },
     {
-      "citation_id": "cit-cue-vayechi-5674-05-s01-127",
+      "citation_id": "cit-cue-vayechi-5674-06-s01-127",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 1539,
@@ -916,7 +916,7 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.5,
-        "audit_id": "aud-cit-cue-vayechi-5674-05-s01-127",
+        "audit_id": "aud-cit-cue-vayechi-5674-06-s01-127",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.71,
@@ -951,7 +951,7 @@
       "angle_label_he": "אחיזת יפת בחיצוניות מפלת גוג ומדרגת הפנימיות של שבת"
     },
     {
-      "citation_id": "cit-mem-vayechi-5674-05-s01-01",
+      "citation_id": "cit-mem-vayechi-5674-06-s01-01",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 1610,
@@ -975,7 +975,7 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayechi-5674-05-s01-01",
+        "audit_id": "aud-cit-mem-vayechi-5674-06-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9397,
@@ -1007,7 +1007,7 @@
       ],
       "cited_via": [
         {
-          "citation_id": "cit-cue-vayechi-5674-05-s01-128",
+          "citation_id": "cit-cue-vayechi-5674-06-s01-128",
           "sefaria_ref": "External:זוהר הקדוש",
           "display_he": "זוהר הקדוש",
           "source_text_available": false,
@@ -1020,7 +1020,7 @@
       "angle_label_he": "אחיזת יפת בחיצוניות מפלת גוג ומדרגת הפנימיות של שבת"
     },
     {
-      "citation_id": "cit-cue-vayechi-5674-05-s01-128",
+      "citation_id": "cit-cue-vayechi-5674-06-s01-128",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 1610,
@@ -1040,7 +1040,7 @@
         "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
         "confidence": 0.86,
-        "audit_id": "aud-cit-cue-vayechi-5674-05-s01-128",
+        "audit_id": "aud-cit-cue-vayechi-5674-06-s01-128",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.45,
@@ -1064,14 +1064,14 @@
       },
       "chain_children": [
         {
-          "citation_id": "cit-mem-vayechi-5674-05-s01-01",
+          "citation_id": "cit-mem-vayechi-5674-06-s01-01",
           "sefaria_ref": "Jeremiah 4:18",
           "display_he": "ירמיהו ד׳:י״ח",
           "source_text_available": true,
           "source_provider": "sefaria"
         },
         {
-          "citation_id": "cit-iv-vayechi-5674-05-s01-01",
+          "citation_id": "cit-iv-vayechi-5674-06-s01-01",
           "sefaria_ref": "II Chronicles 7:16",
           "display_he": "דברי הימים ב ז׳:ט״ז",
           "source_text_available": true,
@@ -1083,7 +1083,7 @@
       "unresolved_source_id": "unres-04b6e76eed"
     },
     {
-      "citation_id": "cit-iv-vayechi-5674-05-s01-01",
+      "citation_id": "cit-iv-vayechi-5674-06-s01-01",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 1659,
@@ -1107,7 +1107,7 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.94,
-        "audit_id": "aud-cit-iv-vayechi-5674-05-s01-01",
+        "audit_id": "aud-cit-iv-vayechi-5674-06-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9397,
@@ -1133,7 +1133,7 @@
       "source_version_url": "https://www.sefaria.org/II_Chronicles_7.16",
       "cited_via": [
         {
-          "citation_id": "cit-cue-vayechi-5674-05-s01-128",
+          "citation_id": "cit-cue-vayechi-5674-06-s01-128",
           "sefaria_ref": "External:זוהר הקדוש",
           "display_he": "זוהר הקדוש",
           "source_text_available": false,
@@ -1152,7 +1152,7 @@
       "angle_label_he": "אחיזת יפת בחיצוניות מפלת גוג ומדרגת הפנימיות של שבת"
     },
     {
-      "citation_id": "cit-vag-vayechi-5674-05-01-019",
+      "citation_id": "cit-vag-vayechi-5674-06-01-019",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 2072,
@@ -1173,7 +1173,7 @@
         "status": "unconfirmed_marked_circle",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vag-vayechi-5674-05-01-019",
+        "audit_id": "aud-cit-vag-vayechi-5674-06-01-019",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.45,
@@ -1203,7 +1203,7 @@
           "source_text_available": true
         }
       ],
-      "unresolved_source_id": "unres-cit-vag-vayechi-5674-05-01-019",
+      "unresolved_source_id": "unres-cit-vag-vayechi-5674-06-01-019",
       "apparatus_tier": "makor"
     },
     {

@@ -1378,8 +1378,6 @@
           "resolves_step_id": "p3-m1",
           "linked_citation_ids": [
             "cit-mem-vayigash-5674-01-s06-03",
-            "cit-mem-vayigash-5674-01-s06-02",
-            "cit-mem-vayigash-5674-01-s06-01",
             "cit-cue-vayigash-5674-01-s06-417",
             "cit-iv-vayigash-5674-01-s06-01"
           ]
@@ -3173,7 +3171,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4725,
-            "relevance": 0.8055,
+            "relevance": 0.8053,
             "topic_alignment": 0.187,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -3717,153 +3715,6 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-mem-vayigash-5674-01-s06-02",
-      "seg_index": 6,
-      "source_anchor": {
-        "char_start": 126,
-        "char_end": 143,
-        "exact_text": "דעשרה הרוגי מלכות"
-      },
-      "category": "midrash_aggadah",
-      "citation_mode": "paraphrase",
-      "usage_role": "proof_text",
-      "display_ref_he": "מדרש משלי א׳:ט׳",
-      "sefaria_ref": "Midrash Mishlei 1:9",
-      "sefaria_url": "https://www.sefaria.org/Midrash_Mishlei_1.9",
-      "canonical_excerpt_he": "...בתיהם כסף וזהב מאוצרותיו של יוסף. אמר רבי יהושע בן לוי: לא נמשכו עשרה הרוגי מלכות אלא בחטא מכירתו של יוסף. אמר רבי אבין: הוי אומר: נפרעו עשרה מכל דור ודור, ועדיין אותו החטא קיים. (משלי א יד): \"גורלך תפיל בתוכנו\" - בשעה שישב יוסף, נוטל הכליד והיה מקיש בו: ראובן שמעון לוי יהודה יששכר זבולון - בני אם אחת הם, יבואו וישבו; דן ונפתלי - בני אם אחת הם, יבואו וישבו; גד ואשר - בני אם אחת הם, יבואו וישבו; וחוזר והקיש בכליד, ואמר: בנימין יתום ואני יתום, נאה ליתום לישב אצל יתום \"כיס אחד יהיה לכולנו\" - שהיו כולם אוכלים על שולחן אחד במסיבה, כיצד היה עושה?...",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayigash-5674-01-s06-02",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.6606,
-          "weakest_dimension": "work_authority_match",
-          "triage_tier": "escalate",
-          "dimensions": {
-            "lexical_fidelity": 0.9225,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.25,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "EXPLICIT_WORK_MISMATCH"
-          ],
-          "recommended_action": "re_retrieve_with_context_constraint"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Midrash_Mishlei_1.9",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Midrash_Mishlei_1.9",
-      "extra_anchors": [
-        {
-          "char_start": 784,
-          "char_end": 801,
-          "exact_text": "בעשרה הרוגי מלכות",
-          "quote_spans": [
-            [
-              68,
-              84
-            ]
-          ]
-        }
-      ],
-      "angle_id": "ang-24e7d100",
-      "angle_label_he": "רצון יוסף להאריך במירוק עד התכלית וטעם גלגול הרוגי מלכות",
-      "expounding_sources": [
-        {
-          "sefaria_ref": "Romemot El on Psalms 69:5:1",
-          "display_he": "רוממות אל על תהילים ס״ט:ה׳:א׳",
-          "sefaria_url": "https://www.sefaria.org/Romemot_El_on_Psalms_69.5.1",
-          "relationship_tier": "parallel_drasha",
-          "angle_label_he": "דין עשרה הרוגי מלכות במכירת יוסף",
-          "one_line_note_he": "דן בעונש עשרה הרוגי מלכות על מכירת יוסף ומבאר שהדין התעורר עליהם שלא כדרך דין של מטה.",
-          "excerpt_he": "ועל גלות טיטוס שלא בלבד טיטוס היה בעוכרנו בחרבן בית שני כי אם הביא מכל לשונות הגוים כמפורש בספר בן גוריון על כן על הגלות ההוא אמר רבו משערות ראשי אויבי חנם כו' ועוד העולה על כלן והוא ענין עשרה הרוגי מלכות בתואנה שמכרו את יוסף בעשרים כסף ואינו דין של מטה להשיב גזילת אבות אבותיהם וזהו עצמו מצמיתי כי עצמו כח מצמיתי אויבי",
-          "stance": "parallel_reading"
-        }
-      ],
-      "source_url": "https://www.sefaria.org/Midrash_Mishlei_1.9",
-      "quote_spans": [
-        [
-          68,
-          84
-        ]
-      ],
-      "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-mem-vayigash-5674-01-s06-01",
-      "seg_index": 6,
-      "source_anchor": {
-        "char_start": 178,
-        "char_end": 192,
-        "exact_text": "חטא מכירת יוסף"
-      },
-      "category": "zohar_kabbalah",
-      "citation_mode": "implicit_allusion",
-      "usage_role": "proof_text",
-      "display_ref_he": "זוהר חדש, מדרש רות תרע״ט",
-      "sefaria_ref": "Zohar Chadash, Midrash Rut 679",
-      "sefaria_url": "https://www.sefaria.org/Zohar_Chadash,_Midrash_Rut_679",
-      "canonical_excerpt_he": "חָמָא אַנְפּוֹי יְרוֹקֵי. אֲמַר לֵיהּ, אֵימָא מַה דְּתֵימָא, אוֹרַיְיתָא הוּא דְּלָא מְקַבְּלָה טוּמְאָה. שֶׁנֶּאֱמַר, (ירמיהו כ״ג:כ״ט) הֲלוֹא כֹה דְּבָרִי כָּאֵשׁ נְאֻם ה'. הִרְהוּרִים רְטִישָׁן בִּלְבָבָךְ. אֲמַר, סוֹד ה' לִירֵאָיו. עֲשָׂרָה סָבֵי קָטוֹלֵי מַלְכוּת אִתְעֲנָשׁוּ עַל מְכִירַת יוֹסֵף. אֲמַר לֵיהּ, רַבִּי עֲקִיבָא לֵית לֵיהּ זְכוּת אָבוֹת. אָמַר, (דברי הימים א י״ב:ל״ג) וּמִבְּנֵי יִשָּׂשכָר יוֹדְעֵי בִינָה לָעִתִּים.",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true,
-        "girsa_variant_note_he": "ניסוח תמציתי של עונש מכירת יוסף המוזכר במקור כחטא מכירת יוסף"
-      },
-      "verification": {
-        "status": "verified_paraphrase",
-        "method": "deterministic_ngram",
-        "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayigash-5674-01-s06-01",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.757,
-          "weakest_dimension": "lexical_fidelity",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.6083,
-            "relevance": 0.6518,
-            "topic_alignment": 0.7145,
-            "surrounding_context": 0.9,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [],
-          "recommended_action": "blind_review_lexical_fidelity"
-        }
-      },
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Zohar_Chadash,_Midrash_Rut_679",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Zohar_Chadash,_Midrash_Rut_679",
-      "quote_spans": [
-        [
-          285,
-          300
-        ]
-      ],
-      "angle_id": "ang-3a58e4ed",
-      "angle_label_he": "יישוב דברי רש״י והתעוררות האחים לתיקון דרך מסירות נפש של יהודה",
-      "apparatus_tier": "remez"
-    },
-    {
       "citation_id": "cit-cue-vayigash-5674-01-s06-417",
       "seg_index": 6,
       "source_anchor": {
@@ -4249,7 +4100,7 @@
           "dimensions": {
             "lexical_fidelity": 0.18,
             "relevance": 0.0,
-            "topic_alignment": 0.0765,
+            "topic_alignment": 0.0766,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -4454,12 +4305,12 @@
         "audit_id": "aud-cit-vayigash-5674-01-22",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.8938,
+          "composite_score": 0.8936,
           "weakest_dimension": "relevance",
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8481,
-            "relevance": 0.8416,
+            "relevance": 0.8412,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

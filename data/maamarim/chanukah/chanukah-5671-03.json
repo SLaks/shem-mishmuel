@@ -197,9 +197,9 @@
             "par-pp-chanukah-5671-03-s01-avnei-nezer-yd-talmud"
           ],
           "linked_citation_ids": [
-            "cit-chanukah-5671-01-s06-01",
-            "cit-chanukah-5671-01-s06-02",
-            "cit-chanukah-5671-01-s06-03"
+            "cit-chanukah-5671-03-s06-01",
+            "cit-chanukah-5671-03-s06-02",
+            "cit-chanukah-5671-03-s06-03"
           ]
         }
       ]
@@ -207,7 +207,7 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-chanukah-5671-01-s06-01",
+      "citation_id": "cit-chanukah-5671-03-s06-01",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 57,
@@ -230,7 +230,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5671-01-s06-01",
+        "audit_id": "aud-cit-chanukah-5671-03-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.6648,
@@ -267,7 +267,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-chanukah-5671-01-s06-02",
+      "citation_id": "cit-chanukah-5671-03-s06-02",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 211,
@@ -290,15 +290,15 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.97,
-        "audit_id": "aud-cit-chanukah-5671-01-s06-02",
+        "audit_id": "aud-cit-chanukah-5671-03-s06-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7085,
+          "composite_score": 0.7087,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.695,
-            "relevance": 0.882,
+            "relevance": 0.8838,
             "topic_alignment": 0.7821,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -331,7 +331,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-chanukah-5671-01-s06-03",
+      "citation_id": "cit-chanukah-5671-03-s06-03",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 274,
@@ -353,16 +353,16 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5671-01-s06-03",
+        "audit_id": "aud-cit-chanukah-5671-03-s06-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6987,
+          "composite_score": 0.6992,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4725,
-            "relevance": 0.8063,
-            "topic_alignment": 0.4834,
+            "relevance": 0.811,
+            "topic_alignment": 0.4831,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

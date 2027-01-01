@@ -243,11 +243,11 @@
             "par-vayeshev-5671-05-03"
           ],
           "linked_citation_ids": [
-            "cit-vayeshev-5671-01-s08-01",
+            "cit-vayeshev-5671-05-s08-01",
             "cit-iv-vayeshev-5671-05-s01-01",
             "cit-iv-vayeshev-5671-05-s01-02",
-            "cit-vayeshev-5671-01-s08-02",
-            "cit-vayeshev-5671-01-s08-03"
+            "cit-vayeshev-5671-05-s08-02",
+            "cit-vayeshev-5671-05-s08-03"
           ]
         }
       ]
@@ -255,7 +255,7 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-vayeshev-5671-01-s08-01",
+      "citation_id": "cit-vayeshev-5671-05-s08-01",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 5,
@@ -278,7 +278,7 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5671-01-s08-01",
+        "audit_id": "aud-cit-vayeshev-5671-05-s08-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.732,
@@ -381,7 +381,7 @@
       "source_version_url": "https://www.sefaria.org/Genesis_38.1",
       "cited_via": [
         {
-          "citation_id": "cit-vayeshev-5671-01-s08-01",
+          "citation_id": "cit-vayeshev-5671-05-s08-01",
           "sefaria_ref": "Bereshit Rabbah 85:1-2",
           "display_he": "בראשית רבה פ״ה:א׳–ב׳",
           "source_text_available": true,
@@ -447,7 +447,7 @@
       "source_version_url": "https://www.sefaria.org/Genesis_39.1",
       "cited_via": [
         {
-          "citation_id": "cit-vayeshev-5671-01-s08-01",
+          "citation_id": "cit-vayeshev-5671-05-s08-01",
           "sefaria_ref": "Bereshit Rabbah 85:1-2",
           "display_he": "בראשית רבה פ״ה:א׳–ב׳",
           "source_text_available": true,
@@ -465,7 +465,7 @@
       "angle_label_he": "הורדת האדם ממדרגותיו הגבוהות כתנאי הכרחי לקיום נסיון אמיתי"
     },
     {
-      "citation_id": "cit-vayeshev-5671-01-s08-02",
+      "citation_id": "cit-vayeshev-5671-05-s08-02",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 316,
@@ -475,15 +475,15 @@
       "category": "acharonim_chassidus",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "אבני נזר",
-      "sefaria_ref": "External:אבני נזר",
+      "display_ref_he": "אבני נזר (מסורת בית אבא)",
+      "sefaria_ref": "External:אבני נזר (מסורת בית אבא)",
       "sefaria_url": "",
       "canonical_excerpt_he": "",
       "verification": {
         "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
         "confidence": 0.5,
-        "audit_id": "aud-cit-vayeshev-5671-01-s08-02",
+        "audit_id": "aud-cit-vayeshev-5671-05-s08-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.45,
@@ -508,10 +508,10 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-vayeshev-5671-01-s08-02",
+      "unresolved_source_id": "unres-c79af98656",
       "chain_children": [
         {
-          "citation_id": "cit-vayeshev-5671-01-s08-03",
+          "citation_id": "cit-vayeshev-5671-05-s08-03",
           "sefaria_ref": "Genesis 22:4",
           "display_he": "בראשית כ״ב:ד׳",
           "source_text_available": true,
@@ -521,7 +521,7 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-vayeshev-5671-01-s08-03",
+      "citation_id": "cit-vayeshev-5671-05-s08-03",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 378,
@@ -548,7 +548,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-vayeshev-5671-01-s08-03",
+        "audit_id": "aud-cit-vayeshev-5671-05-s08-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.8662,
@@ -575,12 +575,12 @@
       "source_version_url": "https://www.sefaria.org/Genesis_22.4",
       "cited_via": [
         {
-          "citation_id": "cit-vayeshev-5671-01-s08-02",
-          "sefaria_ref": "External:אבני נזר",
-          "display_he": "אבני נזר",
+          "citation_id": "cit-vayeshev-5671-05-s08-02",
+          "sefaria_ref": "External:אבני נזר (מסורת בית אבא)",
+          "display_he": "אבני נזר (מסורת בית אבא)",
           "source_text_available": false,
           "source_provider": "unavailable",
-          "unresolved_source_id": "unres-cit-vayeshev-5671-01-s08-02"
+          "unresolved_source_id": "unres-c79af98656"
         }
       ],
       "angle_id": "ang-37ec91da",

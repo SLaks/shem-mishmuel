@@ -310,8 +310,8 @@
             "par-chanukah-5677-06-02"
           ],
           "linked_citation_ids": [
-            "cit-chanukah-5677-05-s02-01",
-            "cit-chanukah-5677-05-s02-03"
+            "cit-chanukah-5677-06-s02-01",
+            "cit-chanukah-5677-06-s02-03"
           ]
         },
         {
@@ -410,8 +410,8 @@
           },
           "resolves_step_id": "p2-m1",
           "linked_citation_ids": [
-            "cit-chanukah-5677-05-s02-06",
-            "cit-chanukah-5677-05-s02-07"
+            "cit-chanukah-5677-06-s02-06",
+            "cit-chanukah-5677-06-s02-07"
           ]
         },
         {
@@ -446,8 +446,8 @@
           },
           "resolves_step_id": "p2-m1",
           "linked_citation_ids": [
-            "cit-chanukah-5677-05-s02-08",
-            "cit-chanukah-5677-05-s02-09"
+            "cit-chanukah-5677-06-s02-08",
+            "cit-chanukah-5677-06-s02-09"
           ]
         }
       ]
@@ -455,7 +455,7 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-chanukah-5677-05-s02-01",
+      "citation_id": "cit-chanukah-5677-06-s02-01",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 0,
@@ -478,7 +478,7 @@
         "status": "verified_girsa_variant",
         "method": "context_free_verifier_agent",
         "confidence": 0.89,
-        "audit_id": "aud-cit-chanukah-5677-05-s02-01",
+        "audit_id": "aud-cit-chanukah-5677-06-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.7356,
@@ -515,7 +515,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-chanukah-5677-05-s02-03",
+      "citation_id": "cit-chanukah-5677-06-s02-03",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 141,
@@ -538,7 +538,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5677-05-s02-03",
+        "audit_id": "aud-cit-chanukah-5677-06-s02-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.507,
@@ -567,7 +567,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-chanukah-5677-05-s02-06",
+      "citation_id": "cit-chanukah-5677-06-s02-06",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 694,
@@ -589,7 +589,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5677-05-s02-06",
+        "audit_id": "aud-cit-chanukah-5677-06-s02-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9033,
@@ -625,7 +625,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-chanukah-5677-05-s02-07",
+      "citation_id": "cit-chanukah-5677-06-s02-07",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 751,
@@ -648,7 +648,7 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.97,
-        "audit_id": "aud-cit-chanukah-5677-05-s02-07",
+        "audit_id": "aud-cit-chanukah-5677-06-s02-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9189,
@@ -677,7 +677,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-chanukah-5677-05-s02-08",
+      "citation_id": "cit-chanukah-5677-06-s02-08",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 1033,
@@ -700,7 +700,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.92,
-        "audit_id": "aud-cit-chanukah-5677-05-s02-08",
+        "audit_id": "aud-cit-chanukah-5677-06-s02-08",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.8164,
@@ -729,7 +729,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-chanukah-5677-05-s02-09",
+      "citation_id": "cit-chanukah-5677-06-s02-09",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 1156,
@@ -747,7 +747,7 @@
         "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
         "confidence": 0.5,
-        "audit_id": "aud-cit-chanukah-5677-05-s02-09",
+        "audit_id": "aud-cit-chanukah-5677-06-s02-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.45,
@@ -771,7 +771,7 @@
       },
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-chanukah-5677-05-s02-09",
+      "unresolved_source_id": "unres-cit-chanukah-5677-06-s02-09",
       "apparatus_tier": "makor"
     }
   ],

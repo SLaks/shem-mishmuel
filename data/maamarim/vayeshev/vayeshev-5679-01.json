@@ -3304,13 +3304,13 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s03-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6313,
+          "composite_score": 0.6314,
           "weakest_dimension": "lexical_fidelity",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3996,
             "relevance": 0.4781,
-            "topic_alignment": 0.512,
+            "topic_alignment": 0.5121,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3363,13 +3363,13 @@
         "audit_id": "aud-cit-cue-vayeshev-5679-01-s04-132",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5348,
+          "composite_score": 0.5349,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3766,
             "relevance": 0.657,
-            "topic_alignment": 0.1408,
+            "topic_alignment": 0.1409,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -3875,7 +3875,7 @@
           "dimensions": {
             "lexical_fidelity": 0.325,
             "relevance": 0.424,
-            "topic_alignment": 0.1466,
+            "topic_alignment": 0.1467,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -4547,8 +4547,8 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.31,
-            "relevance": 0.4327,
-            "topic_alignment": 0.3919,
+            "relevance": 0.4328,
+            "topic_alignment": 0.392,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -4875,12 +4875,12 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s09-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5263,
+          "composite_score": 0.5264,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3475,
-            "relevance": 0.4072,
+            "relevance": 0.4075,
             "topic_alignment": 0.1943,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -4935,12 +4935,12 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s09-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.5272,
+          "composite_score": 0.5273,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.3789,
-            "relevance": 0.654,
+            "relevance": 0.6555,
             "topic_alignment": 0.1225,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -5220,13 +5220,13 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s09-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.665,
+          "composite_score": 0.6649,
           "weakest_dimension": "topic_alignment",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4286,
-            "relevance": 0.7914,
-            "topic_alignment": 0.4072,
+            "relevance": 0.7912,
+            "topic_alignment": 0.4071,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -5435,12 +5435,12 @@
         "audit_id": "aud-cit-vayeshev-5679-01-s11-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6683,
+          "composite_score": 0.6684,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5643,
-            "relevance": 0.771,
+            "relevance": 0.7712,
             "topic_alignment": 0.6937,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
@@ -5508,6 +5508,10 @@
       "source_provider": "unavailable",
       "apparatus_tier": "makor",
       "source_text_available": false,
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_28.9",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_For_Chanuka_28.9",
       "quoted_in_witnesses": [
         {
           "sefaria_ref": "Sefat Emet, Genesis, For Chanuka 28:9",
@@ -5777,7 +5781,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.325,
-            "relevance": 0.4969,
+            "relevance": 0.4968,
             "topic_alignment": 0.2914,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -5904,7 +5908,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.845,
-            "relevance": 0.9473,
+            "relevance": 0.9474,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

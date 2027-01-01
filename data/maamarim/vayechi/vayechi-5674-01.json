@@ -654,7 +654,7 @@
             "cit-vc-vayechi-5674-01-s04-01",
             "cit-cue-vayechi-5674-01-s04-110",
             "cit-mem-vayechi-5674-01-s04-02",
-            "cit-qc-vayechi-5674-01-s04-01",
+            "cit-vayechi-5674-01-s04-01",
             "cit-mem-vayechi-5674-01-s04-01"
           ],
           "linked_self_ref_ids": [
@@ -851,7 +851,7 @@
           },
           "resolves_step_id": "p3-m1",
           "linked_citation_ids": [
-            "cit-qc-vayechi-5674-01-s05-01",
+            "cit-vayechi-5674-01-s05-01",
             "cit-vayechi-5674-01-07",
             "cit-mem-vayechi-5674-01-s05-01",
             "cit-mem-vayechi-5674-01-s05-02",
@@ -1290,7 +1290,7 @@
           "dimensions": {
             "lexical_fidelity": 0.5133,
             "relevance": 0.8025,
-            "topic_alignment": 0.7718,
+            "topic_alignment": 0.7719,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1848,7 +1848,7 @@
       "apparatus_tier": "remez"
     },
     {
-      "citation_id": "cit-qc-vayechi-5674-01-s04-01",
+      "citation_id": "cit-vayechi-5674-01-s04-01",
       "seg_index": 4,
       "source_anchor": {
         "char_start": 276,
@@ -1871,7 +1871,7 @@
         "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.94,
-        "audit_id": "aud-cit-qc-vayechi-5674-01-s04-01",
+        "audit_id": "aud-cit-vayechi-5674-01-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.855,
@@ -1962,7 +1962,7 @@
       ]
     },
     {
-      "citation_id": "cit-qc-vayechi-5674-01-s05-01",
+      "citation_id": "cit-vayechi-5674-01-s05-01",
       "seg_index": 5,
       "source_anchor": {
         "char_start": 234,
@@ -1985,7 +1985,7 @@
         "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.95,
-        "audit_id": "aud-cit-qc-vayechi-5674-01-s05-01",
+        "audit_id": "aud-cit-vayechi-5674-01-s05-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.7463,
@@ -2423,6 +2423,10 @@
         }
       ],
       "apparatus_tier": "makor",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Sefat_Emet,_Exodus,_Beshalach_17.4",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Sefat_Emet,_Exodus,_Beshalach_17.4",
       "quoted_in_witnesses": [
         {
           "sefaria_ref": "Sefat Emet, Exodus, Beshalach 17:4",
@@ -2580,12 +2584,12 @@
         "audit_id": "aud-cit-ob-vayechi-5674-01-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.784,
+          "composite_score": 0.7839,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.74,
-            "relevance": 0.6352,
+            "relevance": 0.635,
             "topic_alignment": 0.8172,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2823,7 +2827,7 @@
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.4908,
-            "relevance": 0.8497,
+            "relevance": 0.8496,
             "topic_alignment": 0.6228,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,

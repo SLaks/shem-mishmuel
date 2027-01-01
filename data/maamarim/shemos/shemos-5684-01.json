@@ -647,12 +647,12 @@
         "audit_id": "aud-cit-mem-shemos-5684-01-s02-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7324,
+          "composite_score": 0.7325,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.6433,
-            "relevance": 0.5542,
+            "relevance": 0.5543,
             "topic_alignment": 0.7418,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -798,40 +798,41 @@
       "category": "rishonim",
       "citation_mode": "paraphrase",
       "usage_role": "proof_text",
-      "display_ref_he": "התוס'",
-      "sefaria_ref": "External:התוס'",
-      "sefaria_url": "",
-      "canonical_excerpt_he": "",
-      "source_text_available": false,
-      "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-shemos-5684-01-s02-205",
+      "display_ref_he": "תוספות על יומא פ״ב ע״א:י״ג:א׳",
+      "sefaria_ref": "Tosafot on Yoma 82a:13:1",
+      "sefaria_url": "https://www.sefaria.org/Tosafot_on_Yoma_82a.13.1",
+      "canonical_excerpt_he": "...היא אצל צדיקים ואף על גב דבפרק מצות חליצה (יבמות דף קג.) פריך נמי הכי אף על פי שאין... ... ...האי דצערה היה גדול מהנאתה דטובתן של רשעים רעה היא אצל צדיקים ואף על גב דבפרק מצות חליצה (יבמות דף קג.) פריך נמי הכי אף על פי שאין... ... ...עולם ומשני הנאת עצמו שאני פירוש כשאונסין את האדם לעבור בדבר שיש לו הנאה לעצמו ליכא חילול השם לא פליג אלא לענין פרהסיא דלא מהני קרקע עולם אבל לענין גילוי עריות מודה דמהני קרקע עולם אי נמי אפילו לענין פרהסיא לא פליג אלא מוסיף עוד טעם שני ויש מפרשים דלהכי לא פריך התם והא אסתר גילוי עריות הואי משום דלא מיתהניא מעבירה שהטיל בה...",
+      "source_text_available": true,
+      "source_provider": "sefaria",
       "verification": {
-        "status": "unconfirmed_marked_circle",
+        "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.5,
         "audit_id": "aud-cit-cue-shemos-5684-01-s02-205",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.45,
-          "weakest_dimension": "lexical_fidelity",
+          "composite_score": 0.6683,
+          "weakest_dimension": "topic_alignment",
           "triage_tier": "escalate",
           "dimensions": {
-            "lexical_fidelity": 0.45,
-            "relevance": 0.45,
-            "topic_alignment": 0.74,
+            "lexical_fidelity": 0.4725,
+            "relevance": 0.9,
+            "topic_alignment": 0.3755,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
             "chain_coherence": 1.0,
-            "chronological_plausibility": 0.95
+            "chronological_plausibility": 1.0
           },
-          "action_flags": [
-            "UNVERIFIED_EXTERNAL_TEXT"
-          ],
-          "recommended_action": "resolve_external_source_text"
+          "action_flags": [],
+          "recommended_action": "blind_review_topic_alignment"
         }
       },
-      "apparatus_tier": "makor"
+      "apparatus_tier": "makor",
+      "source_license": "See Sefaria Source Edition",
+      "source_license_url": "https://www.sefaria.org/Tosafot_on_Yoma_82a.13.1",
+      "source_version_title": "Sefaria Digital Library",
+      "source_version_url": "https://www.sefaria.org/Tosafot_on_Yoma_82a.13.1"
     }
   ],
   "parallels": [

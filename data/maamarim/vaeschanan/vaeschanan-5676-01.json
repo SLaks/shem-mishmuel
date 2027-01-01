@@ -657,7 +657,7 @@
           "resolves_step_id": "p2-m1",
           "linked_citation_ids": [
             "cit-cue-vaeschanan-5676-01-s07-043",
-            "cit-qc-vaeschanan-5676-01-s07-01",
+            "cit-vaeschanan-5676-01-s07-01",
             "cit-mem-vaeschanan-5676-01-s07-02"
           ]
         }
@@ -1049,12 +1049,12 @@
         "audit_id": "aud-cit-mem-vaeschanan-5676-01-s04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6791,
+          "composite_score": 0.679,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.695,
-            "relevance": 0.422,
+            "relevance": 0.4219,
             "topic_alignment": 0.7821,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1232,7 +1232,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4225,
-            "relevance": 0.7234,
+            "relevance": 0.7233,
             "topic_alignment": 0.3566,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1261,7 +1261,7 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-qc-vaeschanan-5676-01-s07-01",
+      "citation_id": "cit-vaeschanan-5676-01-s07-01",
       "seg_index": 7,
       "source_anchor": {
         "char_start": 559,
@@ -1284,7 +1284,7 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.95,
-        "audit_id": "aud-cit-qc-vaeschanan-5676-01-s07-01",
+        "audit_id": "aud-cit-vaeschanan-5676-01-s07-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9397,
@@ -1695,7 +1695,8 @@
           "excerpt_he": "...והנה בתפלה על דרך זה נסתם פי המקטריגים, כי אפילו שזה האיש אינו ראוי במעשיו לקבל שפע רחמנות אבל בודאי הקב\"ה ראוי להשפיע למען יתרומם כבודו ולמען תענוגו",
           "note_he": "בעבודת ישראל מבואר שהתפילה למען כבוד ה׳ ותענוגו בהשפעה מסלקת כל קטרוג, שהרי הקב״ה ראוי להשפיע אף כשאין המקבל ראוי מצד מעשיו."
         }
-      ]
+      ],
+      "sugya_dossier_id": "dos-f6d8be5063"
     },
     {
       "thread_id": "thr-vaeschanan-5676-01-s04",

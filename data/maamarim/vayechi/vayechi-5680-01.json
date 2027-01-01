@@ -518,7 +518,7 @@
             "cit-vayechi-5680-01-06",
             "cit-mem-vayechi-5680-01-s03-01",
             "cit-cue-vayechi-5680-01-s03-268",
-            "cit-idiom-vayechi-5680-01-s03-724"
+            "cit-vayechi-5680-01-s03-724"
           ],
           "linked_self_ref_ids": [
             "sref-knal-vayechi-5680-01-s03-612"
@@ -805,7 +805,7 @@
             "text": "”"
           },
           {
-            "raw_pos": 214,
+            "raw_pos": 197,
             "replace_len": 0,
             "text": "“"
           }
@@ -2096,7 +2096,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.775,
-            "relevance": 0.9205,
+            "relevance": 0.9206,
             "topic_alignment": 0.8445,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2156,7 +2156,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.8488,
-            "relevance": 0.8982,
+            "relevance": 0.8981,
             "topic_alignment": 0.88,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2283,12 +2283,12 @@
         "audit_id": "aud-cit-mem-vayechi-5680-01-s03-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.7744,
+          "composite_score": 0.7745,
           "weakest_dimension": "relevance",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.7208,
-            "relevance": 0.6205,
+            "relevance": 0.6206,
             "topic_alignment": 0.8022,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2375,7 +2375,7 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-idiom-vayechi-5680-01-s03-724",
+      "citation_id": "cit-vayechi-5680-01-s03-724",
       "seg_index": 3,
       "source_anchor": {
         "char_start": 724,
@@ -2398,7 +2398,7 @@
         "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.92,
-        "audit_id": "aud-cit-idiom-vayechi-5680-01-s03-724",
+        "audit_id": "aud-cit-vayechi-5680-01-s03-724",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9283,
@@ -2839,7 +2839,7 @@
           "triage_tier": "high",
           "dimensions": {
             "lexical_fidelity": 0.7759,
-            "relevance": 0.8725,
+            "relevance": 0.8724,
             "topic_alignment": 0.8452,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -2851,15 +2851,6 @@
           "recommended_action": "none"
         }
       },
-      "cited_via": [
-        {
-          "citation_id": "cit-vayechi-5680-01-13",
-          "sefaria_ref": "Rashi on Genesis 30:25:1",
-          "display_he": "רש\"י על בראשית ל׳:כ״ה:א׳",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
       "quote_spans": [
         [
           9,
@@ -2873,75 +2864,6 @@
       "angle_id": "ang-86aecc17",
       "angle_label_he": "שאלת הצורך בלהבת יוסף להכנעת עשו מעבר לאש של יעקב",
       "apparatus_tier": "makor"
-    },
-    {
-      "citation_id": "cit-vayechi-5680-01-13",
-      "seg_index": 6,
-      "source_anchor": {
-        "char_start": 158,
-        "char_end": 214,
-        "exact_text": "בית יעקב אש ובית יוסף להבה, אש בלא להבה אינו שולט למרחוק"
-      },
-      "category": "rishonim",
-      "citation_mode": "direct_quote",
-      "usage_role": "proof_text",
-      "display_ref_he": "רש\"י על בראשית ל׳:כ״ה:א׳",
-      "sefaria_ref": "Rashi on Genesis 30:25:1",
-      "sefaria_url": "https://www.sefaria.org/Rashi_on_Genesis_30.25.1",
-      "canonical_excerpt_he": "כאשר ילדה רחל את יוסף. מִשֶּׁנּוֹלַד שְׂטָנוֹ שֶׁל עֵשָׂו, שֶׁנֶּאֱמַר וְהָיָה בֵית יַעֲקֹב אֵשׁ וּבֵית יוֹסֵף לֶהָבָה וּבֵית עֵשָׂו לְקַשׁ (עובדיה א'), אֵשׁ בְּלֹא לֶהָבָה אֵינוֹ שׁוֹלֵט לְמֵרָחוֹק, מִשֶּׁנּוֹלַד יוֹסֵף בָּטַח יַעֲקֹב בְּהַקָּבָּ\"ה וְרָצָה לָשׁוּב:",
-      "source_text_available": true,
-      "source_provider": "sefaria",
-      "diyuk_check": {
-        "has_verbal_diyuk": false,
-        "diyuk_phrase_in_sefaria": true
-      },
-      "verification": {
-        "status": "verified_exact",
-        "method": "context_free_verifier_agent",
-        "confidence": 0.85,
-        "audit_id": "aud-cit-vayechi-5680-01-13",
-        "accuracy_scores": {
-          "scorer_version": "1.3.0",
-          "composite_score": 0.7546,
-          "weakest_dimension": "surrounding_context",
-          "triage_tier": "review",
-          "dimensions": {
-            "lexical_fidelity": 0.9682,
-            "relevance": 1.0,
-            "topic_alignment": 0.88,
-            "surrounding_context": 0.45,
-            "work_authority_match": 0.95,
-            "span_boundary_integrity": 1.0,
-            "chain_coherence": 1.0,
-            "chronological_plausibility": 1.0
-          },
-          "action_flags": [
-            "VERSE_ONLY_CONTEXT_MISMATCH"
-          ],
-          "recommended_action": "blind_review_surrounding_context"
-        }
-      },
-      "chain_children": [
-        {
-          "citation_id": "cit-vayechi-5680-01-12",
-          "sefaria_ref": "Obadiah 1:18",
-          "display_he": "עובדיה א׳:י״ח",
-          "source_text_available": true,
-          "source_provider": "sefaria"
-        }
-      ],
-      "quote_spans": [
-        [
-          79,
-          198
-        ]
-      ],
-      "source_license": "See Sefaria Source Edition",
-      "source_license_url": "https://www.sefaria.org/Rashi_on_Genesis_30.25.1",
-      "source_version_title": "Sefaria Digital Library",
-      "source_version_url": "https://www.sefaria.org/Rashi_on_Genesis_30.25.1",
-      "apparatus_tier": "makor",
-      "angle_id": "ang-3ad2f615"
     },
     {
       "citation_id": "cit-mem-vayechi-5680-01-s06-01",

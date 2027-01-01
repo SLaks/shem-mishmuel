@@ -266,13 +266,13 @@
             "par-vayechi-5674-03-04"
           ],
           "linked_citation_ids": [
-            "cit-vayechi-5674-03-01",
-            "cit-cue-vayechi-5674-03-s01-119",
-            "cit-cue-vayechi-5674-03-s01-122",
-            "cit-vayechi-5674-03-03",
-            "cit-vayechi-5674-03-04",
-            "cit-vayechi-5674-03-06",
-            "cit-cue-vayechi-5674-03-s01-120",
+            "cit-vayechi-5674-04-01",
+            "cit-cue-vayechi-5674-04-s01-119",
+            "cit-cue-vayechi-5674-04-s01-122",
+            "cit-vayechi-5674-04-03",
+            "cit-vayechi-5674-04-04",
+            "cit-vayechi-5674-04-06",
+            "cit-cue-vayechi-5674-04-s01-120",
             "cit-mem-vayechi-5674-03-s01-01"
           ]
         }
@@ -281,7 +281,7 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-vayechi-5674-03-01",
+      "citation_id": "cit-vayechi-5674-04-01",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 0,
@@ -305,7 +305,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 1.0,
-        "audit_id": "aud-cit-vayechi-5674-03-01",
+        "audit_id": "aud-cit-vayechi-5674-04-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9397,
@@ -340,7 +340,7 @@
       "angle_label_he": "העלאת אברי הגוף למדרגת הנשמה בהשכלת הידיים ובקדושת השבת"
     },
     {
-      "citation_id": "cit-cue-vayechi-5674-03-s01-119",
+      "citation_id": "cit-cue-vayechi-5674-04-s01-119",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 35,
@@ -360,7 +360,7 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.5,
-        "audit_id": "aud-cit-cue-vayechi-5674-03-s01-119",
+        "audit_id": "aud-cit-cue-vayechi-5674-04-s01-119",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.4088,
@@ -389,7 +389,7 @@
       "source_version_url": "https://www.sefaria.org/Onkelos_Genesis.48.14"
     },
     {
-      "citation_id": "cit-cue-vayechi-5674-03-s01-122",
+      "citation_id": "cit-cue-vayechi-5674-04-s01-122",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 129,
@@ -413,7 +413,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.9,
-        "audit_id": "aud-cit-cue-vayechi-5674-03-s01-122",
+        "audit_id": "aud-cit-cue-vayechi-5674-04-s01-122",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9321,
@@ -442,7 +442,7 @@
       "angle_label_he": "העלאת אברי הגוף למדרגת הנשמה בהשכלת הידיים ובקדושת השבת"
     },
     {
-      "citation_id": "cit-vayechi-5674-03-03",
+      "citation_id": "cit-vayechi-5674-04-03",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 203,
@@ -466,7 +466,7 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.99,
-        "audit_id": "aud-cit-vayechi-5674-03-03",
+        "audit_id": "aud-cit-vayechi-5674-04-03",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.8164,
@@ -514,7 +514,7 @@
       "angle_label_he": "העלאת אברי הגוף למדרגת הנשמה בהשכלת הידיים ובקדושת השבת"
     },
     {
-      "citation_id": "cit-vayechi-5674-03-04",
+      "citation_id": "cit-vayechi-5674-04-04",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 420,
@@ -538,7 +538,7 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.95,
-        "audit_id": "aud-cit-vayechi-5674-03-04",
+        "audit_id": "aud-cit-vayechi-5674-04-04",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9304,
@@ -566,7 +566,7 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-vayechi-5674-03-06",
+      "citation_id": "cit-vayechi-5674-04-06",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 464,
@@ -590,7 +590,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.85,
-        "audit_id": "aud-cit-vayechi-5674-03-06",
+        "audit_id": "aud-cit-vayechi-5674-04-06",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9131,
@@ -625,7 +625,7 @@
       "angle_label_he": "העלאת אברי הגוף למדרגת הנשמה בהשכלת הידיים ובקדושת השבת"
     },
     {
-      "citation_id": "cit-cue-vayechi-5674-03-s01-120",
+      "citation_id": "cit-cue-vayechi-5674-04-s01-120",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 993,
@@ -649,7 +649,7 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.86,
-        "audit_id": "aud-cit-cue-vayechi-5674-03-s01-120",
+        "audit_id": "aud-cit-cue-vayechi-5674-04-s01-120",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9321,

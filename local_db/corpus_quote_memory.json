@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2027-01-01T14:20:54+00:00",
-  "entry_count": 10449,
-  "core_stem_entry_count": 1334,
-  "skipgram_entry_count": 19476,
+  "generated_at": "2027-01-01T20:04:06+00:00",
+  "entry_count": 10430,
+  "core_stem_entry_count": 1330,
+  "skipgram_entry_count": 19454,
   "witness_canonical_map": {
     "Berakhot 31b:23": "I Samuel 1:13",
     "Bereshit Rabbah 100": "Deuteronomy 33:16",
@@ -2448,19 +2448,6 @@
     },
     {
       "stems": [
-        "כת",
-        "בת",
-        "חשמנאי",
-        "נצחמ"
-      ],
-      "sefaria_ref": "Shabbat 21b:10",
-      "default_role": "proof_text",
-      "distinct_maamarim": 3,
-      "min_sqlite_df": 0,
-      "sample_he": "וכשגברו מלכות בית חשמונאי ונצחום"
-    },
-    {
-      "stems": [
         "יממ",
         "טבמ",
         "הלל",
@@ -3291,7 +3278,7 @@
       "sefaria_ref": "Bereshit Rabbah 89:6",
       "default_role": "kushya_target",
       "distinct_maamarim": 2,
-      "min_sqlite_df": 0,
+      "min_sqlite_df": 1,
       "sample_he": "שבע בנות אתה מוליד שכל"
     },
     {
@@ -3302,7 +3289,7 @@
         "שבע"
       ],
       "sefaria_ref": "Bereshit Rabbah 89:6",
-      "default_role": "diyuk_wording",
+      "default_role": "kushya_target",
       "distinct_maamarim": 2,
       "min_sqlite_df": 1,
       "sample_he": "שבשבע פרות הרעות ושבע שבלים"
@@ -3315,7 +3302,7 @@
         "חכמה"
       ],
       "sefaria_ref": "Bereshit Rabbah 90:3",
-      "default_role": "opening_catalyst",
+      "default_role": "kushya_target",
       "distinct_maamarim": 2,
       "min_sqlite_df": 4,
       "sample_he": "בעבירה תבא ותקרא חכמה"
@@ -3393,7 +3380,7 @@
         "ישראל"
       ],
       "sefaria_ref": "Bereshit Rabbah 96:1",
-      "default_role": "diyuk_wording",
+      "default_role": "opening_catalyst",
       "distinct_maamarim": 2,
       "min_sqlite_df": 0,
       "sample_he": "יעקב אבינו התחילה שעבוד מצרים על ישראל"
@@ -4654,7 +4641,7 @@
         "אעשה"
       ],
       "sefaria_ref": "Exodus 6:1",
-      "default_role": "opening_catalyst",
+      "default_role": "kushya_target",
       "distinct_maamarim": 2,
       "min_sqlite_df": 14,
       "sample_he": "ויאמר ה' למשה עתה תראה אשר אעשה לפרעה"
@@ -4667,7 +4654,7 @@
         "פרעה"
       ],
       "sefaria_ref": "Exodus 6:1",
-      "default_role": "opening_catalyst",
+      "default_role": "kushya_target",
       "distinct_maamarim": 2,
       "min_sqlite_df": 14,
       "sample_he": "ויאמר ה' למשה עתה תראה אשר אעשה לפרעה"
@@ -5030,7 +5017,7 @@
         "אבהמ"
       ],
       "sefaria_ref": "Genesis 37:12",
-      "default_role": "diyuk_wording",
+      "default_role": "opening_catalyst",
       "distinct_maamarim": 2,
       "min_sqlite_df": 0,
       "sample_he": "וילכו אחיו לרעות את צאן אביהם בשכם"
@@ -5043,7 +5030,7 @@
         "צאנ"
       ],
       "sefaria_ref": "Genesis 37:12",
-      "default_role": "diyuk_wording",
+      "default_role": "opening_catalyst",
       "distinct_maamarim": 2,
       "min_sqlite_df": 0,
       "sample_he": "וילכו אחיו לרעות את צאן אביהם בשכם"
@@ -5056,7 +5043,7 @@
         "שכמ"
       ],
       "sefaria_ref": "Genesis 37:12",
-      "default_role": "diyuk_wording",
+      "default_role": "opening_catalyst",
       "distinct_maamarim": 2,
       "min_sqlite_df": 0,
       "sample_he": "וילכו אחיו לרעות את צאן אביהם בשכם"
@@ -5772,7 +5759,7 @@
         "בני"
       ],
       "sefaria_ref": "Genesis 48:19",
-      "default_role": "opening_catalyst",
+      "default_role": "kushya_target",
       "distinct_maamarim": 2,
       "min_sqlite_df": 2,
       "sample_he": "וימאן אביו ויאמר ידעתי בני ידעתי, ידעתי",
@@ -5801,7 +5788,7 @@
         "ידעתי"
       ],
       "sefaria_ref": "Genesis 48:19",
-      "default_role": "opening_catalyst",
+      "default_role": "kushya_target",
       "distinct_maamarim": 2,
       "min_sqlite_df": 31,
       "sample_he": "וימאן אביו ויאמר ידעתי בני ידעתי, ידעתי",
@@ -5830,7 +5817,7 @@
         "ידעתי"
       ],
       "sefaria_ref": "Genesis 48:19",
-      "default_role": "opening_catalyst",
+      "default_role": "kushya_target",
       "distinct_maamarim": 2,
       "min_sqlite_df": 0,
       "sample_he": "וימאן אביו ויאמר ידעתי בני ידעתי, ידעתי",
@@ -6035,26 +6022,13 @@
     },
     {
       "stems": [
-        "ועת",
-        "טת",
-        "אמר",
-        "סלה"
-      ],
-      "sefaria_ref": "Habakkuk 3:9",
-      "default_role": "proof_text",
-      "distinct_maamarim": 2,
-      "min_sqlite_df": 4,
-      "sample_he": "שבועות מטות אומר סלה"
-    },
-    {
-      "stems": [
         "סני",
         "צדקי",
         "אכלי",
         "תרי"
       ],
       "sefaria_ref": "Horayot 10b:5",
-      "default_role": "diyuk_wording",
+      "default_role": "kushya_target",
       "distinct_maamarim": 2,
       "min_sqlite_df": 1,
       "sample_he": "ומי סני לצדיקי דאכלי תרי עלמי"
@@ -7990,32 +7964,6 @@
       "distinct_maamarim": 2,
       "min_sqlite_df": 0,
       "sample_he": "דפתילות ושמנים שאמרו חכמים שאין"
-    },
-    {
-      "stems": [
-        "ינמ",
-        "יכל",
-        "טמאו",
-        "שמנמ"
-      ],
-      "sefaria_ref": "Shabbat 21b:10",
-      "default_role": "proof_text",
-      "distinct_maamarim": 2,
-      "min_sqlite_df": 0,
-      "sample_he": "כשנכנסו יוונים להיכל טמאו כל השמנים שבהיכל"
-    },
-    {
-      "stems": [
-        "נכנסו",
-        "ינמ",
-        "יכל",
-        "טמאו"
-      ],
-      "sefaria_ref": "Shabbat 21b:10",
-      "default_role": "proof_text",
-      "distinct_maamarim": 2,
-      "min_sqlite_df": 0,
-      "sample_he": "כשנכנסו יוונים להיכל טמאו כל השמנים שבהיכל"
     },
     {
       "stems": [
@@ -11299,7 +11247,7 @@
       "sefaria_ref": "Bereshit Rabbah 43:9",
       "default_role": "proof_text",
       "distinct_maamarim": 1,
-      "min_sqlite_df": 31,
+      "min_sqlite_df": 32,
       "sample_he": "אמר לו הקב\"ה אתה אמרת אם מחוט חייך שאני נותן לבניך מצות ציצית"
     },
     {
@@ -11325,7 +11273,7 @@
       "sefaria_ref": "Bereshit Rabbah 43:9",
       "default_role": "proof_text",
       "distinct_maamarim": 1,
-      "min_sqlite_df": 31,
+      "min_sqlite_df": 32,
       "sample_he": "אמר לו הקב\"ה אתה אמרת אם מחוט חייך שאני נותן לבניך מצות ציצית"
     },
     {
@@ -13444,7 +13392,7 @@
       "sefaria_ref": "Bereshit Rabbah 79:5-6",
       "default_role": "kushya_target",
       "distinct_maamarim": 1,
-      "min_sqlite_df": 31,
+      "min_sqlite_df": 32,
       "sample_he": "ויבא יעקב שלם עיר שכם אשר בארץ כנען בבואו מפדן ארם ויחן את פני העיר נכנס בערב שבת עם דמדומי חמה מבעוד יום וקבע תחומין מבעוד יום הדא אמרת ששמר יעקב את השבת קודם"
     },
     {
@@ -16151,7 +16099,7 @@
       "sefaria_ref": "Bereshit Rabbah 84:7",
       "default_role": "proof_text",
       "distinct_maamarim": 1,
-      "min_sqlite_df": 12,
+      "min_sqlite_df": 13,
       "sample_he": "מאיר אמר חשודים הם בניך על אבר מן החי ור' שמעון אמר תולין הם עיניהם בבנות הארץ ור' יהודה אמר מזלזלים הם בבני השפחות וקורין להם עבדים"
     },
     {
@@ -17339,19 +17287,6 @@
     },
     {
       "stems": [
-        "עשה",
-        "ראבנ",
-        "להה",
-        "יהדה"
-      ],
-      "sefaria_ref": "Bereshit Rabbah 87:6",
-      "default_role": "proof_text",
-      "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
-      "sample_he": "מעשה ראובן ובלהה יהודה ותמר"
-    },
-    {
-      "stems": [
         "עשרה",
         "שנה",
         "הה",
@@ -17375,19 +17310,6 @@
       "distinct_maamarim": 1,
       "min_sqlite_df": 31,
       "sample_he": "מטרונה שאלה את ר\"י א\"ל אפשר יוסף בן שבע עשרה שנה הי' עומד בכל חומו והי' עושה הדבר הזה כו'"
-    },
-    {
-      "stems": [
-        "ראבנ",
-        "להה",
-        "יהדה",
-        "תמר"
-      ],
-      "sefaria_ref": "Bereshit Rabbah 87:6",
-      "default_role": "proof_text",
-      "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
-      "sample_he": "מעשה ראובן ובלהה יהודה ותמר"
     },
     {
       "stems": [
@@ -17867,7 +17789,7 @@
       "sefaria_ref": "Bereshit Rabbah 89:6",
       "default_role": "kushya_target",
       "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
+      "min_sqlite_df": 1,
       "sample_he": "יהושע דסכנין בשם ר' לוי פותרין הי' אותו אלא שלא הי' קולן נכנס באזניו, שבע פרות הטובות שבע בנות אתה מוליד, שבע פרות הרעות שבע בנות אתה קובר, וכן אמרו שבע שבלים"
     },
     {
@@ -17997,7 +17919,7 @@
       "sefaria_ref": "Bereshit Rabbah 89:6",
       "default_role": "kushya_target",
       "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
+      "min_sqlite_df": 1,
       "sample_he": "יהושע דסכנין בשם ר' לוי פותרין הי' אותו אלא שלא הי' קולן נכנס באזניו, שבע פרות הטובות שבע בנות אתה מוליד, שבע פרות הרעות שבע בנות אתה קובר, וכן אמרו שבע שבלים"
     },
     {
@@ -18296,7 +18218,7 @@
       "sefaria_ref": "Bereshit Rabbah 89:6",
       "default_role": "kushya_target",
       "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
+      "min_sqlite_df": 1,
       "sample_he": "יהושע דסכנין בשם ר' לוי פותרין הי' אותו אלא שלא הי' קולן נכנס באזניו, שבע פרות הטובות שבע בנות אתה מוליד, שבע פרות הרעות שבע בנות אתה קובר, וכן אמרו שבע שבלים"
     },
     {
@@ -18309,7 +18231,7 @@
       "sefaria_ref": "Bereshit Rabbah 89:6",
       "default_role": "kushya_target",
       "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
+      "min_sqlite_df": 1,
       "sample_he": "שבע בנות אתה מוליד שכל"
     },
     {
@@ -21427,7 +21349,7 @@
         "פלמ"
       ],
       "sefaria_ref": "Bereshit Rabbah 97:3",
-      "default_role": "opening_catalyst",
+      "default_role": "kushya_target",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
       "sample_he": "המלאך הגואל אותי מכל רע וגו' אמ\"ר יוסי בר חלפתא קשה היא הפרנסה כפלים כלידה, בלידה כתיב בעצב תלדי בנים, בפרנסה כתיב בעצבון תאכלנה כל ימי חייך"
@@ -21466,7 +21388,7 @@
         "פרנסה"
       ],
       "sefaria_ref": "Bereshit Rabbah 97:3",
-      "default_role": "opening_catalyst",
+      "default_role": "kushya_target",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
       "sample_he": "המלאך הגואל אותי מכל רע וגו' אמ\"ר יוסי בר חלפתא קשה היא הפרנסה כפלים כלידה, בלידה כתיב בעצב תלדי בנים, בפרנסה כתיב בעצבון תאכלנה כל ימי חייך"
@@ -21587,6 +21509,32 @@
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
       "sample_he": "וימאן אביו ויאמר ידעתי בני ידעתי, ידעתי מעשה ראובן ובלהה מעשה יהודה ותמר מה דברים שלא נתגלה לך נתגלה לי דברים שנתגלה לך"
+    },
+    {
+      "stems": [
+        "עשה",
+        "ראבנ",
+        "להה",
+        "יהדה"
+      ],
+      "sefaria_ref": "Bereshit Rabbah 97:4",
+      "default_role": "proof_text",
+      "distinct_maamarim": 1,
+      "min_sqlite_df": 0,
+      "sample_he": "מעשה ראובן ובלהה יהודה ותמר"
+    },
+    {
+      "stems": [
+        "ראבנ",
+        "להה",
+        "יהדה",
+        "תמר"
+      ],
+      "sefaria_ref": "Bereshit Rabbah 97:4",
+      "default_role": "proof_text",
+      "distinct_maamarim": 1,
+      "min_sqlite_df": 0,
+      "sample_he": "מעשה ראובן ובלהה יהודה ותמר"
     },
     {
       "stems": [
@@ -22893,19 +22841,6 @@
     },
     {
       "stems": [
-        "אלהכ",
-        "ואל",
-        "עמכ",
-        "פרש"
-      ],
-      "sefaria_ref": "Deuteronomy 10:12",
-      "default_role": "proof_text",
-      "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
-      "sample_he": "ועתה ישראל מה ה' אלקיך שואל מעמך שפרש\"י"
-    },
-    {
-      "stems": [
         "יהה",
         "אלהכ",
         "ואל",
@@ -22915,7 +22850,7 @@
       "default_role": "proof_text",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
-      "sample_he": "ועתה ישראל מה ה' אלקיך שואל מעמך שפרש\"י"
+      "sample_he": "ועתה ישראל מה ה' אלקיך שואל מעמך"
     },
     {
       "stems": [
@@ -22928,7 +22863,7 @@
       "default_role": "proof_text",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
-      "sample_he": "ועתה ישראל מה ה' אלקיך שואל מעמך שפרש\"י"
+      "sample_he": "ועתה ישראל מה ה' אלקיך שואל מעמך"
     },
     {
       "stems": [
@@ -22941,7 +22876,7 @@
       "default_role": "proof_text",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
-      "sample_he": "ועתה ישראל מה ה' אלקיך שואל מעמך שפרש\"י"
+      "sample_he": "ועתה ישראל מה ה' אלקיך שואל מעמך"
     },
     {
       "stems": [
@@ -33864,6 +33799,19 @@
     },
     {
       "stems": [
+        "ועת",
+        "טת",
+        "אמר",
+        "סלה"
+      ],
+      "sefaria_ref": "Habakkuk 3:9",
+      "default_role": "proof_text",
+      "distinct_maamarim": 1,
+      "min_sqlite_df": 4,
+      "sample_he": "שבועות מטות אומר סלה"
+    },
+    {
+      "stems": [
         "ומי",
         "סני",
         "צדקי",
@@ -44239,32 +44187,6 @@
     },
     {
       "stems": [
-        "נפשי",
-        "אלהמ",
-        "לאל",
-        "חי"
-      ],
-      "sefaria_ref": "Psalms 42:3",
-      "default_role": "proof_text",
-      "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
-      "sample_he": "צמאה נפשי לאלקים לאל חי"
-    },
-    {
-      "stems": [
-        "צמאה",
-        "נפשי",
-        "אלהמ",
-        "לאל"
-      ],
-      "sefaria_ref": "Psalms 42:3",
-      "default_role": "proof_text",
-      "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
-      "sample_he": "צמאה נפשי לאלקים לאל חי"
-    },
-    {
-      "stems": [
         "אלהנו",
         "נפרש",
         "פנו",
@@ -52466,19 +52388,6 @@
     },
     {
       "stems": [
-        "יכל",
-        "טמאו",
-        "שמנמ",
-        "הכל"
-      ],
-      "sefaria_ref": "Shabbat 21b:10",
-      "default_role": "proof_text",
-      "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
-      "sample_he": "כשנכנסו יוונים להיכל טמאו כל השמנים שבהיכל"
-    },
-    {
-      "stems": [
         "ימי",
         "חנכה",
         "תמנא",
@@ -52606,6 +52515,19 @@
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
       "sample_he": "ולא הי' בו להדליק אלא יום אחד ונעשה בו נס והדליקו ממנו שמונה ימים"
+    },
+    {
+      "stems": [
+        "יכל",
+        "טמאו",
+        "שמנמ",
+        "הכל"
+      ],
+      "sefaria_ref": "Shabbat 21b:10-11",
+      "default_role": "proof_text",
+      "distinct_maamarim": 1,
+      "min_sqlite_df": 0,
+      "sample_he": "כשנכנסו יוונים להיכל טמאו כל השמנים שבהיכל"
     },
     {
       "stems": [
@@ -54022,7 +53944,7 @@
       "default_role": "kushya_target",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
-      "sample_he": "ד' ומה בין יציאת מצרים לקריעת ים סוף אלא שיציאת מצרים קשה"
+      "sample_he": "ומה בין יציאת מצרים לקריעת ים סוף אלא שיציאת מצרים קשה"
     },
     {
       "stems": [
@@ -54048,7 +53970,7 @@
       "default_role": "kushya_target",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
-      "sample_he": "ד' ומה בין יציאת מצרים לקריעת ים סוף אלא שיציאת מצרים קשה"
+      "sample_he": "ומה בין יציאת מצרים לקריעת ים סוף אלא שיציאת מצרים קשה"
     },
     {
       "stems": [
@@ -54061,7 +53983,7 @@
       "default_role": "kushya_target",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
-      "sample_he": "ד' ומה בין יציאת מצרים לקריעת ים סוף אלא שיציאת מצרים קשה"
+      "sample_he": "ומה בין יציאת מצרים לקריעת ים סוף אלא שיציאת מצרים קשה"
     },
     {
       "stems": [
@@ -54087,7 +54009,7 @@
       "default_role": "kushya_target",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
-      "sample_he": "ד' ומה בין יציאת מצרים לקריעת ים סוף אלא שיציאת מצרים קשה"
+      "sample_he": "ומה בין יציאת מצרים לקריעת ים סוף אלא שיציאת מצרים קשה"
     },
     {
       "stems": [
@@ -54100,7 +54022,7 @@
       "default_role": "kushya_target",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
-      "sample_he": "ד' ומה בין יציאת מצרים לקריעת ים סוף אלא שיציאת מצרים קשה"
+      "sample_he": "ומה בין יציאת מצרים לקריעת ים סוף אלא שיציאת מצרים קשה"
     },
     {
       "stems": [
@@ -54242,7 +54164,7 @@
       "sefaria_ref": "Shemot Rabbah 2:5",
       "default_role": "opening_catalyst",
       "distinct_maamarim": 1,
-      "min_sqlite_df": 20,
+      "min_sqlite_df": 21,
       "sample_he": "לפי שהי' מחשב בלבו ואומר שמא יהיו המצריים מכלין את ישראל לפיכך הראהו הקב\"ה אש בוערת ואיננו אוכל"
     },
     {
@@ -64426,18 +64348,6 @@
     },
     {
       "stems": [
-        "טמאו",
-        "שמנמ",
-        "הכל"
-      ],
-      "sefaria_ref": "Shabbat 21b:10",
-      "default_role": "proof_text",
-      "distinct_maamarim": 13,
-      "min_sqlite_df": 0,
-      "sample_he": "שטמאו כל השמנים שבהיכל"
-    },
-    {
-      "stems": [
         "טפת",
         "קרי",
         "ימו"
@@ -65217,7 +65127,7 @@
         "תראה"
       ],
       "sefaria_ref": "Exodus 6:1",
-      "default_role": "opening_catalyst",
+      "default_role": "kushya_target",
       "distinct_maamarim": 4,
       "min_sqlite_df": 16,
       "sample_he": "ויאמר ה' אל משה עתה תראה"
@@ -65559,7 +65469,7 @@
         "יבנה"
       ],
       "sefaria_ref": "Job 12:14",
-      "default_role": "diyuk_wording",
+      "default_role": "kushya_target",
       "distinct_maamarim": 4,
       "min_sqlite_df": 0,
       "sample_he": "הן יהרוס ולא יבנה"
@@ -65967,6 +65877,18 @@
       "distinct_maamarim": 3,
       "min_sqlite_df": 0,
       "sample_he": "שכיון שהסכימה דעתם להחריב את מצרים אמר מוטב שאתוודע להם ולא יחריבו את מצרים"
+    },
+    {
+      "stems": [
+        "עשה",
+        "ראבנ",
+        "להה"
+      ],
+      "sefaria_ref": "Bereshit Rabbah 97:4",
+      "default_role": "proof_text",
+      "distinct_maamarim": 3,
+      "min_sqlite_df": 0,
+      "sample_he": "וימאן אביו ויאמר ידעתי בני ידעתי, ידעתי מעשה ראובן ובלהה מעשה יהודה ותמר מה דברים שלא נתגלה לך נתגלה לי דברים שנתגלה לך"
     },
     {
       "stems": [
@@ -67923,30 +67845,6 @@
     },
     {
       "stems": [
-        "בת",
-        "חשמנאי",
-        "נצחמ"
-      ],
-      "sefaria_ref": "Shabbat 21b:10",
-      "default_role": "proof_text",
-      "distinct_maamarim": 3,
-      "min_sqlite_df": 0,
-      "sample_he": "וכשגברו מלכות בית חשמונאי ונצחום"
-    },
-    {
-      "stems": [
-        "כת",
-        "בת",
-        "חשמנאי"
-      ],
-      "sefaria_ref": "Shabbat 21b:10",
-      "default_role": "proof_text",
-      "distinct_maamarim": 3,
-      "min_sqlite_df": 0,
-      "sample_he": "וכשגברו מלכות בית חשמונאי ונצחום"
-    },
-    {
-      "stems": [
         "טבמ",
         "הלל",
         "ודאה"
@@ -68908,7 +68806,7 @@
       "sefaria_ref": "Bereshit Rabbah 89:6",
       "default_role": "kushya_target",
       "distinct_maamarim": 2,
-      "min_sqlite_df": 0,
+      "min_sqlite_df": 1,
       "sample_he": "שבע בנות אתה מוליד שכל"
     },
     {
@@ -68954,7 +68852,7 @@
         "שבע"
       ],
       "sefaria_ref": "Bereshit Rabbah 89:6",
-      "default_role": "diyuk_wording",
+      "default_role": "kushya_target",
       "distinct_maamarim": 2,
       "min_sqlite_df": 1,
       "sample_he": "שבשבע פרות הרעות ושבע שבלים"
@@ -68990,7 +68888,7 @@
         "רעת"
       ],
       "sefaria_ref": "Bereshit Rabbah 89:6",
-      "default_role": "diyuk_wording",
+      "default_role": "kushya_target",
       "distinct_maamarim": 2,
       "min_sqlite_df": 1,
       "sample_he": "שבשבע פרות הרעות ושבע שבלים"
@@ -69002,7 +68900,7 @@
         "תקרא"
       ],
       "sefaria_ref": "Bereshit Rabbah 90:3",
-      "default_role": "opening_catalyst",
+      "default_role": "kushya_target",
       "distinct_maamarim": 2,
       "min_sqlite_df": 4,
       "sample_he": "בעבירה תבא ותקרא חכמה"
@@ -69014,7 +68912,7 @@
         "חכמה"
       ],
       "sefaria_ref": "Bereshit Rabbah 90:3",
-      "default_role": "opening_catalyst",
+      "default_role": "kushya_target",
       "distinct_maamarim": 2,
       "min_sqlite_df": 4,
       "sample_he": "בעבירה תבא ותקרא חכמה"
@@ -69110,7 +69008,7 @@
         "צרמ"
       ],
       "sefaria_ref": "Bereshit Rabbah 96:1",
-      "default_role": "diyuk_wording",
+      "default_role": "opening_catalyst",
       "distinct_maamarim": 2,
       "min_sqlite_df": 0,
       "sample_he": "יעקב אבינו התחילה שעבוד מצרים על ישראל"
@@ -70496,7 +70394,7 @@
         "אעשה"
       ],
       "sefaria_ref": "Exodus 6:1",
-      "default_role": "opening_catalyst",
+      "default_role": "kushya_target",
       "distinct_maamarim": 2,
       "min_sqlite_df": 14,
       "sample_he": "ויאמר ה' למשה עתה תראה אשר אעשה לפרעה"
@@ -70508,7 +70406,7 @@
         "פרעה"
       ],
       "sefaria_ref": "Exodus 6:1",
-      "default_role": "opening_catalyst",
+      "default_role": "kushya_target",
       "distinct_maamarim": 2,
       "min_sqlite_df": 14,
       "sample_he": "ויאמר ה' למשה עתה תראה אשר אעשה לפרעה"
@@ -70985,7 +70883,7 @@
         "צאנ"
       ],
       "sefaria_ref": "Genesis 37:12",
-      "default_role": "diyuk_wording",
+      "default_role": "opening_catalyst",
       "distinct_maamarim": 2,
       "min_sqlite_df": 0,
       "sample_he": "וילכו אחיו לרעות את צאן אביהם בשכם"
@@ -70997,7 +70895,7 @@
         "רעת"
       ],
       "sefaria_ref": "Genesis 37:12",
-      "default_role": "diyuk_wording",
+      "default_role": "opening_catalyst",
       "distinct_maamarim": 2,
       "min_sqlite_df": 0,
       "sample_he": "וילכו אחיו לרעות את צאן אביהם בשכם"
@@ -71009,7 +70907,7 @@
         "שכמ"
       ],
       "sefaria_ref": "Genesis 37:12",
-      "default_role": "diyuk_wording",
+      "default_role": "opening_catalyst",
       "distinct_maamarim": 2,
       "min_sqlite_df": 0,
       "sample_he": "וילכו אחיו לרעות את צאן אביהם בשכם"
@@ -71021,7 +70919,7 @@
         "אבהמ"
       ],
       "sefaria_ref": "Genesis 37:12",
-      "default_role": "diyuk_wording",
+      "default_role": "opening_catalyst",
       "distinct_maamarim": 2,
       "min_sqlite_df": 0,
       "sample_he": "וילכו אחיו לרעות את צאן אביהם בשכם"
@@ -71279,7 +71177,7 @@
         "אלהמ"
       ],
       "sefaria_ref": "Genesis 41:51",
-      "default_role": "opening_catalyst",
+      "default_role": "kushya_target",
       "distinct_maamarim": 2,
       "min_sqlite_df": 0,
       "sample_he": "דמנשה הוא נשני אלקים את כל עמלי"
@@ -71855,7 +71753,7 @@
         "ידעתי"
       ],
       "sefaria_ref": "Genesis 48:19",
-      "default_role": "opening_catalyst",
+      "default_role": "kushya_target",
       "distinct_maamarim": 2,
       "min_sqlite_df": 2,
       "sample_he": "וימאן אביו ויאמר ידעתי בני ידעתי, ידעתי",
@@ -71882,7 +71780,7 @@
         "בני"
       ],
       "sefaria_ref": "Genesis 48:19",
-      "default_role": "opening_catalyst",
+      "default_role": "kushya_target",
       "distinct_maamarim": 2,
       "min_sqlite_df": 31,
       "sample_he": "וימאן אביו ויאמר ידעתי בני ידעתי, ידעתי",
@@ -71921,7 +71819,7 @@
         "יאמר"
       ],
       "sefaria_ref": "Genesis 48:19",
-      "default_role": "opening_catalyst",
+      "default_role": "kushya_target",
       "distinct_maamarim": 2,
       "min_sqlite_df": 0,
       "sample_he": "וימאן אביו ויאמר ידעתי בני ידעתי, ידעתי",
@@ -72171,36 +72069,12 @@
     },
     {
       "stems": [
-        "ועת",
-        "טת",
-        "אמר"
-      ],
-      "sefaria_ref": "Habakkuk 3:9",
-      "default_role": "proof_text",
-      "distinct_maamarim": 2,
-      "min_sqlite_df": 4,
-      "sample_he": "שבועות מטות אומר סלה"
-    },
-    {
-      "stems": [
-        "טת",
-        "אמר",
-        "סלה"
-      ],
-      "sefaria_ref": "Habakkuk 3:9",
-      "default_role": "proof_text",
-      "distinct_maamarim": 2,
-      "min_sqlite_df": 13,
-      "sample_he": "שבועות מטות אומר סלה"
-    },
-    {
-      "stems": [
         "סני",
         "צדקי",
         "אכלי"
       ],
       "sefaria_ref": "Horayot 10b:5",
-      "default_role": "diyuk_wording",
+      "default_role": "kushya_target",
       "distinct_maamarim": 2,
       "min_sqlite_df": 1,
       "sample_he": "ומי סני לצדיקי דאכלי תרי עלמי"
@@ -72212,7 +72086,7 @@
         "תרי"
       ],
       "sefaria_ref": "Horayot 10b:5",
-      "default_role": "diyuk_wording",
+      "default_role": "kushya_target",
       "distinct_maamarim": 2,
       "min_sqlite_df": 1,
       "sample_he": "ומי סני לצדיקי דאכלי תרי עלמי"
@@ -74937,42 +74811,6 @@
       "distinct_maamarim": 2,
       "min_sqlite_df": 0,
       "sample_he": "דפתילות ושמנים שאמרו חכמים שאין"
-    },
-    {
-      "stems": [
-        "יכל",
-        "טמאו",
-        "שמנמ"
-      ],
-      "sefaria_ref": "Shabbat 21b:10",
-      "default_role": "proof_text",
-      "distinct_maamarim": 2,
-      "min_sqlite_df": 0,
-      "sample_he": "כשנכנסו יוונים להיכל טמאו כל השמנים שבהיכל"
-    },
-    {
-      "stems": [
-        "ינמ",
-        "יכל",
-        "טמאו"
-      ],
-      "sefaria_ref": "Shabbat 21b:10",
-      "default_role": "proof_text",
-      "distinct_maamarim": 2,
-      "min_sqlite_df": 0,
-      "sample_he": "כשנכנסו יוונים להיכל טמאו כל השמנים שבהיכל"
-    },
-    {
-      "stems": [
-        "נכנסו",
-        "ינמ",
-        "יכל"
-      ],
-      "sefaria_ref": "Shabbat 21b:10",
-      "default_role": "proof_text",
-      "distinct_maamarim": 2,
-      "min_sqlite_df": 0,
-      "sample_he": "כשנכנסו יוונים להיכל טמאו כל השמנים שבהיכל"
     },
     {
       "stems": [
@@ -78469,7 +78307,7 @@
       "sefaria_ref": "Bereshit Rabbah 43:9",
       "default_role": "proof_text",
       "distinct_maamarim": 1,
-      "min_sqlite_df": 31,
+      "min_sqlite_df": 32,
       "sample_he": "אמר לו הקב\"ה אתה אמרת אם מחוט חייך שאני נותן לבניך מצות ציצית"
     },
     {
@@ -78493,7 +78331,7 @@
       "sefaria_ref": "Bereshit Rabbah 43:9",
       "default_role": "proof_text",
       "distinct_maamarim": 1,
-      "min_sqlite_df": 31,
+      "min_sqlite_df": 32,
       "sample_he": "אמר לו הקב\"ה אתה אמרת אם מחוט חייך שאני נותן לבניך מצות ציצית"
     },
     {
@@ -80365,7 +80203,7 @@
       "sefaria_ref": "Bereshit Rabbah 79:5-6",
       "default_role": "kushya_target",
       "distinct_maamarim": 1,
-      "min_sqlite_df": 31,
+      "min_sqlite_df": 32,
       "sample_he": "ויבא יעקב שלם עיר שכם אשר בארץ כנען בבואו מפדן ארם ויחן את פני העיר נכנס בערב שבת עם דמדומי חמה מבעוד יום וקבע תחומין מבעוד יום הדא אמרת ששמר יעקב את השבת קודם"
     },
     {
@@ -82261,7 +82099,7 @@
       "sefaria_ref": "Bereshit Rabbah 84:7",
       "default_role": "proof_text",
       "distinct_maamarim": 1,
-      "min_sqlite_df": 12,
+      "min_sqlite_df": 13,
       "sample_he": "מאיר אמר חשודים הם בניך על אבר מן החי ור' שמעון אמר תולין הם עיניהם בבנות הארץ ור' יהודה אמר מזלזלים הם בבני השפחות וקורין להם עבדים"
     },
     {
@@ -82636,7 +82474,7 @@
       "sefaria_ref": "Bereshit Rabbah 84:7",
       "default_role": "proof_text",
       "distinct_maamarim": 1,
-      "min_sqlite_df": 12,
+      "min_sqlite_df": 13,
       "sample_he": "מאיר אמר חשודים הם בניך על אבר מן החי ור' שמעון אמר תולין הם עיניהם בבנות הארץ ור' יהודה אמר מזלזלים הם בבני השפחות וקורין להם עבדים"
     },
     {
@@ -83637,18 +83475,6 @@
     },
     {
       "stems": [
-        "להה",
-        "יהדה",
-        "תמר"
-      ],
-      "sefaria_ref": "Bereshit Rabbah 87:6",
-      "default_role": "proof_text",
-      "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
-      "sample_he": "מעשה ראובן ובלהה יהודה ותמר"
-    },
-    {
-      "stems": [
         "עמד",
         "בכל",
         "חמאו"
@@ -83682,18 +83508,6 @@
       "distinct_maamarim": 1,
       "min_sqlite_df": 31,
       "sample_he": "מטרונה שאלה את ר\"י א\"ל אפשר יוסף בן שבע עשרה שנה הי' עומד בכל חומו והי' עושה הדבר הזה כו'"
-    },
-    {
-      "stems": [
-        "ראבנ",
-        "להה",
-        "יהדה"
-      ],
-      "sefaria_ref": "Bereshit Rabbah 87:6",
-      "default_role": "proof_text",
-      "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
-      "sample_he": "מעשה ראובן ובלהה יהודה ותמר"
     },
     {
       "stems": [
@@ -84028,7 +83842,7 @@
       "sefaria_ref": "Bereshit Rabbah 89:6",
       "default_role": "kushya_target",
       "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
+      "min_sqlite_df": 1,
       "sample_he": "יהושע דסכנין בשם ר' לוי פותרין הי' אותו אלא שלא הי' קולן נכנס באזניו, שבע פרות הטובות שבע בנות אתה מוליד, שבע פרות הרעות שבע בנות אתה קובר, וכן אמרו שבע שבלים"
     },
     {
@@ -84040,7 +83854,7 @@
       "sefaria_ref": "Bereshit Rabbah 89:6",
       "default_role": "kushya_target",
       "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
+      "min_sqlite_df": 1,
       "sample_he": "שבע בנות אתה מוליד שכל"
     },
     {
@@ -84148,7 +83962,7 @@
       "sefaria_ref": "Bereshit Rabbah 89:6",
       "default_role": "kushya_target",
       "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
+      "min_sqlite_df": 1,
       "sample_he": "יהושע דסכנין בשם ר' לוי פותרין הי' אותו אלא שלא הי' קולן נכנס באזניו, שבע פרות הטובות שבע בנות אתה מוליד, שבע פרות הרעות שבע בנות אתה קובר, וכן אמרו שבע שבלים"
     },
     {
@@ -87080,7 +86894,7 @@
         "פרנסה"
       ],
       "sefaria_ref": "Bereshit Rabbah 97:3",
-      "default_role": "opening_catalyst",
+      "default_role": "kushya_target",
       "distinct_maamarim": 1,
       "min_sqlite_df": 8,
       "sample_he": "המלאך הגואל אותי מכל רע וגו' אמ\"ר יוסי בר חלפתא קשה היא הפרנסה כפלים כלידה, בלידה כתיב בעצב תלדי בנים, בפרנסה כתיב בעצבון תאכלנה כל ימי חייך"
@@ -87116,7 +86930,7 @@
         "קשה"
       ],
       "sefaria_ref": "Bereshit Rabbah 97:3",
-      "default_role": "opening_catalyst",
+      "default_role": "kushya_target",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
       "sample_he": "המלאך הגואל אותי מכל רע וגו' אמ\"ר יוסי בר חלפתא קשה היא הפרנסה כפלים כלידה, בלידה כתיב בעצב תלדי בנים, בפרנסה כתיב בעצבון תאכלנה כל ימי חייך"
@@ -87228,6 +87042,30 @@
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
       "sample_he": "המלאך הגואל אותי מכל רע וגו' אמ\"ר יוסי בר חלפתא קשה היא הפרנסה כפלים כלידה, בלידה כתיב בעצב תלדי בנים, בפרנסה כתיב בעצבון תאכלנה כל ימי חייך"
+    },
+    {
+      "stems": [
+        "להה",
+        "יהדה",
+        "תמר"
+      ],
+      "sefaria_ref": "Bereshit Rabbah 97:4",
+      "default_role": "proof_text",
+      "distinct_maamarim": 1,
+      "min_sqlite_df": 0,
+      "sample_he": "מעשה ראובן ובלהה יהודה ותמר"
+    },
+    {
+      "stems": [
+        "ראבנ",
+        "להה",
+        "יהדה"
+      ],
+      "sefaria_ref": "Bereshit Rabbah 97:4",
+      "default_role": "proof_text",
+      "distinct_maamarim": 1,
+      "min_sqlite_df": 0,
+      "sample_he": "מעשה ראובן ובלהה יהודה ותמר"
     },
     {
       "stems": [
@@ -88505,19 +88343,7 @@
       "default_role": "proof_text",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
-      "sample_he": "ועתה ישראל מה ה' אלקיך שואל מעמך שפרש\"י"
-    },
-    {
-      "stems": [
-        "ואל",
-        "עמכ",
-        "פרש"
-      ],
-      "sefaria_ref": "Deuteronomy 10:12",
-      "default_role": "proof_text",
-      "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
-      "sample_he": "ועתה ישראל מה ה' אלקיך שואל מעמך שפרש\"י"
+      "sample_he": "ועתה ישראל מה ה' אלקיך שואל מעמך"
     },
     {
       "stems": [
@@ -88529,7 +88355,7 @@
       "default_role": "proof_text",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
-      "sample_he": "ועתה ישראל מה ה' אלקיך שואל מעמך שפרש\"י"
+      "sample_he": "ועתה ישראל מה ה' אלקיך שואל מעמך"
     },
     {
       "stems": [
@@ -88541,7 +88367,7 @@
       "default_role": "proof_text",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
-      "sample_he": "ועתה ישראל מה ה' אלקיך שואל מעמך שפרש\"י"
+      "sample_he": "ועתה ישראל מה ה' אלקיך שואל מעמך"
     },
     {
       "stems": [
@@ -88553,7 +88379,7 @@
       "default_role": "proof_text",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
-      "sample_he": "ועתה ישראל מה ה' אלקיך שואל מעמך שפרש\"י"
+      "sample_he": "ועתה ישראל מה ה' אלקיך שואל מעמך"
     },
     {
       "stems": [
@@ -91039,7 +90865,7 @@
       "sefaria_ref": "Eruvin 18b:10",
       "default_role": "kushya_target",
       "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
+      "min_sqlite_df": 1,
       "sample_he": "כל אותן השנים וכו' הוליד שדין ורוחין ולילין"
     },
     {
@@ -99973,6 +99799,30 @@
     },
     {
       "stems": [
+        "ועת",
+        "טת",
+        "אמר"
+      ],
+      "sefaria_ref": "Habakkuk 3:9",
+      "default_role": "proof_text",
+      "distinct_maamarim": 1,
+      "min_sqlite_df": 4,
+      "sample_he": "שבועות מטות אומר סלה"
+    },
+    {
+      "stems": [
+        "טת",
+        "אמר",
+        "סלה"
+      ],
+      "sefaria_ref": "Habakkuk 3:9",
+      "default_role": "proof_text",
+      "distinct_maamarim": 1,
+      "min_sqlite_df": 13,
+      "sample_he": "שבועות מטות אומר סלה"
+    },
+    {
+      "stems": [
         "אכלי",
         "תרי",
         "עלמי"
@@ -104525,7 +104375,7 @@
       "sefaria_ref": "Kiddushin 40a:12",
       "default_role": "kushya_target",
       "distinct_maamarim": 1,
-      "min_sqlite_df": 13,
+      "min_sqlite_df": 14,
       "sample_he": "כל העוסק בתורת חטאת כאלו הקריב חטאת, ואפי' חישב לעשות מצוה ונאנס ולא עשאה מעלה עליו הכתוב כאלו עשאה"
     },
     {
@@ -108445,18 +108295,6 @@
     },
     {
       "stems": [
-        "ספ",
-        "גזר",
-        "ספ"
-      ],
-      "sefaria_ref": "Pesachim 118a:10",
-      "default_role": "proof_text",
-      "distinct_maamarim": 1,
-      "min_sqlite_df": 7,
-      "sample_he": "קשין מזונותיו של אדם כקריעת ים סוף שנאמר לגוזר י\"ס לגזרים"
-    },
-    {
-      "stems": [
         "קרעת",
         "ספ",
         "גזר"
@@ -110532,7 +110370,7 @@
       "sefaria_ref": "Psalms 105:26",
       "default_role": "proof_text",
       "distinct_maamarim": 1,
-      "min_sqlite_df": 16,
+      "min_sqlite_df": 17,
       "sample_he": "שלח משה עבדו אהרן אשר בחר בו"
     },
     {
@@ -111701,42 +111539,6 @@
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
       "sample_he": "נאלמתי דומי' החשיתי מטוב וכאבי נעכר, נעכר"
-    },
-    {
-      "stems": [
-        "אלהמ",
-        "לאל",
-        "חי"
-      ],
-      "sefaria_ref": "Psalms 42:3",
-      "default_role": "proof_text",
-      "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
-      "sample_he": "צמאה נפשי לאלקים לאל חי"
-    },
-    {
-      "stems": [
-        "נפשי",
-        "אלהמ",
-        "לאל"
-      ],
-      "sefaria_ref": "Psalms 42:3",
-      "default_role": "proof_text",
-      "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
-      "sample_he": "צמאה נפשי לאלקים לאל חי"
-    },
-    {
-      "stems": [
-        "צמאה",
-        "נפשי",
-        "אלהמ"
-      ],
-      "sefaria_ref": "Psalms 42:3",
-      "default_role": "proof_text",
-      "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
-      "sample_he": "צמאה נפשי לאלקים לאל חי"
     },
     {
       "stems": [
@@ -119009,18 +118811,6 @@
     },
     {
       "stems": [
-        "ענ",
-        "הרע",
-        "מתו"
-      ],
-      "sefaria_ref": "Sanhedrin 93a:6",
-      "default_role": "kushya_target",
-      "distinct_maamarim": 1,
-      "min_sqlite_df": 8,
-      "sample_he": "אמר רב בעין הרע מתו"
-    },
-    {
-      "stems": [
         "רצנ",
         "השמ",
         "יתברכ"
@@ -121297,7 +121087,7 @@
       "default_role": "kushya_target",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
-      "sample_he": "ד' ומה בין יציאת מצרים לקריעת ים סוף אלא שיציאת מצרים קשה"
+      "sample_he": "ומה בין יציאת מצרים לקריעת ים סוף אלא שיציאת מצרים קשה"
     },
     {
       "stems": [
@@ -121321,7 +121111,7 @@
       "default_role": "kushya_target",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
-      "sample_he": "ד' ומה בין יציאת מצרים לקריעת ים סוף אלא שיציאת מצרים קשה"
+      "sample_he": "ומה בין יציאת מצרים לקריעת ים סוף אלא שיציאת מצרים קשה"
     },
     {
       "stems": [
@@ -121333,19 +121123,7 @@
       "default_role": "kushya_target",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
-      "sample_he": "ד' ומה בין יציאת מצרים לקריעת ים סוף אלא שיציאת מצרים קשה"
-    },
-    {
-      "stems": [
-        "ספ",
-        "יצאת",
-        "צרמ"
-      ],
-      "sefaria_ref": "Shemot Rabbah 22:3",
-      "default_role": "kushya_target",
-      "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
-      "sample_he": "ד' ומה בין יציאת מצרים לקריעת ים סוף אלא שיציאת מצרים קשה"
+      "sample_he": "ומה בין יציאת מצרים לקריעת ים סוף אלא שיציאת מצרים קשה"
     },
     {
       "stems": [
@@ -121361,18 +121139,6 @@
     },
     {
       "stems": [
-        "צרמ",
-        "קרעת",
-        "ספ"
-      ],
-      "sefaria_ref": "Shemot Rabbah 22:3",
-      "default_role": "kushya_target",
-      "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
-      "sample_he": "ד' ומה בין יציאת מצרים לקריעת ים סוף אלא שיציאת מצרים קשה"
-    },
-    {
-      "stems": [
         "קרעת",
         "ספ",
         "יצאת"
@@ -121381,7 +121147,7 @@
       "default_role": "kushya_target",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
-      "sample_he": "ד' ומה בין יציאת מצרים לקריעת ים סוף אלא שיציאת מצרים קשה"
+      "sample_he": "ומה בין יציאת מצרים לקריעת ים סוף אלא שיציאת מצרים קשה"
     },
     {
       "stems": [
@@ -121416,7 +121182,7 @@
       "sefaria_ref": "Shemot Rabbah 2:5",
       "default_role": "opening_catalyst",
       "distinct_maamarim": 1,
-      "min_sqlite_df": 20,
+      "min_sqlite_df": 21,
       "sample_he": "לפי שהי' מחשב בלבו ואומר שמא יהיו המצריים מכלין את ישראל לפיכך הראהו הקב\"ה אש בוערת ואיננו אוכל"
     },
     {
@@ -127008,7 +126774,7 @@
       "sefaria_ref": "Zohar, Emor 1:2",
       "default_role": "proof_text",
       "distinct_maamarim": 1,
-      "min_sqlite_df": 17,
+      "min_sqlite_df": 18,
       "sample_he": "דאהרן דאיהו שרותא דכל כהני דעלמא דבי אתרעי קב\"ה מכלא למיעבד שלמא בעלמא וכו' דכל יומו דאהרן הוה משתדל לאסגאה שלמא בעלמא"
     },
     {
@@ -131314,7 +131080,7 @@
         "רעה"
       ],
       "sefaria_ref": "Genesis 37:2",
-      "default_role": "opening_catalyst",
+      "default_role": "kushya_target",
       "distinct_maamarim": 2,
       "min_sqlite_df": 0,
       "sample_he": "את דבתם רעה"
@@ -132323,19 +132089,6 @@
     },
     {
       "core_stems": [
-        "בת",
-        "חשמנא",
-        "כת",
-        "נצחמ"
-      ],
-      "sefaria_ref": "Shabbat 21b:10",
-      "default_role": "proof_text",
-      "distinct_maamarim": 3,
-      "min_sqlite_df": 0,
-      "sample_he": "וכשגברו מלכות בית חשמונאי ונצחום"
-    },
-    {
-      "core_stems": [
         "הלל",
         "ודא",
         "טב",
@@ -132461,7 +132214,7 @@
       "sefaria_ref": "Deuteronomy 32:9",
       "default_role": "proof_text",
       "distinct_maamarim": 2,
-      "min_sqlite_df": 20,
+      "min_sqlite_df": 21,
       "sample_he": "כי חלק ה' עמו יעקב חבל נחלתו"
     },
     {
@@ -132604,7 +132357,7 @@
       "sefaria_ref": "Exodus 31:13",
       "default_role": "proof_text",
       "distinct_maamarim": 2,
-      "min_sqlite_df": 20,
+      "min_sqlite_df": 21,
       "sample_he": "לדעת כי אני ה' מקדשכם"
     },
     {
@@ -132927,7 +132680,7 @@
         "רעת"
       ],
       "sefaria_ref": "Genesis 37:12",
-      "default_role": "diyuk_wording",
+      "default_role": "opening_catalyst",
       "distinct_maamarim": 2,
       "min_sqlite_df": 0,
       "sample_he": "וילכו אחיו לרעות את צאן אביהם בשכם"
@@ -132940,7 +132693,7 @@
         "שכמ"
       ],
       "sefaria_ref": "Genesis 37:12",
-      "default_role": "diyuk_wording",
+      "default_role": "opening_catalyst",
       "distinct_maamarim": 2,
       "min_sqlite_df": 0,
       "sample_he": "וילכו אחיו לרעות את צאן אביהם בשכם"
@@ -132953,7 +132706,7 @@
         "רעת"
       ],
       "sefaria_ref": "Genesis 37:12",
-      "default_role": "diyuk_wording",
+      "default_role": "opening_catalyst",
       "distinct_maamarim": 2,
       "min_sqlite_df": 0,
       "sample_he": "וילכו אחיו לרעות את צאן אביהם בשכם"
@@ -133174,7 +132927,7 @@
         "ידעת"
       ],
       "sefaria_ref": "Genesis 48:19",
-      "default_role": "opening_catalyst",
+      "default_role": "kushya_target",
       "distinct_maamarim": 2,
       "min_sqlite_df": 8,
       "sample_he": "וימאן אביו ויאמר ידעתי בני ידעתי, ידעתי"
@@ -133187,7 +132940,7 @@
         "ימאנ"
       ],
       "sefaria_ref": "Genesis 48:19",
-      "default_role": "opening_catalyst",
+      "default_role": "kushya_target",
       "distinct_maamarim": 2,
       "min_sqlite_df": 0,
       "sample_he": "וימאן אביו ויאמר ידעתי בני ידעתי, ידעתי"
@@ -133291,7 +133044,7 @@
         "תרי"
       ],
       "sefaria_ref": "Horayot 10b:5",
-      "default_role": "diyuk_wording",
+      "default_role": "kushya_target",
       "distinct_maamarim": 2,
       "min_sqlite_df": 2,
       "sample_he": "ומי סני לצדיקי דאכלי תרי עלמי"
@@ -133553,7 +133306,7 @@
       "sefaria_ref": "Isaiah 40:5",
       "default_role": "proof_text",
       "distinct_maamarim": 2,
-      "min_sqlite_df": 20,
+      "min_sqlite_df": 21,
       "sample_he": "ונגלה כבוד ה' וראו כל בשר יחדיו"
     },
     {
@@ -134231,32 +133984,6 @@
       "distinct_maamarim": 2,
       "min_sqlite_df": 0,
       "sample_he": "וכשגברו מלכות בית חשמונאי ונצחום"
-    },
-    {
-      "core_stems": [
-        "טמא",
-        "יכל",
-        "ינ",
-        "נכנס"
-      ],
-      "sefaria_ref": "Shabbat 21b:10",
-      "default_role": "proof_text",
-      "distinct_maamarim": 2,
-      "min_sqlite_df": 8,
-      "sample_he": "כשנכנסו יוונים להיכל טמאו כל השמנים שבהיכל"
-    },
-    {
-      "core_stems": [
-        "טמא",
-        "יכל",
-        "ינ",
-        "שמנ"
-      ],
-      "sefaria_ref": "Shabbat 21b:10",
-      "default_role": "proof_text",
-      "distinct_maamarim": 2,
-      "min_sqlite_df": 0,
-      "sample_he": "כשנכנסו יוונים להיכל טמאו כל השמנים שבהיכל"
     },
     {
       "core_stems": [
@@ -135248,19 +134975,6 @@
     },
     {
       "core_stems": [
-        "יהד",
-        "להה",
-        "ראבנ",
-        "תמר"
-      ],
-      "sefaria_ref": "Bereshit Rabbah 87:6",
-      "default_role": "proof_text",
-      "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
-      "sample_he": "מעשה ראובן ובלהה יהודה ותמר"
-    },
-    {
-      "core_stems": [
         "אדנ",
         "גדל",
         "יתנ",
@@ -135386,7 +135100,7 @@
       "sefaria_ref": "Bereshit Rabbah 89:6",
       "default_role": "kushya_target",
       "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
+      "min_sqlite_df": 1,
       "sample_he": "שבע בנות אתה מוליד שכל"
     },
     {
@@ -135399,7 +135113,7 @@
       "sefaria_ref": "Bereshit Rabbah 89:6",
       "default_role": "kushya_target",
       "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
+      "min_sqlite_df": 1,
       "sample_he": "שבע בנות אתה מוליד שכל"
     },
     {
@@ -135940,6 +135654,19 @@
         "יהד",
         "להה",
         "עשה",
+        "ראבנ"
+      ],
+      "sefaria_ref": "Bereshit Rabbah 97:4",
+      "default_role": "proof_text",
+      "distinct_maamarim": 1,
+      "min_sqlite_df": 0,
+      "sample_he": "ראובן ובלהה מעשה יהודה ותמר"
+    },
+    {
+      "core_stems": [
+        "יהד",
+        "להה",
+        "עשה",
         "תמר"
       ],
       "sefaria_ref": "Bereshit Rabbah 97:4",
@@ -135947,6 +135674,19 @@
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
       "sample_he": "ראובן ובלהה מעשה יהודה ותמר"
+    },
+    {
+      "core_stems": [
+        "יהד",
+        "להה",
+        "ראבנ",
+        "תמר"
+      ],
+      "sefaria_ref": "Bereshit Rabbah 97:4",
+      "default_role": "proof_text",
+      "distinct_maamarim": 1,
+      "min_sqlite_df": 0,
+      "sample_he": "מעשה ראובן ובלהה יהודה ותמר"
     },
     {
       "core_stems": [
@@ -136379,6 +136119,45 @@
     },
     {
       "core_stems": [
+        "אלהכ",
+        "ואל",
+        "יהו",
+        "ישראל"
+      ],
+      "sefaria_ref": "Deuteronomy 10:12",
+      "default_role": "proof_text",
+      "distinct_maamarim": 1,
+      "min_sqlite_df": 0,
+      "sample_he": "ועתה ישראל מה ה' אלקיך שואל מעמך"
+    },
+    {
+      "core_stems": [
+        "אלהכ",
+        "ואל",
+        "יהו",
+        "עמכ"
+      ],
+      "sefaria_ref": "Deuteronomy 10:12",
+      "default_role": "proof_text",
+      "distinct_maamarim": 1,
+      "min_sqlite_df": 0,
+      "sample_he": "ועתה ישראל מה ה' אלקיך שואל מעמך"
+    },
+    {
+      "core_stems": [
+        "אלהכ",
+        "יהו",
+        "ישראל",
+        "עתה"
+      ],
+      "sefaria_ref": "Deuteronomy 10:12",
+      "default_role": "proof_text",
+      "distinct_maamarim": 1,
+      "min_sqlite_df": 0,
+      "sample_he": "ועתה ישראל מה ה' אלקיך שואל מעמך"
+    },
+    {
+      "core_stems": [
         "אלה",
         "אתמ",
         "יהו",
@@ -136686,7 +136465,7 @@
       "sefaria_ref": "Devarim Rabbah 2:31",
       "default_role": "opening_catalyst",
       "distinct_maamarim": 1,
-      "min_sqlite_df": 20,
+      "min_sqlite_df": 21,
       "sample_he": "מלכות שמים ה' אלקינו ה' אחד"
     },
     {
@@ -137843,7 +137622,7 @@
       "sefaria_ref": "Exodus 6:1",
       "default_role": "opening_catalyst",
       "distinct_maamarim": 1,
-      "min_sqlite_df": 20,
+      "min_sqlite_df": 21,
       "sample_he": "ויאמר ה' אל משה עתה תראה"
     },
     {
@@ -141145,7 +140924,7 @@
       "sefaria_ref": "Judges 6:1",
       "default_role": "kushya_target",
       "distinct_maamarim": 1,
-      "min_sqlite_df": 20,
+      "min_sqlite_df": 21,
       "sample_he": "ויעשו בני ישראל הרע בעיני ה'"
     },
     {
@@ -143178,32 +142957,6 @@
     },
     {
       "core_stems": [
-        "אלה",
-        "חי",
-        "לאל",
-        "נפש"
-      ],
-      "sefaria_ref": "Psalms 42:3",
-      "default_role": "proof_text",
-      "distinct_maamarim": 1,
-      "min_sqlite_df": 23,
-      "sample_he": "צמאה נפשי לאלקים לאל חי"
-    },
-    {
-      "core_stems": [
-        "אלה",
-        "לאל",
-        "נפש",
-        "צמא"
-      ],
-      "sefaria_ref": "Psalms 42:3",
-      "default_role": "proof_text",
-      "distinct_maamarim": 1,
-      "min_sqlite_df": 5,
-      "sample_he": "צמאה נפשי לאלקים לאל חי"
-    },
-    {
-      "core_stems": [
         "אלהי",
         "חנו",
         "נפרש",
@@ -144389,19 +144142,6 @@
       "core_stems": [
         "הכל",
         "טמא",
-        "יכל",
-        "שמנ"
-      ],
-      "sefaria_ref": "Shabbat 21b:10",
-      "default_role": "proof_text",
-      "distinct_maamarim": 1,
-      "min_sqlite_df": 0,
-      "sample_he": "כשנכנסו יוונים להיכל טמאו כל השמנים שבהיכל"
-    },
-    {
-      "core_stems": [
-        "הכל",
-        "טמא",
         "ינ",
         "שמנ"
       ],
@@ -144410,6 +144150,19 @@
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
       "sample_he": "שטמאו היוונים כל השמנים שבהיכל"
+    },
+    {
+      "core_stems": [
+        "הכל",
+        "טמא",
+        "יכל",
+        "שמנ"
+      ],
+      "sefaria_ref": "Shabbat 21b:10-11",
+      "default_role": "proof_text",
+      "distinct_maamarim": 1,
+      "min_sqlite_df": 0,
+      "sample_he": "כשנכנסו יוונים להיכל טמאו כל השמנים שבהיכל"
     },
     {
       "core_stems": [
@@ -144760,7 +144513,7 @@
       "default_role": "kushya_target",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
-      "sample_he": "ד' ומה בין יציאת מצרים לקריעת ים סוף אלא שיציאת מצרים קשה"
+      "sample_he": "ומה בין יציאת מצרים לקריעת ים סוף אלא שיציאת מצרים קשה"
     },
     {
       "core_stems": [
@@ -144773,7 +144526,7 @@
       "default_role": "kushya_target",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
-      "sample_he": "ד' ומה בין יציאת מצרים לקריעת ים סוף אלא שיציאת מצרים קשה"
+      "sample_he": "ומה בין יציאת מצרים לקריעת ים סוף אלא שיציאת מצרים קשה"
     },
     {
       "core_stems": [
@@ -144786,7 +144539,7 @@
       "default_role": "kushya_target",
       "distinct_maamarim": 1,
       "min_sqlite_df": 0,
-      "sample_he": "ד' ומה בין יציאת מצרים לקריעת ים סוף אלא שיציאת מצרים קשה"
+      "sample_he": "ומה בין יציאת מצרים לקריעת ים סוף אלא שיציאת מצרים קשה"
     },
     {
       "core_stems": [
@@ -145999,18 +145752,6 @@
     },
     {
       "core_stems": [
-        "הכל",
-        "טמא",
-        "שמנ"
-      ],
-      "sefaria_ref": "Shabbat 21b:10",
-      "default_role": "proof_text",
-      "distinct_maamarim": 14,
-      "min_sqlite_df": 0,
-      "sample_he": "שטמאו כל השמנים שבהיכל"
-    },
-    {
-      "core_stems": [
         "טפת",
         "ימי",
         "קרי"
@@ -146280,7 +146021,7 @@
         "יהרס"
       ],
       "sefaria_ref": "Job 12:14",
-      "default_role": "diyuk_wording",
+      "default_role": "kushya_target",
       "distinct_maamarim": 4,
       "min_sqlite_df": 0,
       "sample_he": "הן יהרוס ולא יבנה"
@@ -146767,18 +146508,6 @@
     },
     {
       "core_stems": [
-        "בת",
-        "חשמנא",
-        "נצחמ"
-      ],
-      "sefaria_ref": "Shabbat 21b:10",
-      "default_role": "proof_text",
-      "distinct_maamarim": 3,
-      "min_sqlite_df": 0,
-      "sample_he": "וכשגברו מלכות בית חשמונאי ונצחום"
-    },
-    {
-      "core_stems": [
         "הלל",
         "ודא",
         "טב"
@@ -146978,7 +146707,7 @@
       "sefaria_ref": "Deuteronomy 32:9",
       "default_role": "proof_text",
       "distinct_maamarim": 2,
-      "min_sqlite_df": 20,
+      "min_sqlite_df": 21,
       "sample_he": "כי חלק ה' עמו"
     },
     {
@@ -147086,7 +146815,7 @@
       "sefaria_ref": "Exodus 31:13",
       "default_role": "proof_text",
       "distinct_maamarim": 2,
-      "min_sqlite_df": 20,
+      "min_sqlite_df": 21,
       "sample_he": "לדעת כי אני ה' מקדשכם"
     },
     {
@@ -147156,7 +146885,7 @@
         "תרא"
       ],
       "sefaria_ref": "Exodus 6:1",
-      "default_role": "opening_catalyst",
+      "default_role": "kushya_target",
       "distinct_maamarim": 2,
       "min_sqlite_df": 0,
       "sample_he": "ויאמר ה' אל משה עתה תראה"
@@ -147336,7 +147065,7 @@
         "שכמ"
       ],
       "sefaria_ref": "Genesis 37:12",
-      "default_role": "diyuk_wording",
+      "default_role": "opening_catalyst",
       "distinct_maamarim": 2,
       "min_sqlite_df": 0,
       "sample_he": "וילכו אחיו לרעות את צאן אביהם בשכם"
@@ -147552,7 +147281,7 @@
         "ידעת"
       ],
       "sefaria_ref": "Genesis 48:19",
-      "default_role": "opening_catalyst",
+      "default_role": "kushya_target",
       "distinct_maamarim": 2,
       "min_sqlite_df": 8,
       "sample_he": "וימאן אביו ויאמר ידעתי בני ידעתי, ידעתי"
@@ -147616,18 +147345,6 @@
       "distinct_maamarim": 2,
       "min_sqlite_df": 0,
       "sample_he": "ומוראכם וחתכם יהי' על כל חית הארץ"
-    },
-    {
-      "core_stems": [
-        "ועת",
-        "טת",
-        "סלה"
-      ],
-      "sefaria_ref": "Habakkuk 3:9",
-      "default_role": "proof_text",
-      "distinct_maamarim": 2,
-      "min_sqlite_df": 4,
-      "sample_he": "שבועות מטות אומר סלה"
     },
     {
       "core_stems": [
@@ -150277,9 +149994,6 @@
     "0781a41d09797c462eb7e0a1b8c51b85": [
       "Berakhot 29b:7"
     ],
-    "0785324b1d646a7dc5170b4cbe543e70": [
-      "Psalms 42:3"
-    ],
     "0788aaf33b7d5f9b94d91d5ca88d04e5": [
       "Rashi on Leviticus 10:3:1"
     ],
@@ -151666,9 +151380,6 @@
     ],
     "0d82be2f6b71ba394bd6950480524f05": [
       "Genesis 46:3"
-    ],
-    "0d831f02822dac596deaf536a606eb5e": [
-      "Sanhedrin 93a:6"
     ],
     "0d842775e7db2fa38a206448a15d0fff": [
       "Bereshit Rabbah 79:5-6",
@@ -157127,7 +156838,6 @@
       "Ramban on Exodus 4:13:1"
     ],
     "2611d5c06ffe91867480fe1f1e5df086": [
-      "Psalms 42:3",
       "Psalms 57:3"
     ],
     "261335fd0e3bf25868aa23f02ded20d5": [
@@ -157690,9 +157400,6 @@
     ],
     "281b15362d1c695b1623e7132822fd27": [
       "Bereshit Rabbah 89:6"
-    ],
-    "281e4da1e272575a06fcc2389977ebd8": [
-      "Sanhedrin 93a:6"
     ],
     "28205ea24c12fd8c0d69a4422b4c59bd": [
       "Genesis 42:28"
@@ -158563,9 +158270,6 @@
     ],
     "2b835a4512f089263f43cd2349e20ffe": [
       "Bereshit Rabbah 61:6"
-    ],
-    "2b87cdaae7da1a651cdde53bf5e15d49": [
-      "Psalms 42:3"
     ],
     "2b89c3b0236b1b1e33d1f252fd155ff6": [
       "Zohar, Vayechi 16:112"
@@ -161685,9 +161389,6 @@
     "380256640c5d6f3b06ba4331b5998ea5": [
       "Isaiah 60:2"
     ],
-    "380b38e66eba4e6e70c29bb2417bb133": [
-      "Psalms 42:3"
-    ],
     "381174d2afff15a2a86682740113229e": [
       "Rosh Hashanah 18a:8"
     ],
@@ -162122,9 +161823,6 @@
     ],
     "3a20c406be874848bc14b0bcc0cb1450": [
       "Zohar, Vayetzei 43:11"
-    ],
-    "3a2911f7009b5cb1c70ae03cdf49bb7b": [
-      "Psalms 42:3"
     ],
     "3a2c7056e9bed861348957c0200e111d": [
       "Shemot Rabbah 1:11"
@@ -163066,9 +162764,6 @@
     ],
     "3e5f2bdba45a841bb39a79e215cb5807": [
       "Siddur Sefard, Shabbat Eve Maariv, Vayechulu 2"
-    ],
-    "3e5fdaefd49375a008e794e1d7d623d9": [
-      "Sanhedrin 93a:6"
     ],
     "3e6571b37be84aa445897db4f501cfe8": [
       "Bereshit Rabbah 99:2"
@@ -165972,9 +165667,6 @@
     ],
     "4b54a4e965fa42422539a1e68d351707": [
       "Exodus 2:23"
-    ],
-    "4b5677c58245bee8aeb1849ae66ab7fb": [
-      "Psalms 42:3"
     ],
     "4b594215a367a02eb962a91d3a8d75bf": [
       "Vayikra Rabbah 32:5"
@@ -169476,9 +169168,6 @@
     "5b19cabd069137ea980e7ba2f7a5bf97": [
       "Pesachim 118a:10"
     ],
-    "5b1fc4f920d836af4c02280a1673dd68": [
-      "Deuteronomy 10:12"
-    ],
     "5b209943eca6143c5998db1d28115fd8": [
       "Shemot Rabbah 1:3"
     ],
@@ -170525,9 +170214,6 @@
     "5fa9b6037499e4623a58c6b0959419c6": [
       "II Samuel 22:7"
     ],
-    "5fad024b10c0fea13896a88f5856c9c6": [
-      "Psalms 42:3"
-    ],
     "5faf2069297fe707c02e42f31282e048": [
       "Shemot Rabbah 1:1"
     ],
@@ -171363,9 +171049,6 @@
     "6349efd040c4c852a646d6c5b80d3f43": [
       "Bereshit Rabbah 89:2"
     ],
-    "634a4dbfe599494a11f26a70597620b9": [
-      "Sanhedrin 93a:6"
-    ],
     "63581ee3991cc19e701b76e5d61a5b33": [
       "Genesis 48:5"
     ],
@@ -171745,7 +171428,6 @@
     ],
     "65103830985fbc5923aa4ff1e933e2c0": [
       "Bereshit Rabbah 69:1",
-      "Psalms 42:3",
       "Psalms 63:2"
     ],
     "65106e5c92e6f823b42edecd7070625b": [
@@ -172772,9 +172454,6 @@
     ],
     "68ba259eab04b93b5241e31fd8b7f89a": [
       "Vayikra Rabbah 4:2"
-    ],
-    "68bda96091e1fed07155e53b7ef11fae": [
-      "Deuteronomy 10:12"
     ],
     "68c1375b349464858a57442a996cf270": [
       "Bereshit Rabbah 66:4"
@@ -173886,9 +173565,6 @@
     ],
     "6d5469bb440664934642a8da9ab44495": [
       "Zohar, Emor 1:2"
-    ],
-    "6d56ca0246f88b8379d038de43b545a7": [
-      "Sanhedrin 93a:6"
     ],
     "6d5947288b7b61c7facdafc47b7a53f8": [
       "Jeremiah 15:1"
@@ -177226,9 +176902,6 @@
     "7c0e116cbd9902f600aee2d0fca9c8c6": [
       "Avodah Zarah 8b:8"
     ],
-    "7c1f0755f006b72476345e7d777aa34a": [
-      "Psalms 42:3"
-    ],
     "7c21b4219368497f1f02ed6b75d9b75e": [
       "Isaiah 48:13"
     ],
@@ -179272,9 +178945,6 @@
     ],
     "84c7fe7bfdd91046bada14891393add4": [
       "Bereshit Rabbah 84:13"
-    ],
-    "84ca1a88a21a032a38c7f044997cbfcd": [
-      "Psalms 42:3"
     ],
     "84cb7e74f4c5f888f1c3b56fdda97212": [
       "Sifrei Devarim 346:2"
@@ -182337,9 +182007,6 @@
     ],
     "926ce915a6efed1143c9fdacece0c951": [
       "Bereshit Rabbah 44:21"
-    ],
-    "926df72e7eb99f590e5c4f118c6ed208": [
-      "Sanhedrin 93a:6"
     ],
     "9273548f6fcd246ffcc885d2fa4ed862": [
       "Bereshit Rabbah 98:3"
@@ -188461,9 +188128,6 @@
     "ad82b4d64adbcd76e1636ee0cdce501b": [
       "Ecclesiastes 9:1"
     ],
-    "ad836999845027100357bbb1606e6f6d": [
-      "Psalms 42:3"
-    ],
     "ad86f31bc10dd640051c610d52dc6ae1": [
       "Rashi on Genesis 1:1:3"
     ],
@@ -189098,9 +188762,6 @@
     ],
     "b08473f7c4ea4c10554b98882d64f6a7": [
       "Proverbs 25:28"
-    ],
-    "b08661e208c23a97b9200a7446764485": [
-      "Sanhedrin 93a:6"
     ],
     "b089a31cf31bc91a9c7434d22164d4c3": [
       "Proverbs 27:1"
@@ -193623,9 +193284,6 @@
     ],
     "c3a0b9ce189cee60364afc65d27aeb9f": [
       "Numbers 35:26"
-    ],
-    "c3a16fd2779ec09ee14c4e6b7adb3b1d": [
-      "Deuteronomy 10:12"
     ],
     "c3a1f3801af8a95064fe239e55889372": [
       "Zohar, Beha'alotcha 11:2"
@@ -198693,9 +198351,6 @@
     "d98ffce0550cc48d22c49141445bf100": [
       "Exodus 2:11-12"
     ],
-    "d990b0cbff9df6147516064c7a7e6a2d": [
-      "Psalms 42:3"
-    ],
     "d9953d33c780330b949d3b2ff4e81494": [
       "Proverbs 6:26"
     ],
@@ -199563,9 +199218,6 @@
     ],
     "dd5efa8f372a129f8f17295abc121c83": [
       "Bereshit Rabbah 93:8"
-    ],
-    "dd6054c48969c77a97cae734e8fcee92": [
-      "Deuteronomy 10:12"
     ],
     "dd66fb681fe184561d11b002852a416c": [
       "Bamidbar Rabbah 11:6"
@@ -202255,9 +201907,6 @@
     ],
     "e907db3d962f37e0c32517cb3269eaa5": [
       "I Kings 11:29"
-    ],
-    "e90933bbf39c117a9d68d9c180cd070e": [
-      "Deuteronomy 10:12"
     ],
     "e90977edae459d7c58cdc741115aaa12": [
       "Esther 4:2"

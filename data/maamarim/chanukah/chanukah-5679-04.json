@@ -888,7 +888,7 @@
             "cit-chanukah-5679-04-s05-02",
             "cit-chanukah-5679-04-s05-03",
             "cit-chanukah-5679-04-s05-05",
-            "cit-qc-chanukah-5679-04-s05-01"
+            "cit-chanukah-5679-04-s05-01-2"
           ]
         }
       ]
@@ -1109,7 +1109,7 @@
           "dimensions": {
             "lexical_fidelity": 0.0763,
             "relevance": 0.4948,
-            "topic_alignment": 0.4252,
+            "topic_alignment": 0.4256,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1325,7 +1325,7 @@
           "dimensions": {
             "lexical_fidelity": 0.4417,
             "relevance": 0.5243,
-            "topic_alignment": 0.1044,
+            "topic_alignment": 0.1043,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,
@@ -1800,7 +1800,7 @@
           "triage_tier": "escalate",
           "dimensions": {
             "lexical_fidelity": 0.4238,
-            "relevance": 0.909,
+            "relevance": 0.9089,
             "topic_alignment": 0.7812,
             "surrounding_context": 0.9,
             "work_authority_match": 0.95,
@@ -1881,7 +1881,7 @@
       "source_text_available": true
     },
     {
-      "citation_id": "cit-qc-chanukah-5679-04-s05-01",
+      "citation_id": "cit-chanukah-5679-04-s05-01-2",
       "seg_index": 5,
       "source_anchor": {
         "char_start": 612,
@@ -1904,7 +1904,7 @@
         "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.9,
-        "audit_id": "aud-cit-qc-chanukah-5679-04-s05-01",
+        "audit_id": "aud-cit-chanukah-5679-04-s05-01-2",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.8717,
@@ -2035,13 +2035,13 @@
         "audit_id": "aud-cit-chanukah-5679-04-s06-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
-          "composite_score": 0.6885,
+          "composite_score": 0.6886,
           "weakest_dimension": "surrounding_context",
           "triage_tier": "review",
           "dimensions": {
             "lexical_fidelity": 0.5775,
             "relevance": 0.8365,
-            "topic_alignment": 0.7291,
+            "topic_alignment": 0.7308,
             "surrounding_context": 0.45,
             "work_authority_match": 0.95,
             "span_boundary_integrity": 1.0,

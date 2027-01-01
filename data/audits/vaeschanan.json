@@ -667,19 +667,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 3:28-30:3",
-        "candidate_sefaria_ref": "External:תלמוד בבלי תמורה טז",
+        "candidate_sefaria_ref": "Temurah 16a:4",
         "input_payload_sha256": "f55172f8fa359b2148880e51665622a5079a481635050c626065c435aaaa8461"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-vaeschanan-5675-05-s01-041",
@@ -1181,7 +1181,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 5:17-24:3",
-        "candidate_sefaria_ref": "External:זוהר הקדוש",
+        "candidate_sefaria_ref": "Zohar, Behar 3:1",
         "input_payload_sha256": "e2ab22853056f84843d7c5ad20e58ce113126c79c8572dd59165a8ba5bbc2037"
       },
       "deterministic_checks": {
@@ -1189,7 +1189,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-vaeschanan-5677-02-s03-069",
@@ -1281,7 +1281,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 5:17-24:7",
-        "candidate_sefaria_ref": "Tanna DeBei Eliyahu Rabbah 26:1",
+        "candidate_sefaria_ref": "Zohar, Behar 3:1",
         "input_payload_sha256": "de1a481dc63d7f3175e5517c193de8838a3304b4168214dad6e0264e0040cc0f"
       },
       "deterministic_checks": {
@@ -1371,19 +1371,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 5:29:1",
-        "candidate_sefaria_ref": "External:פירוש הרמבן על התורה",
+        "candidate_sefaria_ref": "Ramban on Exodus 6:9:1",
         "input_payload_sha256": "28b4637f88aff49476c10a66d121ca529d9ee9ccfa18a3e7ff15a20cfaac5d3a"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-vaeschanan-5678-01-s03-077",
@@ -2067,28 +2067,6 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 4:1-8:8",
         "candidate_sefaria_ref": "Psalms 139:16",
         "input_payload_sha256": "11725df39d9482df6f32123853d9e2f868671ae64b6894138cc671f8e13b7e74"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.97
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-iv-vaeschanan-5676-03-s03-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-iv-vaeschanan-5676-03-s03-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 4:13-23:3",
-        "candidate_sefaria_ref": "Psalms 42:3",
-        "input_payload_sha256": "ba9fa61a90c44821333dc48f1c21cd99476c59238e471d058cdb8f7eb16e58ca"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,
@@ -3460,72 +3438,6 @@
         "ngram_jaccard_overlap": 0.96
       },
       "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-qc-vaeschanan-5676-01-s07-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-qc-vaeschanan-5676-01-s07-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 4:1-8:7",
-        "candidate_sefaria_ref": "Machzor Rosh Hashanah Ashkenaz, Maariv, Magein Avos 1",
-        "input_payload_sha256": "4444f94414473a1b3a6861b1d69803a837559f9baa2387174343bf390d021931"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-qc-vaeschanan-5679-01-s03-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-qc-vaeschanan-5679-01-s03-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 7:1-3:3",
-        "candidate_sefaria_ref": "Bereshit Rabbah 68:12",
-        "input_payload_sha256": "55fd7c3a0c93f6391374430c01f23961b4381677f72ec508c2e969c2fc7f9971"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-qc-vaeschanan-5680-01-s09-01",
-      "connection_class": "citation",
-      "target_object_id": "cit-qc-vaeschanan-5680-01-s09-01",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 8:9",
-        "candidate_sefaria_ref": "External:הגדה של פסח",
-        "input_payload_sha256": "18535b63c038952546a520908501a0b416751b6a33400d82d7b01f90de08d199"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.9
-      },
-      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-vaeschanan-5670-01-01",
@@ -5864,7 +5776,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 4:13-23:3",
-        "candidate_sefaria_ref": "Mishneh Torah, Foundations of the Torah 2:2",
+        "candidate_sefaria_ref": "Psalms 42:3",
         "input_payload_sha256": "73cc205d3bc9c0dd0a1891c78a656c12a8e004b349e8efd3dde77a03f89a3e5c"
       },
       "deterministic_checks": {
@@ -11501,6 +11413,72 @@
         "ref_exists_in_local_sefaria_db": false,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
+      },
+      "verdict": "marked_unconfirmed"
+    },
+    {
+      "audit_id": "aud-cit-vaeschanan-5676-01-s07-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-vaeschanan-5676-01-s07-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 4:1-8:7",
+        "candidate_sefaria_ref": "Machzor Rosh Hashanah Ashkenaz, Maariv, Magein Avos 1",
+        "input_payload_sha256": "4444f94414473a1b3a6861b1d69803a837559f9baa2387174343bf390d021931"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vaeschanan-5679-01-s03-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-vaeschanan-5679-01-s03-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 7:1-3:3",
+        "candidate_sefaria_ref": "Bereshit Rabbah 68:12",
+        "input_payload_sha256": "55fd7c3a0c93f6391374430c01f23961b4381677f72ec508c2e969c2fc7f9971"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.95
+      },
+      "verdict": "accepted"
+    },
+    {
+      "audit_id": "aud-cit-vaeschanan-5680-01-s09-01",
+      "connection_class": "citation",
+      "target_object_id": "cit-vaeschanan-5680-01-s09-01",
+      "context_isolation_guarantee": {
+        "fresh_stateless_session": true,
+        "generator_cot_excluded": true,
+        "generator_rationale_excluded_in_stage1": true,
+        "target_text_fetched_from_local_db": true
+      },
+      "blind_inputs": {
+        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 8:9",
+        "candidate_sefaria_ref": "External:הגדה של פסח",
+        "input_payload_sha256": "18535b63c038952546a520908501a0b416751b6a33400d82d7b01f90de08d199"
+      },
+      "deterministic_checks": {
+        "ref_exists_in_local_sefaria_db": true,
+        "anchor_substring_exact": true,
+        "ngram_jaccard_overlap": 0.9
       },
       "verdict": "marked_unconfirmed"
     }

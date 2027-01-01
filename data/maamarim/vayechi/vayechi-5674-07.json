@@ -250,7 +250,7 @@
             "avodah": 0.0187
           },
           "linked_citation_ids": [
-            "cit-ob-vayechi-5674-06-s01-01"
+            "cit-ob-vayechi-5674-07-s01-01"
           ]
         },
         {
@@ -285,7 +285,7 @@
           },
           "resolves_step_id": "p1-m1",
           "linked_citation_ids": [
-            "cit-cue-vayechi-5674-06-s01-130"
+            "cit-cue-vayechi-5674-07-s01-130"
           ]
         }
       ]
@@ -381,8 +381,8 @@
           },
           "resolves_step_id": "p1-m1",
           "linked_citation_ids": [
-            "cit-vayechi-5674-06-05",
-            "cit-cue-vayechi-5674-06-s02-131"
+            "cit-vayechi-5674-07-05",
+            "cit-cue-vayechi-5674-07-s02-131"
           ],
           "linked_self_ref_ids": [
             "sref-knal-vayechi-5674-06-s02-270"
@@ -506,11 +506,11 @@
             "par-pp-vayechi-5674-06-s03-shelah-vayechi-derech"
           ],
           "linked_citation_ids": [
-            "cit-vayechi-5674-06-07",
-            "cit-vayechi-5674-06-09",
-            "cit-cue-vayechi-5674-06-s03-132",
-            "cit-mem-vayechi-5674-06-s03-02",
-            "cit-cue-vayechi-5674-06-s03-133"
+            "cit-vayechi-5674-07-07",
+            "cit-vayechi-5674-07-09",
+            "cit-cue-vayechi-5674-07-s03-132",
+            "cit-mem-vayechi-5674-07-s03-02",
+            "cit-cue-vayechi-5674-07-s03-133"
           ],
           "sugya_dossier_ids": [
             "dos-da51aa40b7"
@@ -524,7 +524,7 @@
   ],
   "citations": [
     {
-      "citation_id": "cit-ob-vayechi-5674-06-s01-01",
+      "citation_id": "cit-ob-vayechi-5674-07-s01-01",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 6,
@@ -548,7 +548,7 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.96,
-        "audit_id": "aud-cit-ob-vayechi-5674-06-s01-01",
+        "audit_id": "aud-cit-ob-vayechi-5674-07-s01-01",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.887,
@@ -617,7 +617,7 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-cue-vayechi-5674-06-s01-130",
+      "citation_id": "cit-cue-vayechi-5674-07-s01-130",
       "seg_index": 1,
       "source_anchor": {
         "char_start": 439,
@@ -637,7 +637,7 @@
         "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 0.5,
-        "audit_id": "aud-cit-cue-vayechi-5674-06-s01-130",
+        "audit_id": "aud-cit-cue-vayechi-5674-07-s01-130",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.8645,
@@ -683,7 +683,7 @@
       ]
     },
     {
-      "citation_id": "cit-vayechi-5674-06-05",
+      "citation_id": "cit-vayechi-5674-07-05",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 30,
@@ -708,7 +708,7 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.99,
-        "audit_id": "aud-cit-vayechi-5674-06-05",
+        "audit_id": "aud-cit-vayechi-5674-07-05",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9283,
@@ -756,7 +756,7 @@
       "angle_label_he": "התאמת המשל לנמשל וסילוק קושיית בעל יפה תואר"
     },
     {
-      "citation_id": "cit-cue-vayechi-5674-06-s02-131",
+      "citation_id": "cit-cue-vayechi-5674-07-s02-131",
       "seg_index": 2,
       "source_anchor": {
         "char_start": 304,
@@ -776,7 +776,7 @@
         "status": "unconfirmed_marked_circle",
         "method": "context_free_verifier_agent",
         "confidence": 0.9,
-        "audit_id": "aud-cit-cue-vayechi-5674-06-s02-131",
+        "audit_id": "aud-cit-cue-vayechi-5674-07-s02-131",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.45,
@@ -802,7 +802,7 @@
       "unresolved_source_id": "unres-ec8be220d6"
     },
     {
-      "citation_id": "cit-vayechi-5674-06-07",
+      "citation_id": "cit-vayechi-5674-07-07",
       "seg_index": 3,
       "source_anchor": {
         "char_start": 14,
@@ -826,7 +826,7 @@
         "status": "verified_paraphrase",
         "method": "deterministic_ngram",
         "confidence": 1.0,
-        "audit_id": "aud-cit-vayechi-5674-06-07",
+        "audit_id": "aud-cit-vayechi-5674-07-07",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.721,
@@ -864,14 +864,14 @@
       ],
       "chain_children": [
         {
-          "citation_id": "cit-vayechi-5674-06-09",
+          "citation_id": "cit-vayechi-5674-07-09",
           "sefaria_ref": "Bereshit Rabbah 96:1",
           "display_he": "בראשית רבה צ״ו:א׳",
           "source_text_available": true,
           "source_provider": "sefaria"
         },
         {
-          "citation_id": "cit-mem-vayechi-5674-06-s03-02",
+          "citation_id": "cit-mem-vayechi-5674-07-s03-02",
           "sefaria_ref": "Genesis 49:1",
           "display_he": "בראשית מ״ט:א׳",
           "source_text_available": true,
@@ -894,7 +894,7 @@
       "angle_label_he": "סילוק השכינה לפי רש״י והזוהר מחמת צער הגלויות"
     },
     {
-      "citation_id": "cit-vayechi-5674-06-09",
+      "citation_id": "cit-vayechi-5674-07-09",
       "seg_index": 3,
       "source_anchor": {
         "char_start": 23,
@@ -918,7 +918,7 @@
         "status": "verified_exact",
         "method": "context_free_verifier_agent",
         "confidence": 0.99,
-        "audit_id": "aud-cit-vayechi-5674-06-09",
+        "audit_id": "aud-cit-vayechi-5674-07-09",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.7038,
@@ -954,7 +954,7 @@
       ],
       "cited_via": [
         {
-          "citation_id": "cit-vayechi-5674-06-07",
+          "citation_id": "cit-vayechi-5674-07-07",
           "sefaria_ref": "Rashi on Genesis 49:1:1",
           "display_he": "רש\"י על בראשית מ״ט:א׳:א׳",
           "source_text_available": true,
@@ -975,7 +975,7 @@
       "angle_id": "ang-ad3a1955"
     },
     {
-      "citation_id": "cit-cue-vayechi-5674-06-s03-132",
+      "citation_id": "cit-cue-vayechi-5674-07-s03-132",
       "seg_index": 3,
       "source_anchor": {
         "char_start": 236,
@@ -991,12 +991,12 @@
       "canonical_excerpt_he": "",
       "source_text_available": false,
       "source_provider": "unavailable",
-      "unresolved_source_id": "unres-cit-cue-vayechi-5674-06-s03-132",
+      "unresolved_source_id": "unres-cit-cue-vayechi-5674-07-s03-132",
       "verification": {
         "status": "unconfirmed_marked_circle",
         "method": "deterministic_ngram",
         "confidence": 0.5,
-        "audit_id": "aud-cit-cue-vayechi-5674-06-s03-132",
+        "audit_id": "aud-cit-cue-vayechi-5674-07-s03-132",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.45,
@@ -1021,7 +1021,7 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-mem-vayechi-5674-06-s03-02",
+      "citation_id": "cit-mem-vayechi-5674-07-s03-02",
       "seg_index": 3,
       "source_anchor": {
         "char_start": 372,
@@ -1045,7 +1045,7 @@
         "status": "verified_exact",
         "method": "deterministic_ngram",
         "confidence": 0.95,
-        "audit_id": "aud-cit-mem-vayechi-5674-06-s03-02",
+        "audit_id": "aud-cit-mem-vayechi-5674-07-s03-02",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.7247,
@@ -1073,14 +1073,14 @@
       "source_version_url": "https://www.sefaria.org/Genesis_49.1",
       "cited_via": [
         {
-          "citation_id": "cit-vayechi-5674-06-07",
+          "citation_id": "cit-vayechi-5674-07-07",
           "sefaria_ref": "Rashi on Genesis 49:1:1",
           "display_he": "רש\"י על בראשית מ״ט:א׳:א׳",
           "source_text_available": true,
           "source_provider": "sefaria"
         },
         {
-          "citation_id": "cit-cue-vayechi-5674-06-s03-133",
+          "citation_id": "cit-cue-vayechi-5674-07-s03-133",
           "sefaria_ref": "Zohar, Vayechi 53:6",
           "display_he": "זוהר הקדוש, ויחי נ״ג:ו׳",
           "source_text_available": true,
@@ -1090,7 +1090,7 @@
       "apparatus_tier": "makor"
     },
     {
-      "citation_id": "cit-cue-vayechi-5674-06-s03-133",
+      "citation_id": "cit-cue-vayechi-5674-07-s03-133",
       "seg_index": 3,
       "source_anchor": {
         "char_start": 361,
@@ -1114,7 +1114,7 @@
         "status": "verified_paraphrase",
         "method": "context_free_verifier_agent",
         "confidence": 0.9,
-        "audit_id": "aud-cit-cue-vayechi-5674-06-s03-133",
+        "audit_id": "aud-cit-cue-vayechi-5674-07-s03-133",
         "accuracy_scores": {
           "scorer_version": "1.3.0",
           "composite_score": 0.9203,
@@ -1136,7 +1136,7 @@
       },
       "chain_children": [
         {
-          "citation_id": "cit-mem-vayechi-5674-06-s03-02",
+          "citation_id": "cit-mem-vayechi-5674-07-s03-02",
           "sefaria_ref": "Genesis 49:1",
           "display_he": "בראשית מ״ט:א׳",
           "source_text_available": true,
