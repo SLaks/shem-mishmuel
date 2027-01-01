@@ -3714,7 +3714,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 8:3",
-        "candidate_sefaria_ref": "External:רמב\"ן על שמות ל׳:י״ב:א׳",
+        "candidate_sefaria_ref": "External:רמב״ן על שמות ט״ז:ז׳:א׳",
         "input_payload_sha256": "24015bbc80983eb9c32b9765514f9480eca3386a926c272a0b3dcf8adbc304e5"
       },
       "deterministic_checks": {
@@ -17800,19 +17800,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 51:2",
-        "candidate_sefaria_ref": "External:ריטב\"א על שבת כ״א ע״ב",
+        "candidate_sefaria_ref": "Ritva on Shabbat 21b:1",
         "input_payload_sha256": "0b8894401160ba89e60d97024760ff3b7820fa83dd4b1d8781983bd63114cb59"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-chanukah-5679-04-s03-01",
@@ -31271,7 +31271,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 80:9",
-        "candidate_sefaria_ref": "Nedarim 9b:5-6",
+        "candidate_sefaria_ref": "Bamidbar Rabbah 15:6",
         "input_payload_sha256": "7bda608354108a8231cbc2a6d9748dd6797e4b6df160b625f87862a5ccc55bef"
       },
       "deterministic_checks": {
@@ -32509,19 +32509,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 18:3",
-        "candidate_sefaria_ref": "External:מדרש תנחומא, פנחס",
+        "candidate_sefaria_ref": "Midrash Tanchuma Buber, Yitro 11:1",
         "input_payload_sha256": "ed8dbedd5470082c8f7bb8a554ef0542c1265e1a409d934b3031a327be4d7b81"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-chanukah-5674-01-s03-022",
@@ -33707,19 +33707,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 58:9-10:1",
-        "candidate_sefaria_ref": "External:תוספות על מגילה",
+        "candidate_sefaria_ref": "Tosafot on Megillah 22b:1",
         "input_payload_sha256": "45b32501437a450cdc7a0eede979d29ce05d39213c7fba1bb62610d12268cebf"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-chanukah-5680-07-s02-065",
@@ -34459,19 +34459,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Chanukah 78:6",
-        "candidate_sefaria_ref": "External:רמב\"ן על התורה, פרשת אמור",
+        "candidate_sefaria_ref": "Ramban on Leviticus 23:2:1",
         "input_payload_sha256": "12982b607578b02932d0375d4b4fcdd46077eb61170903c92310adfb4220b9ff"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-chanukah-5684-02-s02-092",

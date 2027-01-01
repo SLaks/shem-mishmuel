@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2027-01-01T04:03:38.314797+00:00",
+  "generated_at": "2027-01-01T14:20:35.576471+00:00",
   "section_id": "chanukah",
   "section_title_he": "חנוכה",
   "maamar_cards": [
@@ -4122,6 +4122,93 @@
       ]
     },
     {
+      "bridge_id": "rpb-bamidbar-rabbah-15-6-ram-2ae1bb1c33",
+      "ref_a": "Bamidbar Rabbah 15:6",
+      "display_a_he": "במדבר רבה ט״ו:ו׳",
+      "ref_b": "Ramban on Numbers 8:2:1",
+      "display_b_he": "רמב\"ן על במדבר ח׳:ב׳:א׳",
+      "pair_idf_score": 9.026,
+      "maamar_occurrences": [
+        {
+          "maamar_id": "chanukah-5671-06",
+          "title_he": "דין כבתה אין זקוק לה כהסרת המסך מעל המנורה העליונה הדולקת לעולם",
+          "parsha_id": "chanukah",
+          "year_he": "תרע\"א",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "chanukah-5678-01",
+          "title_he": "חנוכה כעצרת של תשרי: נצחיות הנרות מכוח קיום התורה",
+          "parsha_id": "chanukah",
+          "year_he": "תרע\"ח",
+          "seg_index_a": 6,
+          "seg_index_b": 6
+        },
+        {
+          "maamar_id": "chanukah-5684-02",
+          "title_he": "עמידת הכלים באור העליון כקישור שבין חנוכה לעצרת וכביאור הסתלקות הבל",
+          "parsha_id": "chanukah",
+          "year_he": "תרפ\"ד",
+          "seg_index_a": 6,
+          "seg_index_b": 6
+        },
+        {
+          "maamar_id": "miketz-5673-07",
+          "title_he": "שרידות נרות חנוכה בגבולין מכוח פתיחת אהרן הכהן",
+          "parsha_id": "miketz",
+          "year_he": "תרע\"ג",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "miketz-5677-05",
+          "title_he": "קיום כהונת אהרן בגלות בנרות חנוכה לעומת כריתת מלכות דוד",
+          "parsha_id": "miketz",
+          "year_he": "תרע\"ז",
+          "seg_index_a": 1,
+          "seg_index_b": 1
+        }
+      ],
+      "external_bridges": [
+        {
+          "target_ref": "Leviticus 16:17",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (במדבר רבה ט״ו:ו׳ ורמב\"ן על במדבר ח׳:ב׳:א׳)."
+        },
+        {
+          "target_ref": "Numbers 8:2",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (במדבר רבה ט״ו:ו׳ ורמב\"ן על במדבר ח׳:ב׳:א׳)."
+        },
+        {
+          "target_ref": "Proverbs 27:9",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (במדבר רבה ט״ו:ו׳ ורמב\"ן על במדבר ח׳:ב׳:א׳)."
+        },
+        {
+          "target_ref": "Rashi on Numbers 8:2:1",
+          "target_work_he": "רש\"י",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (במדבר רבה ט״ו:ו׳ ורמב\"ן על במדבר ח׳:ב׳:א׳)."
+        },
+        {
+          "target_ref": "Rashi on Song of Songs 5:1:2",
+          "target_work_he": "רש\"י",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (במדבר רבה ט״ו:ו׳ ורמב\"ן על במדבר ח׳:ב׳:א׳)."
+        }
+      ]
+    },
+    {
       "bridge_id": "rpb-proverbs-10-25-zohar-ber-01528ec38f",
       "ref_a": "Proverbs 10:25",
       "display_a_he": "משלי י׳:כ״ה",
@@ -4372,93 +4459,6 @@
           "target_stream": "parshanut_aggadah",
           "source_provider": "sefaria",
           "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה פ״ד:ז׳ ומשלי י׳:כ״ה)."
-        }
-      ]
-    },
-    {
-      "bridge_id": "rpb-shabbat-21b-10-siddur-as-a713799b47",
-      "ref_a": "Shabbat 21b:10",
-      "display_a_he": "שבת כ״א ע״ב",
-      "ref_b": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving, Al HaNisim",
-      "display_b_he": "סידור אשכנז, ימי חול, תפילת שחרית, עמידה, מודים",
-      "pair_idf_score": 6.998,
-      "maamar_occurrences": [
-        {
-          "maamar_id": "chanukah-5679-08",
-          "title_he": "תיקון המוח והלב בחנוכה: חוקי רצונך ואיסור השימוש לאורה",
-          "parsha_id": "chanukah",
-          "year_he": "תרע\"ט",
-          "seg_index_a": 5,
-          "seg_index_b": 2
-        },
-        {
-          "maamar_id": "chanukah-5680-02",
-          "title_he": "התרחבות גבול הקדושה אל החיצוניות: והדליקו נרות בחצרות קדשך",
-          "parsha_id": "chanukah",
-          "year_he": "תר\"פ",
-          "seg_index_a": 2,
-          "seg_index_b": 2
-        },
-        {
-          "maamar_id": "chanukah-5684-03",
-          "title_he": "בחינת חרב וקשת וקידוש במותר לך מול התפשטות יוון ומעלת יוסף הצדיק",
-          "parsha_id": "chanukah",
-          "year_he": "תרפ\"ד",
-          "seg_index_a": 5,
-          "seg_index_b": 8
-        },
-        {
-          "maamar_id": "miketz-5672-04",
-          "title_he": "קליפת יוון כנגד מידת יעקב ותיקון הפנימיות ברגש הנפש",
-          "parsha_id": "miketz",
-          "year_he": "תרע\"ב",
-          "seg_index_a": 2,
-          "seg_index_b": 1
-        },
-        {
-          "maamar_id": "miketz-5673-01",
-          "title_he": "קטרוג הערלה בבית שני ופגם המוח בחנוכה",
-          "parsha_id": "miketz",
-          "year_he": "תרע\"ג",
-          "seg_index_a": 4,
-          "seg_index_b": 2
-        }
-      ],
-      "external_bridges": [
-        {
-          "target_ref": "Akeidat Yitzchak 13:1:6",
-          "target_work_he": "עקידת יצחק",
-          "target_stream": "parshanut_aggadah",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (שבת כ״א ע״ב וסידור אשכנז, ימי חול, תפילת שחרית, עמידה, מודים)."
-        },
-        {
-          "target_ref": "Genesis 22:17",
-          "target_work_he": "תנ\"ך",
-          "target_stream": "parshanut_aggadah",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (שבת כ״א ע״ב וסידור אשכנז, ימי חול, תפילת שחרית, עמידה, מודים)."
-        },
-        {
-          "target_ref": "Genesis 9:22",
-          "target_work_he": "תנ\"ך",
-          "target_stream": "parshanut_aggadah",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (שבת כ״א ע״ב וסידור אשכנז, ימי חול, תפילת שחרית, עמידה, מודים)."
-        },
-        {
-          "target_ref": "Genesis 9:23",
-          "target_work_he": "תנ\"ך",
-          "target_stream": "parshanut_aggadah",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (שבת כ״א ע״ב וסידור אשכנז, ימי חול, תפילת שחרית, עמידה, מודים)."
-        },
-        {
-          "target_ref": "I Kings 6:4",
-          "target_work_he": "תנ\"ך",
-          "target_stream": "parshanut_aggadah",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (שבת כ״א ע״ב וסידור אשכנז, ימי חול, תפילת שחרית, עמידה, מודים)."
         }
       ]
     }
@@ -5200,7 +5200,7 @@
       "shared_anchors": [
         "Tikkunei Zohar 57:2",
         "Pirkei Avot 5:5",
-        "External:ריטב\"א על שבת כ״א ע״ב",
+        "Ritva on Shabbat 21b:1",
         "Bereshit Rabbah 2:4"
       ]
     },
@@ -5820,7 +5820,30 @@
           ]
         },
         {
-          "angle_id": "ang-5dfe879e",
+          "angle_id": "ang-08537e35",
+          "angle_label_he": "שוויון חנוכה כחודש שלישי מתשרי והניצחון בכח הארה שלמעלה מהשכל",
+          "sm_occurrences": [
+            {
+              "maamar_id": "chanukah-5684-02",
+              "seg_index": 6,
+              "citation_id": "cit-chanukah-5684-01-s09-02",
+              "scite_intent": "reinterprets_or_supports",
+              "title_he": "עמידת הכלים באור העליון כקישור שבין חנוכה לעצרת וכביאור הסתלקות הבל",
+              "parsha_id": "chanukah",
+              "year_he": "תרפ\"ד"
+            }
+          ],
+          "external_expounders": [
+            {
+              "sefaria_ref": "Matnot Kehunah on Bamidbar Rabbah 15:6:3",
+              "display_he": "מתנות כהונה",
+              "relationship_tier": "primary_expounder",
+              "one_line_note_he": "המפרש מרחיב בשם הרמבן שהמדרש מוסב על נרות חנוכה של בני אהרן הקיימים לדור דור"
+            }
+          ]
+        },
+        {
+          "angle_id": "ang-a62cc004",
           "angle_label_he": "נחמת אהרן בהדלקת הנרות שלמעלה מהלבוש כשורש לנרות חנוכה",
           "sm_occurrences": [
             {
@@ -9711,6 +9734,22 @@
               "one_line_note_he": "המאור ושמש דורש את המדרש על כי הנה המלכים נועדו שיהודה ייחד יחודים לקרב דעתו לדעת יוסף."
             }
           ]
+        },
+        {
+          "angle_id": "ang-cafa1e55",
+          "angle_label_he": "טעם כעס יוסף על רושם הטינא שבלבם והלימוד מקבלת המניעות",
+          "sm_occurrences": [
+            {
+              "maamar_id": "vayigash-5674-01",
+              "seg_index": 7,
+              "citation_id": "cit-mem-vayigash-5674-01-s07-03",
+              "scite_intent": "transmits_via_intermediary",
+              "title_he": "מירוק החטא והשלמת התשובה בהתוודעות יוסף ויהודה",
+              "parsha_id": "vayigash",
+              "year_he": "תרע\"ד"
+            }
+          ],
+          "external_expounders": []
         },
         {
           "angle_id": "ang-50703c68",
@@ -13864,35 +13903,6 @@
               "sefaria_url": "https://www.sefaria.org/Ritva_on_Sukkah_45b.7",
               "relationship_tier": "parallel_drasha",
               "one_line_note_he": "הבדל תקנת חנוכה בלשכת הגזית מתקנת פורים שדרשה קבלת ישראל"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "base_ref": "Nedarim 9b:5-6",
-      "display_he": "נדרים ט׳ ע״ב",
-      "angles": [
-        {
-          "angle_id": "ang-995b87e8",
-          "angle_label_he": "שוויון חנוכה כחודש שלישי מתשרי והניצחון בכח הארה שלמעלה מהשכל",
-          "sm_occurrences": [
-            {
-              "maamar_id": "chanukah-5684-02",
-              "seg_index": 6,
-              "citation_id": "cit-chanukah-5684-01-s09-02",
-              "scite_intent": "reinterprets_or_supports",
-              "title_he": "עמידת הכלים באור העליון כקישור שבין חנוכה לעצרת וכביאור הסתלקות הבל",
-              "parsha_id": "chanukah",
-              "year_he": "תרפ\"ד"
-            }
-          ],
-          "external_expounders": [
-            {
-              "sefaria_ref": "Matnot Kehunah on Bamidbar Rabbah 15:6:3",
-              "display_he": "מתנות כהונה",
-              "relationship_tier": "primary_expounder",
-              "one_line_note_he": "המפרש מרחיב בשם הרמבן שהמדרש מוסב על נרות חנוכה של בני אהרן הקיימים לדור דור"
             }
           ]
         }
@@ -19934,15 +19944,6 @@
               "seg_index": 4,
               "citation_id": "cit-mem-miketz-5672-01-s04-02",
               "scite_intent": "targets_with_kushya",
-              "title_he": "שורש מעלת יוסף כנגד ארבע מלכויות וענין הביטחון של נר חנוכה",
-              "parsha_id": "miketz",
-              "year_he": "תרע\"ב"
-            },
-            {
-              "maamar_id": "miketz-5672-01",
-              "seg_index": 6,
-              "citation_id": "cit-mem-miketz-5672-01-s06-04",
-              "scite_intent": "resolves_contradiction_with",
               "title_he": "שורש מעלת יוסף כנגד ארבע מלכויות וענין הביטחון של נר חנוכה",
               "parsha_id": "miketz",
               "year_he": "תרע\"ב"

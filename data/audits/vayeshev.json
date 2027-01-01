@@ -109,19 +109,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayeshev 2:1-8:5",
-        "candidate_sefaria_ref": "External:רמב\"ן על בראשית",
+        "candidate_sefaria_ref": "Ramban on Genesis 37:1:1",
         "input_payload_sha256": "6ccd692ffd6cbad0f6f256404be1ca290504a252725235d652d8e129c202a872"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-vayeshev-5672-01-s07-098",

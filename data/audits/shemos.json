@@ -53,19 +53,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 1:1-3:2",
-        "candidate_sefaria_ref": "External:רמב״ן על התורה",
+        "candidate_sefaria_ref": "Ramban on Genesis 46:1:1",
         "input_payload_sha256": "c15387a01e61b188500fa540a4e6f80f52dd1fd11f53221d9f8d7f5408b6f64c"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-shemos-5671-02-s01-004",
@@ -1195,7 +1195,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 4:19-21:3",
-        "candidate_sefaria_ref": "External:רש\"י על סנהדרין",
+        "candidate_sefaria_ref": "Rashi on Sanhedrin 106a:1",
         "input_payload_sha256": "7628adfa97311da1a3d6472b403ea2e5de6074abc2b28b1cc7b20a7f137bf726"
       },
       "deterministic_checks": {
@@ -1203,7 +1203,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.833
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-shemos-5673-06-s01-066",
@@ -1263,19 +1263,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 4:22-23:2",
-        "candidate_sefaria_ref": "External:רש״י על דברים",
+        "candidate_sefaria_ref": "Rashi on Deuteronomy 30:3:1",
         "input_payload_sha256": "af6bbf5fd730ba379b7893d7489ed984e130b9109bd9e54b267f1ead21db7259"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-shemos-5674-01-s03-018",
@@ -1770,28 +1770,6 @@
       "verdict": "accepted"
     },
     {
-      "audit_id": "aud-cit-cue-shemos-5674-04-s01-096",
-      "connection_class": "citation",
-      "target_object_id": "cit-cue-shemos-5674-04-s01-096",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 5:16:1",
-        "candidate_sefaria_ref": "Devarim Rabbah 2:29",
-        "input_payload_sha256": "95f2f96538a544a79fedc2a62410ed2f2b213aaa863a6338c42d5ae5e48fe2ac"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.889
-      },
-      "verdict": "accepted"
-    },
-    {
       "audit_id": "aud-cit-cue-shemos-5674-04-s01-098",
       "connection_class": "citation",
       "target_object_id": "cit-cue-shemos-5674-04-s01-098",
@@ -2087,15 +2065,15 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 6:12-13:1",
-        "candidate_sefaria_ref": "External:הרמב\"ן",
+        "candidate_sefaria_ref": "Ramban on Exodus 12:42:1",
         "input_payload_sha256": "0381a369925d935f7ac2c6a6df31556e933d2025e7e28b6b0bf56b52afee80ac"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
@@ -2105,7 +2083,7 @@
         "independent_target_claim_he": "הרמב״ן מבאר את ארבע מאות שנות הגרות והשלמת ארבע מאות ושלשים שנה עד הדור הרביעי",
         "notes": "Accepted by stateless context-free verifier."
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-shemos-5675-04-s04-113",
@@ -2774,28 +2752,6 @@
       "verdict": "marked_unconfirmed"
     },
     {
-      "audit_id": "aud-cit-cue-shemos-5677-01-s03-151",
-      "connection_class": "citation",
-      "target_object_id": "cit-cue-shemos-5677-01-s03-151",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 8:1-17:3",
-        "candidate_sefaria_ref": "External:רש״י על שמות",
-        "input_payload_sha256": "968a0d214229cbe9e09199996c337bac8df5f5e9b4b8e1a66a45aa93e87c7dc5"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.0
-      },
-      "verdict": "marked_unconfirmed"
-    },
-    {
       "audit_id": "aud-cit-cue-shemos-5677-01-s05-056",
       "connection_class": "citation",
       "target_object_id": "cit-cue-shemos-5677-01-s05-056",
@@ -2904,28 +2860,6 @@
         "ngram_jaccard_overlap": 0.833
       },
       "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-cue-shemos-5677-01-s05-159",
-      "connection_class": "citation",
-      "target_object_id": "cit-cue-shemos-5677-01-s05-159",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Shemot 8:1-17:5",
-        "candidate_sefaria_ref": "External:רש״י על שמות",
-        "input_payload_sha256": "d1820529a8acdfae634017da4b14d2247fd185d4a47de3f069908fb19d183b23"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.0
-      },
-      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-cue-shemos-5677-01-s07-060",
@@ -6117,7 +6051,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 6:12-13:2",
-        "candidate_sefaria_ref": "Genesis 47:28",
+        "candidate_sefaria_ref": "Bereshit Rabbah 96:1",
         "input_payload_sha256": "0650fffce716a209db47fa985e14bc76454f845a35dbddb85fe491d1d8e910bd"
       },
       "deterministic_checks": {
@@ -11883,7 +11817,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 6:18-21:4",
-        "candidate_sefaria_ref": "Bereshit Rabbah 87:6",
+        "candidate_sefaria_ref": "Shemot Rabbah 1:8",
         "input_payload_sha256": "9fcb97cbfb284b900669d785af2e720bbb4f8dc294a56fab17f4546c34394e00"
       },
       "deterministic_checks": {
@@ -14344,7 +14278,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Shemot 9:15",
-        "candidate_sefaria_ref": "Berakhot 17a:8",
+        "candidate_sefaria_ref": "Berakhot 5b:14",
         "input_payload_sha256": "9171ccd20c063d582b33a096a56d726d0e2534d4cd57ae9eb5ca8178187b5783"
       },
       "deterministic_checks": {

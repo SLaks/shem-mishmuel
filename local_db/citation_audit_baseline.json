@@ -3,8 +3,6 @@
   "description": "Monotonic P0/P1 deterministic citation-audit ratchet baseline enforced by `validate_data.py --strict-editorial`. P0 is locked at 0; P1 total and per-class ceilings may only decrease.",
   "shards_checked": 384,
   "max_p0_total": 0,
-  "max_p1_total": 12,
-  "max_p1_by_class": {
-    "missing_long_quote_spans": 12
-  }
+  "max_p1_total": 0,
+  "max_p1_by_class": {}
 }

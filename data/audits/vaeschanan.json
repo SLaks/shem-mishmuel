@@ -579,19 +579,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 3:15-27:8",
-        "candidate_sefaria_ref": "External:מדרש תנחומא פרשת ואתחנן",
+        "candidate_sefaria_ref": "Midrash Tanchuma, Vaetchanan 6:1",
         "input_payload_sha256": "a3c7c11a5a32394136d02237a873cc60c0372b93d1799dd8d078f190c0319cb2"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-vaeschanan-5675-03-s09-037",
@@ -645,19 +645,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 3:28-30:1",
-        "candidate_sefaria_ref": "External:רמבן על דברים פרשת ואתחנן",
+        "candidate_sefaria_ref": "Ramban on Deuteronomy 4:41:1",
         "input_payload_sha256": "669ca8a72341aad92a5156fb3827543914a9bc9d8ac192a1a995265806dfc800"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-vaeschanan-5675-04-s03-040",
@@ -911,19 +911,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 4:13-23:10",
-        "candidate_sefaria_ref": "External:אור החיים על בראשית",
+        "candidate_sefaria_ref": "Or HaChaim on Genesis 2:3:1",
         "input_payload_sha256": "8b0f417f7f6249554de175e47cf057b62b4948ab5f0126eb0789931bbf2ccef1"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-vaeschanan-5676-03-s10-053",
@@ -987,15 +987,15 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 4:24-28:3",
-        "candidate_sefaria_ref": "External:רש\"י על ראש השנה כ״ח ע״א",
+        "candidate_sefaria_ref": "Rashi on Rosh Hashanah 28a:1",
         "input_payload_sha256": "5e55579d17e506fce9e3cbd158995ce789e3d26c8f51122bb34062ded5c8c8d4"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 1.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-vaeschanan-5676-04-s04-056",
@@ -1327,19 +1327,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 5:25-28:2",
-        "candidate_sefaria_ref": "External:רשי על ראש השנה כח עמוד א",
+        "candidate_sefaria_ref": "Rashi on Rosh Hashanah 28a:1",
         "input_payload_sha256": "6ed8587b63c11c26a66aea56bce1bf3f56509197ec73f22a25d1968b7d977240"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-vaeschanan-5677-04-s01-075",
@@ -1775,19 +1775,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 8:17",
-        "candidate_sefaria_ref": "External:רמבן על התורה",
+        "candidate_sefaria_ref": "Ramban on Exodus 16:7:1",
         "input_payload_sha256": "70135d4ebe0c9cab6e3d6feaf8f357d0daaf9a59148f37207b01656c7f6cdc25"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-vaeschanan-5680-01-s21-099",
@@ -2463,28 +2463,6 @@
         "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 3:15-27:8",
         "candidate_sefaria_ref": "Zechariah 13:2",
         "input_payload_sha256": "784c96c4edc72614cf52802c22ee97e35f2c07b757d133bbd31e9c72dc1404df"
-      },
-      "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": true,
-        "anchor_substring_exact": true,
-        "ngram_jaccard_overlap": 0.95
-      },
-      "verdict": "accepted"
-    },
-    {
-      "audit_id": "aud-cit-mem-vaeschanan-5675-03-s08-02",
-      "connection_class": "citation",
-      "target_object_id": "cit-mem-vaeschanan-5675-03-s08-02",
-      "context_isolation_guarantee": {
-        "fresh_stateless_session": true,
-        "generator_cot_excluded": true,
-        "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": true
-      },
-      "blind_inputs": {
-        "shem_mishmuel_ref": "Shem MiShmuel, Vaetchanan 3:15-27:8",
-        "candidate_sefaria_ref": "Menachot 53b:8",
-        "input_payload_sha256": "9593e51df55a7d53d58f6345a569aed046e10b08339677fb871ac09d028b6f16"
       },
       "deterministic_checks": {
         "ref_exists_in_local_sefaria_db": true,

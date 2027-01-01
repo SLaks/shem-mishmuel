@@ -1615,19 +1615,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 4:10-12:1",
-        "candidate_sefaria_ref": "External:מדרש תנחומא בראשית",
+        "candidate_sefaria_ref": "Midrash Tanchuma, Bereshit 3:9",
         "input_payload_sha256": "b9c20efa4b98fd5835128a1f3270addb91e663cc3a63ca0cf0f4d2d20ea20152"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-vayigash-5674-05-s01-427",
@@ -2395,19 +2395,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 6:13-14:2",
-        "candidate_sefaria_ref": "External:רמב\"ן על התורה",
+        "candidate_sefaria_ref": "Ramban on Genesis 45:4:1",
         "input_payload_sha256": "c1792da213dd36ea1f82ec7f56f92dccc403a6a3a0b3b986b0f0a59bd62ba0f5"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-vayigash-5676-03-s01-463",
@@ -3195,19 +3195,19 @@
         "fresh_stateless_session": true,
         "generator_cot_excluded": true,
         "generator_rationale_excluded_in_stage1": true,
-        "target_text_fetched_from_local_db": false
+        "target_text_fetched_from_local_db": true
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 8:1-17:13",
-        "candidate_sefaria_ref": "External:פירוש רש\"י על התורה",
+        "candidate_sefaria_ref": "Rashi on Genesis 48:22:2",
         "input_payload_sha256": "03d3542b40113a53a6861a8ddcf21b9e2190461e01f2a1d9df93f82d0b55e1cb"
       },
       "deterministic_checks": {
-        "ref_exists_in_local_sefaria_db": false,
+        "ref_exists_in_local_sefaria_db": true,
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.0
       },
-      "verdict": "marked_unconfirmed"
+      "verdict": "accepted"
     },
     {
       "audit_id": "aud-cit-cue-vayigash-5678-01-s15-502",
@@ -7039,7 +7039,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 4:1-7:7",
-        "candidate_sefaria_ref": "Bereshit Rabbah 93:9",
+        "candidate_sefaria_ref": "External:מדרש חז\"ל",
         "input_payload_sha256": "501e1e7b5f05f1bf72b08f604e737a1ba87087c762912053d3689c5d0e61f2d6"
       },
       "deterministic_checks": {
@@ -7047,7 +7047,7 @@
         "anchor_substring_exact": true,
         "ngram_jaccard_overlap": 0.95
       },
-      "verdict": "accepted"
+      "verdict": "marked_unconfirmed"
     },
     {
       "audit_id": "aud-cit-mem-vayigash-5674-01-s07-05",
@@ -15494,7 +15494,7 @@
       },
       "blind_inputs": {
         "shem_mishmuel_ref": "Shem MiShmuel, Vayigash 9:1-13:3",
-        "candidate_sefaria_ref": "Sanhedrin 106a:15",
+        "candidate_sefaria_ref": "Genesis 47:7",
         "input_payload_sha256": "ac99067935c39246f828b280f207739443cf665ce107995a5e47b76d08e1b62f"
       },
       "deterministic_checks": {

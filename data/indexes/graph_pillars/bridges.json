@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2027-01-01T04:03:44.079971+00:00",
+  "generated_at": "2027-01-01T14:20:41.563766+00:00",
   "pillar": "bridges",
   "halacha_bridge_graph": [
     {
@@ -4478,102 +4478,6 @@
       ]
     },
     {
-      "bridge_id": "rpb-bereshit-rabbah-93-9-gen-3504064001",
-      "ref_a": "Bereshit Rabbah 93:9",
-      "display_a_he": "בראשית רבה צ״ג:ט׳",
-      "ref_b": "Genesis 45:1",
-      "display_b_he": "בראשית מ״ה:א׳",
-      "pair_idf_score": 8.125,
-      "parashah_pmi_surprise": 1.723,
-      "maamar_occurrences": [
-        {
-          "maamar_id": "vayigash-5674-01",
-          "title_he": "מירוק החטא והשלמת התשובה בהתוודעות יוסף ויהודה",
-          "parsha_id": "vayigash",
-          "year_he": "תרע\"ד",
-          "seg_index_a": 7,
-          "seg_index_b": 6
-        },
-        {
-          "maamar_id": "vayigash-5677-01",
-          "title_he": "הנהגת המוח והלב בהתגלות יוסף ואחדות השבטים",
-          "parsha_id": "vayigash",
-          "year_he": "תרע\"ז",
-          "seg_index_a": 3,
-          "seg_index_b": 17
-        },
-        {
-          "maamar_id": "vayigash-5677-02",
-          "title_he": "טעם עיכוב התוודעות יוסף לאחיו וסוד מירוק הגלות לפני הגאולה",
-          "parsha_id": "vayigash",
-          "year_he": "תרע\"ז",
-          "seg_index_a": 1,
-          "seg_index_b": 1
-        },
-        {
-          "maamar_id": "vayigash-5678-02",
-          "title_he": "סיבת עונש מכירת יוסף וחיוב הביטול להשגחה העליונה",
-          "parsha_id": "vayigash",
-          "year_he": "תרע\"ח",
-          "seg_index_a": 1,
-          "seg_index_b": 1
-        },
-        {
-          "maamar_id": "vayigash-5679-01",
-          "title_he": "עיכוב התגלות יוסף והנהגת הגאולה בלא תפיסת יד אדם",
-          "parsha_id": "vayigash",
-          "year_he": "תרע\"ט",
-          "seg_index_a": 2,
-          "seg_index_b": 2
-        },
-        {
-          "maamar_id": "vayigash-5679-02",
-          "title_he": "התוודעות יוסף בלא מלאכים וייחוד השבת",
-          "parsha_id": "vayigash",
-          "year_he": "תרע\"ט",
-          "seg_index_a": 2,
-          "seg_index_b": 1
-        }
-      ],
-      "external_bridges": [
-        {
-          "target_ref": "Bereshit Rabbah 93:12",
-          "target_work_he": "בראשית רבה",
-          "target_stream": "parshanut_aggadah",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה צ״ג:ט׳ ובראשית מ״ה:א׳)."
-        },
-        {
-          "target_ref": "Bereshit Rabbah 93:2",
-          "target_work_he": "בראשית רבה",
-          "target_stream": "parshanut_aggadah",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה צ״ג:ט׳ ובראשית מ״ה:א׳)."
-        },
-        {
-          "target_ref": "Bereshit Rabbah 93:8",
-          "target_work_he": "בראשית רבה",
-          "target_stream": "parshanut_aggadah",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה צ״ג:ט׳ ובראשית מ״ה:א׳)."
-        },
-        {
-          "target_ref": "Genesis 15:13",
-          "target_work_he": "תנ\"ך",
-          "target_stream": "parshanut_aggadah",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה צ״ג:ט׳ ובראשית מ״ה:א׳)."
-        },
-        {
-          "target_ref": "Genesis 49:14-15",
-          "target_work_he": "תנ\"ך",
-          "target_stream": "parshanut_aggadah",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה צ״ג:ט׳ ובראשית מ״ה:א׳)."
-        }
-      ]
-    },
-    {
       "bridge_id": "rpb-genesis-37-2-numbers-32--62d7b9243c",
       "ref_a": "Genesis 37:2",
       "display_a_he": "בראשית ל״ז:ב׳",
@@ -4675,8 +4579,8 @@
       "display_a_he": "בראשית רבה צ״ו:א׳",
       "ref_b": "Rashi on Genesis 47:28:1",
       "display_b_he": "רש\"י על בראשית מ״ז:כ״ח:א׳",
-      "pair_idf_score": 7.518,
-      "parashah_pmi_surprise": 1.953,
+      "pair_idf_score": 7.408,
+      "parashah_pmi_surprise": 1.904,
       "maamar_occurrences": [
         {
           "maamar_id": "shemos-5671-02",
@@ -5402,6 +5306,94 @@
           "target_stream": "parshanut_aggadah",
           "source_provider": "sefaria",
           "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה פ״ט:ג׳ ותהלים מ׳:ה׳)."
+        }
+      ]
+    },
+    {
+      "bridge_id": "rpb-bamidbar-rabbah-15-6-ram-2ae1bb1c33",
+      "ref_a": "Bamidbar Rabbah 15:6",
+      "display_a_he": "במדבר רבה ט״ו:ו׳",
+      "ref_b": "Ramban on Numbers 8:2:1",
+      "display_b_he": "רמב\"ן על במדבר ח׳:ב׳:א׳",
+      "pair_idf_score": 9.026,
+      "parashah_pmi_surprise": 3.176,
+      "maamar_occurrences": [
+        {
+          "maamar_id": "chanukah-5671-06",
+          "title_he": "דין כבתה אין זקוק לה כהסרת המסך מעל המנורה העליונה הדולקת לעולם",
+          "parsha_id": "chanukah",
+          "year_he": "תרע\"א",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "chanukah-5678-01",
+          "title_he": "חנוכה כעצרת של תשרי: נצחיות הנרות מכוח קיום התורה",
+          "parsha_id": "chanukah",
+          "year_he": "תרע\"ח",
+          "seg_index_a": 6,
+          "seg_index_b": 6
+        },
+        {
+          "maamar_id": "chanukah-5684-02",
+          "title_he": "עמידת הכלים באור העליון כקישור שבין חנוכה לעצרת וכביאור הסתלקות הבל",
+          "parsha_id": "chanukah",
+          "year_he": "תרפ\"ד",
+          "seg_index_a": 6,
+          "seg_index_b": 6
+        },
+        {
+          "maamar_id": "miketz-5673-07",
+          "title_he": "שרידות נרות חנוכה בגבולין מכוח פתיחת אהרן הכהן",
+          "parsha_id": "miketz",
+          "year_he": "תרע\"ג",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "miketz-5677-05",
+          "title_he": "קיום כהונת אהרן בגלות בנרות חנוכה לעומת כריתת מלכות דוד",
+          "parsha_id": "miketz",
+          "year_he": "תרע\"ז",
+          "seg_index_a": 1,
+          "seg_index_b": 1
+        }
+      ],
+      "external_bridges": [
+        {
+          "target_ref": "Leviticus 16:17",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (במדבר רבה ט״ו:ו׳ ורמב\"ן על במדבר ח׳:ב׳:א׳)."
+        },
+        {
+          "target_ref": "Numbers 8:2",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (במדבר רבה ט״ו:ו׳ ורמב\"ן על במדבר ח׳:ב׳:א׳)."
+        },
+        {
+          "target_ref": "Proverbs 27:9",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (במדבר רבה ט״ו:ו׳ ורמב\"ן על במדבר ח׳:ב׳:א׳)."
+        },
+        {
+          "target_ref": "Rashi on Numbers 8:2:1",
+          "target_work_he": "רש\"י",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (במדבר רבה ט״ו:ו׳ ורמב\"ן על במדבר ח׳:ב׳:א׳)."
+        },
+        {
+          "target_ref": "Rashi on Song of Songs 5:1:2",
+          "target_work_he": "רש\"י",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (במדבר רבה ט״ו:ו׳ ורמב\"ן על במדבר ח׳:ב׳:א׳)."
         }
       ]
     },
@@ -6198,6 +6190,94 @@
       ]
     },
     {
+      "bridge_id": "rpb-bereshit-rabbah-93-9-gen-3504064001",
+      "ref_a": "Bereshit Rabbah 93:9",
+      "display_a_he": "בראשית רבה צ״ג:ט׳",
+      "ref_b": "Genesis 45:1",
+      "display_b_he": "בראשית מ״ה:א׳",
+      "pair_idf_score": 8.335,
+      "parashah_pmi_surprise": 1.81,
+      "maamar_occurrences": [
+        {
+          "maamar_id": "vayigash-5677-01",
+          "title_he": "הנהגת המוח והלב בהתגלות יוסף ואחדות השבטים",
+          "parsha_id": "vayigash",
+          "year_he": "תרע\"ז",
+          "seg_index_a": 3,
+          "seg_index_b": 17
+        },
+        {
+          "maamar_id": "vayigash-5677-02",
+          "title_he": "טעם עיכוב התוודעות יוסף לאחיו וסוד מירוק הגלות לפני הגאולה",
+          "parsha_id": "vayigash",
+          "year_he": "תרע\"ז",
+          "seg_index_a": 1,
+          "seg_index_b": 1
+        },
+        {
+          "maamar_id": "vayigash-5678-02",
+          "title_he": "סיבת עונש מכירת יוסף וחיוב הביטול להשגחה העליונה",
+          "parsha_id": "vayigash",
+          "year_he": "תרע\"ח",
+          "seg_index_a": 1,
+          "seg_index_b": 1
+        },
+        {
+          "maamar_id": "vayigash-5679-01",
+          "title_he": "עיכוב התגלות יוסף והנהגת הגאולה בלא תפיסת יד אדם",
+          "parsha_id": "vayigash",
+          "year_he": "תרע\"ט",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "vayigash-5679-02",
+          "title_he": "התוודעות יוסף בלא מלאכים וייחוד השבת",
+          "parsha_id": "vayigash",
+          "year_he": "תרע\"ט",
+          "seg_index_a": 2,
+          "seg_index_b": 1
+        }
+      ],
+      "external_bridges": [
+        {
+          "target_ref": "Bereshit Rabbah 93:12",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה צ״ג:ט׳ ובראשית מ״ה:א׳)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 93:2",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה צ״ג:ט׳ ובראשית מ״ה:א׳)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 93:8",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה צ״ג:ט׳ ובראשית מ״ה:א׳)."
+        },
+        {
+          "target_ref": "Genesis 15:13",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה צ״ג:ט׳ ובראשית מ״ה:א׳)."
+        },
+        {
+          "target_ref": "Genesis 49:14-15",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה צ״ג:ט׳ ובראשית מ״ה:א׳)."
+        }
+      ]
+    },
+    {
       "bridge_id": "rpb-genesis-40-23-genesis-41-421530ea60",
       "ref_a": "Genesis 40:23",
       "display_a_he": "בראשית מ׳:כ״ג",
@@ -6478,6 +6558,94 @@
       ]
     },
     {
+      "bridge_id": "rpb-genesis-47-28-job-3-26-f65cbfc0a5",
+      "ref_a": "Genesis 47:28",
+      "display_a_he": "בראשית מ״ז:כ״ח",
+      "ref_b": "Job 3:26",
+      "display_b_he": "איוב ג׳:כ״ו",
+      "pair_idf_score": 8.022,
+      "parashah_pmi_surprise": 1.899,
+      "maamar_occurrences": [
+        {
+          "maamar_id": "vayechi-5673-01",
+          "title_he": "בריאת שמים וארץ חדשים בחידושי תורתו של יעקב אבינו",
+          "parsha_id": "vayechi",
+          "year_he": "תרע\"ג",
+          "seg_index_a": 2,
+          "seg_index_b": 6
+        },
+        {
+          "maamar_id": "vayechi-5673-02",
+          "title_he": "אחדות ימי יעקב אבינו ועבודת השם שלא על מנת לקבל פרס",
+          "parsha_id": "vayechi",
+          "year_he": "תרע\"ג",
+          "seg_index_a": 1,
+          "seg_index_b": 1
+        },
+        {
+          "maamar_id": "vayechi-5676-01",
+          "title_he": "סוד חיות יעקב במצרים ושמחת תיקון פגם הברית",
+          "parsha_id": "vayechi",
+          "year_he": "תרע\"ו",
+          "seg_index_a": 2,
+          "seg_index_b": 3
+        },
+        {
+          "maamar_id": "vayechi-5678-01",
+          "title_he": "סתומה היא פרשה זו: שורש הגלות, סתימת השכל והלב ומעלת תורה ושבת",
+          "parsha_id": "vayechi",
+          "year_he": "תרע\"ח",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        },
+        {
+          "maamar_id": "vayechi-5682-01",
+          "title_he": "טעם ישיבת יעקב שבע עשרה שנה במצרים וכוח הצער שלפני הירידה",
+          "parsha_id": "vayechi",
+          "year_he": "תרפ\"ב",
+          "seg_index_a": 2,
+          "seg_index_b": 2
+        }
+      ],
+      "external_bridges": [
+        {
+          "target_ref": "Bereshit Rabbah 79:1",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״ז:כ״ח ואיוב ג׳:כ״ו)."
+        },
+        {
+          "target_ref": "Bereshit Rabbah 96:1",
+          "target_work_he": "בראשית רבה",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״ז:כ״ח ואיוב ג׳:כ״ו)."
+        },
+        {
+          "target_ref": "Genesis 37:2",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״ז:כ״ח ואיוב ג׳:כ״ו)."
+        },
+        {
+          "target_ref": "Genesis 45:27",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״ז:כ״ח ואיוב ג׳:כ״ו)."
+        },
+        {
+          "target_ref": "Genesis 47:9",
+          "target_work_he": "תנ\"ך",
+          "target_stream": "parshanut_aggadah",
+          "source_provider": "sefaria",
+          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״ז:כ״ח ואיוב ג׳:כ״ו)."
+        }
+      ]
+    },
+    {
       "bridge_id": "rpb-genesis-37-2-rashi-on-ex-53e55fdead",
       "ref_a": "Genesis 37:2",
       "display_a_he": "בראשית ל״ז:ב׳",
@@ -6562,94 +6730,6 @@
           "target_stream": "parshanut_aggadah",
           "source_provider": "sefaria",
           "relationship_note_he": "מציין את שני המקורות יחד (בראשית ל״ז:ב׳ ורש\"י על שמות א׳:ה׳:א׳)."
-        }
-      ]
-    },
-    {
-      "bridge_id": "rpb-genesis-47-28-job-3-26-f65cbfc0a5",
-      "ref_a": "Genesis 47:28",
-      "display_a_he": "בראשית מ״ז:כ״ח",
-      "ref_b": "Job 3:26",
-      "display_b_he": "איוב ג׳:כ״ו",
-      "pair_idf_score": 7.938,
-      "parashah_pmi_surprise": 1.899,
-      "maamar_occurrences": [
-        {
-          "maamar_id": "vayechi-5673-01",
-          "title_he": "בריאת שמים וארץ חדשים בחידושי תורתו של יעקב אבינו",
-          "parsha_id": "vayechi",
-          "year_he": "תרע\"ג",
-          "seg_index_a": 2,
-          "seg_index_b": 6
-        },
-        {
-          "maamar_id": "vayechi-5673-02",
-          "title_he": "אחדות ימי יעקב אבינו ועבודת השם שלא על מנת לקבל פרס",
-          "parsha_id": "vayechi",
-          "year_he": "תרע\"ג",
-          "seg_index_a": 1,
-          "seg_index_b": 1
-        },
-        {
-          "maamar_id": "vayechi-5676-01",
-          "title_he": "סוד חיות יעקב במצרים ושמחת תיקון פגם הברית",
-          "parsha_id": "vayechi",
-          "year_he": "תרע\"ו",
-          "seg_index_a": 2,
-          "seg_index_b": 3
-        },
-        {
-          "maamar_id": "vayechi-5678-01",
-          "title_he": "סתומה היא פרשה זו: שורש הגלות, סתימת השכל והלב ומעלת תורה ושבת",
-          "parsha_id": "vayechi",
-          "year_he": "תרע\"ח",
-          "seg_index_a": 2,
-          "seg_index_b": 2
-        },
-        {
-          "maamar_id": "vayechi-5682-01",
-          "title_he": "טעם ישיבת יעקב שבע עשרה שנה במצרים וכוח הצער שלפני הירידה",
-          "parsha_id": "vayechi",
-          "year_he": "תרפ\"ב",
-          "seg_index_a": 2,
-          "seg_index_b": 2
-        }
-      ],
-      "external_bridges": [
-        {
-          "target_ref": "Bereshit Rabbah 79:1",
-          "target_work_he": "בראשית רבה",
-          "target_stream": "parshanut_aggadah",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״ז:כ״ח ואיוב ג׳:כ״ו)."
-        },
-        {
-          "target_ref": "Bereshit Rabbah 96:1",
-          "target_work_he": "בראשית רבה",
-          "target_stream": "parshanut_aggadah",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״ז:כ״ח ואיוב ג׳:כ״ו)."
-        },
-        {
-          "target_ref": "Genesis 37:2",
-          "target_work_he": "תנ\"ך",
-          "target_stream": "parshanut_aggadah",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״ז:כ״ח ואיוב ג׳:כ״ו)."
-        },
-        {
-          "target_ref": "Genesis 45:27",
-          "target_work_he": "תנ\"ך",
-          "target_stream": "parshanut_aggadah",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״ז:כ״ח ואיוב ג׳:כ״ו)."
-        },
-        {
-          "target_ref": "Genesis 47:9",
-          "target_work_he": "תנ\"ך",
-          "target_stream": "parshanut_aggadah",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (בראשית מ״ז:כ״ח ואיוב ג׳:כ״ו)."
         }
       ]
     },
@@ -7701,94 +7781,6 @@
           "relationship_note_he": "מציין את שני המקורות יחד (בראשית רבה פ״ד:ז׳ ומשלי י׳:כ״ה)."
         }
       ]
-    },
-    {
-      "bridge_id": "rpb-shabbat-21b-10-siddur-as-a713799b47",
-      "ref_a": "Shabbat 21b:10",
-      "display_a_he": "שבת כ״א ע״ב",
-      "ref_b": "Siddur Ashkenaz, Weekday, Shacharit, Amidah, Thanksgiving, Al HaNisim",
-      "display_b_he": "סידור אשכנז, ימי חול, תפילת שחרית, עמידה, מודים",
-      "pair_idf_score": 6.998,
-      "parashah_pmi_surprise": 2.184,
-      "maamar_occurrences": [
-        {
-          "maamar_id": "chanukah-5679-08",
-          "title_he": "תיקון המוח והלב בחנוכה: חוקי רצונך ואיסור השימוש לאורה",
-          "parsha_id": "chanukah",
-          "year_he": "תרע\"ט",
-          "seg_index_a": 5,
-          "seg_index_b": 2
-        },
-        {
-          "maamar_id": "chanukah-5680-02",
-          "title_he": "התרחבות גבול הקדושה אל החיצוניות: והדליקו נרות בחצרות קדשך",
-          "parsha_id": "chanukah",
-          "year_he": "תר\"פ",
-          "seg_index_a": 2,
-          "seg_index_b": 2
-        },
-        {
-          "maamar_id": "chanukah-5684-03",
-          "title_he": "בחינת חרב וקשת וקידוש במותר לך מול התפשטות יוון ומעלת יוסף הצדיק",
-          "parsha_id": "chanukah",
-          "year_he": "תרפ\"ד",
-          "seg_index_a": 5,
-          "seg_index_b": 8
-        },
-        {
-          "maamar_id": "miketz-5672-04",
-          "title_he": "קליפת יוון כנגד מידת יעקב ותיקון הפנימיות ברגש הנפש",
-          "parsha_id": "miketz",
-          "year_he": "תרע\"ב",
-          "seg_index_a": 2,
-          "seg_index_b": 1
-        },
-        {
-          "maamar_id": "miketz-5673-01",
-          "title_he": "קטרוג הערלה בבית שני ופגם המוח בחנוכה",
-          "parsha_id": "miketz",
-          "year_he": "תרע\"ג",
-          "seg_index_a": 4,
-          "seg_index_b": 2
-        }
-      ],
-      "external_bridges": [
-        {
-          "target_ref": "Akeidat Yitzchak 13:1:6",
-          "target_work_he": "עקידת יצחק",
-          "target_stream": "parshanut_aggadah",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (שבת כ״א ע״ב וסידור אשכנז, ימי חול, תפילת שחרית, עמידה, מודים)."
-        },
-        {
-          "target_ref": "Genesis 22:17",
-          "target_work_he": "תנ\"ך",
-          "target_stream": "parshanut_aggadah",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (שבת כ״א ע״ב וסידור אשכנז, ימי חול, תפילת שחרית, עמידה, מודים)."
-        },
-        {
-          "target_ref": "Genesis 9:22",
-          "target_work_he": "תנ\"ך",
-          "target_stream": "parshanut_aggadah",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (שבת כ״א ע״ב וסידור אשכנז, ימי חול, תפילת שחרית, עמידה, מודים)."
-        },
-        {
-          "target_ref": "Genesis 9:23",
-          "target_work_he": "תנ\"ך",
-          "target_stream": "parshanut_aggadah",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (שבת כ״א ע״ב וסידור אשכנז, ימי חול, תפילת שחרית, עמידה, מודים)."
-        },
-        {
-          "target_ref": "I Kings 6:4",
-          "target_work_he": "תנ\"ך",
-          "target_stream": "parshanut_aggadah",
-          "source_provider": "sefaria",
-          "relationship_note_he": "מציין את שני המקורות יחד (שבת כ״א ע״ב וסידור אשכנז, ימי חול, תפילת שחרית, עמידה, מודים)."
-        }
-      ]
     }
   ],
   "longitudinal_chains": [
@@ -8370,36 +8362,38 @@
       "similarity_score": 0.5236
     },
     {
-      "chain_id": "evo-chanukah-5678-01-to-chanukah-5679-01",
+      "chain_id": "evo-chanukah-5678-01-to-chanukah-5684-02",
       "from_maamar_id": "chanukah-5678-01",
-      "to_maamar_id": "chanukah-5679-01",
+      "to_maamar_id": "chanukah-5684-02",
       "section_id": "chanukah",
       "from_year_he": "תרע\"ח",
-      "to_year_he": "תרע\"ט",
+      "to_year_he": "תרפ\"ד",
       "from_year_num": 5678,
-      "to_year_num": 5679,
+      "to_year_num": 5684,
       "shared_witnesses": [
-        "Bereshit Rabbah 2:4",
-        "Rashi on Song of Songs 5:1:2"
-      ],
-      "added_witnesses": [
-        "Bereshit Rabbah 44:17",
-        "Exodus 10:23",
-        "Genesis 15:12",
-        "Genesis 16:8",
-        "Genesis 1:3",
-        "Genesis 41:21"
-      ],
-      "dropped_witnesses": [
         "Bamidbar Rabbah 15:6",
         "Bereshit Rabbah 22:4",
         "Exodus 19:1",
+        "Ramban on Numbers 8:2:1"
+      ],
+      "added_witnesses": [
+        "Bereishit Rabbah 22:4",
+        "Chagigah 14b:9",
+        "Exodus 12:23",
+        "Genesis 4:4",
+        "Midrash Tanchuma Buber, Yitro 11:1",
+        "Mishnah Berakhot 2:2"
+      ],
+      "dropped_witnesses": [
+        "Bereshit Rabbah 2:4",
         "Exodus 20:2",
         "Exodus 8:21",
-        "Exodus 8:23"
+        "Exodus 8:23",
+        "External:מדרש חז\"ל",
+        "Numbers 8:2"
       ],
       "added_operators": [],
-      "similarity_score": 0.3538
+      "similarity_score": 0.3667
     },
     {
       "chain_id": "evo-chanukah-5678-03-to-chanukah-5679-08",
@@ -9028,9 +9022,9 @@
         "Genesis 42:28"
       ],
       "added_witnesses": [
-        "External:ספורנו על בראשית",
         "Genesis 42:21",
-        "Midrash Tanchuma Buber, Nasso 34:1"
+        "Sforno on Genesis 42:21:1",
+        "Tanna DeBei Eliyahu Rabbah 31:2"
       ],
       "dropped_witnesses": [
         "Bereshit Rabbah 93:2"
@@ -9257,7 +9251,7 @@
         "Bereshit Rabbah 89:6",
         "Deuteronomy 33:5",
         "Esther Rabbah 1:10",
-        "External:רש\"י על סוטה"
+        "External:שפת אמת, בראשית, לחנוכה תר\"ס"
       ],
       "added_operators": [],
       "similarity_score": 0.98
@@ -9345,34 +9339,29 @@
       "similarity_score": 0.98
     },
     {
-      "chain_id": "evo-miketz-5673-07-to-miketz-5677-01",
+      "chain_id": "evo-miketz-5673-07-to-miketz-5677-05",
       "from_maamar_id": "miketz-5673-07",
-      "to_maamar_id": "miketz-5677-01",
+      "to_maamar_id": "miketz-5677-05",
       "section_id": "miketz",
       "from_year_he": "תרע\"ג",
       "to_year_he": "תרע\"ז",
       "from_year_num": 5673,
       "to_year_num": 5677,
       "shared_witnesses": [
-        "Bamidbar Rabbah 15:6"
-      ],
-      "added_witnesses": [
-        "Bereishit Rabbah 22:4",
-        "Bereshit Rabbah 100",
-        "Bereshit Rabbah 100:9",
-        "Bereshit Rabbah 65:19",
-        "Bereshit Rabbah 89:2",
-        "Bereshit Rabbah 89:3"
-      ],
-      "dropped_witnesses": [
-        "External:אבני נזר (מסורת בית אבא)",
+        "Bamidbar Rabbah 15:6",
         "Ramban on Numbers 8:2:1"
       ],
-      "added_operators": [
-        "koach_poel",
-        "muktzeh"
+      "added_witnesses": [
+        "Bamidbar Rabbah 18:16",
+        "Bnei Yissaschar, Kislev and Tevet 4:105:1",
+        "Ezekiel 37:25",
+        "Zechariah 4:14"
       ],
-      "similarity_score": 0.2533
+      "dropped_witnesses": [
+        "External:אבני נזר (מסורת בית אבא)"
+      ],
+      "added_operators": [],
+      "similarity_score": 0.5867
     },
     {
       "chain_id": "evo-miketz-5674-04-to-miketz-5678-01",
@@ -9444,12 +9433,12 @@
         "Shabbat 21b:10"
       ],
       "added_witnesses": [
-        "Bamidbar Rabbah 15:6",
         "Bereishit Rabbah 22:4",
         "Bereshit Rabbah 100",
         "Bereshit Rabbah 100:9",
         "Bereshit Rabbah 65:19",
-        "Bereshit Rabbah 89:2"
+        "Bereshit Rabbah 89:2",
+        "Bereshit Rabbah 89:3"
       ],
       "dropped_witnesses": [
         "Bereshit Rabbah 91:7",
@@ -9484,12 +9473,12 @@
         "Ramban on Genesis 42:9"
       ],
       "added_witnesses": [
-        "Bamidbar Rabbah 15:6",
         "Bereishit Rabbah 22:4",
         "Bereshit Rabbah 100",
         "Bereshit Rabbah 100:9",
         "Bereshit Rabbah 65:19",
-        "Bereshit Rabbah 89:2"
+        "Bereshit Rabbah 89:2",
+        "Deuteronomy 33:16"
       ],
       "dropped_witnesses": [
         "Bereshit Rabbah 65:15",
@@ -9519,12 +9508,12 @@
         "Proverbs 10:25"
       ],
       "added_witnesses": [
-        "Bamidbar Rabbah 15:6",
         "Bereishit Rabbah 22:4",
         "Bereshit Rabbah 100",
         "Bereshit Rabbah 100:9",
         "Bereshit Rabbah 65:19",
-        "Bereshit Rabbah 89:2"
+        "Bereshit Rabbah 89:2",
+        "Bereshit Rabbah 89:3"
       ],
       "dropped_witnesses": [
         "Zohar, Vayetzei 20:14"
@@ -9652,15 +9641,15 @@
         "Ecclesiastes 4:14"
       ],
       "dropped_witnesses": [
-        "Bamidbar Rabbah 15:6",
         "Bereishit Rabbah 22:4",
         "Bereshit Rabbah 100",
         "Bereshit Rabbah 100:9",
         "Bereshit Rabbah 65:19",
-        "Bereshit Rabbah 89:3"
+        "Bereshit Rabbah 89:3",
+        "Deuteronomy 15:18"
       ],
       "added_operators": [],
-      "similarity_score": 0.5354
+      "similarity_score": 0.5376
     },
     {
       "chain_id": "evo-miketz-5677-06-to-miketz-5678-01",
@@ -9865,9 +9854,9 @@
       "dropped_witnesses": [
         "Deuteronomy 28:47",
         "Esther 1:2",
-        "External:רמב״ן על התורה",
         "Isaiah 29:13",
         "Kiddushin 30b:6",
+        "Ramban on Genesis 46:1:1",
         "Seder Olam Rabbah 3:1"
       ],
       "added_operators": [
@@ -9894,8 +9883,8 @@
         "Bereshit Rabbah 84:19",
         "Bereshit Rabbah 85:1",
         "Exodus 6:1",
-        "External:רש״י על דברים",
         "Netivot Olam, Netiv Ahavat Reia 1:1",
+        "Rashi on Deuteronomy 30:3:1",
         "Rashi on Ecclesiastes 7:7:1"
       ],
       "dropped_witnesses": [
@@ -10148,11 +10137,11 @@
         "External:אבני נזר (מסורת בית אבא)"
       ],
       "added_witnesses": [
+        "Bereshit Rabbah 96:1",
         "Exodus 1:6",
-        "External:הרמב\"ן",
         "Genesis 15:13",
-        "Genesis 47:28",
         "I Chronicles 7:21",
+        "Ramban on Exodus 12:42:1",
         "Shemot Rabbah 1:8"
       ],
       "dropped_witnesses": [
@@ -10161,7 +10150,7 @@
         "Bereshit Rabbati, Parashat Vayechi 9",
         "Exodus 4:22",
         "Exodus 6:1",
-        "External:רש״י על דברים"
+        "Netivot Olam, Netiv Ahavat Reia 1:1"
       ],
       "added_operators": [],
       "similarity_score": 0.305
@@ -10182,7 +10171,7 @@
       ],
       "added_witnesses": [
         "Abarbanel on Torah, Numbers 35:1:21",
-        "Berakhot 17a:8",
+        "Berakhot 5b:14",
         "Bereshit Rabbah 79:1",
         "Bereshit Rabbah 80:7",
         "Exodus 12:2",
@@ -10246,7 +10235,7 @@
       ],
       "added_witnesses": [
         "Abarbanel on Torah, Numbers 35:1:21",
-        "Berakhot 17a:8",
+        "Berakhot 5b:14",
         "Bereshit Rabbah 79:1",
         "Bereshit Rabbah 80:7",
         "Exodus 12:2",
@@ -10354,11 +10343,11 @@
         "External:שמות רבה"
       ],
       "dropped_witnesses": [
+        "Bereshit Rabbah 96:1",
         "Exodus 1:6",
-        "External:הרמב\"ן",
         "Genesis 15:13",
-        "Genesis 47:28",
         "I Chronicles 7:21",
+        "Ramban on Exodus 12:42:1",
         "Song of Songs 2:10"
       ],
       "added_operators": [
@@ -10391,6 +10380,37 @@
       ],
       "added_operators": [],
       "similarity_score": 0.46
+    },
+    {
+      "chain_id": "evo-shemos-5675-05-to-shemos-5680-01",
+      "from_maamar_id": "shemos-5675-05",
+      "to_maamar_id": "shemos-5680-01",
+      "section_id": "shemos",
+      "from_year_he": "תרע\"ה",
+      "to_year_he": "תר\"פ",
+      "from_year_num": 5675,
+      "to_year_num": 5680,
+      "shared_witnesses": [
+        "Exodus 5:2"
+      ],
+      "added_witnesses": [
+        "Exodus 14:19",
+        "Exodus 6:1",
+        "Ezekiel 36:20",
+        "Gittin 56b:9",
+        "Mishnah Sanhedrin 6:5",
+        "Psalms 89:3"
+      ],
+      "dropped_witnesses": [
+        "Alshekh on Torah, Genesis 45:4:22",
+        "Exodus 31:13",
+        "Genesis 45:9",
+        "Isaiah 1:3",
+        "Shemot Rabbah 1:8",
+        "Zohar, Addenda, Volume II 9:10"
+      ],
+      "added_operators": [],
+      "similarity_score": 0.245
     },
     {
       "chain_id": "evo-shemos-5675-07-to-shemos-5679-01",
@@ -10432,7 +10452,7 @@
       "shared_witnesses": [],
       "added_witnesses": [
         "Abarbanel on Torah, Numbers 35:1:21",
-        "Berakhot 17a:8",
+        "Berakhot 5b:14",
         "Bereshit Rabbah 79:1",
         "Bereshit Rabbah 80:7",
         "Exodus 12:2",
@@ -10466,7 +10486,7 @@
       ],
       "added_witnesses": [
         "Abarbanel on Torah, Numbers 35:1:21",
-        "Berakhot 17a:8",
+        "Berakhot 5b:14",
         "Bereshit Rabbah 79:1",
         "Bereshit Rabbah 80:7",
         "Exodus 12:2",
@@ -10533,7 +10553,7 @@
       ],
       "added_witnesses": [
         "Abarbanel on Torah, Numbers 35:1:21",
-        "Berakhot 17a:8",
+        "Berakhot 5b:14",
         "Bereshit Rabbah 79:1",
         "Bereshit Rabbah 80:7",
         "Exodus 12:2",
@@ -10590,7 +10610,7 @@
       ],
       "added_witnesses": [
         "Abarbanel on Torah, Numbers 35:1:21",
-        "Berakhot 17a:8",
+        "Berakhot 5b:14",
         "Bereshit Rabbah 79:1",
         "Bereshit Rabbah 80:7",
         "Exodus 12:2",
@@ -10658,7 +10678,7 @@
       ],
       "dropped_witnesses": [
         "Abarbanel on Torah, Numbers 35:1:21",
-        "Berakhot 17a:8",
+        "Berakhot 5b:14",
         "Bereshit Rabbah 79:1",
         "Bereshit Rabbah 80:7",
         "Exodus 12:2",
@@ -10817,7 +10837,7 @@
         "Ecclesiastes 12:1",
         "Exodus 19:14",
         "External:אגלי טל (רבי אברהם בורנשטיין מסוכטשוב)",
-        "External:מדרש תנחומא פרשת ואתחנן"
+        "External:ספר האמונה והבטחון לרמבן"
       ],
       "added_operators": [],
       "similarity_score": 0.3467
@@ -10847,9 +10867,9 @@
       "similarity_score": 0.96
     },
     {
-      "chain_id": "evo-vaeschanan-5676-04-to-vaeschanan-5677-02",
+      "chain_id": "evo-vaeschanan-5676-04-to-vaeschanan-5677-03",
       "from_maamar_id": "vaeschanan-5676-04",
-      "to_maamar_id": "vaeschanan-5677-02",
+      "to_maamar_id": "vaeschanan-5677-03",
       "section_id": "vaeschanan",
       "from_year_he": "תרע\"ו",
       "to_year_he": "תרע\"ז",
@@ -10858,26 +10878,25 @@
       "shared_witnesses": [
         "Berakhot 13b:18",
         "External:אבני נזר (מסורת בית אבא)",
-        "Tanna DeBei Eliyahu Rabbah 26:1"
+        "Rashi on Rosh Hashanah 28a:1"
       ],
       "added_witnesses": [
-        "Berakhot 61b:2",
-        "Daniel 2:21",
-        "Deuteronomy 6:5",
-        "Devarim Rabbah 1:21",
-        "Devarim Rabbah 2:1",
-        "Devarim Rabbah 2:10"
+        "Deuteronomy 30:14",
+        "Deuteronomy 6:6",
+        "Genesis 12:4",
+        "I Kings 8:17",
+        "II Samuel 23:1"
       ],
       "dropped_witnesses": [
         "Deuteronomy 6:4",
         "Devarim Rabbah 2:31",
-        "External:רש\"י על ראש השנה כ״ח ע״א",
         "Psalms 34:9",
         "Psalms 63:2",
+        "Tanna DeBei Eliyahu Rabbah 26:1",
         "Zechariah 3:7"
       ],
       "added_operators": [],
-      "similarity_score": 0.28
+      "similarity_score": 0.355
     },
     {
       "chain_id": "evo-vaeschanan-5676-05-to-vaeschanan-5677-05",
@@ -11224,7 +11243,7 @@
       "dropped_witnesses": [
         "External:רמב\"ן",
         "Genesis 50:24",
-        "Pirkei DeRabbi Eliezer 48:17"
+        "Shemot Rabbah 3:8"
       ],
       "added_operators": [
         "koach_poel",
@@ -11291,8 +11310,8 @@
         "Bereshit Rabbah 94:5",
         "Devarim Rabbah 2:26",
         "External:זוהר הקדוש",
-        "External:רמב\"ן על התורה",
-        "Genesis 31:29"
+        "Genesis 31:29",
+        "Genesis 48:5"
       ],
       "added_operators": [],
       "similarity_score": 0.38
@@ -11477,12 +11496,12 @@
         "Genesis 48:20"
       ],
       "added_witnesses": [
-        "Bereshit Rabbah 90:3",
         "External:בבלי בבא קמא",
         "Genesis 1:21",
         "Genesis 48:19",
         "Mishnah Peah 1:1",
-        "Proverbs 4:2"
+        "Proverbs 4:2",
+        "Psalms 84:8"
       ],
       "dropped_witnesses": [
         "Bereshit Rabbah 79:5",
@@ -11493,7 +11512,7 @@
         "External:שפת אמת, שמות, בשלח תרמ\"ז"
       ],
       "added_operators": [],
-      "similarity_score": 0.2657
+      "similarity_score": 0.2877
     },
     {
       "chain_id": "evo-vayechi-5674-02-to-vayechi-5678-01",
@@ -11694,18 +11713,18 @@
         "Bereshit Rabbah 97:3"
       ],
       "dropped_witnesses": [
-        "Bereshit Rabbah 90:3",
         "External:בבלי בבא קמא",
         "Genesis 1:21",
         "Genesis 48:20",
         "Mishnah Peah 1:1",
-        "Proverbs 4:2"
+        "Proverbs 4:2",
+        "Psalms 84:8"
       ],
       "added_operators": [
         "koach_poel",
         "muktzeh"
       ],
-      "similarity_score": 0.2457
+      "similarity_score": 0.2677
     },
     {
       "chain_id": "evo-vayechi-5675-03-to-vayechi-5676-03",
@@ -13171,6 +13190,7 @@
       "shared_witnesses": [
         "Bereshit Rabbah 93:2",
         "External:מדרש",
+        "External:מדרש חז\"ל",
         "Genesis 15:13",
         "Genesis 45:1",
         "Psalms 48:5"
@@ -13179,20 +13199,19 @@
         "Alshekh on Torah, Genesis 44:18:1",
         "Bava Kamma 60a:16",
         "Bereshit Rabbah 84:18",
-        "Bereshit Rabbah 93:9",
         "Devarim Rabbah 7:10",
-        "Exodus 22:5"
+        "Exodus 22:5",
+        "External:מדרש רבה"
       ],
       "dropped_witnesses": [
         "Bereshit Rabbah 84:11",
         "External:גבורות ה׳ למהר\"ל",
         "External:זוהר חדש",
         "External:כתבי הארי",
-        "External:מדרש חז\"ל",
         "Genesis 37:36"
       ],
       "added_operators": [],
-      "similarity_score": 0.3945
+      "similarity_score": 0.4855
     },
     {
       "chain_id": "evo-vayigash-5671-03-to-vayigash-5672-03",
@@ -13425,7 +13444,6 @@
       "from_year_num": 5674,
       "to_year_num": 5677,
       "shared_witnesses": [
-        "Bereshit Rabbah 93:9",
         "External:מדרש רבה",
         "Genesis 15:13",
         "Genesis 45:1",
@@ -13435,6 +13453,7 @@
       ],
       "added_witnesses": [
         "Bereshit Rabbah 93:8",
+        "Bereshit Rabbah 93:9",
         "Midrash Tanchuma, Emor 2:1"
       ],
       "dropped_witnesses": [
@@ -13446,7 +13465,7 @@
         "Exodus 22:5"
       ],
       "added_operators": [],
-      "similarity_score": 0.7178
+      "similarity_score": 0.6067
     },
     {
       "chain_id": "evo-vayigash-5676-01-to-vayigash-5678-01",
@@ -13501,10 +13520,10 @@
         "Genesis 45:9"
       ],
       "dropped_witnesses": [
-        "External:רמב\"ן על התורה",
         "Genesis 45:1",
         "Genesis 45:4-5",
         "Pesachim 117a:13",
+        "Ramban on Genesis 45:4:1",
         "Rashi on Genesis 45:27:2",
         "Sforno on Genesis 45:4:1"
       ],
@@ -13844,107 +13863,6 @@
       ]
     },
     {
-      "kushya_id": "ksh-genesis-47-28-3928a3ec71",
-      "label_he": "קושיות ועיונים סביב בראשית מ״ז:כ״ח",
-      "anchor_refs": [
-        {
-          "sefaria_ref": "Genesis 47:28",
-          "display_he": "בראשית מ״ז:כ״ח"
-        }
-      ],
-      "question_summary_he": "כיצד אמר המדרש שלא התחיל השעבוד בחיי דור היורדים והרי יוכבד סרח ואפרים חיו בשעת השעבוד?",
-      "occurrences": [
-        {
-          "maamar_id": "vayechi-5671-04",
-          "title_he": "שבע עשרה שנות יעקב במצרים כהכנה לגלות",
-          "parsha_id": "vayechi",
-          "year_he": "תרע\"א",
-          "year_num": 5671,
-          "occasion_he": "שנת תרע\"א",
-          "seg_index": 1,
-          "kushya_excerpt_he": "מה עניין שבע עשרה השנים הנעלות של יעקב דווקא בארץ מצרים?",
-          "opening_catalyst_ref": "Genesis 47:28"
-        },
-        {
-          "maamar_id": "vayechi-5673-01",
-          "title_he": "בריאת שמים וארץ חדשים בחידושי תורתו של יעקב אבינו",
-          "parsha_id": "vayechi",
-          "year_he": "תרע\"ג",
-          "year_num": 5673,
-          "occasion_he": "שנת תרע\"ג",
-          "seg_index": 2,
-          "kushya_excerpt_he": "מדוע הוסיף רש״י שנסתמו עיניהם ולבם של ישראל ומדוע נאמר ויחי בארץ מצרים? | מה ענין מאמר המדרש שאף אביכם בורא עולמות אל הציווי לשמוע בקול יעקב?",
-          "opening_catalyst_ref": "Genesis 47:28"
-        },
-        {
-          "maamar_id": "vayechi-5673-02",
-          "title_he": "אחדות ימי יעקב אבינו ועבודת השם שלא על מנת לקבל פרס",
-          "parsha_id": "vayechi",
-          "year_he": "תרע\"ג",
-          "year_num": 5673,
-          "occasion_he": "שנת תרע\"ג",
-          "seg_index": 1,
-          "kushya_excerpt_he": "מדוע כתיב ויהי ימי יעקב בלשון יחיד ולא ויהיו?",
-          "opening_catalyst_ref": "Genesis 47:28"
-        },
-        {
-          "maamar_id": "shemos-5675-03",
-          "title_he": "התחלת השעבוד בימי יוכבד ואפרים לפי גזירות בין הבתרים",
-          "parsha_id": "shemos",
-          "year_he": "תרע\"ה",
-          "year_num": 5675,
-          "occasion_he": "שנת תרע\"ה",
-          "seg_index": 2,
-          "kushya_excerpt_he": "כיצד אמר המדרש שלא התחיל השעבוד בחיי דור היורדים והרי יוכבד סרח ואפרים חיו בשעת השעבוד?",
-          "opening_catalyst_ref": "Genesis 47:28"
-        },
-        {
-          "maamar_id": "vayechi-5675-01",
-          "title_he": "תיקון מאה ושלשים השנים ומהותו הטהורה של יעקב אבינו",
-          "parsha_id": "vayechi",
-          "year_he": "תרע\"ה",
-          "year_num": 5675,
-          "occasion_he": "שנת תרע\"ה",
-          "seg_index": 2,
-          "kushya_excerpt_he": "מדוע תיקון חטא מאה ושלשים השנים של אדם הראשון נמסר ליעקב לבדו ולא לכל האבות? | כיצד נאמר שיעקב אבינו לא מת והרי חנטו וספדו אותו במערת המכפלה?",
-          "opening_catalyst_ref": "Genesis 47:28"
-        },
-        {
-          "maamar_id": "vayechi-5676-01",
-          "title_he": "סוד חיות יעקב במצרים ושמחת תיקון פגם הברית",
-          "parsha_id": "vayechi",
-          "year_he": "תרע\"ו",
-          "year_num": 5676,
-          "occasion_he": "שנת תרע\"ו",
-          "seg_index": 2,
-          "kushya_excerpt_he": "מדוע לא נקראו ימי יעקב חיים בגלל צערו והלא כל חייו היו לעבודת השם?",
-          "opening_catalyst_ref": "Genesis 47:28"
-        },
-        {
-          "maamar_id": "vayechi-5678-01",
-          "title_he": "סתומה היא פרשה זו: שורש הגלות, סתימת השכל והלב ומעלת תורה ושבת",
-          "parsha_id": "vayechi",
-          "year_he": "תרע\"ח",
-          "year_num": 5678,
-          "occasion_he": "שנת תרע\"ח",
-          "seg_index": 2,
-          "kushya_excerpt_he": "מדוע נרמזה תחילת השיעבוד שאחר פטירת יעקב בפסוק המדבר בעיקר שני חייו? | מה הוסיף רש״י על לשון המדרש שכתב שנסתמו עיניהם ולבם של ישראל?",
-          "opening_catalyst_ref": "Genesis 47:28"
-        },
-        {
-          "maamar_id": "vayechi-5682-01",
-          "title_he": "טעם ישיבת יעקב שבע עשרה שנה במצרים וכוח הצער שלפני הירידה",
-          "parsha_id": "vayechi",
-          "year_he": "תרפ\"ב",
-          "year_num": 5682,
-          "occasion_he": "שנת תרפ\"ב",
-          "seg_index": 2,
-          "kushya_excerpt_he": "מדוע עברו על יעקב מובחר שבאבות שנות צער רבות כל כך לפני הירידה למצרים? | מהו הטעם המיוחד של המספר שבע עשרה שנה שחי יעקב במצרים עם זרעו?",
-          "opening_catalyst_ref": "Genesis 47:28"
-        }
-      ]
-    },
-    {
       "kushya_id": "ksh-shemot-rabbah-2-5-e19fc18938",
       "label_he": "קושיות ועיונים סביב שמות רבה ב׳:ה׳",
       "anchor_refs": [
@@ -14042,6 +13960,96 @@
           "seg_index": 1,
           "kushya_excerpt_he": "כיצד ענה הפסוק כי אהיה עמך על שפלות משה וכיצד זכה דור שהיה במ״ט שערי טומאה לגאולה?",
           "opening_catalyst_ref": "Shemot Rabbah 2:5"
+        }
+      ]
+    },
+    {
+      "kushya_id": "ksh-genesis-47-28-3928a3ec71",
+      "label_he": "קושיות ועיונים סביב בראשית מ״ז:כ״ח",
+      "anchor_refs": [
+        {
+          "sefaria_ref": "Genesis 47:28",
+          "display_he": "בראשית מ״ז:כ״ח"
+        }
+      ],
+      "question_summary_he": "מה עניין שבע עשרה השנים הנעלות של יעקב דווקא בארץ מצרים?",
+      "occurrences": [
+        {
+          "maamar_id": "vayechi-5671-04",
+          "title_he": "שבע עשרה שנות יעקב במצרים כהכנה לגלות",
+          "parsha_id": "vayechi",
+          "year_he": "תרע\"א",
+          "year_num": 5671,
+          "occasion_he": "שנת תרע\"א",
+          "seg_index": 1,
+          "kushya_excerpt_he": "מה עניין שבע עשרה השנים הנעלות של יעקב דווקא בארץ מצרים?",
+          "opening_catalyst_ref": "Genesis 47:28"
+        },
+        {
+          "maamar_id": "vayechi-5673-01",
+          "title_he": "בריאת שמים וארץ חדשים בחידושי תורתו של יעקב אבינו",
+          "parsha_id": "vayechi",
+          "year_he": "תרע\"ג",
+          "year_num": 5673,
+          "occasion_he": "שנת תרע\"ג",
+          "seg_index": 2,
+          "kushya_excerpt_he": "מדוע הוסיף רש״י שנסתמו עיניהם ולבם של ישראל ומדוע נאמר ויחי בארץ מצרים? | מה ענין מאמר המדרש שאף אביכם בורא עולמות אל הציווי לשמוע בקול יעקב?",
+          "opening_catalyst_ref": "Genesis 47:28"
+        },
+        {
+          "maamar_id": "vayechi-5673-02",
+          "title_he": "אחדות ימי יעקב אבינו ועבודת השם שלא על מנת לקבל פרס",
+          "parsha_id": "vayechi",
+          "year_he": "תרע\"ג",
+          "year_num": 5673,
+          "occasion_he": "שנת תרע\"ג",
+          "seg_index": 1,
+          "kushya_excerpt_he": "מדוע כתיב ויהי ימי יעקב בלשון יחיד ולא ויהיו?",
+          "opening_catalyst_ref": "Genesis 47:28"
+        },
+        {
+          "maamar_id": "vayechi-5675-01",
+          "title_he": "תיקון מאה ושלשים השנים ומהותו הטהורה של יעקב אבינו",
+          "parsha_id": "vayechi",
+          "year_he": "תרע\"ה",
+          "year_num": 5675,
+          "occasion_he": "שנת תרע\"ה",
+          "seg_index": 2,
+          "kushya_excerpt_he": "מדוע תיקון חטא מאה ושלשים השנים של אדם הראשון נמסר ליעקב לבדו ולא לכל האבות? | כיצד נאמר שיעקב אבינו לא מת והרי חנטו וספדו אותו במערת המכפלה?",
+          "opening_catalyst_ref": "Genesis 47:28"
+        },
+        {
+          "maamar_id": "vayechi-5676-01",
+          "title_he": "סוד חיות יעקב במצרים ושמחת תיקון פגם הברית",
+          "parsha_id": "vayechi",
+          "year_he": "תרע\"ו",
+          "year_num": 5676,
+          "occasion_he": "שנת תרע\"ו",
+          "seg_index": 2,
+          "kushya_excerpt_he": "מדוע לא נקראו ימי יעקב חיים בגלל צערו והלא כל חייו היו לעבודת השם?",
+          "opening_catalyst_ref": "Genesis 47:28"
+        },
+        {
+          "maamar_id": "vayechi-5678-01",
+          "title_he": "סתומה היא פרשה זו: שורש הגלות, סתימת השכל והלב ומעלת תורה ושבת",
+          "parsha_id": "vayechi",
+          "year_he": "תרע\"ח",
+          "year_num": 5678,
+          "occasion_he": "שנת תרע\"ח",
+          "seg_index": 2,
+          "kushya_excerpt_he": "מדוע נרמזה תחילת השיעבוד שאחר פטירת יעקב בפסוק המדבר בעיקר שני חייו? | מה הוסיף רש״י על לשון המדרש שכתב שנסתמו עיניהם ולבם של ישראל?",
+          "opening_catalyst_ref": "Genesis 47:28"
+        },
+        {
+          "maamar_id": "vayechi-5682-01",
+          "title_he": "טעם ישיבת יעקב שבע עשרה שנה במצרים וכוח הצער שלפני הירידה",
+          "parsha_id": "vayechi",
+          "year_he": "תרפ\"ב",
+          "year_num": 5682,
+          "occasion_he": "שנת תרפ\"ב",
+          "seg_index": 2,
+          "kushya_excerpt_he": "מדוע עברו על יעקב מובחר שבאבות שנות צער רבות כל כך לפני הירידה למצרים? | מהו הטעם המיוחד של המספר שבע עשרה שנה שחי יעקב במצרים עם זרעו?",
+          "opening_catalyst_ref": "Genesis 47:28"
         }
       ]
     },
@@ -14561,7 +14569,7 @@
           "occasion_he": "שנת תרע\"ה",
           "seg_index": 1,
           "kushya_excerpt_he": "כיצד אמר המדרש שלא התחיל השעבוד בחיי דור היורדים והרי יוכבד סרח ואפרים חיו בשעת השעבוד?",
-          "opening_catalyst_ref": "Genesis 47:28"
+          "opening_catalyst_ref": "Bereshit Rabbah 96:1"
         },
         {
           "maamar_id": "shemos-5675-04",
@@ -14799,6 +14807,74 @@
           "seg_index": 2,
           "kushya_excerpt_he": "מאחר שכל עניין מכירת יוסף היה גזירה ותחבולה מאת ה' יתברך כדי לגלגל את גלות מצרים ('כשרצית נתת בלבם לשנוא'), מדוע סיבב ה' שהדבר ייעשה על ידי השבטים עצמם באופן שיישאר בהם חטא לדורות עד עשרה הרוגי מלכות, ולא על ידי שודדים בדרך הטבע בלא שום חטא? | מדוע בפרשה זו נמצאו כולם באיזו שגגה וחסרון לפי ערך מעלתם – יעקב ששינה בן",
           "opening_catalyst_ref": "Genesis 37:1"
+        }
+      ]
+    },
+    {
+      "kushya_id": "ksh-bereishit-rabbah-96-1-c7db2e39ef",
+      "label_he": "קושיות ועיונים סביב בראשית רבה צ״ו:א׳",
+      "anchor_refs": [
+        {
+          "sefaria_ref": "Bereishit Rabbah 96:1",
+          "display_he": "בראשית רבה צ״ו:א׳"
+        }
+      ],
+      "question_summary_he": "כיצד מתיישבים ארבעת המדרשים החלוקים מאימתי התחיל שעבוד מצרים על ישראל?",
+      "occurrences": [
+        {
+          "maamar_id": "shemos-5671-02",
+          "title_he": "יישוב ארבעת המדרשים בהתחלת השעבוד ושלש סעודות שבת",
+          "parsha_id": "shemos",
+          "year_he": "תרע\"א",
+          "year_num": 5671,
+          "occasion_he": "שנת תרע\"א",
+          "seg_index": 1,
+          "kushya_excerpt_he": "כיצד מתיישבים ארבעת המדרשים החלוקים מאימתי התחיל שעבוד מצרים על ישראל?",
+          "opening_catalyst_ref": "Bereshit Rabbah 96:1"
+        },
+        {
+          "maamar_id": "vayechi-5671-03",
+          "title_he": "טהרת הלב כתנאי לגילוי הקץ ולאחדות בשבת",
+          "parsha_id": "vayechi",
+          "year_he": "תרע\"א",
+          "year_num": 5671,
+          "occasion_he": "שנת תרע\"א",
+          "seg_index": 1,
+          "kushya_excerpt_he": "כיצד ביקש יעקב לגלות את הקץ והלא הוא נסתם מן הכל?",
+          "opening_catalyst_ref": "Bereshit Rabbah 96:1"
+        },
+        {
+          "maamar_id": "vayechi-5674-01",
+          "title_he": "תועלת סתימת העיניים והלב בגלות והקדמת אפרים למנשה",
+          "parsha_id": "vayechi",
+          "year_he": "תרע\"ד",
+          "year_num": 5674,
+          "occasion_he": "שנת תרע\"ד",
+          "seg_index": 2,
+          "kushya_excerpt_he": "מה הוסיף רבי יהודה על דברי רבי יעקב בסתימת עיניהם ולבם של ישראל?",
+          "opening_catalyst_ref": "Rashi on Genesis 47:28:1"
+        },
+        {
+          "maamar_id": "shemos-5675-03",
+          "title_he": "התחלת השעבוד בימי יוכבד ואפרים לפי גזירות בין הבתרים",
+          "parsha_id": "shemos",
+          "year_he": "תרע\"ה",
+          "year_num": 5675,
+          "occasion_he": "שנת תרע\"ה",
+          "seg_index": 2,
+          "kushya_excerpt_he": "כיצד אמר המדרש שלא התחיל השעבוד בחיי דור היורדים והרי יוכבד סרח ואפרים חיו בשעת השעבוד?",
+          "opening_catalyst_ref": "Bereshit Rabbah 96:1"
+        },
+        {
+          "maamar_id": "vayechi-5684-01",
+          "title_he": "שלושת טעמי פרשת ויחי הסתומה ושלמות התורה כרצף אחד",
+          "parsha_id": "vayechi",
+          "year_he": "תרפ\"ד",
+          "year_num": 5684,
+          "occasion_he": "שנת תרפ\"ד",
+          "seg_index": 2,
+          "kushya_excerpt_he": "מדוע נסתמה פרשת ויחי כבר בפסוקי י״ז שנות חיי יעקב ולא בפטירתו או לפני הברכות? | כיצד מהווה סתימת הפרשה רמז לכך שנסתמו ממנו כל צרות שבעולם?",
+          "opening_catalyst_ref": "Bereshit Rabbah 96:1"
         }
       ]
     },
@@ -15253,63 +15329,6 @@
           "seg_index": 2,
           "kushya_excerpt_he": "האם היו מלאכים נוכחים בהתוודעות יוסף לאחיו כדעת האלשיך, ומדוע נאמר לשון ולא עמד איש? | מדוע ביקש יוסף שלא יעמוד עמו אפילו מלאך בעת שהתוודע אל אחיו?",
           "opening_catalyst_ref": "Genesis 45:1"
-        }
-      ]
-    },
-    {
-      "kushya_id": "ksh-bereishit-rabbah-96-1-c7db2e39ef",
-      "label_he": "קושיות ועיונים סביב בראשית רבה צ״ו:א׳",
-      "anchor_refs": [
-        {
-          "sefaria_ref": "Bereishit Rabbah 96:1",
-          "display_he": "בראשית רבה צ״ו:א׳"
-        }
-      ],
-      "question_summary_he": "כיצד מתיישבים ארבעת המדרשים החלוקים מאימתי התחיל שעבוד מצרים על ישראל?",
-      "occurrences": [
-        {
-          "maamar_id": "shemos-5671-02",
-          "title_he": "יישוב ארבעת המדרשים בהתחלת השעבוד ושלש סעודות שבת",
-          "parsha_id": "shemos",
-          "year_he": "תרע\"א",
-          "year_num": 5671,
-          "occasion_he": "שנת תרע\"א",
-          "seg_index": 1,
-          "kushya_excerpt_he": "כיצד מתיישבים ארבעת המדרשים החלוקים מאימתי התחיל שעבוד מצרים על ישראל?",
-          "opening_catalyst_ref": "Bereshit Rabbah 96:1"
-        },
-        {
-          "maamar_id": "vayechi-5671-03",
-          "title_he": "טהרת הלב כתנאי לגילוי הקץ ולאחדות בשבת",
-          "parsha_id": "vayechi",
-          "year_he": "תרע\"א",
-          "year_num": 5671,
-          "occasion_he": "שנת תרע\"א",
-          "seg_index": 1,
-          "kushya_excerpt_he": "כיצד ביקש יעקב לגלות את הקץ והלא הוא נסתם מן הכל?",
-          "opening_catalyst_ref": "Bereshit Rabbah 96:1"
-        },
-        {
-          "maamar_id": "vayechi-5674-01",
-          "title_he": "תועלת סתימת העיניים והלב בגלות והקדמת אפרים למנשה",
-          "parsha_id": "vayechi",
-          "year_he": "תרע\"ד",
-          "year_num": 5674,
-          "occasion_he": "שנת תרע\"ד",
-          "seg_index": 2,
-          "kushya_excerpt_he": "מה הוסיף רבי יהודה על דברי רבי יעקב בסתימת עיניהם ולבם של ישראל?",
-          "opening_catalyst_ref": "Rashi on Genesis 47:28:1"
-        },
-        {
-          "maamar_id": "vayechi-5684-01",
-          "title_he": "שלושת טעמי פרשת ויחי הסתומה ושלמות התורה כרצף אחד",
-          "parsha_id": "vayechi",
-          "year_he": "תרפ\"ד",
-          "year_num": 5684,
-          "occasion_he": "שנת תרפ\"ד",
-          "seg_index": 2,
-          "kushya_excerpt_he": "מדוע נסתמה פרשת ויחי כבר בפסוקי י״ז שנות חיי יעקב ולא בפטירתו או לפני הברכות? | כיצד מהווה סתימת הפרשה רמז לכך שנסתמו ממנו כל צרות שבעולם?",
-          "opening_catalyst_ref": "Bereshit Rabbah 96:1"
         }
       ]
     },

@@ -6839,6 +6839,544 @@
       "target_pointed": "הִתְאַחֲדָם",
       "allow_proclitics": true,
       "skip_if_sefaria_overlay": true
+    },
+    {
+      "rule_id": "colloc_hashemesh_sun_astronomy",
+      "stem": "השמש",
+      "target_pointed": "הַשֶּׁמֶשׁ",
+      "allow_proclitics": true,
+      "skip_if_sefaria_overlay": true,
+      "require_window": {
+        "radius": 5,
+        "match_proclitics": true,
+        "stems": [
+          "לבנה",
+          "ירח",
+          "כוכבים",
+          "אור",
+          "מאיר",
+          "זריחת",
+          "שקיעת",
+          "גלגל"
+        ]
+      }
+    },
+    {
+      "rule_id": "colloc_vehalevanah_moon_astronomy",
+      "stem": "הלבנה",
+      "target_pointed": "הַלְּבָנָה",
+      "allow_proclitics": true,
+      "skip_if_sefaria_overlay": true,
+      "require_window": {
+        "radius": 5,
+        "match_proclitics": true,
+        "stems": [
+          "שמש",
+          "חמה",
+          "אור",
+          "מיעוט",
+          "מולד",
+          "חדש"
+        ]
+      }
+    },
+    {
+      "rule_id": "colloc_maalah_virtue_level_noun",
+      "stem": "מעלה",
+      "target_pointed": "מַעֲלָה",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ה"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_prev": [
+        "בו",
+        "בה",
+        "בהם",
+        "להם",
+        "אחר",
+        "יתירה",
+        "באיזה"
+      ]
+    },
+    {
+      "rule_id": "colloc_maalah_achar_maalah_first",
+      "stem": "מעלה",
+      "target_pointed": "מַעֲלָה",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ה"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "אחר",
+        "יתירה",
+        "גדולה",
+        "עליונה",
+        "העליונה"
+      ]
+    },
+    {
+      "rule_id": "colloc_umalben_whitening_wool",
+      "stem": "ומלבן",
+      "target_pointed": "וּמַלְבֵּן",
+      "allowed_prefixes": [
+        ""
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_window": {
+        "radius": 5,
+        "match_proclitics": true,
+        "stems": [
+          "אש",
+          "אור",
+          "מלבן",
+          "מצרף",
+          "כובס",
+          "לבן",
+          "צמר",
+          "כתמים"
+        ]
+      }
+    },
+    {
+      "rule_id": "colloc_beibn_ezra_commentator",
+      "stem": "אבן",
+      "target_pointed": "אִבְן",
+      "allow_proclitics": true,
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "עזרא"
+      ]
+    },
+    {
+      "rule_id": "colloc_bahaftarah_liturgy",
+      "stem": "בהפטרה",
+      "target_pointed": "בַּהַפְטָרָה",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ש"
+      ],
+      "skip_if_sefaria_overlay": true
+    },
+    {
+      "rule_id": "colloc_mechaneh_denominates_piel",
+      "stem": "מכנה",
+      "target_pointed": "מְכַנֶּה",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ש"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "אותו",
+        "אותה",
+        "אותם",
+        "אותן",
+        "לו",
+        "לה",
+        "לזה"
+      ]
+    },
+    {
+      "rule_id": "colloc_vezeh_demonstrative_prose",
+      "stem": "וזה",
+      "target_pointed": "וְזֶה",
+      "allowed_prefixes": [
+        ""
+      ],
+      "skip_if_sefaria_overlay": true
+    },
+    {
+      "rule_id": "colloc_maon_lashechinah_dwelling",
+      "stem": "מעון",
+      "target_pointed": "מָעוֹן",
+      "allow_proclitics": true,
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "לשכינה",
+        "להשכינה",
+        "קדשך",
+        "קדשו"
+      ]
+    },
+    {
+      "rule_id": "colloc_petach_devareinu_opening",
+      "stem": "דברינו",
+      "target_pointed": "דְּבָרֵינוּ",
+      "allow_proclitics": true,
+      "skip_if_sefaria_overlay": true,
+      "require_prev": [
+        "פתח",
+        "בפתח",
+        "מפתח",
+        "תוכן",
+        "עיקר",
+        "סוף"
+      ]
+    },
+    {
+      "rule_id": "colloc_shehaman_wicked_purim",
+      "stem": "שהמן",
+      "target_pointed": "שֶׁהָמָן",
+      "allowed_prefixes": [
+        "",
+        "ו"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_window": {
+        "radius": 6,
+        "match_proclitics": true,
+        "stems": [
+          "מרדכי",
+          "אסתר",
+          "אחשורוש",
+          "פורים",
+          "עמלק",
+          "הרשע"
+        ]
+      }
+    },
+    {
+      "rule_id": "colloc_vehachi_asur_aramaic",
+      "stem": "והכי",
+      "target_pointed": "וְהֲכִי",
+      "allowed_prefixes": [
+        ""
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "אסור",
+        "מותר",
+        "אמרינן",
+        "קאמר",
+        "נמי",
+        "איתא"
+      ]
+    },
+    {
+      "rule_id": "colloc_shebei_dina_aramaic_court",
+      "stem": "שבי",
+      "target_pointed": "שֶׁבֵּי",
+      "allowed_prefixes": [
+        "",
+        "ו",
+        "ד"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "דינא"
+      ]
+    },
+    {
+      "rule_id": "colloc_aznam_lemusar_discipline",
+      "stem": "למוסר",
+      "target_pointed": "לְמוּסָר",
+      "allowed_prefixes": [
+        "",
+        "ו"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_prev": [
+        "אזנם",
+        "אוזנם",
+        "לבם",
+        "לבו"
+      ]
+    },
+    {
+      "rule_id": "colloc_hiskimu_itam_agreed_with_them",
+      "stem": "אתם",
+      "target_pointed": "אִתָּם",
+      "allowed_prefixes": [
+        ""
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_prev": [
+        "הסכימו",
+        "הסכים",
+        "עמו",
+        "עמהם"
+      ]
+    },
+    {
+      "rule_id": "colloc_hayah_tameha_wondering",
+      "stem": "תמה",
+      "target_pointed": "תָּמֵהַּ",
+      "allowed_prefixes": [
+        ""
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_prev": [
+        "הי'",
+        "היה",
+        "שהי'",
+        "שהיה",
+        "אינו"
+      ]
+    },
+    {
+      "rule_id": "colloc_bechiyus_veregesh_vitality",
+      "stem": "בחיות",
+      "target_pointed": "בְּחִיּוּת",
+      "allowed_prefixes": [
+        "",
+        "ו"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "ורגש",
+        "וברגש",
+        "ושמחה",
+        "גדולה",
+        "חדשה"
+      ]
+    },
+    {
+      "rule_id": "colloc_ulezakecham_piel_purify_3mp",
+      "stem": "ולזככם",
+      "target_pointed": "וּלְזַכְּכָם",
+      "allowed_prefixes": [
+        ""
+      ],
+      "skip_if_sefaria_overlay": true
+    },
+    {
+      "rule_id": "colloc_bamidrash_parashah_citation",
+      "stem": "פרשה",
+      "target_pointed": "פָּרָשָׁה",
+      "allowed_prefixes": [
+        "",
+        "ב"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_prev": [
+        "במדרש",
+        "מדרש",
+        "ברבה",
+        "רבה"
+      ]
+    },
+    {
+      "rule_id": "colloc_lenochach_facing_prep",
+      "stem": "לנוכח",
+      "target_pointed": "לְנוֹכַח",
+      "allowed_prefixes": [
+        "",
+        "ו"
+      ],
+      "skip_if_sefaria_overlay": true
+    },
+    {
+      "rule_id": "colloc_matanah_gift_from_heaven",
+      "stem": "מתנה",
+      "target_pointed": "מַתָּנָה",
+      "allow_proclitics": true,
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "מן",
+        "טובה",
+        "גמורה",
+        "בבית"
+      ]
+    },
+    {
+      "rule_id": "colloc_lehamatanah_tovah_gift",
+      "stem": "להמתנה",
+      "target_pointed": "לְהַמַּתָּנָה",
+      "allowed_prefixes": [
+        "",
+        "ו"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "טובה",
+        "הטובה",
+        "הזאת"
+      ]
+    },
+    {
+      "rule_id": "colloc_shema_demaarach_aramaic_master",
+      "stem": "דמארך",
+      "target_pointed": "דְּמָארָךְ",
+      "allowed_prefixes": [
+        ""
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_prev": [
+        "שמא"
+      ]
+    },
+    {
+      "rule_id": "colloc_teyasrech_raatech_jeremiah",
+      "stem": "רעתך",
+      "target_pointed": "רָעָתֵךְ",
+      "allowed_prefixes": [
+        ""
+      ],
+      "require_prev": [
+        "תיסרך",
+        "תייסרך"
+      ]
+    },
+    {
+      "rule_id": "colloc_shemachtzav_hewn_source",
+      "stem": "שמחצב",
+      "target_pointed": "שֶׁמַּחְצַב",
+      "allowed_prefixes": [
+        "",
+        "ו"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "נשמתו",
+        "נשמתם",
+        "נפשו",
+        "הנשמות"
+      ]
+    },
+    {
+      "rule_id": "colloc_veachar_shekamah_stood_up",
+      "stem": "שקמה",
+      "target_pointed": "שֶׁקָּמָה",
+      "allowed_prefixes": [
+        ""
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_prev": [
+        "אחר",
+        "ואחר",
+        "לאחר",
+        "כיון",
+        "ומה"
+      ]
+    },
+    {
+      "rule_id": "colloc_shechem_ben_chamor_proper",
+      "stem": "חמור",
+      "target_pointed": "חֲמוֹר",
+      "allowed_prefixes": [
+        ""
+      ],
+      "require_prev": [
+        "בן"
+      ]
+    },
+    {
+      "rule_id": "colloc_lehigalos_lahem_niphal_reveal",
+      "stem": "להגלות",
+      "target_pointed": "לְהִגָּלוֹת",
+      "allowed_prefixes": [
+        "",
+        "ו"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "להם",
+        "עליהם",
+        "לו",
+        "בעולם",
+        "כבודו"
+      ]
+    },
+    {
+      "rule_id": "colloc_bigvuros_hikshah_hardened",
+      "stem": "הקשה",
+      "target_pointed": "הִקְשָׁה",
+      "allowed_prefixes": [
+        ""
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "את",
+        "ערפו",
+        "לבבו",
+        "לבו",
+        "רוחו"
+      ]
+    },
+    {
+      "rule_id": "colloc_mashiach_tzidkeinu_liturgy",
+      "stem": "צדקינו",
+      "target_pointed": "צִדְקֵינוּ",
+      "allowed_prefixes": [
+        ""
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_prev": [
+        "משיח"
+      ]
+    },
+    {
+      "rule_id": "colloc_nitzutzin_kadishin_holy_sparks",
+      "stem": "קדישין",
+      "target_pointed": "קַדִּישִׁין",
+      "allowed_prefixes": [
+        ""
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_prev": [
+        "נצוצין",
+        "ניצוצין",
+        "מוחין",
+        "מלכין"
+      ]
+    },
+    {
+      "rule_id": "colloc_behashanim_in_the_years",
+      "stem": "בהשנים",
+      "target_pointed": "בְּהַשָּׁנִים",
+      "allowed_prefixes": [
+        "",
+        "ו"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_next": [
+        "הקודמות",
+        "הראשונות",
+        "ההם",
+        "האלו"
+      ]
+    },
+    {
+      "rule_id": "colloc_meached_unites_piel",
+      "stem": "מאחד",
+      "target_pointed": "מְאַחֵד",
+      "allowed_prefixes": [
+        "",
+        "ו"
+      ],
+      "skip_if_sefaria_overlay": true,
+      "require_prev": [
+        "הוא",
+        "שהוא"
+      ]
+    },
+    {
+      "rule_id": "colloc_shemekabtzam_gathers_them_piel",
+      "stem": "שמקבצם",
+      "target_pointed": "שֶׁמְּקַבְּצָם",
+      "allowed_prefixes": [
+        "",
+        "ו"
+      ],
+      "skip_if_sefaria_overlay": true
+    },
+    {
+      "rule_id": "colloc_vehayah_behaniach_hashem",
+      "stem": "בהניח",
+      "target_pointed": "בְּהָנִיחַ",
+      "allowed_prefixes": [
+        ""
+      ],
+      "require_next": [
+        "ה'",
+        "יהוה"
+      ]
     }
   ],
   "homograph_traps": [
